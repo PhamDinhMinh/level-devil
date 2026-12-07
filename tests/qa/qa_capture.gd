@@ -40,9 +40,10 @@ func _run() -> void:
 		await _aspects()
 	if only == "" or only == "perf":
 		await _perf()
-	var f := FileAccess.open("res://tests/output/perf.json", FileAccess.WRITE)
-	f.store_string(JSON.stringify(perf, "  "))
-	f.close()
+	if not perf.is_empty():
+		var f := FileAccess.open("res://tests/output/perf.json", FileAccess.WRITE)
+		f.store_string(JSON.stringify(perf, "  "))
+		f.close()
 	print("QA done: ", JSON.stringify(perf))
 	get_tree().quit()
 
@@ -246,6 +247,10 @@ func _perf() -> void:
 	var dur := (Time.get_ticks_msec() - t0) / 1000.0
 	done[0] = true
 	await frames(2)
+	var slow: Array = []
+	for i in frames_ms.size():
+		if frames_ms[i] > 20.0:
+			slow.append([i, snappedf(frames_ms[i], 0.1)])
 	frames_ms.sort()
 	phys.sort()
 	proc.sort()
@@ -264,6 +269,7 @@ func _perf() -> void:
 		"frame_ms_p99": snappedf(frames_ms[int(n * 0.99)], 0.01),
 		"frame_ms_max": snappedf(frames_ms[-1], 0.01),
 		"frames_over_20ms": frames_ms.filter(func(x: float) -> bool: return x > 20.0).size(),
+		"slow_frames_index_ms": slow,
 		"physics_ms_p50": snappedf(phys[phys.size() / 2], 0.003),
 		"physics_ms_max": snappedf(phys[-1], 0.003),
 		"process_ms_p50": snappedf(proc[proc.size() / 2], 0.003),
@@ -275,6 +281,8 @@ func _perf() -> void:
 		"orphan_nodes": Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT),
 		"draw_calls": Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 		"level_completed": r._overlay is LevelComplete,
+		"stage_reached": r.stage_index,
+		"deaths": SaveService.deaths(1),
 		"renderer": RenderingServer.get_current_rendering_method(),
 		"adapter": RenderingServer.get_video_adapter_name(),
 		"vsync": DisplayServer.window_get_vsync_mode(),

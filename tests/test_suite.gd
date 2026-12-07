@@ -84,16 +84,17 @@ func hold_dir(dir: int) -> void:
 
 ## Presses jump for `hold` frames, then releases (variable jump height via real input).
 func jump(hold: int = 30) -> void:
-	press("jump")
-	await frames(hold)
+	for i in hold:
+		press("jump")   # re-asserted every frame: focus changes release all actions (by design)
+		await frames(1)
 	release("jump")
 
 
 ## Holds a direction until the player's x crosses `x`. Returns false on timeout/death.
 func run_to(p: Player, x: float, max_frames: int = 900) -> bool:
 	var dir := 1 if x > p.global_position.x else -1
-	hold_dir(dir)
 	var ok := await until(func() -> bool:
+		hold_dir(dir)   # re-asserted every frame, like a thumb kept on the button
 		return not p.is_active() or (p.global_position.x - x) * dir >= 0.0, max_frames) >= 0
 	return ok and p.is_active()
 

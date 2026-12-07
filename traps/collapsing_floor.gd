@@ -31,7 +31,6 @@ func _build() -> void:
 	body.add_child(shape)
 	_vis = BlockVisual.new()
 	_vis.rect = segment_rect
-	_vis.bleed_bottom = 0.0
 	body.add_child(_vis)
 	_add_zone(trigger_rect)
 

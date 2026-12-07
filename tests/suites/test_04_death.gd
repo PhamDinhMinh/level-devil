@@ -71,6 +71,12 @@ func test_effects_toggles() -> void:
 	check(moved >= 0, "screen shake ON → camera shakes")
 	await until(func() -> bool: return s.player.is_active(), 120)
 	eq(s.camera.offset, Vector2.ZERO, "shake ends")
+	Settings.set_value("gameplay/reduced_motion", true, false)
+	await run_to(s.player, 320)
+	hold_dir(0)
+	var moved2 := await until(func() -> bool: return s.camera.offset != Vector2.ZERO, 20)
+	eq(moved2, -1, "Reduced Motion forces screen shake off")
+	await until(func() -> bool: return s.player.is_active(), 120)
 
 
 func test_auto_retry_off_waits_for_input() -> void:

@@ -216,3 +216,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("restart") and not get_tree().paused:
 		restart_stage()
+
+
+## Android back button / gesture: same as the pause key (pause ↔ resume).
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if get_tree().paused and _overlay is PauseMenu:
+			resume()
+		else:
+			pause()

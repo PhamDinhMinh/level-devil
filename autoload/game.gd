@@ -60,7 +60,8 @@ func _setup_input() -> void:
 ## Release every gameplay action so nothing stays "held" across pause, focus loss or stage changes.
 func release_all_inputs() -> void:
 	for a in GAME_ACTIONS:
-		Input.action_release(a)
+		if InputMap.has_action(a):   # focus events can arrive before _ready() builds the map
+			Input.action_release(a)
 
 
 func _unhandled_input(event: InputEvent) -> void:

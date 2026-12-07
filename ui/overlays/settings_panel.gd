@@ -67,6 +67,7 @@ func _row(key: String) -> HBoxContainer:
 	h.custom_minimum_size = Vector2(0, 40)
 	var names := Kit.vbox(0)
 	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	names.alignment = BoxContainer.ALIGNMENT_CENTER
 	names.add_child(Kit.label(tr(_key_label(key))))
 	h.add_child(names)
 	list.add_child(h)

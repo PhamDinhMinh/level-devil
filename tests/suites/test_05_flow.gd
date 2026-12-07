@@ -171,3 +171,13 @@ func test_restart_action() -> void:
 	send_action("restart", false)
 	await frames(2)
 	check(r.stage.player.global_position.distance_to(r.stage.spawn_point) < 0.5, "restart action → spawn")
+
+
+func test_android_back_toggles_pause() -> void:
+	var r := await add_runner(1, 1)
+	r.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await get_tree().process_frame
+	check(get_tree().paused and r._overlay is PauseMenu, "back request opens the pause menu")
+	r.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await get_tree().process_frame
+	check(not get_tree().paused, "second back request resumes")
