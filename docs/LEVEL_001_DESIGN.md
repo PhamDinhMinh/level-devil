@@ -1,6 +1,6 @@
 # Level 001 Design
 
-Boards: **29–33** (one per stage). Each board has a gameplay preview with the HUD, a technical layout (24 pt grid, collision, triggers, hazards, spawn, exit, anchors, camera bounds, safe area, touch zones), the trap in Before / Triggered / After states, and spec cards (spawn, exit, bounds, collision, triggers, solution, Godot notes).
+Boards: **29–33** (one per stage). Implemented and playtested in Phase 2. The deviations from the boards are marked below and listed in [PHASE_2_IMPLEMENTATION_REPORT.md](PHASE_2_IMPLEMENTATION_REPORT.md). Each board has a gameplay preview with the HUD, a technical layout (24 pt grid, collision, triggers, hazards, spawn, exit, anchors, camera bounds, safe area, touch zones), the trap in Before / Triggered / After states, and spec cards (spawn, exit, bounds, collision, triggers, solution, Godot notes).
 
 ## Shared stage conventions
 
@@ -12,7 +12,7 @@ Boards: **29–33** (one per stage). Each board has a gameplay preview with the 
 | Camera | Camera2D fixed, limits 0,0 → 840,384. Wider or taller screens show extended background only ([board 34](#responsive)) |
 | Safe area | L/R 44, T 12, B 16. All goals sit inside it |
 | Kill plane | y > 420 means death |
-| Spawn | (48, 249) facing right in all stages |
+| Spawn | (48, 249) top-left of the 30 × 39 art box = **feet (63, 288)** in Godot (all positions in the scenes are feet points: x = box x + 15, y = box y + 39). Facing right in all stages |
 | Respawn | ≤ 0.65 s and full stage `reset()`. No Game Over dialog |
 | HUD | "LEVEL 001", stage pips (done / current / todo), death counter, pause, restart |
 
@@ -32,7 +32,8 @@ Technical overlay colours: cyan = collision, magenta = trigger, red = hazard, gr
 | Exit | Door at (780, 240) |
 | Trap | **Nervous Floor** (harmless). Before: the tile looks like the floor. Triggered: wobbles 0.15 s and sinks 12 pt, with a creak SFX. After: stays 12 pt lower as a tiny step |
 | Solution | Run → jump the 3-tile pit → hop the 1-tile step → cross the sinking tile → door |
-| Godot | TileMapLayer for static solids. Nervous tile = AnimatableBody2D + Area2D (L5, mask L2), Tween `position.y += 12`. Exit = Area2D (L4). No checkpoint |
+| Godot | `RectTerrain` (rect list → one StaticBody2D, L1) for static solids. Nervous tile = AnimatableBody2D + TriggerZone (L5, mask L2), Tween `position.y += 12`. Exit = `ExitDoor` (feet within ±15 pt, grounded). No checkpoint |
+| Phase 2 playtest | Route verified by the input bot (`tests/suites/test_02_routes.gd`), clear in 4.85 s. Walking onto the sunken tile is safe, but the 12 pt lip at x 744 means the player must hop out (or jump the tile) |
 
 ## Stage 02 — Trust Issues
 
@@ -42,12 +43,12 @@ Technical overlay colours: cyan = collision, magenta = trigger, red = hazard, gr
 |---|---|
 | Collision | Solid 0,288 216×96 · collapse segment 216,288 240×96 (AnimatableBody2D) · 456,288 384×96 |
 | One-way | 288,216 72×12 |
-| Trigger | T1 312,240 24×48 (floor level only, so jumping over does not arm it) |
+| Trigger | T1 **264,270 192×18** — a thin band on the segment's top surface, from x 264 to its right end (changed in Phase 2: the original 312–336 strip could be jumped over, letting the player cross without arming the trap). Landing anywhere on 264–456 arms it; the platform route never touches it |
 | Exit | (780, 240) |
 | Trap | **Collapsing Floor**. Before: identical to safe ground, no cracks. Triggered: shakes 0.25 s, then falls (gravity 1130) and its collision is disabled. After: the pit stays open until respawn, then the segment snaps back |
-| Solution | Jump onto the one-way platform from x ≈ 250 → walk right → jump 4 tiles (96 pt) with height advantage to the right floor → door. Sprinting fails (120 pt in 0.25 s) |
+| Solution | Jump onto the one-way platform (measured take-off window x 198–256) → walk right → jump ~4 tiles with height advantage to the right floor → door. **Sprinting fails:** once the band is touched the floor drops after 0.25 s, and the player is still ≥ 150 pt (≈ 0.9 s of running) from solid ground. A test sweeps sprint-and-jump take-offs every 6 pt from x 266 to 434; none survives |
 | Godot | Segment = AnimatableBody2D (L1) + child Area2D T1 (L5). AnimationPlayer "shake", then a fall tween. `Stage.reset()` restores the transform and collision. One-way = StaticBody2D `one_way_collision` (L6) |
-| Tuning risk | Platform top is 72 pt above the floor with a 78 pt apex (6 pt margin). Playtest. Fallback: lower the platform to y 222 |
+| Tuning risk | Platform top is 72 pt above the floor vs a 78.05 pt apex (6 pt margin). **Phase 2 result:** reachable from a ~58 pt take-off window with a full-height jump; no change needed, fallback y 222 not used |
 
 ## Stage 03 — Hidden Danger
 
@@ -61,8 +62,8 @@ Technical overlay colours: cyan = collision, magenta = trigger, red = hazard, gr
 | Trigger | T1 reveal 336,120 48×168 (any height, so jumping over still arms it) |
 | Exit | (780, 240) |
 | Trap | **Hidden Spikes**. Before: floor 384–456 looks flat. Triggered: 3 spikes pop in 0.08 s (hurtbox active at 50 %). After: up for 1.2 s, retract over 0.2 s, re-arm on the next T1 entry |
-| Solution | Jump the visible spikes onto the one-way platforms → walk → drop at x ≥ 504 → door. Alternative: trigger from the left, wait 1.2 s, cross |
-| Godot | HiddenSpikes Node2D with Area2D hurtbox (L3), monitoring false until armed. AnimationPlayer "pop" / "retract" |
+| Solution | Jump the visible spikes onto the one-way platforms → walk → drop at x ≥ 504 → door. Measured take-off window from the floor: x 269–282 (14 pt, tight by design); from inside the trigger zone a standing jump onto the platform is easy. The Phase 1 "wait 1.2 s and cross" alternative does **not** work: after retracting, the zone re-arms and fires again as soon as the player re-enters it |
+| Godot | `HiddenSpikes` (TrapBase): spike row behind the terrain (z 0) lowered 12 pt, `Hazard` (L3) active from 50 % of the 0.08 s pop. Tweens, no AnimationPlayer |
 
 ## Stage 04 — Runaway Exit
 
@@ -71,12 +72,13 @@ Technical overlay colours: cyan = collision, magenta = trigger, red = hazard, gr
 | | |
 |---|---|
 | Collision | Solid 0,288 840×96 · ledge 744,216 96×72 · A2 ledge 24,144 96×24 |
-| One-way | P1 360,216 72×12 · P2 192,144 72×12 |
+| One-way | P1 360,216 72×12 · P2 **216,144 72×12** (moved 24 pt right in Phase 2: from 192 the P1→P2 gap was 96 pt, beyond the ≈ 82 pt a 72 pt-up jump can cover) |
 | Triggers | T1→A1 552,192 48×96 · T2→A2 742,120 48×96 |
 | Door anchors | A0 (600, 240) floor → A1 (790, 168) on the ledge → A2 (54, 96) on the high ledge above the spawn point (final, no trigger) |
 | Trap | **Moving Exit** (2 hops). Hop = 0.35 s arc. The door's Area2D is disabled while hopping, so it can't kill |
 | Solution | Approach A0 → door hops to A1 → climb ledge → door hops to A2. Climb P1 → P2 → jump 3 tiles left to the A2 ledge → door |
-| Godot | RunawayExit node with `anchors: Array[Marker2D]`, `max_hops = 2`. Tween arc. Reset to A0 on respawn |
+| Godot | `MovingExit` (TrapBase) with `anchors: Array[Vector2]` (feet points (615,288), (805,216), (69,144)), `max_hops = anchors − 1 = 2`, triggers per hop index (out-of-order entries ignored). 0.35 s parabolic tween; the door is disabled while hopping. Reset returns it to A0 |
+| Phase 2 playtest | Route verified by the bot: floor → step (both hops) → drop → P1 → P2 → ledge → door, 9.3 s |
 
 ## Stage 05 — The Final Trick
 
@@ -87,15 +89,16 @@ Technical overlay colours: cyan = collision, magenta = trigger, red = hazard, gr
 | Collision | Solid 0,288 432×96 · 504,288 336×96 · high ledge 720,132 120×24 |
 | Pit | 432–504 (3 tiles) |
 | Hazard | Hidden spikes 672,276 48×12 (under the fake door) |
-| Triggers | T1 fake 660,240 60×48 · spring 600,262 24×26 |
+| Triggers | T1 fake **690,240 30×48** (narrowed in Phase 2 to the doorway itself, so it fires when the player walks into the door) · the spring is a **solid 24×18 pad** at x 600–624 (top y 270) that launches when stood on |
 | Exits | Fake door at (690, 240) · **real door at (780, 84)** on the high ledge |
 | Trap | **Fake Exit**. Before: the door is identical to the real one. Triggered: crumbles into pixels (0.2 s) and 2 spikes pop under the player. After: spikes stay and the door is gone until respawn |
-| Solution | Jump the pit → step on the spring (x 600) while holding right → launch (apex ≈ 181 pt) onto the high ledge → real door |
-| Godot | FakeExit Area2D (L5) → crumble particles + enable HiddenSpikes. Spring Area2D (L4) sets vy = −640. Real Exit emits `stage_cleared(5)` → `LevelController.complete_level()` → `SaveService.unlock(2)` → Level Complete dialog |
+| Solution | Jump the pit → hop onto the spring pad → launch (apex ≈ 181 pt) while holding right → land on the high ledge → real door. Measured: apex 43 pt above the ledge top, landing at x ≈ 740 (20 pt past the ledge edge) |
+| Phase 2 change | In Phase 1 the spring was a walk-through Area2D. Running into it at full speed launched the player over the fake door and onto the ledge by accident, which skipped the stage's trick. As a solid pad you must deliberately hop onto it |
+| Godot | `FakeExit` (TrapBase): door sprite fades out in 0.2 s and fires the linked `HiddenSpikes` (up_time −1 = stay up). `Spring`: StaticBody2D (L1) that calls `Player.launch(−640)` when stood on. Real exit → `Stage.cleared` → `LevelRunner` → `SaveService.complete_stage(1, 5, 5)` (marks completed, unlocks 002) → Level Complete overlay |
 
 ## Flow after Stage 5
 
-Level Complete (board 28) shows "Level 002 unlocked". NEXT goes straight to Level 002 Stage 1; MAP returns to the map and plays the unlock animation on node 002.
+Level Complete (board 28) shows "Level 002 unlocked". In Phase 2, Level 002 has no content, so NEXT opens the **Coming Soon** screen. `LevelRunner` checks `WorldRegistry.is_playable()` and loads nothing. MENU returns to the debug launcher (the map is Phase 3).
 
 ## Responsive
 

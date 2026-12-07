@@ -21,6 +21,8 @@ Nib is an original tiny ink-dark imp with two horn nubs and a red scarf. It is n
 
 ## Movement tuning
 
+Implemented in Phase 2 (`player/player_tuning.tres`); measured values and integration details are in [PHYSICS_TUNING.md](PHYSICS_TUNING.md).
+
 | Parameter | Value |
 |---|---|
 | Run speed | 165 pt/s (about 6.9 tiles/s), accel 0.06 s, decel 0.04 s |
@@ -55,5 +57,7 @@ Sprite sheet column order: idle1 idle2 run1 run2 jump fall land flash spawn1 spa
 3. 0.17 s: scatter and fade (0.2 s).
 4. 0.37 s: respawn at the stage spawn (0.18 s).
 5. 0.55–0.65 s: control returns. The death counter increments and the stage resets.
+
+Phase 2 measurement: control returns at **0.567 s** (34 frames) after the hit, every time; real-time median 566.7 ms over 100 deaths. The death counter increments at the hit (step 1), and the stage is reset just before the respawn (step 4).
 
 With Auto Retry OFF, the player waits for a tap after step 3. There is still no Game Over dialog.

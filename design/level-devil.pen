@@ -55699,17 +55699,6 @@
       ]
     },
     {
-      "type": "text",
-      "id": "Q4g0Q8",
-      "x": -1200,
-      "y": 0,
-      "fill": "#000000",
-      "content": "22 — Main Menu",
-      "fontFamily": "Inter",
-      "fontSize": 12,
-      "fontWeight": "normal"
-    },
-    {
       "type": "frame",
       "id": "tBvSU",
       "x": 5160,

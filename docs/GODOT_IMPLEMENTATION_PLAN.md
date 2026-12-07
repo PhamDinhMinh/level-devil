@@ -1,6 +1,16 @@
 # Godot Implementation Plan (Phase 2 proposal)
 
-Nothing in this file is implemented yet. Phase 1 delivers design only. Board **35 Developer Handoff** mirrors this plan.
+Phase 1 proposal; **Phase 2 implemented it with the changes in the table below** (see [PHASE_2_IMPLEMENTATION_REPORT.md](PHASE_2_IMPLEMENTATION_REPORT.md)). Board **35 Developer Handoff** mirrors the original plan.
+
+| Planned | Implemented (Phase 2) | Why |
+|---|---|---|
+| Mobile renderer | **Compatibility** (`gl_compatibility`) on desktop and mobile | Widest Android GPU support (GLES3), 2D-only game needs nothing from Forward+/Mobile, and desktop tests run on the same renderer that ships |
+| TileMapLayer terrain | **`RectTerrain`**: a list of `Rect2` solids → one StaticBody2D + drawn blocks | Level 001 geometry is rectangles on a 24 pt grid; rects map 1:1 to the design spec cards and are trivially testable. TileMapLayer remains an option for art-heavy stages |
+| Input map in project settings | **Built at runtime** in `Game._setup_input()` (keyboard, gamepad buttons/axes) | One place for bindings; future remapping writes to the same code |
+| Area2D exit / spring | `ExitDoor` (feet within ±15 pt, grounded) and solid `Spring` pad | Deterministic contact, see LEVEL_001_DESIGN Stage 05 |
+| AnimationPlayer for traps | Tweens owned by `TrapBase` (tracked and killed on reset) | Reset guarantees, see [TRAP_ENGINE_ARCHITECTURE.md](TRAP_ENGINE_ARCHITECTURE.md) |
+| HUD inside the Stage scene | HUD and dialogs in `LevelRunner` (`scenes/level/level_runner.gd`) | Stages stay pure gameplay; the runner owns flow, save and overlays |
+| `*.po` gettext | JSON string tables (`i18n/en.json`, `vi.json`) loaded into `Translation` objects | Simple diffable files for 2 locales; CSV/PO import can be added for translators |
 
 ## Project settings
 
@@ -8,7 +18,7 @@ Nothing in this file is implemented yet. Phase 1 delivers design only. Board **3
 |---|---|
 | Engine | Godot 4.x (latest stable at Phase 2 start), GDScript |
 | Window | Base size 844 × 390, stretch mode `canvas_items`, aspect `expand`, orientation sensor landscape |
-| Rendering | Mobile renderer, 2D snap to pixel, textures filter Nearest |
+| Rendering | Compatibility renderer (see table above), 2D snap to pixel, textures filter Nearest |
 | Physics | 60 Hz. Layers: L1 World, L2 Player, L3 Hazard, L4 Interactable, L5 Trigger, L6 OneWay |
 | Config | `res://config/app_info.tres` → `app_name = "Level Devil 2"` (working title), `version`. Package / bundle ID: **undecided** |
 

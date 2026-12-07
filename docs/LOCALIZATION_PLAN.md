@@ -6,8 +6,8 @@ Boards: **03 Typography & Localization**, **24 Language Picker** (picker, first-
 
 | Code | Native name | Script / font fallback | Direction | Ship |
 |---|---|---|---|---|
-| en | English | Pixelify Sans / Silkscreen / Noto Sans | LTR | Phase 1 content |
-| vi | Tiếng Việt | Pixelify (Vietnamese) / Noto Sans | LTR | Phase 1 content |
+| en | English | Pixelify Sans / Silkscreen / Noto Sans | LTR | Shipped in Phase 2 |
+| vi | Tiếng Việt | **Noto Sans for all roles** (pixel fonts lack Vietnamese, see below) | LTR | Shipped in Phase 2 |
 | es | Español | Pixel set | LTR | later |
 | pt-BR | Português (Brasil) | Pixel set | LTR | later |
 | fr | Français | Pixel set | LTR | later |
@@ -24,7 +24,7 @@ Boards: **03 Typography & Localization**, **24 Language Picker** (picker, first-
 | tr | Türkçe | Pixel set | LTR | later |
 
 Release builds list only locales flagged `shipped: true` in `res://i18n/locales.json`. Dev builds show "SOON" badges.
-Pixelify Sans / Silkscreen glyph coverage for every Latin locale, especially Vietnamese diacritics and Turkish İ/ı, **must be verified in Phase 2**. Fallback is Noto Sans.
+**Phase 2 font finding:** Pixelify Sans lacks 96 Vietnamese glyphs; Silkscreen lacks 110 Vietnamese and 6 Turkish glyphs (İ ı Ş ş Ğ ğ). Mixing fonts per glyph inside a word looks broken, so a locale either uses the pixel fonts for everything or switches every role (display, pixel, body) to Noto Sans. This is the `pixel_fonts` flag in `locales.json`: true for en, es, pt-BR, fr, de, id; false for vi, tr and the non-Latin scripts. Language buttons draw each native name in its own locale's font. Test: `fonts_cover_shipped_strings` checks every character of every shipped string against the fonts in use.
 
 ## Device language
 
@@ -50,6 +50,10 @@ Pixelify Sans / Silkscreen glyph coverage for every Latin locale, especially Vie
 - Set `Control.layout_direction = RTL` on the UI root. The rail moves right, back arrows flip, text is right-aligned and toggles mirror.
 - Numbers, level IDs and gameplay are **not** mirrored.
 
-## Pipeline (Phase 2)
+## Pipeline (as implemented in Phase 2)
 
-Use gettext `.po` files in `res://i18n/`, a CSV import for translators, and a CI check for missing keys and over-budget strings.
+- String tables are JSON (`res://i18n/<code>.json`, 74 keys) loaded by the `Locale` autoload into `Translation` objects registered with `TranslationServer`. `tr()` and auto-translated Labels work as usual.
+- `res://i18n/locales.json` lists all 16 locales with `native`, `rtl`, `pixel_fonts`, `font` and `shipped`. Only locales with `shipped: true` **and** a strings file are offered (`Locale.available` = en, vi).
+- "Use device language" resolves `OS.get_locale()` (exact match, then language match, then en).
+- Tests check: identical key sets in en/vi, matching `%` placeholders, live switching, full font coverage.
+- Later: CSV/PO import for translators, pseudo-locale and over-budget checks in CI.

@@ -22,7 +22,21 @@ Status legend: **Design** = exists in the Pencil file or repo as design source �
 
 **Map art note:** the source images are smaller than the 1688 × 780 map canvas and use a different aspect ratio. They are scaled and cropped with `fill` in the design. Production maps must be painted or upscaled to **1688 × 780** (phone) and **3376 × 1560** (@2x tablet), with the path and node positions re-checked against the JSON. They also need a licence and provenance review before release.
 
-## Needed for Phase 2 (exported from the Pencil components)
+## Produced in Phase 2
+
+| Path | Contents | Source / licence |
+|---|---|---|
+| `art/sprites/player_sheet.png` | 156 × 16, 13 cells of 12 × 16 (idle1 idle2 run1 run2 jump fall land flash spawn1 spawn2 victory door surprise), feet at (6, 14) | Exported 1:1 from the Pencil `Player/*` components and downsampled 3:1 by `tools/export_sprites.py` (verified uniform 3 × 3 blocks). Original |
+| `art/sprites/props/*.png` | door, door_open, spike, spring, spring_compressed, platform, one_way, tile, platform_cracked, checkpoint_off, checkpoint_on | Same pipeline from `GP/*` components. Original |
+| `art/icon.svg` | App icon (pixel imp) | Original |
+| `art/fonts/` | Pixelify Sans, Silkscreen (Regular/Bold), Noto Sans + OFL texts | SIL Open Font License 1.1 |
+| `audio/sfx/*.wav` | jump, land, death, respawn, door, trap, spring, ui_tap, creak | Synthesised by `tools/gen_audio.py`, CC0 (see `audio/LICENSE.md`). Nothing taken from other games |
+| `audio/music/prototype_loop.wav` | 8.7 s loop | Same, CC0 |
+| Terrain, HUD, icons | Drawn at runtime (`RectTerrain`, `BlockVisual`, `PixelIcon`, `TouchControls`) from the design tokens | Code |
+
+Map backgrounds remain unused in Phase 2 (the map is Phase 3).
+
+## Originally listed as needed for Phase 2 (exported from the Pencil components)
 
 | Asset | Spec | Source in design |
 |---|---|---|

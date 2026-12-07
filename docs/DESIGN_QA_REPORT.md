@@ -51,11 +51,11 @@ Date: 2026-12-07 · File: `design/level-devil.pen` · Screenshots: `design/scree
 | 2 | Map background PNGs are 1376–1584 px wide (< 1688) and a different aspect ratio, scaled with `fill` | Soft on device; crop differs slightly from source | Repaint or upscale to 1688 × 780 and 3376 × 1560, then re-verify path alignment |
 | 3 | Map art is AI-assisted placeholder | Licensing and provenance must be reviewed before release | Art review in Phase 4 |
 | 4 | Variable-bound text does not render in Pencil | The game name is a literal "Level Devil 2" in 5 text nodes named `Game Name [config:app_name]` | Runtime reads `app_info.tres`. Rename = config change only |
-| 5 | Stage 02 one-way platform is 72 pt above the floor vs a 78 pt jump apex (6 pt margin) | May feel tight | Playtest in Phase 2. Fallback y 222 |
-| 6 | Pixel fonts' coverage for vi / tr diacritics not verified | Possible fallback glyphs | Verify in Phase 2, fall back to Noto Sans |
-| 7 | Settings defaults and slider ranges are proposals | — | Confirm in Phase 2 |
+| 5 | Stage 02 one-way platform is 72 pt above the floor vs a 78 pt jump apex (6 pt margin) | May feel tight | **Resolved in Phase 2:** reachable from a ~58 pt take-off window (bot sweep); fallback not needed |
+| 6 | Pixel fonts' coverage for vi / tr diacritics not verified | Possible fallback glyphs | **Resolved in Phase 2:** Pixelify Sans lacks 96 Vietnamese glyphs, Silkscreen lacks 110 Vietnamese + 6 Turkish. Vietnamese uses Noto Sans for every font role (no per-glyph mixing). Test `fonts_cover_shipped_strings` |
+| 7 | Settings defaults and slider ranges are proposals | — | Implemented as proposed (`autoload/settings.gd`); still to confirm with players |
 | 8 | 4:3 tablet variant shows the HUD at 1.0×; the 1.25× UI scale is described, not drawn | Visual reference only | Implement via anchors and scale |
-| 9 | Stray text node "22 — Main Menu" (Inter 12, not part of any board) moved aside to (−1200, 0) | None | Delete if unintended (left in place pending user confirmation) |
+| 9 | Stray text node "22 — Main Menu" (Inter 12, not part of any board) moved aside to (−1200, 0) | None | **Deleted in Phase 2** after verifying it was a top-level unnamed text outside all boards and unreferenced (the board frame `erlzb` carries the same name) |
 | 10 | Tool: Pencil does not autosave | Unsaved edits could be lost | User saves with Cmd+S before each commit |
 
 ## 5. Tool limitations observed
@@ -67,3 +67,7 @@ Date: 2026-12-07 · File: `design/level-devil.pen` · Screenshots: `design/scree
 ## 6. Not done / out of scope
 
 No code, builds, release, AdMob, IAP, Firebase. Levels 002–200 have map nodes and data only. Audio is not produced. Level 001 has not been playtested (no build exists).
+
+## 7. Phase 2 follow-up
+
+Level 001 was implemented and playtested by bot in Phase 2. Five geometry changes (S02 trigger, S04 P2, S05 spring and fake-exit trigger) are documented in [LEVEL_001_DESIGN.md](LEVEL_001_DESIGN.md) but **not yet drawn on boards 29–33**.

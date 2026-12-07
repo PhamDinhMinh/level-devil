@@ -42,7 +42,29 @@ Landscape two-pane: tab rail on the left (Language · Audio · Gameplay · Contr
 | Other | App Version | `settings.other.version` | Read-only | from config |
 | Other (Danger Zone) | Reset Progress | `settings.other.reset_progress` | Danger button → two-step confirmation | — |
 
-Defaults above are the design proposal and are confirmed in Phase 2.
+Defaults above are the design proposal; Phase 2 implements them unchanged.
+
+## Phase 2 implementation status
+
+Stored in `user://settings.cfg` by the `Settings` autoload (`autoload/settings.gd`). Values are sanitized on load and on set: ranges are clamped, an invalid choice falls back to the default, and a corrupt file gives the defaults without crashing. Changes apply live through the `Settings.changed` signal. The in-game panel (`ui/overlays/settings_panel.gd`, opened from Pause and from the launcher) shows **only** settings with a real effect. A test fails if the panel shows a control that has no backing setting, or leaves out an implemented one.
+
+| Setting | Status | Effect |
+|---|---|---|
+| Use device language, Language | ✅ | `TranslationServer` locale switches live (en, vi) |
+| Mute All, Master, Music on/vol, SFX on/vol | ✅ | Audio buses Master / Music / SFX (mute + dB) |
+| Vibration | ✅ | `Input.vibrate_handheld(40)` on death (no effect on desktop) |
+| Screen Shake | ✅ | Death shake 4 pt / 0.12 s |
+| Reduced Motion | ✅ | Forces shake off, slower death-burst particles, shorter stage banner (0.2 s instead of 0.4 s) |
+| Flash Effects | ✅ | White flash → red tint |
+| Auto Retry | ✅ | OFF: death screen waits for jump / tap, with a hint |
+| Show Death Counter, Show Stage Progress | ✅ | HUD visibility |
+| Handedness, Button Size, Button Opacity | ✅ | Touch control layout, size 80–130 %, opacity 30–100 % |
+| FPS Limit | ✅ | `Engine.max_fps` 30 / 60 (physics stays 60 Hz) |
+| Control Layout presets, Customize Layout, Reset Controls | ⏳ Phase 3 | — |
+| Graphics Quality, Map Animation, Particle Effects, Battery Saver | ⏳ Phase 3+ (no map or quality tiers yet) | — |
+| Other: links, App Version | ⏳ Phase 3 (version is shown in the debug launcher) | — |
+| Reset Progress | Partial: debug launcher button + confirmation dialog. The hold-to-reset 2 s and Danger Zone placement come with the Phase 3 Settings screen | Clears `save.json` progress, keeps settings |
+| Tab rail layout, Quick Settings sheet | ⏳ Phase 3 (Phase 2 uses one scrollable panel) | — |
 
 ## Reset Progress (separated and confirmed)
 
