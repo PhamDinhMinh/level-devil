@@ -2,18 +2,30 @@
 .DS_Store
 Thumbs.db
 
-# Godot (future phases)
+# Godot
 .godot/
 .import/
+*.translation
 export_presets.cfg
+*.tmp
+mono_crash.*.json
+
+# Builds / exports (never commit binaries)
+build/
+exports/
 *.apk
 *.aab
 *.ipa
-build/
-exports/
+*.idsig
+android/build/
 
-# Secrets
+# Secrets / signing
 .env
 *.keystore
 *.jks
 credentials*.json
+*.p12
+*.mobileprovision
+
+# Test / QA output
+tests/output/

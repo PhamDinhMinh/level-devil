@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WorldDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/world_def.gd" id="1_bkl08"]
+
+[resource]
+script = ExtResource("1_bkl08")
+id = &"w09_nightmare_realm"
+order = 9
+name_key = "world.w09.name"
+first_level = 161
+background = "res://design/assets/maps/w09_nightmare_realm_bg.png"
+theme_primary = Color(0.10980392, 0.101960786, 0.16862746, 1)

@@ -1,0 +1,188 @@
+class_name Stage
+extends Node2D
+## A single-screen stage (840×384 world, 24 pt tiles). Owns the player, camera, death/respawn
+## sequence and reset of every node in group "stage_resettable". The scene is never reloaded
+## on death: reset() restores traps/interactables in place.
+##
+## Death timeline (PLAYER_SPECIFICATION.md): 0.00 hit → flash 0.05 → burst 0.12 → scatter 0.2
+## → 0.37 respawn (3 × 0.06 materialise) → control at ≈0.55 s. Measured per death in
+## respawn_times_ms.
+
+signal cleared(stage: Stage)
+signal player_died(stage: Stage, cause: StringName)
+signal respawned(stage: Stage, ms: float)
+signal awaiting_retry(stage: Stage)          ## Auto Retry OFF: death screen is waiting for a tap.
+
+const PLAYER_SCENE := preload("res://player/player.tscn")
+const FLASH_TIME := 0.05
+const BURST_AND_SCATTER := 0.32
+const WORLD := Vector2(840, 384)
+
+@export var stage_id: StringName = &""
+@export var spawn_point := Vector2(63, 288)    ## Feet position.
+@export var kill_y := 420.0
+
+var player: Player
+var camera: Camera2D
+var respawn_times_ms: Array[float] = []   ## Wall-clock, hit → control returned.
+var respawn_frames: Array[int] = []        ## Same span in physics frames (game time = frames / 60).
+var waiting_for_retry := false
+var _seq := 0
+var _clearing := false
+var _shake_t := 0.0
+var _shake_amp := 0.0
+
+
+func _ready() -> void:
+	var bg := ColorRect.new()
+	bg.name = "Background"
+	bg.color = UiTheme.C.gp_bg
+	bg.position = Vector2(-1600, -1600)
+	bg.size = Vector2(4040, 3600)
+	bg.z_index = -10
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
+	move_child(bg, 0)
+	camera = Camera2D.new()
+	camera.name = "Camera"
+	camera.position = WORLD / 2.0
+	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
+	add_child(camera)
+	camera.make_current()
+	player = PLAYER_SCENE.instantiate()
+	player.kill_y = kill_y
+	player.add_to_group(&"player")
+	add_child(player)
+	player.global_position = spawn_point
+	player.z_index = 2
+	player.died.connect(_on_player_died)
+	for d in exits():
+		d.reached.connect(_on_exit_reached)
+	Game.debug_overlay_changed.connect(func(_on: bool) -> void: queue_redraw())
+
+
+## All ExitDoor nodes in the stage (including the one inside MovingExit). Fake doors are not ExitDoors.
+func exits() -> Array[ExitDoor]:
+	var out: Array[ExitDoor] = []
+	_collect(self, out)
+	return out
+
+
+func _collect(n: Node, out: Array[ExitDoor]) -> void:
+	for c in n.get_children():
+		if c is ExitDoor:
+			out.append(c)
+		_collect(c, out)
+
+
+func traps() -> Array[TrapBase]:
+	var out: Array[TrapBase] = []
+	for n in get_tree().get_nodes_in_group(&"stage_resettable"):
+		if n is TrapBase and is_ancestor_of(n):
+			out.append(n)
+	return out
+
+
+func reset_stage() -> void:
+	_seq += 1
+	_clearing = false
+	waiting_for_retry = false
+	for n in get_tree().get_nodes_in_group(&"stage_resettable"):
+		if is_ancestor_of(n):
+			n.reset()
+
+
+## HUD Restart: instant stage reset, no death counted.
+func restart() -> void:
+	reset_stage()
+	player.reset_to(spawn_point)
+	Game.release_all_inputs()
+
+
+func _on_player_died(cause: StringName) -> void:
+	var seq := _seq
+	var t0 := Time.get_ticks_usec()
+	var f0 := Engine.get_physics_frames()
+	player_died.emit(self, cause)
+	Audio.play("death")
+	Game.vibrate(40)
+	player.show_death_flash(Settings.get_value("gameplay/flash_effects"))
+	await get_tree().create_timer(FLASH_TIME, false, true).timeout
+	if seq != _seq:
+		return
+	var burst := DeathBurst.new()
+	burst.setup(Player.frame_texture(_frame_name()), player.facing, Settings.get_value("gameplay/reduced_motion"))
+	burst.position = player.position
+	add_child(burst)
+	player.hide_body()
+	shake(4.0, 0.12)
+	await get_tree().create_timer(BURST_AND_SCATTER, false, true).timeout
+	if seq != _seq:
+		return
+	if not Settings.get_value("gameplay/auto_retry"):
+		waiting_for_retry = true
+		awaiting_retry.emit(self)
+		while waiting_for_retry and seq == _seq:
+			await get_tree().physics_frame
+		if seq != _seq:
+			return
+	reset_stage()
+	var my := _seq
+	player.respawn_at(spawn_point)
+	Audio.play("respawn")
+	await player.control_returned
+	if my != _seq:
+		return
+	var ms := (Time.get_ticks_usec() - t0) / 1000.0
+	respawn_times_ms.append(ms)
+	respawn_frames.append(Engine.get_physics_frames() - f0)
+	respawned.emit(self, ms)
+
+
+func _frame_name() -> String:
+	return "idle1"
+
+
+## Auto Retry OFF: called by the level on tap / jump.
+func confirm_retry() -> void:
+	waiting_for_retry = false
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if waiting_for_retry and (event.is_action_pressed("jump") or (event is InputEventScreenTouch and event.pressed)):
+		confirm_retry()
+
+
+func _on_exit_reached(door: ExitDoor) -> void:
+	if _clearing or not player.is_active():
+		return
+	_clearing = true
+	var seq := _seq
+	door.set_open(true)
+	Audio.play("door")
+	player.enter_door(door.global_position)
+	await player.entered_door
+	if seq != _seq:
+		return
+	cleared.emit(self)
+
+
+func shake(amp: float, dur: float) -> void:
+	if not Settings.get_value("gameplay/screen_shake"):
+		return
+	if Settings.get_value("gameplay/reduced_motion"):
+		amp *= 0.5
+	_shake_amp = amp
+	_shake_t = dur
+
+
+func _physics_process(delta: float) -> void:
+	if _shake_t > 0.0:
+		_shake_t -= delta
+		camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake_amp if _shake_t > 0.0 else Vector2.ZERO
+
+
+func _draw() -> void:
+	if Game.debug_overlay:
+		draw_rect(Rect2(Vector2.ZERO, WORLD), UiTheme.C.tech_camera, false, 2.0)
+		draw_rect(Rect2(spawn_point - Vector2(15, 39), Vector2(30, 39)), UiTheme.C.tech_spawn, false, 1.5)

@@ -1,0 +1,22 @@
+{
+  "schema": "locales/v1",
+  "note": "16 planned locales (docs/LOCALIZATION_PLAN.md). Players only see shipped=true entries that have i18n/<code>.json. pixel_fonts=true means Pixelify Sans/Silkscreen cover the script; otherwise Noto Sans is used for all roles.",
+  "locales": [
+    {"code": "en", "native": "English", "english": "English", "rtl": false, "pixel_fonts": true, "font": "NotoSans", "shipped": true},
+    {"code": "vi", "native": "Tiếng Việt", "english": "Vietnamese", "rtl": false, "pixel_fonts": false, "font": "NotoSans", "shipped": true},
+    {"code": "es", "native": "Español", "english": "Spanish", "rtl": false, "pixel_fonts": true, "font": "NotoSans", "shipped": false},
+    {"code": "pt-BR", "native": "Português (Brasil)", "english": "Portuguese (Brazil)", "rtl": false, "pixel_fonts": true, "font": "NotoSans", "shipped": false},
+    {"code": "fr", "native": "Français", "english": "French", "rtl": false, "pixel_fonts": true, "font": "NotoSans", "shipped": false},
+    {"code": "de", "native": "Deutsch", "english": "German", "rtl": false, "pixel_fonts": true, "font": "NotoSans", "shipped": false},
+    {"code": "ru", "native": "Русский", "english": "Russian", "rtl": false, "pixel_fonts": false, "font": "NotoSans", "shipped": false},
+    {"code": "ja", "native": "日本語", "english": "Japanese", "rtl": false, "pixel_fonts": false, "font": "NotoSansJP", "shipped": false},
+    {"code": "ko", "native": "한국어", "english": "Korean", "rtl": false, "pixel_fonts": false, "font": "NotoSansKR", "shipped": false},
+    {"code": "zh-Hans", "native": "简体中文", "english": "Chinese (Simplified)", "rtl": false, "pixel_fonts": false, "font": "NotoSansSC", "shipped": false},
+    {"code": "zh-Hant", "native": "繁體中文", "english": "Chinese (Traditional)", "rtl": false, "pixel_fonts": false, "font": "NotoSansTC", "shipped": false},
+    {"code": "id", "native": "Bahasa Indonesia", "english": "Indonesian", "rtl": false, "pixel_fonts": true, "font": "NotoSans", "shipped": false},
+    {"code": "hi", "native": "हिन्दी", "english": "Hindi", "rtl": false, "pixel_fonts": false, "font": "NotoSansDevanagari", "shipped": false},
+    {"code": "ar", "native": "العربية", "english": "Arabic", "rtl": true, "pixel_fonts": false, "font": "NotoSansArabic", "shipped": false},
+    {"code": "th", "native": "ไทย", "english": "Thai", "rtl": false, "pixel_fonts": false, "font": "NotoSansThai", "shipped": false},
+    {"code": "tr", "native": "Türkçe", "english": "Turkish", "rtl": false, "pixel_fonts": false, "font": "NotoSans", "shipped": false}
+  ]
+}

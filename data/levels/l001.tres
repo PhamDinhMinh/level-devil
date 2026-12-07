@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="LevelDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_wiac6"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_xbdtf"]
+[ext_resource type="Script" path="res://core/defs/trap_ref.gd" id="3_6f7k2"]
+
+[sub_resource type="Resource" id="Resource_xq3ni"]
+script = ExtResource("2_xbdtf")
+id = &"l001_s01"
+name_key = "stage.l001.s01"
+scene = "res://scenes/stages/l001/s01.tscn"
+spawn = Vector2(63, 288)
+
+[sub_resource type="Resource" id="Resource_08f60"]
+script = ExtResource("2_xbdtf")
+id = &"l001_s02"
+index = 2
+name_key = "stage.l001.s02"
+scene = "res://scenes/stages/l001/s02.tscn"
+spawn = Vector2(63, 288)
+
+[sub_resource type="Resource" id="Resource_x6nk3"]
+script = ExtResource("2_xbdtf")
+id = &"l001_s03"
+index = 3
+name_key = "stage.l001.s03"
+scene = "res://scenes/stages/l001/s03.tscn"
+spawn = Vector2(63, 288)
+
+[sub_resource type="Resource" id="Resource_70j81"]
+script = ExtResource("2_xbdtf")
+id = &"l001_s04"
+index = 4
+name_key = "stage.l001.s04"
+scene = "res://scenes/stages/l001/s04.tscn"
+spawn = Vector2(63, 288)
+
+[sub_resource type="Resource" id="Resource_yr7qa"]
+script = ExtResource("2_xbdtf")
+id = &"l001_s05"
+index = 5
+name_key = "stage.l001.s05"
+scene = "res://scenes/stages/l001/s05.tscn"
+spawn = Vector2(63, 288)
+
+[resource]
+script = ExtResource("1_wiac6")
+stages = Array[ExtResource("2_xbdtf")]([SubResource("Resource_xq3ni"), SubResource("Resource_08f60"), SubResource("Resource_x6nk3"), SubResource("Resource_70j81"), SubResource("Resource_yr7qa")])

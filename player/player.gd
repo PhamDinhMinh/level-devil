@@ -1,0 +1,313 @@
+class_name Player
+extends CharacterBody2D
+## Nib — CharacterBody2D controller. Origin = feet (bottom-centre). All constants in PlayerTuning.
+## Input is read from InputMap actions only, so keyboard, gamepad, touch buttons and the test bot
+## all go through exactly the same code path.
+
+signal died(cause: StringName)
+signal control_returned
+signal entered_door
+signal jumped
+signal landed
+
+enum State { ACTIVE, DEAD, RESPAWNING, DOOR, FROZEN }
+
+const SHEET := preload("res://art/sprites/player_sheet.png")
+const FRAMES := ["idle1", "idle2", "run1", "run2", "jump", "fall", "land", "flash", "spawn1", "spawn2", "victory", "door", "surprise"]
+const CELL := Vector2i(12, 16)
+const FEET := Vector2(6, 14)          ## Feet point inside a sheet cell (art px).
+const ART_SCALE := 3.0
+const RESPAWN_FRAME_TIME := 0.06
+
+@export var tuning: PlayerTuning = preload("res://player/player_tuning.tres")
+@export var kill_y: float = 420.0
+
+var state: State = State.ACTIVE
+var facing := 1
+var input_enabled := true
+var sprite: AnimatedSprite2D
+var hurtbox: Area2D
+var shape: CollisionShape2D
+var _coyote := 0.0
+var _buffer := 0.0
+var _jumping := false
+var _cut_done := false
+var _was_on_floor := true
+var _land_timer := 0.0
+var _anim_lock := ""          ## Forced animation (surprise / victory) until it ends.
+var _anim_lock_t := 0.0
+var _seq := 0                 ## Invalidates async sequences (respawn / door) on reset.
+var _fall_peak_y := 0.0
+
+
+func _ready() -> void:
+	collision_layer = 1 << 1                    # L2 Player
+	collision_mask = (1 << 0) | (1 << 5)        # L1 World + L6 OneWay
+	floor_snap_length = 6.0
+	floor_constant_speed = true
+	shape = CollisionShape2D.new()
+	var r := RectangleShape2D.new()
+	r.size = tuning.collider_size
+	shape.shape = r
+	shape.position = Vector2(0, -tuning.collider_size.y / 2.0)
+	add_child(shape)
+	hurtbox = Area2D.new()
+	hurtbox.name = "Hurtbox"
+	hurtbox.collision_layer = 0
+	hurtbox.collision_mask = 1 << 2             # L3 Hazard
+	hurtbox.monitorable = false
+	var hs := CollisionShape2D.new()
+	var hr := RectangleShape2D.new()
+	hr.size = tuning.hurtbox_size
+	hs.shape = hr
+	hs.position = Vector2(0, -tuning.hurtbox_size.y / 2.0 - 1.5)
+	hurtbox.add_child(hs)
+	add_child(hurtbox)
+	sprite = AnimatedSprite2D.new()
+	sprite.name = "Sprite"
+	sprite.sprite_frames = _build_frames()
+	sprite.centered = false
+	sprite.offset = -FEET
+	sprite.scale = Vector2.ONE * ART_SCALE
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(sprite)
+	sprite.play("idle")
+
+
+static func frame_texture(frame_name: String) -> AtlasTexture:
+	var a := AtlasTexture.new()
+	a.atlas = SHEET
+	a.region = Rect2(FRAMES.find(frame_name) * CELL.x, 0, CELL.x, CELL.y)
+	return a
+
+
+func _build_frames() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	sf.remove_animation("default")
+	var anims := {
+		"idle": [["idle1", "idle2"], 2.0, true],
+		"run": [["run1", "run2"], 10.0, true],
+		"jump": [["jump"], 1.0, true],
+		"fall": [["fall"], 1.0, true],
+		"land": [["land"], 1.0, true],
+		"flash": [["flash"], 1.0, true],
+		"respawn": [["spawn1", "spawn2", "idle1"], 1.0 / RESPAWN_FRAME_TIME, false],
+		"victory": [["victory", "idle1"], 1.0 / 0.3, false],
+		"door": [["door", "door", "door"], 10.0, false],
+		"surprise": [["surprise"], 1.0, true],
+	}
+	for a in anims:
+		sf.add_animation(a)
+		sf.set_animation_speed(a, anims[a][1])
+		sf.set_animation_loop(a, anims[a][2])
+		for f in anims[a][0]:
+			sf.add_frame(a, frame_texture(f))
+	return sf
+
+
+func is_active() -> bool:
+	return state == State.ACTIVE
+
+
+func feet_rect() -> Rect2:
+	var s := tuning.collider_size
+	return Rect2(global_position.x - s.x / 2.0, global_position.y - s.y, s.x, s.y)
+
+
+func _physics_process(delta: float) -> void:
+	if state != State.ACTIVE:
+		return
+	var axis := Input.get_axis("move_left", "move_right") if input_enabled else 0.0
+	# Horizontal: accelerate toward target, decelerate faster (spec accel 0.06 s / decel 0.04 s).
+	var target := axis * tuning.run_speed
+	var accelerating := absf(target) > 0.01 and (signf(target) == signf(velocity.x) or is_zero_approx(velocity.x))
+	var rate := tuning.run_speed / (tuning.accel_time if accelerating else tuning.decel_time)
+	velocity.x = move_toward(velocity.x, target, rate * delta)
+	# Coyote + buffer.
+	var on_floor := is_on_floor()
+	if on_floor:
+		_coyote = tuning.coyote_time
+		_jumping = false
+	else:
+		_coyote -= delta
+	if input_enabled and Input.is_action_just_pressed("jump"):
+		_buffer = tuning.jump_buffer
+	else:
+		_buffer -= delta
+	if _buffer > 0.0 and _coyote > 0.0:
+		_do_jump(tuning.jump_velocity, true)
+	# Variable jump height: releasing while rising multiplies vy once.
+	if _jumping and not _cut_done and velocity.y < 0.0 and not (input_enabled and Input.is_action_pressed("jump")):
+		velocity.y *= tuning.jump_cut
+		_cut_done = true
+	# Gravity split around the move (exact for constant acceleration → apex = v²/2g).
+	velocity.y = minf(velocity.y + tuning.gravity * delta * 0.5, tuning.max_fall_speed)
+	move_and_slide()
+	velocity.y = minf(velocity.y + tuning.gravity * delta * 0.5, tuning.max_fall_speed)
+	if is_on_floor() and velocity.y > 0.0:
+		velocity.y = 0.0
+	if is_on_ceiling() and velocity.y < 0.0:
+		velocity.y = 0.0
+	on_floor = is_on_floor()
+	if not on_floor:
+		_fall_peak_y = minf(_fall_peak_y, global_position.y) if not _was_on_floor else global_position.y
+	if on_floor and not _was_on_floor:
+		_land_timer = tuning.land_anim_time
+		if global_position.y - _fall_peak_y > 20.0:
+			Audio.play("land")
+		landed.emit()
+	_was_on_floor = on_floor
+	if absf(axis) > 0.01:
+		facing = 1 if axis > 0.0 else -1
+	if global_position.y > kill_y:
+		die(&"fall")
+		return
+	_check_hazards()
+	if state != State.ACTIVE:
+		return
+	_update_anim(delta)
+
+
+func _do_jump(v: float, cuttable: bool) -> void:
+	velocity.y = v
+	_buffer = 0.0
+	_coyote = 0.0
+	_jumping = cuttable
+	_cut_done = false
+	_was_on_floor = false
+	_fall_peak_y = global_position.y
+	if cuttable:
+		Audio.play("jump")
+		jumped.emit()
+
+
+## Spring / launch pad: not cut by releasing jump.
+func launch(v: float) -> void:
+	if state != State.ACTIVE:
+		return
+	_do_jump(v, false)
+
+
+func _check_hazards() -> void:
+	for a in hurtbox.get_overlapping_areas():
+		if a is Hazard and a.active:
+			die(&"hazard")
+			return
+
+
+func _update_anim(delta: float) -> void:
+	sprite.flip_h = facing < 0
+	if _anim_lock != "":
+		_anim_lock_t -= delta
+		if _anim_lock_t > 0.0:
+			return
+		_anim_lock = ""
+	_land_timer -= delta
+	var a := "idle"
+	if not is_on_floor():
+		a = "jump" if velocity.y < 0.0 else "fall"
+	elif _land_timer > 0.0:
+		a = "land"
+	elif absf(velocity.x) > 8.0:
+		a = "run"
+	if sprite.animation != a:
+		sprite.play(a)
+
+
+## Troll beat: big eyes for 0.4 s (cosmetic; control is not taken away).
+func play_surprise() -> void:
+	if state == State.ACTIVE:
+		_anim_lock = "surprise"
+		_anim_lock_t = 0.4
+		sprite.play("surprise")
+
+
+## Single entry point for death. Re-entrant calls are ignored (no double counting).
+func die(cause: StringName) -> void:
+	if state != State.ACTIVE:
+		return
+	state = State.DEAD
+	_seq += 1
+	velocity = Vector2.ZERO
+	_anim_lock = ""
+	died.emit(cause)
+
+
+func show_death_flash(flash_enabled: bool) -> void:
+	sprite.visible = true
+	if flash_enabled:
+		sprite.play("flash")
+		sprite.modulate = Color.WHITE
+	else:
+		sprite.modulate = Color(1.0, 0.35, 0.3)   # Flash Effects OFF → red tint, no white flash.
+
+
+func hide_body() -> void:
+	sprite.visible = false
+
+
+## Teleport to spawn and play the 3-frame materialise; control returns when it ends (0.18 s).
+func respawn_at(feet: Vector2) -> void:
+	_seq += 1
+	var my_seq := _seq
+	state = State.RESPAWNING
+	global_position = feet
+	velocity = Vector2.ZERO
+	facing = 1
+	_coyote = 0.0
+	_buffer = 0.0
+	_jumping = false
+	_was_on_floor = true
+	_anim_lock = ""
+	sprite.visible = true
+	sprite.modulate = Color.WHITE
+	sprite.flip_h = false
+	sprite.play("respawn")
+	await get_tree().create_timer(RESPAWN_FRAME_TIME * 3.0, false, true).timeout
+	if my_seq != _seq or state != State.RESPAWNING:
+		return
+	state = State.ACTIVE
+	sprite.play("idle")
+	control_returned.emit()
+
+
+## Instant reset used by the Restart button (no death, no animation).
+func reset_to(feet: Vector2) -> void:
+	_seq += 1
+	state = State.ACTIVE
+	global_position = feet
+	velocity = Vector2.ZERO
+	facing = 1
+	_coyote = 0.0
+	_buffer = 0.0
+	_jumping = false
+	_anim_lock = ""
+	sprite.visible = true
+	sprite.modulate = Color.WHITE
+	sprite.play("idle")
+
+
+## Enter Door: snap to door centre, back-view fade (3 × 0.1 s), then entered_door.
+func enter_door(door_feet: Vector2) -> void:
+	if state != State.ACTIVE:
+		return
+	state = State.DOOR
+	_seq += 1
+	var my_seq := _seq
+	velocity = Vector2.ZERO
+	global_position = Vector2(door_feet.x, global_position.y)
+	sprite.flip_h = false
+	sprite.play("door")
+	var tw := create_tween()
+	tw.tween_property(sprite, "modulate:a", 0.55, 0.1).set_delay(0.1)
+	tw.tween_property(sprite, "modulate:a", 0.2, 0.1)
+	await tw.finished
+	if my_seq != _seq:
+		return
+	entered_door.emit()
+
+
+func freeze() -> void:
+	state = State.FROZEN
+	_seq += 1
+	velocity = Vector2.ZERO

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AppInfo" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://config/app_info.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+app_name = "Level Devil 2"
+internal_name = "game-project"
+version = "0.2.0-prototype"
+debug_package_id = "dev.internal.leveldevil2.debug"

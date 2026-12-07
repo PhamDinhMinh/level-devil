@@ -1,0 +1,73 @@
+class_name CollapsingFloor
+extends TrapBase
+## Trap #05 (Stage 02): identical-looking floor segment. Feet in the trigger band → shake
+## (shake_time) → falls with gravity → collision disabled once off-screen. Restored on reset.
+
+@export var segment_rect := Rect2(216, 288, 240, 96)
+@export var trigger_rect := Rect2(264, 270, 192, 18)
+@export var shake_time := 0.25
+@export var fall_gravity := 1130.0
+
+var body: AnimatableBody2D
+var shape: CollisionShape2D
+var _vis: BlockVisual
+var _falling := false
+var _vy := 0.0
+
+
+func _build() -> void:
+	def_id = &"collapsing_floor"
+	body = AnimatableBody2D.new()
+	body.name = "Segment"
+	body.collision_layer = 1 << 0
+	body.collision_mask = 0
+	body.sync_to_physics = true
+	add_child(body)
+	shape = CollisionShape2D.new()
+	var s := RectangleShape2D.new()
+	s.size = segment_rect.size
+	shape.shape = s
+	shape.position = segment_rect.position + segment_rect.size / 2.0
+	body.add_child(shape)
+	_vis = BlockVisual.new()
+	_vis.rect = segment_rect
+	_vis.bleed_bottom = 0.0
+	body.add_child(_vis)
+	_add_zone(trigger_rect)
+
+
+func _restore() -> void:
+	_falling = false
+	_vy = 0.0
+	body.position = Vector2.ZERO
+	_vis.position = Vector2.ZERO
+	_vis.set_cracks(false)
+	body.visible = true
+	shape.set_deferred("disabled", false)
+
+
+func _on_trigger(player: Player) -> void:
+	Audio.play("trap")
+	if player:
+		player.play_surprise()
+	_vis.set_cracks(true)
+	var t := _tween()
+	var steps := 6
+	for i in steps:
+		t.tween_property(_vis, "position:x", 2.0 if i % 2 == 0 else -2.0, shake_time / steps)
+	t.tween_property(_vis, "position:x", 0.0, 0.0)
+	t.tween_callback(func() -> void:
+		_falling = true
+		_vy = 0.0)
+
+
+func _physics_process(delta: float) -> void:
+	if not _falling:
+		return
+	_vy += fall_gravity * delta
+	body.position.y += _vy * delta
+	if body.position.y > 520.0:
+		_falling = false
+		body.visible = false
+		shape.set_deferred("disabled", true)
+		_set_state(State.AFTER)

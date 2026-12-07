@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WorldDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/world_def.gd" id="1_vb76i"]
+
+[resource]
+script = ExtResource("1_vb76i")
+id = &"w10_devil_kingdom"
+order = 10
+name_key = "world.w10.name"
+first_level = 181
+background = "res://design/assets/maps/w10_devil_kingdom_bg.png"
+theme_primary = Color(0.2901961, 0.05490196, 0.078431375, 1)

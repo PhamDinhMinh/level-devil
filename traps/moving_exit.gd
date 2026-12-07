@@ -1,0 +1,78 @@
+class_name MovingExit
+extends TrapBase
+## Trap #15 (Stage 04): the exit door hops along anchors. Trigger i sends the door from anchor i
+## to anchor i+1 in a hop_time arc; the door cannot be entered while hopping. Max hops = anchors-1.
+
+@export var anchors: Array[Vector2] = [Vector2(615, 288), Vector2(805, 216), Vector2(69, 144)]
+@export var triggers: Array[Rect2] = [Rect2(552, 192, 48, 96), Rect2(742, 120, 48, 96)]
+@export var hop_time := 0.35
+@export var arc_height := 60.0
+
+var door: ExitDoor
+var hop_index := 0
+var hopping := false
+
+
+func _build() -> void:
+	def_id = &"moving_exit"
+	door = ExitDoor.new()
+	door.name = "Door"
+	add_child(door)
+	for i in triggers.size():
+		var z := TriggerZone.new()
+		z.name = "Trigger%d" % (i + 1)
+		z.rect = triggers[i]
+		add_child(z)
+		var idx := i
+		z.player_entered.connect(func(p: Player) -> void: _on_zone(idx, p))
+
+
+func _restore() -> void:
+	hop_index = 0
+	hopping = false
+	door.position = anchors[0]
+	door.enabled = true
+	door.visible = true
+
+
+func max_hops() -> int:
+	return anchors.size() - 1
+
+
+func _on_zone(i: int, player: Player) -> void:
+	if not enabled or hopping or i != hop_index or hop_index >= max_hops():
+		return
+	if state == State.BEFORE:
+		trigger_count += 1
+		_set_state(State.TRIGGERED)
+		triggered.emit(self)
+		if player:
+			player.play_surprise()
+	_hop()
+
+
+func _hop() -> void:
+	hopping = true
+	door.enabled = false
+	Audio.play("trap")
+	var from: Vector2 = anchors[hop_index]
+	var to: Vector2 = anchors[hop_index + 1]
+	var peak := minf(from.y, to.y) - arc_height
+	var t := _tween()
+	t.tween_method(func(k: float) -> void:
+		var x := lerpf(from.x, to.x, k)
+		var y := (1.0 - k) * (1.0 - k) * from.y + 2.0 * (1.0 - k) * k * peak + k * k * to.y
+		door.position = Vector2(x, y), 0.0, 1.0, hop_time)
+	t.tween_callback(func() -> void:
+		hop_index += 1
+		hopping = false
+		door.enabled = true
+		if hop_index >= max_hops():
+			_set_state(State.AFTER))
+
+
+func _draw() -> void:
+	super()
+	if Game.debug_overlay:
+		for a in anchors:
+			draw_rect(Rect2(a - Vector2(15, 48), Vector2(30, 48)), UiTheme.C.gold, false, 1.5)

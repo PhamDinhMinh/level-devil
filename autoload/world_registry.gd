@@ -1,0 +1,85 @@
+extends Node
+## Worlds and levels from data resources. No hard cap: totals come from the WorldDefs present.
+## A level is PLAYABLE only if: its world exists and is released, a LevelDef exists, every stage
+## scene exists, and progress has unlocked it. Unplayable levels never load a scene.
+
+const WORLDS_DIR := "res://data/worlds"
+const LEVELS_DIR := "res://data/levels"
+
+var worlds: Array[WorldDef] = []
+var _level_cache := {}
+
+
+func _ready() -> void:
+	reload()
+
+
+func reload() -> void:
+	worlds.clear()
+	_level_cache.clear()
+	for file in _list(WORLDS_DIR):
+		var w := load(WORLDS_DIR + "/" + file) as WorldDef
+		if w:
+			worlds.append(w)
+	worlds.sort_custom(func(a: WorldDef, b: WorldDef) -> bool: return a.order < b.order)
+
+
+func _list(dir: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	for f in DirAccess.get_files_at(dir):
+		var name := f.trim_suffix(".remap")   # exported builds list converted resources as *.remap
+		if name.ends_with(".tres") or name.ends_with(".res"):
+			if name not in out:
+				out.append(name)
+	out.sort()
+	return out
+
+
+func total_levels() -> int:
+	var n := 0
+	for w in worlds:
+		n += w.level_count
+	return n
+
+
+func world_of_level(n: int) -> WorldDef:
+	for w in worlds:
+		if w.contains_level(n):
+			return w
+	return null
+
+
+func level_def(n: int) -> LevelDef:
+	if _level_cache.has(n):
+		return _level_cache[n]
+	var p := "%s/l%03d.tres" % [LEVELS_DIR, n]
+	var def: LevelDef = null
+	if ResourceLoader.exists(p):
+		def = load(p) as LevelDef
+	_level_cache[n] = def
+	return def
+
+
+func has_content(n: int) -> bool:
+	var def := level_def(n)
+	return def != null and def.has_content()
+
+
+func is_released(n: int) -> bool:
+	var w := world_of_level(n)
+	return w != null and w.released
+
+
+func status(n: int) -> Dictionary:
+	return {
+		"exists": world_of_level(n) != null,
+		"released": is_released(n),
+		"has_content": has_content(n),
+		"unlocked": SaveService.is_unlocked(n),
+		"completed": SaveService.is_completed(n),
+		"playable": is_playable(n),
+	}
+
+
+func is_playable(n: int) -> bool:
+	return is_released(n) and has_content(n) and SaveService.is_unlocked(n)

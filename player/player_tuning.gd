@@ -1,0 +1,24 @@
+class_name PlayerTuning
+extends Resource
+## Every movement constant in one place (docs/PLAYER_SPECIFICATION.md, docs/PHYSICS_TUNING.md).
+## Units: pt (= Godot px at the 844×390 reference viewport), seconds.
+
+@export var run_speed: float = 165.0
+@export var accel_time: float = 0.06        ## 0 → run_speed.
+@export var decel_time: float = 0.04        ## run_speed → 0.
+@export var jump_velocity: float = -420.0
+@export var gravity: float = 1130.0
+@export var max_fall_speed: float = 600.0
+@export var coyote_time: float = 0.08
+@export var jump_buffer: float = 0.10
+@export var jump_cut: float = 0.45          ## vy multiplier when jump is released while rising.
+@export var spring_velocity: float = -640.0
+@export var collider_size: Vector2 = Vector2(18, 33)
+@export var hurtbox_size: Vector2 = Vector2(12, 27)
+@export var land_anim_time: float = 0.08
+
+func apex_height() -> float:
+	return jump_velocity * jump_velocity / (2.0 * gravity)
+
+func air_time() -> float:
+	return 2.0 * -jump_velocity / gravity

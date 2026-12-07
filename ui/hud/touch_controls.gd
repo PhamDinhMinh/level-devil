@@ -1,0 +1,125 @@
+class_name TouchControls
+extends Control
+## Multi-touch on-screen buttons (Move Left, Move Right, Jump). Each touch index is tracked
+## separately, so holding a move button while tapping Jump works. Buttons press/release the same
+## InputMap actions as keyboard/gamepad. Handedness, size and opacity come from Settings.
+
+const MOVE_SIZE := 72.0
+const JUMP_SIZE := 88.0
+
+var insets := Rect2()            ## left, top, right, bottom safe insets (as position/size fields).
+var buttons := {}                ## action -> Rect2 (viewport coords)
+var _touch_action := {}          ## touch index -> action
+var _pressed := {}               ## action -> true
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Settings.changed.connect(func(k: String, _v: Variant) -> void:
+		if k.begins_with("controls/"):
+			layout_buttons())
+	resized.connect(layout_buttons)
+	layout_buttons()
+
+
+func layout_buttons() -> void:
+	var scale_k: float = Settings.get_value("controls/button_size") / 100.0
+	var m := MOVE_SIZE * scale_k
+	var j := JUMP_SIZE * scale_k
+	var left := insets.position.x
+	var bottom := size.y - insets.size.y
+	var right := size.x - insets.size.x
+	var lefty: bool = Settings.get_value("controls/handedness") == "left"
+	var move_x0 := left + 16.0
+	var jump_x := right - 16.0 - j
+	if lefty:
+		jump_x = left + 16.0
+		move_x0 = right - 16.0 - (m * 2.0 + 16.0)
+	buttons = {
+		"move_left": Rect2(move_x0, bottom - m - 4.0, m, m),
+		"move_right": Rect2(move_x0 + m + 16.0, bottom - m - 4.0, m, m),
+		"jump": Rect2(jump_x, bottom - j, j, j),
+	}
+	modulate.a = Settings.get_value("controls/button_opacity") / 100.0
+	queue_redraw()
+
+
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			var a := _action_at(event.position)
+			if a != "":
+				_touch_action[event.index] = a
+				_refresh()
+				get_viewport().set_input_as_handled()
+		elif _touch_action.has(event.index):
+			_touch_action.erase(event.index)
+			_refresh()
+			get_viewport().set_input_as_handled()
+	elif event is InputEventScreenDrag and _touch_action.has(event.index):
+		# Sliding a thumb between Left and Right switches direction without lifting.
+		var a := _action_at(event.position)
+		if a != "" and a != _touch_action[event.index] and a != "jump" and _touch_action[event.index] != "jump":
+			_touch_action[event.index] = a
+			_refresh()
+
+
+func _action_at(pos: Vector2) -> String:
+	for a in buttons:
+		# Generous hit area: +8 pt around each button.
+		if (buttons[a] as Rect2).grow(8.0).has_point(pos):
+			return a
+	return ""
+
+
+func _refresh() -> void:
+	var want := {}
+	for idx in _touch_action:
+		want[_touch_action[idx]] = true
+	for a in ["move_left", "move_right", "jump"]:
+		var on := want.has(a)
+		if on and not _pressed.has(a):
+			Input.action_press(a)
+			_pressed[a] = true
+		elif not on and _pressed.has(a):
+			Input.action_release(a)
+			_pressed.erase(a)
+	queue_redraw()
+
+
+## Drop all touches (pause, focus loss, stage change).
+func release_all() -> void:
+	_touch_action.clear()
+	_refresh()
+
+
+func pressed_actions() -> Array:
+	return _pressed.keys()
+
+
+func _draw() -> void:
+	for a in buttons:
+		var r: Rect2 = buttons[a]
+		var c := r.get_center()
+		var rad := r.size.x / 2.0
+		var on := _pressed.has(a)
+		draw_circle(c, rad, Color(UiTheme.C.ui_bg, 0.55 if not on else 0.8))
+		draw_arc(c, rad - 1.5, 0, TAU, 48, UiTheme.C.gold if (a == "jump" or on) else Color(1, 1, 1, 0.75), 3.0)
+		var icon_name: String = {"move_left": "left", "move_right": "right", "jump": "jump"}[a]
+		_draw_icon(icon_name, c, rad * 0.9, UiTheme.C.gold if a == "jump" else Color.WHITE)
+
+
+func _draw_icon(icon_name: String, c: Vector2, s: float, col: Color) -> void:
+	var u := s / 12.0
+	var w := 3.0
+	match icon_name:
+		"left":
+			draw_polyline(PackedVector2Array([c + Vector2(3, -6) * u, c + Vector2(-3, 0) * u, c + Vector2(3, 6) * u]), col, w)
+		"right":
+			draw_polyline(PackedVector2Array([c + Vector2(-3, -6) * u, c + Vector2(3, 0) * u, c + Vector2(-3, 6) * u]), col, w)
+		"jump":
+			draw_polyline(PackedVector2Array([c + Vector2(-6, 0) * u, c + Vector2(0, -6) * u, c + Vector2(6, 0) * u]), col, w)
+			draw_polyline(PackedVector2Array([c + Vector2(-6, 6) * u, c + Vector2(0, 0) * u, c + Vector2(6, 6) * u]), col, w)

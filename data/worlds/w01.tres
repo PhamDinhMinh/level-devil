@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WorldDef" format=3]
+
+[ext_resource type="Script" path="res://core/defs/world_def.gd" id="1_fol77"]
+
+[resource]
+script = ExtResource("1_fol77")
+id = &"w01_green_kingdom"
+name_key = "world.w01.name"
+background = "res://design/assets/maps/w01_green_kingdom_bg.png"
+theme_primary = Color(0.24705882, 0.6392157, 0.3019608, 1)
+released = true
