@@ -1,0 +1,1954 @@
+{
+ "schema": "adventure_map_nodes/v1",
+ "map_size": [
+  1688,
+  780
+ ],
+ "viewport": [
+  844,
+  390
+ ],
+ "node_diameter": 48,
+ "worlds": [
+  {
+   "world": 1,
+   "id": "w01_green_kingdom",
+   "background": "assets/maps/w01_green_kingdom_bg.png",
+   "first_level": 1,
+   "path_svg": "M36 424 C63 422 144 416 200 410 C256 404 318 403 370 390 C422 377 472 357 510 330 C548 303 562 253 600 230 C638 207 688 200 740 190 C792 180 860 181 910 170 C960 159 992 132 1040 124 C1088 116 1155 110 1200 124 C1245 138 1283 181 1310 210 C1337 239 1345 277 1360 300 C1375 323 1393 342 1400 350",
+   "path_length": 1550,
+   "start": [
+    36,
+    424
+   ],
+   "nodes": [
+    {
+     "level": 1,
+     "index": 1,
+     "pos": [
+      114,
+      418
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 2,
+     "index": 2,
+     "pos": [
+      191,
+      411
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 3,
+     "index": 3,
+     "pos": [
+      269,
+      404
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 4,
+     "index": 4,
+     "pos": [
+      346,
+      395
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 5,
+     "index": 5,
+     "pos": [
+      421,
+      374
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 6,
+     "index": 6,
+     "pos": [
+      490,
+      343
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 7,
+     "index": 7,
+     "pos": [
+      547,
+      290
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 8,
+     "index": 8,
+     "pos": [
+      598,
+      231
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 9,
+     "index": 9,
+     "pos": [
+      670,
+      204
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 10,
+     "index": 10,
+     "pos": [
+      745,
+      189
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 11,
+     "index": 11,
+     "pos": [
+      823,
+      181
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 12,
+     "index": 12,
+     "pos": [
+      900,
+      172
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 13,
+     "index": 13,
+     "pos": [
+      972,
+      148
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 14,
+     "index": 14,
+     "pos": [
+      1045,
+      123
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 15,
+     "index": 15,
+     "pos": [
+      1124,
+      116
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 16,
+     "index": 16,
+     "pos": [
+      1200,
+      124
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 17,
+     "index": 17,
+     "pos": [
+      1266,
+      165
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 18,
+     "index": 18,
+     "pos": [
+      1319,
+      221
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 19,
+     "index": 19,
+     "pos": [
+      1354,
+      289
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 20,
+     "index": 20,
+     "pos": [
+      1400,
+      350
+     ],
+     "type": "boss"
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "id": "w02_mystic_forest",
+   "background": "assets/maps/w02_mystic_forest_bg.png",
+   "first_level": 21,
+   "path_svg": "M120 524 C153 527 253 535 320 544 C387 553 453 567 520 576 C587 585 657 592 720 596 C783 600 840 603 900 600 C960 597 1017 589 1080 580 C1143 571 1217 559 1280 544 C1343 529 1418 512 1460 490 C1502 468 1523 435 1530 410 C1537 385 1502 362 1500 340 C1498 318 1517 287 1520 276",
+   "path_length": 1613,
+   "start": [
+    120,
+    524
+   ],
+   "nodes": [
+    {
+     "level": 21,
+     "index": 1,
+     "pos": [
+      204,
+      532
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 22,
+     "index": 2,
+     "pos": [
+      281,
+      539
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 23,
+     "index": 3,
+     "pos": [
+      363,
+      550
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 24,
+     "index": 4,
+     "pos": [
+      440,
+      563
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 25,
+     "index": 5,
+     "pos": [
+      520,
+      576
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 26,
+     "index": 6,
+     "pos": [
+      601,
+      586
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 27,
+     "index": 7,
+     "pos": [
+      681,
+      593
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 28,
+     "index": 8,
+     "pos": [
+      763,
+      599
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 29,
+     "index": 9,
+     "pos": [
+      844,
+      601
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 30,
+     "index": 10,
+     "pos": [
+      924,
+      599
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 31,
+     "index": 11,
+     "pos": [
+      1004,
+      591
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 32,
+     "index": 12,
+     "pos": [
+      1083,
+      580
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 33,
+     "index": 13,
+     "pos": [
+      1163,
+      567
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 34,
+     "index": 14,
+     "pos": [
+      1241,
+      553
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 35,
+     "index": 15,
+     "pos": [
+      1322,
+      534
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 36,
+     "index": 16,
+     "pos": [
+      1400,
+      513
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 37,
+     "index": 17,
+     "pos": [
+      1472,
+      483
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 38,
+     "index": 18,
+     "pos": [
+      1525,
+      424
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 39,
+     "index": 19,
+     "pos": [
+      1503,
+      351
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 40,
+     "index": 20,
+     "pos": [
+      1520,
+      276
+     ],
+     "type": "boss"
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "id": "w03_lost_desert",
+   "background": "assets/maps/w03_lost_desert_bg.png",
+   "first_level": 41,
+   "path_svg": "M140 424 C173 429 283 438 340 456 C397 474 437 503 480 530 C523 557 553 600 600 620 C647 640 700 646 760 650 C820 654 893 646 960 644 C1027 642 1093 636 1160 636 C1227 636 1297 650 1360 644 C1423 638 1500 624 1540 600 C1580 576 1597 533 1600 500 C1603 467 1578 426 1560 400 C1542 374 1502 361 1490 344 C1478 327 1490 304 1490 296",
+   "path_length": 1834,
+   "start": [
+    140,
+    424
+   ],
+   "nodes": [
+    {
+     "level": 41,
+     "index": 1,
+     "pos": [
+      231,
+      435
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 42,
+     "index": 2,
+     "pos": [
+      322,
+      451
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 43,
+     "index": 3,
+     "pos": [
+      408,
+      486
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 44,
+     "index": 4,
+     "pos": [
+      484,
+      533
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 45,
+     "index": 5,
+     "pos": [
+      556,
+      592
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 46,
+     "index": 6,
+     "pos": [
+      636,
+      633
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 47,
+     "index": 7,
+     "pos": [
+      728,
+      648
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 48,
+     "index": 8,
+     "pos": [
+      820,
+      651
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 49,
+     "index": 9,
+     "pos": [
+      912,
+      646
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 50,
+     "index": 10,
+     "pos": [
+      1003,
+      642
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 51,
+     "index": 11,
+     "pos": [
+      1093,
+      638
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 52,
+     "index": 12,
+     "pos": [
+      1187,
+      637
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 53,
+     "index": 13,
+     "pos": [
+      1278,
+      644
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 54,
+     "index": 14,
+     "pos": [
+      1370,
+      643
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 55,
+     "index": 15,
+     "pos": [
+      1459,
+      629
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 56,
+     "index": 16,
+     "pos": [
+      1544,
+      598
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 57,
+     "index": 17,
+     "pos": [
+      1595,
+      525
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 58,
+     "index": 18,
+     "pos": [
+      1583,
+      437
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 59,
+     "index": 19,
+     "pos": [
+      1522,
+      369
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 60,
+     "index": 20,
+     "pos": [
+      1490,
+      296
+     ],
+     "type": "boss"
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "id": "w04_frozen_kingdom",
+   "background": "assets/maps/w04_frozen_kingdom_bg.png",
+   "first_level": 61,
+   "path_svg": "M190 90 C178 112 137 175 120 220 C103 265 83 313 90 360 C97 407 122 462 160 500 C198 538 257 569 320 590 C383 611 467 614 540 624 C613 634 690 647 760 650 C830 653 893 647 960 640 C1027 633 1100 622 1160 610 C1220 598 1273 583 1320 570 C1367 557 1412 547 1440 530 C1468 513 1482 480 1490 470",
+   "path_length": 1855,
+   "start": [
+    190,
+    90
+   ],
+   "nodes": [
+    {
+     "level": 61,
+     "index": 1,
+     "pos": [
+      143,
+      171
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 62,
+     "index": 2,
+     "pos": [
+      107,
+      257
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 63,
+     "index": 3,
+     "pos": [
+      89,
+      346
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 64,
+     "index": 4,
+     "pos": [
+      114,
+      436
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 65,
+     "index": 5,
+     "pos": [
+      170,
+      509
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 66,
+     "index": 6,
+     "pos": [
+      247,
+      560
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 67,
+     "index": 7,
+     "pos": [
+      333,
+      594
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 68,
+     "index": 8,
+     "pos": [
+      426,
+      611
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 69,
+     "index": 9,
+     "pos": [
+      518,
+      621
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 70,
+     "index": 10,
+     "pos": [
+      610,
+      634
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 71,
+     "index": 11,
+     "pos": [
+      699,
+      645
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 72,
+     "index": 12,
+     "pos": [
+      794,
+      651
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 73,
+     "index": 13,
+     "pos": [
+      884,
+      647
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 74,
+     "index": 14,
+     "pos": [
+      977,
+      638
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 75,
+     "index": 15,
+     "pos": [
+      1069,
+      626
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 76,
+     "index": 16,
+     "pos": [
+      1160,
+      610
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 77,
+     "index": 17,
+     "pos": [
+      1250,
+      589
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 78,
+     "index": 18,
+     "pos": [
+      1341,
+      564
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 79,
+     "index": 19,
+     "pos": [
+      1428,
+      536
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 80,
+     "index": 20,
+     "pos": [
+      1490,
+      470
+     ],
+     "type": "boss"
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "id": "w05_pirate_islands",
+   "background": "assets/maps/w05_pirate_islands_bg.png",
+   "first_level": 81,
+   "path_svg": "M80 640 C103 633 178 618 220 600 C262 582 298 558 330 530 C362 502 382 458 410 430 C438 402 462 370 500 360 C538 350 590 360 640 370 C690 380 747 409 800 420 C853 431 907 434 960 436 C1013 438 1067 434 1120 430 C1173 426 1227 417 1280 410 C1333 403 1390 402 1440 390 C1490 378 1547 362 1580 340 C1613 318 1627 270 1636 256",
+   "path_length": 1725,
+   "start": [
+    80,
+    640
+   ],
+   "nodes": [
+    {
+     "level": 81,
+     "index": 1,
+     "pos": [
+      165,
+      619
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 82,
+     "index": 2,
+     "pos": [
+      244,
+      588
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 83,
+     "index": 3,
+     "pos": [
+      317,
+      541
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 84,
+     "index": 4,
+     "pos": [
+      374,
+      476
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 85,
+     "index": 5,
+     "pos": [
+      429,
+      410
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 86,
+     "index": 6,
+     "pos": [
+      498,
+      361
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 87,
+     "index": 7,
+     "pos": [
+      585,
+      360
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 88,
+     "index": 8,
+     "pos": [
+      668,
+      377
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 89,
+     "index": 9,
+     "pos": [
+      749,
+      405
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 90,
+     "index": 10,
+     "pos": [
+      835,
+      426
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 91,
+     "index": 11,
+     "pos": [
+      920,
+      434
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 92,
+     "index": 12,
+     "pos": [
+      1005,
+      436
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 93,
+     "index": 13,
+     "pos": [
+      1091,
+      432
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 94,
+     "index": 14,
+     "pos": [
+      1179,
+      424
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 95,
+     "index": 15,
+     "pos": [
+      1264,
+      412
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 96,
+     "index": 16,
+     "pos": [
+      1348,
+      403
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 97,
+     "index": 17,
+     "pos": [
+      1435,
+      391
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 98,
+     "index": 18,
+     "pos": [
+      1516,
+      369
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 99,
+     "index": 19,
+     "pos": [
+      1593,
+      328
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 100,
+     "index": 20,
+     "pos": [
+      1636,
+      256
+     ],
+     "type": "boss"
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "id": "w06_volcano_land",
+   "background": "assets/maps/w06_volcano_land_bg.png",
+   "first_level": 101,
+   "path_svg": "M60 350 C90 353 177 363 240 370 C303 377 377 387 440 390 C503 393 563 390 620 390 C677 390 730 380 780 390 C830 400 867 432 920 450 C973 468 1040 490 1100 500 C1160 510 1223 515 1280 510 C1337 505 1397 490 1440 470 C1483 450 1520 418 1540 390 C1560 362 1565 330 1560 304 C1555 278 1518 247 1510 236",
+   "path_length": 1714,
+   "start": [
+    60,
+    350
+   ],
+   "nodes": [
+    {
+     "level": 101,
+     "index": 1,
+     "pos": [
+      148,
+      360
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 102,
+     "index": 2,
+     "pos": [
+      234,
+      369
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 103,
+     "index": 3,
+     "pos": [
+      316,
+      379
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 104,
+     "index": 4,
+     "pos": [
+      401,
+      387
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 105,
+     "index": 5,
+     "pos": [
+      487,
+      391
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 106,
+     "index": 6,
+     "pos": [
+      574,
+      391
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 107,
+     "index": 7,
+     "pos": [
+      659,
+      389
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 108,
+     "index": 8,
+     "pos": [
+      744,
+      386
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 109,
+     "index": 9,
+     "pos": [
+      827,
+      406
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 110,
+     "index": 10,
+     "pos": [
+      904,
+      444
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 111,
+     "index": 11,
+     "pos": [
+      986,
+      472
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 112,
+     "index": 12,
+     "pos": [
+      1070,
+      494
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 113,
+     "index": 13,
+     "pos": [
+      1152,
+      507
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 114,
+     "index": 14,
+     "pos": [
+      1239,
+      512
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 115,
+     "index": 15,
+     "pos": [
+      1323,
+      504
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 116,
+     "index": 16,
+     "pos": [
+      1407,
+      483
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 117,
+     "index": 17,
+     "pos": [
+      1483,
+      445
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 118,
+     "index": 18,
+     "pos": [
+      1543,
+      386
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 119,
+     "index": 19,
+     "pos": [
+      1560,
+      304
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 120,
+     "index": 20,
+     "pos": [
+      1510,
+      236
+     ],
+     "type": "boss"
+    }
+   ]
+  },
+  {
+   "world": 7,
+   "id": "w07_sky_kingdom",
+   "background": "assets/maps/w07_sky_kingdom_bg.png",
+   "first_level": 121,
+   "path_svg": "M110 660 C120 643 138 570 170 560 C202 550 253 596 300 600 C347 604 403 594 450 584 C497 574 540 561 580 540 C620 519 653 482 690 460 C727 438 763 411 800 410 C837 409 870 446 910 456 C950 466 998 474 1040 470 C1082 466 1125 442 1160 430 C1195 418 1217 408 1250 396 C1283 384 1326 376 1360 360 C1394 344 1440 310 1456 300",
+   "path_length": 1509,
+   "start": [
+    110,
+    660
+   ],
+   "nodes": [
+    {
+     "level": 121,
+     "index": 1,
+     "pos": [
+      140,
+      591
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 122,
+     "index": 2,
+     "pos": [
+      201,
+      563
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 123,
+     "index": 3,
+     "pos": [
+      272,
+      593
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 124,
+     "index": 4,
+     "pos": [
+      347,
+      600
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 125,
+     "index": 5,
+     "pos": [
+      421,
+      590
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 126,
+     "index": 6,
+     "pos": [
+      493,
+      573
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 127,
+     "index": 7,
+     "pos": [
+      564,
+      548
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 128,
+     "index": 8,
+     "pos": [
+      627,
+      508
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 129,
+     "index": 9,
+     "pos": [
+      688,
+      461
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 130,
+     "index": 10,
+     "pos": [
+      752,
+      423
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 131,
+     "index": 11,
+     "pos": [
+      825,
+      415
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 132,
+     "index": 12,
+     "pos": [
+      892,
+      450
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 133,
+     "index": 13,
+     "pos": [
+      965,
+      467
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 134,
+     "index": 14,
+     "pos": [
+      1040,
+      470
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 135,
+     "index": 15,
+     "pos": [
+      1113,
+      449
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 136,
+     "index": 16,
+     "pos": [
+      1183,
+      422
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 137,
+     "index": 17,
+     "pos": [
+      1253,
+      395
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 138,
+     "index": 18,
+     "pos": [
+      1326,
+      373
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 139,
+     "index": 19,
+     "pos": [
+      1395,
+      341
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 140,
+     "index": 20,
+     "pos": [
+      1456,
+      300
+     ],
+     "type": "boss"
+    }
+   ]
+  },
+  {
+   "world": 8,
+   "id": "w08_mechanical_city",
+   "background": "assets/maps/w08_mechanical_city_bg.png",
+   "first_level": 141,
+   "path_svg": "M30 190 C35 212 38 275 60 320 C82 365 113 422 160 460 C207 498 273 527 340 550 C407 573 483 590 560 600 C637 610 720 610 800 610 C880 610 963 603 1040 600 C1117 597 1193 600 1260 590 C1327 580 1393 555 1440 540 C1487 525 1523 507 1540 500",
+   "path_length": 1731,
+   "start": [
+    30,
+    190
+   ],
+   "nodes": [
+    {
+     "level": 141,
+     "index": 1,
+     "pos": [
+      45,
+      276
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 142,
+     "index": 2,
+     "pos": [
+      78,
+      355
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 143,
+     "index": 3,
+     "pos": [
+      128,
+      428
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 144,
+     "index": 4,
+     "pos": [
+      193,
+      484
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 145,
+     "index": 5,
+     "pos": [
+      271,
+      523
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 146,
+     "index": 6,
+     "pos": [
+      350,
+      553
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 147,
+     "index": 7,
+     "pos": [
+      435,
+      577
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 148,
+     "index": 8,
+     "pos": [
+      518,
+      594
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 149,
+     "index": 9,
+     "pos": [
+      607,
+      605
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 150,
+     "index": 10,
+     "pos": [
+      691,
+      609
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 151,
+     "index": 11,
+     "pos": [
+      780,
+      610
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 152,
+     "index": 12,
+     "pos": [
+      865,
+      609
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 153,
+     "index": 13,
+     "pos": [
+      949,
+      605
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 154,
+     "index": 14,
+     "pos": [
+      1036,
+      600
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 155,
+     "index": 15,
+     "pos": [
+      1124,
+      598
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 156,
+     "index": 16,
+     "pos": [
+      1212,
+      595
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 157,
+     "index": 17,
+     "pos": [
+      1297,
+      583
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 158,
+     "index": 18,
+     "pos": [
+      1379,
+      560
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 159,
+     "index": 19,
+     "pos": [
+      1460,
+      533
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 160,
+     "index": 20,
+     "pos": [
+      1540,
+      500
+     ],
+     "type": "boss"
+    }
+   ]
+  },
+  {
+   "world": 9,
+   "id": "w09_nightmare_realm",
+   "background": "assets/maps/w09_nightmare_realm_bg.png",
+   "first_level": 161,
+   "path_svg": "M40 250 C63 255 143 260 180 280 C217 300 250 337 260 370 C270 403 220 453 240 480 C260 507 327 530 380 530 C433 530 497 495 560 480 C623 465 693 447 760 440 C827 433 897 435 960 436 C1023 437 1092 444 1140 444 C1188 444 1210 443 1250 436 C1290 429 1343 418 1380 400 C1417 382 1458 354 1470 330 C1482 306 1453 268 1450 256",
+   "path_length": 1747,
+   "start": [
+    40,
+    250
+   ],
+   "nodes": [
+    {
+     "level": 161,
+     "index": 1,
+     "pos": [
+      127,
+      263
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 162,
+     "index": 2,
+     "pos": [
+      207,
+      298
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 163,
+     "index": 3,
+     "pos": [
+      259,
+      367
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 164,
+     "index": 4,
+     "pos": [
+      238,
+      449
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 165,
+     "index": 5,
+     "pos": [
+      285,
+      510
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 166,
+     "index": 6,
+     "pos": [
+      372,
+      530
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 167,
+     "index": 7,
+     "pos": [
+      457,
+      514
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 168,
+     "index": 8,
+     "pos": [
+      538,
+      486
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 169,
+     "index": 9,
+     "pos": [
+      625,
+      465
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 170,
+     "index": 10,
+     "pos": [
+      710,
+      447
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 171,
+     "index": 11,
+     "pos": [
+      797,
+      437
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 172,
+     "index": 12,
+     "pos": [
+      885,
+      435
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 173,
+     "index": 13,
+     "pos": [
+      970,
+      436
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 174,
+     "index": 14,
+     "pos": [
+      1059,
+      440
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 175,
+     "index": 15,
+     "pos": [
+      1145,
+      444
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 176,
+     "index": 16,
+     "pos": [
+      1231,
+      439
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 177,
+     "index": 17,
+     "pos": [
+      1319,
+      421
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 178,
+     "index": 18,
+     "pos": [
+      1399,
+      390
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 179,
+     "index": 19,
+     "pos": [
+      1466,
+      336
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 180,
+     "index": 20,
+     "pos": [
+      1450,
+      256
+     ],
+     "type": "boss"
+    }
+   ]
+  },
+  {
+   "world": 10,
+   "id": "w10_devil_kingdom",
+   "background": "assets/maps/w10_devil_kingdom_bg.png",
+   "first_level": 181,
+   "path_svg": "M50 370 C82 373 175 380 240 390 C305 400 373 415 440 430 C507 445 573 467 640 480 C707 493 773 503 840 510 C907 517 977 523 1040 520 C1103 517 1163 502 1220 490 C1277 478 1335 467 1380 450 C1425 433 1472 413 1490 390 C1508 367 1490 323 1490 310",
+   "path_length": 1561,
+   "start": [
+    50,
+    370
+   ],
+   "nodes": [
+    {
+     "level": 181,
+     "index": 1,
+     "pos": [
+      129,
+      377
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 182,
+     "index": 2,
+     "pos": [
+      206,
+      385
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 183,
+     "index": 3,
+     "pos": [
+      283,
+      397
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 184,
+     "index": 4,
+     "pos": [
+      360,
+      412
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 185,
+     "index": 5,
+     "pos": [
+      437,
+      429
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 186,
+     "index": 6,
+     "pos": [
+      513,
+      448
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 187,
+     "index": 7,
+     "pos": [
+      587,
+      468
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 188,
+     "index": 8,
+     "pos": [
+      663,
+      485
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 189,
+     "index": 9,
+     "pos": [
+      740,
+      498
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 190,
+     "index": 10,
+     "pos": [
+      820,
+      508
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 191,
+     "index": 11,
+     "pos": [
+      897,
+      515
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 192,
+     "index": 12,
+     "pos": [
+      975,
+      520
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 193,
+     "index": 13,
+     "pos": [
+      1053,
+      519
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 194,
+     "index": 14,
+     "pos": [
+      1129,
+      509
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 195,
+     "index": 15,
+     "pos": [
+      1206,
+      493
+     ],
+     "type": "chest"
+    },
+    {
+     "level": 196,
+     "index": 16,
+     "pos": [
+      1282,
+      477
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 197,
+     "index": 17,
+     "pos": [
+      1356,
+      458
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 198,
+     "index": 18,
+     "pos": [
+      1431,
+      429
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 199,
+     "index": 19,
+     "pos": [
+      1493,
+      385
+     ],
+     "type": "normal"
+    },
+    {
+     "level": 200,
+     "index": 20,
+     "pos": [
+      1490,
+      310
+     ],
+     "type": "boss"
+    }
+   ]
+  }
+ ]
+}
