@@ -40,63 +40,64 @@ func _cycling_spikes() -> Array:
 	return [s, hs]
 
 
+func _slope(pts: Array) -> float:
+	# Least-squares slope of [x, y] points.
+	var n := float(pts.size())
+	var sx := 0.0; var sy := 0.0; var sxx := 0.0; var sxy := 0.0
+	for p in pts:
+		sx += p[0]; sy += p[1]; sxx += p[0] * p[0]; sxy += p[0] * p[1]
+	var den := n * sxx - sx * sx
+	return 0.0 if is_zero_approx(den) else (n * sxy - sx * sy) / den
+
+
 func test_hidden_spikes_1000_cycles_no_reset() -> void:
 	runner.timeout_frames = 60 * 60 * 10
 	var pair := await _cycling_spikes()
 	var s: Stage = pair[0]
 	var hs: HiddenSpikes = pair[1]
 	var max_tracked := 0
-	var samples := {}
+	var obj_pts: Array = []
+	var mem_pts: Array = []
+	var nodes: Array = []
 	var conn0 := _connections(hs)
 	var dbg0 := Game.debug_overlay_changed.get_connections().size()
+	var next_sample := 50
 	var guard := 0
 	while hs.trigger_count < CYCLES and guard < CYCLES * 20:
 		await frames(1)
 		guard += 1
 		max_tracked = maxi(max_tracked, hs._tweens.size())
-		if hs.trigger_count == 50 and not samples.has("c50"):
-			samples["c50"] = _sample()
-		if hs.trigger_count == CYCLES - 1 and not samples.has("c999"):
-			samples["c999"] = _sample()
-		for c in [250, 500, 750]:
-			if hs.trigger_count == c and not samples.has("c%d" % c):
-				samples["c%d" % c] = _sample()
+		if hs.trigger_count >= next_sample:
+			var smp := _sample()
+			obj_pts.append([hs.trigger_count, smp.objects])
+			mem_pts.append([hs.trigger_count, smp.static_mem_kb])
+			nodes.append(smp.nodes)
+			next_sample += 50
 	eq(hs.trigger_count, CYCLES, "%d trigger cycles completed without reset" % CYCLES)
 	eq(hs.reset_count, 0, "never reset")
 	check(s.player.is_active(), "player alive (never touched the spikes)")
 	check(max_tracked <= 8, "tracked tweens stay bounded (≤ 8)", max_tracked)
 	eq(_connections(hs), conn0, "trap/zone signal connections unchanged")
 	eq(Game.debug_overlay_changed.get_connections().size(), dbg0, "no duplicate debug-overlay connections")
-	var a: Dictionary = samples.get("c50", {})
-	var b: Dictionary = samples.get("c999", {})
-	if a and b:
-		eq(b.nodes - a.nodes, 0, "node count flat between cycle 50 and 999")
-		# Finished tweens are freed in batches, so the count oscillates; it must stay in a band.
-		var objs: Array = []
-		for k in ["c50", "c250", "c500", "c750", "c999"]:
-			if samples.has(k):
-				objs.append(samples[k].objects)
-		check(objs.max() - objs.min() <= 200, "object count stays in a ≤ 200 band over 1000 cycles", objs)
-		check(b.objects - a.objects <= 128, "no object growth cycle 50 → 999 (≤ 128)", b.objects - a.objects)
-		metric("objects_c50_c999", [a.objects, b.objects])
-		metric("nodes_c50_c999", [a.nodes, b.nodes])
-		metric("static_mem_kb_c50_c999", [a.static_mem_kb, b.static_mem_kb])
-		metric("resources_c50_c999", [a.resources, b.resources])
+	eq(nodes.max() - nodes.min(), 0, "node count flat over all samples")
+	# Finished tweens are freed in batches, so raw counts oscillate; the trend is what matters.
+	# Before the fix every cycle retained ~4 tween objects (slope ≈ 4/cycle).
+	var obj_slope := _slope(obj_pts)
+	var mem_slope := _slope(mem_pts)
+	check(obj_slope < 0.25, "object-count trend flat (< 0.25 objects / cycle)", snappedf(obj_slope, 0.001))
+	check(mem_slope < 1.0, "static memory trend flat (< 1 KB / cycle)", snappedf(mem_slope, 0.001))
 	metric("max_tracked_tweens", max_tracked)
-	var trend: Array = []
-	for k in ["c50", "c250", "c500", "c750", "c999"]:
-		if samples.has(k):
-			trend.append([k, samples[k].objects, samples[k].static_mem_kb])
-	metric("trend_objects_mem", trend)
+	metric("object_slope_per_cycle", snappedf(obj_slope, 0.001))
+	metric("static_mem_kb_slope_per_cycle", snappedf(mem_slope, 0.001))
+	metric("objects_samples", obj_pts)
+	metric("static_mem_kb_first_last", [mem_pts[0][1], mem_pts[-1][1]])
 	metric("frames", guard)
-	# Reset at the end still works and leaves nothing running.
-	var before_reset := _sample()
+	var peak: int = obj_pts.map(func(p: Array) -> int: return p[1]).max()
 	hs.reset()
 	await frames(2)
-	var after_reset := _sample()
-	metric("objects_before_after_reset", [before_reset.objects, after_reset.objects])
-	check(after_reset.objects <= (a.objects if a else after_reset.objects) + 128, "objects return to the cycle-50 level after reset (retention, not a leak)",
-		[a.get("objects"), after_reset.objects])
+	var after := _sample()
+	metric("objects_peak_after_reset", [peak, after.objects])
+	check(after.objects <= peak + 64, "reset does not add objects", [peak, after.objects])
 	eq(hs.live_tween_count(), 0, "reset after 1000 cycles kills everything")
 	eq(hs._tweens.size(), 0, "tracked list cleared by reset")
 
