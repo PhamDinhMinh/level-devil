@@ -87,6 +87,11 @@ func reset_stage() -> void:
 	_seq += 1
 	_clearing = false
 	waiting_for_retry = false
+	_shake_t = 0.0
+	camera.offset = Vector2.ZERO
+	for c in get_children():
+		if c is DeathBurst:   # restart during the burst: no particles left flying
+			c.queue_free()
 	for n in get_tree().get_nodes_in_group(&"stage_resettable"):
 		if is_ancestor_of(n):
 			n.reset()
@@ -128,15 +133,16 @@ func _on_player_died(cause: StringName) -> void:
 			return
 	reset_stage()
 	var my := _seq
-	player.respawn_at(spawn_point)
+	# Callback instead of awaiting control_returned: a cancelled respawn (restart, scene change)
+	# leaves no coroutine waiting forever on the player.
+	player.respawn_at(spawn_point, func() -> void:
+		if my != _seq:
+			return
+		var ms := (Time.get_ticks_usec() - t0) / 1000.0
+		respawn_times_ms.append(ms)
+		respawn_frames.append(Engine.get_physics_frames() - f0)
+		respawned.emit(self, ms))
 	Audio.play("respawn")
-	await player.control_returned
-	if my != _seq:
-		return
-	var ms := (Time.get_ticks_usec() - t0) / 1000.0
-	respawn_times_ms.append(ms)
-	respawn_frames.append(Engine.get_physics_frames() - f0)
-	respawned.emit(self, ms)
 
 
 func _frame_name() -> String:
@@ -160,11 +166,9 @@ func _on_exit_reached(door: ExitDoor) -> void:
 	var seq := _seq
 	door.set_open(true)
 	Audio.play("door")
-	player.enter_door(door.global_position)
-	await player.entered_door
-	if seq != _seq:
-		return
-	cleared.emit(self)
+	player.enter_door(door.global_position, func() -> void:
+		if seq == _seq:
+			cleared.emit(self))
 
 
 func shake(amp: float, dur: float) -> void:

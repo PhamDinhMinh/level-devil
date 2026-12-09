@@ -37,6 +37,7 @@ var _land_timer := 0.0
 var _anim_lock := ""          ## Forced animation (surprise / victory) until it ends.
 var _anim_lock_t := 0.0
 var _seq := 0                 ## Invalidates async sequences (respawn / door) on reset.
+var _anim_tween: Tween        ## The one running sequence tween (respawn / door); killed on reset.
 var _fall_peak_y := 0.0
 
 
@@ -226,8 +227,8 @@ func play_surprise() -> void:
 func die(cause: StringName) -> void:
 	if state != State.ACTIVE:
 		return
+	_begin_sequence()
 	state = State.DEAD
-	_seq += 1
 	velocity = Vector2.ZERO
 	_anim_lock = ""
 	died.emit(cause)
@@ -247,67 +248,92 @@ func hide_body() -> void:
 
 
 ## Teleport to spawn and play the 3-frame materialise; control returns when it ends (0.18 s).
-func respawn_at(feet: Vector2) -> void:
-	_seq += 1
-	var my_seq := _seq
+## on_done runs only if the sequence was not cancelled (restart / death / freeze / free).
+func respawn_at(feet: Vector2, on_done: Callable = Callable()) -> void:
+	var my_seq := _begin_sequence()
 	state = State.RESPAWNING
 	global_position = feet
-	velocity = Vector2.ZERO
-	facing = 1
-	_coyote = 0.0
-	_buffer = 0.0
-	_jumping = false
-	_was_on_floor = true
-	_anim_lock = ""
-	sprite.visible = true
-	sprite.modulate = Color.WHITE
-	sprite.flip_h = false
+	_clear_motion()
 	sprite.play("respawn")
-	await get_tree().create_timer(RESPAWN_FRAME_TIME * 3.0, false, true).timeout
-	if my_seq != _seq or state != State.RESPAWNING:
-		return
-	state = State.ACTIVE
-	sprite.play("idle")
-	control_returned.emit()
+	_anim_tween = create_tween()
+	_anim_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_anim_tween.tween_interval(RESPAWN_FRAME_TIME * 3.0)
+	_anim_tween.tween_callback(func() -> void:
+		if my_seq != _seq or state != State.RESPAWNING:
+			return
+		state = State.ACTIVE
+		sprite.play("idle")
+		control_returned.emit()
+		if on_done.is_valid():
+			on_done.call())
 
 
-## Instant reset used by the Restart button (no death, no animation).
+## Instant reset used by the Restart button (no death, no animation). Cancels any running
+## respawn / door / death sequence and clears every leftover animation state.
 func reset_to(feet: Vector2) -> void:
-	_seq += 1
+	_begin_sequence()
 	state = State.ACTIVE
 	global_position = feet
-	velocity = Vector2.ZERO
-	facing = 1
-	_coyote = 0.0
-	_buffer = 0.0
-	_jumping = false
-	_anim_lock = ""
-	sprite.visible = true
-	sprite.modulate = Color.WHITE
+	_clear_motion()
 	sprite.play("idle")
 
 
-## Enter Door: snap to door centre, back-view fade (3 × 0.1 s), then entered_door.
-func enter_door(door_feet: Vector2) -> void:
+## Enter Door: snap to door centre, back-view fade (3 × 0.1 s), then entered_door / on_done.
+func enter_door(door_feet: Vector2, on_done: Callable = Callable()) -> void:
 	if state != State.ACTIVE:
 		return
+	var my_seq := _begin_sequence()
 	state = State.DOOR
-	_seq += 1
-	var my_seq := _seq
 	velocity = Vector2.ZERO
 	global_position = Vector2(door_feet.x, global_position.y)
 	sprite.flip_h = false
 	sprite.play("door")
-	var tw := create_tween()
-	tw.tween_property(sprite, "modulate:a", 0.55, 0.1).set_delay(0.1)
-	tw.tween_property(sprite, "modulate:a", 0.2, 0.1)
-	await tw.finished
-	if my_seq != _seq:
-		return
-	entered_door.emit()
+	_anim_tween = create_tween()
+	_anim_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_anim_tween.tween_property(sprite, "modulate:a", 0.55, 0.1).set_delay(0.1)
+	_anim_tween.tween_property(sprite, "modulate:a", 0.2, 0.1)
+	_anim_tween.tween_callback(func() -> void:
+		if my_seq != _seq:
+			return
+		entered_door.emit()
+		if on_done.is_valid():
+			on_done.call())
 
 
 func freeze() -> void:
+	_begin_sequence()
 	state = State.FROZEN
-	_seq += 1
 	velocity = Vector2.ZERO
+
+
+## True while a respawn / door tween is still running (tests, diagnostics).
+func has_running_sequence() -> bool:
+	return _anim_tween != null and _anim_tween.is_valid() and _anim_tween.is_running()
+
+
+## New sequence: invalidates pending callbacks AND kills the running tween, so nothing stale can
+## touch the sprite afterwards.
+func _begin_sequence() -> int:
+	_seq += 1
+	if _anim_tween and _anim_tween.is_valid():
+		_anim_tween.kill()
+	_anim_tween = null
+	return _seq
+
+
+func _clear_motion() -> void:
+	velocity = Vector2.ZERO
+	facing = 1
+	_coyote = 0.0
+	_buffer = 0.0
+	_jumping = false
+	_cut_done = false
+	_was_on_floor = true
+	_land_timer = 0.0
+	_fall_peak_y = global_position.y
+	_anim_lock = ""
+	_anim_lock_t = 0.0
+	sprite.visible = true
+	sprite.modulate = Color.WHITE
+	sprite.flip_h = false
+	sprite.speed_scale = 1.0
