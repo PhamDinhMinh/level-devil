@@ -1,0 +1,108 @@
+{
+  "autoplay": false,
+  "avg_fps": 59.8501821291383,
+  "debug_build": true,
+  "frames": 535,
+  "marks_ms": {
+    "audio_init": {
+      "frame": 0,
+      "ms": 1097.107
+    },
+    "audio_ready": {
+      "frame": 0,
+      "ms": 1696.099
+    },
+    "boot_scene_init": {
+      "frame": 0,
+      "ms": 1688.637
+    },
+    "boot_scene_ready": {
+      "frame": 0,
+      "ms": 1724.336
+    },
+    "first_frame_drawn": {
+      "frame": 0,
+      "ms": 1808.621
+    },
+    "game_init": {
+      "frame": 0,
+      "ms": 1097.347
+    },
+    "game_ready": {
+      "frame": 0,
+      "ms": 1723.773
+    },
+    "locale_init": {
+      "frame": 0,
+      "ms": 1097.026
+    },
+    "locale_ready": {
+      "frame": 0,
+      "ms": 1695.215
+    },
+    "menu_ready": {
+      "frame": 15,
+      "ms": 2049.796
+    },
+    "perf_trace_init": {
+      "frame": 0,
+      "ms": 1096.752
+    },
+    "report_timer": {
+      "frame": 535,
+      "ms": 10728.08
+    },
+    "save_init": {
+      "frame": 0,
+      "ms": 1097.186
+    },
+    "save_ready": {
+      "frame": 0,
+      "ms": 1700.039
+    },
+    "settings_init": {
+      "frame": 0,
+      "ms": 1096.937
+    },
+    "settings_ready": {
+      "frame": 0,
+      "ms": 1691.537
+    },
+    "world_registry_init": {
+      "frame": 0,
+      "ms": 1097.273
+    },
+    "world_registry_ready": {
+      "frame": 0,
+      "ms": 1703.285
+    }
+  },
+  "max_ms": 52.866,
+  "model": "CPH1933",
+  "objects": 1637.0,
+  "p50_ms": 16.708,
+  "p95_ms": 17.781,
+  "p99_ms": 18.758,
+  "platform": "Android",
+  "renderer": "gl_compatibility",
+  "slow_frames": [
+    {
+      "after_mark": "first_frame_drawn",
+      "at_ms": 2080.313,
+      "frame_index": 16,
+      "ms": 52.866
+    }
+  ],
+  "spans_ms": {
+    "audio_ready": 0.863,
+    "font_init": 17.434,
+    "game_ready": 20.438,
+    "locale_ready": 3.652,
+    "save_ready": 3.911,
+    "settings_ready": 0.635,
+    "theme_build": 19.662,
+    "world_registry_ready": 3.206
+  },
+  "static_mem_mb": 41.3961706161499,
+  "video_mem_mb": 32.166729927063
+}

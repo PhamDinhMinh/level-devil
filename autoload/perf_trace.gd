@@ -13,6 +13,7 @@ extends Node
 ## All times are µs since engine start (Time.get_ticks_usec()).
 
 const FRAME_CAP := 900
+const MARK_CAP := 256            ## Marks are kept only until the report (bounded in long sessions).
 const SLOW_FRAME_US := 33_334      ## > 2 frames at 60 FPS.
 const REPORT_AFTER_S := 10.0
 const AUTOPLAY_FLAG := "user://perf_autoplay"
@@ -55,6 +56,8 @@ func _ready() -> void:
 
 
 func mark(n: String) -> void:
+	if _reported or marks.size() >= MARK_CAP:
+		return
 	marks.append([n, Time.get_ticks_usec(), Engine.get_process_frames()])
 
 
@@ -121,8 +124,8 @@ func summary() -> Dictionary:
 func report(reason: String = "") -> Dictionary:
 	if _reported:
 		return {}
-	_reported = true
 	mark("report_" + reason)
+	_reported = true
 	var s := summary()
 	var text := JSON.stringify(s)
 	print("PERF_TRACE " + text)

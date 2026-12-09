@@ -57,3 +57,10 @@ Release builds list only locales flagged `shipped: true` in `res://i18n/locales.
 - "Use device language" resolves `OS.get_locale()` (exact match, then language match, then en).
 - Tests check: identical key sets in en/vi, matching `%` placeholders, live switching, full font coverage.
 - Later: CSV/PO import for translators, pseudo-locale and over-budget checks in CI.
+
+## Phase 3 additions
+
+- **153 keys** per locale. New domains: `menu.*`, `dialog.quit.*`, `world.number`, `world.wNN.name` (10 world names), `worlds.*`, `map.*`, `card.*`, `result.map`, `language.*`, `settings.tab.*`, `settings.section.*`, `settings.reset_settings.*`, `world_complete.*`. `pause.exit` is now "EXIT TO MAP" / "VỀ BẢN ĐỒ".
+- **Language picker** (`ui/overlays/language_picker.gd`): one button per locale in `Locale.available`, drawn in that locale's own font, plus Skip. On first run, when the device language is not supported, it opens once and records the answer in the internal setting `meta/language_picked` (kept by Reset Settings).
+- **Live switching on every screen:** Main Menu, World Overview, Adventure Map HUD and Level Card, and Settings rebuild their text on `Locale.locale_changed` through method callables, so a freed screen never reacts.
+- Tests: `test_16::test_phase3_keys_translated_with_diacritics` (sample Phase 3 keys and all 10 world names present in VI, diacritics kept), `test_main_menu_live_locale_and_no_hardcoded_text`, `test_15::test_locale_switch_rebuilds_hud_live`, plus the existing key-set, placeholder and font-coverage checks.

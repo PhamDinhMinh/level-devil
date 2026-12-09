@@ -66,6 +66,26 @@ Stored in `user://settings.cfg` by the `Settings` autoload (`autoload/settings.g
 | Reset Progress | Partial: debug launcher button + confirmation dialog. The hold-to-reset 2 s and Danger Zone placement come with the Phase 3 Settings screen | Clears `save.json` progress, keeps settings |
 | Tab rail layout, Quick Settings sheet | ⏳ Phase 3 (Phase 2 uses one scrollable panel) | — |
 
+## Phase 3 implementation status
+
+The in-game panel is now `ui/overlays/settings_screen.gd`, a tabbed screen opened from the Main Menu, the Adventure Map, Pause and the debug launcher. The rule from Phase 2 still holds: only settings with a real effect are shown, and `test_06` / `test_16` fail on any control without a backing setting, and on any setting without a control.
+
+| Tab | Rows |
+|---|---|
+| General | Use device language, Language (shipped locales only), a "more languages soon" note, **Data**: Reset Settings, Reset Progress |
+| Audio | Mute All, Master, Music on/vol, SFX on/vol |
+| Gameplay | Vibration, Screen Shake, Auto Retry, Show Death Counter, Show Stage Progress |
+| Controls | Handedness, Button Size, Button Opacity, live preview (real `TouchControls`, not interactive) |
+| Access & Graphics | Reduced Motion, Flash Effects, Map Animation (new: map node pulse, marker bob, unlock pop), FPS Limit |
+
+Changes from the design table:
+
+- The tabs are General / Audio / Gameplay / Controls / Access & Graphics. Graphics Quality, Particle Effects, Battery Saver and the "Other" links have no backend yet, so they are not shown.
+- **Reset Settings** (new) restores every setting to its default. It keeps progress and the internal `meta/language_picked`, and asks for confirmation first.
+- **Reset Progress** uses a danger confirm that names what is lost and says settings are kept. Default focus is on Cancel. It is hidden when Settings is opened from Pause. The hold-to-reset 2 s and the Danger Zone header are not built: a 390 pt-high screen had no room in the tab rail (device finding D-2).
+- Changing the language rebuilds the screen in place on the next frame and keeps the current tab.
+- Still to do: Control Layout presets, Customize Layout editor, Reset Controls, Quick Settings sheet, App Version / links. The version is shown on the Main Menu.
+
 ## Reset Progress (separated and confirmed)
 
 1. It sits alone under a red **Danger Zone** header after an 18 pt gap at the bottom of "Other", never next to frequent controls.

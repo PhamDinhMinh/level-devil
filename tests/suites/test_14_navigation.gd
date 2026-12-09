@@ -235,3 +235,11 @@ func test_threaded_load_tokens_bounded() -> void:
 	Assets.warm(paths[0], "PackedScene")
 	Assets.release(paths[0])
 	eq(ResourceLoader.load_threaded_get_status(paths[0]), ResourceLoader.THREAD_LOAD_INVALID_RESOURCE, "released request is gone")
+
+
+## §20: PerfTrace keeps its marks only until its one-time report, at most MARK_CAP, so a long
+## session (every stage load, restart and transition marks) cannot grow them without bound.
+func test_perf_marks_bounded_in_long_sessions() -> void:
+	for i in PerfTrace.MARK_CAP + 500:
+		PerfTrace.mark("stage%d_controllable" % (i % 5 + 1))
+	check(PerfTrace.marks.size() <= PerfTrace.MARK_CAP, "marks capped", PerfTrace.marks.size())

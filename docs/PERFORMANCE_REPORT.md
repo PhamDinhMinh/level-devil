@@ -4,6 +4,10 @@ Date 2026-12-07 · Godot 4.7.2 · Compatibility renderer (OpenGL) · **macOS des
 
 **Scope:** the Phase 2 sections are for a desktop Mac. Phase 2.1 (first section below) adds measurements from **one Android phone with a debug build**. Neither is a general Android performance result.
 
+## Phase 3 (2026-12-09)
+
+Main Menu cold start, navigation stress, a 20-minute device map session and a 60-minute headless soak: see [PHASE_3_PERFORMANCE_REPORT.md](PHASE_3_PERFORMANCE_REPORT.md). Headline: the menu is interactive ≈ 2.05 s after process start on the phone, the worst start frame dropped from 165 ms to ≈ 52 ms, and PSS is flat across navigation cycles.
+
 ## Phase 2.1 (2026-12-09)
 
 ### Cold start on device (OPPO CPH1933, Android 11, 1600 × 720, debug APK)
@@ -102,4 +106,4 @@ Every run ended with "N resources still in use / RID allocations leaked at exit"
 
 - Android beyond one phone and a debug build: release build, low-end devices, thermals, battery, multi-device frame pacing. (APK size, debug: 29.9 MB.)
 - Low-end desktop GPUs, Windows, Linux.
-- Sessions longer than 20 minutes.
+- Sessions longer than 20 minutes (Phase 3 adds a 60-minute headless soak).

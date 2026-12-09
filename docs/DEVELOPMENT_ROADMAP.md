@@ -5,8 +5,8 @@
 | **1 · Game Design & Visual Foundation** | Pencil file (36 boards), 13 docs, map data for 200 levels, Level 001 detailed design | Done. Open items tracked in [DESIGN_QA_REPORT.md](DESIGN_QA_REPORT.md) |
 | **2 · Core Prototype** | Godot project, player controller, Stage/Trap framework, Level 001 (5 stages) playable, HUD, instant respawn, save, settings, EN/VI, automated tests | **Done on desktop** (branch `feat/godot-core-prototype`). See [PHASE_2_IMPLEMENTATION_REPORT.md](PHASE_2_IMPLEMENTATION_REPORT.md) |
 | **2.1 · Review, polish & flat UI** | Code review fixes (player/trap tween lifecycle, save hardening, runner modals and Back, active play time), Stage 03 take-off window, flat UI in Godot and Pencil, cold-start instrumentation, long-session QA | **Done** on the same branch, not merged. One Android phone used for smoke QA. See [PHASE_2_1_REVIEW_REPORT.md](PHASE_2_1_REVIEW_REPORT.md) |
-| 3 · Meta & UI | Main Menu, World Overview, Adventure Map (JSON-driven), Settings tabs layout, language picker / first-run modal, World Complete. (Save/load, settings logic, EN/VI, Pause and Level Complete already exist from Phase 2) | Not started |
-| 4 · Content production | Levels 002–020 (World 01), trap library implementation, audio, final map art for W01–W02 | Not started |
+| **3 · Meta & UI** | Navigation, Splash → Main Menu, World Overview, Adventure Map (JSON-driven, 10 worlds / 200 nodes), Level Card, progression and World Complete, tabbed Settings, language picker, 5 app icon proposals | **Done** on `feat/meta-ui-adventure-map` (stacked on the Phase 2 branch, not merged). Smoke QA on one phone. Icon choice pending. See [PHASE_3_IMPLEMENTATION_REPORT.md](PHASE_3_IMPLEMENTATION_REPORT.md) |
+| 4 · Content production | Levels 002–020 (World 01), trap library implementation, audio, final map art for W01–W02 (plan in the Phase 3 report), approved app icon, Control Layout editor / Quick Settings | Not started |
 | 5 · Scale-out | Worlds 02–10 content (levels 021–200), remaining locales, tablet assets | Not started |
 | 6 · Release prep | Store assets, package / bundle ID decision, privacy, performance and device QA | Not started |
 
@@ -34,4 +34,20 @@ Explicitly **not** planned until decided: AdMob, IAP, Firebase, analytics, cloud
 - [ ] Phase 2 branch reviewed and merged by the user.
 - [x] Android device available (CPH1933, adb).
 - [ ] Pencil file saved and committed with the Phase 2.1 board changes.
-- [ ] Main Menu / Map implementation order agreed.
+- [x] Main Menu / Map implementation order agreed (Phase 3 spec).
+
+## Phase 3 exit status
+
+- [x] Release-like flow: Splash → Main Menu → World Overview → Adventure Map → Level Card → Level 001 → back to the map.
+- [x] Map data for 10 worlds / 200 levels drives the map; unplayable levels never load a stage.
+- [x] Settings: every control backed by a real persisted setting; EN/VI complete (153 keys).
+- [x] Tests: see [PHASE_3_TEST_REPORT.md](PHASE_3_TEST_REPORT.md). Device smoke QA: [PHASE_3_ANDROID_QA.md](PHASE_3_ANDROID_QA.md).
+- [ ] App icon concept approved by the user ([BRAND_IDENTITY_PROPOSALS.md](BRAND_IDENTITY_PROPOSALS.md)).
+- [x] Pencil file saved and committed with board 29 (`a889d2c`).
+- [ ] Decision on v1 best times (§17 in the Phase 3 report).
+
+## Phase 4 entry criteria
+
+- [ ] Phase 2 and Phase 3 branches reviewed and merged by the user.
+- [ ] Icon approved; map art production approach and licence agreed.
+- [ ] Human playtest of Level 001 and the menu / map flow.

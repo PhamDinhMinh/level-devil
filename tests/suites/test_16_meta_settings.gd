@@ -180,3 +180,47 @@ func test_main_menu_live_locale_and_no_hardcoded_text() -> void:
 	Settings.set_value("language/locale", "en", false)
 	await frames(2)
 	eq(m.map_btn.get_meta("label_text"), en_play, "and back")
+
+
+## §16: one UI action = one sound. Kit buttons play `ui_tap` themselves; map nodes, toggles and
+## choice buttons are not Kit buttons and play it once each; sliders are silent while dragged.
+func test_one_sound_per_action() -> void:
+	var taps := func() -> int: return int(Audio.played_count.get("ui_tap", 0))
+	var s := await _settings("gameplay")
+	var rows := _rows(s)
+	var cb := (rows["gameplay/screen_shake"] as Node).find_children("*", "CheckButton", true, false)[0] as CheckButton
+	var n0: int = taps.call()
+	cb.button_pressed = not cb.button_pressed
+	eq(taps.call() - n0, 1, "toggle → one tap sound")
+	cb.button_pressed = not cb.button_pressed
+	n0 = taps.call()
+	var slider := (rows["audio/music_volume"] as Node).find_children("*", "HSlider", true, false)[0] as HSlider
+	var v0 := slider.value
+	for v in [10, 20, 30, 40]:
+		slider.value = v
+	eq(taps.call() - n0, 0, "slider drag → no sound")
+	slider.value = v0
+	var choice := (rows["controls/handedness"] as Node).find_children("*", "Button", true, false).filter(
+		func(b: Node) -> bool: return not (b is CheckButton))[0] as Button
+	n0 = taps.call()
+	choice.pressed.emit()
+	eq(taps.call() - n0, 1, "choice button → one tap sound")
+	Settings.set_value("controls/handedness", Settings.DEFAULTS["controls/handedness"], false)
+	s.queue_free()
+	await frames(1)
+	Nav.params = {"world": 1}
+	Nav.current = &"adventure_map"
+	var m: AdventureMap = (load("res://scenes/map/adventure_map.tscn") as PackedScene).instantiate()
+	world.add_child(m)
+	await frames(2)
+	n0 = taps.call()
+	m.select(m.node_of(1))
+	eq(taps.call() - n0, 1, "map node select → one tap sound")
+	n0 = taps.call()
+	(m.find_child("Recenter", true, false) as Button).pressed.emit()
+	eq(taps.call() - n0, 1, "HUD button → one tap sound")
+	n0 = taps.call()
+	m._on_gate()
+	eq(taps.call() - n0, 1, "gate → one tap sound")
+	m.queue_free()
+	await frames(1)
