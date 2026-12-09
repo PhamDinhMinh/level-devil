@@ -63,6 +63,7 @@ func reset() -> void:
 	_restore()
 	for z in _zones():
 		z.rearm()
+		z.armed = enabled   # a disabled trap stays disarmed after reset (set_enabled re-arms)
 	was_reset.emit(self)
 	queue_redraw()
 
@@ -80,11 +81,19 @@ func _set_state(s: State) -> void:
 	queue_redraw()
 
 
+## Tracked tween. Finished/killed tweens are dropped first, so a cyclic trap that never resets
+## (Hidden Spikes re-arming forever) keeps only the tweens still in flight — and reset() can
+## still kill every one of those.
 func _tween() -> Tween:
+	_prune_tweens()
 	var t := create_tween()
 	t.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_tweens.append(t)
 	return t
+
+
+func _prune_tweens() -> void:
+	_tweens = _tweens.filter(func(t: Tween) -> bool: return t != null and t.is_valid())
 
 
 ## Run cb after `sec` unless the trap is reset first.

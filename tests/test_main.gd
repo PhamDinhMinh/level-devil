@@ -11,6 +11,7 @@ var world: Node
 var report := {"tests": [], "metrics": {}, "summary": {}}
 var _frames_in_test := 0
 var _current := ""
+var timeout_frames := TEST_TIMEOUT_FRAMES   ## A long test (stress) may raise it for itself.
 
 
 func _ready() -> void:
@@ -23,7 +24,7 @@ func _ready() -> void:
 
 func _physics_process(_d: float) -> void:
 	_frames_in_test += 1
-	if _current != "" and _frames_in_test > TEST_TIMEOUT_FRAMES:
+	if _current != "" and _frames_in_test > timeout_frames:
 		printerr("TIMEOUT in %s" % _current)
 		report.tests.append({"name": _current, "ok": false, "checks": [{"ok": false, "what": "timeout", "detail": ""}]})
 		_finish()
@@ -83,6 +84,7 @@ func _run() -> void:
 				continue
 			_current = "%s.%s" % [sname, mname]
 			_frames_in_test = 0
+			timeout_frames = TEST_TIMEOUT_FRAMES
 			suite._checks = []
 			suite._metrics = {}
 			var t0 := Time.get_ticks_usec()
