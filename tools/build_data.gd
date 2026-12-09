@@ -20,9 +20,9 @@ func _init() -> void:
 		def.name_key = "world.w%02d.name" % n
 		def.first_level = int(w["first_level"])
 		def.level_count = (w["nodes"] as Array).size()
-		def.background = "res://design/assets/maps/" + str(w["background"]).get_file()
+		def.background = "res://art/maps/" + str(w["background"]).get_file().get_basename() + ".jpg"
 		def.theme_primary = Color(PRIMARY[(n - 1) % PRIMARY.size()])
-		def.released = n == 1     # Phase 2: only World 01 is released (and only Level 001 has content).
+		def.released = n == 1     # Only World 01 is released (and only Level 001 has content).
 		var err := ResourceSaver.save(def, "res://data/worlds/w%02d.tres" % n)
 		assert(err == OK)
 	var lvl := LevelDef.new()

@@ -309,6 +309,24 @@ func best_time_ms(n: int) -> int:
 	return int(data["levels"].get(str(n), {}).get("best_time_ms", 0))
 
 
+func current_level() -> int:
+	return int(data.get("current_level", 1))
+
+
+## Completed levels in [first, last] (World Overview / map progress chips).
+func completed_count(first: int, last: int) -> int:
+	var n := 0
+	for k in data["levels"]:
+		var lv := int(k)
+		if lv >= first and lv <= last and is_completed(lv):
+			n += 1
+	return n
+
+
+func is_chest_claimed(level: int) -> bool:
+	return level in data.get("chests", [])
+
+
 ## Progress-only unlock rule; content/release availability is WorldRegistry's job.
 func is_unlocked(n: int) -> bool:
 	return n == 1 or is_completed(n - 1)

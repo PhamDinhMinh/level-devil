@@ -8,5 +8,5 @@ id = &"w03_lost_desert"
 order = 3
 name_key = "world.w03.name"
 first_level = 41
-background = "res://design/assets/maps/w03_lost_desert_bg.png"
+background = "res://art/maps/w03_lost_desert_bg.jpg"
 theme_primary = Color(0.8784314, 0.65882355, 0.3529412, 1)

@@ -15,6 +15,14 @@ var debug_overlay := false
 var pending_level := 1
 var auto_pause_on_focus_loss := true   ## QA capture turns this off (its window is never focused).
 var pending_stage := 0     ## 0 = resume from save.
+## Tests set this to exercise release-build behaviour inside a debug run. Never set in the game.
+var force_release := false
+
+
+## Debug-only features (launcher, perf/QA autoplay flags, F3 overlay, stage jumps) exist only in
+## debug builds. Release builds never read the debug flag files or open the launcher.
+func debug_features() -> bool:
+	return OS.is_debug_build() and not force_release
 
 
 func _init() -> void:
@@ -78,7 +86,7 @@ func release_all_inputs() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("debug_overlay"):
+	if event.is_action_pressed("debug_overlay") and debug_features():
 		set_debug_overlay(not debug_overlay)
 
 
@@ -134,20 +142,15 @@ func vibrate(ms: int) -> void:
 		Input.vibrate_handheld(ms)
 
 
+## Debug launcher (debug builds only); release builds go to the Main Menu instead.
 func goto_launcher() -> void:
-	release_all_inputs()
-	get_tree().paused = false
-	get_tree().change_scene_to_file(LAUNCHER_SCENE)
+	Nav.goto(&"launcher" if Nav.allowed(&"launcher") else &"main_menu")
 
 
-## Request a level. The level runner re-checks WorldRegistry.is_playable() and shows
-## Coming Soon instead of loading anything when the level has no content.
+## Request a level (see Nav.play_level). stage 0 = resume, 1 = start over (Replay); jumping to a
+## later stage is a debug feature and becomes "resume" in release builds.
 func play_level(level: int, stage: int = 0) -> void:
-	release_all_inputs()
-	pending_level = level
-	pending_stage = stage
-	get_tree().paused = false
-	get_tree().change_scene_to_packed(LevelRunner.fetch_scene(LEVEL_SCENE))
+	Nav.play_level(level, stage if stage <= 1 or debug_features() else 0)
 
 
 ## Theme inheritance stops at non-Control parents (HUD/overlays live under CanvasLayers and the

@@ -25,6 +25,7 @@ Audio="*res://autoload/audio.gd"
 SaveService="*res://autoload/save_service.gd"
 WorldRegistry="*res://autoload/world_registry.gd"
 Game="*res://autoload/game.gd"
+Nav="*res://autoload/nav.gd"
 
 [display]
 

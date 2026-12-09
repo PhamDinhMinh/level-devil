@@ -4,10 +4,10 @@ extends Node
 ## one array append per frame), then stops. Prints one "PERF_TRACE {json}" line (logcat on
 ## Android, stdout on desktop) and writes user://perf_trace.json:
 ##   - when the autoplay run ends (flag file user://perf_autoplay exists, or --perf-autoplay):
-##     boot → launcher → Level 001 Stage 1 → one stage transition → Stage 2, using its own
+##     boot (splash) → Main Menu → Level 001 Stage 1 → one stage transition → Stage 2, using its own
 ##     save file (user://perf_save.json) so real progress is never touched;
 ##   - otherwise REPORT_AFTER_S seconds after start, in debug builds only.
-## If the flag file contains "complete" (debug builds only), the autoplay instead starts
+## Debug builds only (autoplay_request(): release builds never read the flag or the argument). If the flag file contains "complete", the autoplay instead starts
 ## Stage 5 and clears it, then stops on Level Complete: a device visual-QA shortcut to the
 ## end-of-level screens, still on the perf save.
 ## All times are µs since engine start (Time.get_ticks_usec()).
@@ -30,11 +30,20 @@ var _first_draw := false
 
 
 func _init() -> void:
-	autoplay = FileAccess.file_exists(AUTOPLAY_FLAG) or "--perf-autoplay" in OS.get_cmdline_user_args()
-	if FileAccess.file_exists(AUTOPLAY_FLAG) and OS.is_debug_build() \
-			and FileAccess.get_file_as_string(AUTOPLAY_FLAG).strip_edges() == "complete":
-		autoplay_mode = "complete"
+	var mode := autoplay_request(OS.is_debug_build(), AUTOPLAY_FLAG, OS.get_cmdline_user_args())
+	autoplay = mode != ""
+	autoplay_mode = mode if autoplay else "perf"
 	mark("perf_trace_init")
+
+
+## Which autoplay (if any) is requested. Release builds (debug == false) return "" without even
+## reading the flag file: no debug entry point exists in a release build.
+static func autoplay_request(debug: bool, flag_path: String, args: PackedStringArray) -> String:
+	if not debug:
+		return ""
+	if FileAccess.file_exists(flag_path):
+		return "complete" if FileAccess.get_file_as_string(flag_path).strip_edges() == "complete" else "perf"
+	return "perf" if "--perf-autoplay" in args else ""
 
 
 func _ready() -> void:
@@ -124,7 +133,7 @@ func report(reason: String = "") -> Dictionary:
 	return s
 
 
-## Autoplay driver, called by the launcher once it is ready.
+## Autoplay driver, called by the Main Menu (or the debug launcher) once it is ready.
 func run_autoplay() -> void:
 	if not autoplay:
 		return

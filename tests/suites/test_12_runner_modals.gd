@@ -28,7 +28,7 @@ func test_back_closes_settings_over_pause_first() -> void:
 	await frames(1)
 	r._modals[-1].settings_requested.emit()
 	await frames(2)
-	check(r.top_modal() is SettingsPanel, "settings on top of pause")
+	check(r.top_modal() is SettingsScreen, "settings on top of pause")
 	eq(r.modal_count(), 2, "two modals stacked")
 	await _back(r)
 	check(get_tree().paused, "Back closed Settings only — still paused (no gameplay behind a modal)")

@@ -167,7 +167,7 @@ func test_settings_apply_live_hud() -> void:
 
 
 func test_settings_panel_has_real_controls_only() -> void:
-	var sp := SettingsPanel.new().setup()
+	var sp := SettingsScreen.new().setup()
 	world.add_child(sp)
 	await frames(2)
 	var keys: Array = []
@@ -175,7 +175,7 @@ func test_settings_panel_has_real_controls_only() -> void:
 		if n.has_meta("setting_key"):
 			keys.append(n.get_meta("setting_key"))
 	for k in Settings.DEFAULTS:
-		if k == "language/use_device" or k == "language/locale" or k == "audio/mute_all":
+		if k == "language/use_device" or k == "language/locale" or k == "audio/mute_all" or k.begins_with("meta/"):
 			continue
 		check(k in keys, "settings panel exposes %s" % k)
 	for k in keys:

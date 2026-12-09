@@ -8,5 +8,5 @@ id = &"w05_pirate_islands"
 order = 5
 name_key = "world.w05.name"
 first_level = 81
-background = "res://design/assets/maps/w05_pirate_islands_bg.png"
+background = "res://art/maps/w05_pirate_islands_bg.jpg"
 theme_primary = Color(0.11764706, 0.56078434, 0.6901961, 1)

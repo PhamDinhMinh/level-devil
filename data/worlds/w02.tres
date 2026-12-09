@@ -8,5 +8,5 @@ id = &"w02_mystic_forest"
 order = 2
 name_key = "world.w02.name"
 first_level = 21
-background = "res://design/assets/maps/w02_mystic_forest_bg.png"
+background = "res://art/maps/w02_mystic_forest_bg.jpg"
 theme_primary = Color(0.16862746, 0.11372549, 0.23921569, 1)

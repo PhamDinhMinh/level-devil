@@ -8,5 +8,5 @@ id = &"w08_mechanical_city"
 order = 8
 name_key = "world.w08.name"
 first_level = 141
-background = "res://design/assets/maps/w08_mechanical_city_bg.png"
+background = "res://art/maps/w08_mechanical_city_bg.jpg"
 theme_primary = Color(0.16470589, 0.18431373, 0.21176471, 1)

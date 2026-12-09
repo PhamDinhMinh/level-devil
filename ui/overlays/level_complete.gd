@@ -1,6 +1,6 @@
 class_name LevelComplete
 extends Overlay
-## Level Complete (board 28): pips, deaths, time, unlock notice, Replay / Menu / Next.
+## Level Complete (board 28): pips, deaths, time, unlock notice, Replay / Back to Map / Next (or Coming Soon).
 
 signal next_requested
 signal replay_requested
@@ -33,8 +33,14 @@ func setup(level: int, deaths: int, time_ms: int, next_level: int) -> LevelCompl
 	v.add_child(un)
 	var row := Kit.hbox(10)
 	var replay := Kit.button(tr("result.replay"), "SecondaryButton", func() -> void: replay_requested.emit())
-	var menu := Kit.button(tr("result.menu"), "SecondaryButton", func() -> void: menu_requested.emit())
-	next_btn = Kit.button(tr("result.next"), "PrimaryButton", func() -> void: next_requested.emit())
+	var menu := Kit.button(tr("result.map"), "SecondaryButton", func() -> void: menu_requested.emit())
+	menu.name = "BackToMap"
+	# Next only when the next level has content; otherwise the button says Coming Soon and opens
+	# the Coming Soon screen (nothing is loaded).
+	var next_ok := WorldRegistry.is_playable(next_level)
+	next_btn = Kit.button(tr("result.next") if next_ok else tr("card.coming_soon"),
+		"PrimaryButton" if next_ok else "SecondaryButton", func() -> void: next_requested.emit())
+	next_btn.name = "Next"
 	for b in [replay, menu, next_btn]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(b)

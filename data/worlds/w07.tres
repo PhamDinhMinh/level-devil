@@ -8,5 +8,5 @@ id = &"w07_sky_kingdom"
 order = 7
 name_key = "world.w07.name"
 first_level = 121
-background = "res://design/assets/maps/w07_sky_kingdom_bg.png"
+background = "res://art/maps/w07_sky_kingdom_bg.jpg"
 theme_primary = Color(0.56078434, 0.78039217, 0.9411765, 1)

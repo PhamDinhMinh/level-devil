@@ -8,6 +8,7 @@ const LEVELS_DIR := "res://data/levels"
 
 var worlds: Array[WorldDef] = []
 var _level_cache := {}
+var _map := {}             ## MapData.load_all() result, parsed on first use.
 
 
 func _init() -> void:
@@ -98,3 +99,26 @@ func status(n: int) -> Dictionary:
 
 func is_playable(n: int) -> bool:
 	return is_released(n) and has_content(n) and SaveService.is_unlocked(n)
+
+
+## ---- Adventure Map data ------------------------------------------------------------------
+
+func map_data() -> Dictionary:
+	if _map.is_empty():
+		_map = MapData.load_all()
+	return _map
+
+
+func map_world(order: int) -> Dictionary:
+	return map_data().get("worlds", {}).get(order, {})
+
+
+func world_by_order(order: int) -> WorldDef:
+	for w in worlds:
+		if w.order == order:
+			return w
+	return null
+
+
+func world_count() -> int:
+	return worlds.size()

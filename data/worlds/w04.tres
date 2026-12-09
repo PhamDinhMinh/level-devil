@@ -8,5 +8,5 @@ id = &"w04_frozen_kingdom"
 order = 4
 name_key = "world.w04.name"
 first_level = 61
-background = "res://design/assets/maps/w04_frozen_kingdom_bg.png"
+background = "res://art/maps/w04_frozen_kingdom_bg.jpg"
 theme_primary = Color(0.22745098, 0.43137255, 0.64705884, 1)

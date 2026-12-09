@@ -1,7 +1,8 @@
 extends Control
-## Debug launcher (Phase 2): jump straight to any Level 001 stage, continue from save,
-## test the Level 002 guard, open settings, switch language, reset progress, debug overlay.
-## The full Main Menu / Adventure Map are Phase 3.
+## Debug launcher (debug builds only; Nav.allowed() refuses it in release, and the release entry
+## is the Main Menu): jump straight to any Level 001 stage, continue from save, test the
+## Level 002 guard, open settings, switch language, reset progress, debug overlay.
+## Opened with --launcher on the command line or from the Main Menu's DEBUG button.
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -81,7 +82,7 @@ func _rebuild() -> void:
 	right.custom_minimum_size = Vector2(250, 0)
 	cols.add_child(right)
 	right.add_child(Kit.button(tr("launcher.settings"), "SecondaryButton", func() -> void:
-		add_child(SettingsPanel.new().setup())))
+		add_child(SettingsScreen.new().setup())))
 	var langs := Kit.hbox(6)
 	for code in Locale.available:
 		var c: String = code
@@ -107,16 +108,16 @@ func _rebuild() -> void:
 	right.add_child(ver)
 
 
-## Android Back (quit_on_go_back is off) / Esc: close the top panel first. Only Android Back
-## quits from the bare launcher (Esc on desktop does nothing there).
-func handle_back(quit_if_empty: bool = false) -> bool:
+## Android Back (quit_on_go_back is off) / Esc: close the top panel first. Android Back on the
+## bare launcher goes to the Main Menu (Esc on desktop does nothing there).
+func handle_back(to_menu_if_empty: bool = false) -> bool:
 	for i in range(get_child_count() - 1, -1, -1):
 		var c := get_child(i)
 		if c is Overlay and not c.is_queued_for_deletion():
 			c.close()
 			return true
-	if quit_if_empty:
-		Game.quit_game()
+	if to_menu_if_empty and not Nav.busy:
+		Nav.goto(&"main_menu")
 	return false
 
 

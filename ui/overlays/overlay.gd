@@ -16,6 +16,12 @@ func close() -> void:
 	queue_free()
 
 
+## Back / Esc while this overlay is on top. Default: close it. Override where Back means
+## something else (e.g. a step back inside the overlay).
+func back() -> void:
+	close()
+
+
 ## Focus the default control (keyboard / gamepad); subclasses set default_focus.
 var default_focus: Control
 

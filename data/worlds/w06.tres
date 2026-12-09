@@ -8,5 +8,5 @@ id = &"w06_volcano_land"
 order = 6
 name_key = "world.w06.name"
 first_level = 101
-background = "res://design/assets/maps/w06_volcano_land_bg.png"
+background = "res://art/maps/w06_volcano_land_bg.jpg"
 theme_primary = Color(0.16470589, 0.101960786, 0.07058824, 1)

@@ -21,6 +21,7 @@ const TRANSITION_OUT := 0.2
 const BANNER_TIME := 0.4
 const TRANSITION_IN := 0.2
 
+var _warmed_next := ""          ## Next stage warmed in the background (released on exit).
 var level := 1
 var def: LevelDef
 var stage_index := 1
@@ -114,7 +115,8 @@ func load_stage(i: int) -> void:
 	# Warm the NEXT stage of this level in the background so the transition frame does not
 	# block on load() (measured 38 ms on device). One stage ahead only — never whole levels.
 	if i < def.stage_count() and def.stages[i].has_content():
-		warm_scene(def.stages[i].scene)
+		_warmed_next = def.stages[i].scene
+		warm_scene(_warmed_next)
 	stage.cleared.connect(_on_stage_cleared)
 	stage.player_died.connect(_on_player_died)
 	stage.respawned.connect(func(_s: Stage, _ms: float) -> void: hud.show_retry_hint(false))
@@ -126,22 +128,19 @@ func load_stage(i: int) -> void:
 	stage_loaded.emit(stage)
 
 
+## Leaving gameplay before the warmed next stage was used: release its loader request.
+func _exit_tree() -> void:
+	Assets.release(_warmed_next)
+
+
 ## Background (threaded) load of a scene; no-op if it is already cached or requested.
 static func warm_scene(path: String) -> void:
-	if path == "" or ResourceLoader.has_cached(path):
-		return
-	if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-		ResourceLoader.load_threaded_request(path, "PackedScene")
+	Assets.warm(path, "PackedScene")
 
 
 ## Gets a scene: from the threaded request if one exists (waits for it), else a normal load().
 static func fetch_scene(path: String) -> PackedScene:
-	var st := ResourceLoader.load_threaded_get_status(path)
-	if st == ResourceLoader.THREAD_LOAD_IN_PROGRESS or st == ResourceLoader.THREAD_LOAD_LOADED:
-		var r := ResourceLoader.load_threaded_get(path) as PackedScene
-		if r:
-			return r
-	return load(path) as PackedScene
+	return Assets.fetch(path) as PackedScene
 
 
 ## First frame where the player of stage i can actually be controlled.
@@ -212,7 +211,7 @@ func _complete_level() -> void:
 	var lc := LevelComplete.new().setup(level, SaveService.deaths(level), ms, level + 1)
 	lc.next_requested.connect(func() -> void: Game.play_level(level + 1))
 	lc.replay_requested.connect(func() -> void: Game.play_level(level, 1))
-	lc.menu_requested.connect(Game.goto_launcher)
+	lc.menu_requested.connect(func() -> void: Nav.exit_gameplay(level, true))
 	_open(lc)
 	level_completed.emit(level)
 
@@ -220,7 +219,7 @@ func _complete_level() -> void:
 func _show_coming_soon(n: int) -> void:
 	hud.visible = false
 	var cs := ComingSoon.new().setup(n)
-	cs.back_requested.connect(Game.goto_launcher)
+	cs.back_requested.connect(func() -> void: Nav.exit_gameplay(level))
 	_open(cs)
 	coming_soon_shown.emit(n)
 
@@ -229,6 +228,11 @@ func _show_coming_soon(n: int) -> void:
 func _open(o: Overlay) -> void:
 	for m in _modals.duplicate():
 		_close_modal(m)
+	_push(o)
+
+
+## Used by overlays that stack a child dialog (Settings → Reset Settings confirm).
+func push_modal(o: Overlay) -> void:
 	_push(o)
 
 
@@ -287,7 +291,7 @@ func pause() -> void:
 	pm.restart_requested.connect(func() -> void:
 		resume()
 		restart_stage())
-	pm.settings_requested.connect(func() -> void: _push(SettingsPanel.new().setup()))
+	pm.settings_requested.connect(func() -> void: _push(SettingsScreen.new().setup("general", false)))
 	pm.exit_requested.connect(_confirm_exit)
 	_push(pm)
 
@@ -295,7 +299,7 @@ func pause() -> void:
 ## Closes the pause menu and everything stacked on it, then unpauses.
 func resume() -> void:
 	for m in _modals.duplicate():
-		if m is PauseMenu or m is SettingsPanel or m is ConfirmDialog:
+		if m is PauseMenu or m is SettingsScreen or m is ConfirmDialog:
 			_close_modal(m)
 	if not _modals.is_empty():
 		return
@@ -315,19 +319,19 @@ func _confirm_exit() -> void:
 		tr("dialog.stay"), tr("dialog.exit"), func() -> void:
 			_store_run_time()
 			SaveService.flush()
-			Game.goto_launcher(), "SecondaryButton")
+			Nav.exit_gameplay(level), "SecondaryButton")
 	_push(d)
 
 
 ## Back / Esc / gamepad Start: the top modal handles it first.
 func handle_back() -> void:
 	var top := top_modal()
-	if top is SettingsPanel or top is ConfirmDialog:
+	if top is SettingsScreen or top is ConfirmDialog:
 		top.close()
 	elif top is PauseMenu:
 		resume()
 	elif top is LevelComplete or top is ComingSoon:
-		Game.goto_launcher()
+		Nav.exit_gameplay(level, top is LevelComplete)
 	else:
 		pause()
 

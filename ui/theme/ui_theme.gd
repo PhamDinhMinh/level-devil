@@ -17,7 +17,10 @@ const C := {
 }
 
 const BUTTON_RADIUS := 10
-const FOCUS_RING := 2
+## Controls whose default-theme focus outline is replaced by StyleBoxEmpty (no visible focus
+## ring anywhere; focus itself still works for keyboard / gamepad / modal stack).
+const FOCUS_FREE_TYPES := ["CheckButton", "CheckBox", "HSlider", "VSlider", "OptionButton",
+	"LineEdit", "ItemList", "Tree", "TabBar", "ScrollContainer", "MenuButton", "LinkButton"]
 const BUTTON_VARIATIONS := ["Button", "PrimaryButton", "SecondaryButton", "DangerButton", "SuccessButton"]
 const BUTTON_STATES := ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]
 ## Touch screens have no hover, but touch-to-mouse emulation leaves the last tapped button
@@ -122,6 +125,9 @@ static func build(code: String, touch: int = -1) -> Theme:
 	t.set_stylebox("grabber_area_highlight", "HSlider", fill)
 	# Scroll
 	t.set_stylebox("panel", "ScrollContainer", StyleBoxEmpty.new())
+	# No focus ring on any control (design decision, FLAT_UI_GUIDELINES.md).
+	for ty in FOCUS_FREE_TYPES:
+		t.set_stylebox("focus", ty, StyleBoxEmpty.new())
 	return t
 
 
@@ -139,7 +145,8 @@ static func _box(bg: Color, border: Color, bw: int, radius: int, min_h: int = 0)
 
 ## Flat buttons (docs/FLAT_UI_GUIDELINES.md): one filled rounded rect, no bottom base, no shadow,
 ## no bevel. Every state keeps the same margins, so the label never moves. Pressed = a slightly
-## darker fill; focus = an outside ring that does not change the layout; disabled = muted fill.
+## darker fill; focus = StyleBoxEmpty (no visible ring; focus logic unchanged); disabled = muted
+## fill and label. Hover only on desktop.
 static func _button(t: Theme, type: String, bg: Color, fg: Color, code: String, touch: bool) -> void:
 	if type != "Button":
 		t.set_type_variation(type, "Button")
@@ -152,12 +159,7 @@ static func _button(t: Theme, type: String, bg: Color, fg: Color, code: String, 
 		hover.bg_color = bg.lightened(0.08)
 	var pressed := normal.duplicate() as StyleBoxFlat
 	pressed.bg_color = bg.darkened(0.14)
-	var focus := normal.duplicate() as StyleBoxFlat
-	focus.draw_center = false
-	focus.border_color = C.ui_text
-	focus.set_border_width_all(FOCUS_RING)
-	focus.set_expand_margin_all(FOCUS_RING + 1)
-	focus.set_corner_radius_all(BUTTON_RADIUS + FOCUS_RING + 1)
+	var focus := StyleBoxEmpty.new()
 	var disabled := normal.duplicate() as StyleBoxFlat
 	disabled.bg_color = bg.lerp(C.ui_surface, 0.65)
 	t.set_stylebox("normal", type, normal)

@@ -1,6 +1,7 @@
 extends TestSuite
 ## Phase 2.1 Flat UI (docs/FLAT_UI_GUIDELINES.md): no bottom base, bevel or shadow on any button
-## state, no content shift when pressed, a visible focus ring, and a distinct disabled state.
+## state, no content shift when pressed, a distinct disabled state. Phase 3: no visible focus ring
+## anywhere (StyleBoxEmpty), while keyboard / gamepad focus still works.
 
 
 func _flat(sb: StyleBox) -> StyleBoxFlat:
@@ -13,6 +14,8 @@ func test_theme_buttons_are_flat() -> void:
 		var normal := _flat(t.get_stylebox("normal", v))
 		check(normal != null, "%s normal is a StyleBoxFlat" % v)
 		for st in UiTheme.BUTTON_STATES:
+			if st == "focus":
+				continue
 			var sb := _flat(t.get_stylebox(st, v))
 			if not check(sb != null, "%s.%s exists" % [v, st]):
 				continue
@@ -23,13 +26,11 @@ func test_theme_buttons_are_flat() -> void:
 			# Same content box in every state → the label never moves when pressed/hovered.
 			for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
 				eq(sb.get_content_margin(side), normal.get_content_margin(side), "%s.%s: content margin %d unchanged" % [v, st, side])
-			eq(sb.corner_radius_top_left if st != "focus" else UiTheme.BUTTON_RADIUS, UiTheme.BUTTON_RADIUS, "%s.%s: radius kept" % [v, st])
+			eq(sb.corner_radius_top_left, UiTheme.BUTTON_RADIUS, "%s.%s: radius kept" % [v, st])
 		var pressed := _flat(t.get_stylebox("pressed", v))
 		check(pressed.bg_color != normal.bg_color, "%s: pressed state changes colour" % v)
 		eq(pressed.border_width_top, 0, "%s: pressed has no border" % v)
-		var focus := _flat(t.get_stylebox("focus", v))
-		check(not focus.draw_center and focus.border_width_top >= 2, "%s: focus ring ≥ 2 px" % v)
-		check(focus.expand_margin_top > 0, "%s: focus ring drawn outside (no layout change)" % v)
+		check(t.get_stylebox("focus", v) is StyleBoxEmpty, "%s: focus draws nothing (no ring)" % v)
 		var dis := _flat(t.get_stylebox("disabled", v))
 		check(dis.bg_color != normal.bg_color, "%s: disabled fill differs" % v)
 		check(t.get_color("font_disabled_color", v).a < 0.6, "%s: disabled label muted" % v)
@@ -86,3 +87,25 @@ func test_touch_theme_has_no_sticky_hover() -> void:
 		check(_flat(t.get_stylebox("pressed", v)).bg_color != n.bg_color, "%s: touch still shows pressed" % v)
 	var d := UiTheme.build("en", 0)
 	check(_flat(d.get_stylebox("hover", "PrimaryButton")).bg_color != _flat(d.get_stylebox("normal", "PrimaryButton")).bg_color, "desktop keeps a hover highlight")
+
+
+func test_no_focus_ring_on_any_control_type() -> void:
+	var t: Theme = Game.ui_theme
+	for ty in UiTheme.FOCUS_FREE_TYPES:
+		check(t.get_stylebox("focus", ty) is StyleBoxEmpty, "%s: focus draws nothing" % ty)
+	# The engine default theme is merged with ours, so controls outside our tree get it too.
+	for ty in ["Button", "CheckButton", "HSlider"]:
+		check(ThemeDB.get_default_theme().get_stylebox("focus", ty) is StyleBoxEmpty, "default theme %s focus empty" % ty)
+
+
+func test_focus_navigation_still_works_without_ring() -> void:
+	var d := ConfirmDialog.make("T", "B", "Cancel", "OK", func() -> void: pass)
+	world.add_child(d)
+	await frames(3)
+	eq(get_viewport().gui_get_focus_owner(), d.cancel_btn, "dialog still gives focus to the safe button")
+	var right := d.cancel_btn.find_valid_focus_neighbor(SIDE_RIGHT)
+	eq(right, d.confirm_btn, "keyboard / gamepad neighbour still resolves (right → confirm)")
+	d.confirm_btn.grab_focus()
+	await frames(1)
+	eq(get_viewport().gui_get_focus_owner(), d.confirm_btn, "focus moves")
+	d.queue_free()

@@ -20,11 +20,13 @@ const DEFAULTS := {
 	"gameplay/show_deaths": true,
 	"gameplay/show_stage_progress": true,
 	"graphics/fps_limit": 60,
+	"graphics/map_animation": true,
 	"controls/handedness": "right",
 	"controls/button_size": 100,
 	"controls/button_opacity": 70,
 	"language/use_device": true,
 	"language/locale": "en",
+	"meta/language_picked": false,   ## Internal: first-run language picker answered. Not a control.
 }
 const RANGES := {
 	"audio/master_volume": [0, 100], "audio/music_volume": [0, 100], "audio/sfx_volume": [0, 100],
@@ -87,9 +89,11 @@ func set_value(key: String, value: Variant, persist: bool = true) -> void:
 	changed.emit(key, v)
 
 
+## Settings → Other → Reset Settings. Progress is untouched; internal meta/ flags are kept.
 func reset_to_defaults() -> void:
 	for key in DEFAULTS:
-		set_value(key, DEFAULTS[key], false)
+		if not key.begins_with("meta/"):
+			set_value(key, DEFAULTS[key], false)
 	save()
 
 

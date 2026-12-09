@@ -11,16 +11,20 @@ var insets := Rect2()            ## left, top, right, bottom safe insets (as pos
 var buttons := {}                ## action -> Rect2 (viewport coords)
 var _touch_action := {}          ## touch index -> action
 var _pressed := {}               ## action -> true
+var interactive := true          ## false = display only (Settings layout preview).
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	Settings.changed.connect(func(k: String, _v: Variant) -> void:
-		if k.begins_with("controls/"):
-			layout_buttons())
+	Settings.changed.connect(_on_setting_changed)   # method callable: auto-disconnected when freed
 	resized.connect(layout_buttons)
 	layout_buttons()
+
+
+func _on_setting_changed(k: String, _v: Variant) -> void:
+	if k.begins_with("controls/"):
+		layout_buttons()
 
 
 func layout_buttons() -> void:
@@ -46,7 +50,7 @@ func layout_buttons() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree():
+	if not interactive or not is_visible_in_tree():
 		return
 	if event is InputEventScreenTouch:
 		if event.pressed:
