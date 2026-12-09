@@ -25,5 +25,4 @@ func _draw() -> void:
 			c = UiTheme.C.gold
 		elif i < done:
 			c = UiTheme.C.green
-		draw_rect(r, c)
-		draw_rect(Rect2(r.position + Vector2(0, 7), Vector2(26, 3)), Color(0, 0, 0, 0.25))
+		draw_rect(r, c)   # flat: no dark base strip

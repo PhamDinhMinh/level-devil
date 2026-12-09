@@ -16,6 +16,11 @@ const C := {
 	"tech_safe": Color("#39FF14"), "tech_spawn": Color("#4FA3FF"),
 }
 
+const BUTTON_RADIUS := 10
+const FOCUS_RING := 2
+const BUTTON_VARIATIONS := ["Button", "PrimaryButton", "SecondaryButton", "DangerButton", "SuccessButton"]
+const BUTTON_STATES := ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]
+
 static var _fonts := {}
 
 
@@ -73,18 +78,16 @@ static func build(code: String) -> Theme:
 	t.set_color("font_color", "PixelLabel", C.ui_text_muted)
 	# Panels
 	var panel := _box(C.ui_surface, C.ui_border, 3, 18)
-	panel.shadow_color = Color(0, 0, 0, 0.67)
-	panel.shadow_offset = Vector2(0, 8)
 	panel.content_margin_left = 22; panel.content_margin_right = 22
 	panel.content_margin_top = 18; panel.content_margin_bottom = 18
 	t.set_stylebox("panel", "PanelContainer", panel)
 	t.set_stylebox("panel", "Panel", panel)
 	# Buttons
-	_button(t, "Button", C.ui_surface_2, C.ui_border, C.ui_text, code)
-	_button(t, "PrimaryButton", C.gold, C.gold_dark, C.ui_text_dark, code)
-	_button(t, "SecondaryButton", C.ui_surface_2, C.ui_border, C.ui_text, code)
-	_button(t, "DangerButton", C.red, C.red_dark, Color.WHITE, code)
-	_button(t, "SuccessButton", C.green, C.green_dark, C.ui_text_dark, code)
+	_button(t, "Button", C.ui_surface_2, C.ui_text, code)
+	_button(t, "PrimaryButton", C.gold, C.ui_text_dark, code)
+	_button(t, "SecondaryButton", C.ui_surface_2, C.ui_text, code)
+	_button(t, "DangerButton", C.red, Color.WHITE, code)
+	_button(t, "SuccessButton", C.green, C.ui_text_dark, code)
 	# Check / slider
 	t.set_color("font_color", "CheckButton", C.ui_text)
 	t.set_font("font", "CheckButton", font("body", code))
@@ -110,32 +113,37 @@ static func _box(bg: Color, border: Color, bw: int, radius: int, min_h: int = 0)
 	return s
 
 
-static func _button(t: Theme, type: String, bg: Color, bevel: Color, fg: Color, code: String) -> void:
+## Flat buttons (docs/FLAT_UI_GUIDELINES.md): one filled rounded rect, no bottom base, no shadow,
+## no bevel. Every state keeps the same margins, so the label never moves. Pressed = a slightly
+## darker fill; focus = an outside ring that does not change the layout; disabled = muted fill.
+static func _button(t: Theme, type: String, bg: Color, fg: Color, code: String) -> void:
 	if type != "Button":
 		t.set_type_variation(type, "Button")
-	var normal := _box(bg, bevel, 0, 10)
-	normal.border_width_bottom = 4
+	var normal := _box(bg, Color(0, 0, 0, 0), 0, BUTTON_RADIUS)
 	normal.content_margin_left = 18; normal.content_margin_right = 18
-	normal.content_margin_top = 10; normal.content_margin_bottom = 12
+	normal.content_margin_top = 11; normal.content_margin_bottom = 11
+	normal.anti_aliasing = true
 	var hover := normal.duplicate() as StyleBoxFlat
 	hover.bg_color = bg.lightened(0.08)
 	var pressed := normal.duplicate() as StyleBoxFlat
-	pressed.border_width_bottom = 1
-	pressed.content_margin_top = 13
-	pressed.bg_color = bg.darkened(0.06)
+	pressed.bg_color = bg.darkened(0.14)
 	var focus := normal.duplicate() as StyleBoxFlat
 	focus.draw_center = false
 	focus.border_color = C.ui_text
-	focus.set_border_width_all(2)
+	focus.set_border_width_all(FOCUS_RING)
+	focus.set_expand_margin_all(FOCUS_RING + 1)
+	focus.set_corner_radius_all(BUTTON_RADIUS + FOCUS_RING + 1)
 	var disabled := normal.duplicate() as StyleBoxFlat
-	disabled.bg_color = bg.darkened(0.45)
+	disabled.bg_color = bg.lerp(C.ui_surface, 0.65)
 	t.set_stylebox("normal", type, normal)
 	t.set_stylebox("hover", type, hover)
 	t.set_stylebox("pressed", type, pressed)
+	t.set_stylebox("hover_pressed", type, pressed)
 	t.set_stylebox("focus", type, focus)
 	t.set_stylebox("disabled", type, disabled)
-	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
 		t.set_color(k, type, fg)
-	t.set_color("font_disabled_color", type, fg.darkened(0.4))
+	t.set_color("font_disabled_color", type, Color(fg, 0.45))
+	t.set_color("icon_disabled_color", type, Color(1, 1, 1, 0.45))
 	t.set_font("font", type, font("display", code))
 	t.set_font_size("font_size", type, 18)
