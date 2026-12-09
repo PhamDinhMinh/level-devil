@@ -75,3 +75,14 @@ func test_hud_icon_buttons_flat() -> void:
 		var sb := b.get_theme_stylebox("normal") as StyleBoxFlat
 		eq(sb.border_width_bottom, 0, "HUD %s: no bottom base" % b.name)
 		check(sb.shadow_size == 0, "HUD %s: no shadow" % b.name)
+
+
+func test_touch_theme_has_no_sticky_hover() -> void:
+	var t := UiTheme.build("en", 1)
+	for v in UiTheme.BUTTON_VARIATIONS:
+		var n := _flat(t.get_stylebox("normal", v))
+		var h := _flat(t.get_stylebox("hover", v))
+		eq(h.bg_color, n.bg_color, "%s: touch hover = normal (no stuck highlight after a tap)" % v)
+		check(_flat(t.get_stylebox("pressed", v)).bg_color != n.bg_color, "%s: touch still shows pressed" % v)
+	var d := UiTheme.build("en", 0)
+	check(_flat(d.get_stylebox("hover", "PrimaryButton")).bg_color != _flat(d.get_stylebox("normal", "PrimaryButton")).bg_color, "desktop keeps a hover highlight")

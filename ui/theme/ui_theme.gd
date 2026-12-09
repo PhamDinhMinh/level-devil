@@ -20,6 +20,11 @@ const BUTTON_RADIUS := 10
 const FOCUS_RING := 2
 const BUTTON_VARIATIONS := ["Button", "PrimaryButton", "SecondaryButton", "DangerButton", "SuccessButton"]
 const BUTTON_STATES := ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]
+## Touch screens have no hover, but touch-to-mouse emulation leaves the last tapped button
+## "hovered" (seen on the Android device). On mobile, hover looks like normal. No static var
+## here: a script with static state stays referenced at exit (leak warnings).
+static func touch_ui() -> bool:
+	return OS.has_feature("mobile")
 
 
 
@@ -79,7 +84,9 @@ static func _catalog_pixel(code: String) -> bool:
 	return code == "en"
 
 
-static func build(code: String) -> Theme:
+## touch: 1 = touch theme, 0 = desktop theme, -1 = decide from the platform (touch_ui()).
+static func build(code: String, touch: int = -1) -> Theme:
+	var is_touch := touch_ui() if touch < 0 else touch == 1
 	var t := Theme.new()
 	t.default_font = font("body", code)
 	t.default_font_size = 15
@@ -100,11 +107,11 @@ static func build(code: String) -> Theme:
 	t.set_stylebox("panel", "PanelContainer", panel)
 	t.set_stylebox("panel", "Panel", panel)
 	# Buttons
-	_button(t, "Button", C.ui_surface_2, C.ui_text, code)
-	_button(t, "PrimaryButton", C.gold, C.ui_text_dark, code)
-	_button(t, "SecondaryButton", C.ui_surface_2, C.ui_text, code)
-	_button(t, "DangerButton", C.red, Color.WHITE, code)
-	_button(t, "SuccessButton", C.green, C.ui_text_dark, code)
+	_button(t, "Button", C.ui_surface_2, C.ui_text, code, is_touch)
+	_button(t, "PrimaryButton", C.gold, C.ui_text_dark, code, is_touch)
+	_button(t, "SecondaryButton", C.ui_surface_2, C.ui_text, code, is_touch)
+	_button(t, "DangerButton", C.red, Color.WHITE, code, is_touch)
+	_button(t, "SuccessButton", C.green, C.ui_text_dark, code, is_touch)
 	# Check / slider
 	t.set_color("font_color", "CheckButton", C.ui_text)
 	t.set_font("font", "CheckButton", font("body", code))
@@ -133,7 +140,7 @@ static func _box(bg: Color, border: Color, bw: int, radius: int, min_h: int = 0)
 ## Flat buttons (docs/FLAT_UI_GUIDELINES.md): one filled rounded rect, no bottom base, no shadow,
 ## no bevel. Every state keeps the same margins, so the label never moves. Pressed = a slightly
 ## darker fill; focus = an outside ring that does not change the layout; disabled = muted fill.
-static func _button(t: Theme, type: String, bg: Color, fg: Color, code: String) -> void:
+static func _button(t: Theme, type: String, bg: Color, fg: Color, code: String, touch: bool) -> void:
 	if type != "Button":
 		t.set_type_variation(type, "Button")
 	var normal := _box(bg, Color(0, 0, 0, 0), 0, BUTTON_RADIUS)
@@ -141,7 +148,8 @@ static func _button(t: Theme, type: String, bg: Color, fg: Color, code: String) 
 	normal.content_margin_top = 11; normal.content_margin_bottom = 11
 	normal.anti_aliasing = true
 	var hover := normal.duplicate() as StyleBoxFlat
-	hover.bg_color = bg.lightened(0.08)
+	if not touch:
+		hover.bg_color = bg.lightened(0.08)
 	var pressed := normal.duplicate() as StyleBoxFlat
 	pressed.bg_color = bg.darkened(0.14)
 	var focus := normal.duplicate() as StyleBoxFlat
