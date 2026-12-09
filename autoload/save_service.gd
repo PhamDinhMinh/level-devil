@@ -122,7 +122,9 @@ func _read(p: String) -> Variant:
 
 func _max_levels() -> int:
 	var reg := get_node_or_null("/root/WorldRegistry")
-	return reg.total_levels() if reg and reg.has_method("total_levels") else MAX_LEVELS_FALLBACK
+	var n: int = reg.total_levels() if reg and reg.has_method("total_levels") else 0
+	# Unknown count (registry missing or empty) must never drop saved levels.
+	return n if n > 0 else MAX_LEVELS_FALLBACK
 
 
 ## Keep only well-formed entries and make them consistent; never crash on a hand-edited or

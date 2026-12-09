@@ -47,6 +47,10 @@ func _list(dir: String) -> PackedStringArray:
 
 
 func total_levels() -> int:
+	# SaveService (an earlier autoload) validates the save before this node's _ready runs.
+	# Load on demand so the count is never 0 just because of autoload order.
+	if worlds.is_empty():
+		reload()
 	var n := 0
 	for w in worlds:
 		n += w.level_count

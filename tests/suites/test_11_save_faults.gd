@@ -204,3 +204,23 @@ func test_duplicate_stage_completion_saves_once() -> void:
 		SaveService.complete_stage(1, i, 5)
 	check(not SaveService.complete_stage(1, 5, 5), "duplicate level completion changes nothing")
 	eq(int(SaveService.data.current_level), 2, "current level advanced once")
+
+
+## Found on the Android device: SaveService is an earlier autoload than WorldRegistry, so at boot
+## the save was validated against 0 known levels and every level entry was dropped (deaths 57 in
+## the file, 0 on screen). Reproduce that boot state: registry not loaded yet.
+func test_load_before_registry_ready_keeps_progress() -> void:
+	_write(SAVE, '{"version": 2, "current_level": 2, "levels": {"1": {"stages_done": 5, "completed": true, "deaths": 57, "best_time_ms": 61000}, "2": {"stages_done": 3, "completed": false, "deaths": 4}}, "chests": [1], "total_deaths": 61}')
+	WorldRegistry.worlds.clear()
+	SaveService.load_save(SAVE)
+	check(not WorldRegistry.worlds.is_empty(), "registry loaded on demand")
+	var dropped := SaveService.validation_fixes.filter(func(f: String) -> bool: return f.begins_with("dropped level"))
+	check(dropped.is_empty(), "no level entries dropped", SaveService.validation_fixes)
+	eq(SaveService.deaths(1), 57, "level 1 deaths kept")
+	check(SaveService.is_completed(1), "level 1 still completed")
+	eq(SaveService.stages_done(2), 3, "level 2 progress kept")
+	eq(int(SaveService.data.current_level), 2, "current level 2")
+	eq(SaveService.best_time_ms(1), 61000, "best time kept")
+	check(SaveService.flush(), "save after boot-order load")
+	eq(int(_disk().levels["1"].deaths), 57, "file still holds the progress after the next save")
+
