@@ -17,7 +17,18 @@ var auto_pause_on_focus_loss := true   ## QA capture turns this off (its window 
 var pending_stage := 0     ## 0 = resume from save.
 
 
+func _init() -> void:
+	PerfTrace.mark("game_init")
+
+
 func _ready() -> void:
+	var _pt0 := Time.get_ticks_usec()
+	_ready_body()
+	PerfTrace.span("game_ready", Time.get_ticks_usec() - _pt0)
+	PerfTrace.mark("game_ready")
+
+
+func _ready_body() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().auto_accept_quit = false   # quit through quit_game() for an orderly shutdown
 	_setup_input()
@@ -136,14 +147,16 @@ func play_level(level: int, stage: int = 0) -> void:
 	pending_level = level
 	pending_stage = stage
 	get_tree().paused = false
-	get_tree().change_scene_to_file(LEVEL_SCENE)
+	get_tree().change_scene_to_packed(LevelRunner.fetch_scene(LEVEL_SCENE))
 
 
 ## Theme inheritance stops at non-Control parents (HUD/overlays live under CanvasLayers and the
 ## LevelRunner Node), so the built theme is also merged into the engine default theme and the
 ## fallback font is set: every Control gets the design tokens wherever it sits in the tree.
 func _rebuild_theme(code: String) -> void:
+	var t0 := Time.get_ticks_usec()
 	ui_theme = UiTheme.build(code)
+	PerfTrace.span("theme_build", Time.get_ticks_usec() - t0)
 	get_tree().root.theme = ui_theme
 	ThemeDB.get_default_theme().merge_with(ui_theme)
 	ThemeDB.get_default_theme().default_font = ui_theme.default_font

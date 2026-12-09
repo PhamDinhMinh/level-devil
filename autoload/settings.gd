@@ -39,7 +39,18 @@ var path: String = DEFAULT_PATH
 var _cfg := ConfigFile.new()
 
 
+func _init() -> void:
+	PerfTrace.mark("settings_init")
+
+
 func _ready() -> void:
+	var _pt0 := Time.get_ticks_usec()
+	_ready_body()
+	PerfTrace.span("settings_ready", Time.get_ticks_usec() - _pt0)
+	PerfTrace.mark("settings_ready")
+
+
+func _ready_body() -> void:
 	load_settings()
 
 

@@ -13,7 +13,18 @@ var current: String = FALLBACK
 var _translations := {}
 
 
+func _init() -> void:
+	PerfTrace.mark("locale_init")
+
+
 func _ready() -> void:
+	var _pt0 := Time.get_ticks_usec()
+	_ready_body()
+	PerfTrace.span("locale_ready", Time.get_ticks_usec() - _pt0)
+	PerfTrace.mark("locale_ready")
+
+
+func _ready_body() -> void:
 	_load_catalog()
 	Settings.changed.connect(_on_setting_changed)
 	apply_from_settings()

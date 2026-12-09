@@ -32,7 +32,22 @@ var _dirty := false
 var _premigration_copy_pending := false
 
 
+func _init() -> void:
+	PerfTrace.mark("save_init")
+
+
 func _ready() -> void:
+	var _pt0 := Time.get_ticks_usec()
+	_ready_body()
+	PerfTrace.span("save_ready", Time.get_ticks_usec() - _pt0)
+	PerfTrace.mark("save_ready")
+
+
+func _ready_body() -> void:
+	if PerfTrace.autoplay:   # perf runs never touch the real save
+		path = PerfTrace.PERF_SAVE
+		for sfx in ["", ".bak", ".tmp"]:
+			_remove(path + sfx)
 	load_save()
 
 

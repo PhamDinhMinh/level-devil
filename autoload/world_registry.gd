@@ -10,7 +10,18 @@ var worlds: Array[WorldDef] = []
 var _level_cache := {}
 
 
+func _init() -> void:
+	PerfTrace.mark("world_registry_init")
+
+
 func _ready() -> void:
+	var _pt0 := Time.get_ticks_usec()
+	_ready_body()
+	PerfTrace.span("world_registry_ready", Time.get_ticks_usec() - _pt0)
+	PerfTrace.mark("world_registry_ready")
+
+
+func _ready_body() -> void:
 	reload()
 
 

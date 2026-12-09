@@ -21,7 +21,18 @@ var _music: AudioStreamPlayer
 var played_count := {}   ## For tests / debugging.
 
 
+func _init() -> void:
+	PerfTrace.mark("audio_init")
+
+
 func _ready() -> void:
+	var _pt0 := Time.get_ticks_usec()
+	_ready_body()
+	PerfTrace.span("audio_ready", Time.get_ticks_usec() - _pt0)
+	PerfTrace.mark("audio_ready")
+
+
+func _ready_body() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_ensure_bus("Music")
 	_ensure_bus("SFX")

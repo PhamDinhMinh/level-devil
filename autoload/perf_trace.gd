@@ -1,0 +1,139 @@
+extends Node
+## Startup / frame-time instrumentation (Phase 2.1 cold-start investigation). First autoload.
+## Always records a few timestamps and the wall time of the first FRAME_CAP frames (cheap:
+## one array append per frame), then stops. Prints one "PERF_TRACE {json}" line (logcat on
+## Android, stdout on desktop) and writes user://perf_trace.json:
+##   - when the autoplay run ends (flag file user://perf_autoplay exists, or --perf-autoplay):
+##     boot → launcher → Level 001 Stage 1 → one stage transition → Stage 2, using its own
+##     save file (user://perf_save.json) so real progress is never touched;
+##   - otherwise REPORT_AFTER_S seconds after start, in debug builds only.
+## All times are µs since engine start (Time.get_ticks_usec()).
+
+const FRAME_CAP := 900
+const SLOW_FRAME_US := 33_334      ## > 2 frames at 60 FPS.
+const REPORT_AFTER_S := 10.0
+const AUTOPLAY_FLAG := "user://perf_autoplay"
+const PERF_SAVE := "user://perf_save.json"
+
+var autoplay := false
+var marks: Array = []              ## [name, usec, frame]
+var spans := {}                    ## name → usec
+var frame_us: PackedInt64Array = []
+var frame_at: PackedInt64Array = []
+var _last := 0
+var _reported := false
+var _first_draw := false
+
+
+func _init() -> void:
+	autoplay = FileAccess.file_exists(AUTOPLAY_FLAG) or "--perf-autoplay" in OS.get_cmdline_user_args()
+	mark("perf_trace_init")
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	process_priority = -1000
+	RenderingServer.frame_post_draw.connect(_on_post_draw)
+	if not autoplay and OS.is_debug_build():
+		get_tree().create_timer(REPORT_AFTER_S, true, false, true).timeout.connect(report.bind("timer"))
+
+
+func mark(n: String) -> void:
+	marks.append([n, Time.get_ticks_usec(), Engine.get_process_frames()])
+
+
+func span(n: String, usec: int) -> void:
+	spans[n] = spans.get(n, 0) + usec
+
+
+func _on_post_draw() -> void:
+	if not _first_draw:
+		_first_draw = true
+		mark("first_frame_drawn")
+
+
+func _process(_d: float) -> void:
+	var now := Time.get_ticks_usec()
+	if _last > 0 and frame_us.size() < FRAME_CAP:
+		frame_us.append(now - _last)
+		frame_at.append(now)
+	_last = now
+
+
+func _mark_before(t: int) -> String:
+	var best := "start"
+	for m in marks:
+		if m[1] <= t:
+			best = m[0]
+	return best
+
+
+func summary() -> Dictionary:
+	var sorted := Array(frame_us)
+	sorted.sort()
+	var n := sorted.size()
+	var pct := func(p: float) -> float: return sorted[clampi(int(ceil(p * n)) - 1, 0, n - 1)] / 1000.0 if n > 0 else 0.0
+	var slow: Array = []
+	for i in frame_us.size():
+		if frame_us[i] > SLOW_FRAME_US:
+			slow.append({"frame_index": i + 1, "ms": frame_us[i] / 1000.0, "at_ms": frame_at[i] / 1000.0,
+				"after_mark": _mark_before(frame_at[i] - frame_us[i])})
+	var total := 0
+	for v in frame_us:
+		total += v
+	var m := {}
+	for mk in marks:
+		if not m.has(mk[0]):
+			m[mk[0]] = {"ms": mk[1] / 1000.0, "frame": mk[2]}
+	var sp := {}
+	for k in spans:
+		sp[k] = spans[k] / 1000.0
+	return {
+		"platform": OS.get_name(), "model": OS.get_model_name(), "renderer": RenderingServer.get_current_rendering_method(),
+		"debug_build": OS.is_debug_build(), "autoplay": autoplay,
+		"marks_ms": m, "spans_ms": sp,
+		"frames": n, "avg_fps": (n * 1_000_000.0 / total) if total > 0 else 0.0,
+		"p50_ms": pct.call(0.50), "p95_ms": pct.call(0.95), "p99_ms": pct.call(0.99),
+		"max_ms": (sorted[-1] / 1000.0) if n > 0 else 0.0,
+		"slow_frames": slow,
+		"static_mem_mb": Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
+		"video_mem_mb": Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0,
+		"objects": Performance.get_monitor(Performance.OBJECT_COUNT),
+	}
+
+
+func report(reason: String = "") -> Dictionary:
+	if _reported:
+		return {}
+	_reported = true
+	mark("report_" + reason)
+	var s := summary()
+	var text := JSON.stringify(s)
+	print("PERF_TRACE " + text)
+	var f := FileAccess.open("user://perf_trace.json", FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(s, "  "))
+		f.close()
+	return s
+
+
+## Autoplay driver, called by the launcher once it is ready.
+func run_autoplay() -> void:
+	if not autoplay:
+		return
+	await get_tree().create_timer(1.0, true, false, true).timeout
+	mark("autoplay_play_level")
+	Game.play_level(1, 1)
+	# Wait for the stage, let it run, then clear it to measure one transition.
+	while not get_tree().current_scene is LevelRunner or (get_tree().current_scene as LevelRunner).stage == null:
+		await get_tree().process_frame
+	var r := get_tree().current_scene as LevelRunner
+	await get_tree().create_timer(2.0, true, false, true).timeout
+	mark("autoplay_clear_stage1")
+	r.stage.cleared.emit(r.stage)
+	while r.transitioning or r.stage_index != 2:
+		await get_tree().process_frame
+	await get_tree().create_timer(2.0, true, false, true).timeout
+	report("autoplay")
+	if "--perf-quit" in OS.get_cmdline_user_args():
+		Game.quit_game()

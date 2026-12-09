@@ -83,6 +83,7 @@ func start(n: int, requested_stage: int = 0) -> void:
 	first = clampi(first, 1, def.stage_count())
 	hud.set_level(n)
 	level_done = false
+	PerfTrace.mark("level_start")
 	run_ms = float(SaveService.begin_run(n, first))
 	load_stage(first)
 	Audio.play_music()
@@ -99,8 +100,21 @@ func load_stage(i: int) -> void:
 		_show_coming_soon(level)
 		return
 	stage_index = i
-	stage = (load(sd.scene) as PackedScene).instantiate()
+	var t0 := Time.get_ticks_usec()
+	var packed := fetch_scene(sd.scene)
+	var t1 := Time.get_ticks_usec()
+	stage = packed.instantiate()
+	var t2 := Time.get_ticks_usec()
 	world_root.add_child(stage)
+	PerfTrace.span("stage%d_load" % i, t1 - t0)
+	PerfTrace.span("stage%d_instantiate" % i, t2 - t1)
+	PerfTrace.span("stage%d_enter_tree" % i, Time.get_ticks_usec() - t2)
+	PerfTrace.mark("stage%d_ready" % i)
+	_mark_controllable.call_deferred(i)
+	# Warm the NEXT stage of this level in the background so the transition frame does not
+	# block on load() (measured 38 ms on device). One stage ahead only — never whole levels.
+	if i < def.stage_count() and def.stages[i].has_content():
+		warm_scene(def.stages[i].scene)
 	stage.cleared.connect(_on_stage_cleared)
 	stage.player_died.connect(_on_player_died)
 	stage.respawned.connect(func(_s: Stage, _ms: float) -> void: hud.show_retry_hint(false))
@@ -110,6 +124,31 @@ func load_stage(i: int) -> void:
 	hud.set_controls_visible(true)
 	hud.visible = true
 	stage_loaded.emit(stage)
+
+
+## Background (threaded) load of a scene; no-op if it is already cached or requested.
+static func warm_scene(path: String) -> void:
+	if path == "" or ResourceLoader.has_cached(path):
+		return
+	if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		ResourceLoader.load_threaded_request(path, "PackedScene")
+
+
+## Gets a scene: from the threaded request if one exists (waits for it), else a normal load().
+static func fetch_scene(path: String) -> PackedScene:
+	var st := ResourceLoader.load_threaded_get_status(path)
+	if st == ResourceLoader.THREAD_LOAD_IN_PROGRESS or st == ResourceLoader.THREAD_LOAD_LOADED:
+		var r := ResourceLoader.load_threaded_get(path) as PackedScene
+		if r:
+			return r
+	return load(path) as PackedScene
+
+
+## First frame where the player of stage i can actually be controlled.
+func _mark_controllable(i: int) -> void:
+	while stage and stage_index == i and (transitioning or not stage.player.is_active() or not stage.player.input_enabled):
+		await get_tree().process_frame
+	PerfTrace.mark("stage%d_controllable" % i)
 
 
 func _on_player_died(_s: Stage, _cause: StringName) -> void:
@@ -131,6 +170,7 @@ func _on_stage_cleared(s: Stage) -> void:
 
 
 func _transition_to(i: int) -> void:
+	PerfTrace.mark("transition_start")
 	transitioning = true
 	hud.set_controls_visible(false)
 	var reduced: bool = Settings.get_value("gameplay/reduced_motion")
@@ -151,6 +191,7 @@ func _transition_to(i: int) -> void:
 
 
 func _end_transition() -> void:
+	PerfTrace.mark("transition_end")
 	transitioning = false
 	if stage:
 		stage.player.input_enabled = true

@@ -1,0 +1,150 @@
+{
+  "autoplay": true,
+  "avg_fps": 58.283772029256,
+  "debug_build": true,
+  "frames": 290,
+  "marks_ms": {
+    "audio_init": {
+      "frame": 0,
+      "ms": 1028.726
+    },
+    "audio_ready": {
+      "frame": 0,
+      "ms": 1535.968
+    },
+    "autoplay_clear_stage1": {
+      "frame": 123,
+      "ms": 3823.297
+    },
+    "autoplay_play_level": {
+      "frame": 1,
+      "ms": 1802.879
+    },
+    "boot_scene_init": {
+      "frame": 0,
+      "ms": 1529.741
+    },
+    "boot_scene_ready": {
+      "frame": 0,
+      "ms": 1569.312
+    },
+    "first_frame_drawn": {
+      "frame": 0,
+      "ms": 1799.871
+    },
+    "game_init": {
+      "frame": 0,
+      "ms": 1028.954
+    },
+    "game_ready": {
+      "frame": 0,
+      "ms": 1569.294
+    },
+    "launcher_ready": {
+      "frame": 0,
+      "ms": 1746.351
+    },
+    "level_start": {
+      "frame": 2,
+      "ms": 1819.45
+    },
+    "locale_init": {
+      "frame": 0,
+      "ms": 1028.645
+    },
+    "locale_ready": {
+      "frame": 0,
+      "ms": 1534.978
+    },
+    "perf_trace_init": {
+      "frame": 0,
+      "ms": 1028.386
+    },
+    "report_autoplay": {
+      "frame": 290,
+      "ms": 6613.894
+    },
+    "save_init": {
+      "frame": 0,
+      "ms": 1028.804
+    },
+    "save_ready": {
+      "frame": 0,
+      "ms": 1544.797
+    },
+    "settings_init": {
+      "frame": 0,
+      "ms": 1028.564
+    },
+    "settings_ready": {
+      "frame": 0,
+      "ms": 1532.445
+    },
+    "stage1_controllable": {
+      "frame": 2,
+      "ms": 1827.247
+    },
+    "stage1_ready": {
+      "frame": 2,
+      "ms": 1821.953
+    },
+    "stage2_controllable": {
+      "frame": 171,
+      "ms": 4625.661
+    },
+    "stage2_ready": {
+      "frame": 158,
+      "ms": 4411.864
+    },
+    "transition_end": {
+      "frame": 170,
+      "ms": 4608.683
+    },
+    "transition_start": {
+      "frame": 123,
+      "ms": 3837.2
+    },
+    "world_registry_init": {
+      "frame": 0,
+      "ms": 1028.885
+    },
+    "world_registry_ready": {
+      "frame": 0,
+      "ms": 1548.365
+    }
+  },
+  "max_ms": 164.679,
+  "model": "CPH1933",
+  "objects": 1673.0,
+  "p50_ms": 16.677,
+  "p95_ms": 19.442,
+  "p99_ms": 23.278,
+  "platform": "Android",
+  "renderer": "gl_compatibility",
+  "slow_frames": [
+    {
+      "after_mark": "boot_scene_ready",
+      "at_ms": 1802.799,
+      "frame_index": 1,
+      "ms": 164.679
+    }
+  ],
+  "spans_ms": {
+    "audio_ready": 0.967,
+    "font_init": 18.011,
+    "game_ready": 20.878,
+    "locale_ready": 2.509,
+    "save_ready": 8.799,
+    "settings_ready": 0.475,
+    "stage1_enter_tree": 2.221,
+    "stage1_instantiate": 0.123,
+    "stage1_load": 0.043,
+    "stage2_enter_tree": 3.148,
+    "stage2_instantiate": 0.296,
+    "stage2_load": 0.089,
+    "theme_build": 20.112,
+    "world_registry_ready": 3.531
+  },
+  "static_mem_mb": 39.5223121643066,
+  "video_mem_mb": 32.4636917114258
+}

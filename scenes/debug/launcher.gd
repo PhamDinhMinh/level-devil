@@ -9,6 +9,23 @@ func _ready() -> void:
 	SaveService.progress_changed.connect(func() -> void: _rebuild.call_deferred())
 	Audio.stop_music()
 	_rebuild()
+	PerfTrace.mark("launcher_ready")
+	_warm_continue()
+	if PerfTrace.autoplay and not PerfTrace.has_meta("autoplay_started"):
+		PerfTrace.set_meta("autoplay_started", true)
+		PerfTrace.run_autoplay()
+
+
+## Warm what "Continue" needs (level runner + the stage it resumes) in background threads while
+## the menu is idle. Requested from _ready: measured on device, starting it after the first frame
+## did not complete in time, and the effect on the first frame is within run-to-run noise.
+func _warm_continue() -> void:
+	LevelRunner.warm_scene(Game.LEVEL_SCENE)
+	var d1 := WorldRegistry.level_def(1)
+	if d1:
+		var rs := SaveService.resume_stage(1, d1.stage_count())
+		if d1.stages[rs - 1].has_content():
+			LevelRunner.warm_scene(d1.stages[rs - 1].scene)
 
 
 func _rebuild() -> void:

@@ -29,6 +29,7 @@ static func font(role: String, code: String = "en") -> Font:
 	var cache := _cache()
 	if cache.has(key):
 		return cache[key]
+	var t0 := Time.get_ticks_usec()
 	var noto: FontFile = load("res://art/fonts/NotoSans.ttf")
 	var f: Font
 	if pixel:
@@ -53,6 +54,9 @@ static func font(role: String, code: String = "en") -> Font:
 		v2.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): wght}
 		f = v2
 	cache[key] = f
+	var pt: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("PerfTrace") if Engine.get_main_loop() else null
+	if pt:
+		pt.span("font_init", Time.get_ticks_usec() - t0)
 	return f
 
 

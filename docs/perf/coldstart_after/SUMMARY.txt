@@ -1,0 +1,43 @@
+am start TotalTime ms: med 1544.0 min 1490.0 max 2147.0
+mark perf_trace_init        med 1041.8 min 1015.7 max 1599.2
+mark settings_ready         med 1558.8 min 1520.2 max 2221.6
+mark game_ready             med 1596.4 min 1555.7 max 2268.9
+mark boot_scene_ready       med 1596.4 min 1555.7 max 2268.9
+mark launcher_ready         med 1780.7 min 1731.3 max 2466.3
+mark first_frame_drawn      med 1832.3 min 1787.4 max 2476.5
+mark autoplay_play_level    med 1835.6 min 1791.5 max 2471.1
+mark level_start            med 1854.7 min 1808.4 max 2494.6
+mark stage1_ready           med 1858.0 min 1811.0 max 2549.1
+mark stage1_controllable    med 1864.0 min 1816.4 max 2552.8
+mark transition_start       med 3866.1 min 3825.5 max 4507.7
+mark stage2_ready           med 4448.2 min 4399.2 max 5085.7
+mark transition_end         med 4646.9 min 4595.9 max 5281.7
+mark stage2_controllable    med 4663.6 min 4612.7 max 5299.2
+derived: launcher_ready->first_frame med 53.8 min 10.2 max 56.6
+derived: perf_init->settings_ready (autoload script load) med 515.3 min 503.4 max 622.4
+derived: transition length med 777.5 min 768.0 max 788.3
+span audio_ready            med 1.0 min 1.0 max 1.4
+span font_init              med 18.1 min 17.3 max 21.1
+span game_ready             med 21.0 min 20.1 max 24.8
+span locale_ready           med 2.6 min 2.4 max 3.5
+span save_ready             med 8.8 min 8.1 max 13.2
+span settings_ready         med 0.5 min 0.4 max 0.8
+span stage1_enter_tree      med 2.2 min 1.9 max 4.7
+span stage1_instantiate     med 0.1 min 0.1 max 0.4
+span stage1_load            med 0.0 min 0.0 max 49.0
+span stage2_enter_tree      med 2.9 min 2.4 max 3.2
+span stage2_instantiate     med 0.3 min 0.2 max 0.3
+span stage2_load            med 0.1 min 0.1 max 0.1
+span theme_build            med 20.2 min 19.4 max 23.8
+span world_registry_ready   med 3.4 min 3.2 max 4.3
+avg_fps      med 58.3 min 57.6 max 58.4
+p50_ms       med 16.7 min 16.7 max 16.8
+p95_ms       med 19.3 min 18.0 max 19.9
+p99_ms       med 24.2 min 21.4 max 32.5
+max_ms       med 164.8 min 139.7 max 174.9
+static_mem_mb med 39.5 min 38.4 max 39.5
+video_mem_mb med 32.5 min 31.3 max 32.5
+objects      med 1673.0 min 1660.0 max 1673.0
+slow (1, 'boot_scene_ready') 10 runs; ms med 164.8 min 139.7 max 174.9
+slow (2, 'first_frame_drawn') 1 runs; ms med 107.3 min 107.3 max 107.3
+slow ('later', 'stage1_controllable') 1 runs; ms med 33.4 min 33.4 max 33.4
