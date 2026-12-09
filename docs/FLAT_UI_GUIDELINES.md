@@ -11,7 +11,7 @@ Screenshots: `docs/screenshots/phase-2-1/before/` and `after/` (Godot), `docs/sc
 | No bottom base | No darker strip or border under a button. Godot: `border_width_bottom` equals the other borders (0). Pencil: `strokeWidth` 0 on `Btn/*` and `IconBtn` |
 | No shadow | No drop shadow and no hard shadow on buttons, panels, dialogs, cards, toggle knobs or level-node badges |
 | No bevel | No light or dark edge to fake depth |
-| Same box in every state | `normal`, `hover`, `pressed`, `hover_pressed`, `focus` and `disabled` share the same content margins (18 / 11 / 18 / 11). The label never moves when the button is pressed |
+| Same box in every state | `normal`, `hover`, `pressed`, `hover_pressed` and `disabled` share the same content margins (18 / 11 / 18 / 11). The label never moves when the button is pressed |
 | Colours | The palette is unchanged. Fills: Primary `gold`, Secondary and default `ui_surface_2`, Danger `red`, Success `green` |
 | Radius | 10 pt on buttons (unchanged), 18 on panels |
 | Icons | Unchanged |
@@ -23,7 +23,7 @@ Screenshots: `docs/screenshots/phase-2-1/before/` and `after/` (Godot), `docs/sc
 | Normal | Flat fill |
 | Hover | Fill lightened 8 % on desktop. **On touch screens (mobile) hover = normal**: touch-to-mouse emulation would otherwise leave the last tapped button highlighted (seen on the Android device). Test `test_touch_theme_has_no_sticky_hover` |
 | Pressed | Fill darkened 14 %, no movement, no scale |
-| Focus (keyboard / gamepad) | 2 px `ui_text` ring drawn outside the button (`expand_margin` 3), so it never changes layout. It shows on the default button of every modal |
+| Focus (keyboard / gamepad) | **No visible focus ring** (Phase 3). `focus` is a `StyleBoxEmpty` on every button variation and on every other focusable control type (`UiTheme.FOCUS_FREE_TYPES`: CheckButton, CheckBox, sliders, OptionButton, LineEdit, ItemList, Tree, TabBar, ScrollContainer, MenuButton, LinkButton), so no white outline appears on dialogs or after a tap. Focus itself still works: modals set `default_focus`, arrow keys / D-pad move between buttons, Enter / A activates, and the modal stack keeps focus in the top modal. Only pressed colour and the disabled state give feedback; hover only on desktop |
 | Disabled | Fill mixed 65 % toward `ui_surface`, label at 45 % opacity |
 
 Pressed feedback is a colour change only. A scale animation was not added: it would need a pivot per button and would move the label, which the rule above forbids.
@@ -51,7 +51,7 @@ UI chrome is flat, but artwork shadows stay:
 
 `tests/suites/test_08_flat_ui.gd`:
 
-- every button variation and state has no shadow, an even border and unchanged margins, with distinct pressed, focus and disabled styles;
+- every button variation and state has no shadow, an even border and unchanged margins, with distinct pressed and disabled styles and an empty (invisible) focus style;
 - the panel has no shadow;
 - a source scan of `ui/`, `scenes/debug` and `scenes/level` finds no `border_width_bottom` or `shadow_*`;
 - a pressed button keeps its size;
