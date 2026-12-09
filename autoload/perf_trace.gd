@@ -7,6 +7,9 @@ extends Node
 ##     boot → launcher → Level 001 Stage 1 → one stage transition → Stage 2, using its own
 ##     save file (user://perf_save.json) so real progress is never touched;
 ##   - otherwise REPORT_AFTER_S seconds after start, in debug builds only.
+## If the flag file contains "complete" (debug builds only), the autoplay instead starts
+## Stage 5 and clears it, then stops on Level Complete: a device visual-QA shortcut to the
+## end-of-level screens, still on the perf save.
 ## All times are µs since engine start (Time.get_ticks_usec()).
 
 const FRAME_CAP := 900
@@ -16,6 +19,7 @@ const AUTOPLAY_FLAG := "user://perf_autoplay"
 const PERF_SAVE := "user://perf_save.json"
 
 var autoplay := false
+var autoplay_mode := "perf"
 var marks: Array = []              ## [name, usec, frame]
 var spans := {}                    ## name → usec
 var frame_us: PackedInt64Array = []
@@ -27,6 +31,9 @@ var _first_draw := false
 
 func _init() -> void:
 	autoplay = FileAccess.file_exists(AUTOPLAY_FLAG) or "--perf-autoplay" in OS.get_cmdline_user_args()
+	if FileAccess.file_exists(AUTOPLAY_FLAG) and OS.is_debug_build() \
+			and FileAccess.get_file_as_string(AUTOPLAY_FLAG).strip_edges() == "complete":
+		autoplay_mode = "complete"
 	mark("perf_trace_init")
 
 
@@ -122,6 +129,9 @@ func run_autoplay() -> void:
 	if not autoplay:
 		return
 	await get_tree().create_timer(1.0, true, false, true).timeout
+	if autoplay_mode == "complete":
+		await _autoplay_complete()
+		return
 	mark("autoplay_play_level")
 	Game.play_level(1, 1)
 	# Wait for the stage, let it run, then clear it to measure one transition.
@@ -137,3 +147,12 @@ func run_autoplay() -> void:
 	report("autoplay")
 	if "--perf-quit" in OS.get_cmdline_user_args():
 		Game.quit_game()
+
+
+func _autoplay_complete() -> void:
+	Game.play_level(1, 5)
+	while not get_tree().current_scene is LevelRunner or (get_tree().current_scene as LevelRunner).stage == null:
+		await get_tree().process_frame
+	var r := get_tree().current_scene as LevelRunner
+	await get_tree().create_timer(1.5, true, false, true).timeout
+	r.stage.cleared.emit(r.stage)
