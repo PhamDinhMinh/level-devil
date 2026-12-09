@@ -89,3 +89,15 @@ func play_music() -> void:
 
 func stop_music() -> void:
 	_music.stop()
+
+
+## Exit: stop every player and drop its stream so no playback outlives the AudioServer.
+func shutdown() -> void:
+	for p in _pool + [_music]:
+		if is_instance_valid(p):
+			p.stop()
+			p.stream = null
+
+
+func _exit_tree() -> void:
+	shutdown()

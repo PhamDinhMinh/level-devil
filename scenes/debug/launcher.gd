@@ -99,7 +99,7 @@ func handle_back(quit_if_empty: bool = false) -> bool:
 			c.close()
 			return true
 	if quit_if_empty:
-		get_tree().quit()
+		Game.quit_game()
 	return false
 
 

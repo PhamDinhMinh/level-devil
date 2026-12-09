@@ -21,14 +21,14 @@ const FOCUS_RING := 2
 const BUTTON_VARIATIONS := ["Button", "PrimaryButton", "SecondaryButton", "DangerButton", "SuccessButton"]
 const BUTTON_STATES := ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]
 
-static var _fonts := {}
 
 
 static func font(role: String, code: String = "en") -> Font:
 	var pixel := _catalog_pixel(code)
 	var key := role + ("_px" if pixel else "_noto")
-	if _fonts.has(key):
-		return _fonts[key]
+	var cache := _cache()
+	if cache.has(key):
+		return cache[key]
 	var noto: FontFile = load("res://art/fonts/NotoSans.ttf")
 	var f: Font
 	if pixel:
@@ -52,8 +52,21 @@ static func font(role: String, code: String = "en") -> Font:
 		var wght := 800 if role == "display" else (700 if role == "pixel" else 400)
 		v2.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): wght}
 		f = v2
-	_fonts[key] = f
+	cache[key] = f
 	return f
+
+
+## Font cache lives on the Game autoload (an instance, freed in order at exit). A static var
+## kept this script and its fonts alive past engine shutdown ("resources still in use").
+static func _cache() -> Dictionary:
+	var ml := Engine.get_main_loop() as SceneTree
+	if ml and ml.root.has_node("Game"):
+		return ml.root.get_node("Game").font_cache
+	return {}
+
+
+static func clear_cache() -> void:
+	_cache().clear()
 
 
 static func _catalog_pixel(code: String) -> bool:

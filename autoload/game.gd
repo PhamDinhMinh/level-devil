@@ -10,6 +10,7 @@ const GAME_ACTIONS := ["move_left", "move_right", "jump", "pause", "restart"]
 
 var app_info: AppInfo = preload("res://config/app_info.tres")
 var ui_theme: Theme
+var font_cache := {}       ## UiTheme.font() cache (role_kind → Font).
 var debug_overlay := false
 var pending_level := 1
 var auto_pause_on_focus_loss := true   ## QA capture turns this off (its window is never focused).
@@ -18,6 +19,7 @@ var pending_stage := 0     ## 0 = resume from save.
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().auto_accept_quit = false   # quit through quit_game() for an orderly shutdown
 	_setup_input()
 	_rebuild_theme(Locale.current)
 	Locale.locale_changed.connect(_rebuild_theme)
@@ -74,11 +76,46 @@ func set_debug_overlay(on: bool) -> void:
 	debug_overlay_changed.emit(on)
 
 
+## Orderly exit: flush the save, stop audio and let the AudioServer free finished playbacks
+## (they are released on later frames) before the engine quits. Used by window close, Android
+## Back on the launcher and the test runner.
+var quitting := false
+
+func quit_game(code: int = 0) -> void:
+	if quitting:
+		return
+	quitting = true
+	SaveService.flush()
+	Audio.shutdown()
+	# The mixer releases stopped playbacks on its own thread (~10 ms buffers): wait a short
+	# real-time interval, not a frame count (frames can be much shorter in fixed-fps runs).
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < 120:
+		await get_tree().process_frame
+	get_tree().quit(code)
+
+
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		quit_game()
+		return
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
 		release_all_inputs()
 		if auto_pause_on_focus_loss:
 			focus_lost.emit()
+
+
+## Exit: release theme/font references held by the engine-wide theme and the static cache, so
+## fonts and their TextServer RIDs are freed before the engine shuts the TextServer down.
+func _exit_tree() -> void:
+	get_tree().root.theme = null
+	ThemeDB.fallback_font = null
+	var dt := ThemeDB.get_default_theme()
+	if dt:
+		dt.default_font = null
+		dt.clear()
+	ui_theme = null
+	UiTheme.clear_cache()
 
 
 func vibrate(ms: int) -> void:

@@ -122,4 +122,4 @@ func _finish() -> void:
 	for t in failed:
 		print("  FAILED " + t.name)
 	SaveService.path = "user://test_save.json"
-	get_tree().quit(mini(failed.size(), 100))
+	Game.quit_game(mini(failed.size(), 100))
