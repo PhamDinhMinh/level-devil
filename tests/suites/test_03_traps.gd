@@ -302,7 +302,7 @@ func test_margin_s02_platform_takeoff_window() -> void:
 	metric("s02_takeoff_window", [ok.min() if ok else null, ok.max() if ok else null, ok.size() * 2])
 
 
-## Phase 2.1: platform moved from 360,216 144×12 to 348,228 156×12 (60 pt above the floor
+## Phase 2.1: platform moved from 360,216 144×12 to 348,228 144×12 (60 pt above the floor
 ## instead of 72; 12 pt further left) — the full-speed take-off window grew from 14 pt to ≈38 pt.
 ## The threshold was raised accordingly (was ≥ 6 pt "tight by design").
 const S03_PLATFORM_TOP := 228.0
@@ -385,3 +385,15 @@ func test_margin_s05_spring_landing() -> void:
 	check(p.global_position.x - 720.0 >= 9.0, "landing is on the ledge, not its edge", p.global_position.x)
 	metric("s05_spring_apex_over_ledge_pt", snappedf(clearance, 0.1))
 	metric("s05_landing_x", snappedf(p.global_position.x, 0.1))
+
+
+func test_one_way_platform_width_matches_art_tiles() -> void:
+	# OneWayPlatform draws ceil(width / 72) art tiles: a width that is not a multiple of 72
+	# would draw art past the collider (caught in Phase 2.1 review).
+	for i in range(1, 6):
+		var s := await add_stage(stage_path(i))
+		for n in s.find_children("*", "OneWayPlatform", true, false):
+			var w: float = (n as OneWayPlatform).rect.size.x
+			check(is_zero_approx(fmod(w, 72.0)), "S0%d %s: width %d is a whole number of 72-pt tiles" % [i, n.name, w])
+		s.queue_free()
+		await frames(2)

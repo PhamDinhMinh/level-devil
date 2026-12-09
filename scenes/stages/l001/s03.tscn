@@ -31,7 +31,7 @@ up_time = 1.2
 
 [node name="OneWay" type="StaticBody2D" parent="."]
 script = ExtResource("5")
-rect = Rect2(348, 228, 156, 12)
+rect = Rect2(348, 228, 144, 12)
 
 [node name="Exit" type="Node2D" parent="."]
 position = Vector2(795, 288)
