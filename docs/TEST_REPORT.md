@@ -1,6 +1,18 @@
-# Test Report — Phase 2
+# Test Report — Phase 2 (updated Phase 2.1)
 
 Date 2026-12-07 · Godot 4.7.2 · macOS (Apple M2) · branch `feat/godot-core-prototype`.
+
+## Phase 2.1 update (2026-12-09)
+
+| Run | Tests | Checks | Failed |
+|---|---|---|---|
+| Fixed-step, headless | 135 | 1,030 | **0** (1 opt-in soak check recorded as SKIPPED) |
+| Real time, headless (14.4 min) | 135 | 1,030 | **0** |
+| Soak 20 min, real time | 1 | 7 | **0** |
+
+New suites 08–13 (flat UI, player lifecycle, trap stress, save fault injection, runner modals and run time, soak). Runs now exit with no leak messages. Device visual QA on one Android phone replaced the windowed Mac capture (no windows are opened on the Mac any more). Per-suite counts, old-code failures and soak data: [REGRESSION_TEST_REPORT.md](REGRESSION_TEST_REPORT.md); findings: [PHASE_2_1_REVIEW_REPORT.md](PHASE_2_1_REVIEW_REPORT.md).
+
+The sections below are the original Phase 2 report.
 
 ## Result
 
@@ -63,7 +75,7 @@ Issues found by visual review and fixed:
 
 ## Not tested
 
-- Anything on Android: install, touch hardware, safe-area cutouts, lifecycle, performance, vibration.
+- Android (Phase 2; partly covered in 2.1 on one phone: install, Back, touch via adb input, 20-min soak, visual QA at 20:9). Still open: real multi-finger touch, safe-area cutouts on other phones, other aspect ratios on device, lifecycle interruptions (calls, lock), vibration, performance on other devices.
 - Human playtesting and difficulty.
 - Windows / Linux desktop, other GPUs.
 - Real gamepad hardware: gamepad mapping is verified through injected events only.

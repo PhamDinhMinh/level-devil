@@ -2,7 +2,44 @@
 
 Date 2026-12-07 · Godot 4.7.2 · Compatibility renderer (OpenGL) · **macOS desktop only**.
 
-**Scope:** these numbers are for a desktop Mac. They say nothing about Android performance, which has not been measured (no device). Do not quote them as mobile results.
+**Scope:** the Phase 2 sections are for a desktop Mac. Phase 2.1 (first section below) adds measurements from **one Android phone with a debug build**. Neither is a general Android performance result.
+
+## Phase 2.1 (2026-12-09)
+
+### Cold start on device (OPPO CPH1933, Android 11, 1600 × 720, debug APK)
+
+Method: `autoload/perf_trace.gd` (first autoload) records marks, spans and per-frame wall times. Each run: `am force-stop` → `am start -W` → autoplay (launcher → Level 001 Stage 1 → clear → Stage 2) on a separate save file. 10 runs per variant. Raw traces in `docs/perf/coldstart_before/` and `coldstart_after/`; aggregation `tools/perf_aggregate.py`.
+
+| Median of 10 | Before | After (threaded next-stage warm-up) |
+|---|---|---|
+| `am start` TotalTime | 1,521 ms | 1,544 ms (1 outlier at 2,147; min 1,490) |
+| Process start → first autoload | 1,049 ms | 1,042 ms |
+| Autoload `_init` → boot scene (engine load) | 536 ms | 515 ms |
+| Project autoloads (theme 20, fonts 18, save 9, registry 3, locale 3, audio 1) | ≈ 55 ms | same |
+| Launcher ready → first frame | 42 ms | 54 ms |
+| Stage 1 load when pressing Play | 40 ms | 0 ms |
+| Stage 2 load inside the transition | 38 ms | 0.1 ms |
+| Frame time p50 / p95 / p99 | 16.7 / 19.0 / **48.4** ms | 16.7 / 19.3 / **24.2** ms |
+| Average FPS over the run | 57.8 | 58.3 |
+| Worst frame (frame 1, launcher build behind the splash) | 156 ms | 165 ms |
+| Static / video memory | 39.4 / 32.5 MB | 39.5 / 32.5 MB |
+
+Findings: most of the ~1.5 s start is engine startup before project code. The two gameplay-visible hitches (64 ms on Play, 48 ms in the stage transition) were stage loads; a `ResourceLoader.load_threaded_request` warm-up of only the *next* stage removed them. No bulk preloading. The frame-1 launcher build is deferred (not gameplay). The 583 ms macOS frame below was not re-measured: windowed Mac runs were dropped in favour of the device.
+
+### Long sessions
+
+| Run | Result |
+|---|---|
+| Headless Mac soak, 20.2 min, 29 Level 001 runs (+116 deaths, 174 restarts, 87 pause/settings/confirm sequences, 58 language switches, 29 save reloads) | Nodes, objects, resources, orphans flat. Static memory +0.66 MB total (0.025 MB per run, mostly two steps): potential risk, not a confirmed leak. Details: [REGRESSION_TEST_REPORT.md](REGRESSION_TEST_REPORT.md) |
+| Device UI soak, 20.3 min, 56 `adb` input loops, 57 deaths | Same process throughout, no crash/ANR/script errors. PSS 188 → 177 MB over the sampled last 12.5 min, native heap flat ≈ 62 MB |
+
+### Trap tween retention
+
+Hidden Spikes left cycling 1,000 times without a reset retained every finished Tween (3,999 refs, ≈ 2.3 KB per cycle) until the next reset. Fixed by pruning finished tweens; see [TRAP_ENGINE_ARCHITECTURE.md](TRAP_ENGINE_ARCHITECTURE.md).
+
+### Exit-time messages
+
+Fixed. Every suite run now exits with no "resources still in use", RID or ObjectDB leak messages. Causes were the static font cache, the theme merged into `ThemeDB`, and audio playbacks still in the mixer at quit. Note for future code: in Godot 4.7 a script with a `static var` stays referenced at exit and brings the warnings back (this happened once more during 2.1 and was removed).
 
 ## Machine
 
@@ -57,12 +94,12 @@ Source: `test_04_death.gd::test_stress_100_deaths`. It ran headless in real time
 | FPS limit 30 | `Engine.max_fps = 30`; physics stays at 60 Hz, so gameplay is identical |
 | Headless suites | 77 tests: ≈ 2 s fixed-step, 8.1 min real time |
 
-## Exit-time engine messages
+## Exit-time engine messages (Phase 2, fixed in 2.1)
 
-Every run ends with "N resources still in use / RID allocations leaked at exit" for fonts, shaped text and a few textures. They come from the static font cache in `UiTheme` (`static var _fonts`) and the theme merged into `ThemeDB`, which live until process exit by design. They don't grow during play (node/object counts above stay flat). Clearing the cache on exit would silence them; low priority.
+Every run ended with "N resources still in use / RID allocations leaked at exit" for fonts, shaped text and a few textures. They come from the static font cache in `UiTheme` (`static var _fonts`) and the theme merged into `ThemeDB`, which live until process exit by design. They don't grow during play (node/object counts above stay flat). Clearing the cache on exit would silence them; low priority.
 
 ## Not measured
 
-- Android: FPS, frame pacing, thermals, battery, memory, startup time, APK size.
+- Android beyond one phone and a debug build: release build, low-end devices, thermals, battery, multi-device frame pacing. (APK size, debug: 29.9 MB.)
 - Low-end desktop GPUs, Windows, Linux.
-- Long sessions (> 10 min) on any platform.
+- Sessions longer than 20 minutes.

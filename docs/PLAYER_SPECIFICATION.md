@@ -61,3 +61,7 @@ Sprite sheet column order: idle1 idle2 run1 run2 jump fall land flash spawn1 spa
 Phase 2 measurement: control returns at **0.567 s** (34 frames) after the hit, every time; real-time median 566.7 ms over 100 deaths. The death counter increments at the hit (step 1), and the stage is reset just before the respawn (step 4).
 
 With Auto Retry OFF, the player waits for a tap after step 3. There is still no Game Over dialog.
+
+### Animation lifecycle (Phase 2.1)
+
+Every timed player animation (respawn materialise, door fade) runs on one tracked tween and finishes through a callback tagged with a sequence number. Restart, death, reset or freeze cancels the running sequence and clears leftover visual state: alpha and white flash, facing and `flip_h`, the landing squash timer, the fall-peak height and the animation lock. A restart can never resume an old sequence or keep the old pose. Covered by `test_09_lifecycle.gd` (8 tests).

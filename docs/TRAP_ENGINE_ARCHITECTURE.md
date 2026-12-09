@@ -47,6 +47,23 @@ Signal connections are made once in `_build()`, never in `_restore()`. Eleven co
 
 The Stage's own async sequences (death, door entry) and the Player's (respawn, door fade) use a `_seq` counter in the same way. A restart in the middle of a death or door animation cannot complete the old sequence.
 
+### Tween lifecycle (Phase 2.1)
+
+- `_tween()` first drops finished tweens from the tracked list (`_prune_tweens()`). Before this, a cyclic trap that was never reset (Hidden Spikes left cycling) kept every finished Tween: 1,000 cycles retained 3,999 Tween refs, +3,793 objects and ≈ 2.3 KB per cycle. That memory was released on the next reset, so it was **unbounded retention, not a leak past reset**. After the fix, the tracked list stays ≤ 2 tweens.
+- `reset()` sets each zone's `armed` to the trap's `enabled` flag after `rearm()`, so a disabled trap stays disarmed through a restart.
+- The Player no longer awaits tween signals. `respawn_at()` / `enter_door()` run one tracked `_anim_tween` and take an `on_done` callback guarded by `_seq`. `reset_to()`, `die()` and `freeze()` call `_begin_sequence()` (kills the tween, bumps `_seq`) and `_clear_motion()` (alpha, white flash, facing, land timer, fall peak, animation lock). A restart during the door fade used to leave the player at alpha 0.2.
+- `Stage.reset_stage()` also clears screen shake, camera offset and any `DeathBurst` still flying.
+
+Stress evidence (`test_10_trap_stress.gd`, fixed-step, Phase 2.1 code):
+
+| Check | Result |
+|---|---|
+| Hidden Spikes, 1,000 trigger/retract cycles, no reset | Tracked tweens ≤ 2; objects slope < 0.25 per cycle; static memory slope < 1 KB per cycle (least-squares over 10 samples); node count flat; signal connection counts unchanged |
+| Reset at every phase of the cycle (before, popping, up, retracting) | State BEFORE, hazard off, 0 tweens, zone armed |
+| Re-arm while the player stands in the zone | Fires again after the 2-frame grace, never on stale overlap |
+| Disabled trap through reset | Stays disarmed |
+| All Level 001 traps after many restarts | Tween and object counts bounded |
+
 ### Disable
 
 `set_enabled(false)` disarms the trap's zones. `set_enabled(true)` re-arms them if the trap is still in BEFORE. If the player is already standing in the zone, it fires on the next frame.
@@ -76,7 +93,7 @@ Player.die(cause)                    # single entry point, ignored unless ACTIVE
      control_returned → respawn time recorded (frames + wall clock)
 ```
 
-Measured: control returns 566.7 ms after the hit (34 physics frames). In real time over 100 deaths the median is 566.7 ms and the max 570.3 ms. Node and object counts do not grow. See [TEST_REPORT.md](TEST_REPORT.md).
+Measured (Phase 2): control returns 566.7 ms after the hit (34 physics frames). In real time over 100 deaths the median is 566.7 ms and the max 570.3 ms. Node and object counts do not grow. See [TEST_REPORT.md](TEST_REPORT.md).
 
 ## Debug view
 

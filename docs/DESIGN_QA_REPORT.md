@@ -1,4 +1,4 @@
-# Design QA Report — Phase 1
+# Design QA Report — Phase 1 (updated Phase 2.1)
 
 Date: 2026-12-07 · File: `design/level-devil.pen` · Screenshots: `design/screenshots/` (36 board exports, JPEG at 0.5×).
 
@@ -70,4 +70,17 @@ No code, builds, release, AdMob, IAP, Firebase. Levels 002–200 have map nodes 
 
 ## 7. Phase 2 follow-up
 
-Level 001 was implemented and playtested by bot in Phase 2. Five geometry changes (S02 trigger, S04 P2, S05 spring and fake-exit trigger) are documented in [LEVEL_001_DESIGN.md](LEVEL_001_DESIGN.md) but **not yet drawn on boards 29–33**.
+Level 001 was implemented and playtested by bot in Phase 2. Five geometry changes (S02 trigger, S04 P2, S05 spring and fake-exit trigger) are documented in [LEVEL_001_DESIGN.md](LEVEL_001_DESIGN.md). **Synced to boards 29–33 in Phase 2.1** (see §8).
+
+## 8. Phase 2.1 sync (2026-12-09)
+
+| Change | Boards |
+|---|---|
+| Stage geometry matched to the Godot scenes: S02 trigger band 264,270 192×18; S03 one-way platforms at 348 / 420, y 228 (Phase 2.1 take-off fix); S04 P2 x 216; S05 fake-exit trigger 690,240 30×48 and solid spring pad 600,270 24×18 | 29–33: preview, tech layout, state frames, cards, legend |
+| "Intended route (bot trajectory)" white path added to each tech layout, traced from the Godot input-bot run | 29–33 |
+| **Flat UI:** buttons lose the bottom base and bevel (stroke 0 on Btn/Primary, Secondary, Danger, Success, IconBtn); shadows removed from Panel, Knobs, Level Card, the 7 dialogs and the 10 level-node badges. Token board shows `button-flat`, `ui-no-shadow` and `shadow-map-prop` (map artwork only; chests keep their shadow) | 02, 09, 21, 27, 28 and every board that uses those components |
+| Checks | No boards duplicated (36 boards). 19 clipped children remain, all intentional (settings scroll list, node glows) |
+
+Exports: `docs/screenshots/phase-2-1/pencil/`. Rules: [FLAT_UI_GUIDELINES.md](FLAT_UI_GUIDELINES.md).
+
+**Save state:** Pencil does not autosave (open issue 10). The Phase 2.1 edits are in the open Pencil document and must be saved with Cmd+S before `design/level-devil.pen` can be committed.

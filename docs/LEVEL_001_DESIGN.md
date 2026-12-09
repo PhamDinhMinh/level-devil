@@ -57,12 +57,13 @@ Technical overlay colours: cyan = collision, magenta = trigger, red = hazard, gr
 | | |
 |---|---|
 | Collision | Solid 0,288 840×96 |
-| One-way | 360,216 144×12 (two 72-wide platforms) |
+| One-way | **348,228 144×12** (two 72-wide platforms). Phase 2.1: moved from 360,216 (12 pt left, 12 pt lower) |
 | Hazards | Visible spikes 288,276 48×12 · hidden spikes 384,276 72×12 |
 | Trigger | T1 reveal 336,120 48×168 (any height, so jumping over still arms it) |
 | Exit | (780, 240) |
 | Trap | **Hidden Spikes**. Before: floor 384–456 looks flat. Triggered: 3 spikes pop in 0.08 s (hurtbox active at 50 %). After: up for 1.2 s, retract over 0.2 s, re-arm on the next T1 entry |
-| Solution | Jump the visible spikes onto the one-way platforms → walk → drop at x ≥ 504 → door. Measured take-off window from the floor: x 269–282 (14 pt, tight by design); from inside the trigger zone a standing jump onto the platform is easy. The Phase 1 "wait 1.2 s and cross" alternative does **not** work: after retracting, the zone re-arms and fires again as soon as the player re-enters it |
+| Solution | Jump the visible spikes onto the one-way platforms → walk → drop at x ≥ 492 → door. The Phase 1 "wait 1.2 s and cross" alternative does **not** work: after retracting, the zone re-arms and fires again as soon as the player re-enters it |
+| Take-off window (Phase 2.1) | Phase 2 measured x 269–282 (**14 pt**), too tight for a teaching stage. The platform was moved to 348,228, keeping its width (two 72-pt art tiles = collider). Measured with the input bot: full-speed run-and-jump x **244–282 (39 pt)**; stop-then-jump **248–282 (36 pt)**; turn-around-and-jump (3 frames) only from 2 positions, a physics limit of reversing velocity. Short hops (6–14 jump frames) from the floor still land on the hidden spikes, so the trap keeps its job. Guard tests: `margin_s03_platform_takeoff_window` (≥ 30 pt), `margin_s03_stop_and_jump_window`, `s03_short_hop_still_trapped`, `one_way_platform_width_matches_art_tiles` |
 | Godot | `HiddenSpikes` (TrapBase): spike row behind the terrain (z 0) lowered 12 pt, `Hazard` (L3) active from 50 % of the 0.08 s pop. Tweens, no AnimationPlayer |
 
 ## Stage 04 — Runaway Exit

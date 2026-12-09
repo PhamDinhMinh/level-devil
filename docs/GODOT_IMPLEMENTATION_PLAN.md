@@ -10,6 +10,8 @@ Phase 1 proposal; **Phase 2 implemented it with the changes in the table below**
 | Area2D exit / spring | `ExitDoor` (feet within ±15 pt, grounded) and solid `Spring` pad | Deterministic contact, see LEVEL_001_DESIGN Stage 05 |
 | AnimationPlayer for traps | Tweens owned by `TrapBase` (tracked and killed on reset) | Reset guarantees, see [TRAP_ENGINE_ARCHITECTURE.md](TRAP_ENGINE_ARCHITECTURE.md) |
 | HUD inside the Stage scene | HUD and dialogs in `LevelRunner` (`scenes/level/level_runner.gd`) | Stages stay pure gameplay; the runner owns flow, save and overlays |
+| Save `{version, …, best_time}` | Schema **v2**: per level `stages_done, completed, deaths, best_time_ms, run_ms, run_valid`. Atomic write (temp → verify → backup → rename), migration on a copy with a one-time `save.json.v<N>` copy, read-only mode for a newer schema | Phase 2.1 hardening; see [PHASE_2_1_REVIEW_REPORT.md](PHASE_2_1_REVIEW_REPORT.md) |
+| Overlays opened one at a time | `LevelRunner` keeps a modal stack (Pause → Settings / Confirm). Back/Esc closes the top modal first. `quit_on_go_back = false`; Android Back pauses in game and closes panels in menus | Phase 2.1: Esc over Settings unpaused the game behind it; Android Back quit the app |
 | `*.po` gettext | JSON string tables (`i18n/en.json`, `vi.json`) loaded into `Translation` objects | Simple diffable files for 2 locales; CSV/PO import can be added for translators |
 
 ## Project settings
@@ -48,8 +50,9 @@ class_name StageDef extends Resource      # id, scene, spawn, exit, camera_limit
 class_name TrapDef  extends Resource      # id, scene, trigger_kind, params: Dictionary
 ```
 
-Save file `user://save.json`:
-`{ version, current_level, levels: { "1": { stages_done, completed, deaths, best_time } }, chests: [] }`.
+Save file `user://save.json` (schema v2, Phase 2.1):
+`{ version: 2, current_level, levels: { "1": { stages_done, completed, deaths, best_time_ms, run_ms, run_valid } }, chests: [] }`.
+`best_time_ms` is **active play time**: physics time while the player can act, deaths and respawns included, pause / settings / transitions / Level Complete excluded. It carries across a resume (`run_ms`) and is only recorded when the run started at Stage 1 (`run_valid`); debug stage jumps never set a best time.
 Settings live in `user://settings.cfg` (see [SETTINGS_SPECIFICATION.md](SETTINGS_SPECIFICATION.md)).
 
 ## Stage scene tree
