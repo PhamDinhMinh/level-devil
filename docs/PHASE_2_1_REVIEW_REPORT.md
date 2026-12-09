@@ -195,4 +195,8 @@ Full detail: [REGRESSION_TEST_REPORT.md](REGRESSION_TEST_REPORT.md).
 | `f028103`, `52d44ff` | Stage 03 take-off window |
 | `89898f0` | Clean shutdown |
 | `b6ab6a9` | Startup instrumentation and next-stage warm-up |
-| (this commit) | Docs, soak suite, screenshots |
+| `477fada` | Save loads before WorldRegistry (S-8, found on device) |
+| `224b316` | No sticky hover on touch (UI-4, found on device) |
+| `3c9845f` | Soak suite, device QA shortcut |
+| `1e4a10a` | Pencil file (flat UI, boards 29–33) |
+| `523738b` | Docs and screenshots |
