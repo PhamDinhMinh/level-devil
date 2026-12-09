@@ -176,9 +176,10 @@ func _layout() -> void:
 	var prog := _content.get_node("Progress") as Control
 	prog.reset_size()
 	prog.position = Vector2(r.position.x + 4, r.end.y - prog.size.y - 4)
-	ledge.position = Vector2(r.end.x - 150, r.end.y - 50)
+	ledge.position = Vector2(r.end.x - 150, r.end.y - 92)   # above the version / DEBUG row
 	nib.reset_size()
-	nib.position = Vector2(ledge.position.x + 30, ledge.position.y - nib.size.y)
+	# The sprite's two bottom rows are empty: sink Nib by them so the feet touch the ledge.
+	nib.position = Vector2(ledge.position.x + 30, ledge.position.y - nib.size.y + 2 * nib.scale_px)
 	version.reset_size()
 	version.position = Vector2(r.end.x - version.size.x, r.end.y - version.size.y)
 	if debug_btn:

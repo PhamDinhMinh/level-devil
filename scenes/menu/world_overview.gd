@@ -151,11 +151,9 @@ func _card(w: WorldDef, index: int) -> Button:
 	_thumbs[index] = THUMB_DIR + "w%02d_thumb.jpg" % w.order
 	if state in ["locked", "coming_soon"]:
 		var ic := PixelIcon.new("lock" if state == "locked" else "hourglass", UiTheme.C.ui_text)
-		ic.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 		ic.custom_minimum_size = Vector2(28, 28)
-		ic.size = ic.custom_minimum_size
-		ic.position = art.custom_minimum_size / 2.0 - ic.size / 2.0
 		art.add_child(ic)
+		ic.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)   # centred on the art
 	if state == "completed":
 		var chk := PixelIcon.new("check", UiTheme.C.ui_text_dark)
 		chk.custom_minimum_size = Vector2(22, 22)

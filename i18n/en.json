@@ -6,7 +6,7 @@
   "pause.resume": "RESUME",
   "pause.restart_stage": "RESTART STAGE",
   "pause.settings": "SETTINGS",
-  "pause.exit": "EXIT TO MENU",
+  "pause.exit": "EXIT TO MAP",
   "dialog.exit_level.title": "Leave this level?",
   "dialog.exit_level.body": "Progress is saved: %d/%d stages done. You'll resume at Stage %d.",
   "dialog.stay": "STAY",
@@ -150,5 +150,6 @@
   "world_complete.body": "%s cleared · %d deaths",
   "world_complete.next": "World %02d unlocked",
   "world_complete.next_soon": "World %02d is coming in a future update",
-  "world_complete.continue": "CONTINUE"
+  "world_complete.continue": "CONTINUE",
+  "settings.section.data": "Data"
 }

@@ -6,7 +6,7 @@
   "pause.resume": "TIẾP TỤC",
   "pause.restart_stage": "CHƠI LẠI ẢI",
   "pause.settings": "CÀI ĐẶT",
-  "pause.exit": "VỀ MENU",
+  "pause.exit": "VỀ BẢN ĐỒ",
   "dialog.exit_level.title": "Rời màn chơi?",
   "dialog.exit_level.body": "Tiến trình đã được lưu: xong %d/%d ải. Bạn sẽ tiếp tục ở Ải %d.",
   "dialog.stay": "Ở LẠI",
@@ -150,5 +150,6 @@
   "world_complete.body": "Đã qua %s · %d lần chết",
   "world_complete.next": "Đã mở khóa Thế giới %02d",
   "world_complete.next_soon": "Thế giới %02d sẽ có trong bản cập nhật sau",
-  "world_complete.continue": "TIẾP TỤC"
+  "world_complete.continue": "TIẾP TỤC",
+  "settings.section.data": "Dữ liệu"
 }

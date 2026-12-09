@@ -62,6 +62,7 @@ var _press_pos := Vector2.ZERO
 var _press_cam := Vector2.ZERO
 var _touch_index := -1
 var _dragging := false
+var _view_center := Vector2.ZERO   ## Map point at the centre of the view (kept across resizes).
 var _clock := 0.0            ## Process time (s): drag samples use it, not wall-clock time.
 var _drag_samples: Array = []
 
@@ -88,7 +89,7 @@ func build(order: int) -> void:
 	world_state = WorldOverview.world_state(world_def) if world_def else "locked"
 	if map_root:
 		remove_child(map_root)
-		map_root.free()
+		map_root.queue_free()
 	nodes.clear()
 	selected = null
 	map_root = Node2D.new()
@@ -198,7 +199,7 @@ func _build_hud() -> void:
 		add_child(hud_layer)
 	for c in hud_layer.get_children():
 		hud_layer.remove_child(c)
-		c.free()
+		c.queue_free()
 	card = null
 	hud = Control.new()
 	hud.name = "Hud"
@@ -287,26 +288,40 @@ func _vignette() -> TextureRect:
 	return t
 
 
-## Locked / unreleased world: a centred notice; the map stays browsable as a preview.
+## Locked / unreleased world: a compact banner in the bottom HUD band (where PLAY sits on an
+## open world), so it never hides nodes; the map stays browsable as a preview.
 func _lock_panel() -> PanelContainer:
 	var p := PanelContainer.new()
 	p.name = "LockPanel"
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var v := Kit.vbox(4)
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(UiTheme.C.ui_bg, 0.92)
+	sb.border_color = UiTheme.C.ui_border
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(12)
+	sb.content_margin_left = 14; sb.content_margin_right = 16
+	sb.content_margin_top = 4; sb.content_margin_bottom = 4
+	p.add_theme_stylebox_override("panel", sb)
+	p.custom_minimum_size = Vector2(0, 44)
+	var h := Kit.hbox(10)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var ic := PixelIcon.new("lock" if world_state == "locked" else "hourglass", UiTheme.C.gold)
-	ic.custom_minimum_size = Vector2(28, 28)
-	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	v.add_child(ic)
-	var t := Kit.label(tr("map.locked.title") if world_state == "locked" else tr("worlds.coming_soon"), "TitleLabel", HORIZONTAL_ALIGNMENT_CENTER)
+	ic.custom_minimum_size = Vector2(22, 22)
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(ic)
+	var v := Kit.vbox(0)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	var t := Kit.label(tr("map.locked.title") if world_state == "locked" else tr("worlds.coming_soon"), "PixelLabel")
+	t.add_theme_color_override("font_color", UiTheme.C.gold)
 	v.add_child(t)
 	var body: String = tr("worlds.unlock_hint") % (world_order - 1) if world_state == "locked" else tr("map.coming_soon.body")
-	var b := Kit.label(body, "MutedLabel", HORIZONTAL_ALIGNMENT_CENTER)
+	var b := Kit.label(body, "KeyLabel")
 	b.name = "Reason"
-	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	b.custom_minimum_size = Vector2(300, 0)
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	v.add_child(b)
-	p.add_child(v)
+	h.add_child(v)
+	p.add_child(h)
 	return p
 
 
@@ -332,9 +347,16 @@ func _layout_hud() -> void:
 	play_btn.reset_size()
 	play_btn.position = Vector2(r.end.x - 12 - play_btn.size.x, r.end.y - 8 - play_btn.size.y)
 	if lock_panel:
+		var left := worlds_btn.position.x + worlds_btn.size.x + 12
+		var right := r.end.x - 12
+		var reason := lock_panel.find_child("Reason", true, false) as Label
+		# A trimming label has no natural minimum width: size it from the text, capped by the room.
+		var natural := reason.get_theme_font("font").get_string_size(reason.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+			reason.get_theme_font_size("font_size")).x + 4.0
+		reason.custom_minimum_size.x = minf(natural, maxf(80.0, right - left - 70.0))
 		lock_panel.reset_size()
-		var cr := clear_rect()
-		lock_panel.position = cr.get_center() - lock_panel.size / 2.0
+		lock_panel.position = Vector2(clampf((left + right) / 2.0 - lock_panel.size.x / 2.0, left, right - lock_panel.size.x),
+			worlds_btn.position.y + worlds_btn.size.y - lock_panel.size.y)
 	_update_arrows()
 	if card:
 		place_card()
@@ -365,10 +387,29 @@ func clear_rect() -> Rect2:
 func _update_arrows() -> void:
 	if prev_btn == null:
 		return
-	var has_prev := world_order > 1
-	var has_next := world_order < WorldRegistry.world_count()
-	prev_btn.visible = has_prev and not _covers_map_item(Rect2(prev_btn.position, prev_btn.size))
-	next_btn.visible = has_next and not _covers_map_item(Rect2(next_btn.position, next_btn.size))
+	_place_arrow(prev_btn, world_order > 1)
+	_place_arrow(next_btn, world_order < WorldRegistry.world_count())
+
+
+## Arrow at the vertical centre of its edge, or slid up / down to the nearest free spot between
+## the HUD bands; hidden only when every spot would cover a node, the gate or the boss.
+func _place_arrow(b: Button, wanted: bool) -> void:
+	if not wanted:
+		b.visible = false
+		return
+	var r := safe_rect()
+	var top := r.position.y + HUD_TOP
+	var bottom := r.end.y - HUD_BOTTOM - b.size.y
+	var mid := vp_size().y / 2.0 - b.size.y / 2.0
+	for dy in [0.0, -56.0, 56.0, -112.0, 112.0, -168.0, 168.0]:
+		var y: float = mid + dy
+		if y < top or y > bottom:
+			continue
+		if not _covers_map_item(Rect2(Vector2(b.position.x, y), b.size)):
+			b.position.y = y
+			b.visible = true
+			return
+	b.visible = false
 
 
 func _covers_map_item(screen_r: Rect2) -> bool:
@@ -404,6 +445,7 @@ func clamp_cam(c: Vector2) -> Vector2:
 
 func set_cam(c: Vector2) -> void:
 	cam = clamp_cam(c)
+	_view_center = cam + vp_size() / 2.0
 	if map_root:
 		map_root.position = -cam.round()
 	_update_arrows()
@@ -443,11 +485,18 @@ func _focus_initial() -> void:
 	if just_completed > 0:
 		var nxt := just_completed + 1
 		lv = nxt if node_of(nxt) and SaveService.is_unlocked(nxt) else just_completed
+	var at_start := false
 	if lv == 0 or node_of(lv) == null:
 		var cur := SaveService.current_level()
-		lv = cur if node_of(cur) else (world_def.first_level if world_def else 1)
+		at_start = node_of(cur) == null
+		lv = cur if not at_start else (world_def.first_level if world_def else 1)
 	var n := node_of(lv)
-	set_cam(cam_for(n.position) if n else Vector2.ZERO)
+	if n and at_start:
+		# Opening a world from its start: frame the start flag and the first node together, so the
+		# flag never opens under the HUD (seen on W08, flag near the top-left corner).
+		set_cam(cam_for((n.position + data.start_flag) / 2.0))
+	else:
+		set_cam(cam_for(n.position) if n else Vector2.ZERO)
 	if just_completed > 0:
 		if world_def and just_completed == world_def.last_level() and SaveService.is_completed(just_completed):
 			show_world_complete.call_deferred()
@@ -845,9 +894,24 @@ func _play_unlock(lv: int) -> void:
 	_pop(n)
 
 
+## Size change (rotation glitch on resume, split screen): keep the same map point centred instead
+## of clamping the old top-left corner to transient limits (seen on device after background →
+## foreground).
 func _on_resized() -> void:
+	var center := _view_center
 	_layout_hud()
-	set_cam(cam)
+	if center != Vector2.ZERO:
+		set_cam(center - vp_size() / 2.0)
+		_view_center = center
+
+
+func _notification(what: int) -> void:
+	super(what)
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		# The release of a touch in progress never arrives once the app is in the background.
+		_touch_index = -1
+		_dragging = false
+		velocity = Vector2.ZERO
 
 
 func _on_locale(_code: String) -> void:

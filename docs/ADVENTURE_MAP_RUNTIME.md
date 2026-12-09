@@ -64,7 +64,7 @@ From `NodeState.of(level, is_boss)`, which reads the save and `WorldRegistry` on
 - **Pips** (5 × 7 × 5 pt in a dark pill) show stage progress.
 - **Playable.** Only Level 001 is playable today. Level 002 shows Coming Soon after Level 001 is completed.
 - **Unlock rule.** Level n+1 unlocks when level n is completed. A world unlocks when the previous world's boss level is completed.
-- **Unreleased worlds** (W02–W10) render their nodes as locked or Coming Soon. They show a centred notice ("Complete World 0N to unlock" / "Coming soon"), and the map stays browsable as a preview.
+- **Unreleased worlds** (W02–W10) render their nodes as locked or Coming Soon. They show a banner in the bottom HUD band ("Complete World 0N to unlock" / "Coming soon"), and the map stays browsable as a preview.
 
 ## Camera
 
@@ -106,7 +106,7 @@ Tap results:
   - whenever, at the current camera position, the arrow would overlap any node, the gate or the boss, because it would steal their taps. This covers W03, W05 and W10 Next (`test_next_arrow_never_covers_gate_or_boss`).
 - **Tested:** every node of every world can be brought fully inside the safe area, clear of the HUD bands, at 4:3, 16:10, 16:9, 19.5:9, 21:9 and 22:9 (`test_every_node_reachable_in_safe_area_all_aspects`), including the first and last node of each map.
 - **W05 boss:** stays inside the right inset at maximum scroll.
-- **W09 locked notice:** centred in the clear area.
+- **Locked notice** (W09 and any locked world): a compact banner in the bottom HUD band, never over the node area.
 
 ## Level Card
 

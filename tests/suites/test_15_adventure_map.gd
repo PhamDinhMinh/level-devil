@@ -109,7 +109,10 @@ func test_world_unlock_rule_and_locked_overlay() -> void:
 	var m := await _map(9)
 	eq(m.world_state, "locked", "W09 locked on a fresh save")
 	check(m.lock_panel != null, "locked overlay shown")
-	check(m.clear_rect().encloses(Rect2(m.lock_panel.position, m.lock_panel.size)), "W09 locked overlay inside the clear area")
+	var lr := Rect2(m.lock_panel.position, m.lock_panel.size)
+	check(m.safe_rect().encloses(lr), "W09 locked notice inside the safe area", lr)
+	check(not lr.intersects(m.clear_rect()), "W09 locked notice stays out of the node area (bottom HUD band)", lr)
+	check(not lr.intersects(Rect2(m.worlds_btn.position, m.worlds_btn.size)), "notice clear of WORLDS")
 	check(not m.play_btn.visible, "no PLAY on a locked world")
 	check((m.lock_panel.find_child("Reason", true, false) as Label).text.contains("08"), "reason names World 08")
 
@@ -435,3 +438,54 @@ func test_locale_switch_rebuilds_hud_live() -> void:
 	check(is_instance_valid(m) and m.worlds_btn.get_meta("label_text") != en_txt, "HUD switched to Vietnamese without reload")
 	eq(m.nodes.size(), 20, "map kept")
 	Settings.set_value("language/locale", "en", false)
+
+
+func test_resize_keeps_view_centre_and_focus_loss_drops_touch() -> void:
+	var m := await _map(1, Vector2(844, 390))
+	m.set_cam(Vector2(400, 200))
+	var centre := m.cam + Vector2(422, 195)
+	# A transient portrait size (seen on Android when resuming) must not lose the position.
+	m.viewport_override = Vector2(390, 844)
+	m._on_resized()
+	m.viewport_override = Vector2(844, 390)
+	m._on_resized()
+	eq(m.cam, Vector2(400, 200), "camera back where it was after a transient resize")
+	check(m.map_to_screen(centre).distance_to(Vector2(422, 195)) < 1.0, "same map point centred")
+	touch(0, Vector2(500, 200), true)
+	await frames(1)
+	m._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	eq(m._touch_index, -1, "focus loss drops the touch in progress")
+	drag(0, Vector2(300, 200))
+	await frames(1)
+	eq(m.cam, Vector2(400, 200), "a stale drag after focus loss does not move the map")
+
+
+## Found on device: an arrow hidden because it overlapped a node stranded the player on that map.
+## Arrows now slide along their edge to a free spot; at the opening camera position every world
+## must offer its Prev / Next arrows, and the locked banner must show its whole reason.
+func test_world_arrows_available_and_banner_untrimmed() -> void:
+	var hidden := 0
+	for o in range(1, 11):
+		var m := await _map(o, Vector2(866, 390))
+		if o > 1:
+			var fp := m.map_to_screen(m.data.start_flag)
+			var sr := m.safe_rect()
+			check(fp.y - 22.0 >= sr.position.y + AdventureMap.HUD_TOP and fp.y + 22.0 <= sr.end.y - AdventureMap.HUD_BOTTOM,
+				"W%02d start flag opens clear of the HUD bands" % o, fp)
+		if o < 10:
+			check(m.next_btn.visible, "W%02d: Next arrow available at the opening position" % o)
+		if o > 1:
+			check(m.prev_btn.visible, "W%02d: Prev arrow available at the opening position" % o)
+		var l := m.cam_limits()
+		for k in 9:
+			m.set_cam(l.position + l.size * Vector2(float(k % 3) / 2.0, float(k / 3) / 2.0))
+			if o < 10 and not m.next_btn.visible:
+				hidden += 1
+		if m.lock_panel:
+			var reason := m.lock_panel.find_child("Reason", true, false) as Label
+			var natural := reason.get_theme_font("font").get_string_size(reason.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+				reason.get_theme_font_size("font_size")).x
+			check(reason.size.x >= natural, "W%02d locked reason not trimmed" % o, [reason.size.x, natural])
+		m.queue_free()
+		await frames(1)
+	metric("next_arrow_hidden_positions_of_81", hidden)

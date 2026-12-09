@@ -1,12 +1,12 @@
 class_name SettingsScreen
 extends Overlay
 ## Phase 3 full Settings (board 25): tab rail on the left, one page per tab on the right.
-## Tabs: General (language), Audio, Gameplay, Controls (handedness / size / opacity + live layout
+## Tabs: General (language + Data: Reset Settings / Reset Progress), Audio, Gameplay, Controls (handedness / size / opacity + live layout
 ## preview), Accessibility & Graphics (Reduced Motion, Flash, Map Animation, FPS limit).
 ## Every control is backed by a real Settings key (meta "setting_key"); nothing decorative.
 ## All pages are built up front (cheap) and only the active one is visible, so a locale switch
-## rebuilds in place and keeps the selected tab. Footer: Reset Settings (confirm) and, separately,
-## Reset Progress (danger confirm that names what is lost). Used from Main Menu, Map and Pause.
+## rebuilds in place and keeps the selected tab. Reset Progress uses a danger confirm that names
+## what is lost, and is hidden in the in-game pause. Used from Main Menu, Map and Pause.
 
 const TABS := ["general", "audio", "gameplay", "controls", "access"]
 const TAB_ICONS := {"general": "globe", "audio": "sound", "gameplay": "play", "controls": "grid", "access": "gear"}
@@ -18,6 +18,7 @@ var tab_buttons := {}              ## tab -> Button
 var list: VBoxContainer            ## Page currently being built (row helpers append to it).
 var preview: Control
 var _root: Control
+var _rebuild_pending := false
 
 
 func setup(start_tab: String = "general", reset_progress := true) -> SettingsScreen:
@@ -30,17 +31,31 @@ func setup(start_tab: String = "general", reset_progress := true) -> SettingsScr
 	return self
 
 
+## Deferred: the change usually comes from a button inside this screen, which must not be freed
+## while its own pressed signal is still being emitted.
 func _on_locale(_code: String) -> void:
+	_queue_rebuild()
+
+
+func _queue_rebuild() -> void:
+	if is_queued_for_deletion() or _rebuild_pending:
+		return
+	_rebuild_pending = true
+	_rebuild_now.call_deferred()
+
+
+func _rebuild_now() -> void:
+	_rebuild_pending = false
 	if is_queued_for_deletion():
 		return
 	_build()
-	_focus_tab.call_deferred()
+	_focus_tab()
 
 
 func _build() -> void:
 	if _root:
 		remove_child(_root)
-		_root.free()
+		_root.queue_free()
 	pages.clear()
 	tab_buttons.clear()
 	_root = Control.new()
@@ -77,28 +92,16 @@ func _build() -> void:
 	var body := Kit.hbox(14)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(body)
-	var rail := Kit.vbox(6)
+	var rail := Kit.vbox(5)
 	rail.custom_minimum_size = Vector2(196, 0)
 	body.add_child(rail)
 	for t in TABS:
 		var b := Kit.icon_button(tr("settings.tab." + t), TAB_ICONS[t], "SecondaryButton", _select.bind(t))
 		b.name = "Tab_" + t
-		b.custom_minimum_size = Vector2(196, 42)
+		b.custom_minimum_size = Vector2(196, 40)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		rail.add_child(b)
 		tab_buttons[t] = b
-	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	rail.add_child(spacer)
-	var reset_s := Kit.button(tr("settings.reset_settings"), "SecondaryButton", _confirm_reset_settings)
-	reset_s.name = "ResetSettings"
-	reset_s.custom_minimum_size = Vector2(196, 40)
-	rail.add_child(reset_s)
-	if allow_reset_progress:
-		var reset_p := Kit.button(tr("settings.reset_progress"), "DangerButton", _confirm_reset_progress)
-		reset_p.name = "ResetProgress"
-		reset_p.custom_minimum_size = Vector2(196, 40)
-		rail.add_child(reset_p)
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(panel)
@@ -164,6 +167,20 @@ func _page_general() -> void:
 		opts.append([c, Locale.native_name(c)])
 	_choice("language/locale", opts)
 	_note(tr("settings.language.more_soon"))
+	# Data: the two resets are separate buttons with separate confirmations.
+	_section("settings.section.data")
+	var row := Kit.hbox(10)
+	var reset_s := Kit.button(tr("settings.reset_settings"), "SecondaryButton", _confirm_reset_settings)
+	reset_s.name = "ResetSettings"
+	row.add_child(reset_s)
+	if allow_reset_progress:
+		var reset_p := Kit.button(tr("settings.reset_progress"), "DangerButton", _confirm_reset_progress)
+		reset_p.name = "ResetProgress"
+		row.add_child(reset_p)
+	for b in row.get_children():
+		(b as Button).custom_minimum_size = Vector2(0, 40)
+		(b as Button).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_child(row)
 
 
 func _page_audio() -> void:
@@ -327,8 +344,7 @@ func _confirm_reset_settings() -> void:
 		tr("dialog.cancel"), tr("settings.reset_settings.confirm"), func() -> void:
 			Settings.reset_to_defaults()
 			Locale.apply_from_settings()
-			_build()
-			_focus_tab.call_deferred(), "PrimaryButton"))
+			_queue_rebuild(), "PrimaryButton"))
 
 
 func _confirm_reset_progress() -> void:
