@@ -1,18 +1,35 @@
 extends Node
-## Local progress in user://save.json (schema-versioned, validated, atomic write + .bak recovery).
+## Local progress in user://save.json (schema-versioned, validated, crash-safe).
 ## Writes happen on stage/level completion, pause, focus loss and quit — never per frame.
+##
+## Write path (save_now): serialize → write <path>.tmp → read it back and parse → copy the
+## current valid main to <path>.bak (via .bak.tmp, checked) → atomic rename .tmp → main.
+## The main file is never deleted: if any step fails the previous main stays as it was, the
+## data stays dirty and the next flush retries. Load order: main → .tmp (a complete write that
+## crashed before the rename) → .bak → defaults.
+## A save written by a NEWER schema is loaded read-only and never overwritten (no silent
+## downgrade). A migrated save keeps a one-time copy of the original (<path>.v<N>).
 
 signal progress_changed
+signal save_failed(reason: String)
 
-const SCHEMA_VERSION := 1
+const SCHEMA_VERSION := 2
 const DEFAULT_PATH := "user://save.json"
 const MAX_STAGES := 5
+const MAX_LEVELS_FALLBACK := 200
 
 var path: String = DEFAULT_PATH
 var data: Dictionary = {}
-var last_load_source: String = ""   ## "main" | "backup" | "default" (for tests/diagnostics)
+var last_load_source: String = ""   ## "main" | "tmp" | "backup" | "default" (tests/diagnostics)
+var last_error: String = ""         ## "" after a successful save, else the failing step.
+var last_backup_ok := true
+var validation_fixes: Array[String] = []   ## What _validate() had to repair on the last load.
+var read_only := false              ## Future schema (or failed migration): never written.
+var loaded_version := SCHEMA_VERSION
 var write_count := 0
+var fault := ""                     ## Test-only fault injection: tmp_open | tmp_write | backup | rename.
 var _dirty := false
+var _premigration_copy_pending := false
 
 
 func _ready() -> void:
@@ -23,22 +40,57 @@ func default_data() -> Dictionary:
 	return {"version": SCHEMA_VERSION, "current_level": 1, "levels": {}, "chests": [], "total_deaths": 0}
 
 
+func default_entry() -> Dictionary:
+	return {"stages_done": 0, "completed": false, "deaths": 0, "best_time_ms": 0, "run_ms": 0, "run_valid": false}
+
+
+func is_dirty() -> bool:
+	return _dirty
+
+
 func load_save(p: String = "") -> void:
 	if p != "":
 		path = p
+	read_only = false
+	_premigration_copy_pending = false
 	var d: Variant = _read(path)
 	last_load_source = "main"
 	if d == null:
+		d = _read(path + ".tmp")
+		last_load_source = "tmp"
+	if d == null:
 		d = _read(path + ".bak")
 		last_load_source = "backup"
-		if d != null:
-			push_warning("SaveService: main save unreadable, recovered from backup")
 	if d == null:
 		d = default_data()
 		last_load_source = "default"
-	data = _migrate(_validate(d))
+	if last_load_source in ["tmp", "backup"]:
+		push_warning("SaveService: main save unreadable, recovered from %s" % last_load_source)
+	_remove(path + ".tmp")
+	_remove(path + ".bak.tmp")
+	loaded_version = _version_of(d)
+	var v := _validate(d)
+	if loaded_version > SCHEMA_VERSION:
+		read_only = true
+		push_warning("SaveService: save schema v%d is newer than v%d; loaded read-only" % [loaded_version, SCHEMA_VERSION])
+		data = v
+	else:
+		var m: Variant = _migrate(v.duplicate(true), loaded_version)
+		if m == null:
+			read_only = true
+			push_error("SaveService: migration from v%d failed; progress kept read-only" % loaded_version)
+			data = v
+		else:
+			data = m
+			_premigration_copy_pending = loaded_version < SCHEMA_VERSION and last_load_source != "default"
+	data["version"] = SCHEMA_VERSION if not read_only else loaded_version
 	_dirty = false
 	progress_changed.emit()
+
+
+func _version_of(d: Dictionary) -> int:
+	var v: Variant = d.get("version", 0)
+	return int(v) if typeof(v) in [TYPE_INT, TYPE_FLOAT] else 0
 
 
 func _read(p: String) -> Variant:
@@ -53,31 +105,62 @@ func _read(p: String) -> Variant:
 	return parsed
 
 
-## Keep only well-formed entries; never crash on a hand-edited or truncated file.
+func _max_levels() -> int:
+	var reg := get_node_or_null("/root/WorldRegistry")
+	return reg.total_levels() if reg and reg.has_method("total_levels") else MAX_LEVELS_FALLBACK
+
+
+## Keep only well-formed entries and make them consistent; never crash on a hand-edited or
+## truncated file. Every repair is listed in validation_fixes.
 func _validate(d: Dictionary) -> Dictionary:
+	validation_fixes = []
 	var out := default_data()
-	out["version"] = int(d.get("version", SCHEMA_VERSION)) if typeof(d.get("version")) in [TYPE_INT, TYPE_FLOAT] else 0
-	var cl: Variant = d.get("current_level", 1)
-	out["current_level"] = maxi(1, int(cl)) if typeof(cl) in [TYPE_INT, TYPE_FLOAT] else 1
+	var max_levels := _max_levels()
 	var td: Variant = d.get("total_deaths", 0)
 	out["total_deaths"] = maxi(0, int(td)) if typeof(td) in [TYPE_INT, TYPE_FLOAT] else 0
 	var levels: Variant = d.get("levels", {})
 	if levels is Dictionary:
 		for k in levels:
-			if not str(k).is_valid_int() or int(k) < 1 or not levels[k] is Dictionary:
+			if not str(k).is_valid_int() or int(k) < 1 or int(k) > max_levels or not levels[k] is Dictionary:
+				validation_fixes.append("dropped level key %s" % str(k))
 				continue
 			var e: Dictionary = levels[k]
+			var done := clampi(_num(e.get("stages_done"), 0), 0, MAX_STAGES)
+			var completed: bool = typeof(e.get("completed")) == TYPE_BOOL and e.get("completed")
+			# completed ⇔ all stages done (complete_stage always sets both together).
+			if completed and done < MAX_STAGES:
+				validation_fixes.append("level %s: completed but stages_done %d → %d" % [k, done, MAX_STAGES])
+				done = MAX_STAGES
+			elif done >= MAX_STAGES and not completed:
+				validation_fixes.append("level %s: %d stages done → completed" % [k, done])
+				completed = true
+			var rv: Variant = e.get("run_valid", false)
 			out["levels"][str(int(k))] = {
-				"stages_done": clampi(_num(e.get("stages_done"), 0), 0, MAX_STAGES),
-				"completed": typeof(e.get("completed")) == TYPE_BOOL and e.get("completed"),
+				"stages_done": done,
+				"completed": completed,
 				"deaths": maxi(0, _num(e.get("deaths"), 0)),
 				"best_time_ms": maxi(0, _num(e.get("best_time_ms"), 0)),
+				"run_ms": maxi(0, _num(e.get("run_ms"), 0)),
+				"run_valid": typeof(rv) == TYPE_BOOL and rv and not completed,
 			}
+	# current_level = first level not completed in the unbroken chain from 1 (the unlock rule).
+	var chain := 0
+	while out["levels"].has(str(chain + 1)) and out["levels"][str(chain + 1)]["completed"]:
+		chain += 1
+	var expect := clampi(chain + 1, 1, max_levels)
+	var cl: Variant = d.get("current_level", 1)
+	if not typeof(cl) in [TYPE_INT, TYPE_FLOAT] or int(cl) != expect:
+		validation_fixes.append("current_level %s → %d" % [str(cl), expect])
+	out["current_level"] = expect
 	var chests: Variant = d.get("chests", [])
 	if chests is Array:
+		var seen := {}
 		for c in chests:
-			if typeof(c) in [TYPE_INT, TYPE_FLOAT]:
+			if typeof(c) in [TYPE_INT, TYPE_FLOAT] and int(c) >= 1 and not seen.has(int(c)):
+				seen[int(c)] = true
 				out["chests"].append(int(c))
+			else:
+				validation_fixes.append("dropped chest %s" % str(c))
 	return out
 
 
@@ -85,48 +168,110 @@ func _num(v: Variant, def: int) -> int:
 	return int(v) if typeof(v) in [TYPE_INT, TYPE_FLOAT] else def
 
 
-## Migrations run in order; adding worlds/levels needs none (levels are keyed by global number).
-func _migrate(d: Dictionary) -> Dictionary:
-	if d["version"] < 1:
-		d["version"] = 1   # v0 (pre-release) had the same shape.
-	d["version"] = SCHEMA_VERSION
-	return d
+## Migrations run in order on a copy; null = failed (caller keeps the original read-only).
+## Adding worlds/levels needs none (levels are keyed by global number).
+func _migrate(d: Dictionary, from: int) -> Variant:
+	if fault == "migrate":
+		return null
+	var v := from
+	if v < 1:
+		v = 1   # v0 (pre-release) had the same shape as v1.
+	if v < 2:
+		# v2 adds run_ms / run_valid (active-time run tracking). A v1 run in progress has no
+		# recorded time, so it cannot produce a valid best time; the next fresh run can.
+		for k in d["levels"]:
+			var e: Dictionary = d["levels"][k]
+			e["run_ms"] = 0
+			e["run_valid"] = false
+		v = 2
+	d["version"] = v
+	# Sanity: migration must not lose levels or progress.
+	return d if v == SCHEMA_VERSION else null
 
 
 func save_now() -> bool:
+	if read_only:
+		return _fail("read_only")
+	var text := JSON.stringify(data, "\t")
 	var tmp := path + ".tmp"
-	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	# 1. Write the temp file and check every step.
+	var f := FileAccess.open(tmp, FileAccess.WRITE) if fault != "tmp_open" else null
 	if f == null:
-		push_error("SaveService: cannot open temp file")
-		return false
-	f.store_string(JSON.stringify(data, "\t"))
+		return _fail("tmp_open")
+	var ok := f.store_string(text if fault != "tmp_write" else text.substr(0, text.length() / 2))
 	f.flush()
+	var werr := f.get_error()
 	f.close()
-	var abs_main := ProjectSettings.globalize_path(path)
-	var abs_tmp := ProjectSettings.globalize_path(tmp)
+	# 2. Read it back: a short write (disk full) must never replace a good save.
+	if not ok or werr != OK or _read(tmp) == null or FileAccess.get_file_as_string(tmp) != text:
+		_remove(tmp)
+		return _fail("tmp_write")
+	# 3. One-time copy of a pre-migration save, then the rolling backup of the current main.
+	if _premigration_copy_pending and FileAccess.file_exists(path):
+		var pre := "%s.v%d" % [path, loaded_version]
+		if not FileAccess.file_exists(pre):
+			DirAccess.copy_absolute(_abs(path), _abs(pre))
+		_premigration_copy_pending = false
+	last_backup_ok = true
 	if FileAccess.file_exists(path) and _read(path) != null:
-		DirAccess.copy_absolute(abs_main, abs_main + ".bak")
-	var err := DirAccess.rename_absolute(abs_tmp, abs_main)
+		last_backup_ok = _backup()
+		if not last_backup_ok:
+			# The main is replaced only by the verified temp file below, so the last valid save
+			# is never lost; only the older .bak generation is kept instead of a fresh one.
+			push_warning("SaveService: backup copy failed; continuing with verified temp file")
+	# 4. Atomic replace. rename() overwrites the destination on Android/macOS/Linux and
+	# MoveFileEx(REPLACE_EXISTING) on Windows; the main file is never deleted first.
+	var err := DirAccess.rename_absolute(_abs(tmp), _abs(path)) if fault != "rename" else ERR_CANT_CREATE
 	if err != OK:
-		DirAccess.remove_absolute(abs_main)
-		err = DirAccess.rename_absolute(abs_tmp, abs_main)
-	if err != OK:
-		push_error("SaveService: rename failed (%d)" % err)
-		return false
+		_remove(tmp)
+		return _fail("rename (%d)" % err)
 	_dirty = false
+	last_error = ""
 	write_count += 1
 	return true
 
 
-func flush() -> void:
+func _backup() -> bool:
+	var bak_tmp := path + ".bak.tmp"
+	if fault == "backup":
+		return false
+	if DirAccess.copy_absolute(_abs(path), _abs(bak_tmp)) != OK or _read(bak_tmp) == null:
+		_remove(bak_tmp)
+		return false
+	if DirAccess.rename_absolute(_abs(bak_tmp), _abs(path + ".bak")) != OK:
+		_remove(bak_tmp)
+		return false
+	return true
+
+
+func _fail(reason: String) -> bool:
+	last_error = reason
+	_dirty = true   # keep the change so the next flush retries
+	if reason != "read_only":
+		push_error("SaveService: save failed at %s" % reason)
+	save_failed.emit(reason)
+	return false
+
+
+func _abs(p: String) -> String:
+	return ProjectSettings.globalize_path(p)
+
+
+func _remove(p: String) -> void:
+	if FileAccess.file_exists(p):
+		DirAccess.remove_absolute(_abs(p))
+
+
+func flush() -> bool:
 	if _dirty:
-		save_now()
+		return save_now()
+	return true
 
 
 func _entry(n: int) -> Dictionary:
 	var k := str(n)
 	if not data["levels"].has(k):
-		data["levels"][k] = {"stages_done": 0, "completed": false, "deaths": 0, "best_time_ms": 0}
+		data["levels"][k] = default_entry()
 	return data["levels"][k]
 
 
@@ -141,6 +286,10 @@ func is_completed(n: int) -> bool:
 
 func deaths(n: int) -> int:
 	return int(data["levels"].get(str(n), {}).get("deaths", 0))
+
+
+func best_time_ms(n: int) -> int:
+	return int(data["levels"].get(str(n), {}).get("best_time_ms", 0))
 
 
 ## Progress-only unlock rule; content/release availability is WorldRegistry's job.
@@ -162,27 +311,76 @@ func record_death(n: int) -> void:
 	_dirty = true
 
 
-func complete_stage(n: int, stage_index: int, stage_count: int) -> void:
+## ---- run time (active gameplay ms; see docs/PHASE_2_1_REVIEW_REPORT.md "Playtime") --------
+
+## Called when a level starts. fresh = the run starts at stage 1 (new or replay): time 0, valid.
+## Resuming the saved stage continues the stored time. Any other start (debug stage jump)
+## makes the run invalid for Best Time. Returns the run time to continue from.
+func begin_run(n: int, first_stage: int) -> int:
 	var e := _entry(n)
-	if not e["completed"]:
-		e["stages_done"] = maxi(int(e["stages_done"]), stage_index)
+	if first_stage == 1 and (e["completed"] or int(e["stages_done"]) == 0):
+		e["run_ms"] = 0
+		e["run_valid"] = true
+	elif e["completed"] or first_stage != resume_stage(n):
+		e["run_ms"] = 0
+		e["run_valid"] = false
+	_dirty = true
+	return int(e["run_ms"])
+
+
+## Stores the accumulated run time (in memory; written at the next checkpoint / flush).
+func set_run_ms(n: int, ms: int) -> void:
+	var e := _entry(n)
+	if int(e["run_ms"]) != ms:
+		e["run_ms"] = maxi(0, ms)
+		_dirty = true
+
+
+func run_ms(n: int) -> int:
+	return int(data["levels"].get(str(n), {}).get("run_ms", 0))
+
+
+func run_valid(n: int) -> bool:
+	return bool(data["levels"].get(str(n), {}).get("run_valid", false))
+
+
+## Saves a cleared stage exactly once per call. On the last stage the level is completed and,
+## if the run is valid, its time is offered as Best Time. Returns true if this call changed
+## progress (a duplicate clear of an already-recorded stage returns false).
+func complete_stage(n: int, stage_index: int, stage_count: int, time_ms: int = -1) -> bool:
+	var e := _entry(n)
+	var changed := false
+	if time_ms >= 0:
+		e["run_ms"] = time_ms
+	if not e["completed"] and stage_index > int(e["stages_done"]):
+		e["stages_done"] = stage_index
+		changed = true
 	if stage_index >= stage_count:
+		if not e["completed"]:
+			changed = true
 		e["completed"] = true
 		e["stages_done"] = stage_count
-		data["current_level"] = maxi(int(data["current_level"]), n + 1)
+		data["current_level"] = clampi(maxi(int(data["current_level"]), n + 1), 1, _max_levels())
+		if e["run_valid"] and time_ms > 0:
+			record_time(n, time_ms)
+		e["run_ms"] = 0
+		e["run_valid"] = false
+	_dirty = true
 	save_now()
 	progress_changed.emit()
+	return changed
 
 
 func record_time(n: int, ms: int) -> void:
 	var e := _entry(n)
-	if e["best_time_ms"] == 0 or ms < e["best_time_ms"]:
+	if ms > 0 and (e["best_time_ms"] == 0 or ms < e["best_time_ms"]):
 		e["best_time_ms"] = ms
 		_dirty = true
 
 
 func reset_progress() -> void:
 	data = default_data()
+	read_only = false
 	save_now()
 	progress_changed.emit()
 

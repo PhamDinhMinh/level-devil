@@ -56,16 +56,21 @@ func test_save_both_corrupt_defaults_no_crash() -> void:
 
 
 func test_save_truncated_and_wrong_types() -> void:
-	_write(SAVE, '{"version": 1, "current_level": "x", "total_deaths": -5, "levels": {"1": {"stages_done": 99, "completed": "yes", "deaths": "many"}, "abc": {}, "-2": {}, "3": 7}, "chests": [5, "a", 10.0]}')
+	# Phase 2.1: level 1 has stages_done 99 → clamped to 5, and 5/5 stages now also implies
+	# completed (consistency rule). The non-bool "completed" / non-number "deaths" checks moved
+	# to level 2, which has only 2 stages done, so the type validation is still asserted.
+	_write(SAVE, '{"version": 1, "current_level": "x", "total_deaths": -5, "levels": {"1": {"stages_done": 99, "completed": "yes", "deaths": "many"}, "2": {"stages_done": 2, "completed": "yes", "deaths": "many"}, "abc": {}, "-2": {}, "3": 7}, "chests": [5, "a", 10.0]}')
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE + ".bak"))
 	SaveService.load_save(SAVE)
 	eq(SaveService.last_load_source, "main", "hand-edited file still loads")
-	eq(int(SaveService.data.current_level), 1, "bad current_level → 1")
+	eq(int(SaveService.data.current_level), 2, "bad current_level → derived from progress (level 1 complete → 2)")
 	eq(int(SaveService.data.total_deaths), 0, "negative deaths clamped")
 	eq(SaveService.stages_done(1), 5, "stages_done clamped to 5")
-	eq(SaveService.is_completed(1), false, "non-bool completed → false")
+	eq(SaveService.is_completed(1), true, "5/5 stages ⇒ completed (consistency)")
+	eq(SaveService.is_completed(2), false, "non-bool completed → false")
 	eq(SaveService.deaths(1), 0, "non-number deaths → 0")
-	eq(SaveService.data.levels.keys(), ["1"], "invalid level keys dropped")
+	eq(SaveService.deaths(2), 0, "non-number deaths → 0 (level 2)")
+	eq(SaveService.data.levels.keys(), ["1", "2"], "invalid level keys dropped")
 	eq(SaveService.data.chests, [5, 10], "invalid chest entries dropped")
 	_write(SAVE, '{"version": 1, "levels": {"1": {"stages_')
 	SaveService.load_save(SAVE)
