@@ -302,11 +302,59 @@ func test_margin_s02_platform_takeoff_window() -> void:
 	metric("s02_takeoff_window", [ok.min() if ok else null, ok.max() if ok else null, ok.size() * 2])
 
 
+## Phase 2.1: platform moved from 360,216 144×12 to 348,228 156×12 (60 pt above the floor
+## instead of 72; 12 pt further left) — the full-speed take-off window grew from 14 pt to ≈38 pt.
+## The threshold was raised accordingly (was ≥ 6 pt "tight by design").
+const S03_PLATFORM_TOP := 228.0
+
 func test_margin_s03_platform_takeoff_window() -> void:
-	var xs: Array = range(250, 292, 1)
-	var ok := await _sweep(3, xs, 0, func(p: Player) -> bool: return absf(p.global_position.y - 216) < 1.0)
-	check(ok.size() >= 6, "S03: platform landing window ≥ 6 pt (tight by design)", ok)
+	runner.timeout_frames = 60 * 60 * 10
+	var xs: Array = range(230, 292, 1)
+	var ok := await _sweep(3, xs, 0, func(p: Player) -> bool: return absf(p.global_position.y - S03_PLATFORM_TOP) < 1.0)
+	check(ok.size() >= 30, "S03: full-speed take-off window ≥ 30 pt", [ok.min() if ok else null, ok.max() if ok else null, ok.size()])
 	metric("s03_takeoff_window", [ok.min() if ok else null, ok.max() if ok else null, ok.size()])
+
+
+func test_margin_s03_stop_and_jump_window() -> void:
+	runner.timeout_frames = 60 * 60 * 10
+	var ok: Array = []
+	for x in range(230, 292, 2):
+		var s := await add_stage(stage_path(3))
+		var p := s.player
+		var died := [false]
+		s.player_died.connect(func(_s: Stage, _c: StringName) -> void: died[0] = true)
+		await run_to(p, x)
+		hold_dir(0)
+		await frames(20)   # come to a full stop, then jump while pressing right
+		hold_dir(1)
+		await jump(40)
+		await wait_grounded(p)
+		if not died[0] and absf(p.global_position.y - S03_PLATFORM_TOP) < 1.0:
+			ok.append(x)
+		hold_dir(0)
+		s.queue_free()
+		await frames(2)
+	check(ok.size() * 2 >= 30, "S03: stop-and-jump window ≥ 30 pt", [ok.min() if ok else null, ok.max() if ok else null, ok.size() * 2])
+	metric("s03_stop_jump_window", [ok.min() if ok else null, ok.max() if ok else null, ok.size() * 2])
+
+
+func test_s03_short_hop_still_trapped() -> void:
+	# The trap must stay meaningful: a short hop over the visible spikes lands on the floor in
+	# the reveal zone, and walking on is fatal.
+	for hold in [6, 10, 14]:
+		var s := await add_stage(stage_path(3))
+		var p := s.player
+		await run_to(p, 262)
+		await jump(hold)
+		await wait_grounded(p)
+		check(absf(p.global_position.y - 288.0) < 1.0, "hold %d: short hop lands on the floor, not the platform" % hold, p.global_position)
+		var died := [false]
+		s.player_died.connect(func(_s: Stage, _c: StringName) -> void: died[0] = true)
+		await run_to(p, 470)
+		check(died[0], "hold %d: walking on → hidden spikes" % hold)
+		hold_dir(0)
+		s.queue_free()
+		await frames(2)
 
 
 func test_margin_s05_spring_landing() -> void:
