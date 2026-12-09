@@ -21610,7 +21610,7 @@
                 {
                   "type": "frame",
                   "id": "v7VJz",
-                  "name": "bevel-bottom 4 (pixel button)",
+                  "name": "button-flat (no bevel, no shadow)",
                   "gap": 16,
                   "alignItems": "center",
                   "children": [
@@ -21620,19 +21620,16 @@
                       "name": "Sample",
                       "width": 96,
                       "height": 40,
-                      "fill": "$ui-surface-2",
+                      "fill": "$accent-gold",
                       "cornerRadius": 6,
-                      "stroke": "$accent-gold-dark",
-                      "strokeWidth": {
-                        "bottom": 4
-                      }
+                      "stroke": "$accent-gold-dark"
                     },
                     {
                       "type": "text",
                       "id": "KGt2p",
                       "name": "Label",
                       "fill": "$ui-text",
-                      "content": "bevel-bottom 4 (pixel button)",
+                      "content": "button-flat · no bevel · no shadow · pressed = fill −14 % · focus = 2 px outside ring",
                       "fontFamily": "$font-mono",
                       "fontSize": 14,
                       "fontWeight": "normal"
@@ -21642,7 +21639,7 @@
                 {
                   "type": "frame",
                   "id": "A3Dyn0",
-                  "name": "shadow-pixel 0,4 hard",
+                  "name": "ui-no-shadow",
                   "gap": 16,
                   "alignItems": "center",
                   "children": [
@@ -21653,23 +21650,14 @@
                       "width": 96,
                       "height": 40,
                       "fill": "$ui-surface-2",
-                      "cornerRadius": 6,
-                      "effect": {
-                        "type": "shadow",
-                        "shadowType": "outer",
-                        "color": "#00000088",
-                        "offset": {
-                          "x": 0,
-                          "y": 4
-                        }
-                      }
+                      "cornerRadius": 6
                     },
                     {
                       "type": "text",
                       "id": "I0So5p",
                       "name": "Label",
                       "fill": "$ui-text",
-                      "content": "shadow-pixel 0,4 hard",
+                      "content": "UI panels / dialogs / cards: no drop or hard shadow",
                       "fontFamily": "$font-mono",
                       "fontSize": 14,
                       "fontWeight": "normal"
@@ -21679,7 +21667,7 @@
                 {
                   "type": "frame",
                   "id": "CPr4L",
-                  "name": "shadow-map-node 0,6 blur 8",
+                  "name": "shadow-map-prop 0,6 blur 8 (map artwork only)",
                   "gap": 16,
                   "alignItems": "center",
                   "children": [
@@ -21707,7 +21695,7 @@
                       "id": "XT7jC",
                       "name": "Label",
                       "fill": "$ui-text",
-                      "content": "shadow-map-node 0,6 blur 8",
+                      "content": "shadow-map-prop 0,6 blur 8 — map artwork only (chests), never buttons",
                       "fontFamily": "$font-mono",
                       "fontSize": 14,
                       "fontWeight": "normal"
@@ -22940,9 +22928,6 @@
                   "fill": "$accent-gold",
                   "cornerRadius": 10,
                   "stroke": "$accent-gold-dark",
-                  "strokeWidth": {
-                    "bottom": 4
-                  },
                   "strokeAlignment": "inner",
                   "gap": 8,
                   "padding": [
@@ -22984,12 +22969,6 @@
                   "fill": "$ui-surface-2",
                   "cornerRadius": 10,
                   "stroke": "$ui-border",
-                  "strokeWidth": {
-                    "top": 2,
-                    "right": 2,
-                    "bottom": 4,
-                    "left": 2
-                  },
                   "strokeAlignment": "inner",
                   "gap": 8,
                   "padding": [
@@ -23031,9 +23010,6 @@
                   "fill": "$accent-red",
                   "cornerRadius": 10,
                   "stroke": "$accent-red-dark",
-                  "strokeWidth": {
-                    "bottom": 4
-                  },
                   "strokeAlignment": "inner",
                   "gap": 8,
                   "padding": [
@@ -23075,9 +23051,6 @@
                   "fill": "$accent-green",
                   "cornerRadius": 10,
                   "stroke": "$accent-green-dark",
-                  "strokeWidth": {
-                    "bottom": 4
-                  },
                   "strokeAlignment": "inner",
                   "gap": 8,
                   "padding": [
@@ -23120,12 +23093,6 @@
                   "fill": "$ui-surface-2",
                   "cornerRadius": 12,
                   "stroke": "$ui-border",
-                  "strokeWidth": {
-                    "top": 2,
-                    "right": 2,
-                    "bottom": 4,
-                    "left": 2
-                  },
                   "strokeAlignment": "inner",
                   "justifyContent": "center",
                   "alignItems": "center",
@@ -23174,16 +23141,7 @@
                       "width": 24,
                       "height": 24,
                       "fill": "#FFFFFF",
-                      "cornerRadius": 999,
-                      "effect": {
-                        "type": "shadow",
-                        "shadowType": "outer",
-                        "color": "#00000055",
-                        "offset": {
-                          "x": 0,
-                          "y": 2
-                        }
-                      }
+                      "cornerRadius": 999
                     }
                   ]
                 },
@@ -23209,16 +23167,7 @@
                       "width": 24,
                       "height": 24,
                       "fill": "#FFFFFF",
-                      "cornerRadius": 999,
-                      "effect": {
-                        "type": "shadow",
-                        "shadowType": "outer",
-                        "color": "#00000055",
-                        "offset": {
-                          "x": 0,
-                          "y": 2
-                        }
-                      }
+                      "cornerRadius": 999
                     }
                   ]
                 },
@@ -23411,15 +23360,6 @@
                   "stroke": "$ui-border",
                   "strokeWidth": 2,
                   "strokeAlignment": "inner",
-                  "effect": {
-                    "type": "shadow",
-                    "shadowType": "outer",
-                    "color": "#00000088",
-                    "offset": {
-                      "x": 0,
-                      "y": 8
-                    }
-                  },
                   "layout": "vertical",
                   "gap": 16,
                   "padding": 24,
@@ -28582,15 +28522,6 @@
                           "stroke": "#1B1630",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#00000088",
-                            "offset": {
-                              "x": 0,
-                              "y": 4
-                            }
-                          },
                           "layout": "vertical",
                           "justifyContent": "center",
                           "alignItems": "center",
@@ -28746,15 +28677,6 @@
                           "stroke": "#1B1630",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#00000088",
-                            "offset": {
-                              "x": 0,
-                              "y": 4
-                            }
-                          },
                           "justifyContent": "center",
                           "alignItems": "center",
                           "children": [
@@ -28899,15 +28821,6 @@
                           "stroke": "#1B1630",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#00000088",
-                            "offset": {
-                              "x": 0,
-                              "y": 4
-                            }
-                          },
                           "justifyContent": "center",
                           "alignItems": "center",
                           "children": [
@@ -29078,15 +28991,6 @@
                           "stroke": "#1B1630",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#00000088",
-                            "offset": {
-                              "x": 0,
-                              "y": 4
-                            }
-                          },
                           "justifyContent": "center",
                           "alignItems": "center",
                           "children": [
@@ -29244,15 +29148,6 @@
                           "stroke": "#1B1630",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#00000088",
-                            "offset": {
-                              "x": 0,
-                              "y": 4
-                            }
-                          },
                           "justifyContent": "center",
                           "alignItems": "center",
                           "children": [
@@ -29413,15 +29308,6 @@
                           "stroke": "#1B1630",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#00000088",
-                            "offset": {
-                              "x": 0,
-                              "y": 4
-                            }
-                          },
                           "justifyContent": "center",
                           "alignItems": "center",
                           "children": [
@@ -29594,15 +29480,6 @@
                           "stroke": "#6B6488",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#00000088",
-                            "offset": {
-                              "x": 0,
-                              "y": 4
-                            }
-                          },
                           "justifyContent": "center",
                           "alignItems": "center",
                           "children": [
@@ -29689,15 +29566,6 @@
                           "stroke": "#FFFFFF22",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#00000088",
-                            "offset": {
-                              "x": 0,
-                              "y": 4
-                            }
-                          },
                           "layout": "vertical",
                           "justifyContent": "center",
                           "alignItems": "center",
@@ -29794,15 +29662,6 @@
                           "stroke": "#1B1630",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#00000088",
-                            "offset": {
-                              "x": 0,
-                              "y": 4
-                            }
-                          },
                           "justifyContent": "center",
                           "alignItems": "center",
                           "children": [
@@ -29997,15 +29856,6 @@
                           "stroke": "#1B1630",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#00000088",
-                            "offset": {
-                              "x": 0,
-                              "y": 4
-                            }
-                          },
                           "layout": "vertical",
                           "justifyContent": "center",
                           "alignItems": "center",
@@ -32305,15 +32155,6 @@
                   "stroke": "$accent-blue",
                   "strokeWidth": 3,
                   "strokeAlignment": "inner",
-                  "effect": {
-                    "type": "shadow",
-                    "shadowType": "outer",
-                    "color": "#00000099",
-                    "offset": {
-                      "x": 0,
-                      "y": 6
-                    }
-                  },
                   "layout": "vertical",
                   "gap": 12,
                   "padding": 16,
@@ -65423,15 +65264,6 @@
                           "stroke": "$ui-border",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#000000AA",
-                            "offset": {
-                              "x": 0,
-                              "y": 8
-                            }
-                          },
                           "layout": "vertical",
                           "gap": 10,
                           "padding": 22,
@@ -65718,15 +65550,6 @@
                           "stroke": "$ui-border",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#000000AA",
-                            "offset": {
-                              "x": 0,
-                              "y": 8
-                            }
-                          },
                           "layout": "vertical",
                           "gap": 6,
                           "padding": 22,
@@ -65954,15 +65777,6 @@
                           "stroke": "$ui-border",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#000000AA",
-                            "offset": {
-                              "x": 0,
-                              "y": 8
-                            }
-                          },
                           "layout": "vertical",
                           "gap": 14,
                           "padding": 22,
@@ -66133,15 +65947,6 @@
                           "stroke": "$ui-border",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#000000AA",
-                            "offset": {
-                              "x": 0,
-                              "y": 8
-                            }
-                          },
                           "layout": "vertical",
                           "gap": 14,
                           "padding": 22,
@@ -66304,15 +66109,6 @@
                           "stroke": "$accent-red",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#000000AA",
-                            "offset": {
-                              "x": 0,
-                              "y": 8
-                            }
-                          },
                           "layout": "vertical",
                           "gap": 14,
                           "padding": 22,
@@ -66509,15 +66305,6 @@
                           "stroke": "$accent-gold",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#000000AA",
-                            "offset": {
-                              "x": 0,
-                              "y": 8
-                            }
-                          },
                           "layout": "vertical",
                           "gap": 10,
                           "padding": 22,
@@ -67090,15 +66877,6 @@
                           "stroke": "$ui-border",
                           "strokeWidth": 3,
                           "strokeAlignment": "inner",
-                          "effect": {
-                            "type": "shadow",
-                            "shadowType": "outer",
-                            "color": "#000000AA",
-                            "offset": {
-                              "x": 0,
-                              "y": 8
-                            }
-                          },
                           "layout": "vertical",
                           "gap": 14,
                           "padding": 22,
@@ -69920,6 +69698,26 @@
                           "fontFamily": "$font-pixel",
                           "fontSize": 9,
                           "fontWeight": "normal"
+                        },
+                        {
+                          "type": "path",
+                          "id": "dZd0d",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Intended route (bot trajectory)",
+                          "geometry": "M63 270l211 0 8-20 8-16 9-14 8-11 8-9 8-5 9-3 8 0 8 3 8 6 9 9 8 11 8 15 8 17 9 17 132 0 8-20 8-16 8-14 9-11 8-9 8-5 8-3 9 0 8 3 8 6 8 9 9 11 8 15 8 17 8 17 25 0 8-7 9-19 8-15 8-13 8-11 9-7 8-4 8-2 8 1 9 4 8 7 8 9 8 13 9 15 8 18-7 11 0 0",
+                          "viewBox": [
+                            0,
+                            0,
+                            840,
+                            384
+                          ],
+                          "width": 840,
+                          "height": 384,
+                          "stroke": "#FFFFFFCC",
+                          "strokeWidth": 2,
+                          "strokeLinejoin": "round",
+                          "strokeLinecap": "round"
                         }
                       ]
                     }
@@ -69932,7 +69730,7 @@
                   "fill": "$ui-text-muted",
                   "textGrowth": "fixed-width",
                   "width": 872,
-                  "content": "Cyan = collision (solid / one-way) · Magenta = triggers · Red = hazards · Green = exit · Blue = spawn · Gold = door anchors · Yellow = camera bounds · Neon green = safe area · Pink = touch-control zones (keep precise footing out of them).",
+                  "content": "Cyan = collision (solid / one-way) · Magenta = triggers · Red = hazards · Green = exit · Blue = spawn · Gold = door anchors · Yellow = camera bounds · Neon green = safe area · Pink = touch-control zones · White line = intended route (recorded from the Godot route bot, Phase 2.1).",
                   "lineHeight": 1.45,
                   "fontFamily": "$font-body",
                   "fontSize": 13,
@@ -70524,7 +70322,7 @@
                   "fill": "$ui-text",
                   "textGrowth": "fixed-width",
                   "width": 520,
-                  "content": "TileMapLayer ‘Terrain’ for static solids. Nervous tile = AnimatableBody2D + Area2D trigger (L5 Trigger, mask L2 Player) → Tween position.y += 12. Door = Area2D ‘Exit’ (L4). No checkpoint (stage < 1 screen).",
+                  "content": "RectTerrain ‘Terrain’ (StaticBody2D rects, 1:1 with the design; TileMapLayer later). NervousFloor (TrapBase) = AnimatableBody2D + TriggerZone (L5, mask L2) → wobble tween, then position.y += 12. Exit = ExitDoor (overlap ≥ 50 %). No checkpoint (single screen).",
                   "lineHeight": 1.5,
                   "fontFamily": "$font-body",
                   "fontSize": 14,
@@ -71669,22 +71467,22 @@
                         {
                           "type": "frame",
                           "id": "cwktg",
-                          "x": 312,
-                          "y": 240,
-                          "name": "Fill T1",
+                          "x": 264,
+                          "y": 270,
+                          "name": "Fill T1 band",
                           "opacity": 0.14,
-                          "width": 24,
-                          "height": 48,
+                          "width": 192,
+                          "height": 18,
                           "fill": "$tech-trigger"
                         },
                         {
                           "type": "frame",
                           "id": "aWLTk",
-                          "x": 312,
-                          "y": 240,
-                          "name": "T1",
-                          "width": 24,
-                          "height": 48,
+                          "x": 264,
+                          "y": 270,
+                          "name": "T1 band",
+                          "width": 192,
+                          "height": 18,
                           "stroke": "$tech-trigger",
                           "strokeWidth": 2,
                           "strokeAlignment": "inner"
@@ -71692,11 +71490,11 @@
                         {
                           "type": "text",
                           "id": "SGu8J",
-                          "x": 315,
-                          "y": 243,
-                          "name": "Tag T1",
+                          "x": 267,
+                          "y": 255,
+                          "name": "Tag T1 band",
                           "fill": "$tech-trigger",
-                          "content": "T1",
+                          "content": "T1 band (feet)",
                           "fontFamily": "$font-pixel",
                           "fontSize": 9,
                           "fontWeight": "normal"
@@ -71806,6 +71604,26 @@
                           "fontFamily": "$font-pixel",
                           "fontSize": 9,
                           "fontWeight": "normal"
+                        },
+                        {
+                          "type": "path",
+                          "id": "whyjP",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Intended route (bot trajectory)",
+                          "geometry": "M63 270l145 0 8-7 8-19 9-15 8-13 8-11 8-7 9-4 8-2 8 1 8 4 9 1 49 0 8-7 9-19 8-15 8-13 8-11 9-7 8-4 8-2 8 1 9 4 8 7 8 9 8 13 9 15 8 18 8 21 8 24 9 26 8 12 290 0",
+                          "viewBox": [
+                            0,
+                            0,
+                            840,
+                            384
+                          ],
+                          "width": 840,
+                          "height": 384,
+                          "stroke": "#FFFFFFCC",
+                          "strokeWidth": 2,
+                          "strokeLinejoin": "round",
+                          "strokeLinecap": "round"
                         }
                       ]
                     }
@@ -71818,7 +71636,7 @@
                   "fill": "$ui-text-muted",
                   "textGrowth": "fixed-width",
                   "width": 872,
-                  "content": "Cyan = collision (solid / one-way) · Magenta = triggers · Red = hazards · Green = exit · Blue = spawn · Gold = door anchors · Yellow = camera bounds · Neon green = safe area · Pink = touch-control zones (keep precise footing out of them).",
+                  "content": "Cyan = collision (solid / one-way) · Magenta = triggers · Red = hazards · Green = exit · Blue = spawn · Gold = door anchors · Yellow = camera bounds · Neon green = safe area · Pink = touch-control zones · White line = intended route (recorded from the Godot route bot, Phase 2.1).",
                   "lineHeight": 1.45,
                   "fontFamily": "$font-body",
                   "fontSize": 13,
@@ -72111,7 +71929,7 @@
                       "fill": "$ui-text-muted",
                       "textGrowth": "fixed-width",
                       "width": 844,
-                      "content": "Player feet inside T1 (x 312–336, floor level only) → shake 0.25s, then segment falls (gravity 1130) and is disabled.",
+                      "content": "Player feet in the T1 band (x 264–456, y 270–288; jumping over the start still lands in it) → shake 0.25 s → segment falls (gravity 1130), collision off once below y 520.",
                       "lineHeight": 1.45,
                       "fontFamily": "$font-body",
                       "fontSize": 13,
@@ -72324,7 +72142,7 @@
                   "fill": "$ui-text",
                   "textGrowth": "fixed-width",
                   "width": 520,
-                  "content": "Solid 0,288 216×96\nSolid 216,288 240×96 (collapse (Animatable))\nSolid 456,288 384×96\nOne-way 288,216 72×12\nTrigger T1: 312,240 24×48",
+                  "content": "Solid 0,288 216×96\nCollapse segment 216,288 240×96 (AnimatableBody2D)\nSolid 456,288 384×96\nOne-way 288,216 72×12\nTrigger T1 band: 264,270 192×18 (feet band over the whole segment)",
                   "lineHeight": 1.5,
                   "fontFamily": "$font-body",
                   "fontSize": 14,
@@ -72362,7 +72180,7 @@
                   "fill": "$ui-text",
                   "textGrowth": "fixed-width",
                   "width": 480,
-                  "content": "Jump onto the one-way platform from x≈250 (before T1) → walk to its right edge → jump 4 tiles (96pt) to the right floor with height advantage → door. Sprinting fails: 120pt to cover in 0.25s.",
+                  "content": "Jump onto the one-way platform from x 198–256 (measured window ≈ 58 pt) → walk to its right edge → jump to the right floor with height advantage → door. Sprinting fails: every sprint-and-jump take-off x 266–434 ends in the pit (tested).",
                   "lineHeight": 1.5,
                   "fontFamily": "$font-body",
                   "fontSize": 14,
@@ -72400,7 +72218,7 @@
                   "fill": "$ui-text",
                   "textGrowth": "fixed-width",
                   "width": 520,
-                  "content": "Collapse segment = AnimatableBody2D (L1 World) + child Area2D T1 (L5). On body_entered → AnimationPlayer ‘shake’ → set collision disabled → RigidBody-free tween fall. StageRoot.reset() restores transform/collision. One-way = StaticBody2D with one_way_collision (L6).",
+                  "content": "CollapsingFloor (TrapBase): AnimatableBody2D (L1 World) + TriggerZone (L5). Shake tween 0.25 s → manual gravity fall in _physics_process → collision disabled off-screen. reset() restores transform/collision. One-way = OneWayPlatform (StaticBody2D, one_way_collision, L6).",
                   "lineHeight": 1.5,
                   "fontFamily": "$font-body",
                   "fontSize": 14,
@@ -72459,7 +72277,7 @@
               "fill": "$ui-text-muted",
               "textGrowth": "fixed-width",
               "width": 1760,
-              "content": "Core troll #2 — Hidden Spikes. Jump the visible spikes… and land on invisible ones. Learn: take the high road or wait 1.2s for retract. Target: 2–5 deaths.",
+              "content": "Core troll #2 — Hidden Spikes. Jump the visible spikes and land on the one-way platform (60 pt up, wider take-off window since Phase 2.1); walk on along the floor and invisible spikes pop up.",
               "fontFamily": "$font-body",
               "fontSize": 20,
               "fontWeight": "normal"
@@ -72541,16 +72359,16 @@
                           "type": "ref",
                           "ref": "Iiynx",
                           "name": "One-way Platform A",
-                          "x": 360,
-                          "y": 216
+                          "x": 348,
+                          "y": 228
                         },
                         {
                           "id": "RwaVM",
                           "type": "ref",
                           "ref": "Iiynx",
                           "name": "One-way Platform B",
-                          "x": 432,
-                          "y": 216
+                          "x": 420,
+                          "y": 228
                         },
                         {
                           "id": "fzaVy",
@@ -72705,16 +72523,16 @@
                           "type": "ref",
                           "ref": "Iiynx",
                           "name": "One-way Platform A",
-                          "x": 360,
-                          "y": 216
+                          "x": 348,
+                          "y": 228
                         },
                         {
                           "id": "A6s6gt",
                           "type": "ref",
                           "ref": "Iiynx",
                           "name": "One-way Platform B",
-                          "x": 432,
-                          "y": 216
+                          "x": 420,
+                          "y": 228
                         },
                         {
                           "id": "Sahsg",
@@ -73448,8 +73266,8 @@
                         {
                           "type": "frame",
                           "id": "bjQzc",
-                          "x": 360,
-                          "y": 216,
+                          "x": 348,
+                          "y": 228,
                           "name": "Fill one-way ×2",
                           "opacity": 0.05,
                           "width": 144,
@@ -73459,8 +73277,8 @@
                         {
                           "type": "frame",
                           "id": "YmGrS",
-                          "x": 360,
-                          "y": 216,
+                          "x": 348,
+                          "y": 228,
                           "name": "one-way ×2",
                           "width": 144,
                           "height": 12,
@@ -73471,8 +73289,8 @@
                         {
                           "type": "text",
                           "id": "G8oO1",
-                          "x": 363,
-                          "y": 219,
+                          "x": 351,
+                          "y": 231,
                           "name": "Tag one-way ×2",
                           "fill": "$tech-collision",
                           "content": "one-way ×2",
@@ -73690,6 +73508,26 @@
                           "fontFamily": "$font-pixel",
                           "fontSize": 9,
                           "fontWeight": "normal"
+                        },
+                        {
+                          "type": "path",
+                          "id": "Ain1y",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Intended route (bot trajectory)",
+                          "geometry": "M63 270l219 0 8-20 9-16 8-14 8-11 8-9 9-5 8-3 8 0 8 3 9 6 8 9 132 0 8 3 8 5 9 8 8 11 8 13 8 17 9 3 232 0",
+                          "viewBox": [
+                            0,
+                            0,
+                            840,
+                            384
+                          ],
+                          "width": 840,
+                          "height": 384,
+                          "stroke": "#FFFFFFCC",
+                          "strokeWidth": 2,
+                          "strokeLinejoin": "round",
+                          "strokeLinecap": "round"
                         }
                       ]
                     }
@@ -73702,7 +73540,7 @@
                   "fill": "$ui-text-muted",
                   "textGrowth": "fixed-width",
                   "width": 872,
-                  "content": "Cyan = collision (solid / one-way) · Magenta = triggers · Red = hazards · Green = exit · Blue = spawn · Gold = door anchors · Yellow = camera bounds · Neon green = safe area · Pink = touch-control zones (keep precise footing out of them).",
+                  "content": "Cyan = collision (solid / one-way) · Magenta = triggers · Red = hazards · Green = exit · Blue = spawn · Gold = door anchors · Yellow = camera bounds · Neon green = safe area · Pink = touch-control zones · White line = intended route (recorded from the Godot route bot, Phase 2.1).",
                   "lineHeight": 1.45,
                   "fontFamily": "$font-body",
                   "fontSize": 13,
@@ -73796,16 +73634,16 @@
                           "type": "ref",
                           "ref": "Iiynx",
                           "name": "One-way Platform A",
-                          "x": 360,
-                          "y": 216
+                          "x": 348,
+                          "y": 228
                         },
                         {
                           "id": "k5DoAO",
                           "type": "ref",
                           "ref": "Iiynx",
                           "name": "One-way Platform B",
-                          "x": 432,
-                          "y": 216
+                          "x": 420,
+                          "y": 228
                         },
                         {
                           "id": "HPUr5",
@@ -73925,16 +73763,16 @@
                           "type": "ref",
                           "ref": "Iiynx",
                           "name": "One-way Platform A",
-                          "x": 360,
-                          "y": 216
+                          "x": 348,
+                          "y": 228
                         },
                         {
                           "id": "JihPe",
                           "type": "ref",
                           "ref": "Iiynx",
                           "name": "One-way Platform B",
-                          "x": 432,
-                          "y": 216
+                          "x": 420,
+                          "y": 228
                         },
                         {
                           "id": "iAkx7",
@@ -74078,16 +73916,16 @@
                           "type": "ref",
                           "ref": "Iiynx",
                           "name": "One-way Platform A",
-                          "x": 360,
-                          "y": 216
+                          "x": 348,
+                          "y": 228
                         },
                         {
                           "id": "LUFFh",
                           "type": "ref",
                           "ref": "Iiynx",
                           "name": "One-way Platform B",
-                          "x": 432,
-                          "y": 216
+                          "x": 420,
+                          "y": 228
                         },
                         {
                           "id": "eQW8b",
@@ -74224,7 +74062,7 @@
                   "fill": "$ui-text",
                   "textGrowth": "fixed-width",
                   "width": 520,
-                  "content": "Solid 0,288 840×96\nOne-way 360,216 144×12\nHazard 288,276 48×12 visible\nHazard 384,276 72×12 HIDDEN\nTrigger T1 reveal: 336,120 48×168",
+                  "content": "Solid 0,288 840×96\nOne-way 348,228 144×12 (Phase 2.1: was 360,216)\nHazard 288,276 48×12 visible\nHazard 384,276 72×12 HIDDEN\nTrigger T1 reveal: 336,120 48×168",
                   "lineHeight": 1.5,
                   "fontFamily": "$font-body",
                   "fontSize": 14,
@@ -74262,7 +74100,7 @@
                   "fill": "$ui-text",
                   "textGrowth": "fixed-width",
                   "width": 480,
-                  "content": "Jump the 2 visible spikes onto the one-way platforms (360–504, y 216) → walk across → drop at x≥504 → door. Alt: trigger the trap from the left, wait for retract (1.2s), then cross.",
+                  "content": "Jump the 2 visible spikes onto the one-way platforms (348–492, y 228) → walk across → drop at x ≥ 492 → door. Full-speed take-off window x 244–282 (39 pt, was 14 pt); stop-and-jump 248–282. Short hops (≤ 14 frames) land in T1 and walk into the hidden spikes. Waiting for the retract does NOT work: T1 re-arms on the next entry.",
                   "lineHeight": 1.5,
                   "fontFamily": "$font-body",
                   "fontSize": 14,
@@ -74300,7 +74138,7 @@
                   "fill": "$ui-text",
                   "textGrowth": "fixed-width",
                   "width": 520,
-                  "content": "Hidden spikes = Node2D ‘HiddenSpikes’ with Area2D hurtbox (L3 Hazard), monitoring=false until armed; AnimationPlayer ‘pop’/‘retract’. T1 = Area2D (L5) spanning y 120–288 so jumping over still arms it.",
+                  "content": "HiddenSpikes (TrapBase): spike row behind the terrain (z 0) lowered 12 pt; Hazard (L3) active from 50 % of the 0.08 s pop; tweens only (no AnimationPlayer), finished tweens pruned. T1 = TriggerZone (L5) spanning y 120–288 so jumping over still arms it; re-arms after retract.",
                   "lineHeight": 1.5,
                   "fontFamily": "$font-body",
                   "fontSize": 14,
@@ -74453,7 +74291,7 @@
                           "type": "ref",
                           "ref": "Iiynx",
                           "name": "One-way P2",
-                          "x": 192,
+                          "x": 216,
                           "y": 144
                         },
                         {
@@ -74621,7 +74459,7 @@
                           "type": "ref",
                           "ref": "Iiynx",
                           "name": "One-way P2",
-                          "x": 192,
+                          "x": 216,
                           "y": 144
                         },
                         {
@@ -75461,7 +75299,7 @@
                         {
                           "type": "frame",
                           "id": "G3IqB",
-                          "x": 192,
+                          "x": 216,
                           "y": 144,
                           "name": "Fill P2",
                           "opacity": 0.05,
@@ -75472,7 +75310,7 @@
                         {
                           "type": "frame",
                           "id": "lVEmk",
-                          "x": 192,
+                          "x": 216,
                           "y": 144,
                           "name": "P2",
                           "width": 72,
@@ -75484,7 +75322,7 @@
                         {
                           "type": "text",
                           "id": "Msfr9",
-                          "x": 195,
+                          "x": 219,
                           "y": 147,
                           "name": "Tag P2",
                           "fill": "$tech-collision",
@@ -75738,6 +75576,26 @@
                           "fontFamily": "$font-pixel",
                           "fontSize": 9,
                           "fontWeight": "normal"
+                        },
+                        {
+                          "type": "path",
+                          "id": "RcNXE",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Intended route (bot trajectory)",
+                          "geometry": "M63 270l615 0 8-7 9-19 8-15 8-13 8-11 9-7 8-4 8-2 8 1 9 4 7 1-32 0-8 1-8 5-9 7-8 10-8 12-8 16-9 18-8 3-173 0-8-20-9-16-8-14-8-11-8-9-9-5-8-3-8 0-8 3-9 3-49 0-8-20-9-16-8-14-8-11-8-9-9-5-8-3-8 0-8 3-9 3-57 0-9-13-8-18-8-15-8-12-9-9-8-7-8-3-8-1-9 2-8 5-8 8-8 10-9 14-8 16-8 19-8 4-24 0",
+                          "viewBox": [
+                            0,
+                            0,
+                            840,
+                            384
+                          ],
+                          "width": 840,
+                          "height": 384,
+                          "stroke": "#FFFFFFCC",
+                          "strokeWidth": 2,
+                          "strokeLinejoin": "round",
+                          "strokeLinecap": "round"
                         }
                       ]
                     }
@@ -75750,7 +75608,7 @@
                   "fill": "$ui-text-muted",
                   "textGrowth": "fixed-width",
                   "width": 872,
-                  "content": "Cyan = collision (solid / one-way) · Magenta = triggers · Red = hazards · Green = exit · Blue = spawn · Gold = door anchors · Yellow = camera bounds · Neon green = safe area · Pink = touch-control zones (keep precise footing out of them).",
+                  "content": "Cyan = collision (solid / one-way) · Magenta = triggers · Red = hazards · Green = exit · Blue = spawn · Gold = door anchors · Yellow = camera bounds · Neon green = safe area · Pink = touch-control zones · White line = intended route (recorded from the Godot route bot, Phase 2.1).",
                   "lineHeight": 1.45,
                   "fontFamily": "$font-body",
                   "fontSize": 13,
@@ -75856,7 +75714,7 @@
                           "type": "ref",
                           "ref": "Iiynx",
                           "name": "One-way P2",
-                          "x": 192,
+                          "x": 216,
                           "y": 144
                         },
                         {
@@ -75965,7 +75823,7 @@
                           "type": "ref",
                           "ref": "Iiynx",
                           "name": "One-way P2",
-                          "x": 192,
+                          "x": 216,
                           "y": 144
                         },
                         {
@@ -76107,7 +75965,7 @@
                           "type": "ref",
                           "ref": "Iiynx",
                           "name": "One-way P2",
-                          "x": 192,
+                          "x": 216,
                           "y": 144
                         },
                         {
@@ -76245,7 +76103,7 @@
                   "fill": "$ui-text",
                   "textGrowth": "fixed-width",
                   "width": 520,
-                  "content": "Solid 0,288 840×96\nSolid 744,216 96×72 (ledge)\nSolid 24,144 96×24 (A2 ledge)\nOne-way 360,216 72×12\nOne-way 192,144 72×12\nTrigger T1→A1: 552,192 48×96\nTrigger T2→A2: 742,120 48×96",
+                  "content": "Solid 0,288 840×96\nSolid 744,216 96×72 (ledge)\nSolid 24,144 96×24 (A2 ledge)\nOne-way P1 360,216 72×12\nOne-way P2 216,144 72×12\nTrigger T1→A1: 552,192 48×96\nTrigger T2→A2: 742,120 48×96\nDoor anchors (feet): A0 615,288 · A1 805,216 · A2 69,144",
                   "lineHeight": 1.5,
                   "fontFamily": "$font-body",
                   "fontSize": 14,
@@ -76283,7 +76141,7 @@
                   "fill": "$ui-text",
                   "textGrowth": "fixed-width",
                   "width": 480,
-                  "content": "Approach A0 → door hops to A1 → climb ledge → door hops to A2 (top-left). From floor: P1 (360,216) → P2 (192,144) → jump 3 tiles left to the A2 ledge → door. Experienced players go straight to A2 after the first run.",
+                  "content": "Approach A0 → door hops to A1 → climb the ledge → door hops to A2 (top-left). From the floor: P1 (360,216) → P2 (216,144) → jump left to the A2 ledge → door.",
                   "lineHeight": 1.5,
                   "fontFamily": "$font-body",
                   "fontSize": 14,
@@ -76321,7 +76179,7 @@
                   "fill": "$ui-text",
                   "textGrowth": "fixed-width",
                   "width": 520,
-                  "content": "Door = Area2D ‘Exit’ inside a ‘RunawayExit’ node with anchors: Array[Marker2D] (A0, A1, A2). On trigger → Tween arc (position + parabola) 0.35s; Exit.monitoring=false during the hop. max_hops exported (= 2). On respawn the door resets to A0.",
+                  "content": "MovingExit (TrapBase) holds an ExitDoor and anchors: Array[Vector2] (feet A0, A1, A2). TriggerZone i sends the door from Ai to Ai+1 with a 0.35 s quadratic-arc tween; door.enabled = false while hopping. max_hops = anchors − 1 (2). reset() puts it back on A0.",
                   "lineHeight": 1.5,
                   "fontFamily": "$font-body",
                   "fontSize": 14,
@@ -77482,21 +77340,21 @@
                         {
                           "type": "frame",
                           "id": "qXLSS",
-                          "x": 660,
+                          "x": 690,
                           "y": 240,
                           "name": "Fill T1 fake",
                           "opacity": 0.14,
-                          "width": 60,
+                          "width": 30,
                           "height": 48,
                           "fill": "$tech-trigger"
                         },
                         {
                           "type": "frame",
                           "id": "TVKAh",
-                          "x": 660,
+                          "x": 690,
                           "y": 240,
                           "name": "T1 fake",
-                          "width": 60,
+                          "width": 30,
                           "height": 48,
                           "stroke": "$tech-trigger",
                           "strokeWidth": 2,
@@ -77505,8 +77363,8 @@
                         {
                           "type": "text",
                           "id": "uk4hO",
-                          "x": 663,
-                          "y": 243,
+                          "x": 693,
+                          "y": 225,
                           "name": "Tag T1 fake",
                           "fill": "$tech-trigger",
                           "content": "T1 fake",
@@ -77518,21 +77376,21 @@
                           "type": "frame",
                           "id": "FXZrx",
                           "x": 600,
-                          "y": 262,
-                          "name": "Fill spring",
+                          "y": 270,
+                          "name": "Fill spring (solid)",
                           "opacity": 0.14,
                           "width": 24,
-                          "height": 26,
+                          "height": 18,
                           "fill": "$tech-trigger"
                         },
                         {
                           "type": "frame",
                           "id": "Z3ahi",
                           "x": 600,
-                          "y": 262,
-                          "name": "spring",
+                          "y": 270,
+                          "name": "spring (solid)",
                           "width": 24,
-                          "height": 26,
+                          "height": 18,
                           "stroke": "$tech-trigger",
                           "strokeWidth": 2,
                           "strokeAlignment": "inner"
@@ -77541,10 +77399,10 @@
                           "type": "text",
                           "id": "k04mbu",
                           "x": 603,
-                          "y": 265,
-                          "name": "Tag spring",
+                          "y": 258,
+                          "name": "Tag spring (solid)",
                           "fill": "$tech-trigger",
-                          "content": "spring",
+                          "content": "spring (solid)",
                           "fontFamily": "$font-pixel",
                           "fontSize": 9,
                           "fontWeight": "normal"
@@ -77654,6 +77512,26 @@
                           "fontFamily": "$font-pixel",
                           "fontSize": 9,
                           "fontWeight": "normal"
+                        },
+                        {
+                          "type": "path",
+                          "id": "H5fha",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Intended route (bot trajectory)",
+                          "geometry": "M63 270l359 0 9-13 8-18 8-15 8-12 9-9 8-7 8-3 8-1 9 2 8 5 8 8 8 10 9 14 8 16 8 19 8 4 37 0 0-7 1-18 6-16 7-11 1-3 0-1 0 3 0 5 0 8 0 11 0 11 2-31 8-27 8-25 8-22 9-20 8-16 8-14 8-11 9-8 8-5 8-2 8 0 9 4 8 6 8 9 8 12 9 12 55 0",
+                          "viewBox": [
+                            0,
+                            0,
+                            840,
+                            384
+                          ],
+                          "width": 840,
+                          "height": 384,
+                          "stroke": "#FFFFFFCC",
+                          "strokeWidth": 2,
+                          "strokeLinejoin": "round",
+                          "strokeLinecap": "round"
                         }
                       ]
                     }
@@ -77666,7 +77544,7 @@
                   "fill": "$ui-text-muted",
                   "textGrowth": "fixed-width",
                   "width": 872,
-                  "content": "Cyan = collision (solid / one-way) · Magenta = triggers · Red = hazards · Green = exit · Blue = spawn · Gold = door anchors · Yellow = camera bounds · Neon green = safe area · Pink = touch-control zones (keep precise footing out of them).",
+                  "content": "Cyan = collision (solid / one-way) · Magenta = triggers · Red = hazards · Green = exit · Blue = spawn · Gold = door anchors · Yellow = camera bounds · Neon green = safe area · Pink = touch-control zones · White line = intended route (recorded from the Godot route bot, Phase 2.1).",
                   "lineHeight": 1.45,
                   "fontFamily": "$font-body",
                   "fontSize": 13,
@@ -78177,7 +78055,7 @@
                   "fill": "$ui-text",
                   "textGrowth": "fixed-width",
                   "width": 520,
-                  "content": "Solid 0,288 432×96\nSolid 504,288 336×96\nSolid 720,132 120×24 (ledge)\nHazard 672,276 48×12 HIDDEN\nTrigger T1 fake: 660,240 60×48\nTrigger spring: 600,262 24×26",
+                  "content": "Solid 0,288 432×96\nSolid 504,288 336×96\nSolid 720,132 120×24 (ledge)\nSpring 600,270 24×18 (solid; launches only when landed on)\nHazard 672,276 48×12 HIDDEN (fired by the fake exit)\nTrigger T1 fake: 690,240 30×48",
                   "lineHeight": 1.5,
                   "fontFamily": "$font-body",
                   "fontSize": 14,
@@ -78253,7 +78131,7 @@
                   "fill": "$ui-text",
                   "textGrowth": "fixed-width",
                   "width": 520,
-                  "content": "FakeExit = Area2D (L5) with door sprite; on enter → GPUParticles2D crumble + enable HiddenSpikes. Spring = Area2D (L4) applying velocity.y = −640, plays spring anim. Real Exit emits stage_cleared(5) → LevelController.complete_level() → SaveService.unlock(level 2).",
+                  "content": "FakeExit (TrapBase): door sprite + TriggerZone; on enter → 0.2 s fade (crumble) and fires the linked HiddenSpikes (up_time −1 = stay up). Spring = solid StaticBody2D 24×18; landing on top calls player.launch(−640). Real ExitDoor → Stage.cleared → LevelRunner → Level Complete, Level 002 unlocked.",
                   "lineHeight": 1.5,
                   "fontFamily": "$font-body",
                   "fontSize": 14,
