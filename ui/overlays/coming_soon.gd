@@ -23,5 +23,6 @@ func setup(level: int) -> ComingSoon:
 	v.add_child(b)
 	var back := Kit.button(tr("coming_soon.back"), "PrimaryButton", func() -> void: back_requested.emit())
 	v.add_child(back)
+	default_focus = back
 	ready.connect(func() -> void: back.grab_focus())
 	return self

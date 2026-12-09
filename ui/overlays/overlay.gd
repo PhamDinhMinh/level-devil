@@ -10,5 +10,15 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 func close() -> void:
+	if is_queued_for_deletion():
+		return
 	closed.emit()
 	queue_free()
+
+
+## Focus the default control (keyboard / gamepad); subclasses set default_focus.
+var default_focus: Control
+
+func focus_default() -> void:
+	if default_focus and is_instance_valid(default_focus) and default_focus.is_visible_in_tree():
+		default_focus.grab_focus()

@@ -88,3 +88,26 @@ func _rebuild() -> void:
 			tr("dialog.cancel"), tr("dialog.reset_progress.confirm"), SaveService.reset_progress))))
 	var ver := Kit.label("v" + Game.app_info.version + " · " + Locale.current, "KeyLabel")
 	right.add_child(ver)
+
+
+## Android Back (quit_on_go_back is off) / Esc: close the top panel first. Only Android Back
+## quits from the bare launcher (Esc on desktop does nothing there).
+func handle_back(quit_if_empty: bool = false) -> bool:
+	for i in range(get_child_count() - 1, -1, -1):
+		var c := get_child(i)
+		if c is Overlay and not c.is_queued_for_deletion():
+			c.close()
+			return true
+	if quit_if_empty:
+		get_tree().quit()
+	return false
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		handle_back(true)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause") and handle_back():
+		get_viewport().set_input_as_handled()

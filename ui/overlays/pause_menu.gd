@@ -24,5 +24,6 @@ func setup(level: int, stage_index: int, total: int, done: int) -> PauseMenu:
 	v.add_child(Kit.button(tr("pause.restart_stage"), "SecondaryButton", func() -> void: restart_requested.emit()))
 	v.add_child(Kit.button(tr("pause.settings"), "SecondaryButton", func() -> void: settings_requested.emit()))
 	v.add_child(Kit.button(tr("pause.exit"), "SecondaryButton", func() -> void: exit_requested.emit()))
+	default_focus = resume_btn
 	ready.connect(func() -> void: resume_btn.grab_focus())
 	return self

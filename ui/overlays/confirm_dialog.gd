@@ -28,5 +28,6 @@ static func make(title: String, body: String, cancel_text: String, confirm_text:
 	row.add_child(d.cancel_btn)
 	row.add_child(d.confirm_btn)
 	v.add_child(row)
+	d.default_focus = d.cancel_btn
 	d.ready.connect(func() -> void: d.cancel_btn.grab_focus())
 	return d

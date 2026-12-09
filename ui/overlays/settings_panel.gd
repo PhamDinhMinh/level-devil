@@ -19,7 +19,10 @@ func setup() -> SettingsPanel:
 	var title := Kit.label(tr("settings.title"), "TitleLabel")
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
-	head.add_child(Kit.button(tr("settings.close"), "SecondaryButton", close))
+	var close_btn := Kit.button(tr("settings.close"), "SecondaryButton", close)
+	head.add_child(close_btn)
+	default_focus = close_btn
+	ready.connect(func() -> void: close_btn.grab_focus())
 	v.add_child(head)
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(0, 250)

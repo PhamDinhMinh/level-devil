@@ -3,6 +3,15 @@ extends Node
 ## Plays one level: Stage 1 → … → Stage 5 → Level Complete. Saves after each cleared stage,
 ## resumes at the next unfinished stage, counts each death once, auto-pauses on focus loss.
 ## Guard: if WorldRegistry.is_playable(level) is false NOTHING is loaded — Coming Soon instead.
+##
+## Modals are a stack (Pause → Settings / Confirm on top). Back / Esc always acts on the TOP
+## modal first. While any modal is open the tree is paused (Level Complete freezes the player
+## instead) and the run timer stops. Pause requested during a stage transition (button, focus
+## loss, Back) is applied as soon as the transition ends.
+##
+## Run time = active gameplay only (docs/PHASE_2_1_REVIEW_REPORT.md "Playtime"): counted in
+## physics time while a stage is playable, including deaths/respawns and restarts; not counted
+## while paused, in Settings/dialogs, during transitions, after Level Complete or in background.
 
 signal stage_loaded(stage: Stage)
 signal level_completed(level: int)
@@ -22,8 +31,14 @@ var overlays: CanvasLayer
 var fade: ColorRect
 var banner: Label
 var transitioning := false
-var _overlay: Overlay
-var _level_start_ms := 0
+var level_done := false
+var run_ms := 0.0                 ## Active run time (ms) incl. time stored at earlier checkpoints.
+var _modals: Array[Overlay] = []  ## Bottom → top.
+var _pause_pending := false
+## Bottom-most modal (Pause / Level Complete / Coming Soon); kept for existing callers/tests.
+var _overlay: Overlay:
+	get:
+		return _modals[0] if not _modals.is_empty() else null
 
 
 func _ready() -> void:
@@ -67,7 +82,8 @@ func start(n: int, requested_stage: int = 0) -> void:
 	var first := requested_stage if requested_stage > 0 else SaveService.resume_stage(n, def.stage_count())
 	first = clampi(first, 1, def.stage_count())
 	hud.set_level(n)
-	_level_start_ms = Time.get_ticks_msec()
+	level_done = false
+	run_ms = float(SaveService.begin_run(n, first))
 	load_stage(first)
 	Audio.play_music()
 
@@ -101,8 +117,13 @@ func _on_player_died(_s: Stage, _cause: StringName) -> void:
 	hud.set_deaths(SaveService.deaths(level))
 
 
-func _on_stage_cleared(_s: Stage) -> void:
-	SaveService.complete_stage(level, stage_index, def.stage_count())
+func _on_stage_cleared(s: Stage) -> void:
+	# Exactly once per stage: ignore a stale stage, a second clear, or a clear during a transition.
+	if s != stage or transitioning or level_done:
+		return
+	if stage_index >= def.stage_count():
+		level_done = true
+	SaveService.complete_stage(level, stage_index, def.stage_count(), int(run_ms))
 	if stage_index < def.stage_count():
 		_transition_to(stage_index + 1)
 	else:
@@ -122,15 +143,28 @@ func _transition_to(i: int) -> void:
 	t.tween_interval(BANNER_TIME if not reduced else 0.2)
 	t.tween_callback(func() -> void:
 		banner.visible = false
-		load_stage(i))
+		load_stage(i)
+		if stage:
+			stage.player.input_enabled = false)   # no control while fading in
 	t.tween_property(fade, "color:a", 0.0, TRANSITION_IN)
-	t.tween_callback(func() -> void: transitioning = false)
+	t.tween_callback(_end_transition)
+
+
+func _end_transition() -> void:
+	transitioning = false
+	if stage:
+		stage.player.input_enabled = true
+	hud.set_controls_visible(true)
+	if _pause_pending:
+		_pause_pending = false
+		pause()
 
 
 func _complete_level() -> void:
-	var ms := Time.get_ticks_msec() - _level_start_ms
-	SaveService.record_time(level, ms)
-	SaveService.flush()
+	var ms := int(run_ms)
+	level_done = true
+	Game.release_all_inputs()
+	hud.touch.release_all()
 	hud.set_controls_visible(false)
 	if stage:
 		stage.player.freeze()
@@ -150,11 +184,46 @@ func _show_coming_soon(n: int) -> void:
 	coming_soon_shown.emit(n)
 
 
+## Replaces every modal (Level Complete / Coming Soon).
 func _open(o: Overlay) -> void:
-	if _overlay and is_instance_valid(_overlay):
-		_overlay.queue_free()
-	_overlay = o
+	for m in _modals.duplicate():
+		_close_modal(m)
+	_push(o)
+
+
+func _push(o: Overlay) -> void:
+	_modals.append(o)
+	o.closed.connect(func() -> void: _forget(o))
+	o.tree_exited.connect(func() -> void: _forget(o))
 	overlays.add_child(o)
+	_focus_top.call_deferred()
+
+
+func _forget(o: Overlay) -> void:
+	if o in _modals:
+		_modals.erase(o)
+		_focus_top.call_deferred()
+
+
+func _close_modal(o: Overlay) -> void:
+	_forget(o)
+	if is_instance_valid(o) and not o.is_queued_for_deletion():
+		o.queue_free()
+
+
+func top_modal() -> Overlay:
+	return _modals[-1] if not _modals.is_empty() else null
+
+
+func modal_count() -> int:
+	return _modals.size()
+
+
+## Keyboard / gamepad focus always sits in the top modal (never on a button hidden underneath).
+func _focus_top() -> void:
+	var top := top_modal()
+	if top and is_instance_valid(top) and top.is_inside_tree():
+		top.focus_default()
 
 
 func is_paused() -> bool:
@@ -162,34 +231,39 @@ func is_paused() -> bool:
 
 
 func pause() -> void:
-	if get_tree().paused or stage == null or transitioning or (_overlay and is_instance_valid(_overlay)):
+	if transitioning:
+		_pause_pending = true
+		return
+	if get_tree().paused or stage == null or level_done or not _modals.is_empty():
 		return
 	Game.release_all_inputs()
 	hud.touch.release_all()
 	get_tree().paused = true
+	_store_run_time()
 	SaveService.flush()
 	var pm := PauseMenu.new().setup(level, stage_index, def.stage_count(), stage_index - 1)
 	pm.resume_requested.connect(resume)
 	pm.restart_requested.connect(func() -> void:
 		resume()
 		restart_stage())
-	pm.settings_requested.connect(func() -> void:
-		var sp := SettingsPanel.new().setup()
-		overlays.add_child(sp))
+	pm.settings_requested.connect(func() -> void: _push(SettingsPanel.new().setup()))
 	pm.exit_requested.connect(_confirm_exit)
-	_open(pm)
+	_push(pm)
 
 
+## Closes the pause menu and everything stacked on it, then unpauses.
 func resume() -> void:
-	if _overlay and is_instance_valid(_overlay):
-		_overlay.queue_free()
-	_overlay = null
+	for m in _modals.duplicate():
+		if m is PauseMenu or m is SettingsPanel or m is ConfirmDialog:
+			_close_modal(m)
+	if not _modals.is_empty():
+		return
 	Game.release_all_inputs()
 	get_tree().paused = false
 
 
 func restart_stage() -> void:
-	if stage and not transitioning:
+	if stage and not transitioning and not level_done and _modals.is_empty():
 		stage.restart()
 
 
@@ -198,9 +272,37 @@ func _confirm_exit() -> void:
 	var d := ConfirmDialog.make(tr("dialog.exit_level.title"),
 		tr("dialog.exit_level.body") % [done, def.stage_count(), done + 1],
 		tr("dialog.stay"), tr("dialog.exit"), func() -> void:
+			_store_run_time()
 			SaveService.flush()
 			Game.goto_launcher(), "SecondaryButton")
-	overlays.add_child(d)
+	_push(d)
+
+
+## Back / Esc / gamepad Start: the top modal handles it first.
+func handle_back() -> void:
+	var top := top_modal()
+	if top is SettingsPanel or top is ConfirmDialog:
+		top.close()
+	elif top is PauseMenu:
+		resume()
+	elif top is LevelComplete or top is ComingSoon:
+		Game.goto_launcher()
+	else:
+		pause()
+
+
+func _store_run_time() -> void:
+	if def and not level_done:
+		SaveService.set_run_ms(level, int(run_ms))
+
+
+func _counting_time() -> bool:
+	return stage != null and not get_tree().paused and not transitioning and not level_done and _modals.is_empty()
+
+
+func _physics_process(delta: float) -> void:
+	if _counting_time():
+		run_ms += delta * 1000.0
 
 
 func _on_focus_lost() -> void:
@@ -209,19 +311,18 @@ func _on_focus_lost() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
-		if get_tree().paused and _overlay is PauseMenu:
-			resume()
-		else:
-			pause()
+		handle_back()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("restart") and not get_tree().paused:
 		restart_stage()
 
 
-## Android back button / gesture: same as the pause key (pause ↔ resume).
+## Android back button / gesture (quit_on_go_back is off): same as Esc. Quit / app pause:
+## store the active run time before the save is flushed.
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if get_tree().paused and _overlay is PauseMenu:
-			resume()
-		else:
-			pause()
+	match what:
+		NOTIFICATION_WM_GO_BACK_REQUEST:
+			handle_back()
+		NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_PAUSED:
+			_store_run_time()
+			SaveService.flush()

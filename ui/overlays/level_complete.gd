@@ -39,5 +39,6 @@ func setup(level: int, deaths: int, time_ms: int, next_level: int) -> LevelCompl
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(b)
 	v.add_child(row)
+	default_focus = next_btn
 	ready.connect(func() -> void: next_btn.grab_focus())
 	return self
