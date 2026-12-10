@@ -1,0 +1,235 @@
+class_name MovingBlock
+extends TrapBase
+## Moving Solid Block (batch 1 engine foundation, docs/TRAP_CATALOG.md). A solid block that runs a
+## SEQUENCE of moves when triggered. One script covers rise, slide, sink, push, carry and crush:
+##   rise / sink   a step whose "to" offset moves the block up / down. start_hidden keeps it
+##                 invisible and not solid until its first step starts (a pillar inside the floor);
+##                 a step with "hide": true removes it after that move (sinks away for good).
+##   push          a player in the block's way is moved with it (manual, frame by frame).
+##   carry         a player standing on top moves with it (engine platform velocity); a wall
+##                 stops the rider (no crush); lifted into a ceiling = crush.
+##   crush         if a push would drive the player into another solid, the player dies
+##                 (cause &"crush") when `crush` is on; otherwise the block stops pushing.
+##   sequence      `steps` run in order. Step keys (all optional except "to"):
+##                   "to": Vector2   target offset from the BEFORE position
+##                   "time": float   seconds for the move (default 0.4)
+##                   "wait": float   pause before the step
+##                   "shake": float  telegraph wobble before the move (our fairness rule)
+##                   "hold": int     wait until hold zone N (hold_triggers[N]) has been entered
+##                   "hide": bool    disappear (no collision) after the move
+##                 loop = true repeats the sequence forever (the trap then never reaches AFTER).
+
+@export var block_rect := Rect2(384, 240, 48, 48)   ## BEFORE rect (stage coords).
+@export var trigger_rect := Rect2()
+@export var steps: Array[Dictionary] = []
+@export var hold_triggers: Array[Rect2] = []
+@export var start_hidden := false
+@export var crush := true
+@export var loop := false
+
+var body: AnimatableBody2D
+var shape: CollisionShape2D
+var offset := Vector2.ZERO:         ## Current offset from BEFORE (tweened; applied at once).
+	set = _set_offset
+var crushed_count := 0
+var _vis: BlockVisual
+var _hold_hit: Array[bool] = []
+var _waiting_hold := -1
+var _step := -1
+var _hidden := false
+
+
+func _build() -> void:
+	def_id = &"moving_block"
+	body = AnimatableBody2D.new()
+	body.name = "Block"
+	body.collision_layer = 1 << 0
+	body.collision_mask = 0
+	body.sync_to_physics = false     # moved by the offset setter; the engine still carries riders
+	add_child(body)
+	shape = CollisionShape2D.new()
+	var s := RectangleShape2D.new()
+	s.size = block_rect.size
+	shape.shape = s
+	shape.position = block_rect.position + block_rect.size / 2.0
+	body.add_child(shape)
+	_vis = BlockVisual.new()
+	_vis.rect = block_rect
+	_vis.bleed_bottom = 0.0
+	body.add_child(_vis)
+	if trigger_rect.size != Vector2.ZERO:
+		_add_zone(trigger_rect)
+	for i in hold_triggers.size():
+		var z := TriggerZone.new()
+		z.name = "Hold%d" % i
+		z.rect = hold_triggers[i]
+		add_child(z)
+		z.player_entered.connect(_on_hold.bind(i))
+
+
+func _restore() -> void:
+	offset = Vector2.ZERO        # the setter moves the body; reset never pushes (player respawns)
+	_vis.position = Vector2.ZERO
+	_step = -1
+	_waiting_hold = -1
+	_hold_hit.resize(hold_triggers.size())
+	_hold_hit.fill(false)
+	_set_hidden(start_hidden)
+
+
+func _set_hidden(h: bool) -> void:
+	_hidden = h
+	body.visible = not h
+	shape.set_deferred("disabled", h)
+
+
+func _on_trigger(_player: Player) -> void:
+	_cue("trap")
+	_run(0)
+
+
+func _on_hold(_p: Player, i: int) -> void:
+	_hold_hit[i] = true
+	if _waiting_hold == i:
+		_waiting_hold = -1
+		_continue(_step)
+
+
+func _run(i: int) -> void:
+	if i >= steps.size():
+		if loop and steps.size() > 0:
+			_after(0.0, func() -> void: _run(0))
+		else:
+			_set_state(State.AFTER)
+		return
+	_step = i
+	var st: Dictionary = steps[i]
+	var h: int = int(st.get("hold", -1))
+	if h >= 0 and h < _hold_hit.size() and not _hold_hit[h]:
+		_waiting_hold = h
+		return
+	_continue(i)
+
+
+func _continue(i: int) -> void:
+	var st: Dictionary = steps[i]
+	var t := _tween()
+	var wait: float = float(st.get("wait", 0.0))
+	if wait > 0.0:
+		t.tween_interval(wait)
+	var shake: float = float(st.get("shake", 0.0))
+	if shake > 0.0:
+		for k in 4:
+			t.tween_property(_vis, "position:x", 2.0 if k % 2 == 0 else -2.0, shake / 4.0)
+		t.tween_property(_vis, "position:x", 0.0, 0.0)
+	var g := _gen
+	t.tween_callback(func() -> void:
+		if g == _gen and _hidden:
+			_set_hidden(false))
+	var to: Vector2 = st.get("to", offset)
+	t.tween_property(self, "offset", to, maxf(0.01, float(st.get("time", 0.4))))
+	t.tween_callback(func() -> void:
+		if g != _gen:
+			return
+		if st.get("hide", false):
+			_set_hidden(true)
+		_run(i + 1))
+
+
+func _set_offset(v: Vector2) -> void:
+	var d := v - offset
+	var p := _player() if body and d != Vector2.ZERO and state != State.BEFORE else null
+	var riding := p != null and not _hidden and _is_riding(p)
+	offset = v
+	if body == null:
+		return
+	body.position = v
+	if p == null or _hidden:
+		return
+	if riding:
+		_carry(p, d)
+	else:
+		_push(p, d)
+
+
+func _player() -> Player:
+	var p := stage_player()
+	return p if p and p.is_active() else null
+
+
+## Rect of the block now (stage-local; the trap node sits at the stage origin in our scenes).
+func current_rect() -> Rect2:
+	return Rect2(global_position + block_rect.position + offset, block_rect.size)
+
+
+func _is_riding(p: Player) -> bool:
+	var r := current_rect()
+	var f := p.feet_rect()
+	return p.is_on_floor() and absf(f.end.y - r.position.y) <= 2.0 and f.end.x > r.position.x + 1.0 and f.position.x < r.end.x - 1.0
+
+
+## The physics engine already carries a rider (platform velocity of the moved body), including
+## stopping at walls; here we only detect a rider lifted into a ceiling.
+func _carry(p: Player, d: Vector2) -> void:
+	if d.y >= 0.0:
+		return
+	p.add_collision_exception_with(body)
+	var col := p.move_and_collide(d, true)
+	p.remove_collision_exception_with(body)
+	if col and absf(col.get_normal().y) > 0.5:
+		if crush:
+			crushed_count += 1
+			p.die(&"crush")
+		else:
+			p.global_position += col.get_travel()
+
+
+func _push(p: Player, d: Vector2) -> void:
+	var r := current_rect()
+	var f := p.feet_rect()
+	if not r.intersects(f):
+		return
+	var push := Vector2.ZERO
+	if d.x > 0.0:
+		push.x = r.end.x - f.position.x + 0.1
+	elif d.x < 0.0:
+		push.x = r.position.x - f.end.x - 0.1
+	if d.y < 0.0:
+		push.y = r.position.y - f.end.y - 0.1      # rising into the player lifts them
+	elif d.y > 0.0 and push.x == 0.0:
+		push.y = r.end.y - f.position.y + 0.1      # sinking onto the player's head
+	if push == Vector2.ZERO:
+		return
+	p.add_collision_exception_with(body)
+	var col := p.move_and_collide(push, true)
+	p.remove_collision_exception_with(body)
+	if col == null:
+		p.global_position += push
+		if push.x != 0.0:
+			p.velocity.x = 0.0
+	elif crush:
+		crushed_count += 1
+		p.die(&"crush")
+	else:
+		p.global_position += col.get_travel()
+
+
+func solid_rects() -> Array[Rect2]:
+	if start_hidden:
+		return []
+	return [Rect2(block_rect.position + position, block_rect.size)]
+
+
+func trigger_rects() -> Array[Rect2]:
+	var out := super()
+	for r in hold_triggers:
+		out.append(Rect2(r.position + position, r.size))
+	return out
+
+
+func _draw() -> void:
+	super()
+	if Game.debug_overlay:
+		for st in steps:
+			var to: Vector2 = st.get("to", Vector2.ZERO)
+			draw_rect(Rect2(block_rect.position + to, block_rect.size), UiTheme.C.red, false, 1.0)

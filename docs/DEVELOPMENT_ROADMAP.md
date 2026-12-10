@@ -103,6 +103,9 @@ Phase 3 is complete as implementation. These items are deferred, not done:
 - [x] ADB control and observation tools improved (on-device key timing, faster timestamped capture, attempt log).
 - [x] All stages of reference L1–L5 played and recorded. None skipped or assumed; any stage that is too hard is escalated to the user.
 - [x] Per-stage analysis and upgrade proposals written ([BATCH_01_RESEARCH_REPORT.md](BATCH_01_RESEARCH_REPORT.md)); **user review pending**.
+- [x] Research Gate approved by the user (2026-12-10): 1:1 themes, batch 1 curve (001 D1–D2 … 005 D3–D5), re-checks of L4 S3 and L5 S5 done, totals reconciled. Checkpoint tag `batch-01-research-gate`.
+- [x] Engine foundation: `moving_block`, `hidden_platform`, `pickup`, `control_rule` with test fixtures (suite 20); global player physics unchanged; full suite green.
+- [ ] Compact Level Card and World 01 palette A / B / C screenshots for the user's choice.
 - [ ] 25 stages designed in Pencil and **approved by the user**.
 - [ ] Approved stages built in Godot; `validate_levels` 0 errors; bot clears every stage; suites green.
 - [ ] Phone playtest; save compatible (Level 001 completion kept).

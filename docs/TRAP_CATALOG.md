@@ -1,4 +1,4 @@
-# Trap Catalog — implemented traps (Phase 4.0)
+# Trap Catalog — implemented traps (Phase 4.0, extended in Phase 4.1)
 
 This is the **production** list: traps a level designer can place today. The design list of all 32 ideas is [TRAP_LIBRARY.md](TRAP_LIBRARY.md); the engine contract is [TRAP_ENGINE_ARCHITECTURE.md](TRAP_ENGINE_ARCHITECTURE.md).
 
@@ -37,11 +37,28 @@ States: every trap goes **BEFORE → TRIGGERED → AFTER**, and cyclic traps ret
 | `falling_spikes` | 03 | `traps/falling_block.gd` (style SPIKES) | zone (place it before the column to allow baiting) | shake → falls → embeds and disappears | Hazard while falling | trap, land | D3 | ceiling, spikes, drop, bait |
 | `disappearing_platform` | 11 | `traps/disappearing_platform.gd` | surface band (default) or zone | blinks `blink_count`×`blink_time` (≥ 0.1 s each) → gone; back after `gone_time` and re-arms (< 0 stays gone) | StaticBody2D, disabled while gone | creak | D2 | platform, timed, tell |
 
+### Batch 1 engine foundation (Phase 4.1)
+
+Added before the batch 1 Pencil design, from the reference research ([BATCH_01_RESEARCH_REPORT.md](BATCH_01_RESEARCH_REPORT.md)). They are shared engine pieces with test fixtures (`tests/suites/test_20_engine_foundation.gd`); no official stage uses them yet. They find their player through their own Stage (`TrapBase.stage_player()`), never the first player in the tree.
+
+| id | Library # | Script | Trigger | States (Triggered → After) | Collision | Audio (default) | Min tier | Tags |
+|---|---|---|---|---|---|---|---|---|
+| `moving_block` | new (L3 research) | `traps/moving_block.gd` | zone, chains, plus `hold_triggers` that pause the sequence until entered | runs `steps` in order (`to`, `time`, `wait`, `shake`, `hold`, `hide`) → AFTER; `loop` repeats forever. `start_hidden` = a pillar inside the floor until its first step | solid AnimatableBody2D. **Push**: a player in its way moves with it. **Carry**: riders move with it (engine platform velocity), a wall scrapes them off. **Crush**: pushed or lifted into another solid → death `crush` (`crush = false`: it just stops pushing) | trap | D2 | block, push, carry, crush, sequence |
+| `hidden_platform` | new (L4 research) | `traps/hidden_platform.gd` | zone or chains (for its action); contact is tracked separately | `reveal` NEVER / ON_CONTACT / ALWAYS (`keep_revealed` across deaths); action VANISH (blinks `blink_count` × `blink_time`, then not solid) or MOVE (`move_offset` in `move_time`); optional `wobble_time` tell | solid or `one_way` (L6) | creak (vanish), trap (move) | D2 | platform, hidden, reveal |
+| `pickup` | new (L4 research) | `traps/pickup.gd` | touch (collect / hazard); zone or chains for `on_fire` | kind COLLECT (hidden, `collected` signal, `Stage.pickups_collected()`) or HAZARD (kills, red with a dark cross); `on_fire` VANISH, BECOME_HAZARD, BECOME_COLLECT, DRIFT (`drift_velocity`, wraps in `wrap_rect`), MOVE. Collected pickups come back after a death unless `keep_collected`. No currency | Hazard area only in HAZARD | ui_tap (collect) | D1 | pickup, bait, meaning |
+| `control_rule` | new (L5 research) | `traps/control_rule.gd` | always on for its stage; zone or chains for its `fire_*` change; `toggle_triggers` lines | base rule each life: `reverse_x`, `jump_mode` NORMAL / DISABLED / REMAP (jump fires `remap_targets`), `jump_scale`. `toggle_on_landing`; one-shot `toggle_triggers`; optional `flip_velocity`. `show_cue`: a flat badge above Nib and swapped touch arrows (`Game.controls_reversed`) | none | — | D3 | controls, reverse, remap, jump_strength |
+
+Rules for the new pieces:
+- **Global physics is never changed.** `control_rule` only sets per-stage modifiers on the player (`Player.set_controls`); `PlayerTuning` stays as it is (tested).
+- **State the player must track is visible.** `control_rule` shows its badge and the touch arrows by default; a level that hides them must say why in its design notes.
+- **Telegraph movement.** A `moving_block` step that can kill (push into a pit, crush) should have a `shake` of at least 0.2 s, and `hidden_platform` actions a `wobble_time`, unless the stage is designed around the surprise and the first death is readable.
+- **Remap targets** should be cyclic (`sliding_hazard` with `return_after`) so every press can fire them again.
+
 Engine features that implement library entries without a script of their own:
 - **#24 Delayed Trap**: `trigger_delay` on any trap.
 - **#25 Chain Reaction**: `fire_with` and `armed_by`.
 
-Library coverage: entries **01, 03, 04, 05, 06, 09, 11, 14, 15, 23, 24, 25**. That is 12 of 32, plus 2 research-driven variants (`shifting_gap`, `nervous_floor`).
+Library coverage: entries **01, 03, 04, 05, 06, 09, 11, 14, 15, 23, 24, 25**. That is 12 of 32, plus 2 research-driven variants (`shifting_gap`, `nervous_floor`) and the 4 batch 1 foundation pieces above.
 
 Interactables (not traps, no state machine): `Spikes` (static), `Spring`, `ExitDoor`, `OneWayPlatform`.
 

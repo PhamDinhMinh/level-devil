@@ -3,6 +3,7 @@ extends Node
 
 signal focus_lost
 signal debug_overlay_changed(on: bool)
+signal controls_reversed_changed(on: bool)   ## ControlRule: touch arrows swap while reversed.
 
 const LAUNCHER_SCENE := "res://scenes/debug/launcher.tscn"
 const LEVEL_SCENE := "res://scenes/level/level_runner.tscn"
@@ -15,6 +16,7 @@ var debug_overlay := false
 var pending_level := 1
 var auto_pause_on_focus_loss := true   ## QA capture turns this off (its window is never focused).
 var pending_stage := 0     ## 0 = resume from save.
+var controls_reversed := false   ## Set only by ControlRule (traps/control_rule.gd).
 ## Tests set this to exercise release-build behaviour inside a debug run. Never set in the game.
 var force_release := false
 
@@ -88,6 +90,13 @@ func release_all_inputs() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("debug_overlay") and debug_features():
 		set_debug_overlay(not debug_overlay)
+
+
+func set_controls_reversed(on: bool) -> void:
+	if on == controls_reversed:
+		return
+	controls_reversed = on
+	controls_reversed_changed.emit(on)
 
 
 func set_debug_overlay(on: bool) -> void:

@@ -30,6 +30,15 @@ const TRAPS := {
 		"tags": ["ceiling", "spikes", "drop", "bait"]},
 	&"disappearing_platform": {"script": "res://traps/disappearing_platform.gd", "library": 11, "min_tier": 2,
 		"tags": ["platform", "timed", "tell"]},
+	# Batch 1 engine foundation (Phase 4.1).
+	&"moving_block": {"script": "res://traps/moving_block.gd", "library": 0, "min_tier": 2,
+		"tags": ["block", "push", "carry", "crush", "sequence"]},
+	&"hidden_platform": {"script": "res://traps/hidden_platform.gd", "library": 0, "min_tier": 2,
+		"tags": ["platform", "hidden", "reveal"]},
+	&"pickup": {"script": "res://traps/pickup.gd", "library": 0, "min_tier": 1,
+		"tags": ["pickup", "bait", "meaning"]},
+	&"control_rule": {"script": "res://traps/control_rule.gd", "library": 0, "min_tier": 3,
+		"tags": ["controls", "reverse", "remap", "jump_strength"]},
 }
 
 ## Engine features that implement library entries without their own script.

@@ -19,7 +19,12 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	Settings.changed.connect(_on_setting_changed)   # method callable: auto-disconnected when freed
 	resized.connect(layout_buttons)
+	Game.controls_reversed_changed.connect(_on_controls_reversed)
 	layout_buttons()
+
+
+func _on_controls_reversed(_on: bool) -> void:
+	queue_redraw()
 
 
 func _on_setting_changed(k: String, _v: Variant) -> void:
@@ -113,6 +118,8 @@ func _draw() -> void:
 		draw_circle(c, rad, Color(UiTheme.C.ui_bg, 0.55 if not on else 0.8))
 		draw_arc(c, rad - 1.5, 0, TAU, 48, UiTheme.C.gold if (a == "jump" or on) else Color(1, 1, 1, 0.75), 3.0)
 		var icon_name: String = {"move_left": "left", "move_right": "right", "jump": "jump"}[a]
+		if Game.controls_reversed and a != "jump":
+			icon_name = "right" if a == "move_left" else "left"   # the arrow shows where it goes
 		_draw_icon(icon_name, c, rad * 0.9, UiTheme.C.gold if a == "jump" else Color.WHITE)
 
 

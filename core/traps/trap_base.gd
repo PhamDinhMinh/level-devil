@@ -182,6 +182,15 @@ func _zones() -> Array[TriggerZone]:
 	return out
 
 
+## The player of the Stage this trap belongs to (null outside a stage or before it spawned).
+## Never the first "player" in the tree: tests and transitions can hold two stages at once.
+func stage_player() -> Player:
+	var n := get_parent()
+	while n and not (n is Stage):
+		n = n.get_parent()
+	return (n as Stage).player if n else null
+
+
 ## Helper: make a trigger zone child wired to fire().
 func _add_zone(r: Rect2, zone_name: String = "Trigger") -> TriggerZone:
 	var z := TriggerZone.new()

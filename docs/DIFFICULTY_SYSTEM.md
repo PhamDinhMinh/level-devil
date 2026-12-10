@@ -38,7 +38,25 @@ A level teaches **one mechanic in five framings**. The reference research found 
 | 4 | **Invert**: punishes the lesson just learned | `inversion` | level tier + 1 |
 | 5 | **Combine**: the mechanic plus one earlier mechanic, or a twist finale | `combination`, `finale` | level tier + 1 |
 
-A level's tier is the highest stage tier (`LevelDef.difficulty()`). World 01 climbs from D1–D2 (L001–L004) to D4–D5 (L017–L020). See [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md).
+A level's tier is the highest stage tier (`LevelDef.difficulty()`). See [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md).
+
+### Batch 1 curve (decided by the user, 2026-12-10)
+
+Set at the batch 1 Research Gate. It replaces the earlier "D1–D2 for L001–L004" band:
+
+| Level | Theme | Target range |
+|---|---|---|
+| 001 | The Floor Lies | D1–D2 |
+| 002 | Reactive Hazards | D2–D3 |
+| 003 | Moving Blocks | D2–D4 |
+| 004 | One Object, Multiple Meanings | D3–D4 |
+| 005 | Control Rules | D3–D5 |
+
+Rules that come with it:
+- The ranges are **targets, not quotas**. A level does not have to reach the top of its range.
+- Difficulty comes from **thinking, observation, memory, choice and reflex**. It never comes from very tight input windows or from randomness. The window floors in the tier table above still apply, and no batch 1 stage goes below 10 f.
+- **At most one tier** between two neighbouring stages, including across a level boundary (the last stage of one level and the first of the next).
+- The tiers of L006–L020 are re-planned batch by batch from their own research; the World 01 arc table in the content plan is a draft beyond batch 1.
 
 ## Estimator (`core/validation/difficulty_estimator.gd`)
 

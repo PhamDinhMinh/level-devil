@@ -1,0 +1,137 @@
+class_name HiddenPlatform
+extends TrapBase
+## Hidden Platform (batch 1 engine foundation). An invisible solid (or one-way) platform.
+##   reveal        NEVER      stays invisible
+##                 ON_CONTACT shows itself the first time the player stands on it (our fairness
+##                            upgrade over invisible stones: the player sees what held them)
+##                 ALWAYS     visible from the start (a normal platform that can still act)
+##   keep_revealed a revealed platform stays visible after a death (like fake_floor's outline)
+##   on fire (trigger_rect, chains):
+##                 VANISH     blinks blink_count × blink_time, then is gone (not solid) for the life
+##                 MOVE       slides by move_offset in move_time (a dodging stepping stone)
+##   wobble_time   telegraph before the action (0 = none)
+
+enum Reveal { NEVER, ON_CONTACT, ALWAYS }
+enum Action { NONE, VANISH, MOVE }
+
+@export var platform_rect := Rect2(384, 264, 48, 24)
+@export var one_way := false
+@export var reveal: Reveal = Reveal.ON_CONTACT
+@export var keep_revealed := false
+@export var trigger_rect := Rect2()
+@export var action: Action = Action.NONE
+@export var move_offset := Vector2(24, 0)
+@export var move_time := 0.2
+@export var wobble_time := 0.0
+@export var blink_count := 2
+@export var blink_time := 0.1
+
+var body: AnimatableBody2D
+var shape: CollisionShape2D
+var revealed := false
+var contact_count := 0
+var _vis: BlockVisual
+var _ever_revealed := false
+var _was_on := false
+
+
+func _build() -> void:
+	def_id = &"hidden_platform"
+	body = AnimatableBody2D.new()
+	body.name = "Platform"
+	body.collision_layer = (1 << 5) if one_way else (1 << 0)
+	body.collision_mask = 0
+	body.sync_to_physics = true
+	add_child(body)
+	shape = CollisionShape2D.new()
+	var s := RectangleShape2D.new()
+	s.size = platform_rect.size
+	shape.shape = s
+	shape.position = platform_rect.position + platform_rect.size / 2.0
+	shape.one_way_collision = one_way
+	shape.one_way_collision_margin = 4.0
+	body.add_child(shape)
+	_vis = BlockVisual.new()
+	_vis.rect = platform_rect
+	_vis.bleed_bottom = 0.0
+	body.add_child(_vis)
+	if trigger_rect.size != Vector2.ZERO:
+		_add_zone(trigger_rect)
+
+
+func _restore() -> void:
+	body.position = Vector2.ZERO
+	_vis.position = Vector2.ZERO
+	body.visible = true
+	shape.set_deferred("disabled", false)
+	_was_on = false
+	_set_revealed(reveal == Reveal.ALWAYS or (keep_revealed and _ever_revealed))
+
+
+func _set_revealed(on: bool) -> void:
+	revealed = on
+	_vis.visible = on
+	if on:
+		_ever_revealed = true
+
+
+func _physics_process(_d: float) -> void:
+	var p := stage_player()
+	if p == null or not p.is_active() or shape.disabled:
+		_was_on = false
+		return
+	var on := is_standing(p)
+	if on and not _was_on:
+		contact_count += 1
+		if reveal == Reveal.ON_CONTACT and not revealed:
+			_set_revealed(true)
+	_was_on = on
+
+
+func is_standing(p: Player) -> bool:
+	var r := current_rect()
+	var f := p.feet_rect()
+	return p.is_on_floor() and absf(f.end.y - r.position.y) <= 2.0 and f.end.x > r.position.x and f.position.x < r.end.x
+
+
+func current_rect() -> Rect2:
+	return Rect2(global_position + platform_rect.position + body.position, platform_rect.size)
+
+
+func _on_trigger(_player: Player) -> void:
+	_cue("creak" if action == Action.VANISH else "trap")
+	var t := _tween()
+	if wobble_time > 0.0:
+		for k in 4:
+			t.tween_property(_vis, "position:x", 2.0 if k % 2 == 0 else -2.0, wobble_time / 4.0)
+		t.tween_property(_vis, "position:x", 0.0, 0.0)
+	match action:
+		Action.VANISH:
+			for k in blink_count:
+				t.tween_callback(func() -> void: body.visible = false)
+				t.tween_interval(maxf(0.1, blink_time) / 2.0)
+				t.tween_callback(func() -> void: body.visible = true)
+				t.tween_interval(maxf(0.1, blink_time) / 2.0)
+			t.tween_callback(func() -> void:
+				body.visible = false
+				shape.set_deferred("disabled", true)
+				_set_state(State.AFTER))
+		Action.MOVE:
+			t.tween_property(body, "position", move_offset, maxf(0.01, move_time)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			t.tween_callback(func() -> void: _set_state(State.AFTER))
+		_:
+			t.tween_callback(func() -> void: _set_state(State.AFTER))
+
+
+func solid_rects() -> Array[Rect2]:
+	return [] if one_way else [Rect2(platform_rect.position + position, platform_rect.size)]
+
+
+func floor_only_rects() -> Array[Rect2]:
+	return [Rect2(platform_rect.position + position, platform_rect.size)] if one_way else [] as Array[Rect2]
+
+
+func _draw() -> void:
+	super()
+	if Game.debug_overlay:
+		draw_rect(platform_rect, UiTheme.C.tech_collision, false, 1.0)

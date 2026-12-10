@@ -9,8 +9,11 @@ signal control_returned
 signal entered_door
 signal jumped
 signal landed
+signal jump_remapped        ## Jump pressed while a ControlRule remaps it (no jump happens).
+signal controls_changed     ## A ControlRule changed reverse_x / jump_mode / jump_scale.
 
 enum State { ACTIVE, DEAD, RESPAWNING, DOOR, FROZEN }
+enum JumpMode { NORMAL, DISABLED, REMAP }
 
 const SHEET := preload("res://art/sprites/player_sheet.png")
 const FRAMES := ["idle1", "idle2", "run1", "run2", "jump", "fall", "land", "flash", "spawn1", "spawn2", "victory", "door", "surprise"]
@@ -40,6 +43,12 @@ var _seq := 0                 ## Invalidates async sequences (respawn / door) on
 var _anim_tween: Tween        ## The one running sequence tween (respawn / door); killed on reset.
 var _fall_peak_y := 0.0
 var last_jump_frame := -1000  ## Physics frame of the last player jump (jump-reactive traps).
+var last_jump_press_frame := -1000  ## Frame of the last jump *press*, also when disabled/remapped.
+## Per-stage control modifiers, set only by a ControlRule (traps/control_rule.gd). Defaults are
+## neutral; PlayerTuning (global physics) is never changed.
+var reverse_x := false
+var jump_mode: JumpMode = JumpMode.NORMAL
+var jump_scale := 1.0
 
 
 func _ready() -> void:
@@ -120,6 +129,8 @@ func _physics_process(delta: float) -> void:
 	if state != State.ACTIVE:
 		return
 	var axis := Input.get_axis("move_left", "move_right") if input_enabled else 0.0
+	if reverse_x:
+		axis = -axis
 	# Horizontal: accelerate toward target, decelerate faster (spec accel 0.06 s / decel 0.04 s).
 	var target := axis * tuning.run_speed
 	var accelerating := absf(target) > 0.01 and (signf(target) == signf(velocity.x) or is_zero_approx(velocity.x))
@@ -132,12 +143,17 @@ func _physics_process(delta: float) -> void:
 		_jumping = false
 	else:
 		_coyote -= delta
-	if input_enabled and Input.is_action_just_pressed("jump"):
+	var jump_pressed := input_enabled and Input.is_action_just_pressed("jump")
+	if jump_pressed:
+		last_jump_press_frame = Engine.get_physics_frames()
+	if jump_pressed and jump_mode == JumpMode.NORMAL:
 		_buffer = tuning.jump_buffer
 	else:
 		_buffer -= delta
+	if jump_pressed and jump_mode == JumpMode.REMAP:
+		jump_remapped.emit()
 	if _buffer > 0.0 and _coyote > 0.0:
-		_do_jump(tuning.jump_velocity, true)
+		_do_jump(tuning.jump_velocity * jump_scale, true)
 	# Variable jump height: releasing while rising multiplies vy once.
 	if _jumping and not _cut_done and velocity.y < 0.0 and not (input_enabled and Input.is_action_pressed("jump")):
 		velocity.y *= tuning.jump_cut
@@ -182,6 +198,16 @@ func _do_jump(v: float, cuttable: bool) -> void:
 		last_jump_frame = Engine.get_physics_frames()
 		Audio.play("jump")
 		jumped.emit()
+
+
+## ControlRule entry point. Emits controls_changed only when something actually changed.
+func set_controls(rev: bool, mode: JumpMode, scale: float) -> void:
+	if rev == reverse_x and mode == jump_mode and is_equal_approx(scale, jump_scale):
+		return
+	reverse_x = rev
+	jump_mode = mode
+	jump_scale = scale
+	controls_changed.emit()
 
 
 ## Spring / launch pad: not cut by releasing jump.

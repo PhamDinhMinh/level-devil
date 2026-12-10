@@ -83,6 +83,15 @@ func traps() -> Array[TrapBase]:
 	return out
 
 
+## Pickups collected in the current life (no currency yet; HUD / validators may read it).
+func pickups_collected() -> int:
+	var n := 0
+	for t in traps():
+		if t is Pickup and (t as Pickup).is_collected:
+			n += 1
+	return n
+
+
 func reset_stage() -> void:
 	_seq += 1
 	_clearing = false

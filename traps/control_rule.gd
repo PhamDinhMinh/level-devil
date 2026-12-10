@@ -1,0 +1,141 @@
+class_name ControlRule
+extends TrapBase
+## Control Rules (batch 1 engine foundation). Changes what the player's INPUT does in one stage,
+## never the global physics (PlayerTuning is untouched; see Player.set_controls).
+##   reverse_x          left/right swapped from the start of the life
+##   jump_mode          NORMAL · DISABLED (jump does nothing) · REMAP (jump fires remap_targets
+##                      instead: each target's pulse() if it has one, else fire())
+##   jump_scale         jump strength multiplier for this stage (1 = normal)
+##   toggle_on_landing  every landing swaps reverse_x
+##   toggle_triggers    one-shot lines: crossing each swaps reverse_x once per life
+##   flip_velocity      a swap also reverses the current horizontal speed
+##   on fire (trigger_rect / chains): fire_reverse (KEEP, SET_NORMAL, SET_REVERSED, TOGGLE),
+##                      fire_jump_mode (-1 keep), fire_jump_scale (0 keep)
+##   show_cue           a visible state badge above Nib, and the touch arrows swap while reversed
+##                      (Game.controls_reversed). Hidden state is what made the reference unfair.
+## Every life starts from the base rule: reset() re-applies it.
+
+enum FireReverse { KEEP, SET_NORMAL, SET_REVERSED, TOGGLE }
+
+@export var reverse_x := false
+@export var jump_mode: Player.JumpMode = Player.JumpMode.NORMAL
+@export var jump_scale := 1.0
+@export var toggle_on_landing := false
+@export var toggle_triggers: Array[Rect2] = []
+@export var flip_velocity := false
+@export var remap_targets: Array[NodePath] = []
+@export var trigger_rect := Rect2()
+@export var fire_reverse: FireReverse = FireReverse.KEEP
+@export var fire_jump_mode := -1
+@export var fire_jump_scale := 0.0
+@export var show_cue := true
+
+var toggle_count := 0
+var remap_count := 0
+var cue: ControlCue
+var _player_ref: Player
+
+
+func _build() -> void:
+	def_id = &"control_rule"
+	if trigger_rect.size != Vector2.ZERO:
+		_add_zone(trigger_rect)
+	for i in toggle_triggers.size():
+		var z := TriggerZone.new()
+		z.name = "Toggle%d" % i
+		z.rect = toggle_triggers[i]
+		add_child(z)
+		z.player_entered.connect(func(_p: Player) -> void: toggle())
+	_attach.call_deferred()     # the Stage creates its player after its children are ready
+
+
+func _attach() -> void:
+	var p := stage_player()
+	if p == null or p == _player_ref:
+		return
+	_player_ref = p
+	if not p.landed.is_connected(_on_landed):
+		p.landed.connect(_on_landed)
+	if not p.jump_remapped.is_connected(_on_remapped):
+		p.jump_remapped.connect(_on_remapped)
+	if not p.controls_changed.is_connected(_publish):
+		p.controls_changed.connect(_publish)
+	if show_cue and cue == null:
+		cue = ControlCue.new()
+		cue.name = "ControlCue"
+		p.add_child(cue)
+	_apply_base()
+
+
+func _restore() -> void:
+	toggle_count = 0
+	if _player_ref:
+		_apply_base()
+
+
+func _apply_base() -> void:
+	_player_ref.set_controls(reverse_x, jump_mode, jump_scale)
+	_publish()
+
+
+func _publish() -> void:
+	if _player_ref == null:
+		return
+	if cue:
+		cue.set_state(_player_ref.reverse_x, _player_ref.jump_mode, _player_ref.jump_scale)
+	if show_cue:
+		Game.set_controls_reversed(_player_ref.reverse_x)
+
+
+func toggle() -> void:
+	if not enabled or _player_ref == null or not _player_ref.is_active():
+		return
+	toggle_count += 1
+	_player_ref.set_controls(not _player_ref.reverse_x, _player_ref.jump_mode, _player_ref.jump_scale)
+	if flip_velocity:
+		_player_ref.velocity.x = -_player_ref.velocity.x
+
+
+func _on_landed() -> void:
+	if toggle_on_landing:
+		toggle()
+
+
+func _on_remapped() -> void:
+	if not enabled:
+		return
+	remap_count += 1
+	for np in remap_targets:
+		var t := get_node_or_null(np)
+		if t == null:
+			continue
+		if t.has_method("pulse"):
+			t.pulse()
+		elif t is TrapBase:
+			(t as TrapBase).fire(null)
+
+
+func _on_trigger(_player: Player) -> void:
+	if _player_ref == null:
+		return
+	var rev := _player_ref.reverse_x
+	match fire_reverse:
+		FireReverse.SET_NORMAL: rev = false
+		FireReverse.SET_REVERSED: rev = true
+		FireReverse.TOGGLE: rev = not rev
+	var mode: Player.JumpMode = _player_ref.jump_mode if fire_jump_mode < 0 else fire_jump_mode as Player.JumpMode
+	var sc := _player_ref.jump_scale if fire_jump_scale <= 0.0 else fire_jump_scale
+	_player_ref.set_controls(rev, mode, sc)
+	_set_state(State.AFTER)
+
+
+func _exit_tree() -> void:
+	if show_cue:
+		Game.set_controls_reversed(false)
+
+
+func trigger_rects() -> Array[Rect2]:
+	var out := super()
+	for r in toggle_triggers:
+		out.append(Rect2(r.position + position, r.size))
+	return out
