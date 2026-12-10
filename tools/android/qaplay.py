@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""Device gameplay research / QA runner around the on-device QaPlay tool (tools/android/qaplay/).
+
+One attempt = a timed key script played on the phone while the screen is captured at the display
+rate (≈ 60 fps, reduced size), on one shared clock. Every attempt is logged with its input sequence,
+timing accuracy, outcome and failure cause, so timing can be tuned from evidence instead of guesswork.
+
+  python3 -I tools/android/qaplay.py run  NAME  "press right|wait 0.4|hold 0.3 space|wait 1|clear" [opts]
+  python3 -I tools/android/qaplay.py run  NAME  @script.txt                     [opts]
+  python3 -I tools/android/qaplay.py sheet NAME [--from MS] [--to MS] [--step MS] [--cols N]
+                                              [--crop X,Y,W,H] [--zoom N]
+  python3 -I tools/android/qaplay.py track NAME [--crop X,Y,W,H] [--every MS]
+                                              player (darkest pixels) position per frame
+  python3 -I tools/android/qaplay.py note NAME --result cleared|died|partial|aborted
+                                              [--deaths N] [--cause TEXT]
+  python3 -I tools/android/qaplay.py snap NAME          full-resolution screenshot (menus, dialogs)
+  python3 -I tools/android/qaplay.py tap  X Y           one tap in screen pixels (menus only)
+  python3 -I tools/android/qaplay.py log  [--stage S]   attempts so far
+
+Options for run:
+  --stage L2S2   group attempts by stage        --tail SEC   capture after the script (default 1.2)
+  --lead SEC     delay before the first input   --scale F    capture scale (default 0.35 = 560x252)
+  --step MS      sheet spacing (default 100)    --note TEXT  why this attempt differs from the last
+  --crop X,Y,W,H play area in full-screen pixels, used by sheet / track
+  --ready X,Y,W,H wait until the player stands still inside this box (respawn finished) before starting
+  --retry-tap X,Y  while waiting, tap here when no player is visible ("tap to retry" screens)
+
+Files: QAPLAY_DIR (default: the session scratchpad if set, else ~/qaplay-runs)/<NAME>/
+  log.txt (device log: T0, every key with its lateness in µs), meta.json, sheet.png
+  attempts.jsonl in QAPLAY_DIR collects one line per attempt (input sequence, timing, outcome, cause).
+Frames stay on this Mac; reference-game captures are research evidence and are not committed.
+"""
+import json
+import os
+import struct
+import subprocess
+import sys
+import time
+import zlib
+
+ADB = os.environ.get("ADB") or os.path.expanduser("~/Library/Android/sdk/platform-tools/adb")
+HERE = os.path.dirname(os.path.abspath(__file__))
+JAR = os.path.join(HERE, "qaplay", "build", "qaplay.jar")
+DEV = "/data/local/tmp"
+ROOT = os.environ.get("QAPLAY_DIR") or os.path.expanduser("~/qaplay-runs")
+
+
+def adb(*args, capture=True, check=True):
+    r = subprocess.run([ADB, *args], capture_output=capture, check=False)
+    if check and r.returncode != 0:
+        raise SystemExit("adb %s failed: %s" % (" ".join(args), (r.stderr or b"").decode()[-400:]))
+    return r.stdout if capture else b""
+
+
+def screen_size():
+    raw = adb("exec-out", "screencap")
+    w, h = struct.unpack("<II", raw[:8])
+    return w, h
+
+
+def wait_ready(box, timeout=12.0, dark=60, settle=0.4, retry_tap=None):
+    """Polls full screenshots until near-black pixels (the player) show inside box (x,y,w,h) in two
+    consecutive shots at the same place: the respawn / transition is over. Returns seconds waited."""
+    t = time.time()
+    last = None
+    tapped = 0.0
+    while time.time() - t < timeout:
+        raw = adb("exec-out", "screencap")
+        w = struct.unpack("<I", raw[:4])[0]
+        x0, y0, bw, bh = box
+        pts = []
+        for y in range(y0, y0 + bh, 2):
+            o = 16 + (y * w + x0) * 4
+            row = raw[o:o + bw * 4]
+            for x in range(0, bw, 2):
+                if row[x * 4] < dark and row[x * 4 + 1] < dark and row[x * 4 + 2] < dark:
+                    pts.append(x)
+        here = (min(pts), max(pts)) if len(pts) > 6 else None
+        if here and here == last:
+            time.sleep(settle)
+            return round(time.time() - t, 2)
+        last = here
+        if retry_tap and not here and time.time() - tapped > 2.0 and time.time() - t > 1.0:
+            adb("shell", "input tap %d %d" % tuple(retry_tap))   # "TAP TO RETRY" after a death
+            tapped = time.time()
+        time.sleep(0.15)
+    raise SystemExit("player not ready in %.0f s (box %s)" % (timeout, box))
+
+
+def ensure_jar():
+    if not os.path.exists(JAR):
+        subprocess.run([os.path.join(HERE, "qaplay", "build.sh")], check=True, stdout=subprocess.DEVNULL)
+    local = os.path.getsize(JAR)
+    remote = adb("shell", "stat -c %%s %s/qaplay.jar 2>/dev/null || echo 0" % DEV).decode().strip()
+    if str(local) != remote:
+        adb("push", "-q", JAR, DEV + "/qaplay.jar")
+
+
+# ---- tiny bitmap font + PNG writer (no Pillow on this Mac) --------------------------------------
+FONT = {  # 3x5 glyphs, rows top to bottom, 3 bits each
+    "0": "111101101101111", "1": "010110010010111", "2": "111001111100111", "3": "111001111001111",
+    "4": "101101111001001", "5": "111100111001111", "6": "111100111101111", "7": "111001001001001",
+    "8": "111101111101111", "9": "111101111001111", ".": "000000000000010", " ": "000000000000000",
+    "R": "110101110101101", "L": "100100100100111", "J": "001001001101111", "U": "101101101101111",
+    "D": "110101101101110", "+": "000010111010000", "-": "000000111000000", "M": "101111111101101",
+    "S": "111100111001111", "E": "111100110100111", "X": "101101010101101", "A": "010101111101101",
+}
+
+
+def draw_text(buf, bw, x, y, text, scale=2, fg=(255, 230, 0), bg=(0, 0, 0)):
+    tw = len(text) * 4 * scale + scale
+    for yy in range(y, y + 6 * scale):
+        for xx in range(x, min(bw, x + tw)):
+            o = (yy * bw + xx) * 3
+            buf[o:o + 3] = bytes(bg)
+    for i, ch in enumerate(text):
+        g = FONT.get(ch.upper(), FONT[" "])
+        for r in range(5):
+            for c in range(3):
+                if g[r * 3 + c] == "1":
+                    for sy in range(scale):
+                        for sx in range(scale):
+                            px = x + scale + (i * 4 + c) * scale + sx
+                            py = y + scale // 2 + r * scale + sy
+                            if px < bw:
+                                o = (py * bw + px) * 3
+                                buf[o:o + 3] = bytes(fg)
+
+
+def write_png(path, w, h, rgb):
+    raw = b"".join(b"\0" + bytes(rgb[y * w * 3:(y + 1) * w * 3]) for y in range(h))
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+    with open(path, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+                + chunk(b"IDAT", zlib.compress(raw, 6)) + chunk(b"IEND", b""))
+
+
+# ---- frames -------------------------------------------------------------------------------------
+def load_frames(d, cw, ch):
+    data = open(os.path.join(d, "frames.bin"), "rb").read()
+    n = cw * ch * 4 + 8
+    out = []
+    for i in range(len(data) // n):
+        ts = struct.unpack(">q", data[i * n:i * n + 8])[0]
+        out.append((ts, i * n + 8))
+    return data, out
+
+
+def keys_at(keys, t_ns):
+    held = set()
+    for ts, act, k in keys:
+        if ts <= t_ns:
+            (held.add if act == "DOWN" else held.discard)(k)
+    return held
+
+
+ABBR = {"right": "R", "left": "L", "space": "J", "up": "U", "down": "D", "x": "X", "z": "J", "esc": "E",
+        "enter": "E", "a": "L", "d": "R", "w": "U", "s": "D"}
+
+
+def crop_box(meta, crop):
+    """crop = (x, y, w, h) in full-screen pixels -> box in capture pixels."""
+    cw, ch = meta["cw"], meta["ch"]
+    if not crop:
+        return 0, 0, cw, ch
+    sx, sy = cw / meta["screen"][0], ch / meta["screen"][1]
+    x, y, w, h = crop
+    bx, by = max(0, int(x * sx)), max(0, int(y * sy))
+    return bx, by, min(cw - bx, int(w * sx)), min(ch - by, int(h * sy))
+
+
+def make_sheet(name, t_from=None, t_to=None, step=100, cols=6, crop=None, zoom=1):
+    d = os.path.join(ROOT, name)
+    meta = json.load(open(os.path.join(d, "meta.json")))
+    cw, ch, t0 = meta["cw"], meta["ch"], meta["t0"]
+    crop = crop or meta.get("crop")
+    bx, by, bw, bh = crop_box(meta, crop)
+    keys = [(k["ns"], k["act"], k["key"]) for k in meta["keys"]]
+    data, frames = load_frames(d, cw, ch)
+    if not frames:
+        raise SystemExit("no frames")
+    first = t_from is None and t_to is None and step == 100
+    t_from = (frames[0][0] - t0) / 1e6 if t_from is None else t_from
+    t_to = (frames[-1][0] - t0) / 1e6 if t_to is None else t_to
+    picks, want = [], t_from
+    for ts, off in frames:
+        ms = (ts - t0) / 1e6
+        if want <= ms <= t_to:
+            picks.append((ms, ts, off))
+            want = ms + step
+    rows = (len(picks) + cols - 1) // cols
+    pad = 2
+    tw, th = bw * zoom, bh * zoom
+    W, H = cols * (tw + pad) + pad, rows * (th + pad) + pad
+    buf = bytearray(b"\xff" * (W * H * 3))
+    for i, (ms, ts, off) in enumerate(picks):
+        gx, gy = pad + (i % cols) * (tw + pad), pad + (i // cols) * (th + pad)
+        for y in range(bh):
+            o0 = off + ((by + y) * cw + bx) * 4
+            src = data[o0:o0 + bw * 4]
+            rgb = bytearray(bw * 3)
+            rgb[0::3], rgb[1::3], rgb[2::3] = src[0::4], src[1::4], src[2::4]
+            if zoom > 1:
+                z = bytearray(tw * 3)
+                for k in range(zoom):
+                    z[k * 3 + 0::zoom * 3], z[k * 3 + 1::zoom * 3], z[k * 3 + 2::zoom * 3] = rgb[0::3], rgb[1::3], rgb[2::3]
+                rgb = z
+            for k in range(zoom):
+                o = ((gy + y * zoom + k) * W + gx) * 3
+                buf[o:o + tw * 3] = rgb
+        held = "".join(sorted(ABBR.get(k, "?") for k in keys_at(keys, ts)))
+        draw_text(buf, W, gx, gy, "%d %s" % (round(ms), held or "-"))
+    suffix = "" if first else "_%d_%d_%d" % (t_from, t_to, step)
+    path = os.path.join(d, "sheet%s.png" % suffix)
+    write_png(path, W, H, buf)
+    return path, len(picks), len(frames)
+
+
+def track(name, crop=None, dark=60, every_ms=0):
+    """Per frame: bounding box of near-black pixels (the player) inside crop, in full-screen pixels."""
+    d = os.path.join(ROOT, name)
+    meta = json.load(open(os.path.join(d, "meta.json")))
+    cw, ch, t0 = meta["cw"], meta["ch"], meta["t0"]
+    crop = crop or meta.get("crop")
+    bx, by, bw, bh = crop_box(meta, crop)
+    sx, sy = meta["screen"][0] / cw, meta["screen"][1] / ch
+    keys = [(k["ns"], k["act"], k["key"]) for k in meta["keys"]]
+    data, frames = load_frames(d, cw, ch)
+    out, last = [], -1e9
+    for ts, off in frames:
+        ms = (ts - t0) / 1e6
+        if ms - last < every_ms:
+            continue
+        last = ms
+        xs, ys = [], []
+        for y in range(bh):
+            o0 = off + ((by + y) * cw + bx) * 4
+            row = data[o0:o0 + bw * 4]
+            for x in range(bw):
+                if row[x * 4] < dark and row[x * 4 + 1] < dark and row[x * 4 + 2] < dark:
+                    xs.append(x)
+                    ys.append(y)
+        held = "".join(sorted(ABBR.get(k, "?") for k in keys_at(keys, ts))) or "-"
+        if xs:
+            out.append((round(ms), held, round((bx + (min(xs) + max(xs)) / 2) * sx), round((by + max(ys)) * sy),
+                        len(xs)))
+        else:
+            out.append((round(ms), held, None, None, 0))
+    return out
+
+
+# ---- attempts log -------------------------------------------------------------------------------
+def append_attempt(rec):
+    os.makedirs(ROOT, exist_ok=True)
+    with open(os.path.join(ROOT, "attempts.jsonl"), "a") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+def update_attempt(name, **fields):
+    p = os.path.join(ROOT, "attempts.jsonl")
+    lines = [json.loads(l) for l in open(p)] if os.path.exists(p) else []
+    for rec in reversed(lines):
+        if rec["name"] == name:
+            rec.update({k: v for k, v in fields.items() if v is not None})
+            break
+    else:
+        raise SystemExit("no attempt named " + name)
+    with open(p, "w") as f:
+        for rec in lines:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+def opt(args, flag, default=None, cast=str):
+    if flag in args:
+        i = args.index(flag)
+        v = args[i + 1]
+        del args[i:i + 2]
+        return cast(v)
+    return default
+
+
+def cmd_run(args):
+    stage = opt(args, "--stage", "")
+    tail = opt(args, "--tail", 1.2, float)
+    lead = opt(args, "--lead", 0.4, float)
+    scale = opt(args, "--scale", 0.35, float)
+    step = opt(args, "--step", 100, int)
+    note = opt(args, "--note", "")
+    crop = opt(args, "--crop", None, lambda v: [int(x) for x in v.split(",")])
+    ready = opt(args, "--ready", None, lambda v: [int(x) for x in v.split(",")])
+    retry = opt(args, "--retry-tap", None, lambda v: [int(x) for x in v.split(",")])
+    name, spec = args[0], args[1]
+    script = open(spec[1:]).read() if spec.startswith("@") else "\n".join(s.strip() for s in spec.split("|"))
+    d = os.path.join(ROOT, name)
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "script.txt"), "w").write(script + "\n")
+    ensure_jar()
+    w, h = screen_size()
+    waited = wait_ready(ready, retry_tap=retry) if ready else None
+    adb("shell", "rm -rf %s/qp && mkdir -p %s/qp" % (DEV, DEV))
+    adb("push", "-q", os.path.join(d, "script.txt"), DEV + "/qp/script.txt")
+    started = time.time()
+    adb("shell", "CLASSPATH=%s/qaplay.jar app_process / QaPlay --out %s/qp --script %s/qp/script.txt "
+        "--size %d %d --scale %s --lead %s --tail %s" % (DEV, DEV, DEV, w, h, scale, lead, tail))
+    adb("pull", "-q", DEV + "/qp/log.txt", d + "/log.txt")
+    adb("pull", "-q", DEV + "/qp/frames.bin", d + "/frames.bin")
+    log = open(os.path.join(d, "log.txt")).read().split("\n")
+    t0 = int(next(l for l in log if l.startswith("T0")).split()[1])
+    cap = next(l for l in log if l.startswith("START")).split()
+    cw, ch = map(int, cap[4].split("x"))
+    keys = []
+    for l in log:
+        p = l.split()
+        if p and p[0] == "KEY":
+            keys.append({"ns": int(p[1]), "act": p[2], "key": p[3], "plan_ms": int(p[5]), "late_us": int(p[7])})
+    end = next((l for l in log if l.startswith("END")), "END frames 0").split()
+    meta = {"name": name, "stage": stage, "t0": t0, "cw": cw, "ch": ch, "screen": [w, h], "keys": keys,
+            "frames": int(end[2]), "crop": crop}
+    json.dump(meta, open(os.path.join(d, "meta.json"), "w"), indent=1)
+    sheet, shown, total = make_sheet(name, step=step)
+    late = [abs(k["late_us"]) for k in keys] or [0]
+    _, fr = load_frames(d, cw, ch)
+    gaps = [(b[0] - a[0]) / 1e6 for a, b in zip(fr, fr[1:])] or [0]
+    rec = {"name": name, "stage": stage, "time": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(started)),
+           "script": script.split("\n"), "note": note, "frames": total,
+           "fps": round(1000 / (sum(gaps) / len(gaps)), 1) if sum(gaps) else 0,
+           "input_late_us_max": max(late), "ready_wait_s": waited, "result": "pending", "deaths": None, "cause": ""}
+    append_attempt(rec)
+    print("%s  frames=%d fps=%s input_late_max=%dus  sheet=%s" % (name, total, rec["fps"], max(late), sheet))
+
+
+def main():
+    args = sys.argv[1:]
+    if not args:
+        print(__doc__)
+        return 2
+    c = args.pop(0)
+    if c == "run":
+        cmd_run(args)
+    elif c == "sheet":
+        t_from = opt(args, "--from", None, float)
+        t_to = opt(args, "--to", None, float)
+        step = opt(args, "--step", 100, int)
+        cols = opt(args, "--cols", 6, int)
+        zoom = opt(args, "--zoom", 1, int)
+        crop = opt(args, "--crop", None, lambda v: [int(x) for x in v.split(",")])
+        print(make_sheet(args[0], t_from, t_to, step, cols, crop, zoom)[0])
+    elif c == "track":
+        every = opt(args, "--every", 0, float)
+        crop = opt(args, "--crop", None, lambda v: [int(x) for x in v.split(",")])
+        for ms, held, x, y, n in track(args[0], crop, every_ms=every):
+            print("%6d %-3s %s" % (ms, held, "gone" if x is None else "x=%d y=%d px=%d" % (x, y, n)))
+    elif c == "note":
+        update_attempt(args[0], result=opt(args, "--result"), deaths=opt(args, "--deaths", None, int),
+                       cause=opt(args, "--cause"))
+        print("noted", args[0])
+    elif c == "snap":
+        d = os.path.join(ROOT, "snaps")
+        os.makedirs(d, exist_ok=True)
+        p = os.path.join(d, args[0] + ".png")
+        open(p, "wb").write(adb("exec-out", "screencap", "-p"))
+        print(p)
+    elif c == "tap":
+        adb("shell", "input tap %s %s" % (args[0], args[1]))
+    elif c == "log":
+        stage = opt(args, "--stage")
+        p = os.path.join(ROOT, "attempts.jsonl")
+        for l in open(p) if os.path.exists(p) else []:
+            r = json.loads(l)
+            if stage and r["stage"] != stage:
+                continue
+            print("%-14s %-6s %-8s d=%-4s %s | %s" % (r["name"], r["stage"], r["result"], r["deaths"],
+                                                    " ; ".join(r["script"]), r["cause"]))
+    else:
+        print(__doc__)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -73,7 +73,7 @@ Every reference stage gets one row with these fields. Positions are described in
 | Reference level | Stages researched | Status |
 |---|---|---|
 | L1 | S1–S5 | Cleared in M1 (§2) |
-| L2 | S1 cleared; S2 attempted (8 deaths); S3–S5 not played | Incomplete |
+| L2 | S1 (M1); S2–S5 cleared in Phase 4.1 | Complete |
 | L3–L5 | none | Not yet researched |
 
 So batch 1 still needs **19 stages**: L2 S2–S5 and all of L3–L5 (assuming 5 stages per level). Phase 4.1 starts with the tooling improvements in §0.4, then this research.
@@ -87,6 +87,18 @@ So batch 1 still needs **19 stages**: L2 S2–S5 and all of L3–L5 (assuming 5 
 | Observation | A raw `screencap` loop on the device (≈ 4 frames/s, 236 ms/frame; the phone has no `screenrecord`) is pulled and tiled into contact sheets. Each attempt is a short key script played while frames are captured. |
 | Progress | Played from the device's existing save. Progress was never reset. The terms dialog was accepted with the user's explicit permission. Ads were closed with their own close button after the countdown. Purchase pop-ups were closed with **X**. Nothing was bought, and no rewarded "skip" ad was used. |
 | Honesty rule | Every stage below was **actually played**. Attempt counts are real. "Observed" means seen in captured frames. "Inferred" means my reading of the rule behind what was seen. |
+
+### Phase 4.1 tooling (QaPlay)
+
+From Phase 4.1 the M1 tools are replaced by **QaPlay** ([tools/android/qaplay/](../tools/android/qaplay/) and [tools/android/qaplay.py](../tools/android/qaplay.py)). It is reusable for every later batch and for our own game.
+
+- **On-device player.** A small Java program runs as the shell user via `app_process`. It injects key DOWN and UP events separately, so run and jump can be held together. Steps are scheduled on absolute monotonic time with a final spin. Measured lateness is typically about 0.1 ms and at most a few ms, against ±50 ms with the M1 adb timing.
+- **Capture.** A hidden virtual display mirrors the screen into an image reader at about 60 frames/s, at reduced scale (M1: about 4 frames/s). Every frame carries a monotonic timestamp on the same clock as the key log, so a death can be placed against the exact input.
+- **Attempt log.** Each run records its key script, timings, frames and a contact sheet. `note` adds the result (cleared, died, partial or aborted), the death count and the cause to an `attempts.jsonl` log. `track` prints the player's position over time. `sheet` makes zoomed contact sheets of any time window.
+- **Clean starts.** `--ready` waits until the player has respawned and stands still in a given box. `--retry-tap` taps through the retry screen. Attempts never start mid-respawn.
+- **Build.** `tools/android/qaplay/build.sh` (javac plus d8 from the Android SDK). The jar is pushed to the phone automatically.
+
+Captures of the reference game stay in the session folder and are never committed. The text-only attempt log for batch 1 (key scripts, timing, result, cause; no images) is committed as [research/batch01_attempts.jsonl](research/batch01_attempts.jsonl). The M1 tool `hid_keys.py` stays in the repository but is superseded.
 
 ### Limits of the method
 
@@ -135,6 +147,92 @@ L2 S2 deaths, by cause:
 - set 3: 1.
 
 The best run passed sets 1 and 2 with a delayed second takeoff, then died on set 3's slide.
+
+#### Level 2 — Phase 4.1 records (QaPlay tool, 60 fps, on-device timing)
+
+Each record uses the fields the user asked for in Phase 4.1. **Our upgrade** is a direction for the Design Gate, not a design: no layout, coordinates or data are taken from the reference.
+
+**L2 S2 — "three spikes, three rules"** (continued from M1; cleared)
+- **Mechanic / trap type:** reactive spike sets in a low corridor (3 tiles high, so the jump arc is short).
+- **Trigger (observed, correcting M1):**
+  - Set 1 is *not* static. It slides about one tile toward the player when the walking player almost touches it. A takeoff well before it means it never fires.
+  - Set 2 slides one tile toward the player when the player is about a tile away, also while airborne. Taking off inside its range makes it slide *under* the jump.
+  - Set 3 creeps away from the approaching player, up to about one tile. It also slides toward the landing spot once the player passes over it. A jump taken while it creeps lands past its limit.
+- **Surprise:** three identical sprites, each moving differently. A takeoff that beats one set feeds the next set's rule.
+- **Solution:** three jumps with three different takeoff distances (early, inside set 2's range, late).
+- **Attempts / deaths:** M1 had 8 attempts and 8 deaths. Phase 4.1 added 7 attempts: 1 partial (an input test), 1 aborted (started during respawn), 4 deaths, and the clear on the 7th. Total 15 attempts, 12 deaths. **D5.**
+- **Strengths:** the strongest reading lesson so far ("the same sprite is not the same rule"). Every death shows the trap's motion, so the rule can be learned.
+- **Weaknesses:** a low ceiling plus pixel-exact takeoffs makes it tight early in the game. Set 1's trigger is so close that a human rarely sees it fire, so the lesson is mostly invisible. Big difficulty jump from L2 S1.
+- **Our upgrade:** keep "same look, different rule", but make each rule readable after one death, and give the third hazard a rule that inverts the first one (it retreats instead of advancing). Use a ceiling height that leaves a few frames of slack. Place it at D4, not D5, within our curve.
+
+**L2 S3 — "the spikes follow your choice"** (cleared)
+- **Mechanic / trap type:** choice of two drops, sliding floor spikes, then a crawling spike set.
+- **Trigger (observed):**
+  - Dropping down the left shaft makes the floor spikes slide about two tiles under the falling player, roughly mid-fall.
+  - Dropping down the right shaft gives a safe landing. Then a new spike set rises near the door and crawls toward the player at a steady pace while the player is under a one-tile ceiling.
+- **Surprise:** a double bluff. The visible spikes under the right shaft say "go left"; left is the trap. Right is safe, then a timed crawler punishes stopping where you can't jump.
+- **Solution:** drop right, already holding run before landing, reach the taller door room and jump the crawler. The door catches the player mid-air.
+- **Attempts / deaths:** 3 attempts, 2 deaths. **D4.**
+- **Strengths:** a real choice with a readable bluff. The second beat changes the verb (from choosing to hurrying). Short.
+- **Weaknesses:** the left-shaft death is unavoidable on a blind first try (spikes move under a falling player with no counterplay), so it is a pure gotcha. The crawler is only dangerous because of the one-tile ceiling.
+- **Our upgrade:** keep the bluff but give the "wrong" choice a late escape (for example a wall the player can steer to while falling), so knowledge *and* reaction both count. Make the second beat a choice too (two exits, one of which closes).
+
+**L2 S4 — "the valley fills behind you"** (cleared)
+- **Mechanic / trap type:** a chase. Spikes sprout surface by surface as a wave across the whole room.
+- **Layout (in words):** a symmetric stepped valley between two ledges; the door stands on the far ledge.
+- **Trigger (observed / *inferred*):**
+  - Nothing happens on the way down. Standing on the valley floor for more than 3 s fired nothing.
+  - The wave began when the player reached the first step of the climb out. *Inferred: a position trigger, not a timer.*
+  - It starts at the far side of the start ledge and spreads step by step down, across the floor and up after the player, slower than a steady climb.
+- **Surprise:** the easy descent is the bait. The danger arrives from behind and from the ground itself, with no enemy to look at.
+- **Solution:** climb with continuous jumps and no pause. About 4.4 s from start to door.
+- **Attempts / deaths:** 3 attempts (1 probe, 1 death on the last step when the script stopped jumping, 1 clear), 1 death. **D3.**
+- **Strengths:** a clear telegraph (spikes visibly sprouting), a fair chase, and a natural rhythm (one jump per step).
+- **Weaknesses:** once you know it there is little pressure (the wave is slow), and the descent half of the stage adds nothing. Lower tension than S2 and S3, so the curve dips.
+- **Our upgrade:** a two-way chase. The wave starts when the player commits to the climb, and something on the climb also forces a short stop (a step that drops a tile or a moving block), so the safe rhythm is broken once. Or the wave starts on the way *down*, so the descent stops being dead time.
+
+**L2 S5 — "hide behind you, then race"** (cleared)
+- **Mechanic / trap type:** a sliding spike strip in a corridor too low to jump, then a spreading spike chase.
+- **Layout (in words):** one long, low corridor. The door is at the far end in a slightly taller nook. The player starts at the other end, beside a one-tile pit that looks like harmless decoration.
+- **Trigger (observed / *inferred*):**
+  - Standing still fires nothing. Walking toward the door also fires nothing until the player passes roughly the first third of the corridor.
+  - Then a spike strip appears beside the door and slides toward the player along the floor, faster than walking. In a corridor this low it can't be jumped.
+  - The strip sinks away at the pit's edge. A player standing in the pit is below floor level and survives.
+  - After the player climbs out and heads for the door, a second wave of spikes spreads across the floor from the pit side, chasing the player to the door. *Inferred: it is triggered by leaving the pit.*
+- **Surprise:** the danger comes from the goal itself, and the only shelter is behind the player, in the thing that looked like part of the scenery. Survival means walking *away* from the door first.
+- **Solution:** step toward the door just far enough to launch the strip, turn back and drop into the pit, let the strip pass, then jump out and run for the door without stopping.
+- **Attempts / deaths:** 5 attempts:
+  - 1 death;
+  - 2 probes (standing still; stopping short of the trigger);
+  - 1 shelter run, continued into the clear.
+
+  **D4.**
+- **Strengths:** a real "aha". The scenery is the solution, and the order of actions inverts the goal direction. The second wave stops the player from relaxing after the aha.
+- **Weaknesses:**
+  - The first death is unavoidable and gives only a faint hint (the pit is visible, but nothing suggests it is a shelter).
+  - The second wave is barely a threat at normal running speed.
+- **Our upgrade:**
+  - Keep "the shelter is behind you", but telegraph it: something visibly survives in the dip before the first death.
+  - Make the second beat demand one decision on the way back, for example a choice between two dips where only one stays open, instead of a straight run.
+
+**Level 2 summary (observed):** 29 attempts, 18 deaths across S1–S5. By stage (attempts / deaths):
+
+| Stage | Attempts | Deaths |
+|---|---|---|
+| S1 | 3 | 2 |
+| S2 | 15 | 12 |
+| S3 | 3 | 2 |
+| S4 | 3 | 1 |
+| S5 | 5 | 1 |
+
+Level 1 removed floor. Level 2's theme is **hazards that move toward or with the player**:
+- spikes slide, creep and retreat (S1, S2);
+- spikes follow the player's choice (S3);
+- spikes sprout as a chase across the room (S4, S5).
+
+The S2 → S3 → S4 → S5 order alternates two lessons: "read each hazard" (S2, S3) and "don't hesitate" (S4). S5 combines them with a direction reversal: the shelter is behind the player.
+
+Curve observation: S2 is the hardest stage of the level by far (D5, between a D3 and a D4). We should smooth that spike in our curve.
 
 ### Meta observations (observed)
 
