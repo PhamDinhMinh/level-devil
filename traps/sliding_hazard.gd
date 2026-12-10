@@ -1,0 +1,66 @@
+class_name SlidingHazard
+extends TrapBase
+## Trap #04 variant "Sliding Spikes" (docs/REFERENCE_GAMEPLAY_RESEARCH.md §3.3): a VISIBLE spike
+## row that slides to a FIXED offset when triggered, so a learned answer always works.
+## Use zone_require = JUMP for a jump-reactive slide, ANY for an approach-reactive one.
+## return_after > 0 slides it back after that time and re-arms (cyclic); < 0 stays moved.
+
+@export var spikes_pos := Vector2(384, 276)   ## Top-left of the row in its BEFORE position.
+@export var count := 2
+@export var offset := Vector2(-24, 0)
+@export var move_time := 0.18
+@export var trigger_rect := Rect2()
+@export var return_after := -1.0
+
+var holder: Node2D
+var hazard: Hazard
+
+
+func _build() -> void:
+	def_id = &"sliding_hazard"
+	holder = Node2D.new()
+	holder.name = "Row"
+	holder.z_index = 1
+	add_child(holder)
+	for i in count:
+		var s := Sprite2D.new()
+		s.texture = preload("res://art/sprites/props/spike.png")
+		s.centered = false
+		s.scale = Vector2(3, 3)
+		s.position = spikes_pos + Vector2(i * 24, 0)
+		holder.add_child(s)
+	hazard = Hazard.new()
+	hazard.rect = Rect2(spikes_pos + Vector2(3, 4), Vector2(count * 24 - 6, 8))
+	holder.add_child(hazard)      # moves with the row
+	if trigger_rect.size != Vector2.ZERO:
+		_add_zone(trigger_rect)
+
+
+func _restore() -> void:
+	holder.position = Vector2.ZERO
+
+
+func _on_trigger(_player: Player) -> void:
+	_cue("trap")
+	var t := _tween()
+	t.tween_property(holder, "position", offset, move_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if return_after > 0.0:
+		t.tween_interval(return_after)
+		t.tween_property(holder, "position", Vector2.ZERO, move_time)
+		t.tween_callback(func() -> void:
+			_set_state(State.BEFORE)
+			for z in _zones():
+				z.rearm())
+	else:
+		t.tween_callback(func() -> void: _set_state(State.AFTER))
+
+
+## World-space rect of the row now (validators, tests).
+func row_rect() -> Rect2:
+	return Rect2(global_position + spikes_pos + holder.position, Vector2(count * 24, 12))
+
+
+func _draw() -> void:
+	super()
+	if Game.debug_overlay:
+		draw_rect(Rect2(spikes_pos + offset, Vector2(count * 24, 12)), UiTheme.C.red, false, 1.0)

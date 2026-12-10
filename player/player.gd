@@ -39,6 +39,7 @@ var _anim_lock_t := 0.0
 var _seq := 0                 ## Invalidates async sequences (respawn / door) on reset.
 var _anim_tween: Tween        ## The one running sequence tween (respawn / door); killed on reset.
 var _fall_peak_y := 0.0
+var last_jump_frame := -1000  ## Physics frame of the last player jump (jump-reactive traps).
 
 
 func _ready() -> void:
@@ -178,6 +179,7 @@ func _do_jump(v: float, cuttable: bool) -> void:
 	_was_on_floor = false
 	_fall_peak_y = global_position.y
 	if cuttable:
+		last_jump_frame = Engine.get_physics_frames()
 		Audio.play("jump")
 		jumped.emit()
 

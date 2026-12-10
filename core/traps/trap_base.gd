@@ -3,6 +3,15 @@ extends Node2D
 ## Base for every trap: id, params, BEFORE → TRIGGERED → AFTER states, reset, enable/disable,
 ## debug drawing and signals. All delayed work goes through _after()/_tween() so reset() can
 ## cancel it: tweens are killed and a generation counter invalidates any pending callback.
+##
+## Phase 4.0 additions (all optional, defaults keep Level 001 behaviour):
+##   trigger_delay   seconds between the trigger and the effect (Delayed Trap #24). The trap is
+##                   TRIGGERED immediately, so it cannot fire twice while waiting.
+##   audio_cue       overrides the trap's default SFX ("none" = silent).
+##   fire_with       another trap; when it triggers, this one fires after chain_delay (#25).
+##   armed_by        another trap; this trap's zones stay disarmed until that one triggers.
+##   zone_require / zone_dir   conditions copied onto zones made with _add_zone (TriggerZone).
+##   apply_params()  sets exported params from a TrapRef dictionary and reports bad keys/types.
 
 signal triggered(trap: TrapBase)
 signal state_changed(trap: TrapBase, new_state: State)
@@ -11,14 +20,22 @@ signal was_reset(trap: TrapBase)
 enum State { BEFORE, TRIGGERED, AFTER }
 
 @export var trap_id: StringName = &""
-@export var def_id: StringName = &""          ## TrapDef id (docs/TRAP_LIBRARY.md).
+@export var def_id: StringName = &""          ## TrapDef id (docs/TRAP_CATALOG.md).
 @export var enabled := true
+@export var trigger_delay := 0.0
+@export var audio_cue: StringName = &""
+@export var fire_with: NodePath
+@export var chain_delay := 0.0
+@export var armed_by: NodePath
+@export var zone_require: TriggerZone.Require = TriggerZone.Require.ANY
+@export_range(-1, 1) var zone_dir := 0
 
 var state: State = State.BEFORE
 var trigger_count := 0
 var reset_count := 0
 var _gen := 0
 var _tweens: Array[Tween] = []
+var _chain_armed := true       ## false while waiting for armed_by.
 
 
 func _ready() -> void:
@@ -26,6 +43,37 @@ func _ready() -> void:
 	Game.debug_overlay_changed.connect(_on_debug_changed)
 	_build()
 	_restore()
+	_connect_chain.call_deferred()   # siblings may not be ready yet
+
+
+## Connected once (never in _restore), so resets cannot multiply chain connections.
+func _connect_chain() -> void:
+	var src := get_node_or_null(fire_with) as TrapBase if not fire_with.is_empty() else null
+	if src and not src.triggered.is_connected(_on_chain_source):
+		src.triggered.connect(_on_chain_source)
+	var gate := get_node_or_null(armed_by) as TrapBase if not armed_by.is_empty() else null
+	if gate:
+		if not gate.triggered.is_connected(_on_gate_source):
+			gate.triggered.connect(_on_gate_source)
+		_chain_armed = false
+		_sync_zones()
+
+
+func _on_chain_source(_t: TrapBase) -> void:
+	if chain_delay > 0.0:
+		_after(chain_delay, func() -> void: fire(null))
+	else:
+		fire(null)
+
+
+func _on_gate_source(_t: TrapBase) -> void:
+	_chain_armed = true
+	_sync_zones()
+
+
+func _sync_zones() -> void:
+	for z in _zones():
+		z.armed = enabled and _chain_armed and state == State.BEFORE
 
 
 ## Subclasses create child nodes here (called once).
@@ -44,12 +92,23 @@ func _on_trigger(_player: Player) -> void:
 
 
 func fire(player: Player = null) -> void:
-	if not enabled or state != State.BEFORE:
+	if not enabled or not _chain_armed or state != State.BEFORE:
 		return
 	trigger_count += 1
 	_set_state(State.TRIGGERED)
 	triggered.emit(self)
-	_on_trigger(player)
+	if trigger_delay > 0.0:
+		_after(trigger_delay, func() -> void: _on_trigger(player))
+	else:
+		_on_trigger(player)
+
+
+## Plays audio_cue if set ("none" = silent), else the trap's default cue. The audio hook every
+## trap goes through, so a stage can retune or mute one trap without code.
+func _cue(default_cue: String) -> void:
+	if audio_cue == &"none":
+		return
+	Audio.play(String(audio_cue) if audio_cue != &"" else default_cue)
 
 
 func reset() -> void:
@@ -60,10 +119,12 @@ func reset() -> void:
 	_tweens.clear()
 	reset_count += 1
 	state = State.BEFORE
+	if not armed_by.is_empty():
+		_chain_armed = false      # the gate trap is reset too, so it must trigger again
 	_restore()
 	for z in _zones():
 		z.rearm()
-		z.armed = enabled   # a disabled trap stays disarmed after reset (set_enabled re-arms)
+		z.armed = enabled and _chain_armed   # disabled / gated traps stay disarmed after reset
 	was_reset.emit(self)
 	queue_redraw()
 
@@ -71,8 +132,7 @@ func reset() -> void:
 func set_enabled(on: bool) -> void:
 	enabled = on
 	# A disabled trap must not consume its one-shot triggers; re-enabling re-arms them.
-	for z in _zones():
-		z.armed = on and state == State.BEFORE
+	_sync_zones()
 
 
 func _set_state(s: State) -> void:
@@ -127,9 +187,45 @@ func _add_zone(r: Rect2, zone_name: String = "Trigger") -> TriggerZone:
 	var z := TriggerZone.new()
 	z.name = zone_name
 	z.rect = r
+	z.require = zone_require
+	z.require_dir = zone_dir
 	add_child(z)
 	z.player_entered.connect(func(p: Player) -> void: fire(p))
 	return z
+
+
+## ---- Params (TrapRef.params / validators) -------------------------------------------------
+
+const _BASE_PARAMS := ["trap_id", "def_id", "enabled"]
+
+
+## Exported, script-defined properties a TrapRef may set: name → Variant.Type.
+func param_schema() -> Dictionary:
+	var out := {}
+	for p in get_property_list():
+		if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and p.usage & PROPERTY_USAGE_EDITOR:
+			if p.name not in _BASE_PARAMS:
+				out[p.name] = p.type
+	return out
+
+
+## Applies params; returns one message per rejected key (unknown key or wrong type). Call before
+## the trap enters the tree (params shape the nodes _build() creates).
+func apply_params(params: Dictionary) -> PackedStringArray:
+	var errors := PackedStringArray()
+	var schema := param_schema()
+	for k in params:
+		var key := String(k)
+		if not schema.has(key):
+			errors.append("%s: unknown param '%s'" % [trap_id, key])
+			continue
+		var v: Variant = params[k]
+		var want: int = schema[key]
+		if typeof(v) != want and not (want == TYPE_FLOAT and typeof(v) == TYPE_INT):
+			errors.append("%s: param '%s' expects %s, got %s" % [trap_id, key, type_string(want), type_string(typeof(v))])
+			continue
+		set(key, v)
+	return errors
 
 
 func _on_debug_changed(_on: bool) -> void:

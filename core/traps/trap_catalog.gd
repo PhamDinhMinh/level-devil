@@ -1,0 +1,70 @@
+class_name TrapCatalog
+extends RefCounted
+## Every implemented trap type: script, library number (docs/TRAP_LIBRARY.md, 0 = variant),
+## gameplay tags (docs/LEVEL_SCHEMA.md §Tags) and the minimum difficulty tier it should appear at
+## (docs/DIFFICULTY_SYSTEM.md). Validators and the similarity checker read this table; the
+## human-readable version is docs/TRAP_CATALOG.md. Adding a trap = add its script + one entry.
+
+const TRAPS := {
+	&"nervous_floor": {"script": "res://traps/nervous_floor.gd", "library": 0, "min_tier": 1,
+		"tags": ["floor", "fake_danger", "tutorial"]},
+	&"collapsing_floor": {"script": "res://traps/collapsing_floor.gd", "library": 5, "min_tier": 1,
+		"tags": ["floor", "drop", "proximity"]},
+	&"hidden_spikes": {"script": "res://traps/hidden_spikes.gd", "library": 1, "min_tier": 2,
+		"tags": ["spikes", "hidden", "proximity"]},
+	&"moving_exit": {"script": "res://traps/moving_exit.gd", "library": 15, "min_tier": 2,
+		"tags": ["exit", "relocate"]},
+	&"fake_exit": {"script": "res://traps/fake_exit.gd", "library": 14, "min_tier": 3,
+		"tags": ["exit", "fake", "chain"]},
+	&"sliding_hazard": {"script": "res://traps/sliding_hazard.gd", "library": 4, "min_tier": 2,
+		"tags": ["spikes", "relocate", "reactive"]},
+	&"shifting_gap": {"script": "res://traps/shifting_gap.gd", "library": 0, "min_tier": 2,
+		"tags": ["floor", "pit", "relocate", "proximity"]},
+	&"collapse_wave": {"script": "res://traps/collapse_wave.gd", "library": 23, "min_tier": 3,
+		"tags": ["floor", "drop", "chase", "pressure"]},
+	&"fake_floor": {"script": "res://traps/fake_floor.gd", "library": 6, "min_tier": 2,
+		"tags": ["floor", "fake", "hidden"]},
+	&"falling_block": {"script": "res://traps/falling_block.gd", "library": 9, "min_tier": 2,
+		"tags": ["ceiling", "drop", "bait"]},
+	&"falling_spikes": {"script": "res://traps/falling_block.gd", "library": 3, "min_tier": 3,
+		"tags": ["ceiling", "spikes", "drop", "bait"]},
+	&"disappearing_platform": {"script": "res://traps/disappearing_platform.gd", "library": 11, "min_tier": 2,
+		"tags": ["platform", "timed", "tell"]},
+}
+
+## Engine features that implement library entries without their own script.
+const FEATURES := {
+	24: "TrapBase.trigger_delay (Delayed Trap)",
+	25: "TrapBase.fire_with / armed_by (Chain Reaction)",
+}
+
+
+static func has(id: StringName) -> bool:
+	return TRAPS.has(id)
+
+
+static func entry(id: StringName) -> Dictionary:
+	return TRAPS.get(id, {})
+
+
+static func tags_of(id: StringName) -> Array:
+	return TRAPS.get(id, {}).get("tags", [])
+
+
+## Library numbers covered by a script or an engine feature.
+static func covered_library_numbers() -> Array[int]:
+	var out: Array[int] = []
+	for id in TRAPS:
+		var n: int = TRAPS[id]["library"]
+		if n > 0 and n not in out:
+			out.append(n)
+	for n in FEATURES:
+		if n not in out:
+			out.append(n)
+	out.sort()
+	return out
+
+
+## The def_id of a live trap node (FallingBlock reports block or spikes from its style).
+static func id_of(t: TrapBase) -> StringName:
+	return t.def_id

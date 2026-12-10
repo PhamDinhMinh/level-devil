@@ -37,7 +37,7 @@ func _restore() -> void:
 
 
 func _on_trigger(player: Player) -> void:
-	Audio.play("creak")
+	_cue("creak")
 	if player:
 		player.play_surprise()
 	var t := _tween()

@@ -46,7 +46,7 @@ func _restore() -> void:
 
 
 func _on_trigger(player: Player) -> void:
-	Audio.play("trap")
+	_cue("trap")
 	if player:
 		player.play_surprise()
 	_vis.set_cracks(true)

@@ -1,6 +1,6 @@
 # Trap Engine Architecture
 
-Phase 2 implements the engine plus the 5 traps Level 001 needs. The other 27 library traps ([TRAP_LIBRARY.md](TRAP_LIBRARY.md)) are later phases. They plug into the same base class.
+Phase 2 implemented the engine plus the 5 traps Level 001 needs. **Phase 4.0** added zone conditions, trigger delay, chains, an audio-cue hook, params validation and six reusable World 01 traps (see [Phase 4.0 upgrade](#phase-40-upgrade) below). The production list of placeable traps is [TRAP_CATALOG.md](TRAP_CATALOG.md); the full design list of 32 ideas is [TRAP_LIBRARY.md](TRAP_LIBRARY.md).
 
 ## Pieces
 
@@ -111,3 +111,52 @@ F3 or the launcher toggle (`Game.set_debug_overlay`) draws:
 2. Create nodes in `_build()`, including `_add_zone(rect)` for triggers. Write `_restore()` so that calling it at any moment returns the Before state. Start effects in `_on_trigger()` using only `_tween()` / `_after()`.
 3. Add a `TrapDef` to the library data and place the node in a stage scene.
 4. Add the trap to `test_03_traps.gd` with `_reset_contract(stage, "NodeName", mid_wait)`, plus a troll scenario.
+
+
+## Phase 4.0 upgrade
+
+The reference research ([REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §5) showed that good troll traps react to the player's **verb** (approach, jump, return), relocate hazards to **fixed** targets, chase, and chain. These were added without rewriting the Phase 2 contract. Every Level 001 trap and test is unchanged, apart from the audio call going through the new hook.
+
+### Audit findings that drove the change
+
+| Finding | Before | After |
+|---|---|---|
+| Triggers only knew "player is inside" | `TriggerZone` fired on overlap | `require` (ANY / GROUNDED / AIRBORNE / JUMP) and `require_dir` (−1 / 0 / +1), checked every frame while the player is inside. `Player.last_jump_frame` feeds JUMP. |
+| No delayed effect | Each trap would need its own timer | `TrapBase.trigger_delay`. The trap goes TRIGGERED at once (no double trigger), and the effect runs through `_after()`, so reset cancels it. |
+| Chains were hard-wired | `FakeExit.spikes_path` called `HiddenSpikes.fire()` directly | Generic `fire_with` + `chain_delay`, and `armed_by` (gate). Connected **once**, deferred, on the source's `triggered` signal; `reset()` closes gates again. Tests cover 11 resets with no extra connections. `FakeExit` keeps its own path for Level 001 compatibility. |
+| Audio was hard-coded per trap | `Audio.play("trap")` | `_cue(default)` honours `audio_cue` (override, or `none` for silent). This is the single audio hook for every trap. |
+| TrapRef params were never checked | `TrapRef.params` was unused | `param_schema()` (exported script vars, minus identity) and `apply_params()` (sets values, rejects unknown keys and wrong types, allows int→float). The level validator uses the schema. |
+| No machine-readable catalogue | Only the `TrapDef` class | `TrapCatalog.TRAPS`: script, library number, minimum tier and tags for each implemented trap |
+
+### New traps
+
+Each new trap follows the base contract: `_build()` once, `_restore()` on every reset, effects only through `_tween()` / `_after()`, and state set by `_set_state()`.
+
+| Trap | Technique | Why it is safe on reset |
+|---|---|---|
+| `SlidingHazard` | Spike sprites **and** the Hazard live under one `holder`; one tween moves the holder | `_restore()` zeroes the holder position. The tween is tracked, so it is killed on reset. |
+| `ShiftingGap` | Two `RectangleShape2D`s on one StaticBody2D, re-fitted by `_set_gap(x)` from a `tween_method`. Visuals are re-fitted together with the shapes. | `_restore()` calls `_set_gap(gap_from)`. A zero-width side is disabled rather than given a zero-size shape. |
+| `CollapseWave` | One shape plus one `BlockVisual` per tile; each drop is scheduled with `_after()` | Every pending drop is invalidated by the generation counter. `_restore()` re-enables all shapes (deferred, which is physics-safe). |
+| `FakeFloor` | Visual only; the zone just records the trigger | `revealed` is deliberately **kept** across resets (learnability aid). Everything else is restored. |
+| `FallingBlock` | AnimatableBody2D moved in `_physics_process`; the underside Hazard is active only while falling | `_restore()` resets velocity, position and visibility and turns the hazard off. A death mid-fall resets the block to the top (tested). |
+| `DisappearingPlatform` | Blink tween, then the shape is disabled; an optional return re-arms | The return step lives in the same tracked tween, so a reset during the blink or the gone phase cancels it. |
+
+### Rules for new traps (engine contract, Phase 4.0)
+
+1. Never connect signals in `_restore()`; connect only in `_build()` or `_connect_chain()`.
+2. No `await` in traps. Use `_after()` or `_tween()`.
+3. Collision changes during physics go through `set_deferred("disabled", …)`, or through shape resizing as in `ShiftingGap`.
+4. Every exported param is a valid `TrapRef` param. Keep the names stable, because levels depend on them.
+5. Add the trap to `TrapCatalog.TRAPS`, then add a behaviour test plus `_contract()` plus `_bounded()` in `tests/suites/test_17_trap_engine_v2.gd`.
+
+### Evidence (`test_17_trap_engine_v2.gd`, fixed step)
+
+| Check | Result |
+|---|---|
+| Zone conditions: JUMP ignores walking; AIRBORNE / GROUNDED; return trigger (`require_dir = −1`) | pass |
+| Delay: TRIGGERED immediately; a reset during the delay cancels the effect | pass |
+| Chain: delayed follow-up fires; gate opens on the source and closes on reset; 11 resets add no connections | pass |
+| Audio hook: default, override, `none` | pass |
+| `apply_params`: valid values accepted; unknown key and wrong type rejected | pass |
+| Six new traps: behaviour with a real-input player and the reset contract | pass |
+| 200 fire→reset cycles per trap (100 for CollapseWave) | node count flat (±2); no live tween after reset; tracked tweens bounded |

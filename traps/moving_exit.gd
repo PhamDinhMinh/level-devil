@@ -54,7 +54,7 @@ func _on_zone(i: int, player: Player) -> void:
 func _hop() -> void:
 	hopping = true
 	door.enabled = false
-	Audio.play("trap")
+	_cue("trap")
 	var from: Vector2 = anchors[hop_index]
 	var to: Vector2 = anchors[hop_index + 1]
 	var peak := minf(from.y, to.y) - arc_height
