@@ -132,7 +132,7 @@ v1 best times were wall-clock times. They can be too high (pauses were counted) 
 
 ## Pending approvals and user actions
 
-1. **App icon:** choose one of concepts 1–5 in [BRAND_IDENTITY_PROPOSALS.md](BRAND_IDENTITY_PROPOSALS.md), or ask for changes. Nothing is replaced until then.
+1. **App icon:** Concept 1 was chosen on 2026-12-10. Choose variant 1A, 1B or 1C in [BRAND_IDENTITY_PROPOSALS.md](BRAND_IDENTITY_PROPOSALS.md) (Pencil board 29.1), or ask for changes. The icon in Godot and Android is not replaced until then.
 2. **§17:** done on 2026-12-10: v1 best times are cleared in migration; progress and v2 saves are unchanged (see §17 above).
 3. **Pencil:** the saved file was committed in `a889d2c`. If more Pencil edits were made after that save, save again.
 4. **Branches:** `feat/godot-core-prototype` and this branch (`feat/meta-ui-adventure-map`) are pushed to `origin`. Neither is merged into `main`. Review and merge `feat/godot-core-prototype` first, then this branch.

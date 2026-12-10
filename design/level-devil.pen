@@ -87343,6 +87343,1607 @@
           ]
         }
       ]
+    },
+    {
+      "type": "frame",
+      "id": "Jyc3i",
+      "x": 1680,
+      "y": 20920,
+      "name": "29.1 — App Icon: Concept 1 Variants (1A–1C)",
+      "width": 1600,
+      "fill": "#15122A",
+      "layout": "vertical",
+      "gap": 28,
+      "padding": 48,
+      "children": [
+        {
+          "type": "frame",
+          "id": "rYQzr",
+          "name": "Header",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "children": [
+            {
+              "type": "text",
+              "id": "DbRMT",
+              "name": "Title",
+              "fill": "#FFC83D",
+              "content": "29.1 — Concept 1 variants · for approval",
+              "fontFamily": "Silkscreen",
+              "fontSize": 28,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "bMYAs",
+              "name": "Subtitle",
+              "fill": "#B9B0D6",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Concept 1 (Jump over spikes) was chosen as the direction. Three variants next to the current version. Same Nib sprite pixels, yellow #FFC83D, minimal pixel art; no text, shadow, gradient, bevel or 3D. Not applied to Godot or Android until approved.",
+              "fontFamily": "Noto Sans",
+              "fontSize": 15,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "arkpc",
+          "name": "Concepts",
+          "width": "fill_container",
+          "gap": 24,
+          "children": [
+            {
+              "type": "frame",
+              "id": "ITKp3",
+              "name": "Variant c1",
+              "width": "fill_container",
+              "fill": "#251F45",
+              "cornerRadius": 16,
+              "stroke": "#5A4F8C",
+              "strokeWidth": 2,
+              "strokeAlignment": "inner",
+              "layout": "vertical",
+              "gap": 14,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 56,
+                  "id": "UQT4P",
+                  "name": "Icon 1024 (shown 256)",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "assets/brand/c1_1024.png",
+                    "mode": "fill"
+                  },
+                  "width": 256,
+                  "height": 256
+                },
+                {
+                  "type": "text",
+                  "id": "yi78r",
+                  "name": "Name",
+                  "fill": "#FFF6E5",
+                  "content": "1 · Current",
+                  "fontFamily": "Pixelify Sans",
+                  "fontSize": 18,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "ufRs6",
+                  "name": "Palette",
+                  "fill": "#B9B0D6",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Concept 1 as on board 29 · Nib ×2",
+                  "fontFamily": "Noto Sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "PkSIh",
+                  "name": "Size test",
+                  "gap": 10,
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "oY02H",
+                      "name": "Size 128",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 28,
+                          "id": "ltutX",
+                          "name": "Icon 128",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1_128.png",
+                            "mode": "fill"
+                          },
+                          "width": 128,
+                          "height": 128
+                        },
+                        {
+                          "type": "text",
+                          "id": "sWoTH",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "128 px",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "HHrc8",
+                      "name": "Size 64",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 14,
+                          "id": "aDkiA",
+                          "name": "Icon 64",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1_64.png",
+                            "mode": "fill"
+                          },
+                          "width": 64,
+                          "height": 64
+                        },
+                        {
+                          "type": "text",
+                          "id": "gdlpt",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "64 px",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "a42yjX",
+                      "name": "Size 48",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 11,
+                          "id": "kB7KK",
+                          "name": "Icon 48",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1_48.png",
+                            "mode": "fill"
+                          },
+                          "width": 48,
+                          "height": 48
+                        },
+                        {
+                          "type": "text",
+                          "id": "QeWTK",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "48 px",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Bwdno",
+                  "name": "Masks",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "QLQ3m",
+                      "name": "Circle mask 64",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/brand/c1_128.png",
+                        "mode": "fill"
+                      },
+                      "width": 64,
+                      "height": 64
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 18,
+                      "id": "v6ZZM",
+                      "name": "Squircle mask 64",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/brand/c1_128.png",
+                        "mode": "fill"
+                      },
+                      "width": 64,
+                      "height": 64
+                    },
+                    {
+                      "type": "text",
+                      "id": "q5i6g4",
+                      "name": "Label",
+                      "fill": "#B9B0D6",
+                      "content": "launcher masks",
+                      "fontFamily": "Silkscreen",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "nfPIh",
+              "name": "Variant c1a",
+              "width": "fill_container",
+              "fill": "#251F45",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "gap": 14,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 56,
+                  "id": "ikPQH",
+                  "name": "Icon 1024 (shown 256)",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "assets/brand/c1a_1024.png",
+                    "mode": "fill"
+                  },
+                  "width": 256,
+                  "height": 256
+                },
+                {
+                  "type": "text",
+                  "id": "mTOxC",
+                  "name": "Name",
+                  "fill": "#FFF6E5",
+                  "content": "1A · Bigger Nib",
+                  "fontFamily": "Pixelify Sans",
+                  "fontSize": 18,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "d5E6lC",
+                  "name": "Palette",
+                  "fill": "#B9B0D6",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Same layout · Nib ×2.5 (+25 %) · jump-arc dots removed",
+                  "fontFamily": "Noto Sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "RzUuj",
+                  "name": "Size test",
+                  "gap": 10,
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "KYEJK",
+                      "name": "Size 128",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 28,
+                          "id": "O36jBr",
+                          "name": "Icon 128",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1a_128.png",
+                            "mode": "fill"
+                          },
+                          "width": 128,
+                          "height": 128
+                        },
+                        {
+                          "type": "text",
+                          "id": "pzgx4",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "128 px",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "z7X8g",
+                      "name": "Size 64",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 14,
+                          "id": "JU3jr",
+                          "name": "Icon 64",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1a_64.png",
+                            "mode": "fill"
+                          },
+                          "width": 64,
+                          "height": 64
+                        },
+                        {
+                          "type": "text",
+                          "id": "UgWb0",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "64 px",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pfpAa",
+                      "name": "Size 48",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 11,
+                          "id": "A5i22A",
+                          "name": "Icon 48",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1a_48.png",
+                            "mode": "fill"
+                          },
+                          "width": 48,
+                          "height": 48
+                        },
+                        {
+                          "type": "text",
+                          "id": "TqiRG",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "48 px",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "C8Bkrb",
+                  "name": "Masks",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "UwXfV",
+                      "name": "Circle mask 64",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/brand/c1a_128.png",
+                        "mode": "fill"
+                      },
+                      "width": 64,
+                      "height": 64
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 18,
+                      "id": "U2gmd",
+                      "name": "Squircle mask 64",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/brand/c1a_128.png",
+                        "mode": "fill"
+                      },
+                      "width": 64,
+                      "height": 64
+                    },
+                    {
+                      "type": "text",
+                      "id": "uN18q",
+                      "name": "Label",
+                      "fill": "#B9B0D6",
+                      "content": "launcher masks",
+                      "fontFamily": "Silkscreen",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "oZmHR",
+              "name": "Variant c1b",
+              "width": "fill_container",
+              "fill": "#251F45",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "gap": 14,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 56,
+                  "id": "do2Cu",
+                  "name": "Icon 1024 (shown 256)",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "assets/brand/c1b_1024.png",
+                    "mode": "fill"
+                  },
+                  "width": 256,
+                  "height": 256
+                },
+                {
+                  "type": "text",
+                  "id": "Hriu7",
+                  "name": "Name",
+                  "fill": "#FFF6E5",
+                  "content": "1B · Dynamic leap",
+                  "fontFamily": "Pixelify Sans",
+                  "fontSize": 18,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "FY8R3",
+                  "name": "Palette",
+                  "fill": "#B9B0D6",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Arms out, legs spread · scarf streams back · three spikes",
+                  "fontFamily": "Noto Sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "r3qWAS",
+                  "name": "Size test",
+                  "gap": 10,
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "zk3HY",
+                      "name": "Size 128",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 28,
+                          "id": "xVElB",
+                          "name": "Icon 128",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1b_128.png",
+                            "mode": "fill"
+                          },
+                          "width": 128,
+                          "height": 128
+                        },
+                        {
+                          "type": "text",
+                          "id": "uFDhz",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "128 px",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "niFnX",
+                      "name": "Size 64",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 14,
+                          "id": "p2IDs",
+                          "name": "Icon 64",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1b_64.png",
+                            "mode": "fill"
+                          },
+                          "width": 64,
+                          "height": 64
+                        },
+                        {
+                          "type": "text",
+                          "id": "X11dN5",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "64 px",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "YUtz7",
+                      "name": "Size 48",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 11,
+                          "id": "a31re",
+                          "name": "Icon 48",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1b_48.png",
+                            "mode": "fill"
+                          },
+                          "width": 48,
+                          "height": 48
+                        },
+                        {
+                          "type": "text",
+                          "id": "qbvof",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "48 px",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "AVMgS",
+                  "name": "Masks",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "ZDQHs",
+                      "name": "Circle mask 64",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/brand/c1b_128.png",
+                        "mode": "fill"
+                      },
+                      "width": 64,
+                      "height": 64
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 18,
+                      "id": "kYYT0",
+                      "name": "Squircle mask 64",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/brand/c1b_128.png",
+                        "mode": "fill"
+                      },
+                      "width": 64,
+                      "height": 64
+                    },
+                    {
+                      "type": "text",
+                      "id": "eHEmP",
+                      "name": "Label",
+                      "fill": "#B9B0D6",
+                      "content": "launcher masks",
+                      "fontFamily": "Silkscreen",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "YIrvM",
+              "name": "Variant c1c",
+              "width": "fill_container",
+              "fill": "#251F45",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "gap": 14,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 56,
+                  "id": "NiahR",
+                  "name": "Icon 1024 (shown 256)",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "assets/brand/c1c_1024.png",
+                    "mode": "fill"
+                  },
+                  "width": 256,
+                  "height": 256
+                },
+                {
+                  "type": "text",
+                  "id": "pjH6L",
+                  "name": "Name",
+                  "fill": "#FFF6E5",
+                  "content": "1C · Near miss",
+                  "fontFamily": "Pixelify Sans",
+                  "fontSize": 18,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "IRbta",
+                  "name": "Palette",
+                  "fill": "#B9B0D6",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Surprised Nib ×3 · a tall spike stops just between his feet",
+                  "fontFamily": "Noto Sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "LO1Vf",
+                  "name": "Size test",
+                  "gap": 10,
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "V4fAzo",
+                      "name": "Size 128",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 28,
+                          "id": "u1ZFY",
+                          "name": "Icon 128",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1c_128.png",
+                            "mode": "fill"
+                          },
+                          "width": 128,
+                          "height": 128
+                        },
+                        {
+                          "type": "text",
+                          "id": "I52ET",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "128 px",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rOPyY",
+                      "name": "Size 64",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 14,
+                          "id": "rK9d0",
+                          "name": "Icon 64",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1c_64.png",
+                            "mode": "fill"
+                          },
+                          "width": 64,
+                          "height": 64
+                        },
+                        {
+                          "type": "text",
+                          "id": "qPfHu",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "64 px",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "H1lVxq",
+                      "name": "Size 48",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 11,
+                          "id": "jpAa8",
+                          "name": "Icon 48",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1c_48.png",
+                            "mode": "fill"
+                          },
+                          "width": 48,
+                          "height": 48
+                        },
+                        {
+                          "type": "text",
+                          "id": "MEI4L",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "48 px",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "WwPtS",
+                  "name": "Masks",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "P0EFZO",
+                      "name": "Circle mask 64",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/brand/c1c_128.png",
+                        "mode": "fill"
+                      },
+                      "width": 64,
+                      "height": 64
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 18,
+                      "id": "t527q",
+                      "name": "Squircle mask 64",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/brand/c1c_128.png",
+                        "mode": "fill"
+                      },
+                      "width": 64,
+                      "height": 64
+                    },
+                    {
+                      "type": "text",
+                      "id": "nNmdH",
+                      "name": "Label",
+                      "fill": "#B9B0D6",
+                      "content": "launcher masks",
+                      "fontFamily": "Silkscreen",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "DnIYI",
+          "name": "Small-size comparison",
+          "width": "fill_container",
+          "gap": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "N6fubr",
+              "name": "Dark wallpaper",
+              "width": "fill_container",
+              "fill": "#251F45",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "gap": 12,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "TvOsV",
+                  "name": "Title",
+                  "fill": "#B9B0D6",
+                  "content": "Dark wallpaper · launcher sizes",
+                  "fontFamily": "Silkscreen",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "v1FyxL",
+                  "name": "Row 64",
+                  "gap": 20,
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "UjLqC",
+                      "name": "Size",
+                      "fill": "#B9B0D6",
+                      "textGrowth": "fixed-width",
+                      "width": 44,
+                      "content": "64 px",
+                      "fontFamily": "Silkscreen",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wUZQv",
+                      "name": "1",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 14,
+                          "id": "nFKn0",
+                          "name": "Icon 64",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1_64.png",
+                            "mode": "fill"
+                          },
+                          "width": 64,
+                          "height": 64
+                        },
+                        {
+                          "type": "text",
+                          "id": "bU2mg",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "1",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zlB8y",
+                      "name": "1A",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 14,
+                          "id": "KYHnB",
+                          "name": "Icon 64",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1a_64.png",
+                            "mode": "fill"
+                          },
+                          "width": 64,
+                          "height": 64
+                        },
+                        {
+                          "type": "text",
+                          "id": "q6TfZg",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "1A",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dh6OZ",
+                      "name": "1B",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 14,
+                          "id": "Pd6Ry",
+                          "name": "Icon 64",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1b_64.png",
+                            "mode": "fill"
+                          },
+                          "width": 64,
+                          "height": 64
+                        },
+                        {
+                          "type": "text",
+                          "id": "K3vUkF",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "1B",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "W3zTzq",
+                      "name": "1C",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 14,
+                          "id": "VVR6U",
+                          "name": "Icon 64",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1c_64.png",
+                            "mode": "fill"
+                          },
+                          "width": 64,
+                          "height": 64
+                        },
+                        {
+                          "type": "text",
+                          "id": "AyCiz",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "1C",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "GrDLe",
+                  "name": "Row 48",
+                  "gap": 20,
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "nGhnS",
+                      "name": "Size",
+                      "fill": "#B9B0D6",
+                      "textGrowth": "fixed-width",
+                      "width": 44,
+                      "content": "48 px",
+                      "fontFamily": "Silkscreen",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ZGcWg",
+                      "name": "1",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 11,
+                          "id": "MuKyH",
+                          "name": "Icon 48",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1_48.png",
+                            "mode": "fill"
+                          },
+                          "width": 48,
+                          "height": 48
+                        },
+                        {
+                          "type": "text",
+                          "id": "mGlF7",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "1",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Da3Bj",
+                      "name": "1A",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 11,
+                          "id": "ZniNJ",
+                          "name": "Icon 48",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1a_48.png",
+                            "mode": "fill"
+                          },
+                          "width": 48,
+                          "height": 48
+                        },
+                        {
+                          "type": "text",
+                          "id": "vabq9",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "1A",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "nAnBf",
+                      "name": "1B",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 11,
+                          "id": "kDQXX",
+                          "name": "Icon 48",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1b_48.png",
+                            "mode": "fill"
+                          },
+                          "width": 48,
+                          "height": 48
+                        },
+                        {
+                          "type": "text",
+                          "id": "Xexa0",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "1B",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "aWaAU",
+                      "name": "1C",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 11,
+                          "id": "UlkPH",
+                          "name": "Icon 48",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1c_48.png",
+                            "mode": "fill"
+                          },
+                          "width": 48,
+                          "height": 48
+                        },
+                        {
+                          "type": "text",
+                          "id": "NxFF7",
+                          "name": "Label",
+                          "fill": "#B9B0D6",
+                          "content": "1C",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "hjXnU",
+              "name": "Light wallpaper",
+              "width": "fill_container",
+              "fill": "#EDE8F7",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "gap": 12,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "rRS8G",
+                  "name": "Title",
+                  "fill": "#4A4270",
+                  "content": "Light wallpaper · launcher sizes",
+                  "fontFamily": "Silkscreen",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "uYRUp",
+                  "name": "Row 64",
+                  "gap": 20,
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "KDzEW",
+                      "name": "Size",
+                      "fill": "#4A4270",
+                      "textGrowth": "fixed-width",
+                      "width": 44,
+                      "content": "64 px",
+                      "fontFamily": "Silkscreen",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rwyAg",
+                      "name": "1",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 14,
+                          "id": "wqRnH",
+                          "name": "Icon 64",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1_64.png",
+                            "mode": "fill"
+                          },
+                          "width": 64,
+                          "height": 64
+                        },
+                        {
+                          "type": "text",
+                          "id": "QroFF",
+                          "name": "Label",
+                          "fill": "#4A4270",
+                          "content": "1",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "geJL5",
+                      "name": "1A",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 14,
+                          "id": "S853cj",
+                          "name": "Icon 64",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1a_64.png",
+                            "mode": "fill"
+                          },
+                          "width": 64,
+                          "height": 64
+                        },
+                        {
+                          "type": "text",
+                          "id": "ne6C3",
+                          "name": "Label",
+                          "fill": "#4A4270",
+                          "content": "1A",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WxNVG",
+                      "name": "1B",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 14,
+                          "id": "LDio7",
+                          "name": "Icon 64",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1b_64.png",
+                            "mode": "fill"
+                          },
+                          "width": 64,
+                          "height": 64
+                        },
+                        {
+                          "type": "text",
+                          "id": "iEkpy",
+                          "name": "Label",
+                          "fill": "#4A4270",
+                          "content": "1B",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Jkwpd",
+                      "name": "1C",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 14,
+                          "id": "j1iuiX",
+                          "name": "Icon 64",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1c_64.png",
+                            "mode": "fill"
+                          },
+                          "width": 64,
+                          "height": 64
+                        },
+                        {
+                          "type": "text",
+                          "id": "l8RSnM",
+                          "name": "Label",
+                          "fill": "#4A4270",
+                          "content": "1C",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xotxr",
+                  "name": "Row 48",
+                  "gap": 20,
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "fEq6L",
+                      "name": "Size",
+                      "fill": "#4A4270",
+                      "textGrowth": "fixed-width",
+                      "width": 44,
+                      "content": "48 px",
+                      "fontFamily": "Silkscreen",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "G2Vuns",
+                      "name": "1",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 11,
+                          "id": "i7qj9",
+                          "name": "Icon 48",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1_48.png",
+                            "mode": "fill"
+                          },
+                          "width": 48,
+                          "height": 48
+                        },
+                        {
+                          "type": "text",
+                          "id": "Xw7HT",
+                          "name": "Label",
+                          "fill": "#4A4270",
+                          "content": "1",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CcTDb",
+                      "name": "1A",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 11,
+                          "id": "dAygH",
+                          "name": "Icon 48",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1a_48.png",
+                            "mode": "fill"
+                          },
+                          "width": 48,
+                          "height": 48
+                        },
+                        {
+                          "type": "text",
+                          "id": "FdKaF",
+                          "name": "Label",
+                          "fill": "#4A4270",
+                          "content": "1A",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "I7gxsN",
+                      "name": "1B",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 11,
+                          "id": "y9rJbu",
+                          "name": "Icon 48",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1b_48.png",
+                            "mode": "fill"
+                          },
+                          "width": 48,
+                          "height": 48
+                        },
+                        {
+                          "type": "text",
+                          "id": "E8P458",
+                          "name": "Label",
+                          "fill": "#4A4270",
+                          "content": "1B",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dyHsA",
+                      "name": "1C",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 11,
+                          "id": "BpEBC",
+                          "name": "Icon 48",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "assets/brand/c1c_48.png",
+                            "mode": "fill"
+                          },
+                          "width": 48,
+                          "height": 48
+                        },
+                        {
+                          "type": "text",
+                          "id": "x3nLiP",
+                          "name": "Label",
+                          "fill": "#4A4270",
+                          "content": "1C",
+                          "fontFamily": "Silkscreen",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "rDbNv",
+          "name": "Export pipeline",
+          "width": "fill_container",
+          "cornerRadius": 12,
+          "stroke": "#4A4080",
+          "strokeWidth": 2,
+          "layout": "vertical",
+          "gap": 6,
+          "padding": 16,
+          "children": [
+            {
+              "type": "text",
+              "id": "tkibg",
+              "name": "Pipeline title",
+              "fill": "#FFC83D",
+              "content": "Export — tools/build_icons.gd -- c1a c1b c1c",
+              "fontFamily": "Silkscreen",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "OATXx",
+              "name": "Pipeline body",
+              "fill": "#FFF6E5",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Masters art/brand/concepts/c1a–c1c_master.png are 128 × 128: one 64-px art pixel = 2 master pixels, so ground and spikes match Concept 1 while Nib can be ×2.5. Same outputs as board 29 (Play 512, App Store 1024, Android adaptive 432, Godot 256, previews 48–1024). 64 and 48 px are filtered downscales, like real launchers. Nothing is applied until one variant is approved.",
+              "fontFamily": "Noto Sans",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            }
+          ]
+        }
+      ]
     }
   ],
   "variables": {

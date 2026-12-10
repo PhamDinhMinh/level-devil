@@ -3,7 +3,8 @@ extends SceneTree
 ## Every concept is a 64 × 64 pixel master drawn from the real Nib sprite sheet
 ## (art/sprites/player_sheet.png, 12 × 16 cells) plus a few flat shapes. No text, no shadow,
 ## no 3D. From each master the export pipeline writes, with nearest-neighbour scaling only:
-##   art/brand/concepts/cN_master.png            64 × 64 source of truth
+##   art/brand/concepts/cN_master.png            64 × 64 source of truth (128 × 128 for the
+##                                               Concept 1 variants c1a–c1c, so Nib can be ×2.5)
 ##   design/assets/brand/cN_{48,64,128,512,1024}.png   size tests + Pencil previews
 ##   build/brand/cN/  play_512.png (Google Play), ios_1024.png (App Store),
 ##                    adaptive_fg_432.png + adaptive_bg_432.png (Android adaptive, xxxhdpi,
@@ -11,7 +12,7 @@ extends SceneTree
 ## Nothing here replaces the project's official icon; that needs approval first.
 ## Run: godot --headless --path . -s res://tools/build_icons.gd
 
-const N := 64
+var N := 64   ## Master size of the concept being drawn (64, or 128 for c1a–c1c).
 const INK := Color("#16121C")
 const SCARF := Color("#E8483B")
 const CREAM := Color("#FFF6E5")
@@ -28,6 +29,11 @@ const CONCEPTS := [
 	["c3", "Falling off a platform", "#6E4BD8"],
 	["c4", "Running to the exit", "#FFD447"],
 	["c5", "Mascot + surprise trap", "#E23B3B"],
+	# Variants of Concept 1 (chosen direction, 2026-12-10). 128 masters: one 64-px art pixel
+	# = 2 master pixels, so ground and spikes match Concept 1 while Nib can use ×2.5.
+	["c1a", "1A Bigger Nib, no dots", "#FFC83D", 128],
+	["c1b", "1B Dynamic leap, scarf trailing", "#FFC83D", 128],
+	["c1c", "1C Near miss", "#FFC83D", 128],
 ]
 
 
@@ -36,7 +42,11 @@ func _init() -> void:
 	sheet.convert(Image.FORMAT_RGBA8)
 	for d in ["res://art/brand/concepts", "res://design/assets/brand", "res://build/brand"]:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(d))
+	var only := OS.get_cmdline_user_args()   # optional: -- c1a c1b  (default: all)
 	for c in CONCEPTS:
+		if not only.is_empty() and not c[0] in only:
+			continue
+		N = c[3] if c.size() > 3 else 64
 		var bg := Color(str(c[2]))
 		var fg := Image.create(N, N, false, Image.FORMAT_RGBA8)   # transparent: foreground only
 		call("_draw_" + c[0], fg)
@@ -51,7 +61,7 @@ func _init() -> void:
 		_save(_scaled(full, 512), out + "/play_512.png")
 		_save(_scaled(full, 1024), out + "/ios_1024.png")
 		_save(_scaled(full, 256), out + "/godot_icon_256.png")
-		# Adaptive: 108 dp canvas = 432 px; the 66 dp safe zone = 264 px. Content 64 × 4 = 256 px.
+		# Adaptive: 108 dp canvas = 432 px; the 66 dp safe zone = 264 px. Content 256 px.
 		var afg := Image.create(432, 432, false, Image.FORMAT_RGBA8)
 		afg.blend_rect(_scaled(fg, 256), Rect2i(0, 0, 256, 256), Vector2i(88, 88))
 		_save(afg, out + "/adaptive_fg_432.png")
@@ -64,7 +74,7 @@ func _init() -> void:
 
 func _scaled(img: Image, s: int) -> Image:
 	var r := img.duplicate() as Image
-	# Integer upscales stay crisp; 48 px is a downscale (launchers filter it the same way).
+	# Integer upscales stay crisp; smaller sizes are filtered downscales (launchers do the same).
 	r.resize(s, s, Image.INTERPOLATE_NEAREST if s >= N else Image.INTERPOLATE_LANCZOS)
 	return r
 
@@ -82,22 +92,24 @@ func _rect(img: Image, x: int, y: int, w: int, h: int, c: Color) -> void:
 
 
 ## Nib frame at (x, y), integer scale, optionally cropped to rows [r0, r1).
-func _nib(img: Image, frame: String, x: int, y: int, k: int, r0 := 0, r1 := 16, flip := false) -> void:
+## skip: sprite cells [col, row] left out (used to re-route the scarf in 1B).
+func _nib(img: Image, frame: String, x: int, y: int, k: int, r0 := 0, r1 := 16, flip := false, skip := []) -> void:
 	var fx: int = FRAMES[frame] * 12
 	for sy in range(r0, r1):
 		for sx in 12:
 			var c := sheet.get_pixel(fx + sx, sy)
-			if c.a < 0.5:
+			if c.a < 0.5 or [sx, sy] in skip:
 				continue
 			var dx := (11 - sx) if flip else sx
 			_rect(img, x + dx * k, y + (sy - r0) * k, k, k, c)
 
 
-## Pixel triangle spike: base at y (bottom row y-1), width w (even), height h.
-func _spike(img: Image, x: int, y: int, w: int, h: int, c: Color) -> void:
+## Pixel triangle spike: base at y (bottom row y-1), width w (even), height h, all in units
+## of u master pixels (u = 2 on a 128 master keeps the 64-px stair steps of Concept 1).
+func _spike(img: Image, x: int, y: int, w: int, h: int, c: Color, u := 1) -> void:
 	for i in h:
 		var half := int(ceil(float(w) / 2.0 * float(i + 1) / h))
-		_rect(img, x + w / 2 - half, y - h + i, half * 2, 1, c)
+		_rect(img, (x + w / 2 - half) * u, (y - h + i) * u, half * 2 * u, u, c)
 
 
 func _disc(img: Image, cx: float, cy: float, r: float, c: Color) -> void:
@@ -107,9 +119,9 @@ func _disc(img: Image, cx: float, cy: float, r: float, c: Color) -> void:
 				img.set_pixel(x, y, c)
 
 
-func _ground(img: Image, top: int) -> void:
-	_rect(img, 0, top, N, N - top, TERRAIN)
-	_rect(img, 0, top, N, 2, EDGE)
+func _ground(img: Image, top: int, u := 1) -> void:
+	_rect(img, 0, top * u, N, N - top * u, TERRAIN)
+	_rect(img, 0, top * u, N, 2 * u, EDGE)
 
 
 ## ---- the five concepts ---------------------------------------------------------------------
@@ -159,3 +171,45 @@ func _draw_c5(img: Image) -> void:
 	_nib(img, "surprise", 14, 18, 2)
 	_rect(img, 25, 4, 3, 8, INK)               # "!" (shape, not text)
 	_rect(img, 25, 13, 3, 3, INK)
+
+
+## ---- Concept 1 variants (128 masters; ground and spikes in 64-px units, u = 2) --------------
+
+## 1A. Concept 1 layout, Nib ×2.5 (+25 %) and centred over the spikes; jump-arc dots removed.
+func _draw_c1a(img: Image) -> void:
+	_ground(img, 50, 2)
+	for sx in [14, 26, 38]:
+		_spike(img, sx, 50, 12, 10, TERRAIN, 2)
+	_nib(img, "jump", 36, 3, 5)   # visible 45 × 60 px, x 41–85, y 8–67; spike tips at y 80
+
+
+## 1B. Dynamic leap: the fall frame's raised arms and spread legs, the scarf re-routed to stream
+## back and down (the way it trails an upward-right leap), three spikes below.
+func _draw_c1b(img: Image) -> void:
+	_ground(img, 52, 2)
+	for sx in [14, 26, 38]:
+		_spike(img, sx, 52, 12, 10, TERRAIN, 2)
+	var x := 46
+	var y := 1
+	var k := 5
+	# Drop the fall frame's upward scarf tail (column 1, rows 5–7; column 2, row 7).
+	_nib(img, "fall", x, y, k, 0, 16, false, [[1, 5], [1, 6], [1, 7], [2, 7]])
+	for cell in [[-1, 8], [0, 8], [1, 8], [-4, 9], [-3, 9], [-2, 9], [-1, 9], [-6, 10], [-5, 10], [-4, 10]]:
+		_rect(img, x + cell[0] * k, y + cell[1] * k, k, k, SCARF)
+
+
+## 1C. Near miss: one tall spike rises between Nib's tucked feet and stops a hair short.
+## Surprise head (frame 12, rows 0–11) on the jump frame's tucked legs (row 12), Nib ×3.
+func _draw_c1c(img: Image) -> void:
+	_ground(img, 58, 2)
+	_spike(img, 0, 58, 12, 8, TERRAIN, 2)      # side spikes, cropped by the edges
+	_spike(img, 52, 58, 12, 8, TERRAIN, 2)
+	# The tall one: tip (x 62–65, y 80–81) sits between the tucked feet (x 46–57 and 70–81,
+	# y 75–80), 5 px below the body (bottom y 74). Close, but clear yellow all round.
+	# Horn tips at y 9 stay inside a circle launcher mask.
+	_spike(img, 20, 58, 24, 18, TERRAIN, 2)
+	var x := 28
+	var y := 3
+	var k := 6
+	_nib(img, "surprise", x, y, k, 0, 12)
+	_nib(img, "jump", x, y + 12 * k, k, 12, 13)

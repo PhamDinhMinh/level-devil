@@ -1,6 +1,6 @@
 # Brand identity: app icon proposals (Phase 3)
 
-**Status: waiting for approval.** No concept has been chosen, and the project's official icon is unchanged. "Level Devil 2" is a working title only.
+**Status (2026-12-10):** Concept 1, Jump over spikes, is the chosen direction. Variants 1A–1C are waiting for approval (see [Concept 1 variants](#concept-1-variants-1a1c)). The project's official icon is unchanged. "Level Devil 2" is a working title only.
 
 - **Pencil:** board **29 — Brand Identity (App Icon Concepts)** in `design/level-devil.pen`.
 - **Export of the board:** `docs/screenshots/phase-3/brand_identity_board.png`.
@@ -64,7 +64,45 @@ Applying the chosen concept is a small follow-up after approval:
 2. Set `application/config/icon`.
 3. Set the Android preset's `launcher_icons/*` entries.
 
+## Concept 1 variants (1A–1C)
+
+The user chose Concept 1 on 2026-12-10 and asked for three variants before anything is applied.
+
+- **Pencil:** board **29.1 — App Icon: Concept 1 Variants (1A–1C)**, to the right of board 29. Concept 1 has its own card on that board, with the three variants beside it. The board also compares all four at 64 and 48 px on dark and light wallpaper.
+- **Board export:** `docs/screenshots/phase-3/icon_concept1_variants_board.png`.
+- **Large side-by-side comparison (1, 1A, 1B, 1C at 512 px):** `docs/screenshots/phase-3/icon_concept1_compare_512.png`. Made by `tools/icon_compare.gd`.
+- **Previews:** `docs/screenshots/phase-3/icon_concept_c1{a,b,c}_512.png`.
+
+| # | Variant | What changed from Concept 1 |
+|---|---|---|
+| 1A | Bigger Nib | Same layout, ground and spikes. Nib is ×2.5 instead of ×2 (+25 %) and centred over the spikes. The jump-arc dots are removed. |
+| 1B | Dynamic leap | Uses Nib's `fall` frame: arms out, legs spread. The scarf no longer hangs; it streams back and down behind him as a three-step red trail. Nib ×2.5, three spikes below. |
+| 1C | Near miss | A surprised Nib at ×3: the head from the `surprise` frame and the tucked legs from the `jump` frame. One tall spike rises between his feet and stops 5 px below his body, with yellow showing all round. Two smaller spikes are cropped by the edges. |
+
+Shared rules:
+
+- Nib's sprite pixels are copied, not redrawn. The only added pixels are 1B's scarf trail, in the scarf red.
+- Yellow #FFC83D background, terrain colours for the ground and spikes.
+- No text, shadow, gradient, bevel or 3D. Not based on the original Level Devil icon.
+
+At small sizes:
+
+- Nib's height at 48 px, horns to feet: 1C about 27 px, 1B about 24 px, 1A about 22 px. Concept 1 is about 18 px.
+- 1B's scarf trail still reads as a red streak at 48 px.
+- 1C's spike tip and the gap under Nib merge at 48 px. It then looks like a close call rather than a clear miss.
+- All three fit a circle mask. 1C was moved down 4 px so its horn tips are not trimmed.
+
+Technical notes:
+
+- The variant masters are 128 × 128. One Concept 1 art pixel is 2 master pixels, so the ground and spikes match Concept 1 exactly, while Nib can be scaled by ×2.5.
+- Exports from 128 px up are exact nearest-neighbour upscales. The 64 and 48 px previews are filtered downscales, as real launchers produce.
+- Build only the variants with:
+
+```
+godot --headless --path . -s res://tools/build_icons.gd -- c1a c1b c1c
+```
+
 ## Pending
 
-- Approval of one concept, or of changes to one.
-- After approval: a final polish pass (concept 3's ledge for circle masks; concepts 4 and 5 at 48 px), then the pipeline above.
+- Approval of one variant (1A, 1B or 1C), or of changes to one. Concept 1 is the chosen direction.
+- After approval: run the pipeline for the approved variant, then set the Godot icon and the Android launcher icons.
