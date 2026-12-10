@@ -31,7 +31,7 @@ States: every trap goes **BEFORE → TRIGGERED → AFTER**, and cyclic traps ret
 | `fake_exit` | 14 | `traps/fake_exit.gd` | doorway zone | door fades in 0.2 s and fires linked spikes → gone | none | — | D3 | exit, fake, chain |
 | `sliding_hazard` | 04 (variant) | `traps/sliding_hazard.gd` | zone. **`zone_require = JUMP`** makes it jump-reactive; ANY makes it approach-reactive. | visible spike row slides to a **fixed** `offset` in `move_time` → stays, or returns after `return_after` and re-arms | Hazard moves with the row | trap | D2 | spikes, relocate, reactive |
 | `shifting_gap` | new (05/06 family) | `traps/shifting_gap.gd` | zone | visible gap slides from `gap_from` to `gap_to`; the old gap becomes floor | two StaticBody2D shapes re-fitted every frame | trap | D2 | floor, pit, relocate, proximity |
-| `collapse_wave` | 23 (variant) | `traps/collapse_wave.gd` | zone | tile *i* drops at `first_delay + i·interval` in `direction` → all gone | one shape per tile, disabled on drop | trap | D3 | floor, drop, chase, pressure |
+| `collapse_wave` | 23 (variant) | `traps/collapse_wave.gd` | zone | tile *i* drops at `first_delay + i·interval` in `direction` → all gone | one shape per tile, disabled on drop | trap | D3 (D2 proposed, see batch 1 use) | floor, drop, chase, pressure |
 | `fake_floor` | 06 | `traps/fake_floor.gd` | contact band (records the fall) | none; the player drops through. Optional dashed outline after the first fall, kept across resets. | none | — | D2 | floor, fake, hidden |
 | `falling_block` | 09 | `traps/falling_block.gd` (style BLOCK) | zone (usually the column below) | shake → falls; underside deadly while falling → becomes a solid step | AnimatableBody2D + Hazard while falling | trap, land | D2 | ceiling, drop, bait |
 | `falling_spikes` | 03 | `traps/falling_block.gd` (style SPIKES) | zone (place it before the column to allow baiting) | shake → falls → embeds and disappears | Hazard while falling | trap, land | D3 | ceiling, spikes, drop, bait |
@@ -59,6 +59,32 @@ Engine features that implement library entries without a script of their own:
 - **#25 Chain Reaction**: `fire_with` and `armed_by`.
 
 Library coverage: entries **01, 03, 04, 05, 06, 09, 11, 14, 15, 23, 24, 25**. That is 12 of 32, plus 2 research-driven variants (`shifting_gap`, `nervous_floor`) and the 4 batch 1 foundation pieces above.
+
+### Batch 1 use (Pencil design, waiting for the Design Gate)
+
+| Trap | Stages (level · stage) |
+|---|---|
+| `nervous_floor` | 001·1, 001·5 |
+| `collapsing_floor` | 001·1, 001·2 (×2, one look-ahead), 001·5, 004·1 |
+| `shifting_gap` (+ `trigger_delay`) | 001·3 |
+| `collapse_wave` | 001·4 (×2) |
+| `moving_exit` | 001·5; 002·5 (real door hops in from off-screen) |
+| `sliding_hazard` | 002·1 (JUMP), 002·2 (×2, approach), 002·3 (×2, AIRBORNE), 002·5 (long tide), 005·3 (×3, remap targets, `return_after`) |
+| `fake_exit` | 002·3, 002·5 |
+| `hidden_spikes` | 002·3, 002·4 (×4, `fire_with` chain), 002·5 |
+| `falling_block` (solid after) | 002·4, 004·3 (`zone_require` JUMP) |
+| `falling_spikes` | 003·4 (×2) |
+| `moving_block` | 003·1 to 003·5 (rise, slide, push, carry, crush, hold triggers, `fire_with`) |
+| `hidden_platform` | 004·2 (×5, VANISH chain), 004·4 (×4, one MOVE with wobble) |
+| `pickup` | 004·1 to 004·5 (COLLECT; 004·5 BECOME_HAZARD, DRIFT, BECOME_COLLECT) |
+| `control_rule` | 005·1 (reverse), 005·2 (reverse → normal), 005·3 (REMAP → normal), 005·4 (jump scale 1.5 / 1.0 / 1.5), 005·5 (toggle lines, `flip_velocity`) |
+
+Proposals that need the user's decision:
+- **`collapse_wave` min tier D3 → D2**, only when the wave is slower than the run and the stage has a rest tile (001·4). If this is rejected, 001·4 becomes D3 and Level 001 leaves its D1–D2 range.
+- **Visible tells before the trigger** are used throughout batch 1 (cracks, grooves, rails, dust). They replace TRAP_LIBRARY rule 1 ("BEFORE looks like safe terrain") for World 01 if approved. See [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md) § Points for the Design Gate.
+- **`moving_exit` with an off-screen first anchor** (002·5). The validator must allow it.
+
+None of the 25 stages needs a new trap script beyond the batch 1 foundation.
 
 Interactables (not traps, no state machine): `Spikes` (static), `Spring`, `ExitDoor`, `OneWayPlatform`.
 

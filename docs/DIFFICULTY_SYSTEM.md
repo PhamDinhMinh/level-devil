@@ -58,6 +58,25 @@ Rules that come with it:
 - **At most one tier** between two neighbouring stages, including across a level boundary (the last stage of one level and the first of the next).
 - The tiers of L006–L020 are re-planned batch by batch from their own research; the World 01 arc table in the content plan is a draft beyond batch 1.
 
+### Batch 1 designed tiers (Pencil, waiting for the Design Gate)
+
+| Level | s01 | s02 | s03 | s04 | s05 | Expected deaths (range per stage) |
+|---|---|---|---|---|---|---|
+| 001 The Floor Lies | D1 | D1 | D2 | D2 | D2 | 0–1 … 1–3 |
+| 002 Reactive Hazards | D2 | D2 | D3 | D3 | D3 | 1–2 … 2–5 |
+| 003 Moving Blocks | D2 | D3 | D3 | D4 | D4 | 0–2 … 3–6 |
+| 004 One Object, Multiple Meanings | D3 | D3 | D3 | D4 | D4 | 1–2 … 2–5 |
+| 005 Control Rules | D3 | D3 | D4 | D4 | D5 | 1–3 … 3–8 |
+
+Notes:
+- **Steps.** No step is bigger than one tier: L001 s05 D2 → L002 s01 D2, L002 s05 D3 → L003 s01 D2, L003 s05 D4 → L004 s01 D3, L004 s05 D4 → L005 s01 D3.
+- **Windows.**
+  - Narrowest designed window: 14 f, in L004 s01/s05, L003 s04 and L005 s02.
+  - Most windows are 20 f or more.
+  - None is below the D-tier floors in the table above.
+- **Peak.** Only L005 s05 reaches D5. That is the top of the 005 range; nothing reaches D6.
+- **Estimator.** Built stages must still pass the estimator check. The declared tiers here are design targets.
+
 ## Estimator (`core/validation/difficulty_estimator.gd`)
 
 The tier starts at 1 and gains:

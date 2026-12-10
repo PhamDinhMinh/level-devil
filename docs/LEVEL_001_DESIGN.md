@@ -1,5 +1,7 @@
 # Level 001 Design
 
+> **SUPERSEDED (2026-12-10).** This is the prototype Level 001. It is replaced by the batch 1 design "The Floor Lies" (boards 37.1–37.5, [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md) § Batch 1 final designs) once that is approved and built. Kept as a record.
+
 Boards: **29–33** (one per stage). Implemented and playtested in Phase 2. The deviations from the boards are marked below and listed in [PHASE_2_IMPLEMENTATION_REPORT.md](PHASE_2_IMPLEMENTATION_REPORT.md). Each board has a gameplay preview with the HUD, a technical layout (24 pt grid, collision, triggers, hazards, spawn, exit, anchors, camera bounds, safe area, touch zones), the trap in Before / Triggered / After states, and spec cards (spawn, exit, bounds, collision, triggers, solution, Godot notes).
 
 ## Shared stage conventions

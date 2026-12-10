@@ -105,8 +105,9 @@ Phase 3 is complete as implementation. These items are deferred, not done:
 - [x] Per-stage analysis and upgrade proposals written ([BATCH_01_RESEARCH_REPORT.md](BATCH_01_RESEARCH_REPORT.md)); **user review pending**.
 - [x] Research Gate approved by the user (2026-12-10): 1:1 themes, batch 1 curve (001 D1–D2 … 005 D3–D5), re-checks of L4 S3 and L5 S5 done, totals reconciled. Checkpoint tag `batch-01-research-gate`.
 - [x] Engine foundation: `moving_block`, `hidden_platform`, `pickup`, `control_rule` with test fixtures (suite 20); global player physics unchanged; full suite green.
-- [ ] Compact Level Card and World 01 palette A / B / C screenshots for the user's choice.
-- [ ] 25 stages designed in Pencil and **approved by the user**.
+- [x] Compact Level Card (board 43) and World 01 palette A / B / C (board 42) exported for the user's choice. Palette **not chosen**.
+- [x] 25 stages designed in Pencil (boards 37.0–41.5): layout, BEFORE / TRIGGERED / AFTER, zones, chain, solution, wrong moves, upgrade, D tier, timing window. Screenshots in `design/screenshots/batch01/`; summary and open points in [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md) § Batch 1 final designs. Old Level 001 boards 29–33 are marked SUPERSEDED.
+- [ ] **Design Gate: the user approves the 25 stages** (and decides on the visible-tell rule, `collapse_wave` at D2, and the palette). Godot work waits for this.
 - [ ] Approved stages built in Godot; `validate_levels` 0 errors; bot clears every stage; suites green.
 - [ ] Phone playtest; save compatible (Level 001 completion kept).
 - [ ] Polished, committed and pushed.

@@ -1,6 +1,8 @@
 # World 01 — Green Kingdom: Content Plan (Levels 001–020)
 
-> **Status: DRAFT.** Updated 2026-12-10 for the user's new strategy. The 95 stage concepts and the Level 001 brief below were written in Phase 4.0 from a 7-stage pilot study. They are **drafts only**: each batch of 5 levels is now designed from full research of the matching reference levels ([REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §0). Any concept here may be changed or replaced completely by that research. Batch 1 research is complete: [BATCH_01_RESEARCH_REPORT.md](BATCH_01_RESEARCH_REPORT.md) §4 proposes new directions for Level 001–005, and §5 lists the decisions (curve, themes, Level 001 rule) that must be made before these drafts are replaced.
+> **Status:**
+> - **Batch 1 (L001–L005):** designed in Pencil, waiting for the user's Design Gate (§ Batch 1 final designs).
+> - **L006–L020:** still drafts from Phase 4.0. Each batch of 5 levels is designed from full research of the matching reference levels ([REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §0), so any later concept may be changed or replaced. Batch 1 research: [BATCH_01_RESEARCH_REPORT.md](BATCH_01_RESEARCH_REPORT.md).
 
 ## How this plan is used from Phase 4.1
 
@@ -31,39 +33,130 @@ Phase 4.1 builds **25 stages**:
 | Level | Work in Phase 4.1 | Stages |
 |---|---|---|
 | L001 | **Full redesign.** The current Level 001 is a prototype that validated the player, trap engine, schema, bot and save; it is not the shipping Level 001 | 5 new |
-| L002–L005 | Design from the batch 1 research (the drafts below are a starting point only) | 20 |
+| L002–L005 | Designed from the batch 1 research (§ Batch 1 final designs; the Phase 4.0 drafts are deleted) | 20 |
 | L006–L020 | Plan only, unchanged; not built in Phase 4.1 | — |
 
 Rules for the Level 001 redesign:
 
-- **New layouts, new solutions, new Pencil boards.** The prototype stages (`scenes/stages/l001/s01–s05`, boards 29–33) are kept only until the new stages replace them. They are not reused as-is.
+- **New layouts, new solutions, new Pencil boards.** The prototype stages (`scenes/stages/l001/s01–s05`, boards 29–33, now marked SUPERSEDED) are kept only until the new stages replace them. They are not reused as-is.
 - **Save compatibility.** The level keeps id `1`, 5 stages and its place on the map. A save that has Level 001 completed stays completed (best time and deaths kept); the phone's save must load unchanged. If stage ids change, the save stores per-level data only, so no migration is needed. This must be confirmed by a test before the old stages are removed.
-- **Onboarding role.** Level 001 teaches controls, instant respawn and the core promise "the level reacts to you", at D1–D2. It must not introduce the mechanics that L002–L005 each teach (look-ahead collapse, hidden-spike rhythm, shifting gap, collapse wave). It may only *preview* one of them harmlessly, and the preview is noted as a planned similarity.
+- **Onboarding role.** Level 001 teaches controls, instant respawn and the core promise "the level reacts to you", at D1–D2. Under the 1:1 theme decision, Level 001 *is* The Floor Lies. It uses floor traps only, at D1–D2, and leaves reactive spikes, moving blocks, objects and control rules to L002–L005.
 - **Same gates as every level:** `validate_levels` 0 errors, bot clears every stage, `naive_dies` holds where intended, device playtest against `expected_deaths`.
 
-### L001 — First Steps (redesign brief) · D1–D2
+## Batch 1 final designs (Pencil, waiting for the Design Gate)
 
-**Teaching goal:** move, jump, die and respawn instantly; the world reacts to you, and the exit is not always where it seems.
-**Level tags:** onboarding, controls, respawn, exit_trick
+Designed 2026-12-10 from the batch 1 research and the user's Research Gate decisions (themes 1:1 with reference L1–L5, curve 001 D1–D2 … 005 D3–D5). They **replace** the Level 001 brief and the L002–L005 draft concepts, which are deleted. Each stage upgrades the matching reference stage in depth, surprise and fairness. No layout, coordinates, art, or full trap and solution sequence is taken from the reference.
 
-The concepts below are a **draft brief**, written before the reference L1 was re-studied for batch 1. The final Level 001 is designed from that research, then drawn on new Pencil boards for approval.
+**Status: designed, not approved.** Nothing below is built in Godot until the user approves it at the Design Gate.
 
-| St | Role | Trap | Concept | Wrong move → counterplay | D | Tags |
-|---|---|---|---|---|---|---|
-| s01 | I | none, then `nervous_floor` (harmless) | A castle-garden path: walk, one honest gap, then one tile sinks under you and nothing happens | None possible; learn the controls | 1 | first_contact, controls, fake_danger |
-| s02 | R | static spikes + `sliding_hazard` short offset | First fair death: a visible spike row, and after it a small row that slides one tile toward you | Jump at the usual spot → wait for the slide, then jump; respawn shows death is cheap | 1 | respawn, visible_hazard |
-| s03 | D | `moving_exit` | The door hops back once along flat ground when you get close | Stop in surprise → keep walking, it only moves once | 2 | exit_trick, keep_moving |
-| s04 | V | `fake_exit` + spring | The obvious door does nothing; the real one is reached by a spring | Walk into the fake door → look for the other way up | 2 | exit_trick, inversion |
-| s05 | C | `disappearing_platform` preview + `moving_exit` | A short climb on a platform that blinks once (slow, harmless timing), then the door moves one last time | Stand still on the platform → keep moving, follow the door | 2 | combination, finale |
+Where to look:
+- **Pencil** (`design/level-devil.pen`):
+  - Board 37.0 holds the overview (curve and 5×5 grid).
+  - Boards 37.1–41.5 hold one stage each.
+- **Each stage board** shows:
+  - the complete layout with a tech overlay (trigger zones, movement, intended route, hidden pieces, rule lines);
+  - the trap activation chain, intended solution and common wrong moves;
+  - BEFORE / TRIGGERED / AFTER;
+  - the upgrade over the reference, difficulty, timing window and engine use.
+- **Screenshots:** `design/screenshots/batch01/` holds every board at 1×, plus 42 (palettes) and 43 (Compact Level Card).
+- **Old boards:** 29–33 (the prototype Level 001) are kept, renamed "SUPERSEDED by 37.x".
 
-Overlap notes: `moving_exit` / `fake_exit` are World 01's door tricks; **L010 Door Games** must use them in new ways (chains, `armed_by` gates) or be re-themed when it is produced. The `disappearing_platform` preview in s05 is gentler than L007 Blink and is flagged as a planned `SIMILAR_STAGE` warning.
+Geometry rules checked on every stage:
+- Gaps of at most 4 tiles (running jump ≈ 5) and rises of at most 3 rows (apex 78 pt).
+- Ceiling headroom checked.
+- Windows of at least 14 f, most of them 20 f or more.
+- **No change to global player physics.** The spring is a per-stage `control_rule` jump scale.
+
+**Variety:**
+- Direction across the 25 stages: right, left, climbing, descending, down shafts, and there-and-back.
+- Terrain across the 25 stages: flat, ledges, bridge, shafts, tunnel, chasm, pits, platforms over a void.
+- No two stages share a layout.
+
+**Curve:** D1 D1 D2 D2 D2 | D2 D2 D3 D3 D3 | D2 D3 D3 D4 D4 | D3 D3 D3 D4 D4 | D3 D3 D4 D4 D5.
+- Every step is at most one tier, including across level boundaries.
+- L003 s01 steps back to D2 on purpose, as a gentle introduction to moving blocks.
+
+### L001 — The Floor Lies · D1–D2
+
+**Theme:** floor that reacts: dips, cracks, a sliding hole, a chase. Boards 37.1–37.5; screenshots `design/screenshots/batch01/37_*_l001_s0*.png`.
+
+| St | Stage | D | Direction · terrain | Traps | Intended solution | Upgrade over the reference | Deaths | Narrowest window |
+|---|---|---|---|---|---|---|---|---|
+| s01 | **Soft Ground** (Introduce) | D1 | → left to right · flat + one step | nervous_floor · collapsing_floor | Walk right, hop the 2-tile step, and keep running across the cracked strip without stopping. The door is on solid floor. | Reference L1 S1 drops a plain tile just before the door with no tell, so the first death is forced. Here the floor's first reaction is a harmless dip, and the real drop is marked by cracks and gives 0.9 s, so a first-time player can survive by reading it. Layout, positions and trigger are our own. | 0–1 | 28 f |
+| s02 | **Landing Lies** (Repeat) | D1 | ↗ climbing right · three rising ledges | collapsing_floor ×2 | Jump to ledge B and keep running off the landing crack. On the top ledge, jump the second crack instead of walking up to it (a 2-tile hop on flat ground). | Reference L1 S2 hides its second drop on the landing spot with no warning. Ours keeps that idea but marks the spot, and adds a second rule for the same crack sprite: one drops when you stand on it, the other before you arrive. The player learns to read the crack and its distance, not one fixed habit. | 0–2 | 20 f |
+| s03 | **Moving Hole** (Disguise) | D2 | ← right to left · plateau → floor | shifting_gap · trigger_delay | Drop off the plateau and stop at the pit's right edge. Watch the hole slide, then jump the new hole and the small pit by the door. | Reference L1 S3 slides a visible pit toward the player with no time to react. Ours slides it to a fixed new place after a 0.35 s delay, along a rail that shows how far it can go, and pairs it with an honest pit. The skill is stopping to watch, which S04 then turns around. | 1–2 | 20 f |
+| s04 | **Don't Stop** (Invert) | D2 | → high bridge, then down · bridge over a void | collapse_wave ×2 · ceiling spikes | Run across the first half, rest on the stone pillar if you like, then run the second half without jumping. Drop down to the exit shelf. | Reference L1 S4 drops the floor and then chases from behind with no rest. Ours makes the chase readable and fair: it is slower than the run, there is one honest rest tile, and the second half adds a ceiling that turns a panic jump into the mistake. The player now chooses when to commit. | 1–3 | 42 f |
+| s05 | **Last Laugh** (Combine / finale) | D2 | → up top, then ← below · two tiers | collapsing_floor · moving_exit · nervous_floor | Climb the steps, run the walkway (do not stop on the cracks). When the door hops, run back, drop through the new hole, hold left while falling, and walk into the door at tile 12. | Reference L1 S5 ends with a chase and a final drop. Our finale combines the level's lessons and ends on a laugh: the trap that fired behind you becomes your route, and the door's hop sends you back through it. The only danger is a readable pit, with a steering window, not a frame-tight jump. | 1–3 | 18 f |
+
+### L002 — Reactive Hazards · D2–D3
+
+**Theme:** spikes that react to a jump, an approach, a fall, a door. Boards 38.1–38.5; screenshots `design/screenshots/batch01/38_*_l002_s0*.png`.
+
+| St | Stage | D | Direction · terrain | Traps | Intended solution | Upgrade over the reference | Deaths | Narrowest window |
+|---|---|---|---|---|---|---|---|---|
+| s01 | **Jump Bait** (Introduce) | D2 | → left to right · flat + bump | sliding_hazard (JUMP) | Bait the row: hop once anywhere in the zone, before reaching it. It slides to the end of the groove. Then run up and jump it where it stopped, hop the bump, and jump the static row. | Reference L2 S1 slides spikes onto the landing point with no visible limit, so the first death teaches nothing about distance. Ours draws the whole travel as a groove, so the bait hop is a plan, not a guess, and a static row without a groove teaches what the groove means for later stages. | 1–2 | 20 f |
+| s02 | **Two Minds** (Repeat) | D2 | → left to right · floor · plateau · floor | sliding_hazard ×2 (approach) | Stop as soon as row A twitches and let it come; then jump it. On the plateau, let row B run to the edge, then jump over it from the plateau down to the right floor. | Reference L2 S2 gives one sprite three rules and asks for a pixel-tight takeoff. Ours uses two rows with opposite minds, each with a groove that shows its direction and range, under an open sky. Difficulty comes from reading direction, never from a narrow takeoff. | 1–3 | 21 f |
+| s03 | **Pick a Shaft** (Disguise) | D3 | ↓ top to bottom · high shelf · two shafts | sliding_hazard (AIRBORNE) · fake_exit | Drop into either shaft and hold toward the ledge beside it. Go to the lit door on the right. Coming from shaft L: walk right, jump the moved row, then the untouched one. | Reference L2 S3 lets you pick one of two drops, then sends the spikes to your pick. Ours keeps the choice but adds a late escape (a ledge to steer onto), so knowledge and reaction both count, and a second decision at the bottom: two doors told apart by their lamps. | 2–4 | 15 f |
+| s04 | **Climb Chase** (Invert) | D3 | ↖ climbing left · four platforms + a ledge | hidden_spikes chain · falling_block | Climb without stopping until P3. Stop on P3's right part while the block shakes and lands (about 0.65 s), hop onto it, then jump to the exit ledge. | Reference L2 S4 sprouts spikes behind the climber, a pure 'keep going' rhythm. Ours keeps the chase but breaks the rhythm once: the block first threatens Nib, then becomes the step to the exit. Stopping is wrong everywhere except the one place where it is required. | 2–5 | 36 f |
+| s05 | **Tide** (Combine / finale) | D3 | → then ← then → · floor with two pits | fake_exit · sliding_hazard · hidden_spikes | When the door fades, run back left, jump pit B and drop into deep pit A. Let the tide pass over, climb out, run right, jump pit B (now spiked), climb the step and enter the real door on the upper ledge. | Reference L2 S5 hides the shelter behind the start and gives no hint that it is one. Ours shows two shelters and tells them apart (living sprout = deep, dead sprout = shallow), keeps the tide slower than the run, and adds a second beat on the way back: the shallow pit is now spiked. | 2–4 | 20 f |
+
+### L003 — Moving Blocks · D2–D4
+
+**Theme:** blocks that lift, push, carry, crush and become steps. Boards 39.1–39.5; screenshots `design/screenshots/batch01/39_*_l003_s0*.png`.
+
+| St | Stage | D | Direction · terrain | Traps | Intended solution | Upgrade over the reference | Deaths | Narrowest window |
+|---|---|---|---|---|---|---|---|---|
+| s01 | **Lift** (Introduce) | D2 | → then ↑ · floor · high ledge | moving_block (rise · carry · crush) | Stand on the pillar and ride it up. When its top reaches the ledge (or a little before), walk or hop right onto the ledge, then go to the door. | Reference L3 S1 raises a pillar that pushes the player back, with no warning. Ours introduces the moving block as a friendly tool first: it shakes before it moves, it only moves with a rider, and it loops, so a miss costs time, not a life. The one danger, the crush, is in plain sight. | 0–2 | 72 f |
+| s02 | **Tunnel Pusher** (Repeat) | D3 | ← right to left · low tunnel | moving_block (slide · push) | Jump the spikes, enter the tunnel and drop into the dip when the block grinds. Let it pass over, climb out and walk left to the door. (Outrunning it to the right and coming back over it also works.) | Reference L3 S2 grows a pit and pushes from behind with a 60 ms takeoff. Ours warns with a shake and a grind, gives a wide shelter (a dip, not a pixel jump), and makes the push meaningful: the block was locking the door, so the threat is also the key. | 2–4 | 30 f |
+| s03 | **Rail Stones** (Disguise) | D3 | → then ↑ · spike pit · four blocks | moving_block ×4 (sink · rise · slide) | Hop block to block without lingering. On block 3, stop and ride: it rises along the rail and slides against the ledge. Walk off onto the ledge and enter the door. | Reference L3 S3 uses one block for three moves in sequence. Ours disguises four look-alike blocks with two behaviours, and gives an honest tell for the odd one: the rail on the background. The skill is observation before reflex, and the lure (block 4) punishes autopilot. | 2–4 | 20 f |
+| s04 | **Ride and Dodge** (Invert) | D4 | ← ride, then ↑ · spike floor · long ride | moving_block (carry) · falling_spikes ×2 | Board the block and walk against its motion (to its right end) as each cluster shakes, so it falls in front of you. When the block rises, jump left onto the exit ledge before it sinks. | Reference L3 S4 is a passive ride across a gap. Ours makes the ride the challenge: two telegraphed drops to dodge by walking on a moving platform, then a timed exit before the platform turns into a threat. It inverts S03's 'stand still on the block'. | 3–6 | 14 f |
+| s05 | **Closing Wall** (Combine / finale) | D4 | → left to right · floor · pit · platform | moving_block ×3 (push · carry · crush · rise) | Hop onto the loose block as it starts and ride it over the pit (or follow it and hop on before the wall arrives). Wait on it for the dust and the pillar, then hop to the pillar and on to the door platform. | Reference L3 S5 closes a wall and drops a pillar on the landing with no warning. Ours makes every moving piece readable (the wall is slow, the pillar puffs dust first) and makes the threats the solution: the closing wall is what sends the bridge, and the rising pillar is the step. | 3–6 | 20 f |
+
+### L004 — One Object, Multiple Meanings · D3–D4
+
+**Theme:** one object (the ember): reward, bridge marker, false hint, stone marker, hazard. Boards 40.1–40.5; screenshots `design/screenshots/batch01/40_*_l004_s0*.png`.
+
+| St | Stage | D | Direction · terrain | Traps | Intended solution | Upgrade over the reference | Deaths | Narrowest window |
+|---|---|---|---|---|---|---|---|---|
+| s01 | **Ember Trail** (Introduce) | D3 | ↘ descending right · three terraces · spike pit | pickup · collapsing_floor | Collect the two embers on terrace 2. From its edge take a running jump: the arc passes through both floating embers and lands on terrace 3. Collect the last one and enter the door. | Reference L4 S1 lays objects as bait over a shaft: taking them is simply a mistake. Ours gives them real value (an optional count on the HUD and map, no currency), so the lure is a genuine risk-reward choice, and rewards skill: one jump collects them without touching the trap. | 1–3 | 14 f |
+| s02 | **Ember Bridge** (Repeat) | D3 | ← right to left · chasm between two cliffs | hidden_platform ×5 · pickup | Hop ember to ember without stopping: each one marks a 2-tile stone just below it. Keep ahead of the decay (one hop every 0.85 s is enough) and finish on the left cliff. | Reference L4 S2 hides where its invisible bridge ends, so the player guesses and dies at the end. Ours marks every stone with an ember and decays the bridge object by object, so the player races something visible instead of guessing. | 1–3 | 18 f |
+| s03 | **Don't Jump Here** (Disguise) | D3 | → left to right · stepped corridor | pickup · falling_block (JUMP) | Jump for the first raised ember. At the slab, either walk under it and skip ember 2, or bait it: jump at tiles 17–18 (inside the zone, outside the slab's column), let it fall, climb it, take the ember, and walk on to the door. | Reference L4 S3 is a breather where a raised object says 'jump here' and the jump drops the floor; it teaches nothing the next stage uses. Ours plants a lesson that S04 reverses, makes the threat visible (riveted slab), and keeps a full-collection route that recalls Level 002's bait idea. | 1–2 | 20 f |
+| s04 | **Stones Under Embers** (Invert) | D4 | ↑ climbing · start ledge · spike floor · high exit | hidden_platform ×4 (one MOVE) · pickup | Jump to each ember: its stone is right below it (the reverse of S03). On stone 3, watch the last ember shake and the flash one hop closer. Take the short hop to the flash, not to the ember, then jump up to the exit ledge. | Reference L4 S4 hides stones under the objects, and its last stone dodges with no warning. Ours flashes each stone on contact, wobbles the last one before it moves and flashes it at its new spot, so the dodge is read, not memorised. It also reverses S03: the ember marks where to jump, until the one that lies. | 2–5 | 20 f |
+| s05 | **Embers Bite** (Combine / finale) | D4 | → left to right · stepping stones over spikes | pickup (BECOME_HAZARD · DRIFT · BECOME_COLLECT) | Best: hop over the switch ember at the spawn. The others stay gold and still, and the route is a free collection. If you take it: cross each lane just after its red ember passes, reach the cure ember on stone 4, and walk to the door through gold embers. | Reference L4 S5 makes its objects deadly and sets them drifting with no sign of the change. Ours shows the change (gold → red with a cross), keeps every drift on a fixed lane and speed, and offers two ways to undo it: avoid the switch, or reach the cure. It sits one tier below the reference finale (D4, not D6). | 2–5 | 14 f |
+
+### L005 — Control Rules · D3–D5
+
+**Theme:** visible rule lines: reversed input, jump remap, jump strength, flips. Boards 41.1–41.5; screenshots `design/screenshots/batch01/41_*_l005_s0*.png`.
+
+| St | Stage | D | Direction · terrain | Traps | Intended solution | Upgrade over the reference | Deaths | Narrowest window |
+|---|---|---|---|---|---|---|---|---|
+| s01 | **Mirror Line** (Introduce) | D3 | → left to right · flat · pit · step · void | control_rule (reverse) | Cross the line, see the cue and the swapped arrows, and use the flat to practise: press left to go right. Hop the spike pit, climb the step and jump the void to the door ledge. | Reference L5 S1 reverses the controls from the first frame, so the first death comes before the rule is visible. Ours shows the rule before it can kill: a drawn line, a cue on Nib, swapped touch arrows, and eight tiles of safe floor before the first hazard. | 1–3 | 20 f |
+| s02 | **Off-beat** (Repeat) | D3 | ← right to left, descending · five platforms | control_rule (reverse → normal) | Keep the reversed rhythm down the first three gaps. On the long platform pass the green line, switch back to normal input, run to the very edge and take the longer jump. | Reference L5 S2 sets a rhythm under reversed controls that can be learned by repetition. Ours breaks it with one late beat and a visible switch back to normal just before it, so the player must read the cue under pressure, not just repeat. | 2–4 | 14 f |
+| s03 | **Jump Switch** (Disguise) | D4 | → left to right · flat · four spike rows | control_rule (jump remap) · sliding_hazard ×3 | Press jump in front of each grooved row and walk across while it is down. Note that row 4 never moves. Cross the green line (the cue goes away), then jump over row 4. | Reference L5 S3 makes the jump button move the spikes, the best idea of the batch, but hides an extra set with no tell. Ours shows the link from the first press (the rows twitch), marks the odd row honestly (no groove, no twitch, the same language as Level 002), and gives the jump back at a visible line. | 2–5 | 20 f |
+| s04 | **Spring Legs** (Invert) | D4 | → over a wall, then up · wall · spiked corridor · high exit | control_rule (jump strength ×3) | Take the gold line and spring onto the wall. Walk over the green line, drop into the corridor and hop its pits with normal jumps. After the last gold line, walk out from under the spikes before springing up to the exit. | Reference L5 S4 gives one fixed super jump and a spiked ceiling. Ours makes jump strength a state the player switches at visible lines, needed in one place and deadly in another, and ends with a gold line placed under the spikes, so the habit becomes the trap. The player chooses where each jump goes. | 2–5 | 20 f |
+| s05 | **Flip Lines** (Combine / finale) | D5 | → left to right · platforms over a void | control_rule (toggle lines · flip velocity) | Read each line before you reach it and switch hands as you cross: reversed after F1, normal after F2, reversed after F3 (walk under the spikes). Jump the last pit toward the door; at F4, mid-air, press the new direction to keep drifting right. | Reference L5 S5 flips the direction at invisible lines that only fire sometimes. Ours makes every flip deterministic and visible (a drawn line, a cue on Nib, swapped arrows), so the challenge is reaction and planning, not guessing. Even the finale's mid-air line is shown in advance. | 3–8 | 15 f |
+
+### Points for the Design Gate
+
+1. **Visible tells versus TRAP_LIBRARY rule 1.**
+   - Rule 1 says "BEFORE looks like safe terrain"; the old artwork plan said "cracks appear only once triggered".
+   - Batch 1 deliberately shows honest tells before the trigger: cracks (L001), grooves showing a spike row's travel (L002), rails (L003 s03), dust (L003 s05), lamps and sprouts (L002 s03/s05).
+   - This is the fairness upgrade from the research: the player can read a trap before the first death.
+   - The surprise moves into *what* the tell means, e.g. two cracks with two rules in L001 s02.
+   - **To decide:** accept this as the new rule for World 01.
+2. **`collapse_wave` at D2** (L001 s04). The catalogue min tier is D3. The proposal is to lower it to D2 for a wave slower than the run with a rest tile, or to raise the stage to D3; D3 would break the L001 range.
+3. **`falling_block` that stays solid** after it lands, used as a step (L002 s04, L004 s03). This is already the trap's AFTER state; noted only because the level depends on it.
+4. **Real door revealed by a `moving_exit` hop from off-screen** (L002 s05). This needs no new engine; the validator must accept an off-screen first anchor.
+5. **Palette:**
+   - Not chosen yet (board 42).
+   - All three options leave Nib and the dark hazard colour at about 1.0–1.4 : 1 against the sky. Whichever option is chosen needs the readability fixes shown on the board: red hazards and a light rim on Nib.
 
 ## World arc
 
 | Band | Levels | Tier | Focus |
 |---|---|---|---|
-| Onboarding | 001–004 | D1–D2 | L001 redesign (controls, respawn, exit tricks), then one trap family per level, clear tells |
-| First twists | 005–010 | D2–D3 | Chase, bait, blink, fake floor, reactive spikes, door games (chests at 5 and 10) |
+| Batch 1 | 001–005 | D1–D5 | The Floor Lies, Reactive Hazards, Moving Blocks, One Object Multiple Meanings, Control Rules (final designs above; chest at 5) |
+| First twists | 006–010 | D3–D4 (re-planned from batch 2 research) | Look up, blink, fake floor, reactive spikes, door games (chest at 10) |
 | Rules bending | 011–015 | D3–D4 | Delays, return triggers, chains, gates (chest at 15) |
 | Mastery | 016–019 | D4–D5 | Constraints and combinations; same sprite, different rule |
 | Boss | 020 | D5–D6 | The Castle Gate: every World 01 lesson in one run |
@@ -82,58 +175,6 @@ Columns:
 > Map: L005, L010 and L015 are chest nodes; L020 is the boss node (WORLD_MAP_DESIGN.md). Theme: hill castle, river with 3 bridges, windmill village. Stage art follows the World 01 artwork plan (§ at the end).
 
 ---
-
-## L002 — Drop Zone · D1–D2
-
-**Teaching goal:** floor can disappear *before* you touch it. Watch the gap open, then cross.
-**Level tags:** floor, drop, proximity, stop_and_look
-
-| St | Role | Trap | Concept | Wrong move → counterplay | D | Tags |
-|---|---|---|---|---|---|---|
-| s01 | I | `collapsing_floor` look-ahead, shake 0 | A long field path; one tile two steps ahead of the bridge drops as you approach | Sprint in → stop when it drops, then jump | 1 | first_contact, stop_and_look |
-| s02 | R | 2 × `collapsing_floor` look-ahead | Two drops; the second sits on the natural landing spot of the first jump | Jump-and-hold → land, wait, jump again | 2 | repeat, timing |
-| s03 | D | `collapsing_floor` under a wooden bridge plank | The bridge looks sturdier than the grass; the grass is safe and the planks drop | Trust the bridge → jump from grass to grass | 2 | disguise, reading |
-| s04 | V | `collapsing_floor` with `trigger_delay` 0.6 s | The drop happens late, *after* you have stopped to look | Stop and wait → keep walking at a steady pace | 2 | inversion, keep_moving |
-| s05 | C | look-ahead drop + `nervous_floor` decoy | Two shaky-looking tiles: one only sinks (harmless), the other drops | Avoid both and jump short → use the harmless one as a step | 2 | combination, fake_danger |
-
-## L003 — Spike Sense · D2
-
-**Teaching goal:** hidden spikes have a rhythm. Read the cycle and pass in the gap.
-**Level tags:** spikes, hidden, timing
-
-| St | Role | Trap | Concept | Wrong move → counterplay | D | Tags |
-|---|---|---|---|---|---|---|
-| s01 | I | `hidden_spikes` up 1.2 s, cyclic | A flat meadow; spikes pop right in front of you | Walk on → step back, wait for the retract, cross | 2 | first_contact, patience |
-| s02 | R | 2 × `hidden_spikes`, offset cycles | Two rows with different timings | Rush both → cross one, pause, cross the next | 2 | repeat, timing |
-| s03 | D | `hidden_spikes` beside one visible static spike | The visible spike is a decoy; the hidden row is just after it | Jump the decoy and land on the hidden row → jump long | 2 | disguise, visible_hazard |
-| s04 | V | `hidden_spikes` `up_time` −1 (stay up) | This time they stay up, so waiting never helps | Wait → take the upper route over them | 2 | inversion, reading |
-| s05 | C | `hidden_spikes` + `collapsing_floor` | The safe-looking landing past the spikes drops away | Jump spikes, hold right → jump spikes, stop, jump the drop | 3 | combination |
-
-## L004 — Moving Pits · D2
-
-**Teaching goal:** a visible pit can move to a fixed new place. Commit late.
-**Level tags:** pit, relocate, commit_late
-
-| St | Role | Trap | Concept | Wrong move → counterplay | D | Tags |
-|---|---|---|---|---|---|---|
-| s01 | I | `shifting_gap` 2 tiles back | A riverside path with an honest gap; it shifts toward you as you approach | Early jump lands in it → approach, let it move, cross the old spot | 2 | first_contact, visible_hazard |
-| s02 | R | 2 × `shifting_gap` in sequence | The second gap shifts into the landing area of the first | Chain-jump → hop, stop, let it move | 2 | repeat |
-| s03 | D | `shifting_gap` moving **forward** (`gap_to` > `gap_from`) | The pit runs away from you | Jump at it → walk, then jump where it ends | 2 | disguise, commit_late |
-| s04 | V | `shifting_gap` with `zone_require` JUMP | It only moves if you jump near it | Jump → walk carefully around the trigger, then jump from outside it | 3 | inversion, reading |
-| s05 | C | `shifting_gap` + `hidden_spikes` on the old spot | The filled-in old pit hides spikes | Walk onto the old spot → time the spike cycle | 3 | combination, finale |
-
-## L005 — Chase Me (chest) · D2–D3
-
-**Teaching goal:** sometimes stopping is the mistake. Keep moving.
-**Level tags:** chase, pressure, keep_moving
-
-| St | Role | Trap | Concept | Wrong move → counterplay | D | Tags |
-|---|---|---|---|---|---|---|
-| s01 | I | `collapse_wave` interval 0.4 s | Windmill-village street; the floor behind you starts falling | Stop to look → run without stopping | 2 | first_contact, keep_moving |
-| s02 | R | `collapse_wave` + 1 small gap | A gap to jump mid-chase | Hesitate at the gap → jump without slowing | 3 | repeat, momentum |
-| s03 | D | `collapse_wave` started by a `nervous_floor` | A harmless sink seems to be "the trap"; the wave starts right after | Relax after the decoy → keep going | 3 | disguise, fake_danger |
-| s04 | V | `collapse_wave` direction −1, door behind spawn | You run the wrong way; the wave comes from ahead | Run right → read it, turn around | 3 | inversion, direction_reversal |
-| s05 | C | `collapse_wave` + look-ahead drop before the door | Hurry and still jump the last tile | Hold right to the end → jump the final gap at speed | 3 | combination, finale |
 
 ## L006 — Look Up · D2–D3
 
@@ -334,7 +375,7 @@ Columns:
 
 ## Production notes
 
-- **Count:** 19 levels × 5 = **95 stage concepts** for L002–L020, plus the 5-stage L001 redesign brief. The rows marked "—" in L014–L018 share the level's goal; each needs a detailed beat on its Pencil board before it is built.
+- **Count:** 25 final batch 1 stages (L001–L005) plus 15 levels × 5 = 75 draft concepts for L006–L020. The rows marked "—" in L014–L018 share the level's goal; each needs a detailed beat on its Pencil board before it is built.
 - **Phase 4.1 (25 stages):** research of reference L1–L5 first; then all 25 stages designed in Pencil and approved together; then built (Level 001 first, since it sets the onboarding baseline).
 - **Later phases:** one batch of 5 levels per phase (4.2–4.4), same workflow.
 - **Every built level must pass:** `validate_levels` (0 errors), suite 19 (bot), and a device playtest against `expected_deaths`.
@@ -351,13 +392,30 @@ Current state (Phase 3):
 | Item | Proposal | Constraint |
 |---|---|---|
 | Stage palette | Green Kingdom: grass-top terrain (light green 3 pt edge on earth brown), pale sky background, river blue for pits | Flat colours only: no gradient, shadow, bevel or 3D. Keep contrast ≥ 3:1 between terrain and background for hazards. |
-| Terrain tiles | 8×8 art px ×3 = 24 pt tile set: grass top, earth fill, stone (castle levels 016–020), wooden plank (bridges, L002 s03) | Same collision rects; art only |
-| Trap readability | Each trap family keeps one shape cue that is *not* a giveaway before triggering. Cracks appear only once triggered (as now). The blink platform has a slightly different plank grain that is noticeable only after you have seen it blink. | Rule 1 of TRAP_LIBRARY: BEFORE looks like safe terrain |
+| Terrain tiles | 8×8 art px ×3 = 24 pt tile set: grass top, earth fill, stone (castle levels 016–020), wooden plank (bridges, L001 s04) | Same collision rects; art only |
+| Trap readability | Batch 1 proposes honest tells drawn before the trigger: cracks, grooves, rails, dust, lamps, sprouts. The surprise lies in what a tell means, not in a hidden trap (Design Gate point 1) | Replaces "cracks appear only once triggered", if approved |
 | Props | Village windmill, castle gate, banners as background-layer decor (no collision) | Do not crowd the 35 × 16 play area; decor stays in the top 4 rows or behind terrain |
 | Map | Keep the background, node coordinates and 20-node layout unchanged | Node coordinates are data; art must align with them |
 | Brand | Nib, icon 1B colours (#FFC83D), flat UI, no focus ring | Phase 3 brand rules |
 | Reference | Nothing traced or copied from the reference game; its brown or orange monochrome rooms are avoided entirely | Anti-clone |
 
-**Pencil:** board *36 — Level Production Templates* in `design/level-devil.pen` holds the Stage Template (35×16 grid, BEFORE/TRIGGERED/AFTER, StageDef v2 spec card), the Level Template (5 stage roles, difficulty curve) and the three palette options: A Meadow, B Dusk Forest, C Bright Hills.
+**Pencil:**
+- Board *36 — Level Production Templates* in `design/level-devil.pen` holds the Stage Template (35×16 grid, BEFORE/TRIGGERED/AFTER, StageDef v2 spec card) and the Level Template (5 stage roles, difficulty curve).
+- Board *42 — World 01 Palette Options A · B · C* renders the same stage (L001 s05) in A Meadow, B Dusk Forest and C Bright Hills. Each option is shown as proposed and with readability fixes, with swatches and WCAG contrast. Screenshot: `design/screenshots/batch01/42_w01_palette_options.png`.
+- Board *43 — Compact Level Card* is a 272×64 card for screens under 400 pt tall, in five states (new, in progress, completed, chest, locked), compared with the full card on a 568×320 phone. Screenshot: `43_compact_level_card.png`.
 
-**Next step:** choose a palette option. Then make a tile-set mock for L002 s01 and get it approved before any art is produced (Phase 4.1).
+Contrast against the sky, from board 42:
+
+| Option | Grass edge | Door | Nib | Dark hazard | Red hazard | Note |
+|---|---|---|---|---|---|---|
+| A Meadow | 5.0 | 8.6 | 1.2 | 1.0 | 4.9 | — |
+| B Dusk Forest | 3.6 | 8.5 | 1.1 | 1.1 | 5.7 | Earth fill is only 1.9 |
+| C Bright Hills | 6.2 | 9.3 | 1.4 | 1.2 | 4.3 | Red on grass is only 1.4 |
+
+Nib and the dark hazard colour are near-black on every sky. Whichever option is chosen therefore needs:
+- red hazards;
+- a light rim on Nib, about 2 pt.
+
+The palette is **not chosen**: that decision is the user's.
+
+**Next step:** after the user chooses, make a tile-set mock for one batch 1 stage and approve it before art production.
