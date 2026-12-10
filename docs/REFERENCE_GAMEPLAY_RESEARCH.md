@@ -371,13 +371,16 @@ New palette. Every stage features a **trail of small dots**. Its meaning changes
 - **Weaknesses:** the vanishing end gives no warning. The safe jump-off window is narrow.
 - **Our upgrade:** let the bridge visibly decay pickup by pickup, so the player races the decay rather than guessing where the end is.
 
-**L4 S3 — "the raised pickup"** (cleared, partly observed)
-- **Mechanic / trap type:** a trail with one pickup raised to jump height, read as a hint to jump there.
-- **Trigger (observed):** walking straight to the door fired nothing. The raised pickup was never touched, so what touching it or jumping there does is **not observed**. It is not described further here, to avoid assuming gameplay.
-- **Surprise / solution:** ignoring the hint is safe on the walking route.
-- **Attempts / deaths:** 1 attempt, 0 deaths. **D1** for the observed route.
-- **Strengths:** a breather that plants doubt: after S1 and S2 the player no longer trusts the trail either way.
-- **Weaknesses:** on the observed route it asks nothing of the player.
+**L4 S3 — "the raised pickup"** (cleared; trap confirmed in a re-check)
+- **Mechanic / trap type:** a trail with one pickup raised to jump height, read as a hint to jump there. The hint is the trap.
+- **Trigger (observed):**
+  - Walking straight to the door fires nothing (the original clear).
+  - *Re-check, after the Research Gate:* a jump taken well before the raised pickup fires nothing. A jump taken from just under it makes **the whole floor between the start and the door slide down out of the room** as the player leaves the ground, before the head reaches the pickup. The pickup vanishes with it, and the player falls.
+  - So the trigger is **pressing jump inside a zone under the raised pickup**, not touching it.
+- **Surprise / solution:** the stage tempts the player to collect the raised pickup after two stages of trail lessons. Walking under it is the solution.
+- **Attempts / deaths:** 1 attempt, 0 deaths (original). Re-check: 2 attempts, 2 deaths (counted separately, see the batch report). **D2** for a first-time player who takes the hint; D1 for one who walks.
+- **Strengths:** a breather that plants doubt and punishes greed; after S1 and S2 the player no longer trusts the trail either way.
+- **Weaknesses:** a player who never jumps sees nothing, so the lesson can be missed entirely.
 - **Our upgrade:** a breather should still teach. For example, the obvious jump-hint is the trap and walking is safe, and the next stage reverses that.
 
 **L4 S4 — "stones under the dots"** (cleared)
@@ -438,7 +441,7 @@ New palette. Every stage features a **trail of small dots**. Its meaning changes
 
 The level's single idea is that **the same object means something different in every stage**: bait, bridge, hint, stone, mine. It is a strong framework for us, because players learn to read one object and then distrust their reading.
 
-Curve: D2, D3, D1, D4, D6. S3 is a dip, and S5 jumps two tiers.
+Curve: D2, D3, D2, D4, D6 (S3 raised from D1 after the re-check showed its trap). S5 jumps two tiers.
 
 ### Level 5 — "the controls lie" (Phase 4.1 records)
 
@@ -447,7 +450,7 @@ New palette. In every stage the **rules of input change**. The room never does a
 2. reversed again, with a rhythm;
 3. the jump moves the world, not the player;
 4. the jump is a super jump;
-5. every jump flips the controls.
+5. crossing a hidden line flips the controls.
 
 **L5 S1 — "left is right"** (cleared)
 - **Mechanic / trap type:** reversed horizontal controls.
@@ -510,13 +513,18 @@ New palette. In every stage the **rules of input change**. The room never does a
 - **Weaknesses:** with tool timing it was easy. The safe test jump makes the surprise mild.
 - **Our upgrade:** pair the changed jump with one place where it is **needed** and one where it is **dangerous**, and make the player choose which jump goes where.
 
-**L5 S5 — "every jump flips"** (cleared)
-- **Mechanic / trap type:** reversed controls that toggle on landing, over a floor cut by four narrow shafts.
+**L5 S5 — "the flip lines"** (cleared; rule confirmed in a re-check)
+- **Mechanic / trap type:** reversed controls that flip at invisible one-shot triggers just past shafts 1–3, over a floor cut by four narrow shafts.
 - **Layout (in words):** a flat floor broken by four one-tile shafts, the door at the end.
 - **Trigger (observed):**
   - At the start the controls are reversed. A normal jump.
-  - After a jump, the direction usually flips when the player lands. The held key now walks the player back into the shaft just crossed.
-  - The flip happened after jumps 1, 2 and 3 in the probing run, but **not** after jump 4, in two runs. In one run it also did not happen after jump 1. The rule behind this exception was **not determined**.
+  - After a jump, the direction usually flips around the landing. The held key now walks the player back into the shaft just crossed.
+  - The flip happened after jumps 1, 2 and 3 in the probing run, but **not** after jump 4, in two runs, and once not after jump 1.
+  - *Re-check, after the Research Gate (resolves the exception):*
+    - A short jump that landed just past shaft 1's edge did **not** flip.
+    - A small walk forward on the ground, with no jump, then flipped it. A small back-slide marks the moment: the current horizontal speed is reversed too.
+    - Walking back across the same spot and forward again flipped nothing more.
+  - **Rule (observed):** each of shafts 1–3 has an invisible trigger a short way past its far edge. It flips the controls once, the first time the player crosses it, whether walking or landing. There is **no trigger after shaft 4**. A normal jump lands past the trigger, which is why it looked like "every jump flips"; the earlier run that did not flip had landed a few pixels short of it.
   - No on-screen cue shows the current direction.
 - **Surprise:** the key that just worked is suddenly wrong, right next to a shaft.
 - **Solution:** after each landing, stop and test the direction with a tiny tap from the middle of the segment, then jump the next shaft with the correct key. After the last shaft, the direction stayed normal.
@@ -532,9 +540,9 @@ New palette. In every stage the **rules of input change**. The room never does a
   7 attempts, 6 deaths. **D6.**
 - **Strengths:** a strong finale for the theme. It turns the level's one lesson into a state the player must track.
 - **Weaknesses:**
-  - No cue for the current state. With the exception observed, it reads as random, and a memorised route can fail.
+  - No cue for the current state. Because the trigger sits near the landing spot, a slightly short landing skips the flip, so the stage *feels* random although it is deterministic, and a memorised route can fail.
   - The rewarded skip appeared during these deaths (not used).
-- **Our upgrade:** keep the toggling direction, but make it **deterministic and visible**: the hero turns a different colour or the arrows on the touch buttons swap. The challenge then is reaction, not guessing.
+- **Our upgrade:** keep the toggling direction, but make the trigger **unmistakable and visible**: the hero turns a different colour or the arrows on the touch buttons swap. The challenge then is reaction, not guessing.
 
 **Level 5 summary (observed):** 20 attempts, 13 deaths. By stage (attempts / deaths):
 
@@ -546,7 +554,7 @@ New palette. In every stage the **rules of input change**. The room never does a
 | S4 | 1 | 0 |
 | S5 | 7 | 6 |
 
-Level 5 changes **the player, not the room**. The rooms are simple (spike sets, shafts, one pit). Each stage changes what an input does: reversed, remapped onto the hazards, amplified, toggled. It is the first level where the trap is in the control scheme.
+Level 5 changes **the player, not the room**. The rooms are simple (spike sets, shafts, one pit). Each stage changes what an input does: reversed, remapped onto the hazards, amplified, toggled by position. It is the first level where the trap is in the control scheme.
 
 Curve: D2, D3, D5, D4, D6. S3 jumps two tiers. S4 is a breather, and S5 is the hardest stage of the batch.
 

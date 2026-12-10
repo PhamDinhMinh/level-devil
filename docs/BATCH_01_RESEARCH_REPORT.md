@@ -12,7 +12,7 @@ This report is the input for the **Design Gate**. It does not contain any design
 |---|---|
 | Stages | **25 of 25 played and cleared** (5 levels × 5 stages). 19 of them in Phase 4.1, 6 in M1 |
 | Skips | None. No rewarded "Skip" was used, no ad was used to pass a stage, and no stage needed the user's help |
-| Assumptions | None in the records. Two things were seen but not fully resolved, and they are marked that way: the raised pickup in L4 S3 was never touched (the walking route cleared the stage), and the reason the direction did **not** flip after some jumps in L5 S5 was not found |
+| Assumptions | None in the records. The two open points from the first report were re-checked on the phone after the Research Gate (§1.2) and are now resolved |
 | Tools | QaPlay (on-device key timing about 0.1 ms late, 60 fps timestamped capture, attempt log, position tracker, row profiles). Committed in `tools/android/` |
 | Progress and ads | Played from the device's save; never reset. Ads were closed with their own X or skip button, or with Back where the ad had no close control (user's permission); nothing was bought or installed |
 
@@ -21,11 +21,35 @@ This report is the input for the **Design Gate**. It does not contain any design
 | L1 | The floor lies | 16 | 11 | D2, D3, D3, D3, D4 |
 | L2 | The hazard reacts | 28 | 18 | D3, D5, D4, D3, D4 |
 | L3 | The block has a mind | 17 | 12 | D3, D4, D5, D3, D5 |
-| L4 | One object, five meanings (the trail) | 15 | 11 | D2, D3, D1, D4, D6 |
+| L4 | One object, five meanings (the trail) | 15 | 11 | D2, D3, D2, D4, D6 |
 | L5 | The controls lie | 20 | 13 | D2, D3, D5, D4, D6 |
 | **Total** | | **96** | **65** | |
 
 Attempt counts are a tool's, not a skilled human's. The early M1 stages were played with jittery input, and the later stages benefited from measuring arcs before risking a run (L5 S4 was cleared with no deaths for that reason).
+
+### 1.1 Reconciling the totals (96 attempts, 65 deaths, 25 clears)
+
+Every stage was cleared exactly once in the counted attempts, so 25 of the 96 attempts are clears. That leaves 71 attempts and 65 deaths. The difference of 6 is not a mistake; it comes from two kinds of attempt:
+
+| Kind | Count | Attempts |
+|---|---|---|
+| Attempts that ended without a death or a clear (input tests, probes, an aborted start) | **8** | L2 S2 ×2 (an input test; a start during the respawn, aborted), L2 S4 ×1 (a probe that stood still in the valley), L2 S5 ×2 (a probe that stood still, a probe that stopped short of the trigger), L3 S3 ×1 (a probe that stopped short), L5 S3 ×2 (probes while looking for the jump input) |
+| Attempts with two deaths (the run continued through a respawn) | **2** | L3 S3 a1, L4 S5 a1 |
+
+So: 25 clears + 8 attempts without an outcome + 63 attempts with at least one death = 96 attempts, and 63 + 2 extra deaths = 65 deaths. 96 − 65 − 25 = 6 = 8 − 2.
+
+The committed log ([research/batch01_attempts.jsonl](research/batch01_attempts.jsonl)) has one entry per run. Runs continued from where the player stood (names with b, c, d…) belong to their attempt. One run, `l4s2_a2`, is such a continuation of `l4s2_a1` but was named without a suffix; it is counted as part of attempt 1, which is why the log shows four L4 S2 names and the record says 3 attempts. The L1 stages, L2 S1 and the first 8 attempts on L2 S2 come from M1 and are not in the log.
+
+### 1.2 Re-checks after the Research Gate
+
+Requested by the user on 2026-12-10. Played by replaying the completed levels from the map, with no progress reset. These runs are logged with stage names `RC-…` and are **not** added to the 96 / 65 totals. Getting back to the two stages also meant replaying the stages before them: L4 S1–S2 (cleared, 0 deaths) and L5 S1–S4 (cleared, 0 deaths).
+
+| Stage | Question | Runs / deaths | Answer (observed) |
+|---|---|---|---|
+| L4 S3 | What does the raised pickup do? | 2 / 2 | A jump **from under** the raised pickup drops the whole floor between start and door. It fires when jump is pressed in that zone, before any touch; a jump far before it fires nothing. The hint is the trap. D1 → D2 |
+| L5 S5 | Why did the direction sometimes not flip? | 1 attempt in 4 segments / 0 | The flips are **position triggers**, one a short way past each of shafts 1–3, each firing once per life whether the player walks or lands across it. None exists after shaft 4. A normal jump lands past the trigger, so it looked like "each jump flips"; the run that did not flip had landed a few pixels short of it |
+
+Both answers have been written into the stage records in [REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md).
 
 ## 2. What the reference does well
 
@@ -103,7 +127,7 @@ The level's object is our own (for example a coin, a seed or a lantern; to be ch
 | s02 | L5 S2 (reversed, with a rhythm) | The rhythm has one late beat, so the player must read under the remapped controls, not just repeat | D2 | control rule + static spikes |
 | s03 | L5 S3 (the jump moves the spikes) | Keep "a familiar verb with a new target", the best idea of the batch: the hazards twitch on every jump press from the first second, so the link is seen; the late extra set has a tell; no reversal at the same time | D3 | control rule: jump fires linked traps instead of jumping |
 | s04 | L5 S4 (a fixed super jump, ceiling spikes) | The changed jump is needed in one place and dangerous in another, and the player chooses which jump goes where | D3 | control rule: jump strength; `falling_spikes` or static ceiling spikes |
-| s05 | L5 S5 (the direction flips on landing) | The flip is deterministic and visible (the hero changes colour, the arrows swap), so the challenge is reaction, not guessing | D3 | control rule: toggle on landing, with a visible state |
+| s05 | L5 S5 (hidden lines flip the direction) | The flip is deterministic and visible (the hero changes colour, the arrows swap), so the challenge is reaction, not guessing | D3 | control rule: toggle on landing or on a trigger line, with a visible state |
 
 ### Engine work implied by this mapping
 
@@ -137,8 +161,13 @@ The draft content plan has L002 Drop Zone, L003 Spike Sense, L004 Moving Pits, L
 
 The current rule says Level 001 must not introduce the mechanics that L002–L005 teach (look-ahead collapse, shifting gap, collapse wave). With the 1:1 mapping, floor removal belongs to Level 001 alone, so this rule would be relaxed: Level 001 *teaches* floor removal gently, and no later level repeats it as its theme.
 
-### 5.4 Optional re-checks
+### 5.4 Re-checks
 
-Two observations are incomplete (§1). Neither blocks the design. If wanted, both can be re-checked by replaying the completed levels from the map, without resetting progress:
-- L4 S3: what the raised pickup does when touched;
-- L5 S5: why the direction sometimes does not flip.
+Done; see §1.2.
+
+## 6. Decisions taken (user, 2026-12-10)
+
+- **Themes:** 1:1 mapping, replacing the draft themes: Level 001 The Floor Lies, 002 Reactive Hazards, 003 Moving Blocks, 004 One Object, Multiple Meanings, 005 Control Rules.
+- **Curve (target ranges, not quotas):** 001 D1–D2, 002 D2–D3, 003 D2–D4, 004 D3–D4, 005 D3–D5. Difficulty comes from thinking, observation, memory, choice and reflex, never from very tight windows or randomness. At most one tier between neighbouring stages. This supersedes option A/B in §5.1; the D column in §4 is replaced by the D ratings on the Pencil boards.
+- **Level 001** may teach floor tricks through natural onboarding (§5.3 accepted).
+- **Engine foundation** approved before the Pencil design: moving solid block (rise, slide, sink, push, carry, crush, sequence), pickup and hidden platform, control rules (reverse horizontal, jump remap, jump strength, toggle on landing), and other support features where a design proves the need. Shared engine and test fixtures only; no global player physics change; pickups without currency.
