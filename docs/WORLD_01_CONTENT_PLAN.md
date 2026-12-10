@@ -1,6 +1,6 @@
 # World 01 — Green Kingdom: Content Plan (Levels 001–020)
 
-> **Status: DRAFT.** Updated 2026-12-10 for the user's new strategy. The 95 stage concepts and the Level 001 brief below were written in Phase 4.0 from a 7-stage pilot study. They are **drafts only**: each batch of 5 levels is now designed from full research of the matching reference levels ([REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §0). Any concept here may be changed or replaced completely by that research.
+> **Status: DRAFT.** Updated 2026-12-10 for the user's new strategy. The 95 stage concepts and the Level 001 brief below were written in Phase 4.0 from a 7-stage pilot study. They are **drafts only**: each batch of 5 levels is now designed from full research of the matching reference levels ([REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §0). Any concept here may be changed or replaced completely by that research. Batch 1 research is complete: [BATCH_01_RESEARCH_REPORT.md](BATCH_01_RESEARCH_REPORT.md) §4 proposes new directions for Level 001–005, and §5 lists the decisions (curve, themes, Level 001 rule) that must be made before these drafts are replaced.
 
 ## How this plan is used from Phase 4.1
 

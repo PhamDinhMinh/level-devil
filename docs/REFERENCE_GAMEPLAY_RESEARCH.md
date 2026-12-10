@@ -78,7 +78,7 @@ Every reference stage gets one row with these fields. Positions are described in
 | L4 | S1–S5 cleared in Phase 4.1 | Complete |
 | L5 | S1–S5 cleared in Phase 4.1 | Complete |
 
-All **25 stages** of batch 1 have been played and cleared (every reference level has 5 stages). The 19 stages that were missing before Phase 4.1 (L2 S2–S5 and all of L3–L5) were cleared with the QaPlay tooling in §1. No stage was skipped, no ad was used to skip, and no stage needed the user's help.
+All **25 stages** of batch 1 have been played and cleared (every reference level has 5 stages). The 19 stages that were missing before Phase 4.1 (L2 S2–S5 and all of L3–L5) were cleared with the QaPlay tooling in §1. No stage was skipped, no ad was used to skip, and no stage needed the user's help. The Research Gate summary and the upgrade directions for our 25 stages are in [BATCH_01_RESEARCH_REPORT.md](BATCH_01_RESEARCH_REPORT.md).
 
 ## 1. Method
 
