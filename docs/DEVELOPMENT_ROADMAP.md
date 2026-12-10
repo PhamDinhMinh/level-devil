@@ -44,7 +44,7 @@ Explicitly **not** planned until decided: AdMob, IAP, Firebase, analytics, cloud
 - [x] Tests: see [PHASE_3_TEST_REPORT.md](PHASE_3_TEST_REPORT.md). Device smoke QA: [PHASE_3_ANDROID_QA.md](PHASE_3_ANDROID_QA.md).
 - [ ] App icon concept approved by the user ([BRAND_IDENTITY_PROPOSALS.md](BRAND_IDENTITY_PROPOSALS.md)).
 - [x] Pencil file saved and committed with board 29 (`a889d2c`).
-- [ ] Decision on v1 best times (§17 in the Phase 3 report).
+- [x] Decision on v1 best times (§17 in the Phase 3 report): v1 best times cleared in migration; progress and v2 saves unchanged.
 
 ## Phase 4 entry criteria
 

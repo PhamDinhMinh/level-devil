@@ -196,10 +196,15 @@ func _migrate(d: Dictionary, from: int) -> Variant:
 	if v < 2:
 		# v2 adds run_ms / run_valid (active-time run tracking). A v1 run in progress has no
 		# recorded time, so it cannot produce a valid best time; the next fresh run can.
+		# §17: v1 best times were wall-clock (pauses counted; a resumed run timed only its last
+		# stages), so none of them is a valid active-time record and a too-low one would block
+		# real records forever. Clear only best_time_ms; stages, completion and deaths stay.
+		# The original file is kept as <path>.v1, so this is reversible.
 		for k in d["levels"]:
 			var e: Dictionary = d["levels"][k]
 			e["run_ms"] = 0
 			e["run_valid"] = false
+			e["best_time_ms"] = 0
 		v = 2
 	d["version"] = v
 	# Sanity: migration must not lose levels or progress.

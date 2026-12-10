@@ -23,7 +23,7 @@ func _rm(p: String) -> void:
 
 func before_each() -> void:
 	SaveService.fault = ""
-	for sfx in [".tmp", ".bak", ".bak.tmp", ".v1", ".v0"]:
+	for sfx in [".tmp", ".bak", ".bak.tmp", ".v2", ".v1", ".v0"]:
 		_rm(SAVE + sfx)
 	await super()
 
@@ -156,13 +156,73 @@ func test_migration_v1_to_v2_keeps_original() -> void:
 	SaveService.load_save(SAVE)
 	eq(SaveService.loaded_version, 1, "loaded v1")
 	eq(int(SaveService.data.version), 2, "migrated to v2")
-	eq(SaveService.best_time_ms(1), 81000, "best time preserved")
+	eq(SaveService.best_time_ms(1), 0, "v1 wall-clock best time cleared (§17)")
+	check(SaveService.is_completed(1), "completion preserved")
 	eq(SaveService.stages_done(2), 2, "in-progress level preserved")
 	check(not SaveService.run_valid(2), "v1 run in progress cannot give a Best Time (no recorded time)")
 	SaveService.record_death(2)
 	check(SaveService.flush(), "first v2 save")
 	eq(FileAccess.get_file_as_string(SAVE + ".v1"), v1, "original v1 file kept as .v1")
 	eq(int(_disk().version), 2, "main now v2")
+
+
+## §17 regression: migration v1 → v2 clears every v1 best time and changes nothing else.
+func test_migration_v1_clears_only_best_times() -> void:
+	var v1 := '{"version": 1, "current_level": 3, "levels": {"1": {"stages_done": 5, "completed": true, "deaths": 12, "best_time_ms": 900}, "2": {"stages_done": 5, "completed": true, "deaths": 30, "best_time_ms": 245000}, "3": {"stages_done": 3, "completed": false, "deaths": 4, "best_time_ms": 0}}, "chests": [1, 2], "total_deaths": 46}'
+	_write(SAVE, v1)
+	SaveService.load_save(SAVE)
+	eq(SaveService.loaded_version, 1, "loaded v1")
+	check(not SaveService.read_only, "migration succeeded")
+	var want := {
+		"1": {"stages_done": 5, "completed": true, "deaths": 12},
+		"2": {"stages_done": 5, "completed": true, "deaths": 30},
+		"3": {"stages_done": 3, "completed": false, "deaths": 4},
+	}
+	for k in want:
+		var n := int(k)
+		eq(SaveService.stages_done(n), want[k].stages_done, "level %s stages kept" % k)
+		eq(SaveService.is_completed(n), want[k].completed, "level %s completion kept" % k)
+		eq(SaveService.deaths(n), want[k].deaths, "level %s deaths kept" % k)
+		eq(SaveService.best_time_ms(n), 0, "level %s best time cleared" % k)
+	eq(int(SaveService.data.total_deaths), 46, "total deaths kept")
+	eq(int(SaveService.data.current_level), 3, "current level kept")
+	eq(SaveService.data.chests, [1, 2], "chests kept")
+	eq(SaveService.data.levels.size(), 3, "no level added or dropped")
+	# The too-low v1 value (900 ms) no longer blocks a real record.
+	SaveService.record_time(1, 52000)
+	eq(SaveService.best_time_ms(1), 52000, "first real run becomes the Best Time")
+	check(SaveService.flush(), "first v2 save")
+	var disk := _disk()
+	eq(int(disk.levels["1"].best_time_ms), 52000, "new record on disk")
+	eq(int(disk.levels["2"].best_time_ms), 0, "cleared v1 time stays cleared on disk")
+	eq(int(disk.levels["2"].deaths), 30, "deaths on disk")
+	eq(FileAccess.get_file_as_string(SAVE + ".v1"), v1, "original v1 times kept in .v1 (reversible)")
+
+
+## v0 (pre-release) migrates through the same v1 step.
+func test_migration_v0_clears_best_times() -> void:
+	_write(SAVE, '{"version": 0, "levels": {"1": {"stages_done": 5, "completed": true, "deaths": 3, "best_time_ms": 1200}}}')
+	SaveService.load_save(SAVE)
+	eq(int(SaveService.data.version), 2, "migrated to v2")
+	eq(SaveService.best_time_ms(1), 0, "v0 best time cleared")
+	check(SaveService.is_completed(1), "completion kept")
+	eq(SaveService.deaths(1), 3, "deaths kept")
+
+
+## A current v2 save is not migrated: its Best Times stay as they are, on load and after a save.
+func test_v2_save_best_times_untouched() -> void:
+	var v2 := '{"version": 2, "current_level": 3, "levels": {"1": {"stages_done": 5, "completed": true, "deaths": 9, "best_time_ms": 61000, "run_ms": 0, "run_valid": false}, "2": {"stages_done": 5, "completed": true, "deaths": 2, "best_time_ms": 1500, "run_ms": 0, "run_valid": false}}, "chests": [1], "total_deaths": 11}'
+	_write(SAVE, v2)
+	SaveService.load_save(SAVE)
+	eq(SaveService.loaded_version, 2, "loaded v2")
+	eq(SaveService.best_time_ms(1), 61000, "level 1 Best Time kept")
+	eq(SaveService.best_time_ms(2), 1500, "level 2 Best Time kept, even a short one")
+	SaveService.record_death(3)
+	check(SaveService.flush(), "save")
+	var disk := _disk()
+	eq(int(disk.levels["1"].best_time_ms), 61000, "level 1 Best Time on disk")
+	eq(int(disk.levels["2"].best_time_ms), 1500, "level 2 Best Time on disk")
+	check(not FileAccess.file_exists(SAVE + ".v2"), "no pre-migration copy for a v2 save")
 
 
 func test_migration_failure_keeps_progress() -> void:

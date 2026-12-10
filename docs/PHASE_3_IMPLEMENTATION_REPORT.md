@@ -70,12 +70,14 @@ Settings became a tabbed screen backed only by real settings. EN/VI covers every
 - `Audio.play_music()` does nothing if music is already playing, so re-entering the menu never restarts the track.
 - New test: `test_16::test_one_sound_per_action` counts `Audio.played_count` for a toggle, a slider drag, a choice button, a map node, a HUD button and the gate.
 
-### §17 Best times saved by v1 builds (proposal, needs a decision)
+### §17 Best times saved by v1 builds (decided 2026-12-10, done)
 
-v1 best times were wall-clock times. They can be too high (pauses were counted) or too low (a resumed run counted only its last stage). A too-low value would block real records forever. Migration v1 → v2 keeps them and keeps the original file as `save.json.v1` (Phase 2.1, B-2).
+v1 best times were wall-clock times. They can be too high (pauses were counted) or too low (a resumed run counted only its last stage). A too-low value would block real records forever. The original file is kept as `save.json.v1` (Phase 2.1, B-2).
 
-- **Proposal:** in the next schema bump, or before any build goes to outside players, clear `best_time_ms` for levels that came from a v1 save. Keep completion, stages and deaths. The fix is one line in the migration plus a test. The kept `.v1` file makes it reversible.
-- **Today no change was made:** no v1 build was ever released, and the only real save (the user's phone) is v2.
+- **Decision (user, 2026-12-10):** clear only the invalid v1 best times; keep all progress, stages, completion and death counts; do not touch current v2 saves.
+- **Which v1 times are invalid:** all of them. Every v1 value was measured in wall-clock time, not v2 active time, and the file has nothing that shows which runs were paused or resumed. No single value can be trusted.
+- **Change:** `SaveService._migrate()` sets `best_time_ms = 0` in the v1 → v2 step (v0 goes through the same step). Stages, completion, deaths, total deaths, current level and chests are unchanged. A v2 save is not migrated, so its best times are never touched. The `.v1` copy keeps the old values, so the change is reversible.
+- **Regression tests (`11_save_faults`):** `test_migration_v1_clears_only_best_times` (every other field kept, a too-low v1 time no longer blocks a real record, `.v1` keeps the old times), `test_migration_v0_clears_best_times`, `test_v2_save_best_times_untouched`; `test_migration_v1_to_v2_keeps_original` now expects the time to be cleared. Without the fix, 3 of these tests fail.
 
 ### §20 Long session, exit objects, debug/release isolation, playtest build
 
@@ -131,10 +133,10 @@ v1 best times were wall-clock times. They can be too high (pauses were counted) 
 ## Pending approvals and user actions
 
 1. **App icon:** choose one of concepts 1–5 in [BRAND_IDENTITY_PROPOSALS.md](BRAND_IDENTITY_PROPOSALS.md), or ask for changes. Nothing is replaced until then.
-2. **§17:** decide whether to clear v1 best times during migration.
+2. **§17:** done on 2026-12-10: v1 best times are cleared in migration; progress and v2 saves are unchanged (see §17 above).
 3. **Pencil:** the saved file was committed in `a889d2c`. If more Pencil edits were made after that save, save again.
-4. **Branches:** review and merge `feat/godot-core-prototype` and then this branch. Nothing was merged or pushed.
-5. **Real-time full test run:** done on 2026-12-10: 189 tests, 4,177 checks, 0 failed (see [PHASE_3_TEST_REPORT.md](PHASE_3_TEST_REPORT.md)).
+4. **Branches:** `feat/godot-core-prototype` and this branch (`feat/meta-ui-adventure-map`) are pushed to `origin`. Neither is merged into `main`. Review and merge `feat/godot-core-prototype` first, then this branch.
+5. **Real-time full test run:** done on 2026-12-10: 192 tests, 4,213 checks, 0 failed (see [PHASE_3_TEST_REPORT.md](PHASE_3_TEST_REPORT.md)).
 6. **Human playtest** of Level 001 and the menu/map flow with the debug APK.
 
 ## Commits (Phase 3)

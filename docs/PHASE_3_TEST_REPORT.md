@@ -8,8 +8,8 @@ The fixed-step and real-time runs are reported separately. A "skipped" test is r
 
 | Run | Command | Tests | Checks | Failed | Skipped | Exit messages |
 |---|---|---|---|---|---|---|
-| **Fixed step** (deterministic, `--fixed-fps 60`) | `tools/run_tests.sh` | 189 | 4,177 | **0** | 1 (`13_soak`, opt-in) | none |
-| **Real time** (wall-clock timings meaningful) | `TEST_TIMEOUT=3000 tools/run_tests.sh --realtime` | 189 | 4,177 | **0** | 1 (`13_soak`, opt-in) | none. Run 2026-12-10, 888 s wall clock, exit 0. Expected engine errors and warnings come only from fault-injection tests (corrupt or unwritable save and settings files, failed v1 migration, save schema v99) |
+| **Fixed step** (deterministic, `--fixed-fps 60`) | `tools/run_tests.sh` | 192 | 4,213 | **0** | 1 (`13_soak`, opt-in) | none |
+| **Real time** (wall-clock timings meaningful) | `TEST_TIMEOUT=3000 tools/run_tests.sh --realtime` | 192 | 4,213 | **0** | 1 (`13_soak`, opt-in) | none. Run 2026-12-10 after the §17 change, 888 s wall clock, exit 0. Expected engine errors and warnings come only from fault-injection tests (corrupt or unwritable save and settings files, failed v1 migration, save schema v99) |
 | **Soak, 60 min real time** | `tools/run_tests.sh --realtime -- --suite=13_soak --soak=60` | 1 | 7 | **0** | — | 4 RefCounted (engine LoadTokens, bounded; see the performance report) |
 
 How the skip shows: without `--soak=N` the soak test records a single check, "SKIPPED (opt-in: --soak=MINUTES)". It is counted in the test total above but is not a gameplay check.
@@ -31,13 +31,13 @@ The 60-minute soak ran on the code from `ab3a885`. Since then only the PerfTrace
 | 08_flat_ui | 8 | 317 | Includes the no-visible-focus-ring checks |
 | 09_lifecycle | 8 | 53 | — |
 | 10_trap_stress | 5 | 70 | — |
-| 11_save_faults | 16 | 83 | — |
+| 11_save_faults | 19 | 119 | §17: v1 → v2 migration clears v1 best times only; v0 the same; v2 best times untouched |
 | 12_runner_modals | 19 | 58 | Pause opens `SettingsScreen` without Reset Progress |
 | 13_soak | 1 | 1 | Skipped unless `--soak` |
 | **14_navigation** (new) | 14 | 55 | One screen at a time, double-tap guard, hierarchical Back, modal-first Back, launcher debug-only, release can't read autoplay or jump stages, gameplay exit → map of that level, unplayable level never loads, fresh install → Level 001, opening screens never writes the save, 100-cycle stress, threaded-load tokens bounded, **PerfTrace marks bounded** |
 | **15_adventure_map** (new) | 25 | 3,054 | Data (10 × 20 nodes, 200 unique levels), hit areas, states from save, overscroll never shows empty background, every node reachable inside the safe area at 6 aspect ratios (4:3 … 22:9), W05 boss inset, arrows never cover gate/boss, auto-focus and recenter, drag/fling/tap, wheel/keys, locked node, chest/gate visual only, card placement never covers node or HUD, card content, Back closes card first, just-completed focus, World Complete, Level Complete → map, reduced motion, open/close cycles, live locale, resize/focus loss, arrows reachable and banner untrimmed |
 | **16_meta_settings** (new) | 13 | 73 | Tabs, every control persists to disk, controls preview follows settings, Reset Settings keeps progress, Reset Progress separate and confirmed, Pause hides Reset Progress, locale switch keeps tab, language picker (shipped only, live), first-run answer survives Reset Settings, World Overview from registry and save, VI keys with diacritics, Main Menu live locale and no hard-coded text, **one sound per action (§16)** |
-| **Total** | **189** | **4,177** | |
+| **Total** | **192** | **4,213** | |
 
 ## Navigation coverage after the focus-ring removal
 
