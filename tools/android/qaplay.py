@@ -11,6 +11,9 @@ timing accuracy, outcome and failure cause, so timing can be tuned from evidence
                                               [--crop X,Y,W,H] [--zoom N]
   python3 -I tools/android/qaplay.py track NAME [--crop X,Y,W,H] [--every MS]
                                               player (darkest pixels) position per frame
+  python3 -I tools/android/qaplay.py profile NAME Y [--x X0,X1] [--every MS] [--light L]
+                                              open spans along screen row Y whenever they change
+                                              (pits opening/moving, blocks rising, spikes growing)
   python3 -I tools/android/qaplay.py note NAME --result cleared|died|partial|aborted
                                               [--deaths N] [--cause TEXT]
   python3 -I tools/android/qaplay.py snap NAME          full-resolution screenshot (menus, dialogs)
@@ -250,6 +253,51 @@ def track(name, crop=None, dark=60, every_ms=0):
     return out
 
 
+def profile(name, row_y, x0, x1, every_ms=0, light=None):
+    """Per frame: spans of 'open' pixels along one screen row (pits opening, blocks rising, spikes).
+
+    A pixel counts as open when its brightness is above `light` (default: midway between the darkest
+    and brightest non-black pixel of that row in the first frame; the black player is never open). Spans are printed in full-screen pixels, and a
+    line is printed only when the spans change, so a trap's motion reads as a short timeline."""
+    d = os.path.join(ROOT, name)
+    meta = json.load(open(os.path.join(d, "meta.json")))
+    cw, ch, t0 = meta["cw"], meta["ch"], meta["t0"]
+    sx, sy = meta["screen"][0] / cw, meta["screen"][1] / ch
+    keys = [(k["ns"], k["act"], k["key"]) for k in meta["keys"]]
+    data, frames = load_frames(d, cw, ch)
+    cy = min(ch - 1, int(row_y / sy))
+    ca, cb = max(0, int(x0 / sx)), min(cw, int(x1 / sx) + 1)
+
+    def lum(off, x):
+        o = off + (cy * cw + x) * 4
+        return data[o] * 3 + data[o + 1] * 6 + data[o + 2]
+
+    if light is None:
+        # Ignore near-black pixels (the player) when choosing the threshold. If the first frame's row
+        # holds only one surface colour, anything clearly darker than it counts as solid.
+        first = [v for v in (lum(frames[0][1], x) for x in range(ca, cb)) if v >= 300] or [2550]
+        lo, hi = min(first), max(first)
+        light = (lo + hi) / 2 if hi - lo >= 200 else hi * 0.85
+    out, prev, last = [], None, -1e9
+    for ts, off in frames:
+        ms = (ts - t0) / 1e6
+        if ms - last < every_ms:
+            continue
+        spans, start = [], None
+        for x in range(ca, cb + 1):
+            open_px = x < cb and lum(off, x) > light
+            if open_px and start is None:
+                start = x
+            elif not open_px and start is not None:
+                spans.append((round(start * sx), round(x * sx)))
+                start = None
+        if spans != prev:
+            held = "".join(sorted(ABBR.get(k, "?") for k in keys_at(keys, ts))) or "-"
+            out.append((round(ms), held, spans))
+            prev, last = spans, ms
+    return out
+
+
 # ---- attempts log -------------------------------------------------------------------------------
 def append_attempt(rec):
     os.makedirs(ROOT, exist_ok=True)
@@ -351,6 +399,12 @@ def main():
         crop = opt(args, "--crop", None, lambda v: [int(x) for x in v.split(",")])
         for ms, held, x, y, n in track(args[0], crop, every_ms=every):
             print("%6d %-3s %s" % (ms, held, "gone" if x is None else "x=%d y=%d px=%d" % (x, y, n)))
+    elif c == "profile":
+        every = opt(args, "--every", 0, float)
+        light = opt(args, "--light", None, float)
+        xr = opt(args, "--x", "0,%d" % 10 ** 5, lambda v: [int(x) for x in v.split(",")])
+        for ms, held, spans in profile(args[0], int(args[1]), xr[0], xr[1], every, light):
+            print("%6d %-3s %s" % (ms, held, " ".join("%d-%d" % sp for sp in spans) or "(none)"))
     elif c == "note":
         update_attempt(args[0], result=opt(args, "--result"), deaths=opt(args, "--deaths", None, int),
                        cause=opt(args, "--cause"))

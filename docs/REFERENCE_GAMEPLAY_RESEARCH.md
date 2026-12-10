@@ -74,7 +74,8 @@ Every reference stage gets one row with these fields. Positions are described in
 |---|---|---|
 | L1 | S1–S5 | Cleared in M1 (§2) |
 | L2 | S1 (M1); S2–S5 cleared in Phase 4.1 | Complete |
-| L3–L5 | none | Not yet researched |
+| L3 | S1–S5 cleared in Phase 4.1 | Complete |
+| L4–L5 | none | Not yet researched |
 
 So batch 1 still needs **19 stages**: L2 S2–S5 and all of L3–L5 (assuming 5 stages per level). Phase 4.1 starts with the tooling improvements in §0.4, then this research.
 
@@ -150,7 +151,7 @@ The best run passed sets 1 and 2 with a delayed second takeoff, then died on set
 
 #### Level 2 — Phase 4.1 records (QaPlay tool, 60 fps, on-device timing)
 
-Each record uses the fields the user asked for in Phase 4.1. **Our upgrade** is a direction for the Design Gate, not a design: no layout, coordinates or data are taken from the reference.
+Each record uses the fields the user asked for in Phase 4.1. **Our upgrade** is a direction for the Design Gate, not a design: no layout, coordinates or data are taken from the reference. An **attempt** is one run from the stage start; a run continued from where the previous one stopped (the player still alive) counts as part of that attempt.
 
 **L2 S2 — "three spikes, three rules"** (continued from M1; cleared)
 - **Mechanic / trap type:** reactive spike sets in a low corridor (3 tiles high, so the jump arc is short).
@@ -201,12 +202,7 @@ Each record uses the fields the user asked for in Phase 4.1. **Our upgrade** is 
   - After the player climbs out and heads for the door, a second wave of spikes spreads across the floor from the pit side, chasing the player to the door. *Inferred: it is triggered by leaving the pit.*
 - **Surprise:** the danger comes from the goal itself, and the only shelter is behind the player, in the thing that looked like part of the scenery. Survival means walking *away* from the door first.
 - **Solution:** step toward the door just far enough to launch the strip, turn back and drop into the pit, let the strip pass, then jump out and run for the door without stopping.
-- **Attempts / deaths:** 5 attempts:
-  - 1 death;
-  - 2 probes (standing still; stopping short of the trigger);
-  - 1 shelter run, continued into the clear.
-
-  **D4.**
+- **Attempts / deaths:** 4 attempts (1 death; 2 probes, standing still and stopping short of the trigger; 1 shelter run continued into the clear), 1 death. **D4.**
 - **Strengths:** a real "aha". The scenery is the solution, and the order of actions inverts the goal direction. The second wave stops the player from relaxing after the aha.
 - **Weaknesses:**
   - The first death is unavoidable and gives only a faint hint (the pit is visible, but nothing suggests it is a shelter).
@@ -215,7 +211,7 @@ Each record uses the fields the user asked for in Phase 4.1. **Our upgrade** is 
   - Keep "the shelter is behind you", but telegraph it: something visibly survives in the dip before the first death.
   - Make the second beat demand one decision on the way back, for example a choice between two dips where only one stays open, instead of a straight run.
 
-**Level 2 summary (observed):** 29 attempts, 18 deaths across S1–S5. By stage (attempts / deaths):
+**Level 2 summary (observed):** 28 attempts, 18 deaths across S1–S5. By stage (attempts / deaths):
 
 | Stage | Attempts | Deaths |
 |---|---|---|
@@ -223,7 +219,7 @@ Each record uses the fields the user asked for in Phase 4.1. **Our upgrade** is 
 | S2 | 15 | 12 |
 | S3 | 3 | 2 |
 | S4 | 3 | 1 |
-| S5 | 5 | 1 |
+| S5 | 4 | 1 |
 
 Level 1 removed floor. Level 2's theme is **hazards that move toward or with the player**:
 - spikes slide, creep and retreat (S1, S2);
@@ -233,6 +229,112 @@ Level 1 removed floor. Level 2's theme is **hazards that move toward or with the
 The S2 → S3 → S4 → S5 order alternates two lessons: "read each hazard" (S2, S3) and "don't hesitate" (S4). S5 combines them with a direction reversal: the shelter is behind the player.
 
 Curve observation: S2 is the hardest stage of the level by far (D5, between a D3 and a D4). We should smooth that spike in our curve.
+
+### Level 3 — "the block has a mind" (Phase 4.1 records)
+
+New palette. Every stage uses the same room family and one new object: a **solid block that rises out of the floor or wall and moves**. It changes role across the level: blocker, pusher, step, lift, wall, landing-spot blocker.
+
+**L3 S1 — "the pillar that pushes back"** (cleared)
+- **Mechanic / trap type:** a pillar rises from the floor and becomes a pusher.
+- **Layout (in words):** wide room, one 1-tile shaft mid-floor, door on the far side. The shaft is the only visible hazard.
+- **Trigger (observed):**
+  - As the player lands after jumping the shaft, a pillar rises about one tile ahead: two tiles tall in about 0.2 s, too tall to jump.
+  - About a second later it slides back toward the shaft, pushing the player in.
+  - It then sinks into the floor at the shaft's edge and does not return.
+- **Surprise:** the honest hazard is cleared, and the floor beyond it attacks.
+- **Solution:** after landing, jump straight back over the shaft and wait for the pillar to slide and sink, then cross again.
+- **Attempts / deaths:** 2 attempts, 1 death. **D3.**
+- **Strengths:** teaches "retreat to advance" in one clean beat; the pillar's motion is readable.
+- **Weaknesses:** the reaction window after landing is short, so the first death is near-certain. Once seen, it is trivial.
+- **Our upgrade:** keep the retreat, but make the safe spot to retreat to non-obvious (for example a ledge that only appears once the pusher starts moving), so the second try still needs thought.
+
+**L3 S2 — "the floor opens and the wall follows"** (cleared)
+- **Mechanic / trap type:** a pit opens ahead plus a block that rises behind and pushes.
+- **Layout (in words):** the same room as S1 with the shaft gone: a flat floor, seemingly a reward.
+- **Trigger (observed):**
+  - When the player reaches about two-thirds of the way to the door, a pit opens one tile ahead and grows to two tiles within about 0.15 s.
+  - At the same moment a block rises behind the player (where S1's shaft was) and later slides toward the pit, pushing anyone who waits at the edge.
+- **Surprise:** after S1, the flat floor looks safe. The pit's growth makes an early jump land in its far half.
+- **Solution:** keep running and take off at the very edge of the two-tile pit (a window of about 60 ms at full speed).
+- **Attempts / deaths:**
+  - a1: walked in;
+  - a2: jumped early, before the pit finished growing;
+  - a3: stopped at the edge and was pushed in;
+  - a4: cleared.
+
+  4 attempts, 3 deaths. **D4.**
+- **Strengths:** callback to S1 (the shaft position becomes the pusher's origin). Two threats force a single answer: go late, but don't stop.
+- **Weaknesses:** the late-takeoff window is very tight for touch controls. The pusher behind is barely visible because the player looks forward.
+- **Our upgrade:** widen the takeoff window, and make the growing pit itself the readable cue (it grows at a visible speed). Have the pusher make a sound or shake so it is noticed.
+
+**L3 S3 — "one block, three jobs"** (cleared)
+- **Mechanic / trap type:** a single block that pushes back, then charges forward, then serves as a step.
+- **Layout (in words):** a shaft right behind spawn and a visible two-tile pit before the door.
+- **Trigger (observed / *inferred*):**
+  - As the player starts walking, a one-tile block rises just ahead and slides toward spawn, shoving the player into the shaft behind.
+  - The block parks at the shaft's edge. When the player passes about the middle of the room, it charges forward at about three times walking speed, shoves the player toward the pit and parks against the pit's edge. *Inferred: a position trigger; standing short of it, the block waits.*
+- **Surprise:** the threat comes from behind twice, from the same object, in opposite directions.
+- **Solution:**
+  1. Jump the block at once.
+  2. Jump again as it charges (it is one tile tall, so it passes under).
+  3. Climb onto it where it parks.
+  4. Jump the two-tile pit from its top; the extra height makes the jump comfortable.
+- **Attempts / deaths:** 5 attempts, 4 deaths (the first run continued through a respawn and died twice; one probe stopped short of the trigger). **D5.**
+- **Strengths:** the best design of the batch so far. One object teaches three verbs, and the threat itself becomes the solution (the step).
+- **Weaknesses:** the charge is fast and from behind (off-attention), so the first two deaths feel cheap. Some timing tightness.
+- **Our upgrade:** keep "the hazard becomes the tool", but announce the charge (a wind-up shake). Let the step be used in more than one way (for example it also blocks something).
+
+**L3 S4 — "ride the trap"** (cleared)
+- **Mechanic / trap type:** a pusher block that becomes a moving platform across an impossible gap.
+- **Layout (in words):** a low ledge, a gap about ten tiles wide with no visible way across, and the door on a higher ledge.
+- **Trigger (observed):**
+  - Near the edge, a two-tile-wide, one-tile-tall block rises behind the player and pushes them off.
+  - It then floats across the gap at slower than walking speed, low enough to pass *under* the door ledge, which would scrape a rider off.
+- **Surprise:** the "impossible" gap is solved by the thing that tried to kill you.
+- **Solution:** hop straight up as it arrives, ride it, and jump up to the door ledge before it slides under.
+- **Attempts / deaths:** 2 attempts, 1 death. **D3.**
+- **Strengths:** a great reveal. It builds directly on S3's lesson (blocks are tools), and the ride ends with a timed exit.
+- **Weaknesses:** once understood, the ride is passive (several seconds of waiting).
+- **Our upgrade:** make the ride active, for example a short obstacle to duck or jump on the way, or a second platform to switch to, and keep the timed exit.
+
+**L3 S5 — "the wall behind, the pillar ahead"** (cleared)
+- **Mechanic / trap type:** a closing wall, plus a pillar that blocks the landing spot.
+- **Layout (in words):** a mirrored room. The player starts far from the door, and a two-tile shaft guards the door.
+- **Trigger (observed):**
+  - A full-height wall advances from behind the player at a little faster than walking speed and stops just past the shaft, leaving a strip about one tile wide.
+  - When the player reaches the shaft edge, a pillar shoots up on the *far* side of the shaft, exactly where a jump would land. It sinks about 0.7 s later and does not return.
+- **Surprise:** the run-and-jump the wall demands is exactly what the pillar punishes.
+- **Solution:** walk to the edge and stop, let the pillar rise and sink while the wall closes, then use the small strip for a run-up and jump.
+- **Attempts / deaths:**
+  - a1: a plain early takeoff;
+  - a2 and a3: hit the pillar;
+  - a4: stopped at the edge, waited, and cleared.
+
+  4 attempts, 3 deaths. **D5.**
+- **Strengths:** a good finale. It combines "keep moving" (the wall) with "stop and wait" (the pillar), and the wall's stopping point is exactly the safe spot.
+- **Weaknesses:** the pillar is invisible in the moment of the jump (the player is mid-air when it appears), so the first encounter is a gotcha. The strip run-up is tight.
+- **Our upgrade:** telegraph the landing-blocker one beat earlier (a crack or dust), and give the closing wall a second purpose (for example it pushes a block that becomes the bridge).
+
+**Level 3 summary (observed):** 17 attempts, 12 deaths. By stage (attempts / deaths):
+
+| Stage | Attempts | Deaths |
+|---|---|---|
+| S1 | 2 | 1 |
+| S2 | 4 | 3 |
+| S3 | 5 | 4 |
+| S4 | 2 | 1 |
+| S5 | 4 | 3 |
+
+Level 3's theme is **moving solid blocks**. The arc runs:
+1. a blocker that pushes back (S1);
+2. a pusher plus a pit (S2);
+3. a pusher that becomes a step (S3);
+4. a pusher that becomes a lift (S4);
+5. a closing wall plus a landing blocker (S5).
+
+The best idea of the level is **"the trap is the tool"** (S3, S4). Its weakest point is threats from behind with no warning.
+
+Curve: D3, D4, D5, D3, D5. S4 is a deliberate breather after S3.
 
 ### Meta observations (observed)
 
