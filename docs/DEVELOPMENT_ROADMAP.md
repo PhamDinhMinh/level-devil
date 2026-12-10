@@ -7,8 +7,10 @@
 | **2.1 · Review, polish & flat UI** | Code review fixes (player/trap tween lifecycle, save hardening, runner modals and Back, active play time), Stage 03 take-off window, flat UI in Godot and Pencil, cold-start instrumentation, long-session QA | **Done**, merged into `main` on 2026-12-10. One Android phone used for smoke QA. See [PHASE_2_1_REVIEW_REPORT.md](PHASE_2_1_REVIEW_REPORT.md) |
 | **3 · Meta & UI** | Navigation, Splash → Main Menu, World Overview, Adventure Map (JSON-driven, 10 worlds / 200 nodes), Level Card, progression and World Complete, tabbed Settings, language picker, app icon (1B approved and applied) | **Implementation complete.** Merged into `main` on 2026-12-10, tag `phase-3-complete`. QA and artwork items are deferred (see [Phase 3 deferred items](#phase-3-deferred-items)). See [PHASE_3_IMPLEMENTATION_REPORT.md](PHASE_3_IMPLEMENTATION_REPORT.md) |
 | **4.0 · Gameplay research, trap engine & level pipeline** | Reference research on the phone, trap engine v2 (+6 traps, catalog), level / stage schema v2, validator and tools, solution bot, D1–D7 difficulty, Pencil production templates (board 36), World 01 content plan (95 stage concepts), engine-issue reproductions, Android QA | **Done on branch `feat/level-production-foundation`, waiting for the user's review.** Not merged into `main`. See [PHASE_4_0_IMPLEMENTATION_REPORT.md](PHASE_4_0_IMPLEMENTATION_REPORT.md) |
-| 4.1 · Level 001 redesign + Levels 002–005 | **Scope changed 2026-12-10:** full redesign of Level 001 (the current one is a prototype that validated the systems) and Levels 002–005: **25 stages**. New Pencil boards, validator and bot gates, device playtest, save compatibility for Level 001. Candidate items, to confirm: World 01 palette / art, compact Level Card | Not started. Waiting for the user's go-ahead |
-| 4.2+ · World 01 completion | Levels 006–020 from the content plan, remaining World 01 traps, World 01 artwork, audio, Control Layout editor / Quick Settings | Not started |
+| 4.1 · Batch 1: Level 001–005 | **Workflow (user, 2026-12-10):** <br>1. play every stage of reference L1–L5 on the phone (25 stages if 5 per level; 19 still to do);<br>2. analyse each stage;<br>3. propose an upgraded version of each;<br>4. design 25 new stages in Pencil for **approval**;<br>5. build in Godot only after approval;<br>6. automated tests plus a phone playtest;<br>7. polish, commit, push.<br>Level 001 is fully redesigned (the current one is a prototype). First task: better ADB control and observation tools | Not started. Waiting for the user's go-ahead |
+| 4.2 · Batch 2: Level 006–010 | Same workflow with reference L6–L10 | Not started |
+| 4.3 · Batch 3: Level 011–015 | Same workflow with reference L11–L15 | Not started |
+| 4.4 · Batch 4: Level 016–020 | Same workflow with reference L16–L20; World 01 artwork, audio, Control Layout editor / Quick Settings planned alongside the batches | Not started |
 | 5 · Scale-out | Worlds 02–10 content (levels 021–200), remaining locales, tablet assets | Not started |
 | 6 · Release prep | Store assets, package / bundle ID decision, privacy, performance and device QA | Not started |
 
@@ -92,7 +94,16 @@ Phase 3 is complete as implementation. These items are deferred, not done:
 
 ## Phase 4.1 entry criteria
 
-- [x] Scope set by the user (2026-12-10): Level 001 redesign + Levels 002–005, 25 stages. Plan: [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md#phase-41-scope-changed-by-the-user-on-2026-12-10).
+- [x] Strategy set by the user (2026-12-10): batches of 5 levels, Research → Design → Implementation → QA. Details: [REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §0, plan: [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md) (all concepts are drafts).
 - [ ] Phase 4.0 reviewed by the user.
 - [ ] The user asks to start Phase 4.1.
-- [ ] Level 001 redesign brief turned into Pencil boards and approved.
+
+## Phase 4.1 gates (batch 1)
+
+- [ ] ADB control and observation tools improved (on-device key timing, faster timestamped capture, attempt log).
+- [ ] All stages of reference L1–L5 played and recorded. None skipped or assumed; any stage that is too hard is escalated to the user.
+- [ ] Per-stage analysis and upgrade proposals written.
+- [ ] 25 stages designed in Pencil and **approved by the user**.
+- [ ] Approved stages built in Godot; `validate_levels` 0 errors; bot clears every stage; suites green.
+- [ ] Phone playtest; save compatible (Level 001 completion kept).
+- [ ] Polished, committed and pushed.

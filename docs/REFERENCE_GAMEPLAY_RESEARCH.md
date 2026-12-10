@@ -1,4 +1,6 @@
-# Reference Gameplay Research — Phase 4.0 (M1)
+# Reference Gameplay Research
+
+Phase 4.0 (M1) pilot, and the per-batch research strategy from Phase 4.1 onward (§0).
 
 The reference is the published mobile game *Level Devil* (package `com.unept.leveldevil`, v1.5.1), played on the QA phone (OPPO CPH1933, Android 11).
 
@@ -9,6 +11,72 @@ It deliberately does **not** record:
 - artwork, audio, characters or level data.
 
 Every stage we build must be an original layout that uses our own trap engine (see [TRAP_CATALOG.md](TRAP_CATALOG.md)). Rule 4 below is the guard against cloning.
+
+## 0. Research strategy from Phase 4.1 (decided by the user, 2026-12-10)
+
+Phase 4.0 researched a few stages and then planned the whole world from them. That approach is **replaced**. From Phase 4.1, content is produced in **batches of 5 levels**, and every batch starts with full research of the matching reference levels.
+
+### 0.1 Batch workflow
+
+| Step | Work | Gate |
+|---|---|---|
+| 1 Research | Play **every** stage of the matching 5 reference levels on the phone. If each level has 5 stages, that is 25 stages. Record the real stage count if it differs | Every stage cleared, or escalated to the user (§0.4). No stage skipped, no gameplay assumed |
+| 2 Analysis | Per stage: gameplay, trap mechanics, how it is beaten, difficulty, surprise (template §0.2) | Analysis table complete for all stages of the batch |
+| 3 Upgrade proposal | For each reference stage, an upgraded design idea for our game (§0.3) | — |
+| 4 Pencil design | 25 new stage boards (initial state, triggered state, trap sequence, intended route, difficulty, notes), from the board 36 templates | **User approval required** |
+| 5 Godot | Build the approved stages only (schema v2 data, templates, traps) | Starts only after step 4 is approved |
+| 6 QA | `validate_levels` 0 errors, solution bot, test suites, device playtest on the phone | All green; playtest notes recorded |
+| 7 Polish | Fixes from QA, docs, commit and push | — |
+| 8 Next batch | Same workflow for the next 5 levels | — |
+
+Batches: Phase 4.1 = reference L1–L5 → our Level 001–005; Phase 4.2 = L6–L10 → 006–010; Phase 4.3 = L11–L15 → 011–015; Phase 4.4 = L16–L20 → 016–020. Later worlds follow the same pattern.
+
+### 0.2 Per-stage research record
+
+Every reference stage gets one row with these fields. Positions are described in words (for example "one tile before the door"), never as measured coordinates.
+
+| Field | Content |
+|---|---|
+| Stage | Reference level and stage (e.g. L3 S2) |
+| Goal and conceptual layout | What the player must do; the room in words |
+| Traps (observed) | What happens, in order |
+| Trigger and timing | What fires each trap (proximity, jump, landing, direction, time), and roughly when; *inferred* rules marked as such |
+| Solution (observed) | The route and timing that cleared it |
+| Attempts / deaths | Real counts from the session |
+| Difficulty | Our D1–D7 estimate |
+| Surprise | What the first attempt gets wrong and why it feels fair or unfair |
+| Evidence | Contact-sheet file names in the session folder (not committed if they show reference art) |
+
+### 0.3 Upgrade rules (for steps 3–4)
+
+- Each of our stages must be **more creative, more surprising and more challenging** than its reference stage, while still fitting the difficulty curve in [DIFFICULTY_SYSTEM.md](DIFFICULTY_SYSTEM.md) (no jump of more than one tier between neighbouring stages; onboarding stays gentle).
+- The reference contributes **mechanics and lessons only**. Our stage has its own layout, solution and trap chain. Typical upgrades:
+  - a second beat after the expected one;
+  - a verb condition (`zone_require`) or direction rule;
+  - a delay or chain the reference does not use;
+  - a reversal of the lesson the previous stage taught.
+- **Never copied:** layout, coordinates, artwork, audio, characters or level data. The anti-clone rules in §6 apply to every stage, and the validator's similarity check runs across our own stages.
+
+### 0.4 When control or observation is hard
+
+- **Improve the tools first**, before giving up on a stage. Planned improvements over the M1 tooling:
+  - run the whole key script **on the device** (one shell process with on-device timing) instead of timing each step through adb, to cut the ±50 ms jitter;
+  - timestamp every captured frame, and capture at a reduced size so the rate rises above 4 fps;
+  - keep a per-attempt log (script, outcome, frame sheet) so timing can be tuned from evidence;
+  - fine timing steps (for example 10 ms) and scripted retries for frame-tight jumps.
+- **No skipping, no assuming.** A stage that has not been played is recorded as "not yet researched", never described from guesswork.
+- **Ask the user for help.** If a stage still cannot be cleared with the improved tools, the user is told which stage it is, what was tried and how many attempts it took, so that they can play it by hand. Their observations are recorded as "played by the user".
+- The rules from M1 stay in force: no root, no APK extraction, no progress reset, ads closed with their own close button, nothing bought, and no rewarded skip.
+
+### 0.5 Batch 1 status (reference L1–L5, before Phase 4.1)
+
+| Reference level | Stages researched | Status |
+|---|---|---|
+| L1 | S1–S5 | Cleared in M1 (§2) |
+| L2 | S1 cleared; S2 attempted (8 deaths); S3–S5 not played | Incomplete |
+| L3–L5 | none | Not yet researched |
+
+So batch 1 still needs **19 stages**: L2 S2–S5 and all of L3–L5 (assuming 5 stages per level). Phase 4.1 starts with the tooling improvements in §0.4, then this research.
 
 ## 1. Method
 
@@ -24,7 +92,7 @@ Every stage we build must be an original layout that uses our own trap engine (s
 
 - **Input timing jitter.** Key timing goes through `sleep` in an adb shell, which gives roughly ±50 ms of jitter. Real thumbs would do better on frame-tight jumps, so the attempt counts are **higher than a skilled human's**, especially on L2 S2.
 - **Coarse capture.** 4 fps is enough to see what a trap does, but not its exact timing in frames. Durations below are estimates.
-- **Scope reached: 7 stages cleared, 1 stage attempted (8 deaths, not cleared).** The spec asked for at least 20 stages "if device and progress conditions allow". Progress stalled on L2 S2, and continuing would have cost several more hours of jittery input. I stopped there and moved on to the engine work instead of pretending to have covered more. The patterns below are already enough to drive the World 01 trap set. A further session can extend the table; the tooling is committed.
+- **Scope reached in M1: 7 stages cleared, 1 stage attempted (8 deaths, not cleared).** *(Superseded: from Phase 4.1, stopping early is not allowed; see §0.4.)* The spec asked for at least 20 stages "if device and progress conditions allow". Progress stalled on L2 S2, and continuing would have cost several more hours of jittery input. I stopped there and moved on to the engine work instead of pretending to have covered more. The patterns below are already enough to drive the World 01 trap set. A further session can extend the table; the tooling is committed.
 
 ## 2. Per-stage analysis
 

@@ -169,9 +169,10 @@ See [PHASE_4_0_TEST_REPORT.md](PHASE_4_0_TEST_REPORT.md).
 | 2026-12-10 | Permission to press CONTINUE on the reference game's terms dialog during M1 research |
 | 2026-12-10 | Pencil file saved by the user (Cmd+S) with board 36 |
 | 2026-12-10 | **Phase 4.1 scope changed:** full redesign of Level 001 (the current one is a prototype) and Levels 002–005, 25 stages. Roadmap and content plan updated |
+| 2026-12-10 | **Production strategy changed:** batches of 5 levels, each starting with full research of the matching reference levels (Research → Pencil design with approval → Godot → QA). The 95-concept plan is a draft only. Roadmap, research doc and content plan updated |
 | Pending | World 01 palette option (A / B / C) before any art is produced |
 | Pending | Compact Level Card for short screens (Phase 4.1) |
-| Pending | Go-ahead for Phase 4.1 (Level 001 redesign + Levels 002–005) |
+| Pending | Go-ahead for Phase 4.1 (batch 1: research reference L1–L5, then design Level 001–005) |
 
 ## 6. Pencil file
 

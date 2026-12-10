@@ -1,19 +1,37 @@
 # World 01 — Green Kingdom: Content Plan (Levels 001–020)
 
-**Status: plan only (Phase 4.0).** No new level is built in this phase. Production starts in Phase 4.1 after review, using [LEVEL_PRODUCTION_GUIDE.md](LEVEL_PRODUCTION_GUIDE.md).
+> **Status: DRAFT.** Updated 2026-12-10 for the user's new strategy. The 95 stage concepts and the Level 001 brief below were written in Phase 4.0 from a 7-stage pilot study. They are **drafts only**: each batch of 5 levels is now designed from full research of the matching reference levels ([REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §0). Any concept here may be changed or replaced completely by that research.
 
-Every concept uses a trap that **exists today** in [TRAP_CATALOG.md](TRAP_CATALOG.md) (or an engine feature: delay, chains, zone conditions). Nothing here waits on new engine work.
+## How this plan is used from Phase 4.1
+
+Workflow for every batch: Research → Analysis → Upgrade proposal → Pencil design (**user approval**) → Godot → QA (automated + phone) → Polish, commit and push.
+
+| Batch | Our levels | Reference researched first | Phase |
+|---|---|---|---|
+| 1 | 001–005 (Level 001 fully redesigned; the current one is a prototype) | L1–L5, all stages | 4.1 |
+| 2 | 006–010 | L6–L10 | 4.2 |
+| 3 | 011–015 | L11–L15 | 4.3 |
+| 4 | 016–020 | L16–L20 | 4.4 |
+
+For each batch, this document gets a **final** section per level that replaces the draft: the reference stage it upgrades, and for each of our stages:
+- what is new (layout, solution, trap chain);
+- why it is more surprising and harder;
+- its D tier on the curve.
+
+Draft concepts that the research does not support are deleted, not kept for the sake of it.
+
+Every concept uses a trap that **exists today** in [TRAP_CATALOG.md](TRAP_CATALOG.md) (or an engine feature: delay, chains, zone conditions). If the research shows a mechanic the engine lacks, the batch adds it to the trap engine before the Pencil design is approved.
 
 Layouts are described conceptually. They are original and follow the anti-clone rules in [REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §6.
 
-## Phase 4.1 scope (changed by the user on 2026-12-10)
+## Phase 4.1 scope (batch 1, changed by the user on 2026-12-10)
 
 Phase 4.1 builds **25 stages**:
 
 | Level | Work in Phase 4.1 | Stages |
 |---|---|---|
 | L001 | **Full redesign.** The current Level 001 is a prototype that validated the player, trap engine, schema, bot and save; it is not the shipping Level 001 | 5 new |
-| L002–L005 | Build from the concepts below | 20 |
+| L002–L005 | Design from the batch 1 research (the drafts below are a starting point only) | 20 |
 | L006–L020 | Plan only, unchanged; not built in Phase 4.1 | — |
 
 Rules for the Level 001 redesign:
@@ -28,7 +46,7 @@ Rules for the Level 001 redesign:
 **Teaching goal:** move, jump, die and respawn instantly; the world reacts to you, and the exit is not always where it seems.
 **Level tags:** onboarding, controls, respawn, exit_trick
 
-The concepts below are a **draft brief**; final beats are decided on new Pencil boards at the start of Phase 4.1.
+The concepts below are a **draft brief**, written before the reference L1 was re-studied for batch 1. The final Level 001 is designed from that research, then drawn on new Pencil boards for approval.
 
 | St | Role | Trap | Concept | Wrong move → counterplay | D | Tags |
 |---|---|---|---|---|---|---|
@@ -317,8 +335,8 @@ Columns:
 ## Production notes
 
 - **Count:** 19 levels × 5 = **95 stage concepts** for L002–L020, plus the 5-stage L001 redesign brief. The rows marked "—" in L014–L018 share the level's goal; each needs a detailed beat on its Pencil board before it is built.
-- **Phase 4.1 (25 stages):** L001 redesign first (it sets the onboarding baseline), then L002–L004 (Phase 2 traps plus `shifting_gap`), then L005 (`collapse_wave`, chest node).
-- **Later phases:** L006–L020, in order; L006–L010 need the other new Phase 4.0 traps.
+- **Phase 4.1 (25 stages):** research of reference L1–L5 first; then all 25 stages designed in Pencil and approved together; then built (Level 001 first, since it sets the onboarding baseline).
+- **Later phases:** one batch of 5 levels per phase (4.2–4.4), same workflow.
 - **Every built level must pass:** `validate_levels` (0 errors), suite 19 (bot), and a device playtest against `expected_deaths`.
 - **Similarity:** `SIMILAR_STAGE` warnings are expected within a level (same mechanic by design). Across levels they must be explained, or the stage re-themed.
 
