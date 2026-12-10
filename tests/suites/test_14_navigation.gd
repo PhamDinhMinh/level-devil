@@ -213,10 +213,11 @@ func test_navigation_stress_100_cycles() -> void:
 		check(samples[-1] - samples[1] <= 40, "object count flat across cycles", samples)
 
 
-## Phase 2.1 open item "RefCounted left at exit": Godot keeps one internal loader token per
-## distinct path ever loaded in the background (seen as "RefCounted" leaks at exit), even when
-## the request is fetched properly. It is bounded by the number of distinct paths — repeating
-## the same background loads must not grow the object count.
+## Phase 2.1 open item "RefCounted left at exit". Phase 4.0 narrowed it with a project-free
+## reproduction (tools/repro/threaded_preload_token): Godot 4.7.2 leaks one internal LoadToken
+## when a script whose constant preload()s another resource is first loaded on a loader thread
+## (here OneWayPlatform via l001/s02). It is bounded by such scripts, not by paths or stages;
+## repeating the same background loads must not grow the object count.
 func test_threaded_load_tokens_bounded() -> void:
 	var paths := ["res://scenes/stages/l001/s02.tscn", "res://scenes/stages/l001/s03.tscn"]
 	var counts: Array = []
@@ -235,6 +236,72 @@ func test_threaded_load_tokens_bounded() -> void:
 	Assets.warm(paths[0], "PackedScene")
 	Assets.release(paths[0])
 	eq(ResourceLoader.load_threaded_get_status(paths[0]), ResourceLoader.THREAD_LOAD_INVALID_RESOURCE, "released request is gone")
+
+
+## Phase 4.0 §14 "SettingsScreen reuse": Settings is built fresh on every open (cheap, always
+## matches the live locale) and freed on close. 100 open / tab / close cycles on the map must not
+## grow objects, nodes or Locale signal connections, and never stack a second instance.
+func test_settings_open_close_100_cycles_no_growth() -> void:
+	await _go(&"adventure_map", {"world": 1})
+	var m := _screen() as AdventureMap
+	await frames(5)
+	var conn0 := Locale.locale_changed.get_connections().size()
+	var obj0 := Performance.get_monitor(Performance.OBJECT_COUNT)
+	var node0 := Performance.get_monitor(Performance.OBJECT_NODE_COUNT)
+	var samples: Array = []
+	var stacked := 0
+	for i in 100:
+		m.settings_btn.pressed.emit()
+		await frames(1)
+		var sc := m.top_modal() as SettingsScreen
+		if sc == null or m.modal_count() != 1:
+			stacked += 1
+		else:
+			sc.tab_buttons[SettingsScreen.TABS[i % SettingsScreen.TABS.size()]].pressed.emit()
+		m.handle_back()
+		await frames(2)
+		if i % 20 == 19:
+			samples.append(Performance.get_monitor(Performance.OBJECT_COUNT))
+	await frames(3)
+	metric("settings_cycle_object_samples", samples)
+	eq(stacked, 0, "exactly one Settings open per tap")
+	eq(m.modal_count(), 0, "no Settings left open")
+	eq(Locale.locale_changed.get_connections().size(), conn0, "Locale connections released")
+	check(Performance.get_monitor(Performance.OBJECT_NODE_COUNT) - node0 <= 5, "no node growth", Performance.get_monitor(Performance.OBJECT_NODE_COUNT) - node0)
+	check(samples[-1] - samples[0] <= 20, "object count flat across cycles", samples)
+	check(Performance.get_monitor(Performance.OBJECT_COUNT) - obj0 <= 40, "no object growth over 100 cycles", Performance.get_monitor(Performance.OBJECT_COUNT) - obj0)
+
+
+## Phase 4.0 §14: background loads must not grow with the stage count. 1,000 distinct stage
+## paths (copies of l001/s02 in user://) are warmed, fetched, instanced and dropped one by one,
+## as LevelRunner does (warm, then a fetch that waits for the worker); the object count must stay flat and no request may stay registered.
+func test_threaded_loads_flat_across_1000_stage_paths() -> void:
+	var src := FileAccess.get_file_as_string("res://scenes/stages/l001/s02.tscn")
+	var dir := "user://scale_stages"
+	DirAccess.make_dir_recursive_absolute(dir)
+	var counts: Array = []
+	var left := 0
+	for i in 1000:
+		var p := "%s/s%04d.tscn" % [dir, i]
+		var f := FileAccess.open(p, FileAccess.WRITE)
+		f.store_string(src.replace("l001_s02", "scale_%04d" % i))
+		f.close()
+		Assets.warm(p, "PackedScene")
+		var ps := Assets.fetch(p) as PackedScene   # load_threaded_get waits for the worker
+		if ps == null:
+			left += 1
+		else:
+			ps.instantiate().free()
+		if ResourceLoader.load_threaded_get_status(p) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			left += 1
+		DirAccess.remove_absolute(p)
+		if i % 100 == 0 or i == 999:
+			await frames(1)
+			counts.append(Performance.get_monitor(Performance.OBJECT_COUNT))
+	DirAccess.remove_absolute(dir)
+	metric("load_1000_object_counts", counts)
+	eq(left, 0, "every stage loaded and no request left registered")
+	check(counts[-1] - counts[1] <= 10, "object count flat across 1,000 stage paths", counts)
 
 
 ## §20: PerfTrace keeps its marks only until its one-time report, at most MARK_CAP, so a long

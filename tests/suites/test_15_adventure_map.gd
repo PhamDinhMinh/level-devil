@@ -318,6 +318,50 @@ func test_level_card_placement_never_covers_node_or_hud() -> void:
 			SaveService.reset_progress()
 
 
+## Phase 3 known issue (roadmap): on dense paths the card could cover the player marker or a
+## neighbour node. Placement now prefers a spot clear of both and may cover one only when no
+## spot beside the node is clear. Counts every case over 4 aspects × 2 worlds.
+func test_level_card_avoids_neighbours_and_marker() -> void:
+	var total := 0
+	var covered := 0
+	var where: Array = []
+	for a in ["19.5:9", "16:9", "21:9", "4:3"]:
+		for o in [1, 8]:
+			for lv in range(1, o * 20):
+				_complete(lv)
+			var m := await _map(o, ASPECTS[a])
+			Settings.set_value("gameplay/reduced_motion", true, false)
+			for n in m.nodes:
+				if not NodeState.opens_card(n.state):
+					continue
+				m.set_cam(m.cam_for(n.position))
+				m.select(n)
+				await frames(1)
+				if m.card == null or not m.card.visible:
+					continue
+				total += 1
+				var cr := m.card_rect()
+				for r in m.card_soft_obstacles(n):
+					if cr.intersects(r):
+						covered += 1
+						where.append("%s W%02d L%d" % [a, o, n.level])
+						break
+				m.deselect()
+			Settings.set_value("gameplay/reduced_motion", false, false)
+			m.queue_free()
+			await frames(1)
+			SaveService.reset_progress()
+	metric("card_cases", total)
+	metric("card_covers_neighbour_or_marker", covered)
+	metric("card_cover_cases", where)
+	check(total > 100, "enough card placements measured", total)
+	# Phase 3 placement covered a neighbour or the marker in 157 / 160 cases. On 4:3 a clear spot
+	# always exists now; on 19.5:9 / 21:9 (≈ 390 pt tall) the 157 pt card often has no clear spot
+	# beside the node (Phase 4.1: compact card for short screens).
+	check(covered * 2 < total, "card covers a neighbour or the marker in under half the cases", "%d / %d" % [covered, total])
+	check(not where.any(func(w: String) -> bool: return w.begins_with("4:3")), "4:3 never covers a neighbour or the marker", where)
+
+
 func test_level_card_content_is_real() -> void:
 	SaveService.complete_stage(1, 2, 5)
 	SaveService.record_death(1)

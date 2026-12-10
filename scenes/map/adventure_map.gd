@@ -738,9 +738,11 @@ func _ease_then_place(target: Vector2) -> void:
 	has_target = true
 
 
-## Puts the card beside the selected node: right → left → above → below, the first spot fully
-## inside the safe area, clear of the HUD buttons and not overlapping the node. Returns false
-## (card hidden) when nothing fits at the current camera position.
+## Puts the card beside the selected node, the first spot fully inside the safe area, clear of
+## the HUD buttons and not overlapping the node. Pass 1 also keeps the neighbour nodes and the
+## player marker visible (sides, then diagonals, then offset above / below); pass 2 (the Phase 3
+## rule: right → left → above → below) accepts covering them when nothing else fits. Returns
+## false (card hidden) when nothing fits at the current camera position.
 func place_card() -> bool:
 	if card == null or selected == null:
 		return false
@@ -748,24 +750,51 @@ func place_card() -> bool:
 	var sz := card.size
 	var nb := map_to_screen_rect(selected.bounds()).grow(8.0)
 	var c := nb.get_center()
-	var cands := [
-		Vector2(nb.end.x + 4, c.y - sz.y / 2.0),
-		Vector2(nb.position.x - 4 - sz.x, c.y - sz.y / 2.0),
-		Vector2(c.x - sz.x / 2.0, nb.position.y - 4 - sz.y),
-		Vector2(c.x - sz.x / 2.0, nb.end.y + 4),
+	var right := nb.end.x + 4
+	var left := nb.position.x - 4 - sz.x
+	var above := nb.position.y - 4 - sz.y
+	var below := nb.end.y + 4
+	var sides := [
+		Vector2(right, c.y - sz.y / 2.0), Vector2(left, c.y - sz.y / 2.0),
+		Vector2(c.x - sz.x / 2.0, above), Vector2(c.x - sz.x / 2.0, below),
 	]
+	var extra := [
+		Vector2(right, above + sz.y * 0.5), Vector2(right, below - sz.y * 0.5),
+		Vector2(left, above + sz.y * 0.5), Vector2(left, below - sz.y * 0.5),
+		Vector2(right, above), Vector2(right, below), Vector2(left, above), Vector2(left, below),
+		Vector2(nb.position.x, above), Vector2(nb.end.x - sz.x, above),
+		Vector2(nb.position.x, below), Vector2(nb.end.x - sz.x, below),
+	]
+	var soft := card_soft_obstacles(selected)
 	var area := safe_rect().grow(-4.0)
-	for p in cands:
-		var r := Rect2(p, sz)
-		# Slide vertically / horizontally inside the area before giving up on a side.
-		r.position.y = clampf(r.position.y, area.position.y, area.end.y - sz.y)
-		r.position.x = clampf(r.position.x, area.position.x, area.end.x - sz.x)
-		if area.encloses(r) and not r.intersects(nb) and not _hits_hud(r):
+	for pass_i in 2:
+		for p in (sides + extra if pass_i == 0 else sides):
+			var r := Rect2(p, sz)
+			# Slide vertically / horizontally inside the area before giving up on a spot.
+			r.position.y = clampf(r.position.y, area.position.y, area.end.y - sz.y)
+			r.position.x = clampf(r.position.x, area.position.x, area.end.x - sz.x)
+			if not area.encloses(r) or r.intersects(nb) or _hits_hud(r):
+				continue
+			if pass_i == 0 and soft.any(func(o: Rect2) -> bool: return r.intersects(o)):
+				continue
 			card.position = r.position
 			card.visible = true
 			return true
 	card.visible = false
 	return false
+
+
+## Screen rects the card should rather not cover when the node is selected: the neighbour nodes
+## on the path (previous / next) and the player marker (Nib bubble).
+func card_soft_obstacles(n: MapNode) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var i := nodes.find(n)
+	for j in [i - 1, i + 1]:
+		if i >= 0 and j >= 0 and j < nodes.size():
+			out.append(map_to_screen_rect(nodes[j].bounds()).grow(4.0))
+	if player_marker and player_marker.visible:
+		out.append(map_to_screen_rect(Rect2(player_marker.position + Vector2(-22, -48), Vector2(44, 48))).grow(4.0))
+	return out
 
 
 func _hits_hud(r: Rect2) -> bool:
