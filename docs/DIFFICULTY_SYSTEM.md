@@ -65,7 +65,7 @@ Rules that come with it:
 | 001 The Floor Lies | D1 | D1 | D2 | D2 | D2 | 0–1 … 1–3 |
 | 002 Reactive Hazards | D2 | D2 | D3 | D3 | D3 | 1–2 … 2–5 |
 | 003 Moving Blocks | D2 | D3 | D3 | D4 | D4 | 0–2 … 3–6 |
-| 004 One Object, Multiple Meanings | D3 | D3 | D3 | D4 | D4 | 1–2 … 2–5 |
+| 004 One Object, Multiple Meanings | D3 | D3 | D3 | D4 | D4 | 1–3 … 2–5 |
 | 005 Control Rules | D3 | D3 | D4 | D4 | D5 | 1–3 … 3–8 |
 
 Notes:
@@ -76,6 +76,10 @@ Notes:
   - None is below the D-tier floors in the table above.
 - **Peak.** Only L005 s05 reaches D5. That is the top of the 005 range; nothing reaches D6.
 - **Estimator.** Built stages must still pass the estimator check. The declared tiers here are design targets.
+- **Surprise budget** (troll-first warning rule, 2026-12-10):
+  - At most one unavoidable surprise death per stage at D1–D2, and two from D3.
+  - The second try is always informed: the trap warns as it fires and leaves a memory mark.
+  - Expected deaths include the first-try troll.
 
 ## Estimator (`core/validation/difficulty_estimator.gd`)
 

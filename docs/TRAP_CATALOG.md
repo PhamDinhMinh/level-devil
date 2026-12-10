@@ -79,9 +79,19 @@ Library coverage: entries **01, 03, 04, 05, 06, 09, 11, 14, 15, 23, 24, 25**. Th
 | `pickup` | 004·1 to 004·5 (COLLECT; 004·5 BECOME_HAZARD, DRIFT, BECOME_COLLECT) |
 | `control_rule` | 005·1 (reverse), 005·2 (reverse → normal), 005·3 (REMAP → normal), 005·4 (jump scale 1.5 / 1.0 / 1.5), 005·5 (toggle lines, `flip_velocity`) |
 
+Warning rule adopted on 2026-12-10, after the user asked to keep the troll ("troll first, fair second", board 45, [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md)). Visible marks before the trigger are removed again, as TRAP_LIBRARY rule 1 requires:
+- A trap's BEFORE state looks ordinary.
+- The tell comes as the trap fires.
+- A memory mark stays after the first time.
+
 Proposals that need the user's decision:
 - **`collapse_wave` min tier D3 → D2**, only when the wave is slower than the run and the stage has a rest tile (001·4). If this is rejected, 001·4 becomes D3 and Level 001 leaves its D1–D2 range.
-- **Visible tells before the trigger** are used throughout batch 1 (cracks, grooves, rails, dust). They replace TRAP_LIBRARY rule 1 ("BEFORE looks like safe terrain") for World 01 if approved. See [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md) § Points for the Design Gate.
+- **`memory_mark`** (new shared engine piece, proposed; built only after the Design Gate):
+  - Each trap gets an optional `leave_mark` decal: cracks, groove, rail or outline.
+  - The decal appears after the trap's first trigger in a stage visit, stays across deaths and Restart, and is cleared when the stage is left.
+  - Art only: no collision, timing or physics change.
+  - It implements the "memory" part of the World 01 warning rule.
+  - Used by 10 of the 25 batch 1 stages.
 - **`moving_exit` with an off-screen first anchor** (002·5). The validator must allow it.
 
 None of the 25 stages needs a new trap script beyond the batch 1 foundation.

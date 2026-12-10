@@ -6,6 +6,10 @@ Runtime model: every trap is a `TrapDef` resource plus a trap scene under `res:/
 ## Design rules
 
 1. **Before** looks identical to safe terrain, or to a real door or checkpoint. Visual tells are reserved for safe routes.
+   - **World 01 batch 1 (2026-12-10): troll first, fair second.**
+     - The warning comes when the trap fires (crack, twitch, grind, wobble; ≥ 0.35 s at D1–D2).
+     - After the first trigger, a memory mark (`memory_mark`) stays for the rest of the stage visit.
+     - Rule lines and cues of `control_rule` stay visible while active.
 2. A trap is surprising once and then readable. After the first death the counterplay must be obvious.
 3. Early worlds use at most one new surprise per screen.
 4. Every trap fully resets on respawn (stage `reset()`), so there is no persistent "after" state across deaths unless noted.
