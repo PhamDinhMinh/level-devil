@@ -132,10 +132,10 @@ v1 best times were wall-clock times. They can be too high (pauses were counted) 
 
 ## Pending approvals and user actions
 
-1. **App icon:** **approved** on 2026-12-10: variant 1B of Concept 1, unchanged. It is applied in Godot (`application/config/icon`) and Android (launcher icons in the local `export_presets.cfg`), and checked on the CPH1933 home screen. See [BRAND_IDENTITY_PROPOSALS.md](BRAND_IDENTITY_PROPOSALS.md#official-app-icon-1b).
+1. **App icon:** **approved** on 2026-12-10: variant 1B of Concept 1, unchanged. It is applied in Godot (`application/config/icon`) and Android (launcher icons in the local `export_presets.cfg`, reproducible with `tools/setup_android_preset.py`), and checked on the CPH1933 home screen. See [BRAND_IDENTITY_PROPOSALS.md](BRAND_IDENTITY_PROPOSALS.md#official-app-icon-1b).
 2. **§17:** done on 2026-12-10: v1 best times are cleared in migration; progress and v2 saves are unchanged (see §17 above).
 3. **Pencil:** the saved file was committed in `a889d2c`. If more Pencil edits were made after that save, save again.
-4. **Branches:** `feat/godot-core-prototype` and this branch (`feat/meta-ui-adventure-map`) are pushed to `origin`. Neither is merged into `main`. Review and merge `feat/godot-core-prototype` first, then this branch.
+4. **Branches:** merged on 2026-12-10. `main` was fast-forwarded to `feat/godot-core-prototype` (Phase 2 and 2.1), then to `feat/meta-ui-adventure-map` (Phase 3), with no merge commits. Tag `phase-3-complete`. The feature branches are kept.
 5. **Real-time full test run:** done on 2026-12-10: 192 tests, 4,213 checks, 0 failed (see [PHASE_3_TEST_REPORT.md](PHASE_3_TEST_REPORT.md)).
 6. **Human playtest** of Level 001 and the menu/map flow with the debug APK.
 

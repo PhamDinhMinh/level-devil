@@ -32,7 +32,21 @@
 
 ## Steps to produce a debug APK
 
-A preset named `Android` already exists in the git-ignored `export_presets.cfg` on the development Mac (package `dev.internal.leveldevil2.debug`, output `build/level-devil-2-debug.apk`). If you're on a fresh checkout, recreate it with step 2.
+A preset named `Android` lives in the git-ignored `export_presets.cfg` (package `dev.internal.leveldevil2.debug`, output `build/level-devil-2-debug.apk`).
+
+**On a fresh clone**, create it, with the official launcher icons, from the committed template:
+
+```sh
+python3 -I tools/setup_android_preset.py           # creates export_presets.cfg, or only adds/corrects the 4 launcher_icons keys
+python3 -I tools/setup_android_preset.py --check   # report only
+```
+
+- The template is `tools/android/export_presets.template.cfg`. It has no signing data.
+- Debug builds use the editor's debug keystore.
+- On an existing preset, the script changes nothing except the four `launcher_icons/*` keys. Any keystore lines you added are kept.
+- Never put a keystore path or password in the template.
+
+Step 2 below is the manual equivalent.
 
 1. Install the export templates (about 1 GB). In the editor, use *Editor → Manage Export Templates → Download and Install*. Alternatively, download `Godot_v4.7.2-stable_export_templates.tpz`, unzip it and copy its `templates/` folder to `~/Library/Application Support/Godot/export_templates/4.7.2.stable/`.
 2. In the editor, open *Project → Export → Add… → Android*:
