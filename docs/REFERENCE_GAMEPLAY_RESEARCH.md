@@ -68,7 +68,7 @@ Every reference stage gets one row with these fields. Positions are described in
 - **Ask the user for help.** If a stage still cannot be cleared with the improved tools, the user is told which stage it is, what was tried and how many attempts it took, so that they can play it by hand. Their observations are recorded as "played by the user".
 - The rules from M1 stay in force: no root, no APK extraction, no progress reset, ads closed with their own close button, nothing bought, and no rewarded skip.
 
-### 0.5 Batch 1 status (reference L1–L5, before Phase 4.1)
+### 0.5 Batch 1 status (reference L1–L5)
 
 | Reference level | Stages researched | Status |
 |---|---|---|
@@ -76,9 +76,9 @@ Every reference stage gets one row with these fields. Positions are described in
 | L2 | S1 (M1); S2–S5 cleared in Phase 4.1 | Complete |
 | L3 | S1–S5 cleared in Phase 4.1 | Complete |
 | L4 | S1–S5 cleared in Phase 4.1 | Complete |
-| L5 | none | Not yet researched |
+| L5 | S1–S5 cleared in Phase 4.1 | Complete |
 
-So batch 1 still needs **19 stages**: L2 S2–S5 and all of L3–L5 (assuming 5 stages per level). Phase 4.1 starts with the tooling improvements in §0.4, then this research.
+All **25 stages** of batch 1 have been played and cleared (every reference level has 5 stages). The 19 stages that were missing before Phase 4.1 (L2 S2–S5 and all of L3–L5) were cleared with the QaPlay tooling in §1. No stage was skipped, no ad was used to skip, and no stage needed the user's help.
 
 ## 1. Method
 
@@ -439,6 +439,118 @@ New palette. Every stage features a **trail of small dots**. Its meaning changes
 The level's single idea is that **the same object means something different in every stage**: bait, bridge, hint, stone, mine. It is a strong framework for us, because players learn to read one object and then distrust their reading.
 
 Curve: D2, D3, D1, D4, D6. S3 is a dip, and S5 jumps two tiers.
+
+### Level 5 — "the controls lie" (Phase 4.1 records)
+
+New palette. In every stage the **rules of input change**. The room never does anything until the player presses a button, and then the button does something unexpected:
+1. reversed;
+2. reversed again, with a rhythm;
+3. the jump moves the world, not the player;
+4. the jump is a super jump;
+5. every jump flips the controls.
+
+**L5 S1 — "left is right"** (cleared)
+- **Mechanic / trap type:** reversed horizontal controls.
+- **Layout (in words):** a closed room. The player stands on a central pillar, and the door is a few tiles away on the same pillar.
+- **Trigger (observed):** none. From the first frame, the right key moves the player left.
+- **Surprise:** the first input walks the player off the far side of the pillar.
+- **Solution:** hold the opposite key to the door.
+- **Attempts / deaths:** 2 attempts, 1 death. **D2.**
+- **Strengths:** a one-beat introduction of the level theme. It is obvious after one death, and the short distance keeps that death cheap.
+- **Weaknesses:** the only lesson is learned by dying. Nothing on screen hints that input has changed.
+- **Our upgrade:** introduce the rule with no death possible (a safe first step that shows the reversal), then make the second step of the same stage the test.
+
+**L5 S2 — "reversed rhythm"** (cleared)
+- **Mechanic / trap type:** reversed controls plus four evenly spaced spike sets. The door is on the other side this time.
+- **Trigger (observed):** still reversed. A tiny tap in the wrong direction is enough to slide off the start ledge.
+- **Surprise:** the door's side has changed, so the key that S1 taught is now wrong again.
+- **Solution:** hold the key that travels toward the door and jump each set on a steady beat.
+- **Attempts / deaths:** 2 attempts, 1 death. **D3.**
+- **Strengths:** practice under the new rule. The steady rhythm lets the player focus on the reversal.
+- **Weaknesses:** no new idea after S1; plain repetition.
+- **Our upgrade:** make the repetition carry a small twist, for example one gap in the rhythm that is a beat later, so the player has to read under the remapped controls.
+
+**L5 S3 — "the button moves the spikes"** (cleared)
+- **Mechanic / trap type:** jump disabled for the player; the jump button makes **every** spike set leap instead. A hidden extra spike set appears late.
+- **Layout (in words):** a long flat floor with three visible spike sets and the door at the end. Directions are still reversed.
+- **Trigger (observed):**
+  - The player cannot jump. Every jump input was tried (keys and the on-screen button); none lifts the player.
+  - The jump button makes all spike sets leap a short moment after the press. They stay above head height for about half a second and land where they started.
+  - When the spikes land after the third press, a **fourth set** appears just before the door. It was not visible at the start.
+- **Surprise:** the player's verb is still useful but moves the world, not the player. The late set punishes relaxing at the end.
+- **Solution:** stop a short distance before each set, press jump while walking forward, and walk under the airborne spikes. Press once more before the door set.
+- **Attempts / deaths:**
+  - a1–a3: probes and one walk into real spikes before the rule was found;
+  - a4, a5: pressed too late at set 2;
+  - a6: stopped too close to set 3; the spikes lift a moment after the press;
+  - a7: died to the new set before the door;
+  - a8: cleared.
+
+  8 attempts, 5 deaths. **D5.**
+- **Strengths:** the best idea of the level, and of the batch for us: **a familiar verb with a new target**. The fourth set is a fair second beat once the rule is known.
+- **Weaknesses:**
+  - The rule is found only by trial and error, and the player may first think the game is broken.
+  - The lift delay plus reversed controls makes the spacing tight.
+  - The late set appears only after the third landing, so the first full run always dies to it.
+- **Our upgrade:** keep "the jump button moves the hazards", but show the link (the spikes twitch on every jump press from the start of the stage). Give the late set a tell, such as a crack in the floor, and drop the reversal so the stage asks one thing at a time.
+
+**L5 S4 — "super jump"** (cleared first try)
+- **Mechanic / trap type:** a fixed super jump with ceiling spikes. Controls are normal again.
+- **Layout (in words):**
+  - the player starts in a low tunnel;
+  - a tall hall follows, with spikes on the floor and rows of spikes on the ceiling;
+  - a pit about three normal jumps wide lies before the door.
+- **Trigger (observed):**
+  - The jump always rises to the ceiling, bumps, and falls, with about one second of airtime. Tapping or holding makes no difference.
+  - Inside the low tunnel the jump has no visible effect.
+- **Surprise:** the floor spikes are the obvious threat, but the ceiling rows are the real one: every jump hits the ceiling.
+- **Solution:** at the tunnel exit, jump straight up and drift forward once past the ceiling. Then place each jump so the head hits the gap between the ceiling rows, and release forward to stop before the pit. The wide pit is only passable because of the super jump.
+- **Attempts / deaths:** 1 attempt (several continued segments), 0 deaths. **D4** for a first-time human. Reading the ceiling is the skill; the tool made it easier by measuring the arc first.
+- **Strengths:** the change flips which spikes matter. The tunnel exit gives a safe test jump before any danger.
+- **Weaknesses:** with tool timing it was easy. The safe test jump makes the surprise mild.
+- **Our upgrade:** pair the changed jump with one place where it is **needed** and one where it is **dangerous**, and make the player choose which jump goes where.
+
+**L5 S5 — "every jump flips"** (cleared)
+- **Mechanic / trap type:** reversed controls that toggle on landing, over a floor cut by four narrow shafts.
+- **Layout (in words):** a flat floor broken by four one-tile shafts, the door at the end.
+- **Trigger (observed):**
+  - At the start the controls are reversed. A normal jump.
+  - After a jump, the direction usually flips when the player lands. The held key now walks the player back into the shaft just crossed.
+  - The flip happened after jumps 1, 2 and 3 in the probing run, but **not** after jump 4, in two runs. In one run it also did not happen after jump 1. The rule behind this exception was **not determined**.
+  - No on-screen cue shows the current direction.
+- **Surprise:** the key that just worked is suddenly wrong, right next to a shaft.
+- **Solution:** after each landing, stop and test the direction with a tiny tap from the middle of the segment, then jump the next shaft with the correct key. After the last shaft, the direction stayed normal.
+- **Attempts / deaths:**
+  - a1: probes, then died when the flipped key walked back into shaft 1;
+  - a2: started a jump late (timing error);
+  - a3: died after a flip at shaft 2;
+  - a4: a full scripted run cleared shafts 1–4, then the missing flip after jump 4 walked back into shaft 4;
+  - a5: no flip after jump 1;
+  - a6: a probe tap too near an edge;
+  - a7: cleared by probing every segment.
+
+  7 attempts, 6 deaths. **D6.**
+- **Strengths:** a strong finale for the theme. It turns the level's one lesson into a state the player must track.
+- **Weaknesses:**
+  - No cue for the current state. With the exception observed, it reads as random, and a memorised route can fail.
+  - The rewarded skip appeared during these deaths (not used).
+- **Our upgrade:** keep the toggling direction, but make it **deterministic and visible**: the hero turns a different colour or the arrows on the touch buttons swap. The challenge then is reaction, not guessing.
+
+**Level 5 summary (observed):** 20 attempts, 13 deaths. By stage (attempts / deaths):
+
+| Stage | Attempts | Deaths |
+|---|---|---|
+| S1 | 2 | 1 |
+| S2 | 2 | 1 |
+| S3 | 8 | 5 |
+| S4 | 1 | 0 |
+| S5 | 7 | 6 |
+
+Level 5 changes **the player, not the room**. The rooms are simple (spike sets, shafts, one pit). Each stage changes what an input does: reversed, remapped onto the hazards, amplified, toggled. It is the first level where the trap is in the control scheme.
+
+Curve: D2, D3, D5, D4, D6. S3 jumps two tiers. S4 is a breather, and S5 is the hardest stage of the batch.
+
+**Transitions (observed):** between S4 and S5, and after S5, a full-screen devil face closes over the level as the stage-change wipe. It is decoration, not a trap; idling 7.5 s on S5 fired nothing.
 
 ### Meta observations (observed)
 
