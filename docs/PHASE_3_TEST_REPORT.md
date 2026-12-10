@@ -9,12 +9,23 @@ The fixed-step and real-time runs are reported separately. A "skipped" test is r
 | Run | Command | Tests | Checks | Failed | Skipped | Exit messages |
 |---|---|---|---|---|---|---|
 | **Fixed step** (deterministic, `--fixed-fps 60`) | `tools/run_tests.sh` | 192 | 4,213 | **0** | 1 (`13_soak`, opt-in) | none |
-| **Real time** (wall-clock timings meaningful) | `TEST_TIMEOUT=3000 tools/run_tests.sh --realtime` | 192 | 4,213 | **0** | 1 (`13_soak`, opt-in) | none. Last run 2026-12-10 after the official icon 1B change, 888 s wall clock, exit 0. Expected engine errors and warnings come only from fault-injection tests (corrupt or unwritable save and settings files, failed v1 migration, save schema v99) |
+| **Real time** (wall-clock timings meaningful) | `TEST_TIMEOUT=3000 tools/run_tests.sh --realtime` | 192 | 4,213 | **0** | 1 (`13_soak`, opt-in) | Intermittent, headless only: `Parameter "t" is null` (dummy renderer `texture_2d_initialize`) and 1 dummy-texture RID at exit; see the known issue below. Last runs 2026-12-10 on `main` (`fda49c3`), 888 s wall clock, exit 0. Expected engine errors and warnings come only from fault-injection tests (corrupt or unwritable save and settings files, failed v1 migration, save schema v99) |
 | **Soak, 60 min real time** | `tools/run_tests.sh --realtime -- --suite=13_soak --soak=60` | 1 | 7 | **0** | — | 4 RefCounted (engine LoadTokens, bounded; see the performance report) |
 
 How the skip shows: without `--soak=N` the soak test records a single check, "SKIPPED (opt-in: --soak=MINUTES)". It is counted in the test total above but is not a gameplay check.
 
 **App icon 1B (2026-12-10):** the change touches only `application/config/icon`, the Android launcher icons and the files in `art/icon/`. No gameplay code changed. Fixed-step and real-time runs both pass: 192 tests, 4,213 checks, 0 failed. On the CPH1933 the app updated with its data kept, and the save still loads.
+
+**Known issue (intermittent, headless only):**
+
+- **What:** some real-time runs print `ERROR: Parameter "t" is null` at `texture_2d_initialize` (dummy renderer) as `14_navigation` starts, and one leaked `DummyTexture` RID at exit.
+- **When:**
+  - Both runs on `main` (`fda49c3`) printed it. Earlier full runs on the same code did not.
+  - It reproduces only when another suite runs first, even the 30 ms `13_soak`, and not on every run.
+  - It already happens on `d54b0b5`, before the icon change: 2 of 5 runs of `13_soak,14_navigation`. So it was not introduced by the icon or the merge.
+- **Likely source:** the lazily built `GradientTexture2D` scrim and vignette (main menu, map) in the engine's dummy renderer, while the tests open and close screens within a few frames.
+- **Impact:** every check passes, and it was not seen on the device (logcat clean).
+- **Plan:** tracked in the roadmap's deferred list. Investigate in Phase 4, for example by building the gradients as static images.
 
 The 60-minute soak ran on the code from `ab3a885`. Since then only the PerfTrace mark cap and two tests were added, and both are covered by the fixed-step run.
 

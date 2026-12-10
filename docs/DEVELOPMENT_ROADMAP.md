@@ -60,6 +60,7 @@ Phase 3 is complete as implementation. These items are deferred, not done:
 | QA | Device frame times during map drags, thermals, release cold start | Phase 6 |
 | QA | Known UI issues: Level Card can cover the player marker or a neighbour node on dense paths; the Controls tab needs a scroll on 390 pt-high screens | Phase 4 polish |
 | QA | Engine Control growth (≈ 32 B per Control, Godot 4.7.2); desktop data dir shared by debug and release | watch / upstream |
+| QA | Intermittent headless-only engine error in real-time runs (`Parameter "t" is null`, dummy texture RID at exit), pre-existing, no failed checks. See [PHASE_3_TEST_REPORT.md](PHASE_3_TEST_REPORT.md) | Phase 4 |
 | Artwork | Final map art. `art/maps/*` are AI placeholders, internal prototype only, not for store or marketing | W01–W02 in Phase 4, W03–W10 in Phase 5 |
 | Artwork | Store listing art (screenshots, feature graphic). The app icon itself is final (1B) | Phase 6 |
 | Design | Hold-to-reset, Control Layout editor, Quick Settings sheet (boards 26, 28) | Phase 4 |
