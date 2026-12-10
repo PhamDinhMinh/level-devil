@@ -86270,7 +86270,7 @@
               "fill": "#B9B0D6",
               "textGrowth": "fixed-width",
               "width": "fill_container",
-              "content": "Five proposals for approval, built from the real Nib sprite (64 × 64 pixel masters, nearest-neighbour exports). No text, no shadow, no 3D. Working title \"Level Devil 2\" is not final. Nothing here replaces the official icon until one is approved.",
+              "content": "Five proposals built from the real Nib sprite (64 × 64 pixel masters, nearest-neighbour exports). No text, no shadow, no 3D. Decided 2026-12-10: Concept 1 was chosen and its variant 1B is the official app icon. See board 29.1.",
               "fontFamily": "Noto Sans",
               "fontSize": 15,
               "fontWeight": "normal"
@@ -87349,7 +87349,7 @@
       "id": "Jyc3i",
       "x": 1680,
       "y": 20920,
-      "name": "29.1 — App Icon: Concept 1 Variants (1A–1C)",
+      "name": "29.1 — App Icon: Concept 1 Variants · 1B APPROVED",
       "width": 1600,
       "fill": "#15122A",
       "layout": "vertical",
@@ -87369,7 +87369,7 @@
               "id": "DbRMT",
               "name": "Title",
               "fill": "#FFC83D",
-              "content": "29.1 — Concept 1 variants · for approval",
+              "content": "29.1 — Concept 1 variants · 1B approved",
               "fontFamily": "Silkscreen",
               "fontSize": 28,
               "fontWeight": "normal"
@@ -87381,7 +87381,7 @@
               "fill": "#B9B0D6",
               "textGrowth": "fixed-width",
               "width": "fill_container",
-              "content": "Concept 1 (Jump over spikes) was chosen as the direction. Three variants next to the current version. Same Nib sprite pixels, yellow #FFC83D, minimal pixel art; no text, shadow, gradient, bevel or 3D. Not applied to Godot or Android until approved.",
+              "content": "1B Dynamic leap was approved as the official app icon on 2026-12-10 and is applied in Godot and Android. Concept 1, 1A and 1C stay here for reference. Square, full-bleed assets: the OS and stores apply the launcher mask.",
               "fontFamily": "Noto Sans",
               "fontSize": 15,
               "fontWeight": "normal"
@@ -87402,8 +87402,7 @@
               "width": "fill_container",
               "fill": "#251F45",
               "cornerRadius": 16,
-              "stroke": "#5A4F8C",
-              "strokeWidth": 2,
+              "stroke": "#00000000",
               "strokeAlignment": "inner",
               "layout": "vertical",
               "gap": 14,
@@ -87817,6 +87816,9 @@
               "width": "fill_container",
               "fill": "#251F45",
               "cornerRadius": 16,
+              "stroke": "#FFC83D",
+              "strokeWidth": 3,
+              "strokeAlignment": "inner",
               "layout": "vertical",
               "gap": 14,
               "padding": 16,
@@ -87839,8 +87841,8 @@
                   "type": "text",
                   "id": "Hriu7",
                   "name": "Name",
-                  "fill": "#FFF6E5",
-                  "content": "1B · Dynamic leap",
+                  "fill": "#FFC83D",
+                  "content": "1B · Dynamic leap — APPROVED",
                   "fontFamily": "Pixelify Sans",
                   "fontSize": 18,
                   "fontWeight": "700"
@@ -88214,6 +88216,299 @@
                       "name": "Label",
                       "fill": "#B9B0D6",
                       "content": "launcher masks",
+                      "fontFamily": "Silkscreen",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "P2yxw",
+          "name": "Official app icon (1B)",
+          "width": "fill_container",
+          "fill": "#251F45",
+          "cornerRadius": 16,
+          "stroke": "#FFC83D",
+          "strokeWidth": 2,
+          "strokeAlignment": "inner",
+          "layout": "vertical",
+          "gap": 12,
+          "padding": 16,
+          "children": [
+            {
+              "type": "text",
+              "id": "VYMjC",
+              "name": "Title",
+              "fill": "#FFC83D",
+              "content": "Official app icon · 1B · art/icon/ (tools/build_icons.gd -- official)",
+              "fontFamily": "Silkscreen",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "ESzyn",
+              "name": "Assets",
+              "gap": 24,
+              "alignItems": "end",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "epCNI",
+                  "name": "App Store 1024 (square)",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "XJD7S",
+                      "name": "Image",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "../art/icon/icon_1024.png",
+                        "mode": "fill"
+                      },
+                      "width": 160,
+                      "height": 160
+                    },
+                    {
+                      "type": "text",
+                      "id": "jPr4z",
+                      "name": "Label",
+                      "fill": "#B9B0D6",
+                      "content": "App Store 1024 (square)",
+                      "fontFamily": "Silkscreen",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "mbMac",
+                  "name": "Google Play 512 (square)",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "TkiiO",
+                      "name": "Image",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "../art/icon/icon_512.png",
+                        "mode": "fill"
+                      },
+                      "width": 128,
+                      "height": 128
+                    },
+                    {
+                      "type": "text",
+                      "id": "gJS7r",
+                      "name": "Label",
+                      "fill": "#B9B0D6",
+                      "content": "Google Play 512 (square)",
+                      "fontFamily": "Silkscreen",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "XFe4X",
+                  "name": "Adaptive background 432",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "TpNDz",
+                      "name": "Image",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "../art/icon/adaptive_background_432.png",
+                        "mode": "fill"
+                      },
+                      "width": 128,
+                      "height": 128
+                    },
+                    {
+                      "type": "text",
+                      "id": "UcTDZ",
+                      "name": "Label",
+                      "fill": "#B9B0D6",
+                      "content": "Adaptive background 432",
+                      "fontFamily": "Silkscreen",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "e7wydM",
+                  "name": "Adaptive foreground 432",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "GX486",
+                      "name": "Checker",
+                      "width": 128,
+                      "height": 128,
+                      "fill": "#3A3360",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "xnStA",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Image",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "../art/icon/adaptive_foreground_432.png",
+                            "mode": "fill"
+                          },
+                          "width": 128,
+                          "height": 128
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "J5rzU",
+                      "name": "Label",
+                      "fill": "#B9B0D6",
+                      "content": "Adaptive foreground 432",
+                      "fontFamily": "Silkscreen",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qUfmB",
+                  "name": "Adaptive monochrome 432",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "wOmC5",
+                      "name": "Checker",
+                      "width": 128,
+                      "height": 128,
+                      "fill": "#3A3360",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "Gy8sx",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Image",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "../art/icon/adaptive_monochrome_432.png",
+                            "mode": "fill"
+                          },
+                          "width": 128,
+                          "height": 128
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "pPCrl",
+                      "name": "Label",
+                      "fill": "#B9B0D6",
+                      "content": "Adaptive monochrome 432",
+                      "fontFamily": "Silkscreen",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "s487L",
+                  "name": "Legacy launcher 192",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "uYoXP",
+                      "name": "Image",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "../art/icon/icon_192.png",
+                        "mode": "fill"
+                      },
+                      "width": 96,
+                      "height": 96
+                    },
+                    {
+                      "type": "text",
+                      "id": "Siq88",
+                      "name": "Label",
+                      "fill": "#B9B0D6",
+                      "content": "Legacy launcher 192",
+                      "fontFamily": "Silkscreen",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Wq5z6",
+                  "name": "On device",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 8,
+                      "id": "ClaOp",
+                      "name": "Image",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "../docs/screenshots/phase-3/device_home_icon_1b_crop.png",
+                        "mode": "fill"
+                      },
+                      "width": 190,
+                      "height": 180
+                    },
+                    {
+                      "type": "text",
+                      "id": "o8EtZd",
+                      "name": "Label",
+                      "fill": "#B9B0D6",
+                      "content": "OPPO CPH1933 home screen",
                       "fontFamily": "Silkscreen",
                       "fontSize": 10,
                       "fontWeight": "normal"
@@ -88924,7 +89219,7 @@
               "id": "tkibg",
               "name": "Pipeline title",
               "fill": "#FFC83D",
-              "content": "Export — tools/build_icons.gd -- c1a c1b c1c",
+              "content": "Export — tools/build_icons.gd -- official",
               "fontFamily": "Silkscreen",
               "fontSize": 14,
               "fontWeight": "normal"
@@ -88936,7 +89231,7 @@
               "fill": "#FFF6E5",
               "textGrowth": "fixed-width",
               "width": "fill_container",
-              "content": "Masters art/brand/concepts/c1a–c1c_master.png are 128 × 128: one 64-px art pixel = 2 master pixels, so ground and spikes match Concept 1 while Nib can be ×2.5. Same outputs as board 29 (Play 512, App Store 1024, Android adaptive 432, Godot 256, previews 48–1024). 64 and 48 px are filtered downscales, like real launchers. Nothing is applied until one variant is approved.",
+              "content": "Writes art/icon/: icon_1024 (App Store), icon_512 (Google Play), icon_256 (Godot application/config/icon), icon_192 (Android launcher_icons/main_192x192), adaptive foreground / background / monochrome 432. Square and full-bleed, no rounded corners. The adaptive background carries the yellow and the ground to every edge; the foreground holds Nib, scarf and spikes inside the 66 dp safe zone.",
               "fontFamily": "Noto Sans",
               "fontSize": 13,
               "fontWeight": "normal"

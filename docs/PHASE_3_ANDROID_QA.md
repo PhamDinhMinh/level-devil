@@ -20,6 +20,7 @@ Date 2026-12-09 · one phone: **OPPO CPH1933**, Android 11, 1600 × 720 (20:9), 
 | Android Back: map → overview → menu → quit confirm; card closes before leaving the map; settings over pause closes first | ✓ | [NAVIGATION_ARCHITECTURE.md](NAVIGATION_ARCHITECTURE.md#back) |
 | Home → resume on the map | ✓ after fix: same view, no camera jump | `map_after_resume.png` |
 | No visible focus ring on any button | ✓ | `exit_confirm_no_focus_ring.png` |
+| Official app icon 1B (2026-12-10): `adb install -r` update, icon on the home screen, app data kept (save and settings byte-identical), save still read (CONTINUE · LV 002, Level 001 completed on the map) | ✓ | `device_home_icon_1b.png`, `device_home_icon_1b_crop.png` |
 | 40 overview ↔ map cycles | ✓ PSS flat after warm-up, no errors | performance report |
 | 20-minute mixed map / overview session | see the performance report | performance report |
 

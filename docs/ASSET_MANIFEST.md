@@ -28,7 +28,7 @@ Status legend: **Design** = exists in the Pencil file or repo as design source �
 |---|---|---|
 | `art/sprites/player_sheet.png` | 156 × 16, 13 cells of 12 × 16 (idle1 idle2 run1 run2 jump fall land flash spawn1 spawn2 victory door surprise), feet at (6, 14) | Exported 1:1 from the Pencil `Player/*` components and downsampled 3:1 by `tools/export_sprites.py` (verified uniform 3 × 3 blocks). Original |
 | `art/sprites/props/*.png` | door, door_open, spike, spring, spring_compressed, platform, one_way, tile, platform_cracked, checkpoint_off, checkpoint_on | Same pipeline from `GP/*` components. Original |
-| `art/icon.svg` | App icon (pixel imp) | Original |
+| `art/icon/*.png` | Official app icon 1B (since 2026-12-10; replaced the placeholder `art/icon.svg`): App Store 1024, Google Play 512, Godot 256, Android 192 and adaptive layers 432 | Built from the Nib sprite by `tools/build_icons.gd -- official`. Original |
 | `art/fonts/` | Pixelify Sans, Silkscreen (Regular/Bold), Noto Sans + OFL texts | SIL Open Font License 1.1 |
 | `audio/sfx/*.wav` | jump, land, death, respawn, door, trap, spring, ui_tap, creak | Synthesised by `tools/gen_audio.py`, CC0 (see `audio/LICENSE.md`). Nothing taken from other games |
 | `audio/music/prototype_loop.wav` | 8.7 s loop | Same, CC0 |

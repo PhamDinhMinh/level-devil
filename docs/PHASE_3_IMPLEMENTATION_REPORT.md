@@ -17,7 +17,7 @@ Screenshots (from the phone): [screenshots/phase-3/](screenshots/phase-3/).
 
 The game now starts like a release build: Splash → Main Menu → World Overview → Adventure Map → Level Card → gameplay → back to the map. The 10 worlds and 200 level nodes come from the existing map JSON. Only Level 001 is playable. Every other level shows its real locked or coming-soon state, and no stage is ever loaded for it.
 
-Settings became a tabbed screen backed only by real settings. EN/VI covers every new screen. Five app-icon concepts were produced and are waiting for approval; the official icon is unchanged.
+Settings became a tabbed screen backed only by real settings. EN/VI covers every new screen. Five app-icon concepts were produced. Concept 1 was chosen, and its variant 1B was approved on 2026-12-10 and applied as the official icon in Godot and Android.
 
 ## Milestones
 
@@ -28,7 +28,7 @@ Settings became a tabbed screen backed only by real settings. EN/VI covers every
 | M2 | World Overview (10 cards, lazy thumbnails, lock rule), Adventure Map runtime (JSON-driven art/path/nodes/markers, manual camera with overscroll limited to art bleed, drag/fling/wheel/keys, HUD in the safe area, Prev/Next world) | ✓ | `1d9d324`, fixes `ab3a885` |
 | M3 | Level Card (stage bars, best time, deaths, REPLAY / PLAY / COMING SOON), progression (just-completed focus, unlock pop, World Complete screen), gameplay exit → map of that level | ✓ | `1d9d324` |
 | M4 | Settings screen (General · Audio · Gameplay · Controls · Access & Graphics), language picker / first-run modal, Reset Settings vs Reset Progress, live EN ↔ VI, ui_tap de-dup check | ✓ | `1d9d324`, `ab3a885`, this docs commit |
-| M5 | Brand: 5 icon concepts from the Nib sprite, size/mask tests, export pipeline (not applied), Pencil board 29 | ✓ waiting for approval | `7fb0f73` |
+| M5 | Brand: 5 icon concepts from the Nib sprite, size/mask tests, export pipeline, Pencil boards 29 and 29.1; Concept 1 variants 1A–1C; **1B approved and applied** (2026-12-10) | ✓ | `7fb0f73`, `d54b0b5` |
 | M6 | Performance, tests, Android QA on the phone, 60-minute headless soak, exit-object investigation | ✓ | `ab3a885`, `637d4ac`, this docs commit |
 | M7 | Pencil sync, documentation, commits | ✓ | `a889d2c`, this docs commit |
 
@@ -101,19 +101,19 @@ v1 best times were wall-clock times. They can be too high (pauses were counted) 
 | Control Layout presets, Customize Layout editor, Quick Settings sheet | Boards 26, 28 | Not built | Larger UI work with no Phase 3 dependency. Kept for Phase 4 |
 | Chests / gate | Claim chest rewards, open gate | Visual states only, with toasts | Rewards and economy are out of scope |
 | Map art | Final art | AI placeholder images (see Licence) | Final art is Phase 4 |
-| Official app icon | Replace | Unchanged; 5 proposals | Needs approval first |
+| Official app icon | Replace | Replaced by 1B (approved 2026-12-10): `art/icon/*`, `application/config/icon`, Android launcher icons | — |
 
 ## Licence status of art
 
 | Asset | Status |
 |---|---|
 | `art/maps/*` (10 map backgrounds), `art/maps/thumbs/*` | **AI placeholder, internal prototype only.** Not for store builds, marketing or release |
-| Brand concepts `art/brand/concepts/*`, `design/assets/brand/*` | Built only from the project's own Nib sprite and palette by `tools/build_icons.gd`. No third-party art. Excluded from exports (`art/brand/*` in the export filter) until one is approved |
+| Brand concepts `art/brand/concepts/*`, `design/assets/brand/*` | Built only from the project's own Nib sprite and palette by `tools/build_icons.gd`. No third-party art. Excluded from exports (`art/brand/*` in the export filter). The official icon in `art/icon/*` comes from the same source |
 | Fonts (Pixelify Sans, Silkscreen, Noto Sans) | SIL OFL, unchanged from Phase 2 |
 
 ## Phase 4 art plan (proposal)
 
-1. **Choose the icon concept**, then run the export pipeline (`tools/build_icons.gd`) into the Android adaptive icon and the iOS 1024 icon. One commit, after approval.
+1. **App icon:** done in Phase 3. 1B was approved and applied on 2026-12-10.
 2. **Map art for W01–W02 first**, matching the content plan (Levels 002–020 are W01):
    - Canvas: at least the current 1584 × 672 / 1376 × 768, with ≥ 64 pt of bleed on every side. The camera never shows more than the art bleed.
    - Paint the path and clearings to the node coordinates in `data/adventure_map_nodes.json` and `data/map_markers.json`, so the JSON stays the source of truth and the runtime needs no change.
@@ -132,7 +132,7 @@ v1 best times were wall-clock times. They can be too high (pauses were counted) 
 
 ## Pending approvals and user actions
 
-1. **App icon:** Concept 1 was chosen on 2026-12-10. Choose variant 1A, 1B or 1C in [BRAND_IDENTITY_PROPOSALS.md](BRAND_IDENTITY_PROPOSALS.md) (Pencil board 29.1), or ask for changes. The icon in Godot and Android is not replaced until then.
+1. **App icon:** **approved** on 2026-12-10: variant 1B of Concept 1, unchanged. It is applied in Godot (`application/config/icon`) and Android (launcher icons in the local `export_presets.cfg`), and checked on the CPH1933 home screen. See [BRAND_IDENTITY_PROPOSALS.md](BRAND_IDENTITY_PROPOSALS.md#official-app-icon-1b).
 2. **§17:** done on 2026-12-10: v1 best times are cleared in migration; progress and v2 saves are unchanged (see §17 above).
 3. **Pencil:** the saved file was committed in `a889d2c`. If more Pencil edits were made after that save, save again.
 4. **Branches:** `feat/godot-core-prototype` and this branch (`feat/meta-ui-adventure-map`) are pushed to `origin`. Neither is merged into `main`. Review and merge `feat/godot-core-prototype` first, then this branch.
@@ -148,4 +148,8 @@ v1 best times were wall-clock times. They can be too high (pauses were counted) 
 | `ab3a885` | fix(meta): issues found on the Android device |
 | `637d4ac` | docs: Phase 3 device screenshots; brand master import files |
 | `a889d2c` | design: Pencil board 29 Brand Identity (icon concepts); Button note: no focus ring |
-| (next) | Phase 3 reports, audio de-dup test, PerfTrace mark cap |
+| `ef7e4ce` | docs: Phase 3 implementation, test, performance and Android QA reports |
+| `e00d56a` | docs: Phase 3 real-time full test run results |
+| `084bc4d` | fix(save): clear v1 wall-clock best times in v1→v2 migration (§17) |
+| `d54b0b5` | design: Concept 1 app icon variants 1A–1C for approval (Pencil board 29.1) |
+| (next) | Official app icon 1B: Godot and Android, store exports, device check |

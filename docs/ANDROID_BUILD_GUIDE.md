@@ -43,6 +43,11 @@ A preset named `Android` already exists in the git-ignored `export_presets.cfg` 
    - **Gradle build:** off (not needed: no plugins)
    - **Permissions:** `VIBRATE`. Nothing else: no internet, no ads, no analytics
    - **Keystore › Debug:** leave empty to use the editor's debug keystore
+   - **Launcher Icons** (official icon 1B, from `tools/build_icons.gd -- official`):
+     - `launcher_icons/main_192x192` = `res://art/icon/icon_192.png`
+     - `launcher_icons/adaptive_foreground_432x432` = `res://art/icon/adaptive_foreground_432.png`
+     - `launcher_icons/adaptive_background_432x432` = `res://art/icon/adaptive_background_432.png`
+     - `launcher_icons/adaptive_monochrome_432x432` = `res://art/icon/adaptive_monochrome_432.png`
 3. Export from the command line once the preset exists:
 
    ```sh
@@ -58,7 +63,7 @@ A preset named `Android` already exists in the git-ignored `export_presets.cfg` 
 
 | Area | What to check |
 |---|---|
-| Install / launch | **Checked on CPH1933:** installs, launches in landscape. Icon is the Godot default (placeholder) |
+| Install / launch | **Checked on CPH1933:** installs, launches in landscape. Since 2026-12-10 the launcher shows the official icon 1B (`docs/screenshots/phase-3/device_home_icon_1b.png`) |
 | Performance | One-device debug-build data only: cold start and frame times in [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md). Still open: low-end devices, release build, thermals |
 | Touch | Real multi-touch (move + jump at the same time), thumb slide between Left/Right, ghost touches, palm rejection, button hit areas at 80–130 % size |
 | Safe area | Notch / punch-hole / rounded corners on 19.5:9, 20:9, 21:9 phones and 4:3 tablets. `get_display_safe_area()` values |

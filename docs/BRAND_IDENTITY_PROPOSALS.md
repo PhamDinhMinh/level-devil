@@ -1,10 +1,49 @@
-# Brand identity: app icon proposals (Phase 3)
+# Brand identity: app icon (Phase 3)
 
-**Status (2026-12-10):** Concept 1, Jump over spikes, is the chosen direction. Variants 1A–1C are waiting for approval (see [Concept 1 variants](#concept-1-variants-1a1c)). The project's official icon is unchanged. "Level Devil 2" is a working title only.
+**Status (2026-12-10): approved.** Variant **1B Dynamic leap** of Concept 1 is the official app icon, applied in Godot and Android (see [Official app icon](#official-app-icon-1b)). The other concepts and variants are kept for reference only. "Level Devil 2" is a working title only.
 
-- **Pencil:** board **29 — Brand Identity (App Icon Concepts)** in `design/level-devil.pen`.
+- **Pencil:** board **29 — Brand Identity (App Icon Concepts)** and board **29.1 — App Icon: Concept 1 Variants · 1B APPROVED** in `design/level-devil.pen`. Board 29.1 shows the official assets and the on-device result.
 - **Export of the board:** `docs/screenshots/phase-3/brand_identity_board.png`.
 - **Per-concept previews:** `docs/screenshots/phase-3/icon_concept_cN_512.png`.
+
+## Official app icon (1B)
+
+Approved by the user on 2026-12-10, with no further changes to the design. The approved pixels are the `c1b` master: `art/icon/icon_1024.png` is byte-identical to the 1B preview `design/assets/brand/c1b_1024.png`.
+
+All assets are square and full-bleed, with no rounded corners. The OS, the launcher and the stores apply their own mask. They are written by:
+
+```
+godot --headless --path . -s res://tools/build_icons.gd -- official
+```
+
+| Asset | Path | Size | Used by |
+|---|---|---|---|
+| App Store (iOS) | `art/icon/icon_1024.png` | 1024 × 1024 | iOS later (exact ×8 of the master) |
+| Google Play | `art/icon/icon_512.png` | 512 × 512 | store listing (exact ×4) |
+| Godot icon | `art/icon/icon_256.png` | 256 × 256 | `project.godot` → `application/config/icon` (exact ×2) |
+| Android legacy launcher | `art/icon/icon_192.png` | 192 × 192 | `launcher_icons/main_192x192` (filtered: ×1.5 is not an integer) |
+| Android adaptive background | `art/icon/adaptive_background_432.png` | 432 × 432 | `launcher_icons/adaptive_background_432x432` |
+| Android adaptive foreground | `art/icon/adaptive_foreground_432.png` | 432 × 432 | `launcher_icons/adaptive_foreground_432x432` |
+| Android adaptive monochrome | `art/icon/adaptive_monochrome_432.png` | 432 × 432 | `launcher_icons/adaptive_monochrome_432x432` (Android 13+ themed icons) |
+
+How the adaptive layers are split:
+
+- **Background:** the yellow #FFC83D plus the ground band, carried out to every edge of the 108 dp canvas. Whatever part of the canvas a launcher mask shows, the ground never floats.
+- **Foreground:** Nib, scarf and spikes only, at ×2 (256 px) in the centre. Everything stays inside the 66 dp safe zone (a 264 px circle).
+- **Monochrome:** the foreground silhouette in white on transparent. The OS tints it.
+
+**Checked on the device:**
+
+- The OPPO CPH1933 home screen shows the new icon: `docs/screenshots/phase-3/device_home_icon_1b.png`, crop `device_home_icon_1b_crop.png`.
+- The APK was installed with `adb install -r` as an update. The app data was kept: `save.json`, `save.json.bak` and `settings.cfg` are byte-identical before and after.
+
+**Distinctiveness:** the original Level Devil is installed on the same phone. Its icon is also yellow, with a black figure and spikes. 1B differs in several ways:
+
+- Nib's horns, cream eyes and red scarf;
+- the purple-grey ground;
+- no door and no silhouette scene.
+
+We recommend a side-by-side look before any store submission.
 
 ## Rules followed
 
@@ -37,7 +76,7 @@ Observations:
 - Concepts 2 and 1 stay readable at 48 px. In concepts 4 and 5 the character becomes about 12 px tall at 48 px.
 - Concept 3 loses the ledge corner under a circle mask.
 
-## Export pipeline (ready, not applied)
+## Export pipeline (concept previews)
 
 `tools/build_icons.gd`. Run it with:
 
@@ -58,11 +97,7 @@ godot --headless --path . -s res://tools/build_icons.gd
 - Upscales are integer nearest-neighbour only, so the pixels stay crisp.
 - 48 px is a filtered downscale, which is how launchers shrink icons anyway.
 
-Applying the chosen concept is a small follow-up after approval:
-
-1. Copy its outputs.
-2. Set `application/config/icon`.
-3. Set the Android preset's `launcher_icons/*` entries.
+The approved concept was applied with the `official` mode (see [Official app icon](#official-app-icon-1b)). The `build/brand/` outputs above are previews only.
 
 ## Concept 1 variants (1A–1C)
 
@@ -102,7 +137,7 @@ Technical notes:
 godot --headless --path . -s res://tools/build_icons.gd -- c1a c1b c1c
 ```
 
-## Pending
+## Decision
 
-- Approval of one variant (1A, 1B or 1C), or of changes to one. Concept 1 is the chosen direction.
-- After approval: run the pipeline for the approved variant, then set the Godot icon and the Android launcher icons.
+- **2026-12-10:** Concept 1 was chosen as the direction.
+- **2026-12-10:** Variant 1B was approved as the official icon, unchanged, and applied. No further variants will be made.

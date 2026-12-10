@@ -9,10 +9,12 @@ The fixed-step and real-time runs are reported separately. A "skipped" test is r
 | Run | Command | Tests | Checks | Failed | Skipped | Exit messages |
 |---|---|---|---|---|---|---|
 | **Fixed step** (deterministic, `--fixed-fps 60`) | `tools/run_tests.sh` | 192 | 4,213 | **0** | 1 (`13_soak`, opt-in) | none |
-| **Real time** (wall-clock timings meaningful) | `TEST_TIMEOUT=3000 tools/run_tests.sh --realtime` | 192 | 4,213 | **0** | 1 (`13_soak`, opt-in) | none. Run 2026-12-10 after the §17 change, 888 s wall clock, exit 0. Expected engine errors and warnings come only from fault-injection tests (corrupt or unwritable save and settings files, failed v1 migration, save schema v99) |
+| **Real time** (wall-clock timings meaningful) | `TEST_TIMEOUT=3000 tools/run_tests.sh --realtime` | 192 | 4,213 | **0** | 1 (`13_soak`, opt-in) | none. Last run 2026-12-10 after the official icon 1B change, 888 s wall clock, exit 0. Expected engine errors and warnings come only from fault-injection tests (corrupt or unwritable save and settings files, failed v1 migration, save schema v99) |
 | **Soak, 60 min real time** | `tools/run_tests.sh --realtime -- --suite=13_soak --soak=60` | 1 | 7 | **0** | — | 4 RefCounted (engine LoadTokens, bounded; see the performance report) |
 
 How the skip shows: without `--soak=N` the soak test records a single check, "SKIPPED (opt-in: --soak=MINUTES)". It is counted in the test total above but is not a gameplay check.
+
+**App icon 1B (2026-12-10):** the change touches only `application/config/icon`, the Android launcher icons and the files in `art/icon/`. No gameplay code changed. Fixed-step and real-time runs both pass: 192 tests, 4,213 checks, 0 failed. On the CPH1933 the app updated with its data kept, and the save still loads.
 
 The 60-minute soak ran on the code from `ab3a885`. Since then only the PerfTrace mark cap and two tests were added, and both are covered by the fixed-step run.
 

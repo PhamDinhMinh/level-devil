@@ -9,8 +9,10 @@ extends SceneTree
 ##   build/brand/cN/  play_512.png (Google Play), ios_1024.png (App Store),
 ##                    adaptive_fg_432.png + adaptive_bg_432.png (Android adaptive, xxxhdpi,
 ##                    content inside the 66/108 safe zone), godot_icon_256.png
-## Nothing here replaces the project's official icon; that needs approval first.
-## Run: godot --headless --path . -s res://tools/build_icons.gd
+## Concept previews never replace the official icon. The approved concept (1B, approved
+## 2026-12-10) is written to art/icon/ only by the "official" mode:
+##   godot --headless --path . -s res://tools/build_icons.gd -- official
+## Run (concept previews): godot --headless --path . -s res://tools/build_icons.gd [-- c1a c1b …]
 
 var N := 64   ## Master size of the concept being drawn (64, or 128 for c1a–c1c).
 const INK := Color("#16121C")
@@ -19,6 +21,8 @@ const CREAM := Color("#FFF6E5")
 const TERRAIN := Color("#2B2233")
 const EDGE := Color("#3D3247")
 const GOLD := Color("#FFC83D")
+const OFFICIAL := "c1b"            ## Approved app icon (1B Dynamic leap, 2026-12-10).
+const OFFICIAL_GROUND := 104        ## Ground top row of the c1b master (52 × u 2).
 const FRAMES := {"idle1": 0, "run1": 2, "jump": 4, "fall": 5, "surprise": 12}
 
 var sheet: Image
@@ -43,6 +47,10 @@ func _init() -> void:
 	for d in ["res://art/brand/concepts", "res://design/assets/brand", "res://build/brand"]:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(d))
 	var only := OS.get_cmdline_user_args()   # optional: -- c1a c1b  (default: all)
+	if "official" in only:
+		_official()
+		quit()
+		return
 	for c in CONCEPTS:
 		if not only.is_empty() and not c[0] in only:
 			continue
@@ -213,3 +221,58 @@ func _draw_c1c(img: Image) -> void:
 	var k := 6
 	_nib(img, "surprise", x, y, k, 0, 12)
 	_nib(img, "jump", x, y + 12 * k, k, 12, 13)
+
+
+## ---- official app icon (approved concept) -------------------------------------------------
+## Square, full-bleed, no rounded corners: the OS / store applies the launcher mask.
+##   art/icon/icon_1024.png   App Store (iOS) 1024 × 1024
+##   art/icon/icon_512.png    Google Play 512 × 512
+##   art/icon/icon_256.png    Godot application/config/icon (desktop window, fallback)
+##   art/icon/icon_192.png    Android legacy launcher (launcher_icons/main_192x192)
+##   art/icon/adaptive_foreground_432.png / adaptive_background_432.png  Android adaptive
+##   art/icon/adaptive_monochrome_432.png   Android 13+ themed icon (foreground silhouette)
+## Adaptive split: the background is the yellow plus the ground band carried out to every edge,
+## so whatever part of the 108 dp canvas a launcher mask shows, the ground never floats. The
+## foreground is Nib, scarf and spikes only, at ×2 (256 px) in the centre, inside the 66 dp
+## (264 px) safe zone.
+func _official() -> void:
+	var c: Array = CONCEPTS.filter(func(e: Array) -> bool: return e[0] == OFFICIAL)[0]
+	N = c[3]
+	var bg := Color(str(c[2]))
+	var fg := Image.create(N, N, false, Image.FORMAT_RGBA8)
+	call("_draw_" + OFFICIAL, fg)
+	var full := Image.create(N, N, false, Image.FORMAT_RGBA8)
+	full.fill(bg)
+	full.blend_rect(fg, Rect2i(0, 0, N, N), Vector2i.ZERO)
+	var dir := "res://art/icon"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
+	var big := _scaled(full, 1024)                 # exact ×8
+	_save(big, dir + "/icon_1024.png")
+	_save(_scaled(full, 512), dir + "/icon_512.png")   # exact ×4
+	_save(_scaled(full, 256), dir + "/icon_256.png")   # exact ×2
+	var i192 := big.duplicate() as Image             # ×1.5 is not an integer: filtered
+	i192.resize(192, 192, Image.INTERPOLATE_LANCZOS)
+	_save(i192, dir + "/icon_192.png")
+	# Adaptive foreground: everything above the ground except the background colour.
+	var front := Image.create(N, N, false, Image.FORMAT_RGBA8)
+	for y in OFFICIAL_GROUND:
+		for x in N:
+			var px := fg.get_pixel(x, y)
+			if px.a > 0.5:
+				front.set_pixel(x, y, px)
+	var afg := Image.create(432, 432, false, Image.FORMAT_RGBA8)
+	afg.blend_rect(_scaled(front, 256), Rect2i(0, 0, 256, 256), Vector2i(88, 88))
+	_save(afg, dir + "/adaptive_foreground_432.png")
+	var mono := Image.create(432, 432, false, Image.FORMAT_RGBA8)   # alpha only; the OS tints it
+	for y in 432:
+		for x in 432:
+			if afg.get_pixel(x, y).a > 0.5:
+				mono.set_pixel(x, y, Color.WHITE)
+	_save(mono, dir + "/adaptive_monochrome_432.png")
+	var abg := Image.create(432, 432, false, Image.FORMAT_RGBA8)
+	abg.fill(bg)
+	var gy := 88 + OFFICIAL_GROUND * 2
+	abg.fill_rect(Rect2i(0, gy, 432, 432 - gy), TERRAIN)
+	abg.fill_rect(Rect2i(0, gy, 432, 4), EDGE)
+	_save(abg, dir + "/adaptive_background_432.png")
+	print("official ", OFFICIAL, " -> ", dir)
