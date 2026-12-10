@@ -75,7 +75,8 @@ Every reference stage gets one row with these fields. Positions are described in
 | L1 | S1–S5 | Cleared in M1 (§2) |
 | L2 | S1 (M1); S2–S5 cleared in Phase 4.1 | Complete |
 | L3 | S1–S5 cleared in Phase 4.1 | Complete |
-| L4–L5 | none | Not yet researched |
+| L4 | S1–S5 cleared in Phase 4.1 | Complete |
+| L5 | none | Not yet researched |
 
 So batch 1 still needs **19 stages**: L2 S2–S5 and all of L3–L5 (assuming 5 stages per level). Phase 4.1 starts with the tooling improvements in §0.4, then this research.
 
@@ -335,6 +336,109 @@ Level 3's theme is **moving solid blocks**. The arc runs:
 The best idea of the level is **"the trap is the tool"** (S3, S4). Its weakest point is threats from behind with no warning.
 
 Curve: D3, D4, D5, D3, D5. S4 is a deliberate breather after S3.
+
+### Level 4 — "the trail" (Phase 4.1 records)
+
+New palette. Every stage features a **trail of small dots**. Its meaning changes from stage to stage, and that change *is* the level's lesson:
+1. bait;
+2. bridge;
+3. a hint (not tested);
+4. stepping stones;
+5. mines.
+
+**L4 S1 — "follow the reward"** (cleared)
+- **Mechanic / trap type:** pickups as bait, with a shaft that opens under them.
+- **Layout (in words):** a long flat floor with a trail of small pickups leading toward the door. The pickups disappear on touch.
+- **Trigger (observed):** about two-thirds of the way along, a one-tile shaft opens under the trail just ahead of the player. The pickups above it fall in, and so does a walking player. The last pickup sits beyond the shaft.
+- **Surprise:** the player's attention is on collecting, not on the floor.
+- **Solution:** jump the shaft when it opens.
+- **Attempts / deaths:** 2 attempts, 1 death. **D2.**
+- **Strengths:** a gentle introduction to a new theme. It uses a reward as the lure, a new psychological lever.
+- **Weaknesses:** mechanically the same as L1 S1 (a floor drop ahead). The pickups have no purpose beyond luring.
+- **Our upgrade:** give collectibles a real value (an optional count, or a reward on the map), so the lure is a genuine risk-reward choice and not just a decoy.
+
+**L4 S2 — "the trail is the floor"** (cleared)
+- **Mechanic / trap type:** an invisible bridge marked by the trail, with an invisible wall and a vanishing end.
+- **Layout (in words):** a gap many tiles wide, with the trail floating across it at walking height.
+- **Trigger (observed):**
+  - Walking stops at an invisible wall on the edge, which is safe.
+  - A jump lands on an invisible bridge along the trail.
+  - Near the far end the last pickups vanish as the player approaches, dropping a walker into the gap. A jump off too early falls short.
+- **Surprise:** a reversal of S1. The trail that was a lure is now the only safe floor. The wall tells the player to jump.
+- **Solution:** jump onto the bridge, walk, then jump off a little before its end.
+- **Attempts / deaths:** 3 attempts, 2 deaths. **D3.**
+- **Strengths:** a strong reversal, and the invisible wall is a clever "you must jump" signal.
+- **Weaknesses:** the vanishing end gives no warning. The safe jump-off window is narrow.
+- **Our upgrade:** let the bridge visibly decay pickup by pickup, so the player races the decay rather than guessing where the end is.
+
+**L4 S3 — "the raised pickup"** (cleared, partly observed)
+- **Mechanic / trap type:** a trail with one pickup raised to jump height, read as a hint to jump there.
+- **Trigger (observed):** walking straight to the door fired nothing. The raised pickup was never touched, so what touching it or jumping there does is **not observed**. It is not described further here, to avoid assuming gameplay.
+- **Surprise / solution:** ignoring the hint is safe on the walking route.
+- **Attempts / deaths:** 1 attempt, 0 deaths. **D1** for the observed route.
+- **Strengths:** a breather that plants doubt: after S1 and S2 the player no longer trusts the trail either way.
+- **Weaknesses:** on the observed route it asks nothing of the player.
+- **Our upgrade:** a breather should still teach. For example, the obvious jump-hint is the trap and walking is safe, and the next stage reverses that.
+
+**L4 S4 — "stones under the dots"** (cleared)
+- **Mechanic / trap type:** invisible one-tile stepping stones under spaced pickups; the last stone dodges.
+- **Layout (in words):** a gap of several tiles with three spaced pickups across it at floor height.
+- **Trigger (observed):**
+  - Each pickup marks an invisible one-tile stone at floor height. The pickup is eaten on landing; the stone stays.
+  - The third stone slides about one tile further away as the player jumps toward it.
+- **Surprise:** controlled short hops are needed for the first time. The last stone inverts the Level 2 rule: it moves *away* from the landing spot.
+- **Solution:** measured short hops onto stones one and two, then a longer hop to where stone three ends up.
+- **Attempts / deaths:**
+  - walked off stone one;
+  - overshot stone one;
+  - landed where stone three had been;
+  - cleared.
+
+  4 attempts, 3 deaths. **D4.**
+- **Strengths:** a new skill (jump-length control) and an elegant inversion of an earlier rule.
+- **Weaknesses:** with invisible stones, landing-width errors read as cheap. A hop length that suits the tool may differ from a thumb.
+- **Our upgrade:** keep the dodging last stone, but make the stones visible on contact (they flash when stood on), and give the dodge a tell (the pickup wobbles before moving).
+
+**L4 S5 — "the pickups bite"** (cleared)
+- **Mechanic / trap type:** pickups as mines, then a drifting minefield triggered by progress.
+- **Layout (in words):**
+  - three short staircases and one tall one, ending in a drop to the door;
+  - pickups float at jump height over each valley and sit on the ground in the valleys.
+- **Trigger (observed):**
+  - In this stage pickups **kill on touch**, both floating and on the ground. A jump off a staircase top passes through a floating one.
+  - Reaching the top of the third staircase starts **all** pickups drifting forward slowly and wrapping around the screen. They pass through terrain, so they cross landing spots, the door area and anyone who waits.
+- **Surprise:** the level's friendly object becomes the killer, and then the minefield starts moving.
+- **Solution:**
+  1. Never jump off a staircase top; walk off and drop under the floating pickup.
+  2. After the trigger, keep moving: release over the last valley to miss its pickup, climb the tall staircase without pause, and steer the final drop to land in the door before a drifting pickup arrives.
+- **Attempts / deaths:**
+  - a1: jumped into a floating pickup and died, then died again after the respawn;
+  - a2: segmented play, then landed on a drifting ground pickup;
+  - a3: overshot the door;
+  - a4: stopped one step short and was swept later;
+  - a5: cleared.
+
+  5 attempts, 5 deaths. **D6.**
+- **Strengths:** a strong finale reversal of the whole level's object, then a progress-triggered timer that turns a careful route into a race.
+- **Weaknesses:**
+  - the first death is unavoidable because nothing says pickups now kill;
+  - the drift is slow and hard to read against static terrain;
+  - the precision demanded at the end is high for a fifth level.
+- **Our upgrade:** keep the reversal, but show the change, for example pickups that change colour or shape in this stage. Make the drift readable (trails or pulses), and keep the finale one tier lower in our curve.
+
+**Level 4 summary (observed):** 15 attempts, 11 deaths. By stage (attempts / deaths):
+
+| Stage | Attempts | Deaths |
+|---|---|---|
+| S1 | 2 | 1 |
+| S2 | 3 | 2 |
+| S3 | 1 | 0 |
+| S4 | 4 | 3 |
+| S5 | 5 | 5 |
+
+The level's single idea is that **the same object means something different in every stage**: bait, bridge, hint, stone, mine. It is a strong framework for us, because players learn to read one object and then distrust their reading.
+
+Curve: D2, D3, D1, D4, D6. S3 is a dip, and S5 jumps two tiers.
 
 ### Meta observations (observed)
 

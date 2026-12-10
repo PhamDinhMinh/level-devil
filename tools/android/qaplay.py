@@ -11,9 +11,10 @@ timing accuracy, outcome and failure cause, so timing can be tuned from evidence
                                               [--crop X,Y,W,H] [--zoom N]
   python3 -I tools/android/qaplay.py track NAME [--crop X,Y,W,H] [--every MS]
                                               player (darkest pixels) position per frame
-  python3 -I tools/android/qaplay.py profile NAME Y [--x X0,X1] [--every MS] [--light L]
+  python3 -I tools/android/qaplay.py profile NAME Y [--x X0,X1] [--every MS] [--light L] [--diff]
                                               open spans along screen row Y whenever they change
-                                              (pits opening/moving, blocks rising, spikes growing)
+                                              (pits opening/moving, blocks rising, spikes growing);
+                                              --diff: spans that changed versus the first frame
   python3 -I tools/android/qaplay.py note NAME --result cleared|died|partial|aborted
                                               [--deaths N] [--cause TEXT]
   python3 -I tools/android/qaplay.py snap NAME          full-resolution screenshot (menus, dialogs)
@@ -27,6 +28,7 @@ Options for run:
   --crop X,Y,W,H play area in full-screen pixels, used by sheet / track
   --ready X,Y,W,H wait until the player stands still inside this box (respawn finished) before starting
   --retry-tap X,Y  while waiting, tap here when no player is visible ("tap to retry" screens)
+  --restart X,Y  tap the game's restart button first (fresh start while the player is still alive)
 
 Files: QAPLAY_DIR (default: the session scratchpad if set, else ~/qaplay-runs)/<NAME>/
   log.txt (device log: T0, every key with its lateness in µs), meta.json, sheet.png
@@ -253,7 +255,7 @@ def track(name, crop=None, dark=60, every_ms=0):
     return out
 
 
-def profile(name, row_y, x0, x1, every_ms=0, light=None):
+def profile(name, row_y, x0, x1, every_ms=0, light=None, diff=False):
     """Per frame: spans of 'open' pixels along one screen row (pits opening, blocks rising, spikes).
 
     A pixel counts as open when its brightness is above `light` (default: midway between the darkest
@@ -278,6 +280,7 @@ def profile(name, row_y, x0, x1, every_ms=0, light=None):
         first = [v for v in (lum(frames[0][1], x) for x in range(ca, cb)) if v >= 300] or [2550]
         lo, hi = min(first), max(first)
         light = (lo + hi) / 2 if hi - lo >= 200 else hi * 0.85
+    base = [lum(frames[0][1], x) for x in range(ca, cb)]
     out, prev, last = [], None, -1e9
     for ts, off in frames:
         ms = (ts - t0) / 1e6
@@ -285,7 +288,12 @@ def profile(name, row_y, x0, x1, every_ms=0, light=None):
             continue
         spans, start = [], None
         for x in range(ca, cb + 1):
-            open_px = x < cb and lum(off, x) > light
+            if x >= cb:
+                open_px = False
+            elif diff:
+                open_px = abs(lum(off, x) - base[x - ca]) > 150
+            else:
+                open_px = lum(off, x) > light
             if open_px and start is None:
                 start = x
             elif not open_px and start is not None:
@@ -338,6 +346,7 @@ def cmd_run(args):
     crop = opt(args, "--crop", None, lambda v: [int(x) for x in v.split(",")])
     ready = opt(args, "--ready", None, lambda v: [int(x) for x in v.split(",")])
     retry = opt(args, "--retry-tap", None, lambda v: [int(x) for x in v.split(",")])
+    restart = opt(args, "--restart", None, lambda v: [int(x) for x in v.split(",")])
     name, spec = args[0], args[1]
     script = open(spec[1:]).read() if spec.startswith("@") else "\n".join(s.strip() for s in spec.split("|"))
     d = os.path.join(ROOT, name)
@@ -345,6 +354,9 @@ def cmd_run(args):
     open(os.path.join(d, "script.txt"), "w").write(script + "\n")
     ensure_jar()
     w, h = screen_size()
+    if restart:  # the game's own restart button: a fresh stage start when the player is still alive
+        adb("shell", "input tap %d %d" % (restart[0], restart[1]))
+        time.sleep(0.8)
     waited = wait_ready(ready, retry_tap=retry) if ready else None
     adb("shell", "rm -rf %s/qp && mkdir -p %s/qp" % (DEV, DEV))
     adb("push", "-q", os.path.join(d, "script.txt"), DEV + "/qp/script.txt")
@@ -403,7 +415,8 @@ def main():
         every = opt(args, "--every", 0, float)
         light = opt(args, "--light", None, float)
         xr = opt(args, "--x", "0,%d" % 10 ** 5, lambda v: [int(x) for x in v.split(",")])
-        for ms, held, spans in profile(args[0], int(args[1]), xr[0], xr[1], every, light):
+        diff = "--diff" in args
+        for ms, held, spans in profile(args[0], int(args[1]), xr[0], xr[1], every, light, diff):
             print("%6d %-3s %s" % (ms, held, " ".join("%d-%d" % sp for sp in spans) or "(none)"))
     elif c == "note":
         update_attempt(args[0], result=opt(args, "--result"), deaths=opt(args, "--deaths", None, int),
