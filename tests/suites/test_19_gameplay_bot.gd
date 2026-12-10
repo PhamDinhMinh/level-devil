@@ -1,0 +1,247 @@
+extends TestSuite
+## Phase 4.0 gameplay validation (docs/GAMEPLAY_VALIDATION_GUIDE.md). Data-driven: every stage of
+## every level in data/levels that has a StageDef.solution is checked, so new levels are covered
+## by adding data, not code. Real input only (SolutionBot presses InputMap actions).
+
+const LEVELS_DIR := "res://data/levels"
+const WINDOW_STEP := 3.0          ## pt between probed take-off points
+const WINDOW_SPAN := 36.0         ## probe ±36 pt around each scripted take-off
+const MIN_WINDOW_FRAMES := 6
+
+
+func _levels() -> Array[LevelDef]:
+	var out: Array[LevelDef] = []
+	var files := Array(DirAccess.get_files_at(LEVELS_DIR)).map(func(f: String) -> String: return f.trim_suffix(".remap"))
+	files.sort()
+	for f in files:
+		if f.ends_with(".tres"):
+			var d := load(LEVELS_DIR.path_join(f)) as LevelDef
+			if d:
+				out.append(d)
+	return out
+
+
+func _stages_with_solution() -> Array[StageDef]:
+	var out: Array[StageDef] = []
+	for d in _levels():
+		for sd in d.stages:
+			if sd and not sd.solution.is_empty():
+				out.append(sd)
+	return out
+
+
+func _fresh(sd: StageDef) -> Array:
+	for c in world.get_children():
+		c.queue_free()
+	await frames(2)
+	var s := await add_stage(sd.scene)
+	return [s, SolutionBot.new(get_tree(), s)]
+
+
+func _exit_x(s: Stage) -> float:
+	var g := StageGeometry.from_stage(s)
+	return g.exits[0].x if g.exits.size() > 0 else 795.0
+
+
+func _wait_control(s: Stage) -> bool:
+	return await until(func() -> bool: return s.player.is_active() and s.player.input_enabled and not s.player.has_running_sequence(), 180) >= 0
+
+
+func test_solution_scripts_parse() -> void:
+	var n := 0
+	for sd in _stages_with_solution():
+		var errs := SolutionBot.check_syntax(sd.solution)
+		eq(errs.size(), 0, "%s solution parses %s" % [sd.id, errs])
+		n += 1
+	check(n >= 5, "Level 001 stages carry solutions", n)
+	eq(SolutionBot.check_syntax(PackedStringArray(["to x", "fly 3", "dir up"])).size(), 3, "bad commands rejected")
+
+
+func test_intended_solution_clears_every_stage() -> void:
+	for sd in _stages_with_solution():
+		var pair := await _fresh(sd)
+		var s: Stage = pair[0]
+		var r: Dictionary = await (pair[1] as SolutionBot).run(sd.solution)
+		check(r.ok, "%s: intended solution clears without dying" % sd.id, r)
+		var secs: float = r.frames / FPS
+		metric("%s_clear_s" % sd.id, snappedf(secs, 0.01))
+		if sd.par_time_s > 0.0:
+			check(secs <= sd.par_time_s * 1.25, "%s: bot clear %.2f s within par %.1f s (+25 %%)" % [sd.id, secs, sd.par_time_s])
+
+
+func test_naive_player_gets_trolled() -> void:
+	for sd in _stages_with_solution():
+		if not sd.naive_dies:
+			continue
+		var pair := await _fresh(sd)
+		var s: Stage = pair[0]
+		var r: Dictionary = await (pair[1] as SolutionBot).run_naive(_exit_x(s))
+		check(r.died and not r.cleared, "%s: holding run toward the exit dies (troll works)" % sd.id, r)
+
+
+func test_death_resets_traps_then_solution_clears() -> void:
+	for sd in _stages_with_solution():
+		var pair := await _fresh(sd)
+		var s: Stage = pair[0]
+		var bot: SolutionBot = pair[1]
+		await bot.run_naive(_exit_x(s), 600)
+		if bot.deaths == 0:
+			# Stage without a naive death (e.g. moving exit): force one at a trap-active moment.
+			s.player.die(&"test")
+		check(await _wait_control(s), "%s: control returns after the death" % sd.id)
+		for t in s.traps():
+			eq(t.state, TrapBase.State.BEFORE, "%s: %s reset after death" % [sd.id, t.trap_id])
+			eq(t.live_tween_count(), 0, "%s: %s has no tween left" % [sd.id, t.trap_id])
+		var bot2 := SolutionBot.new(get_tree(), s)
+		var r := await bot2.run(sd.solution)
+		check(r.ok, "%s: solution clears after a death (traps fully reset)" % sd.id, r)
+
+
+func test_restart_mid_route_then_solution_clears() -> void:
+	for sd in _stages_with_solution():
+		var pair := await _fresh(sd)
+		var s: Stage = pair[0]
+		var half := sd.solution.slice(0, maxi(1, sd.solution.size() / 2))
+		await (pair[1] as SolutionBot).run(half)
+		s.restart()
+		await frames(3)
+		for t in s.traps():
+			eq(t.state, TrapBase.State.BEFORE, "%s: %s BEFORE after mid-route restart" % [sd.id, t.trap_id])
+		var bot2 := SolutionBot.new(get_tree(), s)
+		var r := await bot2.run(sd.solution)
+		check(r.ok, "%s: solution clears after a mid-route restart" % sd.id, r)
+
+
+## Timing window: each scripted take-off (a `to X` right before a hop/jump) is moved ±36 pt in
+## 3 pt steps; the contiguous range around the scripted X that still clears is the window.
+func test_timing_windows_and_difficulty_estimate() -> void:
+	if "--realtime" in OS.get_cmdline_user_args():
+		# Deterministic only in fixed step; in real time it would take ~45 min of game time.
+		metric("timing_windows", "skipped in --realtime (measured in the fixed-step run)")
+		check(true, "timing windows are measured in the fixed-step run")
+		return
+	runner.timeout_frames = 60 * 60 * 90
+	var run_speed: float = (preload("res://player/player_tuning.tres") as PlayerTuning).run_speed
+	for sd in _stages_with_solution():
+		var cmds := SolutionBot.parse(sd.solution)
+		var narrowest := 9999
+		for i in cmds.size() - 1:
+			if cmds[i].op != "to" or not cmds[i + 1].op in ["hop", "jump"]:
+				continue
+			var lo := 0.0
+			var hi := 0.0
+			for dir in [-1, 1]:
+				var d := WINDOW_STEP
+				while d <= WINDOW_SPAN:
+					var pair := await _fresh(sd)
+					var r: Dictionary = await (pair[1] as SolutionBot).run(sd.solution, {i: d * dir})
+					if not r.ok:
+						break
+					if dir < 0:
+						lo = d
+					else:
+						hi = d
+					d += WINDOW_STEP
+			var width_pt := lo + hi + WINDOW_STEP
+			var frames_w := int(floor(width_pt / run_speed * FPS))
+			narrowest = mini(narrowest, frames_w)
+			metric("%s_takeoff%d_window_f" % [sd.id, i], frames_w)
+		if narrowest == 9999:
+			narrowest = -1
+		else:
+			check(narrowest >= MIN_WINDOW_FRAMES, "%s: narrowest take-off window %d f ≥ %d f" % [sd.id, narrowest, MIN_WINDOW_FRAMES])
+		var pair2 := await _fresh(sd)
+		var ids: Array = []
+		for t in (pair2[0] as Stage).traps():
+			ids.append(TrapCatalog.id_of(t))
+		var est := DifficultyEstimator.estimate(sd, ids, narrowest)
+		metric("%s_difficulty" % sd.id, "declared D%d, estimate D%d %s" % [sd.difficulty, est.tier, est.why])
+		check(absi(est.tier - sd.difficulty) <= 1, "%s: declared D%d within 1 tier of estimate D%d" % [sd.id, sd.difficulty, est.tier], est.why)
+
+
+func test_level_runner_chains_saves_and_resumes() -> void:
+	for d in _levels():
+		if d.stages.any(func(sd: StageDef) -> bool: return sd.solution.is_empty()):
+			continue
+		SaveService.reset_progress()
+		for k in range(1, d.number):
+			SaveService.complete_stage(k, 5, 5, 1000)    # unlock up to this level
+		var r := await add_runner(d.number)
+		var cut := 2
+		for i in range(1, cut + 1):
+			check(await _run_runner_stage(r, i, d.stages[i - 1]), "l%03d s%02d cleared through the runner" % [d.number, i])
+		await until(func() -> bool: return r.stage_index == cut + 1 and not r.transitioning, 240)
+		r.queue_free()
+		await frames(3)
+		eq(SaveService.resume_stage(d.number, d.stage_count()), cut + 1, "l%03d resumes at stage %d" % [d.number, cut + 1])
+		var r2 := await add_runner(d.number)
+		eq(r2.stage_index, cut + 1, "a new runner starts at the saved stage")
+		for i in range(cut + 1, d.stage_count() + 1):
+			check(await _run_runner_stage(r2, i, d.stages[i - 1]), "l%03d s%02d cleared after resume" % [d.number, i])
+		await until(func() -> bool: return r2.level_done, 240)
+		check(r2.level_done and SaveService.is_completed(d.number), "l%03d completed and saved" % d.number)
+		r2.queue_free()
+		await frames(3)
+
+
+func _run_runner_stage(r: LevelRunner, i: int, sd: StageDef) -> bool:
+	if await until(func() -> bool: return r.stage_index == i and r.stage != null and not r.transitioning and r.stage.player.is_active() and r.stage.player.input_enabled, 300) < 0:
+		return false
+	var bot := SolutionBot.new(get_tree(), r.stage)
+	var res := await bot.run(sd.solution)
+	return res.ok
+
+
+func test_templates_are_playable() -> void:
+	var cases := {
+		"t_corridor": ["to 520", "hop", "to 795"],
+		"t_two_tier": ["to 420", "hop", "hop", "to 795"],
+		"t_gauntlet": ["to 300", "hop", "to 470", "jump 4", "grounded", "to 590", "hop", "to 795"],
+	}
+	for t in cases:
+		var sd := StageDef.new()
+		sd.id = StringName(t)
+		sd.scene = "res://scenes/stages/_templates/%s.tscn" % t
+		var pair := await _fresh(sd)
+		var r: Dictionary = await (pair[1] as SolutionBot).run(PackedStringArray(cases[t]))
+		check(r.ok, "template %s has a working solution" % t, r)
+		var pair2 := await _fresh(sd)
+		var n: Dictionary = await (pair2[1] as SolutionBot).run_naive(_exit_x(pair2[0]))
+		if t == "t_two_tier":
+			# Puzzle template: the ledge wall stops a naive run; the troll is the blink timing.
+			check(not n.cleared, "template %s cannot be cleared by holding run" % t, n)
+		else:
+			check(n.died, "template %s trolls a naive run" % t, n)
+
+
+func test_bot_never_hangs_on_a_broken_route() -> void:
+	var s := await flat_stage([Rect2(0, 288, 840, 96)] as Array[Rect2])
+	var bot := SolutionBot.new(get_tree(), s)
+	var f0 := Engine.get_physics_frames()
+	var r := await bot.run(PackedStringArray(["to 2000"]))
+	check(not r.ok and String(r.reason).begins_with("timeout"), "unreachable target ends as a timeout", r)
+	check(Engine.get_physics_frames() - f0 <= SolutionBot.MAX_TO_FRAMES + 130, "bounded run time (no softlock in the validator)")
+
+
+func test_soak_solutions_repeat_without_growth() -> void:
+	var sds := _stages_with_solution()
+	if sds.is_empty():
+		check(false, "no solutions to soak")
+		return
+	var nodes0 := 0
+	var objs: Array[int] = []
+	for rep in 4:
+		for sd in sds:
+			var pair := await _fresh(sd)
+			var r: Dictionary = await (pair[1] as SolutionBot).run(sd.solution)
+			check(r.ok, "soak rep %d %s clears" % [rep, sd.id])
+		for c in world.get_children():
+			c.queue_free()
+		await frames(4)
+		objs.append(int(Performance.get_monitor(Performance.OBJECT_COUNT)))
+		if rep == 0:
+			nodes0 = int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+	var nodes1 := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+	metric("soak_objects", objs)
+	check(absi(nodes1 - nodes0) <= 4, "node count flat across soak reps", "%d → %d" % [nodes0, nodes1])
+	check(objs[objs.size() - 1] - objs[1] <= 50, "object count flat after warm-up", objs)

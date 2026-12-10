@@ -27,6 +27,7 @@ func _physics_process(_d: float) -> void:
 	if _current != "" and _frames_in_test > timeout_frames:
 		printerr("TIMEOUT in %s" % _current)
 		report.tests.append({"name": _current, "ok": false, "checks": [{"ok": false, "what": "timeout", "detail": ""}]})
+		_current = ""      # report the timeout once (it used to re-run _finish every frame until quit)
 		_finish()
 
 
