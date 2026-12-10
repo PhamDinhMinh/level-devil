@@ -1,16 +1,50 @@
-# World 01 — Green Kingdom: Content Plan (Levels 002–020)
+# World 01 — Green Kingdom: Content Plan (Levels 001–020)
 
-**Status: plan only (Phase 4.0).** No level 002–020 is built in this phase. Production starts in Phase 4.1+ after review, using [LEVEL_PRODUCTION_GUIDE.md](LEVEL_PRODUCTION_GUIDE.md).
+**Status: plan only (Phase 4.0).** No new level is built in this phase. Production starts in Phase 4.1 after review, using [LEVEL_PRODUCTION_GUIDE.md](LEVEL_PRODUCTION_GUIDE.md).
 
 Every concept uses a trap that **exists today** in [TRAP_CATALOG.md](TRAP_CATALOG.md) (or an engine feature: delay, chains, zone conditions). Nothing here waits on new engine work.
 
 Layouts are described conceptually. They are original and follow the anti-clone rules in [REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §6.
 
+## Phase 4.1 scope (changed by the user on 2026-12-10)
+
+Phase 4.1 builds **25 stages**:
+
+| Level | Work in Phase 4.1 | Stages |
+|---|---|---|
+| L001 | **Full redesign.** The current Level 001 is a prototype that validated the player, trap engine, schema, bot and save; it is not the shipping Level 001 | 5 new |
+| L002–L005 | Build from the concepts below | 20 |
+| L006–L020 | Plan only, unchanged; not built in Phase 4.1 | — |
+
+Rules for the Level 001 redesign:
+
+- **New layouts, new solutions, new Pencil boards.** The prototype stages (`scenes/stages/l001/s01–s05`, boards 29–33) are kept only until the new stages replace them. They are not reused as-is.
+- **Save compatibility.** The level keeps id `1`, 5 stages and its place on the map. A save that has Level 001 completed stays completed (best time and deaths kept); the phone's save must load unchanged. If stage ids change, the save stores per-level data only, so no migration is needed. This must be confirmed by a test before the old stages are removed.
+- **Onboarding role.** Level 001 teaches controls, instant respawn and the core promise "the level reacts to you", at D1–D2. It must not introduce the mechanics that L002–L005 each teach (look-ahead collapse, hidden-spike rhythm, shifting gap, collapse wave). It may only *preview* one of them harmlessly, and the preview is noted as a planned similarity.
+- **Same gates as every level:** `validate_levels` 0 errors, bot clears every stage, `naive_dies` holds where intended, device playtest against `expected_deaths`.
+
+### L001 — First Steps (redesign brief) · D1–D2
+
+**Teaching goal:** move, jump, die and respawn instantly; the world reacts to you, and the exit is not always where it seems.
+**Level tags:** onboarding, controls, respawn, exit_trick
+
+The concepts below are a **draft brief**; final beats are decided on new Pencil boards at the start of Phase 4.1.
+
+| St | Role | Trap | Concept | Wrong move → counterplay | D | Tags |
+|---|---|---|---|---|---|---|
+| s01 | I | none, then `nervous_floor` (harmless) | A castle-garden path: walk, one honest gap, then one tile sinks under you and nothing happens | None possible; learn the controls | 1 | first_contact, controls, fake_danger |
+| s02 | R | static spikes + `sliding_hazard` short offset | First fair death: a visible spike row, and after it a small row that slides one tile toward you | Jump at the usual spot → wait for the slide, then jump; respawn shows death is cheap | 1 | respawn, visible_hazard |
+| s03 | D | `moving_exit` | The door hops back once along flat ground when you get close | Stop in surprise → keep walking, it only moves once | 2 | exit_trick, keep_moving |
+| s04 | V | `fake_exit` + spring | The obvious door does nothing; the real one is reached by a spring | Walk into the fake door → look for the other way up | 2 | exit_trick, inversion |
+| s05 | C | `disappearing_platform` preview + `moving_exit` | A short climb on a platform that blinks once (slow, harmless timing), then the door moves one last time | Stand still on the platform → keep moving, follow the door | 2 | combination, finale |
+
+Overlap notes: `moving_exit` / `fake_exit` are World 01's door tricks; **L010 Door Games** must use them in new ways (chains, `armed_by` gates) or be re-themed when it is produced. The `disappearing_platform` preview in s05 is gentler than L007 Blink and is flagged as a planned `SIMILAR_STAGE` warning.
+
 ## World arc
 
 | Band | Levels | Tier | Focus |
 |---|---|---|---|
-| Onboarding | 001–004 | D1–D2 | One trap family per level, clear tells |
+| Onboarding | 001–004 | D1–D2 | L001 redesign (controls, respawn, exit tricks), then one trap family per level, clear tells |
 | First twists | 005–010 | D2–D3 | Chase, bait, blink, fake floor, reactive spikes, door games (chests at 5 and 10) |
 | Rules bending | 011–015 | D3–D4 | Delays, return triggers, chains, gates (chest at 15) |
 | Mastery | 016–019 | D4–D5 | Constraints and combinations; same sprite, different rule |
@@ -282,8 +316,9 @@ Columns:
 
 ## Production notes
 
-- **Count:** 19 levels × 5 = **95 stage concepts**. The rows marked "—" in L014–L018 share the level's goal; each needs a detailed beat on its Pencil board before it is built.
-- **Order of production (Phase 4.1+):** L002–L004 first, since they use only Phase 2 traps plus `shifting_gap`. Then L005–L010, which need the new Phase 4.0 traps.
+- **Count:** 19 levels × 5 = **95 stage concepts** for L002–L020, plus the 5-stage L001 redesign brief. The rows marked "—" in L014–L018 share the level's goal; each needs a detailed beat on its Pencil board before it is built.
+- **Phase 4.1 (25 stages):** L001 redesign first (it sets the onboarding baseline), then L002–L004 (Phase 2 traps plus `shifting_gap`), then L005 (`collapse_wave`, chest node).
+- **Later phases:** L006–L020, in order; L006–L010 need the other new Phase 4.0 traps.
 - **Every built level must pass:** `validate_levels` (0 errors), suite 19 (bot), and a device playtest against `expected_deaths`.
 - **Similarity:** `SIMILAR_STAGE` warnings are expected within a level (same mechanic by design). Across levels they must be explained, or the stage re-themed.
 

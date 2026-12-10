@@ -6,7 +6,9 @@
 | **2 · Core Prototype** | Godot project, player controller, Stage/Trap framework, Level 001 (5 stages) playable, HUD, instant respawn, save, settings, EN/VI, automated tests | **Done on desktop**. Merged into `main` on 2026-12-10. See [PHASE_2_IMPLEMENTATION_REPORT.md](PHASE_2_IMPLEMENTATION_REPORT.md) |
 | **2.1 · Review, polish & flat UI** | Code review fixes (player/trap tween lifecycle, save hardening, runner modals and Back, active play time), Stage 03 take-off window, flat UI in Godot and Pencil, cold-start instrumentation, long-session QA | **Done**, merged into `main` on 2026-12-10. One Android phone used for smoke QA. See [PHASE_2_1_REVIEW_REPORT.md](PHASE_2_1_REVIEW_REPORT.md) |
 | **3 · Meta & UI** | Navigation, Splash → Main Menu, World Overview, Adventure Map (JSON-driven, 10 worlds / 200 nodes), Level Card, progression and World Complete, tabbed Settings, language picker, app icon (1B approved and applied) | **Implementation complete.** Merged into `main` on 2026-12-10, tag `phase-3-complete`. QA and artwork items are deferred (see [Phase 3 deferred items](#phase-3-deferred-items)). See [PHASE_3_IMPLEMENTATION_REPORT.md](PHASE_3_IMPLEMENTATION_REPORT.md) |
-| 4 · Content production | Levels 002–020 (World 01), trap library implementation, audio, final map art for W01–W02 (plan in the Phase 3 report), Control Layout editor / Quick Settings | Not started. Waiting for the user's go-ahead |
+| **4.0 · Gameplay research, trap engine & level pipeline** | Reference research on the phone, trap engine v2 (+6 traps, catalog), level / stage schema v2, validator and tools, solution bot, D1–D7 difficulty, Pencil production templates (board 36), World 01 content plan (95 stage concepts), engine-issue reproductions, Android QA | **Done on branch `feat/level-production-foundation`, waiting for the user's review.** Not merged into `main`. See [PHASE_4_0_IMPLEMENTATION_REPORT.md](PHASE_4_0_IMPLEMENTATION_REPORT.md) |
+| 4.1 · Level 001 redesign + Levels 002–005 | **Scope changed 2026-12-10:** full redesign of Level 001 (the current one is a prototype that validated the systems) and Levels 002–005: **25 stages**. New Pencil boards, validator and bot gates, device playtest, save compatibility for Level 001. Candidate items, to confirm: World 01 palette / art, compact Level Card | Not started. Waiting for the user's go-ahead |
+| 4.2+ · World 01 completion | Levels 006–020 from the content plan, remaining World 01 traps, World 01 artwork, audio, Control Layout editor / Quick Settings | Not started |
 | 5 · Scale-out | Worlds 02–10 content (levels 021–200), remaining locales, tablet assets | Not started |
 | 6 · Release prep | Store assets, package / bundle ID decision, privacy, performance and device QA | Not started |
 
@@ -57,10 +59,10 @@ Phase 3 is complete as implementation. These items are deferred, not done:
 |---|---|---|
 | QA | Human playtest of Level 001 and the menu / map flow (debug APK) | before or early in Phase 4 |
 | QA | Multi-device, low-end, release-build and store QA. Only one phone (CPH1933, debug build) was used, as a smoke test | Phase 6 |
-| QA | Device frame times during map drags, thermals, release cold start | Phase 6 |
-| QA | Known UI issues: Level Card can cover the player marker or a neighbour node on dense paths; the Controls tab needs a scroll on 390 pt-high screens | Phase 4 polish |
-| QA | Engine Control growth (≈ 32 B per Control, Godot 4.7.2); desktop data dir shared by debug and release | watch / upstream |
-| QA | Intermittent headless-only engine error in real-time runs (`Parameter "t" is null`, dummy texture RID at exit), pre-existing, no failed checks. See [PHASE_3_TEST_REPORT.md](PHASE_3_TEST_REPORT.md) | Phase 4 |
+| QA | Thermals, release cold start (device frame times during map drags measured in Phase 4.0: p99 ≤ 17.3 ms, see [PHASE_4_0_PERFORMANCE_REPORT.md](PHASE_4_0_PERFORMANCE_REPORT.md)) | Phase 6 |
+| QA | Level Card covering a neighbour node or the marker: reduced in Phase 4.0 (157 → 74 of 160 cases, 0 on 4:3); short screens need a compact card. Controls tab needs a scroll on 390 pt-high screens | Phase 4.1 or later (needs a decision) |
+| QA | Engine Control growth (≈ 30–40 B per Control ever created, Godot 4.7.2; reproduced in `tools/repro/control_growth`); desktop data dir shared by debug and release | watch / upstream |
+| QA | Headless-only engine messages (`Parameter "t" is null`, dummy texture RID, ObjectDB token at exit): **investigated in Phase 4.0**, engine bugs reproduced without project code (`tools/repro/`), no failed checks. See [PHASE_4_0_PERFORMANCE_REPORT.md](PHASE_4_0_PERFORMANCE_REPORT.md) | watch / upstream |
 | Artwork | Final map art. `art/maps/*` are AI placeholders, internal prototype only, not for store or marketing | W01–W02 in Phase 4, W03–W10 in Phase 5 |
 | Artwork | Store listing art (screenshots, feature graphic). The app icon itself is final (1B) | Phase 6 |
 | Design | Hold-to-reset, Control Layout editor, Quick Settings sheet (boards 26, 28) | Phase 4 |
@@ -70,6 +72,27 @@ Phase 3 is complete as implementation. These items are deferred, not done:
 
 - [x] Phase 2 and Phase 3 merged into `main` (2026-12-10, tag `phase-3-complete`).
 - [x] Icon approved (1B, 2026-12-10).
-- [ ] The user asks to start Phase 4.
+- [x] The user asks to start Phase 4 (Phase 4.0 spec, 2026-12-10).
 - [ ] Map art production approach and licence agreed.
 - [ ] Human playtest of Level 001 and the menu / map flow.
+
+## Phase 4.0 exit status
+
+- [x] Reference gameplay researched on the phone within the method's limits (7 stages cleared, 1 attempted), [REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md).
+- [x] Reusable trap engine for the World 01 plan: [TRAP_ENGINE_ARCHITECTURE.md](TRAP_ENGINE_ARCHITECTURE.md), [TRAP_CATALOG.md](TRAP_CATALOG.md).
+- [x] Level and stage schema v2, validator and production tools: [LEVEL_SCHEMA.md](LEVEL_SCHEMA.md), [LEVEL_PRODUCTION_GUIDE.md](LEVEL_PRODUCTION_GUIDE.md).
+- [x] Automated gameplay validation and D1–D7 difficulty: [GAMEPLAY_VALIDATION_GUIDE.md](GAMEPLAY_VALIDATION_GUIDE.md), [DIFFICULTY_SYSTEM.md](DIFFICULTY_SYSTEM.md).
+- [x] Pencil production templates (board 36) and 95 stage concepts for Levels 002–020: [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md).
+- [x] Level 001 still works (tests and device); save kept on the phone (`install -r`, byte-identical).
+- [x] No regression failure: [PHASE_4_0_TEST_REPORT.md](PHASE_4_0_TEST_REPORT.md).
+- [x] Phase 3 engine-error report: [PHASE_4_0_PERFORMANCE_REPORT.md](PHASE_4_0_PERFORMANCE_REPORT.md).
+- [x] Commits pushed per milestone on `feat/level-production-foundation`.
+- [x] Pencil file saved in the app (Cmd+S, 2026-12-10) and committed with board 36.
+- [ ] User review of Phase 4.0; palette option chosen; go-ahead for Phase 4.1.
+
+## Phase 4.1 entry criteria
+
+- [x] Scope set by the user (2026-12-10): Level 001 redesign + Levels 002–005, 25 stages. Plan: [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md#phase-41-scope-changed-by-the-user-on-2026-12-10).
+- [ ] Phase 4.0 reviewed by the user.
+- [ ] The user asks to start Phase 4.1.
+- [ ] Level 001 redesign brief turned into Pencil boards and approved.

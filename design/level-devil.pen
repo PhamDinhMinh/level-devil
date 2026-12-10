@@ -89239,6 +89239,3082 @@
           ]
         }
       ]
+    },
+    {
+      "type": "frame",
+      "id": "BS7Jc",
+      "x": 0,
+      "y": 22600,
+      "name": "36 — Level Production Templates (Phase 4.0)",
+      "fill": "$canvas-board",
+      "cornerRadius": 24,
+      "layout": "vertical",
+      "gap": 48,
+      "padding": 64,
+      "children": [
+        {
+          "type": "frame",
+          "id": "jqjgS",
+          "name": "Header",
+          "layout": "vertical",
+          "gap": 8,
+          "children": [
+            {
+              "type": "text",
+              "id": "zxf1e",
+              "name": "Section",
+              "fill": "$ui-text-muted",
+              "content": "36 — LEVEL PRODUCTION",
+              "fontFamily": "$font-pixel",
+              "fontSize": 18,
+              "fontWeight": "normal",
+              "letterSpacing": 2
+            },
+            {
+              "type": "text",
+              "id": "nibn3",
+              "name": "Title",
+              "fill": "$accent-gold",
+              "content": "Level Production Templates",
+              "fontFamily": "$font-display",
+              "fontSize": 56,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "DDyax",
+              "name": "Subtitle",
+              "fill": "$ui-text-muted",
+              "textGrowth": "fixed-width",
+              "width": 2200,
+              "content": "Phase 4.0 · copy these boards for every new stage and level. Data source of truth is data/levels/lNNN.tres (schema v2) + scenes/stages/_templates. See docs/LEVEL_PRODUCTION_GUIDE.md, LEVEL_SCHEMA.md, DIFFICULTY_SYSTEM.md.",
+              "fontFamily": "$font-body",
+              "fontSize": 20,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "D2IFX",
+          "name": "Row Stage Template",
+          "gap": 40,
+          "children": [
+            {
+              "type": "frame",
+              "id": "VZ5U5",
+              "name": "STAGE GRID · 840×384 · 35×16 tiles @24pt",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "T7toS",
+                  "name": "Label",
+                  "fill": "$accent-gold",
+                  "content": "STAGE TEMPLATE · 840×384 · 35×16 TILES @ 24 PT",
+                  "fontFamily": "$font-pixel",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "iABHB",
+                  "name": "Device",
+                  "width": 868,
+                  "height": 412,
+                  "fill": "#000000",
+                  "cornerRadius": 16,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "PvTRl",
+                      "x": 14,
+                      "y": 14,
+                      "name": "Stage 840×384",
+                      "clip": true,
+                      "width": 840,
+                      "height": 384,
+                      "fill": "$gp-bg",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "p0V0Py",
+                          "x": 24,
+                          "y": 0,
+                          "name": "gx1",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "CnvCH",
+                          "x": 48,
+                          "y": 0,
+                          "name": "gx2",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "r1BsFD",
+                          "x": 72,
+                          "y": 0,
+                          "name": "gx3",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "k0rH3A",
+                          "x": 96,
+                          "y": 0,
+                          "name": "gx4",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "V5Pnz",
+                          "x": 120,
+                          "y": 0,
+                          "name": "gx5",
+                          "fill": "#00000040",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "gCURc",
+                          "x": 144,
+                          "y": 0,
+                          "name": "gx6",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "w9mgY",
+                          "x": 168,
+                          "y": 0,
+                          "name": "gx7",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "rKkk4",
+                          "x": 192,
+                          "y": 0,
+                          "name": "gx8",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "U0cTS",
+                          "x": 216,
+                          "y": 0,
+                          "name": "gx9",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "z8Rlh1",
+                          "x": 240,
+                          "y": 0,
+                          "name": "gx10",
+                          "fill": "#00000040",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "SGjg3",
+                          "x": 264,
+                          "y": 0,
+                          "name": "gx11",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "YF7pB",
+                          "x": 288,
+                          "y": 0,
+                          "name": "gx12",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "NN8l0",
+                          "x": 312,
+                          "y": 0,
+                          "name": "gx13",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "Z9LVfK",
+                          "x": 336,
+                          "y": 0,
+                          "name": "gx14",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "AXNPf",
+                          "x": 360,
+                          "y": 0,
+                          "name": "gx15",
+                          "fill": "#00000040",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "NCreO",
+                          "x": 384,
+                          "y": 0,
+                          "name": "gx16",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "NJ8PJ",
+                          "x": 408,
+                          "y": 0,
+                          "name": "gx17",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "G00Ft1",
+                          "x": 432,
+                          "y": 0,
+                          "name": "gx18",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "uor2F",
+                          "x": 456,
+                          "y": 0,
+                          "name": "gx19",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "VMxRQ",
+                          "x": 480,
+                          "y": 0,
+                          "name": "gx20",
+                          "fill": "#00000040",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "Axm2e",
+                          "x": 504,
+                          "y": 0,
+                          "name": "gx21",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "ppnLO",
+                          "x": 528,
+                          "y": 0,
+                          "name": "gx22",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "Ou7Iw",
+                          "x": 552,
+                          "y": 0,
+                          "name": "gx23",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "w2uEjk",
+                          "x": 576,
+                          "y": 0,
+                          "name": "gx24",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "P4fXY",
+                          "x": 600,
+                          "y": 0,
+                          "name": "gx25",
+                          "fill": "#00000040",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "npVpv",
+                          "x": 624,
+                          "y": 0,
+                          "name": "gx26",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "trniS",
+                          "x": 648,
+                          "y": 0,
+                          "name": "gx27",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "z7L45",
+                          "x": 672,
+                          "y": 0,
+                          "name": "gx28",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "uWWoC",
+                          "x": 696,
+                          "y": 0,
+                          "name": "gx29",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "K46TDV",
+                          "x": 720,
+                          "y": 0,
+                          "name": "gx30",
+                          "fill": "#00000040",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "CGoxz",
+                          "x": 744,
+                          "y": 0,
+                          "name": "gx31",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "k5Ss0v",
+                          "x": 768,
+                          "y": 0,
+                          "name": "gx32",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "b2e6cB",
+                          "x": 792,
+                          "y": 0,
+                          "name": "gx33",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "ZAt0L",
+                          "x": 816,
+                          "y": 0,
+                          "name": "gx34",
+                          "fill": "#0000001A",
+                          "width": 1,
+                          "height": 384
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "Ris56",
+                          "x": 0,
+                          "y": 24,
+                          "name": "gy1",
+                          "fill": "#0000001A",
+                          "width": 840,
+                          "height": 1
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "RcGU5",
+                          "x": 0,
+                          "y": 48,
+                          "name": "gy2",
+                          "fill": "#0000001A",
+                          "width": 840,
+                          "height": 1
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "Rod3M",
+                          "x": 0,
+                          "y": 72,
+                          "name": "gy3",
+                          "fill": "#0000001A",
+                          "width": 840,
+                          "height": 1
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "i2a2w",
+                          "x": 0,
+                          "y": 96,
+                          "name": "gy4",
+                          "fill": "#0000001A",
+                          "width": 840,
+                          "height": 1
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "B4oGc6",
+                          "x": 0,
+                          "y": 120,
+                          "name": "gy5",
+                          "fill": "#00000040",
+                          "width": 840,
+                          "height": 1
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "yqNVV",
+                          "x": 0,
+                          "y": 144,
+                          "name": "gy6",
+                          "fill": "#0000001A",
+                          "width": 840,
+                          "height": 1
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "r8EAYl",
+                          "x": 0,
+                          "y": 168,
+                          "name": "gy7",
+                          "fill": "#0000001A",
+                          "width": 840,
+                          "height": 1
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "hFHZq",
+                          "x": 0,
+                          "y": 192,
+                          "name": "gy8",
+                          "fill": "#0000001A",
+                          "width": 840,
+                          "height": 1
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "z5LlZ",
+                          "x": 0,
+                          "y": 216,
+                          "name": "gy9",
+                          "fill": "#0000001A",
+                          "width": 840,
+                          "height": 1
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "tTidR",
+                          "x": 0,
+                          "y": 240,
+                          "name": "gy10",
+                          "fill": "#00000040",
+                          "width": 840,
+                          "height": 1
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "nhws5",
+                          "x": 0,
+                          "y": 264,
+                          "name": "gy11",
+                          "fill": "#0000001A",
+                          "width": 840,
+                          "height": 1
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "qHN6h",
+                          "x": 0,
+                          "y": 288,
+                          "name": "gy12",
+                          "fill": "#0000001A",
+                          "width": 840,
+                          "height": 1
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "MiwsX",
+                          "x": 0,
+                          "y": 312,
+                          "name": "gy13",
+                          "fill": "#0000001A",
+                          "width": 840,
+                          "height": 1
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "a8iDrF",
+                          "x": 0,
+                          "y": 336,
+                          "name": "gy14",
+                          "fill": "#0000001A",
+                          "width": 840,
+                          "height": 1
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "vgEPB",
+                          "x": 0,
+                          "y": 360,
+                          "name": "gy15",
+                          "fill": "#00000040",
+                          "width": 840,
+                          "height": 1
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "Xc6Uv",
+                          "x": 0,
+                          "y": 336,
+                          "name": "Floor rows 14–15",
+                          "fill": "$gp-terrain",
+                          "width": 840,
+                          "height": 48
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "mYuqO",
+                          "x": 24,
+                          "y": 240,
+                          "name": "Safe spawn zone",
+                          "fill": "#00000000",
+                          "width": 96,
+                          "height": 96,
+                          "stroke": "$tech-safe",
+                          "strokeWidth": 2
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "XGJvq",
+                          "x": 48,
+                          "y": 300,
+                          "name": "Spawn",
+                          "fill": "$tech-spawn",
+                          "width": 18,
+                          "height": 33
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "nVpjI",
+                          "x": 384,
+                          "y": 216,
+                          "name": "Trigger zone (L5)",
+                          "fill": "#00000000",
+                          "width": 96,
+                          "height": 120,
+                          "stroke": "$tech-trigger",
+                          "strokeWidth": 2
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "WQemW",
+                          "x": 504,
+                          "y": 312,
+                          "name": "Trap area (L3 hazard)",
+                          "fill": "$gp-hazard",
+                          "width": 72,
+                          "height": 24
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "g9HVh",
+                          "x": 768,
+                          "y": 288,
+                          "name": "Door",
+                          "fill": "$gp-door",
+                          "width": 36,
+                          "height": 48
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "DYXlM",
+                          "x": 144,
+                          "y": 258,
+                          "name": "Jump reach guide",
+                          "fill": "#00000000",
+                          "width": 120,
+                          "height": 78,
+                          "stroke": "$tech-camera",
+                          "strokeWidth": 1
+                        },
+                        {
+                          "type": "text",
+                          "id": "V6wpv",
+                          "x": 30,
+                          "y": 226,
+                          "name": "Tag SPAWN · safe ≥ 4 tiles",
+                          "fill": "$ui-text",
+                          "content": "SPAWN · safe ≥ 4 tiles",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "xWvku",
+                          "x": 384,
+                          "y": 200,
+                          "name": "Tag TRIGGER",
+                          "fill": "$ui-text",
+                          "content": "TRIGGER",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ZNfdS",
+                          "x": 504,
+                          "y": 296,
+                          "name": "Tag TRAP",
+                          "fill": "$ui-text",
+                          "content": "TRAP",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Kiibb",
+                          "x": 744,
+                          "y": 270,
+                          "name": "Tag EXIT",
+                          "fill": "$ui-text",
+                          "content": "EXIT",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "yFvdk",
+                          "x": 150,
+                          "y": 242,
+                          "name": "Tag run-jump ≈120×78",
+                          "fill": "$ui-text",
+                          "content": "run-jump ≈120×78",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "ZNRPq",
+                          "x": 55,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "H87npA",
+                          "x": 76,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "PTy0p",
+                          "x": 96,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "JMJa4",
+                          "x": 117,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "bAZ2L",
+                          "x": 138,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "l1hh9",
+                          "x": 148,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "u6FPk",
+                          "x": 162,
+                          "y": 301,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "UB9gx",
+                          "x": 175,
+                          "y": 287,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "BiZvs",
+                          "x": 189,
+                          "y": 274,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "xrMMm",
+                          "x": 202,
+                          "y": 260,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "X12ew",
+                          "x": 216,
+                          "y": 274,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "R7Li7I",
+                          "x": 229,
+                          "y": 287,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "n9Npz",
+                          "x": 243,
+                          "y": 301,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "PbNMu",
+                          "x": 256,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "ue6aY",
+                          "x": 277,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "YocgP",
+                          "x": 297,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "x1BtQD",
+                          "x": 318,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "zgDS8",
+                          "x": 339,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "Un74V",
+                          "x": 360,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "FEPHo",
+                          "x": 370,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "BqfZq",
+                          "x": 386,
+                          "y": 302,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "u18FIj",
+                          "x": 402,
+                          "y": 290,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "NihaS",
+                          "x": 418,
+                          "y": 278,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "qVDrQ",
+                          "x": 435,
+                          "y": 290,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "WLzZH",
+                          "x": 451,
+                          "y": 302,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "Xn0Mf",
+                          "x": 468,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "cJY6B",
+                          "x": 486,
+                          "y": 305,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "qvtvO",
+                          "x": 503,
+                          "y": 296,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "M5Ki6",
+                          "x": 521,
+                          "y": 287,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "FZyw1",
+                          "x": 538,
+                          "y": 278,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "FF4zT",
+                          "x": 555,
+                          "y": 288,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "Iy0du",
+                          "x": 572,
+                          "y": 299,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "wd74t",
+                          "x": 589,
+                          "y": 309,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "L8imMe",
+                          "x": 598,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "Z4nbW",
+                          "x": 618,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "r0caL",
+                          "x": 637,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "JIOom",
+                          "x": 657,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "U1NCH",
+                          "x": 676,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "nNget",
+                          "x": 696,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "MgGrv",
+                          "x": 715,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "xWnWG",
+                          "x": 735,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "V63Rnp",
+                          "x": 755,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "gIOCu",
+                          "x": 774,
+                          "y": 314,
+                          "name": "Route dot",
+                          "fill": "$accent-blue",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "text",
+                          "id": "DKGSZ",
+                          "x": 610,
+                          "y": 296,
+                          "name": "Tag ROUTE",
+                          "fill": "$accent-blue",
+                          "content": "intended route = solution",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "ksUD5",
+                  "name": "Note",
+                  "fill": "$ui-text-muted",
+                  "textGrowth": "fixed-width",
+                  "width": 868,
+                  "content": "Rows 0–13 free play space, rows 14–15 floor. Player collider 18×33. Jump apex ≈78 pt, running jump ≈120 pt, spring ≈181 pt. Keep the first trigger ≥ 4 tiles from spawn; the door is never inside a hazard.",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$font-body",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "FT0Jw",
+              "name": "Trap States",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "OM2Ro",
+                  "name": "Label",
+                  "fill": "$accent-gold",
+                  "content": "TRAP STATES · ONE ROW PER TRAP",
+                  "fontFamily": "$font-pixel",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "QHQ7T",
+                  "name": "States",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "F7rfy",
+                      "name": "BEFORE",
+                      "width": 260,
+                      "fill": "$ui-surface",
+                      "cornerRadius": 14,
+                      "stroke": "$ui-border",
+                      "strokeWidth": 2,
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": 18,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "RvDG5",
+                          "name": "State chip",
+                          "fill": "$tech-safe",
+                          "width": 224,
+                          "height": 8
+                        },
+                        {
+                          "type": "text",
+                          "id": "BgcqJ",
+                          "name": "Card Title",
+                          "fill": "$accent-gold",
+                          "content": "BEFORE",
+                          "fontFamily": "$font-pixel",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "QZce6",
+                          "name": "Card Body",
+                          "fill": "$ui-text",
+                          "textGrowth": "fixed-width",
+                          "width": 224,
+                          "content": "Looks normal. Trigger armed (zone require: ANY / GROUNDED / AIRBORNE / JUMP, dir ±1).",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "MGVRu",
+                      "name": "TRIGGERED",
+                      "width": 260,
+                      "fill": "$ui-surface",
+                      "cornerRadius": 14,
+                      "stroke": "$ui-border",
+                      "strokeWidth": 2,
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": 18,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "xd84O",
+                          "name": "State chip",
+                          "fill": "$accent-red",
+                          "width": 224,
+                          "height": 8
+                        },
+                        {
+                          "type": "text",
+                          "id": "kW0wR",
+                          "name": "Card Title",
+                          "fill": "$accent-gold",
+                          "content": "TRIGGERED",
+                          "fontFamily": "$font-pixel",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "BGtyF",
+                          "name": "Card Body",
+                          "fill": "$ui-text",
+                          "textGrowth": "fixed-width",
+                          "width": 224,
+                          "content": "trigger_delay → telegraph (shake/blink/creak cue) → motion via tracked tween.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "L0giDL",
+                      "name": "AFTER",
+                      "width": 260,
+                      "fill": "$ui-surface",
+                      "cornerRadius": 14,
+                      "stroke": "$ui-border",
+                      "strokeWidth": 2,
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": 18,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "AVtV9",
+                          "name": "State chip",
+                          "fill": "$ui-text-muted",
+                          "width": 224,
+                          "height": 8
+                        },
+                        {
+                          "type": "text",
+                          "id": "m4kk8V",
+                          "name": "Card Title",
+                          "fill": "$accent-gold",
+                          "content": "AFTER",
+                          "fontFamily": "$font-pixel",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "GBzAH",
+                          "name": "Card Body",
+                          "fill": "$ui-text",
+                          "textGrowth": "fixed-width",
+                          "width": 224,
+                          "content": "Final pose. Persists until death; reset() restores BEFORE (fake_floor stays revealed).",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "NaonL",
+                  "name": "Label",
+                  "fill": "$accent-gold",
+                  "content": "STAGE SPEC CARD (StageDef v2)",
+                  "fontFamily": "$font-pixel",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "HHQCe",
+                  "name": "Spec Card",
+                  "width": 812,
+                  "fill": "$ui-surface",
+                  "cornerRadius": 14,
+                  "stroke": "$ui-border",
+                  "strokeWidth": 2,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "leWV9",
+                      "name": "Field",
+                      "fill": "$ui-text",
+                      "content": "id · lNNN_sNN        difficulty · D1–D7",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "SeIs8",
+                      "name": "Field",
+                      "fill": "$ui-text",
+                      "content": "teaching_goal · one sentence the player learns",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "GVKrp",
+                      "name": "Field",
+                      "fill": "$ui-text",
+                      "content": "mechanic · catalog id (e.g. shifting_gap)",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "qgeOA",
+                      "name": "Field",
+                      "fill": "$ui-text",
+                      "content": "tags · from GameplayTags vocabulary",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "XfYyj",
+                      "name": "Field",
+                      "fill": "$ui-text",
+                      "content": "par_time_s · bot clear × 1.5     expected_deaths · 0–8",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "RnbZD",
+                      "name": "Field",
+                      "fill": "$ui-text",
+                      "content": "solution · bot script: to / dir / wait / jump / hop / grounded / clear",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "SDrlb",
+                      "name": "Field",
+                      "fill": "$ui-text",
+                      "content": "naive_dies · true unless the stage is a pure teaching stage",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "xrxjA",
+                      "name": "Field",
+                      "fill": "$ui-text",
+                      "content": "Role · I intro / R reframe / D deceive / V verb / C combine",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "W7uXNz",
+                  "name": "Label",
+                  "fill": "$accent-gold",
+                  "content": "TRAP SEQUENCE · TIMELINE",
+                  "fontFamily": "$font-pixel",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "BhIqQ",
+                  "name": "Trap Sequence",
+                  "width": 812,
+                  "fill": "$ui-surface",
+                  "cornerRadius": 14,
+                  "stroke": "$ui-border",
+                  "strokeWidth": 2,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Ey276",
+                      "name": "Step",
+                      "fill": "$ui-text",
+                      "content": "t0  player enters trigger zone (require / dir)",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "c5Wv7L",
+                      "name": "Step",
+                      "fill": "$ui-text",
+                      "content": "+trigger_delay  telegraph: shake · blink · audio_cue",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "BMUSV",
+                      "name": "Step",
+                      "fill": "$ui-text",
+                      "content": "+0.2 s  trap moves (tracked tween) → hazard live",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "qBv0R",
+                      "name": "Step",
+                      "fill": "$ui-text",
+                      "content": "fire_with / chain_delay → next trap · armed_by gates zones",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "KFatZ",
+                      "name": "Step",
+                      "fill": "$ui-text",
+                      "content": "death → respawn ≤ 0.65 s → reset() → BEFORE",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "P0om1z",
+          "name": "Row Level Template",
+          "layout": "vertical",
+          "gap": 12,
+          "children": [
+            {
+              "type": "text",
+              "id": "vKkSu",
+              "name": "Label",
+              "fill": "$accent-gold",
+              "content": "LEVEL TEMPLATE · 5 STAGES · INTRO → REFRAME → DECEIVE → VERB → COMBINE",
+              "fontFamily": "$font-pixel",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "E1gxBS",
+              "name": "Stage Cards",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "zcDYh",
+                  "name": "Stage S01",
+                  "width": 340,
+                  "fill": "$ui-surface",
+                  "cornerRadius": 14,
+                  "stroke": "$ui-border",
+                  "strokeWidth": 2,
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "GQj8F",
+                      "name": "Text",
+                      "fill": "$accent-gold",
+                      "content": "S01 · role I",
+                      "fontFamily": "$font-pixel",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "oOt8P",
+                      "name": "Difficulty chip",
+                      "fill": "$accent-blue",
+                      "cornerRadius": 6,
+                      "padding": [
+                        4,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "k4TuBI",
+                          "name": "Text",
+                          "fill": "$ui-text",
+                          "content": "D1",
+                          "fontFamily": "$font-pixel",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "h7bJw0",
+                      "name": "Text",
+                      "fill": "$ui-text",
+                      "textGrowth": "fixed-width",
+                      "width": 300,
+                      "content": "Teach the mechanic in safety",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "OsEQr",
+                      "name": "Text",
+                      "fill": "$ui-text-muted",
+                      "content": "tags: intro, readable",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "C9XGMt",
+                      "name": "Text",
+                      "fill": "$ui-text-muted",
+                      "content": "mechanic · ______   par · __ s",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "SAMaR",
+                  "name": "Stage S02",
+                  "width": 340,
+                  "fill": "$ui-surface",
+                  "cornerRadius": 14,
+                  "stroke": "$ui-border",
+                  "strokeWidth": 2,
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Y7Cwm4",
+                      "name": "Text",
+                      "fill": "$accent-gold",
+                      "content": "S02 · role R",
+                      "fontFamily": "$font-pixel",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "UD452",
+                      "name": "Difficulty chip",
+                      "fill": "$accent-blue",
+                      "cornerRadius": 6,
+                      "padding": [
+                        4,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ATR3F",
+                          "name": "Text",
+                          "fill": "$ui-text",
+                          "content": "D2",
+                          "fontFamily": "$font-pixel",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "aCKNt",
+                      "name": "Text",
+                      "fill": "$ui-text",
+                      "textGrowth": "fixed-width",
+                      "width": 300,
+                      "content": "Same trap, new framing",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "TQmci",
+                      "name": "Text",
+                      "fill": "$ui-text-muted",
+                      "content": "tags: reframe, timing",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "jSs1U",
+                      "name": "Text",
+                      "fill": "$ui-text-muted",
+                      "content": "mechanic · ______   par · __ s",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "gxkIR",
+                  "name": "Stage S03",
+                  "width": 340,
+                  "fill": "$ui-surface",
+                  "cornerRadius": 14,
+                  "stroke": "$ui-border",
+                  "strokeWidth": 2,
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "cYWRK",
+                      "name": "Text",
+                      "fill": "$accent-gold",
+                      "content": "S03 · role D",
+                      "fontFamily": "$font-pixel",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BGyL0",
+                      "name": "Difficulty chip",
+                      "fill": "$accent-blue",
+                      "cornerRadius": 6,
+                      "padding": [
+                        4,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "r4nWLz",
+                          "name": "Text",
+                          "fill": "$ui-text",
+                          "content": "D2",
+                          "fontFamily": "$font-pixel",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "oLTgl",
+                      "name": "Text",
+                      "fill": "$ui-text",
+                      "textGrowth": "fixed-width",
+                      "width": 300,
+                      "content": "Break the rule learnt in S01",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "fBT6o",
+                      "name": "Text",
+                      "fill": "$ui-text-muted",
+                      "content": "tags: deceive, proximity",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "DMIEO",
+                      "name": "Text",
+                      "fill": "$ui-text-muted",
+                      "content": "mechanic · ______   par · __ s",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ArEiL",
+                  "name": "Stage S04",
+                  "width": 340,
+                  "fill": "$ui-surface",
+                  "cornerRadius": 14,
+                  "stroke": "$ui-border",
+                  "strokeWidth": 2,
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "A36B7",
+                      "name": "Text",
+                      "fill": "$accent-gold",
+                      "content": "S04 · role V",
+                      "fontFamily": "$font-pixel",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "W2zNgk",
+                      "name": "Difficulty chip",
+                      "fill": "$accent-blue",
+                      "cornerRadius": 6,
+                      "padding": [
+                        4,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "wXBRK",
+                          "name": "Text",
+                          "fill": "$ui-text",
+                          "content": "D3",
+                          "fontFamily": "$font-pixel",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "nM3jA",
+                      "name": "Text",
+                      "fill": "$ui-text",
+                      "textGrowth": "fixed-width",
+                      "width": 300,
+                      "content": "Trap reacts to a verb (jump / run)",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "SO3XY",
+                      "name": "Text",
+                      "fill": "$ui-text-muted",
+                      "content": "tags: verb, airborne",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "z7Q0TG",
+                      "name": "Text",
+                      "fill": "$ui-text-muted",
+                      "content": "mechanic · ______   par · __ s",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "sE02y",
+                  "name": "Stage S05",
+                  "width": 340,
+                  "fill": "$ui-surface",
+                  "cornerRadius": 14,
+                  "stroke": "$ui-border",
+                  "strokeWidth": 2,
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "DvhHd",
+                      "name": "Text",
+                      "fill": "$accent-gold",
+                      "content": "S05 · role C",
+                      "fontFamily": "$font-pixel",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "t5PLz",
+                      "name": "Difficulty chip",
+                      "fill": "$accent-blue",
+                      "cornerRadius": 6,
+                      "padding": [
+                        4,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "vwBPm",
+                          "name": "Text",
+                          "fill": "$ui-text",
+                          "content": "D3",
+                          "fontFamily": "$font-pixel",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "J8z18I",
+                      "name": "Text",
+                      "fill": "$ui-text",
+                      "textGrowth": "fixed-width",
+                      "width": 300,
+                      "content": "Combine two mechanics, fair finale",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "N8LhCV",
+                      "name": "Text",
+                      "fill": "$ui-text-muted",
+                      "content": "tags: combo, chain",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "xvQn9",
+                      "name": "Text",
+                      "fill": "$ui-text-muted",
+                      "content": "mechanic · ______   par · __ s",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "DcHc2",
+              "name": "Difficulty Curve",
+              "width": 1764,
+              "fill": "$ui-surface",
+              "cornerRadius": 14,
+              "stroke": "$ui-border",
+              "strokeWidth": 2,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 18,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "tk2DJ",
+                  "name": "Text",
+                  "fill": "$accent-gold",
+                  "content": "DIFFICULTY CURVE · level difficulty() = max stage D; never jump > 1 tier between neighbouring stages",
+                  "fontFamily": "$font-pixel",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "n12ZF",
+                  "name": "Bars",
+                  "height": 140,
+                  "gap": 24,
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "bAzNa",
+                      "name": "Bar S01",
+                      "width": 120,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "S7TZT",
+                          "name": "Bar",
+                          "fill": "$accent-green",
+                          "width": 80,
+                          "height": 34
+                        },
+                        {
+                          "type": "text",
+                          "id": "x26nt",
+                          "name": "Text",
+                          "fill": "$ui-text-muted",
+                          "content": "S01 D1",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CToef",
+                      "name": "Bar S02",
+                      "width": 120,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "Vifq9",
+                          "name": "Bar",
+                          "fill": "$accent-green",
+                          "width": 80,
+                          "height": 68
+                        },
+                        {
+                          "type": "text",
+                          "id": "h9fhO",
+                          "name": "Text",
+                          "fill": "$ui-text-muted",
+                          "content": "S02 D2",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LxodK",
+                      "name": "Bar S03",
+                      "width": 120,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "drAZb",
+                          "name": "Bar",
+                          "fill": "$accent-green",
+                          "width": 80,
+                          "height": 68
+                        },
+                        {
+                          "type": "text",
+                          "id": "YRBvs",
+                          "name": "Text",
+                          "fill": "$ui-text-muted",
+                          "content": "S03 D2",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BD96o",
+                      "name": "Bar S04",
+                      "width": 120,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "Zx641",
+                          "name": "Bar",
+                          "fill": "$accent-red",
+                          "width": 80,
+                          "height": 102
+                        },
+                        {
+                          "type": "text",
+                          "id": "iNLWW",
+                          "name": "Text",
+                          "fill": "$ui-text-muted",
+                          "content": "S04 D3",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "mwEKr",
+                      "name": "Bar S05",
+                      "width": 120,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "snLkc",
+                          "name": "Bar",
+                          "fill": "$accent-red",
+                          "width": 80,
+                          "height": 102
+                        },
+                        {
+                          "type": "text",
+                          "id": "CTa4c",
+                          "name": "Text",
+                          "fill": "$ui-text-muted",
+                          "content": "S05 D3",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "ogf7b",
+                  "name": "Text",
+                  "fill": "$ui-text",
+                  "textGrowth": "fixed-width",
+                  "width": 1720,
+                  "content": "Level header fields: id · title_key · schema_version 2 · teaching_goal · tags. Validate: tools/levels/validate_levels.tscn --strict. Bot: every stage's solution must clear and naive_dies must hold.",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$font-body",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "T4CRKq",
+          "name": "Row World 01 Palette Proposal",
+          "layout": "vertical",
+          "gap": 12,
+          "children": [
+            {
+              "type": "text",
+              "id": "qMm47",
+              "name": "Label",
+              "fill": "$accent-gold",
+              "content": "WORLD 01 · GREEN KINGDOM · ARTWORK PALETTE OPTIONS (PROPOSAL — NEEDS APPROVAL)",
+              "fontFamily": "$font-pixel",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "J5bj9a",
+              "name": "Options",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Mc1zu",
+                  "name": "Option A",
+                  "width": 572,
+                  "fill": "$ui-surface",
+                  "cornerRadius": 14,
+                  "stroke": "$ui-border",
+                  "strokeWidth": 2,
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "MqPYe",
+                      "name": "Text",
+                      "fill": "$accent-gold",
+                      "content": "A · Meadow (closest to current)",
+                      "fontFamily": "$font-pixel",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WWoPN",
+                      "name": "Swatches",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "JWddW",
+                          "name": "Swatch #1E2A1F",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "xRSLr",
+                              "name": "Chip",
+                              "fill": "#1E2A1F",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "LNuLH",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#1E2A1F",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "tMQGt",
+                          "name": "Swatch #3F6B3A",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "Q87CU",
+                              "name": "Chip",
+                              "fill": "#3F6B3A",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "yLYEe",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#3F6B3A",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "H3qwd",
+                          "name": "Swatch #6FA34F",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "C2wvGp",
+                              "name": "Chip",
+                              "fill": "#6FA34F",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "ay5wY",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#6FA34F",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "QcxzH",
+                          "name": "Swatch #A7D36B",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "X4kJG",
+                              "name": "Chip",
+                              "fill": "#A7D36B",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "LrNyr",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#A7D36B",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "uv9c0",
+                          "name": "Swatch #7A5534",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "o10xoW",
+                              "name": "Chip",
+                              "fill": "#7A5534",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "sB22v",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#7A5534",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "A1h3i",
+                          "name": "Swatch #E2C25A",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "YV0AX",
+                              "name": "Chip",
+                              "fill": "#E2C25A",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "w7ZaO",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#E2C25A",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Dgx6h",
+                      "name": "Mini stage",
+                      "clip": true,
+                      "width": 536,
+                      "height": 120,
+                      "fill": "#1E2A1F",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "w9Zae",
+                          "x": 0,
+                          "y": 84,
+                          "name": "Earth",
+                          "fill": "#7A5534",
+                          "width": 536,
+                          "height": 36
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "sMUIq",
+                          "x": 0,
+                          "y": 78,
+                          "name": "Grass",
+                          "fill": "#6FA34F",
+                          "width": 536,
+                          "height": 8
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "lQXME",
+                          "x": 300,
+                          "y": 40,
+                          "name": "Hill",
+                          "fill": "#3F6B3A",
+                          "width": 236,
+                          "height": 38
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "FNV5w",
+                          "x": 200,
+                          "y": 66,
+                          "name": "Spike",
+                          "fill": "$gp-hazard",
+                          "width": 36,
+                          "height": 12
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "G3rgIg",
+                          "x": 60,
+                          "y": 45,
+                          "name": "Player",
+                          "fill": "$gp-player",
+                          "width": 18,
+                          "height": 33
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "ZLdYs",
+                          "x": 470,
+                          "y": 2,
+                          "name": "Door",
+                          "fill": "#E2C25A",
+                          "width": 24,
+                          "height": 38
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "dNrNj",
+                      "name": "Text",
+                      "fill": "$ui-text",
+                      "textGrowth": "fixed-width",
+                      "width": 536,
+                      "content": "Keeps current map tone; terrain grass top + earth body; hazards stay red.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BJD2c",
+                  "name": "Option B",
+                  "width": 572,
+                  "fill": "$ui-surface",
+                  "cornerRadius": 14,
+                  "stroke": "$ui-border",
+                  "strokeWidth": 2,
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "sWgLk",
+                      "name": "Text",
+                      "fill": "$accent-gold",
+                      "content": "B · Dusk Forest",
+                      "fontFamily": "$font-pixel",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bnLnI",
+                      "name": "Swatches",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "lB4a8",
+                          "name": "Swatch #15192B",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "eU1mP",
+                              "name": "Chip",
+                              "fill": "#15192B",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "eu59D",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#15192B",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Uxweo",
+                          "name": "Swatch #2F4A3A",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "Y2ywBX",
+                              "name": "Chip",
+                              "fill": "#2F4A3A",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "LkRgA",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#2F4A3A",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "rW88p",
+                          "name": "Swatch #4E7D4A",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "YgRRA",
+                              "name": "Chip",
+                              "fill": "#4E7D4A",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "PpJrW",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#4E7D4A",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "DSUJ8",
+                          "name": "Swatch #8DBF5E",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "q8tawc",
+                              "name": "Chip",
+                              "fill": "#8DBF5E",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "RK6M7",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#8DBF5E",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "e2IGBV",
+                          "name": "Swatch #5C4130",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "oBZy9",
+                              "name": "Chip",
+                              "fill": "#5C4130",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "Jmeqy",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#5C4130",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "E3eLB7",
+                          "name": "Swatch #F0A64A",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "nMlFO",
+                              "name": "Chip",
+                              "fill": "#F0A64A",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "mxtnL",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#F0A64A",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zJEVC",
+                      "name": "Mini stage",
+                      "clip": true,
+                      "width": 536,
+                      "height": 120,
+                      "fill": "#15192B",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "OXaNn",
+                          "x": 0,
+                          "y": 84,
+                          "name": "Earth",
+                          "fill": "#5C4130",
+                          "width": 536,
+                          "height": 36
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "waxo0",
+                          "x": 0,
+                          "y": 78,
+                          "name": "Grass",
+                          "fill": "#4E7D4A",
+                          "width": 536,
+                          "height": 8
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "vrEP8",
+                          "x": 300,
+                          "y": 40,
+                          "name": "Hill",
+                          "fill": "#2F4A3A",
+                          "width": 236,
+                          "height": 38
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "K7MCjw",
+                          "x": 200,
+                          "y": 66,
+                          "name": "Spike",
+                          "fill": "$gp-hazard",
+                          "width": 36,
+                          "height": 12
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "ENyDg",
+                          "x": 60,
+                          "y": 45,
+                          "name": "Player",
+                          "fill": "$gp-player",
+                          "width": 18,
+                          "height": 33
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "Q8DucG",
+                          "x": 470,
+                          "y": 2,
+                          "name": "Door",
+                          "fill": "#F0A64A",
+                          "width": 24,
+                          "height": 38
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "cg4NQ",
+                      "name": "Text",
+                      "fill": "$ui-text",
+                      "textGrowth": "fixed-width",
+                      "width": 536,
+                      "content": "Darker sky for trap readability; warm door glow pops against cool BG.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "s12dI",
+                  "name": "Option C",
+                  "width": 572,
+                  "fill": "$ui-surface",
+                  "cornerRadius": 14,
+                  "stroke": "$ui-border",
+                  "strokeWidth": 2,
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "aDQA4",
+                      "name": "Text",
+                      "fill": "$accent-gold",
+                      "content": "C · Bright Hills",
+                      "fontFamily": "$font-pixel",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "x3u51",
+                      "name": "Swatches",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "MbJCl",
+                          "name": "Swatch #22304A",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "qBetA",
+                              "name": "Chip",
+                              "fill": "#22304A",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "K9B69",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#22304A",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Te9Xd",
+                          "name": "Swatch #4F8C4A",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "z5d1BO",
+                              "name": "Chip",
+                              "fill": "#4F8C4A",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "Y5jIaJ",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#4F8C4A",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "N9aca",
+                          "name": "Swatch #7CC35A",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "cVOmW",
+                              "name": "Chip",
+                              "fill": "#7CC35A",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "Psyl3",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#7CC35A",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "w5X3xG",
+                          "name": "Swatch #C8E68A",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "mFRw1",
+                              "name": "Chip",
+                              "fill": "#C8E68A",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "ki13Z",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#C8E68A",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "UdL10",
+                          "name": "Swatch #8A6038",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "j3Vaiy",
+                              "name": "Chip",
+                              "fill": "#8A6038",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "GDqgY",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#8A6038",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "PC92f",
+                          "name": "Swatch #FFD45C",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "TjOfS",
+                              "name": "Chip",
+                              "fill": "#FFD45C",
+                              "width": 80,
+                              "height": 56,
+                              "stroke": "$ui-border",
+                              "strokeWidth": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "SHUMB",
+                              "name": "Text",
+                              "fill": "$ui-text-muted",
+                              "content": "#FFD45C",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "m2diFP",
+                      "name": "Mini stage",
+                      "clip": true,
+                      "width": 536,
+                      "height": 120,
+                      "fill": "#22304A",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "BMNfF",
+                          "x": 0,
+                          "y": 84,
+                          "name": "Earth",
+                          "fill": "#8A6038",
+                          "width": 536,
+                          "height": 36
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "sDYxz",
+                          "x": 0,
+                          "y": 78,
+                          "name": "Grass",
+                          "fill": "#7CC35A",
+                          "width": 536,
+                          "height": 8
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "TffOG",
+                          "x": 300,
+                          "y": 40,
+                          "name": "Hill",
+                          "fill": "#4F8C4A",
+                          "width": 236,
+                          "height": 38
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "h5pdoe",
+                          "x": 200,
+                          "y": 66,
+                          "name": "Spike",
+                          "fill": "$gp-hazard",
+                          "width": 36,
+                          "height": 12
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "Ht1hA",
+                          "x": 60,
+                          "y": 45,
+                          "name": "Player",
+                          "fill": "$gp-player",
+                          "width": 18,
+                          "height": 33
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "QKFUZ",
+                          "x": 470,
+                          "y": 2,
+                          "name": "Door",
+                          "fill": "#FFD45C",
+                          "width": 24,
+                          "height": 38
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "z6Y9m",
+                      "name": "Text",
+                      "fill": "$ui-text",
+                      "textGrowth": "fixed-width",
+                      "width": 536,
+                      "content": "Highest contrast for small phones; risk: hazards compete with bright grass.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "Zctwp",
+              "name": "Text",
+              "fill": "$ui-text-muted",
+              "textGrowth": "fixed-width",
+              "width": 1764,
+              "content": "Rules: flat pixel tiles on the 24 pt grid, no shadow / bevel / 3D, map node coordinates unchanged, hazards always $gp-hazard, nothing traced from the reference game. Details: docs/WORLD_01_CONTENT_PLAN.md § Artwork review.",
+              "lineHeight": 1.5,
+              "fontFamily": "$font-body",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            }
+          ]
+        }
+      ]
     }
   ],
   "variables": {
