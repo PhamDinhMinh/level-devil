@@ -1,6 +1,6 @@
 # Phase 3 Test Report
 
-Date 2026-12-09 · Godot 4.7.2 headless on the development Mac (Apple M2) · runner `tools/run_tests.sh` · report `tests/output/<name>.json` (git-ignored).
+Date 2026-12-09 (real-time run 2026-12-10) · Godot 4.7.2 headless on the development Mac (Apple M2) · runner `tools/run_tests.sh` · report `tests/output/<name>.json` (git-ignored).
 
 The fixed-step and real-time runs are reported separately. A "skipped" test is reported as skipped, not as a pass.
 
@@ -9,7 +9,7 @@ The fixed-step and real-time runs are reported separately. A "skipped" test is r
 | Run | Command | Tests | Checks | Failed | Skipped | Exit messages |
 |---|---|---|---|---|---|---|
 | **Fixed step** (deterministic, `--fixed-fps 60`) | `tools/run_tests.sh` | 189 | 4,177 | **0** | 1 (`13_soak`, opt-in) | none |
-| **Real time** (wall-clock timings meaningful) | `TEST_TIMEOUT=3000 tools/run_tests.sh --realtime` | **Pending** | — | — | — | Stopped at the user's request after 47 / 189 tests (suites 00–04 done, 0 failed). Re-run before merge |
+| **Real time** (wall-clock timings meaningful) | `TEST_TIMEOUT=3000 tools/run_tests.sh --realtime` | 189 | 4,177 | **0** | 1 (`13_soak`, opt-in) | none. Run 2026-12-10, 888 s wall clock, exit 0. Expected engine errors and warnings come only from fault-injection tests (corrupt or unwritable save and settings files, failed v1 migration, save schema v99) |
 | **Soak, 60 min real time** | `tools/run_tests.sh --realtime -- --suite=13_soak --soak=60` | 1 | 7 | **0** | — | 4 RefCounted (engine LoadTokens, bounded; see the performance report) |
 
 How the skip shows: without `--soak=N` the soak test records a single check, "SKIPPED (opt-in: --soak=MINUTES)". It is counted in the test total above but is not a gameplay check.

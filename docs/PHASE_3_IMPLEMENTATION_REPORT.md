@@ -134,7 +134,7 @@ v1 best times were wall-clock times. They can be too high (pauses were counted) 
 2. **§17:** decide whether to clear v1 best times during migration.
 3. **Pencil:** the saved file was committed in `a889d2c`. If more Pencil edits were made after that save, save again.
 4. **Branches:** review and merge `feat/godot-core-prototype` and then this branch. Nothing was merged or pushed.
-5. **Real-time full test run:** pending. It was stopped after 47 / 189 tests with 0 failed; re-run `tools/run_tests.sh --realtime` before merging.
+5. **Real-time full test run:** done on 2026-12-10: 189 tests, 4,177 checks, 0 failed (see [PHASE_3_TEST_REPORT.md](PHASE_3_TEST_REPORT.md)).
 6. **Human playtest** of Level 001 and the menu/map flow with the debug APK.
 
 ## Commits (Phase 3)
