@@ -101,3 +101,6 @@ func _physics_process(delta: float) -> void:
 
 func current_rect() -> Rect2:
 	return Rect2(block_rect.position + body.position, block_rect.size)
+
+func solid_rects() -> Array[Rect2]:
+	return [Rect2(block_rect.position + position, block_rect.size)] if style == Style.BLOCK else [] as Array[Rect2]

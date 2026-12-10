@@ -81,3 +81,6 @@ func _drop(i: int) -> void:
 ## Wave speed in pt/s (validators compare it with the player's run speed).
 func wave_speed() -> float:
 	return tile_width / maxf(interval, 0.001)
+
+func solid_rects() -> Array[Rect2]:
+	return [Rect2(strip_rect.position + position, strip_rect.size)]

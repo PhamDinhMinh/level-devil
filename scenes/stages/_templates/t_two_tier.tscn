@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/disappearing_platform.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="4"]
+
+[node name="Stage" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"__STAGE__"
+spawn_point = Vector2(63, 288)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 840, 96), Rect2(600, 192, 240, 96)])
+
+[node name="Blinker" type="Node2D" parent="."]
+script = ExtResource("3")
+trap_id = &"__STAGE___blink"
+platform_rect = Rect2(456, 240, 96, 24)
+gone_time = 1.0
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(795, 192)
+script = ExtResource("4")

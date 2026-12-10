@@ -65,6 +65,15 @@ static func covered_library_numbers() -> Array[int]:
 	return out
 
 
-## The def_id of a live trap node (FallingBlock reports block or spikes from its style).
+## Catalogue id of a trap node, also before _ready (def_id is only set in _build()): matched by
+## script path; FallingBlock reports block or spikes from its style.
 static func id_of(t: TrapBase) -> StringName:
-	return t.def_id
+	if t.def_id != &"":
+		return t.def_id
+	var path: String = (t.get_script() as Script).resource_path if t.get_script() else ""
+	if t is FallingBlock:
+		return &"falling_spikes" if (t as FallingBlock).style == FallingBlock.Style.SPIKES else &"falling_block"
+	for id in TRAPS:
+		if TRAPS[id]["script"] == path:
+			return id
+	return &""

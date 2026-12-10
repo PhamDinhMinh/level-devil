@@ -1,0 +1,30 @@
+class_name GameplayTags
+extends RefCounted
+## Controlled vocabulary for StageDef.tags / LevelDef.tags (docs/LEVEL_SCHEMA.md §Tags).
+## Trap tags come from TrapCatalog; skill and structure tags are listed here. The validator
+## warns on unknown tags so the similarity checker compares like with like.
+
+const SKILL := [
+	"precision_jump", "timing", "patience", "reading", "speed", "momentum",
+	"backtrack", "memory", "bait", "commit_late", "stop_and_look", "keep_moving",
+]
+const STRUCTURE := [
+	"first_contact", "repeat", "disguise", "inversion", "combination", "finale",
+	"direction_reversal", "low_ceiling", "vertical", "two_tier", "visible_hazard",
+	"fake_exit", "multi_trap", "chain", "breather",
+]
+
+
+static func all() -> PackedStringArray:
+	var out := PackedStringArray()
+	for t in SKILL + STRUCTURE:
+		out.append(t)
+	for id in TrapCatalog.TRAPS:
+		for t in TrapCatalog.tags_of(id):
+			if t not in out:
+				out.append(t)
+	return out
+
+
+static func is_known(tag: String) -> bool:
+	return tag in all()

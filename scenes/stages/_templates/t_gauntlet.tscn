@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/sliding_hazard.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"__STAGE__"
+spawn_point = Vector2(63, 288)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 840, 96)])
+
+[node name="Spikes" type="Node2D" parent="."]
+position = Vector2(336, 276)
+script = ExtResource("3")
+count = 2
+
+[node name="JumpSlide" type="Node2D" parent="."]
+script = ExtResource("4")
+trap_id = &"__STAGE___slide"
+spikes_pos = Vector2(576, 276)
+count = 2
+offset = Vector2(48, 0)
+trigger_rect = Rect2(456, 120, 120, 168)
+zone_require = 3
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(795, 288)
+script = ExtResource("5")

@@ -52,3 +52,6 @@ func _draw() -> void:
 	super()
 	if Game.debug_overlay:
 		draw_rect(tile_rect, UiTheme.C.tech_collision, false, 1.5)
+
+func solid_rects() -> Array[Rect2]:
+	return [Rect2(tile_rect.position + position, tile_rect.size)]

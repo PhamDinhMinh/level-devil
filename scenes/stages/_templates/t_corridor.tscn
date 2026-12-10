@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="4"]
+
+[node name="Stage" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"__STAGE__"
+spawn_point = Vector2(63, 288)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 552, 96), Rect2(600, 288, 240, 96)])
+
+[node name="ProximityDrop" type="Node2D" parent="."]
+script = ExtResource("3")
+trap_id = &"__STAGE___drop"
+segment_rect = Rect2(552, 288, 48, 96)
+trigger_rect = Rect2(480, 192, 48, 96)
+shake_time = 0.0
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(795, 288)
+script = ExtResource("4")

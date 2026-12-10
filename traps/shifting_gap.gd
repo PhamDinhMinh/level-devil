@@ -80,3 +80,12 @@ func _draw() -> void:
 	super()
 	if Game.debug_overlay:
 		draw_rect(Rect2(gap_to, strip_rect.position.y, gap_width, 8), UiTheme.C.gold, false, 1.0)
+
+func solid_rects() -> Array[Rect2]:
+	var l := Rect2(strip_rect.position, Vector2(gap_from - strip_rect.position.x, strip_rect.size.y))
+	var r := Rect2(Vector2(gap_from + gap_width, strip_rect.position.y), Vector2(strip_rect.end.x - gap_from - gap_width, strip_rect.size.y))
+	var out: Array[Rect2] = []
+	for x in [l, r]:
+		if x.size.x > 0.5:
+			out.append(Rect2(x.position + position, x.size))
+	return out

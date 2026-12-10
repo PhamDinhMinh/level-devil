@@ -65,3 +65,6 @@ func _on_trigger(_player: Player) -> void:
 
 func is_solid() -> bool:
 	return not shape.disabled
+
+func solid_rects() -> Array[Rect2]:
+	return [Rect2(platform_rect.position + position, platform_rect.size)]

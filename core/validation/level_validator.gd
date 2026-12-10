@@ -1,0 +1,319 @@
+class_name LevelValidator
+extends RefCounted
+## Static validation of level data + stage scenes (docs/LEVEL_PRODUCTION_GUIDE.md §Validate).
+## Runs without physics on scenes that are instantiated but never added to the tree, so it can
+## sweep hundreds of levels offline. Each finding: {level, stage, code, severity, message}.
+## severity "error" blocks a level; "warning" needs a human look. Codes are listed in
+## docs/LEVEL_SCHEMA.md §Validation codes.
+##
+## Usage: var v := LevelValidator.new(); v.validate_level_file(path); v.finish(); v.issues
+
+const ERROR := "error"
+const WARNING := "warning"
+const STAGES_PER_LEVEL := 5
+const SIMILARITY_WARN := 0.8
+
+var issues: Array[Dictionary] = []
+var tuning: PlayerTuning = preload("res://player/player_tuning.tres")
+var worlds: Array[WorldDef] = []
+var levels_checked := 0
+var stages_checked := 0
+var _stage_ids := {}          ## id → "lNNN"
+var _layouts := {}            ## layout hash → stage id
+var _features := {}           ## stage id → PackedStringArray (similarity)
+
+
+func _init() -> void:
+	for f in DirAccess.get_files_at("res://data/worlds"):
+		var n := f.trim_suffix(".remap")
+		if n.ends_with(".tres"):
+			var w := load("res://data/worlds/" + n) as WorldDef
+			if w:
+				worlds.append(w)
+
+
+func _add(level: int, stage: String, code: String, severity: String, msg: String) -> void:
+	issues.append({"level": level, "stage": stage, "code": code, "severity": severity, "message": msg})
+
+
+func error_count() -> int:
+	return issues.filter(func(i: Dictionary) -> bool: return i.severity == ERROR).size()
+
+
+func warning_count() -> int:
+	return issues.filter(func(i: Dictionary) -> bool: return i.severity == WARNING).size()
+
+
+func codes() -> PackedStringArray:
+	var out := PackedStringArray()
+	for i in issues:
+		out.append(i.code)
+	return out
+
+
+## ---- entry points ------------------------------------------------------------------------
+
+func validate_dir(dir: String) -> void:
+	var files := PackedStringArray()
+	for f in DirAccess.get_files_at(dir):
+		var n := f.trim_suffix(".remap")
+		if n.ends_with(".tres") and n not in files:
+			files.append(n)
+	files.sort()
+	for f in files:
+		validate_level_file(dir.path_join(f))
+
+
+func validate_level_file(path: String) -> void:
+	var def := load(path) as LevelDef
+	var fname := path.get_file().get_basename()
+	if def == null:
+		_add(0, "", "SCHEMA_NOT_LEVEL", ERROR, "%s is not a LevelDef" % path)
+		return
+	if fname != "l%03d" % def.number:
+		_add(def.number, "", "SCHEMA_FILENAME", ERROR, "%s holds level %d (expected l%03d.tres)" % [path, def.number, def.number])
+	validate_level(def)
+
+
+func validate_level(def: LevelDef) -> void:
+	levels_checked += 1
+	var n := def.number
+	var v2 := def.schema_version >= 2
+	var w := _world_of(n)
+	if w == null:
+		_add(n, "", "SCHEMA_NO_WORLD", ERROR, "level %d is outside every WorldDef" % n)
+	elif w.order != def.world:
+		_add(n, "", "SCHEMA_WORLD", ERROR, "level %d says world %d, WorldDefs say %d" % [n, def.world, w.order])
+	if def.stages.size() != STAGES_PER_LEVEL:
+		_add(n, "", "SCHEMA_STAGE_COUNT", WARNING, "%d stages (guideline is %d)" % [def.stages.size(), STAGES_PER_LEVEL])
+	if v2 and def.teaching_goal.strip_edges() == "":
+		_add(n, "", "DESIGN_NO_GOAL", ERROR, "schema v2 level needs a teaching_goal")
+	for t in def.tags:
+		if not GameplayTags.is_known(t):
+			_add(n, "", "TAG_UNKNOWN", WARNING, "unknown level tag '%s'" % t)
+	for i in def.stages.size():
+		var sd := def.stages[i]
+		if sd == null:
+			_add(n, "s%02d" % (i + 1), "SCHEMA_NULL_STAGE", ERROR, "stage slot %d is empty" % (i + 1))
+			continue
+		_validate_stage(def, sd, i + 1, v2)
+
+
+func _world_of(n: int) -> WorldDef:
+	for w in worlds:
+		if w.contains_level(n):
+			return w
+	return null
+
+
+## ---- stage -------------------------------------------------------------------------------
+
+func _validate_stage(def: LevelDef, sd: StageDef, slot: int, v2: bool) -> void:
+	stages_checked += 1
+	var n := def.number
+	var sid := String(sd.id)
+	var want_id := "l%03d_s%02d" % [n, slot]
+	if sd.index != slot:
+		_add(n, sid, "SCHEMA_INDEX", ERROR, "index %d in slot %d" % [sd.index, slot])
+	if sid != want_id:
+		_add(n, sid, "ID_FORMAT", ERROR, "stage id '%s' (expected %s)" % [sid, want_id])
+	if _stage_ids.has(sid):
+		_add(n, sid, "ID_DUPLICATE", ERROR, "stage id also used in %s" % _stage_ids[sid])
+	_stage_ids[sid] = "l%03d" % n
+	if sd.name_key == "":
+		_add(n, sid, "SCHEMA_NO_NAME", WARNING, "name_key empty")
+	if v2:
+		if sd.difficulty < 1 or sd.difficulty > 7:
+			_add(n, sid, "DESIGN_DIFFICULTY", ERROR, "difficulty %d (D1..D7 required in v2)" % sd.difficulty)
+		if sd.teaching_goal.strip_edges() == "":
+			_add(n, sid, "DESIGN_NO_GOAL", ERROR, "teaching_goal empty")
+		if sd.solution.is_empty():
+			_add(n, sid, "BOT_NO_SOLUTION", ERROR, "no bot solution script")
+		if sd.mechanic != &"" and not TrapCatalog.has(sd.mechanic):
+			_add(n, sid, "DESIGN_MECHANIC", WARNING, "mechanic '%s' is not a catalogued trap" % sd.mechanic)
+	for t in sd.tags:
+		if not GameplayTags.is_known(t):
+			_add(n, sid, "TAG_UNKNOWN", WARNING, "unknown tag '%s'" % t)
+	if sd.scene == "" or not ResourceLoader.exists(sd.scene):
+		_add(n, sid, "ASSET_SCENE_MISSING", ERROR, "scene '%s' not found" % sd.scene)
+		return
+	for dep in ResourceLoader.get_dependencies(sd.scene):
+		var dpath := dep.get_slice("::", 2) if dep.contains("::") else dep
+		if dpath != "" and not ResourceLoader.exists(dpath):
+			_add(n, sid, "ASSET_DEPENDENCY", ERROR, "missing dependency %s" % dpath)
+	var packed := load(sd.scene) as PackedScene
+	var root := packed.instantiate() if packed else null
+	if not (root is Stage):
+		_add(n, sid, "SCHEMA_NOT_STAGE", ERROR, "scene root is not a Stage")
+		if root:
+			root.free()
+		return
+	var st := root as Stage
+	_validate_scene(n, sid, sd, st)
+	root.free()
+
+
+func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
+	if String(st.stage_id) != sid:
+		_add(n, sid, "ID_SCENE_MISMATCH", ERROR, "scene stage_id '%s'" % st.stage_id)
+	if not st.spawn_point.is_equal_approx(sd.spawn):
+		_add(n, sid, "SPAWN_MISMATCH", ERROR, "StageDef.spawn %s ≠ Stage.spawn_point %s" % [sd.spawn, st.spawn_point])
+	var g := StageGeometry.from_stage(st)
+	var world := StageGeometry.WORLD
+	# Spawn
+	var sp := st.spawn_point
+	if not world.has_point(sp - Vector2(0, 1)):
+		_add(n, sid, "SPAWN_OUT_OF_BOUNDS", ERROR, "spawn %s outside the 840×384 world" % sp)
+	if not g.supported(sp):
+		_add(n, sid, "SPAWN_NO_GROUND", ERROR, "nothing to stand on at spawn %s" % sp)
+	if g.blocked(sp):
+		_add(n, sid, "SPAWN_BLOCKED", ERROR, "player collider overlaps a solid at spawn")
+	for h in g.hazards:
+		if h.grow(6).has_point(sp - Vector2(0, 6)):
+			_add(n, sid, "SPAWN_HAZARD", ERROR, "static spikes within 6 pt of spawn")
+	# Exits
+	if g.exits.is_empty():
+		_add(n, sid, "EXIT_MISSING", ERROR, "no ExitDoor / MovingExit")
+	for e in g.exits:
+		if not world.has_point(e - Vector2(0, 1)):
+			_add(n, sid, "EXIT_OUT_OF_BOUNDS", ERROR, "exit %s outside the world" % e)
+		elif not g.supported(e):
+			_add(n, sid, "EXIT_NO_GROUND", ERROR, "exit %s is not standing on a surface" % e)
+		elif g.blocked(e):
+			_add(n, sid, "EXIT_BLOCKED", ERROR, "exit %s is inside a solid" % e)
+		elif not g.reachable(sp, e, tuning):
+			_add(n, sid, "EXIT_UNREACHABLE", ERROR, "no jump path from spawn to exit %s (static estimate)" % e)
+	if sp.distance_to(g.exits[0] if g.exits.size() > 0 else sp + Vector2(999, 0)) < 48.0:
+		_add(n, sid, "EXIT_TOO_CLOSE", WARNING, "exit within 2 tiles of spawn")
+	# Bounds
+	for r in g.solids:
+		if not r.intersects(world):
+			_add(n, sid, "COLLISION_OUT_OF_BOUNDS", WARNING, "solid %s entirely outside the world" % r)
+		if r.size.x <= 0.0 or r.size.y <= 0.0:
+			_add(n, sid, "COLLISION_DEGENERATE", ERROR, "solid %s has no area" % r)
+	for r in g.triggers:
+		if not r.intersects(world):
+			_add(n, sid, "TRIGGER_OUT_OF_BOUNDS", ERROR, "trigger %s outside the world" % r)
+	_validate_traps(n, sid, sd, st, g)
+	# Similarity (§12)
+	var h := g.layout_hash()
+	if _layouts.has(h):
+		_add(n, sid, "DUPLICATE_LAYOUT", ERROR, "same solids/spawn/exit as %s" % _layouts[h])
+	else:
+		_layouts[h] = sid
+	_features[sid] = _feature_set(sd, g)
+
+
+func _validate_traps(n: int, sid: String, sd: StageDef, st: Stage, g: StageGeometry) -> void:
+	var ids := {}
+	for t in g.traps:
+		var cat_id := TrapCatalog.id_of(t)
+		var label := "%s (%s)" % [t.trap_id, cat_id]
+		if not TrapCatalog.has(cat_id):
+			_add(n, sid, "TRAP_UNKNOWN", ERROR, "trap node %s is not in TrapCatalog" % t.name)
+		if t.trap_id == &"":
+			_add(n, sid, "TRAP_NO_ID", ERROR, "trap node %s has no trap_id" % t.name)
+		elif ids.has(t.trap_id):
+			_add(n, sid, "TRAP_ID_DUPLICATE", ERROR, "trap_id %s used twice" % t.trap_id)
+		elif not String(t.trap_id).begins_with(sid):
+			_add(n, sid, "TRAP_ID_PREFIX", WARNING, "trap_id %s should start with %s" % [t.trap_id, sid])
+		ids[t.trap_id] = t
+		var tier: int = TrapCatalog.entry(cat_id).get("min_tier", 1)
+		if sd.difficulty > 0 and tier > sd.difficulty:
+			_add(n, sid, "TRAP_TIER", WARNING, "%s is a D%d trap in a D%d stage" % [label, tier, sd.difficulty])
+		if t.trigger_delay < 0.0 or t.chain_delay < 0.0:
+			_add(n, sid, "TRAP_PARAM", ERROR, "%s negative delay" % label)
+		if t.audio_cue != &"" and t.audio_cue != &"none" and not Audio.SFX.has(String(t.audio_cue)):
+			_add(n, sid, "TRAP_AUDIO", ERROR, "%s audio_cue '%s' is not an SFX" % [label, t.audio_cue])
+		if t is CollapseWave and (t as CollapseWave).wave_speed() >= tuning.run_speed:
+			_add(n, sid, "WAVE_SPEED", ERROR, "%s wave %.0f pt/s ≥ run speed %.0f (unbeatable)" % [label, (t as CollapseWave).wave_speed(), tuning.run_speed])
+		if t is DisappearingPlatform and (t as DisappearingPlatform).blink_time < 0.1:
+			_add(n, sid, "TELL_TOO_SHORT", ERROR, "%s blink_time < 0.1 s" % label)
+		if t is ShiftingGap:
+			var sg := t as ShiftingGap
+			if sg.gap_to < sg.strip_rect.position.x or sg.gap_to + sg.gap_width > sg.strip_rect.end.x:
+				_add(n, sid, "TRAP_PARAM", ERROR, "%s gap_to outside its strip" % label)
+		if t is MovingExit and (t as MovingExit).triggers.size() < (t as MovingExit).max_hops():
+			_add(n, sid, "TRAP_PARAM", ERROR, "%s has fewer triggers than hops" % label)
+		if t is FakeExit and not (t.get_node_or_null((t as FakeExit).spikes_path) is HiddenSpikes) and not (t as FakeExit).spikes_path.is_empty():
+			_add(n, sid, "DEP_MISSING", ERROR, "%s spikes_path does not resolve to HiddenSpikes" % label)
+		for pair in [["fire_with", t.fire_with], ["armed_by", t.armed_by]]:
+			var path: NodePath = pair[1]
+			if not path.is_empty() and not (t.get_node_or_null(path) is TrapBase):
+				_add(n, sid, "DEP_MISSING", ERROR, "%s %s does not resolve to a trap" % [label, pair[0]])
+	_check_chain_cycles(n, sid, g.traps)
+	# TrapRef manifest (optional): every entry must exist in the scene with valid params.
+	for ref in sd.traps:
+		if ref == null:
+			continue
+		var node: TrapBase = ids.get(ref.trap_id)
+		if node == null:
+			_add(n, sid, "MANIFEST_MISSING", ERROR, "TrapRef %s has no node in the scene" % ref.trap_id)
+			continue
+		if ref.def_id != TrapCatalog.id_of(node):
+			_add(n, sid, "MANIFEST_DEF", ERROR, "TrapRef %s says %s, node is %s" % [ref.trap_id, ref.def_id, TrapCatalog.id_of(node)])
+		var probe: TrapBase = (node.get_script() as GDScript).new()
+		probe.trap_id = ref.trap_id
+		for e in probe.apply_params(ref.params):
+			_add(n, sid, "TRAP_PARAM", ERROR, e)
+		probe.free()
+
+
+func _check_chain_cycles(n: int, sid: String, traps: Array[TrapBase]) -> void:
+	for t in traps:
+		var seen := {}
+		var cur: TrapBase = t
+		while cur and not cur.fire_with.is_empty():
+			if seen.has(cur):
+				_add(n, sid, "DEP_CYCLE", ERROR, "fire_with cycle through %s" % t.trap_id)
+				return
+			seen[cur] = true
+			cur = cur.get_node_or_null(cur.fire_with) as TrapBase
+
+
+## ---- similarity (§12) ---------------------------------------------------------------------
+
+func _feature_set(sd: StageDef, g: StageGeometry) -> PackedStringArray:
+	var f := PackedStringArray()
+	for t in sd.tags:
+		f.append("tag:" + t)
+	if sd.mechanic != &"":
+		f.append("mech:" + String(sd.mechanic))
+	for t in g.traps:
+		var k := "trap:" + String(TrapCatalog.id_of(t))
+		if k not in f:
+			f.append(k)
+	return f
+
+
+static func jaccard(a: PackedStringArray, b: PackedStringArray) -> float:
+	if a.is_empty() and b.is_empty():
+		return 0.0
+	var inter := 0
+	for x in a:
+		if x in b:
+			inter += 1
+	return float(inter) / float(a.size() + b.size() - inter)
+
+
+## Cross-stage checks. Call once after every level has been validated.
+func finish() -> void:
+	var ids := _features.keys()
+	ids.sort()
+	for i in ids.size():
+		for j in range(i + 1, ids.size()):
+			var a: PackedStringArray = _features[ids[i]]
+			var b: PackedStringArray = _features[ids[j]]
+			if a.size() < 3 or b.size() < 3:
+				continue       # untagged v1 stages: too little data to compare
+			var s := jaccard(a, b)
+			if s >= SIMILARITY_WARN:
+				_add(int(String(ids[j]).substr(1, 3)), ids[j], "SIMILAR_STAGE", WARNING,
+					"%.0f %% feature overlap with %s" % [s * 100.0, ids[i]])
+
+
+func report() -> Dictionary:
+	return {
+		"levels": levels_checked, "stages": stages_checked,
+		"errors": error_count(), "warnings": warning_count(), "issues": issues,
+	}

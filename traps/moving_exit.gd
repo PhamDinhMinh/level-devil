@@ -76,3 +76,9 @@ func _draw() -> void:
 	if Game.debug_overlay:
 		for a in anchors:
 			draw_rect(Rect2(a - Vector2(15, 48), Vector2(30, 48)), UiTheme.C.gold, false, 1.5)
+
+func trigger_rects() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for r in triggers:
+		out.append(Rect2(r.position + position, r.size))
+	return out

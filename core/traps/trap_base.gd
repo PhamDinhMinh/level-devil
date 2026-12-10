@@ -228,6 +228,30 @@ func apply_params(params: Dictionary) -> PackedStringArray:
 	return errors
 
 
+## ---- Static geometry for validators (stage-local coords, BEFORE state) -------------------
+## Works on an instantiated scene that is NOT in the tree (exported values only).
+
+## Rects that block or carry the player before the trap fires (floors, platforms, blocks).
+func solid_rects() -> Array[Rect2]:
+	return []
+
+
+## Rects the player can stand on but not collide with from below/sides (one-way style).
+func floor_only_rects() -> Array[Rect2]:
+	return []
+
+
+## Every trigger rect the trap will create.
+func trigger_rects() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for p in get_property_list():
+		if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and p.type == TYPE_RECT2 and String(p.name).contains("trigger"):
+			var r: Rect2 = get(p.name)
+			if r.size != Vector2.ZERO:
+				out.append(Rect2(r.position + position, r.size))
+	return out
+
+
 func _on_debug_changed(_on: bool) -> void:
 	queue_redraw()
 

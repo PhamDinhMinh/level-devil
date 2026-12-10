@@ -70,3 +70,6 @@ func _physics_process(delta: float) -> void:
 		body.visible = false
 		shape.set_deferred("disabled", true)
 		_set_state(State.AFTER)
+
+func solid_rects() -> Array[Rect2]:
+	return [Rect2(segment_rect.position + position, segment_rect.size)]

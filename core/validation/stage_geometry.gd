@@ -1,0 +1,184 @@
+class_name StageGeometry
+extends RefCounted
+## Static picture of a stage scene in its BEFORE state, read from an instantiated scene that is
+## NOT in the tree (no physics, no _ready). Used by LevelValidator for spawn/exit/bounds checks
+## and the reachability estimate. Coordinates are stage-local (the 840×384 world).
+
+const WORLD := Rect2(0, 0, 840, 384)
+
+var stage: Stage
+var solids: Array[Rect2] = []         ## Block the player (terrain, trap floors, springs).
+var floor_only: Array[Rect2] = []     ## One-way platforms (stand on, pass through from below).
+var springs: Array[Rect2] = []        ## Spring tops (subset of solids) → spring launch.
+var hazards: Array[Rect2] = []        ## Always-live hazards (static Spikes).
+var exits: Array[Vector2] = []        ## Door feet points the player must reach (final anchors).
+var traps: Array[TrapBase] = []
+var triggers: Array[Rect2] = []
+
+
+static func from_stage(s: Stage) -> StageGeometry:
+	var g := StageGeometry.new()
+	g.stage = s
+	g._walk(s, Vector2.ZERO)
+	return g
+
+
+func _walk(n: Node, origin: Vector2) -> void:
+	for c in n.get_children():
+		var o := origin
+		if c is RectTerrain:
+			var rt := c as RectTerrain
+			for r in rt.solids:
+				solids.append(Rect2(r.position + o + rt.position, r.size))
+		elif c is OneWayPlatform:
+			floor_only.append((c as OneWayPlatform).rect)
+		elif c is Spring:
+			var p: Vector2 = (c as Node2D).position + o
+			var r := Rect2(p - Vector2(Spring.SIZE.x / 2.0, Spring.SIZE.y), Spring.SIZE)
+			solids.append(r)
+			springs.append(r)
+		elif c is Spikes:
+			var sp := c as Spikes
+			hazards.append(Rect2(sp.position + o, Vector2(sp.count * 24, 12)))
+		elif c is TrapBase:
+			var t := c as TrapBase
+			traps.append(t)
+			for r in t.solid_rects():
+				solids.append(Rect2(r.position + o, r.size))
+			for r in t.floor_only_rects():
+				floor_only.append(Rect2(r.position + o, r.size))
+			for r in t.trigger_rects():
+				triggers.append(Rect2(r.position + o, r.size))
+			if t is MovingExit:
+				var me := t as MovingExit
+				exits.append(me.anchors[me.anchors.size() - 1] + me.position + o)
+				continue          # its ExitDoor child is created in _build (not present here)
+		elif c is ExitDoor:
+			exits.append((c as Node2D).position + o)
+			continue
+		if c is Node2D and not (c is TrapBase):
+			o = origin + (c as Node2D).position
+		_walk(c, o)
+
+
+## Does a solid or one-way top support feet at `p` (player collider half-width 9)?
+func supported(p: Vector2) -> bool:
+	for r in solids + floor_only:
+		if absf(r.position.y - p.y) <= 2.0 and p.x + 8.0 > r.position.x and p.x - 8.0 < r.end.x:
+			return true
+	return false
+
+
+## Player collider at feet p overlaps a solid (blocked spawn / stuck exit).
+func blocked(p: Vector2, size := Vector2(18, 33)) -> bool:
+	var box := Rect2(p.x - size.x / 2.0 + 1, p.y - size.y + 1, size.x - 2, size.y - 2.5)
+	for r in solids:
+		if box.intersects(r):
+			return true
+	return false
+
+
+## ---- reachability (necessary condition, ignores ceilings) -------------------------------
+## Surfaces = solid / one-way tops not covered from above and not covered by static spikes.
+## Edges use the player's real jump physics (PlayerTuning). Ceilings are ignored, so a stage
+## flagged unreachable is definitely broken; one flagged reachable still needs the bot.
+
+class Surface:
+	var y: float
+	var x0: float
+	var x1: float
+	var spring := false
+	func _init(py: float, a: float, b: float, s := false) -> void:
+		y = py; x0 = a; x1 = b; spring = s
+
+
+func surfaces() -> Array[Surface]:
+	var out: Array[Surface] = []
+	var tops: Array = []
+	for r in solids:
+		tops.append([r, r in springs])
+	for r in floor_only:
+		tops.append([r, false])
+	for pair in tops:
+		var r: Rect2 = pair[0]
+		var pieces: Array = [[r.position.x, r.end.x]]
+		for o in solids:   # covered from above by another solid touching this top
+			if o != r and o.position.y < r.position.y - 0.5 and o.end.y >= r.position.y - 0.5:
+				pieces = _cut(pieces, o.position.x, o.end.x)
+		for h in hazards:  # static spikes standing on this top
+			if absf(h.end.y - r.position.y) <= 1.0:
+				pieces = _cut(pieces, h.position.x, h.end.x)
+		for p in pieces:
+			if p[1] - p[0] >= 4.0:
+				out.append(Surface.new(r.position.y, p[0], p[1], pair[1]))
+	return out
+
+
+static func _cut(pieces: Array, a: float, b: float) -> Array:
+	var out: Array = []
+	for p in pieces:
+		if b <= p[0] or a >= p[1]:
+			out.append(p)
+			continue
+		if a > p[0]:
+			out.append([p[0], a])
+		if b < p[1]:
+			out.append([b, p[1]])
+	return out
+
+
+## Horizontal reach (pt) of a running jump with launch speed v that lands dy lower (dy < 0 = higher).
+static func jump_reach(t: PlayerTuning, v: float, dy: float) -> float:
+	var disc := v * v + 2.0 * t.gravity * dy
+	if disc < 0.0:
+		return -1.0
+	return t.run_speed * (v + sqrt(disc)) / t.gravity
+
+
+func reachable(from: Vector2, to: Vector2, tuning: PlayerTuning) -> bool:
+	var surf := surfaces()
+	var start := _on(surf, from)
+	var goal := _on(surf, to)
+	if start < 0 or goal < 0:
+		return false
+	var seen := {start: true}
+	var queue: Array[int] = [start]
+	while not queue.is_empty():
+		var i: int = queue.pop_front()
+		if i == goal:
+			return true
+		var a := surf[i]
+		var v := -tuning.spring_velocity if a.spring else -tuning.jump_velocity
+		for j in surf.size():
+			if seen.has(j):
+				continue
+			var b := surf[j]
+			var gap := maxf(0.0, maxf(b.x0 - a.x1, a.x0 - b.x1) - 16.0)   # feet may overhang 8 pt
+			var dy := b.y - a.y                                              # > 0: b is lower
+			var reach := jump_reach(tuning, v, dy - 4.0)                     # 4 pt clearance
+			if a.spring:
+				reach = maxf(reach, jump_reach(tuning, -tuning.jump_velocity, dy - 4.0))
+			if reach >= 0.0 and gap <= reach:
+				seen[j] = true
+				queue.append(j)
+	return false
+
+
+static func _on(surf: Array[Surface], p: Vector2) -> int:
+	for i in surf.size():
+		var s := surf[i]
+		if absf(s.y - p.y) <= 2.0 and p.x + 8.0 > s.x0 and p.x - 8.0 < s.x1:
+			return i
+	return -1
+
+
+## Order-independent signature of the layout (duplicate detection).
+func layout_hash() -> int:
+	var parts: Array[String] = []
+	for r in solids:
+		parts.append("s%d,%d,%d,%d" % [r.position.x, r.position.y, r.size.x, r.size.y])
+	for e in exits:
+		parts.append("e%d,%d" % [e.x, e.y])
+	parts.append("p%d,%d" % [stage.spawn_point.x, stage.spawn_point.y])
+	parts.sort()
+	return "|".join(parts).hash()
