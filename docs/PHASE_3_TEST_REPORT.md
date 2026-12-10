@@ -22,7 +22,7 @@ How the skip shows: without `--soak=N` the soak test records a single check, "SK
 - **When:**
   - Both runs on `main` (`fda49c3`) printed it. Earlier full runs on the same code did not.
   - It reproduces only when another suite runs first, even the 30 ms `13_soak`, and not on every run.
-  - It already happens on `d54b0b5`, before the icon change: 2 of 5 runs of `13_soak,14_navigation`. So it was not introduced by the icon or the merge.
+  - It already happens on `d54b0b5`, before the icon change: 2 of 6 runs of `13_soak,14_navigation`. So it was not introduced by the icon or the merge.
 - **Likely source:** the lazily built `GradientTexture2D` scrim and vignette (main menu, map) in the engine's dummy renderer, while the tests open and close screens within a few frames.
 - **Impact:** every check passes, and it was not seen on the device (logcat clean).
 - **Plan:** tracked in the roadmap's deferred list. Investigate in Phase 4, for example by building the gradients as static images.
