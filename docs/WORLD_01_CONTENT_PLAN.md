@@ -60,6 +60,7 @@ Where to look:
   - the upgrade over the reference, difficulty, timing window and engine use.
 - **Screenshots:** `design/screenshots/batch01/` holds every board at 1×, plus 42 (palettes) and 43 (Compact Level Card).
 - **Old boards:** 29–33 (the prototype Level 001) are kept, renamed "SUPERSEDED by 37.x".
+- **Nib:** every board uses the approved character (board 04, `Player/*` components = `art/sprites/player_sheet.png`). An early board-tool placeholder (a rounded block with no horns) was replaced on 2026-12-10. Board 44 compares the placeholder with the official sprite: `44_nib_check.png`. Sprite, size, hitbox, physics and animation are unchanged. The only addition is a 1-art-px light pixel outline, proposed on board 42 for the dark palette skies.
 
 Geometry rules checked on every stage:
 - Gaps of at most 4 tiles (running jump ≈ 5) and rises of at most 3 rows (apex 78 pt).
@@ -149,7 +150,7 @@ Geometry rules checked on every stage:
 4. **Real door revealed by a `moving_exit` hop from off-screen** (L002 s05). This needs no new engine; the validator must accept an off-screen first anchor.
 5. **Palette:**
    - Not chosen yet (board 42).
-   - All three options leave Nib and the dark hazard colour at about 1.0–1.4 : 1 against the sky. Whichever option is chosen needs the readability fixes shown on the board: red hazards and a light rim on Nib.
+   - All three options leave Nib and the dark hazard colour at about 1.0–1.4 : 1 against the sky. Whichever option is chosen needs the readability fixes shown on the board: red hazards and a 1-art-px light pixel outline around the official Nib sprite.
 
 ## World arc
 
@@ -414,7 +415,7 @@ Contrast against the sky, from board 42:
 
 Nib and the dark hazard colour are near-black on every sky. Whichever option is chosen therefore needs:
 - red hazards;
-- a light rim on Nib, about 2 pt.
+- a 1-art-px light pixel outline around the official Nib sprite (no other change to the character).
 
 The palette is **not chosen**: that decision is the user's.
 
