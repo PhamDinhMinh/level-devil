@@ -28,6 +28,7 @@ script = ExtResource("4")
 block_rect = Rect2(624, 240, 48, 48)
 stone = false
 crush = false
+support_only = true
 fire_with = NodePath("../FakeDoor")
 chain_delay = 0.2
 steps = Array[Dictionary]([{

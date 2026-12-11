@@ -10,7 +10,8 @@ const HARMLESS_TAGS := ["harmless", "fake_danger"]
 
 
 ## window_frames: narrowest timing window of the solution (frames at 60 fps, -1 = unknown).
-static func estimate(sd: StageDef, trap_ids: Array, window_frames: int) -> Dictionary:
+## chained: dangerous trap instances linked by fire_with (source or target), see chained_threats().
+static func estimate(sd: StageDef, trap_ids: Array, window_frames: int, chained := 0) -> Dictionary:
 	var score := 1
 	var why: Array[String] = []
 	var distinct := {}
@@ -44,7 +45,25 @@ static func estimate(sd: StageDef, trap_ids: Array, window_frames: int) -> Dicti
 		why.append("window %d f < 8" % window_frames)
 	# "combination" is already scored by the trap-type count; it adds a tier only when it combines
 	# three or more dangerous trap types (Phase 4.1: L001 s05 was counted twice for two types).
+	# Three or more threats firing each other (a wall, the block it rams, the pillar that answers).
+	if chained >= 3:
+		score += 1
+		why.append("%d chained threats" % chained)
 	if "low_ceiling" in sd.tags or ("combination" in sd.tags and distinct.size() >= 3):
 		score += 1
 		why.append("constraint/combination")
 	return {"tier": clampi(score, 1, 7), "why": why}
+
+
+## Dangerous traps (can_hurt) that take part in a fire_with link, as source or target.
+static func chained_threats(traps: Array) -> int:
+	var linked := {}
+	for t in traps:
+		var tb := t as TrapBase
+		if tb.fire_with.is_empty():
+			continue
+		var src := tb.get_node_or_null(tb.fire_with) as TrapBase
+		for x in [tb, src]:
+			if x and x.can_hurt():
+				linked[x] = true
+	return linked.size()

@@ -1,0 +1,65 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/falling_block.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l003_s04"
+spawn_point = Vector2(768, 216)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(672, 216, 168, 168), Rect2(0, 360, 672, 24), Rect2(48, 120, 120, 24), Rect2(408, 0, 48, 72), Rect2(336, 0, 48, 72)])
+
+[node name="PitSpikes" type="Node2D" parent="."]
+position = Vector2(0, 348)
+script = ExtResource("3")
+count = 28
+
+[node name="Ride" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(576, 216, 96, 24)
+crush = false
+trigger_rect = Rect2(576, 182.4, 96, 33.6)
+zone_require = 1
+steps = Array[Dictionary]([{
+"to": Vector2(-336, 0),
+"time": 2.8
+}, {
+"to": Vector2(-336, -72),
+"time": 0.75
+}, {
+"wait": 0.6,
+"to": Vector2(-336, 144),
+"time": 3
+}])
+trap_id = &"l003_s04_ride"
+
+[node name="Drop1" type="Node2D" parent="."]
+script = ExtResource("5")
+style = 1
+block_rect = Rect2(408, 60, 48, 24)
+trigger_rect = Rect2(456, 48, 72, 158.4)
+shake_time = 0.35
+land_y = 348
+solid_after = false
+trap_id = &"l003_s04_drop1"
+
+[node name="Drop2" type="Node2D" parent="."]
+script = ExtResource("5")
+style = 1
+block_rect = Rect2(336, 60, 48, 24)
+trigger_rect = Rect2(384, 48, 72, 158.4)
+shake_time = 0.35
+land_y = 348
+solid_after = false
+trap_id = &"l003_s04_drop2"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(111, 120)
+script = ExtResource("6")

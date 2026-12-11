@@ -14,6 +14,7 @@ var hazards: Array[Rect2] = []        ## Always-live hazards (static Spikes).
 var exits: Array[Vector2] = []        ## Door feet points the player must reach (final anchors).
 var traps: Array[TrapBase] = []
 var triggers: Array[Rect2] = []
+var carries: Array = []               ## [Rect2 from, Rect2 to]: a block carries its rider between tops.
 
 
 static func from_stage(s: Stage) -> StageGeometry:
@@ -51,6 +52,9 @@ func _walk(n: Node, origin: Vector2) -> void:
 				floor_only.append(Rect2(r.position + o, r.size))
 			for r in t.trigger_rects():
 				triggers.append(Rect2(r.position + o, r.size))
+			var stops := t.carry_stops()
+			for k in range(1, stops.size()):
+				carries.append([Rect2(stops[k - 1].position + o, stops[k - 1].size), Rect2(stops[k].position + o, stops[k].size)])
 			if t is MovingExit:
 				var me := t as MovingExit
 				exits.append(me.anchors[me.anchors.size() - 1] + me.position + o)
@@ -143,12 +147,23 @@ func reachable(from: Vector2, to: Vector2, tuning: PlayerTuning) -> bool:
 	var goal := _on(surf, to)
 	if start < 0 or goal < 0:
 		return false
+	var carried := {}     # surface index → surfaces a block carries its rider to
+	for c in carries:
+		for i in _tops_of(surf, c[0]):
+			for j in _tops_of(surf, c[1]):
+				if not carried.has(i):
+					carried[i] = []
+				carried[i].append(j)
 	var seen := {start: true}
 	var queue: Array[int] = [start]
 	while not queue.is_empty():
 		var i: int = queue.pop_front()
 		if i == goal:
 			return true
+		for j in carried.get(i, []):
+			if not seen.has(j):
+				seen[j] = true
+				queue.append(j)
 		var a := surf[i]
 		var v := -tuning.spring_velocity if a.spring else -tuning.jump_velocity
 		for j in surf.size():
@@ -164,6 +179,16 @@ func reachable(from: Vector2, to: Vector2, tuning: PlayerTuning) -> bool:
 				seen[j] = true
 				queue.append(j)
 	return false
+
+
+## Surfaces lying on the top edge of r (a block stop).
+static func _tops_of(surf: Array[Surface], r: Rect2) -> Array[int]:
+	var out: Array[int] = []
+	for i in surf.size():
+		var s := surf[i]
+		if absf(s.y - r.position.y) <= 1.0 and s.x1 > r.position.x and s.x0 < r.end.x:
+			out.append(i)
+	return out
 
 
 static func _on(surf: Array[Surface], p: Vector2) -> int:

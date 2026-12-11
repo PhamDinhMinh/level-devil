@@ -17,12 +17,15 @@ extends TrapBase
 ##                   "shake": float  telegraph wobble before the move (our fairness rule)
 ##                   "hold": int     wait until hold zone N (hold_triggers[N]) has been entered
 ##                   "hide": bool    disappear (no collision) after the move
-##                 loop = true repeats the sequence forever (the trap then never reaches AFTER).
+##                 loop = true repeats the sequence forever (the trap then never reaches AFTER);
+##                 each new lap clears and re-arms the hold zones, so a "hold" step waits for a
+##                 rider again (a lift that only runs while someone stands on it).
 
 @export var block_rect := Rect2(384, 240, 48, 48)   ## BEFORE rect (stage coords).
 @export var trigger_rect := Rect2()
 @export var steps: Array[Dictionary] = []
 @export var hold_triggers: Array[Rect2] = []
+@export var hold_require: TriggerZone.Require = TriggerZone.Require.ANY   ## e.g. GROUNDED = a rider.
 @export var start_hidden := false
 @export var crush := true
 @export var loop := false
@@ -35,6 +38,7 @@ var offset := Vector2.ZERO:         ## Current offset from BEFORE (tweened; appl
 var crushed_count := 0
 var _vis: BlockVisual
 var _hold_hit: Array[bool] = []
+var _hold_zones: Array[TriggerZone] = []
 var _waiting_hold := -1
 var _step := -1
 var _hidden := false
@@ -65,7 +69,9 @@ func _build() -> void:
 		var z := TriggerZone.new()
 		z.name = "Hold%d" % i
 		z.rect = hold_triggers[i]
+		z.require = hold_require
 		add_child(z)
+		_hold_zones.append(z)
 		z.player_entered.connect(_on_hold.bind(i))
 
 
@@ -115,6 +121,9 @@ func _on_hold(_p: Player, i: int) -> void:
 func _run(i: int) -> void:
 	if i >= steps.size():
 		if loop and steps.size() > 0:
+			_hold_hit.fill(false)
+			for z in _hold_zones:
+				z.rearm()
 			_after(0.0, func() -> void: _run(0))
 		else:
 			_set_state(State.AFTER)
@@ -247,6 +256,16 @@ func after_rects() -> Array[Rect2]:
 	return out
 
 
+func carry_stops() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	if not start_hidden:
+		out.append(Rect2(block_rect.position + position, block_rect.size))
+	out.append_array(after_rects())
+	if loop and out.size() >= 2:
+		out.append(out[0])
+	return out
+
+
 func trigger_rects() -> Array[Rect2]:
 	var out := super()
 	for r in hold_triggers:
@@ -261,6 +280,3 @@ func _draw() -> void:
 			var to: Vector2 = st.get("to", Vector2.ZERO)
 			draw_rect(Rect2(block_rect.position + to, block_rect.size), UiTheme.C.red, false, 1.0)
 
-
-func can_hurt() -> bool:
-	return crush

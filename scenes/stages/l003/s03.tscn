@@ -1,0 +1,84 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l003_s03"
+spawn_point = Vector2(72, 288)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 168, 96), Rect2(168, 360, 672, 24), Rect2(600, 144, 240, 24)])
+
+[node name="PitSpikes" type="Node2D" parent="."]
+position = Vector2(168, 348)
+script = ExtResource("3")
+count = 28
+
+[node name="Stone1" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(216, 288, 48, 24)
+crush = false
+trigger_rect = Rect2(216, 254.4, 48, 33.6)
+zone_require = 1
+steps = Array[Dictionary]([{
+"shake": 0.3,
+"to": Vector2(0, 96),
+"time": 2,
+"hide": true
+}])
+trap_id = &"l003_s03_stone1"
+
+[node name="Stone2" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(336, 288, 48, 24)
+crush = false
+trigger_rect = Rect2(336, 254.4, 48, 33.6)
+zone_require = 1
+steps = Array[Dictionary]([{
+"shake": 0.3,
+"to": Vector2(0, 96),
+"time": 2,
+"hide": true
+}])
+trap_id = &"l003_s03_stone2"
+
+[node name="Stone3" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(456, 288, 48, 24)
+crush = false
+trigger_rect = Rect2(456, 254.4, 48, 33.6)
+zone_require = 1
+memory_mark = true
+steps = Array[Dictionary]([{
+"shake": 0.3,
+"to": Vector2(0, -144),
+"time": 2.25
+}, {
+"to": Vector2(96, -144),
+"time": 1.5
+}])
+trap_id = &"l003_s03_stone3"
+
+[node name="Stone4" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(576, 288, 48, 24)
+crush = false
+trigger_rect = Rect2(576, 254.4, 48, 33.6)
+zone_require = 1
+steps = Array[Dictionary]([{
+"shake": 0.3,
+"to": Vector2(0, 96),
+"time": 2,
+"hide": true
+}])
+trap_id = &"l003_s03_stone4"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(759, 144)
+script = ExtResource("5")

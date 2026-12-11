@@ -40,4 +40,4 @@ func _on_trigger(player: Player) -> void:
 
 
 func can_hurt() -> bool:
-	return not spikes_path.is_empty()
+	return not support_only and not spikes_path.is_empty()

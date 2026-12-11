@@ -44,6 +44,23 @@ const WRONG := {
 	"l002_s05": [
 		["hide in the shallow pit", ["to 215", "hop", "to 470", "hop", "dir r", "hop", "to 745", "to 528", "dir 0", "wait 420"], []],
 	],
+	"l003_s01": [
+		["ride the lift all the way up", ["to 456", "dir 0", "wait 200"], []],
+	],
+	"l003_s02": [
+		["stand in the tunnel as the block comes", ["to 720", "hop", "to 420", "dir 0", "wait 300"], []],
+	],
+	"l003_s03": [
+		["linger on the first stone", ["to 115", "hop 20", "dir 0", "grounded", "wait 200"], []],
+		["hop on from stone 3 to stone 4", ["to 115", "hop 20", "dir 0", "grounded", "dir r", "hop 20", "dir 0", "grounded", "dir r", "hop 20", "dir 0", "grounded", "dir r", "hop 20", "dir 0", "wait 200"], ["Stone3"]],
+	],
+	"l003_s04": [
+		["stand still at the front of the ride", ["to 537", "dir 0", "wait 200"], []],
+		["dodge the first drop, then stand still", ["to 537", "dir r", "wait 18", "dir 0", "wait 300"], []],
+	],
+	"l003_s05": [
+		["dawdle on the floor until the wall arrives", ["to 250", "dir 0", "wait 600"], []],
+	],
 }
 
 
@@ -141,3 +158,15 @@ func test_hud_rule_catches_a_covered_door() -> void:
 	check(v._under_hud(Rect2(135 - 13, 8, 26, 40)), "old L002 s04 door is flagged under the HUD")
 	check(not v._under_hud(Rect2(240 - 13, 8, 26, 40)), "new L002 s04 door is clear of the HUD")
 	check(not v._under_hud(Rect2(48 - 9, 63, 18, 33)), "L002 s03 spawn (48, 96) is clear of the HUD")
+
+
+func test_reachability_follows_block_carries() -> void:
+	# L003 s01: the ledge is 120 pt above the floor; only the lift carries Nib up there.
+	var st: Stage = (load("res://scenes/stages/l003/s01.tscn") as PackedScene).instantiate()
+	var g := StageGeometry.from_stage(st)
+	var tuning: PlayerTuning = preload("res://player/player_tuning.tres")
+	check(g.carries.size() >= 2, "the lift reports its carry path", g.carries.size())
+	check(g.reachable(st.spawn_point, g.exits[0], tuning), "exit reachable by riding the lift")
+	g.carries.clear()
+	check(not g.reachable(st.spawn_point, g.exits[0], tuning), "without the carry the ledge is out of reach")
+	st.free()

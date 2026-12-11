@@ -135,6 +135,8 @@ def build_scene(level, idx, st):
             props.setdefault("trap_id", Sn("%s_%s" % (sid, name.lower())))
             if "zone_require" in props:
                 props["zone_require"] = REQUIRE[props["zone_require"]]
+            if "hold_require" in props:
+                props["hold_require"] = REQUIRE[props["hold_require"]]
         else:
             script = SCRIPTS[kind]
             if kind == "spikes" and "direction" in props:

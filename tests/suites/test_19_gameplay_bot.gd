@@ -47,6 +47,11 @@ func _wait_control(s: Stage) -> bool:
 	return await until(func() -> bool: return s.player.is_active() and s.player.input_enabled and not s.player.has_running_sequence(), 180) >= 0
 
 
+## Per-test frame budget that grows with the stage count: `clears` stage clears (≈ 30 s each).
+func _budget(clears: int) -> void:
+	runner.timeout_frames = 60 * 30 * clears * _stages_with_solution().size() + 60 * 60
+
+
 func test_solution_scripts_parse() -> void:
 	var n := 0
 	for sd in _stages_with_solution():
@@ -58,6 +63,7 @@ func test_solution_scripts_parse() -> void:
 
 
 func test_intended_solution_clears_every_stage() -> void:
+	_budget(2)
 	for sd in _stages_with_solution():
 		var pair := await _fresh(sd)
 		var s: Stage = pair[0]
@@ -70,6 +76,7 @@ func test_intended_solution_clears_every_stage() -> void:
 
 
 func test_naive_player_gets_trolled() -> void:
+	_budget(2)
 	for sd in _stages_with_solution():
 		if not sd.naive_dies:
 			continue
@@ -80,6 +87,7 @@ func test_naive_player_gets_trolled() -> void:
 
 
 func test_death_resets_traps_then_solution_clears() -> void:
+	_budget(2)
 	for sd in _stages_with_solution():
 		var pair := await _fresh(sd)
 		var s: Stage = pair[0]
@@ -100,6 +108,7 @@ func test_death_resets_traps_then_solution_clears() -> void:
 
 
 func test_restart_mid_route_then_solution_clears() -> void:
+	_budget(2)
 	for sd in _stages_with_solution():
 		var pair := await _fresh(sd)
 		var s: Stage = pair[0]
@@ -122,7 +131,7 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 		metric("timing_windows", "skipped in --realtime (measured in the fixed-step run)")
 		check(true, "timing windows are measured in the fixed-step run")
 		return
-	runner.timeout_frames = 60 * 60 * 90
+	_budget(40)   # binary-searches every take-off: many runs per stage
 	var run_speed: float = (preload("res://player/player_tuning.tres") as PlayerTuning).run_speed
 	for sd in _stages_with_solution():
 		var cmds := SolutionBot.parse(sd.solution)
@@ -157,7 +166,8 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 		for t in (pair2[0] as Stage).traps():
 			if t.can_hurt():
 				ids.append(TrapCatalog.id_of(t))
-		var est := DifficultyEstimator.estimate(sd, ids, narrowest)
+		var est := DifficultyEstimator.estimate(sd, ids, narrowest,
+			DifficultyEstimator.chained_threats((pair2[0] as Stage).traps()))
 		metric("%s_difficulty" % sd.id, "declared D%d, estimate D%d %s" % [sd.difficulty, est.tier, est.why])
 		check(absi(est.tier - sd.difficulty) <= 1, "%s: declared D%d within 1 tier of estimate D%d" % [sd.id, sd.difficulty, est.tier], est.why)
 

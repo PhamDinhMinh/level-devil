@@ -28,6 +28,7 @@ var stage: Stage
 var cleared := false
 var deaths := 0
 var _dir := 0
+var _saw_pause := false   ## The last _frame() waited through a pause.
 var _raw := false     ## true after `press`: _dir is a button, not a movement direction.
 
 
@@ -69,9 +70,20 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 	return errors
 
 
+## A jump press made while the tree is paused is lost (just-pressed lasts one frame), and a
+## player cannot press jump behind the pause menu anyway: wait for the game to resume first.
+func _unpaused() -> void:
+	while tree.paused:
+		await tree.physics_frame
+
+
+## One GAME frame: frames while the tree is paused do not count (a player's timing pauses too).
 func _frame() -> void:
 	_apply_dir()
 	await tree.physics_frame
+	_saw_pause = tree.paused
+	while tree.paused:
+		await tree.physics_frame
 
 
 func _apply_dir() -> void:
@@ -136,16 +148,22 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 					await _frame()
 				ok = _alive() or cleared
 			"jump":
+				await _unpaused()
 				for k in int(c.args[0]):
 					Input.action_press("jump")
 					await _frame()
 				Input.action_release("jump")
 				ok = _alive() or cleared
 			"hop":
+				await _unpaused()
 				var h := int(c.args[0]) if c.args.size() > 0 else 30
 				for k in h:
 					Input.action_press("jump")
 					await _frame()
+					# A pause between the press and Nib's physics swallows it: tap again, like a player.
+					if _saw_pause and k < 3 and p.is_on_floor() and p.velocity.y >= 0.0:
+						Input.action_release("jump")
+						await _frame()
 				Input.action_release("jump")
 				await _frame()
 				ok = await _wait_until(func() -> bool: return p.is_on_floor(), 240)

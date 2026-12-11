@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="4"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l003_s01"
+spawn_point = Vector2(72, 288)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 432, 96), Rect2(480, 168, 360, 216), Rect2(384, 0, 120, 96)])
+
+[node name="Lift" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(432, 288, 48, 96)
+trigger_rect = Rect2(432, 254.4, 48, 33.6)
+zone_require = 1
+hold_triggers = Array[Rect2]([Rect2(432, 254.4, 48, 33.6)])
+hold_require = 1
+loop = true
+steps = Array[Dictionary]([{
+"hold": 0,
+"wait": 0.35,
+"to": Vector2(0, -168),
+"time": 1.75
+}, {
+"wait": 1,
+"to": Vector2(0, 0),
+"time": 1.75
+}])
+trap_id = &"l003_s01_lift"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(759, 168)
+script = ExtResource("4")

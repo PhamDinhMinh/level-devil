@@ -35,7 +35,7 @@ const TRAPS := {
 		"tags": ["platform", "timed", "tell"]},
 	# Batch 1 engine foundation (Phase 4.1).
 	&"moving_block": {"script": "res://traps/moving_block.gd", "library": 0, "min_tier": 2,
-		"tags": ["block", "push", "carry", "crush", "sequence"]},
+		"tags": ["block", "push", "carry", "crush", "sequence", "relocate"]},
 	&"hidden_platform": {"script": "res://traps/hidden_platform.gd", "library": 0, "min_tier": 2,
 		"tags": ["platform", "hidden", "reveal"]},
 	&"pickup": {"script": "res://traps/pickup.gd", "library": 0, "min_tier": 1,

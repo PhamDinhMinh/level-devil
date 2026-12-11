@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l003_s01"
+index = 1
+name_key = "stage.l003.s01"
+scene = "res://scenes/stages/l003/s01.tscn"
+spawn = Vector2(72, 288)
+difficulty = 2
+teaching_goal = "First moving block: a lift that runs while you stand on it; step off at the ledge before the slab."
+mechanic = &"moving_block"
+tags = PackedStringArray("block", "carry", "crush", "first_contact", "vertical", "timing")
+par_time_s = 7
+expected_deaths = Vector2i(0, 2)
+solution = PackedStringArray("to 456", "dir 0", "wait 50", "dir r", "to 790")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l003_s02"
+index = 2
+name_key = "stage.l003.s02"
+scene = "res://scenes/stages/l003/s02.tscn"
+spawn = Vector2(768, 288)
+difficulty = 3
+teaching_goal = "Read the grinding block, take cover in the dip and let it pass over before walking on."
+mechanic = &"moving_block"
+tags = PackedStringArray("block", "push", "crush", "low_ceiling", "reading", "stop_and_look", "direction_reversal")
+par_time_s = 9
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("to 720", "hop", "to 345", "dir 0", "grounded", "wait 170", "dir l", "hop", "to 25")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l003_s03"
+index = 3
+name_key = "stage.l003.s03"
+scene = "res://scenes/stages/l003/s03.tscn"
+spawn = Vector2(72, 288)
+difficulty = 3
+teaching_goal = "Keep hopping over sinking stones, but feel the one that rises and ride it to the ledge."
+mechanic = &"moving_block"
+tags = PackedStringArray("block", "carry", "sequence", "spikes", "disguise", "patience", "stop_and_look")
+par_time_s = 10
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("to 115", "hop 20", "dir 0", "grounded", "dir r", "hop 20", "dir 0", "grounded", "dir r", "hop 20", "dir 0", "grounded", "wait 240", "dir r", "to 790")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l003_s04"
+index = 4
+name_key = "stage.l003.s04"
+scene = "res://scenes/stages/l003/s04.tscn"
+spawn = Vector2(768, 216)
+difficulty = 4
+teaching_goal = "Relative motion: walk against the ride so each cluster falls ahead of you, then leave at the top."
+mechanic = &"moving_block"
+tags = PackedStringArray("block", "carry", "spikes", "drop", "inversion", "timing", "commit_late")
+par_time_s = 12
+expected_deaths = Vector2i(3, 6)
+solution = PackedStringArray("to 537", "dir r", "wait 18", "dir 0", "wait 20", "dir l", "wait 4", "dir 0", "wait 20", "dir r", "wait 10", "dir 0", "wait 110", "to 255", "dir l", "hop", "to 111")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l003_s05"
+index = 5
+name_key = "stage.l003.s05"
+scene = "res://scenes/stages/l003/s05.tscn"
+spawn = Vector2(96, 288)
+difficulty = 4
+teaching_goal = "Finale: ride the loose block ahead of the wall, wait for the pillar, then cross to the door."
+mechanic = &"moving_block"
+tags = PackedStringArray("block", "push", "carry", "crush", "chain", "finale", "patience", "multi_trap")
+par_time_s = 14
+expected_deaths = Vector2i(3, 6)
+solution = PackedStringArray("to 300", "hop", "dir 0", "grounded", "wait 150", "dir r", "hop", "to 625", "dir 0", "grounded", "dir r", "hop", "to 790")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 3
+world = 1
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l003"
+teaching_goal = "Stone blocks lift, push, carry and crush; ride them, read where they stop, and never get caught between two solids."
+tags = PackedStringArray("block", "push", "carry", "crush", "sequence")

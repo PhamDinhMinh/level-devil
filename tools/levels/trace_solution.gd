@@ -1,7 +1,7 @@
 extends Node
 ## Debug trace of a bot solution on one stage (fixed 60 fps, real input via SolutionBot):
 ##   godot --headless --path . res://tools/levels/trace_solution.tscn --fixed-fps 60 -- \
-##     --stage=1,5 [--solution="to 50|hop|to 125"] [--every=10] [--inputs=1]
+##     --stage=1,5 [--solution="to 50|hop|to 125"] [--every=10] [--inputs=1] [--pause_at=F]
 ## --inputs prints the bot's real input changes as a QaPlay script (device replay of the route).
 ## Prints the player's feet position every N frames (--every, default 10) and the result. Without --solution the StageDef's own solution is used.
 
@@ -25,6 +25,10 @@ func _ready() -> void:
 		_tick(s, every)
 	if args.has("inputs"):
 		_inputs()
+	if args.has("pause_at"):
+		_pause_at(s, int(args.pause_at), float(args.get("pause_s", "0.6")))
+	s.player.died.connect(func(c: StringName) -> void:
+		print("DIED cause=%s f%d at (%.1f, %.1f)" % [c, Engine.get_physics_frames(), s.player.global_position.x, s.player.global_position.y]))
 	var bot := SolutionBot.new(get_tree(), s)
 	var r := await bot.run(lines)
 	var p := s.player
@@ -59,3 +63,15 @@ func _inputs() -> void:
 				last = f
 			out.append(("press " if on else "release ") + String(names[a]))
 		print("INPUTS ", "|".join(out))
+
+
+## Pauses the tree at physics frame F for pause_s seconds (pause/resume regression probe).
+func _pause_at(s: Stage, f: int, sec: float) -> void:
+	s.process_mode = Node.PROCESS_MODE_PAUSABLE
+	while Engine.get_physics_frames() < f:
+		await get_tree().physics_frame
+	print("PAUSE f%d at (%.1f, %.1f)" % [Engine.get_physics_frames(), s.player.global_position.x, s.player.global_position.y])
+	get_tree().paused = true
+	await get_tree().create_timer(sec, true, false, true).timeout
+	get_tree().paused = false
+	print("RESUME at (%.1f, %.1f)" % [s.player.global_position.x, s.player.global_position.y])

@@ -294,10 +294,21 @@ func floor_only_rects() -> Array[Rect2]:
 	return []
 
 
-## False for an instance that cannot kill (a fake door with no spikes, a block that never crushes,
-## a hopping door). The difficulty estimate counts only traps that can hurt.
+## Rects a rider is carried through, in order (a moving block's BEFORE rect, then each stop).
+## Reachability adds a one-way "carried" edge from each top to the next. Stage-local coords.
+func carry_stops() -> Array[Rect2]:
+	return []
+
+
+## A level-building helper that is never a threat by itself (e.g. a step that sinks flush while a
+## tide passes). Excluded from the difficulty estimate.
+@export var support_only := false
+
+
+## False for an instance that cannot kill (a support-only helper, a fake door with no spikes, a
+## hopping door). The difficulty estimate counts only traps that can hurt.
 func can_hurt() -> bool:
-	return true
+	return not support_only
 
 
 ## Solids the trap leaves AFTER it fires that a route may use (a landed block, a block's last

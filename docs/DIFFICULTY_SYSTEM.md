@@ -85,10 +85,13 @@ Notes:
 
 The tier starts at 1 and gains:
 - +1 or +2 for 2 or 3+ distinct trap types;
-- +1 if any trap is reactive, relocating, chasing or chained (catalogue tags);
+- +1 if any trap is reactive, relocating, chasing or chained (catalogue tags; a moving block relocates);
 - +1 for 4+ jumps in the solution;
 - +1 if the narrowest window is < 12 f, and another +1 if it is < 8 f;
-- +1 for `low_ceiling` or `combination` tags.
+- +1 for `low_ceiling` or `combination` tags;
+- +1 when 3+ dangerous trap instances are linked by `fire_with` (Phase 4.1: L003 s05's wall, bridge and pillar).
+
+Only traps that can hurt count: a `support_only` helper, a fake door without spikes and a hopping door are left out.
 
 The result is clamped to 1–7 and is deliberately coarse. If the declared tier and the estimate differ by **2 or more**, suite 19 fails. Then either the rating is wrong or the stage is harder or easier than intended: fix one of them.
 

@@ -1,0 +1,66 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l003_s05"
+spawn_point = Vector2(96, 288)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 480, 96), Rect2(480, 360, 120, 24), Rect2(648, 360, 72, 24), Rect2(720, 240, 120, 144)])
+
+[node name="PitA" type="Node2D" parent="."]
+position = Vector2(480, 348)
+script = ExtResource("3")
+count = 5
+
+[node name="PitB" type="Node2D" parent="."]
+position = Vector2(648, 348)
+script = ExtResource("3")
+count = 3
+
+[node name="Wall" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(0, 96, 72, 192)
+trigger_rect = Rect2(144, 216, 48, 72)
+steps = Array[Dictionary]([{
+"shake": 0.5,
+"to": Vector2(408, 0),
+"time": 6.8
+}])
+trap_id = &"l003_s05_wall"
+
+[node name="Bridge" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(312, 240, 48, 48)
+crush = false
+fire_with = NodePath("../Wall")
+chain_delay = 0.5
+steps = Array[Dictionary]([{
+"to": Vector2(168, 0),
+"time": 2.8
+}])
+trap_id = &"l003_s05_bridge"
+
+[node name="Pillar" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(600, 336, 48, 144)
+crush = false
+fire_with = NodePath("../Bridge")
+chain_delay = 2.8
+steps = Array[Dictionary]([{
+"shake": 0.5,
+"to": Vector2(0, -96),
+"time": 0.6
+}])
+trap_id = &"l003_s05_pillar"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(783, 240)
+script = ExtResource("5")

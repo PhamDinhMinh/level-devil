@@ -126,7 +126,7 @@ STAGES = [
         "nodes": [
             ("trap", "FakeDoor", {"script": "fake_exit", "door_pos": v(759, 288), "trigger_rect": tr(30, 9, 2, 3)}),
             ("trap", "Step", {"script": "moving_block", "block_rect": tr(26, 10, 2, 2), "stone": False,
-                              "crush": False, "fire_with": Path("../FakeDoor"), "chain_delay": 0.2,
+                              "crush": False, "support_only": True, "fire_with": Path("../FakeDoor"), "chain_delay": 0.2,
                               "steps": [{"to": v(0, 48), "time": 0.3},
                                         {"to": v(0, 0), "time": 0.4, "wait": 3.3}]}),
             ("trap", "Tide", {"script": "sliding_hazard", "spikes_pos": v(TIDE_FROM, 276), "count": 6,
