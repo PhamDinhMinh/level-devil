@@ -155,7 +155,8 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 		var pair2 := await _fresh(sd)
 		var ids: Array = []
 		for t in (pair2[0] as Stage).traps():
-			ids.append(TrapCatalog.id_of(t))
+			if t.can_hurt():
+				ids.append(TrapCatalog.id_of(t))
 		var est := DifficultyEstimator.estimate(sd, ids, narrowest)
 		metric("%s_difficulty" % sd.id, "declared D%d, estimate D%d %s" % [sd.difficulty, est.tier, est.why])
 		check(absi(est.tier - sd.difficulty) <= 1, "%s: declared D%d within 1 tier of estimate D%d" % [sd.id, sd.difficulty, est.tier], est.why)
@@ -230,6 +231,8 @@ func test_soak_solutions_repeat_without_growth() -> void:
 	if sds.is_empty():
 		check(false, "no solutions to soak")
 		return
+	# Up to ~30 s of play per stage clear (the finale with its tide wait is ~17 s).
+	runner.timeout_frames = 60 * 30 * sds.size() * 4 + 60 * 60
 	var nodes0 := 0
 	var objs: Array[int] = []
 	for rep in 4:

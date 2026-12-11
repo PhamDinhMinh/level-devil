@@ -1,0 +1,56 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/sliding_hazard.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/fake_exit.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l002_s03"
+spawn_point = Vector2(48, 96)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 96, 216, 48), Rect2(264, 96, 216, 48), Rect2(528, 96, 312, 48), Rect2(0, 288, 840, 96), Rect2(144, 192, 72, 24), Rect2(528, 192, 72, 24)])
+
+[node name="RowL" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(288, 276)
+count = 2
+offset = Vector2(-72, 0)
+move_time = 0.35
+trigger_rect = Rect2(216, 100.8, 48, 86.4)
+zone_require = 2
+trap_id = &"l002_s03_rowl"
+
+[node name="RowR" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(384, 276)
+count = 2
+offset = Vector2(96, 0)
+move_time = 0.35
+trigger_rect = Rect2(480, 100.8, 48, 86.4)
+zone_require = 2
+trap_id = &"l002_s03_rowr"
+
+[node name="FakeSpikes" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(12, 276)
+count = 2
+trigger_delay = 0.2
+up_time = 0
+trap_id = &"l002_s03_fakespikes"
+
+[node name="FakeDoor" type="Node2D" parent="."]
+script = ExtResource("5")
+door_pos = Vector2(39, 288)
+trigger_rect = Rect2(24, 240, 30, 48)
+spikes_path = NodePath("../FakeSpikes")
+trap_id = &"l002_s03_fakedoor"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(783, 288)
+script = ExtResource("6")

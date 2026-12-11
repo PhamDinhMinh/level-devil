@@ -204,3 +204,19 @@ func route(i: int, p: Player) -> void:
 ## Prototype Level 001 scenes (pre-4.1), kept as test fixtures for the trap behaviour suites.
 func proto_path(i: int) -> String:
 	return "res://tests/fixtures/proto_l001/s%02d.tscn" % i
+
+
+## First World 01 level without content: the Coming Soon guard. Moves forward as batch levels
+## land (Level 002 in Phase 3, Level 006 once Batch 1 is complete).
+func guard_level() -> int:
+	var n := 1
+	while WorldRegistry.level_def(n) != null:
+		n += 1
+	return n
+
+
+## Completes every level before `n` (5/5 stages each), so `n` is the newest unlocked level.
+func complete_levels_before(n: int) -> void:
+	for lv in range(1, n):
+		for i in range(1, 6):
+			SaveService.complete_stage(lv, i, 5)

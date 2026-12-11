@@ -12,6 +12,9 @@ const ERROR := "error"
 const WARNING := "warning"
 const STAGES_PER_LEVEL := 5
 const SIMILARITY_WARN := 0.8
+## Gameplay HUD footprint in world pt (pause + level chip, stage pips, deaths + restart), measured
+## on the 20:9 phone with a small margin. A door or the spawned player under it is unreadable.
+const HUD_RECTS: Array[Rect2] = [Rect2(40, 10, 170, 52), Rect2(340, 14, 170, 36), Rect2(690, 10, 115, 52)]
 
 var issues: Array[Dictionary] = []
 var tuning: PlayerTuning = preload("res://player/player_tuning.tres")
@@ -168,6 +171,8 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 		_add(n, sid, "SPAWN_NO_GROUND", ERROR, "nothing to stand on at spawn %s" % sp)
 	if g.blocked(sp):
 		_add(n, sid, "SPAWN_BLOCKED", ERROR, "player collider overlaps a solid at spawn")
+	if _under_hud(Rect2(sp.x - 9, sp.y - 33, 18, 33)):
+		_add(n, sid, "SPAWN_UNDER_HUD", ERROR, "the HUD covers the player at spawn %s" % sp)
 	for h in g.hazards:
 		if h.grow(6).has_point(sp - Vector2(0, 6)):
 			_add(n, sid, "SPAWN_HAZARD", ERROR, "static spikes within 6 pt of spawn")
@@ -175,6 +180,8 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 	if g.exits.is_empty():
 		_add(n, sid, "EXIT_MISSING", ERROR, "no ExitDoor / MovingExit")
 	for e in g.exits:
+		if _under_hud(Rect2(e.x - 13, e.y - 40, 26, 40)):
+			_add(n, sid, "EXIT_UNDER_HUD", ERROR, "the HUD covers the exit door at %s" % e)
 		if not world.has_point(e - Vector2(0, 1)):
 			_add(n, sid, "EXIT_OUT_OF_BOUNDS", ERROR, "exit %s outside the world" % e)
 		elif not g.supported(e):
@@ -202,6 +209,10 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 	else:
 		_layouts[h] = sid
 	_features[sid] = _feature_set(sd, g)
+
+
+func _under_hud(r: Rect2) -> bool:
+	return HUD_RECTS.any(func(h: Rect2) -> bool: return h.intersects(r))
 
 
 func _validate_traps(n: int, sid: String, sd: StageDef, st: Stage, g: StageGeometry) -> void:
@@ -238,7 +249,7 @@ func _validate_traps(n: int, sid: String, sd: StageDef, st: Stage, g: StageGeome
 			var sg := t as ShiftingGap
 			if sg.gap_to < sg.strip_rect.position.x or sg.gap_to + sg.gap_width > sg.strip_rect.end.x:
 				_add(n, sid, "TRAP_PARAM", ERROR, "%s gap_to outside its strip" % label)
-		if t is MovingExit and (t as MovingExit).triggers.size() < (t as MovingExit).max_hops():
+		if t is MovingExit and (t as MovingExit).triggers.size() < (t as MovingExit).max_hops() and t.fire_with.is_empty():
 			_add(n, sid, "TRAP_PARAM", ERROR, "%s has fewer triggers than hops" % label)
 		if t is FakeExit and not (t.get_node_or_null((t as FakeExit).spikes_path) is HiddenSpikes) and not (t as FakeExit).spikes_path.is_empty():
 			_add(n, sid, "DEP_MISSING", ERROR, "%s spikes_path does not resolve to HiddenSpikes" % label)

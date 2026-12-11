@@ -143,19 +143,19 @@ func test_gameplay_exit_goes_to_map_of_level() -> void:
 
 
 func test_unplayable_level_never_loads() -> void:
-	for i in range(1, 6):
-		SaveService.complete_stage(1, i, 5)
+	var g := guard_level()
+	complete_levels_before(g)
 	var t := MainMenu.continue_target()
-	eq(t.kind, "map", "Level 002 unlocked but unplayable → CONTINUE opens the map")
-	eq(t.level, 2, "focused on Level 002")
+	eq(t.kind, "map", "guard level unlocked but unplayable → CONTINUE opens the map")
+	eq(t.level, g, "focused on the guard level")
 	await _go(&"main_menu")
 	(_screen() as MainMenu).play_btn.pressed.emit()
 	await until(func() -> bool: return not Nav.busy and _screen() is AdventureMap, 180)
 	check(_screen() is AdventureMap, "menu Continue → map, not gameplay")
 	var m := _screen() as AdventureMap
-	m.select(m.node_of(2))
+	m.select(m.node_of(g))
 	await frames(2)
-	check(m.card != null and m.card.action_btn.disabled, "Level 002 card: Coming Soon, disabled")
+	check(m.card != null and m.card.action_btn.disabled, "guard level card: Coming Soon, disabled")
 	eq(m.card.state, "coming_soon", "card state coming_soon")
 
 

@@ -29,3 +29,6 @@ credentials*.json
 
 # Test / QA output
 tests/output/
+
+# Python bytecode (level generator)
+__pycache__/

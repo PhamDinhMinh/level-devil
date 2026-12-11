@@ -45,6 +45,8 @@ func _walk(n: Node, origin: Vector2) -> void:
 			traps.append(t)
 			for r in t.solid_rects():
 				solids.append(Rect2(r.position + o, r.size))
+			for r in t.after_rects():
+				solids.append(Rect2(r.position + o, r.size))
 			for r in t.floor_only_rects():
 				floor_only.append(Rect2(r.position + o, r.size))
 			for r in t.trigger_rects():

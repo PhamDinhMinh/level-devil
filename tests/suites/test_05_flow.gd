@@ -1,6 +1,6 @@
 extends TestSuite
 ## Level flow through the real LevelRunner: 5 stages → Level Complete, saving, resume,
-## Level 002 unlocked-but-not-loaded (Coming Soon guard), pause, focus loss, input release.
+## first empty level unlocked-but-not-loaded (Coming Soon guard), pause, focus loss, input release.
 
 func _play_through(r: LevelRunner, from_stage: int) -> Dictionary:
 	var res := {"completed": false, "loaded": [], "deaths": 0}
@@ -31,7 +31,7 @@ func test_full_level_001_playthrough() -> void:
 	check(SaveService.is_completed(1), "Level 001 marked completed")
 	eq(SaveService.stages_done(1), 5, "5/5 stages saved")
 	check(SaveService.is_unlocked(2), "Level 002 unlocked")
-	check(not WorldRegistry.is_playable(2), "…but not playable (no content)")
+	check(WorldRegistry.is_playable(2), "…and playable (Batch 1 content)")
 	eq(int(SaveService.data.current_level), 2, "current level advanced to 2")
 	check(int(SaveService.data.levels["1"].best_time_ms) > 0, "best time recorded")
 	# Persisted on disk, not just in memory.
@@ -39,16 +39,16 @@ func test_full_level_001_playthrough() -> void:
 	eq(on_disk.levels["1"].completed, true, "completion is on disk")
 
 
-func test_coming_soon_guard_level_002() -> void:
-	# Even with Level 001 completed (002 unlocked) nothing is loaded for 002.
-	for i in range(1, 6):
-		SaveService.complete_stage(1, i, 5)
-	var st := WorldRegistry.status(2)
+func test_coming_soon_guard_first_empty_level() -> void:
+	# Even with every earlier level completed (guard unlocked) nothing is loaded for the guard.
+	var g := guard_level()
+	complete_levels_before(g)
+	var st := WorldRegistry.status(g)
 	eq(st, {"exists": true, "released": true, "has_content": false, "unlocked": true, "completed": false, "playable": false},
-		"Level 002 status: unlocked, released world, no content")
-	eq(WorldRegistry.level_def(2), null, "no LevelDef for 002")
+		"Level %03d status: unlocked, released world, no content" % g)
+	eq(WorldRegistry.level_def(g), null, "no LevelDef for the guard level")
 	var shown := [0]
-	Game.pending_level = 2
+	Game.pending_level = g
 	Game.pending_stage = 0
 	var r: LevelRunner = (load("res://scenes/level/level_runner.tscn") as PackedScene).instantiate()
 	r.coming_soon_shown.connect(func(_n: int) -> void: shown[0] += 1)

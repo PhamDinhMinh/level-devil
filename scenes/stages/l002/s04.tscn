@@ -1,0 +1,67 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/falling_block.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l002_s04"
+spawn_point = Vector2(744, 288)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 840, 96), Rect2(600, 240, 96, 24), Rect2(456, 192, 96, 24), Rect2(264, 144, 144, 24), Rect2(216, 48, 72, 24)])
+
+[node name="FloorSpikes" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(0, 276)
+count = 35
+trigger_rect = Rect2(600, 206.4, 96, 33.6)
+zone_require = 1
+trigger_delay = 0.3
+up_time = 0
+trap_id = &"l002_s04_floorspikes"
+
+[node name="P1Spikes" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(600, 228)
+count = 4
+fire_with = NodePath("../FloorSpikes")
+chain_delay = 1.3
+up_time = 0
+trap_id = &"l002_s04_p1spikes"
+
+[node name="P2Spikes" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(456, 180)
+count = 4
+fire_with = NodePath("../FloorSpikes")
+chain_delay = 2.5
+up_time = 0
+trap_id = &"l002_s04_p2spikes"
+
+[node name="P3Spikes" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(336, 132)
+count = 3
+fire_with = NodePath("../FloorSpikes")
+chain_delay = 4
+up_time = 0
+trap_id = &"l002_s04_p3spikes"
+
+[node name="Block" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(288, 0, 48, 48)
+land_y = 144
+trigger_rect = Rect2(312, 110.4, 96, 33.6)
+zone_require = 1
+shake_time = 0.3
+solid_after = true
+trap_id = &"l002_s04_block"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(240, 48)
+script = ExtResource("5")

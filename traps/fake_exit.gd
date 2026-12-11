@@ -37,3 +37,7 @@ func _on_trigger(player: Player) -> void:
 	var spikes := get_node_or_null(spikes_path) as HiddenSpikes
 	if spikes:
 		spikes.fire(player)
+
+
+func can_hurt() -> bool:
+	return not spikes_path.is_empty()

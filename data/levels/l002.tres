@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l002_s01"
+index = 1
+name_key = "stage.l002.s01"
+scene = "res://scenes/stages/l002/s01.tscn"
+spawn = Vector2(72, 288)
+difficulty = 2
+teaching_goal = "Cause and effect: a jump sets the row off, so bait it with a hop, then cross where it stopped."
+mechanic = &"sliding_hazard"
+tags = PackedStringArray("spikes", "reactive", "first_contact", "bait")
+par_time_s = 7
+expected_deaths = Vector2i(1, 2)
+solution = PackedStringArray("to 200", "hop", "to 345", "hop", "dir r", "hop", "to 610", "hop", "to 790")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l002_s02"
+index = 2
+name_key = "stage.l002.s02"
+scene = "res://scenes/stages/l002/s02.tscn"
+spawn = Vector2(48, 288)
+difficulty = 2
+teaching_goal = "Two identical rows with opposite minds: stop for the one that comes, follow the one that leaves."
+mechanic = &"sliding_hazard"
+tags = PackedStringArray("spikes", "reactive", "repeat", "reading", "patience")
+par_time_s = 8
+expected_deaths = Vector2i(1, 3)
+solution = PackedStringArray("to 80", "dir 0", "wait 40", "to 110", "hop", "to 270", "hop", "dir 0", "wait 40", "to 455", "hop", "to 790")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l002_s03"
+index = 3
+name_key = "stage.l002.s03"
+scene = "res://scenes/stages/l002/s03.tscn"
+spawn = Vector2(48, 96)
+difficulty = 3
+teaching_goal = "Choose a shaft and steer onto its ledge as the row follows you; then pick the far door, not the near one."
+mechanic = &"sliding_hazard"
+tags = PackedStringArray("spikes", "reactive", "disguise", "fake_exit", "vertical", "reading")
+par_time_s = 8
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("to 230", "dir l", "grounded", "dir 0", "wait 10", "dir r", "hop", "to 355", "hop", "to 790")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l002_s04"
+index = 4
+name_key = "stage.l002.s04"
+scene = "res://scenes/stages/l002/s04.tscn"
+spawn = Vector2(744, 288)
+difficulty = 3
+teaching_goal = "Keep climbing ahead of the spikes, but stop once: the block that threatens you is the step to the exit."
+mechanic = &"hidden_spikes"
+tags = PackedStringArray("spikes", "chain", "inversion", "vertical", "keep_moving", "commit_late")
+par_time_s = 9
+expected_deaths = Vector2i(2, 5)
+solution = PackedStringArray("to 735", "hop", "to 610", "hop", "to 470", "hop", "dir 0", "wait 45", "to 346", "dir 0", "jump 14", "dir l", "wait 8", "dir 0", "grounded", "to 334", "dir l", "hop", "to 240")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l002_s05"
+index = 5
+name_key = "stage.l002.s05"
+scene = "res://scenes/stages/l002/s05.tscn"
+spawn = Vector2(48, 288)
+difficulty = 3
+teaching_goal = "Finale: the only door releases a tide; shelter in the deep pit, not the shallow one, then climb to the real door."
+mechanic = &"fake_exit"
+tags = PackedStringArray("spikes", "fake_exit", "combination", "finale", "backtrack", "reading", "chain")
+par_time_s = 16
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("to 215", "hop", "to 470", "hop", "dir r", "hop", "to 745", "to 580", "hop", "to 262", "dir 0", "wait 330", "dir r", "hop", "to 470", "hop", "dir r", "jump 14", "dir 0", "grounded", "dir r", "hop", "to 780")
+naive_dies = false
+
+[resource]
+script = ExtResource("1_level")
+number = 2
+world = 1
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l002"
+teaching_goal = "Spikes react to a jump, an approach, a fall and a door; read what set them off and plan the next try."
+tags = PackedStringArray("spikes", "reactive", "bait", "reading")

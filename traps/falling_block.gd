@@ -106,6 +106,12 @@ func memory_shapes() -> Array[Dictionary]:
 	return [{"outline": block_rect.grow(-1.0)}]
 
 
+func after_rects() -> Array[Rect2]:
+	if style != Style.BLOCK or not solid_after:
+		return []
+	return [Rect2(Vector2(block_rect.position.x, land_y - block_rect.size.y) + position, block_rect.size)]
+
+
 func current_rect() -> Rect2:
 	return Rect2(block_rect.position + body.position, block_rect.size)
 

@@ -51,6 +51,15 @@ func _on_zone(i: int, player: Player) -> void:
 	_hop()
 
 
+## Fired by a chain (fire_with / fire()): the door makes its next hop, like entering its zone.
+## Used for a door that arrives from off-screen once a sequence ends (L002 s05).
+func _on_trigger(player: Player) -> void:
+	if player:
+		player.play_surprise()
+	if not hopping and hop_index < max_hops():
+		_hop()
+
+
 func _hop() -> void:
 	hopping = true
 	door.enabled = false
@@ -82,3 +91,7 @@ func trigger_rects() -> Array[Rect2]:
 	for r in triggers:
 		out.append(Rect2(r.position + position, r.size))
 	return out
+
+
+func can_hurt() -> bool:
+	return false

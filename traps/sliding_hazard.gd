@@ -11,6 +11,8 @@ extends TrapBase
 @export var move_time := 0.18
 @export var trigger_rect := Rect2()
 @export var return_after := -1.0
+@export var twitch_time := 0.0      ## Tell: the row wobbles this long before it slides (L002 s02 row A).
+@export var linear := false         ## Constant speed (a tide); default eases out.
 
 var holder: Node2D
 var hazard: Hazard
@@ -43,7 +45,13 @@ func _restore() -> void:
 func _on_trigger(_player: Player) -> void:
 	_cue("trap")
 	var t := _tween()
-	t.tween_property(holder, "position", offset, move_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if twitch_time > 0.0:
+		for i in 4:
+			t.tween_property(holder, "position:x", 2.0 if i % 2 == 0 else -2.0, twitch_time / 4.0)
+		t.tween_property(holder, "position:x", 0.0, 0.0)
+	var mv := t.tween_property(holder, "position", offset, move_time)
+	if not linear:
+		mv.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	if return_after > 0.0:
 		t.tween_interval(return_after)
 		t.tween_property(holder, "position", Vector2.ZERO, move_time)

@@ -205,8 +205,9 @@ func test_duplicate_level_completion_once() -> void:
 
 
 func test_coming_soon_back_returns_to_menu_path() -> void:
-	SaveService.complete_stage(1, 5, 5)
-	var r := await add_runner(2)
+	var g := guard_level()
+	complete_levels_before(g)
+	var r := await add_runner(g)
 	check(r.top_modal() is ComingSoon, "coming soon")
 	eq(r.stage, null, "nothing loaded")
 

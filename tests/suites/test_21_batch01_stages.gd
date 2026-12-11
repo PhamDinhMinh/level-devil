@@ -26,6 +26,24 @@ const WRONG := {
 	"l001_s05": [
 		["hold right while dropping through the hole", ["to 50", "hop", "dir r", "hop", "dir r", "hop", "to 670", "to 480", "dir r", "wait 120"], ["Walkway"]],
 	],
+	"l002_s01": [
+		["running jump over the row from inside its zone", ["to 265", "hop", "wait 30"], ["Row"]],
+		["walk into the row waiting for it to move", ["to 400"], []],
+	],
+	"l002_s02": [
+		["walk on while row A advances", ["to 300"], ["RowA"]],
+	],
+	"l002_s03": [
+		["fall straight down a shaft", ["to 230", "dir 0", "wait 60"], []],
+		["enter the near (fake) door", ["to 230", "dir l", "grounded", "to 39", "dir 0", "wait 40"], []],
+	],
+	"l002_s04": [
+		["run straight under the shaking block", ["to 735", "hop", "to 610", "hop", "to 470", "hop", "to 310", "dir 0", "wait 60"], []],
+		["wait on P1 to watch the spikes", ["to 735", "hop", "dir 0", "wait 120"], []],
+	],
+	"l002_s05": [
+		["hide in the shallow pit", ["to 215", "hop", "to 470", "hop", "dir r", "hop", "to 745", "to 528", "dir 0", "wait 420"], []],
+	],
 }
 
 
@@ -50,6 +68,7 @@ func _marked(t: TrapBase) -> bool:
 
 
 func test_wrong_moves_die_and_leave_memory_marks() -> void:
+	runner.timeout_frames = 60 * 30 * WRONG.size() + 60 * 60
 	for id in WRONG:
 		var sd := _def(id)
 		if sd == null:
@@ -114,3 +133,11 @@ func test_pause_mid_trap_then_solution_clears() -> void:
 
 func _run_into(bot: SolutionBot, lines: PackedStringArray, box: Dictionary) -> void:
 	box["r"] = await bot.run(lines)
+
+
+func test_hud_rule_catches_a_covered_door() -> void:
+	var v := LevelValidator.new()
+	# The pre-QA L002 s04 door (135, 48) sat under the level chip; its new spot (240, 48) is clear.
+	check(v._under_hud(Rect2(135 - 13, 8, 26, 40)), "old L002 s04 door is flagged under the HUD")
+	check(not v._under_hud(Rect2(240 - 13, 8, 26, 40)), "new L002 s04 door is clear of the HUD")
+	check(not v._under_hud(Rect2(48 - 9, 63, 18, 33)), "L002 s03 spawn (48, 96) is clear of the HUD")

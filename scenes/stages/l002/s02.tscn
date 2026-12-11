@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/sliding_hazard.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="4"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l002_s02"
+spawn_point = Vector2(48, 288)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 312, 96), Rect2(312, 240, 216, 144), Rect2(528, 288, 312, 96)])
+
+[node name="RowA" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(216, 276)
+count = 2
+offset = Vector2(-72, 0)
+move_time = 0.35
+twitch_time = 0.15
+trigger_rect = Rect2(84, 216, 72, 72)
+memory_mark = true
+trap_id = &"l002_s02_rowa"
+
+[node name="RowB" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(384, 228)
+count = 2
+offset = Vector2(96, 0)
+move_time = 0.6
+trigger_rect = Rect2(336, 168, 48, 72)
+memory_mark = true
+trap_id = &"l002_s02_rowb"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(783, 288)
+script = ExtResource("4")

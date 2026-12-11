@@ -84,7 +84,10 @@ func test_node_states_from_save() -> void:
 	for i in range(3, 6):
 		SaveService.complete_stage(1, i, 5)
 	eq(NodeState.of(1), "completed", "L1 completed")
-	eq(NodeState.of(2), "coming_soon", "L2 unlocked but no content → coming soon")
+	eq(NodeState.of(2), "current", "L2 unlocked with content → current")
+	var g := guard_level()
+	complete_levels_before(g)
+	eq(NodeState.of(g), "coming_soon", "guard level unlocked but no content → coming soon")
 	check(not NodeState.playable("coming_soon"), "coming soon not playable")
 	check(NodeState.opens_card("coming_soon"), "coming soon opens the card")
 	check(not NodeState.opens_card("locked"), "locked does not open the card")
@@ -406,7 +409,7 @@ func test_just_completed_focuses_next_and_toasts() -> void:
 	eq(m.cam, m.cam_for(m.node_of(2).position), "focus moves to the unlocked Level 002")
 	check(m._toast != null and m._toast.text().contains("002"), "unlock toast names Level 002")
 	eq(m.node_of(1).state, "completed", "L1 completed")
-	eq(m.node_of(2).state, "coming_soon", "L2 coming soon")
+	eq(m.node_of(2).state, "current", "L2 current (has content)")
 
 
 func test_world_complete_screen_fixture() -> void:

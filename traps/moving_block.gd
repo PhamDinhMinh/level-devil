@@ -237,6 +237,16 @@ func solid_rects() -> Array[Rect2]:
 	return [Rect2(block_rect.position + position, block_rect.size)]
 
 
+func after_rects() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var off := Vector2.ZERO
+	for st in steps:
+		off = st.get("to", off)
+		if not st.get("hide", false):
+			out.append(Rect2(block_rect.position + off + position, block_rect.size))
+	return out
+
+
 func trigger_rects() -> Array[Rect2]:
 	var out := super()
 	for r in hold_triggers:
@@ -250,3 +260,7 @@ func _draw() -> void:
 		for st in steps:
 			var to: Vector2 = st.get("to", Vector2.ZERO)
 			draw_rect(Rect2(block_rect.position + to, block_rect.size), UiTheme.C.red, false, 1.0)
+
+
+func can_hurt() -> bool:
+	return crush

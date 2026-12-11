@@ -294,6 +294,18 @@ func floor_only_rects() -> Array[Rect2]:
 	return []
 
 
+## False for an instance that cannot kill (a fake door with no spikes, a block that never crushes,
+## a hopping door). The difficulty estimate counts only traps that can hurt.
+func can_hurt() -> bool:
+	return true
+
+
+## Solids the trap leaves AFTER it fires that a route may use (a landed block, a block's last
+## stop). Reachability estimates only; never collision. Stage-local coords.
+func after_rects() -> Array[Rect2]:
+	return []
+
+
 ## Every trigger rect the trap will create.
 func trigger_rects() -> Array[Rect2]:
 	var out: Array[Rect2] = []

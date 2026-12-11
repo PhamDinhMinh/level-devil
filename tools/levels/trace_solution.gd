@@ -1,7 +1,8 @@
 extends Node
 ## Debug trace of a bot solution on one stage (fixed 60 fps, real input via SolutionBot):
 ##   godot --headless --path . res://tools/levels/trace_solution.tscn --fixed-fps 60 -- \
-##     --stage=1,5 [--solution="to 50|hop|to 125"] [--every=10]
+##     --stage=1,5 [--solution="to 50|hop|to 125"] [--every=10] [--inputs=1]
+## --inputs prints the bot's real input changes as a QaPlay script (device replay of the route).
 ## Prints the player's feet position every N frames (--every, default 10) and the result. Without --solution the StageDef's own solution is used.
 
 func _ready() -> void:
@@ -22,6 +23,8 @@ func _ready() -> void:
 	var every := int(args.get("every", "10"))
 	if every > 0:
 		_tick(s, every)
+	if args.has("inputs"):
+		_inputs()
 	var bot := SolutionBot.new(get_tree(), s)
 	var r := await bot.run(lines)
 	var p := s.player
@@ -36,3 +39,23 @@ func _tick(s: Stage, every: int) -> void:
 			await get_tree().physics_frame
 		var p := s.player
 		print("   f%-5d (%.1f, %.1f) floor=%s" % [Engine.get_physics_frames(), p.global_position.x, p.global_position.y, p.is_on_floor()])
+
+
+func _inputs() -> void:
+	var names := {"move_left": "left", "move_right": "right", "jump": "space"}
+	var held := {}
+	var out := PackedStringArray()
+	var last := Engine.get_physics_frames()
+	while true:
+		await get_tree().physics_frame
+		for a in names:
+			var on := Input.is_action_pressed(a)
+			if on == held.get(a, false):
+				continue
+			held[a] = on
+			var f := Engine.get_physics_frames()
+			if f > last:
+				out.append("wait %.3f" % ((f - last) / 60.0))
+				last = f
+			out.append(("press " if on else "release ") + String(names[a]))
+		print("INPUTS ", "|".join(out))
