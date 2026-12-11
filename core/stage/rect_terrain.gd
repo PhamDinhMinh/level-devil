@@ -1,7 +1,7 @@
 class_name RectTerrain
 extends Node2D
 ## Static solid terrain from world-space rects (top-left, size). Collision on L1 World.
-## Visual: flat gp-terrain with a 3 pt lighter top edge; rects touching the world edges/bottom
+## Visual: flat gp-terrain with a grass top (draw_terrain); rects touching the world edges/bottom
 ## bleed outward so wider/taller screens never show a cut-off world (board 34).
 ## (TileMapLayer is planned once tile art exists; rects match the Level 001 design 1:1.)
 
@@ -42,6 +42,11 @@ func visual_rect(r: Rect2) -> Rect2:
 		v.size.x += bleed
 	if r.end.y >= world_size.y - 0.5:
 		v.size.y += bleed
+	if r.position.y <= 0.5:
+		# Hangs from the top of the world (ceiling slab): extend upward so its grass top stays
+		# off-screen on tall screens instead of showing a grass line along the top edge.
+		v.position.y -= bleed
+		v.size.y += bleed
 	return v
 
 
@@ -50,6 +55,13 @@ func _draw() -> void:
 		draw_terrain(self, visual_rect(r))
 
 
+## Bright Hills: flat earth, a 6 pt grass top and a 2 pt light grass line on every walkable top.
+## Flat colour only (no gradient, shadow or bevel). Thin rects (< 8 pt) are all grass.
+const GRASS := 6.0
+const GRASS_LINE := 2.0
+
 static func draw_terrain(ci: CanvasItem, v: Rect2) -> void:
 	ci.draw_rect(v, UiTheme.C.gp_terrain)
-	ci.draw_rect(Rect2(v.position, Vector2(v.size.x, 3)), UiTheme.C.gp_terrain_edge)
+	var g := minf(GRASS, v.size.y)
+	ci.draw_rect(Rect2(v.position, Vector2(v.size.x, g)), UiTheme.C.gp_terrain_edge)
+	ci.draw_rect(Rect2(v.position, Vector2(v.size.x, minf(GRASS_LINE, g))), UiTheme.C.gp_terrain_light)

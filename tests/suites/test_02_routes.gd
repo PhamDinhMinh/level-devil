@@ -1,6 +1,6 @@
 extends TestSuite
-## Every Level 001 stage must be clearable with real input, with zero deaths, through the
-## intended route. Also measures the tight spots called out in the design QA.
+## Every Level 001 stage (batch 1 design) must be clearable with real input, with zero deaths,
+## through the intended route (StageDef.solution played by SolutionBot).
 
 func _play(i: int) -> Dictionary:
 	var s := await add_stage(stage_path(i))
@@ -38,11 +38,12 @@ func test_stage_03_route() -> void:
 
 func test_stage_04_route() -> void:
 	var r := await _assert_clear(4)
-	var mx: MovingExit = r.stage.get_node("MovingExit")
-	eq(mx.hop_index, 2, "S04: door made both hops before being reached")
+	for n in ["Wave1", "Wave2"]:
+		check((r.stage.get_node(n) as TrapBase).trigger_count == 1, "S04: %s chased the runner once" % n)
 
 
 func test_stage_05_route() -> void:
 	var r := await _assert_clear(5)
-	var fake: FakeExit = r.stage.get_node("FakeExit")
-	eq(fake.state, TrapBase.State.BEFORE, "S05: route never touched the fake exit")
+	var mx: MovingExit = r.stage.get_node("Door")
+	eq(mx.hop_index, 1, "S05: the door hopped down before being reached")
+	check((r.stage.get_node("Walkway") as TrapBase).state != TrapBase.State.BEFORE, "S05: the walkway gave way (it is the way down)")

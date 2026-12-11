@@ -31,7 +31,7 @@ States: every trap goes **BEFORE → TRIGGERED → AFTER**, and cyclic traps ret
 | `fake_exit` | 14 | `traps/fake_exit.gd` | doorway zone | door fades in 0.2 s and fires linked spikes → gone | none | — | D3 | exit, fake, chain |
 | `sliding_hazard` | 04 (variant) | `traps/sliding_hazard.gd` | zone. **`zone_require = JUMP`** makes it jump-reactive; ANY makes it approach-reactive. | visible spike row slides to a **fixed** `offset` in `move_time` → stays, or returns after `return_after` and re-arms | Hazard moves with the row | trap | D2 | spikes, relocate, reactive |
 | `shifting_gap` | new (05/06 family) | `traps/shifting_gap.gd` | zone | visible gap slides from `gap_from` to `gap_to`; the old gap becomes floor | two StaticBody2D shapes re-fitted every frame | trap | D2 | floor, pit, relocate, proximity |
-| `collapse_wave` | 23 (variant) | `traps/collapse_wave.gd` | zone | tile *i* drops at `first_delay + i·interval` in `direction` → all gone | one shape per tile, disabled on drop | trap | D3 (D2 proposed, see batch 1 use) | floor, drop, chase, pressure |
+| `collapse_wave` | 23 (variant) | `traps/collapse_wave.gd` | zone | tile *i* drops at `first_delay + i·interval` in `direction` → all gone | one shape per tile, disabled on drop | trap | D3 (D2 only as a tagged conditional exception, see batch 1 use) | floor, drop, chase, pressure |
 | `fake_floor` | 06 | `traps/fake_floor.gd` | contact band (records the fall) | none; the player drops through. Optional dashed outline after the first fall, kept across resets. | none | — | D2 | floor, fake, hidden |
 | `falling_block` | 09 | `traps/falling_block.gd` (style BLOCK) | zone (usually the column below) | shake → falls; underside deadly while falling → becomes a solid step | AnimatableBody2D + Hazard while falling | trap, land | D2 | ceiling, drop, bait |
 | `falling_spikes` | 03 | `traps/falling_block.gd` (style SPIKES) | zone (place it before the column to allow baiting) | shake → falls → embeds and disappears | Hazard while falling | trap, land | D3 | ceiling, spikes, drop, bait |
@@ -84,13 +84,15 @@ Warning rule adopted on 2026-12-10, after the user asked to keep the troll ("tro
 - The tell comes as the trap fires.
 - A memory mark stays after the first time.
 
-Proposals that need the user's decision:
-- **`collapse_wave` min tier D3 → D2**, only when the wave is slower than the run and the stage has a rest tile (001·4). If this is rejected, 001·4 becomes D3 and Level 001 leaves its D1–D2 range.
-- **`memory_mark`** (new shared engine piece, proposed; built only after the Design Gate):
-  - Each trap gets an optional `leave_mark` decal: cracks, groove, rail or outline.
-  - The decal appears after the trap's first trigger in a stage visit, stays across deaths and Restart, and is cleared when the stage is left.
-  - Art only: no collision, timing or physics change.
-  - It implements the "memory" part of the World 01 warning rule.
+Decisions at the Final Design Gate (user, 2026-12-10):
+- **`collapse_wave` at D2 is a conditional exception, not a new default.** The trap's default min tier stays **D3**. Only a stage tagged `tier_exception` may use it at D2 (catalog `exception_tier` 2), and only when the wave is slower than the run (validator rule `WAVE_SPEED`) and the stage has an honest rest tile. Used once: 001·4.
+- **`memory_mark`** (shared engine piece, built in Phase 4.1; `memory_mark` on `TrapBase`, drawn by `core/stage/memory_mark.gd`):
+  - A trap with `memory_mark` on leaves a mark after it fires: cracks (`collapsing_floor`), a rail (`shifting_gap`, `moving_block`), a travel groove (`sliding_hazard`) or a dashed outline (`falling_block`).
+  - It appears only after that trap has fired, never for a trap that has not fired.
+  - It stays across death and respawn.
+  - It is cleared by an active Restart Stage, by a stage change and by leaving the level.
+  - It is never saved.
+  - Visual only: no collision, timing or physics change (test `test_memory_mark_changes_no_collision_or_timing`).
   - Used by 10 of the 25 batch 1 stages.
 - **`moving_exit` with an off-screen first anchor** (002·5). The validator must allow it.
 

@@ -1,9 +1,18 @@
 class_name BlockVisual
 extends Node2D
-## Draws one terrain block (same look as RectTerrain) for moving/animated terrain pieces.
+## Draws one block for moving / animated pieces.
+##   terrain (default)  same look as RectTerrain: a trap floor is indistinguishable from real floor.
+##   stone              gp-block with a 2 pt ink edge and four rivets: an honest moving object
+##                      (moving_block, falling slab), board 46.
+## Cracks are the collapsing-floor tell and memory mark: two short sky-coloured strokes per tile
+## (the pattern of the design boards).
+
+const CRACK_A := [Vector2(4, 2), Vector2(9, 9), Vector2(7, 14), Vector2(12, 20)]
+const CRACK_B := [Vector2(16, 3), Vector2(19, 8), Vector2(15, 13)]
 
 @export var rect := Rect2()
 @export var bleed_bottom := 1200.0
+@export var stone := false
 var cracks := false
 
 func _ready() -> void:
@@ -13,12 +22,32 @@ func _draw() -> void:
 	var v := rect
 	if v.end.y >= 383.5:
 		v.size.y += bleed_bottom
-	RectTerrain.draw_terrain(self, v)
+	if stone:
+		draw_stone(self, rect)
+	else:
+		RectTerrain.draw_terrain(self, v)
 	if cracks:
-		for cx: float in [0.18, 0.47, 0.76]:
-			var x := rect.position.x + rect.size.x * cx
-			draw_line(Vector2(x, rect.position.y), Vector2(x + 4, rect.position.y + 10), Color(0, 0, 0, 0.45), 2.0)
-			draw_line(Vector2(x + 4, rect.position.y + 10), Vector2(x - 2, rect.position.y + 18), Color(0, 0, 0, 0.45), 2.0)
+		draw_cracks(self, rect, UiTheme.C.gp_bg)
+
+
+static func draw_stone(ci: CanvasItem, r: Rect2) -> void:
+	ci.draw_rect(r, UiTheme.C.gp_block_edge)
+	ci.draw_rect(r.grow(-2.0), UiTheme.C.gp_block)
+	for f: Vector2 in [Vector2(0.18, 0.18), Vector2(0.82, 0.18), Vector2(0.18, 0.82), Vector2(0.82, 0.82)]:
+		var c := r.position + Vector2(r.size.x * f.x, minf(r.size.y * f.y, r.size.y - 6.0))
+		ci.draw_rect(Rect2(c - Vector2(2, 2), Vector2(4, 4)), UiTheme.C.gp_bg)
+
+
+static func draw_cracks(ci: CanvasItem, r: Rect2, col: Color) -> void:
+	var n := maxi(1, int(round(r.size.x / 24.0)))
+	for i in n:
+		var o := r.position + Vector2(i * 24, 0)
+		for path: Array in [CRACK_A, CRACK_B]:
+			var pts := PackedVector2Array()
+			for p: Vector2 in path:
+				pts.append(o + p)
+			ci.draw_polyline(pts, col, 2.0)
+
 
 func set_cracks(on: bool) -> void:
 	cracks = on

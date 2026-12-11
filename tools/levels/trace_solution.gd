@@ -1,0 +1,38 @@
+extends Node
+## Debug trace of a bot solution on one stage (fixed 60 fps, real input via SolutionBot):
+##   godot --headless --path . res://tools/levels/trace_solution.tscn --fixed-fps 60 -- \
+##     --stage=1,5 [--solution="to 50|hop|to 125"] [--every=10]
+## Prints the player's feet position every N frames (--every, default 10) and the result. Without --solution the StageDef's own solution is used.
+
+func _ready() -> void:
+	var args := {}
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--") and "=" in a:
+			var kv := a.substr(2).split("=", true, 1)
+			args[kv[0]] = kv[1]
+	var ls := String(args.get("stage", "1,1")).split(",")
+	var def := WorldRegistry.level_def(int(ls[0]))
+	var sd: StageDef = def.stages[int(ls[1]) - 1]
+	var lines := PackedStringArray(String(args.solution).split("|")) if args.has("solution") else sd.solution
+	Settings.set_value("gameplay/auto_retry", true, false)
+	var s: Stage = (load(sd.scene) as PackedScene).instantiate()
+	add_child(s)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var every := int(args.get("every", "10"))
+	if every > 0:
+		_tick(s, every)
+	var bot := SolutionBot.new(get_tree(), s)
+	var r := await bot.run(lines)
+	var p := s.player
+	print("RESULT ok=%s cleared=%s deaths=%d failed_at=%d (%s) reason=%s frames=%d feet=(%.1f, %.1f)" % [r.ok, r.cleared,
+		bot.deaths, r.failed_at, lines[r.failed_at] if r.failed_at >= 0 else "-", r.reason, r.frames, p.global_position.x, p.global_position.y])
+	get_tree().quit()
+
+
+func _tick(s: Stage, every: int) -> void:
+	while true:
+		for k in every:
+			await get_tree().physics_frame
+		var p := s.player
+		print("   f%-5d (%.1f, %.1f) floor=%s" % [Engine.get_physics_frames(), p.global_position.x, p.global_position.y, p.is_on_floor()])

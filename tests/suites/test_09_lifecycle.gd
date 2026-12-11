@@ -57,7 +57,7 @@ func test_restart_during_enter_door() -> void:
 
 
 func test_restart_during_respawn() -> void:
-	var s := await add_stage(stage_path(3))
+	var s := await add_stage(proto_path(3))
 	var respawned := [0]
 	s.respawned.connect(func(_s: Stage, _ms: float) -> void: respawned[0] += 1)
 	await run_to(s.player, 320)
@@ -73,7 +73,7 @@ func test_restart_during_respawn() -> void:
 
 
 func test_restart_during_death_burst() -> void:
-	var s := await add_stage(stage_path(3))
+	var s := await add_stage(proto_path(3))
 	await run_to(s.player, 320)
 	hold_dir(0)
 	await until(func() -> bool: return s.get_children().any(func(c: Node) -> bool: return c is DeathBurst), 30)
@@ -88,7 +88,7 @@ func test_restart_during_death_burst() -> void:
 
 
 func test_restart_during_death_flash() -> void:
-	var s := await add_stage(stage_path(3))
+	var s := await add_stage(proto_path(3))
 	await run_to(s.player, 320)
 	hold_dir(0)
 	await frames(1)

@@ -20,8 +20,11 @@ const TRAPS := {
 		"tags": ["spikes", "relocate", "reactive"]},
 	&"shifting_gap": {"script": "res://traps/shifting_gap.gd", "library": 0, "min_tier": 2,
 		"tags": ["floor", "pit", "relocate", "proximity"]},
+	# Default min tier stays D3. Conditional exception (Design Gate 2026-12-10, L001 s04 only):
+	# D2 is allowed when the stage carries the tag "tier_exception", the wave is slower than the
+	# run (WAVE_SPEED) and the stage has an honest rest tile. Never lowers the default.
 	&"collapse_wave": {"script": "res://traps/collapse_wave.gd", "library": 23, "min_tier": 3,
-		"tags": ["floor", "drop", "chase", "pressure"]},
+		"exception_tier": 2, "tags": ["floor", "drop", "chase", "pressure"]},
 	&"fake_floor": {"script": "res://traps/fake_floor.gd", "library": 6, "min_tier": 2,
 		"tags": ["floor", "fake", "hidden"]},
 	&"falling_block": {"script": "res://traps/falling_block.gd", "library": 9, "min_tier": 2,

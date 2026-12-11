@@ -15,6 +15,7 @@ enum Style { BLOCK, SPIKES }
 @export var shake_time := 0.15
 @export var fall_gravity := 1600.0
 @export var solid_after := true
+@export var stone := true            ## BLOCK style: stone look; false = a ceiling slab that looks like terrain.
 
 var body: AnimatableBody2D
 var shape: CollisionShape2D
@@ -42,6 +43,7 @@ func _build() -> void:
 		var v := BlockVisual.new()
 		v.rect = block_rect
 		v.bleed_bottom = 0.0
+		v.stone = stone
 		_art = v
 	else:
 		_art = Node2D.new()
@@ -97,6 +99,11 @@ func _physics_process(delta: float) -> void:
 			shape.set_deferred("disabled", true)
 		Audio.play("land")
 		_set_state(State.AFTER)
+
+
+## Memory: the slot the block fell from keeps a dashed outline.
+func memory_shapes() -> Array[Dictionary]:
+	return [{"outline": block_rect.grow(-1.0)}]
 
 
 func current_rect() -> Rect2:

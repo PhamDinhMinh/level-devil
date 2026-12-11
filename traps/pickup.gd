@@ -29,7 +29,7 @@ signal collected(pickup: Pickup)
 @export var move_offset := Vector2(0, -24)
 @export var move_time := 0.25
 @export var keep_collected := false
-@export var color := Color("#FFC83D")
+@export var color := Color("#F2A516")   ## gp-pickup (Bright Hills ember).
 @export var hazard_color := Color("#FF5A4E")
 
 var current_kind: Kind = Kind.COLLECT
@@ -75,11 +75,13 @@ func _sync_look() -> void:
 func _draw_dot() -> void:
 	var c := hazard_color if current_kind == Kind.HAZARD else color
 	_dot.draw_circle(Vector2.ZERO, radius, c)
+	# Ink edge: the ember alone is only 1.6 : 1 on the sky (board 46).
+	_dot.draw_arc(Vector2.ZERO, radius - 1.0, 0.0, TAU, 20, UiTheme.C.gp_pickup_edge, 2.0)
 	if current_kind == Kind.HAZARD:
 		# Flat "danger" mark: a dark cross, readable at a glance and without colour.
 		var k := radius * 0.5
-		_dot.draw_line(Vector2(-k, -k), Vector2(k, k), UiTheme.C.gp_terrain, 2.0)
-		_dot.draw_line(Vector2(-k, k), Vector2(k, -k), UiTheme.C.gp_terrain, 2.0)
+		_dot.draw_line(Vector2(-k, -k), Vector2(k, k), UiTheme.C.gp_hazard, 2.0)
+		_dot.draw_line(Vector2(-k, k), Vector2(k, -k), UiTheme.C.gp_hazard, 2.0)
 
 
 func _physics_process(delta: float) -> void:

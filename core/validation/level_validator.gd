@@ -219,6 +219,11 @@ func _validate_traps(n: int, sid: String, sd: StageDef, st: Stage, g: StageGeome
 			_add(n, sid, "TRAP_ID_PREFIX", WARNING, "trap_id %s should start with %s" % [t.trap_id, sid])
 		ids[t.trap_id] = t
 		var tier: int = TrapCatalog.entry(cat_id).get("min_tier", 1)
+		# Conditional exception: an explicitly tagged stage may use the catalog's exception_tier
+		# (collapse_wave D2 in L001 s04). The trap's default min tier is not changed.
+		var exc: int = TrapCatalog.entry(cat_id).get("exception_tier", tier)
+		if "tier_exception" in sd.tags and exc <= sd.difficulty:
+			tier = exc
 		if sd.difficulty > 0 and tier > sd.difficulty:
 			_add(n, sid, "TRAP_TIER", WARNING, "%s is a D%d trap in a D%d stage" % [label, tier, sd.difficulty])
 		if t.trigger_delay < 0.0 or t.chain_delay < 0.0:

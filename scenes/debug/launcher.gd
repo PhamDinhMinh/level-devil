@@ -1,7 +1,7 @@
 extends Control
 ## Debug launcher (debug builds only; Nav.allowed() refuses it in release, and the release entry
-## is the Main Menu): jump straight to any Level 001 stage, continue from save, test the
-## Level 002 guard, open settings, switch language, reset progress, debug overlay.
+## is the Main Menu): jump straight to any stage of Levels 001–005, continue from save, test the
+## Coming Soon guard (Level 006), open settings, switch language, reset progress, debug overlay.
 ## Opened with --launcher on the command line or from the Main Menu's DEBUG button.
 
 func _ready() -> void:
@@ -62,19 +62,36 @@ func _rebuild() -> void:
 	var cont := Kit.button(cont_text, "PrimaryButton", func() -> void: Game.play_level(1))
 	cont.name = "Continue"
 	left.add_child(cont)
+	# Stage jump: one row per batch 1 level (L001–L005), a button per stage. Levels / stages
+	# without content are disabled. Level 001 keeps the node names Stage1..Stage5.
 	var grid := GridContainer.new()
-	grid.columns = 5
-	grid.add_theme_constant_override("h_separation", 8)
-	for i in range(1, 6):
-		var idx := i
-		var b := Kit.button(tr("launcher.stage") % i, "SecondaryButton", func() -> void: Game.play_level(1, idx))
-		b.name = "Stage%d" % i
-		b.custom_minimum_size = Vector2(0, 44)
-		b.add_theme_font_size_override("font_size", 14)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		grid.add_child(b)
-	left.add_child(grid)
-	var l2 := Kit.button(tr("launcher.level2"), "SecondaryButton", func() -> void: Game.play_level(2))
+	grid.name = "StageGrid"
+	grid.columns = 6
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 4)
+	for lv in range(1, 6):
+		var def := WorldRegistry.level_def(lv)
+		var tag := Kit.label("L%03d" % lv, "KeyLabel")
+		tag.custom_minimum_size = Vector2(44, 0)
+		grid.add_child(tag)
+		for i in range(1, 6):
+			var lvl := lv
+			var idx := i
+			var b := Kit.button("%d" % i if lv > 1 else tr("launcher.stage") % i, "SecondaryButton", func() -> void: Game.play_level(lvl, idx))
+			b.name = "Stage%d" % i if lv == 1 else "L%dStage%d" % [lv, i]
+			b.custom_minimum_size = Vector2(0, 30)
+			b.add_theme_font_size_override("font_size", 12)
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.disabled = def == null or i > def.stage_count() or not def.stages[i - 1].has_content()
+			grid.add_child(b)
+	var scroll := ScrollContainer.new()
+	scroll.name = "StageScroll"
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(grid)
+	left.add_child(scroll)
+	var l2 := Kit.button(tr("launcher.level2"), "SecondaryButton", func() -> void: Game.play_level(6))
 	l2.name = "Level2"
 	left.add_child(l2)
 	# Right column: settings & tools.

@@ -55,6 +55,18 @@ func _on_trigger(_player: Player) -> void:
 		t.tween_callback(func() -> void: _set_state(State.AFTER))
 
 
+## Memory: a groove showing the row's full travel (start to end, both ends ticked).
+func memory_shapes() -> Array[Dictionary]:
+	var w := count * 24.0
+	if is_zero_approx(offset.y):
+		var y := spikes_pos.y + 15.0              # in the grass under the row
+		var a := minf(spikes_pos.x, spikes_pos.x + offset.x)
+		var b := maxf(spikes_pos.x + w, spikes_pos.x + offset.x + w)
+		return [{"groove": [Vector2(a, y), Vector2(b, y)]}]
+	var c := spikes_pos + Vector2(w / 2.0, 6.0)
+	return [{"groove": [c, c + offset]}]
+
+
 ## World-space rect of the row now (validators, tests).
 func row_rect() -> Rect2:
 	return Rect2(global_position + spikes_pos + holder.position, Vector2(count * 24, 12))

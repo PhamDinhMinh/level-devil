@@ -1,38 +1,32 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
-[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/shifting_gap.gd" id="3"]
 [ext_resource type="Script" path="res://interactables/exit_door.gd" id="4"]
-[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="5"]
-[ext_resource type="Script" path="res://interactables/spikes.gd" id="6"]
 
 [node name="Stage03" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l001_s03"
-spawn_point = Vector2(63, 288)
+spawn_point = Vector2(768, 216)
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 288, 840, 96)])
+solids = Array[Rect2]([Rect2(624, 216, 216, 168), Rect2(0, 288, 96, 96), Rect2(144, 288, 96, 96), Rect2(456, 288, 168, 96)])
 
-[node name="VisibleSpikes" type="Node2D" parent="."]
-position = Vector2(288, 276)
-script = ExtResource("6")
-count = 2
-
-[node name="HiddenSpikes" type="Node2D" parent="."]
+[node name="Pit" type="Node2D" parent="."]
 script = ExtResource("3")
-trap_id = &"l001_s03_hidden"
-spikes_pos = Vector2(384, 276)
-count = 3
-trigger_rect = Rect2(336, 120, 48, 168)
-up_time = 1.2
-
-[node name="OneWay" type="StaticBody2D" parent="."]
-script = ExtResource("5")
-rect = Rect2(348, 228, 144, 12)
+strip_rect = Rect2(240, 288, 216, 96)
+gap_width = 72
+gap_from = 384
+gap_to = 240
+move_time = 0.6
+trigger_delay = 0.35
+zone_dir = -1
+trigger_rect = Rect2(456, 216, 96, 72)
+memory_mark = true
+trap_id = &"l001_s03_pit"
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(795, 288)
+position = Vector2(39, 288)
 script = ExtResource("4")

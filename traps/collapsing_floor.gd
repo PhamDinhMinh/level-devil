@@ -45,6 +45,11 @@ func _restore() -> void:
 	shape.set_deferred("disabled", false)
 
 
+## Memory: the segment keeps its cracks on every retry after its first drop.
+func _apply_memory(on: bool) -> void:
+	_vis.set_cracks(on and memory_mark)
+
+
 func _on_trigger(player: Player) -> void:
 	_cue("trap")
 	if player:

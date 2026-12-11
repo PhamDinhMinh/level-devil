@@ -39,7 +39,7 @@ func _walk(n: Node, origin: Vector2) -> void:
 			springs.append(r)
 		elif c is Spikes:
 			var sp := c as Spikes
-			hazards.append(Rect2(sp.position + o, Vector2(sp.count * 24, 12)))
+			hazards.append(Rect2(sp.position + o, sp.size()))
 		elif c is TrapBase:
 			var t := c as TrapBase
 			traps.append(t)

@@ -4,9 +4,13 @@ extends RefCounted
 ## Fonts per locale: pixel display/HUD fonts for locales they fully cover, Noto Sans otherwise.
 
 const C := {
-	"gp_bg": Color("#EFD9B4"), "gp_bg_alt": Color("#BFD8D2"), "gp_terrain": Color("#2B2233"),
-	"gp_terrain_edge": Color("#3D3247"), "gp_player": Color("#16121C"), "gp_scarf": Color("#E8483B"),
-	"gp_door_glow": Color("#FFC83D"),
+	# Gameplay: World 01 Palette C · Bright Hills (Design Gate 2026-12-10, board 46).
+	"gp_bg": Color("#CFEAF2"), "gp_bg_alt": Color("#B4DE9A"), "gp_terrain": Color("#7A4A2A"),
+	"gp_terrain_edge": Color("#4E9E3A"), "gp_terrain_light": Color("#9BD66E"),
+	"gp_hazard": Color("#2B2233"), "gp_player": Color("#16121C"), "gp_scarf": Color("#E8483B"),
+	"gp_door_glow": Color("#FFC83D"), "gp_pickup": Color("#F2A516"), "gp_pickup_edge": Color("#2B2233"),
+	"gp_block": Color("#8E97AB"), "gp_block_edge": Color("#2B2233"),
+	"gp_mark": Color("#2B2233", 0.42),   ## Memory marks (cracks, grooves, rails): visual only.
 	"ui_bg": Color("#15122A"), "ui_surface": Color("#251F45"), "ui_surface_2": Color("#342C5C"),
 	"ui_border": Color("#4A4080"), "ui_text": Color("#FFF6E5"), "ui_text_muted": Color("#B9B0D6"),
 	"ui_text_dark": Color("#1B1630"), "state_locked": Color("#6B6488"),

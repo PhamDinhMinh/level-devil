@@ -1,11 +1,16 @@
 class_name NervousFloor
 extends TrapBase
 ## Tutorial troll (Stage 01): a floor tile that wobbles 0.15 s and sinks 12 pt. Harmless.
+## recover_after >= 0: the tile rises back to floor level that many seconds after it sank
+## (recover_time to rise, carrying a rider). A dip that stays would leave a 12 pt edge the player
+## cannot walk up, so a walk-through dip (batch 1: L001 s01, s05) must recover.
 
 @export var tile_rect := Rect2(696, 288, 48, 96)
 @export var trigger_rect := Rect2(672, 192, 24, 96)
 @export var sink := 12.0
 @export var wobble_time := 0.15
+@export var recover_after := -1.0
+@export var recover_time := 0.12
 
 var body: AnimatableBody2D
 var _vis: Node2D
@@ -45,6 +50,9 @@ func _on_trigger(player: Player) -> void:
 		t.tween_property(_vis, "position:x", 2.0 if i % 2 == 0 else -2.0, wobble_time / 3.0)
 	t.tween_property(_vis, "position:x", 0.0, 0.01)
 	t.tween_property(body, "position:y", sink, 0.12)
+	if recover_after >= 0.0:
+		t.tween_interval(recover_after)
+		t.tween_property(body, "position:y", 0.0, recover_time)
 	t.tween_callback(func() -> void: _set_state(State.AFTER))
 
 

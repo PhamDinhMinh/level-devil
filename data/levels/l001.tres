@@ -1,91 +1,95 @@
-[gd_resource type="Resource" script_class="LevelDef" format=3]
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
 
-[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_wiac6"]
-[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_xbdtf"]
-[ext_resource type="Script" path="res://core/defs/trap_ref.gd" id="3_6f7k2"]
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
 
-[sub_resource type="Resource" id="Resource_xq3ni"]
-script = ExtResource("2_xbdtf")
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
 id = &"l001_s01"
+index = 1
 name_key = "stage.l001.s01"
 scene = "res://scenes/stages/l001/s01.tscn"
-spawn = Vector2(63, 288)
+spawn = Vector2(60, 288)
 difficulty = 1
-teaching_goal = "Run, jump and instant respawn; the floor can react (harmlessly)."
-mechanic = &"nervous_floor"
-tags = PackedStringArray("tutorial", "fake_danger", "first_contact", "timing")
-par_time_s = 5.0
-expected_deaths = Vector2i(0, 2)
-solution = PackedStringArray("to 270", "hop", "to 525", "hop", "to 680", "hop", "to 795")
-naive_dies = true
+teaching_goal = "The floor reacts: a harmless dip, then a strip that cracks under anyone who stops."
+mechanic = &"collapsing_floor"
+tags = PackedStringArray("floor", "drop", "first_contact", "keep_moving")
+par_time_s = 6
+expected_deaths = Vector2i(0, 1)
+solution = PackedStringArray("to 270", "hop", "to 780")
+naive_dies = false
 
-[sub_resource type="Resource" id="Resource_08f60"]
-script = ExtResource("2_xbdtf")
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
 id = &"l001_s02"
 index = 2
 name_key = "stage.l001.s02"
 scene = "res://scenes/stages/l001/s02.tscn"
-spawn = Vector2(63, 288)
-difficulty = 2
-teaching_goal = "Identical-looking floor can collapse; take the high route."
+spawn = Vector2(60, 288)
+difficulty = 1
+teaching_goal = "The same innocent floor has two rules: run off a cracking landing, stop when the floor drops ahead."
 mechanic = &"collapsing_floor"
-tags = PackedStringArray("floor", "drop", "first_contact", "reading", "two_tier")
-par_time_s = 5.0
-expected_deaths = Vector2i(2, 5)
-solution = PackedStringArray("to 210", "hop", "to 350", "hop", "to 795")
-naive_dies = true
+tags = PackedStringArray("floor", "drop", "repeat", "keep_moving", "stop_and_look")
+par_time_s = 8
+expected_deaths = Vector2i(0, 2)
+solution = PackedStringArray("to 150", "hop", "to 320", "hop", "to 505", "hop", "to 618", "dir 0", "wait 40", "to 645", "hop", "to 800")
+naive_dies = false
 
-[sub_resource type="Resource" id="Resource_x6nk3"]
-script = ExtResource("2_xbdtf")
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
 id = &"l001_s03"
 index = 3
 name_key = "stage.l001.s03"
 scene = "res://scenes/stages/l001/s03.tscn"
-spawn = Vector2(63, 288)
+spawn = Vector2(768, 216)
 difficulty = 2
-teaching_goal = "Visible spikes hide a second, hidden row; read past the obvious hazard."
-mechanic = &"hidden_spikes"
-tags = PackedStringArray("spikes", "hidden", "visible_hazard", "reading")
-par_time_s = 5.0
-expected_deaths = Vector2i(2, 5)
-solution = PackedStringArray("to 277", "hop", "to 520", "grounded", "to 795")
+teaching_goal = "Stop and watch: one of two identical pits slides to where a normal jump lands."
+mechanic = &"shifting_gap"
+tags = PackedStringArray("floor", "pit", "disguise", "patience", "stop_and_look", "direction_reversal")
+par_time_s = 8
+expected_deaths = Vector2i(1, 2)
+solution = PackedStringArray("to 470", "dir 0", "wait 60", "to 330", "hop", "to 165", "hop", "to 30")
 naive_dies = true
 
-[sub_resource type="Resource" id="Resource_70j81"]
-script = ExtResource("2_xbdtf")
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
 id = &"l001_s04"
 index = 4
 name_key = "stage.l001.s04"
 scene = "res://scenes/stages/l001/s04.tscn"
-spawn = Vector2(63, 288)
-difficulty = 3
-teaching_goal = "The exit runs away; chase it up the ledges."
-mechanic = &"moving_exit"
-tags = PackedStringArray("exit", "relocate", "vertical", "backtrack")
-par_time_s = 10.5
-expected_deaths = Vector2i(3, 6)
-solution = PackedStringArray("to 680", "hop", "dir 0", "wait 30", "to 500", "hop", "to 368", "hop", "to 225", "hop", "to 69")
+spawn = Vector2(72, 144)
+difficulty = 2
+teaching_goal = "Commit: the bridge falls behind you, so keep running; rest only on the stone pillar, and do not jump under the spikes."
+mechanic = &"collapse_wave"
+tags = PackedStringArray("floor", "chase", "inversion", "keep_moving", "low_ceiling", "tier_exception")
+par_time_s = 6
+expected_deaths = Vector2i(1, 3)
+solution = PackedStringArray("to 800")
 naive_dies = false
 
-[sub_resource type="Resource" id="Resource_yr7qa"]
-script = ExtResource("2_xbdtf")
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
 id = &"l001_s05"
 index = 5
 name_key = "stage.l001.s05"
 scene = "res://scenes/stages/l001/s05.tscn"
-spawn = Vector2(63, 288)
-difficulty = 3
-teaching_goal = "The obvious door is fake; the spring leads to the real one."
-mechanic = &"fake_exit"
-tags = PackedStringArray("exit", "fake", "fake_exit", "chain", "finale", "combination")
-par_time_s = 7.0
-expected_deaths = Vector2i(2, 4)
-solution = PackedStringArray("to 420", "hop", "to 588", "dir 0", "wait 12", "dir r", "jump 10", "dir 0", "launched", "dir r", "grounded 180", "to 795")
-naive_dies = true
+spawn = Vector2(48, 288)
+difficulty = 2
+teaching_goal = "Finale: the trap you escaped becomes the route when the door hops back down."
+mechanic = &"moving_exit"
+tags = PackedStringArray("floor", "drop", "combination", "finale", "two_tier", "backtrack", "memory")
+par_time_s = 11
+expected_deaths = Vector2i(1, 3)
+solution = PackedStringArray("to 50", "hop", "dir r", "hop", "dir r", "hop", "to 670", "to 300")
+naive_dies = false
 
 [resource]
-script = ExtResource("1_wiac6")
+script = ExtResource("1_level")
+number = 1
+world = 1
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
 schema_version = 2
-teaching_goal = "Trust nothing: floor, spikes and the exit itself can lie, one troll per stage."
-tags = PackedStringArray("tutorial", "first_contact", "fake_exit")
-stages = Array[ExtResource("2_xbdtf")]([SubResource("Resource_xq3ni"), SubResource("Resource_08f60"), SubResource("Resource_x6nk3"), SubResource("Resource_70j81"), SubResource("Resource_yr7qa")])
+title_key = "level.l001"
+teaching_goal = "The floor reacts to Nib: it dips, cracks, drops ahead, slides, chases and finally becomes the way to the door."
+tags = PackedStringArray("floor", "drop", "keep_moving", "stop_and_look")

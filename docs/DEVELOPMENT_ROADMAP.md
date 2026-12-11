@@ -114,7 +114,7 @@ Phase 3 is complete as implementation. These items are deferred, not done:
   - **Compact Level Card:** the Play button is flattened.
   - **Checks:** all 25 boards were re-checked (data checks, layout, visuals).
   - **Screenshots:** re-exported to `design/screenshots/batch01/`.
-- [ ] **Final Design Gate: the user approves the 25 stages** (and `collapse_wave` at D2, `memory_mark`). Godot work waits for this.
+- [x] **Final Design Gate: the user approves the 25 stages** (2026-12-10): Palette C Bright Hills with the bright sky, ink spikes, official Nib with no outline on Bright Hills, Compact Level Card with the flat Play button, Troll First / Fair Second, `memory_mark`, and `collapse_wave` at D2 for 001·4 only as a conditional exception (default min tier stays D3). Checkpoint tag `batch-01-design-gate`.
 - [ ] Approved stages built in Godot; `validate_levels` 0 errors; bot clears every stage; suites green.
 - [ ] Phone playtest; save compatible (Level 001 completion kept).
 - [ ] Polished, committed and pushed.

@@ -5,13 +5,18 @@ extends RefCounted
 ## One command per line, `#` comments allowed. The held direction persists between commands.
 ##
 ##   to X          hold toward X until the player's feet cross X (direction stays held after)
-##   dir r|l|0     set the held direction
+##   dir r|l|0     set the held MOVEMENT direction
+##   press r|l|0   hold a literal BUTTON regardless of control rules (wrong-move probes)
 ##   wait N        let N physics frames pass
 ##   jump N        hold jump for N frames (variable jump: 30 = full, 4 = small hop)
 ##   hop [N]       jump N (default 30) then wait until grounded
 ##   grounded [M]  wait until standing (max M frames, default 240)
 ##   launched      wait until the player is launched upward fast (spring), max 90 frames
 ##   clear [M]     wait until the stage reports cleared (max M frames, default 300)
+##
+## `to` and `dir` describe where Nib should move. Under a ControlRule that reverses X (L005) the
+## bot presses the opposite button, frame by frame, like a player reading the on-screen cue and
+## the drawn rule lines. `press` holds the button itself and ignores the rule.
 ##
 ## run() returns {ok, cleared, died, frames, failed_at, reason}. The run stops at the first
 ## death or timeout. offsets shifts the X of `to` commands: {line_index: dx} (timing windows).
@@ -23,6 +28,7 @@ var stage: Stage
 var cleared := false
 var deaths := 0
 var _dir := 0
+var _raw := false     ## true after `press`: _dir is a button, not a movement direction.
 
 
 func _init(t: SceneTree, s: Stage) -> void:
@@ -50,9 +56,9 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 			"to", "wait", "jump":
 				if c.args.size() != 1 or not String(c.args[0]).is_valid_float():
 					errors.append("'%s' needs one number" % c.op)
-			"dir":
+			"dir", "press":
 				if c.args.size() != 1 or not c.args[0] in ["r", "l", "0"]:
-					errors.append("'dir' needs r, l or 0")
+					errors.append("'%s' needs r, l or 0" % c.op)
 			"hop", "grounded", "clear":
 				if c.args.size() > 1 or (c.args.size() == 1 and not String(c.args[0]).is_valid_int()):
 					errors.append("'%s' takes an optional frame count" % c.op)
@@ -69,10 +75,13 @@ func _frame() -> void:
 
 
 func _apply_dir() -> void:
-	if _dir > 0:
+	var b := _dir
+	if not _raw and stage.player and stage.player.reverse_x:
+		b = -b
+	if b > 0:
 		Input.action_release("move_left")
 		Input.action_press("move_right")
-	elif _dir < 0:
+	elif b < 0:
 		Input.action_release("move_right")
 		Input.action_press("move_left")
 	else:
@@ -98,6 +107,7 @@ func _wait_until(cond: Callable, max_frames: int) -> bool:
 
 func release_all() -> void:
 	_dir = 0
+	_raw = false
 	for a in ["move_left", "move_right", "jump"]:
 		Input.action_release(a)
 
@@ -113,10 +123,12 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 		match c.op:
 			"to":
 				var x := float(c.args[0]) + float(offsets.get(i, 0.0))
+				_raw = false
 				_dir = 1 if x > p.global_position.x else -1
 				var d := _dir
 				ok = await _wait_until(func() -> bool: return (p.global_position.x - x) * d >= 0.0, MAX_TO_FRAMES)
-			"dir":
+			"dir", "press":
+				_raw = c.op == "press"
 				_dir = {"r": 1, "l": -1, "0": 0}[c.args[0]]
 				_apply_dir()
 			"wait":
@@ -166,6 +178,7 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 ## Naive player: hold toward the exit (and nothing else) for up to max_frames.
 func run_naive(exit_x: float, max_frames := 900) -> Dictionary:
 	var p := stage.player
+	_raw = true      # a naive player holds the button toward the exit and ignores control rules
 	_dir = 1 if exit_x > p.global_position.x else -1
 	await _wait_until(func() -> bool: return cleared, max_frames)
 	release_all()

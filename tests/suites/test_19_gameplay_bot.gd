@@ -84,7 +84,9 @@ func test_death_resets_traps_then_solution_clears() -> void:
 		var pair := await _fresh(sd)
 		var s: Stage = pair[0]
 		var bot: SolutionBot = pair[1]
-		await bot.run_naive(_exit_x(s), 600)
+		# A stage that a naive run clears by design (L001 s04: the troll is stopping) gets 1 s of
+		# running instead, so the forced death lands while its traps are active.
+		await bot.run_naive(_exit_x(s), 600 if sd.naive_dies else 60)
 		if bot.deaths == 0:
 			# Stage without a naive death (e.g. moving exit): force one at a trap-active moment.
 			s.player.die(&"test")

@@ -26,6 +26,7 @@ extends TrapBase
 @export var start_hidden := false
 @export var crush := true
 @export var loop := false
+@export var stone := true            ## Honest stone look (gp-block); false = looks like terrain.
 
 var body: AnimatableBody2D
 var shape: CollisionShape2D
@@ -56,6 +57,7 @@ func _build() -> void:
 	_vis = BlockVisual.new()
 	_vis.rect = block_rect
 	_vis.bleed_bottom = 0.0
+	_vis.stone = stone
 	body.add_child(_vis)
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
@@ -75,6 +77,21 @@ func _restore() -> void:
 	_hold_hit.resize(hold_triggers.size())
 	_hold_hit.fill(false)
 	_set_hidden(start_hidden)
+
+
+## Memory: the rail the block rides, through its centre at every stop, drawn behind the block.
+func memory_shapes() -> Array[Dictionary]:
+	memory_z = 0
+	var c := block_rect.get_center()
+	var pts: Array[Vector2] = [c]
+	for st in steps:
+		var to: Vector2 = st.get("to", Vector2.ZERO)
+		if not (c + to).is_equal_approx(pts[-1]):
+			pts.append(c + to)
+	var out: Array[Dictionary] = []
+	if pts.size() >= 2:
+		out.append({"path": pts})
+	return out
 
 
 func _set_hidden(h: bool) -> void:

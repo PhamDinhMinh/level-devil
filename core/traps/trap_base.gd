@@ -12,6 +12,13 @@ extends Node2D
 ##   armed_by        another trap; this trap's zones stay disarmed until that one triggers.
 ##   zone_require / zone_dir   conditions copied onto zones made with _add_zone (TriggerZone).
 ##   apply_params()  sets exported params from a TrapRef dictionary and reports bad keys/types.
+##
+## Phase 4.1 — memory mark (Troll First, Fair Second):
+##   memory_mark     once the trap has fired, it leaves a visual trace (cracks, groove, rail,
+##                   outline) that stays across death and respawn. Cleared by an active Restart
+##                   Stage (forget_memory), and by a stage change or leaving the level (a new
+##                   Stage instance). Never saved; visual only; never shown before the first fire.
+##                   Subclasses give the shapes (memory_shapes) or override _apply_memory.
 
 signal triggered(trap: TrapBase)
 signal state_changed(trap: TrapBase, new_state: State)
@@ -29,6 +36,7 @@ enum State { BEFORE, TRIGGERED, AFTER }
 @export var armed_by: NodePath
 @export var zone_require: TriggerZone.Require = TriggerZone.Require.ANY
 @export_range(-1, 1) var zone_dir := 0
+@export var memory_mark := false
 
 var state: State = State.BEFORE
 var trigger_count := 0
@@ -36,6 +44,9 @@ var reset_count := 0
 var _gen := 0
 var _tweens: Array[Tween] = []
 var _chain_armed := true       ## false while waiting for armed_by.
+var remembered := false        ## Fired at least once in this stage visit (memory_mark only).
+var _memory: MemoryMark
+var memory_z := 1              ## Draw order of the mark (0 = behind blocks, 1 = over terrain).
 
 
 func _ready() -> void:
@@ -43,6 +54,13 @@ func _ready() -> void:
 	Game.debug_overlay_changed.connect(_on_debug_changed)
 	_build()
 	_restore()
+	if memory_mark:
+		_memory = MemoryMark.new()
+		_memory.name = "MemoryMark"
+		_memory.shapes = memory_shapes()
+		_memory.z_index = memory_z
+		add_child(_memory)
+	_apply_memory(false)
 	_connect_chain.call_deferred()   # siblings may not be ready yet
 
 
@@ -95,6 +113,8 @@ func fire(player: Player = null) -> void:
 	if not enabled or not _chain_armed or state != State.BEFORE:
 		return
 	trigger_count += 1
+	if memory_mark:
+		remembered = true
 	_set_state(State.TRIGGERED)
 	triggered.emit(self)
 	if trigger_delay > 0.0:
@@ -122,11 +142,35 @@ func reset() -> void:
 	if not armed_by.is_empty():
 		_chain_armed = false      # the gate trap is reset too, so it must trigger again
 	_restore()
+	_apply_memory(remembered)
 	for z in _zones():
 		z.rearm()
 		z.armed = enabled and _chain_armed   # disabled / gated traps stay disarmed after reset
 	was_reset.emit(self)
 	queue_redraw()
+
+
+## Active Restart Stage: the player chose a clean slate, so every memory mark goes away.
+func forget_memory() -> void:
+	remembered = false
+	_apply_memory(false)
+
+
+## Shows or hides the memory mark. Default: the MemoryMark node with memory_shapes(). Called with
+## false on ready, and with `remembered` after every reset (after _restore).
+func _apply_memory(on: bool) -> void:
+	if _memory:
+		_memory.show_mark(on and memory_mark)
+
+
+## Stage-local shapes for the MemoryMark node (see MemoryMark). Empty = no node drawing.
+func memory_shapes() -> Array[Dictionary]:
+	return []
+
+
+## True while the trap's memory mark is visible (tests, validators).
+func memory_visible() -> bool:
+	return memory_mark and remembered
 
 
 func set_enabled(on: bool) -> void:

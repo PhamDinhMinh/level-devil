@@ -38,7 +38,7 @@ func test_death_counted_once_and_respawn() -> void:
 
 
 func test_death_resets_traps() -> void:
-	var s := await add_stage(stage_path(3))
+	var s := await add_stage(proto_path(3))   # trap behaviour fixture (prototype S03)
 	var hs: HiddenSpikes = s.get_node("HiddenSpikes")
 	await run_to(s.player, 262)
 	await jump(8)
@@ -51,7 +51,7 @@ func test_death_resets_traps() -> void:
 
 
 func test_effects_toggles() -> void:
-	var s := await add_stage(stage_path(3))
+	var s := await add_stage(proto_path(3))   # fixture: visible spikes at x 288 (a quick hazard death)
 	Settings.set_value("gameplay/flash_effects", false, false)
 	Settings.set_value("gameplay/screen_shake", false, false)
 	await run_to(s.player, 320)
@@ -83,7 +83,7 @@ func test_auto_retry_off_waits_for_input() -> void:
 	Settings.set_value("gameplay/auto_retry", false, false)
 	var r := await add_runner(1, 3)
 	var s := r.stage
-	await run_to(s.player, 320)
+	await run_to(s.player, 200)      # new S03: walking left ends in the slid pit (240–312)
 	hold_dir(0)
 	await seconds(1.5)
 	check(not s.player.is_active() and s.waiting_for_retry, "Auto Retry OFF: waits on the death screen")
@@ -97,12 +97,16 @@ func test_auto_retry_off_waits_for_input() -> void:
 
 
 func test_restart_button_resets_without_death() -> void:
-	var r := await add_runner(1, 2)
+	var r := await add_runner(1, 1)
 	var s := r.stage
-	var cf: CollapsingFloor = s.get_node("CollapsingFloor")
-	await run_to(s.player, 300)
+	var cf: CollapsingFloor = s.get_node("Strip")
+	await run_to(s.player, 270)
+	await jump(30)
+	await wait_grounded(s.player)
+	await run_to(s.player, 530)
 	hold_dir(0)
 	await frames(5)
+	eq(cf.state, TrapBase.State.TRIGGERED, "standing on the strip set it off")
 	r.restart_stage()
 	await frames(2)
 	eq(SaveService.deaths(1), 0, "restart does not count a death")
@@ -125,8 +129,8 @@ func test_stress_100_deaths() -> void:
 	s.player_died.connect(func(_s: Stage, _c: StringName) -> void: died[0] += 1)
 	for i in 100:
 		if i % 10 == 0:
-			# Every 10th death is a real hazard death by walking into the spikes.
-			await run_to(s.player, 320)
+			# Every 10th death is a real hazard death: walking left into the sliding pit (S03).
+			await run_to(s.player, 200)
 			hold_dir(0)
 		else:
 			s.player.die(&"stress")

@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/nervous_floor.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="4"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l001_s01"
+spawn_point = Vector2(63, 288)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 288, 96), Rect2(360, 288, 192, 96), Rect2(552, 264, 48, 120), Rect2(600, 288, 96, 96), Rect2(744, 288, 96, 96)])
+
+[node name="NervousFloor" type="Node2D" parent="."]
+script = ExtResource("3")
+trap_id = &"l001_s01_nervous"
+tile_rect = Rect2(696, 288, 48, 96)
+trigger_rect = Rect2(672, 192, 24, 96)
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(795, 288)
+script = ExtResource("4")

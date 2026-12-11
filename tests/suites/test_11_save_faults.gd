@@ -23,7 +23,7 @@ func _rm(p: String) -> void:
 
 func before_each() -> void:
 	SaveService.fault = ""
-	for sfx in [".tmp", ".bak", ".bak.tmp", ".v2", ".v1", ".v0"]:
+	for sfx in [".tmp", ".bak", ".bak.tmp", ".v3", ".v2", ".v1", ".v0"]:
 		_rm(SAVE + sfx)
 	await super()
 
@@ -155,7 +155,7 @@ func test_migration_v1_to_v2_keeps_original() -> void:
 	_write(SAVE, v1)
 	SaveService.load_save(SAVE)
 	eq(SaveService.loaded_version, 1, "loaded v1")
-	eq(int(SaveService.data.version), 2, "migrated to v2")
+	eq(int(SaveService.data.version), SaveService.SCHEMA_VERSION, "migrated to current")
 	eq(SaveService.best_time_ms(1), 0, "v1 wall-clock best time cleared (§17)")
 	check(SaveService.is_completed(1), "completion preserved")
 	eq(SaveService.stages_done(2), 2, "in-progress level preserved")
@@ -163,7 +163,7 @@ func test_migration_v1_to_v2_keeps_original() -> void:
 	SaveService.record_death(2)
 	check(SaveService.flush(), "first v2 save")
 	eq(FileAccess.get_file_as_string(SAVE + ".v1"), v1, "original v1 file kept as .v1")
-	eq(int(_disk().version), 2, "main now v2")
+	eq(int(_disk().version), SaveService.SCHEMA_VERSION, "main now current")
 
 
 ## §17 regression: migration v1 → v2 clears every v1 best time and changes nothing else.
@@ -203,26 +203,72 @@ func test_migration_v1_clears_only_best_times() -> void:
 func test_migration_v0_clears_best_times() -> void:
 	_write(SAVE, '{"version": 0, "levels": {"1": {"stages_done": 5, "completed": true, "deaths": 3, "best_time_ms": 1200}}}')
 	SaveService.load_save(SAVE)
-	eq(int(SaveService.data.version), 2, "migrated to v2")
+	eq(int(SaveService.data.version), SaveService.SCHEMA_VERSION, "migrated to current")
 	eq(SaveService.best_time_ms(1), 0, "v0 best time cleared")
 	check(SaveService.is_completed(1), "completion kept")
 	eq(SaveService.deaths(1), 3, "deaths kept")
 
 
-## A current v2 save is not migrated: its Best Times stay as they are, on load and after a save.
-func test_v2_save_best_times_untouched() -> void:
+## v2 → v3 (Level 001 layout replaced): only level 1's timing is cleared. Completion, stages,
+## deaths, unlocks, chests and every other level's Best Time stay; the v2 file is kept as .v2.
+func test_migration_v2_to_v3_level1_layout() -> void:
 	var v2 := '{"version": 2, "current_level": 3, "levels": {"1": {"stages_done": 5, "completed": true, "deaths": 9, "best_time_ms": 61000, "run_ms": 0, "run_valid": false}, "2": {"stages_done": 5, "completed": true, "deaths": 2, "best_time_ms": 1500, "run_ms": 0, "run_valid": false}}, "chests": [1], "total_deaths": 11}'
 	_write(SAVE, v2)
 	SaveService.load_save(SAVE)
 	eq(SaveService.loaded_version, 2, "loaded v2")
-	eq(SaveService.best_time_ms(1), 61000, "level 1 Best Time kept")
+	check(not SaveService.read_only, "migration succeeded")
+	eq(SaveService.best_time_ms(1), 0, "old-layout level 1 Best Time cleared")
+	check(SaveService.is_completed(1), "level 1 completion kept")
+	eq(SaveService.stages_done(1), 5, "level 1 stages kept")
+	eq(SaveService.deaths(1), 9, "level 1 deaths kept")
 	eq(SaveService.best_time_ms(2), 1500, "level 2 Best Time kept, even a short one")
+	check(SaveService.is_completed(2), "level 2 completion kept")
+	eq(int(SaveService.data.current_level), 3, "current level (unlock) kept")
+	eq(SaveService.data.chests, [1], "chests kept")
+	eq(int(SaveService.data.total_deaths), 11, "total deaths kept")
 	SaveService.record_death(3)
 	check(SaveService.flush(), "save")
 	var disk := _disk()
-	eq(int(disk.levels["1"].best_time_ms), 61000, "level 1 Best Time on disk")
+	eq(int(disk.version), 3, "main now v3")
+	eq(int(disk.levels["1"].best_time_ms), 0, "level 1 Best Time cleared on disk")
 	eq(int(disk.levels["2"].best_time_ms), 1500, "level 2 Best Time on disk")
-	check(not FileAccess.file_exists(SAVE + ".v2"), "no pre-migration copy for a v2 save")
+	eq(FileAccess.get_file_as_string(SAVE + ".v2"), v2, "original v2 file kept as .v2 (reversible)")
+
+
+## Regression, old player mid-way through the prototype Level 001 (3 of 5 stages, run timing):
+## the player resumes at stage 4 of the new layout, the old run cannot give a Best Time, and the
+## next fresh run can.
+func test_migration_v2_mid_level1_run() -> void:
+	var v2 := '{"version": 2, "current_level": 1, "levels": {"1": {"stages_done": 3, "completed": false, "deaths": 14, "best_time_ms": 0, "run_ms": 41000, "run_valid": true}}, "chests": [], "total_deaths": 14}'
+	_write(SAVE, v2)
+	SaveService.load_save(SAVE)
+	eq(SaveService.stages_done(1), 3, "stages done kept")
+	eq(SaveService.resume_stage(1, 5), 4, "resumes at stage 4 of the new layout")
+	check(not SaveService.run_valid(1), "old-layout run invalidated")
+	eq(SaveService.deaths(1), 14, "deaths kept")
+	check(not SaveService.is_completed(1), "not completed")
+	eq(SaveService.begin_run(1, 4), 0, "resuming drops the old-layout run time")
+	SaveService.complete_stage(1, 4, 5, 9000)
+	SaveService.complete_stage(1, 5, 5, 12000)
+	check(SaveService.is_completed(1), "finishing the resumed run completes the level")
+	eq(SaveService.best_time_ms(1), 0, "the resumed (invalid) run gives no Best Time")
+	eq(int(SaveService.data.current_level), 2, "level 2 unlocked")
+	SaveService.begin_run(1, 1)
+	for i in range(1, 6):
+		SaveService.complete_stage(1, i, 5, i * 10000)
+	eq(SaveService.best_time_ms(1), 50000, "a fresh run on the new layout records a Best Time")
+
+
+## A current v3 save is not migrated: its Best Times stay as they are.
+func test_v3_save_best_times_untouched() -> void:
+	var v3 := '{"version": 3, "current_level": 3, "levels": {"1": {"stages_done": 5, "completed": true, "deaths": 9, "best_time_ms": 61000, "run_ms": 0, "run_valid": false}}, "chests": [], "total_deaths": 9}'
+	_write(SAVE, v3)
+	SaveService.load_save(SAVE)
+	eq(SaveService.best_time_ms(1), 61000, "level 1 Best Time kept")
+	SaveService.record_death(2)
+	check(SaveService.flush(), "save")
+	eq(int(_disk().levels["1"].best_time_ms), 61000, "Best Time on disk")
+	check(not FileAccess.file_exists(SAVE + ".v3"), "no pre-migration copy for a v3 save")
 
 
 func test_migration_failure_keeps_progress() -> void:
@@ -270,7 +316,7 @@ func test_duplicate_stage_completion_saves_once() -> void:
 ## the save was validated against 0 known levels and every level entry was dropped (deaths 57 in
 ## the file, 0 on screen). Reproduce that boot state: registry not loaded yet.
 func test_load_before_registry_ready_keeps_progress() -> void:
-	_write(SAVE, '{"version": 2, "current_level": 2, "levels": {"1": {"stages_done": 5, "completed": true, "deaths": 57, "best_time_ms": 61000}, "2": {"stages_done": 3, "completed": false, "deaths": 4}}, "chests": [1], "total_deaths": 61}')
+	_write(SAVE, '{"version": 3, "current_level": 2, "levels": {"1": {"stages_done": 5, "completed": true, "deaths": 57, "best_time_ms": 61000}, "2": {"stages_done": 3, "completed": false, "deaths": 4}}, "chests": [1], "total_deaths": 61}')
 	WorldRegistry.worlds.clear()
 	SaveService.load_save(SAVE)
 	check(not WorldRegistry.worlds.is_empty(), "registry loaded on demand")

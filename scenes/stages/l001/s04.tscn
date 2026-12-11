@@ -1,29 +1,46 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
-[ext_resource type="Script" path="res://traps/moving_exit.gd" id="3"]
-[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/collapse_wave.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
 
 [node name="Stage04" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l001_s04"
-spawn_point = Vector2(63, 288)
+spawn_point = Vector2(72, 144)
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 288, 840, 96), Rect2(744, 216, 96, 72), Rect2(24, 144, 96, 24)])
+solids = Array[Rect2]([Rect2(0, 144, 192, 240), Rect2(408, 144, 48, 240), Rect2(672, 192, 168, 192), Rect2(528, 0, 72, 72)])
 
-[node name="P1" type="StaticBody2D" parent="."]
-script = ExtResource("5")
-rect = Rect2(360, 216, 72, 12)
-
-[node name="P2" type="StaticBody2D" parent="."]
-script = ExtResource("5")
-rect = Rect2(216, 144, 72, 12)
-
-[node name="MovingExit" type="Node2D" parent="."]
+[node name="SlabSpikes" type="Node2D" parent="."]
+position = Vector2(528, 72)
 script = ExtResource("3")
-trap_id = &"l001_s04_moving_exit"
-anchors = Array[Vector2]([Vector2(615, 288), Vector2(805, 216), Vector2(69, 144)])
-triggers = Array[Rect2]([Rect2(552, 192, 48, 96), Rect2(742, 120, 48, 96)])
+count = 3
+direction = 1
+
+[node name="Wave1" type="Node2D" parent="."]
+script = ExtResource("4")
+strip_rect = Rect2(192, 144, 216, 24)
+tile_width = 24
+interval = 0.18
+first_delay = 0.4
+direction = 1
+trigger_rect = Rect2(192, 96, 24, 48)
+trap_id = &"l001_s04_wave1"
+
+[node name="Wave2" type="Node2D" parent="."]
+script = ExtResource("4")
+strip_rect = Rect2(456, 144, 216, 24)
+tile_width = 24
+interval = 0.18
+first_delay = 0.4
+direction = 1
+trigger_rect = Rect2(456, 96, 24, 48)
+trap_id = &"l001_s04_wave2"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(783, 192)
+script = ExtResource("5")

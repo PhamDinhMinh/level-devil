@@ -17,7 +17,7 @@ func _conn_signature(t: TrapBase) -> Array:
 
 ## Generic reset contract, exercised on every trap of Level 001.
 func _reset_contract(stage_i: int, trap_name: String, mid_wait: float) -> void:
-	var s := await add_stage(stage_path(stage_i))
+	var s := await add_stage(proto_path(stage_i))
 	var t := _trap(s, trap_name)
 	var sig_before := _conn_signature(t)
 	eq(t.state, TrapBase.State.BEFORE, "%s starts in BEFORE" % trap_name)
@@ -60,7 +60,7 @@ func test_collapsing_floor_reset_contract() -> void:
 
 
 func test_collapsing_floor_full_fall_then_reset() -> void:
-	var s := await add_stage(stage_path(2))
+	var s := await add_stage(proto_path(2))
 	var cf: CollapsingFloor = _trap(s, "CollapsingFloor")
 	cf.fire(null)
 	await until(func() -> bool: return cf.state == TrapBase.State.AFTER, 240)
@@ -83,7 +83,7 @@ func test_hidden_spikes_reset_contract() -> void:
 
 
 func test_hidden_spikes_cycle_and_rearm() -> void:
-	var s := await add_stage(stage_path(3))
+	var s := await add_stage(proto_path(3))
 	var hs: HiddenSpikes = _trap(s, "HiddenSpikes")
 	hs.fire(null)
 	await seconds(0.1)
@@ -104,7 +104,7 @@ func test_moving_exit_reset_contract() -> void:
 
 
 func test_moving_exit_not_clearable_while_hopping() -> void:
-	var s := await add_stage(stage_path(4))
+	var s := await add_stage(proto_path(4))
 	var mx: MovingExit = _trap(s, "MovingExit")
 	var cleared := [false]
 	s.cleared.connect(func(_s: Stage) -> void: cleared[0] = true)
@@ -135,7 +135,7 @@ func test_fake_exit_reset_contract() -> void:
 
 
 func test_disabled_trap_does_not_fire() -> void:
-	var s := await add_stage(stage_path(2))
+	var s := await add_stage(proto_path(2))
 	var cf: CollapsingFloor = _trap(s, "CollapsingFloor")
 	cf.set_enabled(false)
 	await run_to(s.player, 330)
@@ -151,7 +151,7 @@ func test_disabled_trap_does_not_fire() -> void:
 ## ---- trolls: the naive approach dies, the trap is what kills ------------------------------
 
 func _deaths_after(stage_i: int, steps: Callable, max_frames: int = 600) -> Dictionary:
-	var s := await add_stage(stage_path(stage_i))
+	var s := await add_stage(proto_path(stage_i))
 	var res := {"deaths": 0, "cause": &"", "stage": s}
 	s.player_died.connect(func(_s: Stage, c: StringName) -> void:
 		res.deaths += 1
@@ -163,7 +163,7 @@ func _deaths_after(stage_i: int, steps: Callable, max_frames: int = 600) -> Dict
 
 
 func test_troll_s01_nervous_floor_scares_only() -> void:
-	var s := await add_stage(stage_path(1))
+	var s := await add_stage(proto_path(1))
 	var p := s.player
 	var nf: NervousFloor = _trap(s, "NervousFloor")
 	await run_to(p, 270)
@@ -214,7 +214,7 @@ func test_troll_s02_sprint_and_jump_fails() -> void:
 	# take-off point along the segment (after the trigger) — every attempt must end in the pit.
 	var survivors: Array = []
 	for x in range(266, 440, 6):
-		var s := await add_stage(stage_path(2))
+		var s := await add_stage(proto_path(2))
 		var p := s.player
 		var died := [false]
 		s.player_died.connect(func(_s: Stage, _c: StringName) -> void: died[0] = true)
@@ -248,7 +248,7 @@ func test_troll_s03_visible_spikes_kill() -> void:
 
 
 func test_troll_s04_door_runs_away() -> void:
-	var s := await add_stage(stage_path(4))
+	var s := await add_stage(proto_path(4))
 	var mx: MovingExit = _trap(s, "MovingExit")
 	var cleared := [false]
 	s.cleared.connect(func(_s: Stage) -> void: cleared[0] = true)
@@ -279,7 +279,7 @@ func test_troll_s05_fake_exit_kills() -> void:
 func _sweep(stage_i: int, xs: Array, until_x: float, ok_fn: Callable) -> Array:
 	var ok: Array = []
 	for x in xs:
-		var s := await add_stage(stage_path(stage_i))
+		var s := await add_stage(proto_path(stage_i))
 		var p := s.player
 		var died := [false]
 		s.player_died.connect(func(_s: Stage, _c: StringName) -> void: died[0] = true)
@@ -319,7 +319,7 @@ func test_margin_s03_stop_and_jump_window() -> void:
 	runner.timeout_frames = 60 * 60 * 10
 	var ok: Array = []
 	for x in range(230, 292, 2):
-		var s := await add_stage(stage_path(3))
+		var s := await add_stage(proto_path(3))
 		var p := s.player
 		var died := [false]
 		s.player_died.connect(func(_s: Stage, _c: StringName) -> void: died[0] = true)
@@ -342,7 +342,7 @@ func test_s03_short_hop_still_trapped() -> void:
 	# The trap must stay meaningful: a short hop over the visible spikes lands on the floor in
 	# the reveal zone, and walking on is fatal.
 	for hold in [6, 10, 14]:
-		var s := await add_stage(stage_path(3))
+		var s := await add_stage(proto_path(3))
 		var p := s.player
 		await run_to(p, 262)
 		await jump(hold)
@@ -358,7 +358,7 @@ func test_s03_short_hop_still_trapped() -> void:
 
 
 func test_margin_s05_spring_landing() -> void:
-	var s := await add_stage(stage_path(5))
+	var s := await add_stage(proto_path(5))
 	var p := s.player
 	await run_to(p, 420)
 	await jump(30)
@@ -391,7 +391,7 @@ func test_one_way_platform_width_matches_art_tiles() -> void:
 	# OneWayPlatform draws ceil(width / 72) art tiles: a width that is not a multiple of 72
 	# would draw art past the collider (caught in Phase 2.1 review).
 	for i in range(1, 6):
-		var s := await add_stage(stage_path(i))
+		var s := await add_stage(proto_path(i))
 		for n in s.find_children("*", "OneWayPlatform", true, false):
 			var w: float = (n as OneWayPlatform).rect.size.x
 			check(is_zero_approx(fmod(w, 72.0)), "S0%d %s: width %d is a whole number of 72-pt tiles" % [i, n.name, w])

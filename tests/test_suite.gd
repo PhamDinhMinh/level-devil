@@ -187,81 +187,20 @@ func after_each() -> void:
 
 
 ## ---- Level 001 routes (real input only) ---------------------------------------------------
-## Each returns when the player is entering the exit (or died / timed out). The caller checks
-## Stage.cleared and the death count. Geometry: docs/LEVEL_001_DESIGN.md.
+## Plays the intended solution of Level 001 stage i (StageDef.solution, the approved batch 1
+## design) with SolutionBot: real InputMap actions, as a thumb would. Returns when the player is
+## entering the exit (or died / timed out); the caller checks Stage.cleared and the death count.
 
 func route(i: int, p: Player) -> void:
-	match i:
-		1: await _route_1(p)
-		2: await _route_2(p)
-		3: await _route_3(p)
-		4: await _route_4(p)
-		5: await _route_5(p)
+	var n: Node = p.get_parent()
+	while n and not (n is Stage):
+		n = n.get_parent()
+	var sd: StageDef = WorldRegistry.level_def(1).stages[i - 1]
+	var bot := SolutionBot.new(get_tree(), n as Stage)
+	await bot.run(sd.solution)
 	hold_dir(0)
 
 
-func _hop(p: Player, hold: int = 30) -> bool:
-	await jump(hold)
-	return await wait_grounded(p)
-
-
-## S01: jump the 72-pt pit, clear the 24-pt step, jump over the nervous tile, walk into the door.
-func _route_1(p: Player) -> void:
-	if not await run_to(p, 270): return
-	if not await _hop(p): return
-	if not await run_to(p, 525): return
-	if not await _hop(p): return
-	if not await run_to(p, 680): return
-	if not await _hop(p): return
-	await run_to(p, 795)
-
-
-## S02: hop onto the one-way platform before the collapse band, then jump to the far floor.
-func _route_2(p: Player) -> void:
-	if not await run_to(p, 210): return
-	if not await _hop(p): return
-	if not await run_to(p, 350): return
-	if not await _hop(p): return
-	await run_to(p, 795)
-
-
-## S03: jump the visible spikes onto the one-way platform (over the hidden spikes), drop past them.
-func _route_3(p: Player) -> void:
-	if not await run_to(p, 277): return
-	if not await _hop(p): return
-	if not await run_to(p, 520): return
-	if not await wait_grounded(p): return
-	await run_to(p, 795)
-
-
-## S04: chase the moving door: floor → step (door hops to the top-left ledge) → P1 → P2 → ledge.
-func _route_4(p: Player) -> void:
-	if not await run_to(p, 680): return
-	if not await _hop(p): return
-	hold_dir(0)
-	await frames(30)
-	if not await run_to(p, 500): return
-	if not await _hop(p): return
-	if not await run_to(p, 368): return
-	if not await _hop(p): return
-	if not await run_to(p, 225): return
-	if not await _hop(p): return
-	await run_to(p, 69)
-
-
-## S05: jump the pit, hop onto the spring, ride it to the high ledge, walk to the real door.
-func _route_5(p: Player) -> void:
-	if not await run_to(p, 420): return
-	if not await _hop(p): return
-	if not await run_to(p, 588): return
-	hold_dir(0)
-	await frames(12)
-	press("jump")
-	hold_dir(1)
-	await frames(10)
-	hold_dir(0)
-	release("jump")
-	if await until(func() -> bool: return p.velocity.y < -500.0 or not p.is_active(), 90) < 0: return
-	hold_dir(1)
-	if not await wait_grounded(p, 180): return
-	await run_to(p, 795)
+## Prototype Level 001 scenes (pre-4.1), kept as test fixtures for the trap behaviour suites.
+func proto_path(i: int) -> String:
+	return "res://tests/fixtures/proto_l001/s%02d.tscn" % i

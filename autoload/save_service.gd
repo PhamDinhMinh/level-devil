@@ -13,7 +13,7 @@ extends Node
 signal progress_changed
 signal save_failed(reason: String)
 
-const SCHEMA_VERSION := 2
+const SCHEMA_VERSION := 3
 const DEFAULT_PATH := "user://save.json"
 const MAX_STAGES := 5
 const MAX_LEVELS_FALLBACK := 200
@@ -206,6 +206,18 @@ func _migrate(d: Dictionary, from: int) -> Variant:
 			e["run_valid"] = false
 			e["best_time_ms"] = 0
 		v = 2
+	if v < 3:
+		# v3 (Phase 4.1, 2026-12-10): Level 001's five prototype stages were replaced by the
+		# approved batch 1 design ("The Floor Lies"). A best time or a timed run from the old
+		# layout cannot be compared with the new one, so for level 1 only: clear best_time_ms and
+		# invalidate a run in progress. Completion, stages done, deaths, unlocks, chests and every
+		# other level stay as they are; the pre-migration file is kept as <path>.v2.
+		if d["levels"].has("1"):
+			var e1: Dictionary = d["levels"]["1"]
+			e1["best_time_ms"] = 0
+			e1["run_ms"] = 0
+			e1["run_valid"] = false
+		v = 3
 	d["version"] = v
 	# Sanity: migration must not lose levels or progress.
 	return d if v == SCHEMA_VERSION else null

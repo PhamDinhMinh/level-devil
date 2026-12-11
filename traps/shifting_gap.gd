@@ -72,6 +72,17 @@ func _on_trigger(_player: Player) -> void:
 	t.tween_callback(func() -> void: _set_state(State.AFTER))
 
 
+## Memory: the rail the gap scratched while it slid, drawn on the floor it crossed.
+func memory_shapes() -> Array[Dictionary]:
+	var y := strip_rect.position.y + 4.0
+	var a := minf(gap_from, gap_to)
+	var b := maxf(gap_from, gap_to)
+	if gap_to > gap_from:          # moved right: the scratched floor starts after the old gap
+		a += gap_width
+		b += gap_width
+	return [{"groove": [Vector2(a, y), Vector2(b, y)]}]
+
+
 func gap_rect() -> Rect2:
 	return Rect2(gap_x, strip_rect.position.y, gap_width, strip_rect.size.y)
 

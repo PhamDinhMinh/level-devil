@@ -26,7 +26,7 @@ func set_state(rev: bool, m: Player.JumpMode, s: float) -> void:
 
 func _draw() -> void:
 	var r := Rect2(-SIZE / 2.0, SIZE)
-	draw_rect(r, UiTheme.C.gp_terrain)
+	draw_rect(r, UiTheme.C.gp_hazard)
 	var c := UiTheme.C.gold
 	var y := 0.0
 	var x := -9.0

@@ -601,3 +601,189 @@ func test_scene_transition_memory_flat() -> void:
 	check(not Game.controls_reversed, "no control state leaks out of a freed stage")
 	metric("foundation_nodes_drift", nodes1 - nodes0)
 	metric("foundation_objects_drift", objs1 - objs0)
+
+
+## ---- Memory mark (Design Gate 2026-12-10: Troll First, Fair Second) --------------------------
+
+## One trap of every kind that carries a memory mark in batch 1, each with memory_mark on.
+func _memory_traps() -> Array[TrapBase]:
+	var cf := CollapsingFloor.new()
+	cf.name = "Floor"
+	cf.segment_rect = Rect2(480, 288, 72, 96)
+	cf.trigger_rect = Rect2(480, 250, 72, 38)
+	var sg := ShiftingGap.new()
+	sg.name = "Gap"
+	sg.strip_rect = Rect2(600, 288, 240, 96)
+	sg.gap_from = 744.0
+	sg.gap_to = 648.0
+	var sh := SlidingHazard.new()
+	sh.name = "Row"
+	sh.spikes_pos = Vector2(240, 276)
+	sh.count = 2
+	sh.offset = Vector2(96, 0)
+	sh.move_time = 0.2
+	var fb := FallingBlock.new()
+	fb.name = "Slab"
+	fb.block_rect = Rect2(360, 120, 48, 24)
+	fb.land_y = 288.0
+	var mb := _block(Rect2(120, 200, 48, 24), [{"to": Vector2(0, -48), "time": 0.2}, {"to": Vector2(96, -48), "time": 0.2}])
+	mb.name = "Lift"
+	var out: Array[TrapBase] = [cf, sg, sh, fb, mb]
+	for t in out:
+		t.memory_mark = true
+	return out
+
+
+func _memory_stage() -> Stage:
+	var s := await flat_stage([Rect2(0, 288, 480, 96)], Vector2(63, 288), 600.0)
+	for t in _memory_traps():
+		s.add_child(t)
+	await frames(3)
+	return s
+
+
+## Visual-only check: a memory mark adds no collision object, area or shape.
+func _mark_has_no_physics(t: TrapBase) -> bool:
+	var m := t.get_node_or_null("MemoryMark")
+	if m == null:
+		return true
+	for n in m.find_children("*", "", true, false):
+		if n is CollisionObject2D or n is CollisionShape2D or n is Area2D:
+			return false
+	return not (m is CollisionObject2D)
+
+
+func _mark_on(t: TrapBase) -> bool:
+	if t is CollapsingFloor:
+		return (t as CollapsingFloor)._vis.cracks
+	var m := t.get_node_or_null("MemoryMark") as MemoryMark
+	return m != null and m.visible
+
+
+func test_memory_mark_hidden_until_the_trap_fires() -> void:
+	var s := await _memory_stage()
+	for t in s.traps():
+		check(not _mark_on(t), "%s: no mark before its first trigger" % t.name)
+		check(not t.remembered, "%s: nothing remembered yet" % t.name)
+	# Death and respawn before anything fired: still no mark (nothing is revealed early).
+	s.player.die(&"test")
+	await seconds(1.0)
+	for t in s.traps():
+		check(not _mark_on(t), "%s: no mark after a death that did not fire it" % t.name)
+	s.free()
+
+
+func test_memory_mark_survives_death_and_clears_on_restart() -> void:
+	var s := await _memory_stage()
+	for t in s.traps():
+		t.fire(null)
+	await seconds(0.4)
+	s.player.die(&"test")
+	await seconds(1.0)
+	check(s.player.is_active(), "player respawned")
+	for t in s.traps():
+		eq(t.state, TrapBase.State.BEFORE, "%s: reset to BEFORE on respawn" % t.name)
+		check(_mark_on(t), "%s: memory mark shown after death + respawn" % t.name)
+		check(t.memory_visible(), "%s: memory_visible()" % t.name)
+		check(_mark_has_no_physics(t), "%s: mark is visual only" % t.name)
+	for i in 5:
+		s.player.die(&"test")
+		await seconds(1.0)
+	for t in s.traps():
+		check(_mark_on(t), "%s: mark kept over 5 more deaths" % t.name)
+	s.restart()
+	await frames(2)
+	for t in s.traps():
+		check(not _mark_on(t), "%s: active Restart Stage clears the mark" % t.name)
+		check(not t.remembered, "%s: forgotten after restart" % t.name)
+	s.free()
+
+
+func test_memory_mark_changes_no_collision_or_timing() -> void:
+	# Two identical stages: one with memory on and remembered, one without. Same geometry, same
+	# trap timing and the same player run, frame for frame.
+	var trace: Array = []
+	for with_mark in [false, true]:
+		var s := await flat_stage(FLOOR, Vector2(63, 288), 600.0)
+		var cf := CollapsingFloor.new()
+		cf.segment_rect = Rect2(240, 288, 72, 96)
+		cf.trigger_rect = Rect2(240, 250, 72, 38)
+		cf.shake_time = 0.3
+		cf.memory_mark = with_mark
+		s.add_child(cf)
+		await frames(3)
+		if with_mark:
+			cf.fire(null)
+			await seconds(0.1)
+			s.reset_stage()
+			await frames(2)
+			check(cf._vis.cracks, "marked run shows cracks")
+		var shape_before := [cf.shape.disabled, (cf.shape.shape as RectangleShape2D).size, cf.shape.global_position]
+		var xs: Array[float] = []
+		Input.action_press("move_right")
+		for i in 40:
+			await frames(1)
+			xs.append(snappedf(s.player.global_position.y, 0.01))
+		Input.action_release("move_right")
+		var fall_t := -1
+		for i in 120:
+			await frames(1)
+			if cf.state == TrapBase.State.AFTER:
+				fall_t = i
+				break
+		trace.append({"shape": shape_before, "ys": xs, "fall": fall_t})
+		s.free()
+		await frames(2)
+	eq(trace[1].shape, trace[0].shape, "collision shape identical with a memory mark")
+	eq(trace[1].ys, trace[0].ys, "player path identical with a memory mark")
+	eq(trace[1].fall, trace[0].fall, "trap timing identical with a memory mark")
+
+
+func test_memory_mark_off_by_default_and_not_saved() -> void:
+	var cf := CollapsingFloor.new()
+	cf.segment_rect = Rect2(240, 288, 72, 96)
+	var s := await _stage_with(cf)
+	check(not cf.memory_mark, "memory_mark is off by default")
+	cf.fire(null)
+	await seconds(0.2)
+	s.reset_stage()
+	await frames(2)
+	check(not cf._vis.cracks, "a trap without memory_mark leaves no cracks")
+	check(cf.get_node_or_null("MemoryMark") == null, "no mark node without memory_mark")
+	var saved := JSON.stringify(SaveService.data)
+	check(not saved.contains("memory") and not saved.contains("remember"), "nothing about memory marks in the save", saved)
+	s.free()
+
+
+func test_memory_mark_new_stage_instance_starts_clean() -> void:
+	# A stage change or leaving the level frees the Stage; the next one starts with no marks.
+	var s := await _memory_stage()
+	for t in s.traps():
+		t.fire(null)
+	await seconds(0.3)
+	s.reset_stage()
+	s.queue_free()
+	await frames(2)
+	var s2 := await _memory_stage()
+	for t in s2.traps():
+		check(not _mark_on(t) and not t.remembered, "%s: fresh stage instance has no mark" % t.name)
+	s2.free()
+
+
+## SolutionBot under reversed controls (L005): `to` / `dir` move Nib where asked by pressing the
+## opposite button; `press` and run_naive hold the literal button.
+func test_bot_follows_reversed_controls() -> void:
+	var r := _rule()
+	r.reverse_x = true
+	var s := await _stage_with(r)
+	var bot := SolutionBot.new(get_tree(), s)
+	var res: Dictionary = await bot.run(PackedStringArray(["to 300", "dir 0", "wait 5"]))
+	check(s.player.global_position.x >= 300.0, "bot 'to' reached x 300 under reversed X", s.player.global_position.x)
+	eq(res.failed_at, -1, "no command failed")
+	var x0 := s.player.global_position.x
+	await bot.run(PackedStringArray(["press r", "wait 20", "press 0"]))
+	check(s.player.global_position.x < x0 - 20.0, "'press r' holds the real right button (moves left when reversed)", s.player.global_position.x)
+	await bot.run(PackedStringArray(["dir r", "wait 20", "dir 0"]))
+	check(s.player.global_position.x > x0 - 10.0, "'dir r' moves right again", s.player.global_position.x)
+	bot.release_all()
+	s.free()

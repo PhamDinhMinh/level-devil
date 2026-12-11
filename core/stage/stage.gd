@@ -106,8 +106,11 @@ func reset_stage() -> void:
 			n.reset()
 
 
-## HUD Restart: instant stage reset, no death counted.
+## HUD / pause Restart Stage: instant stage reset, no death counted. An ACTIVE restart also
+## clears every memory mark (a death does not).
 func restart() -> void:
+	for t in traps():
+		t.forget_memory()
 	reset_stage()
 	player.reset_to(spawn_point)
 	Game.release_all_inputs()

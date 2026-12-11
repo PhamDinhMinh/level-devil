@@ -12,6 +12,7 @@ const STRUCTURE := [
 	"first_contact", "repeat", "disguise", "inversion", "combination", "finale",
 	"direction_reversal", "low_ceiling", "vertical", "two_tier", "visible_hazard",
 	"fake_exit", "multi_trap", "chain", "breather",
+	"tier_exception",   # a trap used below its min tier under the catalog's exception_tier rule
 ]
 
 

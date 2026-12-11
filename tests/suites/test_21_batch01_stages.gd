@@ -1,0 +1,116 @@
+extends TestSuite
+## Phase 4.1 batch 1 stages beyond the intended solution (the solution itself is test_19):
+##   - every designed WRONG move dies (the troll works), real input only;
+##   - after that death the trap's memory mark is shown (only for traps that fired) and an
+##     active Restart Stage clears it;
+##   - pause in the middle of an active trap, resume, and the solution still clears;
+##   - the solution clears again after a wrong-move death (full reset).
+## Wrong moves come from the "wrong" lists of the approved Pencil boards (Design Gate 2026-12-10).
+
+## stage id → list of [label, bot script, traps expected to carry a memory mark after the death]
+const WRONG := {
+	"l001_s01": [
+		["stop on the cracking strip", ["to 270", "hop", "to 530", "dir 0", "wait 90"], ["Strip"]],
+	],
+	"l001_s02": [
+		["short hop onto the landing and stop", ["to 150", "hop", "to 320", "jump 10", "grounded", "dir 0", "wait 60"], ["Landing"]],
+		["sprint along the top ledge", ["to 150", "hop", "to 320", "hop", "to 505", "hop", "to 800"], ["Landing", "Ahead"]],
+	],
+	"l001_s03": [
+		["jump the first pit at full run", ["to 470", "hop", "to 200"], ["Pit"]],
+	],
+	"l001_s04": [
+		["stop on the bridge", ["to 260", "dir 0", "wait 80"], []],
+		["panic jump under the spiked slab", ["to 470", "to 540", "hop"], []],
+	],
+	"l001_s05": [
+		["hold right while dropping through the hole", ["to 50", "hop", "dir r", "hop", "dir r", "hop", "to 670", "to 480", "dir r", "wait 120"], ["Walkway"]],
+	],
+}
+
+
+func _def(id: String) -> StageDef:
+	var n := int(id.substr(1, 3))
+	var d := WorldRegistry.level_def(n)
+	return d.stages[int(id.substr(6, 2)) - 1] if d else null
+
+
+func _fresh(sd: StageDef) -> Stage:
+	for c in world.get_children():
+		c.queue_free()
+	await frames(2)
+	return await add_stage(sd.scene)
+
+
+func _marked(t: TrapBase) -> bool:
+	if t is CollapsingFloor:
+		return (t as CollapsingFloor)._vis.cracks
+	var m := t.get_node_or_null("MemoryMark") as MemoryMark
+	return m != null and m.visible
+
+
+func test_wrong_moves_die_and_leave_memory_marks() -> void:
+	for id in WRONG:
+		var sd := _def(id)
+		if sd == null:
+			continue
+		for w in WRONG[id]:
+			var s := await _fresh(sd)
+			var bot := SolutionBot.new(get_tree(), s)
+			for t in s.traps():
+				check(not _marked(t), "%s: %s has no mark before playing" % [id, t.name])
+			await bot.run(PackedStringArray(w[1]))
+			check(bot.deaths >= 1 and not bot.cleared, "%s: wrong move '%s' dies" % [id, w[0]], {"deaths": bot.deaths, "cleared": bot.cleared})
+			await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 180)
+			for t in s.traps():
+				var want: bool = t.name in w[2]
+				if t.memory_mark:
+					eq(_marked(t), want and t.remembered, "%s: %s memory mark after '%s'" % [id, t.name, w[0]])
+				else:
+					check(not _marked(t), "%s: %s (no memory_mark) shows nothing" % [id, t.name])
+			for n in w[2]:
+				check(_marked(s.get_node(n)), "%s: %s marked after its trigger" % [id, n])
+			var bot2 := SolutionBot.new(get_tree(), s)
+			var r := await bot2.run(sd.solution)
+			check(r.ok, "%s: solution clears after '%s' (marks are visual only)" % [id, w[0]], r)
+			s.restart()
+			await frames(2)
+			for t in s.traps():
+				check(not _marked(t), "%s: Restart Stage clears %s" % [id, t.name])
+
+
+func test_pause_mid_trap_then_solution_clears() -> void:
+	for id in WRONG:
+		var sd := _def(id)
+		if sd == null:
+			continue
+		var s := await _fresh(sd)
+		s.process_mode = Node.PROCESS_MODE_PAUSABLE   # like LevelRunner.world_root
+		var bot := SolutionBot.new(get_tree(), s)
+		var half := sd.solution.slice(0, maxi(1, (sd.solution.size() + 1) / 2))
+		# Pause about 0.3 s into the second half, while traps are mid-effect.
+		var states_before: Array = []
+		var paused_ok := true
+		var box := {}
+		_run_into(bot, sd.solution, box)
+		await frames(int(half.size() * 30))
+		for t in s.traps():
+			states_before.append([t.state, t.live_tween_count()])
+		var p0 := s.player.global_position
+		get_tree().paused = true
+		await get_tree().create_timer(0.6, true, false, true).timeout
+		if s.player.global_position != p0:
+			paused_ok = false
+		var states_mid: Array = []
+		for t in s.traps():
+			states_mid.append([t.state, t.live_tween_count()])
+		get_tree().paused = false
+		check(paused_ok, "%s: player frozen while paused" % id)
+		eq(states_mid, states_before, "%s: trap states frozen while paused" % id)
+		await until(func() -> bool: return box.has("r"), 60 * 40)
+		var r: Dictionary = box.get("r", {"ok": false, "reason": "no result"})
+		check(r.ok, "%s: solution still clears after a pause mid-route" % id, r)
+
+
+func _run_into(bot: SolutionBot, lines: PackedStringArray, box: Dictionary) -> void:
+	box["r"] = await bot.run(lines)
