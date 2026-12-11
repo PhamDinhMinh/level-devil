@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l005_s05"
+spawn_point = Vector2(48, 288)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 216, 96), Rect2(264, 240, 120, 144), Rect2(432, 192, 120, 192), Rect2(432, 0, 72, 96), Rect2(624, 192, 72, 192), Rect2(744, 192, 96, 192)])
+
+[node name="CeilingSpikes" type="Node2D" parent="."]
+position = Vector2(432, 96)
+script = ExtResource("3")
+count = 3
+direction = 1
+
+[node name="Flips" type="Node2D" parent="."]
+script = ExtResource("4")
+flip_velocity = true
+line_color = Color(0.31, 0.639, 1, 1)
+toggle_triggers = Array[Rect2]([Rect2(134.4, 192, 19.2, 96), Rect2(326.4, 144, 19.2, 96), Rect2(458.4, 120, 19.2, 72), Rect2(708, 96, 19.2, 96)])
+trap_id = &"l005_s05_flips"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(807, 192)
+script = ExtResource("5")

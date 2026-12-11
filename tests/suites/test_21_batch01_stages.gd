@@ -77,6 +77,24 @@ const WRONG := {
 	"l004_s05": [
 		["walk into the switch ember, then climb as usual", ["to 100", "dir 0", "wait 4", "dir r", "hop", "to 216", "dir 0", "wait 8", "dir r", "hop", "to 340", "dir 0", "wait 8", "dir r", "hop 24", "to 456", "dir 0", "wait 8", "dir r", "hop", "to 588", "dir 0", "wait 8", "dir r", "hop 14", "to 783"], []],
 	],
+	"l005_s01": [
+		["correct mid-air in the old direction over the pit", ["to 340", "dir 0", "wait 6", "dir r", "jump 30", "press r", "wait 90"], []],
+	],
+	"l005_s02": [
+		["jump the last gap on the old beat from the middle", ["to 740", "dir 0", "wait 6", "dir l", "hop 14", "to 620", "dir 0", "wait 6", "dir l", "hop 14", "to 500", "dir 0", "wait 6", "dir l", "hop 14", "to 360", "dir 0", "wait 6", "dir l", "hop 14", "wait 30"], []],
+	],
+	"l005_s03": [
+		["try to jump the first row", ["to 170", "dir r", "jump 30", "to 260"], ["Row1", "Row2", "Row3"]],
+		["press too early and arrive as the rows come back", ["to 100", "dir 0", "jump 4", "dir r", "to 500"], ["Row1", "Row2", "Row3"]],
+	],
+	"l005_s04": [
+		["spring right after the last gold line", ["to 230", "dir 0", "wait 6", "dir r", "hop", "to 395", "dir 0", "grounded", "wait 6", "to 440", "dir 0", "wait 6", "dir r", "hop 10", "to 540", "dir 0", "wait 6", "dir r", "hop 10", "to 615", "dir 0", "wait 4", "dir r", "hop"], []],
+		["spring off the wall before the green line", ["to 230", "dir 0", "wait 6", "dir r", "hop", "to 330", "dir 0", "wait 6", "dir r", "hop", "wait 30"], []],
+	],
+	"l005_s05": [
+		["jump on the spiked platform", ["to 190", "dir 0", "wait 6", "dir r", "hop", "to 360", "dir 0", "wait 6", "dir r", "hop", "to 465", "dir 0", "wait 6", "hop", "wait 30"], []],
+		["no correction after the mid-air line", ["to 190", "dir 0", "wait 6", "dir r", "hop", "to 360", "dir 0", "wait 6", "dir r", "hop", "to 540", "dir 0", "wait 6", "dir r", "hop", "to 670", "dir 0", "wait 6", "press l", "jump 30", "wait 90"], []],
+	],
 }
 
 

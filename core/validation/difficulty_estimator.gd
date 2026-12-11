@@ -11,7 +11,8 @@ const HARMLESS_TAGS := ["harmless", "fake_danger"]
 
 ## window_frames: narrowest timing window of the solution (frames at 60 fps, -1 = unknown).
 ## chained: dangerous trap instances linked by fire_with (source or target), see chained_threats().
-static func estimate(sd: StageDef, trap_ids: Array, window_frames: int, chained := 0) -> Dictionary:
+## controls: control-rule changes the player must track, see control_changes().
+static func estimate(sd: StageDef, trap_ids: Array, window_frames: int, chained := 0, controls := 0) -> Dictionary:
 	var score := 1
 	var why: Array[String] = []
 	var distinct := {}
@@ -49,6 +50,10 @@ static func estimate(sd: StageDef, trap_ids: Array, window_frames: int, chained 
 	if chained >= 3:
 		score += 1
 		why.append("%d chained threats" % chained)
+	# Control rules load thinking, not reflex: the hands must adapt at each change (L005).
+	if controls >= 1:
+		score += 1 if controls < 3 else 2
+		why.append("%d control changes" % controls)
 	if "low_ceiling" in sd.tags or ("combination" in sd.tags and distinct.size() >= 3):
 		score += 1
 		why.append("constraint/combination")
@@ -67,3 +72,21 @@ static func chained_threats(traps: Array) -> int:
 			if x and x.can_hurt():
 				linked[x] = true
 	return linked.size()
+
+
+## Control-rule changes in a stage: a non-normal base rule, each trigger line that changes
+## something, each toggle line (toggle on landing counts as 2: it keeps changing).
+static func control_changes(traps: Array) -> int:
+	var n := 0
+	for t in traps:
+		var c := t as ControlRule
+		if c == null:
+			continue
+		if c.apply_base and (c.reverse_x or c.jump_mode != Player.JumpMode.NORMAL or not is_equal_approx(c.jump_scale, 1.0)):
+			n += 1
+		if c.trigger_rect.size != Vector2.ZERO and (c.fire_reverse != ControlRule.FireReverse.KEEP or c.fire_jump_mode >= 0 or c.fire_jump_scale > 0.0):
+			n += 1
+		n += c.toggle_triggers.size()
+		if c.toggle_on_landing:
+			n += 2
+	return n

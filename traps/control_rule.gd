@@ -13,6 +13,10 @@ extends TrapBase
 ##                      fire_jump_mode (-1 keep), fire_jump_scale (0 keep)
 ##   show_cue           a visible state badge above Nib, and the touch arrows swap while reversed
 ##                      (Game.controls_reversed). Hidden state is what made the reference unfair.
+##   apply_base         this instance owns the base rule and the cue (default). Extra rules in the
+##                      same stage (one per trigger line) set it false so they only fire.
+##   line_color         draws each trigger / toggle line as a fixed vertical band (alpha 0 = none);
+##                      the lines are part of the level, so they stay drawn after use.
 ## Every life starts from the base rule: reset() re-applies it.
 
 enum FireReverse { KEEP, SET_NORMAL, SET_REVERSED, TOGGLE }
@@ -29,6 +33,8 @@ enum FireReverse { KEEP, SET_NORMAL, SET_REVERSED, TOGGLE }
 @export var fire_jump_mode := -1
 @export var fire_jump_scale := 0.0
 @export var show_cue := true
+@export var apply_base := true
+@export var line_color := Color(0, 0, 0, 0)
 
 var toggle_count := 0
 var remap_count := 0
@@ -60,7 +66,7 @@ func _attach() -> void:
 		p.jump_remapped.connect(_on_remapped)
 	if not p.controls_changed.is_connected(_publish):
 		p.controls_changed.connect(_publish)
-	if show_cue and cue == null:
+	if show_cue and apply_base and cue == null:
 		cue = ControlCue.new()
 		cue.name = "ControlCue"
 		p.add_child(cue)
@@ -74,12 +80,14 @@ func _restore() -> void:
 
 
 func _apply_base() -> void:
+	if not apply_base:
+		return
 	_player_ref.set_controls(reverse_x, jump_mode, jump_scale)
 	_publish()
 
 
 func _publish() -> void:
-	if _player_ref == null:
+	if _player_ref == null or not apply_base:
 		return
 	if cue:
 		cue.set_state(_player_ref.reverse_x, _player_ref.jump_mode, _player_ref.jump_scale)
@@ -130,7 +138,7 @@ func _on_trigger(_player: Player) -> void:
 
 
 func _exit_tree() -> void:
-	if show_cue:
+	if show_cue and apply_base:
 		Game.set_controls_reversed(false)
 
 
@@ -139,3 +147,18 @@ func trigger_rects() -> Array[Rect2]:
 	for r in toggle_triggers:
 		out.append(Rect2(r.position + position, r.size))
 	return out
+
+
+func _draw() -> void:
+	super()
+	if line_color.a <= 0.0:
+		return
+	var rects: Array[Rect2] = toggle_triggers.duplicate()
+	if trigger_rect.size != Vector2.ZERO:
+		rects.append(trigger_rect)
+	for r in rects:
+		var x := r.position.x + r.size.x / 2.0
+		draw_rect(Rect2(x - 3, r.position.y, 6, r.size.y), Color(line_color, 0.28))
+		draw_rect(Rect2(x - 1, r.position.y, 2, r.size.y), line_color)
+		draw_rect(Rect2(x - 5, r.position.y, 10, 3), line_color)
+		draw_rect(Rect2(x - 5, r.end.y - 3, 10, 3), line_color)

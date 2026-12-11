@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l005_s04"
+spawn_point = Vector2(48, 288)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 288, 96), Rect2(288, 144, 96, 240), Rect2(384, 288, 72, 96), Rect2(504, 288, 48, 96), Rect2(600, 288, 240, 96), Rect2(384, 0, 288, 96), Rect2(720, 144, 120, 24)])
+
+[node name="CeilingSpikes" type="Node2D" parent="."]
+position = Vector2(384, 96)
+script = ExtResource("3")
+count = 12
+direction = 1
+
+[node name="Spring1" type="Node2D" parent="."]
+script = ExtResource("4")
+trigger_rect = Rect2(156, 192, 24, 96)
+apply_base = false
+line_color = Color(1, 0.784, 0.239, 1)
+fire_jump_scale = 1.5
+trap_id = &"l005_s04_spring1"
+
+[node name="Calm" type="Node2D" parent="."]
+script = ExtResource("4")
+trigger_rect = Rect2(336, 60, 24, 84)
+apply_base = false
+line_color = Color(0.365, 0.827, 0.62, 1)
+fire_jump_scale = 1
+trap_id = &"l005_s04_calm"
+
+[node name="Spring2" type="Node2D" parent="."]
+script = ExtResource("4")
+trigger_rect = Rect2(600, 192, 24, 96)
+apply_base = false
+line_color = Color(1, 0.784, 0.239, 1)
+fire_jump_scale = 1.5
+trap_id = &"l005_s04_spring2"
+
+[node name="Legs" type="Node2D" parent="."]
+script = ExtResource("4")
+trap_id = &"l005_s04_legs"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(783, 144)
+script = ExtResource("5")

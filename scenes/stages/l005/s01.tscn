@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l005_s01"
+spawn_point = Vector2(60, 288)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 360, 96), Rect2(360, 336, 48, 48), Rect2(408, 288, 120, 96), Rect2(528, 240, 72, 144), Rect2(648, 240, 192, 144)])
+
+[node name="PitSpikes" type="Node2D" parent="."]
+position = Vector2(360, 324)
+script = ExtResource("3")
+count = 2
+
+[node name="Mirror" type="Node2D" parent="."]
+script = ExtResource("4")
+trigger_rect = Rect2(132, 192, 24, 96)
+fire_reverse = 2
+line_color = Color(0.31, 0.639, 1, 1)
+trap_id = &"l005_s01_mirror"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(783, 240)
+script = ExtResource("5")

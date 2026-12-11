@@ -90,6 +90,7 @@ The tier starts at 1 and gains:
 - +1 if the narrowest window is < 12 f, and another +1 if it is < 8 f;
 - +1 for `low_ceiling` or `combination` tags;
 - +1 when 3+ dangerous trap instances are linked by `fire_with` (Phase 4.1: L003 s05's wall, bridge and pillar).
+- +1 for 1–2 control-rule changes the player must track, +2 for 3 or more (`control_changes`: a non-normal base rule, each trigger line, each toggle line; Phase 4.1, L005). Rules load thinking, not reflex.
 
 Only traps that can hurt count: a `support_only` helper, a fake door without spikes and a hopping door are left out.
 

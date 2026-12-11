@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="4"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l005_s02"
+spawn_point = Vector2(768, 144)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(720, 144, 120, 240), Rect2(600, 168, 72, 216), Rect2(480, 192, 72, 192), Rect2(288, 216, 144, 168), Rect2(0, 240, 216, 144)])
+
+[node name="Reversed" type="Node2D" parent="."]
+script = ExtResource("3")
+reverse_x = true
+trap_id = &"l005_s02_reversed"
+
+[node name="Calm" type="Node2D" parent="."]
+script = ExtResource("3")
+trigger_rect = Rect2(300, 120, 24, 96)
+apply_base = false
+line_color = Color(0.365, 0.827, 0.62, 1)
+fire_reverse = 1
+trap_id = &"l005_s02_calm"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(87, 240)
+script = ExtResource("4")

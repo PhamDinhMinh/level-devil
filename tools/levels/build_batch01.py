@@ -99,6 +99,8 @@ def gd(val):
             return "Array[Vector2]([%s])" % ", ".join(gd(x) for x in val)
         if val and all(isinstance(x, dict) for x in val):
             return "Array[Dictionary]([%s])" % ", ".join(gd(x) for x in val)
+        if val and all(isinstance(x, Path) for x in val):
+            return "Array[NodePath]([%s])" % ", ".join(gd(x) for x in val)
         if val and all(isinstance(x, str) for x in val):
             return "PackedStringArray(%s)" % ", ".join(gd(x) for x in val)
         return "[%s]" % ", ".join(gd(x) for x in val)

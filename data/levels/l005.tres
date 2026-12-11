@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l005_s01"
+index = 1
+name_key = "stage.l005.s01"
+scene = "res://scenes/stages/l005/s01.tscn"
+spawn = Vector2(60, 288)
+difficulty = 3
+teaching_goal = "First control rule: a drawn line swaps left and right; learn it on safe ground first."
+mechanic = &"control_rule"
+tags = PackedStringArray("controls", "reverse", "first_contact", "reading", "direction_reversal")
+par_time_s = 8
+expected_deaths = Vector2i(1, 3)
+solution = PackedStringArray("to 330", "dir 0", "wait 6", "dir r", "hop", "to 440", "dir 0", "wait 6", "dir r", "hop", "to 580", "dir 0", "wait 6", "dir r", "hop", "to 783")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l005_s02"
+index = 2
+name_key = "stage.l005.s02"
+scene = "res://scenes/stages/l005/s02.tscn"
+spawn = Vector2(768, 144)
+difficulty = 3
+teaching_goal = "Reversed from the start, then a calm line flips it back right before the longest gap."
+mechanic = &"control_rule"
+tags = PackedStringArray("controls", "reverse", "timing", "reading", "repeat")
+par_time_s = 8
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("to 740", "dir 0", "wait 6", "dir l", "hop 14", "to 620", "dir 0", "wait 6", "dir l", "hop 14", "to 500", "dir 0", "wait 6", "dir l", "hop 14", "to 296", "dir 0", "wait 6", "dir l", "hop", "to 87")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l005_s03"
+index = 3
+name_key = "stage.l005.s03"
+scene = "res://scenes/stages/l005/s03.tscn"
+spawn = Vector2(60, 288)
+difficulty = 4
+teaching_goal = "The jump button moves the room: press to sink the linked rows, but the last row is not linked."
+mechanic = &"control_rule"
+tags = PackedStringArray("controls", "remap", "timing", "reading", "inversion")
+par_time_s = 9
+expected_deaths = Vector2i(2, 5)
+solution = PackedStringArray("to 160", "dir 0", "jump 4", "wait 16", "dir r", "to 290", "dir 0", "wait 40", "jump 4", "wait 16", "dir r", "to 430", "dir 0", "wait 40", "jump 4", "wait 16", "dir r", "to 590", "dir 0", "wait 6", "dir r", "hop", "to 783")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l005_s04"
+index = 4
+name_key = "stage.l005.s04"
+scene = "res://scenes/stages/l005/s04.tscn"
+spawn = Vector2(48, 288)
+difficulty = 4
+teaching_goal = "Track the jump strength: a spring jump clears the wall but kills under the spiked ceiling."
+mechanic = &"control_rule"
+tags = PackedStringArray("controls", "jump_strength", "low_ceiling", "reading", "inversion", "commit_late")
+par_time_s = 10
+expected_deaths = Vector2i(2, 5)
+solution = PackedStringArray("to 230", "dir 0", "wait 6", "dir r", "hop", "to 395", "dir 0", "grounded", "wait 6", "to 440", "dir 0", "wait 6", "dir r", "hop 10", "to 540", "dir 0", "wait 6", "dir r", "hop 10", "to 680", "dir 0", "wait 6", "dir r", "hop", "to 783")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l005_s05"
+index = 5
+name_key = "stage.l005.s05"
+scene = "res://scenes/stages/l005/s05.tscn"
+spawn = Vector2(48, 288)
+difficulty = 5
+teaching_goal = "Finale: four flip lines, one under spikes and one in mid-air; re-read the cue at every line."
+mechanic = &"control_rule"
+tags = PackedStringArray("controls", "reverse", "finale", "combination", "reading", "momentum")
+par_time_s = 12
+expected_deaths = Vector2i(3, 8)
+solution = PackedStringArray("to 190", "dir 0", "wait 6", "dir r", "hop", "to 360", "dir 0", "wait 6", "dir r", "hop", "to 540", "dir 0", "wait 6", "dir r", "hop", "to 670", "dir 0", "wait 6", "dir r", "hop", "to 807")
+naive_dies = false
+
+[resource]
+script = ExtResource("1_level")
+number = 5
+world = 1
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l005"
+teaching_goal = "The controls themselves are the trap: read the line and the cue, then adapt your hands."
+tags = PackedStringArray("controls", "reverse", "remap", "jump_strength")

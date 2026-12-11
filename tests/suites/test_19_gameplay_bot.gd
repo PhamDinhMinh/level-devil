@@ -167,7 +167,8 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 			if t.can_hurt():
 				ids.append(TrapCatalog.id_of(t))
 		var est := DifficultyEstimator.estimate(sd, ids, narrowest,
-			DifficultyEstimator.chained_threats((pair2[0] as Stage).traps()))
+			DifficultyEstimator.chained_threats((pair2[0] as Stage).traps()),
+			DifficultyEstimator.control_changes((pair2[0] as Stage).traps()))
 		metric("%s_difficulty" % sd.id, "declared D%d, estimate D%d %s" % [sd.difficulty, est.tier, est.why])
 		check(absi(est.tier - sd.difficulty) <= 1, "%s: declared D%d within 1 tier of estimate D%d" % [sd.id, sd.difficulty, est.tier], est.why)
 

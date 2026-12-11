@@ -14,6 +14,7 @@ var hazards: Array[Rect2] = []        ## Always-live hazards (static Spikes).
 var exits: Array[Vector2] = []        ## Door feet points the player must reach (final anchors).
 var traps: Array[TrapBase] = []
 var triggers: Array[Rect2] = []
+var jump_scale_max := 1.0          ## Strongest jump a ControlRule can grant here (L005 spring lines).
 var carries: Array = []               ## [Rect2 from, Rect2 to]: a block carries its rider between tops.
 
 
@@ -44,6 +45,8 @@ func _walk(n: Node, origin: Vector2) -> void:
 		elif c is TrapBase:
 			var t := c as TrapBase
 			traps.append(t)
+			if t is ControlRule:
+				jump_scale_max = maxf(jump_scale_max, maxf((t as ControlRule).jump_scale, (t as ControlRule).fire_jump_scale))
 			for r in t.solid_rects():
 				solids.append(Rect2(r.position + o, r.size))
 			for r in t.after_rects():
@@ -165,7 +168,7 @@ func reachable(from: Vector2, to: Vector2, tuning: PlayerTuning) -> bool:
 				seen[j] = true
 				queue.append(j)
 		var a := surf[i]
-		var v := -tuning.spring_velocity if a.spring else -tuning.jump_velocity
+		var v := -tuning.spring_velocity if a.spring else -tuning.jump_velocity * jump_scale_max
 		for j in surf.size():
 			if seen.has(j):
 				continue
@@ -174,7 +177,7 @@ func reachable(from: Vector2, to: Vector2, tuning: PlayerTuning) -> bool:
 			var dy := b.y - a.y                                              # > 0: b is lower
 			var reach := jump_reach(tuning, v, dy - 4.0)                     # 4 pt clearance
 			if a.spring:
-				reach = maxf(reach, jump_reach(tuning, -tuning.jump_velocity, dy - 4.0))
+				reach = maxf(reach, jump_reach(tuning, -tuning.jump_velocity * jump_scale_max, dy - 4.0))
 			if reach >= 0.0 and gap <= reach:
 				seen[j] = true
 				queue.append(j)
