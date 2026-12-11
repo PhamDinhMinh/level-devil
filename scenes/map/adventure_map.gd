@@ -717,7 +717,7 @@ func select_step(dir: int) -> void:
 func _open_card(n: MapNode) -> void:
 	if card:
 		card.queue_free()
-	card = LevelCard.new().setup(n.level, n.state)
+	card = LevelCard.new().setup(n.level, n.state, use_compact_card(), markers != null and markers.chests.has(n.level))
 	card.play_requested.connect(_play)
 	card.close_requested.connect(deselect)
 	hud.add_child(card)
@@ -758,6 +758,10 @@ func place_card() -> bool:
 		Vector2(right, c.y - sz.y / 2.0), Vector2(left, c.y - sz.y / 2.0),
 		Vector2(c.x - sz.x / 2.0, above), Vector2(c.x - sz.x / 2.0, below),
 	]
+	if card.compact:
+		# Board 43: 12 pt above the node, else below; the side spots stay as fallbacks.
+		var nb0 := map_to_screen_rect(selected.bounds())
+		sides = [Vector2(c.x - sz.x / 2.0, nb0.position.y - 12 - sz.y), Vector2(c.x - sz.x / 2.0, nb0.end.y + 12)] + sides
 	var extra := [
 		Vector2(right, above + sz.y * 0.5), Vector2(right, below - sz.y * 0.5),
 		Vector2(left, above + sz.y * 0.5), Vector2(left, below - sz.y * 0.5),
@@ -794,7 +798,15 @@ func card_soft_obstacles(n: MapNode) -> Array[Rect2]:
 			out.append(map_to_screen_rect(nodes[j].bounds()).grow(4.0))
 	if player_marker and player_marker.visible:
 		out.append(map_to_screen_rect(Rect2(player_marker.position + Vector2(-22, -48), Vector2(44, 48))).grow(4.0))
+	if markers:
+		for lv in markers.chests:    # chests with their badge (Phase 4.1: the compact card hid one)
+			out.append(map_to_screen_rect(markers.chest_rect(lv)).grow(6.0))
 	return out
+
+
+## Compact Level Card on short screens (board 43): every landscape phone is under 400 pt tall.
+func use_compact_card() -> bool:
+	return vp_size().y < LevelCard.COMPACT_BELOW_H
 
 
 func _hits_hud(r: Rect2) -> bool:

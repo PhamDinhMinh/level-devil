@@ -787,3 +787,18 @@ func test_bot_follows_reversed_controls() -> void:
 	check(s.player.global_position.x > x0 - 10.0, "'dir r' moves right again", s.player.global_position.x)
 	bot.release_all()
 	s.free()
+
+
+## Bright Hills far hills (board 46): decor behind the terrain, no collision, the same skyline on
+## every visit of a stage and different skylines between stages.
+func test_background_hills_are_stable_decor() -> void:
+	var a := BackgroundHills.new().setup("l004_s02")
+	var b := BackgroundHills.new().setup("l004_s02")
+	var c := BackgroundHills.new().setup("l005_s03")
+	eq(a.hills, b.hills, "same stage id → same hills")
+	check(a.hills != c.hills, "different stages → different hills")
+	check(a.z_index < 0, "hills draw behind the terrain")
+	eq(a.get_child_count(), 0, "decor only: no bodies or shapes")
+	for h in a.hills:
+		check(h.y >= 120.0, "hill tops stay below the HUD band", h)
+	a.free(); b.free(); c.free()

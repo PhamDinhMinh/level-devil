@@ -43,6 +43,9 @@ func _ready() -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	move_child(bg, 0)
+	var hills := BackgroundHills.new().setup(String(stage_id) if stage_id != &"" else scene_file_path)
+	add_child(hills)
+	move_child(hills, 1)
 	camera = Camera2D.new()
 	camera.name = "Camera"
 	camera.position = WORLD / 2.0

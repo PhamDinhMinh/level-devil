@@ -536,3 +536,37 @@ func test_world_arrows_available_and_banner_untrimmed() -> void:
 		m.queue_free()
 		await frames(1)
 	metric("next_arrow_hidden_positions_of_81", hidden)
+
+
+## Board 43 (Phase 4.1 M6): screens under 400 pt tall get the 272 × 64 compact card with real data,
+## a flat 48 × 48 action tile and no close button; it sits 12 pt above the node (or below) and
+## never covers it. Taller screens keep the full card.
+func test_compact_level_card_on_short_screens() -> void:
+	SaveService.complete_stage(1, 2, 5)
+	var m := await _map(1, Vector2(844, 390))
+	m.select(m.node_of(1))
+	await frames(2)
+	var c := m.card
+	check(c != null and c.compact, "844 × 390 uses the compact card")
+	eq(c.size, LevelCard.COMPACT_SIZE, "compact card is 272 × 64")
+	check(c.close_btn == null, "no close button (tap outside closes)")
+	eq((c.find_child("Title", true, false) as Label).text, "001", "level badge")
+	eq((c.find_child("Status", true, false) as Label).text, tr("card.compact.progress") % [2, 3], "2/5 · resume S3")
+	var bars := c.find_child("StageBars", true, false)
+	eq(bars.get_child_count(), 5, "5 pips")
+	eq((bars.get_child(0) as ColorRect).custom_minimum_size, Vector2(16, 6), "pips are 16 × 6")
+	eq((bars.get_child(2) as ColorRect).color, UiTheme.C.gold, "stage 3 next")
+	eq(c.action_btn.custom_minimum_size, Vector2(48, 48), "48 × 48 play tile")
+	check(c.action_btn.get_meta("label_text").contains("3"), "action keeps the full wording (CONTINUE · STAGE 3)")
+	var sb := c.action_btn.get_theme_stylebox("normal") as StyleBoxFlat
+	check(sb.border_width_bottom == 0 and sb.shadow_size == 0, "flat play tile: no border, no shadow")
+	var nb := m.map_to_screen_rect(m.node_of(1).bounds())
+	check(not m.card_rect().intersects(nb), "compact card never covers its node")
+	check(m.safe_rect().encloses(m.card_rect()), "compact card inside the safe area")
+	m.deselect()
+	m.queue_free()
+	await frames(1)
+	var big := await _map(1, Vector2(1024, 768))
+	big.select(big.node_of(1))
+	await frames(2)
+	check(big.card != null and not big.card.compact, "1024 × 768 keeps the full card")

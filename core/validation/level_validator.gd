@@ -14,7 +14,7 @@ const STAGES_PER_LEVEL := 5
 const SIMILARITY_WARN := 0.8
 ## Gameplay HUD footprint in world pt (pause + level chip, stage pips, deaths + restart), measured
 ## on the 20:9 phone with a small margin. A door or the spawned player under it is unreadable.
-const HUD_RECTS: Array[Rect2] = [Rect2(40, 10, 170, 52), Rect2(340, 14, 170, 36), Rect2(690, 10, 115, 52)]
+const HUD_RECTS: Array[Rect2] = [Rect2(40, 10, 170, 52), Rect2(332, 8, 176, 44), Rect2(690, 10, 115, 52)]
 const HUD_EMBERS := Rect2(100, 48, 90, 34)   ## Ember chip under the level chip (stages with embers).
 
 var issues: Array[Dictionary] = []

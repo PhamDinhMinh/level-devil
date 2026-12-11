@@ -38,14 +38,26 @@ func _ready() -> void:
 	pause_btn = _icon_button("pause", func() -> void: pause_pressed.emit())
 	restart_btn = _icon_button("restart", func() -> void: restart_pressed.emit())
 	level_label = _chip(root, "")
-	progress_box = Kit.vbox(4)
-	progress_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	# Stage progress on a dark chip like the other HUD items (Phase 4.1 QA): dark text straight on
+	# the world vanished over terrain and ceiling slabs (L005 s04 / s05).
+	progress_box = PanelContainer.new()
+	progress_box.name = "Progress"
+	var psb := StyleBoxFlat.new()
+	psb.bg_color = Color(UiTheme.C.ui_surface, 0.92)
+	psb.set_corner_radius_all(8)
+	psb.content_margin_left = 10; psb.content_margin_right = 10
+	psb.content_margin_top = 4; psb.content_margin_bottom = 6
+	progress_box.add_theme_stylebox_override("panel", psb)
 	progress_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var pv := Kit.vbox(4)
+	pv.alignment = BoxContainer.ALIGNMENT_CENTER
+	pv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage_label = Kit.label("", "PixelLabel", HORIZONTAL_ALIGNMENT_CENTER)
-	stage_label.add_theme_color_override("font_color", UiTheme.C.ui_text_dark)
-	progress_box.add_child(stage_label)
+	stage_label.add_theme_color_override("font_color", UiTheme.C.ui_text)
+	pv.add_child(stage_label)
 	pips = StagePips.new()
-	progress_box.add_child(pips)
+	pv.add_child(pips)
+	progress_box.add_child(pv)
 	root.add_child(progress_box)
 	deaths_box = _death_chip()
 	embers_box = _ember_chip()

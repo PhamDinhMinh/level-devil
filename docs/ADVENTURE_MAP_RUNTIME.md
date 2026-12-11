@@ -120,6 +120,13 @@ Tap results:
 - **No** stars, coins or rewards.
 - **Placement:** the first position that fits, trying right, then left, then above, then below the node. Each candidate slides inside the safe area, and none may overlap the node or any HUD element. When nothing fits, the camera eases (no jump) until the node sits in the clear area, where a side position always fits.
 - **Tested:** every card-opening node of W01 and W08 at four aspect ratios (`test_level_card_placement_never_covers_node_or_hud`).
+- **Compact card** (board 43, Phase 4.1): used when the viewport is under 400 pt tall, which means every landscape phone (the base viewport is 844 × 390 with aspect "expand"). It is one 272 × 64 row:
+  - a level badge (gold on a chest level not yet completed);
+  - one status line: `0/5 · new`, `2/5 · resume S3`, `5/5 · best 1:55.0`, `chest · n/5` or `coming soon`;
+  - 16 × 6 pips with 3 pt gaps;
+  - a flat 48 × 48 gold action tile (play / replay icon, or a disabled hourglass).
+  
+  There is no close button: tapping the map outside closes it. It goes 12 pt above the node, else 12 pt below, with the side spots as fallbacks. Neighbour nodes, the Nib marker and chests are soft obstacles. Taller screens (tablets) keep the full card. Tested in `test_compact_level_card_on_short_screens`.
 
 ## Chests, gate, boss
 
