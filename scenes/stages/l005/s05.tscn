@@ -25,6 +25,7 @@ direction = 1
 script = ExtResource("4")
 flip_velocity = true
 line_color = Color(0.31, 0.639, 1, 1)
+line_style = 1
 toggle_triggers = Array[Rect2]([Rect2(134.4, 192, 19.2, 96), Rect2(326.4, 144, 19.2, 96), Rect2(458.4, 120, 19.2, 72), Rect2(708, 96, 19.2, 96)])
 trap_id = &"l005_s05_flips"
 

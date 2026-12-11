@@ -195,6 +195,35 @@ func test_hud_rule_catches_a_covered_door() -> void:
 	check(not v._under_hud(Rect2(48 - 9, 63, 18, 33)), "L002 s03 spawn (48, 96) is clear of the HUD")
 
 
+## Level 005 rule lines (M7 readability fix): colour is never the only cue. Every drawn line has a
+## pattern; one colour always uses the same pattern and two colours never share one, across the
+## whole level, so the five stages teach one consistent language.
+func test_rule_lines_never_rely_on_colour_alone() -> void:
+	var style_of := {}     # colour html → LineStyle
+	var lines := 0
+	for i in range(1, 6):
+		var st: Stage = (load("res://scenes/stages/l005/s%02d.tscn" % i) as PackedScene).instantiate()
+		var stack: Array[Node] = [st]
+		while not stack.is_empty():
+			var n: Node = stack.pop_back()
+			stack.append_array(n.get_children())
+			if n is ControlRule and (n as ControlRule).line_color.a > 0.0:
+				var cr := n as ControlRule
+				var key := cr.line_color.to_html(false)
+				lines += cr.toggle_triggers.size() + (1 if cr.trigger_rect.size != Vector2.ZERO else 0)
+				if style_of.has(key):
+					eq(cr.line_style, style_of[key], "L005 s%02d %s: same pattern as other %s lines" % [i, cr.name, key])
+				else:
+					style_of[key] = cr.line_style
+		st.free()
+	check(lines >= 10, "all L005 rule lines found", lines)
+	eq(style_of.size(), 3, "three line colours (mirror / flip, calm, spring)")
+	var styles := {}
+	for k in style_of:
+		styles[style_of[k]] = true
+	eq(styles.size(), style_of.size(), "every colour has its own pattern %s" % str(style_of))
+
+
 func test_reachability_follows_block_carries() -> void:
 	# L003 s01: the ledge is 120 pt above the floor; only the lift carries Nib up there.
 	var st: Stage = (load("res://scenes/stages/l003/s01.tscn") as PackedScene).instantiate()

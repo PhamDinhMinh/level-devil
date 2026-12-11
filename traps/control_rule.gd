@@ -17,9 +17,19 @@ extends TrapBase
 ##                      same stage (one per trigger line) set it false so they only fire.
 ##   line_color         draws each trigger / toggle line as a fixed vertical band (alpha 0 = none);
 ##                      the lines are part of the level, so they stay drawn after use.
+##   line_style         SOLID · DASHED · BEADS: the line's pattern, so colour is never the only cue
+##                      (colour-blind players). Every style has a 1 pt ink edge (gp_hazard) for
+##                      contrast on sky, hills and terrain. The patterns are abstract on purpose:
+##                      no arrow or chevron hints at what the line does.
 ## Every life starts from the base rule: reset() re-applies it.
 
 enum FireReverse { KEEP, SET_NORMAL, SET_REVERSED, TOGGLE }
+enum LineStyle { SOLID, DASHED, BEADS }
+
+const LINE_DASH := 6.0      ## DASHED: colour segment length (ink gap LINE_GAP between segments)
+const LINE_GAP := 3.0
+const BEAD_STEP := 12.0     ## BEADS: one 6 × 6 bead every BEAD_STEP pt on a 2 pt ink string
+const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour bar
 
 @export var reverse_x := false
 @export var jump_mode: Player.JumpMode = Player.JumpMode.NORMAL
@@ -35,6 +45,7 @@ enum FireReverse { KEEP, SET_NORMAL, SET_REVERSED, TOGGLE }
 @export var show_cue := true
 @export var apply_base := true
 @export var line_color := Color(0, 0, 0, 0)
+@export var line_style: LineStyle = LineStyle.SOLID
 
 var toggle_count := 0
 var remap_count := 0
@@ -157,8 +168,33 @@ func _draw() -> void:
 	if trigger_rect.size != Vector2.ZERO:
 		rects.append(trigger_rect)
 	for r in rects:
-		var x := r.position.x + r.size.x / 2.0
-		draw_rect(Rect2(x - 3, r.position.y, 6, r.size.y), Color(line_color, 0.28))
-		draw_rect(Rect2(x - 1, r.position.y, 2, r.size.y), line_color)
-		draw_rect(Rect2(x - 5, r.position.y, 10, 3), line_color)
-		draw_rect(Rect2(x - 5, r.end.y - 3, 10, 3), line_color)
+		_draw_line(r)
+
+
+## One rule line: soft halo, ink-edged pattern, ink-framed end caps. Integer pixel positions only.
+func _draw_line(r: Rect2) -> void:
+	var ink: Color = UiTheme.C.gp_hazard
+	var x := floorf(r.position.x + r.size.x / 2.0)
+	var y0 := r.position.y
+	var y1 := r.end.y
+	draw_rect(Rect2(x - 4, y0, 8, y1 - y0), Color(line_color, 0.28))
+	match line_style:
+		LineStyle.BEADS:
+			draw_rect(Rect2(x - 1, y0, 2, y1 - y0), ink)
+			var y := y0 + CAP_H + 3.0
+			while y + 6.0 <= y1 - CAP_H - 2.0:
+				draw_rect(Rect2(x - 3, y, 6, 6), ink)
+				draw_rect(Rect2(x - 2, y + 1, 4, 4), line_color)
+				y += BEAD_STEP
+		LineStyle.DASHED:
+			draw_rect(Rect2(x - 2, y0, 4, y1 - y0), ink)
+			var y := y0 + CAP_H + 1.0
+			while y < y1 - CAP_H - 1.0:
+				draw_rect(Rect2(x - 1, y, 2, minf(LINE_DASH, y1 - CAP_H - 1.0 - y)), line_color)
+				y += LINE_DASH + LINE_GAP
+		_:
+			draw_rect(Rect2(x - 2, y0, 4, y1 - y0), ink)
+			draw_rect(Rect2(x - 1, y0 + 1, 2, y1 - y0 - 2), line_color)
+	for cy in [y0, y1 - CAP_H]:
+		draw_rect(Rect2(x - 6, cy, 12, CAP_H), ink)
+		draw_rect(Rect2(x - 5, cy + 1, 10, CAP_H - 2), line_color)

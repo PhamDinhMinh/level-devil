@@ -126,7 +126,7 @@ func test_restart_mid_route_then_solution_clears() -> void:
 ## Timing window: each scripted take-off (a `to X` right before a hop/jump) is moved ±36 pt in
 ## 3 pt steps; the contiguous range around the scripted X that still clears is the window.
 func test_timing_windows_and_difficulty_estimate() -> void:
-	if "--realtime" in OS.get_cmdline_user_args():
+	if "--mode=realtime" in OS.get_cmdline_user_args():   # tools/run_tests.sh --realtime passes --mode=realtime
 		# Deterministic only in fixed step; in real time it would take ~45 min of game time.
 		metric("timing_windows", "skipped in --realtime (measured in the fixed-step run)")
 		check(true, "timing windows are measured in the fixed-step run")

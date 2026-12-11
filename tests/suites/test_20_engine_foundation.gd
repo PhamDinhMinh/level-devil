@@ -283,6 +283,17 @@ func test_hidden_platform_reveals_on_contact() -> void:
 	s.reset_stage()
 	await frames(2)
 	check(h.revealed, "keep_revealed: stays visible after a death")
+	s.restart()
+	await frames(2)
+	check(not h.revealed and not h._vis.visible, "keep_revealed: an active Restart Stage hides it again")
+	await run_to(s.player, 230)
+	hold_dir(0)
+	await frames(5)
+	check(h.revealed, "keep_revealed: found again after the restart")
+	h.reveal = HiddenPlatform.Reveal.ALWAYS
+	s.restart()
+	await frames(2)
+	check(h.revealed, "reveal ALWAYS: still visible after a Restart Stage")
 
 
 func test_hidden_platform_vanish_and_move() -> void:

@@ -26,6 +26,7 @@ script = ExtResource("4")
 trigger_rect = Rect2(156, 192, 24, 96)
 apply_base = false
 line_color = Color(1, 0.784, 0.239, 1)
+line_style = 2
 fire_jump_scale = 1.5
 trap_id = &"l005_s04_spring1"
 
@@ -34,6 +35,7 @@ script = ExtResource("4")
 trigger_rect = Rect2(336, 60, 24, 84)
 apply_base = false
 line_color = Color(0.365, 0.827, 0.62, 1)
+line_style = 0
 fire_jump_scale = 1
 trap_id = &"l005_s04_calm"
 
@@ -42,6 +44,7 @@ script = ExtResource("4")
 trigger_rect = Rect2(600, 192, 24, 96)
 apply_base = false
 line_color = Color(1, 0.784, 0.239, 1)
+line_style = 2
 fire_jump_scale = 1.5
 trap_id = &"l005_s04_spring2"
 

@@ -2,7 +2,8 @@ extends Node
 ## Debug trace of a bot solution on one stage (fixed 60 fps, real input via SolutionBot):
 ##   godot --headless --path . res://tools/levels/trace_solution.tscn --fixed-fps 60 -- \
 ##     --stage=1,5 [--solution="to 50|hop|to 125"] [--every=10] [--inputs=1] [--pause_at=F]
-## --inputs prints the bot's real input changes as a QaPlay script (device replay of the route).
+## --inputs prints the bot's real input changes as a QaPlay script (device replay of the route), ending
+## with a wait up to the frame the run ended, so the replay holds its last inputs until the exit.
 ## Prints the player's feet position every N frames (--every, default 10) and the result. Without --solution the StageDef's own solution is used.
 
 var _embers := 0   ## Embers collected in the current life.
@@ -38,6 +39,11 @@ func _ready() -> void:
 	s.respawned.connect(func(_s: Stage, _ms: float) -> void: _embers = 0)
 	var bot := SolutionBot.new(get_tree(), s)
 	var r := await bot.run(lines)
+	if args.has("inputs"):
+		# Final line: hold the last inputs until the frame the run ended (a single "press right"
+		# route would otherwise be released by the replay tail long before the exit).
+		var tail := Engine.get_physics_frames() - _in_last
+		print("INPUTS ", "|".join(_in_out + (PackedStringArray(["wait %.3f" % (tail / 60.0)]) if tail > 0 else PackedStringArray())))
 	var p := s.player
 	print("RESULT ok=%s cleared=%s deaths=%d failed_at=%d (%s) reason=%s frames=%d feet=(%.1f, %.1f) embers=%d/%d" % [r.ok, r.cleared,
 		bot.deaths, r.failed_at, lines[r.failed_at] if r.failed_at >= 0 else "-", r.reason, r.frames, p.global_position.x, p.global_position.y,
@@ -53,11 +59,15 @@ func _tick(s: Stage, every: int) -> void:
 		print("   f%-5d (%.1f, %.1f) floor=%s" % [Engine.get_physics_frames(), p.global_position.x, p.global_position.y, p.is_on_floor()])
 
 
+var _in_out := PackedStringArray()
+var _in_last := 0
+
+
 func _inputs() -> void:
 	var names := {"move_left": "left", "move_right": "right", "jump": "space"}
 	var held := {}
-	var out := PackedStringArray()
-	var last := Engine.get_physics_frames()
+	var out := _in_out
+	_in_last = Engine.get_physics_frames()
 	while true:
 		await get_tree().physics_frame
 		for a in names:
@@ -66,9 +76,9 @@ func _inputs() -> void:
 				continue
 			held[a] = on
 			var f := Engine.get_physics_frames()
-			if f > last:
-				out.append("wait %.3f" % ((f - last) / 60.0))
-				last = f
+			if f > _in_last:
+				out.append("wait %.3f" % ((f - _in_last) / 60.0))
+				_in_last = f
 			out.append(("press " if on else "release ") + String(names[a]))
 		print("INPUTS ", "|".join(out))
 

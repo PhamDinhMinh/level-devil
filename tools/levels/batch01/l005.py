@@ -16,11 +16,16 @@ GOLD = Raw("Color(1, 0.784, 0.239, 1)")    # spring lines (UiTheme gold)
 
 SET_NORMAL, SET_REVERSED = 1, 2
 JUMP_NORMAL, JUMP_REMAP = 0, 2
+# Line pattern per colour (ControlRule.LineStyle), so colour is never the only cue:
+# blue mirror / flip lines dashed, green calm lines solid, gold spring lines beads.
+SOLID, DASHED, BEADS = 0, 1, 2
 
 
 def line(name, rect, color, **kw):
     """A trigger-only rule line (the stage's base rule lives in another ControlRule)."""
-    props = {"script": "control_rule", "trigger_rect": rect, "apply_base": False, "line_color": color}
+    style = {id(BLUE): DASHED, id(GOLD): BEADS}.get(id(color), SOLID)
+    props = {"script": "control_rule", "trigger_rect": rect, "apply_base": False, "line_color": color,
+             "line_style": style}
     props.update(kw)
     return ("trap", name, props)
 
@@ -41,7 +46,8 @@ STAGES = [
         "nodes": [
             ("spikes", "PitSpikes", {"position": v(360, 324), "count": 2}),
             ("trap", "Mirror", {"script": "control_rule", "trigger_rect": tr(5.5, 8, 1, 4),
-                                "fire_reverse": SET_REVERSED, "line_color": BLUE}),
+                                "fire_reverse": SET_REVERSED, "line_color": BLUE,
+                                "line_style": DASHED}),
             ("exit", "Exit", {"position": v(783, 240)}),
         ],
         "def": {
@@ -129,7 +135,7 @@ STAGES = [
                    tr(31, 8, 4, 8)],
         "nodes": [
             ("spikes", "CeilingSpikes", {"position": v(432, 96), "count": 3, "direction": "d"}),
-            ("trap", "Flips", {"script": "control_rule", "flip_velocity": True, "line_color": BLUE,
+            ("trap", "Flips", {"script": "control_rule", "flip_velocity": True, "line_color": BLUE, "line_style": DASHED,
                                "toggle_triggers": [tr(5.6, 8, 0.8, 4), tr(13.6, 6, 0.8, 4), tr(19.1, 5, 0.8, 3),
                                                    tr(29.5, 4, 0.8, 4)]}),
             ("exit", "Exit", {"position": v(807, 192)}),

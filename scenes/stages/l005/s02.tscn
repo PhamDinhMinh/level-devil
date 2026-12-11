@@ -24,6 +24,7 @@ script = ExtResource("3")
 trigger_rect = Rect2(300, 120, 24, 96)
 apply_base = false
 line_color = Color(0.365, 0.827, 0.62, 1)
+line_style = 0
 fire_reverse = 1
 trap_id = &"l005_s02_calm"
 

@@ -25,6 +25,7 @@ script = ExtResource("4")
 trigger_rect = Rect2(132, 192, 24, 96)
 fire_reverse = 2
 line_color = Color(0.31, 0.639, 1, 1)
+line_style = 1
 trap_id = &"l005_s01_mirror"
 
 [node name="Exit" type="Node2D" parent="."]
