@@ -6,11 +6,12 @@
 | **2 · Core Prototype** | Godot project, player controller, Stage/Trap framework, Level 001 (5 stages) playable, HUD, instant respawn, save, settings, EN/VI, automated tests | **Done on desktop**. Merged into `main` on 2026-12-10. See [PHASE_2_IMPLEMENTATION_REPORT.md](PHASE_2_IMPLEMENTATION_REPORT.md) |
 | **2.1 · Review, polish & flat UI** | Code review fixes (player/trap tween lifecycle, save hardening, runner modals and Back, active play time), Stage 03 take-off window, flat UI in Godot and Pencil, cold-start instrumentation, long-session QA | **Done**, merged into `main` on 2026-12-10. One Android phone used for smoke QA. See [PHASE_2_1_REVIEW_REPORT.md](PHASE_2_1_REVIEW_REPORT.md) |
 | **3 · Meta & UI** | Navigation, Splash → Main Menu, World Overview, Adventure Map (JSON-driven, 10 worlds / 200 nodes), Level Card, progression and World Complete, tabbed Settings, language picker, app icon (1B approved and applied) | **Implementation complete.** Merged into `main` on 2026-12-10, tag `phase-3-complete`. QA and artwork items are deferred (see [Phase 3 deferred items](#phase-3-deferred-items)). See [PHASE_3_IMPLEMENTATION_REPORT.md](PHASE_3_IMPLEMENTATION_REPORT.md) |
-| **4.0 · Gameplay research, trap engine & level pipeline** | Reference research on the phone, trap engine v2 (+6 traps, catalog), level / stage schema v2, validator and tools, solution bot, D1–D7 difficulty, Pencil production templates (board 36), World 01 content plan (95 stage concepts), engine-issue reproductions, Android QA | **Done on branch `feat/level-production-foundation`, waiting for the user's review.** Not merged into `main`. See [PHASE_4_0_IMPLEMENTATION_REPORT.md](PHASE_4_0_IMPLEMENTATION_REPORT.md) |
-| 4.1 · Batch 1: Level 001–005 | **Workflow (user, 2026-12-10):** <br>1. play every stage of reference L1–L5 on the phone (25 stages if 5 per level; 19 still to do);<br>2. analyse each stage;<br>3. propose an upgraded version of each;<br>4. design 25 new stages in Pencil for **approval**;<br>5. build in Godot only after approval;<br>6. automated tests plus a phone playtest;<br>7. polish, commit, push.<br>Level 001 is fully redesigned (the current one is a prototype). First task: better ADB control and observation tools | **Done on branch `feat/world-01-batch-01`, waiting for the user's review** (2026-12-11). 25 stages built from the approved designs, final QA on the phone. Reports: [PHASE_4_1_IMPLEMENTATION_REPORT.md](PHASE_4_1_IMPLEMENTATION_REPORT.md), [PHASE_4_1_TEST_REPORT.md](PHASE_4_1_TEST_REPORT.md), [PHASE_4_1_PERFORMANCE_REPORT.md](PHASE_4_1_PERFORMANCE_REPORT.md). Not merged into `main` |
-| 4.2 · Batch 2: Level 006–010 | Same workflow with reference L6–L10 | Not started |
+| **4.0 · Gameplay research, trap engine & level pipeline** | Reference research on the phone, trap engine v2 (+6 traps, catalog), level / stage schema v2, validator and tools, solution bot, D1–D7 difficulty, Pencil production templates (board 36), World 01 content plan (95 stage concepts), engine-issue reproductions, Android QA | **Done and approved by the user (2026-12-11).** Tag `phase-4.0-complete`; merged into `main` together with Phase 4.1 (fast-forward, 2026-12-11). See [PHASE_4_0_IMPLEMENTATION_REPORT.md](PHASE_4_0_IMPLEMENTATION_REPORT.md) |
+| **4.1 · Batch 1: Level 001–005** | **Workflow (user, 2026-12-10):** <br>1. play every stage of reference L1–L5 on the phone;<br>2. analyse each stage;<br>3. propose an upgraded version of each;<br>4. design 25 new stages in Pencil for **approval**;<br>5. build in Godot only after approval;<br>6. automated tests plus a phone playtest;<br>7. polish, commit, push.<br>Level 001 is fully redesigned (the current one is a prototype). First task: better ADB control and observation tools | **Done and approved by the user (2026-12-11).** 25 stages built from the approved designs, final QA on the phone. Merged into `main` (fast-forward), tag `phase-4.1-complete`. Open polish items: [WORLD_01_POLISH_BACKLOG.md](WORLD_01_POLISH_BACKLOG.md). Reports: [PHASE_4_1_IMPLEMENTATION_REPORT.md](PHASE_4_1_IMPLEMENTATION_REPORT.md), [PHASE_4_1_TEST_REPORT.md](PHASE_4_1_TEST_REPORT.md), [PHASE_4_1_PERFORMANCE_REPORT.md](PHASE_4_1_PERFORMANCE_REPORT.md) |
+| 4.2 · Batch 2: Level 006–010 | Same workflow with reference L6–L10; QA per the [QA strategy](#qa-strategy-from-phase-42) | Not started (starts only when the user asks) |
 | 4.3 · Batch 3: Level 011–015 | Same workflow with reference L11–L15 | Not started |
-| 4.4 · Batch 4: Level 016–020 | Same workflow with reference L16–L20; World 01 artwork, audio, Control Layout editor / Quick Settings planned alongside the batches | Not started |
+| 4.4 · Batch 4: Level 016–020 | Same workflow with reference L16–L20 | Not started |
+| 4.5 · World 01 QA & polish | Full World 01 QA (world-level tier of the [QA strategy](#qa-strategy-from-phase-42): full real-time suite, 20-minute soak, 100+ death stress, performance, memory leaks, full regression); gameplay polish and the [World 01 polish backlog](WORLD_01_POLISH_BACKLOG.md) (P1 items first); Pencil ↔ Godot sync of every World 01 stage; final World 01 artwork. Audio and the Control Layout editor / Quick Settings land here unless done during the batches | Not started |
 | 5 · Scale-out | Worlds 02–10 content (levels 021–200), remaining locales, tablet assets | Not started |
 | 6 · Release prep | Store assets, package / bundle ID decision, privacy, performance and device QA (**real multi-device testing is mandatory before any production release**, see [Deferred items](#phase-3-deferred-items)) | Not started |
 
@@ -59,15 +60,15 @@ Phase 3 is complete as implementation. These items are deferred, not done:
 
 | Area | Item | Planned |
 |---|---|---|
-| QA | Human playtest of Level 001 and the menu / map flow (debug APK) | before or early in Phase 4 |
+| QA | Human playtest of World 01 (Levels 001–020) and the menu / map flow (debug APK); first targets are the P2 items in [WORLD_01_POLISH_BACKLOG.md](WORLD_01_POLISH_BACKLOG.md) | Phase 4.5 |
 | QA | **Mandatory before production release:** real multi-device testing (at least a 16:9 phone, a tall 21:9 phone, a 4:3 tablet and a low-end device), plus release-build and store QA. Up to Phase 4.1 only one phone (CPH1933, 20:9, debug build) was used; other screen sizes were covered by automated layout tests only (accepted by the user for Phase 4.1) | Phase 6 |
 | QA | Thermals, release cold start (device frame times during map drags measured in Phase 4.0: p99 ≤ 17.3 ms, see [PHASE_4_0_PERFORMANCE_REPORT.md](PHASE_4_0_PERFORMANCE_REPORT.md)) | Phase 6 |
 | QA | Level Card covering a neighbour node or the marker: reduced in Phase 4.0 (157 → 74 of 160 cases, 0 on 4:3); **short screens now use the Compact Level Card (Phase 4.1 M6)**. Controls tab needs a scroll on 390 pt-high screens | Controls tab: later |
 | QA | Engine Control growth (≈ 30–40 B per Control ever created, Godot 4.7.2; reproduced in `tools/repro/control_growth`); desktop data dir shared by debug and release | watch / upstream |
 | QA | Headless-only engine messages (`Parameter "t" is null`, dummy texture RID, ObjectDB token at exit): **investigated in Phase 4.0**, engine bugs reproduced without project code (`tools/repro/`), no failed checks. See [PHASE_4_0_PERFORMANCE_REPORT.md](PHASE_4_0_PERFORMANCE_REPORT.md) | watch / upstream |
-| Artwork | Final map art. `art/maps/*` are AI placeholders, internal prototype only, not for store or marketing | W01–W02 in Phase 4, W03–W10 in Phase 5 |
+| Artwork | Final map art. `art/maps/*` are AI placeholders, internal prototype only, not for store or marketing | W01 in Phase 4.5, W02–W10 in Phase 5 |
 | Artwork | Store listing art (screenshots, feature graphic). The app icon itself is final (1B) | Phase 6 |
-| Design | Hold-to-reset, Control Layout editor, Quick Settings sheet (boards 26, 28) | Phase 4 |
+| Design | Hold-to-reset, Control Layout editor, Quick Settings sheet (boards 26, 28) | Phase 4.5 at the latest |
 | Release | Package / bundle ID, release keystore and signing (never committed) | Phase 6 |
 
 ## Phase 4 entry criteria
@@ -75,8 +76,8 @@ Phase 3 is complete as implementation. These items are deferred, not done:
 - [x] Phase 2 and Phase 3 merged into `main` (2026-12-10, tag `phase-3-complete`).
 - [x] Icon approved (1B, 2026-12-10).
 - [x] The user asks to start Phase 4 (Phase 4.0 spec, 2026-12-10).
-- [ ] Map art production approach and licence agreed.
-- [ ] Human playtest of Level 001 and the menu / map flow.
+- [ ] Map art production approach and licence agreed (moved to Phase 4.5, with the final World 01 artwork).
+- [ ] Human playtest of Level 001 and the menu / map flow (moved to Phase 4.5, see the polish backlog).
 
 ## Phase 4.0 exit status
 
@@ -90,22 +91,22 @@ Phase 3 is complete as implementation. These items are deferred, not done:
 - [x] Phase 3 engine-error report: [PHASE_4_0_PERFORMANCE_REPORT.md](PHASE_4_0_PERFORMANCE_REPORT.md).
 - [x] Commits pushed per milestone on `feat/level-production-foundation`.
 - [x] Pencil file saved in the app (Cmd+S, 2026-12-10) and committed with board 36.
-- [ ] User review of Phase 4.0; palette option chosen; go-ahead for Phase 4.1.
+- [x] User review of Phase 4.0: approved 2026-12-11 (palette C Bright Hills chosen at the Phase 4.1 Design Gate; Phase 4.1 started 2026-12-10).
 
 ## Phase 4.1 entry criteria
 
 - [x] Strategy set by the user (2026-12-10): batches of 5 levels, Research → Design → Implementation → QA. Details: [REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §0, plan: [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md) (all concepts are drafts).
-- [ ] Phase 4.0 reviewed by the user.
+- [x] Phase 4.0 reviewed and approved by the user (2026-12-11).
 - [x] The user asks to start Phase 4.1 (batch 1 research started on `feat/world-01-batch-01`).
 
 ## Phase 4.1 gates (batch 1)
 
 - [x] ADB control and observation tools improved (on-device key timing, faster timestamped capture, attempt log).
 - [x] All stages of reference L1–L5 played and recorded. None skipped or assumed; any stage that is too hard is escalated to the user.
-- [x] Per-stage analysis and upgrade proposals written ([BATCH_01_RESEARCH_REPORT.md](BATCH_01_RESEARCH_REPORT.md)); **user review pending**.
+- [x] Per-stage analysis and upgrade proposals written ([BATCH_01_RESEARCH_REPORT.md](BATCH_01_RESEARCH_REPORT.md)); reviewed at the Research Gate.
 - [x] Research Gate approved by the user (2026-12-10): 1:1 themes, batch 1 curve (001 D1–D2 … 005 D3–D5), re-checks of L4 S3 and L5 S5 done, totals reconciled. Checkpoint tag `batch-01-research-gate`.
 - [x] Engine foundation: `moving_block`, `hidden_platform`, `pickup`, `control_rule` with test fixtures (suite 20); global player physics unchanged; full suite green.
-- [x] Compact Level Card (board 43) and World 01 palette A / B / C (board 42) exported for the user's choice. Palette **not chosen**.
+- [x] Compact Level Card (board 43) and World 01 palette A / B / C (board 42) exported for the user's choice. Palette C chosen later at the Design Gate.
 - [x] 25 stages designed in Pencil (boards 37.0–41.5): layout, BEFORE / TRIGGERED / AFTER, zones, chain, solution, wrong moves, upgrade, D tier, timing window. Screenshots in `design/screenshots/batch01/`; summary and open points in [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md) § Batch 1 final designs. Old Level 001 boards 29–33 are marked SUPERSEDED.
 - [x] First Design Gate review (2026-12-10):
   - **Nib:** the official sprite is restored on every board (board 44) and approved by the user.
@@ -119,4 +120,39 @@ Phase 3 is complete as implementation. These items are deferred, not done:
 - [x] Phone playtest per level (M1–M5) and final QA on the phone (M7: 25 / 25 stages, 149-death soak, frame time, memory, logcat on the M6 build; final APK re-checked: Restart Stage on 004 · 2 / 004 · 4, Level 001, Level 005, 56-death soak); save compatible (schema v3 keeps Level 001 completion).
 - [x] M7 fixes approved by the user (2026-12-11): Restart Stage hides found stones; replay tool tail; Level 005 rule lines readable without colour (pattern, ink edge, caps; Pencil boards 41.1–41.5 and 47 in sync).
 - [x] Polished (M6: Compact Level Card, background hills, HUD chip), committed and pushed per milestone.
-- [ ] User review of Phase 4.1; merge decision. Phase 4.2 starts only when the user asks.
+- [x] User review of Phase 4.1: approved 2026-12-11, no re-run of the full real-time or soak tests required. Polish items recorded in [WORLD_01_POLISH_BACKLOG.md](WORLD_01_POLISH_BACKLOG.md).
+- [x] Merged into `main` by fast-forward (Phase 4.0 and 4.1 together), full fixed suite and validator re-run on `main`, tag `phase-4.1-complete`.
+- [ ] Phase 4.2 starts only when the user asks.
+
+## QA strategy from Phase 4.2
+
+Approved by the user at the Phase 4.1 closeout (2026-12-11). Quality is not lowered: **every stage is still played by hand on the phone**. What changes is how often the long automated runs are repeated.
+
+| Cadence | Required |
+|---|---|
+| **Every level** | `validate_levels` (0 errors); solution bot for the level (suite 19 filtered to the level); targeted tests for the traps and mechanics it uses (suites 20 / 21 filtered); all 5 stages played by hand on the phone (intended route, wrong moves, death / respawn, memory marks, Restart Stage, pause) |
+| **Every batch (5 levels)** | Full fixed-step suite; regression tests for everything the batch touched; quick FPS / RAM check on the phone (one SurfaceFlinger window in play, PSS over a short death soak, one cold start); short batch report |
+| **Every world (20 levels)** | Full real-time suite; 20-minute soak; stress test with 100+ deaths on the phone; performance and memory-leak check; full regression; world report. For World 01 this is Phase 4.5 |
+| **Immediately, on any change to the engine, physics, save or lifecycle** | The deep tests for that area, whatever the cadence: real-time timing and margin tests (physics, traps), save fault and migration tests (save), lifecycle, pause and memory trend tests (lifecycle), plus a short soak if memory could be affected |
+
+Rules:
+
+- **Do not re-run long tests for changes that cannot affect what they test.** Layout, colour or stage-data changes that leave the tested function alone need the validator, the affected level's bot and a phone check, not a full real-time run or a soak.
+- **Never skip the hand play of each stage** on the phone, and never relax an assertion to save time.
+- **Report every test as PASS, FAIL, SKIP, TIMEOUT or NOT RUN.**
+  - A skipped test is never counted as passed.
+  - A run cut by a time limit lists the tests it did not reach as NOT RUN.
+  - A test stopped by the timeout is TIMEOUT, not FAIL.
+- **Track the time of every suite.** Each report lists the wall time per suite. A suite that takes more than 1.5 × its last recorded time, or more than 10 minutes in fixed step, is flagged and explained in the report.
+
+**Test runner work (to build before the first Phase 4.2 level is tested):** the runner must scale to 200 levels / 1,000 stages without replaying everything in real time.
+
+- **Filters on top of `--suite` / `--test`:**
+  - `--world=01`;
+  - `--level=006` or `--level=006-010`;
+  - `--batch=2`;
+  - `--trap=moving_block,control_rule`.
+  - Stage-driven suites (18, 19, 21) only run the matching stages. Trap tests run only for the matching traps.
+- **Status per test** in the JSON report and the summary line: `pass`, `fail`, `skip`, `timeout`, `not_run`. A run that hits its time limit still writes the report, with the remaining tests as `not_run`.
+- **Per-suite wall time** in the report, compared with the previous report of the same name, and a warning line for unusually slow suites.
+- **Real-time mode honoured everywhere:** tests that are deterministic only in fixed step skip themselves in real time (the `--mode=realtime` check fixed in Phase 4.1), and report SKIP.

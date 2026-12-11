@@ -74,6 +74,7 @@ Notes:
   - Narrowest designed window: 14 f, in L004 s01/s05, L003 s04 and L005 s02.
   - Most windows are 20 f or more.
   - None is below the D-tier floors in the table above.
+  - **Built exception (Phase 4.1):** L003 s04 was built with dodge windows of about 10 f and 12 f (build tuning, bot-verified). That is below the approved 14 f. It is tracked as P1 item W01-001 in [WORLD_01_POLISH_BACKLOG.md](WORLD_01_POLISH_BACKLOG.md) and must be raised to ≥ 14 f in Phase 4.5.
 - **Peak.** Only L005 s05 reaches D5. That is the top of the 005 range; nothing reaches D6.
 - **Estimator.** Built stages must still pass the estimator check. The declared tiers here are design targets.
 - **Surprise budget** (troll-first warning rule, 2026-12-10):

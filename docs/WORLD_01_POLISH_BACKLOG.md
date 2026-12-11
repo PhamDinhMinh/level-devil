@@ -1,0 +1,155 @@
+# World 01 Polish Backlog
+
+Open gameplay, design-sync and technical items found while building World 01. Created at the Phase 4.1 closeout (2026-12-11) from [PHASE_4_1_IMPLEMENTATION_REPORT.md](PHASE_4_1_IMPLEMENTATION_REPORT.md) §6 and [PHASE_4_1_PERFORMANCE_REPORT.md](PHASE_4_1_PERFORMANCE_REPORT.md).
+
+**Nothing in this list is implemented yet.** The closeout only records the items. Gameplay changes are made in Phase 4.5 (Full World 01 QA and polish), unless an item has an earlier deadline. Batches 4.2–4.4 add their own items here.
+
+**Priority**
+
+| Priority | Meaning |
+|---|---|
+| **P1** | Breaks an approved rule, or blocks reuse of a mechanic. It must be fixed by its deadline. |
+| **P2** | Readability or fairness risk. Confirm with a human playtest, then fix or close. |
+| **P3** | Cosmetic, a missing feature, or a technical watch item. |
+
+**Status values:** Open · In progress · Fixed (commit) · Closed (decision recorded).
+
+## Summary
+
+| ID | Stage / area | Issue | Priority | Deadline | Status |
+|---|---|---|---|---|---|
+| W01-001 | L003 S4 Ride and Dodge | Dodge windows ≈ 10 f and 12 f, below the approved 14 f minimum | **P1** | Phase 4.5 | Open |
+| W01-002 | L005 S5 Flip Lines | Holding a direction overrides the flip's velocity reversal | **P1** | Before any stage reuses flip lines; Phase 4.5 at the latest | Open |
+| W01-003 | L001 S2 Landing Lies | Tight take-off from the cracking ledge B | P2 | Phase 4.5 (human playtest) | Open |
+| W01-004 | L002 S5 Tide | Is the sinking step readable? | P2 | Phase 4.5 (human playtest) | Open |
+| W01-005 | L004 S2 Ember Bridge | Is the decay rhythm readable? | P2 | Phase 4.5 (human playtest) | Open |
+| W01-006 | L005 S2 Off-beat | Jump button covers Nib's feet at the spawn | P2 | Phase 4.5 | Open |
+| W01-007 | Pencil ↔ Godot | 6 stages with build deviations not drawn back into Pencil | P2 | Phase 4.5 | Open |
+| W01-008 | Compact Level Card | No stage list | P3 | Phase 4.5 (design decision) | Open |
+| W01-009 | Startup / engine | 100 ms startup frame; engine memory warnings | P3 | Watch every batch; decide in Phase 4.5 | Open |
+
+## Items
+
+### W01-001 · L003 S4 Ride and Dodge — dodge windows below the minimum · P1
+
+- **Issue.**
+  - The two ceiling clusters drop as Nib passes under them on the moving block.
+  - The player dodges by walking against the ride. The windows are about **10 f and 12 f** (positions-only model, then bot-verified).
+  - The approved minimum for World 01 is **14 f** ([WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md), board 39.4).
+  - The windows came from build tuning: the drop zones moved ahead of the clusters so the spikes would hit a still rider (see the comment in `tools/levels/batch01/l003.py`).
+- **Fix direction.** Widen both windows to at least 14 f, without making a still rider safe. Options, in this order:
+  1. Lengthen the shake (0.35 s now) or slow the fall, so a walking rider gets more frames.
+  2. Move each drop zone half a tile, keeping it ahead of its cluster.
+  3. Slow the block's ride.
+  - Keep the read of board 39.4 (walk against the ride). Keep D4.
+- **Acceptance criteria.**
+  - [ ] Both dodge windows are ≥ 14 f, measured with the bot's window search in fixed step and recorded in the stage comment.
+  - [ ] Standing still on the block still dies (declared wrong move in suite 21).
+  - [ ] The intended solution clears (suite 19); the D-estimate stays within one tier of D4.
+  - [ ] The validator shows 0 errors; the spikes still start below the HUD band.
+  - [ ] Played by hand on the phone: the dodge reads as fair after one death.
+  - [ ] [DIFFICULTY_SYSTEM.md](DIFFICULTY_SYSTEM.md) and board 39.4 match the final numbers.
+
+### W01-002 · L005 S5 Flip Lines — held input cancels the flip · P1
+
+- **Issue.**
+  - A flip line swaps left / right and reverses the current speed (a short back-slide).
+  - If the player holds a direction through the line, the held input sets the velocity again on the next frame, so the back-slide does not happen.
+  - The stage is still fair and clears, and it is not used as a wrong move. But for players who hold, the trap is softer than the board shows.
+  - Any later stage that reuses flip lines would inherit this.
+- **Fix direction.**
+  - In `control_rule`, make the reversal win over held input for a short, fixed time after the flip (for example 6–10 frames), or apply it as an impulse that input cannot cancel at once.
+  - Keep it per stage. **Do not change global player physics** (`PlayerTuning`).
+  - Then decide whether "hold through the line" becomes a declared wrong move.
+- **Acceptance criteria.**
+  - [ ] A unit test in suite 20: holding a direction through a flip line produces the back-slide (velocity sign changes for the designed number of frames).
+  - [ ] L005 S5's intended solution clears; its D-estimate stays D5.
+  - [ ] Other control rules (reverse, jump remap, jump strength) and Levels 001–004 are unchanged: suites 19–21 pass.
+  - [ ] Played by hand on the phone, with and without holding.
+  - [ ] Done before a Phase 4.2–4.4 stage uses flip lines; such a stage's design must reference this item.
+
+### W01-003 · L001 S2 Landing Lies — tight take-off · P2
+
+- **Issue.** The hop from the cracking ledge B to the top needs the take-off after the landing. The open-loop phone replay missed it twice (about 45 pt early) before clearing. The real-time margin test `03_traps.test_margin_s02_platform_takeoff_window` passes, but this is a D1 stage early in the game.
+- **Fix direction.** Human playtest first, with at least 3 players who have not seen the stage. If more than one player dies there more than twice, widen the window (ledge B height or crack timing) without changing the troll.
+- **Acceptance criteria.**
+  - [ ] Playtest notes recorded (players, deaths at this jump).
+  - [ ] Either closed with a recorded decision, or fixed with the margin test updated and still passing.
+  - [ ] The stage stays D1; suites 03, 19 and 21 pass.
+
+### W01-004 · L002 S5 Tide — sinking step readability · P2
+
+- **Issue.** A build deviation: the step next to the fake door sinks flush while the spike tide passes, then rises again for the way up. Without it, standing on the step would skip the designed shelter. New players may not notice the step sinking, or may read its return as a new trap.
+- **Fix direction.** Human playtest. If it is misread, add a short tell (a shake or dust before sinking, a memory mark after) using existing trap features. Do not change the timing.
+- **Acceptance criteria.**
+  - [ ] Playtest: players understand the step after at most one death there.
+  - [ ] Any tell follows Troll First, Fair Second (no warning before the first trigger).
+  - [ ] Suites 19 and 21 pass; board 38.5 is updated (see W01-007).
+
+### W01-005 · L004 S2 Ember Bridge — decay rhythm readability · P2
+
+- **Issue.** Five hidden stones vanish in order: the first 1.2 s after the first landing, then one every 0.85 s. The embers mark the stones. The rhythm is the whole stage. First-time players may not read the embers as markers in time, and the stage could become memorisation.
+- **Fix direction.** Human playtest. If needed, give the next stone's ember a short pulse before its stone becomes stable, or slow the first step. Keep D3.
+- **Acceptance criteria.**
+  - [ ] Playtest: most players clear within the declared 1–3 deaths.
+  - [ ] Found stones are still kept through a death and hidden by Restart Stage (suite 20).
+  - [ ] Suites 19–21 pass.
+
+### W01-006 · L005 S2 Off-beat — jump button over Nib · P2
+
+- **Issue.** Nib spawns at the right edge (x 768). For the first second, the jump button ring is drawn over Nib's feet. The validator's HUD rules only check doors and spawns against the top HUD, not the touch controls.
+- **Fix direction.**
+  - Move the spawn left, or mirror the stage start, keeping the beat distances.
+  - Or extend the validator with a `SPAWN_UNDER_TOUCH_CONTROLS` rule using the touch control footprint measured on the phone, and fix every stage it reports.
+- **Acceptance criteria.**
+  - [ ] On the phone, Nib is fully visible at the spawn of 005 · 2.
+  - [ ] If the validator rule is added: it runs over all levels and reports 0 errors.
+  - [ ] Suites 18, 19 and 21 pass; the "old beat" wrong move still dies.
+
+### W01-007 · Pencil ↔ Godot sync for 6 stages · P2
+
+- **Issue.** Six stages were adjusted during the build and the Pencil boards still show the approved originals ([PHASE_4_1_IMPLEMENTATION_REPORT.md](PHASE_4_1_IMPLEMENTATION_REPORT.md) §5):
+
+| Stage | Build deviation | Board |
+|---|---|---|
+| 002 · 4 Climb Chase | Top ledge and door beside the landing block (door x 240), clear of the HUD | 38.4 |
+| 002 · 5 Tide | The step sinks while the tide passes, then rises again | 38.5 |
+| 003 · 4 Ride and Dodge | Exit ledge and lift one tile lower; ceiling stubs 3 tiles; drop zones ahead of the clusters | 39.4 |
+| 004 · 4 Stones Under Embers | Door moved; stones 1 and 3 moved apart (tiles 14 and 12) | 40.4 |
+| 005 · 2 Off-beat | Beat hops of 14 frames | 41.2 |
+| 005 · 4 Spring Legs | Second spring line half a tile left | 41.4 |
+
+- **Fix direction.**
+  - Redraw each board from the built stage: layout, states, zones and solution.
+  - Add the HUD and touch-control footprint as a guide layer so door spots are not designed under the HUD again.
+  - Do this after W01-001 and W01-006, so the boards show the final numbers.
+- **Acceptance criteria.**
+  - [ ] Each of the 6 boards matches the Godot stage (positions within 1 tile, same traps, timings and solution).
+  - [ ] Exports in `design/screenshots/batch01/` are refreshed.
+  - [ ] The .pen file is saved in the app (Cmd+S) before the commit.
+  - [ ] §5 of the implementation report is marked as synced.
+
+### W01-008 · Compact Level Card has no stage list · P3
+
+- **Issue.** On short screens (all phones in landscape) the Compact Level Card shows the level, a status line, 5 stage pips and the play / restart tile. There is no way to see or pick a stage, and no tap-through to a stage list (there is no stage list screen).
+- **Fix direction.** Design decision first: is stage select wanted at all (it changes the "play the level through" feel)? If yes, design it in Pencil (board 43 family) for approval, then build it. Options: tap-through to a stage sheet, or replay a completed stage from the pips.
+- **Acceptance criteria.**
+  - [ ] Decision recorded by the user.
+  - [ ] If built: approved Pencil board; works at 844 × 390 and 1024 × 768; suite 15 covers it; locked stages cannot be opened.
+
+### W01-009 · Startup frame and engine memory warnings · P3 (watch)
+
+- **Issue.**
+  - **Startup:** the final Phase 4.1 APK had one 100.5 ms frame in the first 10 s after a cold start, and boot p95 / p99 were 1–3 ms above the M6 sample. Warm starts had 51–77 ms. In-play frame time is unchanged.
+  - **Engine memory warnings** (Godot 4.7.2, investigated in Phase 4.0, reproduced without project code in `tools/repro/`):
+    - `ObjectDB instance(s) leaked at exit`: 1 in the Phase 4.1 soak, 4 in Phase 4.0;
+    - Control growth of about 30–40 B per Control ever created;
+    - headless-only messages.
+- **Fix direction.**
+  - Record a cold start (3 samples, first one truly cold) and the soak's exit warnings in every batch report.
+  - If the startup spike grows past 120 ms, or appears in play, profile the boot (`PERF_TRACE` marks) and move work off the first frames.
+  - Recheck the engine warnings on each Godot update.
+- **Acceptance criteria.**
+  - [ ] Every batch report (4.2–4.4) lists the startup max frame and the exit warnings.
+  - [ ] By Phase 4.5: startup max frame ≤ 100 ms over 3 cold starts on the QA phone, or a recorded decision.
+  - [ ] The ObjectDB leak count stays bounded (not per cycle) in the 20-minute soak.

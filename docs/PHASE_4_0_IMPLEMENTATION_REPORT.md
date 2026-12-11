@@ -1,6 +1,6 @@
 # Phase 4.0 Implementation Report — Gameplay Research, Trap Engine & Level Production Pipeline
 
-Branch `feat/level-production-foundation`, from `main` `49c10fc` (tag `phase-3-complete`). Not merged into `main`. Phase 4.0 stops here for the user's review; Phase 4.1 has not started.
+Branch `feat/level-production-foundation`, from `main` `49c10fc` (tag `phase-3-complete`). **Approved by the user on 2026-12-11** and merged into `main` together with Phase 4.1 (fast-forward; tags `phase-4.0-complete`, `phase-4.1-complete`). This report describes Phase 4.0 as delivered; Phase 4.1 is reported in [PHASE_4_1_IMPLEMENTATION_REPORT.md](PHASE_4_1_IMPLEMENTATION_REPORT.md).
 
 Phase 4.0 builds the production foundation for World 01 and later worlds. It does not add Levels 002–020: those are planned in [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md) only. The current Level 001 is now treated as a prototype that validated the systems; Phase 4.1 redesigns it and builds Levels 002–005 (25 stages).
 

@@ -1,6 +1,6 @@
 # Phase 4.1 Implementation Report — Batch 1: Level 001–005
 
-Branch `feat/world-01-batch-01`, from the Phase 4.0 branch (tag `phase-4.0-complete`). **Not merged into `main`.** Phase 4.1 stops here for the user's review. Phase 4.2 (Level 006–010) has not started, and reference Levels 6–10 have not been researched.
+Branch `feat/world-01-batch-01`, from the Phase 4.0 branch (tag `phase-4.0-complete`). **Approved by the user on 2026-12-11 and merged into `main` by fast-forward (together with Phase 4.0), tag `phase-4.1-complete`.** Phase 4.2 (Level 006–010) has not started, and reference Levels 6–10 have not been researched.
 
 Phase 4.1 replaces the prototype Level 001 and adds Levels 002–005: **25 new stages**, built in Godot from the Pencil designs approved at the Final Design Gate (2026-12-10), plus the engine, UI and tools they need.
 
@@ -101,15 +101,15 @@ Fixed in M7: Level 005 rule lines relied on colour alone (now pattern + ink edge
 
 ### Stages that need polish
 
-None blocks Phase 4.1; these are the first candidates once other people play the batch:
+Tracked with priorities and acceptance criteria in [WORLD_01_POLISH_BACKLOG.md](WORLD_01_POLISH_BACKLOG.md) (W01-001 … W01-009). Summary:
 
 | Stage | What to look at |
 |---|---|
 | 001 · 2 Landing Lies | The take-off from the cracking ledge B has a tight window (the open-loop replay missed it twice on the phone). The real-time margin test passes; confirm with human players |
-| 003 · 4 Ride and Dodge | Dodge windows of about 10 and 12 frames under the falling clusters; tight for D4, may need a few frames more |
+| 003 · 4 Ride and Dodge | Dodge windows of about 10 and 12 frames under the falling clusters, below the approved 14 f minimum: **P1, raise to ≥ 14 f in Phase 4.5** (W01-001) |
 | 004 · 2 Ember Bridge | The decay rhythm (a stone every 0.85 s) is the whole stage; check that first-time players read the embers as markers in time |
 | 005 · 2 Off-beat | Jump button ring over Nib's feet at the right-side spawn (known issue 1) |
-| 005 · 5 Flip Lines | Holding a direction through a flip line is harmless (known issue 4), so the finale's trap is softer than on the board for players who hold; D5 timing should be playtested |
+| 005 · 5 Flip Lines | Holding a direction through a flip line is harmless (known issue 4), so the finale's trap is softer than on the board for players who hold: **P1 before any stage reuses flip lines** (W01-002); D5 timing should be playtested |
 | 002 · 5 Tide | The sinking step (a build deviation, §5) should read as intended to new players |
 
 ## 7. User approvals
@@ -130,4 +130,4 @@ Changed in M7 (approved): boards 41.1–41.5 draw the Level 005 rule lines with 
 
 ## 9. Next
 
-Waiting for the user's review of Phase 4.1. Open decision: whether to merge `feat/world-01-batch-01`. Phase 4.2 (Level 006–010) starts only when the user asks.
+Phase 4.1 is approved and merged (closeout 2026-12-11). Open items are tracked in [WORLD_01_POLISH_BACKLOG.md](WORLD_01_POLISH_BACKLOG.md) and handled in Phase 4.5. QA from Phase 4.2 follows the cadence in [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md#qa-strategy-from-phase-42). Phase 4.2 (Level 006–010) starts only when the user asks.
