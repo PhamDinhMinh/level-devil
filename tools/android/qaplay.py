@@ -63,6 +63,27 @@ def screen_size():
     return w, h
 
 
+def game_in_front():
+    """True only when the game's own activity (not an ad SDK activity) is the resumed one."""
+    out = adb("shell", "dumpsys activity activities | grep -m1 mResumedActivity", check=False).decode()
+    return "DefoldActivity" in out or "GodotApp" in out
+
+
+def retry_text_visible(raw, w, box=(680, 105, 240, 35)):
+    """True when the yellow 'TAP TO RETRY' caption is on screen (reference game, 1600x720), so the
+    retry tap can never land on an in-game purchase or skip popup."""
+    x0, y0, bw, bh = box
+    hits = 0
+    for y in range(y0, y0 + bh, 2):
+        o = 16 + (y * w + x0) * 4
+        row = raw[o:o + bw * 4]
+        for x in range(0, bw, 2):
+            r, g, b = row[x * 4], row[x * 4 + 1], row[x * 4 + 2]
+            if r > 200 and g > 190 and b < 140:
+                hits += 1
+    return hits > 20
+
+
 def wait_ready(box, timeout=12.0, dark=60, settle=0.4, retry_tap=None):
     """Polls full screenshots until near-black pixels (the player) show inside box (x,y,w,h) in two
     consecutive shots at the same place: the respawn / transition is over. Returns seconds waited."""
@@ -86,7 +107,10 @@ def wait_ready(box, timeout=12.0, dark=60, settle=0.4, retry_tap=None):
             return round(time.time() - t, 2)
         last = here
         if retry_tap and not here and time.time() - tapped > 2.0 and time.time() - t > 1.0:
-            adb("shell", "input tap %d %d" % tuple(retry_tap))   # "TAP TO RETRY" after a death
+            # Only ever tap the game itself: an ad activity on top must never receive a tap
+            # (2026-12-11: blind taps over a full-screen ad were followed by a stage skip).
+            if game_in_front() and retry_text_visible(raw, w):
+                adb("shell", "input tap %d %d" % tuple(retry_tap))   # "TAP TO RETRY" after a death
             tapped = time.time()
         time.sleep(0.15)
     raise SystemExit("player not ready in %.0f s (box %s)" % (timeout, box))
@@ -142,8 +166,24 @@ def write_png(path, w, h, rgb):
 
 
 # ---- frames -------------------------------------------------------------------------------------
+def compress_frames(d):
+    """Lossless gzip of the raw capture (300+ MB per run otherwise); load_frames reads either form."""
+    import gzip, shutil
+    raw = os.path.join(d, "frames.bin")
+    if os.path.exists(raw):
+        with open(raw, "rb") as a, gzip.open(raw + ".gz.tmp", "wb", compresslevel=1) as b:
+            shutil.copyfileobj(a, b, 1 << 22)
+        os.replace(raw + ".gz.tmp", raw + ".gz")
+        os.remove(raw)
+
+
 def load_frames(d, cw, ch):
-    data = open(os.path.join(d, "frames.bin"), "rb").read()
+    raw = os.path.join(d, "frames.bin")
+    if os.path.exists(raw):
+        data = open(raw, "rb").read()
+    else:                                   # compressed after the run (flat colours: ~50x smaller)
+        import gzip
+        data = gzip.open(raw + ".gz", "rb").read()
     n = cw * ch * 4 + 8
     out = []
     for i in range(len(data) // n):
@@ -309,6 +349,7 @@ def profile(name, row_y, x0, x1, every_ms=0, light=None, diff=False):
 # ---- attempts log -------------------------------------------------------------------------------
 def append_attempt(rec):
     os.makedirs(ROOT, exist_ok=True)
+    compress_frames(os.path.join(ROOT, rec["name"]))
     with open(os.path.join(ROOT, "attempts.jsonl"), "a") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
