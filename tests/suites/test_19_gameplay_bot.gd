@@ -173,6 +173,7 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 
 
 func test_level_runner_chains_saves_and_resumes() -> void:
+	_budget(2)
 	for d in _levels():
 		if d.stages.any(func(sd: StageDef) -> bool: return sd.solution.is_empty()):
 			continue

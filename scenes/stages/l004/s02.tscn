@@ -1,0 +1,127 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_platform.gd" id="4"]
+[ext_resource type="Script" path="res://traps/pickup.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l004_s02"
+spawn_point = Vector2(768, 216)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(672, 216, 168, 168), Rect2(0, 216, 144, 168), Rect2(144, 360, 528, 24)])
+
+[node name="PitSpikes" type="Node2D" parent="."]
+position = Vector2(144, 348)
+script = ExtResource("3")
+count = 22
+
+[node name="Stone1" type="Node2D" parent="."]
+script = ExtResource("4")
+platform_rect = Rect2(576, 216, 48, 12)
+reveal = 1
+keep_revealed = true
+action = 1
+trigger_rect = Rect2(576, 192, 48, 24)
+zone_require = 1
+trigger_delay = 0.9
+blink_count = 3
+blink_time = 0.1
+trap_id = &"l004_s02_stone1"
+
+[node name="Stone2" type="Node2D" parent="."]
+script = ExtResource("4")
+platform_rect = Rect2(480, 240, 48, 12)
+reveal = 1
+keep_revealed = true
+action = 1
+fire_with = NodePath("../Stone1")
+chain_delay = 1.75
+blink_count = 3
+blink_time = 0.1
+trap_id = &"l004_s02_stone2"
+
+[node name="Stone3" type="Node2D" parent="."]
+script = ExtResource("4")
+platform_rect = Rect2(384, 240, 48, 12)
+reveal = 1
+keep_revealed = true
+action = 1
+fire_with = NodePath("../Stone1")
+chain_delay = 2.6
+blink_count = 3
+blink_time = 0.1
+trap_id = &"l004_s02_stone3"
+
+[node name="Stone4" type="Node2D" parent="."]
+script = ExtResource("4")
+platform_rect = Rect2(288, 216, 48, 12)
+reveal = 1
+keep_revealed = true
+action = 1
+fire_with = NodePath("../Stone1")
+chain_delay = 3.45
+blink_count = 3
+blink_time = 0.1
+trap_id = &"l004_s02_stone4"
+
+[node name="Stone5" type="Node2D" parent="."]
+script = ExtResource("4")
+platform_rect = Rect2(192, 192, 48, 12)
+reveal = 1
+keep_revealed = true
+action = 1
+fire_with = NodePath("../Stone1")
+chain_delay = 4.3
+blink_count = 3
+blink_time = 0.1
+trap_id = &"l004_s02_stone5"
+
+[node name="Ember1" type="Node2D" parent="."]
+script = ExtResource("5")
+pos = Vector2(600, 200)
+on_fire = 1
+fire_with = NodePath("../Stone1")
+chain_delay = 1.2
+trap_id = &"l004_s02_ember1"
+
+[node name="Ember2" type="Node2D" parent="."]
+script = ExtResource("5")
+pos = Vector2(504, 224)
+on_fire = 1
+fire_with = NodePath("../Stone2")
+chain_delay = 0.3
+trap_id = &"l004_s02_ember2"
+
+[node name="Ember3" type="Node2D" parent="."]
+script = ExtResource("5")
+pos = Vector2(408, 224)
+on_fire = 1
+fire_with = NodePath("../Stone3")
+chain_delay = 0.3
+trap_id = &"l004_s02_ember3"
+
+[node name="Ember4" type="Node2D" parent="."]
+script = ExtResource("5")
+pos = Vector2(312, 200)
+on_fire = 1
+fire_with = NodePath("../Stone4")
+chain_delay = 0.3
+trap_id = &"l004_s02_ember4"
+
+[node name="Ember5" type="Node2D" parent="."]
+script = ExtResource("5")
+pos = Vector2(216, 176)
+on_fire = 1
+fire_with = NodePath("../Stone5")
+chain_delay = 0.3
+trap_id = &"l004_s02_ember5"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(63, 216)
+script = ExtResource("6")

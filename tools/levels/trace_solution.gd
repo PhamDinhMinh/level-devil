@@ -5,6 +5,9 @@ extends Node
 ## --inputs prints the bot's real input changes as a QaPlay script (device replay of the route).
 ## Prints the player's feet position every N frames (--every, default 10) and the result. Without --solution the StageDef's own solution is used.
 
+var _embers := 0   ## Embers collected in the current life.
+
+
 func _ready() -> void:
 	var args := {}
 	for a in OS.get_cmdline_user_args():
@@ -29,11 +32,16 @@ func _ready() -> void:
 		_pause_at(s, int(args.pause_at), float(args.get("pause_s", "0.6")))
 	s.player.died.connect(func(c: StringName) -> void:
 		print("DIED cause=%s f%d at (%.1f, %.1f)" % [c, Engine.get_physics_frames(), s.player.global_position.x, s.player.global_position.y]))
+	for t in s.traps():
+		if t is Pickup:
+			(t as Pickup).collected.connect(func(_p: Pickup) -> void: _embers += 1)
+	s.respawned.connect(func(_s: Stage, _ms: float) -> void: _embers = 0)
 	var bot := SolutionBot.new(get_tree(), s)
 	var r := await bot.run(lines)
 	var p := s.player
-	print("RESULT ok=%s cleared=%s deaths=%d failed_at=%d (%s) reason=%s frames=%d feet=(%.1f, %.1f)" % [r.ok, r.cleared,
-		bot.deaths, r.failed_at, lines[r.failed_at] if r.failed_at >= 0 else "-", r.reason, r.frames, p.global_position.x, p.global_position.y])
+	print("RESULT ok=%s cleared=%s deaths=%d failed_at=%d (%s) reason=%s frames=%d feet=(%.1f, %.1f) embers=%d/%d" % [r.ok, r.cleared,
+		bot.deaths, r.failed_at, lines[r.failed_at] if r.failed_at >= 0 else "-", r.reason, r.frames, p.global_position.x, p.global_position.y,
+		_embers, s.pickups_total()])
 	get_tree().quit()
 
 

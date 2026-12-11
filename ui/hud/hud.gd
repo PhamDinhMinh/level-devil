@@ -16,6 +16,8 @@ var stage_label: Label
 var pips: StagePips
 var deaths_label: Label
 var deaths_box: Control
+var embers_box: Control         ## Ember count (Level 004): shown only on stages with embers.
+var embers_label: Label
 var progress_box: Control
 var retry_label: Label
 var pause_btn: Button
@@ -46,6 +48,7 @@ func _ready() -> void:
 	progress_box.add_child(pips)
 	root.add_child(progress_box)
 	deaths_box = _death_chip()
+	embers_box = _ember_chip()
 	retry_label = Kit.label(tr("retry.tap"), "TitleLabel", HORIZONTAL_ALIGNMENT_CENTER)
 	retry_label.add_theme_color_override("font_color", UiTheme.C.ui_text_dark)
 	retry_label.visible = false
@@ -88,6 +91,33 @@ func _chip(parent: Control, text: String) -> Label:
 	p.add_child(l)
 	parent.add_child(p)
 	return l
+
+
+func _ember_chip() -> Control:
+	var p := PanelContainer.new()
+	p.name = "Embers"
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(UiTheme.C.ui_surface, 0.92)
+	sb.set_corner_radius_all(8)
+	sb.content_margin_left = 8; sb.content_margin_right = 10
+	sb.content_margin_top = 4; sb.content_margin_bottom = 4
+	p.add_theme_stylebox_override("panel", sb)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var h := Kit.hbox(6)
+	var dot := Control.new()
+	dot.custom_minimum_size = Vector2(14, 14)
+	dot.draw.connect(func() -> void:
+		var c := dot.size / 2.0
+		dot.draw_circle(c, 6.0, UiTheme.C.gp_pickup)
+		dot.draw_arc(c, 5.0, 0.0, TAU, 20, UiTheme.C.gp_pickup_edge, 2.0))
+	h.add_child(dot)
+	embers_label = Kit.label("0/0", "PixelLabel")
+	embers_label.add_theme_color_override("font_color", UiTheme.C.gold)
+	h.add_child(embers_label)
+	p.add_child(h)
+	p.visible = false
+	root.add_child(p)
+	return p
 
 
 func _death_chip() -> Control:
@@ -136,6 +166,8 @@ func _layout() -> void:
 	pause_btn.position = Vector2(l + 12, t + 4)
 	var lp := level_label.get_parent() as Control
 	lp.position = Vector2(l + 66, t + 8)
+	embers_box.reset_size()
+	embers_box.position = Vector2(l + 66, t + 42)
 	progress_box.reset_size()
 	progress_box.position = Vector2(w / 2.0 - progress_box.size.x / 2.0, t + 4)
 	restart_btn.position = Vector2(r - 56, t + 4)
@@ -160,6 +192,13 @@ func set_level(n: int) -> void:
 func set_stage(current: int, total: int, done: int) -> void:
 	stage_label.text = tr("hud.stage") % [current, total]
 	pips.setup(total, current, done)
+	_layout.call_deferred()
+
+
+## Embers collected in this life / embers on the stage; total 0 hides the chip.
+func set_embers(n: int, total: int) -> void:
+	embers_box.visible = total > 0
+	embers_label.text = "%d/%d" % [n, total]
 	_layout.call_deferred()
 
 

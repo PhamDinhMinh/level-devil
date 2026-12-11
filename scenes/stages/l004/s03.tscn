@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/pickup.gd" id="3"]
+[ext_resource type="Script" path="res://traps/falling_block.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l004_s03"
+spawn_point = Vector2(60, 216)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 216, 288, 168), Rect2(288, 264, 552, 120), Rect2(0, 0, 840, 96)])
+
+[node name="Ember1" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(180, 166)
+trap_id = &"l004_s03_ember1"
+
+[node name="Slab" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(456, 96, 96, 48)
+land_y = 264
+trigger_rect = Rect2(408, 192, 168, 72)
+zone_require = 3
+shake_time = 0.25
+stone = false
+solid_after = true
+memory_mark = true
+trap_id = &"l004_s03_slab"
+
+[node name="Ember2" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(516, 208)
+trap_id = &"l004_s03_ember2"
+
+[node name="Ember3" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(684, 254)
+trap_id = &"l004_s03_ember3"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(783, 264)
+script = ExtResource("5")

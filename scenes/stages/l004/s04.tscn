@@ -1,0 +1,81 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_platform.gd" id="4"]
+[ext_resource type="Script" path="res://traps/pickup.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l004_s04"
+spawn_point = Vector2(96, 288)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 264, 96), Rect2(264, 360, 576, 24), Rect2(480, 72, 360, 24)])
+
+[node name="PitSpikes" type="Node2D" parent="."]
+position = Vector2(264, 348)
+script = ExtResource("3")
+count = 24
+
+[node name="Stone1" type="Node2D" parent="."]
+script = ExtResource("4")
+platform_rect = Rect2(336, 264, 48, 12)
+reveal = 1
+keep_revealed = true
+trap_id = &"l004_s04_stone1"
+
+[node name="Stone2" type="Node2D" parent="."]
+script = ExtResource("4")
+platform_rect = Rect2(408, 216, 48, 12)
+reveal = 1
+keep_revealed = true
+trap_id = &"l004_s04_stone2"
+
+[node name="Stone3" type="Node2D" parent="."]
+script = ExtResource("4")
+platform_rect = Rect2(288, 168, 48, 12)
+reveal = 1
+keep_revealed = true
+trap_id = &"l004_s04_stone3"
+
+[node name="Stone4" type="Node2D" parent="."]
+script = ExtResource("4")
+platform_rect = Rect2(432, 120, 48, 12)
+reveal = 1
+keep_revealed = true
+action = 2
+move_offset = Vector2(-48, 0)
+move_time = 0.3
+wobble_time = 0.4
+flash_time = 0.4
+trigger_rect = Rect2(288, 134.4, 48, 33.6)
+zone_require = 1
+trap_id = &"l004_s04_stone4"
+
+[node name="Ember1" type="Node2D" parent="."]
+script = ExtResource("5")
+pos = Vector2(360, 248)
+trap_id = &"l004_s04_ember1"
+
+[node name="Ember2" type="Node2D" parent="."]
+script = ExtResource("5")
+pos = Vector2(432, 200)
+trap_id = &"l004_s04_ember2"
+
+[node name="Ember3" type="Node2D" parent="."]
+script = ExtResource("5")
+pos = Vector2(312, 152)
+trap_id = &"l004_s04_ember3"
+
+[node name="Ember4" type="Node2D" parent="."]
+script = ExtResource("5")
+pos = Vector2(456, 104)
+trap_id = &"l004_s04_ember4"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(615, 72)
+script = ExtResource("6")

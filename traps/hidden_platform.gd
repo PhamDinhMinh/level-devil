@@ -10,6 +10,8 @@ extends TrapBase
 ##                 VANISH     blinks blink_count × blink_time, then is gone (not solid) for the life
 ##                 MOVE       slides by move_offset in move_time (a dodging stepping stone)
 ##   wobble_time   telegraph before the action (0 = none)
+##   flash_time    after a MOVE, a still-hidden platform shows itself this long at its new place
+##                 (the tell that it moved; 0 = none)
 
 enum Reveal { NEVER, ON_CONTACT, ALWAYS }
 enum Action { NONE, VANISH, MOVE }
@@ -23,6 +25,7 @@ enum Action { NONE, VANISH, MOVE }
 @export var move_offset := Vector2(24, 0)
 @export var move_time := 0.2
 @export var wobble_time := 0.0
+@export var flash_time := 0.0
 @export var blink_count := 2
 @export var blink_time := 0.1
 
@@ -118,6 +121,12 @@ func _on_trigger(_player: Player) -> void:
 				_set_state(State.AFTER))
 		Action.MOVE:
 			t.tween_property(body, "position", move_offset, maxf(0.01, move_time)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			if flash_time > 0.0:
+				t.tween_callback(func() -> void:
+					if not revealed:
+						_vis.visible = true)
+				t.tween_interval(flash_time)
+				t.tween_callback(func() -> void: _vis.visible = revealed)
 			t.tween_callback(func() -> void: _set_state(State.AFTER))
 		_:
 			t.tween_callback(func() -> void: _set_state(State.AFTER))
@@ -125,6 +134,12 @@ func _on_trigger(_player: Player) -> void:
 
 func solid_rects() -> Array[Rect2]:
 	return [] if one_way else [Rect2(platform_rect.position + position, platform_rect.size)]
+
+
+func after_rects() -> Array[Rect2]:
+	if action == Action.MOVE and not one_way:
+		return [Rect2(platform_rect.position + move_offset + position, platform_rect.size)]
+	return []
 
 
 func floor_only_rects() -> Array[Rect2]:

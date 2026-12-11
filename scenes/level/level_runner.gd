@@ -123,6 +123,7 @@ func load_stage(i: int) -> void:
 	stage.awaiting_retry.connect(func(_s: Stage) -> void: hud.show_retry_hint(true))
 	hud.set_stage(i, def.stage_count(), i - 1)
 	hud.set_deaths(SaveService.deaths(level))
+	_hook_embers(stage)
 	hud.set_controls_visible(true)
 	hud.visible = true
 	stage_loaded.emit(stage)
@@ -371,3 +372,16 @@ func _notification(what: int) -> void:
 		NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_PAUSED:
 			_store_run_time()
 			SaveService.flush()
+
+
+## Ember chip: counts pickups collected in this life; a death brings them back (count resets).
+func _hook_embers(st: Stage) -> void:
+	var total := st.pickups_total()
+	var refresh := func() -> void:
+		if is_instance_valid(st):
+			hud.set_embers(st.pickups_collected(), total)
+	for t in st.traps():
+		if t is Pickup:
+			(t as Pickup).collected.connect(func(_p: Pickup) -> void: refresh.call())
+	st.respawned.connect(func(_s: Stage, _ms: float) -> void: refresh.call())
+	refresh.call()

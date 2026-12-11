@@ -83,6 +83,15 @@ func traps() -> Array[TrapBase]:
 	return out
 
 
+## Embers the stage starts with (COLLECT pickups in BEFORE); the HUD shows n / this.
+func pickups_total() -> int:
+	var n := 0
+	for t in traps():
+		if t is Pickup and (t as Pickup).kind == Pickup.Kind.COLLECT:
+			n += 1
+	return n
+
+
 ## Pickups collected in the current life (no currency yet; HUD / validators may read it).
 func pickups_collected() -> int:
 	var n := 0

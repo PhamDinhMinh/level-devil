@@ -1,0 +1,92 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/pickup.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l004_s05"
+spawn_point = Vector2(24, 288)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 144, 96), Rect2(144, 360, 528, 24), Rect2(192, 240, 72, 144), Rect2(312, 192, 72, 192), Rect2(432, 192, 72, 192), Rect2(552, 144, 72, 240), Rect2(672, 144, 168, 240)])
+
+[node name="PitSpikes" type="Node2D" parent="."]
+position = Vector2(144, 348)
+script = ExtResource("3")
+count = 22
+
+[node name="Switch" type="Node2D" parent="."]
+script = ExtResource("4")
+pos = Vector2(84, 276)
+fire_on_collect = true
+trap_id = &"l004_s05_switch"
+
+[node name="Cure" type="Node2D" parent="."]
+script = ExtResource("4")
+pos = Vector2(588, 136)
+fire_on_collect = true
+trap_id = &"l004_s05_cure"
+
+[node name="Lane1" type="Node2D" parent="."]
+script = ExtResource("4")
+pos = Vector2(300, 214)
+on_fire = 4
+drift_hazard = true
+drift_velocity = Vector2(-80, 0)
+wrap_rect = Rect2(0, 0, 840, 384)
+fire_with = NodePath("../Switch")
+cure_with = NodePath("../Cure")
+trap_id = &"l004_s05_lane1"
+
+[node name="Lane2a" type="Node2D" parent="."]
+script = ExtResource("4")
+pos = Vector2(420, 170)
+on_fire = 4
+drift_hazard = true
+drift_velocity = Vector2(100, 0)
+wrap_rect = Rect2(0, 0, 840, 384)
+fire_with = NodePath("../Switch")
+cure_with = NodePath("../Cure")
+trap_id = &"l004_s05_lane2a"
+
+[node name="Lane2b" type="Node2D" parent="."]
+script = ExtResource("4")
+pos = Vector2(540, 170)
+on_fire = 4
+drift_hazard = true
+drift_velocity = Vector2(100, 0)
+wrap_rect = Rect2(0, 0, 840, 384)
+fire_with = NodePath("../Switch")
+cure_with = NodePath("../Cure")
+trap_id = &"l004_s05_lane2b"
+
+[node name="Lane3a" type="Node2D" parent="."]
+script = ExtResource("4")
+pos = Vector2(660, 116)
+on_fire = 4
+drift_hazard = true
+drift_velocity = Vector2(-60, 0)
+wrap_rect = Rect2(0, 0, 840, 384)
+fire_with = NodePath("../Switch")
+cure_with = NodePath("../Cure")
+trap_id = &"l004_s05_lane3a"
+
+[node name="Lane3b" type="Node2D" parent="."]
+script = ExtResource("4")
+pos = Vector2(732, 132)
+on_fire = 4
+drift_hazard = true
+drift_velocity = Vector2(-60, 0)
+wrap_rect = Rect2(0, 0, 840, 384)
+fire_with = NodePath("../Switch")
+cure_with = NodePath("../Cure")
+trap_id = &"l004_s05_lane3b"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(783, 144)
+script = ExtResource("5")

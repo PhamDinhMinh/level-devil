@@ -15,6 +15,7 @@ const SIMILARITY_WARN := 0.8
 ## Gameplay HUD footprint in world pt (pause + level chip, stage pips, deaths + restart), measured
 ## on the 20:9 phone with a small margin. A door or the spawned player under it is unreadable.
 const HUD_RECTS: Array[Rect2] = [Rect2(40, 10, 170, 52), Rect2(340, 14, 170, 36), Rect2(690, 10, 115, 52)]
+const HUD_EMBERS := Rect2(100, 48, 90, 34)   ## Ember chip under the level chip (stages with embers).
 
 var issues: Array[Dictionary] = []
 var tuning: PlayerTuning = preload("res://player/player_tuning.tres")
@@ -171,7 +172,8 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 		_add(n, sid, "SPAWN_NO_GROUND", ERROR, "nothing to stand on at spawn %s" % sp)
 	if g.blocked(sp):
 		_add(n, sid, "SPAWN_BLOCKED", ERROR, "player collider overlaps a solid at spawn")
-	if _under_hud(Rect2(sp.x - 9, sp.y - 33, 18, 33)):
+	var embers := g.traps.any(func(t: TrapBase) -> bool: return t is Pickup)
+	if _under_hud(Rect2(sp.x - 9, sp.y - 33, 18, 33), embers):
 		_add(n, sid, "SPAWN_UNDER_HUD", ERROR, "the HUD covers the player at spawn %s" % sp)
 	for h in g.hazards:
 		if h.grow(6).has_point(sp - Vector2(0, 6)):
@@ -180,7 +182,7 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 	if g.exits.is_empty():
 		_add(n, sid, "EXIT_MISSING", ERROR, "no ExitDoor / MovingExit")
 	for e in g.exits:
-		if _under_hud(Rect2(e.x - 13, e.y - 40, 26, 40)):
+		if _under_hud(Rect2(e.x - 13, e.y - 40, 26, 40), embers):
 			_add(n, sid, "EXIT_UNDER_HUD", ERROR, "the HUD covers the exit door at %s" % e)
 		if not world.has_point(e - Vector2(0, 1)):
 			_add(n, sid, "EXIT_OUT_OF_BOUNDS", ERROR, "exit %s outside the world" % e)
@@ -211,7 +213,9 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 	_features[sid] = _feature_set(sd, g)
 
 
-func _under_hud(r: Rect2) -> bool:
+func _under_hud(r: Rect2, embers := false) -> bool:
+	if embers and HUD_EMBERS.intersects(r):
+		return true
 	return HUD_RECTS.any(func(h: Rect2) -> bool: return h.intersects(r))
 
 

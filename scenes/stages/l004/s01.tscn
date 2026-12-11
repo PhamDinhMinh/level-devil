@@ -1,0 +1,60 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="4"]
+[ext_resource type="Script" path="res://traps/pickup.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l004_s01"
+spawn_point = Vector2(60, 144)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 144, 216, 240), Rect2(216, 192, 216, 192), Rect2(432, 360, 96, 24), Rect2(528, 240, 312, 144)])
+
+[node name="PitSpikes" type="Node2D" parent="."]
+position = Vector2(432, 348)
+script = ExtResource("3")
+count = 4
+
+[node name="Overhang" type="Node2D" parent="."]
+script = ExtResource("4")
+segment_rect = Rect2(432, 192, 72, 24)
+trigger_rect = Rect2(432, 158.4, 72, 33.6)
+zone_require = 1
+shake_time = 0.2
+memory_mark = true
+trap_id = &"l004_s01_overhang"
+
+[node name="Ember1" type="Node2D" parent="."]
+script = ExtResource("5")
+pos = Vector2(276, 182)
+trap_id = &"l004_s01_ember1"
+
+[node name="Ember2" type="Node2D" parent="."]
+script = ExtResource("5")
+pos = Vector2(348, 182)
+trap_id = &"l004_s01_ember2"
+
+[node name="Ember3" type="Node2D" parent="."]
+script = ExtResource("5")
+pos = Vector2(478, 132)
+trap_id = &"l004_s01_ember3"
+
+[node name="Ember4" type="Node2D" parent="."]
+script = ExtResource("5")
+pos = Vector2(522, 124)
+trap_id = &"l004_s01_ember4"
+
+[node name="Ember5" type="Node2D" parent="."]
+script = ExtResource("5")
+pos = Vector2(660, 230)
+trap_id = &"l004_s01_ember5"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(783, 240)
+script = ExtResource("6")

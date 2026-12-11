@@ -13,6 +13,9 @@ extends TrapBase
 ##     DRIFT           starts moving at drift_velocity, wrapping inside wrap_rect (if set)
 ##     MOVE            slides by move_offset in move_time
 ##   keep_collected  collected pickups stay gone after a death (default: they come back).
+##   fire_on_collect collecting it fires the trap, so chains (fire_with) follow (a switch ember).
+##   drift_hazard    DRIFT also turns it into a HAZARD (one chain: "they bite and move").
+##   cure_with       when that trap fires: back to COLLECT and still, where it is (a cure ember).
 
 enum Kind { COLLECT, HAZARD }
 enum OnFire { NONE, VANISH, BECOME_HAZARD, BECOME_COLLECT, DRIFT, MOVE }
@@ -29,6 +32,9 @@ signal collected(pickup: Pickup)
 @export var move_offset := Vector2(0, -24)
 @export var move_time := 0.25
 @export var keep_collected := false
+@export var fire_on_collect := false
+@export var drift_hazard := false
+@export var cure_with: NodePath
 @export var color := Color("#F2A516")   ## gp-pickup (Bright Hills ember).
 @export var hazard_color := Color("#FF5A4E")
 
@@ -53,6 +59,23 @@ func _build() -> void:
 	_dot.add_child(hazard)
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
+	_connect_cure.call_deferred()
+
+
+## Connected once (never in _restore), like the fire_with chain.
+func _connect_cure() -> void:
+	var src := get_node_or_null(cure_with) as TrapBase if not cure_with.is_empty() else null
+	if src and not src.triggered.is_connected(_on_cure):
+		src.triggered.connect(_on_cure)
+
+
+func _on_cure(_t: TrapBase) -> void:
+	if state == State.BEFORE:
+		return            # never set off: already gold and still
+	_drifting = false
+	current_kind = Kind.COLLECT
+	_sync_look()
+	_set_state(State.AFTER)
 
 
 func _restore() -> void:
@@ -100,6 +123,8 @@ func _physics_process(delta: float) -> void:
 		_sync_look()
 		Audio.play("ui_tap")
 		collected.emit(self)
+		if fire_on_collect and state == State.BEFORE:
+			fire(p)
 
 
 func _touches(p: Player) -> bool:
@@ -130,6 +155,9 @@ func _on_trigger(_player: Player) -> void:
 			_set_state(State.AFTER)
 		OnFire.DRIFT:
 			_drifting = true          # stays TRIGGERED while drifting
+			if drift_hazard:
+				current_kind = Kind.HAZARD
+				_sync_look()
 		OnFire.MOVE:
 			var t := _tween()
 			t.tween_property(_dot, "position", pos + move_offset, maxf(0.01, move_time))

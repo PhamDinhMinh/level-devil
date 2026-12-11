@@ -61,6 +61,22 @@ const WRONG := {
 	"l003_s05": [
 		["dawdle on the floor until the wall arrives", ["to 250", "dir 0", "wait 600"], []],
 	],
+	"l004_s01": [
+		["land under the floating embers", ["to 470", "dir 0", "wait 90"], ["Overhang"]],
+	],
+	"l004_s02": [
+		["stop on the first stone to look back", ["to 690", "dir l", "hop 10", "dir 0", "wait 150"], []],
+		["stop on the second stone", ["to 690", "dir l", "hop 10", "to 600", "dir l", "hop 10", "to 504", "dir 0", "wait 120"], []],
+	],
+	"l004_s03": [
+		["jump for the second ember like the first", ["to 180", "dir 0", "hop", "to 516", "dir 0", "hop", "wait 60"], ["Slab"]],
+	],
+	"l004_s04": [
+		["jump to the last ember out of habit", ["to 250", "dir r", "hop 10", "to 350", "dir 0", "wait 8", "dir r", "hop 14", "to 432", "dir 0", "wait 8", "dir l", "hop 24", "to 336", "dir 0", "wait 50", "dir r", "hop 24", "dir r", "wait 40"], []],
+	],
+	"l004_s05": [
+		["walk into the switch ember, then climb as usual", ["to 100", "dir 0", "wait 4", "dir r", "hop", "to 216", "dir 0", "wait 8", "dir r", "hop", "to 340", "dir 0", "wait 8", "dir r", "hop 24", "to 456", "dir 0", "wait 8", "dir r", "hop", "to 588", "dir 0", "wait 8", "dir r", "hop 14", "to 783"], []],
+	],
 }
 
 
@@ -116,6 +132,7 @@ func test_wrong_moves_die_and_leave_memory_marks() -> void:
 
 
 func test_pause_mid_trap_then_solution_clears() -> void:
+	runner.timeout_frames = 60 * 30 * WRONG.size() + 60 * 60
 	for id in WRONG:
 		var sd := _def(id)
 		if sd == null:
