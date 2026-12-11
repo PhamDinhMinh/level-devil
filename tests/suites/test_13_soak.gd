@@ -3,7 +3,7 @@ extends TestSuite
 ## Repeats, until the time is up: a full Level 001 run with the input bot, deaths/respawns,
 ## restarts, pause → settings → dialog → resume, EN ↔ VI switches and save reloads. Samples
 ## objects / nodes / orphan nodes / memory after every cycle and checks the trend.
-## Without --soak it records one "skipped" check (not a pass).
+## Without --soak it is reported as SKIP (not a pass).
 
 
 func _minutes() -> float:
@@ -96,7 +96,7 @@ func _cycle(i: int, counts: Dictionary) -> void:
 func test_long_session() -> void:
 	var minutes := _minutes()
 	if minutes <= 0.0:
-		check(true, "SKIPPED (opt-in: --soak=MINUTES)")
+		skip("opt-in: --soak=MINUTES")
 		metric("skipped", true)
 		return
 	runner.timeout_frames = int(minutes * 60.0 * 60.0 * 3.0) + 60 * 600

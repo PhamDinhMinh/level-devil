@@ -122,7 +122,7 @@ func test_wrong_moves_die_and_leave_memory_marks() -> void:
 	runner.timeout_frames = 60 * 30 * WRONG.size() + 60 * 60
 	for id in WRONG:
 		var sd := _def(id)
-		if sd == null:
+		if sd == null or not runner.filter.stage_ok(sd):   # --level / --trap (tests/qa_filter.gd)
 			continue
 		for w in WRONG[id]:
 			var s := await _fresh(sd)
@@ -153,7 +153,7 @@ func test_pause_mid_trap_then_solution_clears() -> void:
 	runner.timeout_frames = 60 * 30 * WRONG.size() + 60 * 60
 	for id in WRONG:
 		var sd := _def(id)
-		if sd == null:
+		if sd == null or not runner.filter.stage_ok(sd):   # --level / --trap (tests/qa_filter.gd)
 			continue
 		var s := await _fresh(sd)
 		s.process_mode = Node.PROCESS_MODE_PAUSABLE   # like LevelRunner.world_root

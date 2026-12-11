@@ -8,7 +8,7 @@
 | **3 · Meta & UI** | Navigation, Splash → Main Menu, World Overview, Adventure Map (JSON-driven, 10 worlds / 200 nodes), Level Card, progression and World Complete, tabbed Settings, language picker, app icon (1B approved and applied) | **Implementation complete.** Merged into `main` on 2026-12-10, tag `phase-3-complete`. QA and artwork items are deferred (see [Phase 3 deferred items](#phase-3-deferred-items)). See [PHASE_3_IMPLEMENTATION_REPORT.md](PHASE_3_IMPLEMENTATION_REPORT.md) |
 | **4.0 · Gameplay research, trap engine & level pipeline** | Reference research on the phone, trap engine v2 (+6 traps, catalog), level / stage schema v2, validator and tools, solution bot, D1–D7 difficulty, Pencil production templates (board 36), World 01 content plan (95 stage concepts), engine-issue reproductions, Android QA | **Done and approved by the user (2026-12-11).** Tag `phase-4.0-complete`; merged into `main` together with Phase 4.1 (fast-forward, 2026-12-11). See [PHASE_4_0_IMPLEMENTATION_REPORT.md](PHASE_4_0_IMPLEMENTATION_REPORT.md) |
 | **4.1 · Batch 1: Level 001–005** | **Workflow (user, 2026-12-10):** <br>1. play every stage of reference L1–L5 on the phone;<br>2. analyse each stage;<br>3. propose an upgraded version of each;<br>4. design 25 new stages in Pencil for **approval**;<br>5. build in Godot only after approval;<br>6. automated tests plus a phone playtest;<br>7. polish, commit, push.<br>Level 001 is fully redesigned (the current one is a prototype). First task: better ADB control and observation tools | **Done and approved by the user (2026-12-11).** 25 stages built from the approved designs, final QA on the phone. Merged into `main` (fast-forward), tag `phase-4.1-complete`. Open polish items: [WORLD_01_POLISH_BACKLOG.md](WORLD_01_POLISH_BACKLOG.md). Reports: [PHASE_4_1_IMPLEMENTATION_REPORT.md](PHASE_4_1_IMPLEMENTATION_REPORT.md), [PHASE_4_1_TEST_REPORT.md](PHASE_4_1_TEST_REPORT.md), [PHASE_4_1_PERFORMANCE_REPORT.md](PHASE_4_1_PERFORMANCE_REPORT.md) |
-| 4.2 · Batch 2: Level 006–010 | Same workflow with reference L6–L10; QA per the [QA strategy](#qa-strategy-from-phase-42) | Not started (starts only when the user asks) |
+| 4.2 · Batch 2: Level 006–010 | Same workflow with reference L6–L10; QA per the [QA strategy](#qa-strategy-from-phase-42) | **In progress** on branch `feat/world-01-batch-02` (started 2026-12-11): M0 QA tooling done; M1 reference research → Research Gate |
 | 4.3 · Batch 3: Level 011–015 | Same workflow with reference L11–L15 | Not started |
 | 4.4 · Batch 4: Level 016–020 | Same workflow with reference L16–L20 | Not started |
 | 4.5 · World 01 QA & polish | Full World 01 QA (world-level tier of the [QA strategy](#qa-strategy-from-phase-42): full real-time suite, 20-minute soak, 100+ death stress, performance, memory leaks, full regression); gameplay polish and the [World 01 polish backlog](WORLD_01_POLISH_BACKLOG.md) (P1 items first); Pencil ↔ Godot sync of every World 01 stage; final World 01 artwork. Audio and the Control Layout editor / Quick Settings land here unless done during the batches | Not started |
@@ -122,7 +122,7 @@ Phase 3 is complete as implementation. These items are deferred, not done:
 - [x] Polished (M6: Compact Level Card, background hills, HUD chip), committed and pushed per milestone.
 - [x] User review of Phase 4.1: approved 2026-12-11, no re-run of the full real-time or soak tests required. Polish items recorded in [WORLD_01_POLISH_BACKLOG.md](WORLD_01_POLISH_BACKLOG.md).
 - [x] Merged into `main` by fast-forward (Phase 4.0 and 4.1 together), full fixed suite and validator re-run on `main`, tag `phase-4.1-complete`.
-- [ ] Phase 4.2 starts only when the user asks.
+- [x] Phase 4.2 started by the user (2026-12-11).
 
 ## QA strategy from Phase 4.2
 
@@ -145,7 +145,7 @@ Rules:
   - A test stopped by the timeout is TIMEOUT, not FAIL.
 - **Track the time of every suite.** Each report lists the wall time per suite. A suite that takes more than 1.5 × its last recorded time, or more than 10 minutes in fixed step, is flagged and explained in the report.
 
-**Test runner work (to build before the first Phase 4.2 level is tested):** the runner must scale to 200 levels / 1,000 stages without replaying everything in real time.
+**Test runner work: done in Phase 4.2 M0** (`tests/test_main.gd`, `tests/qa_filter.gd`, `tools/run_tests.sh`, checked by suite 22 `qa_tooling`). The runner scales to 200 levels / 1,000 stages without replaying everything in real time:
 
 - **Filters on top of `--suite` / `--test`:**
   - `--world=01`;
@@ -156,3 +156,6 @@ Rules:
 - **Status per test** in the JSON report and the summary line: `pass`, `fail`, `skip`, `timeout`, `not_run`. A run that hits its time limit still writes the report, with the remaining tests as `not_run`.
 - **Per-suite wall time** in the report, compared with the previous report of the same name, and a warning line for unusually slow suites.
 - **Real-time mode honoured everywhere:** tests that are deterministic only in fixed step skip themselves in real time (the `--mode=realtime` check fixed in Phase 4.1), and report SKIP.
+- **Shared engine never filtered out:** a content filter only narrows stage loops (suites 18, 19, 21) and trap-named tests in the trap suites (03, 10, 17, 20). Every other suite, and every trap-suite test that names no trap (reset contracts, zones, chains, memory marks, scene memory), always runs. A level filter also selects the traps that level uses.
+- **Run time limit:** `TEST_TIMEOUT` makes the runner stop itself 30 s early, mark the running test TIMEOUT and the rest NOT RUN, and still write the report (`tests/output/<out>.progress.json` names the running test if the shell backstop fires).
+- **`--list=1`** prints the plan (selected stages, tests, filter skips) without running anything.

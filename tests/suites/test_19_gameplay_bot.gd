@@ -16,7 +16,7 @@ func _levels() -> Array[LevelDef]:
 	for f in files:
 		if f.ends_with(".tres"):
 			var d := load(LEVELS_DIR.path_join(f)) as LevelDef
-			if d:
+			if d and runner.filter.level_ok(d.number):   # --world / --level / --batch (tests/qa_filter.gd)
 				out.append(d)
 	return out
 
@@ -25,7 +25,7 @@ func _stages_with_solution() -> Array[StageDef]:
 	var out: Array[StageDef] = []
 	for d in _levels():
 		for sd in d.stages:
-			if sd and not sd.solution.is_empty():
+			if sd and not sd.solution.is_empty() and runner.filter.stage_ok(sd):
 				out.append(sd)
 	return out
 
@@ -129,7 +129,7 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 	if "--mode=realtime" in OS.get_cmdline_user_args():   # tools/run_tests.sh --realtime passes --mode=realtime
 		# Deterministic only in fixed step; in real time it would take ~45 min of game time.
 		metric("timing_windows", "skipped in --realtime (measured in the fixed-step run)")
-		check(true, "timing windows are measured in the fixed-step run")
+		skip("deterministic only in fixed step; measured in the fixed-step run")
 		return
 	_budget(40)   # binary-searches every take-off: many runs per stage
 	var run_speed: float = (preload("res://player/player_tuning.tres") as PlayerTuning).run_speed

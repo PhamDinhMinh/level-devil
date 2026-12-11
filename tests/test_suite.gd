@@ -12,6 +12,7 @@ var runner: Node
 var world: Node
 var _checks: Array = []
 var _metrics: Dictionary = {}
+var _skip_reason := ""     ## Set by skip(): the runner reports SKIP, never PASS.
 
 
 ## ---- assertions -------------------------------------------------------------------------
@@ -33,6 +34,12 @@ func near(a: float, b: float, tol: float, what: String) -> bool:
 
 func metric(key: String, value: Variant) -> void:
 	_metrics[key] = value
+
+
+## Marks the running test as skipped (SKIP in the report, not counted as a pass). Checks already
+## recorded still count: a failed check makes the test FAIL even if it then skips.
+func skip(reason: String) -> void:
+	_skip_reason = reason
 
 
 ## ---- time -------------------------------------------------------------------------------

@@ -105,3 +105,16 @@ The cadence approved at the Phase 4.1 closeout. The full rules, including the ru
 | Engine, physics, save or lifecycle change | The deep tests for that area right away, whatever the cadence |
 
 Do not re-run long real-time or soak tests for layout, colour or stage-data changes that cannot affect what those tests check. Report every test as PASS, FAIL, SKIP, TIMEOUT or NOT RUN, with the wall time per suite. Flag a suite that runs much longer than before.
+
+Commands (Phase 4.2 M0 runner):
+
+```
+tools/run_tests.sh -- --level=006 --out=l006           # one level: its stages + the traps it uses + shared engine
+tools/run_tests.sh -- --batch=2 --out=batch02          # levels 006-010 (use the full run for the batch gate)
+tools/run_tests.sh -- --trap=pickup,moving_block        # one trap's tests and the stages that use it
+tools/run_tests.sh -- --level=006 --list=1             # show what would run
+tools/run_tests.sh --realtime -- --level=006           # real-time timing for one level
+tools/run_tests.sh                                      # full fixed-step suite (no filter)
+```
+
+The summary prints the time per suite, `PASS · FAIL · SKIP · TIMEOUT · NOT RUN`, and `SLOW` / `LONG` warnings against the last complete, unfiltered, green run of the same mode (`tests/output/timing_<mode>.json`). A filtered run never replaces that baseline.
