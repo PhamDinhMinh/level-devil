@@ -1,6 +1,6 @@
 # Handoff — Phase 4.2 Batch 2 (Level 006–010), 2026-12-11
 
-For a new Claude Code session on another machine. No chat history and no replay of the reference game are needed: all gameplay knowledge from the 25 reference stages is in the repository.
+Updated 2026-12-13 for the Research Gate. No chat history and no replay of the reference game are needed: all gameplay knowledge from the 25 reference stages is in the repository.
 
 ## Where we are
 
@@ -9,34 +9,23 @@ For a new Claude Code session on another machine. No chat history and no replay 
 | Branch | `feat/world-01-batch-02` (pushed). Never merge `main` |
 | M0 QA tooling | Done (commit 4607a23) |
 | M1 reference research (L6–L10, 25 stages) | **Done: 25 / 25 cleared and analysed.** Claude 17, user 8 (credit table in the report §1.1) |
-| Research Gate report | **Draft written**: [BATCH_02_RESEARCH_REPORT.md](BATCH_02_RESEARCH_REPORT.md). It holds the outcome, per-stage analysis, 25 upgrade directions, the curve, reused traps, new mechanics and the user's decisions. Needs a final proofread (below) |
-| Design Gate (Pencil) | **Not started.** Do not start it, and do not build Level 006–010 gameplay, until the user approves the Research Gate |
+| Research Gate report | **Reviewed, waiting for user approval**: [BATCH_02_RESEARCH_REPORT.md](BATCH_02_RESEARCH_REPORT.md). It holds the outcome, per-stage analysis, 25 upgrade directions, the curve, reused traps, new mechanics and seven pending decisions. |
+| Design Gate (Pencil) | **Not started.** Wait for Research Gate approval before M2. Gameplay requires separate Design Gate approval |
 
 ## Files with the research data
 
 | File | Content |
 |---|---|
 | [BATCH_02_RESEARCH_REPORT.md](BATCH_02_RESEARCH_REPORT.md) | The Research Gate report (main deliverable) |
-| [research/batch02_attempts.jsonl](research/batch02_attempts.jsonl) | Every QaPlay run (key script, timing, result, cause), plus summary entries for the user-cleared stages (`by: user`), the L9 S5 recording (`l9_user_replay_rec6`) and the L9 S3 replay. Text only |
+| [research/batch02_attempts.jsonl](research/batch02_attempts.jsonl) | QaPlay run records (key script, timing, result, cause), plus summary entries for the user-cleared stages (`by: user`), the L9 S5 recording (`l9_user_replay_rec6`) and the L9 S3 replay. Text only |
 | [research/batch02_field_notes.md](research/batch02_field_notes.md) | Raw field notes per level (L6–L10). They include some measured timings and positions, so **do not copy them into design docs** (anti-clone rule, REFERENCE_GAMEPLAY_RESEARCH §6). The report has the cleaned version |
 | [../tools/android/qaplay.py](../tools/android/qaplay.py) | QaPlay host tool with the batch 2 fixes: `--retry-tap` gated on "game in front + TAP TO RETRY visible", gzip frame storage |
 
 **No local recording is needed to continue.** The captures of the reference game (about 1.9 GB of frames, in the old machine's scratchpad `research02/`) are never committed (rule: captures of the reference stay out of the repo). Every mechanic they showed is already written down. Copy them only if you want to re-watch something; nothing in the remaining work depends on them.
 
-## Remaining work before the Research Gate review
+## Current stop
 
-1. **Proofread the report:**
-   - totals in §1.2;
-   - D ratings in §4 and §6;
-   - that §5 names no reference layout.
-2. **Update [REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md):**
-   - add §0.6 "Batch 2 status" (like §0.5);
-   - add condensed per-stage records for Levels 6–10 in §2, in words, from the report §4;
-   - note the passive-recording method and the "user plays after 10 failed tries" rule in §0.4 / §1.
-3. **Update [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md):**
-   - in the 4.2 row: M1 research done, waiting for the Research Gate;
-   - add a "Phase 4.2 gates (batch 2)" checklist like the Phase 4.1 one.
-4. **Commit and push** (author minhpd, no AI attribution, check `git log -1 --format='%an <%ae> | %cn <%ce>%n%B'` before and after). Then **stop** and ask the user to review the Research Gate.
+M1 audit complete. Report §1.2 separates scripts, death evidence, discrepancies and replays. Reference records and the Phase 4.2 checklist are updated. Read §7 of the report for the seven decisions in Vietnamese. Wait for explicit approval before M2. No more reference play is needed.
 
 ## Decisions the user must make (report §7)
 

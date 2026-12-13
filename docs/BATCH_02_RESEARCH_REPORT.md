@@ -1,8 +1,8 @@
 # Batch 2 Research Report — reference Level Devil L6–L10 (Research Gate)
 
-Phase 4.2, batch 2, steps 1–3 of the workflow in [REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §0.1. Branch `feat/world-01-batch-02`, 2026-12-11.
+Phase 4.2, batch 2, steps 1–3 of the workflow in [REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §0.1. Branch `feat/world-01-batch-02`, 2026-12-11. Reviewed 2026-12-13. **Research Gate pending user approval. M2 has not started.**
 
-This report is the input for the **Design Gate**. It contains upgrade *directions*, not designs:
+This report is for **Research Gate review**. It contains upgrade *directions*, not designs:
 - no Pencil board has been started;
 - no Level 006–010 gameplay has been built.
 
@@ -15,45 +15,50 @@ The condensed stage records are in [REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GA
 | Item | Result |
 |---|---|
 | Stages | **25 of 25 cleared and analysed** (5 levels × 5 stages; every reference level again has 5 stages) |
-| Who cleared | **Claude 17, user 8** (see §1.1). The user played under the rule set on 2026-12-11: after 10 failed tries Claude asks for help, records passively and sends no input while the user plays. A user clear counts when enough was recorded to analyse it |
-| Skips | None. No rewarded "Skip" was used and no ad was used to pass a stage. One stage advanced by accident during a tooling fault and was **not counted**; it was replayed and cleared properly (§1.3) |
-| Assumptions | None. Every mechanic below was seen in recorded frames. Where the frames could not settle a detail, the text says so |
-| Tools | QaPlay as in batch 1, plus passive recording (wait-only scripts inject nothing) and a retry-screen counter for the user's runs. Fixes in §1.3 |
-| Progress and ads | Played from the device's save; never reset. Ads were closed with their own X or Close button, or with Back where the user allows it; nothing was bought or installed |
+| Evidence credit | **Claude 17, user 8**. Credit identifies the clear used for analysis. First clears and replays differ (§1.1) |
+| Coverage | No intentional skip. L6 S3 required a clean replay after an unexplained advance. No purchase, install or save reset |
+| Method | Existing QaPlay logs, passive recordings summarised in text and [field notes](research/batch02_field_notes.md). This review uses repository evidence only. D ratings and causal interpretations are estimates |
+| Escalation | After 10 failed tries, ask the user and record without input. This rule was set during research. L9 S2 records 18 attempts before handoff. Script count alone cannot establish failed lives |
 
-| Level | Theme (our reading) | Claude attempts / deaths | User deaths (recorded) | Reference D by stage (S1–S5) |
+| Level | Theme | Tool runs / deaths (§1.2) | User deaths | Reference D by stage |
 |---|---|---|---|---|
-| L6 | Platforms with a schedule | 33 / 24 | — | D2, D4, D5, D5, D4 |
-| L7 | Springs lie | 35 / 21 | — | D3, D5, D3, D5, D5 |
-| L8 | The tile sends you | 29 / 24 | — | D3, D5, D4, D5, D5 |
-| L9 | Your body changes size | S1 3 / 2; S2 18 / 16 (not cleared); S3 replay 6 / 1 | S2 ≈ 20, S3 3, S4 1, S5 0 (first clears); full replay 9 | D3, D6, D4, D4, D3 |
-| L10 | The door lies | S1 9 / 5 | S2 ≥ 5, S3 1, S4 4, S5 3 | D4, D4, D3, D4, D4 |
-
-Attempt counts are a tool's, not a skilled human's. L7 and L8 were the hardest levels so far for the tool (S4 and S5 of both need frame-tight steering in the air). L9 S2 is the only stage of the batch where the tool failed outright.
+| L6 | Scheduled platforms | 33 / ≥22 (notes 24) | — | D2, D4, D5, D5, D4 |
+| L7 | Springs | 35 / ≥21 (notes 21) | — | D3, D5, D3, D5, D5 |
+| L8 | Teleport tiles | 29 / 24 | — | D3, D5, D4, D5, D5 |
+| L9 | Body size | S1 3 / 2, S2 18 / 14 explicit (notes ≈16), S3 replay 6 / 1 | S2 ≈19, S3 3, S4 1, S5 unknown on first clear. Full replay 9 | D3, D6, D4, D4, D3 |
+| L10 | Doors | S1 replay 9 / 5 | S1 unknown, S2 ≥5, S3 1, S4 4, S5 3 | D4, D4, D3, D4, D4 |
 
 ### 1.1 Who cleared which stage
 
-| Stage | Cleared by | Evidence |
+| Stage | Credit | Evidence in the 220-line JSONL (1-based) |
 |---|---|---|
-| L6 S1–S5 | Claude | QaPlay runs |
-| L7 S1–S5 | Claude | QaPlay runs |
-| L8 S1–S5 | Claude | QaPlay runs |
-| L9 S1 | Claude | QaPlay runs; also replayed twice (0 deaths) |
-| L9 S2 | **User** | Claude: 18 attempts, about 16 deaths, not cleared. The user's clear was recorded (two recordings, about 20 retries in total); the solution is fully visible |
-| L9 S3 | **User**, then Claude | The user's first clear recorded; Claude later replayed and cleared it from that analysis (6 runs, 1 death) |
-| L9 S4 | **User** | Recorded twice (1 death on the first clear, 5 on the replay) |
-| L9 S5 | **User** | The first clear was not recorded. The user replayed the whole of Level 9 on request with recording on; S5 was cleared with 0 deaths |
-| L10 S1 | Claude | The user's first clear was not recorded, so Claude replayed it (9 runs, 5 deaths; 2 of the deaths were Claude's own timing slips) |
-| L10 S2–S5 | **User** | One recording of all four stages. S2 already showed the rewarded Skip button at the start of the recording, so some S2 deaths happened before it |
+| L6–L8 S1–S5 | Claude (15) | 17–145, including L6 S3 clean clear at 52. Exclusions below |
+| L9 S1 | Claude | 146–152. Later pending scripts have no confirmed outcome |
+| L9 S2 | User | 186, rec1 + rec3. Tool never cleared the initial challenge |
+| L9 S3 | User | 187, rec3. Claude replay at 219 clarifies the thin form and springs. No extra stage credit |
+| L9 S4 | User | 188, rec3. Line 220 describes the same replay as 218 |
+| L9 S5 | User | First clear unrecorded. Line 218, rec6, supplies the recorded clear |
+| L10 S1 | Claude | First cleared by user off recording. Replay summary at 203 supplies the evidence |
+| L10 S2–S5 | User | 189–192, rec4. S2 recording starts late |
 
-### 1.2 Totals
+### 1.2 Totals and reconciliation
 
-- **Claude:** 136 counted attempts and 98 deaths across the 17 stages Claude cleared (L6 33 / 24, L7 35 / 21, L8 29 / 24, L9 S1 3 / 2 plus the S3 replay 6 / 1, L10 S1 9 / 5), plus 18 attempts and about 16 deaths on L9 S2 without a clear.
-- **User:** about 37 recorded deaths on first clears (L9 S2–S4 ≈ 24, L10 S2–S5 ≥ 13) and 9 on the full Level 9 replay.
-- The game's own death counter went from 77 (before L6) to 257 (after the Level 9 replay).
-  - It counts every death, including tooling slips, replays and deaths outside the recordings.
-  - So it is higher than the sum above, and the two numbers are not expected to match.
-  - The per-stage counts above come from the logs and the recordings.
+**Count scripts separately from lives.** For L6–L8 and L9 S1, group by `stage`, count resolved runs (including partial observations, continuations and restarts). Sum numeric `deaths` as written. A `died` result with null count establishes at least one death. Never convert a pending row into a death or a clear. Use summaries once where individual results are incomplete.
+
+| Scope | Runs | Death evidence |
+|---|---:|---|
+| L6–L8 + L9 S1 (16 credited stages) | 100 | ≥69 from outcomes (L6 3 numeric + 19 null died, L7 6 + 15, L8 24, L9 S1 2). Field tally 71 |
+| Add L10 S1 credited replay | +9 = **109** | +5 = **≥74** (field tally 76), including 2 tooling deaths |
+| Add L9 S3 verification replay | +6 = **115** | +1 = **≥75** (field tally 77) |
+| Add unsuccessful L9 S2 | +18 = **133** | +14 explicit = **≥89**. With field estimates the same scope gives ≈93. Exact total unknown |
+
+- **L6** excludes the unrelated L2 replay (1–16), pending line 20 and transit clears at 46–47 (two extra runs, no deaths reported). S3 includes the clean replay. S4 has five died rows vs six deaths in notes (line 35 mentions a death/retry after capture). S5 has four vs five. No assignment of missing deaths.
+- **L7** excludes TEST rows 58–59. S3 line 74 records two lives lost. **S5 lines 86–89** show four scripts, three failed and one clear. The first fell (null count), the next two each lost two lives because input continued after auto-retry. The field tally of **5** agrees with 1 + 2 + 2. Two are follow-on deaths. Keep them separate from steering difficulty.
+- **L8** has 29 resolved scripts and 27 pending rows. The numeric total is 24, while the map changed 129 → 152 (+23). Difference unresolved.
+- **L9 S2** uses the 18 attempts reported at 186. Of a1–a18, 14 record one death each, a11/a12/a16 say died with explicit zero (probes), a18 is pending. Preserve all discrepancies. Lines 193–217 are pending, including replay fragments. Do not add them to summaries.
+- **User, initial recordings** — L9 S2 ≈19 (≈15 + ≈4, gaps possible), S3–S4 4, L10 S2–S5 13 recorded (5 + 1 + 4 + 3). That gives 17 counted plus ≈19 estimated. No exact first-clear total. L9 S5 and L10 S1 first-clear deaths are unknown.
+- **User replays** — rec5 mentions ≈10 on L9 S2 in notes only. Rec6 records **9** across L9 (2 + 1 + 1 + 5 + 0). S5 zero applies only to rec6.
+- **Map counter** — 77 → 257 (+180), a wider session measure including retries and replays. Its difference from these scoped counts cannot be allocated to stages.
 
 ### 1.3 Incidents and tool fixes
 
@@ -62,20 +67,21 @@ Attempt counts are a tool's, not a skilled human's. L7 and L8 were the hardest l
   - No app was installed and the Play Store was not opened.
   - The cause is not verified, so it is **not counted as a clear**.
   - Level 6 was replayed (S1 and S2 first try) and S3 was cleared properly: 5 attempts, 4 deaths.
-  - Total for S3: 7 attempts, 6 deaths.
+  - Total for S3: 7 runs, 6 deaths in the notes.
 - **Fix: `--retry-tap`** now taps only when the game is in front **and** the yellow "TAP TO RETRY" caption is visible ([tools/android/qaplay.py](../tools/android/qaplay.py)).
 - **Fix: frame storage.** Frames are compressed after each run (gzip) and read back transparently, so long sessions fit on disk.
 - **Passive recording for the user's play.**
   - A wait-only QaPlay script records the screen and injects no key events (only `press`, `release` and `hold` steps inject).
-  - A retry-screen counter places each user death on the timeline.
-  - Limit found: the capture only produces frames when the screen changes. One recording therefore ended on a static screen before the user reached L9 S5. The user replayed Level 9 to fill that gap.
+  - Retry captions identify visible deaths within the recorded intervals.
+  - Limit found: the capture only produces frames when the screen changes. A static screen ended one capture timeline before the L9 S5 clear could be verified. The user replayed Level 9 to fill that gap.
+- **L9 S2 tooling failure** — line 157 (a3) records a mistimed restart. Its death is included in the 14 explicit counts. L7 S3 and S5 also include three follow-on deaths from scripts continuing into a new life (§1.2).
 - **Two tooling slips by Claude**, counted as deaths on L10 S1:
   - one key script was written in milliseconds instead of seconds;
   - one run sent keys during the stage reset.
 
 ## 2. What the reference does well in L6–L10
 
-1. **Each level owns one object or rule, and every stage makes it lie in a new way.** Platforms with a schedule (L6), springs (L7), teleport tiles (L8), the hero's own body size (L9), and the door (L10). As in batch 1, every level follows introduce → repeat → disguise → invert → combine.
+1. **Each level owns one object or rule, and every stage makes it lie in a new way.** Platforms with a schedule (L6), springs (L7), teleport tiles (L8), the hero's own body size (L9), and the door (L10). As in batch 1, the five framings can be read as introduce → repeat → disguise → invert → combine.
 2. **The trap becomes the tool, more often than in L1–L5.** Examples:
    - the rising step that is the only way up (L6 S5);
    - the block and spring that appear after you use the bait pit (L7 S2);
@@ -86,27 +92,27 @@ Attempt counts are a tool's, not a skilled human's. L7 and L8 were the hardest l
 4. **Puzzle beats replace pure reflex.** L8 and L9 are the most "thinking" levels so far:
    - which tile to touch, in what order;
    - which size you need where.
-5. **Strong finales built on control transfer.** In L10 S5 the door copies the player's input, so the player steers the exit to themselves. In L9 S2 the player has to use the size timer.
+5. **Control transfer and timers change the objective.** In L10 S5 the door copies the player's input, so the player steers the exit to themselves. In L9 S2 the player has to use the size timer.
 6. **Readable motion.** Moving platforms, drifting tiles and sinking pads move at a steady, visible speed. Waiting and watching is rewarded.
 
 ## 3. What we should do better
 
 | Weakness seen | Where | Our rule for batch 2 |
 |---|---|---|
-| Frame-tight steering in the air (springs, chained teleports) | L7 S4, L7 S5, L8 S2, L9 S2 | Windows never below the tier floor; any stage that needs steering in the air gets a wide landing (≥ 14 f at D4) |
+| Frame-tight steering in the air (springs, chained teleports) | L7 S4, L7 S5, L8 S2, L9 S2 | ≥14 f for every required input, including steering and linked actions |
 | Long setup before the risky part, so every death replays 5–10 s | L8 S4 (about 9 s), L8 S5 (4 chained teleports), L6 S4, L9 S2 | The risky beat comes within about 4 s of spawn, or the setup is skippable once learned (a shortcut the stage itself reveals) |
 | Invisible destinations | L8 (every teleport exit) | Exit markers appear after the first use (`memory_mark`), so only the first visit is blind |
 | Hidden timers | L9 S2 (the revert to normal size comes after about 1.3 s, with no cue) | Any timed state shows a cue on Nib (pulse or blink) before it ends |
-| Ceiling bonks that feel like a control bug | L8 S2, L8 S5, L7 S4 | Low ceilings are allowed as a constraint, but never 8 px above a block the player must jump from |
+| Ceiling bonks that feel like a control bug | L8 S2, L8 S5, L7 S4 | Low ceilings are allowed as a constraint, but leave clearance for every required jump |
 | Repetition as difficulty | L8 S4 (6 identical touches), L6 S4 (slow rebuild) | At most 3 repeats of the same beat, then a change |
 | Two-tier jump inside a level | L9 S1 D3 → S2 D6, L6 S1 D2 → S2 D4 | At most one tier between neighbouring stages (DIFFICULTY_SYSTEM) |
 | A level that is mostly learned by dying blind | L8 S5 (a bait tile that hunts the target), L10 S1 | Troll first, fair second: the first death leaves a visible cause and a memory mark |
 
 ## 4. Per-level and per-stage analysis
 
-Positions are in words; no layout, coordinate or art is taken from the reference.
+These are observation summaries. Counts follow §1.2, including field tallies where individual death counts are null. Timings are approximate. Trigger internals are inferred. No measured positions or assets carry into §5.
 
-### L6 — "platforms with a schedule" · 33 attempts / 24 deaths · Claude
+### L6 — "platforms with a schedule" · 33 runs / ≥22 deaths (notes 24) · Claude
 
 Platforms move, vanish, rebuild or rise on their own schedule, and the player has to read it.
 
@@ -115,10 +121,10 @@ Platforms move, vanish, rebuild or rise on their own schedule, and the player ha
 | S1 Ferry | A row of three moving blocks carries Nib toward the door ledge. The left block drops after about 2 s, the right after about 4 s; the middle block docks at the ledge | Stand on the middle block and ride | 3 / 2 | D2 | A quiet introduction: "the platform chooses" | The choice is a coin toss on the first try |
 | S2 Scroll | The first input starts a row of floating blocks scrolling toward a wall. Nib keeps no platform speed in the air. Riding past the middle of the room reverses the row for good, and the blocks widen | Ride the start block, jump at the right moment, walk, then jump from a block edge to the door ledge | 8 / 5 | D4 | The reversal is a real twist, and it is learned in one death | The cause of the reversal (a position line) has no tell. No momentum makes jumps from moving blocks feel off |
 | S3 Stack | A floating block in a shaft. Landing on it makes wall blocks slide in at Nib's feet from alternate sides, about 1.25 s apart, building a pillar. A block that arrives while Nib stands on its path shoves Nib off | Jump just before each arrival, 5 layers, then walk to the pillar edge and jump to the ledge | 7 / 6 (+ incident, §1.3) | D5 | The "trap builds your stairs" reversal | Five exact beats in a row; the arrival side has no tell |
-| S4 Rebuild | A bridge of small blocks vanishes on the first input. The first block returns when Nib nears the edge; the rest rebuild one at a time behind it while the first ones vanish again | Hop (not walk) block to block, wait on block 4 for block 5, then the ledge | 8 / 6 | D5 | Rhythm and patience together | Slow rebuild means long waits and long replays |
-| S5 Riser | A staircase to the door ledge. Climbing starts a bottom-up collapse that cannot be outrun. Standing on one middle step makes it rise to ledge height while the others drop; the top step crumbles on touch | Climb to the riser and stand still, then walk to its edge and jump | 7 / 5 | D4 | "Stop instead of run" inverts the chase habit | The riser looks like every other step until it moves |
+| S4 Rebuild | A bridge of small blocks vanishes on the first input. The first block returns when Nib nears the edge; the rest rebuild one at a time behind it while the first ones vanish again | Hop (not walk) block to block, wait on block 4 for block 5, then the ledge | 8 / ≥5 (notes 6) | D5 | Rhythm and patience together | Slow rebuild means long waits and long replays |
+| S5 Riser | A staircase to the door ledge. Climbing starts a bottom-up collapse that cannot be outrun. Standing on one middle step makes it rise to ledge height while the others drop; the top step crumbles on touch | Climb to the riser and stand still, then walk to its edge and jump | 7 / ≥4 (notes 5) | D4 | "Stop instead of run" inverts the chase habit | The riser looks like every other step until it moves |
 
-### L7 — "springs lie" · 35 attempts / 21 deaths · Claude
+### L7 — "springs lie" · 35 runs / ≥21 deaths (notes 21) · Claude
 
 Every spring does something besides bouncing: it spawns a hazard, moves, dodges, shifts or detaches.
 
@@ -128,11 +134,11 @@ Every spring does something besides bouncing: it spawns a hazard, moves, dodges,
 | S2 Bait pit | Three pits; two have springs, the middle one has none and its spikes retract (bait). Flying over the third pit extends its spikes. Bouncing in the third pit and leaving it raises a block with a spring at its edge | Use pit 3 to raise the block, then jump up beside it and land on its far end for a high bounce | 14 / 7 | D5 | A route that is built by using the trap | The order is hard to discover; most deaths come from an unreadable spike extension |
 | S3 Runaway spring | A spring on a pillar slides away after first contact, and after about 3 s the spring detaches and floats | Ride it with short steering taps, bounce to the far ledge | 3 / 3 | D3 | Funny and readable | — |
 | S4 Shaft | A spring at the bottom of a shaft dodges sideways while Nib falls. Chained springs lead under an overhang; ceiling spikes appear over a tall block and a spring pops up past it | Steer into the dodge, time bounces under the overhang, jump over the pop-up, drop down the far shaft and walk back to the door | 10 / 5 | D5 | A full chain with four beats | Air steering with very small windows |
-| S5 Shifting row | Four springs over an open pit. The row shifts just before each contact, in a fixed pattern that ends with the last spring next to the ledge | Short hops in rhythm, then hold toward the ledge after the third contact | 4 / 5 | D5 | The pattern is learnable | Learned only by dying; tight timing |
+| S5 Shifting row | Four springs over an open pit. The row shifts just before each contact, in a fixed pattern that ends with the last spring next to the ledge | Short hops in rhythm, then hold toward the ledge after the third contact | 4 scripts / 5 (§1.2) | D5 | The pattern is learnable | Learned only by dying; tight timing |
 
 ### L8 — "the tile sends you" · 29 attempts / 24 deaths · Claude
 
-A tile that, on touch, dissolves Nib (about 0.8 s) and drops it from a fixed exit point. Exits are never next to another tile, and used tiles often vanish. Tiles drift, dodge, act as bait or push the player back.
+A tile that, on touch, dissolves Nib (about 0.8 s) and drops it from an exit anchor that can move. Exits are never next to another tile, and used tiles often vanish. Tiles drift, dodge, act as bait or push the player back.
 
 | Stage | Mechanic and trigger (observed) | Solution | Att / deaths | D | Strength | Weakness |
 |---|---|---|---|---|---|---|
@@ -157,10 +163,10 @@ Most changes are gradual (about 0.6 s, then a steady growth), and some are timed
 | Stage | Mechanic and trigger (observed) | Solution | Cleared by · deaths | D | Strength | Weakness |
 |---|---|---|---|---|---|---|
 | S1 Grow, shrink | A floor dome makes Nib grow tall (it starts about 0.6 s after the touch). Tall Nib dies on ceiling spikes. A ceiling dome shrinks Nib very small, which removes a pit's spikes and lets it pass under a column. A last floor dome grows Nib from floor to ceiling into a spike block | Run while still short; jump into the ceiling dome; drop past the pit; slip under the column; hop the last dome | Claude · 3 att / 2 | D3 | Every size has a reason in one room | — |
-| S2 Strand | Grow, hit a ceiling dome, shrink to tiny. The shrink opens a hole by the start and raises a platform across the pit, leaving gaps at both ends. Tiny Nib jumps very low, and the far dome cannot be avoided | Let tiny Nib touch the far dome. It grows large; move back over the platform while large. About 1.3 s later it reverts to **normal** size, and a normal jump clears the last gap | **User** · ≈ 20 (Claude 18 att / ≈ 16, not cleared) | D6 | The best "aha" of the batch: use the timed revert | The revert timer has no cue; deaths are almost all blind |
+| S2 Strand | Grow, hit a ceiling dome, shrink to tiny. The shrink opens a hole by the start and raises a platform across the pit, leaving gaps at both ends. Tiny Nib jumps very low, and the far dome cannot be avoided | Let tiny Nib touch the far dome. It grows large; move back over the platform while large. About 1.3 s later it reverts to **normal** size, and a normal jump clears the last gap | **User** · ≈19 (Claude 18 runs / 14 explicit, ≈16 in notes, no clear) | D6 | The best "aha" of the batch: use the timed revert | The revert timer has no cue; deaths are almost all blind |
 | S3 Thin, then wide | An upper dome makes Nib tall and thin, so it can drop down a narrow shaft. On the lower floor a crack opens and widens. A lower dome makes Nib wide and flat; wide Nib bridges the gap. T-shaped springs on blocks bounce wide Nib up to the door ledge | Thin → shaft → jump the crack early → wide → bridge → springs → ledge | **User** (3) · Claude replay (6 att / 1) | D4 | Two sizes, each with one job | The crack gives very little warning |
 | S4 Wide climb | Nib becomes wide on a pillar; small blocks form stairs; a dome on the top block makes Nib very wide and slow-falling; it drifts over to the door shelf and reverts to normal | Use the blocks as stairs, take the top dome, drift onto the shelf, walk to the door | **User** · 1 (replay 5) | D4 | A sense of flight | The left floor spikes punish the first instinct with no tell |
-| S5 Size chamber | Walking toward the door opens a hole in the top floor; Nib drops into a sealed chamber. Ceiling domes cycle Nib through sizes (wide, then very wide, then normal); the very wide form opens a second shaft in the ceiling; a spring appears in the floor and launches Nib up the shaft to the door | Let the domes cycle you, then take the spring as normal Nib | **User** · 0 | D3 | A calm, playful finale | Little challenge after S2–S4 |
+| S5 Size chamber | Walking toward the door opens a hole in the top floor; Nib drops into a sealed chamber. Ceiling domes cycle Nib through sizes (wide, then very wide, then normal); the very wide form coincides with the opening of a second shaft in the ceiling; a spring appears in the floor and launches Nib up the shaft to the door | Let the domes cycle you, then take the spring as normal Nib | **User** · 0 on rec6 only | D3 | A calm, playful finale | Little challenge after S2–S4 |
 
 ### L10 — "the door lies" (chest-like finale) · Claude S1, user S2–S5
 
@@ -181,49 +187,49 @@ These are **directions**, not designs. Each keeps the reference stage's core ide
 - reuses existing traps first;
 - does **not** use flip lines (W01-002 is still open).
 
-The mapping is 1:1, reference L*n* → our Level 00*n* (decision 7.1). The D column follows the recommended curve in §6.
+The proposed 1:1 mapping applies to themes (§7, item 1). The D column follows the recommended curve in §6.
 
 ### Level 006 ← L6 "platforms with a schedule" · Moving Platforms
 
 | Our stage | Upgrades | Direction (troll → tell → memory) | D | Engine |
 |---|---|---|---|---|
-| s01 Ferry | L6 S1 | Three ferries leave together. The ferry that heads straight for the door sinks halfway; the slow one that seems to go nowhere turns and docks. Second beat: it stops one hop short, and a step rises only while Nib stands on it (rider hold) | D4 | `moving_block` (carry, sink, `hold_triggers` GROUNDED), `memory_mark` rails |
-| s02 Turnaround | L6 S2 | The first input starts a conveyor of blocks. Crossing a visible marker reverses it (the rail arrows flip). The upgrade: the reversal is a **tool**. The door ledge is only reachable on the return trip, so the player must ride past the marker on purpose | D3 | `moving_block` loop + hold trigger on a marker zone; rail `memory_mark` |
-| s03 Bricklayer | L6 S3 | Blocks slide in from alternating walls and stack under Nib if it jumps each one. Each block shakes 0.2 s first on its own wall. Second beat: the last block comes from the door side and would shove Nib into a pit, so the player stands on the far edge for that one | D4 | `moving_block` × 5 with `shake`, `fire_with` chain |
-| s04 Still Bridge | L6 S4 | Inverts the reference. The bridge vanishes on the first step and rebuilds **only while Nib stands still**; once Nib moves, the stones behind it start to fall. The player plans where to stop | D4 | `hidden_platform` / `disappearing_platform` chain, `moving_block` hold triggers, `collapse_wave` behind |
-| s05 The Riser | L6 S5 | A staircase that collapses when climbed. One middle step is a lift if Nib stops on it. It wobbles only once the collapse starts (the tell); its rail stays as a memory mark. Second beat: the lift stops short, and a ferry from s01 arrives to finish the trip | D4 | `collapse_wave`, `moving_block` (rise + carry), `memory_mark` |
+| s01 Ferry | L6 S1 | The express ferry sinks. Board the empty returning shuttle to raise a transfer stop, then leave the shuttle before it carries you back. Its rail records the turn. | D4 | moving_block, hold_triggers |
+| s02 Turnaround | L6 S2 | The obvious ride passes the goal. Stay aboard to trip a switch, then use the return leg. Rail arrows turn at the switch and leave a notch. | D3 | moving_block, grounded hold |
+| s03 Bricklayer | L6 S3 | Two builders compete for one socket. Trigger the short block first to stop the long one sealing the way. Shake and a socket outline explain the order. | D4 | moving_block, shake |
+| s04 Still Bridge | L6 S4 | Running spends the bridge. At a marked rest point a grounded landing releases a replacement stone. Jump back to that stone as the original path folds. Keep its outline. | D4 | hidden_platform, moving_block, collapse_wave |
+| s05 Counterweight | L6 S5 | The retreating ferry seems lost. Board a sinking weight to raise its dock, then transfer back as the departure floor collapses. Paired rail marks expose the trade. | D4 | moving_block, collapse_wave |
 
 ### Level 007 ← L7 "springs lie" · Springs
 
 | Our stage | Upgrades | Direction | D | Engine |
 |---|---|---|---|---|
-| s01 Echo Springs | L7 S1 | Three springs. Each bounce fires an "echo" hazard one beat later where Nib will land; the third spring's echo is on the ceiling, so it must be skipped. Teaches "a spring's bounce is a trigger" | D3 | `Spring` + **spring trigger** (fire on bounce), `hidden_spikes` (`fire_with`, `chain_delay`) |
-| s02 Bait Pit | L7 S2 | Three pits; the one without a spring looks safest and is the trap. Using a real spring makes a new spring appear at the next pit, so the route is built in the order of use. The tell: the new spring rises with a puff where it will be | D3 | spring trigger, `moving_block` carrying a spring (rise), `hidden_spikes` |
-| s03 Runaway | L7 S3 | A spring rides a drifting block. Halfway, the spring detaches and floats toward a ceiling notch where it would be lost. The player bounces before it gets there, or follows it to a better ledge (choice) | D4 | `moving_block` carrying a spring; spring detach (**spring on a path**) |
-| s04 Dodger | L7 S4 | A climb of springs that dodge sideways a fixed distance when Nib falls toward them. A groove shows the dodge after the first time. The last spring fires ceiling spikes, so the exit is a drop beside the climb and a walk back. Wide landings (≥ 14 f) | D4 | spring on a path (dodge on approach), `sliding_hazard`, `memory_mark` groove |
-| s05 Chorus | L7 S5 | A row of springs over a pit shifts one slot toward where Nib is heading before each contact. A full-height bounce in place shifts it back, so the player "conducts" the row into place. A finale of reading, not of reflex | D4 | springs on a shared `moving_block` row (steps triggered by contacts) |
+| s01 Echo | L7 S1 | A bounce wakes spikes at the obvious landing. Use the same bounce to sail past them to a quiet landing. The spring compresses and the spike scar stays. | D3 | Spring trigger, hidden_spikes |
+| s02 Relay | L7 S2 | The high spring is out of reach. Bounce away from it to call it down, then walk back underneath the spent pad. A puff and rail show the new stop. | D3 | Spring trigger, moving_block |
+| s03 Runaway | L7 S3 | The spring leaves its carrier at a fork. Follow the pad for a high route or let it go and ride the now unobstructed carrier. A split trail records both paths. | D4 | Spring path, detach, moving_block |
+| s04 Dodger | L7 S4 | Approaching head-on sends the pad under a hazard. Feint from the opposite approach so its fixed dodge parks it safely. A groove records the chosen endpoint. | D4 | Spring path, sliding_hazard |
+| s05 Chorus | L7 S5 | A lead bounce moves two answering pads apart. Take a neutral bounce to line them up again, then commit to the transfer. Paired ticks show alignment. | D4 | Spring trigger, shared moving_block |
 
 ### Level 008 ← L8 "the tile sends you" · Teleport Tiles
 
 | Our stage | Upgrades | Direction | D | Engine |
 |---|---|---|---|---|
-| s01 Two Tiles | L8 S1 | The first tile is honest. The second drops Nib over spikes, but a shaft opens in the spikes as Nib falls (steer into it). After a tile is used, its exit shows a small marker | D3 | **`teleporter`** (new, library #16), `shifting_gap` or `hidden_platform`, exit `memory_mark` |
-| s02 Drifter | L8 S2 | A tile drifts along a rail and its exit drifts with it (shown as a ghost marker after first use). The player waits until the exit hangs over the ledge. No ceiling-bonk constraint; the pressure is a second, falling tile | D4 | `teleporter` on a `moving_block` path, `falling_block` |
-| s03 Bait Room | L8 S3 | Compartments. The tile next to spawn is bait and leads to a sealed nook with a visible way out that costs time. The route needs one backtrack, and a pit opens behind Nib on the way back (return trigger) | D4 | `teleporter`, `shifting_gap` with `zone_dir`, `hidden_spikes` |
-| s04 Push-back | L8 S4 | Each touch sends Nib back, and the floor plank it loses falls into the pit below and fills it. **3 touches**, not 6, and the third plank is the bridge. The trap pays for itself | D4 | `teleporter` (exit behind), `falling_block` (`solid_after`) per touch |
-| s05 Hunter | L8 S5 | A hunter tile moves toward the tile Nib heads for. The feint works: start toward one tile, then switch. The hunter always moves on the same visible rail, so it can be read after one death | D4 | `teleporter` (bait mode = exit into hazard) on a `moving_block` rail, triggered by zones per target |
+| s01 Return Ticket | L8 S1 | The first transfer seems to undo progress. Its arrival reveals a foothold at departure. Take the return tile to use it. A flash links the new stone and exit mark. | D3 | teleporter, hidden_platform |
+| s02 Drifter | L8 S2 | The convenient exit drifts away. Board its carrier first to park the destination, then take the tile before the counterweight falls. Mark the moving destination. | D4 | teleporter, moving_block, falling_block |
+| s03 Backtrack | L8 S3 | A tempting shortcut loops safely. A deliberate return across its approach shifts a gap, exposing a second destination. Leave a groove across the old route. | D4 | teleporter, shifting_gap, zone_dir |
+| s04 Push-back | L8 S4 | A rejection dislodges a weight. On the next approach ignore the tile and step onto the settled weight to an alternate exit. Its impact outline stays visible. | D4 | teleporter, falling_block (solid_after) |
+| s05 Hunter | L8 S5 | Lure the intercepting tile onto a spare track. It blocks the obvious transfer but becomes the return ticket after the destination shifts. A rail marks its fixed stop. | D4 | teleporter, moving_block |
 
 ### Level 009 ← L9 "your body changes size" · Size Domes
 
-Needs the new `body_rule` (decision 7.3). Without it, this level is replaced (see 7.3).
+Needs the new `body_rule` (§7, item 3). Without it, this level needs a replacement theme.
 
 | Our stage | Upgrades | Direction | D | Engine |
 |---|---|---|---|---|
-| s01 Grow / Shrink | L9 S1 | A grow dome and a shrink dome. The size you need is shown by the room (a low arch, then a high ledge), but the first dome is the wrong one for the next obstacle: the player must find the second dome before the arch | D3 | **`body_rule`** (new: size domes, per stage) |
-| s02 The Timer | L9 S2 | Keep the best idea of the batch: a timed size that reverts. The upgrade is fairness. Nib pulses before it reverts, and the gap that needs normal size is visible from the start, so the player plans the revert instead of discovering it | D4 | `body_rule` timed size, `moving_block` (rising platform), `shifting_gap` |
-| s03 Thin, Wide | L9 S3 | Thin to fit a shaft, wide to bridge a gap. The crack shows a hairline before it widens, and a spring answers only wide Nib (thin Nib falls past it) | D4 | `body_rule`, spring trigger, `shifting_gap` |
-| s04 Glide | L9 S4 | A very wide form falls slowly. The player glides over a spike field to a shelf, and the glide ends at a fixed time (pulse cue). Second beat: the shelf is short, so the player must revert before landing by touching a ceiling dome on the way | D4 | `body_rule` (glide fall), `hidden_spikes` |
-| s05 Size Lock | L9 S5 | A sealed room. Each exit fits only one size, and the domes cycle the size in a fixed order. The player chooses which dome to touch last. A memory-and-order finale | D4 | `body_rule` cycles, `moving_exit` or spring trigger |
+| s01 Clearance | L9 S1 | Growing too soon closes the easy passage. Stay small until a height test, then deliberately grow to reach its high contact. The outline left by each dome shows the change. | D3 | body_rule |
+| s02 Borrowed Time | L9 S2 | Grow to touch a high switch, then choose where to wait for normal size. The rising carrier becomes an obstruction if boarded too early. Pulse and rail explain why. | D4 | body_rule timer, moving_block |
+| s03 Selective Spring | L9 S3 | Thin reaches the switch but cannot fire the pad. Shift the gap from that side, then return wide to power the spring. Its compression records a valid hit. | D4 | body_rule, Spring trigger, shifting_gap |
+| s04 Glide | L9 S4 | Gliding past the first safe stop looks useful until the long glide ends in spikes. Touch a reset dome early to fall onto a broad landing. Pulse and dome imprint signal the choice. | D4 | body_rule slow fall, hidden_spikes |
+| s05 Size Lock | L9 S5 | Choose the order of two one-shot domes. Wide reaches the release, thin fits the exit. Spending thin first moves the door out of reach. Spent outlines reveal the order. | D4 | body_rule, moving_exit |
 
 ### Level 010 ← L10 "the door lies" · Door Games (chest node)
 
@@ -231,38 +237,27 @@ Keeps the draft theme name "Door Games" with new content from the research.
 
 | Our stage | Upgrades | Direction | D | Engine |
 |---|---|---|---|---|
-| s01 Shy Door | L10 S1 | The door backs away twice, leaving spikes where it stood. Then it sinks and reappears behind Nib at the spawn. Second beat: on the way back, the first spike set creeps toward the door; the player has to beat it there | D3 | `moving_exit` (anchors incl. behind spawn), `hidden_spikes`, `sliding_hazard` (approach) |
-| s02 Wrong Bridge | L10 S2 | Landing on a pad builds the next pad **away** from the door. At the end the door appears back at the start, and the pads sink in the order they were made. Race back the same way. The sink order is the tell: the first pad sinks first | D4 | `hidden_platform` chain (ON_CONTACT reveal), `moving_block` sink, `moving_exit` |
-| s03 Patient Door | L10 S3 | The door slides toward a spike bed **only while Nib moves**. Standing still stops it, and moving starts it again. The descent becomes stop-and-go reading, plus one pop-up bump | D4 | `moving_exit` + **move-while-moving** trigger (new zone condition) or `zone_require` per segment; `hidden_spikes` |
-| s04 Decoy | L10 S4 | A door on a floating stem is a fake. Standing on it reveals the real door and starts the decoy's fall. The upgrade: the decoy falls **toward** the real door's ledge, so the player can ride it down and jump at the right height (a choice between a quick jump and a ride) | D4 | `fake_exit` (no spikes) on a `moving_block`, `moving_exit` reveal |
-| s05 Puppet Door | L10 S5 | The door copies Nib's input; steer it home past a spike bump and an opening pit. Second beat for the chest finale: halfway, a wall drops and Nib is free too, so both must arrive together (one input, two bodies) | D5 | **`puppet` mode** (new, on `moving_exit` or a `control_rule` target), `hidden_spikes`, `shifting_gap` |
+| s01 Shy Door | L10 S1 | Pursuit wakes spikes at the next stop. Trigger its next hop from a safe detour and intercept it. A hop trace shows which approach worked. | D3 | moving_exit, hidden_spikes |
+| s02 Wrong Bridge | L10 S2 | Each wrong-way landing sends a pad toward the goal. Stop building early and use the displaced pads as a shortcut because the next landing sinks the first. Wobble and outlines show the cost. | D4 | hidden_platform, moving_block, moving_exit |
+| s03 Patient Door | L10 S3 | Running drives the exit past the meeting point. Stop to park it while a spike retracts, then resume to meet it. Motion ticks freeze and leave a track. | D4 | moving_exit, Move-while-moving, hidden_spikes |
+| s04 Decoy | L10 S4 | The fake entrance releases its support. Jump off immediately and miss the transfer, or stay on the weight until the real door hops to the transfer stop. A fading stamp marks the decoy. | D4 | fake_exit, moving_block, moving_exit |
+| s05 Puppet Door | L10 S5 | First steer the door onto a release plate. Now both bodies move. Park one against a stop to offset their shared jumps, then reunite as the gap shifts. Paired footprints show the offset. | D5 | Puppet Door, shifting_gap, hidden_spikes |
 
-### Traps reused from batch 1
+### Reuse and fixture scope for M2 (pending approval)
 
-| Existing trap | Where in batch 2 |
-|---|---|
-| `moving_block` (carry, sink, rise, hold triggers, loops) | 006 all; 007·2–5; 008·2, 008·5; 009·2; 010·2, 010·4 |
-| `collapse_wave` | 006·4, 006·5 |
-| `hidden_platform`, `disappearing_platform` | 006·4, 008·1, 010·2 |
-| `hidden_spikes` | 007·1–2, 008·3, 009·4, 010·1, 010·3, 010·5 |
-| `sliding_hazard` | 007·4, 010·1 |
-| `shifting_gap` | 008·1, 008·3, 009·2–3, 010·5 |
-| `falling_block` (`solid_after`) | 008·2, 008·4 |
-| `moving_exit`, `fake_exit` | 009·5, 010 all |
-| `memory_mark` | rails, grooves, exit markers in every level |
-| `control_rule` (flip lines) | **not used** (W01-002 open) |
+The engine column names dependencies. Each proposal still needs an original route and artwork. At design review compare at least two independent differences per stage under [§6](REFERENCE_GAMEPLAY_RESEARCH.md#6-rules-for-our-own-levels-anti-clone), including trap order and travel or room constraints. No reference coordinates, art or timing scripts carry over.
 
-### New mechanics needed
+Reuse `moving_block` for scripted carriers, `hidden_platform` for reveals, `collapse_wave` below run speed, fixed gap shifts, spike cycles, solid landings and ordinary exit hops. A grounded hold latches an entry, so it cannot detect continuous stillness. Test the proposed combinations in isolation, especially pad attachment, directional choice, moving destinations and marks. Simplify unsupported combinations before expanding scope.
 
-| Need | Levels | Exists? | Size | Notes |
-|---|---|---|---|---|
-| **Spring trigger and spring on a path** | 007, 009·3 | Partly (`Spring` is a static interactable) | Small–medium | A spring that emits `fired` on bounce (for `fire_with`), can ride a `moving_block`, detach, or dodge on approach. No physics change; the bounce strength stays the spring's |
-| **`teleporter`** | 008 | No (library #16) | Medium | Touch → dissolve → drop-in at an exit anchor; the tile can move (path), dodge, vanish after use, or be bait (exit into a hazard). Exit marker via `memory_mark`. The validator and solution bot need teleport edges |
-| **`body_rule`** (size domes) | 009 | No | **Large** | Per-stage change of Nib's collision size (tall, tiny, thin, wide, very wide with slow fall), gradual and timed, with a visible pulse before a timed revert. Touches the player's collision shape (not `PlayerTuning`), the HUD cue, the validator's reachability (size-aware gaps) and the bot. Needs its own test suite |
-| **`puppet` exit** | 010·5 | No | Medium | The door body receives Nib's left / right / jump input (its own simple physics) while active. A new `moving_exit` mode or a `control_rule` redirect |
-| **Move-while-moving trigger** | 010·3 | No | Small | A zone condition "only while the player is moving" (new `zone_require` value) |
+| Fixture | Current boundary and proposed behaviour | Acceptance cases |
+|---|---|---|
+| Spring · 007, 009 s03 · medium | [Spring](../interactables/spring.gd) is static. Keep launch strength. Add a bounce event through a TrapBase adapter compatible with `triggered` / `fire_with`, moving support, fixed dodge and detach. Filter by active body form where needed | One event per launch, none on side contact or wrong form. Verify repeated bounces, landing during motion, shared row alignment, detach without duplicate collision and unchanged static springs |
+| Teleporter · 008 · medium | New tile with fixed or moving exit anchor. Sample destination at activation, suspend input during transfer, restore control on emergence. Track discovery per tile, including moving marks | Single transfer per entry, no instant re-entry loop. Validate endpoints, clearance and directed reachability. Bot checks safe return, carrier motion and one-shot reset. Reject blocked arrivals |
+| Body Rule · 009 · large | Stage-local normal, tall, tiny, thin, wide and slow-falling wide profiles. Keep feet anchored and visual, collision, hurtbox and Spring width in sync. Gradual or timed transitions pulse before expiry. Slow fall needs local motion logic. Keep shared `PlayerTuning` unchanged | Dedicated suite for growth against solids, safe blocked revert with retry, airborne expiry, one-shot order, spring eligibility and restoration. Check size-aware reachability and bot routes, including wrong orders. No trapped or invulnerable state |
+| Puppet Door · 010 s05 · medium–large | Existing [MovingExit](../traps/moving_exit.gd) hops between anchors. Add an isolated door actor with local collision and shared left/right/jump input, then release Nib. No flip or global input remap | Test wall separation, door-only and joint movement, hazard on either body, one death per failure and one completion on reunion. Check bot synchronisation and ordinary exit regression |
+| Move-while-moving · 010 s03 · small–medium | Sample horizontal self-motion each physics tick inside the zone. Exclude platform carry, passive fall and held input against a wall. Pause and resume door progress. A one-shot zone event cannot do this alone | Start, stop, reverse, leave and re-enter. No drift or skipped distance. Check a reachable catch while stopped and unchanged anchor hops elsewhere |
 
-Per §0 of the content plan, every missing mechanic is added to the engine, with test fixtures, **before** the Pencil design is approved.
+For each approved fixture, cover pause, death, respawn, active Restart Stage, stage change and deterministic replay. Clear transient state and pending callbacks. Retain discovered marks across death only within the visit, clear on active restart or exit. Check catalogue tiers, validator errors, bot success and declared wrong moves. Run deep tests for affected engine areas immediately under the existing [QA strategy](DEVELOPMENT_ROADMAP.md#qa-strategy-from-phase-42). These are acceptance criteria for later work. No fixtures or playable stages are part of M1.
 
 ## 6. Difficulty curve for Level 006–010
 
@@ -278,44 +273,23 @@ The batch 1 curve ends at **L005 s05 D5**, so L006 s01 may not be below D4 (one-
 | 009 Size Domes | D3 | D4 | D4 | D4 | D4 | D3–D4 |
 | 010 Door Games | D3 | D4 | D4 | D4 | D5 | D3–D5 |
 
-- Steps: L005 s05 D5 → L006 s01 D4. Each level ends at D4 and the next starts at D3. Nothing jumps more than one tier.
-- "More challenging than the reference" comes from more decisions per stage (an order to find, a choice of route, a second beat), not from tighter windows. Windows stay at or above the tier floor: ≥ 10 f at D4, ≥ 8 f at D5. Most windows are planned at 14 f or more.
-- Expected deaths per stage follow DIFFICULTY_SYSTEM: D3 2–6, D4 3–8, D5 4–10.
+- From 005 s05 D5 through all 25 proposals, every adjacent step is ≤1. Levels 006–009 end at D4. Total **6 D3, 18 D4, 1 D5**. Reference D values in §4 are independent estimates, including the L9 S2 D6 outlier.
+- **World 01 minimum proposed for every required action is 14 consecutive frames at 60 Hz** (≈233 ms), including D5. Aim for 20+ where practical. Generic D3/D4/D5 floors (12/10/8) do not relax this target. W01-001 remains open. A shake or blink of ≥0.2 s alone cannot prove a playable window.
+- Later, measure the narrowest contiguous success interval per action in fixed step. Suite 19 probes take-off positions. Separately vary release, steering, teleport exit, size expiry and shared jumps frame by frame with downstream success required. Widen landings or slow motion on failure. Verify on phone. **No Batch 2 windows measured yet.**
+- Limit repeated beats to three, avoid D5-only chains below D5 and keep D3 to one new behaviour and ≤4 jumps. Budget at most two unavoidable surprise deaths per stage. Target first-play deaths D3 2–6, D4 3–8, D5 4–10. Check estimator within one tier after build. Add decisions or simplify interactions before changing ratings.
 
-**Alternative (B): raise batch 2 to D4–D5** (closer to the reference). This pushes Level 011–019 to D5 and leaves little headroom before the boss.
+**Alternative B** raises the band to D4–D5 with the same window minimum. It leaves less room for later escalation.
 
-## 7. Decisions for the user (Design Gate inputs)
+## 7. Bảy quyết định chờ phê duyệt
 
-### 7.1 Level themes
+| # | Đề xuất | Lợi ích | Đánh đổi và phương án khác | Ảnh hưởng tới engine |
+|---|---|---|---|---|
+| 1 | Giữ chủ đề 1:1 theo thứ tự Moving Platforms, Springs, Teleport Tiles, Size Domes, Door Games (rương 010) | Mỗi level dạy một quy luật qua năm tình huống mới | Giữ bản nháp cũ ít tốn công hơn nhưng lặp nhiều ý Batch 01 | Tái dùng bẫy cũ và bổ sung năm nhóm fixture ở §5 |
+| 2 | Chọn A, D3–D4 và duy nhất 010 s05 D5, mọi thao tác ≥14 frame | Có nhịp nghỉ và còn dư địa cho boss | B (D4–D5) thử thách sớm hơn nhưng dễ gây mệt | Bổ sung phép đo theo frame cho thao tác ngoài cú nhảy, giữ vật lý chung |
+| 3 | Làm Body Rule cho 009 | Kích thước thay đổi cách đọc đường đi | Chi phí cao nhất. Có thể thay bằng phòng tự sắp xếp với khối và khe dịch chuyển | Đồng bộ va chạm, vùng nhận sát thương và rơi chậm. Cần validator, bot và bộ test riêng |
+| 4 | Hiện đích sau lần dùng đầu của từng ô | Giữ bất ngờ và cho phép học ở lần sau | Luôn hiện dễ đọc hơn. Luôn ẩn dễ buộc người chơi đoán | Lưu dấu qua lần chết, bám đích di động, xóa khi chủ động chơi lại hoặc rời màn |
+| 5 | Duyệt cả Puppet Door hai nhịp và Move-while-moving | Hai bài toán khác nhau về dừng và phối hợp | Có thể bỏ nhịp điều khiển chung hoặc thay cửa dừng theo chuyển động bằng các lần nhảy cố định | Cần thân cửa riêng và cập nhật liên tục. Bỏ nhịp hai vẫn cần thân cửa |
+| 6 | Không dùng flip lines, giữ W01-002 mở | Tránh lỗi giữ phím làm mất hiệu ứng đảo vận tốc | Ít biến thể điều khiển hơn. Nếu muốn dùng phải xử lý W01-002 trước | Không sửa điều khiển chung trong batch này |
+| 7 | Công nhận 8 màn người dùng cung cấp lượt qua có bằng chứng (L9 S2–S5, L10 S2–S5) | Đủ dữ liệu phân tích 25 màn | Một số lần chết chưa biết, L9 S5 dựa vào replay. Có thể giữ quyết định này ở trạng thái chờ | Không thay đổi engine. Không dùng số ước tính để hiệu chỉnh vật lý |
 
-- **1:1 mapping (recommended, used in §5).** 006 Moving Platforms, 007 Springs, 008 Teleport Tiles, 009 Size Domes, 010 Door Games (chest). This replaces the Phase 4.0 drafts Look Up, Blink, Not There and Jumpy Spikes. Most of their ideas (falling block, blink, fake floor, jump-reactive spikes) are already used in batch 1. Door Games keeps its name, with new content.
-- **Keep the drafts** and use the research only for twists. Less engine work, but most of the strongest ideas of the batch would be lost (the timed size, the puppet door, the trap-built route).
-
-### 7.2 The curve
-
-Option A (recommended) or B from §6.
-
-### 7.3 Size domes (`body_rule`)
-
-This is the largest engine item of the batch, because it changes Nib's collision size per stage.
-- **Build it (recommended):** collision only, no `PlayerTuning` change, with a dedicated suite, a size-aware validator and bot, and a visible pulse for timed states.
-- **Or replace Level 009's theme** with a cheaper idea from the batch (for example "the room rearranges", built from `moving_block` and `shifting_gap`) and keep size domes for a later world.
-
-### 7.4 Teleport exits
-
-- **Exit markers appear after the first use (recommended)**, so only the first visit is blind (troll first, fair second).
-- **Or always visible** (fairer, less troll).
-- **Or never visible** (like the reference; not recommended).
-
-### 7.5 Puppet door and move-while-moving trigger (Level 010)
-
-- Approve the `puppet` exit mode and the new `zone_require` value.
-- Or drop 010·5's second beat (Nib freed halfway) to keep the finale simpler.
-
-### 7.6 Flip lines
-
-Not used in batch 2. W01-002 stays open for Phase 4.5, or for the batch that first needs flip lines.
-
-### 7.7 User-cleared stages
-
-Accept the 8 stages cleared by the user (§1.1) as complete for the Research Gate, per the rule of 2026-12-11. Each has a recording and full analysis.
+**Trạng thái ngày 13/12/2026** — M1 hoàn tất và đang chờ duyệt. Chưa bắt đầu M2, Pencil hoặc gameplay 006–010.

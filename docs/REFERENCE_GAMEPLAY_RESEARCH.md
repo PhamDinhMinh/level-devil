@@ -65,6 +65,7 @@ Every reference stage gets one row with these fields. Positions are described in
   - keep a per-attempt log (script, outcome, frame sheet) so timing can be tuned from evidence;
   - fine timing steps (for example 10 ms) and scripted retries for frame-tight jumps.
 - **No skipping, no assuming.** A stage that has not been played is recorded as "not yet researched", never described from guesswork.
+- **After 10 failed tries on a stage**, stop automated attempts and ask the user to play (rule set 2026-12-11). Record passively with no injected input. Credit their clear when there is enough evidence to analyse it. Keep any replay separate.
 - **Ask the user for help.** If a stage still cannot be cleared with the improved tools, the user is told which stage it is, what was tried and how many attempts it took, so that they can play it by hand. Their observations are recorded as "played by the user".
 - The rules from M1 stay in force: no root, no APK extraction, no progress reset, ads closed with their own close button, nothing bought, and no rewarded skip.
 
@@ -80,6 +81,10 @@ Every reference stage gets one row with these fields. Positions are described in
 
 All **25 stages** of batch 1 have been played and cleared (every reference level has 5 stages). The 19 stages that were missing before Phase 4.1 (L2 S2–S5 and all of L3–L5) were cleared with the QaPlay tooling in §1. No stage was skipped, no ad was used to skip, and no stage needed the user's help. The Research Gate summary and the upgrade directions for our 25 stages are in [BATCH_01_RESEARCH_REPORT.md](BATCH_01_RESEARCH_REPORT.md).
 
+### 0.6 Batch 2 status (reference L6–L10)
+
+As of 2026-12-13 all **25/25** stages have a documented clear and analysis. Evidence credit goes to Claude for L6–L8, L9 S1 and L10 S1 (17), and the user for L9 S2–S5 and L10 S2–S5 (8). L6 S3 was cleared on replay after an unexplained advance. L9 S5 and L10 S1 rely on recorded replays. [Research Gate report](BATCH_02_RESEARCH_REPORT.md) §§1, 4–7 covers the audit, analysis, proposals and seven pending decisions. M2 awaits approval.
+
 ## 1. Method
 
 | Item | How |
@@ -88,7 +93,7 @@ All **25 stages** of batch 1 have been played and cleared (every reference level
 | Input | A virtual USB keyboard created through `/dev/uhid` ([tools/android/hid_keys.py](../tools/android/hid_keys.py)). The reference accepts arrow keys and space, so run and jump can be held **at the same time**, as a player does with two thumbs. `adb shell input tap` cannot do simultaneous presses, and SELinux blocks writing to `/dev/input/event*` from the shell user. |
 | Observation | A raw `screencap` loop on the device (≈ 4 frames/s, 236 ms/frame; the phone has no `screenrecord`) is pulled and tiled into contact sheets. Each attempt is a short key script played while frames are captured. |
 | Progress | Played from the device's existing save. Progress was never reset. The terms dialog was accepted with the user's explicit permission. Ads were closed with their own close button after the countdown. Purchase pop-ups were closed with **X**. Nothing was bought, and no rewarded "skip" ad was used. |
-| Honesty rule | Every stage below was **actually played**. Attempt counts are real. "Observed" means seen in captured frames. "Inferred" means my reading of the rule behind what was seen. |
+| Honesty rule | Every stage below was **actually played**. Batch 2 distinguishes scripts, recorded deaths and estimates (§0.6). "Observed" means seen in captured frames. "Inferred" means my reading of the rule behind what was seen. |
 
 ### Phase 4.1 tooling (QaPlay)
 
@@ -97,12 +102,18 @@ From Phase 4.1 the M1 tools are replaced by **QaPlay** ([tools/android/qaplay/](
 - **On-device player.** A small Java program runs as the shell user via `app_process`. It injects key DOWN and UP events separately, so run and jump can be held together. Steps are scheduled on absolute monotonic time with a final spin. Measured lateness is typically about 0.1 ms and at most a few ms, against ±50 ms with the M1 adb timing.
 - **Capture.** A hidden virtual display mirrors the screen into an image reader at about 60 frames/s, at reduced scale (M1: about 4 frames/s). Every frame carries a monotonic timestamp on the same clock as the key log, so a death can be placed against the exact input.
 - **Attempt log.** Each run records its key script, timings, frames and a contact sheet. `note` adds the result (cleared, died, partial or aborted), the death count and the cause to an `attempts.jsonl` log. `track` prints the player's position over time. `sheet` makes zoomed contact sheets of any time window.
-- **Clean starts.** `--ready` waits until the player has respawned and stands still in a given box. `--retry-tap` taps through the retry screen. Attempts never start mid-respawn.
+- **Clean starts.** `--ready` waits until the player has respawned and stands still in a given box. `--retry-tap` taps through the retry screen. A reset can still overlap input when the guard is absent (Batch 2 L10 S1).
 - **Build.** `tools/android/qaplay/build.sh` (javac plus d8 from the Android SDK). The jar is pushed to the phone automatically.
 
 Captures of the reference game stay in the session folder and are never committed. The text-only attempt log for batch 1 (key scripts, timing, result, cause; no images) is committed as [research/batch01_attempts.jsonl](research/batch01_attempts.jsonl). The M1 tool `hid_keys.py` stays in the repository but is superseded.
 
-### Limits of the method
+### Phase 4.2 passive capture
+
+Use a wait-only QaPlay script during user play. Disable retry taps and send no keys. Frames arrive on screen changes, so verify coverage before attributing a result. Count visible retries separately from estimates and recording gaps. Automated retry taps require both the foreground game and visible retry caption. Frames are stored compressed outside Git.
+
+The [Batch 2 log](research/batch02_attempts.jsonl) mixes scripts, probes, continuations and summaries. Use stage IDs and the counting rules in the report §1.2. A script can span several lives. A missing count remains unknown.
+
+### Limits of the original Phase 4.0 method
 
 - **Input timing jitter.** Key timing goes through `sleep` in an adb shell, which gives roughly ±50 ms of jitter. Real thumbs would do better on frame-tight jumps, so the attempt counts are **higher than a skilled human's**, especially on L2 S2.
 - **Coarse capture.** 4 fps is enough to see what a trap does, but not its exact timing in frames. Durations below are estimates.
@@ -559,6 +570,38 @@ Level 5 changes **the player, not the room**. The rooms are simple (spike sets, 
 Curve: D2, D3, D5, D4, D6. S3 jumps two tiers. S4 is a breather, and S5 is the hardest stage of the batch.
 
 **Transitions (observed):** between S4 and S5, and after S5, a full-screen devil face closes over the level as the stage-change wipe. It is decoration, not a trap; idling 7.5 s on S5 fired nothing.
+
+### Batch 2 records (Phase 4.2)
+
+Counts below use tool runs / deaths through L9 S1, then user deaths unless labelled. L7 uses field tallies. See [report](BATCH_02_RESEARCH_REPORT.md) §§1 and 4 for evidence, caveats, surprise and counterplay. D is a reference estimate.
+
+| Stage | Trigger, surprise and observed solution | Evidence count | D |
+|---|---|---|---|
+| L6 S1 | Boarding starts the ferry. Stay on the surviving support instead of rushing ahead. | 3 / 2 | D2 |
+| L6 S2 | Input starts scrolling. Ride through the reversal and jump from the changed support. | 8 / 5 | D4 |
+| L6 S3 | Landing in the active area starts a stack. Jump before each shove to gain height. | 7 / 6 (+ incident, report §1.3) | D5 |
+| L6 S4 | The bridge vanishes on input. Approach to rebuild, hop and wait for the last support. | 8 / ≥5 (notes 6) | D5 |
+| L6 S5 | Climbing starts collapse. Stop on the rising support and jump from its edge. | 7 / ≥4 (notes 5) | D4 |
+| L7 S1 | Bounces spawn hazards. Ride the safe arcs and skip the ceiling trap. | 4 / 1 | D3 |
+| L7 S2 | Retracting spikes suggest false safety. Use the real bounce to raise a stronger pad. | 14 / 7 | D5 |
+| L7 S3 | Contact moves the support. Match its drift and bounce after separation. | 3 / 3 | D3 |
+| L7 S4 | The pad dodges on descent. Follow it, chain the ascent and avoid the final forced bounce. | 10 / 5 | D5 |
+| L7 S5 | The row shifts before contact. Anticipate the next landing and commit on the last arc. | 4 scripts / 5 (report §1.2) | D5 |
+| L8 S1 | Touch triggers transfer. Steer into the opening that appears during the drop. | 2 / 1 | D3 |
+| L8 S2 | The exit drifts with its tile. Wait for alignment and meet the dodging tile at its stop. | 9 / 8 | D5 |
+| L8 S3 | The nearest tile traps the player. Backtrack after the reveal and jump the new gap. | 4 / 3 | D4 |
+| L8 S4 | Repeated transfers cost floor sections. Land on the settled piece to reach the next tile. | 8 / 7 | D5 |
+| L8 S5 | Bait moves through a sequence. Choose transfers that avoid its next position. | 6 / 5 | D5 |
+| L9 S1 | Growth threatens clearance. Shrink before passing and avoid the last growth. | Claude · 3 att / 2 | D3 |
+| L9 S2 | Tiny cannot finish. Trigger growth, retreat and use the timed return to normal. | User · ≈19 (Claude 18 runs / 14 explicit, ≈16 in notes, no clear) | D6 |
+| L9 S3 | Thin fits the descent. Clear the widening crack, then use width and spring launches. | User (3) · Claude replay (6 att / 1) | D4 |
+| L9 S4 | Wide enables the climb. Drift in the wider form and finish after reverting. | User · 1 (replay 5) | D4 |
+| L9 S5 | The size cycle coincides with an opening. Take the spring after normal size returns. | User · 0 on rec6 only | D3 |
+| L10 S1 | Approach moves the door and exposes spikes. Clear them and return after relocation. | Claude replay · 9 att / 5 | D4 |
+| L10 S2 | Landings extend the route away from the goal. Reverse before the pads sink. | User · ≥ 5 | D4 |
+| L10 S3 | Approach sends the exit toward danger. Jump the new hazard and intercept it. | User · 1 | D3 |
+| L10 S4 | The decoy reveals the exit. Jump before it falls. Landing versus proximity is unresolved. | User · 4 | D4 |
+| L10 S5 | The door mirrors movement and jump. Guide it across hazards to the immobilised player. | User · 3 | D4 |
 
 ### Meta observations (observed)
 
