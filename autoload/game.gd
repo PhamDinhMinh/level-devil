@@ -17,6 +17,10 @@ var pending_level := 1
 var auto_pause_on_focus_loss := true   ## QA capture turns this off (its window is never focused).
 var pending_stage := 0     ## 0 = resume from save.
 var controls_reversed := false   ## Set only by ControlRule (traps/control_rule.gd).
+## Gameplay art style (R2.0 Visual Polish Gate): &"bright_hills" (production) or &"sunset_mint"
+## (G2 final, trial in Physics Lab zones 16 and 19 only). Visual only: geometry, colliders and
+## trap timing never read it. Set before a Stage enters the tree.
+var art_style := &"bright_hills"
 ## Tests set this to exercise release-build behaviour inside a debug run. Never set in the game.
 var force_release := false
 

@@ -51,8 +51,56 @@ func visual_rect(r: Rect2) -> Rect2:
 
 
 func _draw() -> void:
+	if SunsetMint.active():
+		_draw_sunset()
+		return
 	for r in solids:
 		draw_terrain(self, visual_rect(r))
+
+
+## Sunset Mint (R2.0 Visual Polish Gate): bodies first, then the mint tops and ceiling edges on the
+## parts no other solid touches, so joined rects read as one mass. Collision is unchanged.
+func _draw_sunset() -> void:
+	var vis: Array[Rect2] = []
+	for r in solids:
+		vis.append(visual_rect(r))
+	for i in solids.size():
+		var r := solids[i]
+		SunsetMint.draw_body(self, vis[i], r.position.y + SunsetMint.TOP_CLEAR if r.position.y > 0.5 else -INF)
+	for i in solids.size():
+		var r := solids[i]
+		if r.position.y > 0.5:
+			for seg in exposed(vis, i, true):
+				SunsetMint.draw_top(self, seg.x, seg.y, r.position.y)
+		if r.end.y < world_size.y - 0.5:
+			for seg in exposed(vis, i, false):
+				SunsetMint.draw_bottom_edge(self, seg.x, seg.y, r.end.y)
+
+
+## x-intervals (Vector2(x0, x1)) of rect i's top (or bottom) edge that no other rect touches.
+static func exposed(rects: Array[Rect2], i: int, top: bool) -> Array[Vector2]:
+	var r := rects[i]
+	var y := r.position.y if top else r.end.y
+	var segs: Array[Vector2] = [Vector2(r.position.x, r.end.x)]
+	for j in rects.size():
+		if j == i:
+			continue
+		var o := rects[j]
+		# Another rect covers this edge if it spans across y (touching from the open side or overlapping).
+		var covers := (o.position.y < y - 0.5 and o.end.y >= y - 0.5) if top else (o.position.y <= y + 0.5 and o.end.y > y + 0.5)
+		if not covers:
+			continue
+		var next: Array[Vector2] = []
+		for s in segs:
+			if o.end.x <= s.x or o.position.x >= s.y:
+				next.append(s)
+				continue
+			if o.position.x > s.x:
+				next.append(Vector2(s.x, o.position.x))
+			if o.end.x < s.y:
+				next.append(Vector2(o.end.x, s.y))
+		segs = next
+	return segs
 
 
 ## Bright Hills: flat earth, a 6 pt grass top and a 2 pt light grass line on every walkable top.

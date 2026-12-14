@@ -23,6 +23,9 @@ func set_view(r: Rect2) -> void:
 func _draw() -> void:
 	if not view.has_area():
 		return
+	if SunsetMint.active():   # decorative light-teal walls, never dark bars (Visual Polish Gate)
+		SunsetMint.draw_margins(self, view, REACH)
+		return
 	var c: Color = UiTheme.C.ui_bg
 	var v := view
 	draw_rect(Rect2(v.position.x - REACH, v.position.y - REACH, REACH, v.size.y + 2.0 * REACH), c)

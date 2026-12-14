@@ -22,6 +22,14 @@ func _draw() -> void:
 	var v := rect
 	if v.end.y >= 383.5:
 		v.size.y += bleed_bottom
+	if SunsetMint.active():
+		if stone:
+			SunsetMint.draw_mover(self, rect)
+		else:
+			SunsetMint.draw_block(self, v)
+		if cracks:
+			draw_cracks(self, rect, SunsetMint.SKY)
+		return
 	if stone:
 		draw_stone(self, rect)
 	else:

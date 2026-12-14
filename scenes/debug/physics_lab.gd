@@ -37,6 +37,10 @@ const REF_H := 720.0
 const FLOOR_FRAC := 0.70
 const SPRITE_HALF := 15.0      ## Nib's visible body is 30 pt wide (10 art px incl. outline).
 
+## R2.0 Visual Polish Gate: zones shown in the Sunset Mint art style (G2 final) with the REF camera.
+## Visual and HUD only; geometry, physics, colliders and traps are the same as in any other style.
+const SUNSET_ZONES := [16, 19]
+
 ## Options survive leaving and re-opening the lab (session only, never saved).
 static var cfg := {"physics": "ps2", "camera": "REF", "buffer": 0, "spike": 15, "zone": 19}
 
@@ -145,11 +149,17 @@ func load_zone() -> void:
 		stage.queue_free()
 		stage = null
 	tuning = make_tuning()
+	Game.art_style = &"sunset_mint" if sunset_zone() else &"bright_hills"
 	zones = LabZones.new()
 	zones.tall = int(cfg.spike) == 15
 	zones.visual_hazard = VARIANTS.has(cfg.physics)
 	zones.run = tuning.run_speed
 	stage = zones.build(int(cfg.zone))
+	if sunset_zone():
+		zones.clean = true   # production look: no lab rulers, labels or readout over the new art
+		var lm := stage.get_node_or_null("Marks") as CanvasItem
+		if lm:
+			lm.visible = false
 	world_root.add_child(stage)
 	stage.player.apply_tuning(tuning)
 	stage.player.reset_to(stage.spawn_point)
@@ -162,6 +172,8 @@ func load_zone() -> void:
 		hud.set_deaths(deaths))
 	var cam := stage.camera
 	hud.touch.max_top = -1.0
+	hud.set_sunset(false)
+	hud.progress_box.visible = false
 	if cfg.camera == "REF" and zones.room:
 		stage.set_view(LabZones.ROOM_VIEW)
 		var hills := stage.get_node_or_null("Hills") as BackgroundHills
@@ -169,6 +181,11 @@ func load_zone() -> void:
 			hills.setup(String(stage.stage_id), LabZones.ROOM_W, zones.floor_y - 288.0)
 		hud.touch.max_top = Stage.control_top(LabZones.ROOM_VIEW, hud.touch.size)
 		hud.touch.layout_buttons()
+		if sunset_zone():
+			var f := Stage.fit_view(LabZones.ROOM_VIEW, hud.root.size)
+			hud.set_sunset(true, f.screen, float(f.zoom))
+			hud.set_stage(2, 5, 1)   # preview of the three pip states (a lab zone is one stage)
+			hud.progress_box.visible = true
 		cam.reset_smoothing()
 		_reset_measure()
 		return
@@ -183,6 +200,11 @@ func load_zone() -> void:
 	_follow()
 	cam.reset_smoothing()
 	_reset_measure()
+
+
+## Sunset Mint trial zone (needs the REF camera: the look is drawn for the fixed reference room).
+func sunset_zone() -> bool:
+	return cfg.camera == "REF" and int(cfg.zone) in SUNSET_ZONES
 
 
 func _reset_measure() -> void:
@@ -426,3 +448,4 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _exit_tree() -> void:
 	get_tree().paused = false
+	Game.art_style = &"bright_hills"   # production stages keep Bright Hills

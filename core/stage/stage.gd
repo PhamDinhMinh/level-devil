@@ -48,7 +48,7 @@ var _shake_amp := 0.0
 func _ready() -> void:
 	var bg := ColorRect.new()
 	bg.name = "Background"
-	bg.color = UiTheme.C.gp_bg
+	bg.color = SunsetMint.SKY if SunsetMint.active() else UiTheme.C.gp_bg
 	bg.position = Vector2(-1600, -1600)
 	bg.size = Vector2(4040, 3600)
 	bg.z_index = -10

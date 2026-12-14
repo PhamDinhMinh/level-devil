@@ -23,6 +23,15 @@ var retry_label: Label
 var pause_btn: Button
 var restart_btn: Button
 var insets := DESIGN_INSETS
+## Sunset Mint HUD (Visual Polish Gate, trial): only pause (left), the 5 stage pips (centre) and
+## restart (right), as 44 pt outline boxes inside the play area. No level label, death count,
+## embers, timer or score. Deaths are still counted by the stage / runner (QA), only not shown.
+var sunset := false
+var play_rect := Rect2()
+var play_k := 1.0
+var _progress_sb: StyleBox
+const SM_BOX := 44.0
+const SM_INSET := 24.0
 
 
 func _ready() -> void:
@@ -48,6 +57,7 @@ func _ready() -> void:
 	psb.content_margin_left = 10; psb.content_margin_right = 10
 	psb.content_margin_top = 4; psb.content_margin_bottom = 6
 	progress_box.add_theme_stylebox_override("panel", psb)
+	_progress_sb = psb
 	progress_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var pv := Kit.vbox(4)
 	pv.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -81,7 +91,13 @@ func _icon_button(icon: String, cb: Callable) -> Button:
 	b.pressed.connect(func() -> void:
 		Audio.play("ui_tap")
 		cb.call())
+	var box := Panel.new()
+	box.name = "SunsetBox"
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.visible = false
+	b.add_child(box)
 	var ic := PixelIcon.new(icon, UiTheme.C.ui_text)
+	ic.name = "Icon"
 	ic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ic.offset_left = 10; ic.offset_top = 10; ic.offset_right = -10; ic.offset_bottom = -10
 	b.add_child(ic)
@@ -169,6 +185,46 @@ func compute_insets() -> Rect2:
 	return ins
 
 
+## Sunset Mint look on/off. `area` = the stage view on screen (canvas), `k` = canvas units per pt.
+func set_sunset(on: bool, area := Rect2(), k := 1.0) -> void:
+	sunset = on and area.has_area()
+	play_rect = area
+	play_k = k
+	var s := SM_BOX * k
+	for b: Button in [pause_btn, restart_btn]:
+		b.flat = sunset
+		var box := b.get_node("SunsetBox") as Panel
+		box.visible = sunset
+		var ic := b.get_node("Icon") as PixelIcon
+		ic.color = SunsetMint.INK if sunset else UiTheme.C.ui_text
+		if sunset:
+			box.add_theme_stylebox_override("panel", SunsetMint.outline_box(SunsetMint.INK, 2.0 * k, 8.0 * k, SunsetMint.HUD_FILL))
+			box.position = (b.size - Vector2(s, s)) / 2.0
+			box.size = Vector2(s, s)
+			var inset := (b.size.x - 32.0 * k) / 2.0   # pixel glyph ≈ 20 pt, like the board icon
+			ic.offset_left = inset; ic.offset_top = inset; ic.offset_right = -inset; ic.offset_bottom = -inset
+		else:
+			ic.offset_left = 10; ic.offset_top = 10; ic.offset_right = -10; ic.offset_bottom = -10
+		ic.queue_redraw()
+	if sunset:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = SunsetMint.HUD_FILL
+		sb.set_corner_radius_all(int(round(8.0 * k)))
+		sb.content_margin_left = 10.0 * k; sb.content_margin_right = 10.0 * k
+		sb.content_margin_top = 7.0 * k; sb.content_margin_bottom = 7.0 * k
+		progress_box.add_theme_stylebox_override("panel", sb)
+	else:
+		progress_box.add_theme_stylebox_override("panel", _progress_sb)
+	stage_label.visible = not sunset
+	if sunset:
+		embers_box.visible = false
+	(level_label.get_parent() as Control).visible = not sunset
+	pips.set_sunset(sunset, k)
+	touch.set_sunset(sunset, area, k)
+	_apply_visibility()
+	_layout()
+
+
 func _layout() -> void:
 	insets = compute_insets()
 	var w := root.size.x
@@ -188,11 +244,23 @@ func _layout() -> void:
 	retry_label.reset_size()
 	retry_label.position = Vector2(w / 2.0 - retry_label.size.x / 2.0, root.size.y * 0.35)
 	touch.insets = insets
+	if sunset:
+		_layout_sunset()
 	touch.layout_buttons()
 
 
+func _layout_sunset() -> void:
+	var k := play_k
+	var s := SM_BOX * k
+	var p := play_rect
+	pause_btn.position = p.position + Vector2(SM_INSET, SM_INSET) * k + Vector2(s, s) / 2.0 - pause_btn.size / 2.0
+	restart_btn.position = Vector2(p.end.x - (SM_INSET + SM_BOX) * k, p.position.y + SM_INSET * k) + Vector2(s, s) / 2.0 - restart_btn.size / 2.0
+	progress_box.reset_size()
+	progress_box.position = Vector2(p.get_center().x - progress_box.size.x / 2.0, p.position.y + 34.0 * k)
+
+
 func _apply_visibility() -> void:
-	deaths_box.visible = Settings.get_value("gameplay/show_deaths")
+	deaths_box.visible = Settings.get_value("gameplay/show_deaths") and not sunset
 	progress_box.visible = Settings.get_value("gameplay/show_stage_progress")
 
 
@@ -209,7 +277,7 @@ func set_stage(current: int, total: int, done: int) -> void:
 
 ## Embers collected in this life / embers on the stage; total 0 hides the chip.
 func set_embers(n: int, total: int) -> void:
-	embers_box.visible = total > 0
+	embers_box.visible = total > 0 and not sunset
 	embers_label.text = "%d/%d" % [n, total]
 	_layout.call_deferred()
 

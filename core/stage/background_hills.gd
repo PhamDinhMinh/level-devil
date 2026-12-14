@@ -8,6 +8,8 @@ extends Node2D
 const WORLD := Vector2(840, 384)
 
 var hills: Array[Vector3] = []    ## x = centre x, y = top y, z = radius
+var room_width := WORLD.x          ## Room width (Sunset Mint ridges span it).
+var floor_y := 288.0               ## Main floor top (Sunset Mint ridges sit on it).
 
 
 ## width / y_shift: rooms wider or taller than the 840 × 384 world (R2.0 reference rooms) spread the
@@ -15,6 +17,8 @@ var hills: Array[Vector3] = []    ## x = centre x, y = top y, z = radius
 func setup(seed_text: String, width := WORLD.x, y_shift := 0.0) -> BackgroundHills:
 	name = "Hills"
 	hills.clear()
+	room_width = width
+	floor_y = 288.0 + y_shift
 	z_index = -9
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(seed_text if seed_text != "" else "stage")
@@ -29,6 +33,9 @@ func setup(seed_text: String, width := WORLD.x, y_shift := 0.0) -> BackgroundHil
 
 
 func _draw() -> void:
+	if SunsetMint.active():
+		SunsetMint.draw_background(self, -SunsetMint.MARGIN_REACH, room_width + SunsetMint.MARGIN_REACH, floor_y, room_width * 0.35)
+		return
 	var c: Color = UiTheme.C.gp_bg_alt
 	for h in hills:
 		var centre := Vector2(h.x, h.y + h.z)
