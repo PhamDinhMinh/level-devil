@@ -6,8 +6,11 @@ extends Node
 ##   physics      Current (player_tuning.tres, production) / P-S / P-S2 / P-S3 / P-S4
 ##                (player_tuning_ps*.tres; R1.2.1 arc variants: same run, collider, hurtbox and
 ##                geometry, only gravity / jump velocity / spring change)
-##   camera       K zoom 1.0 / M zoom 0.8 / R zoom 0.54 (view only; world, physics and colliders
-##                are unchanged)
+##   camera       K zoom 1.0 / M zoom 0.8 / R zoom 0.54 / RB = R with the R1.3 control band
+##                (view only; world, physics and colliders are unchanged). RB keeps the bottom
+##                CONTROL_BAND pt of the view under the main floor top, so the touch buttons
+##                (screen y ≈ 550–680 of 720) sit over the ground fill, not over Nib or the floor;
+##                the camera follows x and only rises for high jumps.
 ##   jump buffer  0 / 2 frames (P-S variants only; Current keeps its 0.10 s)
 ##   spikes       12 / 15 pt (zone 4 always shows both)
 ## Every change rebuilds the zone from scratch, so no velocity, collision or trap state survives.
@@ -22,7 +25,11 @@ const VARIANTS := {
 	"ps3": preload("res://player/player_tuning_ps3.tres"),
 	"ps4": preload("res://player/player_tuning_ps4.tres"),
 }
-const ZOOMS := {"K": 1.0, "M": 0.8, "R": 0.54}
+const ZOOMS := {"K": 1.0, "M": 0.8, "R": 0.54, "RB": 0.54}
+## R1.3 camera band: in RB the main floor top is pinned at FLOOR_FRAC of the view height
+## (≈ 504 of 720 px), so the bottom 30 % (≈ 216 pt at zoom 0.54, the touch buttons' band) shows
+## only the ground fill under the floor. The camera rises above that only to keep Nib in view.
+const FLOOR_FRAC := 0.70
 const SPRITE_HALF := 15.0      ## Nib's visible body is 30 pt wide (10 art px incl. outline).
 
 ## Options survive leaving and re-opening the lab (session only, never saved).
@@ -151,9 +158,9 @@ func load_zone() -> void:
 	var cam := stage.camera
 	cam.zoom = Vector2.ONE * float(ZOOMS[cfg.camera])
 	cam.limit_left = 0
-	cam.limit_top = 0
+	cam.limit_top = -100000 if cfg.camera == "RB" else 0
 	cam.limit_right = int(zones.width)
-	cam.limit_bottom = int(LabZones.ZH)
+	cam.limit_bottom = 100000 if cfg.camera == "RB" else int(LabZones.ZH)
 	_follow()
 	cam.reset_smoothing()
 	m = {"speed": 0.0, "top": 0.0, "slide": NAN, "apex": NAN, "air": NAN, "dist": NAN, "dy": NAN,
@@ -165,8 +172,16 @@ func load_zone() -> void:
 
 
 func _follow() -> void:
-	if stage and stage.player:
-		stage.camera.position = stage.player.global_position + Vector2(0, -48)
+	if not (stage and stage.player):
+		return
+	var cam := stage.camera
+	cam.position = stage.player.global_position + Vector2(0, -48)
+	if cfg.camera == "RB":
+		var vh := cam.get_viewport_rect().size.y / cam.zoom.y
+		var pinned := LabZones.FY - FLOOR_FRAC * vh + vh / 2.0
+		# Follow x; hold y on the floor pin unless Nib climbs into the top 15 % of the view.
+		var high := stage.player.global_position.y - 48.0 - 0.15 * vh + vh / 2.0
+		cam.position.y = minf(pinned, high)
 
 
 # ---- measurements ----------------------------------------------------------------------------
@@ -301,9 +316,9 @@ func _build_panel() -> void:
 	panel_layer.add_child(panel)
 	var v := Kit.center_panel(panel, 560)
 	v.add_theme_constant_override("separation", 6)
-	v.add_child(Kit.label("PHYSICS LAB · R1.2.1", "PixelLabel", HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(Kit.label("PHYSICS LAB · R1.3", "PixelLabel", HORIZONTAL_ALIGNMENT_CENTER))
 	_row(v, "PHYSICS", "physics", [["CURRENT", "current"], ["P-S", "ps"], ["P-S2", "ps2"], ["P-S3", "ps3"], ["P-S4", "ps4"]])
-	_row(v, "CAMERA", "camera", [["K 1.0", "K"], ["M 0.8", "M"], ["R 0.54", "R"]])
+	_row(v, "CAMERA", "camera", [["K 1.0", "K"], ["M 0.8", "M"], ["R 0.54", "R"], ["R+BAND", "RB"]])
 	var b := _row(v, "JUMP BUFFER", "buffer", [["0 FRAMES", 0], ["2 FRAMES", 2]])
 	for c in b.get_children():
 		if c is Button:

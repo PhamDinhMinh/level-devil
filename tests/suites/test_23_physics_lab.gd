@@ -617,6 +617,24 @@ func test_lab_switching_and_cleanup() -> void:
 		release("jump")
 		apex[cam] = y0 - mn
 	near(apex.K, apex.R, 0.001, "camera zoom does not change the jump")
+	# R1.3 control band: where the main floor top sits on screen (fraction of the view height).
+	var frac := {}
+	var vp := lab.get_viewport().get_visible_rect().size
+	var btn_top: float = (lab.hud.touch.buttons.move_left as Rect2).position.y / vp.y
+	frac.buttons_top = btn_top
+	frac.viewport = vp
+	for z in [1, 14]:
+		lab.set_option("zone", z)
+		for cam in ["M", "R", "RB"]:
+			lab.set_option("camera", cam)
+			await frames(3)
+			var c := lab.stage.camera
+			var vh := vp.y / c.zoom.y
+			var top := c.get_screen_center_position().y - vh / 2.0
+			frac["z%d_%s" % [z, cam]] = (LabZones.FY - top) / vh
+		near(frac["z%d_RB" % z], PhysicsLab.FLOOR_FRAC, 0.01, "zone %d R+BAND: floor top pinned at 70 %% of the screen" % z)
+		check(frac["z%d_RB" % z] < btn_top - 0.03, "zone %d R+BAND: floor top above the touch buttons" % z, frac)
+	metric("camera_floor_frac", frac)
 	# Spikes option.
 	lab.set_option("zone", 5)
 	await frames(2)

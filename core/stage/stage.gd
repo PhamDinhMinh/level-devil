@@ -17,16 +17,23 @@ const PLAYER_SCENE := preload("res://player/player.tscn")
 const FLASH_TIME := 0.05
 const BURST_AND_SCATTER := 0.32
 const WORLD := Vector2(840, 384)
+## R1.3: the approved official physics baseline for all 200 levels (P-S2, approved 2026-12-14;
+## docs/PHYSICS_TUNING.md). A stage uses it once it is normalised to the 48 pt module
+## (baseline_physics = true); older layouts keep the legacy production tuning until R2/R3
+## redesigns them (no mass application to non-normalised layouts).
+const BASELINE_TUNING := preload("res://player/player_tuning_ps2.tres")
 
 @export var stage_id: StringName = &""
 @export var spawn_point := Vector2(63, 288)    ## Feet position.
 @export var kill_y := 420.0
+@export var baseline_physics := false          ## true = BASELINE_TUNING (P-S2), false = legacy.
 
 var player: Player
 var camera: Camera2D
 var respawn_times_ms: Array[float] = []   ## Wall-clock, hit → control returned.
 var respawn_frames: Array[int] = []        ## Same span in physics frames (game time = frames / 60).
 var waiting_for_retry := false
+var deaths := 0      ## Deaths in this stage visit (a Restart does not clear it; rule cues read it).
 var _seq := 0
 var _clearing := false
 var _shake_t := 0.0
@@ -53,6 +60,8 @@ func _ready() -> void:
 	add_child(camera)
 	camera.make_current()
 	player = PLAYER_SCENE.instantiate()
+	if baseline_physics:
+		player.tuning = BASELINE_TUNING
 	player.kill_y = kill_y
 	player.add_to_group(&"player")
 	add_child(player)
@@ -132,6 +141,7 @@ func _on_player_died(cause: StringName) -> void:
 	var seq := _seq
 	var t0 := Time.get_ticks_usec()
 	var f0 := Engine.get_physics_frames()
+	deaths += 1
 	player_died.emit(self, cause)
 	Audio.play("death")
 	Game.vibrate(40)

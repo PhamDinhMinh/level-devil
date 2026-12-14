@@ -1,4 +1,4 @@
-# Level Production Guide (Phase 4.0, QA cadence updated at the Phase 4.1 closeout)
+# Level Production Guide (Phase 4.0; QA cadence from the Phase 4.1 closeout; physics and difficulty rules from Phase 4.1.1 R1.3)
 
 This is the pipeline for producing a level, from idea to a validated, bot-verified level. It is for designers and developers adding levels 002+.
 
@@ -9,6 +9,15 @@ Concept (WORLD_xx_CONTENT_PLAN)  →  Pencil board (stage template)  →  new_le
    →  build stages in Godot  →  fill StageDef design data + bot solution
    →  validate_levels (static)  →  gameplay bot (dynamic)  →  device check  →  commit
 ```
+
+## 0. Ground rules (R1.3, 2026-12-14)
+
+- **Physics:** every new or redesigned stage sets `Stage.baseline_physics = true` and is designed for P-S2 ([PHYSICS_TUNING.md](PHYSICS_TUNING.md)). Never re-tune physics for one stage or one trap. Old, non-normalised layouts stay on legacy physics until they are redesigned.
+- **Grid:** design in the **48 pt gameplay module** (2 × 2 internal tiles of 24 pt). Trap holes ≥ 48 pt. With P-S2: pits of 48 / 96 / 120 pt give 23 / 11 / 5 f jump windows and 144 pt is impossible; steps of 24 and 48 pt are climbable, 72 pt is not; a running jump covers ≈ 105 pt.
+- **Difficulty:** at least the reference level ([DIFFICULTY_SYSTEM.md](DIFFICULTY_SYSTEM.md) Principles). Physics like the original, gameplay harder: more trap layers, surprises and combinations. No safe path that neutralises a trap. Chases are not slower than the player by default. Not every stage needs a warning; surprise deaths are allowed.
+- **Hints:** no arrow swap, no memory marks, no `keep_revealed`, no pre-shown secret traps, no guide lines; rule badges and lines only after the first death (engine defaults, `GameplayPolicy`).
+- **Never** difficulty from collision bugs, imprecise input, randomness or softlocks. What looks like a hole must drop Nib; what looks like floor must hold him; a visual must never move without its collision (or the other way) unless the stage is built on that deception and the board says so.
+- **Camera:** R (zoom 0.54) is the preferred view. Keep the main floor and Nib above the touch-button band (bottom ≈ 30 % of the screen) until the production camera is final.
 
 ## 1. Concept
 
@@ -43,6 +52,9 @@ This writes `scenes/stages/l002/s01..s05.tscn`, copied from `scenes/stages/_temp
 - Chains: use `fire_with` / `armed_by` with relative paths such as `../OtherTrap`. Delays: `trigger_delay`.
 - Verb-reactive traps: `zone_require = JUMP | AIRBORNE | GROUNDED`. For return triggers, set `zone_dir = -1` on a zone the player has already passed.
 - Keep `StageDef.spawn` equal to `Stage.spawn_point`.
+- Set `baseline_physics = true` on the Stage root (P-S2).
+- A floor that drops uses `collapsing_floor`, `collapse_wave` or `nervous_floor` with `drop = true`: their support goes on the frame the drop starts. A carrier that should take Nib with it is a `moving_block` (it carries by design).
+- Flip lines (`control_rule` `flip_velocity`) hold the reversed speed for `flip_lock_frames` (8) whatever the player holds; leave it unless the board says otherwise.
 
 ## 5. Design data
 
@@ -81,13 +93,14 @@ See [GAMEPLAY_VALIDATION_GUIDE.md](GAMEPLAY_VALIDATION_GUIDE.md) for the script 
 
 Build, then `adb install -r` on the QA phone (never wipe data). Play each stage by hand and record deaths against `expected_deaths`. See [ANDROID_BUILD_GUIDE.md](ANDROID_BUILD_GUIDE.md).
 
-Every stage is played by hand: intended route, every declared wrong move, death and respawn, memory marks, Restart Stage and pause. The bot and the QaPlay replay do not replace this.
+Every stage is played by hand: intended route, every declared wrong move, death and respawn, Restart Stage and pause, on touch. The bot and the QaPlay replay do not replace this.
 
 ## 9. Done means
 
 - [ ] `validate_levels` reports 0 errors, and every warning has a recorded decision
 - [ ] The bot suite is green for the level
-- [ ] It was played on the device; deaths are within `expected_deaths` or the range was updated
+- [ ] It was played on the device; deaths are within `expected_deaths` or the range was updated (never by making it easier than the reference)
+- [ ] It is on the P-S2 baseline (`baseline_physics`), trap holes ≥ 48 pt, and no hint beyond the engine defaults
 - [ ] Pencil board updated (final layout plus states)
 - [ ] No layout copied from the reference game
 - [ ] Targeted tests for the level's traps and mechanics pass (suites 20 / 21 filtered to them)

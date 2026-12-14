@@ -51,6 +51,7 @@ var last_jump_press_frame := -1000  ## Frame of the last jump *press*, also when
 ## Per-stage control modifiers, set only by a ControlRule (traps/control_rule.gd). Defaults are
 ## neutral; PlayerTuning (global physics) is never changed.
 var reverse_x := false
+var x_lock_frames := 0        ## W01-002: frames left in which held input cannot change velocity.x.
 var jump_mode: JumpMode = JumpMode.NORMAL
 var jump_scale := 1.0
 
@@ -146,15 +147,20 @@ func _physics_process(delta: float) -> void:
 	var axis := Input.get_axis("move_left", "move_right") if input_enabled else 0.0
 	if reverse_x:
 		axis = -axis
-	# Horizontal: accelerate toward target, decelerate faster (spec accel 0.06 s / decel 0.04 s).
-	var target := axis * tuning.run_speed
-	var accelerating := absf(target) > 0.01 and (signf(target) == signf(velocity.x) or is_zero_approx(velocity.x))
-	var reversing := absf(target) > 0.01 and not accelerating
-	if reversing and tuning.instant_turn:
-		velocity.x = target
+	if x_lock_frames > 0:
+		# W01-002: a ControlRule flip impulse owns velocity.x for a few frames (push_x).
+		x_lock_frames -= 1
+		axis = 0.0
 	else:
-		var rate := tuning.run_speed / (tuning.accel_time if accelerating else tuning.decel_time)
-		velocity.x = move_toward(velocity.x, target, rate * delta)
+		# Horizontal: accelerate toward target, decelerate faster (spec accel 0.06 s / decel 0.04 s).
+		var target := axis * tuning.run_speed
+		var accelerating := absf(target) > 0.01 and (signf(target) == signf(velocity.x) or is_zero_approx(velocity.x))
+		var reversing := absf(target) > 0.01 and not accelerating
+		if reversing and tuning.instant_turn:
+			velocity.x = target
+		else:
+			var rate := tuning.run_speed / (tuning.accel_time if accelerating else tuning.decel_time)
+			velocity.x = move_toward(velocity.x, target, rate * delta)
 	# Coyote + buffer.
 	var on_floor := is_on_floor()
 	if on_floor:
@@ -235,6 +241,15 @@ func set_controls(rev: bool, mode: JumpMode, scale: float) -> void:
 	jump_mode = mode
 	jump_scale = scale
 	controls_changed.emit()
+
+
+## ControlRule flip (W01-002): sets velocity.x and holds it for `frames` physics frames, whatever
+## the player holds. Jump and gravity are untouched. frames 0 = a plain velocity set.
+func push_x(v: float, frames: int) -> void:
+	if state != State.ACTIVE:
+		return
+	velocity.x = v
+	x_lock_frames = maxi(0, frames)
 
 
 ## Spring / launch pad: not cut by releasing jump.
@@ -378,6 +393,7 @@ func _begin_sequence() -> int:
 
 func _clear_motion() -> void:
 	velocity = Vector2.ZERO
+	x_lock_frames = 0
 	facing = 1
 	_coyote = 0.0
 	_buffer = 0.0

@@ -15,9 +15,9 @@ extends TestSuite
 ## upgrade plan). While an id is listed, its test asserts that the defect STILL reproduces, so the
 ## suite stays green and a fix cannot land silently: the fix must remove the id, and the same test
 ## then asserts the corrected behaviour.
-##   HOLE-01  a collapsing_floor segment falls at Nib's own gravity, so Nib rides it "on the floor"
-##            for the whole drop and can still jump out of the hole that has visibly opened.
-const OPEN_BUGS := ["HOLE-01"]
+##   (none)   HOLE-01 was fixed in R1.3: collapsing_floor drops its support collision when the
+##            drop starts (traps/collapsing_floor.gd _start_drop).
+const OPEN_BUGS := []
 
 const FALL := 24.0       ## A real fall: feet at least one tile under the old surface top.
 const HALF := 9.0        ## Half of the player's collider width (18 pt).

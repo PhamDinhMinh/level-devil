@@ -117,10 +117,16 @@ func _draw() -> void:
 		var on := _pressed.has(a)
 		draw_circle(c, rad, Color(UiTheme.C.ui_bg, 0.55 if not on else 0.8))
 		draw_arc(c, rad - 1.5, 0, TAU, 48, UiTheme.C.gold if (a == "jump" or on) else Color(1, 1, 1, 0.75), 3.0)
-		var icon_name: String = {"move_left": "left", "move_right": "right", "jump": "jump"}[a]
-		if Game.controls_reversed and a != "jump":
-			icon_name = "right" if a == "move_left" else "left"   # the arrow shows where it goes
-		_draw_icon(icon_name, c, rad * 0.9, UiTheme.C.gold if a == "jump" else Color.WHITE)
+		_draw_icon(icon_for(a), c, rad * 0.9, UiTheme.C.gold if a == "jump" else Color.WHITE)
+
+
+## The icon drawn on a button. R1.3 HINT-01: the arrows never swap by default (the swap cancelled
+## reversed controls on touch); only GameplayPolicy.touch_arrow_swap brings it back.
+func icon_for(a: String) -> String:
+	var icon_name: String = {"move_left": "left", "move_right": "right", "jump": "jump"}[a]
+	if GameplayPolicy.touch_arrow_swap and Game.controls_reversed and a != "jump":
+		icon_name = "right" if a == "move_left" else "left"
+	return icon_name
 
 
 func _draw_icon(icon_name: String, c: Vector2, s: float, col: Color) -> void:

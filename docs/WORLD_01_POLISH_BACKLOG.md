@@ -8,13 +8,15 @@ Open gameplay, design-sync and technical items found while building World 01. Cr
 
 **Phase 4.1.1 R1.2.1 (2026-12-14):** [WORLD_01_PHYSICS_FEEL_REFINEMENT_R121.md](WORLD_01_PHYSICS_FEEL_REFINEMENT_R121.md). Reference jump re-measured (head 58 px, ≈ 0.43 s, 104–106 px); arc variants P-S2–P-S4 added to the lab for the user's choice. No item is closed.
 
+**Phase 4.1.1 R1.3 (2026-12-14):** [WORLD_01_ENGINE_REWORK_REPORT.md](WORLD_01_ENGINE_REWORK_REPORT.md). P-S2 approved as the official physics; engine fixes for HOLE-01, HOLE-02, HOLE-03, HINT-01 and W01-002 with one regression test each (suite 24). W01-010 and W01-013 are fixed in the engine. W01-002, W01-011 and W01-012 are fixed in the engine but stay *In progress* until the redesigned stages are verified in R2 / R3. **W01-001 and W01-003 stay open** until they are checked on the redesigned stages.
+
 **Phase 4.1.1 (2026-12-14):** the difficulty audit ([WORLD_01_BATCH_01_DIFFICULTY_AUDIT.md](WORLD_01_BATCH_01_DIFFICULTY_AUDIT.md) §4):
 - adds W01-010 … W01-013;
 - proposes closing W01-001 (the narrow windows are now wanted) and W01-003 without changes.
 
 Decisions wait for the user.
 
-**Nothing in this list is implemented yet.** The closeout only records the items. Gameplay changes are made in Phase 4.5 (Full World 01 QA and polish), unless an item has an earlier deadline. Batches 4.2–4.4 add their own items here.
+**Only the R1.3 engine fixes above are implemented** (W01-010, W01-013 fixed; W01-002, W01-011, W01-012 in progress). The closeout only records the other items. Gameplay changes are made in Phase 4.5 (Full World 01 QA and polish), unless an item has an earlier deadline. Batches 4.2–4.4 add their own items here.
 
 **Priority**
 
@@ -31,18 +33,18 @@ Decisions wait for the user.
 | ID | Stage / area | Issue | Priority | Deadline | Status |
 |---|---|---|---|---|---|
 | W01-001 | L003 S4 Ride and Dodge | Dodge windows ≈ 10 f and 12 f, below the approved 14 f minimum | **P1** | Phase 4.5 | Open |
-| W01-002 | L005 S5 Flip Lines | Holding a direction overrides the flip's velocity reversal | **P1** | Before any stage reuses flip lines; Phase 4.5 at the latest | Open |
+| W01-002 | L005 S5 Flip Lines | Holding a direction overrides the flip's velocity reversal | **P1** | Before any stage reuses flip lines; Phase 4.5 at the latest | In progress: engine fix R1.3 (`flip_lock_frames` 8, keyboard and touch, suite 24); verify on the redesigned 005·5 and on the phone |
 | W01-003 | L001 S2 Landing Lies | Tight take-off from the cracking ledge B | P2 | Phase 4.5 (human playtest) | Open |
 | W01-004 | L002 S5 Tide | Is the sinking step readable? | P2 | Phase 4.5 (human playtest) | Open |
 | W01-005 | L004 S2 Ember Bridge | Is the decay rhythm readable? | P2 | Phase 4.5 (human playtest) | Open |
-| W01-006 | L005 S2 Off-beat | Jump button covers Nib's feet at the spawn | P2 | Phase 4.5 | Open |
+| W01-006 | L005 S2 Off-beat | Jump button covers Nib's feet at the spawn | P2 | Phase 4.5 | Open (same cause as the R camera's control band; lab prototype R+BAND in R1.3) |
 | W01-007 | Pencil ↔ Godot | 6 stages with build deviations not drawn back into Pencil | P2 | Phase 4.5 | Open |
 | W01-008 | Compact Level Card | No stage list | P3 | Phase 4.5 (design decision) | Open |
 | W01-009 | Startup / engine | 100 ms startup frame; engine memory warnings | P3 | Watch every batch; decide in Phase 4.5 | Open |
-| W01-010 | Every `collapsing_floor` (001·1, ·2, ·5, 004·1) | **HOLE-01**: the falling segment carries Nib, who can jump out of the opened hole | **P1** | Phase 4.1.2 | Open (test `test_hole01…`, listed in `OPEN_BUGS`) |
-| W01-011 | Hole edges | **HOLE-02**: Nib stands with 80 % of the sprite over a hole (collider half-width 9 pt) | P2 | Phase 4.1.2 (with the physics decision) | Open |
-| W01-012 | 001·1, 001·5 `nervous_floor` | **HOLE-03**: a visible 12 pt dip that never drops Nib reads as a broken hole | P2 | Phase 4.1.2 | Open |
-| W01-013 | Touch controls, every reversed rule | **HINT-01**: the arrows swap while reversed, which neutralises the mechanic on touch | **P1** | Phase 4.1.2 | Open |
+| W01-010 | Every `collapsing_floor` (001·1, ·2, ·5, 004·1) | **HOLE-01**: the falling segment carries Nib, who can jump out of the opened hole | **P1** | Phase 4.1.2 | Fixed in R1.3: support off on the frame the drop starts (suites 22 and 24) |
+| W01-011 | Hole edges | **HOLE-02**: Nib stands with 80 % of the sprite over a hole (collider half-width 9 pt) | P2 | Phase 4.1.2 (with the physics decision) | In progress: P-S2 collider 24 × 36 measured on both edges (holds with ≥ 1 pt, falls with none; suite 24). Applies to a stage when R3 sets `baseline_physics` |
+| W01-012 | 001·1, 001·5 `nervous_floor` | **HOLE-03**: a visible 12 pt dip that never drops Nib reads as a broken hole | P2 | Phase 4.1.2 | In progress: visual and collision proven to move together; `drop` option added (a real drop). R2 removes or converts each Dip |
+| W01-013 | Touch controls, every reversed rule | **HINT-01**: the arrows swap while reversed, which neutralises the mechanic on touch | **P1** | Phase 4.1.2 | Fixed in R1.3: arrows never swap; memory marks, `keep_revealed` off; rule badge and lines only after a death (suite 24) |
 
 ## Items
 
@@ -73,6 +75,7 @@ Decisions wait for the user.
   - If the player holds a direction through the line, the held input sets the velocity again on the next frame, so the back-slide does not happen.
   - The stage is still fair and clears, and it is not used as a wrong move. But for players who hold, the trap is softer than the board shows.
   - Any later stage that reuses flip lines would inherit this.
+- **R1.3 (2026-12-14).** Measured: the defect shows when the thumb *changes* button at the line (the new button points the other way, and with instant turn it cancelled the back-slide on the next frame: 0 back-slide frames, keyboard and touch). Holding the same button already slid back. Fixed with `Player.push_x` and `ControlRule.flip_lock_frames` (8): 8 back-slide frames in every case, control returns on the 9th frame with no lag. Tests: suite 24 `test_w01002_*` (the suite-20 test the criteria name lives there). Open until 005·5 is redesigned and played on the phone.
 - **Fix direction.**
   - In `control_rule`, make the reversal win over held input for a short, fixed time after the flip (for example 6–10 frames), or apply it as an impulse that input cannot cancel at once.
   - Keep it per stage. **Do not change global player physics** (`PlayerTuning`).

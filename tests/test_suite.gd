@@ -176,6 +176,7 @@ func before_each() -> void:
 	Settings.set_value("language/locale", "en", false)
 	SaveService.reset_progress()
 	SaveService.write_count = 0
+	GameplayPolicy.reset_defaults()
 
 
 func after_each() -> void:

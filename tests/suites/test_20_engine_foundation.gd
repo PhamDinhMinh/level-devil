@@ -276,6 +276,7 @@ func test_hidden_platform_reveals_on_contact() -> void:
 	s.restart()
 	await frames(2)
 	check(not h.revealed, "hidden again after a reset (keep_revealed off)")
+	GameplayPolicy.keep_revealed = true   # the feature itself, behind the R1.3 policy flag
 	h.keep_revealed = true
 	await run_to(s.player, 230)
 	hold_dir(0)
@@ -432,9 +433,10 @@ func _rule() -> ControlRule:
 func test_rule_reverse_and_touch_cue() -> void:
 	var r := _rule()
 	r.reverse_x = true
+	r.cue_after_deaths = 0      # R1.3: the badge waits for a death by default (suite 24)
 	var s := await _stage_with(r, FLOOR, Vector2(400, 288))
 	check(s.player.reverse_x, "reverse applied to the player")
-	check(Game.controls_reversed, "touch arrows told to swap")
+	check(Game.controls_reversed, "reversed state published (the arrows still do not swap: HINT-01)")
 	check(r.cue != null and r.cue.visible, "state badge visible above Nib")
 	hold_dir(1)
 	await frames(20)
@@ -645,7 +647,10 @@ func _memory_traps() -> Array[TrapBase]:
 	return out
 
 
+## The mark mechanism itself, behind GameplayPolicy.memory_marks (off by default since R1.3
+## HINT-01; suite 24 checks the default).
 func _memory_stage() -> Stage:
+	GameplayPolicy.memory_marks = true
 	var s := await flat_stage([Rect2(0, 288, 480, 96)], Vector2(63, 288), 600.0)
 	for t in _memory_traps():
 		s.add_child(t)
@@ -714,6 +719,7 @@ func test_memory_mark_changes_no_collision_or_timing() -> void:
 	# Two identical stages: one with memory on and remembered, one without. Same geometry, same
 	# trap timing and the same player run, frame for frame.
 	var trace: Array = []
+	GameplayPolicy.memory_marks = true
 	for with_mark in [false, true]:
 		var s := await flat_stage(FLOOR, Vector2(63, 288), 600.0)
 		var cf := CollapsingFloor.new()

@@ -16,6 +16,10 @@ const SIMILARITY_WARN := 0.8
 ## on the 20:9 phone with a small margin. A door or the spawned player under it is unreadable.
 const HUD_RECTS: Array[Rect2] = [Rect2(40, 10, 170, 52), Rect2(332, 8, 176, 44), Rect2(690, 10, 115, 52)]
 const HUD_EMBERS := Rect2(100, 48, 90, 34)   ## Ember chip under the level chip (stages with embers).
+## R1.3 (approved 2026-12-14): a trap hole on a baseline (P-S2) stage is at least 2 modules wide.
+## The 24 pt collider runs over a 24 pt hole at full speed (suite 24), so a narrower hole would
+## read as a hole that does not drop Nib.
+const MIN_TRAP_HOLE := 48.0
 
 var issues: Array[Dictionary] = []
 var tuning: PlayerTuning = preload("res://player/player_tuning.tres")
@@ -164,6 +168,7 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 		_add(n, sid, "SPAWN_MISMATCH", ERROR, "StageDef.spawn %s ≠ Stage.spawn_point %s" % [sd.spawn, st.spawn_point])
 	var g := StageGeometry.from_stage(st)
 	var world := StageGeometry.WORLD
+	var tn := stage_tuning(st)
 	# Spawn
 	var sp := st.spawn_point
 	if not world.has_point(sp - Vector2(0, 1)):
@@ -190,7 +195,7 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 			_add(n, sid, "EXIT_NO_GROUND", ERROR, "exit %s is not standing on a surface" % e)
 		elif g.blocked(e):
 			_add(n, sid, "EXIT_BLOCKED", ERROR, "exit %s is inside a solid" % e)
-		elif not g.reachable(sp, e, tuning):
+		elif not g.reachable(sp, e, tn):
 			_add(n, sid, "EXIT_UNREACHABLE", ERROR, "no jump path from spawn to exit %s (static estimate)" % e)
 	if sp.distance_to(g.exits[0] if g.exits.size() > 0 else sp + Vector2(999, 0)) < 48.0:
 		_add(n, sid, "EXIT_TOO_CLOSE", WARNING, "exit within 2 tiles of spawn")
@@ -219,8 +224,32 @@ func _under_hud(r: Rect2, embers := false) -> bool:
 	return HUD_RECTS.any(func(h: Rect2) -> bool: return h.intersects(r))
 
 
+## The physics a stage is played with: the official P-S2 baseline once it is normalised, else the
+## legacy production tuning (R1.3: no mass application to old layouts).
+func stage_tuning(st: Stage) -> PlayerTuning:
+	return Stage.BASELINE_TUNING if st.baseline_physics else tuning
+
+
+## Width of the floor a trap removes (pt), or -1 if it removes none.
+static func hole_width(t: TrapBase) -> float:
+	if t is CollapsingFloor:
+		return (t as CollapsingFloor).segment_rect.size.x
+	if t is CollapseWave:
+		return (t as CollapseWave).strip_rect.size.x
+	if t is ShiftingGap:
+		return (t as ShiftingGap).gap_width
+	if t is FakeFloor:
+		return (t as FakeFloor).tile_rect.size.x
+	if t is NervousFloor and (t as NervousFloor).drop:
+		return (t as NervousFloor).tile_rect.size.x
+	if t is HiddenPlatform and (t as HiddenPlatform).action == HiddenPlatform.Action.VANISH and not (t as HiddenPlatform).one_way:
+		return (t as HiddenPlatform).platform_rect.size.x
+	return -1.0
+
+
 func _validate_traps(n: int, sid: String, sd: StageDef, st: Stage, g: StageGeometry) -> void:
 	var ids := {}
+	var tn := stage_tuning(st)
 	for t in g.traps:
 		var cat_id := TrapCatalog.id_of(t)
 		var label := "%s (%s)" % [t.trap_id, cat_id]
@@ -245,8 +274,18 @@ func _validate_traps(n: int, sid: String, sd: StageDef, st: Stage, g: StageGeome
 			_add(n, sid, "TRAP_PARAM", ERROR, "%s negative delay" % label)
 		if t.audio_cue != &"" and t.audio_cue != &"none" and not Audio.SFX.has(String(t.audio_cue)):
 			_add(n, sid, "TRAP_AUDIO", ERROR, "%s audio_cue '%s' is not an SFX" % [label, t.audio_cue])
-		if t is CollapseWave and (t as CollapseWave).wave_speed() >= tuning.run_speed:
-			_add(n, sid, "WAVE_SPEED", ERROR, "%s wave %.0f pt/s ≥ run speed %.0f (unbeatable)" % [label, (t as CollapseWave).wave_speed(), tuning.run_speed])
+		if t is CollapseWave:
+			var ws := (t as CollapseWave).wave_speed()
+			if not st.baseline_physics and ws >= tn.run_speed:
+				_add(n, sid, "WAVE_SPEED", ERROR, "%s wave %.0f pt/s ≥ run speed %.0f (unbeatable)" % [label, ws, tn.run_speed])
+			elif st.baseline_physics and ws < tn.run_speed:
+				# R1.3 rule: a chase is not slower than the player by default; the bot proves
+				# a faster one clears (head start, route), so only a slow chase needs a look.
+				_add(n, sid, "CHASE_SLOW", WARNING, "%s wave %.0f pt/s < run speed %.0f: slower than the player" % [label, ws, tn.run_speed])
+		if st.baseline_physics:
+			var hw := hole_width(t)
+			if hw > 0.0 and hw < MIN_TRAP_HOLE:
+				_add(n, sid, "TRAP_HOLE_NARROW", ERROR, "%s opens a %.0f pt hole (< %.0f pt, Nib runs over it)" % [label, hw, MIN_TRAP_HOLE])
 		if t is DisappearingPlatform and (t as DisappearingPlatform).blink_time < 0.1:
 			_add(n, sid, "TELL_TOO_SHORT", ERROR, "%s blink_time < 0.1 s" % label)
 		if t is ShiftingGap:

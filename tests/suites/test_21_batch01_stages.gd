@@ -118,7 +118,9 @@ func _marked(t: TrapBase) -> bool:
 	return m != null and m.visible
 
 
-func test_wrong_moves_die_and_leave_memory_marks() -> void:
+## R1.3 HINT-01: memory marks are off by policy (GameplayPolicy.memory_marks), so a wrong move
+## fires its traps (w[2]) but leaves no mark, even where the old data sets memory_mark.
+func test_wrong_moves_die_and_leave_no_memory_marks() -> void:
 	runner.timeout_frames = 60 * 30 * WRONG.size() + 60 * 60
 	for id in WRONG:
 		var sd := _def(id)
@@ -133,13 +135,9 @@ func test_wrong_moves_die_and_leave_memory_marks() -> void:
 			check(bot.deaths >= 1 and not bot.cleared, "%s: wrong move '%s' dies" % [id, w[0]], {"deaths": bot.deaths, "cleared": bot.cleared})
 			await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 180)
 			for t in s.traps():
-				var want: bool = t.name in w[2]
-				if t.memory_mark:
-					eq(_marked(t), want and t.remembered, "%s: %s memory mark after '%s'" % [id, t.name, w[0]])
-				else:
-					check(not _marked(t), "%s: %s (no memory_mark) shows nothing" % [id, t.name])
+				check(not _marked(t) and not t.remembered, "%s: %s shows no memory mark after '%s' (HINT-01)" % [id, t.name, w[0]])
 			for n in w[2]:
-				check(_marked(s.get_node(n)), "%s: %s marked after its trigger" % [id, n])
+				check((s.get_node(n) as TrapBase).trigger_count > 0, "%s: %s fired by the wrong move" % [id, n])
 			var bot2 := SolutionBot.new(get_tree(), s)
 			var r := await bot2.run(sd.solution)
 			check(r.ok, "%s: solution clears after '%s' (marks are visual only)" % [id, w[0]], r)
