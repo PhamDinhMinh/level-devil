@@ -1,158 +1,162 @@
-# Level 003 · Moving Blocks (D2–D4). Pencil boards 39.1–39.5 (data node DATA_L003).
-# Spike rows "K x,y,w,u" occupy tile row y: top-left = (x*24, (y+1)*24 - 12). Doors "D x,y" stand
-# at (x*24 + 15, y*24).
+# Level 003 · Moving Blocks (D3–D5). R2.1 redesign, Pencil board 50 column "Level 003" (cards 003·1–003·5),
+# docs/WORLD_01_BATCH_01_REDESIGN_REPORT.md §6. Reference-room world coords (room 1296 × 720, view x 8–1288),
+# P-S2, Sunset Mint. Helpers injected by build_batch01.py: ground, walls, ref_props, spikes_up, spikes_down.
+# Blocks rise from the floor with no shake (moving_block start_hidden: invisible and not solid until they
+# move); the only tells allowed are the 0.15 s shakes on 003·4's clusters (rule: a tell <= 0.15 s).
 
 LEVEL = {
-    "goal": "Stone blocks lift, push, carry and crush; ride them, read where they stop, and never get caught between two solids.",
+    "goal": "Blocks push, charge, carry and close in; read where each one stops and be somewhere else.",
     "tags": ["block", "push", "carry", "crush", "sequence"],
 }
 
+KILL_Y = 780.0
+
+PILLAR_SLIDE = 96.0 / 200.0        # 003·1: 96 pt at 200 pt/s
+R_DELAY = 0.65                     # 003·1: card 1.0 s; R3 bot: 1.0 left a 36 f come-back window, 0.65 → ≈ 12 f
+WALL_FROM, WALL_TO = 1200.0, 432.0  # 003·5: the closing wall's face stops at x 432 (strip 384–432)
+WALL_SPEED = 300.0
+PILLAR5_HOLD = 0.9   # card 0.6 s: on P-S2 the bait hop's own air time (0.43 s) covered it, no wait was needed
+RIDE_SPEED = 150.0
+RIDE_W = 96.0
+# R3: clusters fall at 3000 pt/s² (crossing Nib's head 0.47 s after the trigger): the walk-back band on the ride
+# measured 6 f at the default 1600 (below the 8 f floor for 003·4); a still rider still dies.
+CLUSTER_G = 3000.0
+
 STAGES = [
-    # S01 Lift — a pillar in the floor gap rises 7 tiles while someone stands on it; a slab hangs
-    # over the top, so riding it all the way crushes. Step off onto the ledge on the way up.
+    # 003·1 Push Back — travel right. Landing past the shaft raises a 48×96 pillar at 672 (0.15 s, no shake); it
+    # waits 0.6 s, slides to the shaft edge at 200 pt/s and sinks for good. The retreat spot R (384–480) drops
+    # 1.0 s after Nib's first landing on it: come back across between the pillar sinking and R falling.
     {
-        "spawn": v(72, 288),
-        "solids": [tr(0, 12, 18, 4), tr(20, 7, 15, 9), tr(16, 0, 5, 4)],
+        "spawn": v(120, 576), "kill_y": KILL_Y, "props": ref_props(),
+        "solids": walls() + [ground(48, 336), ground(576, 672)],
         "nodes": [
-            ("trap", "Lift", {"script": "moving_block", "block_rect": tr(18, 12, 2, 4),
-                              "trigger_rect": tr(18, 10.6, 2, 1.4), "zone_require": "grounded",
-                              "hold_triggers": [tr(18, 10.6, 2, 1.4)], "hold_require": "grounded",
-                              "loop": True,
-                              "steps": [{"hold": 0, "wait": 0.35, "to": v(0, -168), "time": 1.75},
-                                        {"wait": 1.0, "to": v(0, 0), "time": 1.75}]}),
-            ("exit", "Exit", {"position": v(759, 168)}),
-        ],
-        "def": {
-            "difficulty": 2,
-            "goal": "First moving block: a lift that runs while you stand on it; step off at the ledge before the slab.",
-            "mechanic": "moving_block",
-            "tags": ["block", "carry", "crush", "first_contact", "vertical", "timing"],
-            "par": 7.0, "deaths": (0, 2), "naive_dies": False,
-            "solution": ["to 456", "dir 0", "wait 50", "dir r", "to 790"],
-        },
-    },
-    # S02 Tunnel Pusher — entering the low tunnel moving left wakes a block at the far end that
-    # slides right through it; the dip in the tunnel floor is the only cover. Pushed past its stop,
-    # you land on the spikes.
-    {
-        "spawn": v(768, 288),
-        "solids": [tr(0, 12, 13, 4), tr(13, 14, 2, 2), tr(15, 12, 20, 4), tr(5, 0, 17, 9)],
-        "nodes": [
-            ("spikes", "Spikes", {"position": v(648, 276), "count": 2}),
-            ("trap", "Pusher", {"script": "moving_block", "block_rect": tr(2, 10, 3, 2),
-                                "trigger_rect": tr(18, 9, 2, 3), "zone_dir": -1,
-                                "steps": [{"shake": 0.4, "to": v(528, 0), "time": 3.52}]}),
-            ("exit", "Exit", {"position": v(29, 288)}),
+            ("trap", "R", {"script": "collapsing_floor", "segment_rect": ground(384, 96), "shake_time": 0.0,
+                           "trigger_rect": r(384, 560, 96, 16), "zone_require": "landed", "trigger_delay": R_DELAY}),
+            ("trap", "Pillar", {"script": "moving_block", "block_rect": r(672, 576, 48, 96), "stone": False,
+                                "start_hidden": True, "trigger_rect": r(576, 540, 96, 36), "zone_require": "landed",
+                                "steps": [{"to": v(0, -96), "time": 0.15, "transient": True},
+                                          {"to": v(-96, -96), "time": PILLAR_SLIDE, "wait": 0.6, "transient": True},
+                                          {"to": v(-96, 0), "time": 0.2, "hide": True}]}),
+            ("exit", "Exit", {"position": v(1176, 576)}),
         ],
         "def": {
             "difficulty": 3,
-            "goal": "Read the grinding block, take cover in the dip and let it pass over before walking on.",
+            "goal": "The pillar pushes you back into the shaft: retreat across, then come back before the floor you stand on goes.",
             "mechanic": "moving_block",
-            "tags": ["block", "push", "crush", "low_ceiling", "reading", "stop_and_look", "direction_reversal"],
-            "par": 9.0, "deaths": (2, 4), "naive_dies": True,
-            "solution": ["to 720", "hop", "to 345", "dir 0", "grounded", "wait 170", "dir l", "hop", "to 25"],
+            "tags": ["block", "push", "first_contact", "backtrack", "timing"],
+            "par": 7.0, "deaths": (1, 3), "naive_dies": True,
+            "solution": ["to 466", "dir r", "hop", "to 588", "dir l", "hop", "dir 0", "wait 26", "to 466", "dir r", "hop", "to 1176"],
         },
     },
-    # S03 Rail Stones — four stepping stones over a spike pit. Three sink under a rider; the third
-    # rises and slides to the exit ledge instead. Memory: its rail stays drawn.
+    # 003·2 Pit and Pusher — travel left. Nib's centre crossing x 472 drops Pa (364–412) at once and Pb (316–364)
+    # 0.15 s later (the pit grows toward the door to 96); a silent 48×48 pusher rises 40 pt behind him at 520 and
+    # slides left at 300 pt/s to the pit edge, then sinks. Only a late take-off at the very edge works.
     {
-        "spawn": v(72, 288),
-        "solids": [tr(0, 12, 7, 4), tr(7, 15, 28, 1), tr(25, 6, 10, 1)],
+        "spawn": v(1176, 576), "kill_y": KILL_Y, "props": ref_props(),
+        "solids": walls() + [ground(48, 268), ground(412, 836)],
         "nodes": [
-            ("spikes", "PitSpikes", {"position": v(168, 348), "count": 28}),
-            ("trap", "Stone1", {"script": "moving_block", "block_rect": tr(9, 12, 2, 1), "crush": False,
-                                "trigger_rect": tr(9, 10.6, 2, 1.4), "zone_require": "grounded",
-                                "steps": [{"shake": 0.3, "to": v(0, 96), "time": 2.0, "hide": True}]}),
-            ("trap", "Stone2", {"script": "moving_block", "block_rect": tr(14, 12, 2, 1), "crush": False,
-                                "trigger_rect": tr(14, 10.6, 2, 1.4), "zone_require": "grounded",
-                                "steps": [{"shake": 0.3, "to": v(0, 96), "time": 2.0, "hide": True}]}),
-            ("trap", "Stone3", {"script": "moving_block", "block_rect": tr(19, 12, 2, 1), "crush": False,
-                                "trigger_rect": tr(19, 10.6, 2, 1.4), "zone_require": "grounded",
-                                "memory_mark": True,
-                                "steps": [{"shake": 0.3, "to": v(0, -144), "time": 2.25},
-                                          {"to": v(96, -144), "time": 1.5}]}),
-            ("trap", "Stone4", {"script": "moving_block", "block_rect": tr(24, 12, 2, 1), "crush": False,
-                                "trigger_rect": tr(24, 10.6, 2, 1.4), "zone_require": "grounded",
-                                "steps": [{"shake": 0.3, "to": v(0, 96), "time": 2.0, "hide": True}]}),
-            ("exit", "Exit", {"position": v(759, 144)}),
-        ],
-        "def": {
-            "difficulty": 3,
-            "goal": "Keep hopping over sinking stones, but feel the one that rises and ride it to the ledge.",
-            "mechanic": "moving_block",
-            "tags": ["block", "carry", "sequence", "spikes", "disguise", "patience", "stop_and_look"],
-            "par": 10.0, "deaths": (2, 4), "naive_dies": True,
-            "solution": ["to 115", "hop 20", "dir 0", "grounded", "dir r", "hop 20", "dir 0", "grounded", "dir r", "hop 20",
-                         "dir 0", "grounded", "wait 240", "dir r", "to 790"],
-        },
-    },
-    # S04 Ride and Dodge — a long ride left over a spike floor under two ceiling clusters that drop
-    # when you pass under them; walk against the ride so they fall in front of you, then jump to the
-    # exit ledge when the block lifts and before it sinks. Build tuning, same read as the board:
-    # - ledge and lift one tile lower so the door stays clear of the gameplay HUD;
-    # - each drop zone lies AHEAD of its cluster (shake 0.35 s + a 0.4 s fall carry a still rider
-    #   under it; a zone on the column itself drops the spikes behind a still rider);
-    # - cluster 1 sits 2 tiles further left (tile 17), so a rider who walked to the block's front
-    #   end has room to walk back against the ride; cluster 2 sits 1 tile right (tile 14) with a
-    #   3-tile zone so its spikes are down before the exit jump. Dodge windows ≈ 10 f and 12 f
-    #   (positions-only model, then bot-verified);
-    # - the ceiling stubs hang 3 tiles so the spikes start at y 72, below the HUD band (device QA:
-    #   at the board's row 1 they were tangled with the stage pips).
-    {
-        "spawn": v(768, 216),
-        "solids": [tr(28, 9, 7, 7), tr(0, 15, 28, 1), tr(2, 5, 5, 1), tr(17, 0, 2, 3), tr(14, 0, 2, 3)],
-        "nodes": [
-            ("spikes", "PitSpikes", {"position": v(0, 348), "count": 28}),
-            ("trap", "Ride", {"script": "moving_block", "block_rect": tr(24, 9, 4, 1), "crush": False,
-                              "trigger_rect": tr(24, 7.6, 4, 1.4), "zone_require": "grounded",
-                              "steps": [{"to": v(-336, 0), "time": 2.8},
-                                        {"to": v(-336, -72), "time": 0.75},
-                                        {"wait": 0.6, "to": v(-336, 144), "time": 3.0}]}),
-            ("trap", "Drop1", {"script": "falling_block", "style": 1, "block_rect": r(408, 60, 48, 24),
-                               "trigger_rect": tr(19, 2, 3, 6.6), "shake_time": 0.35, "land_y": 348.0,
-                               "solid_after": False}),
-            ("trap", "Drop2", {"script": "falling_block", "style": 1, "block_rect": r(336, 60, 48, 24),
-                               "trigger_rect": tr(16, 2, 3, 6.6), "shake_time": 0.35, "land_y": 348.0,
-                               "solid_after": False}),
-            ("exit", "Exit", {"position": v(111, 120)}),
+            ("trap", "Pa", {"script": "collapsing_floor", "segment_rect": ground(364, 48), "shake_time": 0.0,
+                            "trigger_rect": r(460, 400, 2, 176), "zone_dir": -1}),
+            ("trap", "Pb", {"script": "collapsing_floor", "segment_rect": ground(316, 48), "shake_time": 0.0,
+                            "fire_with": Path("../Pa"), "chain_delay": 0.15}),
+            ("trap", "Pusher", {"script": "moving_block", "block_rect": r(520, 576, 48, 48), "stone": False,
+                                "start_hidden": True, "fire_with": Path("../Pa"),
+                                "steps": [{"to": v(0, -48), "time": 0.08, "transient": True},
+                                          {"to": v(-108, -48), "time": 108.0 / 300.0, "transient": True},
+                                          {"to": v(-108, 0), "time": 0.2, "wait": 0.3, "hide": True}]}),
+            ("exit", "Exit", {"position": v(120, 576)}),
         ],
         "def": {
             "difficulty": 4,
-            "goal": "Relative motion: walk against the ride so each cluster falls ahead of you, then leave at the top.",
-            "mechanic": "moving_block",
-            "tags": ["block", "carry", "spikes", "drop", "inversion", "timing", "commit_late"],
-            "par": 12.0, "deaths": (3, 6), "naive_dies": True,
-            "solution": ["to 537", "dir r", "wait 18", "dir 0", "wait 20", "dir l", "wait 4", "dir 0", "wait 20",
-                         "dir r", "wait 10", "dir 0", "wait 110", "to 255", "dir l", "hop", "to 111"],
+            "goal": "The pit opens ahead and grows, and something rises behind you: never stop, take off at the very edge.",
+            "mechanic": "collapsing_floor",
+            "tags": ["floor", "drop", "block", "push", "keep_moving", "commit_late"],
+            "par": 6.0, "deaths": (2, 4), "naive_dies": True,
+            "solution": ["to 404", "dir l", "hop", "to 120"],
         },
     },
-    # S05 Closing Wall — passing x 144 starts a wall across the floor (push, crush); a loose block
-    # slides over the pit as a bridge, and when it arrives a pillar rises between the spike pits.
+    # 003·3 One Block, Three Jobs — travel right. One 48×24 block: Nib's first move raises it at 264 and it slides
+    # left at 300 pt/s to the shaft edge (hop it at once); his centre passing x 600 sends it charging right at
+    # 700 pt/s (jump it); it parks against the 72 pt ledge and is the only step up to the door.
     {
-        "spawn": v(96, 288),
-        "solids": [tr(0, 12, 20, 4), tr(20, 15, 5, 1), tr(27, 15, 3, 1), tr(30, 10, 5, 6)],
+        "spawn": v(180, 576), "kill_y": KILL_Y, "props": ref_props(),
+        "solids": walls() + [ground(144, 912), ground(1056, 192, 504)],
         "nodes": [
-            ("spikes", "PitA", {"position": v(480, 348), "count": 5}),
-            ("spikes", "PitB", {"position": v(648, 348), "count": 3}),
-            ("trap", "Wall", {"script": "moving_block", "block_rect": tr(0, 4, 3, 8),
-                              "trigger_rect": tr(6, 9, 2, 3),
-                              "steps": [{"shake": 0.5, "to": v(408, 0), "time": 6.8}]}),
-            ("trap", "Bridge", {"script": "moving_block", "block_rect": tr(13, 10, 2, 2), "crush": False,
-                                "fire_with": Path("../Wall"), "chain_delay": 0.5,
-                                "steps": [{"to": v(168, 0), "time": 2.8}]}),
-            ("trap", "Pillar", {"script": "moving_block", "block_rect": tr(25, 14, 2, 6), "crush": False,
-                                "fire_with": Path("../Bridge"), "chain_delay": 2.8,
-                                "steps": [{"shake": 0.5, "to": v(0, -96), "time": 0.6}]}),
-            ("exit", "Exit", {"position": v(783, 240)}),
+            ("trap", "Block", {"script": "moving_block", "block_rect": r(264, 576, 48, 24), "stone": True,
+                               "start_hidden": True, "trigger_rect": r(156, 450, 48, 126), "zone_on_exit": True,
+                               "hold_triggers": [r(600, 400, 2, 176)],
+                               "steps": [{"to": v(0, -24), "time": 0.06, "transient": True},
+                                         {"to": v(-120, -24), "time": 120.0 / 300.0, "transient": True},
+                                         {"hold": 0, "to": v(744, -24), "time": 864.0 / 700.0, "lethal": True}]}),
+            ("exit", "Exit", {"position": v(1176, 504)}),
+        ],
+        "def": {
+            "difficulty": 5,
+            "goal": "One block, three jobs: it pushes you back, charges you from behind, then becomes the only step to the door.",
+            "mechanic": "moving_block",
+            "tags": ["block", "push", "repeat", "reading", "inversion"],
+            "par": 8.0, "deaths": (2, 5), "naive_dies": True,
+            "solution": ["dir r", "hop", "to 760", "dir r", "hop", "to 985", "dir r", "hop", "dir r", "hop", "to 1176"],
+        },
+    },
+    # 003·4 Ride and Dodge — travel right. Within 88 pt of the ledge edge a 96×24 ride rises out of the pit at the
+    # edge and rides right at 150 pt/s (top 432), under the exit ledge (bottom 432), which scrapes a rider off.
+    # Two 2-tooth clusters hang under roof stubs and drop (0.15 s shake) when the rider enters the 60 pt ahead
+    # of them; walking back against the ride lets them fall ahead. Exit: a 24 pt jump onto the ledge.
+    {
+        "spawn": v(120, 456), "kill_y": KILL_Y, "props": ref_props(456.0),
+        "solids": walls() + [ground(48, 240, 456), r(1008, 408, 240, 24), r(480, 0, 48, 240), r(744, 0, 48, 240)],
+        "nodes": [
+            ("trap", "Ride", {"script": "moving_block", "block_rect": r(288, 552, RIDE_W, 24), "stone": True,
+                              "start_hidden": True, "crush": False, "trigger_rect": r(200, 400, 88, 56),
+                              "steps": [{"to": v(0, -120), "time": 0.25},
+                                        # waypoint at the ledge's edge (same speed): the static reachability
+                                        # rides to it and jumps onto the exit ledge from there
+                                        {"to": v(720 - RIDE_W, -120), "time": (720 - RIDE_W) / RIDE_SPEED},
+                                        {"to": v(960 - RIDE_W, -120), "time": 240.0 / RIDE_SPEED, "transient": True}]}),
+            ("trap", "K1", {"script": "falling_block", "style": 1, "block_rect": r(480, 240, 48, 24),
+                            "land_y": 800.0, "trigger_rect": r(420, 300, 60, 132), "shake_time": 0.15, "fall_gravity": CLUSTER_G,
+                            "solid_after": False}),
+            ("trap", "K2", {"script": "falling_block", "style": 1, "block_rect": r(744, 240, 48, 24),
+                            "land_y": 800.0, "trigger_rect": r(684, 300, 60, 132), "shake_time": 0.15, "fall_gravity": CLUSTER_G,
+                            "solid_after": False}),
+            ("exit", "Exit", {"position": v(1176, 408)}),
         ],
         "def": {
             "difficulty": 4,
-            "goal": "Finale: ride the loose block ahead of the wall, wait for the pillar, then cross to the door.",
+            "goal": "Ride across, step back against the ride when a cluster drops, and jump off before the ledge scrapes you.",
             "mechanic": "moving_block",
-            "tags": ["block", "push", "carry", "crush", "chain", "finale", "patience", "multi_trap"],
-            "par": 14.0, "deaths": (3, 6), "naive_dies": True,
-            "solution": ["to 300", "hop", "dir 0", "grounded", "wait 150", "dir r", "hop", "to 625", "dir 0",
-                         "grounded", "dir r", "hop", "to 790"],
+            "tags": ["block", "carry", "reading", "timing", "commit_late"],
+            "par": 9.0, "deaths": (2, 5), "naive_dies": True,
+            "solution": ["to 260", "dir r", "hop", "dir 0", "wait 6", "dir l", "wait 7", "dir 0", "wait 30", "dir r",
+                         "wait 10", "dir 0", "wait 50", "dir l", "wait 7", "dir 0", "wait 110", "dir r", "hop", "to 1176"],
+        },
+    },
+    # 003·5 Closing Wall — travel left. A full-height wall starts 0.3 s after the first move and slides left at
+    # 300 pt/s, stopping with its face at 432 (a 48 pt strip 384–432 before the shaft). A jump pressed on the
+    # strip raises a 48×96 pillar on the landing (240–288, no dust) that sinks 0.6 s later for good.
+    {
+        "spawn": v(1100, 576), "kill_y": KILL_Y, "props": ref_props(),
+        "solids": walls() + [ground(48, 240), ground(384, 864)],
+        "nodes": [
+            spikes_up("Sp", 720, 576, 2),
+            ("trap", "Wall", {"script": "moving_block", "block_rect": r(WALL_FROM, 0, 48, 576), "stone": False,
+                              "trigger_rect": r(1076, 450, 48, 126), "zone_on_exit": True, "trigger_delay": 0.3,
+                              "steps": [{"to": v(WALL_TO - WALL_FROM, 0), "time": (WALL_FROM - WALL_TO) / WALL_SPEED}]}),
+            ("trap", "Pillar", {"script": "moving_block", "block_rect": r(240, 576, 48, 96), "stone": False,
+                                "start_hidden": True, "trigger_rect": r(384, 500, 48, 76), "zone_require": "jump",
+                                "steps": [{"to": v(0, -96), "time": 0.1, "transient": True},
+                                          {"to": v(0, 0), "time": 0.15, "wait": PILLAR5_HOLD, "hide": True}]}),
+            ("exit", "Exit", {"position": v(120, 576)}),
+        ],
+        "def": {
+            "difficulty": 5,
+            "goal": "Outrun the wall, jump the spikes, then stop on the strip: the landing answers your jump, so bait it first.",
+            "mechanic": "moving_block",
+            "tags": ["block", "crush", "keep_moving", "bait", "stop_and_look", "finale"],
+            "par": 8.0, "deaths": (2, 5), "naive_dies": True,
+            "solution": ["to 790", "dir l", "hop", "to 410", "dir 0", "grounded", "hop", "dir 0", "wait 50",
+                         "dir l", "hop", "to 120"],
         },
     },
 ]

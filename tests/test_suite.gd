@@ -148,7 +148,7 @@ func stage_path(i: int) -> String:
 
 ## Levels already rebuilt by R3 on the R2.1 design (P-S2 physics, 1296×720 reference view, Sunset
 ## Mint). Grows Level by Level; the scope tests check both sides of the line.
-const R3_LEVELS := [1, 2]
+const R3_LEVELS := [1, 2, 3]
 
 
 ## Programmatic stage made of solid rects (physics measurements).

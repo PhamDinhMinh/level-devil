@@ -58,21 +58,27 @@ const WRONG := {
 		["stand still after the trigger", ["to 440", "dir 0", "wait 200"], ["Tide"]],
 	],
 	"l003_s01": [
-		["ride the lift all the way up", ["to 456", "dir 0", "wait 200"], []],
+		["hold run into the shaft", ["to 1176"], []],
+		["stand at the far edge", ["to 466", "dir r", "hop", "dir 0", "wait 200"], ["Pillar"]],
+		["stay on the retreat spot", ["to 466", "dir r", "hop", "to 588", "dir l", "hop", "dir 0", "wait 200"], ["Pillar", "R"]],
 	],
 	"l003_s02": [
-		["stand in the tunnel as the block comes", ["to 720", "hop", "to 420", "dir 0", "wait 300"], []],
+		["hold run", ["to 120"], ["Pa", "Pusher"]],
+		["stop at the edge", ["to 420", "dir 0", "wait 100"], ["Pa", "Pusher"]],
+		["jump before the pit has grown", ["to 480", "dir l", "hop", "to 120"], ["Pa"]],
 	],
 	"l003_s03": [
-		["linger on the first stone", ["to 115", "hop 20", "dir 0", "grounded", "wait 200"], []],
-		["hop on from stone 3 to stone 4", ["to 115", "hop 20", "dir 0", "grounded", "dir r", "hop 20", "dir 0", "grounded", "dir r", "hop 20", "dir 0", "grounded", "dir r", "hop 20", "dir 0", "wait 200"], ["Stone3"]],
+		["hold right into the block", ["dir r", "wait 300"], ["Block"]],
+		["outrun the charge", ["dir r", "hop", "dir r", "wait 300"], ["Block"]],
 	],
 	"l003_s04": [
-		["stand still at the front of the ride", ["to 537", "dir 0", "wait 200"], []],
-		["dodge the first drop, then stand still", ["to 537", "dir r", "wait 18", "dir 0", "wait 300"], []],
+		["stand still on the ride", ["to 260", "dir r", "hop", "dir 0", "wait 300"], ["Ride", "K1"]],
+		["walk back off the ride", ["to 260", "dir r", "hop", "dir 0", "wait 6", "dir l", "wait 20", "dir 0", "wait 120"], ["Ride"]],
 	],
 	"l003_s05": [
-		["dawdle on the floor until the wall arrives", ["to 250", "dir 0", "wait 600"], []],
+		["hold run into the spikes", ["to 120"], ["Wall"]],
+		["jump the shaft from the strip at once", ["to 790", "dir l", "hop", "to 410", "dir l", "hop", "to 120"], ["Wall", "Pillar"]],
+		["second jump too soon after the bait", ["to 790", "dir l", "hop", "to 410", "dir 0", "grounded", "hop", "dir 0", "wait 4", "dir l", "hop", "to 120"], ["Pillar"]],
 	],
 	"l004_s01": [
 		["land under the floating embers", ["to 470", "dir 0", "wait 90"], ["Overhang"]],
@@ -236,12 +242,12 @@ func test_rule_lines_never_rely_on_colour_alone() -> void:
 
 
 func test_reachability_follows_block_carries() -> void:
-	# L003 s01: the ledge is 120 pt above the floor; only the lift carries Nib up there.
-	var st: Stage = (load("res://scenes/stages/l003/s01.tscn") as PackedScene).instantiate()
+	# R3 003·4: the exit ledge is 720 pt across the pit; only the ride carries Nib over there.
+	var st: Stage = (load("res://scenes/stages/l003/s04.tscn") as PackedScene).instantiate()
 	var g := StageGeometry.from_stage(st)
-	var tuning: PlayerTuning = preload("res://player/player_tuning.tres")
-	check(g.carries.size() >= 2, "the lift reports its carry path", g.carries.size())
-	check(g.reachable(st.spawn_point, g.exits[0], tuning), "exit reachable by riding the lift")
+	var tuning: PlayerTuning = Stage.BASELINE_TUNING
+	check(g.carries.size() >= 2, "the ride reports its carry path", g.carries.size())
+	check(g.reachable(st.spawn_point, g.exits[0], tuning), "exit reachable by riding the block")
 	g.carries.clear()
-	check(not g.reachable(st.spawn_point, g.exits[0], tuning), "without the carry the ledge is out of reach")
+	check(not g.reachable(st.spawn_point, g.exits[0], tuning), "without the carry the exit ledge is out of reach")
 	st.free()

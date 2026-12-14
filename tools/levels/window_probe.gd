@@ -26,7 +26,8 @@ func _ready() -> void:
 	for i in cmds.size() - 1:
 		if args.has("cmd") and int(args.cmd) != i:
 			continue
-		if cmds[i].op != "to" or not cmds[i + 1].op in ["hop", "jump"]:
+		var through: bool = i + 2 < cmds.size() and cmds[i + 1].op == "dir" and cmds[i + 2].op in ["hop", "jump"]
+		if cmds[i].op != "to" or not (cmds[i + 1].op in ["hop", "jump"] or through):
 			continue
 		var lo := 0.0
 		var hi := 0.0

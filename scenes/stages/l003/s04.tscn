@@ -1,65 +1,67 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
-[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
-[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
-[ext_resource type="Script" path="res://traps/falling_block.gd" id="5"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="3"]
+[ext_resource type="Script" path="res://traps/falling_block.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
 
 [node name="Stage04" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l003_s04"
-spawn_point = Vector2(768, 216)
+spawn_point = Vector2(120, 456)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 456
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(672, 216, 168, 168), Rect2(0, 360, 672, 24), Rect2(48, 120, 120, 24), Rect2(408, 0, 48, 72), Rect2(336, 0, 48, 72)])
-
-[node name="PitSpikes" type="Node2D" parent="."]
-position = Vector2(0, 348)
-script = ExtResource("3")
-count = 28
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 456, 240, 264), Rect2(1008, 408, 240, 24), Rect2(480, 0, 48, 240), Rect2(744, 0, 48, 240)])
 
 [node name="Ride" type="Node2D" parent="."]
-script = ExtResource("4")
-block_rect = Rect2(576, 216, 96, 24)
+script = ExtResource("3")
+block_rect = Rect2(288, 552, 96, 24)
+stone = true
+start_hidden = true
 crush = false
-trigger_rect = Rect2(576, 182.4, 96, 33.6)
-zone_require = 1
+trigger_rect = Rect2(200, 400, 88, 56)
 steps = Array[Dictionary]([{
-"to": Vector2(-336, 0),
-"time": 2.8
+"to": Vector2(0, -120),
+"time": 0.25
 }, {
-"to": Vector2(-336, -72),
-"time": 0.75
+"to": Vector2(624, -120),
+"time": 4.16
 }, {
-"wait": 0.6,
-"to": Vector2(-336, 144),
-"time": 3
+"to": Vector2(864, -120),
+"time": 1.6,
+"transient": true
 }])
 trap_id = &"l003_s04_ride"
 
-[node name="Drop1" type="Node2D" parent="."]
-script = ExtResource("5")
+[node name="K1" type="Node2D" parent="."]
+script = ExtResource("4")
 style = 1
-block_rect = Rect2(408, 60, 48, 24)
-trigger_rect = Rect2(456, 48, 72, 158.4)
-shake_time = 0.35
-land_y = 348
+block_rect = Rect2(480, 240, 48, 24)
+land_y = 800
+trigger_rect = Rect2(420, 300, 60, 132)
+shake_time = 0.15
+fall_gravity = 3000
 solid_after = false
-trap_id = &"l003_s04_drop1"
+trap_id = &"l003_s04_k1"
 
-[node name="Drop2" type="Node2D" parent="."]
-script = ExtResource("5")
+[node name="K2" type="Node2D" parent="."]
+script = ExtResource("4")
 style = 1
-block_rect = Rect2(336, 60, 48, 24)
-trigger_rect = Rect2(384, 48, 72, 158.4)
-shake_time = 0.35
-land_y = 348
+block_rect = Rect2(744, 240, 48, 24)
+land_y = 800
+trigger_rect = Rect2(684, 300, 60, 132)
+shake_time = 0.15
+fall_gravity = 3000
 solid_after = false
-trap_id = &"l003_s04_drop2"
+trap_id = &"l003_s04_k2"
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(111, 120)
-script = ExtResource("6")
+position = Vector2(1176, 408)
+script = ExtResource("5")
