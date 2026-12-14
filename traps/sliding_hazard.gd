@@ -13,6 +13,9 @@ extends TrapBase
 @export var return_after := -1.0
 @export var twitch_time := 0.0      ## Tell: the row wobbles this long before it slides (L002 s02 row A).
 @export var linear := false         ## Constant speed (a tide); default eases out.
+## Phase 4.1.1 R1.2 (physics lab only so far; defaults keep production), as in Spikes:
+@export var tall := false             ## 15 pt teeth; spikes_pos is still the row's top-left.
+@export var visual_hazard := false    ## Stepped hazard that follows the teeth.
 
 var holder: Node2D
 var hazard: Hazard
@@ -26,13 +29,20 @@ func _build() -> void:
 	add_child(holder)
 	for i in count:
 		var s := Sprite2D.new()
-		s.texture = preload("res://art/sprites/props/spike.png")
+		s.texture = Spikes.TEX_TALL if tall else Spikes.TEX
 		s.centered = false
 		s.scale = Vector2(3, 3)
 		s.position = spikes_pos + Vector2(i * 24, 0)
 		holder.add_child(s)
 	hazard = Hazard.new()
-	hazard.rect = Rect2(spikes_pos + Vector2(3, 4), Vector2(count * 24 - 6, 8))
+	if visual_hazard:
+		var rs := Spikes.tooth_rects(count, tall)
+		for i in rs.size():
+			rs[i].position += spikes_pos
+		hazard.rect = rs[0]
+		hazard.extra = rs.slice(1)
+	else:
+		hazard.rect = Rect2(spikes_pos + Vector2(3, 4), Vector2(count * 24 - 6, 8))
 	holder.add_child(hazard)      # moves with the row
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
@@ -77,7 +87,7 @@ func memory_shapes() -> Array[Dictionary]:
 
 ## World-space rect of the row now (validators, tests).
 func row_rect() -> Rect2:
-	return Rect2(global_position + spikes_pos + holder.position, Vector2(count * 24, 12))
+	return Rect2(global_position + spikes_pos + holder.position, Vector2(count * 24, 15 if tall else 12))
 
 
 func _draw() -> void:

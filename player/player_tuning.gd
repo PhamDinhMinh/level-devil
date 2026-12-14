@@ -16,6 +16,13 @@ extends Resource
 @export var collider_size: Vector2 = Vector2(18, 33)
 @export var hurtbox_size: Vector2 = Vector2(12, 27)
 @export var land_anim_time: float = 0.08
+## Phase 4.1.1 R1.2 (P-S prototype). Defaults keep the production behaviour exactly.
+@export var instant_turn: bool = false      ## Reversing direction reaches the new top speed at once.
+@export var coyote_frames: int = -1         ## ≥ 0: jump allowed for this many physics frames after
+                                            ## leaving the floor (frame-exact); -1 = coyote_time.
+@export var buffer_frames: int = -1         ## ≥ 0: a press this many frames before landing still
+                                            ## jumps (0 = the press frame only); -1 = jump_buffer.
+@export var label: String = "current"       ## Physics lab / reports.
 
 func apex_height() -> float:
 	return jump_velocity * jump_velocity / (2.0 * gravity)

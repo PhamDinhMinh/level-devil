@@ -21,6 +21,7 @@ const CELL := Vector2i(12, 16)
 const FEET := Vector2(6, 14)          ## Feet point inside a sheet cell (art px).
 const ART_SCALE := 3.0
 const RESPAWN_FRAME_TIME := 0.06
+const NO_PRESS := 1 << 20
 
 @export var tuning: PlayerTuning = preload("res://player/player_tuning.tres")
 @export var kill_y: float = 420.0
@@ -31,8 +32,11 @@ var input_enabled := true
 var sprite: AnimatedSprite2D
 var hurtbox: Area2D
 var shape: CollisionShape2D
+var hurt_shape: CollisionShape2D
 var _coyote := 0.0
 var _buffer := 0.0
+var _air_frames := 0          ## Physics frames since leaving the floor (frame-exact coyote).
+var _press_age := NO_PRESS    ## Physics frames since the last unused jump press (frame-exact buffer).
 var _jumping := false
 var _cut_done := false
 var _was_on_floor := true
@@ -57,22 +61,17 @@ func _ready() -> void:
 	floor_snap_length = 6.0
 	floor_constant_speed = true
 	shape = CollisionShape2D.new()
-	var r := RectangleShape2D.new()
-	r.size = tuning.collider_size
-	shape.shape = r
-	shape.position = Vector2(0, -tuning.collider_size.y / 2.0)
+	shape.shape = RectangleShape2D.new()
 	add_child(shape)
 	hurtbox = Area2D.new()
 	hurtbox.name = "Hurtbox"
 	hurtbox.collision_layer = 0
 	hurtbox.collision_mask = 1 << 2             # L3 Hazard
 	hurtbox.monitorable = false
-	var hs := CollisionShape2D.new()
-	var hr := RectangleShape2D.new()
-	hr.size = tuning.hurtbox_size
-	hs.shape = hr
-	hs.position = Vector2(0, -tuning.hurtbox_size.y / 2.0 - 1.5)
-	hurtbox.add_child(hs)
+	hurt_shape = CollisionShape2D.new()
+	hurt_shape.shape = RectangleShape2D.new()
+	hurtbox.add_child(hurt_shape)
+	_fit_shapes()
 	add_child(hurtbox)
 	sprite = AnimatedSprite2D.new()
 	sprite.name = "Sprite"
@@ -83,6 +82,22 @@ func _ready() -> void:
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(sprite)
 	sprite.play("idle")
+
+
+## Collider and hurtbox from the tuning (feet at the origin; the hurtbox sits 1.5 pt above the feet).
+func _fit_shapes() -> void:
+	(shape.shape as RectangleShape2D).size = tuning.collider_size
+	shape.position = Vector2(0, -tuning.collider_size.y / 2.0)
+	(hurt_shape.shape as RectangleShape2D).size = tuning.hurtbox_size
+	hurt_shape.position = Vector2(0, -tuning.hurtbox_size.y / 2.0 - 1.5)
+
+
+## Physics lab (debug only): swap the whole movement set at runtime. Clears motion and grace state;
+## the caller puts the player back at a safe spot (the collider size may change).
+func apply_tuning(t: PlayerTuning) -> void:
+	tuning = t
+	_fit_shapes()
+	_clear_motion()
 
 
 static func frame_texture(frame_name: String) -> AtlasTexture:
@@ -134,25 +149,35 @@ func _physics_process(delta: float) -> void:
 	# Horizontal: accelerate toward target, decelerate faster (spec accel 0.06 s / decel 0.04 s).
 	var target := axis * tuning.run_speed
 	var accelerating := absf(target) > 0.01 and (signf(target) == signf(velocity.x) or is_zero_approx(velocity.x))
-	var rate := tuning.run_speed / (tuning.accel_time if accelerating else tuning.decel_time)
-	velocity.x = move_toward(velocity.x, target, rate * delta)
+	var reversing := absf(target) > 0.01 and not accelerating
+	if reversing and tuning.instant_turn:
+		velocity.x = target
+	else:
+		var rate := tuning.run_speed / (tuning.accel_time if accelerating else tuning.decel_time)
+		velocity.x = move_toward(velocity.x, target, rate * delta)
 	# Coyote + buffer.
 	var on_floor := is_on_floor()
 	if on_floor:
 		_coyote = tuning.coyote_time
 		_jumping = false
+		_air_frames = 0
 	else:
 		_coyote -= delta
+		_air_frames += 1
 	var jump_pressed := input_enabled and Input.is_action_just_pressed("jump")
 	if jump_pressed:
 		last_jump_press_frame = Engine.get_physics_frames()
 	if jump_pressed and jump_mode == JumpMode.NORMAL:
 		_buffer = tuning.jump_buffer
+		_press_age = 0
 	else:
 		_buffer -= delta
+		_press_age += 1
 	if jump_pressed and jump_mode == JumpMode.REMAP:
 		jump_remapped.emit()
-	if _buffer > 0.0 and _coyote > 0.0:
+	var grounded_ok := _coyote > 0.0 if tuning.coyote_frames < 0 else _air_frames <= tuning.coyote_frames
+	var press_ok := _buffer > 0.0 if tuning.buffer_frames < 0 else _press_age <= tuning.buffer_frames
+	if press_ok and grounded_ok:
 		_do_jump(tuning.jump_velocity * jump_scale, true)
 	# Variable jump height: releasing while rising multiplies vy once.
 	if _jumping and not _cut_done and velocity.y < 0.0 and not (input_enabled and Input.is_action_pressed("jump")):
@@ -190,6 +215,8 @@ func _do_jump(v: float, cuttable: bool) -> void:
 	velocity.y = v
 	_buffer = 0.0
 	_coyote = 0.0
+	_press_age = NO_PRESS
+	_air_frames = NO_PRESS
 	_jumping = cuttable
 	_cut_done = false
 	_was_on_floor = false
@@ -354,6 +381,8 @@ func _clear_motion() -> void:
 	facing = 1
 	_coyote = 0.0
 	_buffer = 0.0
+	_air_frames = 0
+	_press_age = NO_PRESS
 	_jumping = false
 	_cut_done = false
 	_was_on_floor = true

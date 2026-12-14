@@ -1,0 +1,370 @@
+class_name PhysicsLab
+extends Node
+## Phase 4.1.1 R1.2 Physics Test Playground (debug builds only; Nav refuses it in release, and it
+## is opened from the Debug Launcher). Plays the 14 fixture zones of LabZones with the production
+## Player, Stage, traps, HUD and touch controls, and switches live between:
+##   physics      Current (player_tuning.tres, production) / P-S (player_tuning_ps.tres)
+##   camera       K zoom 1.0 / M zoom 0.8 / R zoom 0.54 (view only; world, physics and colliders
+##                are unchanged)
+##   jump buffer  0 / 2 frames (P-S only; Current keeps its 0.10 s)
+##   spikes       12 / 15 pt (zone 4 always shows both)
+## Every change rebuilds the zone from scratch, so no velocity, collision or trap state survives.
+## Nothing here touches the 25 production stages, saves or settings.
+
+const CURRENT := preload("res://player/player_tuning.tres")
+const PS := preload("res://player/player_tuning_ps.tres")
+const ZOOMS := {"K": 1.0, "M": 0.8, "R": 0.54}
+const SPRITE_HALF := 15.0      ## Nib's visible body is 30 pt wide (10 art px incl. outline).
+
+## Options survive leaving and re-opening the lab (session only, never saved).
+static var cfg := {"physics": "ps", "camera": "M", "buffer": 0, "spike": 15, "zone": 1}
+
+var world_root: Node2D
+var stage: Stage
+var hud: Hud
+var info: Label
+var info_box: PanelContainer
+var panel_layer: CanvasLayer
+var panel: Control
+var toast: Label
+var zones: LabZones
+var tuning: PlayerTuning
+var builds := 0                ## Zone builds (tests).
+## Live measurements (shown in the info chip; tests read them too).
+var m := {}
+var _was_on := true
+var _air_f := 0
+var _y0 := 0.0
+var _x0 := 0.0
+var _min_y := 0.0
+var _jumped_this_air := false
+var deaths := 0
+var _slide_x := NAN
+var _prev_x := 0.0           ## Player x after the previous step (last supported position).
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	process_physics_priority = 100        # after the player moved this frame
+	world_root = Node2D.new()
+	world_root.name = "World"
+	world_root.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(world_root)
+	hud = Hud.new()
+	hud.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(hud)
+	hud.pause_pressed.connect(open_panel)
+	hud.restart_pressed.connect(load_zone)
+	hud.level_label.text = "PHYSICS LAB"
+	hud.progress_box.visible = false
+	var il := CanvasLayer.new()
+	il.layer = 11
+	add_child(il)
+	info_box = PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(UiTheme.C.ui_surface, 0.88)
+	sb.set_corner_radius_all(8)
+	sb.content_margin_left = 10; sb.content_margin_right = 10
+	sb.content_margin_top = 4; sb.content_margin_bottom = 4
+	info_box.add_theme_stylebox_override("panel", sb)
+	info_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	info_box.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	info_box.grow_horizontal = Control.GROW_DIRECTION_BOTH     # stays centred between the HUD chips
+	info_box.offset_top = 8
+	il.add_child(info_box)
+	info = Label.new()
+	info.add_theme_font_size_override("font_size", 10)
+	info.add_theme_color_override("font_color", UiTheme.C.ui_text)
+	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	info_box.add_child(info)
+	toast = Kit.label("", "HeroLabel", HORIZONTAL_ALIGNMENT_CENTER)
+	toast.add_theme_color_override("font_color", UiTheme.C.green)
+	toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	toast.visible = false
+	il.add_child(toast)
+	panel_layer = CanvasLayer.new()
+	panel_layer.layer = 20
+	add_child(panel_layer)
+	Game.focus_lost.connect(_on_focus_lost)
+	load_zone()
+
+
+# ---- configuration -------------------------------------------------------------------------
+
+func make_tuning() -> PlayerTuning:
+	if cfg.physics == "current":
+		return CURRENT
+	var t: PlayerTuning = PS.duplicate()
+	t.buffer_frames = int(cfg.buffer)
+	t.label = "P-S buf%d" % int(cfg.buffer)
+	return t
+
+
+## Change one option and rebuild the zone (safe reset: fresh stage, player at spawn, motion cleared).
+func set_option(key: String, value: Variant) -> void:
+	cfg[key] = value
+	if key == "zone":
+		cfg.zone = wrapi(int(value), 1, LabZones.count() + 1)
+	load_zone()
+	if panel:
+		_build_panel()
+
+
+func load_zone() -> void:
+	Game.release_all_inputs()
+	hud.touch.release_all()
+	toast.visible = false
+	if stage:
+		world_root.remove_child(stage)
+		stage.queue_free()
+		stage = null
+	tuning = make_tuning()
+	zones = LabZones.new()
+	zones.tall = int(cfg.spike) == 15
+	zones.visual_hazard = cfg.physics == "ps"
+	zones.run = tuning.run_speed
+	stage = zones.build(int(cfg.zone))
+	world_root.add_child(stage)
+	stage.player.apply_tuning(tuning)
+	stage.player.reset_to(stage.spawn_point)
+	stage.player.jumped.connect(_on_jumped)
+	stage.cleared.connect(_on_cleared)
+	deaths = 0   # the HUD death chip counts deaths in this zone since its last (re)build
+	hud.set_deaths(0)
+	stage.player_died.connect(func(_s: Stage, _c: StringName) -> void:
+		deaths += 1
+		hud.set_deaths(deaths))
+	var cam := stage.camera
+	cam.zoom = Vector2.ONE * float(ZOOMS[cfg.camera])
+	cam.limit_left = 0
+	cam.limit_top = 0
+	cam.limit_right = int(zones.width)
+	cam.limit_bottom = int(LabZones.ZH)
+	_follow()
+	cam.reset_smoothing()
+	m = {"speed": 0.0, "top": 0.0, "slide": NAN, "apex": NAN, "air": NAN, "dist": NAN, "dy": NAN,
+		"edge_sprite": NAN, "edge_collider": NAN, "jumps": 0}
+	_was_on = true
+	_slide_x = NAN
+	builds += 1
+	_update_info()
+
+
+func _follow() -> void:
+	if stage and stage.player:
+		stage.camera.position = stage.player.global_position + Vector2(0, -48)
+
+
+# ---- measurements ----------------------------------------------------------------------------
+
+func _on_jumped() -> void:
+	var p := stage.player
+	m.jumps += 1   # jumps since the zone was (re)built: shows coyote / buffer presses that took
+	_jumped_this_air = true
+	_y0 = p.global_position.y
+	_x0 = p.global_position.x
+	_min_y = _y0
+	_air_f = 0
+
+
+func _physics_process(_delta: float) -> void:
+	if stage == null or get_tree().paused:
+		return
+	var p := stage.player
+	_follow()
+	if not p.is_active():
+		_was_on = true
+		_jumped_this_air = false
+		return
+	var on := p.is_on_floor()
+	var vx := absf(p.velocity.x)
+	m.speed = vx
+	m.top = maxf(m.top, vx)
+	var axis := Input.get_axis("move_left", "move_right")
+	if on and absf(axis) < 0.01 and vx > 1.0 and is_nan(_slide_x):
+		_slide_x = _prev_x   # position before the release step, as in the reference (from key-up)
+	if on and absf(axis) < 0.01 and vx < 0.01 and not is_nan(_slide_x):
+		m.slide = absf(p.global_position.x - _slide_x)
+		_slide_x = NAN
+	if absf(axis) > 0.01:
+		_slide_x = NAN
+	if _was_on and not on and not _jumped_this_air:
+		_ledge_metric(_prev_x, p)
+		_y0 = p.global_position.y
+		_x0 = p.global_position.x
+		_min_y = _y0
+		_air_f = 0
+	if not on:
+		_air_f += 1
+		_min_y = minf(_min_y, p.global_position.y)
+	elif not _was_on:
+		if _jumped_this_air:
+			m.apex = _y0 - _min_y
+			m.air = (_air_f + 1) / float(Engine.physics_ticks_per_second)   # takeoff step … landing step
+			m.dist = absf(p.global_position.x - _x0)
+			m.dy = p.global_position.y - _y0
+		_jumped_this_air = false
+	_was_on = on
+	_prev_x = p.global_position.x
+	if Engine.get_physics_frames() % 6 == 0:
+		_update_info()
+
+
+## Walked off a floor edge: how far was the visible sprite (and the collider) past the edge at the
+## LAST step that still had floor support? Negative = still over the floor by that much.
+func _ledge_metric(x: float, p: Player) -> void:
+	if zones.edges.is_empty():
+		return
+	var best := zones.edges[0]
+	for e in zones.edges:
+		if absf(e - x) < absf(best - x):
+			best = e
+	var dir := 1.0 if x > best else -1.0      # walked off toward +x when the player is right of the edge
+	var half_c := p.tuning.collider_size.x / 2.0
+	m.edge_sprite = (x - dir * SPRITE_HALF - best) * dir
+	m.edge_collider = (x - dir * half_c - best) * dir
+
+
+func _fmt(v: float, d := 1) -> String:
+	return "–" if is_nan(v) else String.num(v, d)
+
+
+func _update_info() -> void:
+	if info == null:
+		return
+	var buf := ("%d f" % int(cfg.buffer)) if cfg.physics == "ps" else "0.10 s"
+	info.text = "Z%d %s · %s · cam %s · buf %s · spikes %d\n" % [
+		int(cfg.zone), LabZones.NAMES[int(cfg.zone) - 1], "P-S" if cfg.physics == "ps" else "Current",
+		cfg.camera, buf, int(cfg.spike)]
+	info.text += "speed %s (top %s) · slide %s\n" % [_fmt(m.speed, 0), _fmt(m.top, 0), _fmt(m.slide)]
+	info.text += "jump #%d: apex %s · air %s s · dist %s · Δy %s\n" % [int(m.jumps), _fmt(m.apex), _fmt(m.air, 3), _fmt(m.dist), _fmt(m.dy, 0)]
+	info.text += "edge (last support): sprite %s · collider %s" % [_fmt(m.edge_sprite), _fmt(m.edge_collider)]
+
+
+# ---- flow ------------------------------------------------------------------------------------
+
+func _on_cleared(_s: Stage) -> void:
+	toast.text = "CLEAR"
+	toast.visible = true
+	await get_tree().create_timer(0.8).timeout
+	if is_inside_tree():
+		load_zone()
+
+
+func _on_focus_lost() -> void:
+	open_panel()
+
+
+func open_panel() -> void:
+	if panel:
+		return
+	Game.release_all_inputs()
+	hud.touch.release_all()
+	get_tree().paused = true
+	_build_panel()
+
+
+func close_panel() -> void:
+	if panel:
+		panel.queue_free()
+		panel = null
+	Game.release_all_inputs()
+	get_tree().paused = false
+
+
+func exit_lab() -> void:
+	close_panel()
+	Nav.goto(&"launcher")
+
+
+func _build_panel() -> void:
+	if panel:
+		panel.queue_free()
+	panel = Control.new()
+	panel.name = "LabPanel"
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	panel.add_child(Kit.scrim(0.55))
+	panel_layer.add_child(panel)
+	var v := Kit.center_panel(panel, 560)
+	v.add_theme_constant_override("separation", 6)
+	v.add_child(Kit.label("PHYSICS LAB · R1.2", "PixelLabel", HORIZONTAL_ALIGNMENT_CENTER))
+	_row(v, "PHYSICS", "physics", [["CURRENT", "current"], ["P-S", "ps"]])
+	_row(v, "CAMERA", "camera", [["K 1.0", "K"], ["M 0.8", "M"], ["R 0.54", "R"]])
+	var b := _row(v, "JUMP BUFFER", "buffer", [["0 FRAMES", 0], ["2 FRAMES", 2]])
+	for c in b.get_children():
+		if c is Button:
+			c.disabled = cfg.physics != "ps"
+	_row(v, "SPIKES", "spike", [["12 PT", 12], ["15 PT", 15]])
+	var zr := Kit.hbox(6)
+	zr.add_child(_cap("ZONE"))
+	# Fixed-width arrows: a long zone name must not shrink or move them (it is trimmed instead).
+	var prev := _btn("◀", false, func() -> void: set_option("zone", int(cfg.zone) - 1))
+	prev.size_flags_horizontal = Control.SIZE_FILL
+	prev.custom_minimum_size.x = 120
+	zr.add_child(prev)
+	var zl := Kit.label("%d / %d  %s" % [int(cfg.zone), LabZones.count(), LabZones.NAMES[int(cfg.zone) - 1]], "PixelLabel", HORIZONTAL_ALIGNMENT_CENTER)
+	zl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	zl.clip_text = true
+	zl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	zl.custom_minimum_size.x = 1
+	zr.add_child(zl)
+	var next := _btn("▶", false, func() -> void: set_option("zone", int(cfg.zone) + 1))
+	next.size_flags_horizontal = Control.SIZE_FILL
+	next.custom_minimum_size.x = 120
+	zr.add_child(next)
+	v.add_child(zr)
+	var act := Kit.hbox(6)
+	act.add_child(_btn("RESUME", true, close_panel))
+	act.add_child(_btn("RESET ZONE", false, func() -> void:
+		load_zone()
+		close_panel()))
+	act.add_child(_btn("EXIT LAB", false, exit_lab))
+	v.add_child(act)
+
+
+func _cap(t: String) -> Label:
+	var l := Kit.label(t, "MutedLabel")
+	l.custom_minimum_size = Vector2(110, 0)
+	return l
+
+
+func _btn(t: String, primary: bool, cb: Callable) -> Button:
+	var b := Kit.button(t, "PrimaryButton" if primary else "SecondaryButton", cb)
+	b.custom_minimum_size = Vector2(0, 36)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.add_theme_font_size_override("font_size", 13)
+	return b
+
+
+func _row(parent: Control, caption: String, key: String, opts: Array) -> HBoxContainer:
+	var r := Kit.hbox(6)
+	r.name = "Row_" + key
+	r.add_child(_cap(caption))
+	for o in opts:
+		var val: Variant = o[1]
+		var b := _btn(o[0], str(cfg[key]) == str(val), func() -> void: set_option(key, val))
+		b.name = "Opt_%s" % str(val)
+		r.add_child(b)
+	parent.add_child(r)
+	return r
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if panel:
+			close_panel()
+		else:
+			open_panel()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		if panel:
+			close_panel()
+		else:
+			open_panel()
+		get_viewport().set_input_as_handled()
+
+
+func _exit_tree() -> void:
+	get_tree().paused = false

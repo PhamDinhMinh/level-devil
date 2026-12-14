@@ -4,6 +4,8 @@ Open gameplay, design-sync and technical items found while building World 01. Cr
 
 **Phase 4.1.1 R1.1 (2026-12-14):** [WORLD_01_GAMEPLAY_SCALE_AND_PHYSICS_REPORT.md](WORLD_01_GAMEPLAY_SCALE_AND_PHYSICS_REPORT.md) proposes the fix route for W01-011 (HOLE-02): a collider synced to the visible body (24 × 36) and spike hazards synced to the art. It changes no code yet; the items below stay open until R1.2 and R1.3.
 
+**Phase 4.1.1 R1.2 (2026-12-14):** [WORLD_01_PHYSICS_PROTOTYPE_REPORT.md](WORLD_01_PHYSICS_PROTOTYPE_REPORT.md). P-S is prototyped in the debug Physics Lab only. Measured: P-S support ends within 2 pt of the sprite edge (W01-011 / HOLE-02 fix route works in the lab). New finding for R1.3/R2: with the 24 pt collider a running Nib crosses 24 pt holes, so trap holes must be ≥ 48 pt (rule approved by the user 2026-12-14; collider unchanged). No item is closed: production stages still use the current physics.
+
 **Phase 4.1.1 (2026-12-14):** the difficulty audit ([WORLD_01_BATCH_01_DIFFICULTY_AUDIT.md](WORLD_01_BATCH_01_DIFFICULTY_AUDIT.md) §4):
 - adds W01-010 … W01-013;
 - proposes closing W01-001 (the narrow windows are now wanted) and W01-003 without changes.

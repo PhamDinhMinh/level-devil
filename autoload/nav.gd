@@ -17,6 +17,7 @@ const SCREENS := {
 	&"adventure_map": "res://scenes/map/adventure_map.tscn",
 	&"gameplay": "res://scenes/level/level_runner.tscn",
 	&"launcher": "res://scenes/debug/launcher.tscn",   ## Debug builds only.
+	&"physics_lab": "res://scenes/debug/physics_lab.tscn",   ## Debug builds only (Phase 4.1.1 R1.2).
 }
 const FADE_OUT := 0.14
 const FADE_IN := 0.16
@@ -51,7 +52,7 @@ func path_of(screen: StringName) -> String:
 func allowed(screen: StringName) -> bool:
 	if not SCREENS.has(screen):
 		return false
-	return screen != &"launcher" or Game.debug_features()
+	return not (screen in [&"launcher", &"physics_lab"]) or Game.debug_features()
 
 
 ## Opens a screen. Returns false (and does nothing) while another transition runs, for unknown

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PlayerTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://player/player_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+run_speed = 244.0
+accel_time = 0.0166667
+decel_time = 0.09
+jump_velocity = -569.0
+gravity = 2530.0
+max_fall_speed = 600.0
+coyote_time = 0.033
+jump_buffer = 0.0
+jump_cut = 1.0
+spring_velocity = -957.0
+collider_size = Vector2(24, 36)
+hurtbox_size = Vector2(18, 30)
+land_anim_time = 0.08
+instant_turn = true
+coyote_frames = 2
+buffer_frames = 0
+label = "P-S"
