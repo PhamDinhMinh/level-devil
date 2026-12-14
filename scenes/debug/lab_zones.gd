@@ -18,7 +18,7 @@ const NAMES := [
 	"Moving platform and spring", "Chase wave 1.5x run", "Moving spikes and blocks",
 	"Surprise traps", "Combined (reference scale)",
 	"Room: low hall, pit, spikes", "Room: two floors, spring", "Room: carrier, chase wave",
-	"Room: shaft, deep pit",
+	"Room: shaft, deep pit", "Level 1 collapse (production look)",
 ]
 ## R2.0 reference rooms (zones ROOM_FIRST…): one fixed room per stage like the reference, 27 × 15
 ## modules (1296 × 720 pt); the camera shows the central 1280 × 720 (ROOM_VIEW), as the reference
@@ -39,6 +39,7 @@ var marks: Array = []        ## [kind, ...] drawn by LabMarks.
 var edges: Array[float] = [] ## Floor edges the ledge readout measures against.
 var room := false            ## A reference room (fixed camera on ROOM_VIEW).
 var floor_y := FY            ## Main floor top (rulers, readouts).
+var clean := false           ## Production look: no lab rulers, labels or readout panel.
 
 
 static func count() -> int:
@@ -54,6 +55,7 @@ func build(i: int) -> Stage:
 	width = 1680.0
 	spawn = Vector2(SPAWN_X, FY)
 	room = false
+	clean = false
 	floor_y = FY
 	call("_z%d" % i)
 	var s := Stage.new()
@@ -72,6 +74,7 @@ func build(i: int) -> Stage:
 	lm.marks = marks.duplicate(true)
 	lm.floor_y = floor_y
 	lm.width = width
+	lm.visible = not clean
 	s.add_child(lm)
 	return s
 
@@ -361,7 +364,8 @@ func _room(ceil_y: float, main_floor: float) -> void:
 func _z15() -> void:  # Low hall (ceiling 3 modules over the floor), a 48 pt pit, spikes, a drop.
 	_room(336.0, 480.0)
 	_floor(M, 576, 480)
-	_floor(624, ROOM_W - M, 480)
+	_floor(624, 960, 480)
+	_floor(1008, ROOM_W - M, 480)   # the drop tile 960–1008 is the only floor there
 	_spikes(816, 2, 480.0)
 	_drop(960, 0.30, 480.0)
 	_door(1152, 480.0)
@@ -410,3 +414,32 @@ func _z18() -> void:  # A high shelf, a 288 pt drop to the floor, a 96 pt bottom
 	_floor(912, ROOM_W - M, 576)
 	_door(1152, 576.0)
 	spawn = Vector2(96, 288)
+
+
+## Level 1-style collapse in the production look (Bright Hills terrain, hills, official Nib and door).
+## One seamless floor at 480 pt; two segments are CollapsingFloor pieces drawn exactly like the
+## terrain, with no tell (no cracks, no shake, no marks). Each drops the moment Nib comes close
+## (proximity zone), leaving a real 96 pt hole: support collision goes on the drop frame and there is
+## no solid under it, so a player who keeps running falls and dies off the bottom. Open sky, no walls
+## on screen (the room edges are 8 pt outside the view; RectTerrain adds invisible side walls).
+func _z19() -> void:
+	room = true
+	clean = true
+	width = ROOM_W
+	floor_y = 480.0
+	var holes := [Vector2(432, 0.26), Vector2(864, 0.22)]   # x, lead time (s) before a running Nib arrives
+	var x0 := 0.0
+	for h: Vector2 in holes:
+		_floor(x0, h.x, 480)
+		x0 = h.x + 2.0 * M
+	_floor(x0, ROOM_W, 480)
+	for h: Vector2 in holes:
+		var c := CollapsingFloor.new()
+		c.segment_rect = Rect2(h.x, 480, 2.0 * M, ZH - 480)
+		var tx := h.x - h.y * run - 12.0          # Nib's collider front reaches tx → the floor goes
+		c.trigger_rect = Rect2(tx, 480 - 96, 8, 96)
+		c.shake_time = 0.0
+		c.memory_mark = false
+		nodes.append(c)
+	_door(1176, 480.0)
+	spawn = Vector2(120, 480)

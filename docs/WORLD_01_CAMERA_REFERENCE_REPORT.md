@@ -143,6 +143,17 @@ Screenshots of our prototype on the OPPO:
   - collider 24 × 36 and hurtbox 18 × 30;
   - spikes 15, module 48, tile 24, trap hole ≥ 48.
 
+### 5.1 Follow-up after the user's first play (2026-12-14)
+
+- **Zone 15 bug, now fixed:** the drop tile sat on top of a solid floor, so only the tile's art fell (a strip sliding down) and no hole opened. The floor is now split so the tile is the only floor there.
+- **Zone 19 · Level 1 collapse (production look), new; the lab opens on it.**
+  - **Look:** what production uses, with no lab rulers, labels or readout panel. That is the Bright Hills terrain (`RectTerrain`), the far hills spread over the room, the official Nib sprite and door, and open sky with no walls on screen.
+  - **Floor:** one seamless floor at 480. Two 96 pt segments are `CollapsingFloor` pieces drawn exactly like the terrain.
+  - **Trigger:** each segment drops the moment Nib comes close (0.26 s and 0.22 s before a running Nib reaches it). There is no shake, crack or mark (`shake_time` 0 now also skips the cracks).
+  - **Hole:** support collision goes on the drop frame, and nothing is under the segment, so it is a real hole. A player who keeps running falls and dies. A jump taken at the edge clears it.
+  - **Checks:** suite 25 `test_level1_collapse_opens_a_real_hole`. OPPO: [ours_ref_z19_level1_collapse.png](research/r2-0/ours_ref_z19_level1_collapse.png), sequence [ours_ref_z19_collapse_sheet.png](research/r2-0/ours_ref_z19_collapse_sheet.png).
+- **Lab graphics.** Zones 1–18 are technical test layouts. Their rulers, labels, readout panel and large flat wall and ceiling blocks are placeholders. The terrain colours, hills, Nib and door in them are the production ones. Production Bright Hills terrain is flat colour by design: earth, a grass top and a light grass line. No textured tile set exists yet.
+
 ## 6. Behaviour per stage type (prototype, OPPO)
 
 Each capture runs at 60 fps. "Fixed" means the wall landmarks stayed at the same pixel in every frame except the death-shake frames.

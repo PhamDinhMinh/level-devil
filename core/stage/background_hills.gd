@@ -10,16 +10,19 @@ const WORLD := Vector2(840, 384)
 var hills: Array[Vector3] = []    ## x = centre x, y = top y, z = radius
 
 
-func setup(seed_text: String) -> BackgroundHills:
+## width / y_shift: rooms wider or taller than the 840 × 384 world (R2.0 reference rooms) spread the
+## three hills over the room and lower them with its floor.
+func setup(seed_text: String, width := WORLD.x, y_shift := 0.0) -> BackgroundHills:
 	name = "Hills"
+	hills.clear()
 	z_index = -9
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(seed_text if seed_text != "" else "stage")
 	var slots := [0.14, 0.5, 0.86]
 	for i in slots.size():
 		var r := rng.randf_range(110.0, 175.0)
-		var cx: float = WORLD.x * slots[i] + rng.randf_range(-60.0, 60.0)
-		var top := rng.randf_range(170.0, 240.0)
+		var cx: float = width * slots[i] + rng.randf_range(-60.0, 60.0)
+		var top := rng.randf_range(170.0, 240.0) + y_shift
 		hills.append(Vector3(cx, top, r))
 	queue_redraw()
 	return self

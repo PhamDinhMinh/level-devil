@@ -204,3 +204,73 @@ func test_production_stages_keep_the_legacy_camera() -> void:
 	eq(s.camera.zoom, Vector2.ONE, "legacy zoom 1")
 	eq(s.camera.position, Stage.WORLD / 2.0, "legacy camera centred on the 840 × 384 world")
 	check(not s.view_mask.visible, "no bars on legacy stages")
+
+
+## Zone 19: Level 1-style collapse in the production look. The floor is one seamless surface; each
+## trap segment is the only floor over its hole (no solid under it); it drops with no tell when Nib
+## comes close, its support goes on that frame, and a player who keeps running falls and dies.
+## A jump taken at the edge clears it. Zone 15's drop tile also opens a real hole now.
+func test_level1_collapse_opens_a_real_hole() -> void:
+	var lab := await _lab(19)
+	var s := lab.stage
+	var terr := s.get_node("Terrain") as RectTerrain
+	var traps: Array[CollapsingFloor] = []
+	for c in s.get_children():
+		if c is CollapsingFloor:
+			traps.append(c)
+	eq(traps.size(), 2, "two collapse segments")
+	for c in traps:
+		var seg := c.segment_rect
+		eq(seg.position.y, 480.0, "segment top level with the floor")
+		var under := false
+		var left := false
+		var right := false
+		for r: Rect2 in terr.solids:
+			under = under or r.intersects(seg)
+			left = left or (is_equal_approx(r.end.x, seg.position.x) and r.position.y == 480.0)
+			right = right or (is_equal_approx(r.position.x, seg.end.x) and r.position.y == 480.0)
+		check(not under, "no solid under the segment: the drop leaves a real hole", seg)
+		check(left and right, "floor meets the segment on both sides (seamless)", seg)
+		eq(c.body.collision_layer, 1, "segment is solid floor before the trigger")
+		check(not c._vis.cracks, "no cracks before the trigger (no tell)")
+	check(not lab.info_box.visible, "production look: no lab readout")
+	check(not (s.get_node("Marks") as CanvasItem).visible, "production look: no lab rulers")
+	# Keep running: the first segment goes before Nib reaches it, and he falls and dies.
+	var p := s.player
+	var at := [NAN]
+	var low := [0.0]
+	await until(func() -> bool:
+		hold_dir(1)
+		if is_nan(at[0]) and traps[0].body.collision_layer == 0:
+			at[0] = p.global_position.x
+		low[0] = maxf(low[0], p.global_position.y)
+		return not p.is_active(), 300)
+	release_all()
+	check(not is_nan(at[0]), "the floor dropped")
+	check(at[0] + 12.0 < traps[0].segment_rect.position.x, "it dropped before Nib reached it", at[0])
+	check(not traps[0]._vis.cracks, "no cracks when it drops (no shake, no tell)")
+	check(low[0] > 560.0, "Nib fell into the hole", low[0])
+	eq(lab.deaths, 1, "running on kills")
+	await until(func() -> bool: return p.is_active(), 180)
+	eq(traps[0].body.collision_layer, 1, "respawn: the floor is back, seamless again")
+	# A jump at the edge clears the 96 pt hole.
+	var jumped := [false]
+	await until(func() -> bool:
+		hold_dir(1)
+		if not jumped[0] and p.global_position.x >= 420.0:
+			press("jump")
+			jumped[0] = true
+		elif jumped[0]:
+			release("jump")
+		return not p.is_active() or (p.global_position.x > 600.0 and p.is_on_floor()), 300)
+	release_all()
+	check(p.is_active() and p.global_position.x > 600.0, "a jump at the edge clears the hole", p.global_position)
+	lab.queue_free()
+	await frames(2)
+	var lab15 := await _lab(15)
+	var t15 := lab15.stage.get_node("Terrain") as RectTerrain
+	for c in lab15.stage.get_children():
+		if c is CollapseWave:
+			for r: Rect2 in t15.solids:
+				check(not r.intersects(c.strip_rect), "zone 15: no solid under the drop tile", r)
+	lab15.queue_free()

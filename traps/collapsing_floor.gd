@@ -58,7 +58,8 @@ func _on_trigger(player: Player) -> void:
 	_cue("trap")
 	if player:
 		player.play_surprise()
-	_vis.set_cracks(true)
+	if shake_time > 0.0:          # no shake = no tell: the floor just goes
+		_vis.set_cracks(true)
 	var t := _tween()
 	var steps := 6
 	for i in steps:

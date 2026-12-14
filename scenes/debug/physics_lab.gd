@@ -38,7 +38,7 @@ const FLOOR_FRAC := 0.70
 const SPRITE_HALF := 15.0      ## Nib's visible body is 30 pt wide (10 art px incl. outline).
 
 ## Options survive leaving and re-opening the lab (session only, never saved).
-static var cfg := {"physics": "ps2", "camera": "REF", "buffer": 0, "spike": 15, "zone": 15}
+static var cfg := {"physics": "ps2", "camera": "REF", "buffer": 0, "spike": 15, "zone": 19}
 
 var world_root: Node2D
 var stage: Stage
@@ -164,6 +164,9 @@ func load_zone() -> void:
 	hud.touch.max_top = -1.0
 	if cfg.camera == "REF" and zones.room:
 		stage.set_view(LabZones.ROOM_VIEW)
+		var hills := stage.get_node_or_null("Hills") as BackgroundHills
+		if hills:   # spread over the room and set on its floor (production stages: 840 pt, floor 288)
+			hills.setup(String(stage.stage_id), LabZones.ROOM_W, zones.floor_y - 288.0)
 		hud.touch.max_top = Stage.control_top(LabZones.ROOM_VIEW, hud.touch.size)
 		hud.touch.layout_buttons()
 		cam.reset_smoothing()
@@ -285,6 +288,8 @@ func _fmt(v: float, d := 1) -> String:
 func _update_info() -> void:
 	if info == null:
 		return
+	if info_box:
+		info_box.visible = not (zones != null and zones.clean)   # production-look zone: no readout
 	var buf := ("%d f" % int(cfg.buffer)) if VARIANTS.has(cfg.physics) else "0.10 s"
 	info.text = "Z%d %s · %s · cam %s · buf %s · spikes %d\n" % [
 		int(cfg.zone), LabZones.NAMES[int(cfg.zone) - 1], physics_name(),
