@@ -1,5 +1,7 @@
 # Sunset Mint (G2 final): trial in Physics Lab Zones 16 and 19
 
+> **Approved 2026-12-14** for World 01: the palette, terrain, background, brick margin walls, production components, the minimal HUD and the outline buttons. Render performance of the margins is tracked as W01-014 for R3.
+
 G2 Sunset Mint Vivid was chosen as the planned art direction for World 01. This folder holds the final polish, the production component kit and a trial build on the OPPO.
 It changes only visuals and UI. The REF camera, P-S2 physics, Nib's size, colliders and hurtboxes, object sizes, trap behaviour and gameplay scale are unchanged.
 

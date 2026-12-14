@@ -1,4 +1,6 @@
-# Visual Polish Gate — 6 visual directions (for review, not decided)
+# Visual Polish Gate — 6 visual directions
+
+> **Closed 2026-12-14.** The user approved **G2 Sunset Mint** for World 01 (final polish in [g2-final/](g2-final/README.md)). A–F and G1/G3 stay as an art-direction library.
 
 Pencil board: `design/level-devil.pen` → **48 — Visual Polish Gate** (`qBy82`).
 

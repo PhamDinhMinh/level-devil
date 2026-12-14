@@ -16,6 +16,8 @@ Open gameplay, design-sync and technical items found while building World 01. Cr
 
 Decisions wait for the user.
 
+**Visual Polish Gate closed (2026-12-14):** G2 Sunset Mint approved for World 01 ([g2-final/README.md](research/r2-0/visual-polish/g2-final/README.md)). Added W01-014 (brick margin render performance) and W01-015 (7 traps not yet verified on P-S2). Both are R3 / R4 work and do not delay R2.1. R2.1 ([WORLD_01_BATCH_01_REDESIGN_REPORT.md](WORLD_01_BATCH_01_REDESIGN_REPORT.md)) redesigns the stages behind W01-001, W01-002, W01-003, W01-006 and W01-012; each stays open until its redesigned stage is built and checked in R3 / R4.
+
 **Only the R1.3 engine fixes above are implemented** (W01-010, W01-013 fixed; W01-002, W01-011, W01-012 in progress). The closeout only records the other items. Gameplay changes are made in Phase 4.5 (Full World 01 QA and polish), unless an item has an earlier deadline. Batches 4.2–4.4 add their own items here.
 
 **Priority**
@@ -45,6 +47,8 @@ Decisions wait for the user.
 | W01-011 | Hole edges | **HOLE-02**: Nib stands with 80 % of the sprite over a hole (collider half-width 9 pt) | P2 | Phase 4.1.2 (with the physics decision) | In progress: P-S2 collider 24 × 36 measured on both edges (holds with ≥ 1 pt, falls with none; suite 24). Applies to a stage when R3 sets `baseline_physics` |
 | W01-012 | 001·1, 001·5 `nervous_floor` | **HOLE-03**: a visible 12 pt dip that never drops Nib reads as a broken hole | P2 | Phase 4.1.2 | In progress: visual and collision proven to move together; `drop` option added (a real drop). R2 removes or converts each Dip |
 | W01-013 | Touch controls, every reversed rule | **HINT-01**: the arrows swap while reversed, which neutralises the mechanic on touch | **P1** | Phase 4.1.2 | Fixed in R1.3: arrows never swap; memory marks, `keep_revealed` off; rule badge and lines only after a death (suite 24) |
+| W01-014 | Sunset Mint margin walls (`view_mask.gd`, `SunsetMint.draw_margins`) | Brick margins drawn out to `MARGIN_REACH` 640 pt (and `REACH` 6000) though the OPPO shows ≈ 160 pt per side; render cost not measured | P3 | R3 (with the first Sunset Mint stages) | Open |
+| W01-015 | Traps `fake_floor`, `shifting_gap`, `disappearing_platform`, `moving_exit`, `pickup`, `fake_exit`, `hidden_spikes` | Not fully verified on P-S2 (R1.3 checked them on legacy physics only) | P2 | R3, before a redesigned stage uses one | Open |
 
 ## Items
 
@@ -172,3 +176,28 @@ Decisions wait for the user.
   - [ ] Every batch report (4.2–4.4) lists the startup max frame and the exit warnings.
   - [ ] By Phase 4.5: startup max frame ≤ 100 ms over 3 cold starts on the QA phone, or a recorded decision.
   - [ ] The ObjectDB leak count stays bounded (not per cycle) in the 20-minute soak.
+
+### W01-014 · Sunset Mint brick margins — render performance · P3
+
+- **Issue.** The approved design keeps decorative brick walls on both screen sides. The trial draws them in `ViewMask` with `SunsetMint.draw_margins` out to `MARGIN_REACH` 640 pt beside the room (and a 6000 pt mask reach), while the OPPO shows only about 160 pt per side. Nothing was measured on the device yet.
+- **Rules (keep the approved look).**
+  - No Node per brick; draw in one `CanvasItem` (or a cached texture / `MultiMesh` if needed).
+  - No collision for the decor.
+  - No `queue_redraw()` every frame: redraw only when the view or the room changes.
+  - Limit draws to the visible margin (the screen rect from `Stage.fit_view`), plus a small pad.
+- **Fix direction.** In R3, with the first production stages in Sunset Mint, measure on the OPPO: draw calls, FPS, frame time, CPU, GPU and RAM, with and without the margins. Optimise only if the cost is visible. **No separate optimisation phase; R2.1 is not delayed.**
+- **Acceptance criteria.**
+  - [ ] OPPO numbers recorded in the R3 report (draw calls, FPS, frame time p95, CPU, GPU, RAM) for a Sunset Mint stage.
+  - [ ] The margins create no nodes per brick and no collision (suite 26 already checks decor-only).
+  - [ ] No per-frame redraw; drawing outside the visible area is bounded.
+  - [ ] The look matches Pencil board 49.
+
+### W01-015 · Seven traps not verified on P-S2 · P2
+
+- **Issue.** R1.3 moved the shared traps to P-S2, but these seven were only checked on the legacy physics ([WORLD_01_ENGINE_REWORK_REPORT.md](WORLD_01_ENGINE_REWORK_REPORT.md)): `fake_floor`, `shifting_gap`, `disappearing_platform`, `moving_exit`, `pickup`, `fake_exit`, `hidden_spikes`.
+- **Fix direction.** In R3, before a redesigned stage ships with one of them, add a P-S2 test for it: support off together with the visual for the floor removers (HOLE-01/02 rules, holes ≥ 48 pt), correct reset on death and Restart, and the hurtbox matching the art for `hidden_spikes`.
+- **Acceptance criteria.**
+  - [ ] One P-S2 regression test per trap (suite 22 / 24 family).
+  - [ ] Every R2.1 stage that uses one lists it in its R3 risk notes.
+  - [ ] Played on the OPPO in R4.
+
