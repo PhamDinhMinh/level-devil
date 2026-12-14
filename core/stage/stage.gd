@@ -58,6 +58,12 @@ var _shake_amp := 0.0
 func _enter_tree() -> void:
 	if art_style != &"":
 		Game.art_style = art_style
+	# R3: the terrain's invisible world walls and edge bleed follow the reference room, not the
+	# legacy 840 × 384 world (its wall at x 840 would block a deck above y 384).
+	if view_rect.has_area():
+		for c in get_children():
+			if c is RectTerrain:
+				(c as RectTerrain).world_size = ROOM
 
 
 ## Playable bounds in stage coords: the reference room for a fixed-view stage, else the legacy world.

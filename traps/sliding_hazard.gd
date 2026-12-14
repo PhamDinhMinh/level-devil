@@ -97,6 +97,14 @@ func _stage2() -> void:
 		_set_state(State.TRIGGERED)
 		triggered.emit(self)
 	_cue("trap")
+	for old in _tweens:          # a first slide still in flight must not fight the pounce
+		if old and old.is_valid():
+			old.kill()
+	_tweens.clear()
+	if start_hidden:
+		holder.position.y = 0.0
+		hazard.active = true
+		holder.z_index = 1
 	var g := _gen
 	var t := _tween()
 	t.tween_property(holder, "position", stage2_offset, stage2_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

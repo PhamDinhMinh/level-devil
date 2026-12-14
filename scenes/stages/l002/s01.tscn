@@ -9,28 +9,49 @@
 [node name="Stage01" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l002_s01"
-spawn_point = Vector2(72, 288)
+spawn_point = Vector2(120, 432)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 288, 840, 96), Rect2(480, 264, 72, 24)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 432, 192, 288), Rect2(240, 576, 1008, 144)])
 
-[node name="StaticRow" type="Node2D" parent="."]
-position = Vector2(648, 276)
+[node name="R0" type="Node2D" parent="."]
+position = Vector2(264, 561)
 script = ExtResource("3")
 count = 2
+tall = true
+visual_hazard = true
 
-[node name="Row" type="Node2D" parent="."]
+[node name="R1" type="Node2D" parent="."]
 script = ExtResource("4")
-spikes_pos = Vector2(288, 276)
+spikes_pos = Vector2(528, 561)
 count = 2
-offset = Vector2(96, 0)
-move_time = 0.3
-trigger_rect = Rect2(168, 192, 144, 96)
+tall = true
+visual_hazard = true
+offset = Vector2(72, 0)
+move_time = 0.12
 zone_require = 3
-memory_mark = true
-trap_id = &"l002_s01_row"
+trigger_rect = Rect2(408, 500, 120, 76)
+trap_id = &"l002_s01_r1"
+
+[node name="R2" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(840, 561)
+count = 2
+tall = true
+visual_hazard = true
+offset = Vector2(-48, 0)
+move_time = 0.12
+zone_require = 3
+trigger_rect = Rect2(768, 500, 72, 76)
+zone_max_speed = 60
+trap_id = &"l002_s01_r2"
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(783, 288)
+position = Vector2(1176, 576)
 script = ExtResource("5")

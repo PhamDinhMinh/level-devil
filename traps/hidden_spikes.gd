@@ -13,6 +13,8 @@ extends TrapBase
 ## R3: 15 pt teeth and a hazard that follows the teeth (World 01 redesign, P-S2 stages).
 @export var tall := false
 @export var visual_hazard := false
+## R3: the row is invisible until fired (teeth that grow out of a block that lands later, 002·4).
+@export var reveal_on_fire := false
 
 var holder: Node2D
 var hazard: Hazard
@@ -48,6 +50,7 @@ func _build() -> void:
 
 
 func _restore() -> void:
+	holder.visible = not reveal_on_fire
 	holder.position = Vector2(0, _depth())
 	hazard.active = false
 
@@ -56,6 +59,7 @@ func _on_trigger(player: Player) -> void:
 	_cue("trap")
 	if player:
 		player.play_surprise()
+	holder.visible = true
 	var t := _tween()
 	t.tween_property(holder, "position:y", 0.0, pop_time)
 	_after(pop_time * 0.5, func() -> void: hazard.active = true)

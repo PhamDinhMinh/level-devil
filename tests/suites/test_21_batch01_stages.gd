@@ -33,22 +33,29 @@ const WRONG := {
 		["stop at the old door", ["to 836", "hop", "to 432", "dir 0", "wait 120"], ["Wave1", "D1"]],
 	],
 	"l002_s01": [
-		["running jump over the row from inside its zone", ["to 265", "hop", "wait 30"], ["Row"]],
-		["walk into the row waiting for it to move", ["to 400"], []],
+		["hold run off the ledge into R1 (no jump, it never moves)", ["to 1176"], []],
+		["slow step off the ledge onto R0", ["to 236", "dir 0", "wait 30", "dir r", "wait 3", "dir 0", "wait 60"], []],
+		["running jump into Z1 lands on the moved row", ["to 500", "hop", "to 1176"], ["R1"]],
+		["bait hop learned on R1, used on R2", ["to 420", "hop", "to 565", "hop", "to 790", "dir 0", "wait 20", "hop", "wait 30"], ["R1", "R2"]],
 	],
 	"l002_s02": [
-		["walk on while row A advances", ["to 300"], ["RowA"]],
+		["walk into A", ["to 110"], ["A"]],
+		["normal jump over B lands on its pounce", ["to 960", "hop 10", "to 700", "hop 10", "to 110"], ["A", "B"]],
 	],
 	"l002_s03": [
-		["fall straight down a shaft", ["to 230", "dir 0", "wait 60"], []],
-		["enter the near (fake) door", ["to 230", "dir l", "grounded", "to 39", "dir 0", "wait 40"], []],
+		["clean shaft without steering", ["to 370", "dir l", "wait 60"], ["SL"]],
+		["take the near door", ["to 900", "grounded", "to 1176", "dir 0", "wait 60"], ["SR", "FakeDoor"]],
+		["wait below", ["to 900", "grounded", "dir 0", "wait 400"], ["Crawler"]],
 	],
 	"l002_s04": [
-		["run straight under the shaking block", ["to 735", "hop", "to 610", "hop", "to 470", "hop", "to 310", "dir 0", "wait 60"], []],
-		["wait on P1 to watch the spikes", ["to 735", "hop", "dir 0", "wait 120"], []],
+		["climb without waiting for the block", ["to 690", "dir r", "hop", "to 775", "dir r", "hop", "dir r", "hop", "dir r", "hop", "dir r", "hop"], ["Block"]],
+		["hold right", ["dir r", "wait 400"], ["WStart"]],
+		["go back down", ["to 690", "dir r", "hop", "to 600", "dir 0", "wait 200"], ["WVb"]],
 	],
 	"l002_s05": [
-		["hide in the shallow pit", ["to 215", "hop", "to 470", "hop", "dir r", "hop", "to 745", "to 528", "dir 0", "wait 420"], []],
+		["hide in the dip ahead", ["to 440", "to 520", "dir 0", "wait 200"], ["Tide"]],
+		["run for the door", ["to 1212"], ["Tide"]],
+		["stand still after the trigger", ["to 440", "dir 0", "wait 200"], ["Tide"]],
 	],
 	"l003_s01": [
 		["ride the lift all the way up", ["to 456", "dir 0", "wait 200"], []],

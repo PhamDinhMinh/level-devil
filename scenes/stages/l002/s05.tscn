@@ -1,72 +1,78 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
-[ext_resource type="Script" path="res://traps/fake_exit.gd" id="3"]
-[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
-[ext_resource type="Script" path="res://traps/sliding_hazard.gd" id="5"]
-[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="6"]
-[ext_resource type="Script" path="res://traps/moving_exit.gd" id="7"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="3"]
+[ext_resource type="Script" path="res://traps/sliding_hazard.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="5"]
 
 [node name="Stage05" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l002_s05"
-spawn_point = Vector2(48, 288)
+spawn_point = Vector2(300, 504)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 504
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 288, 240, 96), Rect2(240, 336, 48, 48), Rect2(288, 288, 216, 96), Rect2(504, 312, 48, 72), Rect2(552, 288, 288, 96), Rect2(696, 192, 144, 24)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 504, 96, 216), Rect2(240, 504, 240, 216), Rect2(480, 528, 96, 192), Rect2(576, 504, 576, 216), Rect2(1152, 456, 96, 264), Rect2(48, 0, 1056, 432)])
 
-[node name="FakeDoor" type="Node2D" parent="."]
+[node name="D1" type="Node2D" parent="."]
 script = ExtResource("3")
-door_pos = Vector2(759, 288)
-trigger_rect = Rect2(720, 216, 48, 72)
-trap_id = &"l002_s05_fakedoor"
-
-[node name="Step" type="Node2D" parent="."]
-script = ExtResource("4")
-block_rect = Rect2(624, 240, 48, 48)
+block_rect = Rect2(144, 528, 96, 192)
 stone = false
 crush = false
 support_only = true
-fire_with = NodePath("../FakeDoor")
-chain_delay = 0.2
+trigger_rect = Rect2(144, 504, 96, 24)
+zone_require = 1
 steps = Array[Dictionary]([{
-"to": Vector2(0, 48),
-"time": 0.3
-}, {
-"to": Vector2(0, 0),
-"time": 0.4,
-"wait": 3.3
+"to": Vector2(0, 24),
+"time": 0.12
 }])
-trap_id = &"l002_s05_step"
+trap_id = &"l002_s05_d1"
 
 [node name="Tide" type="Node2D" parent="."]
-script = ExtResource("5")
-spikes_pos = Vector2(846, 276)
-count = 6
-offset = Vector2(-846, 0)
-move_time = 7.6909
+script = ExtResource("4")
+spikes_pos = Vector2(800, 489)
+count = 4
+tall = true
+visual_hazard = true
+offset = Vector2(-752, 0)
+move_time = 2.0889
+zone_require = 0
+trigger_rect = Rect2(432, 432, 24, 72)
+start_hidden = true
+rise_time = 0.1
 linear = true
-fire_with = NodePath("../FakeDoor")
-chain_delay = 0.2
+hide_at_end = true
 trap_id = &"l002_s05_tide"
 
-[node name="PitBSpikes" type="Node2D" parent="."]
-script = ExtResource("6")
-spikes_pos = Vector2(504, 300)
-count = 2
-fire_with = NodePath("../Tide")
-chain_delay = 7.6909
-up_time = 0
-trap_id = &"l002_s05_pitbspikes"
+[node name="Wave2" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(240, 489)
+count = 4
+tall = true
+visual_hazard = true
+offset = Vector2(864, 0)
+move_time = 3.456
+zone_require = 0
+trigger_rect = Rect2(150, 456, 84, 96)
+zone_on_exit = true
+armed_by = NodePath("../Tide")
+trigger_delay = 0.47
+start_hidden = true
+rise_time = 0.1
+linear = true
+hide_at_end = true
+trap_id = &"l002_s05_wave2"
 
-[node name="RealDoor" type="Node2D" parent="."]
-script = ExtResource("7")
-anchors = Array[Vector2]([Vector2(900, 192), Vector2(759, 192)])
-triggers = Array[Rect2]([])
+[node name="Door" type="Node2D" parent="."]
+script = ExtResource("5")
+anchors = Array[Vector2]([Vector2(1110, 504), Vector2(1212, 456)])
+triggers = Array[Rect2]([Rect2(984, 432, 120, 72)])
 hop_time = 0.35
-arc_height = 40
-fire_with = NodePath("../Tide")
-chain_delay = 7.6909
-trap_id = &"l002_s05_realdoor"
+arc_height = 24
+trap_id = &"l002_s05_door"

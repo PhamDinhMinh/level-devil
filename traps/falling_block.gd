@@ -91,6 +91,7 @@ func _physics_process(delta: float) -> void:
 	_vy += fall_gravity * delta
 	var stop := land_y - block_rect.end.y
 	body.position.y = minf(body.position.y + _vy * delta, stop)
+	_crush_check()
 	if body.position.y >= stop:
 		_falling = false
 		hazard.active = false
@@ -99,6 +100,23 @@ func _physics_process(delta: float) -> void:
 			shape.set_deferred("disabled", true)
 		Audio.play("land")
 		_set_state(State.AFTER)
+
+
+## R3: a solid block that comes down on Nib crushes him. The 8 pt hazard strip alone can step past
+## the hurtbox at a fast fall (002·4: 240 pt in 0.3 s), and the moved body would then push Nib into
+## the floor and leave him stuck there alive (softlock). Any overlap of the falling body with his
+## collider is a crush.
+func _crush_check() -> void:
+	if style != Style.BLOCK:
+		return
+	var p := stage_player()
+	if p == null or not p.is_active():
+		return
+	var cs := p.tuning.collider_size
+	var pr := Rect2(p.global_position - Vector2(cs.x / 2.0, cs.y), cs).grow(-1.0)
+	var br := Rect2(global_position + block_rect.position + body.position, block_rect.size)
+	if pr.intersects(br):
+		p.die(&"crush")
 
 
 ## Memory: the slot the block fell from keeps a dashed outline.
