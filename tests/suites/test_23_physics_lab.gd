@@ -415,6 +415,103 @@ func test_pit_windows() -> void:
 	metric("pit_window_frames", res)
 
 
+# ---- R1.2.1 arc variants -------------------------------------------------------------------------
+
+const VARIANT_TARGETS := {   # apex pt, air frames (60 Hz), running-jump distance pt (244 × air)
+	"ps": [64.0, 27, 109.8], "ps2": [60.0, 26, 105.7], "ps3": [56.0, 24, 97.6], "ps4": [52.0, 23, 93.5],
+}
+
+
+func _variant(key: String, buffer := 0) -> PlayerTuning:
+	var t: PlayerTuning = (PhysicsLab.VARIANTS[key] as PlayerTuning).duplicate()
+	t.buffer_frames = buffer
+	return t
+
+
+## Fair comparison: the variants differ from P-S only in gravity, jump velocity, spring and label.
+func test_variants_differ_only_in_the_arc() -> void:
+	var same := ["run_speed", "accel_time", "decel_time", "max_fall_speed", "coyote_time", "jump_buffer",
+		"jump_cut", "collider_size", "hurtbox_size", "land_anim_time", "instant_turn", "coyote_frames",
+		"buffer_frames"]
+	for key in ["ps2", "ps3", "ps4"]:
+		var t: PlayerTuning = PhysicsLab.VARIANTS[key]
+		for prop in same:
+			eq(t.get(prop), PS.get(prop), "%s keeps P-S %s" % [key, prop])
+		# The spring still lifts Nib to the same height (181 pt) so spring geometry stays fair.
+		near(t.spring_velocity * t.spring_velocity / (2.0 * t.gravity),
+				PS.spring_velocity * PS.spring_velocity / (2.0 * PS.gravity), 1.0, "%s spring height = P-S" % key)
+
+
+func test_variant_arcs_measured() -> void:
+	var res := {}
+	for key in VARIANT_TARGETS:
+		var tg: Array = VARIANT_TARGETS[key]
+		var st := await _measure_jump(_variant(key), false, 1)
+		var rn := await _measure_jump(_variant(key), true, 1)
+		near(st[0], tg[0], 0.5, "%s standing apex ≈ %d pt" % [key, int(tg[0])])
+		eq(st[1], tg[1], "%s air frames" % key)
+		near(rn[2], tg[2], 1.5, "%s running jump ≈ %.1f pt" % [key, tg[2]])
+		near(rn[0], st[0], 0.2, "%s: running and standing jumps have the same height (±0.2 pt sampling phase)" % key)
+		res[key] = {"apex": snappedf(st[0], 0.01), "air_frames": st[1], "air_s": snappedf(st[1] / 60.0, 0.001),
+			"run_jump": snappedf(rn[2], 0.1)}
+	metric("variant_arcs", res)
+
+
+## Steps, spikes and pits for every variant (fixed-step sweeps; real-time is not repeated per variant).
+## One test per variant keeps each inside its own frame budget; results feed the comparison test.
+var _var_obstacles := {}
+
+
+func _variant_obstacles(key: String) -> void:
+	runner.timeout_frames = 60 * 60 * 60
+	var t := _variant(key)
+	var r := {}
+	for h in [24.0, 48.0, 72.0]:
+		r["step_%d" % int(h)] = await _climbs(t, h)
+	r["spike_48x15"] = await _window(t, "spikes", 2, true)
+	r["spike_48x12"] = await _window(t, "spikes", 2, false)
+	r["spike_96x15"] = await _window(t, "spikes", 4, true)
+	for w in [48.0, 96.0, 120.0, 144.0]:
+		r["pit_%d" % int(w)] = await _window(t, "pit", w)
+	check(r.step_24 and r.step_48 and not r.step_72, "%s: climbs 24 and 48, not 72 (D6)" % key, r)
+	check(r.spike_48x15 > 0, "%s clears a one-module spike set" % key, r)
+	eq(r.spike_96x15, 0, "%s cannot clear a two-module spike set" % key)
+	check(r.pit_48 > 0 and r.pit_96 > 0, "%s clears 48 and 96 pt pits" % key, r)
+	eq(r.pit_144, 0, "%s cannot clear a 144 pt pit" % key)
+	_var_obstacles[key] = r
+	metric("variant_obstacles_%s" % key, r)
+
+
+func test_variant_obstacles_ps() -> void:
+	await _variant_obstacles("ps")
+
+
+func test_variant_obstacles_ps2() -> void:
+	await _variant_obstacles("ps2")
+
+
+func test_variant_obstacles_ps3() -> void:
+	await _variant_obstacles("ps3")
+
+
+func test_variant_obstacles_ps4() -> void:
+	await _variant_obstacles("ps4")
+
+
+## Lower, shorter arcs must never be more lenient than P-S.
+func test_variant_windows_not_wider_than_ps() -> void:
+	if not _var_obstacles.has("ps"):
+		check(false, "needs the variant obstacle tests to run first (run the whole variant group)")
+		return
+	for key in ["ps2", "ps3", "ps4"]:
+		if not _var_obstacles.has(key):
+			continue
+		var r: Dictionary = _var_obstacles[key]
+		var b: Dictionary = _var_obstacles.ps
+		check(r.pit_96 <= b.pit_96 and r.pit_48 <= b.pit_48 and r.spike_48x15 <= b.spike_48x15,
+				"%s windows are not wider than P-S" % key, [r, b])
+
+
 func test_slots_and_ceilings() -> void:
 	# 48 pt slot: walk through with the 36 pt collider.
 	var geo: Array[Rect2] = [Rect2(0, FY, 2400, 96), Rect2(400, 0, 300, FY - 48)]
@@ -487,6 +584,23 @@ func test_lab_switching_and_cleanup() -> void:
 	lab.set_option("buffer", 2)
 	await frames(2)
 	eq(lab.stage.player.tuning.buffer_frames, 2, "buffer toggle reaches the player")
+	# R1.2.1 variants: each switch reaches the player, keeps the buffer choice and resets safely.
+	for key in ["ps2", "ps3", "ps4", "ps"]:
+		hold_dir(1)
+		await frames(10)
+		release_all()
+		lab.set_option("physics", key)
+		await frames(2)
+		var pv := lab.stage.player
+		var src: PlayerTuning = PhysicsLab.VARIANTS[key]
+		eq(pv.tuning.gravity, src.gravity, "%s gravity reaches the player" % key)
+		eq(pv.tuning.jump_velocity, src.jump_velocity, "%s jump velocity reaches the player" % key)
+		eq(pv.tuning.buffer_frames, 2, "%s keeps the buffer option" % key)
+		check(pv.velocity.length() < 0.01 and pv.global_position.distance_to(lab.stage.spawn_point) < 0.01,
+				"%s switch resets Nib at the spawn" % key, pv.global_position)
+		eq(lab.get_tree().get_nodes_in_group(&"player").size(), 1, "%s: exactly one player" % key)
+		check(lab.physics_name() == src.label, "%s name shown in the readout" % key, lab.physics_name())
+	lab.set_option("buffer", 0)
 	# Camera options change only the view.
 	var apex := {}
 	for cam in ["K", "R"]:

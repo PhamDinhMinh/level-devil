@@ -6,6 +6,8 @@ Phase 4.1.1, step R1.2. Branch `feat/world-01-difficulty-rework`. Date 2026-12-1
 
 Principle (user, R1.2): *physics like the reference, gameplay harder than the reference.* Extra difficulty must never come from imprecise input or wrong collision.
 
+**Update R1.2.1 (2026-12-14):** the reference jump was re-measured frame by frame. Its body (head) rises **58 px** in ≈ 0.43 s, not 64 / 0.45 s: R1.1 tracked the tucked feet of the leap pose. Four arc variants (P-S, P-S2, P-S3, P-S4) are now in the lab; P-S2 (60 / 0.43 s) matches best. See [WORLD_01_PHYSICS_FEEL_REFINEMENT_R121.md](WORLD_01_PHYSICS_FEEL_REFINEMENT_R121.md). The reference values in §3 below are kept as measured in R1.1 and are superseded for the jump arc.
+
 Related: [R1.1 scale and physics report](WORLD_01_GAMEPLAY_SCALE_AND_PHYSICS_REPORT.md) · [Batch 01 difficulty audit](WORLD_01_BATCH_01_DIFFICULTY_AUDIT.md) · [backlog](WORLD_01_POLISH_BACKLOG.md) · [roadmap](DEVELOPMENT_ROADMAP.md).
 
 ## Contents

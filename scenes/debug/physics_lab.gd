@@ -3,16 +3,25 @@ extends Node
 ## Phase 4.1.1 R1.2 Physics Test Playground (debug builds only; Nav refuses it in release, and it
 ## is opened from the Debug Launcher). Plays the 14 fixture zones of LabZones with the production
 ## Player, Stage, traps, HUD and touch controls, and switches live between:
-##   physics      Current (player_tuning.tres, production) / P-S (player_tuning_ps.tres)
+##   physics      Current (player_tuning.tres, production) / P-S / P-S2 / P-S3 / P-S4
+##                (player_tuning_ps*.tres; R1.2.1 arc variants: same run, collider, hurtbox and
+##                geometry, only gravity / jump velocity / spring change)
 ##   camera       K zoom 1.0 / M zoom 0.8 / R zoom 0.54 (view only; world, physics and colliders
 ##                are unchanged)
-##   jump buffer  0 / 2 frames (P-S only; Current keeps its 0.10 s)
+##   jump buffer  0 / 2 frames (P-S variants only; Current keeps its 0.10 s)
 ##   spikes       12 / 15 pt (zone 4 always shows both)
 ## Every change rebuilds the zone from scratch, so no velocity, collision or trap state survives.
 ## Nothing here touches the 25 production stages, saves or settings.
 
 const CURRENT := preload("res://player/player_tuning.tres")
 const PS := preload("res://player/player_tuning_ps.tres")
+## R1.2.1 arc variants (apex pt / air s): P-S 64/0.45, P-S2 60/0.433, P-S3 56/0.40, P-S4 52/0.383.
+const VARIANTS := {
+	"ps": preload("res://player/player_tuning_ps.tres"),
+	"ps2": preload("res://player/player_tuning_ps2.tres"),
+	"ps3": preload("res://player/player_tuning_ps3.tres"),
+	"ps4": preload("res://player/player_tuning_ps4.tres"),
+}
 const ZOOMS := {"K": 1.0, "M": 0.8, "R": 0.54}
 const SPRITE_HALF := 15.0      ## Nib's visible body is 30 pt wide (10 art px incl. outline).
 
@@ -92,12 +101,17 @@ func _ready() -> void:
 # ---- configuration -------------------------------------------------------------------------
 
 func make_tuning() -> PlayerTuning:
-	if cfg.physics == "current":
+	if not VARIANTS.has(cfg.physics):
 		return CURRENT
-	var t: PlayerTuning = PS.duplicate()
+	var base: PlayerTuning = VARIANTS[cfg.physics]
+	var t: PlayerTuning = base.duplicate()
 	t.buffer_frames = int(cfg.buffer)
-	t.label = "P-S buf%d" % int(cfg.buffer)
+	t.label = "%s buf%d" % [base.label, int(cfg.buffer)]
 	return t
+
+
+func physics_name() -> String:
+	return (VARIANTS[cfg.physics] as PlayerTuning).label if VARIANTS.has(cfg.physics) else "Current"
 
 
 ## Change one option and rebuild the zone (safe reset: fresh stage, player at spawn, motion cleared).
@@ -121,7 +135,7 @@ func load_zone() -> void:
 	tuning = make_tuning()
 	zones = LabZones.new()
 	zones.tall = int(cfg.spike) == 15
-	zones.visual_hazard = cfg.physics == "ps"
+	zones.visual_hazard = VARIANTS.has(cfg.physics)
 	zones.run = tuning.run_speed
 	stage = zones.build(int(cfg.zone))
 	world_root.add_child(stage)
@@ -232,9 +246,9 @@ func _fmt(v: float, d := 1) -> String:
 func _update_info() -> void:
 	if info == null:
 		return
-	var buf := ("%d f" % int(cfg.buffer)) if cfg.physics == "ps" else "0.10 s"
+	var buf := ("%d f" % int(cfg.buffer)) if VARIANTS.has(cfg.physics) else "0.10 s"
 	info.text = "Z%d %s · %s · cam %s · buf %s · spikes %d\n" % [
-		int(cfg.zone), LabZones.NAMES[int(cfg.zone) - 1], "P-S" if cfg.physics == "ps" else "Current",
+		int(cfg.zone), LabZones.NAMES[int(cfg.zone) - 1], physics_name(),
 		cfg.camera, buf, int(cfg.spike)]
 	info.text += "speed %s (top %s) · slide %s\n" % [_fmt(m.speed, 0), _fmt(m.top, 0), _fmt(m.slide)]
 	info.text += "jump #%d: apex %s · air %s s · dist %s · Δy %s\n" % [int(m.jumps), _fmt(m.apex), _fmt(m.air, 3), _fmt(m.dist), _fmt(m.dy, 0)]
@@ -287,13 +301,13 @@ func _build_panel() -> void:
 	panel_layer.add_child(panel)
 	var v := Kit.center_panel(panel, 560)
 	v.add_theme_constant_override("separation", 6)
-	v.add_child(Kit.label("PHYSICS LAB · R1.2", "PixelLabel", HORIZONTAL_ALIGNMENT_CENTER))
-	_row(v, "PHYSICS", "physics", [["CURRENT", "current"], ["P-S", "ps"]])
+	v.add_child(Kit.label("PHYSICS LAB · R1.2.1", "PixelLabel", HORIZONTAL_ALIGNMENT_CENTER))
+	_row(v, "PHYSICS", "physics", [["CURRENT", "current"], ["P-S", "ps"], ["P-S2", "ps2"], ["P-S3", "ps3"], ["P-S4", "ps4"]])
 	_row(v, "CAMERA", "camera", [["K 1.0", "K"], ["M 0.8", "M"], ["R 0.54", "R"]])
 	var b := _row(v, "JUMP BUFFER", "buffer", [["0 FRAMES", 0], ["2 FRAMES", 2]])
 	for c in b.get_children():
 		if c is Button:
-			c.disabled = cfg.physics != "ps"
+			c.disabled = not VARIANTS.has(cfg.physics)
 	_row(v, "SPIKES", "spike", [["12 PT", 12], ["15 PT", 15]])
 	var zr := Kit.hbox(6)
 	zr.add_child(_cap("ZONE"))

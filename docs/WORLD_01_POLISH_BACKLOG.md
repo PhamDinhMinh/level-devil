@@ -6,6 +6,8 @@ Open gameplay, design-sync and technical items found while building World 01. Cr
 
 **Phase 4.1.1 R1.2 (2026-12-14):** [WORLD_01_PHYSICS_PROTOTYPE_REPORT.md](WORLD_01_PHYSICS_PROTOTYPE_REPORT.md). P-S is prototyped in the debug Physics Lab only. Measured: P-S support ends within 2 pt of the sprite edge (W01-011 / HOLE-02 fix route works in the lab). New finding for R1.3/R2: with the 24 pt collider a running Nib crosses 24 pt holes, so trap holes must be ≥ 48 pt (rule approved by the user 2026-12-14; collider unchanged). No item is closed: production stages still use the current physics.
 
+**Phase 4.1.1 R1.2.1 (2026-12-14):** [WORLD_01_PHYSICS_FEEL_REFINEMENT_R121.md](WORLD_01_PHYSICS_FEEL_REFINEMENT_R121.md). Reference jump re-measured (head 58 px, ≈ 0.43 s, 104–106 px); arc variants P-S2–P-S4 added to the lab for the user's choice. No item is closed.
+
 **Phase 4.1.1 (2026-12-14):** the difficulty audit ([WORLD_01_BATCH_01_DIFFICULTY_AUDIT.md](WORLD_01_BATCH_01_DIFFICULTY_AUDIT.md) §4):
 - adds W01-010 … W01-013;
 - proposes closing W01-001 (the narrow windows are now wanted) and W01-003 without changes.
