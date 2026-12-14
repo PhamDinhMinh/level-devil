@@ -307,7 +307,7 @@ func test_hint01_secret_path_hides_again_after_death() -> void:
 	check(not h.revealed and not h._vis.visible, "after a death the secret path is hidden again (keep_revealed off by policy)")
 
 
-func test_hint01_rule_cue_and_lines_only_after_a_death() -> void:
+func test_hint01_rule_cue_and_lines_never_by_default() -> void:
 	var s := await _ps2_stage(FLOOR, Vector2(400, 288))
 	var r := ControlRule.new()
 	r.name = "Rule"
@@ -322,8 +322,16 @@ func test_hint01_rule_cue_and_lines_only_after_a_death() -> void:
 	s.player.die(&"test")
 	await until(func() -> bool: return s.player.is_active(), 120)
 	await frames(2)
-	check(r.cue.visible, "after a death: the badge is shown")
-	check(r.lines_shown(), "after a death: the lines are drawn")
+	check(not r.cue.visible, "after a death: still no badge (R2.0 decision: never by default)")
+	check(not r.lines_shown(), "after a death: still no lines")
+	s.player.die(&"test")
+	await until(func() -> bool: return s.player.is_active(), 120)
+	await frames(2)
+	check(not r.cue.visible and not r.lines_shown(), "after more deaths: still nothing")
+	r.cue_after_deaths = 1
+	r.lines_after_deaths = 1
+	r._publish()
+	check(r.cue.visible and r.lines_shown(), "a stage may still opt in (N deaths ≥ 0)")
 	var r0 := ControlRule.new()
 	r0.reverse_x = true
 	r0.cue_after_deaths = 0

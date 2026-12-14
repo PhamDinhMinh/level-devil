@@ -17,7 +17,15 @@ const NAMES := [
 	"Pits 48 / 96 / 120 / 144", "Consecutive obstacles", "Slots and ceilings", "Ledge and coyote",
 	"Moving platform and spring", "Chase wave 1.5x run", "Moving spikes and blocks",
 	"Surprise traps", "Combined (reference scale)",
+	"Room: low hall, pit, spikes", "Room: two floors, spring", "Room: carrier, chase wave",
+	"Room: shaft, deep pit",
 ]
+## R2.0 reference rooms (zones ROOM_FIRST…): one fixed room per stage like the reference, 27 × 15
+## modules (1296 × 720 pt); the camera shows the central 1280 × 720 (ROOM_VIEW), as the reference
+## crops its 48 px grid by 8 px on each side. Outer walls and ceiling are terrain.
+const ROOM_FIRST := 15
+const ROOM_W := 1296.0
+const ROOM_VIEW := Rect2(8, 0, 1280, 720)
 
 var tall := true             ## Spike height option (15 pt) for spikes that follow the option.
 var visual_hazard := true    ## Hazard follows the teeth (P-S, or any 15 pt spike).
@@ -29,6 +37,8 @@ var solids: Array[Rect2] = []
 var nodes: Array[Node] = []
 var marks: Array = []        ## [kind, ...] drawn by LabMarks.
 var edges: Array[float] = [] ## Floor edges the ledge readout measures against.
+var room := false            ## A reference room (fixed camera on ROOM_VIEW).
+var floor_y := FY            ## Main floor top (rulers, readouts).
 
 
 static func count() -> int:
@@ -43,6 +53,8 @@ func build(i: int) -> Stage:
 	edges.clear()
 	width = 1680.0
 	spawn = Vector2(SPAWN_X, FY)
+	room = false
+	floor_y = FY
 	call("_z%d" % i)
 	var s := Stage.new()
 	s.stage_id = StringName("lab_z%02d" % i)
@@ -58,7 +70,7 @@ func build(i: int) -> Stage:
 	var lm := LabMarks.new()
 	lm.name = "Marks"
 	lm.marks = marks.duplicate(true)
-	lm.floor_y = FY
+	lm.floor_y = floor_y
 	lm.width = width
 	s.add_child(lm)
 	return s
@@ -107,14 +119,14 @@ func _vline(x: float, y0: float, y1: float) -> void:
 
 
 ## A single-tile floor drop that opens `lead` seconds before a running player arrives (no tell).
-func _drop(x: float, lead: float) -> void:
+func _drop(x: float, lead: float, base := FY) -> void:
 	var w := CollapseWave.new()
-	w.strip_rect = Rect2(x, FY, M, ZH - FY)
+	w.strip_rect = Rect2(x, base, M, ZH - base)
 	w.tile_width = M
 	w.interval = 0.0
 	w.first_delay = 0.0
 	var tx := x - lead * run - 12.0     # collider front reaches tx → tile opens
-	w.trigger_rect = Rect2(tx, FY - 48.0, 8.0, 48.0)
+	w.trigger_rect = Rect2(tx, base - 48.0, 8.0, 48.0)
 	nodes.append(w)
 
 
@@ -333,3 +345,68 @@ func _z14() -> void:  # A reference-scale run: pit, spikes, step with spikes, cr
 	_drop(1920, 0.30)
 	_floor(1968, width)
 	_door(2208)
+
+
+# ---- R2.0 reference rooms ------------------------------------------------------------------
+## Walls (1 module, 40 pt visible after the crop) and a ceiling down to `ceil_y`.
+func _room(ceil_y: float, main_floor: float) -> void:
+	room = true
+	width = ROOM_W
+	floor_y = main_floor
+	solids.append(Rect2(0, 0, M, ZH))
+	solids.append(Rect2(ROOM_W - M, 0, M, ZH))
+	solids.append(Rect2(M, 0, ROOM_W - 2.0 * M, ceil_y))
+
+
+func _z15() -> void:  # Low hall (ceiling 3 modules over the floor), a 48 pt pit, spikes, a drop.
+	_room(336.0, 480.0)
+	_floor(M, 576, 480)
+	_floor(624, ROOM_W - M, 480)
+	_spikes(816, 2, 480.0)
+	_drop(960, 0.30, 480.0)
+	_door(1152, 480.0)
+	spawn = Vector2(120, 480)
+
+
+func _z16() -> void:  # Two floors: the lowest floor at 576 (12 modules, the lowest the reference uses), a shelf, a spring.
+	_room(M, 576.0)
+	_floor(M, ROOM_W - M, 576)
+	solids.append(Rect2(M, 432, 576, M))
+	_spikes(912, 2, 576.0)
+	var sp := Spring.new()
+	sp.position = Vector2(720, 576)
+	nodes.append(sp)
+	_door(144, 432.0)
+	spawn = Vector2(1152, 576)
+
+
+func _z17() -> void:  # A carrier over a bottomless pit, then a chase wave at run speed.
+	_room(192.0, 528.0)
+	_floor(M, 336, 528)
+	var b := MovingBlock.new()
+	b.block_rect = Rect2(336, 528, 96, 24)
+	b.loop = true
+	b.crush = false
+	b.trigger_rect = Rect2(M, 192, 288, 336)
+	b.steps = [{"wait": 0.3, "to": Vector2(288, 0), "time": 288.0 / 120.0},
+		{"wait": 0.3, "to": Vector2.ZERO, "time": 288.0 / 120.0}]
+	nodes.append(b)
+	var w := CollapseWave.new()
+	w.strip_rect = Rect2(720, 528, 384, ZH - 528)
+	w.tile_width = M
+	w.interval = M / run
+	w.first_delay = 0.25
+	w.trigger_rect = Rect2(720, 480, 8, 48)
+	nodes.append(w)
+	_floor(1104, ROOM_W - M, 528)
+	_door(1176, 528.0)
+	spawn = Vector2(120, 528)
+
+
+func _z18() -> void:  # A high shelf, a 288 pt drop to the floor, a 96 pt bottomless pit.
+	_room(M, 576.0)
+	solids.append(Rect2(M, 288, 480, M))
+	_floor(M, 816, 576)
+	_floor(912, ROOM_W - M, 576)
+	_door(1152, 576.0)
+	spawn = Vector2(96, 288)

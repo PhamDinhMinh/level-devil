@@ -108,6 +108,8 @@ Other floor mechanisms were already consistent (audit §5):
 
 A new engine policy, `core/stage/gameplay_policy.gd` (`GameplayPolicy`), sets every helper to the harder default.
 
+> **R2.0 update (user decision, 2026-12-14):** the rule badge and rule lines are now **never** shown, not even after a death (`cue_after_deaths` / `lines_after_deaths` default −1). The two rows below record the R1.3 state.
+
 | Signal | Before | After |
 |---|---|---|
 | Touch arrows while controls are reversed | swapped ("the arrow shows where it goes") | **never swap** (`TouchControls.icon_for`) |

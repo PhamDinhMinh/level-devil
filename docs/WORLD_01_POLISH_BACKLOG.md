@@ -37,7 +37,7 @@ Decisions wait for the user.
 | W01-003 | L001 S2 Landing Lies | Tight take-off from the cracking ledge B | P2 | Phase 4.5 (human playtest) | Open |
 | W01-004 | L002 S5 Tide | Is the sinking step readable? | P2 | Phase 4.5 (human playtest) | Open |
 | W01-005 | L004 S2 Ember Bridge | Is the decay rhythm readable? | P2 | Phase 4.5 (human playtest) | Open |
-| W01-006 | L005 S2 Off-beat | Jump button covers Nib's feet at the spawn | P2 | Phase 4.5 | Open (same cause as the R camera's control band; lab prototype R+BAND in R1.3) |
+| W01-006 | L005 S2 Off-beat | Jump button covers Nib's feet at the spawn | P2 | Phase 4.5 | Open for the legacy L005; designed out in R3 by the R2.0 camera rule (floor ≤ 576, buttons under the 580 line; [WORLD_01_CAMERA_REFERENCE_REPORT.md](WORLD_01_CAMERA_REFERENCE_REPORT.md) §9) |
 | W01-007 | Pencil ↔ Godot | 6 stages with build deviations not drawn back into Pencil | P2 | Phase 4.5 | Open |
 | W01-008 | Compact Level Card | No stage list | P3 | Phase 4.5 (design decision) | Open |
 | W01-009 | Startup / engine | 100 ms startup frame; engine memory warnings | P3 | Watch every batch; decide in Phase 4.5 | Open |

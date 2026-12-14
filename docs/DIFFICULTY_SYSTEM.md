@@ -22,8 +22,8 @@ Only the state signals the gameplay really needs are shown. The engine defaults 
 | Touch arrows swap while controls are reversed | **never** | The swap neutralised every reversed-control stage on touch |
 | Memory marks (cracks, grooves, rails, outlines) | **off** | `memory_mark` in stage data is ignored; the player remembers the trap, not the screen |
 | Found secret path stays visible after death (`keep_revealed`) | **off** | A hidden route hides again on every life |
-| Control-rule badge over Nib | after the first death in the stage (`cue_after_deaths` = 1) | 0 only where a stage needs it from the start |
-| Drawn rule lines | after the first death in the stage (`lines_after_deaths` = 1) | Line positions are not a free answer |
+| Control-rule badge over Nib | **never**, not even after a death (`cue_after_deaths` = −1; R2.0 decision) | A stage may opt in (N ≥ 0) only with a reason on its board |
+| Drawn rule lines | **never** (`lines_after_deaths` = −1; R2.0 decision) | Line positions are not a free answer |
 | Secret traps | no warning, no pre-show | No guide lines, arrows or markers that give the answer |
 
 ## Tiers

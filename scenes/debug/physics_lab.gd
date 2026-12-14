@@ -25,7 +25,12 @@ const VARIANTS := {
 	"ps3": preload("res://player/player_tuning_ps3.tres"),
 	"ps4": preload("res://player/player_tuning_ps4.tres"),
 }
-const ZOOMS := {"K": 1.0, "M": 0.8, "R": 0.54, "RB": 0.54}
+const ZOOMS := {"K": 1.0, "M": 0.8, "R": 0.54, "RB": 0.54, "REF": 0.54}
+## R2.0 reference camera (REF): the reference never scrolls. In a reference room (zones 15+) the
+## stage shows its fixed ROOM_VIEW (Stage.view_rect: fit to the screen, centred, flat bars
+## outside). Zones 1–14 are wider than one room, so there REF shows the full 720 pt zone height
+## and follows x only (a lab fallback, not a reference behaviour).
+const REF_H := 720.0
 ## R1.3 camera band: in RB the main floor top is pinned at FLOOR_FRAC of the view height
 ## (≈ 504 of 720 px), so the bottom 30 % (≈ 216 pt at zoom 0.54, the touch buttons' band) shows
 ## only the ground fill under the floor. The camera rises above that only to keep Nib in view.
@@ -33,7 +38,7 @@ const FLOOR_FRAC := 0.70
 const SPRITE_HALF := 15.0      ## Nib's visible body is 30 pt wide (10 art px incl. outline).
 
 ## Options survive leaving and re-opening the lab (session only, never saved).
-static var cfg := {"physics": "ps", "camera": "M", "buffer": 0, "spike": 15, "zone": 1}
+static var cfg := {"physics": "ps2", "camera": "REF", "buffer": 0, "spike": 15, "zone": 15}
 
 var world_root: Node2D
 var stage: Stage
@@ -156,13 +161,28 @@ func load_zone() -> void:
 		deaths += 1
 		hud.set_deaths(deaths))
 	var cam := stage.camera
+	hud.touch.max_top = -1.0
+	if cfg.camera == "REF" and zones.room:
+		stage.set_view(LabZones.ROOM_VIEW)
+		hud.touch.max_top = Stage.control_top(LabZones.ROOM_VIEW, hud.touch.size)
+		hud.touch.layout_buttons()
+		cam.reset_smoothing()
+		_reset_measure()
+		return
 	cam.zoom = Vector2.ONE * float(ZOOMS[cfg.camera])
+	if cfg.camera == "REF":
+		cam.zoom = Vector2.ONE * (cam.get_viewport_rect().size.y / REF_H)
+	hud.touch.layout_buttons()
 	cam.limit_left = 0
 	cam.limit_top = -100000 if cfg.camera == "RB" else 0
 	cam.limit_right = int(zones.width)
 	cam.limit_bottom = 100000 if cfg.camera == "RB" else int(LabZones.ZH)
 	_follow()
 	cam.reset_smoothing()
+	_reset_measure()
+
+
+func _reset_measure() -> void:
 	m = {"speed": 0.0, "top": 0.0, "slide": NAN, "apex": NAN, "air": NAN, "dist": NAN, "dy": NAN,
 		"edge_sprite": NAN, "edge_collider": NAN, "jumps": 0}
 	_was_on = true
@@ -175,7 +195,11 @@ func _follow() -> void:
 	if not (stage and stage.player):
 		return
 	var cam := stage.camera
+	if stage.view_rect.has_area():
+		return                      # fixed reference room: the camera never moves
 	cam.position = stage.player.global_position + Vector2(0, -48)
+	if cfg.camera == "REF":
+		cam.position.y = REF_H / 2.0
 	if cfg.camera == "RB":
 		var vh := cam.get_viewport_rect().size.y / cam.zoom.y
 		var pinned := LabZones.FY - FLOOR_FRAC * vh + vh / 2.0
@@ -316,9 +340,9 @@ func _build_panel() -> void:
 	panel_layer.add_child(panel)
 	var v := Kit.center_panel(panel, 560)
 	v.add_theme_constant_override("separation", 6)
-	v.add_child(Kit.label("PHYSICS LAB · R1.3", "PixelLabel", HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(Kit.label("PHYSICS LAB · R2.0", "PixelLabel", HORIZONTAL_ALIGNMENT_CENTER))
 	_row(v, "PHYSICS", "physics", [["CURRENT", "current"], ["P-S", "ps"], ["P-S2", "ps2"], ["P-S3", "ps3"], ["P-S4", "ps4"]])
-	_row(v, "CAMERA", "camera", [["K 1.0", "K"], ["M 0.8", "M"], ["R 0.54", "R"], ["R+BAND", "RB"]])
+	_row(v, "CAMERA", "camera", [["REF", "REF"], ["K 1.0", "K"], ["M 0.8", "M"], ["R 0.54", "R"], ["R+BAND", "RB"]])
 	var b := _row(v, "JUMP BUFFER", "buffer", [["0 FRAMES", 0], ["2 FRAMES", 2]])
 	for c in b.get_children():
 		if c is Button:

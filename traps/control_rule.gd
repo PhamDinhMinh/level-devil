@@ -13,16 +13,15 @@ extends TrapBase
 ##   on fire (trigger_rect / chains): fire_reverse (KEEP, SET_NORMAL, SET_REVERSED, TOGGLE),
 ##                      fire_jump_mode (-1 keep), fire_jump_scale (0 keep)
 ##   show_cue           a state badge above Nib (ControlCue). R1.3 HINT-01: the touch arrows never
-##                      swap (GameplayPolicy.touch_arrow_swap), and the badge appears only once the
-##                      player has died cue_after_deaths times in this stage visit (default 1; 0 =
-##                      from the start). The first life learns the rule by playing it.
+##                      swap (GameplayPolicy.touch_arrow_swap). R2.0 (user decision): the badge is
+##                      never shown by default (cue_after_deaths = -1), not even after a death; a
+##                      stage may set N ≥ 0 to show it after N deaths, with a reason on its board.
 ##   apply_base         this instance owns the base rule and the cue (default). Extra rules in the
 ##                      same stage (one per trigger line) set it false so they only fire.
 ##   line_color         draws each trigger / toggle line as a fixed vertical band (alpha 0 = none);
 ##                      the lines are part of the level, so they stay drawn after use.
-##   lines_after_deaths R1.3 HINT-01: the lines are drawn only after that many deaths in this stage
-##                      visit (default 1; 0 = from the start). Line positions are not an answer
-##                      the first life gets for free.
+##   lines_after_deaths the lines are never drawn by default (-1, R2.0 user decision); N ≥ 0 draws
+##                      them after N deaths in this stage visit.
 ##   line_style         SOLID · DASHED · BEADS: the line's pattern, so colour is never the only cue
 ##                      (colour-blind players). Every style has a 1 pt ink edge (gp_hazard) for
 ##                      contrast on sky, hills and terrain. The patterns are abstract on purpose:
@@ -53,8 +52,8 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var apply_base := true
 @export var line_color := Color(0, 0, 0, 0)
 @export var line_style: LineStyle = LineStyle.SOLID
-@export var cue_after_deaths := 1
-@export var lines_after_deaths := 1
+@export var cue_after_deaths := -1
+@export var lines_after_deaths := -1
 
 var toggle_count := 0
 var remap_count := 0
@@ -133,14 +132,14 @@ func _stage_deaths() -> int:
 	return _stage_ref.deaths if _stage_ref else 0
 
 
-## HINT-01: the badge is earned by a death in this stage visit (cue_after_deaths 0 = always).
+## HINT-01: never by default (-1); N ≥ 0 = after N deaths in this stage visit.
 func cue_shown() -> bool:
-	return show_cue and _stage_deaths() >= cue_after_deaths
+	return show_cue and cue_after_deaths >= 0 and _stage_deaths() >= cue_after_deaths
 
 
 ## HINT-01: same rule for the drawn trigger / toggle lines.
 func lines_shown() -> bool:
-	return line_color.a > 0.0 and _stage_deaths() >= lines_after_deaths
+	return line_color.a > 0.0 and lines_after_deaths >= 0 and _stage_deaths() >= lines_after_deaths
 
 
 func _on_stage_death(_s: Stage, _cause: StringName) -> void:

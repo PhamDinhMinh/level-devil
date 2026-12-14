@@ -12,6 +12,9 @@ var buttons := {}                ## action -> Rect2 (viewport coords)
 var _touch_action := {}          ## touch index -> action
 var _pressed := {}               ## action -> true
 var interactive := true          ## false = display only (Settings layout preview).
+## R2.0 reference camera: canvas y the buttons must stay under (the screen line of the stage's
+## lowest floor, Stage.control_top). -1 = no limit. Buttons shrink to fit, never move up.
+var max_top := -1.0
 
 
 func _ready() -> void:
@@ -36,6 +39,10 @@ func layout_buttons() -> void:
 	var scale_k: float = Settings.get_value("controls/button_size") / 100.0
 	var m := MOVE_SIZE * scale_k
 	var j := JUMP_SIZE * scale_k
+	if max_top >= 0.0:
+		var bottom0 := size.y - insets.size.y
+		j = clampf(bottom0 - max_top, 40.0, j)
+		m = clampf(bottom0 - 4.0 - max_top, 40.0, m)
 	var left := insets.position.x
 	var bottom := size.y - insets.size.y
 	var right := size.x - insets.size.x

@@ -34,9 +34,9 @@ A stage uses the baseline once its layout is normalised to the 48 pt module: `St
 
 Geometry with P-S2 (Physics Lab, fixed step): pit jump windows 48 / 96 / 120 / 144 pt = 23 / 11 / 5 / 0 frames; steps of 24 and 48 pt are climbable, 72 pt is not. Edge support: Nib stands while at least 1 pt of the 24 pt collider is on the floor and falls with none, on both edges (suite 24 `test_hole02_ps2_edge_support_both_sides`). The 30 pt sprite is 3 pt wider than the collider on each side, so at the moment he falls at most 3 pt of sprite still overlaps the floor (legacy 18 pt collider: 6 pt).
 
-Camera: R (zoom 0.54) is preferred. The production camera is not final until the touch buttons stop covering Nib and the floor; the Physics Lab's **R+BAND** prototype pins the main floor top at 70 % of the view height so the buttons sit over ground fill (see [WORLD_01_ENGINE_REWORK_REPORT.md](WORLD_01_ENGINE_REWORK_REPORT.md) §8).
+Camera (R2.0, pending the Camera Gate): **REF**, a fixed room per stage measured from the reference. A 1296 × 720 pt room is seen through a 1280 × 720 view (`Stage.view_rect`), at 1 pt = 1 device px on the OPPO, so Nib is 39 px (5.4 % of the height) like the reference hero. The death shake is 6 pt for 0.6 s; the buttons sit under the 580 line. R+BAND (the 70 % floor rule) was not approved and stays only as a lab comparison. See [WORLD_01_CAMERA_REFERENCE_REPORT.md](WORLD_01_CAMERA_REFERENCE_REPORT.md).
 
-Reports: [WORLD_01_GAMEPLAY_SCALE_AND_PHYSICS_REPORT.md](WORLD_01_GAMEPLAY_SCALE_AND_PHYSICS_REPORT.md) (R1.1), [WORLD_01_PHYSICS_PROTOTYPE_REPORT.md](WORLD_01_PHYSICS_PROTOTYPE_REPORT.md) (R1.2), [WORLD_01_PHYSICS_FEEL_REFINEMENT_R121.md](WORLD_01_PHYSICS_FEEL_REFINEMENT_R121.md) (R1.2.1), [WORLD_01_ENGINE_REWORK_REPORT.md](WORLD_01_ENGINE_REWORK_REPORT.md) (R1.3).
+Reports: [WORLD_01_GAMEPLAY_SCALE_AND_PHYSICS_REPORT.md](WORLD_01_GAMEPLAY_SCALE_AND_PHYSICS_REPORT.md) (R1.1), [WORLD_01_PHYSICS_PROTOTYPE_REPORT.md](WORLD_01_PHYSICS_PROTOTYPE_REPORT.md) (R1.2), [WORLD_01_PHYSICS_FEEL_REFINEMENT_R121.md](WORLD_01_PHYSICS_FEEL_REFINEMENT_R121.md) (R1.2.1), [WORLD_01_ENGINE_REWORK_REPORT.md](WORLD_01_ENGINE_REWORK_REPORT.md) (R1.3), [WORLD_01_CAMERA_REFERENCE_REPORT.md](WORLD_01_CAMERA_REFERENCE_REPORT.md) (R2.0).
 
 ## Legacy tuning (Level 001–005 until R2 / R3)
 

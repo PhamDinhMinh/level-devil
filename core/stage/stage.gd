@@ -27,12 +27,17 @@ const BASELINE_TUNING := preload("res://player/player_tuning_ps2.tres")
 @export var spawn_point := Vector2(63, 288)    ## Feet position.
 @export var kill_y := 420.0
 @export var baseline_physics := false          ## true = BASELINE_TUNING (P-S2), false = legacy.
+## R2.0 reference camera: a fixed view of this rect (stage coords), scaled to fit the screen and
+## centred, with flat bars outside it. The reference never scrolls: one room per stage. Empty =
+## the legacy camera (centred on WORLD at zoom 1).
+@export var view_rect := Rect2()
 
 var player: Player
 var camera: Camera2D
 var respawn_times_ms: Array[float] = []   ## Wall-clock, hit → control returned.
 var respawn_frames: Array[int] = []        ## Same span in physics frames (game time = frames / 60).
 var waiting_for_retry := false
+var view_mask: ViewMask
 var deaths := 0      ## Deaths in this stage visit (a Restart does not clear it; rule cues read it).
 var _seq := 0
 var _clearing := false
@@ -59,6 +64,11 @@ func _ready() -> void:
 	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 	add_child(camera)
 	camera.make_current()
+	view_mask = ViewMask.new()
+	view_mask.name = "ViewMask"
+	add_child(view_mask)
+	get_viewport().size_changed.connect(_apply_view)
+	_apply_view()
 	player = PLAYER_SCENE.instantiate()
 	if baseline_physics:
 		player.tuning = BASELINE_TUNING
@@ -154,7 +164,11 @@ func _on_player_died(cause: StringName) -> void:
 	burst.position = player.position
 	add_child(burst)
 	player.hide_body()
-	shake(4.0, 0.12)
+	# R2.0: the reference shakes the whole frame ~0.6 s at up to ~6 px of its 720 px view (measured).
+	if view_rect.has_area():
+		shake(REF_SHAKE_AMP, REF_SHAKE_TIME)
+	else:
+		shake(4.0, 0.12)
 	await get_tree().create_timer(BURST_AND_SCATTER, false, true).timeout
 	if seq != _seq:
 		return
@@ -165,7 +179,10 @@ func _on_player_died(cause: StringName) -> void:
 			await get_tree().physics_frame
 		if seq != _seq:
 			return
+	var shake_left := _shake_t if view_rect.has_area() else 0.0
 	reset_stage()
+	if shake_left > 0.0:   # R2.0: the reference shake runs on through the respawn
+		_shake_t = shake_left
 	var my := _seq
 	# Callback instead of awaiting control_returned: a cancelled respawn (restart, scene change)
 	# leaves no coroutine waiting forever on the player.
@@ -211,6 +228,49 @@ func shake(amp: float, dur: float) -> void:
 		return
 	_shake_amp = amp
 	_shake_t = dur
+
+
+## Fixed reference framing (R2.0). Call with an empty rect to go back to the caller's camera.
+func set_view(r: Rect2) -> void:
+	view_rect = r
+	_apply_view()
+
+
+## Lowest floor top a reference-framed stage may use (the reference's lowest, L7 S1 = 12 modules).
+## Under it is ground only, so the touch buttons go there.
+const CONTROL_LINE := 576.0
+const REF_SHAKE_AMP := 6.0
+const REF_SHAKE_TIME := 0.6
+
+
+## Canvas y of CONTROL_LINE (+4 pt margin) for `view` on `canvas`: TouchControls.max_top.
+static func control_top(view: Rect2, canvas: Vector2) -> float:
+	var f := fit_view(view, canvas)
+	return (f.screen as Rect2).position.y + (CONTROL_LINE + 4.0 - view.position.y) * float(f.zoom)
+
+
+## Zoom that fits `view` inside `canvas` (both in their own units) and the screen-space rect the
+## view then covers (centred). Pure math: tests use it for every aspect ratio.
+static func fit_view(view: Rect2, canvas: Vector2) -> Dictionary:
+	var z := minf(canvas.x / view.size.x, canvas.y / view.size.y)
+	var shown := view.size * z
+	return {"zoom": z, "screen": Rect2((canvas - shown) / 2.0, shown)}
+
+
+func _apply_view() -> void:
+	if view_mask:
+		view_mask.set_view(view_rect)
+	if not view_rect.has_area() or camera == null:
+		return
+	var f := fit_view(view_rect, get_viewport_rect().size)
+	camera.zoom = Vector2.ONE * float(f.zoom)
+	camera.position = view_rect.get_center()
+	camera.limit_left = -10000000
+	camera.limit_top = -10000000
+	camera.limit_right = 10000000
+	camera.limit_bottom = 10000000
+	camera.position_smoothing_enabled = false
+	camera.reset_smoothing()
 
 
 func _physics_process(delta: float) -> void:
