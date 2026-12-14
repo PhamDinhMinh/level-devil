@@ -18,6 +18,22 @@ Decisions wait for the user.
 
 **Visual Polish Gate closed (2026-12-14):** G2 Sunset Mint approved for World 01 ([g2-final/README.md](research/r2-0/visual-polish/g2-final/README.md)). Added W01-014 (brick margin render performance) and W01-015 (7 traps not yet verified on P-S2). Both are R3 / R4 work and do not delay R2.1. R2.1 ([WORLD_01_BATCH_01_REDESIGN_REPORT.md](WORLD_01_BATCH_01_REDESIGN_REPORT.md)) redesigns the stages behind W01-001, W01-002, W01-003, W01-006 and W01-012; each stays open until its redesigned stage is built and checked in R3 / R4.
 
+**R2.1 redesign done (2026-12-14, waiting at the Design Gate).** Pencil board 50 holds all 25 stages. How each item relates to the redesign:
+
+| Item | Stage | Status after R2.1 |
+|---|---|---|
+| W01-001 | 003·4 | Redesigned. The dodge minimum is re-decided at **≥ 8 f at D4** (no longer 14 f). Re-time on P-S2 in R3 |
+| W01-002 | 005·2, 005·5 | Both stages use the 8 f lock. Verify on the phone in R3 / R4 |
+| W01-003 | 001·2 | The cracking ledge is gone. The new take-off on island L (≈ 10 f) is measured in R3 and played in R4 |
+| W01-004 | 002·5 | **Superseded**: the sinking step is gone. The new shelter dip is checked for head clearance in R3 |
+| W01-005 | 004·2 | **Superseded**: the decay now runs behind Nib at run speed; the blink and `keep_revealed` are gone |
+| W01-006 | 005·2 | Designed out: no Nib spot sits under the 580 line. Check on the phone in R4 |
+| W01-007 | 002·4, 002·5, 003·4, 004·4, 005·2, 005·4 | **Superseded**: the Phase 4.1 boards are replaced by board 50 (old boards marked SUPERSEDED). Close it when R3 builds from board 50 |
+| W01-012 | 001·1, 001·5 | Both Dips are removed and no R2.1 stage uses `nervous_floor`. Close it in R3 once the legacy stages are retired |
+| W01-014, W01-015 | all | Unchanged, R3 |
+
+The redesign adds no new backlog item. Its R3 risks are listed per stage in the report (§4–§8), and the engine needs in §9.
+
 **Only the R1.3 engine fixes above are implemented** (W01-010, W01-013 fixed; W01-002, W01-011, W01-012 in progress). The closeout only records the other items. Gameplay changes are made in Phase 4.5 (Full World 01 QA and polish), unless an item has an earlier deadline. Batches 4.2–4.4 add their own items here.
 
 **Priority**
@@ -34,13 +50,13 @@ Decisions wait for the user.
 
 | ID | Stage / area | Issue | Priority | Deadline | Status |
 |---|---|---|---|---|---|
-| W01-001 | L003 S4 Ride and Dodge | Dodge windows ≈ 10 f and 12 f, below the approved 14 f minimum | **P1** | Phase 4.5 | Open |
+| W01-001 | L003 S4 Ride and Dodge | Dodge windows ≈ 10 f and 12 f, below the approved 14 f minimum | **P1** | Phase 4.5 | Open: redesigned in R2.1 (003·4, target ≥ 8 f at D4); re-time on P-S2 in R3 |
 | W01-002 | L005 S5 Flip Lines | Holding a direction overrides the flip's velocity reversal | **P1** | Before any stage reuses flip lines; Phase 4.5 at the latest | In progress: engine fix R1.3 (`flip_lock_frames` 8, keyboard and touch, suite 24); verify on the redesigned 005·5 and on the phone |
-| W01-003 | L001 S2 Landing Lies | Tight take-off from the cracking ledge B | P2 | Phase 4.5 (human playtest) | Open |
-| W01-004 | L002 S5 Tide | Is the sinking step readable? | P2 | Phase 4.5 (human playtest) | Open |
-| W01-005 | L004 S2 Ember Bridge | Is the decay rhythm readable? | P2 | Phase 4.5 (human playtest) | Open |
+| W01-003 | L001 S2 Landing Lies | Tight take-off from the cracking ledge B | P2 | Phase 4.5 (human playtest) | Open: redesigned in R2.1 (001·2, ≈ 10 f); measure in R3, play in R4 |
+| W01-004 | L002 S5 Tide | Is the sinking step readable? | P2 | Phase 4.5 (human playtest) | Superseded by the R2.1 002·5 design (no sinking step); close when R3 ships it |
+| W01-005 | L004 S2 Ember Bridge | Is the decay rhythm readable? | P2 | Phase 4.5 (human playtest) | Superseded by the R2.1 004·2 design; readability checked in R4 |
 | W01-006 | L005 S2 Off-beat | Jump button covers Nib's feet at the spawn | P2 | Phase 4.5 | Open for the legacy L005; designed out in R3 by the R2.0 camera rule (floor ≤ 576, buttons under the 580 line; [WORLD_01_CAMERA_REFERENCE_REPORT.md](WORLD_01_CAMERA_REFERENCE_REPORT.md) §9) |
-| W01-007 | Pencil ↔ Godot | 6 stages with build deviations not drawn back into Pencil | P2 | Phase 4.5 | Open |
+| W01-007 | Pencil ↔ Godot | 6 stages with build deviations not drawn back into Pencil | P2 | Phase 4.5 | Superseded by board 50 (R2.1); close when R3 builds from it |
 | W01-008 | Compact Level Card | No stage list | P3 | Phase 4.5 (design decision) | Open |
 | W01-009 | Startup / engine | 100 ms startup frame; engine memory warnings | P3 | Watch every batch; decide in Phase 4.5 | Open |
 | W01-010 | Every `collapsing_floor` (001·1, ·2, ·5, 004·1) | **HOLE-01**: the falling segment carries Nib, who can jump out of the opened hole | **P1** | Phase 4.1.2 | Fixed in R1.3: support off on the frame the drop starts (suites 22 and 24) |

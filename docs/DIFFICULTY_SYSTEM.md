@@ -73,7 +73,21 @@ A level's tier is the highest stage tier (`LevelDef.difficulty()`). A level may 
 | 016–019 | not researched | **D5–D7** (provisional) | |
 | 020 Boss | — | **D6–D7** | |
 
-The Batch 01 tiers and expected deaths designed in Phase 4.1 are superseded; R2 sets new ones per stage. Backlog items W01-001 (L003 s04 windows) and W01-003 (L001 s02 take-off) stay open until they are verified on the redesigned stages.
+The Batch 01 tiers and expected deaths designed in Phase 4.1 are superseded. Backlog items W01-001 (L003 s04 windows) and W01-003 (L001 s02 take-off) stay open until they are verified on the redesigned stages.
+
+### Batch 01 stage tiers, R2.1 redesign (Pencil board 50, 2026-12-14)
+
+These are design tiers, waiting at the Design Gate. R3 checks them with the bot (windows against the tier floors and the estimator), and R4 is the user's play on the OPPO. Details: [WORLD_01_BATCH_01_REDESIGN_REPORT.md](WORLD_01_BATCH_01_REDESIGN_REPORT.md).
+
+| Level | s1 | s2 | s3 | s4 | s5 | Range |
+|---|---|---|---|---|---|---|
+| 001 Floor Lies | D3 | D3 | D3 | D4 | D4 | D3–D4 |
+| 002 Reactive Spikes | D3 | **D5** (spike) | D4 | D4 | D5 | D3–D5 |
+| 003 Moving Blocks | D3 | D4 | D5 | D4 | D5 | D3–D5 |
+| 004 One Object | D3 | D4 | D3 (breather) | D5 | D6 | D3–D6 |
+| 005 Controls Lie | D4 | D5 | D5 | D4 (breather) | D6 | D4–D6 |
+
+Two stages are flagged for R3. In 002·3 (crawler window 6–7 f) and 002·4 (wave margin 6 f), the window must reach the D4 floor of 7 f. If it cannot, the stage is re-tiered as D5.
 
 ## Estimator (`core/validation/difficulty_estimator.gd`)
 
@@ -90,7 +104,7 @@ Only traps that can hurt count: a `support_only` helper, a fake door without spi
 
 The result is clamped to 1–7 and is deliberately coarse. If the declared tier and the estimate differ by **2 or more**, suite 19 fails. Then either the rating is wrong or the stage is harder or easier than intended: fix one of them.
 
-Level 001 (bot, fixed step): s01 D1/D1 · s02 D2/D1 · s03 D2/D1 · s04 D3/D3 · s05 D3/D4.
+Legacy Level 001 (Phase 4.1 build; bot, fixed step): s01 D1/D1 · s02 D2/D1 · s03 D2/D1 · s04 D3/D3 · s05 D3/D4. These stages are superseded by the R2.1 designs (D3/D3/D3/D4/D4). The estimates are re-run when R3 builds them.
 
 The estimator was calibrated on the legacy physics. It is re-checked on P-S2 stages in R3; until then a gap of 2+ tiers on a baseline stage is a prompt to look, not proof of a wrong rating.
 
