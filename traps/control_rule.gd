@@ -8,6 +8,8 @@ extends TrapBase
 ##   jump_scale         jump strength multiplier for this stage (1 = normal)
 ##   toggle_on_landing  every landing swaps reverse_x
 ##   toggle_triggers    one-shot lines: crossing each swaps reverse_x once per life
+##   toggle_require     TriggerZone requirement of the toggle lines (R3: GROUNDED, so a flip never
+##                      throws a Nib back in mid-air over a shaft; any landing past the line fires it)
 ##   flip_velocity      a swap also reverses the current horizontal speed; the reversed speed is
 ##                      held for flip_lock_frames (default 8) so held input cannot cancel it (W01-002)
 ##   on fire (trigger_rect / chains): fire_reverse (KEEP, SET_NORMAL, SET_REVERSED, TOGGLE),
@@ -41,6 +43,7 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var jump_scale := 1.0
 @export var toggle_on_landing := false
 @export var toggle_triggers: Array[Rect2] = []
+@export var toggle_require: TriggerZone.Require = TriggerZone.Require.ANY
 @export var flip_velocity := false
 @export var flip_lock_frames := 8
 @export var remap_targets: Array[NodePath] = []
@@ -70,6 +73,7 @@ func _build() -> void:
 		var z := TriggerZone.new()
 		z.name = "Toggle%d" % i
 		z.rect = toggle_triggers[i]
+		z.require = toggle_require
 		add_child(z)
 		z.player_entered.connect(func(_p: Player) -> void: toggle())
 	_attach.call_deferred()     # the Stage creates its player after its children are ready

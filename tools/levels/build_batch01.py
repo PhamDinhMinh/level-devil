@@ -174,6 +174,8 @@ def build_scene(level, idx, st):
                 props["stage2_require"] = REQUIRE[props["stage2_require"]]
             if "hold_require" in props:
                 props["hold_require"] = REQUIRE[props["hold_require"]]
+            if "toggle_require" in props:
+                props["toggle_require"] = REQUIRE[props["toggle_require"]]
         else:
             script = SCRIPTS[kind]
             if kind == "spikes" and "direction" in props:

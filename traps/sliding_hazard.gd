@@ -30,11 +30,20 @@ extends TrapBase
 @export var stage2_trigger := Rect2()
 @export var stage2_require: TriggerZone.Require = TriggerZone.Require.ANY
 @export var stage2_time := 0.12
+##   sink                the offset sinks the row into the floor: while down it is harmless and drawn
+##                       behind the terrain; it is dangerous again from the start of the return
+##   emerge_after_fires  with start_hidden: the row stays down through this many fires and rises when
+##                       the last one's cycle ends (trigger_delay + move_time + return_after); later
+##                       fires sink it like any other row (005·3 R4: up after the third press)
+@export var sink := false
+@export var emerge_after_fires := 0
 
 var holder: Node2D
 var hazard: Hazard
 var _stage2_zone: TriggerZone
 var _stage2_done := false
+var _fires_seen := 0
+var _emerged := false
 
 
 func _build() -> void:
@@ -71,8 +80,32 @@ func _build() -> void:
 		_stage2_zone.player_entered.connect(func(_p: Player) -> void: _stage2())
 
 
+func fire(player: Player = null) -> void:
+	if emerge_after_fires > 0 and not _emerged:
+		if not enabled or state != State.BEFORE:
+			return
+		_fires_seen += 1
+		if _fires_seen == emerge_after_fires:
+			var g := _gen
+			_after(trigger_delay + move_time + return_after, func() -> void:
+				if g == _gen:
+					_emerge())
+		return
+	super(player)
+
+
+func _emerge() -> void:
+	_emerged = true
+	holder.z_index = 1
+	hazard.active = true
+	var t := _tween()
+	t.tween_property(holder, "position:y", 0.0, rise_time)
+
+
 func _restore() -> void:
 	_stage2_done = false
+	_fires_seen = 0
+	_emerged = false
 	holder.position = Vector2(0, _depth()) if start_hidden else Vector2.ZERO
 	holder.visible = true
 	holder.z_index = 0 if start_hidden else 1     # behind the terrain while lowered
@@ -118,7 +151,7 @@ func _on_trigger(_player: Player) -> void:
 		return
 	_cue("trap")
 	var t := _tween()
-	if start_hidden:
+	if start_hidden and not _emerged:
 		t.tween_property(holder, "position:y", 0.0, rise_time)
 		t.tween_callback(func() -> void:
 			hazard.active = true
@@ -135,8 +168,16 @@ func _on_trigger(_player: Player) -> void:
 			hazard.active = false
 			holder.z_index = 0)
 		t.tween_property(holder, "position:y", offset.y + _depth(), rise_time)
+	if sink:
+		t.tween_callback(func() -> void:
+			hazard.active = false
+			holder.z_index = 0)
 	if return_after > 0.0:
 		t.tween_interval(return_after)
+		if sink:
+			t.tween_callback(func() -> void:
+				hazard.active = true
+				holder.z_index = 1)
 		t.tween_property(holder, "position", Vector2.ZERO, move_time)
 		t.tween_callback(func() -> void:
 			_set_state(State.BEFORE)

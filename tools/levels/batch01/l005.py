@@ -1,154 +1,172 @@
-# Level 005 · Control Rules (D3–D5). Pencil boards 41.1–41.5 (data node DATA_L005).
-# Rules change what the INPUT does in one stage, never the physics: reversed left/right, a jump
-# button remapped onto the room, a stronger jump, flip lines. Every rule change is drawn as a
-# line in the level and shown by a cue over Nib (and the touch arrows swap while reversed).
-# Spike rows "K x,y,w,u" occupy tile row y: top-left = (x*24, (y+1)*24 - 12); ceiling rows hang
-# from the ceiling's underside. Doors "D x,y" stand at (x*24 + 15, y*24).
+# Level 005 · Controls Lie (D4–D6). R2.1 redesign, Pencil board 50 column "Level 005" (cards 005·1–005·5),
+# docs/WORLD_01_BATCH_01_REDESIGN_REPORT.md §8. Reference-room world coords (room 1296 × 720, view x 8–1288),
+# P-S2, Sunset Mint. Helpers injected by build_batch01.py: ground, walls, ref_props, spikes_up, spikes_down.
+# Rules change what the INPUT does, never the physics. R1.3 / R2.0 hint policy: no rule badge, no drawn line,
+# the touch arrows never swap (ControlRule cue_after_deaths / lines_after_deaths stay -1).
 
 LEVEL = {
-    "goal": "The controls themselves are the trap: read the line and the cue, then adapt your hands.",
+    "goal": "The controls themselves lie: test what each button does now before trusting your hands.",
     "tags": ["controls", "reverse", "remap", "jump_strength"],
 }
 
-BLUE = Raw("Color(0.31, 0.639, 1, 1)")     # mirror / flip lines (UiTheme blue)
-GREEN = Raw("Color(0.365, 0.827, 0.62, 1)")  # calm lines: back to normal (UiTheme green)
-GOLD = Raw("Color(1, 0.784, 0.239, 1)")    # spring lines (UiTheme gold)
-
-SET_NORMAL, SET_REVERSED = 1, 2
-JUMP_NORMAL, JUMP_REMAP = 0, 2
-# Line pattern per colour (ControlRule.LineStyle), so colour is never the only cue:
-# blue mirror / flip lines dashed, green calm lines solid, gold spring lines beads.
-SOLID, DASHED, BEADS = 0, 1, 2
+KILL_Y = 780.0
+NORMAL, REMAP = 0, 2                   # Player.JumpMode
+SET_NORMAL = 1                         # ControlRule.FireReverse
+# P-S2 jump velocity −558.1 pt/s: the card's super jump (launch −969 pt/s, feet +181) is a 1.7363 scale.
+SUPER = 969.0 / 558.1
 
 
-def line(name, rect, color, **kw):
-    """A trigger-only rule line (the stage's base rule lives in another ControlRule)."""
-    style = {id(BLUE): DASHED, id(GOLD): BEADS}.get(id(color), SOLID)
-    props = {"script": "control_rule", "trigger_rect": rect, "apply_base": False, "line_color": color,
-             "line_style": style}
+def rule(name, **kw):
+    """The stage's base ControlRule (owns the rule; no badge, no line by policy)."""
+    props = {"script": "control_rule"}
     props.update(kw)
     return ("trap", name, props)
 
 
-def row(name, x, n):
-    """S03 linked spike row: each remapped press sinks it 12 pt into the floor for 1.0 s."""
-    return ("trap", name, {"script": "sliding_hazard", "spikes_pos": v(x * 24, 276), "count": n,
-                           "offset": v(0, 14), "move_time": 0.12, "twitch_time": 0.12,
-                           "return_after": 1.0, "memory_mark": True})
+def line(name, rect, **kw):
+    """A one-shot, unmarked rule line (fires its change; the base rule lives elsewhere)."""
+    props = {"script": "control_rule", "trigger_rect": rect, "apply_base": False}
+    props.update(kw)
+    return ("trap", name, props)
+
+
+def flip_floor(x0, x1):
+    """A flip line on the far edge x0 of a shaft, as a grounded floor strip x0–x1: the first landing (or step)
+    past the shaft fires it, and a Nib in the air over the shaft is never thrown back (R3 for the card's line)."""
+    return r(x0, 552, x1 - x0, 24)
+
+
+def sink_row(name, x, **kw):
+    """005·3: a 2-tooth row that sinks flush 0.15 s after the (remapped) press, for 0.5 s."""
+    props = {"script": "sliding_hazard", "spikes_pos": v(x, 561), "count": 2, "tall": True,
+             "visual_hazard": True, "offset": v(0, 15), "move_time": 0.06, "trigger_delay": 0.15,
+             "return_after": 0.5, "sink": True}
+    props.update(kw)
+    return ("trap", name, props)
 
 
 STAGES = [
-    # S01 Mirror Line — one line reverses left/right; eight safe tiles teach it before the pit,
-    # the step and the void. Crossing back does not undo it.
+    # 005·1 Mirror Start — travel right. Reversed from the first frame on a 96 pt pillar (36 pt each side of
+    # Nib): a wrong press walks him off. Then a 96 gap, two teeth and a 48 step to the door, all mirrored.
     {
-        "spawn": v(60, 288),
-        "solids": [tr(0, 12, 15, 4), tr(15, 14, 2, 2), tr(17, 12, 5, 4), tr(22, 10, 3, 6), tr(27, 10, 8, 6)],
+        "spawn": v(624, 480), "kill_y": KILL_Y, "props": ref_props(480.0),
+        "solids": walls() + [ground(48, 240, 480), ground(576, 96, 480), ground(768, 336, 480),
+                             ground(1104, 144, 432)],
         "nodes": [
-            ("spikes", "PitSpikes", {"position": v(360, 324), "count": 2}),
-            ("trap", "Mirror", {"script": "control_rule", "trigger_rect": tr(5.5, 8, 1, 4),
-                                "fire_reverse": SET_REVERSED, "line_color": BLUE,
-                                "line_style": DASHED}),
-            ("exit", "Exit", {"position": v(783, 240)}),
-        ],
-        "def": {
-            "difficulty": 3,
-            "goal": "First control rule: a drawn line swaps left and right; learn it on safe ground first.",
-            "mechanic": "control_rule",
-            "tags": ["controls", "reverse", "first_contact", "reading", "direction_reversal"],
-            "par": 8.0, "deaths": (1, 3), "naive_dies": False,
-            "solution": ["to 330", "dir 0", "wait 6", "dir r", "hop", "to 440", "dir 0", "wait 6", "dir r",
-                         "hop", "to 580", "dir 0", "wait 6", "dir r", "hop", "to 783"],
-        },
-    },
-    # S02 Off-beat — reversed from the spawn; three 2-tile gaps set a beat, then a green line
-    # restores normal input just before a 3-tile gap that needs a jump from the edge.
-    {
-        "spawn": v(768, 144),
-        "solids": [tr(30, 6, 5, 10), tr(25, 7, 3, 9), tr(20, 8, 3, 8), tr(12, 9, 6, 7), tr(0, 10, 9, 6)],
-        "nodes": [
-            ("trap", "Reversed", {"script": "control_rule", "reverse_x": True}),
-            line("Calm", tr(12.5, 5, 1, 4), GREEN, fire_reverse=SET_NORMAL),
-            ("exit", "Exit", {"position": v(87, 240)}),
-        ],
-        "def": {
-            "difficulty": 3,
-            "goal": "Reversed from the start, then a calm line flips it back right before the longest gap.",
-            "mechanic": "control_rule",
-            "tags": ["controls", "reverse", "timing", "reading", "repeat"],
-            "par": 8.0, "deaths": (2, 4), "naive_dies": False,
-            "solution": ["to 740", "dir 0", "wait 6", "dir l", "hop 14", "to 620", "dir 0", "wait 6", "dir l", "hop 14", "to 500", "dir 0", "wait 6", "dir l", "hop 14", "to 296", "dir 0", "wait 6", "dir l", "hop", "to 87"],
-        },
-    },
-    # S03 Jump Switch — the jump button is remapped: each press sinks rows 1–3 for 1.0 s instead
-    # of jumping. Row 4 is not linked; after the green line the jump works again for it.
-    {
-        "spawn": v(60, 288),
-        "solids": [tr(0, 12, 35, 4)],
-        "nodes": [
-            ("trap", "Remap", {"script": "control_rule", "jump_mode": JUMP_REMAP,
-                               "remap_targets": [Path("../Row1"), Path("../Row2"), Path("../Row3")]}),
-            row("Row1", 8, 2),
-            row("Row2", 13, 3),
-            row("Row3", 19, 2),
-            ("spikes", "Row4", {"position": v(624, 276), "count": 2}),
-            line("Calm", tr(23.5, 8, 1, 4), GREEN, fire_jump_mode=JUMP_NORMAL),
-            ("exit", "Exit", {"position": v(783, 288)}),
+            rule("Mirror", reverse_x=True),
+            spikes_up("Sp", 912, 480, 2),
+            ("exit", "Exit", {"position": v(1176, 432)}),
         ],
         "def": {
             "difficulty": 4,
-            "goal": "The jump button moves the room: press to sink the linked rows, but the last row is not linked.",
+            "goal": "Reversed from the first frame: the first press walks Nib off his pillar; mirror every input.",
             "mechanic": "control_rule",
-            "tags": ["controls", "remap", "timing", "reading", "inversion"],
-            "par": 9.0, "deaths": (2, 5), "naive_dies": True,
-            "solution": ["to 160", "dir 0", "jump 4", "wait 16", "dir r", "to 290", "dir 0", "wait 40", "jump 4", "wait 16", "dir r", "to 430", "dir 0", "wait 40", "jump 4", "wait 16", "dir r", "to 590", "dir 0", "wait 6", "dir r", "hop", "to 783"],
+            "tags": ["controls", "reverse", "first_contact", "direction_reversal", "precision_jump"],
+            "par": 7.0, "deaths": (1, 3), "naive_dies": True,
+            "solution": ["to 650", "dir r", "hop", "to 870", "dir r", "hop", "to 1070", "dir r", "hop", "to 1176"],
         },
     },
-    # S04 Spring Legs — gold lines make the jump 1.5× (apex 175 pt), a green line on the wall puts
-    # it back. The last gold line sits under the spiked ceiling: walk out before springing. (Line at
-    # tile 25, half a tile left of the board, so a spring right after it really reaches the spikes.)
+    # 005·2 Off-beat — travel left, reversed. Sets 1–2 on a steady beat; a grounded flip line at 744 restores
+    # normal controls with the 8 f flip lock (W01-002), so a held key slides Nib back toward set 2; set 3 comes
+    # one beat late.
     {
-        "spawn": v(48, 288),
-        "solids": [tr(0, 12, 12, 4), tr(12, 6, 4, 10), tr(16, 12, 3, 4), tr(21, 12, 2, 4), tr(25, 12, 10, 4),
-                   tr(16, 0, 12, 4), tr(30, 6, 5, 1)],
+        "spawn": v(1176, 576), "kill_y": KILL_Y, "props": ref_props(),
+        "solids": walls() + [ground(48, 1200)],
         "nodes": [
-            ("spikes", "CeilingSpikes", {"position": v(384, 96), "count": 12, "direction": "d"}),
-            line("Spring1", tr(6.5, 8, 1, 4), GOLD, fire_jump_scale=1.5),
-            line("Calm", tr(14, 2.5, 1, 3.5), GREEN, fire_jump_scale=1.0),
-            line("Spring2", tr(25, 8, 1, 4), GOLD, fire_jump_scale=1.5),
-            ("trap", "Legs", {"script": "control_rule"}),
-            ("exit", "Exit", {"position": v(783, 144)}),
-        ],
-        "def": {
-            "difficulty": 4,
-            "goal": "Track the jump strength: a spring jump clears the wall but kills under the spiked ceiling.",
-            "mechanic": "control_rule",
-            "tags": ["controls", "jump_strength", "low_ceiling", "reading", "inversion", "commit_late"],
-            "par": 10.0, "deaths": (2, 5), "naive_dies": False,
-            "solution": ["to 230", "dir 0", "wait 6", "dir r", "hop", "to 395", "dir 0", "grounded", "wait 6", "to 440", "dir 0", "wait 6", "dir r", "hop 10", "to 540", "dir 0", "wait 6", "dir r", "hop 10", "to 680", "dir 0", "wait 6", "dir r", "hop", "to 783"],
-        },
-    },
-    # S05 Flip Lines — four blue lines each swap left/right once per life and reverse the current
-    # speed (a short back-slide). F3 is under a spiked ceiling (walk), F4 hangs in mid-air.
-    {
-        "spawn": v(48, 288),
-        "solids": [tr(0, 12, 9, 4), tr(11, 10, 5, 6), tr(18, 8, 5, 8), tr(18, 0, 3, 4), tr(26, 8, 3, 8),
-                   tr(31, 8, 4, 8)],
-        "nodes": [
-            ("spikes", "CeilingSpikes", {"position": v(432, 96), "count": 3, "direction": "d"}),
-            ("trap", "Flips", {"script": "control_rule", "flip_velocity": True, "line_color": BLUE, "line_style": DASHED,
-                               "toggle_triggers": [tr(5.6, 8, 0.8, 4), tr(13.6, 6, 0.8, 4), tr(19.1, 5, 0.8, 3),
-                                                   tr(29.5, 4, 0.8, 4)]}),
-            ("exit", "Exit", {"position": v(807, 192)}),
+            # R3: the card's line at 744 is a grounded strip ending at 730: the 8 f lock (≈ 33 pt) from 742 stops
+            # Nib at 775, 5 pt short of S2, so a player who lets go survives and one still holding runs into it.
+            rule("Reversed", reverse_x=True, toggle_triggers=[r(600, 552, 130, 24)], toggle_require="grounded",
+                 flip_velocity=True),
+            spikes_up("S1", 984, 576, 2),
+            spikes_up("S2", 792, 576, 2),
+            spikes_up("S3", 552, 576, 2),
+            spikes_up("S4", 360, 576, 2),
+            ("exit", "Exit", {"position": v(120, 576)}),
         ],
         "def": {
             "difficulty": 5,
-            "goal": "Finale: four flip lines, one under spikes and one in mid-air; re-read the cue at every line.",
+            "goal": "Reversed, then an unmarked line flips it back: a held key slides Nib home, and set 3 is off the beat.",
             "mechanic": "control_rule",
-            "tags": ["controls", "reverse", "finale", "combination", "reading", "momentum"],
-            "par": 12.0, "deaths": (3, 8), "naive_dies": False,
-            "solution": ["to 190", "dir 0", "wait 6", "dir r", "hop", "to 360", "dir 0", "wait 6", "dir r", "hop",
-                         "to 540", "dir 0", "wait 6", "dir r", "hop", "to 670", "dir 0", "wait 6", "dir r", "hop",
-                         "to 807"],
+            "tags": ["controls", "reverse", "direction_reversal", "timing", "inversion", "repeat"],
+            "par": 8.0, "deaths": (1, 3), "naive_dies": False,  # a raw held run goes the wrong way, into a wall
+            "solution": ["to 1080", "dir l", "hop", "to 890", "dir l", "hop", "to 650", "dir l", "hop", "to 458",
+                         "dir l", "hop", "to 120"],
+        },
+    },
+    # 005·3 Jump Switch — travel right, reversed. The jump button never lifts Nib before x 1056: each press
+    # sinks every row 0.15 s later for 0.5 s (presses during a sink do nothing). R4 rises when the third
+    # press's rows come back; past the unmarked line at 1056 the button jumps again, for the 48 pit.
+    {
+        "spawn": v(120, 576), "kill_y": KILL_Y, "props": ref_props(),
+        "solids": walls() + [ground(48, 1056), ground(1152, 96)],
+        "nodes": [
+            rule("Remap", reverse_x=True, jump_mode=REMAP,
+                 remap_targets=[Path("../R1"), Path("../R2"), Path("../R3")]),
+            sink_row("R1", 336),
+            sink_row("R2", 576),
+            sink_row("R3", 816),
+            sink_row("R4", 1008, start_hidden=True, emerge_after_fires=3, fire_with=Path("../R1")),
+            line("JumpBack", r(1056, 500, 4, 76), fire_jump_mode=NORMAL),
+            ("exit", "Exit", {"position": v(1200, 576)}),
+        ],
+        "def": {
+            "difficulty": 5,
+            "goal": "The jump button sinks the rows; a fourth row appears late, and the jump silently comes back for the pit.",
+            "mechanic": "control_rule",
+            "tags": ["controls", "reverse", "remap", "timing", "inversion", "reading"],
+            "par": 9.0, "deaths": (2, 4), "naive_dies": False,  # a raw held run goes the wrong way, into a wall
+            "solution": ["to 250", "jump 2", "to 490", "jump 2", "to 727", "jump 2", "to 925", "jump 2", "to 1100", "dir r",
+                         "hop", "to 1200"],
+        },
+    },
+    # 005·4 Spring Legs — travel right. Unmarked one-shot lines: 336 super jump on (feet +181, it bumps the 360
+    # roof), 672 normal, 912 super again. Zone 1: bump inside the 72 pt roof gap over f1; zone 2: a normal hop
+    # over f2; zone 3: a super jump from the pit edge (144 pit, roof 216).
+    {
+        "spawn": v(120, 576), "kill_y": KILL_Y, "props": ref_props(),
+        "solids": walls() + [ground(48, 912), ground(1104, 144), r(48, 0, 288, 504), r(336, 0, 624, 360),
+                             r(960, 0, 288, 216)],
+        "nodes": [
+            rule("Legs"),
+            line("L1", r(334, 504, 4, 72), fire_jump_scale=SUPER),
+            line("L2", r(670, 360, 4, 216), fire_jump_scale=1.0),
+            line("L3", r(910, 360, 4, 216), fire_jump_scale=SUPER),
+            spikes_down("c1", 384, 360, 6),
+            spikes_down("c2", 600, 360, 3),
+            spikes_down("c3", 888, 360, 3),
+            spikes_up("f1", 528, 576, 2),
+            spikes_up("f2", 768, 576, 2),
+            ("exit", "Exit", {"position": v(1176, 576)}),
+        ],
+        "def": {
+            "difficulty": 4,
+            "goal": "Breather: unmarked lines switch the jump between super and normal; pick the right jump for each zone.",
+            "mechanic": "control_rule",
+            "tags": ["controls", "jump_strength", "low_ceiling", "reading", "breather", "precision_jump"],
+            "par": 8.0, "deaths": (1, 3), "naive_dies": True,
+            "solution": ["to 476", "dir r", "hop", "to 735", "dir r", "hop", "to 940", "dir r", "hop", "to 1176"],
+        },
+    },
+    # 005·5 Flip Lines — travel right, reversed. Grounded one-shot flip lines on the far edges of shafts 1, 2
+    # and 4 (none after shaft 3): R → N → R → R → N, each with the 8 f flip lock (W01-002). Every landing past
+    # a shaft crosses its line, so the sequence is deterministic.
+    {
+        "spawn": v(120, 576), "kill_y": KILL_Y, "props": ref_props(),
+        "solids": walls() + [ground(48, 288), ground(384, 144), ground(576, 144), ground(768, 144),
+                             ground(960, 288)],
+        "nodes": [
+            rule("Flips", reverse_x=True, flip_velocity=True, toggle_require="grounded",
+                 toggle_triggers=[flip_floor(384, 528), flip_floor(576, 720), flip_floor(960, 1104)]),
+            ("exit", "Exit", {"position": v(1176, 576)}),
+        ],
+        "def": {
+            "difficulty": 6,
+            "goal": "Finale: unmarked lines flip the controls after shafts 1, 2 and 4 but not 3; test the direction after every landing.",
+            "mechanic": "control_rule",
+            "tags": ["controls", "reverse", "finale", "direction_reversal", "stop_and_look", "memory"],
+            "par": 10.0, "deaths": (2, 4), "naive_dies": False,  # a raw held run goes the wrong way, into a wall
+            "solution": ["to 320", "dir r", "hop", "to 510", "dir r", "hop", "to 700", "dir r", "hop", "to 895", "dir r", "hop",
+                         "to 1176"],
         },
     },
 ]

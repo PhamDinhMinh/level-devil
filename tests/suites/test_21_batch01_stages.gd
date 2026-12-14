@@ -104,23 +104,29 @@ const WRONG := {
 		["jump off the first hill for the ember", ["to 170", "dir r", "hop", "to 280", "dir r", "hop", "to 1176"], []],
 		["rest after the line", ["to 170", "dir r", "hop", "to 300", "dir 0", "grounded", "to 318", "dir r", "hop", "dir 0", "wait 6", "to 466", "dir 0", "wait 10", "dir r", "wait 2", "dir 0", "wait 14", "grounded", "dir r", "hop", "dir 0", "wait 2", "dir r", "hop", "dir 0", "wait 400"], ["E0"]],
 	],
+	# R3 (R2.1 Level 005, board 50). `press` holds the raw button: a player who keeps the old mapping.
 	"l005_s01": [
-		["correct mid-air in the old direction over the pit", ["to 340", "dir 0", "wait 6", "dir r", "jump 30", "press r", "wait 90"], []],
+		["press right on the pillar", ["press r", "wait 60"], []],
+		["normal hands for the gap", ["to 650", "press r", "jump 30", "wait 60"], []],
 	],
 	"l005_s02": [
-		["jump the last gap on the old beat from the middle", ["to 740", "dir 0", "wait 6", "dir l", "hop 14", "to 620", "dir 0", "wait 6", "dir l", "hop 14", "to 500", "dir 0", "wait 6", "dir l", "hop 14", "to 360", "dir 0", "wait 6", "dir l", "hop 14", "wait 30"], []],
+		["keep holding the old key after the line", ["to 1080", "dir l", "hop", "to 890", "dir l", "hop", "press r", "wait 60"], []],
+		["jump set 3 on the old beat", ["to 1080", "dir l", "hop", "to 890", "dir l", "hop", "to 700", "dir l", "hop", "to 120"], []],
 	],
 	"l005_s03": [
-		["try to jump the first row", ["to 170", "dir r", "jump 30", "to 260"], ["Row1", "Row2", "Row3"]],
-		["press too early and arrive as the rows come back", ["to 100", "dir 0", "jump 4", "dir r", "to 500"], ["Row1", "Row2", "Row3"]],
+		["hold run into the first row", ["to 1200"], []],
+		["press as the row is reached", ["to 300", "jump 2", "to 1200"], ["R1"]],
+		["no fourth press for the late row", ["to 250", "jump 2", "to 490", "jump 2", "to 727", "jump 2", "to 1100", "dir r", "hop", "to 1200"], ["R1"]],
+		["walk into the pit after the line", ["to 250", "jump 2", "to 490", "jump 2", "to 727", "jump 2", "to 925", "jump 2", "to 1200"], ["R1", "JumpBack"]],
 	],
 	"l005_s04": [
-		["spring right after the last gold line", ["to 230", "dir 0", "wait 6", "dir r", "hop", "to 395", "dir 0", "grounded", "wait 6", "to 440", "dir 0", "wait 6", "dir r", "hop 10", "to 540", "dir 0", "wait 6", "dir r", "hop 10", "to 615", "dir 0", "wait 4", "dir r", "hop"], []],
-		["spring off the wall before the green line", ["to 230", "dir 0", "wait 6", "dir r", "hop", "to 330", "dir 0", "wait 6", "dir r", "hop", "wait 30"], []],
+		["super jump into the roof spikes", ["to 420", "dir r", "hop", "to 1176"], ["L1"]],
+		["super jump in zone 2 out of habit", ["to 476", "dir r", "hop", "to 860", "dir r", "hop", "to 1176"], ["L1"]],
+		["walk into the pit", ["to 476", "dir r", "hop", "to 735", "dir r", "hop", "to 1176"], ["L1", "L2", "L3"]],
 	],
 	"l005_s05": [
-		["jump on the spiked platform", ["to 190", "dir 0", "wait 6", "dir r", "hop", "to 360", "dir 0", "wait 6", "dir r", "hop", "to 465", "dir 0", "wait 6", "hop", "wait 30"], []],
-		["no correction after the mid-air line", ["to 190", "dir 0", "wait 6", "dir r", "hop", "to 360", "dir 0", "wait 6", "dir r", "hop", "to 540", "dir 0", "wait 6", "dir r", "hop", "to 670", "dir 0", "wait 6", "press l", "jump 30", "wait 90"], []],
+		["keep the first key after shaft 1", ["to 320", "dir r", "hop", "press l", "wait 60"], []],
+		["expect a flip after shaft 3", ["to 320", "dir r", "hop", "to 510", "dir r", "hop", "to 700", "dir r", "hop", "press r", "wait 60"], []],
 	],
 }
 
@@ -223,8 +229,11 @@ func test_hud_rule_catches_a_covered_door() -> void:
 ## Level 005 rule lines (M7 readability fix): colour is never the only cue. Every drawn line has a
 ## pattern; one colour always uses the same pattern and two colours never share one, across the
 ## whole level, so the five stages teach one consistent language.
-func test_rule_lines_never_rely_on_colour_alone() -> void:
-	var style_of := {}     # colour html → LineStyle
+## R2.1 Level 005 (cards 005·1–005·5): every rule line is unmarked and no badge is shown, even after
+## deaths (R2.0 user decision). The drawn-line patterns (ControlRule.LineStyle) stay in the engine for a
+## stage that opts in with lines_after_deaths ≥ 0; none in World 01 does.
+func test_level_005_rule_lines_are_unmarked() -> void:
+	var rules := 0
 	var lines := 0
 	for i in range(1, 6):
 		var st: Stage = (load("res://scenes/stages/l005/s%02d.tscn" % i) as PackedScene).instantiate()
@@ -232,21 +241,16 @@ func test_rule_lines_never_rely_on_colour_alone() -> void:
 		while not stack.is_empty():
 			var n: Node = stack.pop_back()
 			stack.append_array(n.get_children())
-			if n is ControlRule and (n as ControlRule).line_color.a > 0.0:
+			if n is ControlRule:
 				var cr := n as ControlRule
-				var key := cr.line_color.to_html(false)
+				rules += 1
 				lines += cr.toggle_triggers.size() + (1 if cr.trigger_rect.size != Vector2.ZERO else 0)
-				if style_of.has(key):
-					eq(cr.line_style, style_of[key], "L005 s%02d %s: same pattern as other %s lines" % [i, cr.name, key])
-				else:
-					style_of[key] = cr.line_style
+				eq(cr.line_color.a, 0.0, "L005 s%02d %s: no line colour" % [i, cr.name])
+				eq(cr.lines_after_deaths, -1, "L005 s%02d %s: lines never drawn" % [i, cr.name])
+				eq(cr.cue_after_deaths, -1, "L005 s%02d %s: badge never shown" % [i, cr.name])
 		st.free()
-	check(lines >= 10, "all L005 rule lines found", lines)
-	eq(style_of.size(), 3, "three line colours (mirror / flip, calm, spring)")
-	var styles := {}
-	for k in style_of:
-		styles[style_of[k]] = true
-	eq(styles.size(), style_of.size(), "every colour has its own pattern %s" % str(style_of))
+	check(rules >= 9, "all L005 rules found", rules)
+	check(lines >= 8, "all L005 rule lines found", lines)
 
 
 func test_reachability_follows_block_carries() -> void:
