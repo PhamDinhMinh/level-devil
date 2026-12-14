@@ -574,6 +574,8 @@ Lifetime counters in the save (`deaths` per level: 82, 176, 42, 17, 22) include 
 
 ### 7.1 Movement (needs the user's decision; changes global physics)
 
+> **Update (R1.1, 2026-12-14):** the user did not approve P-A as is. [WORLD_01_GAMEPLAY_SCALE_AND_PHYSICS_REPORT.md](WORLD_01_GAMEPLAY_SCALE_AND_PHYSICS_REPORT.md) re-measures the reference and proposes **P-S**, which confirms P-A's arc but adds acceleration, turnaround, jump cut, coyote time and buffer, collision sync, geometry, trap-speed and camera rules.
+
 | Option | What changes | Effect | Cost |
 |---|---|---|---|
 | **P-A · Match the reference in Nib units (recommended)** | Apex ≈ 1.6 Nib heights = **62 pt**; air time **≈ 0.46 s** (gravity ≈ 2340 pt/s², jump velocity ≈ −540 pt/s); run **≈ 230–245 pt/s**; running jump ≈ 110 pt (≈ 4.6 tiles); coyote and buffer unchanged | The quick, tense hop of the reference; less "think in the air"; less reaction time for proximity traps. Hazards and gaps are then sized in "reference tiles" (2 of our tiles) | `PlayerTuning`, the physics suite, all 25 stages re-validated (bot scripts and windows), Pencil boards re-annotated. Nib's sprite, size and hitbox stay unchanged (user rule) |

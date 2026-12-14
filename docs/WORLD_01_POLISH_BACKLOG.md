@@ -2,6 +2,8 @@
 
 Open gameplay, design-sync and technical items found while building World 01. Created at the Phase 4.1 closeout (2026-12-11) from [PHASE_4_1_IMPLEMENTATION_REPORT.md](PHASE_4_1_IMPLEMENTATION_REPORT.md) §6 and [PHASE_4_1_PERFORMANCE_REPORT.md](PHASE_4_1_PERFORMANCE_REPORT.md).
 
+**Phase 4.1.1 R1.1 (2026-12-14):** [WORLD_01_GAMEPLAY_SCALE_AND_PHYSICS_REPORT.md](WORLD_01_GAMEPLAY_SCALE_AND_PHYSICS_REPORT.md) proposes the fix route for W01-011 (HOLE-02): a collider synced to the visible body (24 × 36) and spike hazards synced to the art. It changes no code yet; the items below stay open until R1.2 and R1.3.
+
 **Phase 4.1.1 (2026-12-14):** the difficulty audit ([WORLD_01_BATCH_01_DIFFICULTY_AUDIT.md](WORLD_01_BATCH_01_DIFFICULTY_AUDIT.md) §4):
 - adds W01-010 … W01-013;
 - proposes closing W01-001 (the narrow windows are now wanted) and W01-003 without changes.
