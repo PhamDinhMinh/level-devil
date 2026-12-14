@@ -1,5 +1,14 @@
 # Difficulty System (D1–D7)
 
+> **Under review (Phase 4.1.1, 2026-12-14).** The user found Batch 01 much easier than the reference. [WORLD_01_BATCH_01_DIFFICULTY_AUDIT.md](WORLD_01_BATCH_01_DIFFICULTY_AUDIT.md) §3.4 and §8 propose changes to these rules:
+> - tier windows;
+> - the one-tier step rule;
+> - chase speed;
+> - the surprise budget and the warning / memory policy;
+> - a new curve for Level 001–020 that is never below the reference.
+>
+> The rules below stay in force until the user approves the audit. Do not use them to design new content in the meantime.
+
 Every stage gets a difficulty tier in `StageDef.difficulty`.
 
 - **Designers** set it, against the criteria below.
