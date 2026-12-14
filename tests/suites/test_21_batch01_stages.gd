@@ -80,21 +80,29 @@ const WRONG := {
 		["jump the shaft from the strip at once", ["to 790", "dir l", "hop", "to 410", "dir l", "hop", "to 120"], ["Wall", "Pillar"]],
 		["second jump too soon after the bait", ["to 790", "dir l", "hop", "to 410", "dir 0", "grounded", "hop", "dir 0", "wait 4", "dir l", "hop", "to 120"], ["Pillar"]],
 	],
+	# R3 (R2.1 Level 004, board 50)
 	"l004_s01": [
-		["land under the floating embers", ["to 470", "dir 0", "wait 90"], ["Overhang"]],
+		["hold run along the trail", ["to 1176"], ["H1"]],
+		["jump early and land on H1", ["to 530", "dir r", "hop", "to 1176"], ["H1"]],
+		["jump for the floating embers", ["to 612", "dir r", "hop", "to 760", "dir r", "hop", "to 1176"], ["H1", "L2"]],
 	],
 	"l004_s02": [
-		["stop on the first stone to look back", ["to 690", "dir l", "hop 10", "dir 0", "wait 150"], []],
-		["stop on the second stone", ["to 690", "dir l", "hop 10", "to 600", "dir l", "hop 10", "to 504", "dir 0", "wait 120"], []],
+		["stop on the bridge", ["to 250", "dir r", "hop", "to 400", "dir 0", "wait 120"], ["A1"]],
+		["walk on over the decoy ember", ["to 250", "dir r", "hop", "to 1176"], ["A1"]],
+		["walk off the end of the bridge", ["to 250", "dir r", "hop", "to 528", "dir r", "hop", "to 1176"], ["A1", "E"]],
 	],
 	"l004_s03": [
-		["jump for the second ember like the first", ["to 180", "dir 0", "hop", "to 516", "dir 0", "hop", "wait 60"], ["Slab"]],
+		["hold run into the honest hole", ["to 1176"], []],
+		["jump for the raised ember", ["to 410", "dir r", "hop", "to 740", "dir r", "hop", "to 1176"], ["Slab"]],
 	],
 	"l004_s04": [
-		["jump to the last ember out of habit", ["to 250", "dir r", "hop 10", "to 350", "dir 0", "wait 8", "dir r", "hop 14", "to 432", "dir 0", "wait 8", "dir l", "hop 24", "to 336", "dir 0", "wait 50", "dir r", "hop 24", "dir r", "wait 40"], []],
+		["full jump from the ledge", ["to 266", "dir r", "hop", "to 1176"], []],
+		["stop on the third stone", ["to 266", "dir r", "jump 3", "wait 14", "dir 0", "grounded", "to 376", "dir r", "jump 3", "wait 18", "dir 0", "grounded", "to 494", "dir r", "hop", "to 630", "dir 0", "wait 60"], ["S3"]],
+		["short hop to the last ember's old place", ["to 266", "dir r", "jump 3", "wait 14", "dir 0", "grounded", "to 376", "dir r", "jump 3", "wait 18", "dir 0", "grounded", "to 494", "dir r", "hop", "to 640", "dir r", "jump 3", "wait 10", "dir 0", "wait 60"], ["S3", "S4"]],
 	],
 	"l004_s05": [
-		["walk into the switch ember, then climb as usual", ["to 100", "dir 0", "wait 4", "dir r", "hop", "to 216", "dir 0", "wait 8", "dir r", "hop", "to 340", "dir 0", "wait 8", "dir r", "hop 24", "to 456", "dir 0", "wait 8", "dir r", "hop", "to 588", "dir 0", "wait 8", "dir r", "hop 14", "to 783"], []],
+		["jump off the first hill for the ember", ["to 170", "dir r", "hop", "to 280", "dir r", "hop", "to 1176"], []],
+		["rest after the line", ["to 170", "dir r", "hop", "to 300", "dir 0", "grounded", "to 318", "dir r", "hop", "dir 0", "wait 6", "to 466", "dir 0", "wait 10", "dir r", "wait 2", "dir 0", "wait 14", "grounded", "dir r", "hop", "dir 0", "wait 2", "dir r", "hop", "dir 0", "wait 400"], ["E0"]],
 	],
 	"l005_s01": [
 		["correct mid-air in the old direction over the pit", ["to 340", "dir 0", "wait 6", "dir r", "jump 30", "press r", "wait 90"], []],

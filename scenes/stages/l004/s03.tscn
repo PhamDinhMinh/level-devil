@@ -3,45 +3,95 @@
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
 [ext_resource type="Script" path="res://traps/pickup.gd" id="3"]
-[ext_resource type="Script" path="res://traps/falling_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
 [ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
 
 [node name="Stage03" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l004_s03"
-spawn_point = Vector2(60, 216)
+spawn_point = Vector2(120, 576)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 216, 288, 168), Rect2(288, 264, 552, 120), Rect2(0, 0, 840, 96)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 384, 144), Rect2(480, 576, 768, 144), Rect2(48, 0, 624, 336), Rect2(672, 0, 192, 312), Rect2(864, 0, 384, 336)])
 
-[node name="Ember1" type="Node2D" parent="."]
+[node name="t528" type="Node2D" parent="."]
 script = ExtResource("3")
-pos = Vector2(180, 166)
-trap_id = &"l004_s03_ember1"
+pos = Vector2(528, 560)
+trap_id = &"l004_s03_t528"
+
+[node name="t576" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(576, 560)
+trap_id = &"l004_s03_t576"
+
+[node name="t624" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(624, 560)
+trap_id = &"l004_s03_t624"
+
+[node name="t672" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(672, 560)
+trap_id = &"l004_s03_t672"
+
+[node name="t720" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(720, 560)
+trap_id = &"l004_s03_t720"
+
+[node name="t816" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(816, 560)
+trap_id = &"l004_s03_t816"
+
+[node name="t864" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(864, 560)
+trap_id = &"l004_s03_t864"
+
+[node name="t912" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(912, 560)
+trap_id = &"l004_s03_t912"
+
+[node name="t960" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(960, 560)
+trap_id = &"l004_s03_t960"
+
+[node name="t1008" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(1008, 560)
+trap_id = &"l004_s03_t1008"
+
+[node name="raised" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(768, 500)
+trap_id = &"l004_s03_raised"
 
 [node name="Slab" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(456, 96, 96, 48)
-land_y = 264
-trigger_rect = Rect2(408, 192, 168, 72)
-zone_require = 3
-shake_time = 0.25
+block_rect = Rect2(672, 312, 192, 24)
 stone = false
-solid_after = true
-memory_mark = true
+trigger_rect = Rect2(684, 400, 168, 176)
+zone_require = 3
+steps = Array[Dictionary]([{
+"to": Vector2(0, 240),
+"time": 0.12,
+"transient": true
+}, {
+"to": Vector2(0, 0),
+"time": 0.4,
+"wait": 1
+}])
 trap_id = &"l004_s03_slab"
 
-[node name="Ember2" type="Node2D" parent="."]
-script = ExtResource("3")
-pos = Vector2(516, 208)
-trap_id = &"l004_s03_ember2"
-
-[node name="Ember3" type="Node2D" parent="."]
-script = ExtResource("3")
-pos = Vector2(684, 254)
-trap_id = &"l004_s03_ember3"
-
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(783, 264)
+position = Vector2(1176, 576)
 script = ExtResource("5")

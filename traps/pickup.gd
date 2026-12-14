@@ -37,6 +37,9 @@ signal collected(pickup: Pickup)
 @export var cure_with: NodePath
 @export var color := Color("#F2A516")   ## gp-pickup (Bright Hills ember).
 @export var hazard_color := Color("#FF5A4E")
+## R3 (004·5): a hazard ember keeps the collect look (no colour change, no cross); the danger is
+## learned, not shown.
+@export var disguise := false
 
 var current_kind: Kind = Kind.COLLECT
 var is_collected := false
@@ -96,11 +99,12 @@ func _sync_look() -> void:
 
 
 func _draw_dot() -> void:
-	var c := hazard_color if current_kind == Kind.HAZARD else color
+	var shown_hazard := current_kind == Kind.HAZARD and not disguise
+	var c := hazard_color if shown_hazard else color
 	_dot.draw_circle(Vector2.ZERO, radius, c)
 	# Ink edge: the ember alone is only 1.6 : 1 on the sky (board 46).
 	_dot.draw_arc(Vector2.ZERO, radius - 1.0, 0.0, TAU, 20, UiTheme.C.gp_pickup_edge, 2.0)
-	if current_kind == Kind.HAZARD:
+	if shown_hazard:
 		# Flat "danger" mark: a dark cross, readable at a glance and without colour.
 		var k := radius * 0.5
 		_dot.draw_line(Vector2(-k, -k), Vector2(k, k), UiTheme.C.gp_hazard, 2.0)

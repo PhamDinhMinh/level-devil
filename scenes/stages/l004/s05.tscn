@@ -1,92 +1,112 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
-[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
-[ext_resource type="Script" path="res://traps/pickup.gd" id="4"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+[ext_resource type="Script" path="res://traps/pickup.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="4"]
 
 [node name="Stage05" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l004_s05"
-spawn_point = Vector2(24, 288)
+spawn_point = Vector2(120, 528)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 288, 144, 96), Rect2(144, 360, 528, 24), Rect2(192, 240, 72, 144), Rect2(312, 192, 72, 192), Rect2(432, 192, 72, 192), Rect2(552, 144, 72, 240), Rect2(672, 144, 168, 240)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 528, 144, 192), Rect2(192, 480, 96, 240), Rect2(288, 576, 96, 144), Rect2(384, 528, 96, 192), Rect2(480, 576, 96, 144), Rect2(576, 528, 48, 192), Rect2(624, 480, 48, 240), Rect2(672, 576, 96, 144), Rect2(768, 528, 48, 192), Rect2(816, 480, 48, 240), Rect2(864, 432, 48, 288), Rect2(912, 384, 48, 336), Rect2(960, 576, 288, 144)])
 
-[node name="PitSpikes" type="Node2D" parent="."]
-position = Vector2(144, 348)
+[node name="E0" type="Node2D" parent="."]
 script = ExtResource("3")
-count = 22
-
-[node name="Switch" type="Node2D" parent="."]
-script = ExtResource("4")
-pos = Vector2(84, 276)
-fire_on_collect = true
-trap_id = &"l004_s05_switch"
-
-[node name="Cure" type="Node2D" parent="."]
-script = ExtResource("4")
-pos = Vector2(588, 136)
-fire_on_collect = true
-trap_id = &"l004_s05_cure"
-
-[node name="Lane1" type="Node2D" parent="."]
-script = ExtResource("4")
-pos = Vector2(300, 214)
+pos = Vector2(336, 410)
+kind = 1
+disguise = true
 on_fire = 4
-drift_hazard = true
-drift_velocity = Vector2(-80, 0)
-wrap_rect = Rect2(0, 0, 840, 384)
-fire_with = NodePath("../Switch")
-cure_with = NodePath("../Cure")
-trap_id = &"l004_s05_lane1"
+drift_velocity = Vector2(70, 0)
+wrap_rect = Rect2(48, 0, 1200, 720)
+trigger_rect = Rect2(624, 420, 48, 60)
+trap_id = &"l004_s05_e0"
 
-[node name="Lane2a" type="Node2D" parent="."]
-script = ExtResource("4")
-pos = Vector2(420, 170)
+[node name="E1" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(352, 568)
+kind = 1
+disguise = true
 on_fire = 4
-drift_hazard = true
-drift_velocity = Vector2(100, 0)
-wrap_rect = Rect2(0, 0, 840, 384)
-fire_with = NodePath("../Switch")
-cure_with = NodePath("../Cure")
-trap_id = &"l004_s05_lane2a"
+drift_velocity = Vector2(70, 0)
+wrap_rect = Rect2(48, 0, 1200, 720)
+fire_with = NodePath("../E0")
+trap_id = &"l004_s05_e1"
 
-[node name="Lane2b" type="Node2D" parent="."]
-script = ExtResource("4")
-pos = Vector2(540, 170)
+[node name="E2" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(528, 458)
+kind = 1
+disguise = true
 on_fire = 4
-drift_hazard = true
-drift_velocity = Vector2(100, 0)
-wrap_rect = Rect2(0, 0, 840, 384)
-fire_with = NodePath("../Switch")
-cure_with = NodePath("../Cure")
-trap_id = &"l004_s05_lane2b"
+drift_velocity = Vector2(70, 0)
+wrap_rect = Rect2(48, 0, 1200, 720)
+fire_with = NodePath("../E0")
+trap_id = &"l004_s05_e2"
 
-[node name="Lane3a" type="Node2D" parent="."]
-script = ExtResource("4")
-pos = Vector2(660, 116)
+[node name="E3" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(536, 568)
+kind = 1
+disguise = true
 on_fire = 4
-drift_hazard = true
-drift_velocity = Vector2(-60, 0)
-wrap_rect = Rect2(0, 0, 840, 384)
-fire_with = NodePath("../Switch")
-cure_with = NodePath("../Cure")
-trap_id = &"l004_s05_lane3a"
+drift_velocity = Vector2(70, 0)
+wrap_rect = Rect2(48, 0, 1200, 720)
+fire_with = NodePath("../E0")
+trap_id = &"l004_s05_e3"
 
-[node name="Lane3b" type="Node2D" parent="."]
-script = ExtResource("4")
-pos = Vector2(732, 132)
+[node name="E4" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(720, 410)
+kind = 1
+disguise = true
 on_fire = 4
-drift_hazard = true
-drift_velocity = Vector2(-60, 0)
-wrap_rect = Rect2(0, 0, 840, 384)
-fire_with = NodePath("../Switch")
-cure_with = NodePath("../Cure")
-trap_id = &"l004_s05_lane3b"
+drift_velocity = Vector2(70, 0)
+wrap_rect = Rect2(48, 0, 1200, 720)
+fire_with = NodePath("../E0")
+trap_id = &"l004_s05_e4"
+
+[node name="E5" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(736, 568)
+kind = 1
+disguise = true
+on_fire = 4
+drift_velocity = Vector2(70, 0)
+wrap_rect = Rect2(48, 0, 1200, 720)
+fire_with = NodePath("../E0")
+trap_id = &"l004_s05_e5"
+
+[node name="E6" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(1040, 470)
+kind = 1
+disguise = true
+on_fire = 4
+drift_velocity = Vector2(70, 0)
+wrap_rect = Rect2(48, 0, 1200, 720)
+fire_with = NodePath("../E0")
+trap_id = &"l004_s05_e6"
+
+[node name="E7" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(1100, 568)
+kind = 1
+disguise = true
+on_fire = 4
+drift_velocity = Vector2(70, 0)
+wrap_rect = Rect2(48, 0, 1200, 720)
+fire_with = NodePath("../E0")
+trap_id = &"l004_s05_e7"
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(783, 144)
-script = ExtResource("5")
+position = Vector2(1176, 576)
+script = ExtResource("4")
