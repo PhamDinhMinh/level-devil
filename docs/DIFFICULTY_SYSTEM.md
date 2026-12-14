@@ -89,6 +89,8 @@ These are design tiers, waiting at the Design Gate. R3 checks them with the bot 
 
 Two stages are flagged for R3. In 002·3 (crawler window 6–7 f) and 002·4 (wave margin 6 f), the window must reach the D4 floor of 7 f. If it cannot, the stage is re-tiered as D5.
 
+**R3 result (2026-12-14).** Both flagged stages reached the D4 floor and stay D4: 002·3 crawler 10.8 f; 002·4 a stall of 8 f survives, 10 f dies. 003·4's dodge band is 11 f (≥ 8 f, provisional; verify on the phone). Every R3 stage meets its tier floor (D1–D3 8 f, D4 7 f, D5 6 f, D6 5 f); the narrowest are 004·5 6 f (D6), 004·4 7 f (D5) and 005·3 8 f (D5). Table per stage: [WORLD_01_BATCH_01_R3_TEST_REPORT.md](WORLD_01_BATCH_01_R3_TEST_REPORT.md) §3. The tiers stay design tiers until the user's play (R4).
+
 ## Estimator (`core/validation/difficulty_estimator.gd`)
 
 The tier starts at 1 and gains:
@@ -106,7 +108,7 @@ The result is clamped to 1–7 and is deliberately coarse. If the declared tier 
 
 Legacy Level 001 (Phase 4.1 build; bot, fixed step): s01 D1/D1 · s02 D2/D1 · s03 D2/D1 · s04 D3/D3 · s05 D3/D4. These stages are superseded by the R2.1 designs (D3/D3/D3/D4/D4). The estimates are re-run when R3 builds them.
 
-The estimator was calibrated on the legacy physics. It is re-checked on P-S2 stages in R3; until then a gap of 2+ tiers on a baseline stage is a prompt to look, not proof of a wrong rating.
+The estimator was calibrated on the legacy physics. R3 added two P-S2-only factors: +1 for player-reading triggers (jump-press, landing, speed and stage-2 zones) and +1 for a chase by 2 or more pursuers. On the 25 R3 stages it matches or is within 1 tier on 16 and is 2 tiers off on 9 (it over-counts layered designs such as 001·5, 003·1 and 004·1, and under-counts control stages such as 005·5). So for R3 stages suite 19 allows **2 tiers** and enforces the hard rule instead: the narrowest window meets the tier floor. Legacy stages keep the 1-tier rule. Recalibration is backlog W01-016.
 
 ## Device calibration
 

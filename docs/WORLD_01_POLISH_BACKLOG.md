@@ -34,6 +34,23 @@ Decisions wait for the user.
 
 The redesign adds no new backlog item. Its R3 risks are listed per stage in the report (§4–§8), and the engine needs in §9.
 
+**R3 Godot done (2026-12-14, waiting at the Gameplay Review Gate).** All 25 stages built from board 50; report [WORLD_01_BATCH_01_R3_TEST_REPORT.md](WORLD_01_BATCH_01_R3_TEST_REPORT.md). No item is closed without the user's play; proposals:
+
+| Item | R3 result | Proposal |
+|---|---|---|
+| W01-001 | 003·4 walk-back band 11 f (≥ 8 f rule met), dodge starts 28 / 30 f | Keep open until the dodge is played on the OPPO (user decision R2.1) |
+| W01-002 | 005·2 and 005·5 use the 8 f lock on grounded flip lines (a mid-air flip never throws Nib back); letting go survives, holding the old key dies (suite 21) | Keep open until played on touch (R4) |
+| W01-003 | 001·2 take-offs 11 / 8 f | Keep open until R4 |
+| W01-004 | 002·5 shipped without a sinking step | Close after R4 |
+| W01-005 | 004·2 decay at run speed, no blink | Readability in R4 |
+| W01-006 | 005·2 spawn and every Nib spot on the 576 floor, buttons under it | Check on the phone in R4 |
+| W01-007 | R3 built from board 50; the R3 deviations (report §4) are not drawn back on the board | Close the old item; draw the §4 deviations on board 50 after the gate |
+| W01-012 | No R3 stage uses `nervous_floor`; the legacy Level 001 scenes are replaced (tests keep a fixture copy) | Close |
+| W01-014 | Not measured on the OPPO yet (the perf pass waits until the user has played) | Keep open |
+| W01-015 | `pickup`, `hidden_spikes`, `moving_exit`, `hidden_platform` now ship on P-S2, covered by suites 19 / 21 / 22 per stage; no dedicated per-trap test yet | Keep open |
+| W01-016 (new) | Difficulty estimator off by 2 tiers on 9 of 25 R3 stages (layered designs over-counted, control stages under-counted) | P3, recalibrate when Batch 02 adds data |
+| W01-017 (new) | 004·5: a non-stop climb drops free; the drifting embers block the drop only after ≈ 1.4 s on T4 (card: a timed drop) | P2, decide after R4 |
+
 **Only the R1.3 engine fixes above are implemented** (W01-010, W01-013 fixed; W01-002, W01-011, W01-012 in progress). The closeout only records the other items. Gameplay changes are made in Phase 4.5 (Full World 01 QA and polish), unless an item has an earlier deadline. Batches 4.2–4.4 add their own items here.
 
 **Priority**
