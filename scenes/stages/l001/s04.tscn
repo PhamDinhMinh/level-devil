@@ -1,46 +1,70 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
 [ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
-[ext_resource type="Script" path="res://traps/collapse_wave.gd" id="4"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="4"]
+[ext_resource type="Script" path="res://traps/collapse_wave.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
 
 [node name="Stage04" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l001_s04"
-spawn_point = Vector2(72, 144)
+spawn_point = Vector2(84, 576)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 144, 192, 240), Rect2(408, 144, 48, 240), Rect2(672, 192, 168, 192), Rect2(528, 0, 72, 72)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 72, 144), Rect2(1152, 576, 96, 144), Rect2(720, 0, 192, 480)])
 
-[node name="SlabSpikes" type="Node2D" parent="."]
-position = Vector2(528, 72)
+[node name="BlockSpikes" type="Node2D" parent="."]
+position = Vector2(720, 480)
 script = ExtResource("3")
-count = 3
+count = 8
 direction = 1
+visual_hazard = true
 
-[node name="Wave1" type="Node2D" parent="."]
+[node name="S0" type="Node2D" parent="."]
 script = ExtResource("4")
-strip_rect = Rect2(192, 144, 216, 24)
-tile_width = 24
-interval = 0.18
-first_delay = 0.4
-direction = 1
-trigger_rect = Rect2(192, 96, 24, 48)
-trap_id = &"l001_s04_wave1"
+segment_rect = Rect2(120, 576, 48, 144)
+trigger_rect = Rect2(83, 570, 2, 6)
+zone_require = 0
+shake_time = 0
+zone_on_exit = true
+trap_id = &"l001_s04_s0"
 
-[node name="Wave2" type="Node2D" parent="."]
-script = ExtResource("4")
-strip_rect = Rect2(456, 144, 216, 24)
-tile_width = 24
-interval = 0.18
-first_delay = 0.4
+[node name="Wave" type="Node2D" parent="."]
+script = ExtResource("5")
+strip_rect = Rect2(168, 576, 984, 144)
+tile_width = 49.2
+interval = 0.1552
+first_delay = 1.1
 direction = 1
-trigger_rect = Rect2(456, 96, 24, 48)
-trap_id = &"l001_s04_wave2"
+trigger_rect = Rect2(168, 540, 40, 36)
+zone_require = 1
+trap_id = &"l001_s04_wave"
+
+[node name="Pillar" type="Node2D" parent="."]
+script = ExtResource("6")
+block_rect = Rect2(576, 528, 96, 48)
+stone = false
+trigger_rect = Rect2(576, 500, 96, 28)
+zone_require = 1
+zone_max_speed = 1
+trigger_delay = 0.5
+crush = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, 192),
+"time": 0.3,
+"hide": true
+}])
+trap_id = &"l001_s04_pillar"
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(783, 192)
-script = ExtResource("5")
+position = Vector2(1200, 576)
+script = ExtResource("7")

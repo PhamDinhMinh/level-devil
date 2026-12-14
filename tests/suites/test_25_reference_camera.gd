@@ -274,3 +274,21 @@ func test_level1_collapse_opens_a_real_hole() -> void:
 			for r: Rect2 in t15.solids:
 				check(not r.intersects(c.strip_rect), "zone 15: no solid under the drop tile", r)
 	lab15.queue_free()
+
+
+## R3: every rebuilt stage uses the fixed 1296 × 720 reference room, P-S2 and Sunset Mint; its
+## Nib spawns inside the room and the HUD reserve stays clear of the play area.
+func test_r3_stages_use_the_reference_room() -> void:
+	for lv in R3_LEVELS:
+		var d := WorldRegistry.level_def(lv)
+		for i in d.stages.size():
+			var s := await add_stage(d.stages[i].scene)
+			var tag := "L%03d s%02d" % [lv, i + 1]
+			eq(s.view_rect, Stage.REF_VIEW, tag + ": reference view")
+			check(s.baseline_physics, tag + ": P-S2")
+			eq(s.art_style, &"sunset_mint", tag + ": Sunset Mint")
+			eq(s.world_rect().size, Stage.ROOM, tag + ": 1296 × 720 room")
+			check(Rect2(Vector2.ZERO, Stage.ROOM).has_point(s.spawn_point), tag + ": spawn inside the room")
+			s.queue_free()
+			await frames(2)
+	Game.art_style = &"bright_hills"

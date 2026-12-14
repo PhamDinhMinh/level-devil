@@ -30,6 +30,11 @@ var sunset := false
 var play_rect := Rect2()
 var play_k := 1.0
 var _progress_sb: StyleBox
+## R3: the stage's fixed reference view (Stage.view_rect). While set, every layout refits the play
+## area, the touch buttons' top line and (in Sunset Mint) the HUD boxes to the current screen size,
+## so a resize never leaves them at stale positions.
+var ref_view := Rect2()
+var _ref_sunset := false
 const SM_BOX := 44.0
 const SM_INSET := 24.0
 
@@ -225,7 +230,33 @@ func set_sunset(on: bool, area := Rect2(), k := 1.0) -> void:
 	_layout()
 
 
+## R3: follow a stage's fixed reference view (empty rect = legacy layout).
+func set_ref_view(view: Rect2, sunset_on: bool) -> void:
+	ref_view = view
+	_ref_sunset = sunset_on and view.has_area()
+	if not view.has_area():
+		touch.max_top = -1.0
+		if sunset:
+			set_sunset(false)
+			return
+	_layout()
+
+
+## Refits to ref_view; true when it re-laid out the HUD itself (set_sunset → _layout).
+func _fit_ref() -> bool:
+	if not ref_view.has_area() or root == null:
+		return false
+	var f := Stage.fit_view(ref_view, root.size)
+	touch.max_top = Stage.control_top(ref_view, root.size)
+	if _ref_sunset and (not sunset or not (f.screen as Rect2).is_equal_approx(play_rect) or not is_equal_approx(float(f.zoom), play_k)):
+		set_sunset(true, f.screen, float(f.zoom))
+		return true
+	return false
+
+
 func _layout() -> void:
+	if _fit_ref():
+		return
 	insets = compute_insets()
 	var w := root.size.x
 	var l := insets.position.x

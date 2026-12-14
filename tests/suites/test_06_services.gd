@@ -150,8 +150,13 @@ func test_settings_apply_live_hud() -> void:
 	check(not hud.progress_box.visible, "show progress OFF hides the pips")
 	Settings.set_value("gameplay/show_deaths", true, false)
 	Settings.set_value("gameplay/show_stage_progress", true, false)
-	check(hud.deaths_box.visible and hud.progress_box.visible, "both back ON")
+	if hud.sunset:
+		# R3 World 01 (Sunset Mint, Visual Polish Gate): the minimal HUD never shows a death count.
+		check(not hud.deaths_box.visible and hud.progress_box.visible, "pips back ON; deaths never shown in the minimal HUD")
+	else:
+		check(hud.deaths_box.visible and hud.progress_box.visible, "both back ON")
 	var jr: Rect2 = hud.touch.buttons.jump
+	var jump_w := jr.size.x
 	check(jr.position.x > 422, "right-handed: jump on the right", jr)
 	Settings.set_value("controls/handedness", "left", false)
 	await frames(1)
@@ -160,7 +165,7 @@ func test_settings_apply_live_hud() -> void:
 	Settings.set_value("controls/handedness", "right", false)
 	Settings.set_value("controls/button_size", 130, false)
 	await frames(1)
-	near((hud.touch.buttons.jump as Rect2).size.x, 88 * 1.3, 0.01, "button size 130 % → jump 114 pt")
+	near((hud.touch.buttons.jump as Rect2).size.x, jump_w * 1.3, 0.01, "button size 130 % → jump 1.3 × its 100 % width")
 	Settings.set_value("controls/button_opacity", 40, false)
 	await frames(1)
 	near(hud.touch.modulate.a, 0.4, 0.001, "button opacity applied")
@@ -324,8 +329,17 @@ func test_hud_layout_aspects() -> void:
 		await get_tree().process_frame
 		var area := Rect2(Vector2.ZERO, sizes[k])
 		var safe := Rect2(hud.insets.position, sizes[k] - hud.insets.position - hud.insets.size)
+		if hud.sunset:
+			# R3 reference HUD (board 49): everything sits inside the stage's fixed view, which
+			# refits on every size; the device safe area (notch, gesture bar) still applies.
+			var dev := Rect2(hud.insets.position - Hud.DESIGN_INSETS.position,
+				hud.insets.size - Hud.DESIGN_INSETS.size)
+			var dev_safe := Rect2(dev.position, sizes[k] - dev.position - dev.size)
+			safe = hud.play_rect.intersection(dev_safe)
 		var rects := {"pause": hud.pause_btn.get_rect(), "restart": hud.restart_btn.get_rect(),
-			"deaths": hud.deaths_box.get_rect(), "pips": hud.progress_box.get_rect()}
+			"pips": hud.progress_box.get_rect()}
+		if hud.deaths_box.visible:
+			rects["deaths"] = hud.deaths_box.get_rect()
 		for b in hud.touch.buttons:
 			rects[b] = hud.touch.buttons[b]
 		var bad: Array = []

@@ -12,7 +12,8 @@ const HARMLESS_TAGS := ["harmless", "fake_danger"]
 ## window_frames: narrowest timing window of the solution (frames at 60 fps, -1 = unknown).
 ## chained: dangerous trap instances linked by fire_with (source or target), see chained_threats().
 ## controls: control-rule changes the player must track, see control_changes().
-static func estimate(sd: StageDef, trap_ids: Array, window_frames: int, chained := 0, controls := 0) -> Dictionary:
+## reads: traps whose trigger reads what the player does (see reads_player()).
+static func estimate(sd: StageDef, trap_ids: Array, window_frames: int, chained := 0, controls := 0, reads := 0) -> Dictionary:
 	var score := 1
 	var why: Array[String] = []
 	var distinct := {}
@@ -54,6 +55,11 @@ static func estimate(sd: StageDef, trap_ids: Array, window_frames: int, chained 
 	if controls >= 1:
 		score += 1 if controls < 3 else 2
 		why.append("%d control changes" % controls)
+	# R3: a trap that answers the player's own choice (a landing, a jump press, a stop, a first
+	# step) punishes the habit, not the reflex: the R2.1 tier table counts it as one tier.
+	if reads >= 1:
+		score += 1
+		why.append("%d player-reading trigger%s" % [reads, "" if reads == 1 else "s"])
 	if "low_ceiling" in sd.tags or ("combination" in sd.tags and distinct.size() >= 3):
 		score += 1
 		why.append("constraint/combination")
@@ -89,4 +95,19 @@ static func control_changes(traps: Array) -> int:
 		n += c.toggle_triggers.size()
 		if c.toggle_on_landing:
 			n += 2
+	return n
+
+
+## R3: traps whose trigger depends on the player's action rather than position alone: a landing,
+## a press or airborne state, a speed limit (stopping), leaving a zone, or a second-stage trigger.
+static func reads_player(traps: Array) -> int:
+	var n := 0
+	for t in traps:
+		var tb := t as TrapBase
+		var reads := tb.zone_require in [TriggerZone.Require.AIRBORNE, TriggerZone.Require.JUMP, TriggerZone.Require.LANDED] \
+			or tb.zone_max_speed > 0.0 or tb.zone_on_exit
+		if "stage2_trigger" in tb and (tb.get("stage2_trigger") as Rect2).has_area():
+			reads = true
+		if reads:
+			n += 1
 	return n

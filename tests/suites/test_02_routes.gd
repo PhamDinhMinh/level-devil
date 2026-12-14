@@ -3,7 +3,8 @@ extends TestSuite
 ## through the intended route (StageDef.solution played by SolutionBot).
 
 func _play(i: int) -> Dictionary:
-	var s := await add_stage(stage_path(i))
+	# production stages (R3 redesign): route() plays the production StageDef.solution
+	var s := await add_stage(WorldRegistry.level_def(1).stages[i - 1].scene)
 	var res := {"cleared": false, "deaths": 0, "frames": 0}
 	s.cleared.connect(func(_s: Stage) -> void: res.cleared = true)
 	s.player_died.connect(func(_s: Stage, _c: StringName) -> void: res.deaths += 1)
@@ -38,12 +39,13 @@ func test_stage_03_route() -> void:
 
 func test_stage_04_route() -> void:
 	var r := await _assert_clear(4)
-	for n in ["Wave1", "Wave2"]:
-		check((r.stage.get_node(n) as TrapBase).trigger_count == 1, "S04: %s chased the runner once" % n)
+	check((r.stage.get_node("Wave") as TrapBase).trigger_count == 1, "S04: the wave chased the runner once")
+	eq((r.stage.get_node("Pillar") as TrapBase).trigger_count, 0, "S04: the pillar only sinks under a Nib who stops on it")
 
 
 func test_stage_05_route() -> void:
 	var r := await _assert_clear(5)
 	var mx: MovingExit = r.stage.get_node("Door")
 	eq(mx.hop_index, 1, "S05: the door hopped down before being reached")
-	check((r.stage.get_node("Walkway") as TrapBase).state != TrapBase.State.BEFORE, "S05: the walkway gave way (it is the way down)")
+	for n in ["Wave1", "Wave2", "D1"]:
+		check((r.stage.get_node(n) as TrapBase).state != TrapBase.State.BEFORE, "S05: %s fired during the run" % n)

@@ -16,6 +16,9 @@ const SIMILARITY_WARN := 0.8
 ## on the 20:9 phone with a small margin. A door or the spawned player under it is unreadable.
 const HUD_RECTS: Array[Rect2] = [Rect2(40, 10, 170, 52), Rect2(332, 8, 176, 44), Rect2(690, 10, 115, 52)]
 const HUD_EMBERS := Rect2(100, 48, 90, 34)   ## Ember chip under the level chip (stages with embers).
+## R3: the reference-room HUD (Sunset Mint, Pencil board 49) in room coords: pause box, stage pips,
+## restart box (board x − 152), each with a 6 pt margin. No ember chip in this HUD.
+const REF_HUD_RECTS: Array[Rect2] = [Rect2(26, 18, 56, 56), Rect2(550, 24, 196, 44), Rect2(1214, 18, 56, 56)]
 ## R1.3 (approved 2026-12-14): a trap hole on a baseline (P-S2) stage is at least 2 modules wide.
 ## The 24 pt collider runs over a 24 pt hole at full speed (suite 24), so a narrower hole would
 ## read as a hole that does not drop Nib.
@@ -25,6 +28,7 @@ var issues: Array[Dictionary] = []
 var tuning: PlayerTuning = preload("res://player/player_tuning.tres")
 var worlds: Array[WorldDef] = []
 var levels_checked := 0
+var _ref_hud := false         ## The stage being checked uses the reference-room HUD.
 var stages_checked := 0
 var _stage_ids := {}          ## id → "lNNN"
 var _layouts := {}            ## layout hash → stage id
@@ -167,12 +171,13 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 	if not st.spawn_point.is_equal_approx(sd.spawn):
 		_add(n, sid, "SPAWN_MISMATCH", ERROR, "StageDef.spawn %s ≠ Stage.spawn_point %s" % [sd.spawn, st.spawn_point])
 	var g := StageGeometry.from_stage(st)
-	var world := StageGeometry.WORLD
+	var world := st.world_rect()
 	var tn := stage_tuning(st)
+	_ref_hud = st.view_rect.has_area()
 	# Spawn
 	var sp := st.spawn_point
 	if not world.has_point(sp - Vector2(0, 1)):
-		_add(n, sid, "SPAWN_OUT_OF_BOUNDS", ERROR, "spawn %s outside the 840×384 world" % sp)
+		_add(n, sid, "SPAWN_OUT_OF_BOUNDS", ERROR, "spawn %s outside the %s world" % [sp, world.size])
 	if not g.supported(sp):
 		_add(n, sid, "SPAWN_NO_GROUND", ERROR, "nothing to stand on at spawn %s" % sp)
 	if g.blocked(sp):
@@ -219,6 +224,8 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 
 
 func _under_hud(r: Rect2, embers := false) -> bool:
+	if _ref_hud:
+		return REF_HUD_RECTS.any(func(h: Rect2) -> bool: return h.intersects(r))
 	if embers and HUD_EMBERS.intersects(r):
 		return true
 	return HUD_RECTS.any(func(h: Rect2) -> bool: return h.intersects(r))

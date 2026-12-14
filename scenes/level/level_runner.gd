@@ -106,6 +106,7 @@ func load_stage(i: int) -> void:
 	var t1 := Time.get_ticks_usec()
 	stage = packed.instantiate()
 	var t2 := Time.get_ticks_usec()
+	Game.art_style = &"bright_hills"   # an R3 stage sets its own style in _enter_tree; legacy ones keep this
 	world_root.add_child(stage)
 	PerfTrace.span("stage%d_load" % i, t1 - t0)
 	PerfTrace.span("stage%d_instantiate" % i, t2 - t1)
@@ -124,14 +125,25 @@ func load_stage(i: int) -> void:
 	hud.set_stage(i, def.stage_count(), i - 1)
 	hud.set_deaths(SaveService.deaths(level))
 	_hook_embers(stage)
+	_apply_stage_view(stage)
 	hud.set_controls_visible(true)
 	hud.visible = true
 	stage_loaded.emit(stage)
 
 
+## R3: a fixed reference room (Stage.view_rect) gets the reference layout: touch buttons under the
+## control line and, in Sunset Mint, the minimal HUD (pause, 5 pips, restart) inside the play area.
+## Legacy stages keep the Phase 4.1 HUD.
+func _apply_stage_view(st: Stage) -> void:
+	hud.set_ref_view(st.view_rect, SunsetMint.active())
+	if not st.view_rect.has_area() and hud.sunset:
+		hud.set_sunset(false)
+
+
 ## Leaving gameplay before the warmed next stage was used: release its loader request.
 func _exit_tree() -> void:
 	Assets.release(_warmed_next)
+	Game.art_style = &"bright_hills"   # menus, map and legacy stages keep Bright Hills
 
 
 ## Background (threaded) load of a scene; no-op if it is already cached or requested.

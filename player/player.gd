@@ -48,6 +48,7 @@ var _anim_tween: Tween        ## The one running sequence tween (respawn / door)
 var _fall_peak_y := 0.0
 var last_jump_frame := -1000  ## Physics frame of the last player jump (jump-reactive traps).
 var last_jump_press_frame := -1000  ## Frame of the last jump *press*, also when disabled/remapped.
+var last_land_frame := -1000  ## R3: physics frame Nib last landed (airborne → on floor; landing traps).
 ## Per-stage control modifiers, set only by a ControlRule (traps/control_rule.gd). Defaults are
 ## neutral; PlayerTuning (global physics) is never changed.
 var reverse_x := false
@@ -204,6 +205,7 @@ func _physics_process(delta: float) -> void:
 		_land_timer = tuning.land_anim_time
 		if global_position.y - _fall_peak_y > 20.0:
 			Audio.play("land")
+		last_land_frame = Engine.get_physics_frames()
 		landed.emit()
 	_was_on_floor = on_floor
 	if absf(axis) > 0.01:

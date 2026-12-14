@@ -56,7 +56,10 @@ func test_baseline_hook_is_per_stage() -> void:
 		var d := WorldRegistry.level_def(lv)
 		for sd in d.stages:
 			var st: Stage = (load(sd.scene) as PackedScene).instantiate()
-			check(not st.baseline_physics, "L%03d %s stays legacy until R2/R3 normalises it" % [lv, sd.scene.get_file()])
+			if lv in R3_LEVELS:
+				check(st.baseline_physics, "L%03d %s: R3 stage runs on P-S2" % [lv, sd.scene.get_file()])
+			else:
+				check(not st.baseline_physics, "L%03d %s stays legacy until R3 normalises it" % [lv, sd.scene.get_file()])
 			st.free()
 
 

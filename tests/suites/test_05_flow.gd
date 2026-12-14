@@ -126,7 +126,9 @@ func test_pause_resume_and_input_release() -> void:
 	check(not get_tree().paused, "resumed")
 	await frames(10)
 	eq(p.velocity.x, 0.0, "no stuck input after resume: player comes to rest")
-	check(p.global_position.x - x <= 165.0 * 0.04 / 2.0 + 1.0, "only the normal decel slide (≈3 pt)", p.global_position.x - x)
+	# The stage's own physics (R3: Level 001 is on P-S2, 244 pt/s with a 0.09 s stop ≈ 11 pt).
+	var slide := p.tuning.run_speed * p.tuning.decel_time / 2.0 + 1.0
+	check(p.global_position.x - x <= slide, "only the normal decel slide (≤ %.0f pt)" % slide, p.global_position.x - x)
 
 
 func test_pause_action_toggles() -> void:

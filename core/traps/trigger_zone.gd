@@ -10,15 +10,21 @@ extends Area2D
 ##            JUMP      — the player pressed jump this frame or the previous one while inside
 ##   require_dir  0 any · +1 moving right · −1 moving left (velocity.x sign, |vx| > 1 pt/s).
 ##            −1 on a zone the player has already passed = a "return-triggered" trap.
+## R3 (World 01 redesign):
+##   LANDED     inside and landed (airborne → floor) this frame or the previous one
+##   max_speed  ≥ 0: only while |velocity.x| < max_speed (a standing hop, a stop on a pillar)
+##   on_exit    fire when the player LEAVES the zone instead of entering it (a first move)
 
 signal player_entered(player: Player)
 
-enum Require { ANY, GROUNDED, AIRBORNE, JUMP }
+enum Require { ANY, GROUNDED, AIRBORNE, JUMP, LANDED }
 
 @export var rect := Rect2(0, 0, 24, 24)     ## Local rect.
 @export var one_shot := true
 @export var require: Require = Require.ANY
 @export_range(-1, 1) var require_dir := 0
+@export var max_speed := -1.0
+@export var on_exit := false
 
 var armed := true
 var fire_count := 0
@@ -36,6 +42,7 @@ func _ready() -> void:
 	cs.position = rect.position + rect.size / 2.0
 	add_child(cs)
 	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
 	Game.debug_overlay_changed.connect(func(_on: bool) -> void: queue_redraw())
 
 
@@ -45,12 +52,23 @@ func _physics_process(_d: float) -> void:
 		return
 	# Also fire if the player is already inside when the zone is (re)armed, or when a condition
 	# (jump, direction, airborne) becomes true while the player stays inside.
-	if armed and has_overlapping_bodies():
+	if armed and not on_exit and has_overlapping_bodies():
 		for b in get_overlapping_bodies():
 			_on_body_entered(b)
 
 
+func _on_body_exited(b: Node2D) -> void:
+	if on_exit:
+		_fire(b)
+
+
 func _on_body_entered(b: Node2D) -> void:
+	if on_exit:
+		return
+	_fire(b)
+
+
+func _fire(b: Node2D) -> void:
 	if not armed or _grace > 0 or not (b is Player) or not b.is_active():
 		return
 	if not conditions_met(b):
@@ -72,6 +90,11 @@ func conditions_met(p: Player) -> bool:
 		Require.JUMP:
 			if Engine.get_physics_frames() - p.last_jump_frame > 1:
 				return false
+		Require.LANDED:
+			if not p.is_on_floor() or Engine.get_physics_frames() - p.last_land_frame > 1:
+				return false
+	if max_speed >= 0.0 and absf(p.velocity.x) >= max_speed:
+		return false
 	if require_dir != 0:
 		if absf(p.velocity.x) <= 1.0 or signf(p.velocity.x) != float(require_dir):
 			return false

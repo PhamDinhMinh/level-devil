@@ -20,7 +20,22 @@ extends TestSuite
 const OPEN_BUGS := []
 
 const FALL := 24.0       ## A real fall: feet at least one tile under the old surface top.
-const HALF := 9.0        ## Half of the player's collider width (18 pt).
+const HALF := 9.0        ## Half of the legacy collider width (18 pt); R3 stages use _half(p).
+
+
+## Half the collider width of the stage's Nib (P-S2 stages use a 24 pt collider).
+func _half(p: Player) -> float:
+	return maxf(HALF, p.tuning.collider_size.x / 2.0)
+
+
+## Another solid (terrain or a neighbouring trap still in BEFORE) under Nib's feet at column x:
+## the column is then not an open hole for this trap, Nib legitimately stands on the neighbour.
+func _supported_elsewhere(s: Stage, t: TrapBase, x: float, top: float) -> bool:
+	var feet := Rect2(x - _half(s.player), top - 1.0, _half(s.player) * 2.0, 2.0)
+	for o: Rect2 in _other_solids(s, t):
+		if o.intersects(feet):
+			return true
+	return false
 
 
 func _stage_ids() -> Array:
@@ -93,9 +108,13 @@ func _park(s: Stage) -> void:
 	s.player.input_enabled = false
 	s.reset_stage()
 	await frames(2)
+	# R3: some spawns stand on a trap (001·5 Wave1). Frozen, Nib cannot fall with it while the
+	# trap runs out, die, and reset the stage in the middle of _finish. _place unfreezes him.
+	s.player.set_physics_process(false)
 
 
 func _place(p: Player, x: float, feet_y: float) -> void:
+	p.set_physics_process(true)
 	p.reset_to(Vector2(x, feet_y))
 	await until(func() -> bool: return p.is_active(), 120)
 	p.input_enabled = false
@@ -153,9 +172,13 @@ func test_static_open_hole_drops_nib_at_every_column() -> void:
 			if not _is_target(t):
 				continue
 			for r: Rect2 in _removed(t):
-				var x := r.position.x + HALF + 1.0
+				var h := _half(s.player)
+				var x := r.position.x + h + 1.0
 				var held := []
-				while x <= r.end.x - HALF - 1.0:
+				while x <= r.end.x - h - 1.0:
+					if _supported_elsewhere(s, t, x, r.position.y):
+						x += 12.0
+						continue
 					await _park(s)
 					await _finish(t)
 					await _place(s.player, x, r.position.y)
@@ -183,10 +206,13 @@ func test_dynamic_floor_removed_under_standing_nib() -> void:
 				# shifting gap: stand where the hole arrives; the rest: stand on the surface itself
 				for fx in [0.25, 0.5, 0.75]:
 					var x: float = r.position.x + r.size.x * fx
-					x = clampf(x, r.position.x + HALF + 1.0, r.end.x - HALF - 1.0)
+					x = clampf(x, r.position.x + _half(s.player) + 1.0, r.end.x - _half(s.player) - 1.0)
 					await _park(s)
 					await _place(s.player, x, r.position.y)
 					await frames(3)
+					# R3 001·5: the old door stands on Wave2; Nib placed inside it simply exits
+					if s.exits().any(func(d: ExitDoor) -> bool: return d.enabled and d.overlaps(s.player)):
+						continue
 					var stood := s.player.is_on_floor()
 					# watch from the moment the trap fires: riding a dropping segment into the kill
 					# plane is a fall too (the stage then respawns Nib at the spawn)
@@ -209,6 +235,7 @@ func test_dynamic_floor_removed_under_standing_nib() -> void:
 ## audit records how deep it looks so the report can judge whether it reads as a real pit.
 func test_nervous_floor_is_a_visible_dip_that_never_drops() -> void:
 	var rows := []
+	check(true, "nervous_floor audit ran (R3 Level 001 has none; zero instances is valid)")
 	for e in _stage_ids():
 		var s := await _fresh(e[2])
 		for t in s.traps():

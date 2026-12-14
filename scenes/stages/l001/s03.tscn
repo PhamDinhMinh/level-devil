@@ -8,25 +8,39 @@
 [node name="Stage03" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l001_s03"
-spawn_point = Vector2(768, 216)
+spawn_point = Vector2(96, 576)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(624, 216, 216, 168), Rect2(0, 288, 96, 96), Rect2(144, 288, 96, 96), Rect2(456, 288, 168, 96)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 384, 144), Rect2(624, 576, 384, 144), Rect2(1176, 576, 72, 144)])
 
-[node name="Pit" type="Node2D" parent="."]
+[node name="P1" type="Node2D" parent="."]
 script = ExtResource("3")
-strip_rect = Rect2(240, 288, 216, 96)
-gap_width = 72
-gap_from = 384
-gap_to = 240
-move_time = 0.6
-trigger_delay = 0.35
-zone_dir = -1
-trigger_rect = Rect2(456, 216, 96, 72)
-memory_mark = true
-trap_id = &"l001_s03_pit"
+strip_rect = Rect2(432, 576, 192, 144)
+gap_width = 96
+gap_from = 528
+gap_to = 432
+move_time = 0.15
+trigger_rect = Rect2(384, 540, 144, 36)
+zone_require = 1
+trap_id = &"l001_s03_p1"
+
+[node name="P2" type="Node2D" parent="."]
+script = ExtResource("3")
+strip_rect = Rect2(1008, 576, 168, 144)
+gap_width = 96
+gap_from = 1008
+gap_to = 1080
+move_time = 0.15
+trigger_rect = Rect2(912, 520, 96, 56)
+zone_require = 3
+trap_id = &"l001_s03_p2"
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(39, 288)
+position = Vector2(1212, 576)
 script = ExtResource("4")

@@ -132,8 +132,9 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 		check(true, "timing windows are measured in the fixed-step run")
 		return
 	_budget(40)   # binary-searches every take-off: many runs per stage
-	var run_speed: float = (preload("res://player/player_tuning.tres") as PlayerTuning).run_speed
 	for sd in _stages_with_solution():
+		# R3 stages run on P-S2: windows in frames use the stage's own run speed
+		var run_speed: float = ((await _fresh(sd))[0] as Stage).player.tuning.run_speed
 		var cmds := SolutionBot.parse(sd.solution)
 		var narrowest := 9999
 		for i in cmds.size() - 1:
@@ -168,7 +169,9 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 				ids.append(TrapCatalog.id_of(t))
 		var est := DifficultyEstimator.estimate(sd, ids, narrowest,
 			DifficultyEstimator.chained_threats((pair2[0] as Stage).traps()),
-			DifficultyEstimator.control_changes((pair2[0] as Stage).traps()))
+			DifficultyEstimator.control_changes((pair2[0] as Stage).traps()),
+			# the R2.1 tier table (player-reading triggers) applies to R3 stages only
+			DifficultyEstimator.reads_player((pair2[0] as Stage).traps()) if (pair2[0] as Stage).baseline_physics else 0)
 		metric("%s_difficulty" % sd.id, "declared D%d, estimate D%d %s" % [sd.difficulty, est.tier, est.why])
 		check(absi(est.tier - sd.difficulty) <= 1, "%s: declared D%d within 1 tier of estimate D%d" % [sd.id, sd.difficulty, est.tier], est.why)
 

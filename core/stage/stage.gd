@@ -31,6 +31,16 @@ const BASELINE_TUNING := preload("res://player/player_tuning_ps2.tres")
 ## centred, with flat bars outside it. The reference never scrolls: one room per stage. Empty =
 ## the legacy camera (centred on WORLD at zoom 1).
 @export var view_rect := Rect2()
+## R3: the art style this stage is drawn in (&"" = leave Game.art_style as it is). World 01's
+## redesigned stages use &"sunset_mint" (Visual Polish Gate). Applied in _enter_tree, before any
+## child draws, so terrain, blocks and background all read the same style.
+@export var art_style: StringName = &""
+## Main floor top (pt): the background ridges sit on it. Legacy stages: 288 (840 × 384 world).
+@export var main_floor_y := 288.0
+
+## R3 reference room (27 × 15 modules); with view_rect = REF_VIEW the camera shows its central 1280 pt.
+const ROOM := Vector2(1296, 720)
+const REF_VIEW := Rect2(8, 0, 1280, 720)
 
 var player: Player
 var camera: Camera2D
@@ -45,6 +55,16 @@ var _shake_t := 0.0
 var _shake_amp := 0.0
 
 
+func _enter_tree() -> void:
+	if art_style != &"":
+		Game.art_style = art_style
+
+
+## Playable bounds in stage coords: the reference room for a fixed-view stage, else the legacy world.
+func world_rect() -> Rect2:
+	return Rect2(Vector2.ZERO, ROOM) if view_rect.has_area() else Rect2(Vector2.ZERO, WORLD)
+
+
 func _ready() -> void:
 	var bg := ColorRect.new()
 	bg.name = "Background"
@@ -55,7 +75,8 @@ func _ready() -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	move_child(bg, 0)
-	var hills := BackgroundHills.new().setup(String(stage_id) if stage_id != &"" else scene_file_path)
+	var hills := BackgroundHills.new().setup(String(stage_id) if stage_id != &"" else scene_file_path,
+		ROOM.x if view_rect.has_area() else BackgroundHills.WORLD.x, main_floor_y - 288.0)
 	add_child(hills)
 	move_child(hills, 1)
 	camera = Camera2D.new()

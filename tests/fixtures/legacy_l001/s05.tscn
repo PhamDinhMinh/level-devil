@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/nervous_floor.gd" id="4"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="6"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l001_s05"
+spawn_point = Vector2(48, 288)
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 336, 96), Rect2(384, 288, 120, 96), Rect2(504, 336, 120, 48), Rect2(624, 288, 216, 96), Rect2(96, 240, 48, 48), Rect2(144, 192, 48, 96), Rect2(192, 168, 240, 24), Rect2(504, 168, 312, 24)])
+
+[node name="PitSpikes" type="Node2D" parent="."]
+position = Vector2(504, 324)
+script = ExtResource("3")
+count = 5
+
+[node name="Dip" type="Node2D" parent="."]
+script = ExtResource("4")
+tile_rect = Rect2(336, 288, 48, 96)
+trigger_rect = Rect2(384, 240, 48, 48)
+sink = 12
+wobble_time = 0.15
+recover_after = 0.1
+trap_id = &"l001_s05_dip"
+
+[node name="Walkway" type="Node2D" parent="."]
+script = ExtResource("5")
+segment_rect = Rect2(432, 168, 72, 24)
+trigger_rect = Rect2(432, 134, 72, 34)
+zone_require = 1
+shake_time = 0.8
+memory_mark = true
+trap_id = &"l001_s05_walkway"
+
+[node name="Door" type="Node2D" parent="."]
+script = ExtResource("6")
+anchors = Array[Vector2]([Vector2(759, 168), Vector2(303, 288)])
+triggers = Array[Rect2]([Rect2(648, 120, 48, 48)])
+hop_time = 0.35
+arc_height = 60
+trap_id = &"l001_s05_door"

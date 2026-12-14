@@ -9,22 +9,28 @@ extends TestSuite
 
 ## stage id → list of [label, bot script, traps expected to carry a memory mark after the death]
 const WRONG := {
+	# R3 (R2.1 Level 001, board 50): the naive plays each stage is built to punish
 	"l001_s01": [
-		["stop on the cracking strip", ["to 270", "hop", "to 530", "dir 0", "wait 90"], ["Strip"]],
+		["hold run to the door", ["to 120"], ["A"]],
+		["panic jump as A drops", ["to 728", "hop", "to 120"], ["A"]],
+		["jump A and land on B", ["to 690", "hop", "to 120"], ["A", "B"]],
 	],
 	"l001_s02": [
-		["short hop onto the landing and stop", ["to 150", "hop", "to 320", "jump 10", "grounded", "dir 0", "wait 60"], ["Landing"]],
-		["sprint along the top ledge", ["to 150", "hop", "to 320", "hop", "to 505", "hop", "to 800"], ["Landing", "Ahead"]],
+		["hold run to the door", ["to 1176"], ["A"]],
+		["clear A and stop on the landing", ["to 424", "hop", "grounded", "dir 0", "wait 60"], ["A", "L"]],
+		["bunny hop the whole bridge", ["to 424", "hop", "grounded", "hop", "grounded", "hop", "to 1176"], ["A"]],
 	],
 	"l001_s03": [
-		["jump the first pit at full run", ["to 470", "hop", "to 200"], ["Pit"]],
+		["hold run to the door", ["to 1212"], ["P1"]],
+		["full jump over the second strip", ["to 376", "dir 0", "wait 30", "to 418", "hop", "to 940", "jump 20", "to 1212"], ["P2"]],
 	],
 	"l001_s04": [
-		["stop on the bridge", ["to 260", "dir 0", "wait 80"], []],
-		["panic jump under the spiked slab", ["to 470", "to 540", "hop"], []],
+		["hold right under the block", ["dir r", "hop", "to 1200"], ["Wave"]],
+		["rest on the pillar", ["dir r", "hop", "to 540", "hop", "grounded", "dir 0", "wait 120"], ["Wave"]],
 	],
 	"l001_s05": [
-		["hold right while dropping through the hole", ["to 50", "hop", "dir r", "hop", "dir r", "hop", "to 670", "to 480", "dir r", "wait 120"], ["Walkway"]],
+		["hold run to the door", ["to 240"], ["Wave1"]],
+		["stop at the old door", ["to 836", "hop", "to 432", "dir 0", "wait 120"], ["Wave1", "D1"]],
 	],
 	"l002_s01": [
 		["running jump over the row from inside its zone", ["to 265", "hop", "wait 30"], ["Row"]],

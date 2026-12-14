@@ -139,8 +139,16 @@ func add_stage(path: String) -> Stage:
 	return s
 
 
+## Phase 4.1 Level 001 scenes, frozen as fixtures when R3 replaced the production stages with the
+## R2.1 redesign (2026-12-14): the death, restart, input and HUD suites test engine behaviour on a
+## stable layout. Production stages are covered by suites 18, 19, 21, 22 and 27.
 func stage_path(i: int) -> String:
-	return "res://scenes/stages/l001/s%02d.tscn" % i
+	return "res://tests/fixtures/legacy_l001/s%02d.tscn" % i
+
+
+## Levels already rebuilt by R3 on the R2.1 design (P-S2 physics, 1296×720 reference view, Sunset
+## Mint). Grows Level by Level; the scope tests check both sides of the line.
+const R3_LEVELS := [1]
 
 
 ## Programmatic stage made of solid rects (physics measurements).

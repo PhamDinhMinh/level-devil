@@ -2,7 +2,9 @@
 """Batch 1 stage builder (Phase 4.1): writes scenes/stages/lNNN/sNN.tscn and data/levels/lNNN.tres
 from the stage specs in tools/levels/batch01/lNNN.py.
 
-The specs are a 1:1 transcription of the approved Pencil boards (design/level-devil.pen, data nodes
+R3 (2026-12-14): Level 001–005 specs are the R2.1 redesign (Pencil board 50, Design Gate 2026-12-14),
+in reference-room world coordinates (room 1296 × 720, view x 8–1288; Pencil board x = world x + 152).
+Before R3 the specs were a 1:1 transcription of the Phase 4.1 Pencil boards (design/level-devil.pen, data nodes
 DATA_L001..DATA_L005; Design Gate 2026-12-10): tile coordinates x 24 pt, floor row 12 = y 288.
 The generated .tscn / .tres files are the source of truth in the game; this tool only keeps them
 reproducible. Re-run after changing a spec:
@@ -27,7 +29,7 @@ SCRIPTS = {
     "oneway": "res://core/stage/one_way_platform.gd",
 }
 SPIKE_DIR = {"u": 0, "d": 1, "l": 2, "r": 3}
-REQUIRE = {"any": 0, "grounded": 1, "airborne": 2, "jump": 3}
+REQUIRE = {"any": 0, "grounded": 1, "airborne": 2, "jump": 3, "landed": 4}
 
 
 class V2(tuple):
@@ -66,6 +68,34 @@ def t(x, y=None):
 def tr(x, y, w, h):
     """Tile rect to a point rect."""
     return r(x * U, y * U, w * U, h * U)
+
+
+# ---- R3 reference-room helpers (world pt; room 1296 × 720, walls 0–48 and 1248–1296) ----------
+ROOM_H = 720.0
+
+
+def ground(x, w, y=576.0):
+    """A floor body from top y down to the room bottom (pits open to the bottom)."""
+    return r(x, y, w, ROOM_H - y)
+
+
+def walls():
+    return [r(0, 0, 48, ROOM_H), r(1248, 0, 48, ROOM_H)]
+
+
+def ref_props(floor=576.0):
+    """Stage properties of a redesigned World 01 stage: fixed reference view, P-S2, Sunset Mint."""
+    return {"view_rect": r(8, 0, 1280, 720), "baseline_physics": True, "art_style": Sn("sunset_mint"),
+            "main_floor_y": floor}
+
+
+def spikes_up(name, x, base, n):
+    """A 15 pt (tall) spike row standing on `base`, n teeth of 24 pt."""
+    return ("spikes", name, {"position": v(x, base - 15.0), "count": n, "tall": True, "visual_hazard": True})
+
+
+def spikes_down(name, x, ceiling, n):
+    return ("spikes", name, {"position": v(x, ceiling), "count": n, "direction": "d", "visual_hazard": True})
 
 
 def num(f):
@@ -125,6 +155,9 @@ def build_scene(level, idx, st):
     body.append("spawn_point = %s" % gd(st["spawn"]))
     if "kill_y" in st:
         body.append("kill_y = %s" % num(st["kill_y"]))
+    # R3: stage-level properties (reference room view, P-S2 baseline, art style, floor for the ridges).
+    for k, x in st.get("props", {}).items():
+        body.append("%s = %s" % (k, gd(x)))
     body.append("")
     body.append('[node name="Terrain" type="Node2D" parent="."]')
     body.append('script = ExtResource("2")')
@@ -220,6 +253,8 @@ def load_spec(level):
     sp = importlib.util.spec_from_file_location("l%03d" % level, path)
     mod = importlib.util.module_from_spec(sp)
     mod.__dict__.update({k: globals()[k] for k in ("v", "r", "t", "tr", "Sn", "Path", "Raw", "U")})
+    mod.__dict__.update({k: globals()[k] for k in ("V2", "R2", "ground", "walls", "ref_props", "spikes_up",
+                                                     "spikes_down", "ROOM_H")})
     sp.loader.exec_module(mod)
     return mod
 
