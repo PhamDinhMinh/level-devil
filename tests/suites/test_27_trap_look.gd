@@ -12,12 +12,35 @@ extends TestSuite
 ##   merged   one terrain whose solids are the terrain plus the pieces' rest rects (what the same
 ##            shapes look like when they are plain terrain);
 ## and the two must be identical pixel for pixel over the whole room.
+##
+## Standard for all 200 levels (user decision 2026-12-15, docs/GAMEPLAY_DESIGN_RULES.md §3): the suite
+## runs over EVERY produced stage, not a fixed list: each level with content in WorldRegistry, each
+## stage built in the reference room (Stage.view_rect). A new batch is covered as soon as its
+## LevelDef exists. Stages drawn in another art style are listed (TRAP_LOOK_OTHER_STYLE) and still get
+## the style-independent checks (flush spikes, one tooth size, no per-frame redraw, reset).
 
 const ROOM_PX := Vector2i(1296, 760)
 
 
 func _stage_path(lv: int, i: int) -> String:
 	return "res://scenes/stages/l%03d/s%02d.tscn" % [lv, i]
+
+
+## Every produced stage: [tag, scene path] for each level with content, in level / stage order.
+## Legacy stages outside the reference room are filtered after loading (_in_scope).
+func _produced() -> Array:
+	var out := []
+	for lv in range(1, WorldRegistry.total_levels() + 1):
+		if not WorldRegistry.has_content(lv):
+			continue
+		var def := WorldRegistry.level_def(lv)
+		for sd in def.stages:
+			out.append(["%03d·%d" % [lv, sd.index], sd.scene])
+	return out
+
+
+func _in_scope(s: Stage) -> bool:
+	return s.view_rect.has_area()
 
 
 ## Visible BlockVisuals drawn as terrain (not the honest stone mover), in tree (paint) order.
@@ -102,19 +125,27 @@ func _trap_name(n: Node) -> String:
 
 func test_disguised_pieces_match_the_terrain_at_rest() -> void:
 	var report := []
-	for lv in R3_LEVELS:
-		for i in range(1, 6):
-			var s := await add_stage(_stage_path(lv, i))
-			check(SunsetMint.active(), "%03d·%d drawn in Sunset Mint" % [lv, i])
+	var covered := 0
+	var other := []
+	for e: Array in _produced():
+		var tag: String = e[0]
+		var s := await add_stage(e[1])
+		if _in_scope(s) and SunsetMint.active():
+			covered += 1
 			var actual := _paint(s, false)
 			var merged := _paint(s, true)
 			var d := _diff(s, actual, merged)
 			if not d.is_empty():
-				report.append("%03d·%d %s" % [lv, i, JSON.stringify(d)])
-				_dump("%03d_%d" % [lv, i], actual, merged)
-			eq(d.size(), 0, "%03d·%d: every disguised piece is pixel-identical to terrain at rest %s" % [lv, i, JSON.stringify(d)])
-			s.queue_free()
-			await frames(2)
+				report.append("%s %s" % [tag, JSON.stringify(d)])
+				_dump(tag.replace("·", "_"), actual, merged)
+			eq(d.size(), 0, "%s: every disguised piece is pixel-identical to terrain at rest %s" % [tag, JSON.stringify(d)])
+		elif _in_scope(s):
+			other.append(tag)
+		s.queue_free()
+		await frames(2)
+	check(covered >= 25, "pixel check covers every produced Sunset Mint stage (%d)" % covered)
+	if not other.is_empty():
+		print("TRAP_LOOK_OTHER_STYLE ", ", ".join(other))
 	if not report.is_empty():
 		print("TRAP_LOOK_DIFF ", " | ".join(report))
 	Game.art_style = &"bright_hills"
@@ -151,36 +182,39 @@ func _under(rs: Array[Rect2], x0: float, x1: float, y: float) -> bool:
 ## tooth size as every other row of its stage (all up rows are 15 pt in the R3 stages). A falling
 ## cluster's visible top (its stub piece, else its teeth) hangs flush from the roof.
 func test_spike_rows_sit_flush_like_static_rows() -> void:
-	for lv in R3_LEVELS:
-		for i in range(1, 6):
-			var s := await add_stage(_stage_path(lv, i))
-			var tag := "%03d·%d" % [lv, i]
-			var rs := _surfaces(s)
-			var talls := {}
-			for c in s.get_children():
-				if c is Spikes:
-					var sp := c as Spikes
-					var w := sp.count * 24.0
-					if sp.direction == Spikes.Dir.UP:
-						talls[sp.tall] = true
-						check(_on_top(rs, sp.position.x, sp.position.x + w, sp.position.y + sp.tooth_height()), "%s %s stands on a surface" % [tag, sp.name])
-					elif sp.direction == Spikes.Dir.DOWN:
-						check(_under(rs, sp.position.x, sp.position.x + w, sp.position.y), "%s %s hangs flush" % [tag, sp.name])
-				elif c is SlidingHazard or c is HiddenSpikes:
-					var p: Vector2 = c.spikes_pos
-					var h := 15.0 if c.tall else 12.0
-					talls[c.tall] = true
-					check(_on_top(rs, p.x, p.x + c.count * 24.0, p.y + h), "%s %s rises from / slides on a surface" % [tag, c.name])
-				elif c is FallingBlock and (c as FallingBlock).style == FallingBlock.Style.SPIKES:
-					var fb := c as FallingBlock
-					var found := fb.find_children("Stub", "BlockVisual", true, false)
-					var stub: Node = found[0] if not found.is_empty() else null
-					var top := fb.block_rect.position.y if stub else fb.block_rect.end.y - 12.0
-					check(stub != null, "%s %s: the space above the teeth is drawn as a stub piece" % [tag, fb.name])
-					check(_under(rs, fb.block_rect.position.x, fb.block_rect.end.x, top), "%s %s hangs flush from the roof" % [tag, fb.name])
-			check(talls.size() <= 1, "%s: one tooth size for every up row" % tag)
+	for e: Array in _produced():
+		var s := await add_stage(e[1])
+		var tag: String = e[0]
+		if not _in_scope(s):
 			s.queue_free()
 			await frames(2)
+			continue
+		var rs := _surfaces(s)
+		var talls := {}
+		for c in s.get_children():
+			if c is Spikes:
+				var sp := c as Spikes
+				var w := sp.count * 24.0
+				if sp.direction == Spikes.Dir.UP:
+					talls[sp.tall] = true
+					check(_on_top(rs, sp.position.x, sp.position.x + w, sp.position.y + sp.tooth_height()), "%s %s stands on a surface" % [tag, sp.name])
+				elif sp.direction == Spikes.Dir.DOWN:
+					check(_under(rs, sp.position.x, sp.position.x + w, sp.position.y), "%s %s hangs flush" % [tag, sp.name])
+			elif c is SlidingHazard or c is HiddenSpikes:
+				var p: Vector2 = c.spikes_pos
+				var h := 15.0 if c.tall else 12.0
+				talls[c.tall] = true
+				check(_on_top(rs, p.x, p.x + c.count * 24.0, p.y + h), "%s %s rises from / slides on a surface" % [tag, c.name])
+			elif c is FallingBlock and (c as FallingBlock).style == FallingBlock.Style.SPIKES:
+				var fb := c as FallingBlock
+				var found := fb.find_children("Stub", "BlockVisual", true, false)
+				var stub: Node = found[0] if not found.is_empty() else null
+				var top := fb.block_rect.position.y if stub else fb.block_rect.end.y - 12.0
+				check(stub != null, "%s %s: the space above the teeth is drawn as a stub piece" % [tag, fb.name])
+				check(_under(rs, fb.block_rect.position.x, fb.block_rect.end.x, top), "%s %s hangs flush from the roof" % [tag, fb.name])
+		check(talls.size() <= 1, "%s: one tooth size for every up row" % tag)
+		s.queue_free()
+		await frames(2)
 	Game.art_style = &"bright_hills"
 
 
@@ -215,4 +249,31 @@ func test_pieces_leave_and_rejoin_the_terrain_look() -> void:
 	check(not rec.ops.any(func(op: Array) -> bool: return op[1] == SunsetMint.SURFACE), "003·4 stub piece never draws a mint top, even mid-shake")
 	s3.queue_free()
 	await frames(2)
+	Game.art_style = &"bright_hills"
+
+
+## Death / Restart: every trap piece goes back to its exact rest look. Fire every trap of every
+## produced stage, let them act, reset the stage the way a death does, and paint again: the picture
+## must equal the merged-terrain picture. Also: no trap piece redraws every frame (no _process).
+func test_reset_restores_the_rest_look_and_no_per_frame_redraw() -> void:
+	for e: Array in _produced():
+		var tag: String = e[0]
+		var s := await add_stage(e[1])
+		if not _in_scope(s):
+			s.queue_free()
+			await frames(2)
+			continue
+		for v in _disguised(s, [] as Array[BlockVisual]):
+			check(not v.is_processing() and not v.is_physics_processing(), "%s %s: no per-frame redraw" % [tag, _trap_name(v)])
+		if SunsetMint.active():
+			s.player.input_enabled = false
+			for t in s.traps():
+				t.fire()
+			await seconds(1.2)
+			s.reset_stage()
+			await frames(3)
+			var d := _diff(s, _paint(s, false), _paint(s, true))
+			eq(d.size(), 0, "%s: after the traps fired and the stage reset, the rest look is exact %s" % [tag, JSON.stringify(d)])
+		s.queue_free()
+		await frames(2)
 	Game.art_style = &"bright_hills"
