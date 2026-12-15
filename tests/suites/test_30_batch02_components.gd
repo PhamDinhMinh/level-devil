@@ -323,6 +323,133 @@ func test_spring_trap_door_look_and_form_filter() -> void:
 	eq(sp.bounce_count, 1, "a changed form bounces")
 
 
+## Level 007 engine needs: fire_signal (follow a spring's bounce, not its approach), rearm_with
+## (a finished trap re-arms on another trap's signal), the pad edge slop, and the validator view
+## of pads that move or ride a block.
+func test_fire_signal_follows_the_bounce_not_the_approach() -> void:
+	var sp := SpringTrap.new()
+	sp.name = "Sp"
+	sp.pad_pos = Vector2(600, 288)
+	sp.approach_rect = Rect2(380, 240, 60, 48)
+	sp.steps = [{"on": "approach", "to": Vector2(48, 0), "time": 0.1}]
+	var hs := HiddenSpikes.new()
+	hs.spikes_pos = Vector2(900, 273)
+	hs.count = 2
+	hs.tall = true
+	hs.up_time = -1.0
+	hs.fire_with = NodePath("../Sp")
+	hs.fire_signal = &"bounced"
+	var s := await _stage([sp, hs], FLOOR, Vector2(400, 288))
+	await seconds(0.2)
+	check(sp.state != TrapBase.State.BEFORE, "the approach fires the spring", sp.state)
+	eq(hs.state, TrapBase.State.BEFORE, "a bounced-chained trap ignores the approach")
+	sp.bounced.emit(sp)
+	await frames(2)
+	check(hs.state != TrapBase.State.BEFORE, "the bounce fires it", hs.state)
+	s.reset_stage()
+
+
+func test_rearm_with_puts_a_finished_trap_back() -> void:
+	var src := SpringTrap.new()
+	src.name = "Src"
+	src.pad_pos = Vector2(1100, 288)
+	var b := _block(Rect2(600, 240, 48, 48), [{"to": Vector2(0, -48), "time": 0.1},
+		{"to": Vector2(0, 0), "time": 0.1}])
+	b.rearm_with = NodePath("../Src")
+	b.rearm_signal = &"bounced"
+	b.crush = false
+	var s := await _stage([src, b], FLOOR, Vector2(100, 288))
+	b.fire(null)
+	await seconds(0.1)
+	src.bounced.emit(src)
+	await frames(2)
+	eq(b.state, TrapBase.State.TRIGGERED, "a running trap is not re-armed")
+	await seconds(0.4)
+	eq(b.state, TrapBase.State.AFTER, "the block is done")
+	src.bounced.emit(src)
+	await frames(2)
+	eq(b.state, TrapBase.State.BEFORE, "the source's signal re-arms it")
+	eq(b.trigger_count, 1, "re-arming is not a fire")
+	b.fire(null)
+	await seconds(0.4)
+	eq(b.trigger_count, 2, "it fires again")
+	eq(b.state, TrapBase.State.AFTER, "and runs its steps again")
+	var resets := b.reset_count
+	src.bounced.emit(src)
+	await frames(2)
+	eq(b.reset_count, resets, "a re-arm is not a stage reset")
+	s.reset_stage()
+
+
+func test_spring_pad_launches_a_rider_on_its_edge_as_it_slides_away() -> void:
+	var sp := SpringTrap.new()
+	sp.pad_pos = Vector2(400, 288)
+	var s := await _stage([sp], FLOOR, Vector2(100, 288))
+	var p := s.player
+	await wait_grounded(p)
+	# feet 24.9 pt from the pad centre (the physics margin): the 007·3 corner ride
+	var half := SpringTrap.SPRING_SIZE.x / 2.0 + p.tuning.collider_size.x / 2.0
+	p.global_position = Vector2(400 - half - 0.9, 270) + s.global_position
+	await frames(2)
+	check(sp.is_standing_on(p) or sp.bounce_count > 0, "feet resting on the edge count as on the pad")
+	p.global_position = Vector2(400 - half - 3.0, 270) + s.global_position
+	await frames(1)
+	check(not sp.is_standing_on(p), "3 pt past the edge does not")
+	s.reset_stage()
+
+
+func test_spring_scoop_launches_a_standing_player_it_slides_into() -> void:
+	var sp := SpringTrap.new()
+	sp.pad_pos = Vector2(400, 288)
+	sp.scoop = true
+	sp.steps = [{"to": Vector2(200, 0), "time": 0.5}]
+	var plain := SpringTrap.new()
+	plain.pad_pos = Vector2(900, 288)
+	plain.steps = [{"to": Vector2(-200, 0), "time": 0.5}]
+	var s := await _stage([sp, plain], FLOOR, Vector2(500, 288))
+	var p := s.player
+	await wait_grounded(p)
+	await seconds(0.3)
+	eq(sp.bounce_count, 0, "a resting scoop pad does not launch a player beside it")
+	sp.fire(null)
+	await until(func() -> bool: return sp.bounce_count > 0, 60)
+	eq(sp.bounce_count, 1, "the sliding scoop pad launches the player it meets")
+	check(p.velocity.y < -800.0, "with the spring velocity", p.velocity.y)
+	s.reset_stage()
+	await frames(2)
+	p.global_position = Vector2(760, 288) + s.global_position
+	await wait_grounded(p)
+	plain.fire(null)
+	await seconds(0.6)
+	eq(plain.bounce_count, 0, "without scoop a sliding pad only shoves the player")
+	s.reset_stage()
+
+
+func test_spring_validator_view_follows_steps_and_ride() -> void:
+	var b := _block(Rect2(600, 288, 48, 48), [{"to": Vector2(0, -48), "time": 0.3}, {"to": Vector2(0, 0), "time": 0.3}])
+	b.name = "Raised"
+	var rider := SpringTrap.new()
+	rider.pad_pos = Vector2(636, 288)
+	rider.start_hidden = true
+	rider.steps = [{"show": true, "time": 0.01}]
+	rider.ride = NodePath("../Raised")
+	var runner := SpringTrap.new()
+	runner.pad_pos = Vector2(300, 288)
+	runner.steps = [{"on": "bounce", "to": Vector2(200, 0), "time": 1.0}, {"to": Vector2(300, 0), "time": 0.5}]
+	var s := await _stage([b, rider, runner], FLOOR, Vector2(100, 288))
+	var tops: Array = rider.spring_rects().map(func(r: Rect2) -> float: return r.end.y)
+	check(240.0 in tops, "a riding pad is also given at the block's raised stop", tops)
+	var stops := runner.carry_stops()
+	eq(stops.size(), 3, "a moving pad carries its rider: home and two step ends")
+	near(stops[2].position.x + 12.0, 600, 0.5, "last stop at the last step")
+	eq(SpringTrap.new().carry_stops().size(), 0, "a still pad carries nothing")
+	var g := StageGeometry.from_stage(s)
+	var raised := Rect2(600, 240, 48, 48)
+	check(raised in g.floor_only or raised in g.solids, "the validator can stand on a stop the block leaves again",
+		[g.floor_only, b.carry_stops()])
+	s.reset_stage()
+
+
 ## ---- Teleporter (U3) -----------------------------------------------------------------------
 
 func test_teleporter_travel_time_and_straight_drop() -> void:

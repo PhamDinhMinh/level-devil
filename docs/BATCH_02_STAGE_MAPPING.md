@@ -1207,3 +1207,88 @@ The same rule now covers every trap kind's wait between trigger and motion (see 
 - 006·5: the riser cannot be skipped.
 - 006·4: a full jump from stone 5 clears the lip. This is accepted, because the door still hops and the lip is an
   ADDED trap that still catches a short hop.
+
+### Level 007 (implemented 2026-12-15)
+
+Same rule as Level 006: only a skip, an impossible timing or broken logic was changed. All 20 RETAINED and 10 ADDED
+items of Level 007 are in the game (spec `tools/levels/batch02/l007.py`); none was dropped, eased or replaced, and
+no hint was added. The Pencil board (60.7) carries the same changes.
+
+> **Count note.** The handoff note and the spec header said "RETAINED 22". The Design Gate table says 20, and the
+> audit below finds exactly 20 R-IDs (4 + 5 + 3 + 5 + 3). The spec header is corrected; nothing is missing.
+
+**R-ID audit (20 / 20 present):**
+
+| R-ID | Reference trap | Implemented as | Values in the spec |
+|---|---|---|---|
+| 007·1 R1 | Shelf spring's bounce spawns shelf spikes | `Shelf` spring (x 228, shelf top 288) + `ShelfSp` `fire_with` Shelf | 2 spikes x 240–288; 96 pt parapet x 288–336 |
+| 007·1 R2 | Floor spring 1 spawns spikes behind Nib | `F1` (x 540) + `Trail1` (x 480–528) `fire_with` F1; strip A x 576–696 | — |
+| 007·1 R3 | Floor spring 2 does the same | `F2` (x 804) + `Trail2` (x 744–792); strip B x 840–960 | — |
+| 007·1 R4 | Third spring spawns ceiling spikes: jump over it | `S3` (x 1068) under the hood (bottom y 420) + `Hood` ceiling row `fire_with` S3 on `bounced` | a jump clears the hood by 60 pt |
+| 007·2 R1 | Three pits, springs in pits 1 and 3 | pits x 240–384 / 528–624 / 768–864, 96 deep, spiked; `Pit1`, `Pit3` springs | — |
+| 007·2 R2 | Pit 2's spikes retract (bait) | `P2` sliding row, up at rest, sinks on LANDED on the middle floor | 0.1 s |
+| 007·2 R3 | Flying over pit 3 extends its spikes | `P3Ext`, zone over pit 3 (y 288–432, AIRBORNE) | — |
+| 007·2 R4 | A pit-3 bounce, then leaving, raises a block with a spring | `Raised` block (armed by Pit3, LANDED on floor B) + `RaisedSp` riding it | rises 48 pt in 0.3 s |
+| 007·2 R5 | Land on the block's far end for the high bounce | `RaisedSp` at the block's right end (x 756) | bounce reaches the ledge (top 288) |
+| 007·3 R1 | Pillar spring slides away after the first contact | `Pillar` block + `Runaway` spring, step `on: bounce` | 139 pt/s |
+| 007·3 R2 | It detaches after ≈ 3 s and floats on | pillar steps end at 3.0 s (417 pt); the spring's next step goes on alone | — |
+| 007·3 R3 | Ride it and bounce to the far ledge | far ledge x 1008–1248, top 336 | — |
+| 007·4 R1 | Shaft spring dodges while Nib falls | `Pedestal` block (zone AIRBORNE in the shaft) + `S1` riding it | 48 pt left in 0.2 s |
+| 007·4 R2 | Chained bounces under the overhang onto P1 | overhang x 336–576 (bottom 288), P1 x 432–672 (top 480) | head apex 5 pt under the overhang |
+| 007·4 R3 | Ceiling spikes appear over the tall block | `Ceil` row (bottom 96), zone LANDED on Tall (x 864–960, top 240) | — |
+| 007·4 R4 | A spring pops up past the tall block | `Pop` (x 1002, `start_hidden`, `show` with Ceil) | a jump from Tall clears the spikes by 33 pt |
+| 007·4 R5 | Drop down the far shaft, walk back to the door | right shaft x 1152–1248; door x 1008 on the corridor floor | — |
+| 007·5 R1 | Four springs over an open pit | `Row1–4` (x 276 / 420 / 564 / 708, top 432) | pitch 144 |
+| 007·5 R2 | The row shifts before each contact | shared step list, `fire_with` Row1 | +48 / back / +48 / +48 at 0.86 / 1.67 / 2.57 / 3.2 s, 0.12 s each |
+| 007·5 R3 | After the third contact hold toward the ledge | ledge top 336 from x 840 | — |
+
+**ADDED (10 / 10):** 007·1 A1 `Landing` spikes, A2 `S3` slide; 007·2 A1 `Bait` spring + `P2Back`, A2 `Raised`
+sink after 1.2 s (re-armed by the next pit-3 bounce); 007·3 A1 solo speed 180 pt/s, A2 `Pop` + `Lintel`;
+007·4 A1 `S2` runs right, A2 `Carpet1–6`; 007·5 A1 `Lip`, A2 `Landing`.
+
+**Engine extensions (reuse first, each with a Suite 30 test):**
+- TrapBase `fire_signal` (follow a spring's `bounced`, not its approach) and `rearm_with` / `rearm_signal` (a
+  finished trap re-arms on another trap's signal, 007·2 A2);
+- SpringTrap `EDGE_SLOP` 1.5 pt (a pad sliding away carried Nib on its corner without launching him, 007·3) and
+  `_pad_path` / `carry_stops` for the validator;
+- SpringTrap `scoop` (new, 007·1 A2): a moving pad that meets the side of a Nib standing on its floor launches
+  him like a bounce;
+- StageGeometry: carry-stop tops are floor only; SolutionBot `aim X` (steer onto a spring the player can see).
+
+| Stage | Finding at implementation | Change |
+|---|---|---|
+| 007·1 | The hood is not a low ceiling (a jump clears it by 60 pt); a held run stops against the shelf spring | Tags without `low_ceiling`; `naive_dies` false |
+| 007·1 A1 | The held-right F2 bounce lands at x ≈ 1024, past the paper spikes (x 960–1008): a Nib who stopped there was safe | Spikes and zone cover x 960–1056 (the whole landing up to S3); still LANDED + 0.25 s |
+| 007·1 A2 | The sliding S3 shoved a stopped Nib along the floor into the door: A2 helped instead of killing | S3 `scoop`: the sliding pad launches him into the hood spikes, as the design says |
+| 007·2 R3 | The zone has to see a jump or bounce over pit 3, not a walking drop | Zone y 288–432 |
+| 007·2 R4 / A2 | A sunk block had no way back (softlock) | `rearm_with` Pit3 `bounced` |
+| 007·2 A1 | On the bait spring Nib bounces 40 pt forever above the returned spikes | Kept: a dead end that needs Restart, as the bait is meant to be; no way out of the pit |
+| 007·3 | The solo spring stops at x 984; corner ride without launch | `SOLO_END` 984; `EDGE_SLOP` |
+| 007·4 A2 | A chain counts from the source's TRIGGERED, before its trigger delay | Carpet delays include the 0.5 s start |
+| 007·5 R2 | The P-S2 bounce cycle is 0.8 s | Shift times kept; the shifts fall just after contacts 2–4 |
+| 007·5 A2 | The held-right last bounce lands at x ≈ 897, between the lip and the paper spikes (x 936–1032): stopping there was safe, and a short bounce onto the lip that kept running also lived | Spikes on the landing module x 888–936 (the 006 rule: added spikes sit on the landing module); zone x 840–936 LANDED + 0.25 s, so a landing on the lip also counts. A Nib who never stops clears them |
+
+**Pars** (measured bot clears 5.23 / 7.03 / 6.33 / 6.98 / 6.02 s): 6.0 / 9.0 / 8.0 / 9.0 / 7.0 s.
+
+**Narrowest bot windows** (route take-offs centred in their windows for device replay): 007·1 10.8 f, 007·2
+6.9 f, 007·3 8.9 f, 007·4 9.3 f, 007·5 7.9 f; every one is at or above its tier floor (D4 7 f, D5 6 f, D6 5 f).
+
+**Checks:**
+- validator: 7 levels, 35 stages, 0 errors, 0 warnings;
+- `--level=002-007`: 383 tests, 8859 checks, 0 failed (before the 007·1 / 007·5 fixes);
+- `--level=007` after the fixes: 353 pass, 0 real fails. One run flagged `14_navigation.test_settings_open_close_100_cycles_no_growth`
+  (object count +33 over 100 cycles after the other suites); the suite alone passes 16 / 16 three times in a row,
+  so it is a flaky count, logged for the final full regression;
+- OPPO, QA app only (`dev.internal.leveldevil2.qa`): all five stages cleared by QaPlay replays of the bot routes,
+  "LEVEL 007 CLEAR", 0 deaths. Frames around the lip and landing triggers show no change before the motion (VTC).
+  The first replay of 007·2 fell into pit 2: its take-off sat 2 pt from the window's early edge, so the routes were
+  centred (not the stage).
+
+**Skip check (bot attempts, each must fail):**
+- 007·1: jumping strip A without F1 dies; walking into S3 stops against it (no way past without a jump); stopping
+  after the F2 landing dies (A1); stopping under the hood dies (A2);
+- 007·2: a pit-3 bounce cannot reach the ledge (dies); entering pit 2 is a dead end; arriving late at the raised
+  spring dies (A2);
+- 007·3: walking into the pop-up spring dies (lintel spikes);
+- 007·4: waiting at the shaft bottom dies (carpet); walking off the slab lands on the pop-up and dies;
+- 007·5: skipping a spring falls into the pit; a short last bounce dies (lip / landing spikes).

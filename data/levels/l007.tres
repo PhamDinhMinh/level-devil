@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l007_s01"
+index = 1
+name_key = "stage.l007.s01"
+scene = "res://scenes/stages/l007/s01.tscn"
+spawn = Vector2(100, 288)
+difficulty = 4
+teaching_goal = "Bounce every spring holding right, then jump over the last one: it is the only spring that kills."
+mechanic = &"spring_trap"
+tags = PackedStringArray("spring", "spikes", "hidden", "sequence", "keep_moving", "first_contact")
+par_time_s = 6
+expected_deaths = Vector2i(1, 3)
+solution = PackedStringArray("dir r", "to 165", "jump 10", "wait 2", "dir 0", "launched", "dir r", "grounded", "launched", "grounded", "to 764", "jump 10", "wait 2", "dir 0", "launched", "dir r", "grounded", "hop", "to 1212")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l007_s02"
+index = 2
+name_key = "stage.l007.s02"
+scene = "res://scenes/stages/l007/s02.tscn"
+spawn = Vector2(120, 480)
+difficulty = 6
+teaching_goal = "Never trust the spring in pit 2; bounce in pit 3, come back, and catch the raised spring at once."
+mechanic = &"spring_trap"
+tags = PackedStringArray("spring", "bait", "spikes", "hidden", "sequence", "timing", "backtrack", "vertical")
+par_time_s = 9
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("dir r", "launched", "grounded", "to 525", "jump 30", "grounded", "to 765", "jump 8", "dir 0", "launched", "dir l", "grounded", "dir r", "to 680", "jump 30", "grounded", "jump 6", "wait 4", "dir 0", "launched", "dir r", "grounded", "to 1200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l007_s03"
+index = 3
+name_key = "stage.l007.s03"
+scene = "res://scenes/stages/l007/s03.tscn"
+spawn = Vector2(150, 432)
+difficulty = 5
+teaching_goal = "Ride the runaway spring with short taps, re-time at the detach, then jump the pop-up spring."
+mechanic = &"spring_trap"
+tags = PackedStringArray("spring", "carry", "timing", "relocate", "low_ceiling", "hidden", "momentum")
+par_time_s = 8
+expected_deaths = Vector2i(1, 3)
+solution = PackedStringArray("dir r", "to 230", "jump 14", "wait 2", "dir 0", "launched", "dir r", "wait 26", "dir 0", "launched", "dir r", "wait 26", "dir 0", "launched", "dir r", "wait 24", "dir 0", "launched", "dir r", "wait 26", "dir 0", "launched", "dir r", "wait 32", "dir 0", "launched", "dir r", "grounded", "to 1100", "hop", "to 1212")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l007_s04"
+index = 4
+name_key = "stage.l007.s04"
+scene = "res://scenes/stages/l007/s04.tscn"
+spawn = Vector2(150, 144)
+difficulty = 6
+teaching_goal = "Steer into the dodging spring, follow the running one, jump the pop-up, and outrun the carpet to the door."
+mechanic = &"spring_trap"
+tags = PackedStringArray("spring", "relocate", "vertical", "low_ceiling", "spikes", "hidden", "backtrack", "keep_moving", "inversion")
+par_time_s = 9
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("dir r", "to 245", "dir 0", "wait 6", "dir l", "launched", "dir r", "grounded", "to 593", "jump 6", "wait 2", "dir 0", "launched", "dir r", "wait 20", "launched", "wait 10", "grounded", "jump 30", "grounded", "to 1170", "grounded", "dir l", "to 1008")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l007_s05"
+index = 5
+name_key = "stage.l007.s05"
+scene = "res://scenes/stages/l007/s05.tscn"
+spawn = Vector2(120, 432)
+difficulty = 6
+teaching_goal = "Hop the row in its rhythm, follow every shift, and keep running once you reach the ledge."
+mechanic = &"spring_trap"
+tags = PackedStringArray("spring", "relocate", "sequence", "timing", "keep_moving", "drop", "spikes", "finale")
+par_time_s = 7
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("dir r", "to 192", "jump 14", "wait 2", "dir 0", "launched", "aim 420", "aim 612", "aim 708", "aim 756", "dir r", "grounded", "to 1200")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 7
+world = 1
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l007"
+teaching_goal = "Every spring does something besides bouncing: read what each one spawns, moves or hides."
+tags = PackedStringArray("spring", "launch", "relocate", "sequence", "fake")

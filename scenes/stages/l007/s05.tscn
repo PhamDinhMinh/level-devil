@@ -1,0 +1,145 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/spring_trap.gd" id="4"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="5"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l007_s05"
+spawn_point = Vector2(120, 432)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 432
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 432, 144, 288), Rect2(192, 576, 648, 144), Rect2(888, 336, 360, 384)])
+
+[node name="Pit" type="Node2D" parent="."]
+position = Vector2(192, 561)
+script = ExtResource("3")
+count = 27
+tall = true
+visual_hazard = true
+
+[node name="Row1" type="Node2D" parent="."]
+script = ExtResource("4")
+pad_pos = Vector2(276, 432)
+steps = Array[Dictionary]([{
+"wait": 0.86,
+"to": Vector2(48, 0),
+"time": 0.12
+}, {
+"wait": 0.69,
+"to": Vector2(0, 0),
+"time": 0.12
+}, {
+"wait": 0.78,
+"to": Vector2(48, 0),
+"time": 0.12
+}, {
+"wait": 0.51,
+"to": Vector2(96, 0),
+"time": 0.12
+}])
+trap_id = &"l007_s05_row1"
+
+[node name="Row2" type="Node2D" parent="."]
+script = ExtResource("4")
+pad_pos = Vector2(420, 432)
+steps = Array[Dictionary]([{
+"wait": 0.86,
+"to": Vector2(48, 0),
+"time": 0.12
+}, {
+"wait": 0.69,
+"to": Vector2(0, 0),
+"time": 0.12
+}, {
+"wait": 0.78,
+"to": Vector2(48, 0),
+"time": 0.12
+}, {
+"wait": 0.51,
+"to": Vector2(96, 0),
+"time": 0.12
+}])
+fire_with = NodePath("../Row1")
+trap_id = &"l007_s05_row2"
+
+[node name="Row3" type="Node2D" parent="."]
+script = ExtResource("4")
+pad_pos = Vector2(564, 432)
+steps = Array[Dictionary]([{
+"wait": 0.86,
+"to": Vector2(48, 0),
+"time": 0.12
+}, {
+"wait": 0.69,
+"to": Vector2(0, 0),
+"time": 0.12
+}, {
+"wait": 0.78,
+"to": Vector2(48, 0),
+"time": 0.12
+}, {
+"wait": 0.51,
+"to": Vector2(96, 0),
+"time": 0.12
+}])
+fire_with = NodePath("../Row1")
+trap_id = &"l007_s05_row3"
+
+[node name="Row4" type="Node2D" parent="."]
+script = ExtResource("4")
+pad_pos = Vector2(708, 432)
+steps = Array[Dictionary]([{
+"wait": 0.86,
+"to": Vector2(48, 0),
+"time": 0.12
+}, {
+"wait": 0.69,
+"to": Vector2(0, 0),
+"time": 0.12
+}, {
+"wait": 0.78,
+"to": Vector2(48, 0),
+"time": 0.12
+}, {
+"wait": 0.51,
+"to": Vector2(96, 0),
+"time": 0.12
+}])
+fire_with = NodePath("../Row1")
+trap_id = &"l007_s05_row4"
+
+[node name="Lip" type="Node2D" parent="."]
+script = ExtResource("5")
+segment_rect = Rect2(840, 336, 48, 384)
+trigger_rect = Rect2(840, 324, 48, 12)
+zone_require = 1
+shake_time = 0.15
+trap_id = &"l007_s05_lip"
+
+[node name="Landing" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(888, 321)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+trigger_rect = Rect2(840, 312, 96, 24)
+zone_require = 4
+trigger_delay = 0.25
+trap_id = &"l007_s05_landing"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1200, 336)
+script = ExtResource("7")

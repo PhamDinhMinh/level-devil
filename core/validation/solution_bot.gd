@@ -12,6 +12,9 @@ extends RefCounted
 ##   hop [N]       jump N (default 30) then wait until grounded
 ##   grounded [M]  wait until standing (max M frames, default 240)
 ##   launched      wait until the player is launched upward fast (spring), max 90 frames
+##   aim X         in the air, steer toward X (hold toward it, let go within AIM_SLOP pt) until the
+##                 next spring launch or a landing, max 120 frames: a player steering onto a spring
+##                 they can see (007·5 shifting row), so a script survives a different take-off
 ##   clear [M]     wait until the stage reports cleared (max M frames, default 300)
 ##
 ## `to` and `dir` describe where Nib should move. Under a ControlRule that reverses X (L005) the
@@ -28,6 +31,9 @@ var stage: Stage
 var cleared := false
 var deaths := 0
 var _dir := 0
+const AIM_SLOP := 4.0
+const AIM_MAX_FRAMES := 120
+
 var _saw_pause := false   ## The last _frame() waited through a pause.
 var _raw := false     ## true after `press`: _dir is a button, not a movement direction.
 
@@ -54,7 +60,7 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 	var errors := PackedStringArray()
 	for c in parse(lines):
 		match c.op:
-			"to", "wait", "jump":
+			"to", "wait", "jump", "aim":
 				if c.args.size() != 1 or not String(c.args[0]).is_valid_float():
 					errors.append("'%s' needs one number" % c.op)
 			"dir", "press":
@@ -185,6 +191,25 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 				ok = await _wait_until(func() -> bool: return p.is_on_floor(), int(c.args[0]) if c.args.size() > 0 else 240)
 			"launched":
 				ok = await _wait_until(func() -> bool: return p.velocity.y < -500.0, 90)
+			"aim":
+				var ax := float(c.args[0]) + float(offsets.get(i, 0.0))
+				_raw = false
+				var rising := p.velocity.y < -500.0      # still in the launch that started this aim
+				var done := false
+				var grounded_frames := 0
+				for k in AIM_MAX_FRAMES:
+					if cleared or not _alive():
+						break
+					grounded_frames = grounded_frames + 1 if p.is_on_floor() else 0
+					if (not rising and p.velocity.y < -500.0) or grounded_frames >= 3:
+						done = true
+						break
+					if p.velocity.y >= -500.0:
+						rising = false
+					var dx := ax - p.global_position.x
+					_dir = 0 if absf(dx) <= AIM_SLOP else (1 if dx > 0.0 else -1)
+					await _frame()
+				ok = done or cleared
 			"clear":
 				ok = await _wait_until(func() -> bool: return cleared, int(c.args[0]) if c.args.size() > 0 else 300)
 		if cleared:

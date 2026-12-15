@@ -9,7 +9,10 @@ extends Node2D
 ##                   TRIGGERED immediately, so it cannot fire twice while waiting.
 ##   audio_cue       overrides the trap's default SFX ("none" = silent).
 ##   fire_with       another trap; when it triggers, this one fires after chain_delay (#25).
+##   fire_signal     the fire_with signal to follow (default triggered; SpringTrap: bounced).
 ##   armed_by        another trap; this trap's zones stay disarmed until that one triggers.
+##   rearm_with      another trap; its rearm_signal puts this trap, once done (AFTER), back to BEFORE
+##                   without a stage reset (007·2: bouncing in pit 3 again re-arms the raised block).
 ##   zone_require / zone_dir   conditions copied onto zones made with _add_zone (TriggerZone).
 ##   apply_params()  sets exported params from a TrapRef dictionary and reports bad keys/types.
 ##
@@ -33,7 +36,10 @@ enum State { BEFORE, TRIGGERED, AFTER }
 @export var audio_cue: StringName = &""
 @export var fire_with: NodePath
 @export var chain_delay := 0.0
+@export var fire_signal := &"triggered"   ## Signal of fire_with to follow (e.g. a SpringTrap's "bounced").
 @export var armed_by: NodePath
+@export var rearm_with: NodePath
+@export var rearm_signal := &"triggered"   ## Signal of rearm_with that re-arms (SpringTrap: "bounced").
 @export var zone_require: TriggerZone.Require = TriggerZone.Require.ANY
 @export_range(-1, 1) var zone_dir := 0
 @export var zone_max_speed := -1.0     ## R3: copied onto zones (TriggerZone.max_speed).
@@ -69,8 +75,11 @@ func _ready() -> void:
 ## Connected once (never in _restore), so resets cannot multiply chain connections.
 func _connect_chain() -> void:
 	var src := get_node_or_null(fire_with) as TrapBase if not fire_with.is_empty() else null
-	if src and not src.triggered.is_connected(_on_chain_source):
-		src.triggered.connect(_on_chain_source)
+	if src and src.has_signal(fire_signal) and not src.is_connected(fire_signal, _on_chain_source):
+		src.connect(fire_signal, _on_chain_source)
+	var re := get_node_or_null(rearm_with) as TrapBase if not rearm_with.is_empty() else null
+	if re and re.has_signal(rearm_signal) and not re.is_connected(rearm_signal, _on_rearm_source):
+		re.connect(rearm_signal, _on_rearm_source)
 	var gate := get_node_or_null(armed_by) as TrapBase if not armed_by.is_empty() else null
 	if gate:
 		if not gate.triggered.is_connected(_on_gate_source):
@@ -84,6 +93,24 @@ func _on_chain_source(_t: TrapBase) -> void:
 		_after(chain_delay, func() -> void: fire(null))
 	else:
 		fire(null)
+
+
+## rearm_with: a finished trap goes back to its BEFORE state (picture, collision, zones) and can
+## fire again. A trap still running (TRIGGERED) is left alone. Gates stay open, marks stay.
+func _on_rearm_source(_t: TrapBase) -> void:
+	if state != State.AFTER:
+		return
+	_gen += 1
+	for t in _tweens:
+		if t and t.is_valid():
+			t.kill()
+	_tweens.clear()
+	state = State.BEFORE
+	_restore()
+	for z in _zones():
+		z.rearm()
+	_sync_zones()
+	queue_redraw()
 
 
 func _on_gate_source(_t: TrapBase) -> void:
@@ -368,6 +395,12 @@ func can_hurt() -> bool:
 ## Solids the trap leaves AFTER it fires that a route may use (a landed block, a block's last
 ## stop). Reachability estimates only; never collision. Stage-local coords.
 func after_rects() -> Array[Rect2]:
+	return []
+
+
+## Launch pads (validator reachability): every rect from which this trap throws the player up like
+## a spring, at any point of its life (SpringTrap: home and each step position).
+func spring_rects() -> Array[Rect2]:
 	return []
 
 

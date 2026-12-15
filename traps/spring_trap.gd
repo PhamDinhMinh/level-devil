@@ -19,12 +19,16 @@ extends TrapBase
 ## steps such as [{"on": "bounce", "wait": 0.25, "to": Vector2(600, 0), "time": 4.2},
 ## {"to": Vector2(600, 400), "time": 0.5, "hide": true}] it slides away under the bouncing player and
 ## falls; the real door is a MovingExit chained to it (fire_with + chain_delay) that hops in.
+## scoop: while the pad is moving, touching the side of a Nib who stands on the pad's own floor
+## launches him as a bounce (007·1 A2: a spring that slides after Nib throws him into the hood
+## instead of shoving him along the floor).
 
 enum FormFilter { ANY, NORMAL, CHANGED }
 enum Look { SPRING, DOOR }
 
 const SPRING_SIZE := Vector2(24, 18)
 const DOOR_SIZE := Vector2(30, 48)
+const EDGE_SLOP := 1.5
 
 @export var pad_pos := Vector2(100, 300)          ## Bottom-centre, stage-local.
 @export var launch := 0.0                         ## vy; 0 = player.tuning.spring_velocity.
@@ -36,6 +40,7 @@ const DOOR_SIZE := Vector2(30, 48)
 @export var form_filter: FormFilter = FormFilter.ANY
 @export var ride: NodePath                        ## A MovingBlock the pad sits on (moves with it).
 @export var look: Look = Look.SPRING
+@export var scoop := false
 
 var SIZE := SPRING_SIZE
 
@@ -53,6 +58,7 @@ var _step := -1
 var _waiting := ""             ## Event the current step waits for ("" = none).
 var _ride_block: MovingBlock
 var _fired_by := ""            ## The event that fired the trap (step 0 may wait for another one).
+var _prev_pad := Vector2.INF   ## Pad position last frame (scoop: is the pad moving?).
 
 
 func _build() -> void:
@@ -97,6 +103,7 @@ func _restore() -> void:
 	_place()
 	_set_hidden(start_hidden)
 	sprite.texture = _tex(false)
+	_prev_pad = Vector2.INF
 
 
 func _tex(pressed: bool) -> Texture2D:
@@ -139,18 +146,33 @@ func _form_ok(p: Player) -> bool:
 
 func is_standing_on(p: Player) -> bool:
 	var feet := p.global_position - global_position
-	var half := SIZE.x / 2.0 + p.tuning.collider_size.x * p.body_scale.x / 2.0
+	# + EDGE_SLOP: the physics margin lets feet rest up to ≈ 1 pt past the edge (a pad sliding away
+	# carried a rider on its corner without launching him, 007·3).
+	var half := SIZE.x / 2.0 + p.tuning.collider_size.x * p.body_scale.x / 2.0 + EDGE_SLOP
 	return p.is_on_floor() and absf(feet.y - top_y()) <= 2.0 and absf(feet.x - pad.position.x) < half
+
+
+## scoop: the moving pad meets the side of a Nib standing on the floor the pad stands on.
+func is_scooping(p: Player, moving: bool) -> bool:
+	if not scoop or not moving:
+		return false
+	var feet := p.global_position - global_position
+	var half := SIZE.x / 2.0 + p.tuning.collider_size.x * p.body_scale.x / 2.0 + EDGE_SLOP
+	return p.is_on_floor() and absf(feet.y - pad.position.y) <= 2.0 and absf(feet.x - pad.position.x) < half
 
 
 func _physics_process(delta: float) -> void:
 	if _ride_block:
 		_place()
+	var moving := _prev_pad != Vector2.INF and not pad.position.is_equal_approx(_prev_pad)
+	_prev_pad = pad.position
 	_cooldown -= delta
 	if is_hidden or not enabled or _cooldown > 0.0:
 		return
 	var p := stage_player()
-	if p == null or not p.is_active() or not is_standing_on(p) or not _form_ok(p):
+	if p == null or not p.is_active() or not _form_ok(p):
+		return
+	if not is_standing_on(p) and not is_scooping(p, moving):
 		return
 	p.launch(_launch if _launch != 0.0 else p.tuning.spring_velocity)
 	if _launch_x != 0.0:
@@ -225,6 +247,57 @@ func solid_rects() -> Array[Rect2]:
 		return []
 	var sz := DOOR_SIZE if look == Look.DOOR else SPRING_SIZE    # also before _build (validators)
 	return [Rect2(pad_pos + position - Vector2(sz.x / 2.0, sz.y), sz)]
+
+
+## Home and every step position where the pad is not hidden (validator: springs that move or rise
+## from a slot still launch). A pad riding a MovingBlock (`ride`) is also given at each of the
+## block's stops.
+func spring_rects() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for rr in _pad_path():
+		if not rr in out:
+			out.append(rr)
+	return out
+
+
+## A pad that moves through its steps carries a bouncing rider along (validator: 007·3 runaway).
+func carry_stops() -> Array[Rect2]:
+	var path := _pad_path()
+	return path if path.size() >= 2 else ([] as Array[Rect2])
+
+
+## Every place the pad shows, in order: home, then each step's end (hidden places skipped), then
+## the same shifted by each stop of the block it rides.
+func _pad_path() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	if look == Look.DOOR:
+		return out
+	var offs: Array[Vector2] = []
+	var off := Vector2.ZERO
+	var hidden := start_hidden
+	if not hidden:
+		offs.append(off)
+	for st in steps:
+		if st.has("to"):
+			off = st["to"]
+		if st.get("hide", false):
+			hidden = true
+		if st.get("show", false):
+			hidden = false
+		if not hidden:
+			offs.append(off)
+	var rides: Array[Vector2] = [Vector2.ZERO]
+	var blk := get_node_or_null(ride) as MovingBlock if not ride.is_empty() else null
+	if blk:
+		var home := blk.block_rect.position + blk.position
+		for stop in blk.carry_stops():
+			var d := stop.position - home
+			if not d in rides:
+				rides.append(d)
+	for d in rides:
+		for o in offs:
+			out.append(Rect2(pad_pos + o + d + position - Vector2(SPRING_SIZE.x / 2.0, SPRING_SIZE.y), SPRING_SIZE))
+	return out
 
 
 func trigger_rects() -> Array[Rect2]:

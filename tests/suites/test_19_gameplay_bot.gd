@@ -62,6 +62,8 @@ func test_solution_scripts_parse() -> void:
 		n += 1
 	check(n >= 5, "Level 001 stages carry solutions", n)
 	eq(SolutionBot.check_syntax(PackedStringArray(["to x", "fly 3", "dir up"])).size(), 3, "bad commands rejected")
+	eq(SolutionBot.check_syntax(PackedStringArray(["aim 420", "launched"])).size(), 0, "aim X is a command (steer onto a seen spring)")
+	eq(SolutionBot.check_syntax(PackedStringArray(["aim"])).size(), 1, "aim needs a number")
 
 
 func test_intended_solution_clears_every_stage() -> void:

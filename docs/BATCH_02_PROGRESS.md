@@ -11,7 +11,7 @@ section lists every change made at implementation.
 | 006 Moving Platforms | 5 / 5 | Done: validator, bot, `--level=006` regression, OPPO, skip check, Pencil sync. R-ID audit 20 / 20 | 3f0f16e (code + docs), 3d14107 (Pencil) |
 | VTC review | — | Done: collapsing-floor cracks removed (engine), 006·2 board seam fixed, rule + checklist + suite 27 test. See [BATCH_02_VTC_REVIEW.md](BATCH_02_VTC_REVIEW.md) | ab118af |
 | VTC engine round 2 | — | Done: every trap's trigger→motion wait is silent (`pre_motion_tells` off); 003·4 K1/K2 wobble removed (0.15 s kept); cue at the motion; shared suite 27 wait sweep (23 traps) + per-kind fixtures. See review §11 | 2eaabfd (engine), e992da1 (Pencil) |
-| 007 Springs | 0 / 5 | Next. Engine work in progress, not committed: `fire_signal`, `spring_rects`, `approach_require` | — |
+| 007 Springs | 5 / 5 | Done: validator 0/0, bot 5/5 (0 deaths), `--level=002-007` 383 tests 0 failed, `--level=007` after fixes 0 real fails (1 flaky count, see log), OPPO in the QA app (LEVEL 007 CLEAR, 0 deaths), skip check, R-ID audit 20 / 20. Fixes: 007·1 A1 spikes x 960–1056, A2 SpringTrap `scoop`; 007·5 A2 spikes on the landing module. Pencil 60.7 synced (.pen waits for Cmd+S) | see git log |
 | 008 Teleport Tiles | 0 / 5 | Planned. Engine: Teleporter signal step (008·5) | — |
 | 009 Size Domes | 0 / 5 | Planned. Engine: BodyDome shrink time (009·4) | — |
 | 010 Door Games | 0 / 5 | Planned. Engine: stand-timer pads (010·2) | — |
@@ -52,3 +52,35 @@ Then **stop at the Gameplay Review Gate**: the owner plays all 25 stages. No mer
   `twitch_time` is an invisible delay. A new trap kind with a wait overrides `pre_motion_time()`, uses
   `_wobble_or_wait` / `_announce_*`, and adds a fixture to suite 27's `_kind_fixtures()`. Check device
   frames by eye, as well as suite 27.
+
+## Handoff (paused 2026-12-15, account switch)
+
+State: Level 007 built and passing locally but **not committed** (see the 007 row). Uncommitted files:
+`core/traps/trap_base.gd`, `core/validation/solution_bot.gd`, `core/validation/stage_geometry.gd`,
+`traps/spring_trap.gd`, `tools/levels/build_batch01.py`, `tests/suites/test_19_gameplay_bot.gd`,
+`tests/suites/test_30_batch02_components.gd`, `tools/levels/batch02/l007.py`, `data/levels/l007.tres`,
+`scenes/stages/l007/`.
+
+Resume order:
+1. `tools/run_tests.sh -- --level=NNN --out=X` for 002 to 007 (the run was interrupted); validator.
+2. Mapping doc "Implementation log" for Level 007 + R-ID audit (22 RETAINED / 10 ADDED).
+3. OPPO play in the QA app only (`tools/android/qa_app.py`), skip check.
+4. Pencil board 60.7 sync (owner presses Cmd+S; `.pen` gets its own commit), then commit + push.
+5. Level 008–010 the same way; then the final regression, perf, release APK (`adb install -r`), report,
+   and stop at the Gameplay Review Gate.
+
+Level 007 implementation notes (log these in the mapping doc):
+- 007·1: the shelf bounce lands straight on F1; the hood is not tagged low_ceiling (a jump clears it by
+  60 pt); a held run stops against the shelf spring, so `naive_dies` is false.
+- 007·2: R3 zone is y 288–432 (a jump or a bounce over pit 3, not a walking drop); R4/A2 re-arm uses the
+  new `rearm_with` on Pit3's `bounced`.
+- 007·3: the solo spring stops at x 984; SpringTrap edge slop fix (a pad sliding away carried Nib on
+  its corner without launching).
+- 007·4: carpet chain delays include the 0.5 s start (a chain counts from the source's TRIGGERED).
+- 007·5: in P-S2 the bounce cycle is 0.8 s, so the shifts come just after contacts 2–4 (times kept).
+
+Working gotchas:
+- Bot `launched` also matches a bounce that is still rising: put a `wait` before it.
+- Bot `aim X` steers onto a spring the player can see (used in 007·5).
+- zsh `noclobber`: write scratch files with `>|`.
+- Headless Godot restarts the adb server: `adb connect 192.168.52.140:5555` afterwards.

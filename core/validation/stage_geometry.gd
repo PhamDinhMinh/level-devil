@@ -51,11 +51,20 @@ func _walk(n: Node, origin: Vector2) -> void:
 				solids.append(Rect2(r.position + o, r.size))
 			for r in t.after_rects():
 				solids.append(Rect2(r.position + o, r.size))
+			for r in t.spring_rects():
+				var sr := Rect2(r.position + o, r.size)
+				if not sr in solids:
+					solids.append(sr)
+				springs.append(sr)
 			for r in t.floor_only_rects():
 				floor_only.append(Rect2(r.position + o, r.size))
 			for r in t.trigger_rects():
 				triggers.append(Rect2(r.position + o, r.size))
 			var stops := t.carry_stops()
+			for st in stops:   # every stop's top can be stood on, even one the trap leaves again
+				var fr := Rect2(st.position + o, st.size)
+				if not fr in solids and not fr in floor_only:
+					floor_only.append(fr)
 			for k in range(1, stops.size()):
 				carries.append([Rect2(stops[k - 1].position + o, stops[k - 1].size), Rect2(stops[k].position + o, stops[k].size)])
 			if t is MovingExit:
