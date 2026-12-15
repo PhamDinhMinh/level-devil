@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l008_s01"
+index = 1
+name_key = "stage.l008.s01"
+scene = "res://scenes/stages/l008/s01.tscn"
+spawn = Vector2(100, 384)
+difficulty = 4
+teaching_goal = "Walk into each tile, keep moving after every reform, and steer into the shaft that opens."
+mechanic = &"teleporter"
+tags = PackedStringArray("teleport", "relocate", "drop", "spikes", "hidden", "keep_moving", "first_contact")
+par_time_s = 6
+expected_deaths = Vector2i(1, 3)
+solution = PackedStringArray("dir r", "to 700", "aim 840", "dir l", "to 1104")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l008_s02"
+index = 2
+name_key = "stage.l008.s02"
+scene = "res://scenes/stages/l008/s02.tscn"
+spawn = Vector2(100, 240)
+difficulty = 6
+teaching_goal = "Ride the drifting tile's exit, wait away from the slot, drop on time, and meet the dodging tile twice."
+mechanic = &"teleporter"
+tags = PackedStringArray("teleport", "relocate", "low_ceiling", "patience", "timing", "bait", "drop", "keep_moving")
+par_time_s = 11
+expected_deaths = Vector2i(3, 6)
+solution = PackedStringArray("dir r", "to 252", "dir 0", "wait 248", "dir r", "to 548", "dir 0", "wait 70", "dir r", "to 790", "aim 840", "wait 70", "dir r", "to 1200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l008_s03"
+index = 3
+name_key = "stage.l008.s03"
+scene = "res://scenes/stages/l008/s03.tscn"
+spawn = Vector2(660, 576)
+difficulty = 5
+teaching_goal = "Ignore the tile beside you, climb through the hatch at once, then read every floor that opens."
+mechanic = &"teleporter"
+tags = PackedStringArray("teleport", "bait", "vertical", "timing", "drop", "hidden", "spikes", "backtrack", "crush")
+par_time_s = 13.5
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("dir r", "to 978", "jump 6", "aim 1024", "dir l", "jump 30", "grounded", "to 628", "jump 30", "grounded", "dir l", "wait 120", "dir r", "to 618", "jump 30", "grounded", "to 1024", "dir 0", "aim 1080", "wait 60", "dir r", "to 1212")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l008_s04"
+index = 4
+name_key = "stage.l008.s04"
+scene = "res://scenes/stages/l008/s04.tscn"
+spawn = Vector2(300, 432)
+difficulty = 6
+teaching_goal = "Touch the tile six times without backing off, fall with the floor onto the low chunk, and walk in at once."
+mechanic = &"teleporter"
+tags = PackedStringArray("teleport", "relocate", "repeat", "low_ceiling", "drop", "keep_moving", "sequence")
+par_time_s = 11.5
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("dir r", "to 950", "wait 10", "dir l", "wait 90", "dir r", "to 1212")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l008_s05"
+index = 5
+name_key = "stage.l008.s05"
+scene = "res://scenes/stages/l008/s05.tscn"
+spawn = Vector2(96, 288)
+difficulty = 6
+teaching_goal = "Take the far tile first so the hunter moves, never wait on block 2, and jump its last spot."
+mechanic = &"teleporter"
+tags = PackedStringArray("teleport", "bait", "memory", "reading", "low_ceiling", "drop", "sequence", "finale")
+par_time_s = 12
+expected_deaths = Vector2i(2, 5)
+solution = PackedStringArray("dir r", "to 150", "dir 0", "wait 80", "dir l", "to 325", "dir 0", "wait 80", "dir r", "to 440", "dir 0", "wait 80", "dir r", "to 830", "dir 0", "wait 160", "dir l", "wait 5", "dir r", "jump 30", "grounded", "to 1212")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 8
+world = 1
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l008"
+teaching_goal = "Every tile sends you somewhere: learn where, and what waits when you reform."
+tags = PackedStringArray("teleport", "relocate", "sequence", "fake")

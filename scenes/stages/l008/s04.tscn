@@ -1,0 +1,173 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/teleporter.gd" id="4"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l008_s04"
+spawn_point = Vector2(300, 432)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 432
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 288, 1056, 48), Rect2(528, 432, 144, 48), Rect2(48, 576, 1056, 144), Rect2(1104, 0, 48, 432), Rect2(1104, 432, 144, 288)])
+
+[node name="Pit" type="Node2D" parent="."]
+position = Vector2(48, 561)
+script = ExtResource("3")
+count = 44
+tall = true
+visual_hazard = true
+
+[node name="V" type="Node2D" parent="."]
+script = ExtResource("4")
+tile_rect = Rect2(480, 336, 6, 96)
+exit_feet = Vector2(288, 432)
+steps = Array[Dictionary]([{
+"on": "use",
+"to": Vector2(96, 0),
+"time": 0.2
+}, {
+"on": "use",
+"to": Vector2(192, 0),
+"time": 0.2
+}, {
+"on": "use",
+"to": Vector2(288, 0),
+"time": 0.2
+}, {
+"on": "use",
+"to": Vector2(384, 0),
+"time": 0.2
+}, {
+"on": "use",
+"to": Vector2(480, 0),
+"time": 0.2
+}, {
+"on": "use",
+"hide": true,
+"time": 0.01
+}])
+exit_follows = true
+trap_id = &"l008_s04_v"
+
+[node name="K1" type="Node2D" parent="."]
+script = ExtResource("5")
+segment_rect = Rect2(48, 432, 96, 48)
+shake_time = 0
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../V")
+fire_signal = &"used"
+fire_count = 1
+chain_delay = 1.4
+trap_id = &"l008_s04_k1"
+
+[node name="K2" type="Node2D" parent="."]
+script = ExtResource("5")
+segment_rect = Rect2(144, 432, 96, 48)
+shake_time = 0
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../V")
+fire_signal = &"used"
+fire_count = 2
+chain_delay = 1.4
+trap_id = &"l008_s04_k2"
+
+[node name="K3" type="Node2D" parent="."]
+script = ExtResource("5")
+segment_rect = Rect2(240, 432, 96, 48)
+shake_time = 0
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../V")
+fire_signal = &"used"
+fire_count = 3
+chain_delay = 1.4
+trap_id = &"l008_s04_k3"
+
+[node name="K4" type="Node2D" parent="."]
+script = ExtResource("5")
+segment_rect = Rect2(336, 432, 96, 48)
+shake_time = 0
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../V")
+fire_signal = &"used"
+fire_count = 4
+chain_delay = 1.4
+trap_id = &"l008_s04_k4"
+
+[node name="K5" type="Node2D" parent="."]
+script = ExtResource("5")
+segment_rect = Rect2(432, 432, 96, 48)
+shake_time = 0
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../V")
+fire_signal = &"used"
+fire_count = 5
+chain_delay = 1.4
+trap_id = &"l008_s04_k5"
+
+[node name="FarA" type="Node2D" parent="."]
+script = ExtResource("5")
+segment_rect = Rect2(768, 432, 144, 48)
+shake_time = 0
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../V")
+fire_signal = &"used"
+fire_count = 6
+trap_id = &"l008_s04_fara"
+
+[node name="FarB" type="Node2D" parent="."]
+script = ExtResource("5")
+segment_rect = Rect2(912, 432, 192, 48)
+shake_time = 0
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../V")
+fire_signal = &"used"
+fire_count = 6
+trap_id = &"l008_s04_farb"
+
+[node name="Rest" type="Node2D" parent="."]
+script = ExtResource("6")
+block_rect = Rect2(672, 432, 96, 48)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 96),
+"time": 0.35
+}, {
+"wait": 1.1,
+"to": Vector2(0, 192),
+"time": 4
+}])
+stone = false
+crush = false
+fire_with = NodePath("../V")
+fire_signal = &"used"
+fire_count = 6
+trap_id = &"l008_s04_rest"
+
+[node name="N" type="Node2D" parent="."]
+script = ExtResource("4")
+tile_rect = Rect2(672, 480, 6, 48)
+exit_feet = Vector2(1176, 432)
+steps = Array[Dictionary]([{
+"show": true,
+"time": 0.01
+}])
+start_hidden = true
+fire_with = NodePath("../V")
+fire_signal = &"used"
+fire_count = 6
+trap_id = &"l008_s04_n"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1212, 432)
+script = ExtResource("7")

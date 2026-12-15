@@ -9,7 +9,10 @@ extends Node2D
 ##                   TRIGGERED immediately, so it cannot fire twice while waiting.
 ##   audio_cue       overrides the trap's default SFX ("none" = silent).
 ##   fire_with       another trap; when it triggers, this one fires after chain_delay (#25).
-##   fire_signal     the fire_with signal to follow (default triggered; SpringTrap: bounced).
+##   fire_signal     the fire_with signal to follow (default triggered; SpringTrap: bounced;
+##                   Teleporter: used).
+##   fire_count      fire on the Nth emission of that signal since the last reset (default 1st;
+##                   008·4: each floor chunk follows its own touch of the tile).
 ##   armed_by        another trap; this trap's zones stay disarmed until that one triggers.
 ##   rearm_with      another trap; its rearm_signal puts this trap, once done (AFTER), back to BEFORE
 ##                   without a stage reset (007·2: bouncing in pit 3 again re-arms the raised block).
@@ -37,6 +40,7 @@ enum State { BEFORE, TRIGGERED, AFTER }
 @export var fire_with: NodePath
 @export var chain_delay := 0.0
 @export var fire_signal := &"triggered"   ## Signal of fire_with to follow (e.g. a SpringTrap's "bounced").
+@export var fire_count := 1               ## Fire on this emission of fire_signal (1 = the first).
 @export var armed_by: NodePath
 @export var rearm_with: NodePath
 @export var rearm_signal := &"triggered"   ## Signal of rearm_with that re-arms (SpringTrap: "bounced").
@@ -52,6 +56,7 @@ var reset_count := 0
 var _gen := 0
 var _tweens: Array[Tween] = []
 var _chain_armed := true       ## false while waiting for armed_by.
+var _chain_hits := 0           ## Emissions of fire_with's fire_signal since the last reset.
 var remembered := false        ## Fired at least once in this stage visit (memory_mark only).
 var _memory: MemoryMark
 var memory_z := 1              ## Draw order of the mark (0 = behind blocks, 1 = over terrain).
@@ -88,7 +93,10 @@ func _connect_chain() -> void:
 		_sync_zones()
 
 
-func _on_chain_source(_t: TrapBase) -> void:
+func _on_chain_source(_t = null, _n = null) -> void:   # _n: signals with two args (Teleporter.used)
+	_chain_hits += 1
+	if _chain_hits != fire_count:
+		return
 	if chain_delay > 0.0:
 		_after(chain_delay, func() -> void: fire(null))
 	else:
@@ -205,6 +213,7 @@ func _cue(default_cue: String) -> void:
 
 
 func reset() -> void:
+	_chain_hits = 0
 	_gen += 1
 	for t in _tweens:
 		if t and t.is_valid():

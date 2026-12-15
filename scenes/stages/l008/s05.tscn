@@ -1,0 +1,113 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="4"]
+[ext_resource type="Script" path="res://traps/teleporter.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l008_s05"
+spawn_point = Vector2(96, 288)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 288
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 288, 96, 432), Rect2(144, 0, 768, 192), Rect2(336, 240, 96, 24), Rect2(144, 576, 960, 144), Rect2(1104, 288, 144, 432)])
+
+[node name="Pit" type="Node2D" parent="."]
+position = Vector2(144, 561)
+script = ExtResource("3")
+count = 40
+tall = true
+visual_hazard = true
+
+[node name="B2" type="Node2D" parent="."]
+script = ExtResource("4")
+segment_rect = Rect2(720, 240, 96, 24)
+shake_time = 1
+trigger_rect = Rect2(720, 228, 96, 12)
+zone_require = 1
+trap_id = &"l008_s05_b2"
+
+[node name="T1" type="Node2D" parent="."]
+script = ExtResource("5")
+tile_rect = Rect2(168, 480, 48, 6)
+exit_feet = Vector2(384, 240)
+trap_id = &"l008_s05_t1"
+
+[node name="T3" type="Node2D" parent="."]
+script = ExtResource("5")
+tile_rect = Rect2(288, 480, 48, 6)
+exit_feet = Vector2(384, 240)
+trap_id = &"l008_s05_t3"
+
+[node name="T2" type="Node2D" parent="."]
+script = ExtResource("5")
+tile_rect = Rect2(432, 480, 48, 6)
+exit_feet = Vector2(768, 240)
+trap_id = &"l008_s05_t2"
+
+[node name="T4" type="Node2D" parent="."]
+script = ExtResource("5")
+tile_rect = Rect2(816, 480, 48, 6)
+exit_feet = Vector2(1056, 96)
+trap_id = &"l008_s05_t4"
+
+[node name="T5" type="Node2D" parent="."]
+script = ExtResource("5")
+tile_rect = Rect2(1032, 480, 48, 6)
+exit_feet = Vector2(1128, 288)
+trap_id = &"l008_s05_t5"
+
+[node name="Hunter" type="Node2D" parent="."]
+script = ExtResource("5")
+tile_rect = Rect2(432, 432, 48, 6)
+exit_feet = Vector2(456, 900)
+steps = Array[Dictionary]([{
+"on": "signal",
+"source": NodePath("../T3"),
+"to": Vector2(-144, 0),
+"time": 0.3
+}, {
+"on": "signal",
+"source": NodePath("../T2"),
+"to": Vector2(600, 0),
+"time": 0.6
+}, {
+"on": "signal",
+"source": NodePath("../T4"),
+"to": Vector2(384, 0),
+"time": 0.3
+}, {
+"on": "signal",
+"source": NodePath("../T5"),
+"hide": true,
+"time": 0.01
+}])
+fire_with = NodePath("../T1")
+fire_signal = &"used"
+trap_id = &"l008_s05_hunter"
+
+[node name="HunterDoor" type="Node2D" parent="."]
+script = ExtResource("5")
+tile_rect = Rect2(1164, 246, 6, 42)
+exit_feet = Vector2(1167, 900)
+steps = Array[Dictionary]([{
+"show": true,
+"time": 0.01
+}])
+start_hidden = true
+fire_with = NodePath("../T5")
+fire_signal = &"used"
+trap_id = &"l008_s05_hunterdoor"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1212, 288)
+script = ExtResource("6")

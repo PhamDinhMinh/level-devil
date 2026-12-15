@@ -1,0 +1,119 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/teleporter.gd" id="6"]
+[ext_resource type="Script" path="res://traps/falling_block.gd" id="7"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="8"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l008_s02"
+spawn_point = Vector2(100, 240)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 240
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 864, 144), Rect2(48, 144, 528, 48), Rect2(48, 240, 192, 48), Rect2(336, 240, 144, 48), Rect2(576, 0, 96, 288), Rect2(672, 144, 96, 48), Rect2(672, 240, 96, 48), Rect2(912, 0, 48, 576), Rect2(960, 384, 288, 336)])
+
+[node name="Floor" type="Node2D" parent="."]
+position = Vector2(48, 561)
+script = ExtResource("3")
+count = 36
+tall = true
+visual_hazard = true
+
+[node name="P2Edge" type="Node2D" parent="."]
+script = ExtResource("4")
+segment_rect = Rect2(480, 240, 48, 48)
+shake_time = 0.4
+trigger_rect = Rect2(480, 228, 48, 12)
+zone_require = 1
+trap_id = &"l008_s02_p2edge"
+
+[node name="Raft1" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(240, 336, 48, 24)
+steps = Array[Dictionary]([{
+"to": Vector2(348, 0),
+"time": 5.194
+}])
+crush = false
+fire_with = NodePath("../T1")
+trap_id = &"l008_s02_raft1"
+
+[node name="T1" type="Node2D" parent="."]
+script = ExtResource("6")
+tile_rect = Rect2(240, 330, 48, 6)
+exit_feet = Vector2(408, 240)
+steps = Array[Dictionary]([{
+"to": Vector2(348, 0),
+"time": 5.194
+}])
+exit_follows = true
+trap_id = &"l008_s02_t1"
+
+[node name="Ledge" type="Node2D" parent="."]
+script = ExtResource("7")
+block_rect = Rect2(528, 432, 48, 24)
+land_y = 600
+trigger_rect = Rect2(0, 0, 0, 0)
+shake_time = 0
+solid_after = false
+fire_with = NodePath("../T2")
+trap_id = &"l008_s02_ledge"
+
+[node name="T2" type="Node2D" parent="."]
+script = ExtResource("6")
+tile_rect = Rect2(528, 426, 48, 6)
+exit_feet = Vector2(552, 900)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 168),
+"time": 0.45
+}])
+trap_id = &"l008_s02_t2"
+
+[node name="Raft3" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(768, 480, 48, 24)
+steps = Array[Dictionary]([{
+"to": Vector2(96, 0),
+"time": 0.3
+}, {
+"hold": 0,
+"to": Vector2(48, 0),
+"time": 0.15
+}])
+trigger_rect = Rect2(672, 192, 96, 48)
+hold_triggers = Array[Rect2]([Rect2(768, 330, 192, 40)])
+hold_require = 2
+crush = false
+trap_id = &"l008_s02_raft3"
+
+[node name="T3" type="Node2D" parent="."]
+script = ExtResource("6")
+tile_rect = Rect2(768, 474, 48, 6)
+exit_feet = Vector2(1104, 144)
+steps = Array[Dictionary]([{
+"to": Vector2(96, 0),
+"time": 0.3
+}, {
+"on": "signal",
+"source": NodePath("../Raft3"),
+"signal": "step_started",
+"to": Vector2(48, 0),
+"time": 0.15
+}])
+fire_with = NodePath("../Raft3")
+trap_id = &"l008_s02_t3"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1200, 384)
+script = ExtResource("8")

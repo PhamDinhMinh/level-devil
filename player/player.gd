@@ -367,6 +367,26 @@ func _scale_free(sc: Vector2) -> bool:
 	return get_world_2d().direct_space_state.intersect_shape(q, 1).is_empty()
 
 
+## Teleporter safety: the nearest feet point (same height, at most max_dx away) where Nib's collider
+## does not overlap terrain, so a drifting exit never reforms him inside a wall (008·2).
+func free_feet_near(feet: Vector2, max_dx := 96.0) -> Vector2:
+	var size := tuning.collider_size * body_scale
+	var q := PhysicsShapeQueryParameters2D.new()
+	var r := RectangleShape2D.new()
+	r.size = size - Vector2(0.5, 0.5)
+	q.shape = r
+	q.collision_mask = 1 << 0
+	q.exclude = [get_rid()]
+	var space := get_world_2d().direct_space_state
+	for k in int(max_dx) + 1:
+		for sgn in ([1] if k == 0 else [1, -1]):
+			var f := feet + Vector2(k * sgn, 0)
+			q.transform = Transform2D(0.0, f + Vector2(0, -size.y / 2.0 - 0.3))
+			if space.intersect_shape(q, 1).is_empty():
+				return f
+	return feet
+
+
 ## Teleporter: Nib dissolves (no control, no collision effect, invisible) until teleport_in.
 func teleport_out() -> void:
 	if state != State.ACTIVE:

@@ -1292,3 +1292,95 @@ sink after 1.2 s (re-armed by the next pit-3 bounce); 007·3 A1 solo speed 180 p
 - 007·3: walking into the pop-up spring dies (lintel spikes);
 - 007·4: waiting at the shaft bottom dies (carpet); walking off the slab lands on the pop-up and dies;
 - 007·5: skipping a spring falls into the pit; a short last bounce dies (lip / landing spikes).
+
+### Level 008 (implemented 2026-12-15)
+
+Same rule as Levels 006–007: only a skip, an impossible timing or broken logic was changed. All 23 RETAINED and 10
+ADDED items of Level 008 are in the game (spec `tools/levels/batch02/l008.py`); none was dropped, eased or replaced,
+and no hint was added. The Pencil board (60.8) carries the same changes.
+
+**R-ID audit (23 / 23 present):**
+
+| R-ID | Reference trap | Implemented as | Values in the spec |
+|---|---|---|---|
+| 008·1 R1 | Two pits too wide to jump | pit 1 x 288–576, pit 2 x 720–1008, spiked floors at y 528 | 288 pt each |
+| 008·1 R2 | Tile 1 drops Nib past pit 1 | `T1` (x 192) → exit (600, 240) on the pillar's near edge | — |
+| 008·1 R3 | Tile 2 drops Nib over pit 2; a shaft holding tile 3 opens during the fall | `T2` (x 648) → (864, 240); `Lid` (x 816–864, terrain look) + its 2 spikes `LidSp` slide +48 under pit 2b, both `fire_with` T2 | 0.15 s |
+| 008·1 R4 | Steer into the shaft; tile 3 drops Nib past the door | `T3` (shaft floor y 576) → (1176, 288); door x 1104 | — |
+| 008·2 R1 | No floor | spike floor x 48–912 (36 spikes) | — |
+| 008·2 R2 | Low ceiling, a slot that cannot be jumped | ceilings 48 pt over P1 / P2 / P3; slot x 528–576 | — |
+| 008·2 R3 | Tile 1 drifts, its exit drifts with it | `Raft1` + `T1` drift (+348, 0) in 5.194 s, `exit_follows`, exit (408, 240) | 67 pt/s |
+| 008·2 R4 | Tile 2 under the slot falls away | `Ledge` falling block + `T2` (exit off the room) `fire_with` T2 | — |
+| 008·2 R5 | Wait, then drop through the slot as tile 1 passes under | the raft is under the slot ≈ 4.3 s after the first use | drop wait 210–270 f all clear (≈ 60 f) |
+| 008·2 R6 | Tile 3 dodges to the wall when approached | `Raft3` + `T3`: zone on P3 (x 672–768) → +96, against the door column; exit (1104, 144) | 0.3 s |
+| 008·3 R1 | The tile next to spawn is bait | tile `A` (x 552) → (96, 96) over the sealed spiked column | — |
+| 008·3 R2 | Walking on opens the corridor ceiling; climb up | `Hatch` (x 960–1008, terrain look), hold zone x 768–864, opens −48 | — |
+| 008·3 R3 | A pit opens above the bait tile; jump it | `Trap` (upper floor x 528–624), zone x 672–768 walking left | 96 pt gap |
+| 008·3 R4 | One tile retreats | tile `B` (x 336) `on: approach` −144 to the pillar; exit (240, 264) | — |
+| 008·3 R5 | One tile dodges to a wall | `RaftC` + tile `C` (x 1008, top 396) dodge +48; exit (1176, 144) | — |
+| 008·4 R1 | A body-height tile that cannot be jumped | `V` (6 × 96, full corridor height) | — |
+| 008·4 R2 | Each touch sends Nib back, steps the tile on, drops a chunk | `V` `exit_follows`, steps `on: use` +96 × 5; `K1–K5` chained to the uses (`fire_count` k) | 1.4 s each |
+| 008·4 R3 | Sixth touch: floor collapses, a chunk rests low, a tile spawns beside it | use 6: `V` hides; `FarA` (x 768–912) and `FarB` (x 912–1104) drop; `Rest` (x 672–768) drops 96; `N` shown at its near end (x 672) | `fire_count` 6 |
+| 008·4 R4 | Steer onto the chunk and walk into the new tile | `N` → (1176, 432) on the door floor | — |
+| 008·5 R1 | An open pit | spike floor x 144–1104 (40 spikes) | — |
+| 008·5 R2 | Two blocks under the ceiling (no jumping) | `B1` (x 336–432), `B2` (x 720–816), 48 pt under the ceiling | — |
+| 008·5 R3 | A bait tile moves over the tile Nib heads for, on a fixed script | `Hunter` (same look, exit off the room), `fire_with` T1; steps `on: signal` T3 → over T3, T2 → over T5, T4 → over T4, T5 → hide | — |
+| 008·5 R4 | A fixed tile order avoids it | T1 → T3 → T2 → T4 (falling onto T5) → door ledge | — |
+
+**ADDED (10 / 10):** 008·1 A1 `PillarLip` (LANDED + 0.25 s), A2 `Landing` spikes (LANDED + 0.25 s); 008·2 A1
+`P2Edge` (0.4 s, grounded), A2 `Raft3` steps back 48 while Nib falls (hold zone AIRBORNE); 008·3 A1 `Hatch` closes
+after 1.5 s (crushes), A2 `Trap2` + `Trap2Sp`; 008·4 A1 chunks fall from the start side, A2 `Rest` sinks after
+1.1 s; 008·5 A1 `B2` crumbles 1.0 s after arrival, A2 `HunterDoor` wall tile in front of the door.
+
+**Engine extensions (reuse first, each with a Suite 30 test):**
+- Teleporter step `on: signal` (a step waits for another trap's signal: the hunter follows Nib's transfers, U4)
+  and `warp_pairs()` for the validator;
+- Teleporter reform uses Player `free_feet_near()`: a drifting or moving exit never reforms Nib inside terrain;
+- Teleporter `can_hurt()` is true when one of its exits leaves the room (bait and hunter tiles count as traps
+  for the difficulty estimate);
+- TrapBase `fire_count` (a chain fires on the source's n-th signal: the push-back chunks);
+- StageGeometry follows teleport tiles (warp edges, tiles below each exit) so the validator sees the route.
+
+| Stage | Finding at implementation | Change |
+|---|---|---|
+| 008·1 R3 | The lid alone left its two spikes over the shaft | The spikes ride with the lid (`LidSp`, `sliding_hazard`) |
+| 008·1 | The route waited a fixed 118 frames; after a restart the timing drifted | Route waits for the tile-2 transfer (`to 700`), not a frame count |
+| 008·2 R6 / A2 | A +48 dodge left raft 3 short of the door column, so a straight fall still caught it | Dodge +96 against the column; A2 steps back +48 (toward Nib) while he falls, hold zone AIRBORNE |
+| 008·2 R4 | Tile 2's exit sat in the slot | Exit off the room, falls with the ledge: a bait drop is a death, as in the reference |
+| 008·2 R3 | The drifting exit could reform Nib inside the column | `free_feet_near()` (engine); `Raft1` stops at x 588 |
+| 008·3 R2 | — (Design review fix) | Hatch loops: walking back past the zone opens it again (no softlock after A1) |
+| 008·3 R5 | Raft C's top at 396 so the climb's jump clears it by 12 pt | Kept |
+| 008·3 A2 | A running Nib fell past the 4 spikes (x 624–720) and lived | `Trap2Sp` 6 spikes (x 624–768) |
+| 008·3 | A held run stops against the end block (no jump) | `naive_dies` false |
+| 008·4 R3 / R4 | With the chunk past Nib's last reform (x 816–912) a held run fell onto it and walked into the tile: R4 needed no steering | `Rest` moved under the last reform (x 672–768), `N` at its near end (x 672), `Mid` x 528–672: a held run walks off the far end into the spikes; steering back onto the chunk clears |
+| 008·4 A2 | The chunk lands 0.35 s after use 6, Nib ≈ 0.9 s | `Rest` waits 1.1 s after its drop: ≈ 0.55 s on the chunk before it sinks (the planned 0.5 s), 48 pt/s |
+| 008·5 R3 | The hunter's script follows Nib's transfers | `on: signal` steps (engine), not timers |
+| 008·5 A2 | The jump over a 48 pt door tile had a 3.9 f window (below the D6 floor) | Door tile 42 pt tall at x 1164: ≈ 6 f |
+| 008·5 | Teleport tiles did not count as traps, so the estimate was D2 | `can_hurt()` for tiles whose exit leaves the room: estimate D4 (declared D6, within 2) |
+
+**Pars** (measured bot clears 3.90 / 8.58 / 12.08 / 9.82 / 8.50 s): 6.0 / 11.0 / 13.5 / 11.5 / 12.0 s.
+
+**Narrowest windows:** 008·3 take-offs 8 / 10 / 11 f (bot sweep); 008·2 slot drop ≈ 60 f; 008·5 door-tile jump
+≈ 6 f (window probe); 008·1 and 008·4 have no timed take-off (steering decisions). Every one is at or above its
+tier floor (D4 7 f, D5 6 f, D6 5 f). Estimates: D5 / D6 / D6 / D5 / D4 for declared D4 / D6 / D5 / D6 / D6.
+
+**Checks:**
+- validator: 8 levels, 40 stages, 0 errors, 0 warnings;
+- `--level=008`: 387 tests, 6780 checks, 0 failed (359 pass, 28 filter skips), also in a clean worktree of the
+  commit;
+- OPPO, QA app only: 008·1 and 008·2 cleared by QaPlay replays. The 008·3 replay fell at trapdoor 2: its route
+  took off 6 pt from the window's early edge (window 599–638), so the route take-offs were centred (to 628 /
+  to 618; the stage is unchanged). The phone then dropped off adb (a USB dialog came up on it), so the 008·3–5
+  replays are **pending** for the end-of-batch device QA;
+- Pencil board 60.8: synced (008·2 / 008·3 / 008·5 notes, the 008·4 rest chunk and tile, the 42 pt door tile);
+  **pending Cmd+S** by the owner, committed separately.
+
+**Skip check (bot attempts, each must fail):**
+- 008·1: stopping on the pillar lip dies (A1); no steer misses the shaft (R4); stopping after tile 3 dies (A2);
+- 008·2: waiting on the slot edge dies (A1); an early drop takes the bait tile (R4); no re-steer misses raft 3 (A2);
+- 008·3: the bait tile drops Nib into the column (R1); walking into the opened pit dies (R3); the trapdoor drops a
+  running Nib onto the spikes (A2); a late climb is crushed by the hatch (A1);
+- 008·4: backing off after touch 3 falls (A1); a held run after touch 6 walks off the chunk (R4); standing on
+  the chunk sinks into the spikes (A2);
+- 008·5: taking the near tile first meets the hunter (R3); waiting on B2 falls (A1); walking into the door tile
+  leaves the room (A2).

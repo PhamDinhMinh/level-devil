@@ -11,6 +11,7 @@ var solids: Array[Rect2] = []         ## Block the player (terrain, trap floors,
 var floor_only: Array[Rect2] = []     ## One-way platforms (stand on, pass through from below).
 var springs: Array[Rect2] = []        ## Spring tops (subset of solids) → spring launch.
 var hazards: Array[Rect2] = []        ## Always-live hazards (static Spikes).
+var warps: Array = []                  ## [tile Rect2, exit feet Vector2] of every teleport tile position.
 var exits: Array[Vector2] = []        ## Door feet points the player must reach (final anchors).
 var traps: Array[TrapBase] = []
 var triggers: Array[Rect2] = []
@@ -60,6 +61,9 @@ func _walk(n: Node, origin: Vector2) -> void:
 				floor_only.append(Rect2(r.position + o, r.size))
 			for r in t.trigger_rects():
 				triggers.append(Rect2(r.position + o, r.size))
+			if t.has_method("warp_pairs"):
+				for w in t.call("warp_pairs"):
+					warps.append([Rect2(w[0].position + o, w[0].size), w[1] + o])
 			var stops := t.carry_stops()
 			for st in stops:   # every stop's top can be stood on, even one the trap leaves again
 				var fr := Rect2(st.position + o, st.size)
@@ -172,7 +176,7 @@ func reachable(from: Vector2, to: Vector2, tuning: PlayerTuning) -> bool:
 		var i: int = queue.pop_front()
 		if i == goal:
 			return true
-		for j in carried.get(i, []):
+		for j in carried.get(i, []) + _warped(surf, i):
 			if not seen.has(j):
 				seen[j] = true
 				queue.append(j)
@@ -191,6 +195,46 @@ func reachable(from: Vector2, to: Vector2, tuning: PlayerTuning) -> bool:
 				seen[j] = true
 				queue.append(j)
 	return false
+
+
+## Teleport tiles Nib can touch from surface i (standing, stepping off an edge or a running jump
+## away, any height below his head) → where he lands from each exit: the first surface straight below
+## it, or the first tile below it, followed through that tile's own exit (chains of up to 6 tiles).
+## Necessary condition only, like the rest of the estimate.
+func _warped(surf: Array[Surface], i: int) -> Array[int]:
+	var out: Array[int] = []
+	var a := surf[i]
+	var reach := 120.0
+	for w in warps:
+		var tile: Rect2 = w[0]
+		if tile.end.y < a.y - 36.0 or tile.position.x > a.x1 + reach or tile.end.x < a.x0 - reach:
+			continue
+		for j in _land(surf, w[1], 0):
+			if not j in out:
+				out.append(j)
+	return out
+
+
+func _land(surf: Array[Surface], e: Vector2, depth: int) -> Array[int]:
+	var r: Array[int] = []
+	var best := -1
+	for j in surf.size():
+		var b := surf[j]
+		if b.y >= e.y - 2.0 and e.x + 8.0 > b.x0 and e.x - 8.0 < b.x1 and (best < 0 or b.y < surf[best].y):
+			best = j
+	if best >= 0:
+		r.append(best)
+	if depth >= 6:
+		return r
+	var floor_y: float = surf[best].y if best >= 0 else INF
+	for w in warps:   # every tile between the exit and that floor (a moving tile may be anywhere)
+		var tile: Rect2 = w[0]
+		if tile.position.y >= e.y - 2.0 and tile.position.y < floor_y and e.x + 12.0 > tile.position.x \
+				and e.x - 12.0 < tile.end.x:
+			for k in _land(surf, w[1], depth + 1):
+				if not k in r:
+					r.append(k)
+	return r
 
 
 ## Surfaces lying on the top edge of r (a block stop).

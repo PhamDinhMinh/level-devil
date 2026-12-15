@@ -8,11 +8,14 @@ extends TrapBase
 ##   exit_follows   the exit is an offset of the tile: when the tile drifts, the exit moves too
 ##   steps          moves of the tile, MovingBlock style ("to", "time", "wait", "hide", "show"),
 ##                  each waiting for its "on" event first: "now" (default), "approach" (enter
-##                  approach_rect), "use" (the next use of this tile)
+##                  approach_rect), "use" (the next use of this tile), "signal" (another trap's
+##                  signal: "source" NodePath, "signal" name, default "used"; 008·5 hunter)
 ##   uses_to_fire   the trap fires (chains, `triggered`) on this use (1 = the first). 0 = fire
 ##                  on the first approach or use, whichever comes first.
 ##   one_shot       the tile stops working (and is hidden) after its first use
 ## Fired state starts `steps`. The exit is never shown (no answer-revealing hint).
+
+const ROOM_FLOOR_Y := 720.0
 
 @export var tile_rect := Rect2(0, 288, 48, 6)
 @export var exit_feet := Vector2(200, 288)
@@ -111,7 +114,7 @@ func _use(p: Player) -> void:
 		travelling = false
 		_cooldown = 0.2
 		if is_instance_valid(p):
-			p.teleport_in(origin + (current_exit() if exit_follows else dest))
+			p.teleport_in(p.free_feet_near(origin + (current_exit() if exit_follows else dest)))
 		if one_shot:
 			_set_hidden(true))
 	used.emit(self, use_count)
@@ -144,10 +147,34 @@ func _run(i: int) -> void:
 		return
 	_step = i
 	var on: String = steps[i].get("on", "now")
+	if on == "signal":
+		_wait_signal(i)
+		return
 	if on != "now" and not (i == 0 and on == _fired_by):
 		_waiting = on
 		return
 	_continue(i)
+
+
+## "on": "signal": continue step i when the source trap emits the signal (once, this life only).
+func _wait_signal(i: int) -> void:
+	var src := get_node_or_null(steps[i].get("source", NodePath())) as Node
+	var sig := StringName(steps[i].get("signal", "used"))
+	if src == null or not src.has_signal(sig):
+		push_warning("Teleporter %s: step %d waits for a missing signal %s" % [name, i, sig])
+		return
+	_waiting = "signal"
+	var g := _gen
+	var argc := 0
+	for d in src.get_signal_list():
+		if d.name == sig:
+			argc = (d.args as Array).size()
+	var go := func() -> void:
+		if g != _gen or _step != i or _waiting != "signal":
+			return
+		_waiting = ""
+		_continue(i)
+	src.connect(sig, go.unbind(argc), CONNECT_ONE_SHOT)
 
 
 func _continue(i: int) -> void:
@@ -171,8 +198,26 @@ func _continue(i: int) -> void:
 		_run(i + 1))
 
 
+## A tile hurts when one of its exits drops Nib out of the room (a bait or hunter tile); a tile
+## that only moves him is not a threat by itself.
 func can_hurt() -> bool:
+	for pair in warp_pairs():
+		if (pair[1] as Vector2).y > ROOM_FLOOR_Y:
+			return true
 	return false
+
+
+## Validator: every (tile, exit) the tile can have (home and each step position; stage-local).
+func warp_pairs() -> Array:
+	var out: Array = []
+	var offs: Array[Vector2] = [Vector2.ZERO]
+	for st in steps:
+		if st.has("to"):
+			offs.append(st["to"])
+	for o in offs:
+		out.append([Rect2(position + tile_rect.position + o, tile_rect.size),
+			position + exit_feet + (o if exit_follows else Vector2.ZERO)])
+	return out
 
 
 func trigger_rects() -> Array[Rect2]:

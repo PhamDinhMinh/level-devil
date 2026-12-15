@@ -516,6 +516,83 @@ func test_teleporter_following_exit_uses_to_fire_and_one_shot() -> void:
 	await _contract(s, tp, 0.1, "teleporter")
 
 
+## Level 008 engine needs: a step that waits for another trap's signal (008·5 hunter), chains on
+## the Nth use of a tile (008·4 chunks), and a reform that never lands inside terrain (008·2).
+func test_teleporter_signal_step_and_fire_count() -> void:
+	var src := Teleporter.new()
+	src.name = "Src"
+	src.tile_rect = Rect2(300, 282, 48, 6)
+	src.exit_feet = Vector2(150, 288)
+	var hunter := Teleporter.new()
+	hunter.name = "Hunter"
+	hunter.tile_rect = Rect2(900, 200, 48, 6)
+	hunter.exit_feet = Vector2(900, 900)
+	hunter.steps = [{"on": "signal", "source": NodePath("../Src"), "to": Vector2(-100, 0), "time": 0.1},
+		{"on": "signal", "source": NodePath("../Src"), "hide": true, "time": 0.01}]
+	hunter.fire_with = NodePath("../Src")
+	hunter.fire_signal = &"used"
+	var second := HiddenSpikes.new()
+	second.name = "Second"
+	second.spikes_pos = Vector2(1100, 273)
+	second.count = 1
+	second.tall = true
+	second.up_time = -1.0
+	second.fire_with = NodePath("../Src")
+	second.fire_signal = &"used"
+	second.fire_count = 2
+	var s := await _stage([src, hunter, second], FLOOR, Vector2(150, 288))
+	await wait_grounded(s.player)
+	src.used.emit(src, 1)
+	await frames(2)
+	eq(hunter.state, TrapBase.State.TRIGGERED, "fire_with on a two-argument signal (used) fires")
+	near(hunter.current_tile().position.x, 900, 0.5, "the signal step waits: the use that fired it does not count")
+	eq(second.state, TrapBase.State.BEFORE, "fire_count 2: the first use does not fire")
+	src.used.emit(src, 2)
+	await seconds(0.2)
+	near(hunter.current_tile().position.x, 800, 0.5, "the next signal moves the hunter")
+	check(second.state != TrapBase.State.BEFORE, "fire_count 2: the second use fires", second.state)
+	src.used.emit(src, 3)
+	await seconds(0.1)
+	check(hunter.is_hidden, "the third signal runs the hide step")
+	s.reset_stage()
+	await frames(2)
+	eq(second.state, TrapBase.State.BEFORE, "reset clears the count")
+	src.used.emit(src, 1)
+	await frames(2)
+	eq(second.state, TrapBase.State.BEFORE, "after a reset the count starts again")
+	near(hunter.current_tile().position.x, 900, 0.5, "and the hunter is home, waiting again")
+
+
+func test_teleporter_reform_never_inside_terrain() -> void:
+	var tp := Teleporter.new()
+	tp.tile_rect = Rect2(300, 282, 48, 6)
+	tp.exit_feet = Vector2(610, 288)            # inside the wall x 600–672
+	var solids: Array[Rect2] = [Rect2(0, 288, 1296, 96), Rect2(600, 0, 72, 288)]
+	var s := await _stage([tp], solids, Vector2(200, 288))
+	await wait_grounded(s.player)
+	await until(func() -> bool:
+		hold_dir(1)
+		return tp.travelling, 120)
+	hold_dir(0)
+	await until(func() -> bool: return s.player.is_active(), 120)
+	var x := s.player.global_position.x - s.global_position.x
+	check(x <= 600 - 12 + 0.5 or x >= 672 + 12 - 0.5, "Nib reforms beside the wall, not in it", x)
+	check(absf(x - 610) <= 96.0, "and near the exit", x)
+
+
+func test_validator_follows_teleport_tiles() -> void:
+	var tp := Teleporter.new()
+	tp.tile_rect = Rect2(300, 282, 48, 6)
+	tp.exit_feet = Vector2(1000, 100)
+	var solids: Array[Rect2] = [Rect2(0, 288, 400, 96), Rect2(900, 288, 300, 96)]
+	var s := await _stage([tp], solids, Vector2(100, 288))
+	var g := StageGeometry.from_stage(s)
+	check(g.reachable(Vector2(100, 288), Vector2(1100, 288), s.player.tuning), "a tile links two islands")
+	tp.exit_feet = Vector2(1000, 900)
+	var g2 := StageGeometry.from_stage(s)
+	check(not g2.reachable(Vector2(100, 288), Vector2(1100, 288), s.player.tuning), "a tile into the void does not")
+
+
 ## ---- BodyDome (U8) -------------------------------------------------------------------------
 
 func test_body_dome_grows_gradually_after_the_delay() -> void:
