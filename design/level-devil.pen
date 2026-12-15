@@ -355139,7 +355139,7 @@
                   "fill": "#2B2233BB",
                   "textGrowth": "fixed-width",
                   "width": 3240,
-                  "content": "R1 three joined ferries start 0.5 s after the first input (120 pt/s) · R2 left drops at 2.1 s · R3 right drops at 4.2 s · R4 middle docks at 6.1 s · A1 the ledge lip collapses on landing · A2 the lintel falls when Nib runs for the door: stop, let it land, hop it.",
+                  "content": "R1 three joined ferries start 0.5 s after the first input (120 pt/s) · R2 left drops at 2.1 s · R3 right drops at 4.2 s · R4 middle docks at 6.1 s · A1 the ledge lip collapses when Nib steps on it · A2 the lintel falls as soon as Nib is over the ledge: stop, let it land, climb it.",
                   "lineHeight": 1.35,
                   "fontFamily": "$font-body",
                   "fontSize": 24,
@@ -362577,7 +362577,7 @@
                       "fill": "#2B2233",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "Skip check: the 864 pt pit cannot be jumped; L and R ferries drop; an early jump from M falls short.",
+                      "content": "Skip check: the 864 pt pit cannot be jumped; L and R ferries drop; an early jump from M falls short. Implementation (2026-12-15): the lintel fires on any contact over the ledge x ≥ 1104 (a long jump past a grounded-only strip skipped A2); the lip fires GROUNDED (a step off the ferry is not a landing).",
                       "lineHeight": 1.35,
                       "fontFamily": "$font-body",
                       "fontSize": 19,
@@ -363280,7 +363280,7 @@
                               "name": "Low (SM terrain)",
                               "clip": true,
                               "width": 240,
-                              "height": 96,
+                              "height": 132,
                               "layout": "none",
                               "children": [
                                 {
@@ -363291,7 +363291,7 @@
                                   "name": "body",
                                   "fill": "#1FB39C",
                                   "width": 240,
-                                  "height": 96
+                                  "height": 132
                                 },
                                 {
                                   "type": "rectangle",
@@ -365079,7 +365079,7 @@
                               "name": "Low (SM terrain)",
                               "clip": true,
                               "width": 240,
-                              "height": 96,
+                              "height": 132,
                               "layout": "none",
                               "children": [
                                 {
@@ -365090,7 +365090,7 @@
                                   "name": "body",
                                   "fill": "#1FB39C",
                                   "width": 240,
-                                  "height": 96
+                                  "height": 132
                                 },
                                 {
                                   "type": "rectangle",
@@ -366183,26 +366183,9 @@
                             },
                             {
                               "type": "path",
-                              "id": "oM5Ks",
-                              "x": 632,
-                              "y": 336,
-                              "name": "Hidden spikes (A1, now out) (official 15 pt)",
-                              "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
-                              "viewBox": [
-                                0,
-                                0,
-                                8,
-                                5
-                              ],
-                              "fill": "#2B2233",
-                              "width": 24,
-                              "height": 15
-                            },
-                            {
-                              "type": "path",
                               "id": "UMC3G",
                               "x": 656,
-                              "y": 336,
+                              "y": 372,
                               "name": "Hidden spikes (A1, now out) (official 15 pt)",
                               "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                               "viewBox": [
@@ -366219,7 +366202,7 @@
                               "type": "path",
                               "id": "cfoDW",
                               "x": 680,
-                              "y": 336,
+                              "y": 372,
                               "name": "Hidden spikes (A1, now out) (official 15 pt)",
                               "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                               "viewBox": [
@@ -366236,7 +366219,7 @@
                               "type": "path",
                               "id": "rEMGT",
                               "x": 704,
-                              "y": 336,
+                              "y": 372,
                               "name": "Hidden spikes (A1, now out) (official 15 pt)",
                               "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                               "viewBox": [
@@ -366253,7 +366236,7 @@
                               "type": "path",
                               "id": "E9W0Z",
                               "x": 728,
-                              "y": 336,
+                              "y": 372,
                               "name": "Hidden spikes (A1, now out) (official 15 pt)",
                               "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                               "viewBox": [
@@ -366270,7 +366253,7 @@
                               "type": "path",
                               "id": "dZsRJ",
                               "x": 752,
-                              "y": 336,
+                              "y": 372,
                               "name": "Hidden spikes (A1, now out) (official 15 pt)",
                               "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                               "viewBox": [
@@ -366287,58 +366270,7 @@
                               "type": "path",
                               "id": "t8frdM",
                               "x": 776,
-                              "y": 336,
-                              "name": "Hidden spikes (A1, now out) (official 15 pt)",
-                              "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
-                              "viewBox": [
-                                0,
-                                0,
-                                8,
-                                5
-                              ],
-                              "fill": "#2B2233",
-                              "width": 24,
-                              "height": 15
-                            },
-                            {
-                              "type": "path",
-                              "id": "LM4NA",
-                              "x": 800,
-                              "y": 336,
-                              "name": "Hidden spikes (A1, now out) (official 15 pt)",
-                              "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
-                              "viewBox": [
-                                0,
-                                0,
-                                8,
-                                5
-                              ],
-                              "fill": "#2B2233",
-                              "width": 24,
-                              "height": 15
-                            },
-                            {
-                              "type": "path",
-                              "id": "BHwOq",
-                              "x": 824,
-                              "y": 336,
-                              "name": "Hidden spikes (A1, now out) (official 15 pt)",
-                              "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
-                              "viewBox": [
-                                0,
-                                0,
-                                8,
-                                5
-                              ],
-                              "fill": "#2B2233",
-                              "width": 24,
-                              "height": 15
-                            },
-                            {
-                              "type": "path",
-                              "id": "TTkC2",
-                              "x": 848,
-                              "y": 336,
+                              "y": 372,
                               "name": "Hidden spikes (A1, now out) (official 15 pt)",
                               "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                               "viewBox": [
@@ -367067,7 +366999,7 @@
                               "name": "Low (SM terrain)",
                               "clip": true,
                               "width": 240,
-                              "height": 96,
+                              "height": 132,
                               "layout": "none",
                               "children": [
                                 {
@@ -367078,7 +367010,7 @@
                                   "name": "body",
                                   "fill": "#1FB39C",
                                   "width": 240,
-                                  "height": 96
+                                  "height": 132
                                 },
                                 {
                                   "type": "rectangle",
@@ -368846,7 +368778,7 @@
                               "name": "Low (SM terrain)",
                               "clip": true,
                               "width": 240,
-                              "height": 96,
+                              "height": 132,
                               "layout": "none",
                               "children": [
                                 {
@@ -368857,7 +368789,7 @@
                                   "name": "body",
                                   "fill": "#1FB39C",
                                   "width": 240,
-                                  "height": 96
+                                  "height": 132
                                 },
                                 {
                                   "type": "rectangle",
@@ -370327,7 +370259,7 @@
                       "fill": "#2B2233",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "A1: the low ceiling piece is visible; its spikes are hidden flush and pop 0.2 s after the turn, so the relief jump at the turn kills. A2: 24 f to jump from the docking block.",
+                      "content": "A1: the low ceiling piece is visible (bottom y 372); its spikes are hidden flush and pop 12 pt 0.2 s after the turn, tips 48 pt above the deck, so the relief jump at the turn kills. A2: 24 f to jump from the docking block (bot window 27 f).",
                       "lineHeight": 1.35,
                       "fontFamily": "$font-body",
                       "fontSize": 19,
@@ -370340,7 +370272,7 @@
                       "fill": "#2B2233",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "Engine: first_input, moving_block switch + size + snap (+ a small `show` step key at implementation).",
+                      "content": "Engine: first_input, moving_block switch + size + snap, new step keys speed / show / size_time, behind_terrain. Row pitch 230.4 (5 blocks close an even loop from behind the left wall to behind the ledge pillar).",
                       "lineHeight": 1.35,
                       "fontFamily": "$font-body",
                       "fontSize": 19,
@@ -370377,7 +370309,7 @@
                   "fill": "#2B2233BB",
                   "textGrowth": "fixed-width",
                   "width": 3240,
-                  "content": "R1 landing on the floating seed starts the build · R2 five wall blocks slide out at Nib's feet, alternating sides, 1.25 s apart · R3 a block shoves Nib off if he stands in its path · A1 layer 3 grows spikes 0.6 s after it lands (double jump beat) · R4 jump from the pillar's edge to the ledge · A2 the doorstep spikes pop 0.25 s after landing.",
+                  "content": "R1 landing on the floating seed starts the build · R2 five wall blocks slide out at Nib's feet, alternating sides, 1.25 s apart · R3 a block shoves Nib off if he stands in its path · A1 a spike pulse on layer 3, +0.45 to +0.70 s after it lands (double jump beat) · R4 jump from the pillar's edge to the ledge · A2 the landing module's spikes pop 0.25 s after landing.",
                   "lineHeight": 1.35,
                   "fontFamily": "$font-body",
                   "fontSize": 24,
@@ -373441,7 +373373,7 @@
                           "fill": "#2B2233",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "3 · Layer 3 grows spikes 0.6 s after it lands (A1): jump off early, land on layer 4",
+                          "content": "3 · Layer 3 pulses spikes +0.45 to +0.70 s after it lands (A1): jump over the pulse, land again, then jump for layer 4",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -377127,7 +377059,7 @@
                       "fill": "#2B2233",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "A1 forces an off-beat double jump on layer 3; A2 makes the ledge a non-stop run. Narrowest window 9 f (D6 floor 5 f).",
+                      "content": "A1 forces an off-beat double jump on layer 3; A2 makes the ledge a non-stop run. Implementation: Doorstep on the landing module x 768–816 (x 816–864 was still under a running Nib at +0.25 s). Bot narrowest window 8 f (D6 floor 5 f).",
                       "lineHeight": 1.35,
                       "fontFamily": "$font-body",
                       "fontSize": 19,
@@ -384051,7 +383983,7 @@
                       "fill": "#2B2233",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "R1–R4 retained (M1: vanish on input, stone 1 at the edge, 0.8 s rebuild, 1.2 s life, wait on 4).",
+                      "content": "R1–R4 retained (M1: vanish on input, stone 1 at the edge, 0.8 s rebuild, 1.2 s life, wait on 4). Review fix: stone 4 lives 1.8 s; stone 5 appears 1.6 s after stone 4.",
                       "lineHeight": 1.35,
                       "fontFamily": "$font-body",
                       "fontSize": 19,
@@ -384064,7 +383996,7 @@
                       "fill": "#2B2233",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "A1 turns the safe wait into a frozen pause: 6 f exit window. A2: 24 f to leave the lip; the door hops 1056 → 1200.",
+                      "content": "A1 turns the safe wait into a frozen pause: the spikes rise 0.1 s after stone 5 appears, stone 4 goes at +1.8 s (bot exit window 11 f with jump rise and coyote). A2: the lip drops 0.4 s after the landing; the door hops 1056 → 1200.",
                       "lineHeight": 1.35,
                       "fontFamily": "$font-body",
                       "fontSize": 19,
@@ -384114,7 +384046,7 @@
                   "fill": "#2B2233BB",
                   "textGrowth": "fixed-width",
                   "width": 3240,
-                  "content": "R1 climbing the stairs starts a bottom-up collapse · R2 step 3 rises to the shelf when stood on · R3 the top step crumbles on touch · R4 jump from the riser's edge to the shelf · A1 spikes pop at the shelf's lip · A2 the shelf collapses behind Nib all the way to the door.",
+                  "content": "R1 climbing the stairs starts a bottom-up collapse · R2 step 3 rises to the shelf when stood on · R3 the top step crumbles on touch · R4 jump from the riser's edge to the shelf · A1 spikes pop on the shelf's landing module · A2 the shelf collapses behind Nib at run speed all the way to the door.",
                   "lineHeight": 1.35,
                   "fontFamily": "$font-body",
                   "fontSize": 24,
@@ -388951,40 +388883,6 @@
                               "height": 15
                             },
                             {
-                              "type": "path",
-                              "id": "s1qIi",
-                              "x": 680,
-                              "y": 177,
-                              "name": "Lip spikes (A1) (official 15 pt)",
-                              "geometry": "M3 0h2v2h-2z m-1 2h4v1h-4z m-1 1h6v1h-6z m-1 1h8v1h-8z",
-                              "viewBox": [
-                                0,
-                                0,
-                                8,
-                                5
-                              ],
-                              "fill": "#2B2233",
-                              "width": 24,
-                              "height": 15
-                            },
-                            {
-                              "type": "path",
-                              "id": "G3dOd",
-                              "x": 704,
-                              "y": 177,
-                              "name": "Lip spikes (A1) (official 15 pt)",
-                              "geometry": "M3 0h2v2h-2z m-1 2h4v1h-4z m-1 1h6v1h-6z m-1 1h8v1h-8z",
-                              "viewBox": [
-                                0,
-                                0,
-                                8,
-                                5
-                              ],
-                              "fill": "#2B2233",
-                              "width": 24,
-                              "height": 15
-                            },
-                            {
                               "id": "fNCSj",
                               "type": "ref",
                               "ref": "hqiW8",
@@ -391130,7 +391028,7 @@
                                   "id": "BvPIM",
                                   "name": "t",
                                   "fill": "#FFFFFF",
-                                  "content": "A1 lip spikes x 480–576",
+                                  "content": "A1 lip spikes x 480–528",
                                   "fontFamily": "$font-body",
                                   "fontSize": 16,
                                   "fontWeight": "700"
@@ -391209,7 +391107,7 @@
                       "fill": "#2B2233",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "A1: 12 f after landing; A2 runs at 200 pt/s, 0.4 s after landing; Nib at 244 gains ≈ 0.6 s by the door.",
+                      "content": "A1: landing module x 480–528, 12 f after landing (x 480–576 was still under a running Nib). A2: 244 pt/s (= run, DIFFICULTY_SYSTEM rule 5: a chase is never slower), 0.4 s after landing; a Nib who never stops wins by ≈ 0.49 s.",
                       "lineHeight": 1.35,
                       "fontFamily": "$font-body",
                       "fontSize": 19,
