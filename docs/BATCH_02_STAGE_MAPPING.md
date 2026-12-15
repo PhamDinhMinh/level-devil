@@ -152,7 +152,7 @@ stone.
 | R1 | Landing on a floating block in a shaft is the trigger | `moving_block` "Seed" (96 × 48 in the shaft x 528–768), zone LANDED | Starts the stack sequence | RETAINED |
 | R2 | Wall blocks slide in at Nib's feet from alternating sides, ≈ 1.25 s apart, building a 5-layer pillar | 5 × `moving_block` "Layer1–5" (144 × 48, `start_hidden` inside the walls) | Layer k slides out of the left (k odd) or right (k even) wall in 0.25 s, its top 48 k above the seed, at 1.25 s intervals | RETAINED |
 | R3 | A block that arrives while Nib is in its path shoves Nib off | `moving_block` push (crush off) | Nib must be in the air above each layer's top as it arrives | RETAINED |
-| A1 | — | `hidden_spikes` "Thorn" on Layer3's top | Rises 0.6 s after Layer3 arrives. Nib must leave it with a jump before 0.6 s and come down on Layer4 (arriving at 1.25 s), so two jumps per beat on layer 3 | ADDED |
+| A1 | — | `hidden_spikes` "Thorn" on Layer3's top | A pulse: up 0.45 s after Layer3 arrives, down at 0.70 s (review fix: a single 0.43 s jump cannot bridge "up for good at 0.6 s" to Layer4 at 1.25 s). Nib must be in the air across the pulse (take-off 0.27–0.45 s, 11 f), land on layer 3 again, then make the normal jump for Layer4: two jumps per beat on layer 3 | ADDED |
 | R4 | From the top of the pillar, walk to its edge and jump to the ledge | Layer5 (left) top y 288; ledge x 768–1248, top 288, gap 96 | A running jump from the edge | RETAINED |
 | A2 | — | `hidden_spikes` "Doorstep" (ledge x 816–864) | LANDED on the ledge + 0.25 s: Nib must keep moving to the door at x 1176 | ADDED |
 
@@ -192,12 +192,12 @@ until they slide); the spikes are hidden flush; the seed is honest stone.
 | R1 | The first input makes a bridge of 5 small blocks vanish | 5 × `disappearing_platform` "Stone1–5" (72 × 24, pitch 132, deck y 432), `first_input` | All vanish on the first input | RETAINED |
 | R2 | Block 1 returns when Nib nears the edge | Stone1 zone (start ledge x 240–288) | Reappears at once | RETAINED |
 | R3 | The rest rebuild one at a time while the first ones vanish behind Nib | Chains: Stone k+1 appears 0.8 s after Stone k; Stone k vanishes 1.2 s after it appeared | Walking is too slow; hop from stone to stone | RETAINED |
-| R4 | Hop, never walk; wait on block 4 for block 5 | Stone5 appears 1.6 s after Stone4 (not 0.8) | The wait on Stone4 | RETAINED |
+| R4 | Hop, never walk; wait on block 4 for block 5 | Stone5 appears 1.6 s after Stone4 (not 0.8); Stone4 lives 1.8 s, not 1.2 (review fix: with 1.2 s it vanished 0.4 s before Stone5 came) | The wait on Stone4 | RETAINED |
 | A1 | — | `hidden_spikes` "Hush" (ceiling over Stone4, lowers to 1 module above it) | Fires when Nib lands on Stone4; any jump during the wait kills, so only a timed jump at Stone5's arrival is safe (the spikes rise back 0.1 s after Stone5 appears) | ADDED |
 | A2 | — | `moving_exit` "Door" (2 anchors on the ledge) | Landing on the ledge sends the door from x 1056 to 1200 (0.35 s hop): the walk is longer while the ledge's lip `collapsing_floor` (x 960–1008) drops 0.4 s after landing | ADDED |
 
 **Timing equivalence:** the stone rhythm keeps the reference's ≈ 0.8 s rebuild and ≈ 1.2 s lifetime.
-- A1 window: 6 f between the spikes rising back and Stone4 vanishing.
+- A1 window: 6 f between the spikes rising back (Stone4 + 1.7 s) and Stone4 vanishing (Stone4 + 1.8 s).
 - A2: 24 f to leave the lip.
 
 **Why ours is harder:** the reference's wait on block 4 is a safe pause; ours is a frozen pause under spikes with
@@ -278,9 +278,9 @@ Tiers (each ≥ the reference stage, inside the World 01 D4–D6 target):
 | Reference | D3 | D5 | D3 | D5 | D5 |
 | Ours | D4 | D6 | D5 | D6 | D6 |
 
-Research rule kept in every 007 stage: each required steer or linked input has a window of at least 14 f
-(research report §3, "frame-tight steering in the air"), and every low ceiling leaves clearance for each required
-jump.
+Every required steer or linked input meets the stage's tier window floor (D4 7 f, D5 6 f, D6 5 f;
+[DIFFICULTY_SYSTEM.md](DIFFICULTY_SYSTEM.md)). The old 14 f minimum is void. Every low ceiling leaves clearance for
+each required jump.
 
 ### 007·1 · Spawners
 
@@ -377,7 +377,7 @@ terrain; all spike changes are flush.
 |---|---|---|---|---|
 | R1 | A spring on a pillar slides away after the first contact | `moving_block` "Pillar" (48 × 144 in a spike pit, x 288) + `spring_trap` (steps on the first bounce) | Both move right at 139 pt/s from the first bounce | RETAINED |
 | R2 | After ≈ 3 s the spring detaches and floats on | The pillar's steps end at 3.0 s (≈ 417 pt); the spring's next step keeps going alone | The pillar stops; the spring floats on at the same height | RETAINED |
-| A1 | — | The spring's step after the detach: 180 pt/s | Nib must re-sync the steering rhythm at the detach; every window stays ≥ 14 f | ADDED |
+| A1 | — | The spring's step after the detach: 180 pt/s | Nib must re-sync the steering rhythm at the detach; every window stays within the D5 floor (≥ 6 f) | ADDED |
 | R3 | Ride it with steering taps and bounce to the far ledge | Far ledge x 1008–1248, top 336 | The last bounce, held right, lands on the ledge | RETAINED |
 | A2 | — | `spring_trap` "Pop" (x 1128, `start_hidden`, `show` on approach) under "Lintel" (terrain, bottom y 228) + `hidden_spikes` on the lintel, `fire_with` Pop | 0.3 s after Nib lands on the ledge, a spring rises between Nib and the door. A normal jump over it clears the lintel by 12 pt; a bounce hits the spikes | ADDED |
 
@@ -549,12 +549,12 @@ identical.
 |---|---|---|---|---|
 | R1 | No floor: a fall kills | Spike floor at the bottom (x 48–912) | — | RETAINED |
 | R2 | A low ceiling blocks jumps; a narrow slot cannot be jumped through | Ceilings 48 pt over P1, P2 and P3 (12 pt over Nib); slot x 528–576 between P2 and a column | No jump anywhere on the top tier | RETAINED |
-| R3 | Tile 1 drifts, and its exit drifts with it | `teleporter` T1 on a `moving_block` raft (x 240, y 336), `exit_follows`, exit offset (+144, −96) | The raft drifts right at 67 pt/s from the first use. Use 1 puts Nib on P2 (x 384); a use under the slot puts Nib on P3 (x 672) | RETAINED |
+| R3 | Tile 1 drifts, and its exit drifts with it | `teleporter` T1 on a `moving_block` raft (x 240, y 336), `exit_follows`, exit offset (+168, −96) (review fix: +144 could reform Nib inside the column) | The raft drifts right at 67 pt/s from the first use. Use 1 puts Nib on P2 (x 408); any use under the slot puts Nib on P3 (x 660–756) | RETAINED |
 | R4 | Tile 2 under the slot falls away (a trap) | T2 on a `falling_block` ledge (x 528, y 432) | Dropping early lands on T2; the ledge falls with Nib (death) | RETAINED |
 | A1 | — | `collapsing_floor` "P2Edge" (x 480–528, terrain look) | Drops 0.4 s after Nib stands on it: waiting at the slot's edge kills; wait further back and walk in on time | ADDED |
 | R5 | Wait ≈ 4.6 s, then drop through the slot as tile 1 passes under | The raft is under the slot ≈ 4.3 s after its start | — | RETAINED |
 | R6 | Tile 3 dodges to the wall when approached; meet it there | T3 on raft 3 (x 768, y 480), step `on: approach` (Nib on P3) `to` (+48), against the door column; exit (1104, 144) above the shelf | Walk off P3 and steer right | RETAINED |
-| A2 | — | Raft 3 second step: `on: approach` (falling Nib below y 400), `to` (−48) | It steps back as Nib falls: re-steer left (≥ 14 f) | ADDED |
+| A2 | — | Raft 3 second step: `on: approach` (falling Nib below y 400), `to` (−48) | It steps back as Nib falls: re-steer left (≈ 0.2 s; D6 floor 5 f) | ADDED |
 
 **Timing equivalence:** drift 67 pt/s (U7); the slot passage ≈ 4.3 s (reference ≈ 4.6 s).
 **Why ours is harder:** the natural waiting spot is a trap, and the final dodge has a second step.
@@ -585,12 +585,12 @@ identical.
 | ID | Reference trap | Our trap (component) | Logic & trigger | Status |
 |---|---|---|---|---|
 | R1 | The tile next to spawn is bait: it drops Nib into a sealed column | `teleporter` A (x 552, next to the spawn at x 660), exit (96, 96) above the sealed spiked column (x 48–144) | Death | RETAINED |
-| R2 | Walking on retracts the corridor ceiling; climb to the upper corridor | `moving_block` "Hatch" (ceiling x 960–1008, terrain look), zone x 768–864 | Climb onto the end block (48), then up through the hatch (48) | RETAINED |
-| A1 | — | Hatch step `wait` 1.5 s, close | A 90 f window; walking back past the zone opens it again | ADDED |
+| R2 | Walking on retracts the corridor ceiling; climb to the upper corridor | `moving_block` "Hatch" (lower ceiling x 1008–1104, terrain look, closing flush over the end block x 1056–1104), zone x 768–864 (review fix: before, a closed hatch let Nib climb without R2) | When it opens, jump onto the end block (48), then up and a little left onto the upper floor (48) | RETAINED |
+| A1 | — | Hatch step `wait` 1.5 s, close | A 90 f window (closing on Nib crushes); walking back past the zone opens it again | ADDED |
 | R3 | A pit opens above the bait tile; jump it | `moving_block` "Trap" (upper floor x 528–624, terrain look), zone walking left on the upper floor | A 96 pt gap; a running jump needs 72 | RETAINED |
 | R4 | One tile retreats | `teleporter` B (x 336), step `on: approach` `to` (−144), against the column pillar; exit (240, 264) on the notch | Nib walks after it to the wall | RETAINED |
 | A2 | — | `moving_block` "Trap2" (top floor x 624–720) + `hidden_spikes` on the upper floor below it, zone walking right on the top floor | R3 again one floor up, now over spikes | ADDED |
-| R5 | One tile dodges to a wall; meet it there | `teleporter` C on raft C (x 1008, y 432), step `on: approach` `to` (+48) against the door column; exit (1176, 144) | Drop off the top floor's end and steer right | RETAINED |
+| R5 | One tile dodges to a wall; meet it there | `teleporter` C on raft C (x 1008, top y 396, so the climb's jump clears it by 12 pt), step `on: approach` `to` (+48) against the door column; exit (1176, 144) | Drop off the top floor's end and steer right | RETAINED |
 
 **Timing equivalence:** event-driven, as in the reference.
 **Why ours is harder:** the climb is timed, and the top floor repeats the trapdoor with a deadly landing.
@@ -656,10 +656,10 @@ kept, not lengthened).
 |---|---|---|---|---|
 | R1 | An open pit | Spike floor x 144–1104 | — | RETAINED |
 | R2 | Two floating blocks just under the ceiling, so no jumping | B1 (x 336–432) and B2 (x 720–816), 48 pt under the ceiling | — | RETAINED |
-| R3 | A floating bait tile moves over the tile Nib heads for, in a scripted order, and drops Nib to death | `teleporter` H (same look), exit off the room (death); steps advanced by Nib's progress | Script: over T2 at the start → over T3 after transfer 2 → over T5 after transfer 3 → off T5 at transfer 4 | RETAINED |
-| R4 | A fixed sequence of five tiles avoids the hunter | Row T1 (x 168) → B1; T3 (x 288, under B1's left edge) → B1; T2 (x 432, under its right edge) → B2; T4 (x 816) → exit (1056, 96), falling onto T5 (x 1032) → door ledge | The far tile first (T3), which moves the hunter off the near one | RETAINED |
+| R3 | A floating bait tile moves over the tile Nib heads for, in a scripted order, and drops Nib to death | `teleporter` H (same look), exit off the room (death); steps advanced by Nib's progress | Script: over T2 at the start → over T3 after transfer 2 → over T5 after transfer 3 → over T4 (spent) at transfer 4 → in front of the door at transfer 5 | RETAINED |
+| R4 | A fixed sequence of five tiles avoids the hunter | Row T1 (x 168) → B1; T3 (x 288, under B1's left edge) → B1; T2 (x 432, under its right edge) → B2; T4 (x 816) → exit (1056, 96), falling onto T5 (x 1032) → door ledge at x 1128 (left of the hunter's last spot) | The far tile first (T3), which moves the hunter off the near one | RETAINED |
 | A1 | — | `collapsing_floor` "B2" (terrain look) | 1.0 s after Nib arrives (60 f to step off its right edge) | ADDED |
-| A2 | — | H's last step: a wall tile (6 × 48) in front of the door at x 1152 | After the last transfer, jump over it (no ceiling on the ledge) | ADDED |
+| A2 | — | H's last step: a wall tile (6 × 48) in front of the door at x 1164 | Nib reforms at x 1128; jump over it (no ceiling on the ledge) | ADDED |
 
 **Timing equivalence:** the script advances on events, as in the reference (U4); no timer.
 **Why ours is harder:** no waiting on block 2, and the hunter makes one last move at the door.
@@ -713,7 +713,7 @@ Room note: the floor top is y 528, stepping down to 576 after the pit.
 | R2 | Tall Nib dies on ceiling spikes, so run while still short | "Low" ceiling (x 240–432) with spikes, clearance 66 | At full run Nib leaves it at 1.13 s with a height of 60 (≈ 8 f of margin) | RETAINED |
 | R3 | A ceiling dome shrinks Nib very small: a pit's spikes go away and Nib fits under a column | `body_dome` TINY (ceiling, x 528, reached by tall Nib's jump only); `hidden_spikes` "PitSp" (inverse, retract) `fire_with` the dome; "Column" (x 816–912) with a 12 pt slit | — | RETAINED |
 | A1 | — | PitSp `wait` 1.5 s, rise again | Drop past the step-down at once | ADDED |
-| A2 | — | `moving_block` "Column" (terrain look), zone under it | Comes down 12 pt 0.5 s after tiny Nib enters (96 pt at 244 pt/s = 0.4 s) | ADDED |
+| A2 | — | `moving_block` "Column" (terrain look), zone under it | Comes down 12 pt 0.6 s after tiny Nib enters (96 pt at 244 pt/s = 0.4 s; review fix: 0.5 s left 3.6 f, under the 5 f hard floor; 0.6 s leaves 9.6 f, the D4 floor is 7 f) | ADDED |
 | R4 | A last floor dome would grow Nib from floor to ceiling into a spike block, so hop it | `body_dome` (`custom_scale` ×(1, 8)) under the spiked "Block" | Tiny's hop (≈ 34) clears the 24 pt dome | RETAINED |
 
 **Timing equivalence:** delay 0.6 s and ≈ 45 pt/s as measured.
@@ -743,11 +743,11 @@ art.
 | ID | Reference trap | Our trap (component) | Logic & trigger | Status |
 |---|---|---|---|---|
 | R1 | Grow, then hit a ceiling dome and shrink to tiny | `body_dome` TALL (floor, x 120) → tall head meets `body_dome` TINY (ceiling, x 216, bottom 468) | Tall at ≈ 0.9 s, tiny at ≈ 1.2 s | RETAINED |
-| R2 | The shrink opens a hole by the start (death if waiting) and raises a platform across the pit, with gaps at both ends | `collapsing_floor` "Hole" (x 168–288) + `moving_block` "Platform" (x 336–864, stone), both `fire_with` the tiny form, the hole `chain_delay` 0.3 | Gaps of 48 pt at both ends | RETAINED |
+| R2 | The shrink opens a hole by the start (death if waiting) and raises a platform across the pit, with gaps at both ends | `collapsing_floor` "Hole" (x 192–288, under the ceiling dome) + `moving_block` "Platform" (x 336–864, stone, rises 48 pt in 0.3 s), both `fire_with` the tiny form, the hole `chain_delay` 0.3 (review fix: the hole began at x 168 and the platform had no rise time, so tiny Nib could not escape) | Gaps of 48 pt at both ends. Tiny walks right and jumps at the hole's edge onto the rising platform (take-off window ≈ 6–8 f, D6) | RETAINED |
 | R3 | Tiny Nib jumps very low, and the far dome cannot be avoided | `body_dome` "R" (48 pt tall, x 960) | Tiny's hop (≈ 34) cannot clear it | RETAINED |
 | R4 | The far dome makes Nib large; cross back over the platform while large | R = TALL, under the "Hood" (x 912–1032) with spikes, clearance 60 | Tall Nib under the hood dies: retreat left onto the platform during the 0.6 s delay | RETAINED |
 | R5 | An uncued timed revert to normal at ≈ 1.3 s; a normal jump clears the last gap | R `revert_after` 1.3; last gap x 1080–1152 (72 pt) | No cue (as in the reference) | RETAINED |
-| A1 | — | `collapse_wave` on the platform from its left end, `fire_with` R's `form_reverted` | Nib cannot wait far left; walk right as soon as the body is normal | ADDED |
+| A1 | — | `collapse_wave` on the platform from its left end at 200 pt/s, `fire_with` R's `form_reverted` | Nib cannot wait far left; walk right as soon as the body is normal | ADDED |
 | A2 | — | `collapsing_floor` "Takeoff" (x 1032–1080, terrain look) | 0.3 s after Nib steps on it: run and jump in one motion | ADDED |
 
 **Timing equivalence:** U10 timings; revert 1.3 s.
@@ -786,12 +786,12 @@ the hole and the take-off edge are terrain.
 
 | ID | Reference trap | Our trap (component) | Logic & trigger | Status |
 |---|---|---|---|---|
-| R1 | An upper dome makes Nib tall and thin, so Nib can drop down a narrow shaft | `body_dome` THIN (x 864 on the upper floor); shaft 18 pt (x 462–480) against the divider | Normal Nib walks over the 18 pt shaft; thin (12 pt) falls in | RETAINED |
+| R1 | An upper dome makes Nib tall and thin, so Nib can drop down a narrow shaft | `body_dome` THIN (x 864 on the upper floor); shaft 18 pt (x 510–528) against the divider (x 492–510, down to y 240) | Normal Nib walks over the 18 pt shaft; thin (12 pt) falls in | RETAINED |
 | A2 | — | `moving_block` "Lid" over the shaft, `wait` 1.5 s after the form completes | The drop is a 90 f window | ADDED |
-| R2 | On the lower floor a crack opens and widens; jump it early | `collapsing_floor` "Crack" (20 pt at x 560–580), zone ≈ 50 pt ahead of Nib; "Widen" (x 580–752) `chain_delay` 0.98, drops over 0.55 s | Thin falls into a 20 pt crack if it keeps walking | RETAINED |
+| R2 | On the lower floor a crack opens and widens; jump it early | `collapsing_floor` "Crack" (20 pt at x 608–628), zone ≈ 50 pt ahead of Nib; "Widen" (x 628–800) `chain_delay` 0.98, drops over 0.55 s | Thin falls into a 20 pt crack if it keeps walking | RETAINED |
 | R3 | A lower dome makes Nib wide and flat; wide Nib bridges the gap | `body_dome` WIDE (x 816, `delay` 0.1, `grow_time` 0.9) | Wide (216 pt) walks back over the 192 pt pit without dipping | RETAINED |
-| A1 | — | The pit's last part widens on (to 240 pt) 2.5 s after it reached 192 | Wide must cross at once (150 f) | ADDED |
-| R4 | T-shaped springs on blocks bounce wide Nib up to the door ledge | 2 × `spring_trap` on stems (x 120 and 264, pad top flush with the floor), custom launch (apex ≈ 260) | Only a wide body reaches the stems (they are 144 pt off the floor edge); steer left onto the lip (door at x 84) | RETAINED |
+| A1 | — | The pit's right edge widens on (to 240 pt, never into the left floor) 2.5 s after it reached 192 | Wide must cross at once (150 f) | ADDED |
+| R4 | T-shaped springs on blocks bounce wide Nib up to the door ledge | 2 × `spring_trap` on stems (x 192 and 264, pad top flush with the floor), custom launch (apex ≈ 260) | Only a wide body reaches the stems (they are 144 pt off the floor edge); hold left at once (clears the divider by 37 pt) and land on the 96 pt lip (x 48–144, door at x 96). Review fix: the first geometry made the wide body hit the divider and miss a 72 pt lip. To verify in the fixture: a walking wide body triggers a flush pad | RETAINED |
 
 **Timing equivalence:** U8a and U8b numbers.
 **Why ours is harder:** both forms now come with a time limit.
@@ -818,7 +818,8 @@ are terrain.
 - reference L9 S4 (user clear);
 - U8c (one run, corrected: no stair trigger, slow growth, no slow fall, a spike carpet);
 - research status: COMPLETE for the design. Whether the shrink is timed or position-based is not separable from one
-  run; ours uses the timer (2 s hold).
+  run. **DESIGN ASSUMPTION:** ours uses a timer (2 s hold, then a 1.2 s shrink). This is not verified behaviour of
+  the reference.
 
 **Reference order:** R1 → R2 (with R4 running) → R3 → Door
 **Our order:** R1 → R2 (R4 + A1 running) → R3 + A2 → Door
@@ -828,7 +829,7 @@ are terrain.
 | R1 | One floor dome starts a slow growth to wall-to-wall width | `body_dome` VERY_WIDE (x 192, `delay` 0.35, `grow_time` 2.5) | The body grows while Nib climbs; it never grows into a solid | RETAINED |
 | R2 | Static blocks form stairs | B1–B4 (96 pt each, rise 48) | Ordinary hops | RETAINED |
 | R3 | The very wide body rests on the top block and the shelf at once; held ≈ 2 s, then it shrinks over 1.2 s while Nib walks onto the shelf | 192 pt gap between B4 and the shelf; `revert_after` 2.0 with a 1.2 s shrink | A normal jump cannot cross 192 pt | RETAINED |
-| R4 | A spike carpet creeps from the far wall along the floor (one 48 pt spike per 0.30 s), then onto stair 1 | 14 × `hidden_spikes` chained by `chain_delay` 0.30 from the right wall, `fire_with` the dome + 0.5 s | ≈ 160 pt/s | RETAINED |
+| R4 | A spike carpet creeps from the far wall along the floor (one 48 pt spike per 0.30 s), then onto stair 1 | 8 × `hidden_spikes` chained by `chain_delay` 0.30 from the left wall (behind Nib) along the floor to stair 1, `fire_with` the dome + 0.5 s (review fix: in our layout the stairs and the shelf fill the right side, so a carpet from the right wall could never reach stair 1; the logic, a carpet creeping along the floor then onto stair 1, is unchanged) | ≈ 160 pt/s | RETAINED |
 | A1 | — | 2 more carpet modules on stair 2 | No rest on stair 2 | ADDED |
 | A2 | — | `moving_block` "B4" (terrain look) | Sinks 0.5 s after the wide body rests on it; walk right during the shrink | ADDED |
 
@@ -905,9 +906,9 @@ Tiers (each ≥ the reference stage, inside the World 01 D4–D6 target):
 
 | ID | Reference trap | Our trap (component) | Logic & trigger | Status |
 |---|---|---|---|---|
-| R1 | On approach the door slides away and floor spikes pop where it stood | `moving_exit` (anchors x 600 → 744 → 888), zone 60 pt before the door; `hidden_spikes` (3 modules) at the old spot | ≈ 120 → 144 pt per slide | RETAINED |
+| R1 | On approach the door slides away and floor spikes pop where it stood | `moving_exit` (anchors x 600 → 840 → 1080), zone 60 pt before the door; `hidden_spikes` (3 modules) at the old spot | ≈ 120 pt in the reference, 240 pt here (room for the return-path spacing of R3) | RETAINED |
 | R2 | The same happens a second time | Second anchor and spike set | — | RETAINED |
-| R3 | Jumping toward the door pops spikes where Nib lands | `hidden_spikes` at the landing spots in front of each door position, zone AIRBORNE | — | RETAINED |
+| R3 | Jumping toward the door pops spikes where Nib lands | `hidden_spikes` (1 module, 48 pt) at the landing spot after each spike set, LANDED + 0.2 s (the reference's "land, jump") | Review fix: every strip on the way back is ≤ 72 pt with ≥ 48 pt of floor between strips; with the old spacing the strips merged into 120 pt, which no jump clears | RETAINED |
 | R4 | The door sinks and reappears by the spawn | Third anchor (x 192), a sink and a rise (0.4 s) | — | RETAINED |
 | R5 | On the way back a spike set creeps after Nib | `sliding_hazard` "Creeper" (2 spikes) from x 888 toward the door | — | RETAINED |
 | A1 | — | Fourth anchor (x 96, at the wall) + `hidden_spikes` at x 168–216 | The returned door retreats once more as Nib comes near; jump the new spikes | ADDED |
@@ -939,9 +940,9 @@ Tiers (each ≥ the reference stage, inside the World 01 D4–D6 target):
 |---|---|---|---|---|
 | R1 | A spike field with one pad | Field x 288–1104; `moving_block` "P1" (72 × 24, stone) | — | RETAINED |
 | R2 | Each landing spawns the next pad further from the door | P2–P5 (`start_hidden`, `show` on the previous pad's LANDED), pitch 168 | Gaps of 96 pt (a running jump needs 72) | RETAINED |
-| A1 | — | Each pad: `wait` 1.0 s after its landing, sink | No waiting on the way out | ADDED |
+| A1 | — | Each pad sinks if Nib stands on it for 1.0 s without a break; leaving earlier resets it (small extension: a stand timer that cancels on exit) | No waiting on the way out. Review fix: "sink 1.0 s after the landing" removed the pads before the return, so the stage was impossible | ADDED |
 | R3 | At the end the real door appears back on the safe floor | The far door hides on P5's landing; `moving_exit` appears at x 96 | — | RETAINED |
-| R4 | The pads sink into the spikes within ≈ 2 s, in order; hop back quickly | Sink wave from P5 to P1, 0.4 s apart, `fire_with` P5's landing | — | RETAINED |
+| R4 | The pads sink into the spikes within ≈ 2 s, in order; hop back quickly | Sink wave from P5 to P1: P5 at +0.3 s, then each pad 0.45 s later, each sinking in 0.4 s (`fire_with` P5's landing). Nib's hop back takes ≈ 0.45 s per pad, so each take-off window is ≈ 18 f | — | RETAINED |
 | A2 | — | `hidden_spikes` at the safe floor's edge (x 240–288) | LANDED + 0.25 s: keep running to the door | ADDED |
 
 **Timing equivalence:** the sink completes ≈ 2 s after the end landing, as observed.
@@ -968,7 +969,7 @@ door.
 | A2 | — | `collapsing_floor` "Land" (x 48–144) | 0.3 s after the landing: run right at once | ADDED |
 | R2 | At the bottom the door slides toward a spike bed as Nib approaches | `moving_exit` from x 600 to the bed (x 1104) at 150 pt/s, zone Nib at x ≥ 360 | — | RETAINED |
 | R3 | A spike bump pops up in front of Nib; jump it and catch the door | `hidden_spikes` (2) at x 456 | — | RETAINED |
-| A3 | — | `hidden_spikes` (2) at x 648, LANDED after R3 + 0.3 s | A second jump | ADDED |
+| A3 | — | `hidden_spikes` (2) at x 720, LANDED after R3 + 0.3 s (review fix: at x 648 it popped ≈ 35 pt ahead of Nib, a 5 f reaction; at x 720 it is ≈ 24 f) | A second jump | ADDED |
 
 **Timing equivalence:** the door needs 3.4 s to reach the bed; Nib catches it in ≈ 2.6 s with both jumps.
 **Why ours is harder:** the reference (D3) had the most room. Three added beats, none of them a new mechanic (the
@@ -997,17 +998,17 @@ old "move-while-moving" idea is not used).
 | ID | Reference trap | Our trap (component) | Logic & trigger | Status |
 |---|---|---|---|---|
 | R1 | A room with no floor | Spike floor x 192–1056 | — | RETAINED |
-| R2 | A door on a floating stem is a decoy: contact bounces Nib ≈ 190 pt and starts it sliding toward the ledge | `spring_trap` look DOOR (on a stone stem) with steps `{on: bounce, wait: 0.25, to: (+600, 0), time: 4.2}`, `{to: (+600, 400), time: 0.5, hide}` | Launch ≈ 190 pt (the spring value) | RETAINED |
+| R2 | A door on a floating stem is a decoy: contact bounces Nib ≈ 190 pt and starts it sliding toward the ledge | `spring_trap` look DOOR (on a stone stem at x 288; review fix: at x 336 the jump from the start ledge needed exactly the full 105 pt) with steps `{on: bounce, wait: 0.25, to: (+600, 0), time: 4.2} (x 288 → 888)`, `{to: (+600, 400), time: 0.5, hide}` | Launch ≈ 190 pt (the spring value) | RETAINED |
 | R3 | Ride it by bouncing; at the end of the slide the real door appears on the ledge and the decoy falls | `moving_exit` on the ledge, `fire_with` the decoy's last step | Nib must be over the ledge at that moment | RETAINED |
-| A1 | — | A pause step at 2.1 s (0.4 s) splits the slide in two | Re-sync the bounce rhythm once (≥ 14 f per steer) | ADDED |
-| A2 | — | `collapsing_floor` "Lip" (x 1056–1104, terrain look) | 0.2 s after the landing | ADDED |
+| A1 | — | A pause step at 2.1 s (0.4 s) splits the slide in two | Re-sync the bounce rhythm once (each steer ≥ the D6 floor) | ADDED |
+| A2 | — | `collapsing_floor` "Lip" (x 1056–1104, terrain look) | 0.2 s after the landing: the last bounce lands on the lip (≈ x 1076), so keep running | ADDED |
 
 **Timing equivalence:** U9 numbers (0.20–0.29 s delay, ≈ 145 pt/s, ≈ 4.2 s, ≈ 600 pt, ≈ 190 pt bounce).
 **Why ours is harder:** the rhythm breaks once, and the landing must be deep.
 **Intended solution:**
 1. Jump onto the door.
 2. Bounce on it as it slides, re-timing at the pause.
-3. On the last bounce, hold right past the lip.
+3. On the last bounce, hold right; land and keep running past the lip.
 4. Walk into the real door.
 
 **Skip check:** the gap is 864 pt; the ledge is empty until the slide ends.
@@ -1073,3 +1074,43 @@ component test):
 - Teleporter step event that waits for another trap's signal (008·5 hunter).
 - BodyDome shrink time separate from `grow_time` (009·4).
 - SpringTrap custom launch values are already supported (`launch`); 007·2, 009·3 and 009·5 use them.
+- A stand timer that cancels when Nib leaves (010·2 A1).
+
+## Pre-implementation review (2026-12-15, after the Design Gate approval)
+
+**User decisions:**
+- 009·2 R5 stays uncued: no flicker and no warning.
+- The D6 stages of 007 and 008 stay.
+- The engine extensions are approved.
+
+**Rule for this review:** only what made a stage impossible or broke its logic was changed. No trap was removed, no
+trap was made easier, and no hint was added. The RETAINED / ADDED counts are unchanged (103 / 51). Each stage was
+re-walked with P-S2 reach (run 244 pt/s, jump ≈ 60 up and ≈ 105 across in ≈ 0.43 s, spring ≈ 181 up in ≈ 0.75 s)
+against its tier window floor.
+
+| Stage | Finding | Fix |
+|---|---|---|
+| 006·3 A1 | Spikes up for good at +0.6 s, but Layer4 comes at +1.25 s and a jump lasts 0.43 s: impossible | The Thorn becomes a pulse (+0.45 to +0.70 s); the double-jump beat stays, 11 f take-off window |
+| 006·4 R4 | Stone4 lived 1.2 s but Stone5 came at +1.6 s: impossible, and against the reference ("wait on block 4") | Stone4 lives 1.8 s; the A1 exit window stays 6 f |
+| 007, 008 text | Some rows cited a void "≥ 14 f" rule | Restated against the tier floors; no timing changed |
+| 008·2 R3 | Exit offset +144 could reform Nib inside the column | Offset +168 (every exit lands on P2 or P3) |
+| 008·3 R2 | A closed hatch still let Nib climb to the upper floor (R2 skippable) | The hatch sits flush over the end block and is the only way up |
+| 008·5 A2 | T5's exit put Nib past the hunter's door spot (A2 void) | Exit at x 1128, hunter at x 1164; the hunter parks over spent T4 at transfer 4 |
+| 009·1 A2 | 0.5 s left 3.6 f (under the 5 f hard floor) | 0.6 s (9.6 f; the D4 floor is 7 f) |
+| 009·2 R2 | The hole ran into the pit edge and the platform had no rise time: tiny Nib could not escape | Hole x 192–288; the platform rises in 0.3 s; take-off ≈ 6–8 f (D6) |
+| 009·3 R4 | The wide bounce hit the divider and could not reach a 72 pt lip | Shaft, divider and crack moved +48; divider down to y 240; lip 96 pt; one stem moved to x 192 |
+| 009·4 R4 | In our layout a carpet from the right wall can never reach stair 1 | The carpet starts at the left wall (same logic: along the floor, then onto stair 1). The shrink timer is labelled a **design assumption** |
+| 010·1 R3 | Back-path spike strips merged into 120 pt: no jump clears that | Door anchors 600 → 840 → 1080; 48 pt landing spikes (LANDED + 0.2 s); ≥ 48 pt floor between strips |
+| 010·2 A1 | "Sink 1.0 s after landing" removed the pads before the return: impossible | A pad sinks after 1.0 s of standing; leaving resets it. Return wave timed at ≈ 18 f per pad |
+| 010·3 A3 | The second bump popped ≈ 35 pt ahead (≈ 5 f reaction) | Bump at x 720 (≈ 24 f) |
+| 010·4 R2 | The jump from the start ledge to the decoy needed exactly 105 pt | Decoy at x 288 (slide 288 → 888); the last bounce lands on the lip, so A2 means "keep running" |
+
+**Checked and unchanged:**
+- 006·1, 006·2, 006·5;
+- 007·1 to 007·5 (clearances: 007·4 overhang 5 pt, ceiling 38 pt, jump over the pop-up 33 pt; 007·3 lintel 12 pt);
+- 008·1, 008·4;
+- 009·5 (the flat peak must sit at centre x 648–729, between the A1 spikes and the right wall spikes);
+- 010·5 (second bump ≈ 8.6 f, ≥ the D6 floor).
+
+The solution bot re-checks every window at implementation; any further change will be logged here and synced to
+Pencil.
