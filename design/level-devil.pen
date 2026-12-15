@@ -92437,7 +92437,7 @@
           "id": "P179g9",
           "name": "R21_SRC (R2.1 stage renderer)",
           "fill": "#00000000",
-          "content": "(function(){\nR21={};\nR21.C={body:\"#1FB39C\",surf:\"#C8FFEA\",edge:\"#13897C\",lt:\"#3FC6AF\",dk:\"#17A08C\",ink:\"#2B2233\",acc:\"#FFD45A\",dev:\"#D6246E\",sol:\"#1E5FD0\"};\nR21.DX=152;\nR21.SKY=\"J02Eso\";R21.OV=\"gyOHe\";R21.DOOR=\"hqiW8\";R21.DOOR_OPEN=\"U53EE\";\nR21.P={idle:\"X26Xpd\",run:\"Gd7Xo\",jump:\"Q2Z8bx\",fall:\"V4xlD\",surp:\"KUCLj\",land:\"BUQYh\"};\nR21.h=function(a,b){var h=(Math.imul(a,374761393)+Math.imul(b,668265263))|0;h=Math.imul(h^(h>>>13),1274126177);return (h^(h>>>16))>>>0;};\nR21.rect=function(nm,x,y,w,h,f,o,cr){var r={type:\"rectangle\",name:nm,x:x,y:y,width:w,height:h,fill:f};if(o!==undefined)r.opacity=o;if(cr)r.cornerRadius=cr;return r;};\nR21.terr=function(A,r){var C=R21.C,DX=R21.DX,o=r.o,ch=[];\n var R=function(nm,a,b,w,h,f){ch.push(R21.rect(nm,a-r.x-DX,b-r.y,w,h,f));};\n R(\"body\",r.x+DX,r.y,r.w,r.h,C.body);\n var top=r.top!==false,y0=top?r.y+24:r.y,ymax=Math.min(r.y+r.h-(r.bot?6:0),760);\n for(var j=0;24+64*j<ymax;j++){var yy=24+64*j;if(yy+26<y0)continue;\n  for(var i=Math.floor(r.x/44)-1;44*i<r.x+r.w;i++){var hv=R21.h(i,j);if(hv%100>=47)continue;var dk=((hv>>>8)%3)===0;var w=dk?12:6,hh=dk?3:6;var dx=44*i+((hv>>>12)%26),dy=yy+((hv>>>18)%20);\n   if(dx<r.x+3||dx+w>r.x+r.w-3||dy<y0||dy+hh>ymax)continue;R(dk?\"px dark\":\"px light\",dx+DX,dy,w,hh,dk?C.dk:C.lt);}}\n if(top){R(\"surface\",r.x+DX,r.y,r.w,9,C.surf);R(\"edge\",r.x+DX,r.y+9,r.w,3,C.edge);\n  for(var k=Math.ceil(r.x/32);32*k+6<=r.x+r.w;k++){if(R21.h(k,7)%3)continue;R(\"surface notch\",32*k+DX,r.y+9,6,6,C.surf);}}\n if(r.bot)R(\"bottom edge\",r.x+DX,r.y+r.h-3,r.w,3,C.edge);\n var g={type:\"frame\",name:(r.n||\"Terrain\")+\" (SM terrain)\",x:r.x+DX,y:r.y,width:r.w,height:r.h,layout:\"none\",clip:true,children:ch};if(o!==undefined)g.opacity=o;A.push(g);\n};\nR21.spk=function(A,s){var g=s.d===\"d\"?\"M0 0h8v1h-8z M1 1h6v1h-6z M2 2h4v1h-4z M3 3h2v2h-2z\":\"M3 0h2v2h-2z M2 2h4v1h-4z M1 3h6v1h-6z M0 4h8v1h-8z\";\n for(var i=0;i<(s.n||2);i++){var p={type:\"path\",name:(s.nm||\"Spikes\")+\" (official 15 pt)\",x:s.x+R21.DX+24*i,y:s.y,width:24,height:15,viewBox:[0,0,8,5],geometry:g,fill:R21.C.ink};if(s.o!==undefined)p.opacity=s.o;A.push(p);}};\nR21.blk=function(A,b){var DX=R21.DX;A.push(R21.rect(b.n||\"Moving block\",b.x+DX,b.y,b.w,b.h,R21.C.ink,b.o,3));\n if(b.w>=36&&b.h>=18){A.push(R21.rect(\"Rivet\",b.x+DX+9,b.y+9,6,6,R21.C.surf,b.o));A.push(R21.rect(\"Rivet\",b.x+DX+b.w-15,b.y+9,6,6,R21.C.surf,b.o));}};\nR21.emb=function(A,e){var n={type:\"ellipse\",name:\"Ember\",x:e.x+R21.DX-7,y:e.y-7,width:14,height:14,fill:\"#FFD45A\",stroke:\"#2B2233\",strokeWidth:2};if(e.o!==undefined)n.opacity=e.o;A.push(n);};\nR21.door=function(A,d){var n={type:\"ref\",ref:d.open?R21.DOOR_OPEN:R21.DOOR,name:d.fake?\"Door (fake exit, same art)\":\"Door (official)\",x:d.x+R21.DX-15,y:d.y-48,width:30,height:48};if(d.o!==undefined)n.opacity=d.o;A.push(n);};\nR21.nib=function(A,p){var n={type:\"ref\",ref:R21.P[p.p||\"idle\"],name:\"Nib (\"+(p.p||\"idle\")+\")\",x:p.x+R21.DX-15,y:p.y-39,width:30,height:39};if(p.fl)n.flipX=true;if(p.o!==undefined)n.opacity=p.o;A.push(n);};\nR21.lbl=function(A,l){A.push({type:\"frame\",name:\"DEV label\",x:l.x+R21.DX,y:l.y,padding:[3,7],fill:l.c||R21.C.dev,cornerRadius:4,children:[{type:\"text\",name:\"t\",content:l.t,fontFamily:\"$font-body\",fontSize:l.s||16,fontWeight:\"700\",fill:\"#FFFFFF\"}]});};\nR21.zone=function(A,z){A.push({type:\"rectangle\",name:\"DEV zone \"+(z.t||\"\"),x:z.x+R21.DX,y:z.y,width:z.w,height:z.h,fill:(z.c||R21.C.dev)+\"22\",stroke:z.c||R21.C.dev,strokeWidth:2});if(z.t)R21.lbl(A,{x:z.x+(z.lx||4),y:z.y+(z.ly===undefined?4:z.ly),t:z.t,c:z.c});};\nR21.bb=function(g){var m=g.match(/-?\\d+(\\.\\d+)?/g).map(Number);var xs=[],ys=[];for(var i=0;i+1<m.length;i+=2){xs.push(m[i]);ys.push(m[i+1]);}var x=Math.min.apply(null,xs),y=Math.min.apply(null,ys);return [x,y,Math.max(2,Math.max.apply(null,xs)-x),Math.max(2,Math.max.apply(null,ys)-y)];};\nR21.line=function(A,g,c,w,nm){var b=R21.bb(g);A.push({type:\"path\",name:nm||\"DEV line\",x:b[0]+R21.DX,y:b[1],width:b[2],height:b[3],viewBox:b,geometry:g,stroke:c,strokeWidth:w||4,strokeLinecap:\"round\",strokeLinejoin:\"round\"});};\nR21.arr=function(A,a){var c=a.c||R21.C.dev;R21.line(A,\"M\"+a.x1+\" \"+a.y1+\" L\"+a.x2+\" \"+a.y2,c,4,\"DEV arrow\");\n var an=Math.atan2(a.y2-a.y1,a.x2-a.x1),L=16;var ax=a.x2-L*Math.cos(an+0.5),ay=a.y2-L*Math.sin(an+0.5),bx=a.x2-L*Math.cos(an-0.5),by=a.y2-L*Math.sin(an-0.5);\n var g=\"M\"+a.x2+\" \"+a.y2+\" L\"+ax+\" \"+ay+\" L\"+bx+\" \"+by+\" Z\";var b=R21.bb(g);A.push({type:\"path\",name:\"DEV arrow head\",x:b[0]+R21.DX,y:b[1],width:b[2],height:b[3],viewBox:b,geometry:g,fill:c});\n if(a.t)R21.lbl(A,{x:(a.lx!==undefined?a.lx:Math.min(a.x1,a.x2)),y:(a.ly!==undefined?a.ly:Math.min(a.y1,a.y2)-30),t:a.t,c:c});};\nR21.dim=function(A,d){var c=\"#2B2233\";R21.line(A,\"M\"+d.x1+\" \"+d.y+\" L\"+d.x2+\" \"+d.y,c,2,\"DEV dim\");R21.line(A,\"M\"+d.x1+\" \"+(d.y-8)+\" L\"+d.x1+\" \"+(d.y+8),c,2,\"DEV dim tick\");R21.line(A,\"M\"+d.x2+\" \"+(d.y-8)+\" L\"+d.x2+\" \"+(d.y+8),c,2,\"DEV dim tick\");\n R21.lbl(A,{x:(d.x1+d.x2)/2-24,y:d.y+(d.up?-30:8),t:d.t,c:c,s:14});};\nR21.merge=function(sp,st){var b=sp.base,o={};[\"terrain\",\"spikes\",\"blocks\",\"embers\",\"doors\"].forEach(function(k){var arr=(b[k]||[]).filter(function(e){return (st.rm||[]).indexOf(e.k)<0;}).map(function(e){var m=(st.mv||{})[e.k];return m?Object.assign({},e,m):e;});o[k]=arr.concat((st.add||{})[k]||[]);});\n o.nib=st.nib||b.nib;return o;};\nR21.pips=function(stage){if(!R21.pipIds){R21.pipIds=[];Get(R21.OV,function(n){if(/^Stage \\d/.test(n.name||\"\"))R21.pipIds.push(n.id);});}\n var d={};R21.pipIds.forEach(function(id,i){d[id]=i<stage-1?{fill:\"#2B2233\",width:24}:(i===stage-1?{fill:\"#FFD45A\",width:36}:{fill:\"#2B223333\",width:24});});return d;};\nR21.room=function(sp,st,dev){var A=[];A.push({type:\"ref\",ref:R21.SKY,name:\"Room sky\",x:0,y:0});var m=R21.merge(sp,st);\n if(dev){var gh=sp.dev.ghost||{};(gh.terrain||[]).forEach(function(r){R21.terr(A,Object.assign({o:0.35},r));});(gh.spikes||[]).forEach(function(s){R21.spk(A,Object.assign({o:0.4},s));});(gh.blocks||[]).forEach(function(s){R21.blk(A,Object.assign({o:0.35},s));});(gh.embers||[]).forEach(function(s){R21.emb(A,Object.assign({o:0.4},s));});(gh.doors||[]).forEach(function(s){R21.door(A,Object.assign({o:0.4},s));});(gh.nib||[]).forEach(function(s){R21.nib(A,Object.assign({o:0.45},s));});}\n m.terrain.forEach(function(r){R21.terr(A,r);});m.blocks.forEach(function(b){R21.blk(A,b);});m.spikes.forEach(function(s){R21.spk(A,s);});m.embers.forEach(function(e){R21.emb(A,e);});m.doors.forEach(function(d){R21.door(A,d);});\n [].concat(m.nib||[]).forEach(function(n){R21.nib(A,n);});\n A.push({type:\"ref\",ref:R21.OV,name:\"Room overlay\",x:0,y:0,descendants:R21.pips(sp.stage)}); (st.press||[]).forEach(function(p){var b={L:[184,\"#C8FFEA38\"],R:[380,\"#C8FFEA38\"],J:[1256,\"#FFD45A38\"]}[p];A.push({type:\"rectangle\",name:\"Button pressed (real pressed state)\",x:b[0],y:622,width:p===\"J\"?160:180,height:74,cornerRadius:9,fill:b[1]});});\n if(dev){var D=sp.dev;(D.zones||[]).forEach(function(z){R21.zone(A,z);});(D.sol||[]).forEach(function(s){R21.line(A,s.g,R21.C.sol,4,\"DEV solution\");if(s.t)R21.lbl(A,{x:s.lx,y:s.ly,t:s.t,c:R21.C.sol});});(D.arrows||[]).forEach(function(a){R21.arr(A,a);});(D.dims||[]).forEach(function(d){R21.dim(A,d);});(D.labels||[]).forEach(function(l){R21.lbl(A,l);});\n  R21.lbl(A,{x:20,y:96,t:\"DEV OVERLAY · not player-facing\",c:\"#2B2233\",s:18});}\n return {type:\"frame\",name:(dev?\"DEV OVERLAY · \":\"Player view · \")+st.name,width:1600,height:720,layout:\"none\",clip:true,fill:\"#FFC9A0\",children:A};};\nR21.notes=function(sp,w){var ch=[{type:\"text\",name:\"DEV notes title\",content:\"DEV NOTES · not player-facing\",fontFamily:\"$font-body\",fontSize:22,fontWeight:\"700\",fill:\"#D6246E\"}];(sp.notes||[]).forEach(function(t){ch.push({type:\"text\",name:\"Note\",content:t,textGrowth:\"fixed-width\",width:\"fill_container\",lineHeight:1.35,fontFamily:\"$font-body\",fontSize:19,fill:\"#2B2233\"});});\n return {type:\"frame\",name:\"DEV notes\",layout:\"vertical\",gap:10,width:w,padding:24,fill:\"#FBEAF1\",cornerRadius:12,children:ch};};\nR21.cell=function(sp,st,dev){return {type:\"frame\",name:\"Cell\",layout:\"vertical\",gap:12,children:[{type:\"text\",name:\"Caption\",content:st.cap||st.name,textGrowth:\"fixed-width\",width:1600,fontFamily:\"$font-body\",fontSize:24,fontWeight:\"700\",fill:dev?\"#D6246E\":\"#2B2233\"},R21.room(sp,st,dev)]};};\nR21.card=function(dest,sp){var ch=[{type:\"text\",name:\"Stage title\",content:sp.id+\" · \"+sp.title+\"   ·   \"+sp.tier,fontFamily:\"$font-display\",fontSize:52,fill:\"#2B2233\"},{type:\"text\",name:\"Stage line\",content:sp.line,textGrowth:\"fixed-width\",width:3240,lineHeight:1.35,fontFamily:\"$font-body\",fontSize:24,fill:\"#2B2233BB\"}];\n var cells=sp.states.map(function(s){return [s,false];});cells.push([sp.states[sp.dev.on||0],true]);\n for(var i=0;i<cells.length;i+=2){var rc=[R21.cell(sp,cells[i][0],cells[i][1])];if(cells[i+1])rc.push(R21.cell(sp,cells[i+1][0],cells[i+1][1]));else rc.push(R21.notes(sp,1600));ch.push({type:\"frame\",name:\"Row\",layout:\"horizontal\",gap:40,children:rc});}\n if(cells.length%2===0)ch.push(R21.notes(sp,3240));\n return Insert(dest,{type:\"frame\",name:sp.id+\" · \"+sp.title,layout:\"vertical\",gap:32,padding:48,fill:\"#FFFFFF\",cornerRadius:16,children:ch});};\n})()",
+          "content": "(function(){\nR21={};\nR21.C={body:\"#1FB39C\",surf:\"#C8FFEA\",edge:\"#13897C\",lt:\"#3FC6AF\",dk:\"#17A08C\",ink:\"#2B2233\",acc:\"#FFD45A\",dev:\"#D6246E\",sol:\"#1E5FD0\"};\nR21.DX=152;\nR21.SKY=\"J02Eso\";R21.OV=\"gyOHe\";R21.DOOR=\"hqiW8\";R21.DOOR_OPEN=\"U53EE\";\nR21.P={idle:\"X26Xpd\",run:\"Gd7Xo\",jump:\"Q2Z8bx\",fall:\"V4xlD\",surp:\"KUCLj\",land:\"BUQYh\"};\nR21.h=function(a,b){var h=(Math.imul(a,374761393)+Math.imul(b,668265263))|0;h=Math.imul(h^(h>>>13),1274126177);return (h^(h>>>16))>>>0;};\nR21.rect=function(nm,x,y,w,h,f,o,cr){var r={type:\"rectangle\",name:nm,x:x,y:y,width:w,height:h,fill:f};if(o!==undefined)r.opacity=o;if(cr)r.cornerRadius=cr;return r;};\nR21.terr=function(A,r){var C=R21.C,DX=R21.DX,o=r.o,ch=[];\n var R=function(nm,a,b,w,h,f){ch.push(R21.rect(nm,a-r.x-DX,b-r.y,w,h,f));};\n R(\"body\",r.x+DX,r.y,r.w,r.h,C.body);\n var top=r.top!==false,y0=top?r.y+24:r.y,ymax=Math.min(r.y+r.h-(r.bot?6:0),760);\n for(var j=0;24+64*j<ymax;j++){var yy=24+64*j;if(yy+26<y0)continue;\n  for(var i=Math.floor(r.x/44)-1;44*i<r.x+r.w;i++){var hv=R21.h(i,j);if(hv%100>=47)continue;var dk=((hv>>>8)%3)===0;var w=dk?12:6,hh=dk?3:6;var dx=44*i+((hv>>>12)%26),dy=yy+((hv>>>18)%20);\n   if(dx<r.x+3||dx+w>r.x+r.w-3||dy<y0||dy+hh>ymax)continue;R(dk?\"px dark\":\"px light\",dx+DX,dy,w,hh,dk?C.dk:C.lt);}}\n if(top){R(\"surface\",r.x+DX,r.y,r.w,9,C.surf);R(\"edge\",r.x+DX,r.y+9,r.w,3,C.edge);\n  for(var k=Math.ceil(r.x/32);32*k+6<=r.x+r.w;k++){if(R21.h(k,7)%3)continue;R(\"surface notch\",32*k+DX,r.y+9,6,6,C.surf);}}\n if(r.bot)R(\"bottom edge\",r.x+DX,r.y+r.h-3,r.w,3,C.edge);\n var g={type:\"frame\",name:(r.n||\"Terrain\")+\" (SM terrain)\",x:r.x+DX,y:r.y,width:r.w,height:r.h,layout:\"none\",clip:true,children:ch};if(o!==undefined)g.opacity=o;A.push(g);\n};\nR21.spk=function(A,s){var g=s.d===\"d\"?\"M0 0h8v1h-8z M1 1h6v1h-6z M2 2h4v1h-4z M3 3h2v2h-2z\":\"M3 0h2v2h-2z M2 2h4v1h-4z M1 3h6v1h-6z M0 4h8v1h-8z\";\n for(var i=0;i<(s.n||2);i++){var p={type:\"path\",name:(s.nm||\"Spikes\")+\" (official 15 pt)\",x:s.x+R21.DX+24*i,y:s.y,width:24,height:15,viewBox:[0,0,8,5],geometry:g,fill:R21.C.ink};if(s.o!==undefined)p.opacity=s.o;A.push(p);}};\nR21.blk=function(A,b){var DX=R21.DX;A.push(R21.rect(b.n||\"Moving block\",b.x+DX,b.y,b.w,b.h,R21.C.ink,b.o,3));\n if(b.w>=36&&b.h>=18){A.push(R21.rect(\"Rivet\",b.x+DX+9,b.y+9,6,6,R21.C.surf,b.o));A.push(R21.rect(\"Rivet\",b.x+DX+b.w-15,b.y+9,6,6,R21.C.surf,b.o));}};\nR21.emb=function(A,e){var n={type:\"ellipse\",name:\"Ember\",x:e.x+R21.DX-7,y:e.y-7,width:14,height:14,fill:\"#FFD45A\",stroke:\"#2B2233\",strokeWidth:2};if(e.o!==undefined)n.opacity=e.o;A.push(n);};\nR21.door=function(A,d){var n={type:\"ref\",ref:d.open?R21.DOOR_OPEN:R21.DOOR,name:d.fake?\"Door (fake exit, same art)\":\"Door (official)\",x:d.x+R21.DX-15,y:d.y-48,width:30,height:48};if(d.o!==undefined)n.opacity=d.o;A.push(n);};\nR21.nib=function(A,p){var n={type:\"ref\",ref:R21.P[p.p||\"idle\"],name:\"Nib (\"+(p.p||\"idle\")+\")\",x:p.x+R21.DX-15,y:p.y-39,width:30,height:39};if(p.fl)n.flipX=true;if(p.o!==undefined)n.opacity=p.o;A.push(n);};\nR21.lbl=function(A,l){A.push({type:\"frame\",name:\"DEV label\",x:l.x+R21.DX,y:l.y,padding:[3,7],fill:l.c||R21.C.dev,cornerRadius:4,children:[{type:\"text\",name:\"t\",content:l.t,fontFamily:\"$font-body\",fontSize:l.s||16,fontWeight:\"700\",fill:\"#FFFFFF\"}]});};\nR21.zone=function(A,z){A.push({type:\"rectangle\",name:\"DEV zone \"+(z.t||\"\"),x:z.x+R21.DX,y:z.y,width:z.w,height:z.h,fill:(z.c||R21.C.dev)+\"22\",stroke:z.c||R21.C.dev,strokeWidth:2});if(z.t)R21.lbl(A,{x:z.x+(z.lx||4),y:z.y+(z.ly===undefined?4:z.ly),t:z.t,c:z.c});};\nR21.bb=function(g){var m=g.match(/-?\\d+(\\.\\d+)?/g).map(Number);var xs=[],ys=[];for(var i=0;i+1<m.length;i+=2){xs.push(m[i]);ys.push(m[i+1]);}var x=Math.min.apply(null,xs),y=Math.min.apply(null,ys);return [x,y,Math.max(2,Math.max.apply(null,xs)-x),Math.max(2,Math.max.apply(null,ys)-y)];};\nR21.line=function(A,g,c,w,nm){var b=R21.bb(g);A.push({type:\"path\",name:nm||\"DEV line\",x:b[0]+R21.DX,y:b[1],width:b[2],height:b[3],viewBox:b,geometry:g,stroke:c,strokeWidth:w||4,strokeLinecap:\"round\",strokeLinejoin:\"round\"});};\nR21.arr=function(A,a){var c=a.c||R21.C.dev;R21.line(A,\"M\"+a.x1+\" \"+a.y1+\" L\"+a.x2+\" \"+a.y2,c,4,\"DEV arrow\");\n var an=Math.atan2(a.y2-a.y1,a.x2-a.x1),L=16;var ax=a.x2-L*Math.cos(an+0.5),ay=a.y2-L*Math.sin(an+0.5),bx=a.x2-L*Math.cos(an-0.5),by=a.y2-L*Math.sin(an-0.5);\n var g=\"M\"+a.x2+\" \"+a.y2+\" L\"+ax+\" \"+ay+\" L\"+bx+\" \"+by+\" Z\";var b=R21.bb(g);A.push({type:\"path\",name:\"DEV arrow head\",x:b[0]+R21.DX,y:b[1],width:b[2],height:b[3],viewBox:b,geometry:g,fill:c});\n if(a.t)R21.lbl(A,{x:(a.lx!==undefined?a.lx:Math.min(a.x1,a.x2)),y:(a.ly!==undefined?a.ly:Math.min(a.y1,a.y2)-30),t:a.t,c:c});};\nR21.dim=function(A,d){var c=\"#2B2233\";R21.line(A,\"M\"+d.x1+\" \"+d.y+\" L\"+d.x2+\" \"+d.y,c,2,\"DEV dim\");R21.line(A,\"M\"+d.x1+\" \"+(d.y-8)+\" L\"+d.x1+\" \"+(d.y+8),c,2,\"DEV dim tick\");R21.line(A,\"M\"+d.x2+\" \"+(d.y-8)+\" L\"+d.x2+\" \"+(d.y+8),c,2,\"DEV dim tick\");\n R21.lbl(A,{x:(d.x1+d.x2)/2-24,y:d.y+(d.up?-30:8),t:d.t,c:c,s:14});};\nR21.merge=function(sp,st){var b=sp.base,o={};[\"terrain\",\"spikes\",\"blocks\",\"embers\",\"doors\"].forEach(function(k){var arr=(b[k]||[]).filter(function(e){return (st.rm||[]).indexOf(e.k)<0;}).map(function(e){var m=(st.mv||{})[e.k];return m?Object.assign({},e,m):e;});o[k]=arr.concat((st.add||{})[k]||[]);});\n o.nib=st.nib||b.nib;return o;};\nR21.pips=function(stage){if(!R21.pipIds){R21.pipIds=[];Get(R21.OV,function(n){if(/^Stage \\d/.test(n.name||\"\"))R21.pipIds.push(n.id);});}\n var d={};R21.pipIds.forEach(function(id,i){d[id]=i<stage-1?{fill:\"#2B2233\",width:24}:(i===stage-1?{fill:\"#FFD45A\",width:36}:{fill:\"#2B223333\",width:24});});return d;};\nR21.room=function(sp,st,dev){var A=[];A.push({type:\"ref\",ref:R21.SKY,name:\"Room sky\",x:0,y:0});var m=R21.merge(sp,st);\n if(dev){var gh=sp.dev.ghost||{};(gh.terrain||[]).forEach(function(r){R21.terr(A,Object.assign({o:0.35},r));});(gh.spikes||[]).forEach(function(s){R21.spk(A,Object.assign({o:0.4},s));});(gh.blocks||[]).forEach(function(s){R21.blk(A,Object.assign({o:0.35},s));});(gh.embers||[]).forEach(function(s){R21.emb(A,Object.assign({o:0.4},s));});(gh.doors||[]).forEach(function(s){R21.door(A,Object.assign({o:0.4},s));});(gh.nib||[]).forEach(function(s){R21.nib(A,Object.assign({o:0.45},s));});}\n m.terrain.forEach(function(r){R21.terr(A,r);});m.blocks.forEach(function(b){R21.blk(A,b);});m.spikes.forEach(function(s){R21.spk(A,s);});m.embers.forEach(function(e){R21.emb(A,e);});m.doors.forEach(function(d){R21.door(A,d);});\n [].concat(m.nib||[]).forEach(function(n){R21.nib(A,n);});\n A.push({type:\"ref\",ref:R21.OV,name:\"Room overlay\",x:0,y:0,descendants:R21.pips(sp.stage)}); (st.press||[]).forEach(function(p){var b={L:[219,\"#C8FFEA38\"],R:[453,\"#C8FFEA38\"],J:[1206,\"#FFD45A38\"]}[p];A.push({type:\"rectangle\",name:\"Button pressed (real pressed state)\",x:b[0],y:618,width:174,height:72,cornerRadius:9,fill:b[1]});});\n if(dev){var D=sp.dev;(D.zones||[]).forEach(function(z){R21.zone(A,z);});(D.sol||[]).forEach(function(s){R21.line(A,s.g,R21.C.sol,4,\"DEV solution\");if(s.t)R21.lbl(A,{x:s.lx,y:s.ly,t:s.t,c:R21.C.sol});});(D.arrows||[]).forEach(function(a){R21.arr(A,a);});(D.dims||[]).forEach(function(d){R21.dim(A,d);});(D.labels||[]).forEach(function(l){R21.lbl(A,l);});\n  R21.lbl(A,{x:20,y:96,t:\"DEV OVERLAY · not player-facing\",c:\"#2B2233\",s:18});}\n return {type:\"frame\",name:(dev?\"DEV OVERLAY · \":\"Player view · \")+st.name,width:1600,height:720,layout:\"none\",clip:true,fill:\"#FFC9A0\",children:A};};\nR21.notes=function(sp,w){var ch=[{type:\"text\",name:\"DEV notes title\",content:\"DEV NOTES · not player-facing\",fontFamily:\"$font-body\",fontSize:22,fontWeight:\"700\",fill:\"#D6246E\"}];(sp.notes||[]).forEach(function(t){ch.push({type:\"text\",name:\"Note\",content:t,textGrowth:\"fixed-width\",width:\"fill_container\",lineHeight:1.35,fontFamily:\"$font-body\",fontSize:19,fill:\"#2B2233\"});});\n return {type:\"frame\",name:\"DEV notes\",layout:\"vertical\",gap:10,width:w,padding:24,fill:\"#FBEAF1\",cornerRadius:12,children:ch};};\nR21.cell=function(sp,st,dev){return {type:\"frame\",name:\"Cell\",layout:\"vertical\",gap:12,children:[{type:\"text\",name:\"Caption\",content:st.cap||st.name,textGrowth:\"fixed-width\",width:1600,fontFamily:\"$font-body\",fontSize:24,fontWeight:\"700\",fill:dev?\"#D6246E\":\"#2B2233\"},R21.room(sp,st,dev)]};};\nR21.card=function(dest,sp){var ch=[{type:\"text\",name:\"Stage title\",content:sp.id+\" · \"+sp.title+\"   ·   \"+sp.tier,fontFamily:\"$font-display\",fontSize:52,fill:\"#2B2233\"},{type:\"text\",name:\"Stage line\",content:sp.line,textGrowth:\"fixed-width\",width:3240,lineHeight:1.35,fontFamily:\"$font-body\",fontSize:24,fill:\"#2B2233BB\"}];\n var cells=sp.states.map(function(s){return [s,false];});cells.push([sp.states[sp.dev.on||0],true]);\n for(var i=0;i<cells.length;i+=2){var rc=[R21.cell(sp,cells[i][0],cells[i][1])];if(cells[i+1])rc.push(R21.cell(sp,cells[i+1][0],cells[i+1][1]));else rc.push(R21.notes(sp,1600));ch.push({type:\"frame\",name:\"Row\",layout:\"horizontal\",gap:40,children:rc});}\n if(cells.length%2===0)ch.push(R21.notes(sp,3240));\n return Insert(dest,{type:\"frame\",name:sp.id+\" · \"+sp.title,layout:\"vertical\",gap:32,padding:48,fill:\"#FFFFFF\",cornerRadius:16,children:ch});};\n})()",
           "fontFamily": "$font-body",
           "fontSize": 8,
           "fontWeight": "normal"
@@ -187117,11 +187117,11 @@
                             {
                               "type": "frame",
                               "id": "dUaCR",
-                              "x": 184,
-                              "y": 622,
-                              "name": "Btn Left 180×74",
-                              "width": 180,
-                              "height": 74,
+                              "x": 219,
+                              "y": 618,
+                              "name": "Btn Left 174×72",
+                              "width": 174,
+                              "height": 72,
                               "cornerRadius": 10,
                               "stroke": "#C8FFEA",
                               "strokeWidth": 3,
@@ -187143,11 +187143,11 @@
                             {
                               "type": "frame",
                               "id": "aecIe",
-                              "x": 380,
-                              "y": 622,
-                              "name": "Btn Right 180×74",
-                              "width": 180,
-                              "height": 74,
+                              "x": 453,
+                              "y": 618,
+                              "name": "Btn Right 174×72",
+                              "width": 174,
+                              "height": 72,
                               "cornerRadius": 10,
                               "stroke": "#C8FFEA",
                               "strokeWidth": 3,
@@ -187169,11 +187169,11 @@
                             {
                               "type": "frame",
                               "id": "Gssj8",
-                              "x": 1256,
-                              "y": 622,
-                              "name": "Btn Jump 160×74",
-                              "width": 160,
-                              "height": 74,
+                              "x": 1206,
+                              "y": 618,
+                              "name": "Btn Jump 174×72",
+                              "width": 174,
+                              "height": 72,
                               "cornerRadius": 10,
                               "stroke": "#FFD45A",
                               "strokeWidth": 3,
@@ -190654,11 +190654,11 @@
             {
               "type": "frame",
               "id": "jDTZh",
-              "x": 184,
-              "y": 622,
-              "name": "Btn Left 180×74",
-              "width": 180,
-              "height": 74,
+              "x": 219,
+              "y": 618,
+              "name": "Btn Left 174×72",
+              "width": 174,
+              "height": 72,
               "cornerRadius": 9,
               "stroke": "#C8FFEA",
               "strokeWidth": 3,
@@ -190680,11 +190680,11 @@
             {
               "type": "frame",
               "id": "bjrfB",
-              "x": 380,
-              "y": 622,
-              "name": "Btn Right 180×74",
-              "width": 180,
-              "height": 74,
+              "x": 453,
+              "y": 618,
+              "name": "Btn Right 174×72",
+              "width": 174,
+              "height": 72,
               "cornerRadius": 9,
               "stroke": "#C8FFEA",
               "strokeWidth": 3,
@@ -190706,11 +190706,11 @@
             {
               "type": "frame",
               "id": "PRLdt",
-              "x": 1256,
-              "y": 622,
-              "name": "Btn Jump 160×74",
-              "width": 160,
-              "height": 74,
+              "x": 1206,
+              "y": 618,
+              "name": "Btn Jump 174×72",
+              "width": 174,
+              "height": 72,
               "cornerRadius": 9,
               "stroke": "#FFD45A",
               "strokeWidth": 3,
@@ -193088,11 +193088,11 @@
             {
               "type": "frame",
               "id": "kNhV0",
-              "x": 184,
-              "y": 622,
-              "name": "Btn Left 180×74",
-              "width": 180,
-              "height": 74,
+              "x": 219,
+              "y": 618,
+              "name": "Btn Left 174×72",
+              "width": 174,
+              "height": 72,
               "cornerRadius": 9,
               "stroke": "#C8FFEA",
               "strokeWidth": 3,
@@ -193114,11 +193114,11 @@
             {
               "type": "frame",
               "id": "OEIun",
-              "x": 380,
-              "y": 622,
-              "name": "Btn Right 180×74",
-              "width": 180,
-              "height": 74,
+              "x": 453,
+              "y": 618,
+              "name": "Btn Right 174×72",
+              "width": 174,
+              "height": 72,
               "cornerRadius": 9,
               "stroke": "#C8FFEA",
               "strokeWidth": 3,
@@ -193140,11 +193140,11 @@
             {
               "type": "frame",
               "id": "joGuH",
-              "x": 1256,
-              "y": 622,
-              "name": "Btn Jump 160×74",
-              "width": 160,
-              "height": 74,
+              "x": 1206,
+              "y": 618,
+              "name": "Btn Jump 174×72",
+              "width": 174,
+              "height": 72,
               "cornerRadius": 9,
               "stroke": "#FFD45A",
               "strokeWidth": 3,
@@ -194710,11 +194710,11 @@
                             {
                               "type": "frame",
                               "id": "Hu1ko",
-                              "x": 24,
-                              "y": 622,
-                              "name": "Btn Left 180×74",
-                              "width": 180,
-                              "height": 74,
+                              "x": 59,
+                              "y": 618,
+                              "name": "Btn Left 174×72",
+                              "width": 174,
+                              "height": 72,
                               "cornerRadius": 9,
                               "stroke": "#C8FFEA",
                               "strokeWidth": 3,
@@ -194736,11 +194736,11 @@
                             {
                               "type": "frame",
                               "id": "FhTKx",
-                              "x": 220,
-                              "y": 622,
-                              "name": "Btn Right 180×74",
-                              "width": 180,
-                              "height": 74,
+                              "x": 293,
+                              "y": 618,
+                              "name": "Btn Right 174×72",
+                              "width": 174,
+                              "height": 72,
                               "cornerRadius": 9,
                               "stroke": "#C8FFEA",
                               "strokeWidth": 3,
@@ -194762,11 +194762,11 @@
                             {
                               "type": "frame",
                               "id": "L5qj3V",
-                              "x": 1096,
-                              "y": 622,
-                              "name": "Btn Jump 160×74",
-                              "width": 160,
-                              "height": 74,
+                              "x": 1046,
+                              "y": 618,
+                              "name": "Btn Jump 174×72",
+                              "width": 174,
+                              "height": 72,
                               "cornerRadius": 9,
                               "stroke": "#FFD45A",
                               "strokeWidth": 3,
@@ -194796,7 +194796,7 @@
                       "fill": "$ui-text-muted",
                       "textGrowth": "fixed-width",
                       "width": 1280,
-                      "content": "Inside the play area, under the 580 control line: Left / Right 180×74, Jump 160×74, 9 radius, 3 pt outline only (mint #C8FFEA, jump #FFD45A). No fill, shadow, gradient, bevel or focus ring.",
+                      "content": "Inside the play area, under the 580 control line, 30 pt above the bottom (measured from the reference on the OPPO, Phase 4.1.1): Left, Right and Jump all 174×72, Left 59 pt in from the play edge, 60 pt gap Left↔Right, Jump mirrors Left. Touch zones are full-height bands (Left | Right split midway in the gap, Jump from 208 pt past Right). 9 radius, 3 pt outline only (mint #C8FFEA, jump #FFD45A). No fill, shadow, gradient, bevel or focus ring.",
                       "lineHeight": 1.35,
                       "fontFamily": "$font-body",
                       "fontSize": 15,
@@ -196480,11 +196480,11 @@
                 {
                   "type": "frame",
                   "id": "HraOt",
-                  "x": 184,
-                  "y": 622,
-                  "name": "Btn Left 180×74",
-                  "width": 180,
-                  "height": 74,
+                  "x": 219,
+                  "y": 618,
+                  "name": "Btn Left 174×72",
+                  "width": 174,
+                  "height": 72,
                   "cornerRadius": 9,
                   "stroke": "#C8FFEA",
                   "strokeWidth": 3,
@@ -196506,11 +196506,11 @@
                 {
                   "type": "frame",
                   "id": "HHMOR",
-                  "x": 380,
-                  "y": 622,
-                  "name": "Btn Right 180×74",
-                  "width": 180,
-                  "height": 74,
+                  "x": 453,
+                  "y": 618,
+                  "name": "Btn Right 174×72",
+                  "width": 174,
+                  "height": 72,
                   "cornerRadius": 9,
                   "stroke": "#C8FFEA",
                   "strokeWidth": 3,
@@ -196532,11 +196532,11 @@
                 {
                   "type": "frame",
                   "id": "g5UoC",
-                  "x": 1256,
-                  "y": 622,
-                  "name": "Btn Jump 160×74",
-                  "width": 160,
-                  "height": 74,
+                  "x": 1206,
+                  "y": 618,
+                  "name": "Btn Jump 174×72",
+                  "width": 174,
+                  "height": 72,
                   "cornerRadius": 9,
                   "stroke": "#FFD45A",
                   "strokeWidth": 3,
@@ -302098,12 +302098,12 @@
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "gqT6y",
-                                      "x": 380,
-                                      "y": 622,
+                                      "x": 453,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#C8FFEA38",
-                                      "width": 180,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     }
                                   ]
                                 }
@@ -302890,23 +302890,23 @@
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "f3pLR",
-                                      "x": 184,
-                                      "y": 622,
+                                      "x": 219,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#C8FFEA38",
-                                      "width": 180,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     },
                                     {
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "vI8Im",
-                                      "x": 1256,
-                                      "y": 622,
+                                      "x": 1206,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#FFD45A38",
-                                      "width": 160,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     }
                                   ]
                                 }
@@ -303685,23 +303685,23 @@
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "qdKa5",
-                                      "x": 184,
-                                      "y": 622,
+                                      "x": 219,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#C8FFEA38",
-                                      "width": 180,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     },
                                     {
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "ZFsVy",
-                                      "x": 1256,
-                                      "y": 622,
+                                      "x": 1206,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#FFD45A38",
-                                      "width": 160,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     }
                                   ]
                                 }
@@ -306571,23 +306571,23 @@
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "XTWnU",
-                                      "x": 380,
-                                      "y": 622,
+                                      "x": 453,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#C8FFEA38",
-                                      "width": 180,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     },
                                     {
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "Z6h5je",
-                                      "x": 1256,
-                                      "y": 622,
+                                      "x": 1206,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#FFD45A38",
-                                      "width": 160,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     }
                                   ]
                                 }
@@ -307437,12 +307437,12 @@
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "Z2DnO",
-                                      "x": 380,
-                                      "y": 622,
+                                      "x": 453,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#C8FFEA38",
-                                      "width": 180,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     }
                                   ]
                                 }
@@ -308285,23 +308285,23 @@
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "apsBL",
-                                      "x": 184,
-                                      "y": 622,
+                                      "x": 219,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#C8FFEA38",
-                                      "width": 180,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     },
                                     {
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "uIjy4",
-                                      "x": 1256,
-                                      "y": 622,
+                                      "x": 1206,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#FFD45A38",
-                                      "width": 160,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     }
                                   ]
                                 }
@@ -311226,23 +311226,23 @@
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "OT4Bk",
-                                      "x": 184,
-                                      "y": 622,
+                                      "x": 219,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#C8FFEA38",
-                                      "width": 180,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     },
                                     {
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "T5826J",
-                                      "x": 1256,
-                                      "y": 622,
+                                      "x": 1206,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#FFD45A38",
-                                      "width": 160,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     }
                                   ]
                                 }
@@ -312125,12 +312125,12 @@
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "F0c9ya",
-                                      "x": 184,
-                                      "y": 622,
+                                      "x": 219,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#C8FFEA38",
-                                      "width": 180,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     }
                                   ]
                                 }
@@ -313005,23 +313005,23 @@
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "afeq1",
-                                      "x": 184,
-                                      "y": 622,
+                                      "x": 219,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#C8FFEA38",
-                                      "width": 180,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     },
                                     {
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "SBuO0",
-                                      "x": 1256,
-                                      "y": 622,
+                                      "x": 1206,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#FFD45A38",
-                                      "width": 160,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     }
                                   ]
                                 }
@@ -317708,23 +317708,23 @@
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "lvP2z",
-                                      "x": 380,
-                                      "y": 622,
+                                      "x": 453,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#C8FFEA38",
-                                      "width": 180,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     },
                                     {
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "nlOUM",
-                                      "x": 1256,
-                                      "y": 622,
+                                      "x": 1206,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#FFD45A38",
-                                      "width": 160,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     }
                                   ]
                                 }
@@ -319452,23 +319452,23 @@
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "H1GoZM",
-                                      "x": 380,
-                                      "y": 622,
+                                      "x": 453,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#C8FFEA38",
-                                      "width": 180,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     },
                                     {
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "yS6FW",
-                                      "x": 1256,
-                                      "y": 622,
+                                      "x": 1206,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#FFD45A38",
-                                      "width": 160,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     }
                                   ]
                                 }
@@ -321188,23 +321188,23 @@
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "McyZi",
-                                      "x": 380,
-                                      "y": 622,
+                                      "x": 453,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#C8FFEA38",
-                                      "width": 180,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     },
                                     {
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "VEgCf",
-                                      "x": 1256,
-                                      "y": 622,
+                                      "x": 1206,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#FFD45A38",
-                                      "width": 160,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     }
                                   ]
                                 }
@@ -325010,12 +325010,12 @@
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "o8wlEJ",
-                                      "x": 184,
-                                      "y": 622,
+                                      "x": 219,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#C8FFEA38",
-                                      "width": 180,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     }
                                   ]
                                 }
@@ -325802,12 +325802,12 @@
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "qXP7C",
-                                      "x": 184,
-                                      "y": 622,
+                                      "x": 219,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#C8FFEA38",
-                                      "width": 180,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     }
                                   ]
                                 }
@@ -326585,12 +326585,12 @@
                                       "type": "rectangle",
                                       "cornerRadius": 9,
                                       "id": "Lf09F",
-                                      "x": 380,
-                                      "y": 622,
+                                      "x": 453,
+                                      "y": 618,
                                       "name": "Button pressed (real pressed state)",
                                       "fill": "#C8FFEA38",
-                                      "width": 180,
-                                      "height": 74
+                                      "width": 174,
+                                      "height": 72
                                     }
                                   ]
                                 }
