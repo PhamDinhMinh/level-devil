@@ -3,7 +3,8 @@
 Phase 4.2, branch `feat/world-01-batch-02`. One table per stage, following
 [templates/STAGE_TRAP_MAPPING_TEMPLATE.md](templates/STAGE_TRAP_MAPPING_TEMPLATE.md) and the mandatory strategy
 in [GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md) §1. The boards are in `design/level-devil.pen`,
-board **60 — Batch 02 Design Gate**; PNG exports are in `design/exports/batch02/`.
+board **60 — Batch 02 Design Gate** (60.0 overview, 60.6–60.10 one frame per level); PNG exports (one per
+stage plus `00_overview.png`) are in [screenshots/phase-4-2/design_gate/](screenshots/phase-4-2/design_gate/).
 
 Sources:
 - reference inventory (R-IDs): [BATCH_02_STRATEGY_REVIEW.md](BATCH_02_STRATEGY_REVIEW.md) §3;
@@ -878,3 +879,197 @@ a hop under spikes.
 flush slot.
 **Engine needs:** `body_dome` (WIDE_FLAT, `custom_scale`, `form_applied`), `moving_block`, `spring_trap`,
 `hidden_spikes`.
+
+---
+
+## Level 010 · Door Games (reference L10 "the door lies", chest node)
+
+The reference rule: the door is the trap. It retreats, builds a bridge away from itself, runs for the spikes,
+fakes itself, and finally obeys Nib's input. Every door, real or fake, uses the official door art.
+
+Tiers (each ≥ the reference stage, inside the World 01 D4–D6 target):
+
+| Stage | 010·1 | 010·2 | 010·3 | 010·4 | 010·5 |
+|---|---|---|---|---|---|
+| Reference | D4 | D4 | D3 | D4 | D4 |
+| Ours | D5 | D5 | D5 | D6 | D6 |
+
+### 010·1 · Retreat
+
+**Reference sources:**
+- reference L10 S1 (Claude, 9 attempts / 5 deaths);
+- research status: COMPLETE.
+
+**Reference order:** R1 → R2 → R3 → R4 → R5 → Door
+**Our order:** R1 → R2 (R3 on each jump) → R4 → R5 + A2 → A1 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | On approach the door slides away and floor spikes pop where it stood | `moving_exit` (anchors x 600 → 744 → 888), zone 60 pt before the door; `hidden_spikes` (3 modules) at the old spot | ≈ 120 → 144 pt per slide | RETAINED |
+| R2 | The same happens a second time | Second anchor and spike set | — | RETAINED |
+| R3 | Jumping toward the door pops spikes where Nib lands | `hidden_spikes` at the landing spots in front of each door position, zone AIRBORNE | — | RETAINED |
+| R4 | The door sinks and reappears by the spawn | Third anchor (x 192), a sink and a rise (0.4 s) | — | RETAINED |
+| R5 | On the way back a spike set creeps after Nib | `sliding_hazard` "Creeper" (2 spikes) from x 888 toward the door | — | RETAINED |
+| A1 | — | Fourth anchor (x 96, at the wall) + `hidden_spikes` at x 168–216 | The returned door retreats once more as Nib comes near; jump the new spikes | ADDED |
+| A2 | — | Creeper speed 260 pt/s, start `chain_delay` 0.6 s | Faster than Nib's run: any hesitation before the jumps is caught | ADDED |
+
+**Timing equivalence:** event-driven as in the reference; the creeper is ours.
+**Why ours is harder:** one more retreat, and the way back is timed.
+**Intended solution:**
+1. Walk right.
+2. Jump each spike set as the door slides.
+3. When the door sinks, turn back.
+4. Jump the two spike sets.
+5. Jump the last set by the wall and walk in.
+
+**Skip check:** the door moves away from every direct approach; the anchors are fixed.
+**Visual Trap Consistency:** the official door; spikes are flush until they pop.
+**Engine needs:** `moving_exit`, `hidden_spikes`, `sliding_hazard`.
+
+### 010·2 · Stepping Pads
+
+**Reference sources:**
+- reference L10 S2 (user, ≥ 5 deaths);
+- research status: COMPLETE.
+
+**Reference order:** R1 → R2 → R3 → R4 → Door
+**Our order:** R1 → R2 + A1 → R3 → R4 → A2 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | A spike field with one pad | Field x 288–1104; `moving_block` "P1" (72 × 24, stone) | — | RETAINED |
+| R2 | Each landing spawns the next pad further from the door | P2–P5 (`start_hidden`, `show` on the previous pad's LANDED), pitch 168 | Gaps of 96 pt (a running jump needs 72) | RETAINED |
+| A1 | — | Each pad: `wait` 1.0 s after its landing, sink | No waiting on the way out | ADDED |
+| R3 | At the end the real door appears back on the safe floor | The far door hides on P5's landing; `moving_exit` appears at x 96 | — | RETAINED |
+| R4 | The pads sink into the spikes within ≈ 2 s, in order; hop back quickly | Sink wave from P5 to P1, 0.4 s apart, `fire_with` P5's landing | — | RETAINED |
+| A2 | — | `hidden_spikes` at the safe floor's edge (x 240–288) | LANDED + 0.25 s: keep running to the door | ADDED |
+
+**Timing equivalence:** the sink completes ≈ 2 s after the end landing, as observed.
+**Why ours is harder:** the outward trip has no pauses, and the landing back is not safe.
+**Intended solution:** hop out on each spawn without stopping, hop straight back, and run past the edge into the
+door.
+**Skip check:** the field is 816 pt; pads appear only on landings; the far ledge is a dead end.
+**Visual Trap Consistency:** the pads are honest stone; the far door is the official art and simply goes.
+**Engine needs:** `moving_block` (`start_hidden`, `show`), `moving_exit`, `hidden_spikes`.
+
+### 010·3 · Zigzag
+
+**Reference sources:**
+- reference L10 S3 (user, 1 death);
+- research status: COMPLETE.
+
+**Reference order:** R1 → R2 → R3 → Door
+**Our order:** R1 (A1, A2) → R2 → R3 → A3 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | A descending zigzag corridor | Floors at y 192, 384 and 576 (144 pt clearance), drops at the right, then the left | — | RETAINED |
+| A1 | — | `falling_block` "Chunk" (ceiling of floor 2, x 624–720, terrain look), zone GROUNDED under it | Falls 0.35 s after Nib passes: keep running | ADDED |
+| A2 | — | `collapsing_floor` "Land" (x 48–144) | 0.3 s after the landing: run right at once | ADDED |
+| R2 | At the bottom the door slides toward a spike bed as Nib approaches | `moving_exit` from x 600 to the bed (x 1104) at 150 pt/s, zone Nib at x ≥ 360 | — | RETAINED |
+| R3 | A spike bump pops up in front of Nib; jump it and catch the door | `hidden_spikes` (2) at x 456 | — | RETAINED |
+| A3 | — | `hidden_spikes` (2) at x 648, LANDED after R3 + 0.3 s | A second jump | ADDED |
+
+**Timing equivalence:** the door needs 3.4 s to reach the bed; Nib catches it in ≈ 2.6 s with both jumps.
+**Why ours is harder:** the reference (D3) had the most room. Three added beats, none of them a new mechanic (the
+old "move-while-moving" idea is not used).
+**Intended solution:**
+1. Run the corridor without stopping.
+2. Run right off the landing.
+3. Jump both bumps.
+4. Catch the door.
+
+**Skip check:** the floors are sealed except at the drops; the door is reachable only on the bottom floor.
+**Visual Trap Consistency:** the chunk and the landing are terrain; the spikes are flush.
+**Engine needs:** `falling_block`, `collapsing_floor`, `moving_exit`, `hidden_spikes`.
+
+### 010·4 · Decoy
+
+**Reference sources:**
+- reference L10 S4 (user, 2 deaths, clear on the 3rd life);
+- U9 (VERIFIED contact trigger);
+- research status: COMPLETE. Open: a side fly-past was not recorded. The contact trigger is retained; a proximity
+  variant would need a new recording.
+
+**Reference order:** R1 → R2 → R3 → Door
+**Our order:** R1 → R2 → R3 (with A1) → A2 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | A room with no floor | Spike floor x 192–1056 | — | RETAINED |
+| R2 | A door on a floating stem is a decoy: contact bounces Nib ≈ 190 pt and starts it sliding toward the ledge | `spring_trap` look DOOR (on a stone stem) with steps `{on: bounce, wait: 0.25, to: (+600, 0), time: 4.2}`, `{to: (+600, 400), time: 0.5, hide}` | Launch ≈ 190 pt (the spring value) | RETAINED |
+| R3 | Ride it by bouncing; at the end of the slide the real door appears on the ledge and the decoy falls | `moving_exit` on the ledge, `fire_with` the decoy's last step | Nib must be over the ledge at that moment | RETAINED |
+| A1 | — | A pause step at 2.1 s (0.4 s) splits the slide in two | Re-sync the bounce rhythm once (≥ 14 f per steer) | ADDED |
+| A2 | — | `collapsing_floor` "Lip" (x 1056–1104, terrain look) | 0.2 s after the landing | ADDED |
+
+**Timing equivalence:** U9 numbers (0.20–0.29 s delay, ≈ 145 pt/s, ≈ 4.2 s, ≈ 600 pt, ≈ 190 pt bounce).
+**Why ours is harder:** the rhythm breaks once, and the landing must be deep.
+**Intended solution:**
+1. Jump onto the door.
+2. Bounce on it as it slides, re-timing at the pause.
+3. On the last bounce, hold right past the lip.
+4. Walk into the real door.
+
+**Skip check:** the gap is 864 pt; the ledge is empty until the slide ends.
+**Visual Trap Consistency:** the decoy is the same art as every door (the reference's lie); the stem is stone.
+**Engine needs:** `spring_trap` (look DOOR), `moving_exit`, `collapsing_floor`.
+
+### 010·5 · Puppet Door
+
+**Reference sources:**
+- reference L10 S5 (user, 0 deaths seen);
+- research status: COMPLETE.
+
+**Reference order:** R1 → R2 → R3 → R4 → Door
+**Our order:** R1 → R2 (A1) → R3 bump → A2 → R3 pit → R4 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | Nib is walled in at one end of a platform | Pocket x 48–168, 96 pt deep (a jump is 60) | — | RETAINED |
+| R2 | The door copies Nib's input (left, right, jump) | `puppet_door` at x 1176, `start_active` | — | RETAINED |
+| R3 | Door hazards: a gap at the far edge, a spike bump in the middle, and a pit that opens near Nib | Gap x 1200–1248; bump (2 spikes) at x 672; `collapsing_floor` "PitLid" (x 216–312) with a zone for the door at x ≤ 528 | A broken door kills Nib (cause `door`) | RETAINED |
+| A1 | — | `speed_k` 1.25 | Every door jump comes a fifth sooner | ADDED |
+| A2 | — | `hidden_spikes` (2) at x 456, 0.3 s after the door clears the first bump | A third door jump | ADDED |
+| R4 | Steer the door to Nib | The door drops 96 pt into the pocket onto Nib | — | RETAINED |
+
+**Timing equivalence:** the reference's input copy at player tuning; ours adds only the speed factor.
+**Why ours is harder:** a faster door and one more hazard, on the same idea (no second phase, unlike the old
+proposal).
+**Intended solution:**
+1. Hold left (never right: the gap).
+2. Jump at the bump, the second bump and the pit.
+3. Let the door drop into the pocket.
+
+**Skip check:** Nib cannot leave the pocket; only the door can come to Nib.
+**Visual Trap Consistency:** the official door art; the pit lid is terrain; the spikes are flush until they pop.
+**Engine needs:** `puppet_door` (`speed_k`), `collapsing_floor`, `hidden_spikes`.
+
+---
+
+## Summary for the Design Gate review
+
+| Level | Stages | Reference tiers | Our tiers | RETAINED | ADDED |
+|---|---|---|---|---|---|
+| 006 Moving Platforms | 5 | 2 / 4 / 5 / 5 / 4 | 4 / 5 / 6 / 6 / 5 | 20 | 10 |
+| 007 Springs | 5 | 3 / 5 / 3 / 5 / 5 | 4 / 6 / 5 / 6 / 6 | 20 | 10 |
+| 008 Teleport Tiles | 5 | 3 / 5 / 4 / 5 / 5 | 4 / 6 / 5 / 6 / 6 | 23 | 10 |
+| 009 Size Domes | 5 | 3 / 6 / 4 / 4 / 3 | 4 / 6 / 5 / 5 / 5 | 21 | 10 |
+| 010 Door Games | 5 | 4 / 4 / 3 / 4 / 4 | 5 / 5 / 5 / 6 / 6 | 19 | 11 |
+| **Total** | 25 | | | 103 | 51 |
+
+- Every reference trap is RETAINED in its reference order. None is removed, simplified or replaced.
+- No stage carries an answer-revealing hint. Exits, timers and triggers are invisible in the player views; they
+  are drawn only in the DEV overlays.
+- No UNKNOWN is left. Two OPEN observation notes do not block the design: the L9 S4 shrink cause (we use a timer)
+  and the L10 S4 side fly-past (the contact trigger is kept).
+
+**Decisions for the reviewer:**
+1. 009·2 R5: keep the revert uncued (as in the reference), or allow a 0.3 s body flicker as a state cue.
+2. The tiers: Level 007 and 008 each carry three D6 stages.
+
+**Small engine extensions found while designing** (made at implementation, after approval; each comes with a
+component test):
+- MovingBlock step key `show` (006·2 wrap-around).
+- Teleporter step event that waits for another trap's signal (008·5 hunter).
+- BodyDome shrink time separate from `grow_time` (009·4).
+- SpringTrap custom launch values are already supported (`launch`); 007·2, 009·3 and 009·5 use them.
