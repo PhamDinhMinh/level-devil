@@ -95,7 +95,9 @@ func _connect_chain() -> void:
 
 func _on_chain_source(_t = null, _n = null) -> void:   # _n: signals with two args (Teleporter.used)
 	_chain_hits += 1
-	if _chain_hits != fire_count:
+	# Default (1): follow every emission, as before 008 (005·3 R4 counts R1's fires). Only an
+	# explicit n > 1 picks the n-th emission alone.
+	if fire_count > 1 and _chain_hits != fire_count:
 		return
 	if chain_delay > 0.0:
 		_after(chain_delay, func() -> void: fire(null))

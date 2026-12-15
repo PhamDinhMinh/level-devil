@@ -39,6 +39,14 @@ const FORMS := {
 @export var rearm_on_exit := true
 @export var custom_scale := Vector2.ZERO
 @export var fall_k := 1.0                  ## × max fall speed while the form lasts (1 = normal).
+## Growth that a solid stops kills Nib (squashed against a spiked block, reference L9 S1 R4). Off by
+## default: a body that meets a wall simply stops growing (L9 S4).
+@export var crush := false
+## Duration of the revert to normal (0 = grow_time). Reference L9 S4: held ≈ 2 s, shrink ≈ 1.2 s.
+@export var revert_time := 0.0
+## Validator only (never collision): floors the changed body makes usable, e.g. a gap a wide body
+## bridges or the stems only a wide body reaches. Stage-local.
+@export var reach_rects: Array[Rect2] = []
 
 signal form_applied(trap: BodyDome, form: Form)
 signal form_reverted(trap: BodyDome)
@@ -85,7 +93,10 @@ func _on_trigger(p: Player) -> void:
 			pl.set_form(from, f[1], f[2], f[3], f[4] * fall_k))
 	t.tween_method(func(k: float) -> void:
 		if g == _gen and pl.is_active():
-			pl.set_body_scale(from.lerp(to, k)), 0.0, 1.0, maxf(0.01, grow_time))
+			var want := from.lerp(to, k)
+			var got := pl.set_body_scale(want)
+			if crush and (got.x < want.x - 0.01 or got.y < want.y - 0.01):
+				pl.die(&"crushed"), 0.0, 1.0, maxf(0.01, grow_time))
 	t.tween_callback(func() -> void:
 		if g != _gen or not pl.is_active():
 			return
@@ -105,7 +116,8 @@ func _revert(pl: Player) -> void:
 	var g := _gen
 	t.tween_method(func(k: float) -> void:
 		if g == _gen and pl.is_active():
-			pl.set_body_scale(from.lerp(Vector2.ONE, k)), 0.0, 1.0, maxf(0.01, grow_time))
+			pl.set_body_scale(from.lerp(Vector2.ONE, k)), 0.0, 1.0,
+		maxf(0.01, revert_time if revert_time > 0.0 else grow_time))
 	t.tween_callback(func() -> void:
 		if g != _gen or not pl.is_active():
 			return
@@ -131,6 +143,13 @@ func _done() -> void:
 
 func can_hurt() -> bool:
 	return false
+
+
+func floor_only_rects() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for r in reach_rects:
+		out.append(Rect2(r.position + position, r.size))
+	return out
 
 
 func trigger_rects() -> Array[Rect2]:

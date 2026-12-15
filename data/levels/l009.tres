@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l009_s01"
+index = 1
+name_key = "stage.l009.s01"
+scene = "res://scenes/stages/l009/s01.tscn"
+spawn = Vector2(96, 528)
+difficulty = 4
+teaching_goal = "Outrun your own growth, jump into the high dome, and slip under the column at once."
+mechanic = &"body_dome"
+tags = PackedStringArray("body", "size", "timing", "low_ceiling", "drop", "keep_moving", "first_contact")
+par_time_s = 7
+expected_deaths = Vector2i(1, 3)
+solution = PackedStringArray("dir r", "to 500", "jump 30", "grounded", "to 990", "jump 10", "grounded", "to 1176")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l009_s02"
+index = 2
+name_key = "stage.l009.s02"
+scene = "res://scenes/stages/l009/s02.tscn"
+spawn = Vector2(72, 528)
+difficulty = 6
+teaching_goal = "Grow, shrink, cross, touch the far dome and back off, then run the moment you are normal."
+mechanic = &"body_dome"
+tags = PackedStringArray("body", "size", "timing", "low_ceiling", "patience", "drop", "keep_moving", "reading")
+par_time_s = 12
+expected_deaths = Vector2i(3, 6)
+solution = PackedStringArray("dir r", "to 140", "dir 0", "wait 50", "dir r", "to 230", "dir 0", "wait 20", "dir r", "to 262", "jump 30", "grounded", "to 848", "jump 30", "grounded", "to 940", "dir l", "jump 30", "grounded", "to 820", "dir 0", "wait 150", "dir r", "to 850", "jump 30", "grounded", "to 1060", "jump 30", "grounded", "to 1200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l009_s03"
+index = 3
+name_key = "stage.l009.s03"
+scene = "res://scenes/stages/l009/s03.tscn"
+spawn = Vector2(1150, 288)
+difficulty = 5
+teaching_goal = "Thin: drop the shaft at once and jump the crack early. Wide: cross back and ride the T-springs."
+mechanic = &"body_dome"
+tags = PackedStringArray("body", "size", "timing", "drop", "keep_moving", "backtrack", "spring")
+par_time_s = 11
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("dir l", "to 526", "dir 0", "wait 40", "dir r", "to 580", "jump 30", "grounded", "to 900", "dir 0", "wait 70", "dir l", "to 150")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l009_s04"
+index = 4
+name_key = "stage.l009.s04"
+scene = "res://scenes/stages/l009/s04.tscn"
+spawn = Vector2(96, 576)
+difficulty = 5
+teaching_goal = "Climb at once while you grow, rest wide across the gap, and walk right as you shrink."
+mechanic = &"body_dome"
+tags = PackedStringArray("body", "size", "timing", "chase", "keep_moving", "drop")
+par_time_s = 9
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("dir r", "to 290", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "to 1176")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l009_s05"
+index = 5
+name_key = "stage.l009.s05"
+scene = "res://scenes/stages/l009/s05.tscn"
+spawn = Vector2(96, 288)
+difficulty = 5
+teaching_goal = "Go tiny into the chamber, touch the high dome, keep clear of the centre and the walls, then ride the spring."
+mechanic = &"body_dome"
+tags = PackedStringArray("body", "size", "timing", "reading", "spring", "drop", "finale")
+par_time_s = 11
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("dir r", "to 354", "dir 0", "wait 80", "dir r", "to 410", "jump 30", "grounded", "to 545", "dir 0", "wait 200", "dir r", "to 652", "dir 0", "launched", "wait 20", "dir r", "grounded", "to 1040", "jump 30", "grounded", "to 1200")
+naive_dies = false
+
+[resource]
+script = ExtResource("1_level")
+number = 9
+world = 1
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l009"
+teaching_goal = "Every dome changes your body: learn what each size can reach, and how long it lasts."
+tags = PackedStringArray("body", "size", "timing", "sequence")

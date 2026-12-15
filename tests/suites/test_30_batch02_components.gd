@@ -677,6 +677,104 @@ func test_body_dome_timed_revert_and_physics_untouched() -> void:
 	await _contract(s, d, 0.1, "body_dome")
 
 
+func test_body_dome_crush_and_revert_time() -> void:
+	# crush: growth a solid stops kills (009·1 R2 / R4); without it the body just stops growing.
+	var solids: Array[Rect2] = [Rect2(0, 288, 1296, 96), Rect2(280, 0, 120, 228)]
+	var d := BodyDome.new()
+	d.dome_rect = Rect2(316, 264, 48, 24)
+	d.form = BodyDome.Form.TALL
+	d.delay = 0.0
+	d.grow_time = 0.3
+	d.crush = true
+	var s := await _stage([d], solids, Vector2(340, 288))
+	await wait_grounded(s.player)
+	d.fire(s.player)
+	await until(func() -> bool: return not s.player.is_active(), 60)
+	check(not s.player.is_active(), "growing into the block above kills with crush")
+	# revert_time: the revert has its own duration (009·4: held, then a 1.2 s shrink).
+	var d2 := BodyDome.new()
+	d2.dome_rect = Rect2(600, 240, 48, 48)
+	d2.form = BodyDome.Form.WIDE
+	d2.delay = 0.0
+	d2.grow_time = 0.1
+	d2.revert_after = 0.2
+	d2.revert_time = 1.0
+	var s2 := await _stage([d2], FLOOR, Vector2(500, 288))
+	await wait_grounded(s2.player)
+	d2.fire(s2.player)
+	await seconds(0.6)
+	check(s2.player.body_scale.x > 2.0 and s2.player.body_scale.x < 8.5, "still shrinking 0.3 s into a 1.0 s revert", s2.player.body_scale)
+	await seconds(0.9)
+	eq(s2.player.body_scale, Vector2.ONE, "normal after revert_time")
+	check(s2.player.is_active(), "the revert never kills")
+
+
+func test_hidden_wall_spikes_wait_inside_the_wall() -> void:
+	var h := HiddenSpikes.new()
+	h.spikes_pos = Vector2(48, 240)
+	h.count = 2
+	h.wall_dir = 1
+	h.up_time = -1.0
+	var solids: Array[Rect2] = [Rect2(0, 288, 1296, 96), Rect2(0, 0, 48, 288)]
+	var s := await _stage([h], solids, Vector2(200, 288))
+	eq(h.holder.position, Vector2(-12, 0), "lowered inside the left wall")
+	check(not h.hazard.active, "harmless while hidden")
+	h.fire(null)
+	await seconds(0.2)
+	eq(h.holder.position, Vector2.ZERO, "out of the wall when fired")
+	check(h.hazard.active and h.hazard.rect.size.y > h.hazard.rect.size.x, "a vertical hazard column")
+	s.reset_stage()
+	await frames(2)
+	eq(h.holder.position, Vector2(-12, 0), "back inside after reset")
+
+
+func test_collapse_wave_rises_with_another_trap_then_drops() -> void:
+	var src := HiddenSpikes.new()
+	src.name = "Src"
+	src.spikes_pos = Vector2(900, 273)
+	src.count = 1
+	var w := CollapseWave.new()
+	w.name = "Wave"
+	w.strip_rect = Rect2(300, 288, 192, 24)
+	w.tile_width = 48.0
+	w.interval = 0.1
+	w.rise_with = NodePath("../Src")
+	w.rise_from = 96.0
+	w.rise_time = 0.2
+	var s := await _stage([src, w], [Rect2(0, 288, 300, 96)], Vector2(100, 288))
+	await frames(2)
+	eq(w.body.position.y, 96.0, "the strip waits 96 pt low")
+	src.fire(null)
+	await seconds(0.35)
+	eq(w.body.position.y, 0.0, "risen when the source fires")
+	w.fire(null)
+	await seconds(0.6)
+	eq(w.dropped, 4, "then the wave takes every tile")
+	s.reset_stage()
+	await frames(2)
+	eq(w.body.position.y, 96.0, "reset puts it low again")
+	eq(w.after_rects().size(), 1, "validator sees where it rises to")
+
+
+func test_validator_spring_launch_and_body_reach() -> void:
+	# A custom-launch spring reaches a ledge 240 pt up that the default spring could not; a wide
+	# dome's reach_rects bridge a gap for the static estimate.
+	var sp := SpringTrap.new()
+	sp.pad_pos = Vector2(400, 594)
+	sp.launch = -1147.0
+	var d := BodyDome.new()
+	d.dome_rect = Rect2(700, 552, 48, 24)
+	d.form = BodyDome.Form.WIDE
+	d.reach_rects = [Rect2(412, 576, 188, 1)]
+	var solids: Array[Rect2] = [Rect2(600, 576, 696, 144), Rect2(388, 594, 24, 126), Rect2(200, 336, 120, 384)]
+	var s := await _stage([sp, d], solids, Vector2(900, 576))
+	var g := StageGeometry.from_stage(s)
+	check(g.reachable(Vector2(900, 576), Vector2(260, 336), s.player.tuning), "spring launch + wide reach make the ledge reachable")
+	d.reach_rects = []
+	var g2 := StageGeometry.from_stage(s)
+	check(not g2.reachable(Vector2(900, 576), Vector2(260, 336), s.player.tuning), "without the reach rect the stems are out of reach")
+
+
 ## ---- PuppetDoor -----------------------------------------------------------------------------
 
 func test_puppet_door_copies_input_and_can_be_entered() -> void:

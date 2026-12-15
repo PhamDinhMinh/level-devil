@@ -291,7 +291,8 @@ func _validate_traps(n: int, sid: String, sd: StageDef, st: Stage, g: StageGeome
 				_add(n, sid, "CHASE_SLOW", WARNING, "%s wave %.0f pt/s < run speed %.0f: slower than the player" % [label, ws, tn.run_speed])
 		if st.baseline_physics:
 			var hw := hole_width(t)
-			if hw > 0.0 and hw < MIN_TRAP_HOLE:
+			# Body Rule: a stage that makes Nib thin or tiny may use holes only that body falls into.
+			if hw > 0.0 and hw < MIN_TRAP_HOLE and not _has_small_body(st):
 				_add(n, sid, "TRAP_HOLE_NARROW", ERROR, "%s opens a %.0f pt hole (< %.0f pt, Nib runs over it)" % [label, hw, MIN_TRAP_HOLE])
 		if t is DisappearingPlatform and (t as DisappearingPlatform).blink_time < 0.1:
 			_add(n, sid, "TELL_TOO_SHORT", ERROR, "%s blink_time < 0.1 s" % label)
@@ -383,3 +384,11 @@ func report() -> Dictionary:
 		"levels": levels_checked, "stages": stages_checked,
 		"errors": error_count(), "warnings": warning_count(), "issues": issues,
 	}
+
+
+## A body_dome that shrinks Nib's width (THIN, TINY) is in the stage.
+func _has_small_body(st: Node) -> bool:
+	for t in st.find_children("*", "BodyDome", true, false):
+		if (t as BodyDome).form in [BodyDome.Form.THIN, BodyDome.Form.TINY]:
+			return true
+	return false

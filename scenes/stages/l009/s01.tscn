@@ -1,0 +1,93 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/body_dome.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/sliding_hazard.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l009_s01"
+spawn_point = Vector2(96, 528)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 528
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 528, 576, 192), Rect2(624, 576, 624, 144), Rect2(240, 0, 192, 459), Rect2(480, 0, 144, 372), Rect2(984, 0, 96, 500)])
+
+[node name="Grow" type="Node2D" parent="."]
+script = ExtResource("3")
+dome_rect = Rect2(144, 504, 48, 24)
+form = 0
+delay = 0.6
+grow_time = 0.8
+crush = true
+trap_id = &"l009_s01_grow"
+
+[node name="LowSp" type="Node2D" parent="."]
+position = Vector2(240, 459)
+script = ExtResource("4")
+count = 8
+direction = 1
+visual_hazard = true
+
+[node name="Shrink" type="Node2D" parent="."]
+script = ExtResource("3")
+dome_rect = Rect2(504, 372, 96, 48)
+form = 1
+delay = 0.1
+grow_time = 0.3
+trap_id = &"l009_s01_shrink"
+
+[node name="PitSp" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(624, 561)
+count = 4
+tall = true
+visual_hazard = true
+offset = Vector2(0, 15)
+sink = true
+move_time = 0.1
+return_after = 1.5
+fire_with = NodePath("../Shrink")
+trap_id = &"l009_s01_pitsp"
+
+[node name="Column" type="Node2D" parent="."]
+script = ExtResource("6")
+block_rect = Rect2(816, 0, 96, 564)
+steps = Array[Dictionary]([{
+"wait": 0.6,
+"to": Vector2(0, 12),
+"time": 0.08
+}])
+trigger_rect = Rect2(816, 540, 96, 36)
+stone = false
+trap_id = &"l009_s01_column"
+
+[node name="Last" type="Node2D" parent="."]
+script = ExtResource("3")
+dome_rect = Rect2(1020, 564, 24, 12)
+form = 6
+delay = 0
+grow_time = 0.4
+custom_scale = Vector2(1, 8)
+crush = true
+trap_id = &"l009_s01_last"
+
+[node name="BlockSp" type="Node2D" parent="."]
+position = Vector2(984, 500)
+script = ExtResource("4")
+count = 4
+direction = 1
+visual_hazard = true
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1176, 576)
+script = ExtResource("7")

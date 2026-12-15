@@ -1,0 +1,171 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/body_dome.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l009_s04"
+spawn_point = Vector2(96, 576)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 336, 144), Rect2(384, 528, 96, 192), Rect2(480, 480, 96, 240), Rect2(576, 432, 96, 288), Rect2(960, 384, 288, 336)])
+
+[node name="Grow" type="Node2D" parent="."]
+script = ExtResource("3")
+dome_rect = Rect2(168, 552, 48, 24)
+form = 5
+delay = 0.35
+grow_time = 2.5
+revert_after = 2
+revert_time = 1.2
+reach_rects = Array[Rect2]([Rect2(768, 384, 192, 1)])
+trap_id = &"l009_s04_grow"
+
+[node name="B4" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(672, 384, 96, 336)
+steps = Array[Dictionary]([{
+"wait": 0.5,
+"to": Vector2(0, 300),
+"time": 1.1
+}])
+trigger_rect = Rect2(672, 372, 96, 12)
+zone_require = 1
+stone = false
+crush = false
+trap_id = &"l009_s04_b4"
+
+[node name="Carpet1" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(48, 561)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Grow")
+chain_delay = 0.5
+trap_id = &"l009_s04_carpet1"
+
+[node name="Carpet2" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(96, 561)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Carpet1")
+chain_delay = 0.3
+trap_id = &"l009_s04_carpet2"
+
+[node name="Carpet3" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(144, 561)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Carpet2")
+chain_delay = 0.3
+trap_id = &"l009_s04_carpet3"
+
+[node name="Carpet4" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(192, 561)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Carpet3")
+chain_delay = 0.3
+trap_id = &"l009_s04_carpet4"
+
+[node name="Carpet5" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(240, 561)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Carpet4")
+chain_delay = 0.3
+trap_id = &"l009_s04_carpet5"
+
+[node name="Carpet6" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(288, 561)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Carpet5")
+chain_delay = 0.3
+trap_id = &"l009_s04_carpet6"
+
+[node name="Carpet7" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(336, 561)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Carpet6")
+chain_delay = 0.3
+trap_id = &"l009_s04_carpet7"
+
+[node name="Carpet8" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(384, 513)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Carpet7")
+chain_delay = 0.3
+trap_id = &"l009_s04_carpet8"
+
+[node name="Carpet9" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(480, 465)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Carpet8")
+chain_delay = 0.3
+trap_id = &"l009_s04_carpet9"
+
+[node name="Carpet10" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(528, 465)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Carpet9")
+chain_delay = 0.3
+trap_id = &"l009_s04_carpet10"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1176, 384)
+script = ExtResource("6")

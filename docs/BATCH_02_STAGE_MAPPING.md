@@ -1384,3 +1384,100 @@ tier floor (D4 7 f, D5 6 f, D6 5 f). Estimates: D5 / D6 / D6 / D5 / D4 for decla
   the chunk sinks into the spikes (A2);
 - 008·5: taking the near tile first meets the hunter (R3); waiting on B2 falls (A1); walking into the door tile
   leaves the room (A2).
+
+### Level 009 (implemented 2026-12-15)
+
+Same rule as Levels 006–008: only a skip, an impossible timing or broken logic was changed. All 21 RETAINED and 10
+ADDED items of Level 009 are in the game (spec `tools/levels/batch02/l009.py`); none was dropped, eased or replaced,
+and no hint was added. Every dome has the one dome look; the form is never shown.
+
+> **Count note.** The spec header said "RETAINED 22"; the Design Gate table (§ Totals) says 21 and the audit below
+> finds 21 (4 + 5 + 4 + 4 + 4). The header is corrected; nothing is missing.
+
+**R-ID audit (21 / 21 present):**
+
+| R-ID | Reference trap | Implemented as | Values in the spec |
+|---|---|---|---|
+| 009·1 R1 | A floor dome grows Nib tall, late | `Grow` TALL (x 144), delay 0.6, grow 0.8 | 45 pt/s |
+| 009·1 R2 | Tall Nib dies under the spiked low ceiling | ceiling x 240–432, bottom 459 + `LowSp`; `Grow` `crush` | run margin ≈ 7 f (D4 floor 7) |
+| 009·1 R3 | A ceiling dome only a tall jump reaches shrinks Nib tiny; the pit spikes sink; he fits the column slit | `Shrink` TINY (x 504–600, bottom 420); `PitSp` sinks `fire_with` Shrink; `Column` slit 12 pt | a normal jump stops 12 pt short |
+| 009·1 R4 | The last dome grows Nib into a spiked block: hop it | `Last` ×(1, 8), 24 × 12 at x 1020, `crush`; block bottom 500 + `BlockSp` | hop window ≈ 7 f |
+| 009·2 R1 | Grow, then the tall head meets a ceiling dome and shrinks | `Grow` TALL (x 108) → `Shrink` TINY (bottom 468) | tall ≈ 0.9 s, tiny ≈ 1.2 s |
+| 009·2 R2 | The shrink opens a hole by the start and raises the platform | `Hole` (x 192–288, +0.3 s) + `Platform` rising `fire_with` Shrink `form_applied` | 48 pt gaps both ends; take-off ≈ 8 f |
+| 009·2 R3 | Tiny cannot pass the far dome | `R` 48 pt tall (x 948) | tiny hop ≈ 34 |
+| 009·2 R4 | The far dome makes Nib tall under the spiked hood: back off | `R` TALL, delay 0.6, `crush`; hood x 912–1032 bottom 468 + `HoodSp` | — |
+| 009·2 R5 | An uncued revert 1.3 s later; a normal jump clears the last gap | `R` `revert_after` 1.3; gap x 1080–1152 | no cue |
+| 009·3 R1 | An upper dome makes Nib thin for the 18 pt shaft | `Thin` (x 744), shaft x 510–528 beside the full-height divider | — |
+| 009·3 R2 | A crack opens ahead and widens; jump it early | `Crack` (x 608–632), zone line x 552; `Widen` wave x 632–800 +0.98 s over 0.55 s | — |
+| 009·3 R3 | A wide body walks back over the pit | `Wide` WIDE (x 872), 216 pt over a 192 pt pit | — |
+| 009·3 R4 | T-springs on stems bounce only a wide body to the door lip | `T1` (x 216), `T2` (x 264, 144 pt off the floor edge), launch 1147 (apex ≈ 260) | lip x 48–168 at y 336 |
+| 009·4 R1 | One dome starts a slow growth to wall-to-wall width | `Grow` VERY_WIDE (x 168), delay 0.35, grow 2.5 | — |
+| 009·4 R2 | Static stairs | B1–B3 + B4, 96 pt, rise 48 | — |
+| 009·4 R3 | The very wide body rests on B4 and the shelf; held 2 s; shrinks 1.2 s while Nib walks onto the shelf | `revert_after` 2.0, `revert_time` 1.2 (engine); gap x 768–960 | DESIGN ASSUMPTION (timer) kept |
+| 009·4 R4 | A spike carpet creeps from the left wall onto stair 1 | `Carpet1–8` chained 0.30 s from `Grow` +0.5 s | ≈ 160 pt/s |
+| 009·5 R1 | Tiny; a hole opens at the gate and drops Nib into a sealed chamber | `Tiny` (x 168); `HoleP` 20 pt at the gate, +0.3 s | normal Nib stays on the edge |
+| 009·5 R2 | A ceiling dome reached by tiny's jump: wall spikes, growth to very wide and flat | `Flat` WIDE_FLAT (x 384–480, bottom 538), grow 2.8; `WallL` / `WallR` wall columns | — |
+| 009·5 R3 | At the peak a shaft opens and a spring appears; Nib reverts | `Lid` `form_applied`; revert 0.6 s; `Shaft` spring in a flush slot | — |
+| 009·5 R4 | The spring launches normal Nib up the shaft; a miss drops back | launch 1265 (apex ≈ 270) | — |
+
+**ADDED (10 / 10):** 009·1 A1 `PitSp` back up after 1.5 s, A2 `Column` down 12 pt 0.6 s after tiny Nib enters;
+009·2 A1 `Platform` wave from its left end on R's `form_reverted`, A2 `Takeoff` 0.3 s; 009·3 A1 `Edge` (pit to
+240 pt, 2.5 s after it reached 192), A2 `Lid` over the shaft 1.5 s after the form; 009·4 A1 `Carpet9–10` on
+stair 2, A2 `B4` sinks 0.5 s after Nib rests on it; 009·5 A1 `Under` floor spikes 0.5 s after the touch, A2
+`Lintel` dome ×(1, 4) under spikes.
+
+**Engine extensions (reuse first, each with a Suite 30 test):**
+- BodyDome `crush` (growth a solid stops kills) and `revert_time` (the revert's own duration, 009·4);
+  `reach_rects` (validator only: floors only the changed body can use);
+- CollapseWave `rise_with` / `rise_from` / `rise_time` (a strip that rises into place on another trap's signal);
+- HiddenSpikes `wall_dir` (a wall column hidden inside the wall; Suite 27 checks it sits flush on a wall face);
+- StageGeometry uses each spring's own `launch`; the validator allows holes narrower than 48 pt in stages with a
+  thin or tiny dome;
+- trace tool prints the body scale;
+- fix (found by the 001–009 regression): TrapBase `fire_count` from 008 made every chained trap follow only the
+  first emission, so 005·3 R4 (`emerge_after_fires = 3`) never emerged and the "no fourth press" wrong move
+  cleared. The default 1 again follows every emission; only n > 1 picks the n-th (008·4). Frozen 001–005 behave
+  as before.
+
+| Stage | Finding at implementation | Change |
+|---|---|---|
+| 009·1 R2 / R4 | The hurtbox is 4.5 pt × scale below the collider top: growth that a spiked ceiling stops never reached the teeth, so neither the low ceiling nor the spiked block killed | BodyDome `crush` on `Grow` and `Last` (the spikes stay; death by being pressed into them). Low ceiling bottom 459 so the run margin is ≈ 7 f |
+| 009·1 R4 | Tiny's hop (≈ 34) stays above a 24 pt-tall dome for only ≈ 46 pt of travel, less than 48 pt + the body | Dome 24 × 12 (the hop clears it over ≈ 30 pt, ≈ 7 f) |
+| 009·2 R2 | A platform 48 pt below the floor let a normal Nib drop onto it and jump to the far floor (skip) | It waits 96 pt down (out of reach) and rises 96 pt in 0.3 s; built as a rising `collapse_wave` so A1 can take it |
+| 009·2 A1 | Validator R1.3: a chase is not slower than the player | Wave 0.19 s per 48 pt (253 pt/s, plan 200): harder, still beaten by walking at once |
+| 009·3 | A 48 pt divider could be jumped from the upper floor straight onto the lip (skip) | Divider full height |
+| 009·3 R4 | A wide body's feet centre cannot reach x 96 (wall + 108 pt half width) | Lip x 48–168, door at x 150; T1 moved to x 216 (T2 stays 144 pt off the floor edge) |
+| 009·3 R2 | A Nib dropping from the shaft crossed the floor zone in the air and the crack never opened | Zone is a full-height line at x 552–564 |
+| 009·3 A2 | The 90 f lid window counts from the form; the walk to the shaft uses most of it | Thin dome at x 744: ≈ 30–45 f to spare after the walk |
+| 009·4 A2 | A block sunk out of the world is a validator warning | B4 sinks 300 pt (stays in bounds) |
+| 009·5 R2 | Tiny's jump reaches y 533; a dome bottom at 492 was out of reach | Dome bottom 538 (a standing normal Nib clears it by 2 pt) |
+| 009·5 R3 | A spring pad shown inside the flat body pinned it into the floor | The pad shows on the revert (`form_reverted`, 0.6 s after the peak) in a flush slot; the shaft still opens at the peak |
+| 009·5 | Static slab rects covered the hole and the shaft | Slabs split around them |
+
+**Pars** (bot clears 4.68 / 9.98 / 9.37 / 7.10 / 10.10 s): 7.0 / 12.0 / 11.0 / 9.0 / 11.0 s.
+
+**Narrowest windows:** 009·1 8 f (last hop; R2 run margin ≈ 7 f), 009·2 8 f (tiny take-off), 009·3 18 f, 009·4
+16 f, 009·5 16 f; every one meets its tier floor (D4 7 f, D5 6 f, D6 5 f). Estimates D5 / D6 / D5 / D4 / D4 for
+declared D4 / D6 / D5 / D5 / D5.
+
+**Checks:**
+- validator: 9 levels, 45 stages, 0 errors, 0 warnings;
+- `--level=009`: 391 tests, 6859 checks, 0 failed (362 pass, 29 filter skips); Suite 27 7 / 7; Suite 30 31 / 31;
+- `--level=001-009`: 391 tests, 9715 checks, 0 failed (after the fire_count fix);
+- OPPO: **pending** (the phone is off adb); replays run at the end-of-batch device QA;
+- Pencil board 60.9: **pending** (sync after the device QA; the owner saves with Cmd+S).
+
+**Skip check (bot attempts, each must fail):**
+- 009·1: skipping the tall dome leaves the high dome out of reach (dies at the pit); waiting 70 f after the shrink
+  dies on the risen pit spikes (A1; 20 f is fine); stopping under the column is crushed (A2); a late run under the
+  low ceiling is crushed (R2, from an 8 f pause); walking into the last dome is crushed (R4);
+- 009·2: waiting at the hole falls (R2); staying under the hood dies (R4); leaving before the revert falls into
+  the gap (R5); waiting far left is caught by the wave (A1); stopping on the take-off edge falls (A2); skipping the
+  first dome dies in the pit;
+- 009·3: walking over the crack falls (R2); a thin body cannot reach the stems (falls); waiting 50 f on the upper
+  floor lets the lid close (dead end, Restart); waiting 110 f after the wide form falls through the widened pit (A1);
+- 009·4: the held run is caught by the carpet (R4); a 40 f pause on stair 1 falls (B4 sinks before the body
+  bridges); stopping on the top block after the climb dies (the carpet and the sinking block); skipping the dome
+  cannot cross;
+- 009·5: staying near the centre dies on the floor spikes (A1); a skipped tiny dome cannot enter the hole; walking
+  into the last dome is crushed (A2).

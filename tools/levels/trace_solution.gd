@@ -56,7 +56,7 @@ func _tick(s: Stage, every: int) -> void:
 		for k in every:
 			await get_tree().physics_frame
 		var p := s.player
-		print("   f%-5d (%.1f, %.1f) floor=%s" % [Engine.get_physics_frames(), p.global_position.x, p.global_position.y, p.is_on_floor()])
+		print("   f%-5d (%.1f, %.1f) floor=%s%s" % [Engine.get_physics_frames(), p.global_position.x, p.global_position.y, p.is_on_floor(), "" if p.body_scale == Vector2.ONE else " s=(%.2f,%.2f)" % [p.body_scale.x, p.body_scale.y]])
 
 
 var _in_out := PackedStringArray()

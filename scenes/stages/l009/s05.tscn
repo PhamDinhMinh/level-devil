@@ -1,0 +1,135 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/body_dome.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="5"]
+[ext_resource type="Script" path="res://traps/spring_trap.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="7"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="8"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l009_s05"
+spawn_point = Vector2(96, 288)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 288
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 288, 292, 48), Rect2(48, 336, 192, 384), Rect2(360, 0, 48, 336), Rect2(408, 288, 232, 48), Rect2(684, 288, 564, 48), Rect2(384, 336, 96, 154), Rect2(240, 576, 410, 144), Rect2(674, 576, 46, 144), Rect2(650, 594, 24, 126), Rect2(720, 336, 528, 384), Rect2(1056, 0, 96, 176)])
+
+[node name="Tiny" type="Node2D" parent="."]
+script = ExtResource("3")
+dome_rect = Rect2(168, 264, 48, 24)
+form = 1
+delay = 0
+grow_time = 0.6
+trap_id = &"l009_s05_tiny"
+
+[node name="HoleP" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(340, 288, 20, 48)
+steps = Array[Dictionary]([{
+"to": Vector2(-20, 0),
+"time": 0.08
+}])
+stone = false
+behind_terrain = true
+crush = false
+fire_with = NodePath("../Tiny")
+fire_signal = &"form_applied"
+chain_delay = 0.3
+trap_id = &"l009_s05_holep"
+
+[node name="Flat" type="Node2D" parent="."]
+script = ExtResource("3")
+dome_rect = Rect2(384, 490, 96, 48)
+form = 4
+delay = 0.2
+grow_time = 2.8
+revert_after = 0.01
+revert_time = 0.6
+trap_id = &"l009_s05_flat"
+
+[node name="WallL" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(240, 336)
+count = 10
+wall_dir = 1
+up_time = -1
+fire_with = NodePath("../Flat")
+trap_id = &"l009_s05_walll"
+
+[node name="WallR" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(708, 336)
+count = 10
+wall_dir = -1
+up_time = -1
+fire_with = NodePath("../Flat")
+trap_id = &"l009_s05_wallr"
+
+[node name="Under" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(384, 561)
+count = 4
+tall = true
+visual_hazard = true
+up_time = 0.4
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Flat")
+chain_delay = 0.5
+trap_id = &"l009_s05_under"
+
+[node name="Lid" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(640, 288, 44, 48)
+steps = Array[Dictionary]([{
+"to": Vector2(44, 0),
+"time": 0.14
+}])
+stone = false
+behind_terrain = true
+crush = false
+fire_with = NodePath("../Flat")
+fire_signal = &"form_applied"
+trap_id = &"l009_s05_lid"
+
+[node name="Shaft" type="Node2D" parent="."]
+script = ExtResource("6")
+pad_pos = Vector2(662, 594)
+steps = Array[Dictionary]([{
+"show": true,
+"time": 0.01
+}])
+start_hidden = true
+launch = -1265
+fire_with = NodePath("../Flat")
+fire_signal = &"form_reverted"
+trap_id = &"l009_s05_shaft"
+
+[node name="Lintel" type="Node2D" parent="."]
+script = ExtResource("3")
+dome_rect = Rect2(1092, 276, 24, 12)
+form = 6
+delay = 0
+grow_time = 0.4
+custom_scale = Vector2(1, 4)
+crush = true
+trap_id = &"l009_s05_lintel"
+
+[node name="LintelSp" type="Node2D" parent="."]
+position = Vector2(1056, 176)
+script = ExtResource("7")
+count = 4
+direction = 1
+visual_hazard = true
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1200, 288)
+script = ExtResource("8")

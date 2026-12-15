@@ -1,0 +1,106 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/body_dome.gd" id="4"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="5"]
+[ext_resource type="Script" path="res://traps/collapse_wave.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l009_s02"
+spawn_point = Vector2(72, 528)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 528
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 528, 144, 192), Rect2(168, 0, 96, 420), Rect2(288, 672, 624, 48), Rect2(912, 528, 120, 192), Rect2(912, 0, 120, 468), Rect2(1080, 672, 72, 48), Rect2(1152, 528, 96, 192)])
+
+[node name="PitSp" type="Node2D" parent="."]
+position = Vector2(288, 657)
+script = ExtResource("3")
+count = 26
+tall = true
+visual_hazard = true
+
+[node name="GapSp" type="Node2D" parent="."]
+position = Vector2(1080, 657)
+script = ExtResource("3")
+count = 3
+tall = true
+visual_hazard = true
+
+[node name="HoodSp" type="Node2D" parent="."]
+position = Vector2(912, 468)
+script = ExtResource("3")
+count = 5
+direction = 1
+visual_hazard = true
+
+[node name="Grow" type="Node2D" parent="."]
+script = ExtResource("4")
+dome_rect = Rect2(108, 504, 48, 24)
+form = 0
+delay = 0.3
+grow_time = 0.6
+trap_id = &"l009_s02_grow"
+
+[node name="Shrink" type="Node2D" parent="."]
+script = ExtResource("4")
+dome_rect = Rect2(192, 420, 48, 48)
+form = 1
+delay = 0
+grow_time = 0.3
+trap_id = &"l009_s02_shrink"
+
+[node name="Hole" type="Node2D" parent="."]
+script = ExtResource("5")
+segment_rect = Rect2(192, 528, 96, 48)
+shake_time = 0
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Shrink")
+fire_signal = &"form_applied"
+chain_delay = 0.3
+trap_id = &"l009_s02_hole"
+
+[node name="Platform" type="Node2D" parent="."]
+script = ExtResource("6")
+strip_rect = Rect2(336, 528, 528, 24)
+tile_width = 48
+interval = 0.19
+direction = 1
+rise_with = NodePath("../Shrink")
+rise_signal = &"form_applied"
+rise_from = 96
+rise_time = 0.3
+fire_with = NodePath("../R")
+fire_signal = &"form_reverted"
+trap_id = &"l009_s02_platform"
+
+[node name="R" type="Node2D" parent="."]
+script = ExtResource("4")
+dome_rect = Rect2(948, 480, 48, 48)
+form = 0
+delay = 0.6
+grow_time = 0.6
+revert_after = 1.3
+crush = true
+trap_id = &"l009_s02_r"
+
+[node name="Takeoff" type="Node2D" parent="."]
+script = ExtResource("5")
+segment_rect = Rect2(1032, 528, 48, 192)
+shake_time = 0.3
+trigger_rect = Rect2(1032, 516, 48, 12)
+zone_require = 1
+trap_id = &"l009_s02_takeoff"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1200, 528)
+script = ExtResource("7")

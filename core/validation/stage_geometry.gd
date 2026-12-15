@@ -10,6 +10,7 @@ var stage: Stage
 var solids: Array[Rect2] = []         ## Block the player (terrain, trap floors, springs).
 var floor_only: Array[Rect2] = []     ## One-way platforms (stand on, pass through from below).
 var springs: Array[Rect2] = []        ## Spring tops (subset of solids) → spring launch.
+var spring_launch := {}               ## Spring rect → its own launch speed (SpringTrap `launch`).
 var hazards: Array[Rect2] = []        ## Always-live hazards (static Spikes).
 var warps: Array = []                  ## [tile Rect2, exit feet Vector2] of every teleport tile position.
 var exits: Array[Vector2] = []        ## Door feet points the player must reach (final anchors).
@@ -57,6 +58,9 @@ func _walk(n: Node, origin: Vector2) -> void:
 				if not sr in solids:
 					solids.append(sr)
 				springs.append(sr)
+				var lv = t.get("launch")
+				if lv != null and absf(float(lv)) > 0.0:
+					spring_launch[sr] = absf(float(lv))
 			for r in t.floor_only_rects():
 				floor_only.append(Rect2(r.position + o, r.size))
 			for r in t.trigger_rects():
@@ -110,17 +114,18 @@ class Surface:
 	var x0: float
 	var x1: float
 	var spring := false
-	func _init(py: float, a: float, b: float, s := false) -> void:
-		y = py; x0 = a; x1 = b; spring = s
+	var launch := 0.0     ## > 0: this spring's own launch speed
+	func _init(py: float, a: float, b: float, s := false, l := 0.0) -> void:
+		y = py; x0 = a; x1 = b; spring = s; launch = l
 
 
 func surfaces() -> Array[Surface]:
 	var out: Array[Surface] = []
 	var tops: Array = []
 	for r in solids:
-		tops.append([r, r in springs])
+		tops.append([r, r in springs, spring_launch.get(r, 0.0)])
 	for r in floor_only:
-		tops.append([r, false])
+		tops.append([r, false, 0.0])
 	for pair in tops:
 		var r: Rect2 = pair[0]
 		var pieces: Array = [[r.position.x, r.end.x]]
@@ -132,7 +137,7 @@ func surfaces() -> Array[Surface]:
 				pieces = _cut(pieces, h.position.x, h.end.x)
 		for p in pieces:
 			if p[1] - p[0] >= 4.0:
-				out.append(Surface.new(r.position.y, p[0], p[1], pair[1]))
+				out.append(Surface.new(r.position.y, p[0], p[1], pair[1], pair[2]))
 	return out
 
 
@@ -181,7 +186,8 @@ func reachable(from: Vector2, to: Vector2, tuning: PlayerTuning) -> bool:
 				seen[j] = true
 				queue.append(j)
 		var a := surf[i]
-		var v := -tuning.spring_velocity if a.spring else -tuning.jump_velocity * jump_scale_max
+		var sv := a.launch if a.launch > 0.0 else -tuning.spring_velocity   # upward speed (> 0)
+		var v := sv if a.spring else -tuning.jump_velocity * jump_scale_max
 		for j in surf.size():
 			if seen.has(j):
 				continue

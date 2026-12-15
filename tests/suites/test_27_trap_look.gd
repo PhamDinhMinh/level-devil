@@ -171,6 +171,16 @@ func _on_top(rs: Array[Rect2], x0: float, x1: float, y: float) -> bool:
 	return false
 
 
+## A wall column (12 pt wide, h tall at p) against a wall face: left wall (dir 1) or right wall (dir -1).
+func _beside(rs: Array[Rect2], p: Vector2, h: float, dir: int) -> bool:
+	var face := p.x if dir > 0 else p.x + 12.0
+	for r in rs:
+		var edge := r.end.x if dir > 0 else r.position.x
+		if absf(edge - face) < 0.5 and r.position.y <= p.y + 0.5 and r.end.y >= p.y + h - 0.5:
+			return true
+	return false
+
+
 func _under(rs: Array[Rect2], x0: float, x1: float, y: float) -> bool:
 	for r in rs:
 		if absf(r.end.y - y) < 0.5 and r.position.x <= x0 + 0.5 and r.end.x >= x1 - 0.5:
@@ -204,6 +214,10 @@ func test_spike_rows_sit_flush_like_static_rows() -> void:
 				# Phase 4.2: a ceiling row (006·2 Turn, 006·4 Hush) hangs flush under a ceiling at rest
 				var cp: Vector2 = c.spikes_pos
 				check(_under(rs, cp.x, cp.x + c.count * 24.0, cp.y), "%s %s hangs flush under a ceiling" % [tag, c.name])
+			elif c is HiddenSpikes and (c as HiddenSpikes).wall_dir != 0:
+				# Phase 4.2 (009·5): a wall column hides in, and comes out flush with, a wall face
+				var hp: Vector2 = c.spikes_pos
+				check(_beside(rs, hp, c.count * 24.0, (c as HiddenSpikes).wall_dir), "%s %s sits flush on a wall" % [tag, c.name])
 			elif c is SlidingHazard or c is HiddenSpikes:
 				var p: Vector2 = c.spikes_pos
 				var h := 15.0 if c.tall else 12.0

@@ -1,0 +1,98 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/body_dome.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="5"]
+[ext_resource type="Script" path="res://traps/collapse_wave.gd" id="6"]
+[ext_resource type="Script" path="res://traps/spring_trap.gd" id="7"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="8"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l009_s03"
+spawn_point = Vector2(1150, 288)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(528, 288, 720, 48), Rect2(492, 0, 18, 336), Rect2(408, 576, 200, 144), Rect2(848, 576, 400, 144), Rect2(48, 336, 120, 384), Rect2(204, 594, 24, 126), Rect2(252, 594, 24, 126)])
+
+[node name="Thin" type="Node2D" parent="."]
+script = ExtResource("3")
+dome_rect = Rect2(744, 264, 48, 24)
+form = 2
+delay = 0.3
+grow_time = 0.3
+trap_id = &"l009_s03_thin"
+
+[node name="Lid" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(528, 288, 18, 48)
+steps = Array[Dictionary]([{
+"to": Vector2(-18, 0),
+"time": 0.1
+}])
+stone = false
+behind_terrain = true
+crush = false
+fire_with = NodePath("../Thin")
+fire_signal = &"form_applied"
+chain_delay = 1.5
+trap_id = &"l009_s03_lid"
+
+[node name="Crack" type="Node2D" parent="."]
+script = ExtResource("5")
+segment_rect = Rect2(608, 576, 24, 144)
+shake_time = 0
+trigger_rect = Rect2(552, 336, 12, 240)
+trap_id = &"l009_s03_crack"
+
+[node name="Widen" type="Node2D" parent="."]
+script = ExtResource("6")
+strip_rect = Rect2(632, 576, 168, 144)
+tile_width = 42
+interval = 0.137
+direction = 1
+fire_with = NodePath("../Crack")
+chain_delay = 0.98
+trap_id = &"l009_s03_widen"
+
+[node name="Edge" type="Node2D" parent="."]
+script = ExtResource("5")
+segment_rect = Rect2(800, 576, 48, 144)
+shake_time = 0
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Crack")
+chain_delay = 4.03
+trap_id = &"l009_s03_edge"
+
+[node name="Wide" type="Node2D" parent="."]
+script = ExtResource("3")
+dome_rect = Rect2(872, 552, 48, 24)
+form = 3
+delay = 0.1
+grow_time = 0.9
+reach_rects = Array[Rect2]([Rect2(276, 576, 132, 1)])
+trap_id = &"l009_s03_wide"
+
+[node name="T1" type="Node2D" parent="."]
+script = ExtResource("7")
+pad_pos = Vector2(216, 594)
+launch = -1147
+trap_id = &"l009_s03_t1"
+
+[node name="T2" type="Node2D" parent="."]
+script = ExtResource("7")
+pad_pos = Vector2(264, 594)
+launch = -1147
+trap_id = &"l009_s03_t2"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(150, 336)
+script = ExtResource("8")

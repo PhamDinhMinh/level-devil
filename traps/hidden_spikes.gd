@@ -15,6 +15,10 @@ extends TrapBase
 @export var visual_hazard := false
 ## R3: the row is invisible until fired (teeth that grow out of a block that lands later, 002·4).
 @export var reveal_on_fire := false
+## Phase 4.2 (009·5): a wall column instead of a floor row. 1 = on a left wall, teeth point right;
+## -1 = on a right wall, teeth point left. spikes_pos is the top-left of the raised 12 × count·24
+## column; lowered, it hides inside the wall.
+@export_range(-1, 1) var wall_dir := 0
 
 var holder: Node2D
 var hazard: Hazard
@@ -28,13 +32,20 @@ func _build() -> void:
 	add_child(holder)
 	for i in count:
 		var s := Sprite2D.new()
-		s.texture = Spikes.TEX_TALL if tall else preload("res://art/sprites/props/spike.png")
-		s.centered = false
+		s.texture = Spikes.TEX_TALL if tall and wall_dir == 0 else preload("res://art/sprites/props/spike.png")
 		s.scale = Vector2(3, 3)
-		s.position = spikes_pos + Vector2(i * 24, 0)
+		if wall_dir != 0:
+			s.centered = true
+			s.rotation_degrees = 90.0 if wall_dir > 0 else -90.0
+			s.position = spikes_pos + Vector2(6, i * 24 + 12)
+		else:
+			s.centered = false
+			s.position = spikes_pos + Vector2(i * 24, 0)
 		holder.add_child(s)
 	hazard = Hazard.new()
-	if visual_hazard:
+	if wall_dir != 0:
+		hazard.rect = Rect2(spikes_pos + Vector2(2, 3), Vector2(8, count * 24 - 6))
+	elif visual_hazard:
 		var rs := Spikes.tooth_rects(count, tall)
 		for i in rs.size():
 			rs[i].position += spikes_pos
@@ -51,7 +62,7 @@ func _build() -> void:
 
 func _restore() -> void:
 	holder.visible = not reveal_on_fire
-	holder.position = Vector2(0, _depth())
+	holder.position = _lowered()
 	hazard.active = false
 
 
@@ -61,7 +72,7 @@ func _on_trigger(player: Player) -> void:
 		player.play_surprise()
 	holder.visible = true
 	var t := _tween()
-	t.tween_property(holder, "position:y", 0.0, pop_time)
+	t.tween_property(holder, "position", Vector2.ZERO, pop_time)
 	_after(pop_time * 0.5, func() -> void: hazard.active = true)
 	if up_time > 0.0:
 		_after(pop_time + up_time, _retract)
@@ -72,7 +83,7 @@ func _on_trigger(player: Player) -> void:
 func _retract() -> void:
 	hazard.active = false
 	var t := _tween()
-	t.tween_property(holder, "position:y", _depth(), retract_time)
+	t.tween_property(holder, "position", _lowered(), retract_time)
 	t.tween_callback(func() -> void:
 		_set_state(State.BEFORE)
 		for z in _zones():
@@ -80,7 +91,12 @@ func _retract() -> void:
 
 
 func _depth() -> float:
-	return 15.0 if tall else 12.0
+	return 15.0 if tall and wall_dir == 0 else 12.0
+
+
+## Where the row hides: under the floor, or inside the wall for a wall column.
+func _lowered() -> Vector2:
+	return Vector2(-wall_dir * _depth(), 0.0) if wall_dir != 0 else Vector2(0.0, _depth())
 
 
 func is_raised() -> bool:

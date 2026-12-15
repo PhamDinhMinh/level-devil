@@ -11,6 +11,13 @@ extends TrapBase
 @export var first_delay := 0.0
 @export_range(-1, 1, 2) var direction := 1
 @export var trigger_rect := Rect2()
+## A strip that starts `rise_from` below strip_rect and rises into place in `rise_time` when
+## `rise_with` emits `rise_signal` (009·2: the platform rises with the tiny form, then the wave
+## takes it from the left). 0 = a strip that is always in place.
+@export var rise_with: NodePath
+@export var rise_signal := &"triggered"
+@export var rise_from := 0.0
+@export var rise_time := 0.3
 
 var body: StaticBody2D
 var _shapes: Array[CollisionShape2D] = []
@@ -50,11 +57,40 @@ func tile_rect(i: int) -> Rect2:
 	return Rect2(strip_rect.position + Vector2(i * tile_width, 0), Vector2(tile_width, strip_rect.size.y))
 
 
+func _ready() -> void:
+	super._ready()
+	_connect_rise.call_deferred()
+
+
+func _connect_rise() -> void:
+	var src := get_node_or_null(rise_with) if not rise_with.is_empty() else null
+	if src and src.has_signal(rise_signal) and not src.is_connected(rise_signal, _on_rise_source):
+		src.connect(rise_signal, _on_rise_source)
+
+
+func _on_rise_source(_a = null, _b = null) -> void:
+	if rise_from == 0.0 or body.position.y == 0.0:
+		return
+	var t := _tween()
+	t.tween_property(body, "position:y", 0.0, maxf(0.01, rise_time))
+	for v in _vis:
+		t.parallel().tween_property(v, "position:y", 0.0, maxf(0.01, rise_time))
+
+
+## Rects the route may stand on once the strip has risen (validator).
+func after_rects() -> Array[Rect2]:
+	if rise_from == 0.0:
+		return []
+	return [Rect2(strip_rect.position + position, strip_rect.size)]
+
+
 func _restore() -> void:
 	dropped = 0
+	if body:
+		body.position.y = rise_from
 	for i in _shapes.size():
 		_shapes[i].set_deferred("disabled", false)
-		_vis[i].position = Vector2.ZERO
+		_vis[i].position = Vector2(0, rise_from)
 		_vis[i].modulate.a = 1.0
 		_vis[i].visible = true
 
