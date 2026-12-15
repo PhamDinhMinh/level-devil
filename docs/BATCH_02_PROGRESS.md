@@ -17,10 +17,10 @@ section lists every change made at implementation.
 | 010 Door Games | 5 / 5 | Done: validator 0/0, bot 5/5 (0 deaths), `--level=010` 391 tests 0 failed, Suite 30 35 / 35, skip check, R-ID audit 19 / 19. Engine: MovingExit `hop_arcs` / `hop_times` / `hop_open`, MovingBlock `stand_time`, PuppetDoor `marks`; validator open slide / puppet exit / decoy spring. OPPO and Pencil 60.10 **pending** | see git log |
 
 After 010:
-- full fixed regression and Suite 27;
-- FPS, RAM and trap lifecycle;
-- release APK via `adb install -r` (keep the save);
-- report in `docs/`.
+- full fixed regression and Suite 27: **done** (see the Handoff);
+- FPS, RAM and trap lifecycle on the device: **pending** (phone offline);
+- release APK via `adb install -r` (keep the save): **built, install pending**;
+- report in `docs/`: [BATCH_02_QA_REPORT.md](BATCH_02_QA_REPORT.md) (device sections pending).
 
 Then **stop at the Gameplay Review Gate**: the owner plays all 25 stages. No merge to main and no Level 011+.
 
@@ -53,31 +53,26 @@ Then **stop at the Gameplay Review Gate**: the owner plays all 25 stages. No mer
   `_wobble_or_wait` / `_announce_*`, and adds a fixture to suite 27's `_kind_fixtures()`. Check device
   frames by eye, as well as suite 27.
 
-## Handoff (paused 2026-12-15, account switch)
+## Handoff (2026-12-15: all 25 stages built; blocked on the device)
 
-State: Level 007 built and passing locally but **not committed** (see the 007 row). Uncommitted files:
-`core/traps/trap_base.gd`, `core/validation/solution_bot.gd`, `core/validation/stage_geometry.gd`,
-`traps/spring_trap.gd`, `tools/levels/build_batch01.py`, `tests/suites/test_19_gameplay_bot.gd`,
-`tests/suites/test_30_batch02_components.gd`, `tools/levels/batch02/l007.py`, `data/levels/l007.tres`,
-`scenes/stages/l007/`.
+State: Levels 006–010 are committed and pushed (25 / 25 stages). Headless end-of-batch QA is green:
+`--level=001-010` 395 tests, 9965 checks, 0 failed (Suite 27 7 / 7, Suite 30 35 / 35); validator 10 levels /
+50 stages, 0 / 0. A 005·3 regression caused by 008's `fire_count` was found and fixed in the 009 commit.
+Report: [BATCH_02_QA_REPORT.md](BATCH_02_QA_REPORT.md).
 
-Resume order:
-1. `tools/run_tests.sh -- --level=NNN --out=X` for 002 to 007 (the run was interrupted); validator.
-2. Mapping doc "Implementation log" for Level 007 + R-ID audit (22 RETAINED / 10 ADDED).
-3. OPPO play in the QA app only (`tools/android/qa_app.py`), skip check.
-4. Pencil board 60.7 sync (owner presses Cmd+S; `.pen` gets its own commit), then commit + push.
-5. Level 008–010 the same way; then the final regression, perf, release APK (`adb install -r`), report,
-   and stop at the Gameplay Review Gate.
+**Blocker:** the OPPO (192.168.52.140:5555) refuses adb since the 008 session ("Use USB to" dialog). The owner
+must re-enable wireless debugging (or plug in USB).
 
-Level 007 implementation notes (log these in the mapping doc):
-- 007·1: the shelf bounce lands straight on F1; the hood is not tagged low_ceiling (a jump clears it by
-  60 pt); a held run stops against the shelf spring, so `naive_dies` is false.
-- 007·2: R3 zone is y 288–432 (a jump or a bounce over pit 3, not a walking drop); R4/A2 re-arm uses the
-  new `rearm_with` on Pit3's `bounced`.
-- 007·3: the solo spring stops at x 984; SpringTrap edge slop fix (a pad sliding away carried Nib on
-  its corner without launching).
-- 007·4: carpet chain delays include the 0.5 s start (a chain counts from the source's TRIGGERED).
-- 007·5: in P-S2 the bounce cycle is 0.8 s, so the shifts come just after contacts 2–4 (times kept).
+Resume order once the phone is back:
+1. `adb connect 192.168.52.140:5555`; QA app replays (`tools/android/qa_app.py`, QA package only): 008·3–5,
+   009·1–5, 010·1–5. One step per line in QaPlay scripts; allow a 1.5 % time stretch.
+2. FPS / RAM / trap lifecycle on the device for 006–010.
+3. Back up the main save, then `adb install -r build/level-devil-2-b02-release-signed.apk` (already built from
+   the 010 commit: `--export-release`, arm64, signed with the editor debug key, certificate `778994c6…`, so the
+   save is kept; not committed). Rebuild it if the code changes.
+4. Pencil boards 60.9 and 60.10: sync to the built stages; then the owner presses Cmd+S for all pending boards
+   (60.7, 60.8, 60.9, 60.10) and the `.pen` gets its own commit.
+5. Fill the device sections of the QA report; open the game and stop at the **Gameplay Review Gate**.
 
 Working gotchas:
 - Bot `launched` also matches a bounce that is still rising: put a `wait` before it.
