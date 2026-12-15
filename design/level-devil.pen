@@ -90533,7 +90533,7 @@
                           "fill": "$ui-text",
                           "textGrowth": "fixed-width",
                           "width": 224,
-                          "content": "trigger_delay → telegraph (shake/blink/creak cue) → motion via tracked tween.",
+                          "content": "trigger_delay → silent wait (same length; no shake/blink, cue moves to the motion) → motion via tracked tween.",
                           "lineHeight": 1.5,
                           "fontFamily": "$font-body",
                           "fontSize": 14,
@@ -90732,7 +90732,7 @@
                       "id": "c5Wv7L",
                       "name": "Step",
                       "fill": "$ui-text",
-                      "content": "+trigger_delay  telegraph: shake · blink · audio_cue",
+                      "content": "+trigger_delay  silent wait · cue at motion",
                       "fontFamily": "$font-mono",
                       "fontSize": 14,
                       "fontWeight": "normal"
@@ -271866,7 +271866,7 @@
                                   "fill": "#2B2233",
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
-                                  "content": "Clusters K1, K2 (2 teeth each) hang under roof stubs; each drops when the rider enters its drop zone (60 pt ahead of the cluster), with a 0.15 s shake at most (rule: a tell ≤ 0.15 s). Standing still on the ride dies; walking back against the ride (net −94 pt/s) lets the cluster land ahead and fall away.",
+                                  "content": "Clusters K1, K2 (2 teeth each) hang under roof stubs; each drops when the rider enters its drop zone (60 pt ahead of the cluster), after a 0.15 s wait with no shake or other tell (VTC 2026-12-15: the wait is kept, the picture does not change until the fall). Standing still on the ride dies; walking back against the ride (net −94 pt/s) lets the cluster land ahead and fall away.",
                                   "lineHeight": 1.35,
                                   "fontFamily": "$font-body",
                                   "fontSize": 19,
@@ -360318,7 +360318,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "1 · Start: three joined ferries at the start ledge, a spike pit, the door ledge under a low ceiling",
+                          "content": "DEV VIEW (not player-facing) · Start: three joined ferries at the start ledge, a spike pit, the door ledge under a low ceiling",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -363327,7 +363327,7 @@
                                   "type": "rectangle",
                                   "id": "neHL6",
                                   "x": 0,
-                                  "y": 93,
+                                  "y": 129,
                                   "name": "bottom edge",
                                   "fill": "#13897C",
                                   "width": 240,
@@ -365126,7 +365126,7 @@
                                   "type": "rectangle",
                                   "id": "Gapwp",
                                   "x": 0,
-                                  "y": 93,
+                                  "y": 129,
                                   "name": "bottom edge",
                                   "fill": "#13897C",
                                   "width": 240,
@@ -367046,7 +367046,7 @@
                                   "type": "rectangle",
                                   "id": "Ywxx9",
                                   "x": 0,
-                                  "y": 93,
+                                  "y": 129,
                                   "name": "bottom edge",
                                   "fill": "#13897C",
                                   "width": 240,
@@ -368138,7 +368138,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "1 · Start: Nib on a block of a floating row; spike pit below, a low ceiling piece mid-room, the ledge on the right",
+                          "content": "DEV VIEW (not player-facing) · Start: Nib on a block of a floating row; spike pit below, a low ceiling piece mid-room, the ledge on the right",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -368825,7 +368825,7 @@
                                   "type": "rectangle",
                                   "id": "LbghN",
                                   "x": 0,
-                                  "y": 93,
+                                  "y": 129,
                                   "name": "bottom edge",
                                   "fill": "#13897C",
                                   "width": 240,
@@ -375141,7 +375141,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "1 · Start on the high left floor; a narrow shaft with a floating seed block; the ledge on the right",
+                          "content": "DEV VIEW (not player-facing) · Start on the high left floor; a narrow shaft with a floating seed block; the ledge on the right",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -382026,7 +382026,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "1 · Start: a plain stone bridge over a spike pit; the door just past the gap",
+                          "content": "DEV VIEW (not player-facing) · Start: a plain stone bridge over a spike pit; the door just past the gap",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -388950,7 +388950,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "1 · Start: plain stairs up toward a high shelf; the door at its far end",
+                          "content": "DEV VIEW (not player-facing) · Start: plain stairs up toward a high shelf; the door at its far end",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -391129,6 +391129,19 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "text",
+              "id": "UcKSm",
+              "name": "VTC rule",
+              "fill": "#B0174F",
+              "textGrowth": "fixed-width",
+              "width": 3336,
+              "content": "Visual Trap Consistency (2026-12-15) · Player views show only what the player sees. Before a hidden trap fires it is identical to plain terrain: no wavy or zigzag stripes, cracks, dashed lines, seams, outlines, other textures or colours, warning icons, flicker or memory marks. A collapsing floor keeps its delay but shows nothing (no cracks, no wobble) until it drops. Trigger zones, paths, timings, solutions and R/A tags appear only in the DEV OVERLAY panels and DEV notes.",
+              "lineHeight": 1.35,
+              "fontFamily": "$font-body",
+              "fontSize": 22,
+              "fontWeight": "normal"
             }
           ]
         },
@@ -395403,7 +395416,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "3 · Spikes spawned behind each floor bounce (R2–R3) and on the landing (A1); spring 3 would launch into the hood's spikes (R4): jump over it",
+                          "content": "DEV VIEW (not player-facing) · Spikes spawned behind each floor bounce (R2–R3) and on the landing (A1); spring 3 would launch into the hood's spikes (R4): jump over it",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -401123,7 +401136,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "3 · After a bounce in pit 3, leaving it raises a block with a spring on its far end (R4); land on that spring for the high bounce (R5)",
+                          "content": "DEV VIEW (not player-facing) · After a bounce in pit 3, leaving it raises a block with a spring on its far end (R4); land on that spring for the high bounce (R5)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -407463,7 +407476,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "3 · At ≈ 3 s the spring leaves the pillar and floats on (R2), faster (A1); the last bounce reaches the ledge — then the pop-up spring under the lintel (A2)",
+                          "content": "DEV VIEW (not player-facing) · At ≈ 3 s the spring leaves the pillar and floats on (R2), faster (A1); the last bounce reaches the ledge — then the pop-up spring under the lintel (A2)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -415248,7 +415261,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "3 · Spring 2 ran right (A1); spring 3 lifts Nib onto the tall block; ceiling spikes appear (R3) and a spring pops up past it (R4): jump over",
+                          "content": "DEV VIEW (not player-facing) · Spring 2 ran right (A1); spring 3 lifts Nib onto the tall block; ceiling spikes appear (R3) and a spring pops up past it (R4): jump over",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -422106,7 +422119,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "3 · Spring 4 ends beside the ledge; hold toward it after the third contact (R3); the lip drops (A1) and spikes rise behind it (A2)",
+                          "content": "DEV VIEW (not player-facing) · Spring 4 ends beside the ledge; hold toward it after the third contact (R3); the lip drops (A1) and spikes rise behind it (A2)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -423824,6 +423837,19 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "text",
+              "id": "pD1gA",
+              "name": "VTC rule",
+              "fill": "#B0174F",
+              "textGrowth": "fixed-width",
+              "width": 3336,
+              "content": "Visual Trap Consistency (2026-12-15) · Player views show only what the player sees. Before a hidden trap fires it is identical to plain terrain: no wavy or zigzag stripes, cracks, dashed lines, seams, outlines, other textures or colours, warning icons, flicker or memory marks. A collapsing floor keeps its delay but shows nothing (no cracks, no wobble) until it drops. Trigger zones, paths, timings, solutions and R/A tags appear only in the DEV OVERLAY panels and DEV notes.",
+              "lineHeight": 1.35,
+              "fontFamily": "$font-body",
+              "fontSize": 22,
+              "fontWeight": "normal"
             }
           ]
         },
@@ -428716,7 +428742,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "2 · Tile 2 drops Nib over pit 2 (R3): a narrow shaft with tile 3 opens in the spikes — steer into it (R4). The pillar lip is gone (A1)",
+                          "content": "DEV VIEW (not player-facing) · Tile 2 drops Nib over pit 2 (R3): a narrow shaft with tile 3 opens in the spikes — steer into it (R4). The pillar lip is gone (A1)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -436909,7 +436935,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "2 · Tile 1's raft drifts right with its exit (R3); tile 2 under the slot is a trap (R4): wait back from the slot (A1), drop as the raft passes under (R5)",
+                          "content": "DEV VIEW (not player-facing) · Tile 1's raft drifts right with its exit (R3); tile 2 under the slot is a trap (R4): wait back from the slot (A1), drop as the raft passes under (R5)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -444703,7 +444729,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "3 · Walking back left, a pit opens over the bait tile (R3): jump it; tile B then retreats to the wall (R4)",
+                          "content": "DEV VIEW (not player-facing) · Walking back left, a pit opens over the bait tile (R3): jump it; tile B then retreats to the wall (R4)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -452980,7 +453006,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "2 · Every touch: Nib reforms two modules back, the tile steps on, a chunk drops (R2) — behind Nib (A1)",
+                          "content": "DEV VIEW (not player-facing) · Every touch: Nib reforms two modules back, the tile steps on, a chunk drops (R2) — behind Nib (A1)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -461591,7 +461617,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "2 · On block 1 the hunter waits over the near tile (R3): take the far tile back to block 1 — the hunter moves to it, freeing the near one (R4)",
+                          "content": "DEV VIEW (not player-facing) · On block 1 the hunter waits over the near tile (R3): take the far tile back to block 1 — the hunter moves to it, freeing the near one (R4)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -464038,6 +464064,19 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "text",
+              "id": "Y74eQJ",
+              "name": "VTC rule",
+              "fill": "#B0174F",
+              "textGrowth": "fixed-width",
+              "width": 3336,
+              "content": "Visual Trap Consistency (2026-12-15) · Player views show only what the player sees. Before a hidden trap fires it is identical to plain terrain: no wavy or zigzag stripes, cracks, dashed lines, seams, outlines, other textures or colours, warning icons, flicker or memory marks. A collapsing floor keeps its delay but shows nothing (no cracks, no wobble) until it drops. Trigger zones, paths, timings, solutions and R/A tags appear only in the DEV OVERLAY panels and DEV notes.",
+              "lineHeight": 1.35,
+              "fontFamily": "$font-body",
+              "fontSize": 22,
+              "fontWeight": "normal"
             }
           ]
         },
@@ -469305,7 +469344,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "2 · The dome makes Nib tall, late (R1): out from under the spikes while still short (R2), then jump into the ceiling dome (R3)",
+                          "content": "DEV VIEW (not player-facing) · The dome makes Nib tall, late (R1): out from under the spikes while still short (R2), then jump into the ceiling dome (R3)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -476903,7 +476942,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "3 · Large under the hood = death: back onto the platform while large (R4); the revert is uncued (R5) and starts the platform sinking (A1); then jump the last gap",
+                          "content": "DEV VIEW (not player-facing) · Large under the hood = death: back onto the platform while large (R4); the revert is uncued (R5) and starts the platform sinking (A1); then jump the last gap",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -483956,7 +483995,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "3 · Wide Nib walks back over the 192 pt pit (R3) and bounces on the T-springs to the lip (R4)",
+                          "content": "DEV VIEW (not player-facing) · Wide Nib walks back over the 192 pt pit (R3) and bounces on the T-springs to the lip (R4)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -489963,7 +490002,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "2 · The slow growth starts (R1); hop up the stairs (R2) while the spike carpet creeps in from the far wall (R4)",
+                          "content": "DEV VIEW (not player-facing) · The slow growth starts (R1); hop up the stairs (R2) while the spike carpet creeps in from the far wall (R4)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -497503,7 +497542,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "3 · At the very wide peak the shaft opens and a spring appears under it (R3); back to normal, the spring launches Nib up the shaft (R4)",
+                          "content": "DEV VIEW (not player-facing) · At the very wide peak the shaft opens and a spring appears under it (R3); back to normal, the spring launches Nib up the shaft (R4)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -499773,6 +499812,19 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "text",
+              "id": "yJhyG",
+              "name": "VTC rule",
+              "fill": "#B0174F",
+              "textGrowth": "fixed-width",
+              "width": 3336,
+              "content": "Visual Trap Consistency (2026-12-15) · Player views show only what the player sees. Before a hidden trap fires it is identical to plain terrain: no wavy or zigzag stripes, cracks, dashed lines, seams, outlines, other textures or colours, warning icons, flicker or memory marks. A collapsing floor keeps its delay but shows nothing (no cracks, no wobble) until it drops. Trigger zones, paths, timings, solutions and R/A tags appear only in the DEV OVERLAY panels and DEV notes.",
+              "lineHeight": 1.35,
+              "fontFamily": "$font-body",
+              "fontSize": 22,
+              "fontWeight": "normal"
             }
           ]
         },
@@ -502193,7 +502245,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "3 · The door sinks and reappears by the spawn (R4); a spike set creeps after Nib (R5, A2); near the door it retreats once more (A1)",
+                          "content": "DEV VIEW (not player-facing) · The door sinks and reappears by the spawn (R4); a spike set creeps after Nib (R5, A2); near the door it retreats once more (A1)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -507885,7 +507937,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "3 · On the last pad the far door goes and the real door appears on the safe floor (R3); the pads sink from the far end (R4): hop back",
+                          "content": "DEV VIEW (not player-facing) · On the last pad the far door goes and the real door appears on the safe floor (R3); the pads sink from the far end (R4): hop back",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -514158,7 +514210,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "3 · The landing crumbles (A2); the door slides for the spikes (R2); a bump pops ahead (R3), then a second (A3): jump both and catch the door",
+                          "content": "DEV VIEW (not player-facing) · The landing crumbles (A2); the door slides for the spikes (R2); a bump pops ahead (R3), then a second (A3): jump both and catch the door",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -520519,7 +520571,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "2 · Touching the door bounces Nib (R2) and sends it sliding toward the ledge; keep bouncing on it (R3); it stops for 0.4 s halfway (A1)",
+                          "content": "DEV VIEW (not player-facing) · Touching the door bounces Nib (R2) and sends it sliding toward the ledge; keep bouncing on it (R3); it stops for 0.4 s halfway (A1)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -525720,7 +525772,7 @@
                           "fill": "#D6246E",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "2 · The door copies Nib's input (R2): jump when it meets the bump (R3); a second bump pops behind it (A2)",
+                          "content": "DEV VIEW (not player-facing) · The door copies Nib's input (R2): jump when it meets the bump (R3); a second bump pops behind it (A2)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -527105,6 +527157,19 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "text",
+              "id": "F3TBM",
+              "name": "VTC rule",
+              "fill": "#B0174F",
+              "textGrowth": "fixed-width",
+              "width": 3336,
+              "content": "Visual Trap Consistency (2026-12-15) · Player views show only what the player sees. Before a hidden trap fires it is identical to plain terrain: no wavy or zigzag stripes, cracks, dashed lines, seams, outlines, other textures or colours, warning icons, flicker or memory marks. A collapsing floor keeps its delay but shows nothing (no cracks, no wobble) until it drops. Trigger zones, paths, timings, solutions and R/A tags appear only in the DEV OVERLAY panels and DEV notes.",
+              "lineHeight": 1.35,
+              "fontFamily": "$font-body",
+              "fontSize": 22,
+              "fontWeight": "normal"
             }
           ]
         }
