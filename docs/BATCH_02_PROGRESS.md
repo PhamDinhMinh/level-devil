@@ -78,9 +78,24 @@ tools and gotchas that were in the office machine's local memory), then this sec
 1. **Device QA** (the OPPO refused adb at the office: wireless debugging off). QA-app replays of 008·3–5,
    009·1–5, 010·1–5; FPS / RAM / trap lifecycle for 006–010.
 2. **Release install** on the OPPO with `adb install -r` (keep the save; back it up first).
-3. **Pencil** boards 60.9 and 60.10: sync to the built stages (the changes to draw are the "Finding at
-   implementation" tables of Level 009 / 010 in the mapping doc); owner Cmd+S; separate `.pen` commit. See
-   "Pencil state" below.
+3. **Pencil board 60.9 geometry** (60.10 is fully synced; 60.9 notes are synced). Redraw the 009 rooms to the
+   built spec `tools/levels/batch02/l009.py` (board x = room x + 152; same element names in every cell of a
+   stage, so one name → rect map per stage can be applied to all four cells; after resizing a terrain frame,
+   set its inner `body` / `surface` / `edge` rectangles to the frame width):
+   - 009·1: Floor 48–624 (top 528), Lower 624–1248 (top 576), Low ceiling bottom 459 (+ its spikes at 459),
+     Ceil2 x 480–624 bottom 372, ceiling dome 504,372 96×48, pit spikes 4 from x 624, Block x 984–1080 bottom
+     500 with 4 spikes, last dome 1020,564 24×12;
+   - 009·2: StartA 48–192, Hole 192–288 (48 tall crumble), CeilC x 168–264 bottom 420, pit floor y 672
+     (x 288–912) + gap floor 1080–1152 at 672, spikes at 657, Hood bottom 468 (+ spikes), domes at 108 / 192,420
+     48×48 / 948;
+   - 009·3: new layout (upper floor x 528–1248 at y 288, divider x 492–510 full height, shaft x 510–528 with lid,
+     lower floors 408–608 and 848–1248 at 576, crack 608–632, widen 632–800, edge 800–848, lip x 48–168 top
+     336 with the door at x 150, T-stems x 204 / 252 top 594, thin dome 744,264, wide dome 872,552);
+   - 009·4: floor 48–384 at 576, B1–B3 at x 384 / 480 / 576 tops 528 / 480 / 432, B4 672–768 top 384, open gap
+     768–960, shelf 960–1248 top 384, dome 168,552, carpet from the left wall;
+   - 009·5: see the 009·5 solids in the spec (chamber x 240–720, gate hole x 340–360, lid 640–684, spring at
+     662,594, lintel x 1056–1152 bottom 176, ceiling dome 384,490 96×48).
+   Then the owner presses Cmd+S and the `.pen` gets its own commit.
 4. Fill the device sections of the QA report, update this file, commit and push.
 5. Open the game on the phone and **stop at the Gameplay Review Gate**: the owner plays all 25 stages.
 
@@ -137,10 +152,12 @@ $APKSIGNER verify --print-certs build/level-devil-2-b02-release-signed.apk | gre
   debuggable) or the file is empty, do not install: report it to the owner first.
 
 ### Pencil state at the handoff
-- `design/level-devil.pen` on disk differs from the last committed version: it holds the 60.7 / 60.8 sync, saved
-  by the owner. Whether it was committed before the move is recorded in the git log (a `design(batch-02)`
-  commit) — if `git status` shows the `.pen` clean, it was.
-- 60.9 / 60.10: see "Still open" 3. They do not depend on the device QA.
+- Committed at the handoff (after the owner's Cmd+S): boards 60.7 and 60.8 synced; 60.10 fully synced (010·1
+  two-tooth sets and door anchors, 010·2 pads in the field at top 552 and field from x 324, 010·3 lip / Tier1 to
+  1152 / bed from 1080 / Bump2 at 720, 010·4 floors at 576 / pit 624 / stone stem, 010·5 layout 48 pt lower
+  with an open far gap) and its notes; 60.9 notes synced, 60.9 geometry still open (see "Still open" 3).
+  If `git status` shows `design/level-devil.pen` modified on arrival, it was not saved before the commit: ask
+  the owner.
 
 ### Working gotchas
 - Bot `launched` also matches a bounce that is still rising: put a `wait` before it.
