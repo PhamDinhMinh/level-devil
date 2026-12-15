@@ -9,7 +9,8 @@ section lists every change made at implementation.
 | Level | Stages | State | Commits |
 |---|---|---|---|
 | 006 Moving Platforms | 5 / 5 | Done: validator, bot, `--level=006` regression, OPPO, skip check, Pencil sync. R-ID audit 20 / 20 | 3f0f16e (code + docs), 3d14107 (Pencil) |
-| VTC review | — | Done: collapsing-floor cracks removed (engine), 006·2 board seam fixed, rule + checklist + suite 27 test. See [BATCH_02_VTC_REVIEW.md](BATCH_02_VTC_REVIEW.md) | see git log |
+| VTC review | — | Done: collapsing-floor cracks removed (engine), 006·2 board seam fixed, rule + checklist + suite 27 test. See [BATCH_02_VTC_REVIEW.md](BATCH_02_VTC_REVIEW.md) | ab118af |
+| VTC engine round 2 | — | Done: every trap's trigger→motion wait is silent (`pre_motion_tells` off); 003·4 K1/K2 wobble removed (0.15 s kept); cue at the motion; shared suite 27 wait sweep (23 traps) + per-kind fixtures. See review §11 | 2eaabfd (engine), e992da1 (Pencil) |
 | 007 Springs | 0 / 5 | Next. Engine work in progress, not committed: `fire_signal`, `spring_rects`, `approach_require` | — |
 | 008 Teleport Tiles | 0 / 5 | Planned. Engine: Teleporter signal step (008·5) | — |
 | 009 Size Domes | 0 / 5 | Planned. Engine: BodyDome shrink time (009·4) | — |
@@ -47,5 +48,7 @@ Then **stop at the Gameplay Review Gate**: the owner plays all 25 stages. No mer
 - QaPlay script files take one step per line; pipe-joined scripts crash `QaPlay.compile`. A 1.5 % time stretch
   can be needed on the device.
 - Headless Godot runs restart the adb server: reconnect with `adb connect <device>`.
-- VTC: no picture change before a hidden trap fires. A collapsing floor's `shake_time` is an invisible
-  delay. Check device frames by eye, as well as suite 27.
+- VTC: no picture or sound change before a hidden trap moves. Every `shake_time`, `wobble_time`, blink or
+  `twitch_time` is an invisible delay. A new trap kind with a wait overrides `pre_motion_time()`, uses
+  `_wobble_or_wait` / `_announce_*`, and adds a fixture to suite 27's `_kind_fixtures()`. Check device
+  frames by eye, as well as suite 27.
