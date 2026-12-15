@@ -1,0 +1,83 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/spring_trap.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="6"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="7"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l010_s04"
+spawn_point = Vector2(96, 576)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 144, 144), Rect2(192, 624, 864, 96), Rect2(1104, 576, 144, 144)])
+
+[node name="Pit" type="Node2D" parent="."]
+position = Vector2(192, 609)
+script = ExtResource("3")
+count = 36
+tall = true
+visual_hazard = true
+
+[node name="Stem" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(276, 588, 24, 36)
+steps = Array[Dictionary]([{
+"to": Vector2(300, 0),
+"time": 2.1
+}, {
+"wait": 0.4,
+"to": Vector2(600, 0),
+"time": 2.1
+}, {
+"wait": 0.15,
+"to": Vector2(600, 96),
+"time": 0.5,
+"hide": true
+}])
+fire_with = NodePath("../Decoy")
+chain_delay = 0.25
+crush = false
+behind_terrain = true
+trap_id = &"l010_s04_stem"
+
+[node name="Decoy" type="Node2D" parent="."]
+script = ExtResource("5")
+pad_pos = Vector2(288, 588)
+steps = Array[Dictionary]([{
+"on": "bounce",
+"wait": 5.5,
+"hide": true
+}])
+look = 1
+ride = NodePath("../Stem")
+trap_id = &"l010_s04_decoy"
+
+[node name="Door" type="Node2D" parent="."]
+script = ExtResource("6")
+anchors = Array[Vector2]([Vector2(1176, 720), Vector2(1176, 576)])
+triggers = []
+hop_arcs = [0]
+hop_times = [0.3]
+fire_with = NodePath("../Stem")
+fire_signal = &"step_started"
+fire_count = 3
+trap_id = &"l010_s04_door"
+
+[node name="Lip" type="Node2D" parent="."]
+script = ExtResource("7")
+segment_rect = Rect2(1056, 576, 48, 144)
+shake_time = 0.2
+trigger_rect = Rect2(1056, 552, 48, 24)
+zone_require = 4
+trap_id = &"l010_s04_lip"

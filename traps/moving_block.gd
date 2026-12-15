@@ -52,6 +52,9 @@ extends TrapBase
 @export var switch_steps: Array[Dictionary] = []
 @export var switch_loop := false
 @export var switch_with: NodePath
+## Phase 4.2 (010·2 A1): standing on the block (riding its top) for stand_time s without a break
+## switches it (switch_steps, as if switch_rect were entered); stepping off resets the timer. 0 = off.
+@export var stand_time := 0.0
 ## Phase 4.2: draw the block behind the terrain (z 0), so it slides into a wall or a ledge and out of it
 ## (006·2's wrapping row, 006·3's layers that come out of the shaft walls).
 @export var behind_terrain := false
@@ -76,6 +79,7 @@ var _seq_loop := false
 var is_switched := false
 var _snapping := false
 var switch_count := 0
+var stood := 0.0                    ## Seconds Nib has stood on the block without a break.
 var size_now := Vector2.ZERO:       ## Current size (tweened by "size" steps).
 	set = _set_size
 
@@ -133,6 +137,7 @@ func _restore() -> void:
 	_seq_loop = loop
 	is_switched = false
 	size_now = block_rect.size
+	stood = 0.0
 
 
 ## Memory: the rail the block rides, through its centre at every stop, drawn behind the block.
@@ -169,6 +174,18 @@ func _on_hold(_p: Player, i: int) -> void:
 	if _waiting_hold == i:
 		_waiting_hold = -1
 		_continue(_step)
+
+
+func _physics_process(delta: float) -> void:
+	if stand_time <= 0.0 or is_switched or not enabled or _hidden or body == null:
+		return
+	var p := _player()
+	if p and _is_riding(p):
+		stood += delta
+		if stood >= stand_time - 0.0001:
+			switch_now()
+	else:
+		stood = 0.0
 
 
 ## Phase 4.2: stop the running sequence where the block is and run switch_steps (once per life).

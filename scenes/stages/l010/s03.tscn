@@ -1,0 +1,82 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/falling_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="6"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="7"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l010_s03"
+spawn_point = Vector2(96, 192)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 192, 576, 48), Rect2(720, 192, 432, 48), Rect2(144, 384, 1104, 48), Rect2(144, 432, 24, 96), Rect2(144, 576, 1104, 144)])
+
+[node name="Bed" type="Node2D" parent="."]
+position = Vector2(1080, 561)
+script = ExtResource("3")
+count = 7
+tall = true
+visual_hazard = true
+
+[node name="Chunk" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(624, 192, 96, 48)
+land_y = 384
+trigger_rect = Rect2(624, 288, 96, 96)
+zone_require = 1
+shake_time = 0
+trigger_delay = 0.35
+solid_after = true
+stone = false
+trap_id = &"l010_s03_chunk"
+
+[node name="Land" type="Node2D" parent="."]
+script = ExtResource("5")
+segment_rect = Rect2(48, 576, 96, 144)
+shake_time = 0.3
+trigger_rect = Rect2(48, 552, 96, 24)
+zone_require = 4
+trap_id = &"l010_s03_land"
+
+[node name="Door" type="Node2D" parent="."]
+script = ExtResource("6")
+anchors = Array[Vector2]([Vector2(600, 576), Vector2(1104, 576)])
+triggers = Array[Rect2]([Rect2(360, 480, 24, 96)])
+hop_arcs = [0]
+hop_times = [3.36]
+hop_open = [true]
+trap_id = &"l010_s03_door"
+
+[node name="Bump" type="Node2D" parent="."]
+script = ExtResource("7")
+spikes_pos = Vector2(456, 561)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+trigger_rect = Rect2(360, 480, 24, 96)
+trap_id = &"l010_s03_bump"
+
+[node name="Bump2" type="Node2D" parent="."]
+script = ExtResource("7")
+spikes_pos = Vector2(720, 561)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+trigger_rect = Rect2(504, 552, 120, 24)
+zone_require = 4
+trigger_delay = 0.3
+armed_by = NodePath("../Bump")
+trap_id = &"l010_s03_bump2"

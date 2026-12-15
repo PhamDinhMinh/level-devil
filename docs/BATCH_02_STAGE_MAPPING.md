@@ -1481,3 +1481,92 @@ declared D4 / D6 / D5 / D5 / D5.
   cannot cross;
 - 009·5: staying near the centre dies on the floor spikes (A1); a skipped tiny dome cannot enter the hole; walking
   into the last dome is crushed (A2).
+
+### Level 010 (implemented 2026-12-15)
+
+Same rule as Levels 006–009: only a skip, an impossible timing or broken logic was changed. All 19 RETAINED and 11
+ADDED items of Level 010 are in the game (spec `tools/levels/batch02/l010.py`); none was dropped or replaced, and
+no hint was added. Every door, real or fake, is the official door art.
+
+> **Count note.** The spec header said "RETAINED 20"; the stage tables give 19 (5 + 4 + 3 + 3 + 4) and the audit
+> below finds 19. The Design Gate summary row also says 19 / 11. The header is corrected; nothing is missing.
+
+**R-ID audit (19 / 19 present):**
+
+| R-ID | Reference trap | Implemented as | Values in the spec |
+|---|---|---|---|
+| 010·1 R1 | On approach the door slides away; spikes pop where it stood | `Door` `moving_exit` 600 → 840 (zone x 528, slide 0.35 s); `SetA` at x 576–624 | event-driven |
+| 010·1 R2 | The same a second time | 840 → 1080 (zone x 768); `SetB` at x 816–864 | — |
+| 010·1 R3 | Jumping toward the door pops spikes where Nib lands | `LandA` (x 696–744) / `LandB` (x 936–984), LANDED + 0.2 s on the island in front | land, jump |
+| 010·1 R4 | The door sinks and comes up by the spawn | 1080 → 192, arc −300 (under the floor, drawn behind the terrain), 0.4 s (zone x 1008) | — |
+| 010·1 R5 | A spike pair creeps after Nib on the way back | `Creeper` 2 spikes from x 1128 to x 240 | — |
+| 010·2 R1 | A spike field with one pad | `Field` x 324–1164; `P1` 72 × 24 stone at x 384 | — |
+| 010·2 R2 | Each landing shows the next pad | `P2–P5` `start_hidden`, shown on the previous pad's landing; pitch 168, gaps 96 | — |
+| 010·2 R3 | The far door goes; the real door appears on the safe floor | `Door` 1212 → 96 on the landing on P5 (under the floor, 0.6 s) | — |
+| 010·2 R4 | The pads sink in order; hop back quickly | wave P5 → P1 from +0.3 s, 0.62 s apart, 0.4 s each | see finding |
+| 010·3 R1 | A descending zigzag | floors y 192 / 384 / 576 (144 clear), drops right then left | — |
+| 010·3 R2 | The door slides toward a spike bed as Nib comes | `Door` 600 → 1104 at 150 pt/s (zone x 360), open while it slides (`hop_open`); `Bed` x 1080–1248 | catchable to ≈ x 1083 |
+| 010·3 R3 | A bump pops in front of Nib | `Bump` 2 spikes at x 456 (zone x 360) | — |
+| 010·4 R1 | A room with no floor | `Pit` spikes x 192–1056 on a floor 48 pt lower | — |
+| 010·4 R2 | A decoy door on a stem bounces Nib and slides to the ledge | `Decoy` `spring_trap` look DOOR riding the stone `Stem` (x 288 → 888), starts 0.25 s after the first bounce | bounce every 0.8 s |
+| 010·4 R3 | At the end the real door appears on the ledge and the decoy falls | `Door` rises at x 1176 on the Stem's 3rd step (`fire_count` 3); Stem + Decoy sink | — |
+| 010·5 R1 | Nib is walled in | pocket x 48–168, 96 deep | — |
+| 010·5 R2 | The door copies Nib's input | `Door` `puppet_door` at x 1176, `start_active` | — |
+| 010·5 R3 | A gap, a bump and a pit that opens near Nib | gap x 1200–1248; `Bump` x 672–720; `PitLid` x 216–312 on the door's mark x 528, +0.2 s | — |
+| 010·5 R4 | Steer the door to Nib | the door drops 96 pt into the pocket | — |
+
+**ADDED (11 / 11):** 010·1 A1 fourth anchor (x 96) + `SetW` x 168–216 (zone x 240), A2 `Creeper` 260 pt/s after
+0.6 s; 010·2 A1 `stand_time` 1.0 s on every pad, A2 `Edge` x 240–288, LANDED + 0.25 s (armed by the door);
+010·3 A1 `Chunk` (terrain, falls 0.35 s after Nib is under it), A2 `Land` x 48–144 (0.3 s), A3 `Bump2` x 720
+(0.3 s after the landing past `Bump`); 010·4 A1 0.4 s pause half-way, A2 `Lip` x 1056–1104 (0.2 s); 010·5 A1
+`speed_k` 1.25, A2 `Late` 2 spikes at x 456, 0.3 s after the door clears the bump.
+
+**Engine extensions (reuse first, each with a Suite 30 test):**
+- MovingExit `hop_arcs` / `hop_times` / `hop_open` (per hop: a dip under the floor, its own time, open while it
+  slides);
+- MovingBlock `stand_time` (stand on the block that long without a break → `switch_steps`; leaving resets);
+- PuppetDoor `marks` + `passed` signal (traps chain on the door's place); `start_active` now stays BEFORE until
+  the first input (the shared reset contract: every trap is BEFORE after a reset);
+- validator: an open last slide counts as caught where it starts; a PuppetDoor is an exit with a place check and
+  no route check; a decoy door (SpringTrap look DOOR) is a spring for the static estimate;
+- trace tool prints the puppet door's place.
+
+| Stage | Finding at implementation | Change |
+|---|---|---|
+| 010·1 R1–R3 | A 3-tooth (72 pt) set leaves ≈ 4 f per take-off (105 pt reach − 72 − the hurtbox), under the D5 floor (6 f) | Sets of 2 teeth (48 pt), still at the door's old spot; islands of 72 pt between strips (rule ≥ 48); narrowest take-off 7 f |
+| 010·2 R4 | 0.45 s per pad needs 373 pt/s over a 168 pt pitch; Nib runs 244 pt/s (≥ 0.69 s a pad): impossible | 0.62 s per pad, the tightest wave that can be run (pitch and gaps kept); the take-off from P1 has ≈ 9 f; a 12 f pause on P5 is caught |
+| 010·2 R1 | A pad 28 pt above the floor was out of reach across the 96 pt gap | The pads stand in the field (top 552, 24 tall) and sink behind the terrain; the field starts at x 324 so the first take-off has 8 f |
+| 010·3 A2 | Steering right during the drop landed past `Land` (skip) | A terrain lip under floor 2's end (x 144–168, y 432–528): the drop lands on `Land` |
+| 010·3 R2 | MovingExit closed the door during a hop, so a sliding door could not be caught | `hop_open` |
+| 010·4 R2–R3 | The bounce rhythm is fixed (0.8 s); the 7th bounce (5.6 s) came after the slide ended | The decoy holds 0.15 s at x 888 and sinks: the leap is made from the 6th bounce (4.8 s, decoy at ≈ 881) and lands on `Lip` (≈ x 1050–1100); a 7th bounce finds no door |
+| 010·4 R2 | A door top 48 pt above the start ledge was out of reach | Pit floor y 624, decoy top 540 (36 pt above the ledge) |
+| 010·5 R3 / A2 | `PitLid` and `Late` follow the door, not Nib | PuppetDoor `marks` (x 656, x 528) |
+| 010·5 | `start_active` left the door TRIGGERED after a reset | BEFORE until the first input (the door still copies from the start) |
+| 008 regression | — | see Level 009 (fire_count fix) |
+
+**Pars** (bot clears 7.72 / 8.05 / 13.02 / 7.00 / 5.20 s): 9.0 / 10.0 / 15.0 / 9.0 / 6.0 s.
+
+**Narrowest windows:** 010·1 7 f (every take-off 7–11 f), 010·2 8 f, 010·3 9 f (the door is still caught after a
+20 f pause, not after 40 f), 010·4 9 f (first jump; the leap from the 6th bounce works from decoy x 853 to 909),
+010·5 bump ≈ 9 f, late spikes 12 f, pit ≈ 9 f (frame windows, the route is timed by the door). Every one meets
+its tier floor (D5 6 f, D6 5 f). Estimates D6 / D6 / D5 / D5 / D4 for declared D5 / D5 / D5 / D6 / D6: the
+estimator reads 010·4 and 010·5 low because their routes are timed by bounces and by the door, not by `to`
+points.
+
+**Checks:**
+- validator: 10 levels, 50 stages, 0 errors, 0 warnings;
+- `--level=010`: 391 tests, 6915 checks, 0 failed; Suite 30 35 / 35;
+- `--level=001-010`: 395 tests, 9965 checks, 0 failed (frozen 001–005 unchanged);
+- OPPO: **pending** (the phone is off adb); replays run at the end-of-batch device QA;
+- Pencil board 60.10: **pending** (sync after the device QA; the owner saves with Cmd+S).
+
+**Skip check (bot attempts, each must fail):**
+- 010·1: a held run dies at `SetA`; walking on after a landing dies on `LandA`; a 30 f pause before the way back
+  is caught by the creeper;
+- 010·2: a 1.0 s stand (50 f pause + the walk) sinks the pad, and Nib falls on the way back; a 12 f pause on P5 is
+  caught by the wave; stopping on the safe floor after the return dies on `Edge`; the far ledge is a dead end;
+- 010·3: a 20 f pause under `Chunk` is crushed; a 24 f pause on `Land` falls; a 40 f pause before the bumps loses
+  the door to the bed; the drop cannot be steered past `Land`;
+- 010·4: a pause on the lip falls; a 7th bounce falls into the pit;
+- 010·5: holding right walks the door into the gap; no jump at `Late` or at the pit breaks the door; jumping
+  before `Late` pops lands the door on it.

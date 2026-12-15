@@ -189,8 +189,13 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 		if h.grow(6).has_point(sp - Vector2(0, 6)):
 			_add(n, sid, "SPAWN_HAZARD", ERROR, "static spikes within 6 pt of spawn")
 	# Exits
-	if g.exits.is_empty():
-		_add(n, sid, "EXIT_MISSING", ERROR, "no ExitDoor / MovingExit")
+	if g.exits.is_empty() and g.puppet_exits.is_empty():
+		_add(n, sid, "EXIT_MISSING", ERROR, "no ExitDoor / MovingExit / PuppetDoor")
+	for e in g.puppet_exits:
+		if not world.has_point(e - Vector2(0, 1)):
+			_add(n, sid, "EXIT_OUT_OF_BOUNDS", ERROR, "puppet door %s outside the world" % e)
+		elif not g.supported(e):
+			_add(n, sid, "EXIT_NO_GROUND", ERROR, "puppet door %s is not standing on a surface" % e)
 	for e in g.exits:
 		if _under_hud(Rect2(e.x - 13, e.y - 40, 26, 40), embers):
 			_add(n, sid, "EXIT_UNDER_HUD", ERROR, "the HUD covers the exit door at %s" % e)

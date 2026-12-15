@@ -775,6 +775,83 @@ func test_validator_spring_launch_and_body_reach() -> void:
 	check(not g2.reachable(Vector2(900, 576), Vector2(260, 336), s.player.tuning), "without the reach rect the stems are out of reach")
 
 
+## ---- Level 010 extensions --------------------------------------------------------------------
+
+func test_moving_block_stand_time_sinks_only_after_an_unbroken_stand() -> void:
+	# 010·2 A1: standing on a pad 1.0 s without a break sinks it; leaving (a jump) resets the timer.
+	var b := _block(Rect2(300, 264, 96, 24), [])
+	b.stand_time = 1.0
+	b.switch_steps = [{"to": Vector2(0, 24), "time": 0.2, "hide": true}] as Array[Dictionary]
+	var s := await _stage([b], FLOOR, Vector2(348, 264))
+	await wait_grounded(s.player)
+	await seconds(0.6)
+	check(not b.is_switched and b.stood > 0.5, "0.6 s on the pad: still up, timer running", b.stood)
+	press("jump")
+	await frames(4)
+	release("jump")
+	await wait_grounded(s.player)
+	await frames(2)
+	check(b.stood < 0.2, "a jump off the pad resets the timer", b.stood)
+	await seconds(0.6)
+	check(not b.is_switched, "0.6 s after the landing: still up (the earlier stand does not count)")
+	await seconds(0.6)
+	check(b.is_switched, "1.0 s without a break: the pad switches (sinks)")
+	await seconds(0.4)
+	check(b._hidden, "sunk and gone")
+	s.restart()
+	await frames(3)
+	check(not b.is_switched and not b._hidden and b.stood < 0.1, "restart: up again, timer cleared", b.stood)
+
+
+func test_moving_exit_per_hop_arc_time_and_open_slide() -> void:
+	# 010·1 R4 (a dip under the floor), 010·3 R2 (an open slide Nib can catch).
+	var me := MovingExit.new()
+	me.anchors = [Vector2(300, 288), Vector2(600, 288), Vector2(150, 288)] as Array[Vector2]
+	me.triggers = [] as Array[Rect2]
+	me.hop_arcs = [0.0, -200.0] as Array[float]
+	me.hop_times = [0.5, 0.3] as Array[float]
+	me.hop_open = [true] as Array[bool]
+	var s := await _stage([me], FLOOR, Vector2(1100, 288))
+	me.fire(null)
+	await seconds(0.25)
+	check(me.hopping and me.door.enabled, "an open slide stays enterable while it moves")
+	near(me.door.position.y, 288.0, 0.5, "arc 0: a flat slide")
+	check(me.door.position.x > 360.0 and me.door.position.x < 540.0, "half-way along", me.door.position.x)
+	await seconds(0.35)
+	near(me.door.position.x, 600.0, 0.5, "hop 0 took its own time (0.5 s)")
+	me._on_trigger(null)
+	await seconds(0.15)
+	check(not me.door.enabled, "a hop without hop_open is closed")
+	check(me.door.position.y > 330.0, "a negative arc dips under the floor", me.door.position.y)
+	await seconds(0.25)
+	near(me.door.position.x, 150.0, 0.5, "hop 1 done in 0.3 s")
+	check(me.door.enabled, "open again at its anchor")
+	s.restart()
+	await frames(3)
+	near(me.door.position.x, 300.0, 0.5, "restart: back at anchor 0")
+
+
+func test_validator_open_slide_puppet_and_decoy_door() -> void:
+	var me := MovingExit.new()
+	me.anchors = [Vector2(600, 288), Vector2(1104, 288)] as Array[Vector2]
+	me.triggers = [] as Array[Rect2]
+	me.hop_open = [true] as Array[bool]
+	var s := await _stage([me], FLOOR, Vector2(100, 288))
+	eq(StageGeometry.from_stage(s).exits, [Vector2(600, 288)] as Array[Vector2], "an open last slide is caught where it starts")
+	me.hop_open = [] as Array[bool]
+	eq(StageGeometry.from_stage(s).exits, [Vector2(1104, 288)] as Array[Vector2], "a closed hop: the final anchor")
+	var pd := PuppetDoor.new()
+	pd.door_feet = Vector2(900, 288)
+	var s2 := await _stage([pd], FLOOR, Vector2(100, 288))
+	var g2 := StageGeometry.from_stage(s2)
+	check(g2.exits.is_empty() and g2.puppet_exits.size() == 1 and g2.puppet_exits[0] == Vector2(900, 288), "a puppet door is an exit without a route check", g2.puppet_exits)
+	var sp := SpringTrap.new()
+	sp.look = SpringTrap.Look.DOOR
+	sp.pad_pos = Vector2(400, 288)
+	var rs := sp.spring_rects()
+	check(rs.size() == 1 and rs[0].size == SpringTrap.DOOR_SIZE, "a decoy door is a spring for the static estimate", rs)
+
+
 ## ---- PuppetDoor -----------------------------------------------------------------------------
 
 func test_puppet_door_copies_input_and_can_be_entered() -> void:
@@ -785,12 +862,13 @@ func test_puppet_door_copies_input_and_can_be_entered() -> void:
 	s.cleared.connect(func(_s: Stage) -> void: cleared[0] = true)
 	await wait_grounded(s.player)
 	await frames(3)
-	eq(pd.state, TrapBase.State.TRIGGERED, "start_active: copying from the start")
+	eq(pd.state, TrapBase.State.BEFORE, "start_active: BEFORE until the first input (clean reset)")
 	var dx0 := pd.feet().x
 	var px0 := s.player.global_position.x
 	hold_dir(-1)
 	await seconds(0.5)
 	hold_dir(0)
+	eq(pd.state, TrapBase.State.TRIGGERED, "start_active: the first input fires it")
 	near(pd.feet().x - dx0, s.player.global_position.x - px0, 2.0, "the door moves with Nib, same speed")
 	press("jump")
 	await frames(3)
@@ -838,6 +916,47 @@ func test_puppet_door_hazard_and_fall_kill_the_run() -> void:
 	hold_dir(0)
 	eq(causes, [&"door"], "a door that falls off the world kills Nib too")
 	await _contract(s, pd, 0.1, "puppet_door")
+
+
+func test_puppet_door_marks_chain_other_traps() -> void:
+	# 010·5: traps follow the door's place (a mark it crosses), in the order of the crossings.
+	var pd := PuppetDoor.new()
+	pd.name = "Door"
+	pd.door_feet = Vector2(900, 288)
+	pd.marks = [800.0, 600.0] as Array[float]
+	var first := _block(Rect2(200, 100, 48, 24), [{"to": Vector2(0, -20), "time": 0.2}])
+	first.name = "First"
+	first.fire_with = NodePath("../Door")
+	first.fire_signal = &"passed"
+	var second := _block(Rect2(300, 100, 48, 24), [{"to": Vector2(0, -20), "time": 0.2}])
+	second.name = "Second"
+	second.fire_with = NodePath("../Door")
+	second.fire_signal = &"passed"
+	second.fire_count = 2
+	var s := await _stage([pd, first, second], FLOOR, Vector2(1100, 288))
+	var hits: Array = []
+	pd.passed.connect(func(_t: PuppetDoor, i: int) -> void: hits.append(i))
+	await wait_grounded(s.player)
+	await until(func() -> bool:
+		hold_dir(-1)
+		return pd.feet().x < 780.0, 120)
+	hold_dir(0)
+	eq(hits, [0], "the first mark is passed once")
+	check(first.state != TrapBase.State.BEFORE and second.state == TrapBase.State.BEFORE, "fire_count 1 fires on the first crossing; 2 waits")
+	await until(func() -> bool:
+		hold_dir(-1)
+		return pd.feet().x < 580.0, 120)
+	hold_dir(0)
+	eq(hits, [0, 1], "the second mark")
+	check(second.state != TrapBase.State.BEFORE, "fire_count 2 fires on the second crossing")
+	s.restart()
+	await frames(3)
+	hits.clear()
+	await until(func() -> bool:
+		hold_dir(-1)
+		return pd.feet().x < 780.0, 120)
+	hold_dir(0)
+	eq(hits, [0], "restart re-arms the marks")
 
 
 ## ---- Catalogue -------------------------------------------------------------------------------

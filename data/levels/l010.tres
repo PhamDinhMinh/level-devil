@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l010_s01"
+index = 1
+name_key = "stage.l010.s01"
+scene = "res://scenes/stages/l010/s01.tscn"
+spawn = Vector2(300, 576)
+difficulty = 5
+teaching_goal = "Jump every set the door leaves behind, never stop after a landing, and outrun the creeper back."
+mechanic = &"moving_exit"
+tags = PackedStringArray("exit", "relocate", "spikes", "hidden", "chase", "keep_moving", "backtrack", "first_contact")
+par_time_s = 9
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("dir r", "to 543", "jump 20", "aim 648", "dir r", "to 664", "jump 20", "aim 766", "dir r", "to 784", "jump 20", "aim 880", "dir r", "to 900", "jump 20", "aim 1030", "dir r", "to 1040", "dir l", "to 1016", "jump 20", "aim 912", "dir l", "to 894", "jump 20", "aim 792", "dir l", "to 772", "jump 20", "aim 672", "dir l", "to 652", "jump 20", "aim 540", "dir l", "to 262", "jump 20", "aim 140", "dir l", "to 96")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l010_s02"
+index = 2
+name_key = "stage.l010.s02"
+scene = "res://scenes/stages/l010/s02.tscn"
+spawn = Vector2(150, 576)
+difficulty = 5
+teaching_goal = "Hop out on each new pad without stopping, then hop straight back as the pads sink."
+mechanic = &"moving_block"
+tags = PackedStringArray("exit", "relocate", "platform", "drop", "keep_moving", "backtrack", "hidden", "timing")
+par_time_s = 10
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("dir r", "to 296", "jump 20", "aim 410", "dir r", "to 450", "jump 20", "aim 578", "dir r", "to 618", "jump 20", "aim 746", "dir r", "to 786", "jump 20", "aim 914", "dir r", "to 954", "jump 20", "aim 1080", "dir l", "to 1064", "jump 20", "aim 920", "dir l", "to 896", "jump 20", "aim 752", "dir l", "to 728", "jump 20", "aim 584", "dir l", "to 560", "jump 20", "aim 416", "dir l", "to 392", "jump 20", "aim 250", "dir l", "to 96")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l010_s03"
+index = 3
+name_key = "stage.l010.s03"
+scene = "res://scenes/stages/l010/s03.tscn"
+spawn = Vector2(96, 192)
+difficulty = 5
+teaching_goal = "Run the zigzag without stopping, jump both bumps and catch the door before the spikes."
+mechanic = &"moving_exit"
+tags = PackedStringArray("exit", "relocate", "chase", "ceiling", "drop", "floor", "spikes", "hidden", "keep_moving")
+par_time_s = 15
+expected_deaths = Vector2i(2, 4)
+solution = PackedStringArray("dir r", "to 1200", "dir l", "to 128", "dir r", "to 436", "jump 20", "grounded", "to 700", "jump 20", "grounded", "to 1060")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l010_s04"
+index = 4
+name_key = "stage.l010.s04"
+scene = "res://scenes/stages/l010/s04.tscn"
+spawn = Vector2(96, 576)
+difficulty = 6
+teaching_goal = "Ride the decoy door by bouncing on it, re-time at its pause, and leap to the ledge as it sinks."
+mechanic = &"spring_trap"
+tags = PackedStringArray("exit", "fake", "spring", "launch", "timing", "floor", "drop", "keep_moving")
+par_time_s = 9
+expected_deaths = Vector2i(3, 6)
+solution = PackedStringArray("dir r", "to 186", "jump 20", "aim 288", "aim 361", "aim 470", "aim 578", "aim 629", "aim 743", "aim 890", "dir r", "to 1176")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l010_s05"
+index = 5
+name_key = "stage.l010.s05"
+scene = "res://scenes/stages/l010/s05.tscn"
+spawn = Vector2(96, 576)
+difficulty = 6
+teaching_goal = "The door copies you: steer it left over the bump, the late spikes and the pit into your pocket."
+mechanic = &"puppet_door"
+tags = PackedStringArray("exit", "puppet", "controls", "spikes", "hidden", "floor", "drop", "timing", "finale")
+par_time_s = 6
+expected_deaths = Vector2i(3, 6)
+solution = PackedStringArray("dir l", "wait 82", "jump 20", "wait 24", "jump 20", "wait 26", "jump 20", "wait 120", "clear")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 10
+world = 1
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l010"
+teaching_goal = "The door lies: it runs, it hides, it fakes itself, and at last it follows you."
+tags = PackedStringArray("exit", "fake", "relocate", "sequence")

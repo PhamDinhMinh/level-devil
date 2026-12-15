@@ -14,6 +14,7 @@ var spring_launch := {}               ## Spring rect → its own launch speed (S
 var hazards: Array[Rect2] = []        ## Always-live hazards (static Spikes).
 var warps: Array = []                  ## [tile Rect2, exit feet Vector2] of every teleport tile position.
 var exits: Array[Vector2] = []        ## Door feet points the player must reach (final anchors).
+var puppet_exits: Array[Vector2] = []  ## PuppetDoor feet (the door comes to Nib; no route check).
 var traps: Array[TrapBase] = []
 var triggers: Array[Rect2] = []
 var jump_scale_max := 1.0          ## Strongest jump a ControlRule can grant here (L005 spring lines).
@@ -77,8 +78,17 @@ func _walk(n: Node, origin: Vector2) -> void:
 				carries.append([Rect2(stops[k - 1].position + o, stops[k - 1].size), Rect2(stops[k].position + o, stops[k].size)])
 			if t is MovingExit:
 				var me := t as MovingExit
-				exits.append(me.anchors[me.anchors.size() - 1] + me.position + o)
+				var last := me.anchors.size() - 1
+				# 010·3: a last hop that stays open (hop_open) can be caught as it starts.
+				if last >= 1 and last - 1 < me.hop_open.size() and me.hop_open[last - 1]:
+					last -= 1
+				exits.append(me.anchors[last] + me.position + o)
 				continue          # its ExitDoor child is created in _build (not present here)
+			if t is PuppetDoor:
+				# 010·5: the door copies Nib's input and is steered to him; it is an exit that is not
+				# reached by a jump path (the validator checks its place, not a route).
+				puppet_exits.append((t as PuppetDoor).door_feet + t.position + o)
+				continue
 		elif c is ExitDoor:
 			exits.append((c as Node2D).position + o)
 			continue

@@ -270,8 +270,7 @@ func carry_stops() -> Array[Rect2]:
 ## the same shifted by each stop of the block it rides.
 func _pad_path() -> Array[Rect2]:
 	var out: Array[Rect2] = []
-	if look == Look.DOOR:
-		return out
+	var sz := DOOR_SIZE if look == Look.DOOR else SPRING_SIZE   # 010·4: a decoy door bounces too
 	var offs: Array[Vector2] = []
 	var off := Vector2.ZERO
 	var hidden := start_hidden
@@ -296,7 +295,7 @@ func _pad_path() -> Array[Rect2]:
 				rides.append(d)
 	for d in rides:
 		for o in offs:
-			out.append(Rect2(pad_pos + o + d + position - Vector2(SPRING_SIZE.x / 2.0, SPRING_SIZE.y), SPRING_SIZE))
+			out.append(Rect2(pad_pos + o + d + position - Vector2(sz.x / 2.0, sz.y), sz))
 	return out
 
 

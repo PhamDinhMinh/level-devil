@@ -17,8 +17,13 @@ const SIZE := Vector2(30, 48)
 @export var mirror_x := false
 @export var kill_y := 420.0
 @export var speed_k := 1.0                          ## × the player's run speed.
+## Phase 4.2 (010·5): x lines (stage-local) the door's feet cross; each emits passed(self, i) once per
+## life, the first time the door crosses it (either way), so other traps can chain on the door's place
+## (fire_with this door, fire_signal "passed", fire_count = the order of the crossing).
+@export var marks: Array[float] = []
 
 signal broken(trap: PuppetDoor, cause: StringName)
+signal passed(trap: PuppetDoor, index: int)
 
 var body: CharacterBody2D
 var door: ExitDoor
@@ -26,6 +31,7 @@ var hurt: Area2D
 var broken_count := 0
 var _jump_held := false
 var _air_frames := 0
+var _marks_hit: Array[bool] = []
 
 
 func _build() -> void:
@@ -67,9 +73,9 @@ func _restore() -> void:
 	door.enabled = true
 	_jump_held = false
 	_air_frames = 0
+	_marks_hit.resize(marks.size())
+	_marks_hit.fill(false)
 	body.visible = true
-	if start_active:
-		_set_state.call_deferred(State.TRIGGERED)
 
 
 func reset() -> void:
@@ -87,7 +93,10 @@ func feet() -> Vector2:
 
 
 func _physics_process(delta: float) -> void:
-	if state != State.TRIGGERED or not enabled:
+	# start_active: copying from the start, but the trap stays BEFORE (a clean reset) until the first
+	# input that moves the door, which fires it.
+	var copying := state == State.TRIGGERED or (start_active and state == State.BEFORE)
+	if not copying or not enabled:
 		return
 	var p := stage_player()
 	if p == null:
@@ -95,6 +104,10 @@ func _physics_process(delta: float) -> void:
 	var t := p.tuning
 	var live := p.is_active() and p.input_enabled
 	var axis := Input.get_axis("move_left", "move_right") if live else 0.0
+	if state == State.BEFORE and live and (axis != 0.0 or Input.is_action_pressed("jump")):
+		trigger_count += 1
+		_set_state(State.TRIGGERED)
+		triggered.emit(self)
 	if mirror_x:
 		axis = -axis
 	body.velocity.x = axis * t.run_speed * speed_k
@@ -108,7 +121,9 @@ func _physics_process(delta: float) -> void:
 		body.velocity.y *= t.jump_cut            # same variable height as Nib
 	_jump_held = jump
 	body.velocity.y = minf(body.velocity.y + t.gravity * delta, t.max_fall_speed)
+	var x0 := body.position.x
 	body.move_and_slide()
+	_check_marks(x0, body.position.x)
 	if body.is_on_floor() and body.velocity.y > 0.0:
 		body.velocity.y = 0.0
 	if not p.is_active():
@@ -120,6 +135,16 @@ func _physics_process(delta: float) -> void:
 		if a is Hazard and a.active:
 			_break(p, &"door_hazard")
 			return
+
+
+func _check_marks(x0: float, x1: float) -> void:
+	for i in marks.size():
+		if _marks_hit[i]:
+			continue
+		var m := marks[i]
+		if (x0 > m and x1 <= m) or (x0 < m and x1 >= m):
+			_marks_hit[i] = true
+			passed.emit(self, i)
 
 
 func _break(p: Player, cause: StringName) -> void:

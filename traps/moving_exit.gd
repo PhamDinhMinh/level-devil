@@ -7,6 +7,14 @@ extends TrapBase
 @export var triggers: Array[Rect2] = [Rect2(552, 192, 48, 96), Rect2(742, 120, 48, 96)]
 @export var hop_time := 0.35
 @export var arc_height := 60.0
+## Phase 4.2 (010): per-hop overrides, index = hop number (missing or < 0 → the defaults above). A
+## negative arc dips the door below the floor (it is drawn behind the terrain): "sinks and comes up
+## somewhere else" (L10 S1 R4); a slide is an arc of 0.
+@export var hop_arcs: Array[float] = []
+@export var hop_times: Array[float] = []
+## Per hop: true = the door stays open while it moves, so Nib can catch it (010·3 R2: the door runs for
+## the spike bed); default false (the door cannot be entered mid-hop).
+@export var hop_open: Array[bool] = []
 
 var door: ExitDoor
 var hop_index := 0
@@ -65,16 +73,18 @@ func _on_trigger(player: Player) -> void:
 
 func _hop() -> void:
 	hopping = true
-	door.enabled = false
+	door.enabled = hop_index < hop_open.size() and hop_open[hop_index]
 	_cue("trap")
 	var from: Vector2 = anchors[hop_index]
 	var to: Vector2 = anchors[hop_index + 1]
-	var peak := minf(from.y, to.y) - arc_height
+	var arc := hop_arcs[hop_index] if hop_index < hop_arcs.size() else arc_height
+	var dur := hop_times[hop_index] if hop_index < hop_times.size() and hop_times[hop_index] >= 0.0 else hop_time
+	var peak := (minf(from.y, to.y) - arc) if arc >= 0.0 else (maxf(from.y, to.y) - arc)
 	var t := _tween()
 	t.tween_method(func(k: float) -> void:
 		var x := lerpf(from.x, to.x, k)
 		var y := (1.0 - k) * (1.0 - k) * from.y + 2.0 * (1.0 - k) * k * peak + k * k * to.y
-		door.position = Vector2(x, y), 0.0, 1.0, hop_time)
+		door.position = Vector2(x, y), 0.0, 1.0, maxf(0.01, dur))
 	t.tween_callback(func() -> void:
 		hop_index += 1
 		hopping = false
