@@ -668,3 +668,213 @@ kept, not lengthened).
 **Engine needs:** `teleporter`, `collapsing_floor`. **Small extension at implementation:** a step event that
 waits for another trap's signal (`on: "signal"` with a source path), so H can advance on the other tiles' `used`
 signals. Today `on` covers only `now`, `approach` and this tile's own `use`.
+
+---
+
+## Level 009 · Size Domes (reference L9 "your body changes size")
+
+The reference rule (corrected by U8a–U8d and U10): domes on floors and ceilings change Nib's body on touch. Most
+changes are gradual: they start after a short delay, then grow steadily. Some changes are timed, and none slows
+the fall. Every dome is a `body_dome` with the same translucent look. Death or Restart always resets the form.
+
+Forms used (Player collider 24 × 36 pt):
+
+| Form | Body | Used in |
+|---|---|---|
+| TALL | 24 × 72 | 009·1, 009·2 |
+| TINY | 12 × 9 (jump ≈ 34) | 009·1, 009·2, 009·5 |
+| THIN | 12 × 36 | 009·3 |
+| WIDE | 216 × 36 | 009·3 |
+| VERY_WIDE | up to wall to wall | 009·4 |
+| WIDE_FLAT | ≈ 340 × 14 | 009·5 |
+
+Tiers (each ≥ the reference stage, inside the World 01 D4–D6 target):
+
+| Stage | 009·1 | 009·2 | 009·3 | 009·4 | 009·5 |
+|---|---|---|---|---|---|
+| Reference | D3 | D6 | D4 | D4 | D3 |
+| Ours | D4 | D6 | D5 | D5 | D5 |
+
+### 009·1 · Grow, Shrink
+
+**Reference sources:**
+- reference L9 S1 (Claude, 3 attempts / 2 deaths);
+- research status: COMPLETE (growth starts ≈ 0.6 s after the touch, ≈ 45 pt/s).
+
+**Reference order:** R1 → R2 → R3 → R4 → Door
+**Our order:** R1 → R2 → R3 → A1 → A2 → R4 → Door
+
+Room note: the floor top is y 528, stepping down to 576 after the pit.
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | A floor dome makes Nib grow tall, starting late | `body_dome` TALL (x 144, `delay` 0.6, `grow_time` 0.8) | Nib grows from 36 to 72 at 45 pt/s | RETAINED |
+| R2 | Tall Nib dies on ceiling spikes, so run while still short | "Low" ceiling (x 240–432) with spikes, clearance 66 | At full run Nib leaves it at 1.13 s with a height of 60 (≈ 8 f of margin) | RETAINED |
+| R3 | A ceiling dome shrinks Nib very small: a pit's spikes go away and Nib fits under a column | `body_dome` TINY (ceiling, x 528, reached by tall Nib's jump only); `hidden_spikes` "PitSp" (inverse, retract) `fire_with` the dome; "Column" (x 816–912) with a 12 pt slit | — | RETAINED |
+| A1 | — | PitSp `wait` 1.5 s, rise again | Drop past the step-down at once | ADDED |
+| A2 | — | `moving_block` "Column" (terrain look), zone under it | Comes down 12 pt 0.5 s after tiny Nib enters (96 pt at 244 pt/s = 0.4 s) | ADDED |
+| R4 | A last floor dome would grow Nib from floor to ceiling into a spike block, so hop it | `body_dome` (`custom_scale` ×(1, 8)) under the spiked "Block" | Tiny's hop (≈ 34) clears the 24 pt dome | RETAINED |
+
+**Timing equivalence:** delay 0.6 s and ≈ 45 pt/s as measured.
+**Why ours is harder:** the tiny phase is timed twice.
+**Intended solution:**
+1. Walk right over the dome and keep running.
+2. Jump into the ceiling dome.
+3. Drop down the step and slip under the column without stopping.
+4. Hop the last dome.
+
+**Skip check:** normal Nib cannot reach the ceiling dome (its jump stops 12 pt short) and does not fit under the
+column; tall Nib cannot pass the column either.
+**Visual Trap Consistency:** all domes alike; the column and the ceilings are terrain; the spikes are the official
+art.
+**Engine needs:** `body_dome` (`custom_scale`), `hidden_spikes`, `moving_block`.
+
+### 009·2 · Strand
+
+**Reference sources:**
+- reference L9 S2 (user clear; Claude 18 runs, no clear);
+- U10 (big ≈ 0.9 s, tiny ≈ 1.2 s, hole ≈ 1.5 s, the platform rises);
+- research status: COMPLETE.
+
+**Reference order:** R1 → R2 → R3 → R4 → R5 → Door
+**Our order:** R1 → R2 → R3 → R4 → R5 + A1 → A2 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | Grow, then hit a ceiling dome and shrink to tiny | `body_dome` TALL (floor, x 120) → tall head meets `body_dome` TINY (ceiling, x 216, bottom 468) | Tall at ≈ 0.9 s, tiny at ≈ 1.2 s | RETAINED |
+| R2 | The shrink opens a hole by the start (death if waiting) and raises a platform across the pit, with gaps at both ends | `collapsing_floor` "Hole" (x 168–288) + `moving_block` "Platform" (x 336–864, stone), both `fire_with` the tiny form, the hole `chain_delay` 0.3 | Gaps of 48 pt at both ends | RETAINED |
+| R3 | Tiny Nib jumps very low, and the far dome cannot be avoided | `body_dome` "R" (48 pt tall, x 960) | Tiny's hop (≈ 34) cannot clear it | RETAINED |
+| R4 | The far dome makes Nib large; cross back over the platform while large | R = TALL, under the "Hood" (x 912–1032) with spikes, clearance 60 | Tall Nib under the hood dies: retreat left onto the platform during the 0.6 s delay | RETAINED |
+| R5 | An uncued timed revert to normal at ≈ 1.3 s; a normal jump clears the last gap | R `revert_after` 1.3; last gap x 1080–1152 (72 pt) | No cue (as in the reference) | RETAINED |
+| A1 | — | `collapse_wave` on the platform from its left end, `fire_with` R's `form_reverted` | Nib cannot wait far left; walk right as soon as the body is normal | ADDED |
+| A2 | — | `collapsing_floor` "Takeoff" (x 1032–1080, terrain look) | 0.3 s after Nib steps on it: run and jump in one motion | ADDED |
+
+**Timing equivalence:** U10 timings; revert 1.3 s.
+**Why ours is harder:** the reference already sits at D6. The additions take away the safe wait on the platform
+and the stop before the gap, but no window goes under the D6 floor (5 f); the smallest is 18 f.
+
+**Decision for review:** R5 stays uncued, as in the reference. A 0.3 s body flicker before the revert would be a
+state cue, not a route hint. The research flagged the blind deaths as this stage's weakness.
+
+**Intended solution:**
+1. Walk right: grow, shrink.
+2. Hop onto the platform and cross it.
+3. Touch the far dome and back off onto the platform at once.
+4. When Nib is normal again, run right under the hood and jump the last gap from its end.
+
+**Skip check:**
+- Tiny Nib cannot pass the far dome.
+- Tall Nib cannot stand under the hood.
+- The last gap needs a normal jump (tiny's reach is 6 pt short).
+
+**Visual Trap Consistency:** all domes alike; the platform is honest stone (the reference shows it as an object);
+the hole and the take-off edge are terrain.
+**Engine needs:** `body_dome` (`revert_after`, `form_reverted`), `collapsing_floor`, `collapse_wave`,
+`moving_block`.
+
+### 009·3 · Thin, then Wide
+
+**Reference sources:**
+- reference L9 S3 (user clear, Claude replay);
+- U8a (the crack);
+- U8b (the wide form);
+- research status: COMPLETE. The crack's trigger is a position (two runs agree on it, not on the time).
+
+**Reference order:** R1 → R2 → R3 → R4 → Door
+**Our order:** R1 (A2) → R2 → R3 (A1) → R4 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | An upper dome makes Nib tall and thin, so Nib can drop down a narrow shaft | `body_dome` THIN (x 864 on the upper floor); shaft 18 pt (x 462–480) against the divider | Normal Nib walks over the 18 pt shaft; thin (12 pt) falls in | RETAINED |
+| A2 | — | `moving_block` "Lid" over the shaft, `wait` 1.5 s after the form completes | The drop is a 90 f window | ADDED |
+| R2 | On the lower floor a crack opens and widens; jump it early | `collapsing_floor` "Crack" (20 pt at x 560–580), zone ≈ 50 pt ahead of Nib; "Widen" (x 580–752) `chain_delay` 0.98, drops over 0.55 s | Thin falls into a 20 pt crack if it keeps walking | RETAINED |
+| R3 | A lower dome makes Nib wide and flat; wide Nib bridges the gap | `body_dome` WIDE (x 816, `delay` 0.1, `grow_time` 0.9) | Wide (216 pt) walks back over the 192 pt pit without dipping | RETAINED |
+| A1 | — | The pit's last part widens on (to 240 pt) 2.5 s after it reached 192 | Wide must cross at once (150 f) | ADDED |
+| R4 | T-shaped springs on blocks bounce wide Nib up to the door ledge | 2 × `spring_trap` on stems (x 120 and 264, pad top flush with the floor), custom launch (apex ≈ 260) | Only a wide body reaches the stems (they are 144 pt off the floor edge); steer left onto the lip (door at x 84) | RETAINED |
+
+**Timing equivalence:** U8a and U8b numbers.
+**Why ours is harder:** both forms now come with a time limit.
+**Intended solution:**
+1. Walk left over the dome.
+2. Drop down the shaft at once.
+3. Walk right and jump the crack as it opens.
+4. Touch the wide dome.
+5. Walk back left over the pit.
+6. Bounce on the T-springs and steer left onto the lip.
+
+**Skip check:**
+- Normal Nib cannot enter the shaft.
+- Thin Nib cannot reach the stems (144 pt; jump ≈ 105).
+- The lip is 240 pt above the floor; only the custom springs reach it.
+
+**Visual Trap Consistency:** all domes alike; the springs are the official art on honest stone stems; crack and lid
+are terrain.
+**Engine needs:** `body_dome`, `collapsing_floor`, `moving_block`, `spring_trap` (`launch`).
+
+### 009·4 · Wide Climb
+
+**Reference sources:**
+- reference L9 S4 (user clear);
+- U8c (one run, corrected: no stair trigger, slow growth, no slow fall, a spike carpet);
+- research status: COMPLETE for the design. Whether the shrink is timed or position-based is not separable from one
+  run; ours uses the timer (2 s hold).
+
+**Reference order:** R1 → R2 (with R4 running) → R3 → Door
+**Our order:** R1 → R2 (R4 + A1 running) → R3 + A2 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | One floor dome starts a slow growth to wall-to-wall width | `body_dome` VERY_WIDE (x 192, `delay` 0.35, `grow_time` 2.5) | The body grows while Nib climbs; it never grows into a solid | RETAINED |
+| R2 | Static blocks form stairs | B1–B4 (96 pt each, rise 48) | Ordinary hops | RETAINED |
+| R3 | The very wide body rests on the top block and the shelf at once; held ≈ 2 s, then it shrinks over 1.2 s while Nib walks onto the shelf | 192 pt gap between B4 and the shelf; `revert_after` 2.0 with a 1.2 s shrink | A normal jump cannot cross 192 pt | RETAINED |
+| R4 | A spike carpet creeps from the far wall along the floor (one 48 pt spike per 0.30 s), then onto stair 1 | 14 × `hidden_spikes` chained by `chain_delay` 0.30 from the right wall, `fire_with` the dome + 0.5 s | ≈ 160 pt/s | RETAINED |
+| A1 | — | 2 more carpet modules on stair 2 | No rest on stair 2 | ADDED |
+| A2 | — | `moving_block` "B4" (terrain look) | Sinks 0.5 s after the wide body rests on it; walk right during the shrink | ADDED |
+
+**Timing equivalence:** U8c numbers (growth ≈ 2.5 s, hold ≈ 2 s, shrink ≈ 1.2 s, carpet 0.30 s per spike).
+**Why ours is harder:** the carpet reaches higher, and the top block does not wait.
+**Intended solution:**
+1. Walk over the dome.
+2. Hop up the stairs at once.
+3. Stand on the top block while very wide.
+4. Walk right as the body shrinks, onto the shelf.
+
+**Skip check:** the shelf face is 192 pt high; the gap is 192 pt (jump ≈ 105).
+**Visual Trap Consistency:** the dome is like every dome; the stairs and B4 are terrain; the carpet is flush.
+**Engine needs:** `body_dome` (VERY_WIDE, `revert_after`). The shrink time is a parameter at implementation
+(today the shrink uses `grow_time`). Also `hidden_spikes` chains and `moving_block`.
+
+### 009·5 · Size Chamber
+
+**Reference sources:**
+- reference L9 S5 (user clear, 0 deaths);
+- U8d (one run);
+- research status: COMPLETE for the design.
+
+**Reference order:** R1 → R2 → R3 → R4 → Door
+**Our order:** R1 → R2 + A1 → R3 → R4 → A2 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | A floor dome makes Nib tiny; a hole opens ahead in the top floor (only tiny fits) and drops Nib into a sealed chamber | `body_dome` TINY (x 192, `grow_time` 0.6); `moving_block` "HoleP" (20 pt, terrain look), `chain_delay` 0.3; a gate blocks the top floor | — | RETAINED |
+| R2 | A ceiling dome, touched with a jump, puts spikes on both chamber walls and grows Nib through normal and wide to very wide and flat (≈ 2.8 s) | `body_dome` WIDE_FLAT (ceiling, x 408, bottom 492, `grow_time` 2.8) + 2 × `hidden_spikes` (walls) `fire_with` it | Tiny's jump reaches the dome | RETAINED |
+| A1 | — | `hidden_spikes` under the dome (x 384–480), `chain_delay` 0.5 | Nib must leave the centre while growing, between the wall spikes | ADDED |
+| R3 | At the peak a shaft opens in the chamber ceiling and a spring appears under it, in the same frames; Nib reverts to normal | `moving_block` "Lid" (44 pt) and `spring_trap` (`start_hidden`) `fire_with` the dome's `form_applied`; `revert_after` 0.0 + a NORMAL step (0.6 s) | — | RETAINED |
+| R4 | The spring launches normal Nib up the shaft; a missed steer drops back in (no death); walk to the door | Spring with a custom launch (288 pt to the top floor) | — | RETAINED |
+| A2 | — | `body_dome` `custom_scale` ×(1, 4) (x 1104) under a spiked lintel | Hop it (normal hop clears the lintel spikes by 4 pt) | ADDED |
+
+**Timing equivalence:** U8d numbers (tiny 0.6 s, hole +0.3 s, growth ≈ 2.8 s, shaft 0.14 s, revert 0.6 s).
+**Why ours is harder:** the reference is a calm finale (D3). Ours makes the growth a positioning task and ends with
+a hop under spikes.
+**Intended solution:**
+1. Walk right over the dome; fall into the hole.
+2. Jump into the ceiling dome.
+3. Move away from the centre while growing.
+4. Take the spring up the shaft and steer right.
+5. Hop the last dome into the door.
+
+**Skip check:** the gate blocks the top floor; the chamber is sealed until the shaft opens.
+**Visual Trap Consistency:** all domes alike; the hole, the lid and the gate are terrain; the spring rises from a
+flush slot.
+**Engine needs:** `body_dome` (WIDE_FLAT, `custom_scale`, `form_applied`), `moving_block`, `spring_trap`,
+`hidden_spikes`.
