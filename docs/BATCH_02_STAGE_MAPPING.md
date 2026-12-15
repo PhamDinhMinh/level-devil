@@ -261,3 +261,220 @@ player cannot rest after the "aha" of the riser.
 they move. The riser has no mark: the reference shows it as an ordinary step, and a distinct look would give the
 answer away.
 **Engine needs:** `collapse_wave`, `moving_block`, `collapsing_floor`, `hidden_spikes`.
+
+---
+
+## Level 007 · Springs (reference L7 "springs lie")
+
+The reference rule in every stage: every spring does something besides bouncing. It spawns a hazard, moves,
+dodges, detaches or shifts, and its cause shows on the first contact. All springs below are `spring_trap` pads with
+the official 24 × 18 spring art; a spring that appears later rises from a flush slot (`start_hidden`, `show`).
+
+Tiers (each ≥ the reference stage, inside the World 01 D4–D6 target):
+
+| Stage | 007·1 | 007·2 | 007·3 | 007·4 | 007·5 |
+|---|---|---|---|---|---|
+| Reference | D3 | D5 | D3 | D5 | D5 |
+| Ours | D4 | D6 | D5 | D6 | D6 |
+
+Research rule kept in every 007 stage: each required steer or linked input has a window of at least 14 f
+(research report §3, "frame-tight steering in the air"), and every low ceiling leaves clearance for each required
+jump.
+
+### 007·1 · Spawners
+
+**Reference sources:**
+- reference L7 S1 (field notes "L7 S1", 4 attempts / 1 death);
+- research status: COMPLETE.
+
+**Reference order:** R1 → R2 → R3 → R4 → Door
+**Our order:** R1 → R2 → R3 → A1 → R4 → A2 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | The shelf spring's bounce spawns shelf spikes; hold toward the gap and bounce over them | `spring_trap` "Shelf" (x 216, shelf top 288) + `hidden_spikes` "ShelfSp" (x 240–288), `fire_with` the spring's first bounce | Bounce height ≈ 181 clears the 96 pt parapet (x 288–336); a bounce without a steer lands on the spawned spikes; holding right lands in the gap (x 336–480) | RETAINED |
+| R2 | Floor spring 1 spawns spikes behind Nib; the bounce clears them | `spring_trap` "F1" (x 528) + `hidden_spikes` (x 480–528), `fire_with` F1 | The spikes rise under the take-off point; the held-right bounce carries Nib over them and over spike strip A (x 576–696) | RETAINED |
+| R3 | Floor spring 2 does the same | `spring_trap` "F2" (x 792) + `hidden_spikes` (x 744–792); strip B (x 840–960) | Same as R2 | RETAINED |
+| A1 | — | `hidden_spikes` "Landing" (x 960–1008) | LANDED + 0.25 s: the landing from F2 is not a resting place | ADDED |
+| R4 | The third spring spawns ceiling spikes, so jump over it | `spring_trap` "S3" (x 1056) under the "Hood" (terrain, x 1008–1200, bottom y 420) + `hidden_spikes` on the hood's underside, `fire_with` S3 | A bounce on S3 kills (head apex y ≈ 341); a normal jump clears the hood by 60 pt | RETAINED |
+| A2 | — | S3 step `{on: approach, to: (+120, 0), time: 0.6}` | When Nib lands past S3 (x ≥ 1080, LANDED), S3 slides after him at 200 pt/s toward the door (x 1212). Stopping under the hood means a bounce into its spikes | ADDED |
+
+**Timing equivalence:** spawn-on-bounce as observed (the spikes appear on the bounce frame). A1: 15 f. A2: Nib
+reaches the door 0.25 s before the spring reaches him at full run.
+
+**Why ours is harder:** the reference lets Nib rest between the springs. Ours removes every resting point after F2
+and adds one moving spring at the end.
+
+**Intended solution:**
+1. Walk onto the shelf spring holding right.
+2. Bounce F1 and F2 holding right.
+3. Keep going and jump over S3 at once.
+4. Run into the door.
+
+**Skip check:**
+- The parapet is 96 pt: a jump (≈ 60) cannot clear it.
+- The strips are 120 pt: a running jump (≈ 105) cannot clear one without its spring.
+- Walking under the hood without jumping S3 is impossible: S3 is in the path.
+
+**Visual Trap Consistency:** all springs use the official art; every spawned spike is hidden flush (terrain look);
+the hood is plain terrain.
+**Engine needs:** `spring_trap` (steps `on: approach`, `to`), `hidden_spikes`, `fire_with`.
+
+### 007·2 · Bait Pit
+
+**Reference sources:**
+- reference L7 S2 (field notes "L7 S2", 14 attempts / 7 deaths);
+- research status: COMPLETE.
+
+**Reference order:** R1 → R2 → R3 → R4 → R5 → Door
+**Our order:** R1 → R2 + A1 → R3 → R4 → R5 (inside A2) → Door
+
+Room note: the floor top is y 480 (pits to y 576), so the pit bottoms stay above the controls band.
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | Three pits; pits 1 and 3 have springs | Pit 1 (x 240–384), pit 2 (x 528–624), pit 3 (x 768–864), all 96 deep with floor spikes; `spring_trap` in pits 1 and 3 | Pit 1's bounce (apex ≈ 181 above the pit floor) lifts Nib onto the middle floor | RETAINED |
+| R2 | Pit 2 has no spring; its spikes retract (bait) | `hidden_spikes` "P2" (inverse: up at start), zone LANDED on the middle floor | They retract when Nib lands on the middle floor. Pit 2 is too deep to leave by a jump | RETAINED |
+| A1 | — | `spring_trap` "Bait" in pit 2 (`start_hidden`, `show` with R2, `launch` ≈ −456: a 40 pt bounce) | Same art as every spring, but it cannot lift Nib out of the 96 pt pit; the spikes come back 1.0 s after Nib enters | ADDED |
+| R3 | Flying over pit 3 extends its spikes | `hidden_spikes` "P3ext" (x 792–840), zone over pit 3 (AIRBORNE) | A jump at the ledge face (x 864) falls back into pit 3 onto the extended spikes | RETAINED |
+| R4 | Bouncing in pit 3 and leaving it raises a block with a spring at its edge | `moving_block` "Raised" (48 × 48 at x 720–768, terrain look) + `spring_trap` riding it (x 744), fired by pit 3's bounce then the exit zone (x 624–768, LANDED) | The block rises 48 pt in 0.3 s | RETAINED |
+| R5 | Jump up beside the block and land on its far end for a high bounce | Raised spring at the block's right end | A jump from x ≈ 690, landing on the spring, bounces to the ledge (top 288) | RETAINED |
+| A2 | — | `moving_block` "Raised" step: `wait` 1.2 s, sink back | R5 must follow at once (72 f). Bouncing in pit 3 again re-arms R4 (no softlock) | ADDED |
+
+**Timing equivalence:** the reference's spike extension and raise are event-driven (no timer measured); ours keep
+the same events. A2 is ours.
+
+**Why ours is harder:** the bait now carries a spring, the strongest invitation in this level. The raised route
+does not wait.
+
+**Intended solution:**
+1. Bounce in pit 1 holding right.
+2. From the middle floor, jump pit 2 (do not enter it).
+3. Drop into pit 3, bounce, and steer back left onto the floor.
+4. When the block rises, jump at once from beside it and land on its spring.
+5. Hold right to the ledge.
+
+**Skip check:**
+- The ledge face is 192 pt high: only the raised spring reaches it.
+- Pit 3's own bounce reaches y ≈ 395, below the ledge top.
+- Pit 2 can be jumped: it is 96 wide and a running jump needs 72.
+
+**Visual Trap Consistency:** the bait spring and the raised spring are the official art; the raised block is
+terrain; all spike changes are flush.
+**Engine needs:** `spring_trap` (`start_hidden`, `show`, `launch`, `ride`), `hidden_spikes`, `moving_block`.
+
+### 007·3 · Runaway Spring
+
+**Reference sources:**
+- reference L7 S3 (field notes "L7 S3": the pillar slides right ≈ 139 pt/s, ride ≈ 37 % duty, ≈ 3 s detach);
+- research status: COMPLETE.
+
+**Reference order:** R1 → R2 → R3 → Door
+**Our order:** R1 → R2 + A1 → R3 → A2 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | A spring on a pillar slides away after the first contact | `moving_block` "Pillar" (48 × 144 in a spike pit, x 288) + `spring_trap` (steps on the first bounce) | Both move right at 139 pt/s from the first bounce | RETAINED |
+| R2 | After ≈ 3 s the spring detaches and floats on | The pillar's steps end at 3.0 s (≈ 417 pt); the spring's next step keeps going alone | The pillar stops; the spring floats on at the same height | RETAINED |
+| A1 | — | The spring's step after the detach: 180 pt/s | Nib must re-sync the steering rhythm at the detach; every window stays ≥ 14 f | ADDED |
+| R3 | Ride it with steering taps and bounce to the far ledge | Far ledge x 1008–1248, top 336 | The last bounce, held right, lands on the ledge | RETAINED |
+| A2 | — | `spring_trap` "Pop" (x 1128, `start_hidden`, `show` on approach) under "Lintel" (terrain, bottom y 228) + `hidden_spikes` on the lintel, `fire_with` Pop | 0.3 s after Nib lands on the ledge, a spring rises between Nib and the door. A normal jump over it clears the lintel by 12 pt; a bounce hits the spikes | ADDED |
+
+**Timing equivalence:** the reference speed (139 pt/s) and detach time (≈ 3 s) are kept. Ride duty ≈ 43 % before the
+detach and ≈ 57 % after.
+
+**Why ours is harder:** the detach changes the rhythm, and the landing is not the end.
+
+**Intended solution:**
+1. Jump onto the spring.
+2. Bounce in place with short right taps.
+3. Shorten the gaps between taps at the detach.
+4. Hold right on the last bounce.
+5. Jump over the pop-up spring and walk in.
+
+**Skip check:**
+- The pit is 768 pt: no jump crosses it.
+- The far ledge is above the start height, so only the spring reaches it.
+
+**Visual Trap Consistency:** the pillar is honest stone; the pop-up spring rises from a flush slot; the lintel is
+terrain.
+**Engine needs:** `moving_block`, `spring_trap` (`on: bounce`, `to`, `start_hidden`, `show`), `hidden_spikes`. The
+detach is two step lists ending at the same time, so `ride` is not needed.
+
+### 007·4 · Shaft
+
+**Reference sources:**
+- reference L7 S4 (field notes "L7 S4", 10 attempts / 5 deaths: dodge ≈ 50 pt, contacts 1.82 / 2.64 / 3.45 s);
+- research status: COMPLETE.
+
+**Reference order:** R1 → R2 → R3 → R4 → R5 → Door
+**Our order:** R1 → R2 → A1 → R3 → R4 → R5 → A2 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | The shaft spring dodges sideways while Nib falls | `moving_block` "Pedestal" (48 × 48) + `spring_trap` riding it, approach zone (falling Nib, y 300–480 of the shaft x 240–336) | It moves 48 left in 0.2 s; the shaft floor is spikes | RETAINED |
+| R2 | Chained bounces under an overhang onto platform 1 | "Overhang" (terrain x 336–576, bottom y 288), "P1" (x 432–672, top 480) | Each bounce's head apex stays 5 pt under the overhang; steer right between contacts | RETAINED |
+| A1 | — | `spring_trap` "S2" on P1 (x 576), step `{on: approach, to: (+48, 0)}` | Spring 2 runs right, the opposite way to R1; Nib follows it to x 636, clear of the overhang | ADDED |
+| R3 | Ceiling spikes appear over the tall block | "Tall" (x 864–960, top 240) under "Ceil" (bottom y 96) + `hidden_spikes`, zone LANDED on Tall | Spring 3 (on P2, x 780) lifts Nib onto Tall; the spikes appear on the landing | RETAINED |
+| R4 | A spring pops up past the tall block, so jump over it | `spring_trap` "Pop" (x 990 on the slab, `start_hidden`, `show` with R3) | A bounce on it reaches the ceiling spikes; a jump from Tall clears them by 33 pt | RETAINED |
+| R5 | Drop down the far shaft and walk back to the door | Right shaft x 1152–1248; door at x 1008 on the corridor floor (y 576) | Walk back left under the slab | RETAINED |
+| A2 | — | Spike carpet: 6 × `hidden_spikes` (48 pt each) chained by `chain_delay` 0.3 s from the right wall, zone LANDED at the shaft bottom | Starts 0.5 s after the landing at 160 pt/s (the L9 S4 carpet rhythm, U8c); the door is 192 pt away | ADDED |
+
+**Timing equivalence:** the dodge (≈ 50 → 48 pt) and the contact rhythm (≈ 0.8 s) are kept.
+
+**Why ours is harder:** spring 2 inverts the dodge just learned, and the walk back is no longer a free walk.
+
+**Intended solution:**
+1. Drop into the shaft and steer left into the dodging spring.
+2. Bounce right under the overhang onto P1.
+3. Follow spring 2 as it runs and bounce to P2.
+4. Bounce spring 3 onto the tall block.
+5. Jump over the pop-up spring onto the slab.
+6. Drop down the right shaft and walk left to the door.
+
+**Skip check:**
+- The tall block is 336 pt above the pit: only spring 3 reaches it.
+- A bounce on the pop-up kills.
+- Walking off the slab without jumping lands on the pop-up.
+
+**Visual Trap Consistency:** the pedestal is honest stone; the ceiling spikes, the pop-up slot and the carpet are
+flush until they fire.
+**Engine needs:** `moving_block`, `spring_trap` (`ride`, `on: approach`, `start_hidden`, `show`), `hidden_spikes`
+with `chain_delay`.
+
+### 007·5 · Shifting Row
+
+**Reference sources:**
+- reference L7 S5 (field notes "L7 S5": four springs 144 apart; shifts +46 / back / +46 / +46 at ≈ 0.86 / 1.67 /
+  2.57 / 3.2 s);
+- research status: COMPLETE.
+
+**Reference order:** R1 → R2 → R3 → Door
+**Our order:** R1 → R2 → R3 → A1 → A2 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | Four springs over an open pit | 4 × `spring_trap` "Row1–4" (x 264 / 408 / 552 / 696, pad top y 432, floating) over a spike pit | Pitch 144 | RETAINED |
+| R2 | The row shifts just before each contact, in a fixed pattern, ending with spring 4 beside the ledge | One shared step list (each pad, `fire_with` Row1): +48 at 0.86 s, back at 1.67 s, +48 at 2.57 s, +48 at 3.2 s | Each shift takes 0.12 s; spring 4 ends at x 792, beside the lip (x 840) | RETAINED |
+| R3 | After the third contact, hold toward the ledge | Ledge top 336 | The bounce from spring 4, held right, lands past x 888 | RETAINED |
+| A1 | — | `collapsing_floor` "Lip" (x 840–888, terrain look) | Drops 0.15 s after landing: a short last bounce dies | ADDED |
+| A2 | — | `hidden_spikes` "Landing" (x 936–1032) | LANDED + 0.25 s: keep running to the door (x 1200) | ADDED |
+
+**Timing equivalence:** the reference's +46 px shifts become +48 (one module); the shift times are kept.
+
+**Why ours is harder:** the reference ends at the ledge; ours requires a full-length last bounce and then a
+non-stop run.
+
+**Intended solution:**
+1. Hop the row in rhythm, following each shift.
+2. After the third contact, hold right.
+3. Land past the lip.
+4. Keep running into the door.
+
+**Skip check:**
+- The pit is 648 pt.
+- Skipping a spring falls short (144 pitch vs 183 reach, but the shifts move the target).
+
+**Visual Trap Consistency:** the springs float on hidden rails (the shift is the reference's surprise); the lip
+and landing spikes are flush.
+**Engine needs:** `spring_trap` (`to` steps, `fire_with`), `collapsing_floor`, `hidden_spikes`.
