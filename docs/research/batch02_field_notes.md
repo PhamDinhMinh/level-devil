@@ -53,3 +53,14 @@ Verdict: the most "puzzle" level so far. The rule is consistent (touch = drop fr
 - S3 (USER, 1 death): descending zigzag corridor; at the bottom the door slides toward a spike bed while a small spike bump pops up in front of Nib; jump the bump and catch the door.
 - S4 (USER, 4 deaths): no floor (falling = death). A door on a floating stem mid-room is a decoy: landing on it reveals the real door on a small ledge and the decoy drops away; jump to the real door at once. (Landing vs proximity trigger not settled at 0.2 scale.)
 - S5 (USER, 3 deaths): Nib walled in at one end of a long platform; the door at the other end copies Nib's input (left/right/jump). Door hazards: a gap at the far edge, a middle spike bump, a pit that opens near Nib. Steer the door to Nib.
+
+## Verification 2026-12-15 (60 fps QaPlay, reference px; see docs/BATCH_02_UNKNOWN_VERIFICATION.md)
+- L6 S1: ferry starts 0.515 s after first input (Nib centre ~380), 120 px/s; left block drop ~2.65 s, right ~4.7 s (input clock); docked 1160-1208 at ~6.6 s.
+- L6 S2: row 147 px/s. Turn: run G (no input) t=4.34 s, Nib x 640; run H (start 50 px left) t=4.08 s, x 643-646; run I (start 45 px right) t=4.95 s, x 640. Line ~x 640 riding.
+- L6 S2 run J: jump at 1.06 s from the moving row; airborne 1.11-1.55 s, x constant 1104 while row moved ~65 px.
+- L8 S1: tile1 touch 0.69 s, reform 1.35-1.40 s at x 750 y~137 (above pillar left part), land 1.83 s. tile2 reform x 1086 y 140; tile3 reform x 1377 y 234, lands beside door (right side).
+- L8 S2: tile1 exit standing at x 750 (platform 2) at first use; tile drifted 440 -> 781 in ~5.07 s (67 px/s); second exit standing x 1039 (platform 3 end). tile3 dodged 1088 -> ~1183; exit x 1326 y 137 above the door-room shelf.
+- L8 S3: tile A exit x 923 top of tall column, falls out (death). tile B met at ~290 (retreated from 512), exit standing on notch x 1043. tile C exit x 1326 y 134 above shelf.
+- L8 S4: contacts at 346/431/531/629/727/823; exits 253/346/437/546/640/731 standing (85-95 px behind); cycle ~1.33 s. After collapse: chunk rest y~574 x~697; tile -> exit standing x 1137 door corridor.
+- L8 S5: bait start (320,456); after 1st transfer -> over 800; on leaving block1 (either direction) -> over 608 (K1 left: died; K2 right: safe on 800 -> block1); then over 1088; on leaving block2 -> over 1280. Exits: 416/800 -> block1, 608 -> block2, 1088 -> falls from top right onto 1280, 1280 -> door ledge.
+- L9 S2 (observation): dome touch ~0.3 s, big ~0.9 s, tiny ~1.2 s, start-floor hole under tiny Nib ~1.5 s (death), then platform rises across the pit.
