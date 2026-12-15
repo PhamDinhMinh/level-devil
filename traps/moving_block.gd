@@ -19,6 +19,10 @@ extends TrapBase
 ##                   "lethal": bool  R3: touching the block's side during this move kills (a charge)
 ##                   "transient": bool  R3: a stop the block only passes (see after_rects())
 ##                   "hide": bool    disappear (no collision) after the move
+##                   "snap": bool    Phase 4.2: jump to "to" at once (a block that wraps through a wall
+##                                   while hidden); never pushes or carries
+##                   "size": Vector2 Phase 4.2: tween the block's size to this over the step's time
+##                                   (top edge and horizontal centre stay; a block that widens)
 ##                 loop = true repeats the sequence forever (the trap then never reaches AFTER);
 ##                 each new lap clears and re-arms the hold zones, so a "hold" step waits for a
 ##                 rider again (a lift that only runs while someone stands on it).
@@ -32,6 +36,17 @@ extends TrapBase
 @export var crush := true
 @export var loop := false
 @export var stone := true            ## Honest stone look (gp-block); false = looks like terrain.
+## Phase 4.2 moving platform (reference L6 S2): when the player enters switch_rect (switch_require,
+## default GROUNDED = riding), the running sequence stops where it is and switch_steps run instead,
+## for good (switch_loop repeats them). switch_with: another MovingBlock whose switch also switches
+## this one (a row of blocks that reverses together). The switch happens once per life.
+@export var switch_rect := Rect2()
+@export var switch_require: TriggerZone.Require = TriggerZone.Require.GROUNDED
+@export var switch_steps: Array[Dictionary] = []
+@export var switch_loop := false
+@export var switch_with: NodePath
+
+signal switched(block: MovingBlock)
 
 var body: AnimatableBody2D
 var shape: CollisionShape2D
@@ -44,6 +59,13 @@ var _hold_zones: Array[TriggerZone] = []
 var _waiting_hold := -1
 var _step := -1
 var _hidden := false
+var _seq_steps: Array[Dictionary] = []
+var _seq_loop := false
+var is_switched := false
+var _snapping := false
+var switch_count := 0
+var size_now := Vector2.ZERO:       ## Current size (tweened by "size" steps).
+	set = _set_size
 
 
 func _build() -> void:
@@ -67,6 +89,13 @@ func _build() -> void:
 	body.add_child(_vis)
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
+	if switch_rect.size != Vector2.ZERO:
+		var sz := TriggerZone.new()
+		sz.name = "Switch"
+		sz.rect = switch_rect
+		sz.require = switch_require
+		add_child(sz)
+		sz.player_entered.connect(func(_p: Player) -> void: switch_now())
 	for i in hold_triggers.size():
 		var z := TriggerZone.new()
 		z.name = "Hold%d" % i
@@ -85,6 +114,10 @@ func _restore() -> void:
 	_hold_hit.resize(hold_triggers.size())
 	_hold_hit.fill(false)
 	_set_hidden(start_hidden)
+	_seq_steps = steps
+	_seq_loop = loop
+	is_switched = false
+	size_now = block_rect.size
 
 
 ## Memory: the rail the block rides, through its centre at every stop, drawn behind the block.
@@ -120,9 +153,43 @@ func _on_hold(_p: Player, i: int) -> void:
 		_continue(_step)
 
 
+## Phase 4.2: stop the running sequence where the block is and run switch_steps (once per life).
+func switch_now() -> void:
+	if is_switched or switch_steps.is_empty() or not enabled:
+		return
+	is_switched = true
+	switch_count += 1
+	_gen += 1
+	for t in _tweens:
+		if t and t.is_valid():
+			t.kill()
+	_tweens.clear()
+	_waiting_hold = -1
+	_seq_steps = switch_steps
+	_seq_loop = switch_loop
+	if state == State.BEFORE:
+		trigger_count += 1
+		_set_state(State.TRIGGERED)
+		triggered.emit(self)
+	switched.emit(self)
+	_run(0)
+
+
+func _connect_chain() -> void:
+	super()
+	var src := get_node_or_null(switch_with) as MovingBlock if not switch_with.is_empty() else null
+	if src and not src.switched.is_connected(_on_switch_source):
+		src.switched.connect(_on_switch_source)
+
+
+func _on_switch_source(_b: MovingBlock) -> void:
+	switch_now()
+
+
 func _run(i: int) -> void:
-	if i >= steps.size():
-		if loop and steps.size() > 0:
+	var seq := _seq_steps
+	if i >= seq.size():
+		if _seq_loop and seq.size() > 0:
 			_hold_hit.fill(false)
 			for z in _hold_zones:
 				z.rearm()
@@ -131,7 +198,7 @@ func _run(i: int) -> void:
 			_set_state(State.AFTER)
 		return
 	_step = i
-	var st: Dictionary = steps[i]
+	var st: Dictionary = seq[i]
 	var h: int = int(st.get("hold", -1))
 	if h >= 0 and h < _hold_hit.size() and not _hold_hit[h]:
 		_waiting_hold = h
@@ -140,7 +207,7 @@ func _run(i: int) -> void:
 
 
 func _continue(i: int) -> void:
-	var st: Dictionary = steps[i]
+	var st: Dictionary = _seq_steps[i]
 	var t := _tween()
 	var wait: float = float(st.get("wait", 0.0))
 	if wait > 0.0:
@@ -155,7 +222,15 @@ func _continue(i: int) -> void:
 		if g == _gen and _hidden:
 			_set_hidden(false))
 	var to: Vector2 = st.get("to", offset)
-	t.tween_property(self, "offset", to, maxf(0.01, float(st.get("time", 0.4))))
+	if st.get("snap", false):
+		t.tween_callback(func() -> void:
+			if g == _gen:
+				_snap_to(to))
+	else:
+		var dur := maxf(0.01, float(st.get("time", 0.4)))
+		t.tween_property(self, "offset", to, dur)
+		if st.has("size"):
+			t.parallel().tween_property(self, "size_now", st["size"], dur)
 	t.tween_callback(func() -> void:
 		if g != _gen:
 			return
@@ -164,9 +239,27 @@ func _continue(i: int) -> void:
 		_run(i + 1))
 
 
+## A jump with no push or carry (the block is hidden, e.g. wrapping through a wall).
+func _snap_to(v: Vector2) -> void:
+	_snapping = true
+	offset = v
+	_snapping = false
+
+
+func _set_size(v: Vector2) -> void:
+	size_now = v
+	if shape == null:
+		return
+	(shape.shape as RectangleShape2D).size = v
+	var top_mid := Vector2(block_rect.get_center().x, block_rect.position.y)
+	shape.position = top_mid + Vector2(0, v.y / 2.0)
+	_vis.rect = Rect2(top_mid - Vector2(v.x / 2.0, 0), v)
+	_vis.queue_redraw()
+
+
 func _set_offset(v: Vector2) -> void:
 	var d := v - offset
-	var p := _player() if body and d != Vector2.ZERO and state != State.BEFORE else null
+	var p := _player() if body and d != Vector2.ZERO and state != State.BEFORE and not _snapping else null
 	var riding := p != null and not _hidden and _is_riding(p)
 	offset = v
 	if body == null:
@@ -187,7 +280,9 @@ func _player() -> Player:
 
 ## Rect of the block now (stage-local; the trap node sits at the stage origin in our scenes).
 func current_rect() -> Rect2:
-	return Rect2(global_position + block_rect.position + offset, block_rect.size)
+	var sz := size_now if size_now != Vector2.ZERO else block_rect.size
+	var top_mid := Vector2(block_rect.get_center().x, block_rect.position.y)
+	return Rect2(global_position + top_mid - Vector2(sz.x / 2.0, 0) + offset, sz)
 
 
 func _is_riding(p: Player) -> bool:
@@ -218,7 +313,7 @@ func _push(p: Player, d: Vector2) -> void:
 	if not r.intersects(f):
 		return
 	# R3: a step with "lethal": true is a hit, not a push (003·3's charge: contact kills)
-	if _step >= 0 and _step < steps.size() and bool(steps[_step].get("lethal", false)) and d.x != 0.0:
+	if _step >= 0 and _step < _seq_steps.size() and bool(_seq_steps[_step].get("lethal", false)) and d.x != 0.0:
 		crushed_count += 1
 		p.die(&"crush")
 		return

@@ -54,6 +54,29 @@ Rules for the new pieces:
 - **Telegraph movement.** A `moving_block` step that can kill (push into a pit, crush) should have a `shake` of at least 0.2 s, and `hidden_platform` actions a `wobble_time`, unless the stage is designed around the surprise and the first death is readable.
 - **Remap targets** should be cyclic (`sliding_hazard` with `return_after`) so every press can fire them again.
 
+### Batch 2 engine components (Phase 4.2)
+
+Approved by the user's brief of 2026-12-15 (§5). They are shared engine pieces with fixture tests
+(`tests/suites/test_30_batch02_components.gd`), measured against the reference in
+[BATCH_02_UNKNOWN_VERIFICATION.md](BATCH_02_UNKNOWN_VERIFICATION.md). No Level 006–010 stage uses them
+before the Design Gate. Move-while-moving is **not** built (brief: no real need).
+
+| id | Script | Trigger | States (Triggered → After) | Collision | Min tier | Tags |
+|---|---|---|---|---|---|---|
+| `first_input` | `traps/first_input.gd` | the first press of Left / Right / Jump in a life (`actions` limits them; a key still held when control returns counts) | fires once per life; others chain to it with `fire_with` (a row that starts on the first input, L6 S1 / S4) | none | D2 | chain, start, timed |
+| `moving_block` (extended) | `traps/moving_block.gd` | as before, plus `switch_rect` (`switch_require`, default GROUNDED = riding) | **switch**: the running sequence stops where it is and `switch_steps` run for good (the L6 S2 reversal line, U1); `switch_with` turns another block on the same frame. New step keys: `snap` (jump to `to` with no push or carry, for a hidden block that wraps) and `size` (tween the size, top edge and centre fixed) | as before | D2 | block, sequence |
+| Stage `air_keeps_platform_speed` | `core/stage/stage.gd` | per stage | `false` = no platform speed in the air, exactly as the reference (U2). Default `true` keeps Level 001–005 unchanged; measured: the default already loses the platform speed within ≈ 2 frames (drift ≈ 3 pt) because of the player's ground deceleration | — | — | physics (per stage) |
+| `spring_trap` | `traps/spring_trap.gd` | the first bounce or `approach_rect`, whichever comes first | bounce = `tuning.spring_velocity` (or `launch` / `launch_x`); `steps` move, hide or show the pad and change its launch, each waiting for `on`: now / bounce / approach; `ride` = sits on a MovingBlock; `form_filter` ANY / NORMAL / CHANGED (Body Rule); `look` DOOR = a decoy door that bounces (L10 S4, U9) | solid pad (L1) | D2 | spring, launch, relocate, sequence, fake |
+| `teleporter` | `traps/teleporter.gd` | touching the tile; `approach_rect` | Nib dissolves (`Player.teleport_out`), reforms at the exit `travel_time` later (default 0.65 s, U3) with no speed; an exit in the air drops straight down. `exit_follows` = the exit moves with a drifting tile; `steps` move the tile, each waiting for `on`: now / approach / use; `uses_to_fire` (0 = approach or use); `one_shot` hides the tile after its use | none (the tile is not solid) | D2 | teleport, relocate, sequence |
+| `body_dome` | `traps/body_dome.gd` | entering the dome (re-arms when Nib leaves it) | after `delay` the body changes steadily over `grow_time` (`Player.set_form` / `set_body_scale`, around the feet, never into a solid). Forms TALL, TINY, THIN, WIDE (×9), WIDE_FLAT, VERY_WIDE (to the walls), NORMAL, or `custom_scale`; `revert_after` > 0 = a timed revert; `fall_k` optional. Death and Restart reset the form | none | D3 | body, size, timed |
+| `puppet_door` | `traps/puppet_door.gd` | always (`start_active`) or once fired (`trigger_rect`, chains) | the exit door copies Left / Right / Jump with the player's speed, jump and gravity (`mirror_x` = an ADDED variant); spikes or a fall break it and kill Nib (cause `door`); Nib enters it like any exit | door body collides with L1 only, never blocks Nib | D3 | exit, controls, puppet |
+
+Rules for the batch 2 pieces:
+- **Global physics is never changed.** Body forms and teleports are per-life player state, reset on death and
+  Restart; `PlayerTuning` stays as it is (tested).
+- **No answer-revealing look.** Every teleport tile and every dome looks the same whatever it does; a decoy
+  door looks like a door. A stage that adds a cue (for example before a timed revert) says so on its board.
+
 Engine features that implement library entries without a script of their own:
 - **#24 Delayed Trap**: `trigger_delay` on any trap.
 - **#25 Chain Reaction**: `fire_with` and `armed_by`.

@@ -55,6 +55,14 @@ var reverse_x := false
 var x_lock_frames := 0        ## W01-002: frames left in which held input cannot change velocity.x.
 var jump_mode: JumpMode = JumpMode.NORMAL
 var jump_scale := 1.0
+## Phase 4.2 Body Rule (traps/body_dome.gd): per-stage body form. Defaults are neutral, so the
+## global PlayerTuning (P-S2) is unchanged; a death, respawn or Restart puts the form back to normal.
+var body_scale := Vector2.ONE   ## Collider, hurtbox and sprite scale around the feet.
+var form_run := 1.0             ## × run_speed
+var form_jump := 1.0            ## × jump_velocity
+var form_gravity := 1.0         ## × gravity
+var form_fall := 1.0            ## × max_fall_speed (slow fall < 1)
+var form_changes := 0           ## Number of form changes this life (tests, validators).
 
 
 func _ready() -> void:
@@ -88,10 +96,14 @@ func _ready() -> void:
 
 ## Collider and hurtbox from the tuning (feet at the origin; the hurtbox sits 1.5 pt above the feet).
 func _fit_shapes() -> void:
-	(shape.shape as RectangleShape2D).size = tuning.collider_size
-	shape.position = Vector2(0, -tuning.collider_size.y / 2.0)
-	(hurt_shape.shape as RectangleShape2D).size = tuning.hurtbox_size
-	hurt_shape.position = Vector2(0, -tuning.hurtbox_size.y / 2.0 - 1.5)
+	var cs := tuning.collider_size * body_scale
+	var hs := tuning.hurtbox_size * body_scale
+	(shape.shape as RectangleShape2D).size = cs
+	shape.position = Vector2(0, -cs.y / 2.0)
+	(hurt_shape.shape as RectangleShape2D).size = hs
+	hurt_shape.position = Vector2(0, -hs.y / 2.0 - 1.5 * body_scale.y)
+	if sprite:
+		sprite.scale = ART_SCALE * body_scale
 
 
 ## Physics lab (debug only): swap the whole movement set at runtime. Clears motion and grace state;
@@ -138,7 +150,7 @@ func is_active() -> bool:
 
 
 func feet_rect() -> Rect2:
-	var s := tuning.collider_size
+	var s := tuning.collider_size * body_scale
 	return Rect2(global_position.x - s.x / 2.0, global_position.y - s.y, s.x, s.y)
 
 
@@ -154,13 +166,14 @@ func _physics_process(delta: float) -> void:
 		axis = 0.0
 	else:
 		# Horizontal: accelerate toward target, decelerate faster (spec accel 0.06 s / decel 0.04 s).
-		var target := axis * tuning.run_speed
+		var run := tuning.run_speed * form_run
+		var target := axis * run
 		var accelerating := absf(target) > 0.01 and (signf(target) == signf(velocity.x) or is_zero_approx(velocity.x))
 		var reversing := absf(target) > 0.01 and not accelerating
 		if reversing and tuning.instant_turn:
 			velocity.x = target
 		else:
-			var rate := tuning.run_speed / (tuning.accel_time if accelerating else tuning.decel_time)
+			var rate := run / (tuning.accel_time if accelerating else tuning.decel_time)
 			velocity.x = move_toward(velocity.x, target, rate * delta)
 	# Coyote + buffer.
 	var on_floor := is_on_floor()
@@ -185,15 +198,17 @@ func _physics_process(delta: float) -> void:
 	var grounded_ok := _coyote > 0.0 if tuning.coyote_frames < 0 else _air_frames <= tuning.coyote_frames
 	var press_ok := _buffer > 0.0 if tuning.buffer_frames < 0 else _press_age <= tuning.buffer_frames
 	if press_ok and grounded_ok:
-		_do_jump(tuning.jump_velocity * jump_scale, true)
+		_do_jump(tuning.jump_velocity * jump_scale * form_jump, true)
 	# Variable jump height: releasing while rising multiplies vy once.
 	if _jumping and not _cut_done and velocity.y < 0.0 and not (input_enabled and Input.is_action_pressed("jump")):
 		velocity.y *= tuning.jump_cut
 		_cut_done = true
 	# Gravity split around the move (exact for constant acceleration → apex = v²/2g).
-	velocity.y = minf(velocity.y + tuning.gravity * delta * 0.5, tuning.max_fall_speed)
+	var g := tuning.gravity * form_gravity
+	var fall_cap := tuning.max_fall_speed * form_fall
+	velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
 	move_and_slide()
-	velocity.y = minf(velocity.y + tuning.gravity * delta * 0.5, tuning.max_fall_speed)
+	velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
 	if is_on_floor() and velocity.y > 0.0:
 		velocity.y = 0.0
 	if is_on_ceiling() and velocity.y < 0.0:
@@ -285,6 +300,98 @@ func _update_anim(delta: float) -> void:
 		a = "run"
 	if sprite.animation != a:
 		sprite.play(a)
+
+
+## Body Rule: set the form. `scale` is applied around the feet; it is clamped so the body never
+## grows into a solid (it stops growing instead). Returns the scale actually applied.
+func set_form(scale: Vector2, run_k := 1.0, jump_k := 1.0, gravity_k := 1.0, fall_k := 1.0) -> Vector2:
+	var applied := _fit_scale(scale)
+	form_run = run_k
+	form_jump = jump_k
+	form_gravity = gravity_k
+	form_fall = fall_k
+	if not applied.is_equal_approx(body_scale):
+		body_scale = applied
+		_fit_shapes()
+	form_changes += 1
+	return applied
+
+
+## Only the size (gradual growth calls this every frame). Never into a solid.
+func set_body_scale(scale: Vector2) -> Vector2:
+	var applied := _fit_scale(scale)
+	if not applied.is_equal_approx(body_scale):
+		body_scale = applied
+		_fit_shapes()
+	return applied
+
+
+func reset_form() -> void:
+	form_run = 1.0
+	form_jump = 1.0
+	form_gravity = 1.0
+	form_fall = 1.0
+	form_changes = 0
+	if body_scale != Vector2.ONE:
+		body_scale = Vector2.ONE
+		if shape:
+			_fit_shapes()
+
+
+## The largest scale between the current one and `want` (per axis) whose collider is free of solids.
+func _fit_scale(want: Vector2) -> Vector2:
+	if not is_inside_tree() or want.x <= body_scale.x and want.y <= body_scale.y:
+		return want      # shrinking never blocks
+	var lo := 0.0
+	var hi := 1.0
+	if _scale_free(want):
+		return want
+	for i in 8:
+		var mid := (lo + hi) / 2.0
+		if _scale_free(body_scale.lerp(want, mid)):
+			lo = mid
+		else:
+			hi = mid
+	return body_scale.lerp(want, lo)
+
+
+func _scale_free(sc: Vector2) -> bool:
+	var size := tuning.collider_size * sc
+	var q := PhysicsShapeQueryParameters2D.new()
+	var r := RectangleShape2D.new()
+	r.size = size - Vector2(0.5, 0.5)
+	q.shape = r
+	q.transform = Transform2D(0.0, global_position + Vector2(0, -size.y / 2.0 - 0.3))
+	q.collision_mask = 1 << 0
+	q.exclude = [get_rid()]
+	return get_world_2d().direct_space_state.intersect_shape(q, 1).is_empty()
+
+
+## Teleporter: Nib dissolves (no control, no collision effect, invisible) until teleport_in.
+func teleport_out() -> void:
+	if state != State.ACTIVE:
+		return
+	_begin_sequence()
+	state = State.FROZEN
+	velocity = Vector2.ZERO
+	sprite.visible = false
+
+
+## Teleporter: Nib reforms at `feet` with no speed (the reference drops Nib straight down from an
+## exit in the air); held input works again on the next physics frame.
+func teleport_in(feet: Vector2) -> void:
+	if state != State.FROZEN:
+		return
+	global_position = feet
+	velocity = Vector2.ZERO
+	x_lock_frames = 0
+	_coyote = 0.0
+	_air_frames = NO_PRESS
+	_jumping = false
+	_was_on_floor = false
+	_fall_peak_y = feet.y
+	sprite.visible = true
+	state = State.ACTIVE
 
 
 ## Troll beat: big eyes for 0.4 s (cosmetic; control is not taken away).
@@ -412,3 +519,4 @@ func _clear_motion() -> void:
 	sprite.modulate = Color.WHITE
 	sprite.flip_h = false
 	sprite.speed_scale = 1.0
+	reset_form()

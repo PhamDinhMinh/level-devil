@@ -1,0 +1,457 @@
+extends TestSuite
+## Phase 4.2 batch 2 engine components (user brief 2026-12-15 §5), as fixtures: FirstInput, the
+## moving platform extensions (switch / reversal, snap, size), the per-stage air carry switch,
+## SpringTrap, Teleporter, BodyDome (Body Rule) and PuppetDoor. Real input where the player is
+## involved, P-S2 physics (baseline_physics), the shared reset contract, and global physics
+## untouched. Reference numbers: docs/BATCH_02_UNKNOWN_VERIFICATION.md.
+
+const FLOOR: Array[Rect2] = [Rect2(0, 288, 1296, 96)]
+
+
+## A P-S2 stage with the traps inside it before it enters the tree (Stage wires exits in _ready).
+func _stage(traps: Array, solids: Array[Rect2] = FLOOR, spawn := Vector2(63, 288), air_keeps := true) -> Stage:
+	var s := Stage.new()
+	s.spawn_point = spawn
+	s.kill_y = 600.0
+	s.baseline_physics = true
+	s.air_keeps_platform_speed = air_keeps
+	var t := RectTerrain.new()
+	t.solids = solids
+	t.world_size = Vector2(1296, 720)      # the 1296 pt room; the default 840 adds a side wall at x 840
+	s.add_child(t)
+	for tr in traps:
+		s.add_child(tr)
+	world.add_child(s)
+	await frames(3)
+	return s
+
+
+func _block(rect: Rect2, steps: Array[Dictionary], loop := false) -> MovingBlock:
+	var b := MovingBlock.new()
+	b.name = "Block"
+	b.block_rect = rect
+	b.steps = steps
+	b.loop = loop
+	return b
+
+
+## Reset contract shared by every component: fire, reset mid-effect, no stale callbacks, bounded
+## tweens and nodes over many cycles.
+func _contract(s: Stage, t: TrapBase, mid: float, label: String) -> void:
+	s.restart()
+	await frames(3)
+	t.fire(null)
+	await seconds(mid)
+	s.reset_stage()
+	eq(t.live_tween_count(), 0, "%s: reset kills every tween" % label)
+	await seconds(1.5)
+	var nodes0 := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+	var max_tw := 0
+	for i in 120:
+		t.fire(null)
+		await frames(2)
+		max_tw = maxi(max_tw, t._tweens.size())
+		s.reset_stage()
+		await frames(1)
+	await frames(3)
+	var nodes1 := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+	check(max_tw <= 40, "%s: tracked tweens bounded" % label, max_tw)
+	check(absi(nodes1 - nodes0) <= 2, "%s: node count flat over 120 cycles" % label, "%d → %d" % [nodes0, nodes1])
+
+
+## ---- FirstInput ------------------------------------------------------------------------------
+
+func test_first_input_fires_on_the_first_press_only() -> void:
+	var fi := FirstInput.new()
+	fi.name = "First"
+	var b := _block(Rect2(400, 240, 96, 24), [{"to": Vector2(120, 0), "time": 0.5}])
+	b.fire_with = NodePath("../First")
+	var s := await _stage([fi, b])
+	await wait_grounded(s.player)
+	await seconds(1.0)
+	eq(fi.state, TrapBase.State.BEFORE, "no input: not fired")
+	eq(b.state, TrapBase.State.BEFORE, "chained block waits")
+	press("jump")
+	await frames(2)
+	release("jump")
+	eq(fi.state, TrapBase.State.TRIGGERED, "the first press fires it")
+	eq(fi.fired_on, &"jump", "fired_on records the action")
+	check(b.state != TrapBase.State.BEFORE, "the chained block starts with it")
+	await wait_grounded(s.player)
+	hold_dir(1)
+	await frames(5)
+	hold_dir(0)
+	eq(fi.trigger_count, 1, "later presses do not fire again")
+	s.restart()
+	await frames(3)
+	eq(fi.state, TrapBase.State.BEFORE, "restart re-arms it")
+	hold_dir(-1)
+	await frames(2)
+	hold_dir(0)
+	eq(fi.fired_on, &"move_left", "fires again in the new life")
+
+
+func test_first_input_ignores_input_while_dead_or_disabled() -> void:
+	var fi := FirstInput.new()
+	var s := await _stage([fi])
+	await wait_grounded(s.player)
+	s.player.input_enabled = false
+	press("move_right")
+	await frames(3)
+	eq(fi.state, TrapBase.State.BEFORE, "input disabled: no fire")
+	s.player.input_enabled = true
+	await frames(2)
+	release("move_right")
+	eq(fi.state, TrapBase.State.TRIGGERED, "a key still held when control returns counts")
+	await _contract(s, fi, 0.1, "first_input")
+
+
+## ---- Moving platform: switch (L6 S2 reversal), snap, size --------------------------------------
+
+func test_switch_reverses_a_row_for_good_when_the_rider_crosses_the_line() -> void:
+	# Row moving right; the switch line is at x 600..640 for a rider (GROUNDED).
+	var a := _block(Rect2(240, 240, 96, 24), [{"to": Vector2(700, 0), "time": 700.0 / 147.0}])
+	a.name = "RowA"
+	a.switch_rect = Rect2(600, 160, 40, 80)
+	a.switch_steps = [{"to": Vector2(-200, 0), "time": 3.0}]
+	var b := _block(Rect2(40, 240, 96, 24), [{"to": Vector2(700, 0), "time": 700.0 / 147.0}])
+	b.name = "RowB"
+	b.switch_with = NodePath("../RowA")
+	b.switch_steps = [{"to": Vector2(-200, 0), "time": 3.0}]
+	var s := await _stage([a, b], FLOOR, Vector2(288, 240))
+	await wait_grounded(s.player)
+	a.fire(null)
+	b.fire(null)
+	await until(func() -> bool: return a.is_switched, 400)
+	check(a.is_switched, "riding across the line switches the row")
+	near(s.player.global_position.x, 620, 30.0, "switched with Nib at the line")
+	check(b.is_switched, "switch_with: the second block turns on the same frame")
+	var x1 := a.current_rect().position.x
+	await seconds(0.5)
+	check(a.current_rect().position.x < x1 - 40.0, "the row now moves back", a.current_rect().position.x)
+	eq(a.switch_count, 1, "switches once per life")
+	s.restart()
+	await frames(3)
+	check(not a.is_switched and not b.is_switched, "restart restores the original sequence")
+	near(a.current_rect().position.x, 240, 0.5, "row back at its start")
+
+
+func test_snap_jumps_without_pushing_and_size_widens_from_the_top_centre() -> void:
+	var b := _block(Rect2(400, 240, 96, 24), [
+		{"to": Vector2(0, 0), "time": 0.2, "size": Vector2(192, 24)},
+		{"hide": true, "to": Vector2(0, 0), "time": 0.05, "wait": 0.5},
+		{"to": Vector2(-300, 0), "snap": true}])
+	var s := await _stage([b], FLOOR, Vector2(100, 288))
+	await wait_grounded(s.player)
+	b.fire(null)
+	await seconds(0.35)
+	near(b.current_rect().size.x, 192, 0.5, "size step widened the block")
+	near(b.current_rect().get_center().x, 448, 0.5, "widened around its centre")
+	near(b.current_rect().position.y, 240, 0.5, "top edge unchanged")
+	await seconds(0.6)
+	near(b.offset.x, -300, 0.5, "snap step jumped to its target")
+	near(s.player.global_position.x, 100, 1.0, "a snap never pushes the player")
+	check(s.player.is_active(), "and never crushes")
+	s.restart()
+	await frames(3)
+	near(b.current_rect().size.x, 96, 0.5, "reset restores the size")
+
+
+## ---- Air carry switch (U2: the reference keeps no platform speed in the air) ------------------
+
+func _air_drift(air_keeps: bool) -> float:
+	var b := _block(Rect2(100, 240, 192, 24), [{"to": Vector2(900, 0), "time": 900.0 / 147.0}])
+	var s := await _stage([b], FLOOR, Vector2(196, 240), air_keeps)
+	await wait_grounded(s.player)
+	b.fire(null)
+	await seconds(0.6)
+	var x0 := s.player.global_position.x
+	press("jump")
+	await frames(2)
+	await until(func() -> bool: return not s.player.is_on_floor(), 10)
+	var xa := s.player.global_position.x
+	await frames(12)
+	var xb := s.player.global_position.x
+	release("jump")
+	check(not s.player.is_on_floor(), "still airborne when measured (%s)" % air_keeps)
+	check(xa >= x0, "carried while riding (%s)" % air_keeps)
+	return xb - xa
+
+
+## Finding (2026-12-15): with the default (Godot adds the platform velocity on leave), the player's
+## own ground deceleration (P-S2 decel 0.04 s) removes that speed within ≈ 2 frames when no
+## direction is held, so the air drift is only ≈ 3 pt. The per-stage switch makes it exactly 0, as in
+## the reference; the default stays as it is (Level 001–005 unchanged).
+func test_air_carry_switch_both_modes() -> void:
+	var d_ref := await _air_drift(false)
+	near(d_ref, 0.0, 1.0, "air_keeps_platform_speed = false: x fixed in the air (reference U2)")
+	for c in world.get_children():
+		c.queue_free()
+	await frames(2)
+	var d_default := await _air_drift(true)
+	check(d_default > 0.5 and d_default < 5.0, "default: only the first frames keep the platform speed", d_default)
+	metric("air_drift_default_pt", d_default)
+
+
+## ---- SpringTrap ------------------------------------------------------------------------------
+
+func test_spring_trap_bounces_and_moves_on_events() -> void:
+	var sp := SpringTrap.new()
+	sp.pad_pos = Vector2(400, 288)
+	sp.steps = [{"on": "bounce", "to": Vector2(200, 0), "time": 0.3}]
+	var s := await _stage([sp], FLOOR, Vector2(400, 200))
+	await until(func() -> bool: return sp.bounce_count > 0, 120)
+	eq(sp.bounce_count, 1, "landing on top bounces")
+	await frames(1)
+	check(s.player.velocity.y < -800.0, "spring launch velocity", s.player.velocity.y)
+	eq(sp.state, TrapBase.State.TRIGGERED, "the first bounce fires the trap")
+	await seconds(0.5)
+	near(sp.pad.position.x, 600, 0.5, "the 'on: bounce' step moved the pad")
+	await wait_grounded(s.player)
+	near(s.player.global_position.y, 288, 1.0, "Nib lands on the floor where the pad was")
+	eq(sp.bounce_count, 1, "no second bounce")
+	await _contract(s, sp, 0.1, "spring_trap")
+
+
+func test_spring_trap_door_look_and_form_filter() -> void:
+	var sp := SpringTrap.new()
+	sp.look = SpringTrap.Look.DOOR
+	sp.pad_pos = Vector2(400, 288)
+	sp.form_filter = SpringTrap.FormFilter.CHANGED
+	var s := await _stage([sp], FLOOR, Vector2(400, 200))
+	near(sp.top_y(), 240, 0.5, "door look: 48 pt tall pad")
+	eq(s.exits().size(), 0, "a door-look pad is not an exit")
+	await wait_grounded(s.player)
+	await seconds(0.3)
+	eq(sp.bounce_count, 0, "form filter CHANGED: normal Nib does not bounce")
+	near(s.player.global_position.y, 240, 1.0, "normal Nib stands on the decoy")
+	s.player.set_form(Vector2(1, 0.5))
+	await seconds(0.2)
+	eq(sp.bounce_count, 1, "a changed form bounces")
+
+
+## ---- Teleporter (U3) -----------------------------------------------------------------------
+
+func test_teleporter_travel_time_and_straight_drop() -> void:
+	var tp := Teleporter.new()
+	tp.tile_rect = Rect2(300, 282, 48, 6)
+	tp.exit_feet = Vector2(800, 140)
+	var s := await _stage([tp], FLOOR, Vector2(200, 288))
+	await wait_grounded(s.player)
+	await until(func() -> bool:
+		hold_dir(1)
+		return tp.travelling, 120)
+	var touch_f := Engine.get_physics_frames()
+	check(not s.player.sprite.visible and s.player.state == Player.State.FROZEN, "Nib dissolves at the tile")
+	await until(func() -> bool:
+		hold_dir(0)
+		return s.player.is_active(), 120)
+	var dt := float(Engine.get_physics_frames() - touch_f) / 60.0
+	near(dt, 0.65, 0.04, "reforms 0.65 s after the touch")
+	near(s.player.global_position.x, 800, 0.5, "at the exit")
+	eq(s.player.velocity.x, 0.0, "no horizontal speed on reform")
+	await frames(10)
+	near(s.player.global_position.x, 800, 0.5, "an exit in the air drops Nib straight down")
+	await wait_grounded(s.player)
+	eq(tp.use_count, 1, "one use")
+
+
+func test_teleporter_following_exit_uses_to_fire_and_one_shot() -> void:
+	var tp := Teleporter.new()
+	tp.name = "Tile"
+	tp.tile_rect = Rect2(300, 282, 48, 6)
+	tp.exit_feet = Vector2(600, 288)
+	tp.exit_follows = true
+	tp.uses_to_fire = 0
+	tp.approach_rect = Rect2(200, 200, 60, 88)
+	tp.steps = [{"on": "approach", "to": Vector2(100, 0), "time": 0.2}]
+	var s := await _stage([tp], FLOOR, Vector2(150, 288))
+	await wait_grounded(s.player)
+	await until(func() -> bool:
+		hold_dir(1)
+		return tp.travelling, 200)
+	hold_dir(0)
+	eq(tp.state != TrapBase.State.BEFORE, true, "approach fired the trap (uses_to_fire 0)")
+	near(tp.current_tile().position.x, 400, 0.5, "the tile drifted on approach")
+	await until(func() -> bool: return s.player.is_active(), 120)
+	near(s.player.global_position.x, 700, 0.5, "the exit moved with the tile")
+	# one-shot + reset mid travel
+	var t2 := Teleporter.new()
+	t2.tile_rect = Rect2(900, 282, 48, 6)
+	t2.exit_feet = Vector2(100, 288)
+	t2.one_shot = true
+	t2.uses_to_fire = 2
+	s.add_child(t2)
+	await frames(2)
+	await until(func() -> bool:
+		hold_dir(1)
+		return t2.travelling, 300)
+	hold_dir(0)
+	eq(t2.state, TrapBase.State.BEFORE, "uses_to_fire 2: the first use does not fire")
+	s.restart()
+	await seconds(1.0)
+	check(s.player.is_active() and s.player.sprite.visible, "restart during travel: Nib is back, no stale reform")
+	near(s.player.global_position.x, 150, 1.0, "at the spawn, not at the exit")
+	check(not t2.is_hidden and t2.use_count == 0, "tile restored")
+	await _contract(s, tp, 0.1, "teleporter")
+
+
+## ---- BodyDome (U8) -------------------------------------------------------------------------
+
+func test_body_dome_grows_gradually_after_the_delay() -> void:
+	var d := BodyDome.new()
+	d.dome_rect = Rect2(300, 240, 48, 48)
+	d.form = BodyDome.Form.TALL
+	d.delay = 0.6
+	d.grow_time = 0.5
+	var s := await _stage([d], FLOOR, Vector2(200, 288))
+	await wait_grounded(s.player)
+	await until(func() -> bool:
+		hold_dir(1)
+		return d.state != TrapBase.State.BEFORE, 120)
+	hold_dir(0)
+	await seconds(0.4)
+	eq(s.player.body_scale, Vector2.ONE, "no change before the delay")
+	await seconds(0.5)
+	check(s.player.body_scale.y > 1.05 and s.player.body_scale.y < 1.95, "growth is gradual", s.player.body_scale)
+	await seconds(0.4)
+	eq(s.player.body_scale, Vector2(1, 2), "tall form complete")
+	near(s.player.feet_rect().size.y, s.player.tuning.collider_size.y * 2.0, 0.01, "collider follows the form")
+	s.player.die(&"test")
+	await until(func() -> bool: return s.player.is_active(), 240)
+	eq(s.player.body_scale, Vector2.ONE, "death resets the form")
+	eq(s.player.form_run, 1.0, "and the multipliers")
+
+
+func test_body_dome_wide_bridges_a_pit_and_growth_stops_at_solids() -> void:
+	var solids: Array[Rect2] = [Rect2(0, 288, 500, 96), Rect2(620, 288, 676, 96), Rect2(0, 0, 24, 384), Rect2(1100, 0, 24, 288)]
+	var d := BodyDome.new()
+	d.dome_rect = Rect2(200, 240, 48, 48)
+	d.form = BodyDome.Form.WIDE
+	d.delay = 0.1
+	d.grow_time = 0.9
+	var s := await _stage([d], solids, Vector2(150, 288))
+	await wait_grounded(s.player)
+	await until(func() -> bool:
+		hold_dir(1)
+		return d.applied_count > 0 or not s.player.is_active(), 300)
+	near(s.player.body_scale.x, 9.0, 0.01, "wide ×9")
+	var ok := await run_to(s.player, 900, 400)
+	hold_dir(0)
+	check(ok, "wide Nib walks over a 120 pt pit")
+	near(s.player.global_position.y, 288, 1.0, "feet never dipped")
+	# Very wide is clamped by the walls instead of overlapping them.
+	var d2 := BodyDome.new()
+	d2.dome_rect = Rect2(860, 240, 48, 48)
+	d2.form = BodyDome.Form.VERY_WIDE
+	d2.delay = 0.0
+	d2.grow_time = 0.5
+	s.add_child(d2)
+	await frames(2)
+	d2.fire(s.player)
+	await seconds(0.8)
+	var fr := s.player.feet_rect()
+	check(fr.size.x < 960.0 * 0.5, "growth stopped by the wall (×40 would be 960 pt)", fr.size.x)
+	check(fr.end.x <= 1100.5, "the body never overlaps the wall", fr.end.x)
+	check(s.player.is_active(), "and never kills by itself")
+
+
+func test_body_dome_timed_revert_and_physics_untouched() -> void:
+	var d := BodyDome.new()
+	d.dome_rect = Rect2(300, 240, 48, 48)
+	d.form = BodyDome.Form.TINY
+	d.delay = 0.0
+	d.grow_time = 0.2
+	d.revert_after = 1.3
+	var s := await _stage([d], FLOOR, Vector2(200, 288))
+	var base: PlayerTuning = load("res://player/player_tuning_ps2.tres")
+	await wait_grounded(s.player)
+	d.fire(s.player)
+	await seconds(0.3)
+	eq(s.player.body_scale, Vector2(0.5, 0.25), "tiny form")
+	await seconds(1.0)
+	eq(d.reverted_count, 0, "not reverted before its time")
+	await seconds(0.6)
+	eq(d.reverted_count, 1, "reverted after revert_after (no cue from the engine)")
+	eq(s.player.body_scale, Vector2.ONE, "normal again")
+	eq(s.player.tuning.jump_velocity, base.jump_velocity, "global jump untouched")
+	eq(s.player.tuning.run_speed, base.run_speed, "global run untouched")
+	eq(s.player.tuning.gravity, base.gravity, "global gravity untouched")
+	await _contract(s, d, 0.1, "body_dome")
+
+
+## ---- PuppetDoor -----------------------------------------------------------------------------
+
+func test_puppet_door_copies_input_and_can_be_entered() -> void:
+	var pd := PuppetDoor.new()
+	pd.door_feet = Vector2(900, 288)
+	var s := await _stage([pd], FLOOR, Vector2(200, 288))
+	var cleared := [false]
+	s.cleared.connect(func(_s: Stage) -> void: cleared[0] = true)
+	await wait_grounded(s.player)
+	await frames(3)
+	eq(pd.state, TrapBase.State.TRIGGERED, "start_active: copying from the start")
+	var dx0 := pd.feet().x
+	var px0 := s.player.global_position.x
+	hold_dir(-1)
+	await seconds(0.5)
+	hold_dir(0)
+	near(pd.feet().x - dx0, s.player.global_position.x - px0, 2.0, "the door moves with Nib, same speed")
+	press("jump")
+	await frames(3)
+	check(pd.body.velocity.y < -100.0, "jump makes the door jump", pd.body.velocity.y)
+	release("jump")
+	await seconds(1.0)
+	# Walk Nib into the door: both move right at the same speed, so hold right against a wall.
+	var solids_ok := s.exits().size() == 1
+	check(solids_ok, "the puppet's door is a stage exit")
+	s.player.global_position = pd.feet() + Vector2(-40, 0)
+	await wait_grounded(s.player)
+	pd.mirror_x = true             # mirror: the door walks toward Nib
+	await until(func() -> bool:
+		hold_dir(1 if s.player.is_active() else 0)
+		return cleared[0] or s.player.state == Player.State.DEAD, 300)
+	hold_dir(0)
+	check(cleared[0], "Nib enters the puppet door: stage cleared")
+
+
+func test_puppet_door_hazard_and_fall_kill_the_run() -> void:
+	var pd := PuppetDoor.new()
+	pd.door_feet = Vector2(900, 288)
+	var hz := Hazard.new()
+	hz.rect = Rect2(960, 270, 24, 18)
+	var solids: Array[Rect2] = [Rect2(0, 288, 1100, 96)]
+	var s := await _stage([pd, hz], solids, Vector2(200, 288))
+	var causes: Array = []
+	s.player.died.connect(func(c: StringName) -> void: causes.append(c))
+	await wait_grounded(s.player)
+	await until(func() -> bool:
+		hold_dir(1)
+		return causes.size() > 0, 200)
+	hold_dir(0)
+	eq(causes, [&"door"], "the door touching spikes kills Nib (cause door)")
+	eq(pd.broken_count, 1, "broken once")
+	await until(func() -> bool: return s.player.is_active(), 240)
+	check(pd.body.visible and pd.door.enabled, "the door is back after the respawn")
+	near(pd.feet().x, 900, 0.5, "at its start")
+	# Fall: no hazard on the left; the floor ends at x 0 for the door only if it walks off the right.
+	hz.active = false
+	causes.clear()
+	await until(func() -> bool:
+		hold_dir(1)
+		return causes.size() > 0, 400)
+	hold_dir(0)
+	eq(causes, [&"door"], "a door that falls off the world kills Nib too")
+	await _contract(s, pd, 0.1, "puppet_door")
+
+
+## ---- Catalogue -------------------------------------------------------------------------------
+
+func test_catalog_registers_the_batch2_components() -> void:
+	for id in [&"first_input", &"spring_trap", &"teleporter", &"body_dome", &"puppet_door"]:
+		check(TrapCatalog.has(id), "catalogue has %s" % id)
+		var sc: Script = load(TrapCatalog.entry(id)["script"])
+		check(sc != null, "%s script loads" % id)
+		var t: TrapBase = sc.new()
+		eq(TrapCatalog.id_of(t), id, "%s: id_of before _ready" % id)
+		t.free()

@@ -42,6 +42,17 @@ const TRAPS := {
 		"tags": ["pickup", "bait", "meaning"]},
 	&"control_rule": {"script": "res://traps/control_rule.gd", "library": 0, "min_tier": 3,
 		"tags": ["controls", "reverse", "remap", "jump_strength"]},
+	# Batch 2 engine components (Phase 4.2, user brief 2026-12-15 §5).
+	&"first_input": {"script": "res://traps/first_input.gd", "library": 0, "min_tier": 2,
+		"tags": ["chain", "start", "timed"]},
+	&"spring_trap": {"script": "res://traps/spring_trap.gd", "library": 0, "min_tier": 2,
+		"tags": ["spring", "launch", "relocate", "sequence", "fake"]},
+	&"teleporter": {"script": "res://traps/teleporter.gd", "library": 0, "min_tier": 2,
+		"tags": ["teleport", "relocate", "sequence"]},
+	&"body_dome": {"script": "res://traps/body_dome.gd", "library": 0, "min_tier": 3,
+		"tags": ["body", "size", "timed"]},
+	&"puppet_door": {"script": "res://traps/puppet_door.gd", "library": 0, "min_tier": 3,
+		"tags": ["exit", "controls", "puppet"]},
 }
 
 ## Engine features that implement library entries without their own script.

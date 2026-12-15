@@ -27,6 +27,10 @@ const BASELINE_TUNING := preload("res://player/player_tuning_ps2.tres")
 @export var spawn_point := Vector2(63, 288)    ## Feet position.
 @export var kill_y := 420.0
 @export var baseline_physics := false          ## true = BASELINE_TUNING (P-S2), false = legacy.
+## Phase 4.2 (reference L6 S2, verified 2026-12-15): in the reference a jump off a moving platform
+## keeps none of the platform's speed. false = Nib leaves a carrier with no platform velocity
+## (CharacterBody2D.PLATFORM_ON_LEAVE_DO_NOTHING). true = the engine default, which Level 001–005 use.
+@export var air_keeps_platform_speed := true
 ## R2.0 reference camera: a fixed view of this rect (stage coords), scaled to fit the screen and
 ## centred, with flat bars outside it. The reference never scrolls: one room per stage. Empty =
 ## the legacy camera (centred on WORLD at zoom 1).
@@ -100,6 +104,8 @@ func _ready() -> void:
 	if baseline_physics:
 		player.tuning = BASELINE_TUNING
 	player.kill_y = kill_y
+	if not air_keeps_platform_speed:
+		player.platform_on_leave = CharacterBody2D.PLATFORM_ON_LEAVE_DO_NOTHING
 	player.add_to_group(&"player")
 	add_child(player)
 	player.global_position = spawn_point
