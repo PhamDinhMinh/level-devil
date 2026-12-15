@@ -221,14 +221,19 @@ func test_touch_buttons_design_size_and_place() -> void:
 	var k := float(f.zoom)
 	check(tc.sunset, "outline buttons on")
 	var sk: float = Settings.get_value("controls/button_size") / 100.0
-	near(tc.buttons.move_left.size.x, 180.0 * k * sk, 0.01, "left 180 pt wide")
-	near(tc.buttons.move_left.size.y, 74.0 * k * sk, 0.01, "left 74 pt tall")
-	near(tc.buttons.move_right.size.x, 180.0 * k * sk, 0.01, "right 180 pt wide")
-	near(tc.buttons.jump.size.x, 160.0 * k * sk, 0.01, "jump 160 pt wide")
-	near(tc.buttons.jump.size.y, 74.0 * k * sk, 0.01, "jump 74 pt tall")
+	# Touch Controls Review (2026-12-15): all three 174 × 72, as measured on the reference.
+	near(tc.buttons.move_left.size.x, 174.0 * k * sk, 0.01, "left 174 pt wide")
+	near(tc.buttons.move_left.size.y, 72.0 * k * sk, 0.01, "left 72 pt tall")
+	near(tc.buttons.move_right.size.x, 174.0 * k * sk, 0.01, "right 174 pt wide")
+	near(tc.buttons.jump.size.x, 174.0 * k * sk, 0.01, "jump 174 pt wide")
+	near(tc.buttons.jump.size.y, 72.0 * k * sk, 0.01, "jump 72 pt tall")
 	for a in tc.buttons:
 		var r: Rect2 = tc.buttons[a]
-		check(play.encloses(r), "%s inside the 1280 × 720 play area" % a, r)
+		# Touch Controls Review: anchored to the screen bottom, so on screens taller than 16:9 the
+		# buttons sit in the bar under the room; always on screen and under the control line.
+		check(Rect2(Vector2.ZERO, lab.hud.root.size).encloses(r), "%s on screen" % a, r)
+		if is_equal_approx(play.end.y, lab.hud.root.size.y):
+			check(play.encloses(r), "%s inside the 1280 × 720 play area" % a, r)
 		var top_pt := (r.position.y - play.position.y) / k
 		check(top_pt >= Stage.CONTROL_LINE + 4.0, "%s under the control line (play y %.0f)" % [a, top_pt])
 	check(not tc.buttons.move_left.intersects(tc.buttons.move_right), "left and right do not overlap")

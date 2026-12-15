@@ -90,15 +90,7 @@ func _apply_dir() -> void:
 	var b := _dir
 	if not _raw and stage.player and stage.player.reverse_x:
 		b = -b
-	if b > 0:
-		Input.action_release("move_left")
-		Input.action_press("move_right")
-	elif b < 0:
-		Input.action_release("move_right")
-		Input.action_press("move_left")
-	else:
-		Input.action_release("move_left")
-		Input.action_release("move_right")
+	_set_buttons(b)
 
 
 ## Death is reported by Stage.player_died the moment it happens; an inactive player that has not
@@ -120,8 +112,29 @@ func _wait_until(cond: Callable, max_frames: int) -> bool:
 func release_all() -> void:
 	_dir = 0
 	_raw = false
-	for a in ["move_left", "move_right", "jump"]:
-		Input.action_release(a)
+	_set_buttons(0)
+	_press_jump(false)
+
+
+## The input backend: which movement button is held (-1 left, 0 none, +1 right) and the jump
+## button. Actions by default; tests override these to drive the real on-screen touch controls.
+func _set_buttons(b: int) -> void:
+	if b > 0:
+		Input.action_release("move_left")
+		Input.action_press("move_right")
+	elif b < 0:
+		Input.action_release("move_right")
+		Input.action_press("move_left")
+	else:
+		Input.action_release("move_left")
+		Input.action_release("move_right")
+
+
+func _press_jump(on: bool) -> void:
+	if on:
+		Input.action_press("jump")
+	else:
+		Input.action_release("jump")
 
 
 func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
@@ -150,21 +163,21 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 			"jump":
 				await _unpaused()
 				for k in int(c.args[0]):
-					Input.action_press("jump")
+					_press_jump(true)
 					await _frame()
-				Input.action_release("jump")
+				_press_jump(false)
 				ok = _alive() or cleared
 			"hop":
 				await _unpaused()
 				var h := int(c.args[0]) if c.args.size() > 0 else 30
 				for k in h:
-					Input.action_press("jump")
+					_press_jump(true)
 					await _frame()
 					# A pause between the press and Nib's physics swallows it: tap again, like a player.
 					if _saw_pause and k < 3 and p.is_on_floor() and p.velocity.y >= 0.0:
-						Input.action_release("jump")
+						_press_jump(false)
 						await _frame()
-				Input.action_release("jump")
+				_press_jump(false)
 				await _frame()
 				ok = await _wait_until(func() -> bool: return p.is_on_floor(), 240)
 			"grounded":

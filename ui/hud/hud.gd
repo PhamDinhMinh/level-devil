@@ -51,6 +51,7 @@ func _ready() -> void:
 	root.add_child(touch)
 	pause_btn = _icon_button("pause", func() -> void: pause_pressed.emit())
 	restart_btn = _icon_button("restart", func() -> void: restart_pressed.emit())
+	touch.blockers = [pause_btn, restart_btn]   # the touch zones never take the HUD buttons' touches
 	level_label = _chip(root, "")
 	# Stage progress on a dark chip like the other HUD items (Phase 4.1 QA): dark text straight on
 	# the world vanished over terrain and ceiling slabs (L005 s04 / s05).
@@ -176,7 +177,12 @@ func _death_chip() -> Control:
 
 ## Device safe area (mobile only) converted to viewport units, unioned with the design insets.
 func compute_insets() -> Rect2:
-	var ins := DESIGN_INSETS
+	return device_insets(DESIGN_INSETS)
+
+
+## Device safe area (cutout, rounded corners) in viewport units, at least `base` on each side.
+func device_insets(base := Rect2()) -> Rect2:
+	var ins := base
 	if OS.has_feature("mobile"):
 		var safe := Rect2(DisplayServer.get_display_safe_area())
 		var win := Vector2(DisplayServer.window_get_size())
@@ -275,6 +281,7 @@ func _layout() -> void:
 	retry_label.reset_size()
 	retry_label.position = Vector2(w / 2.0 - retry_label.size.x / 2.0, root.size.y * 0.35)
 	touch.insets = insets
+	touch.safe = device_insets()
 	if sunset:
 		_layout_sunset()
 	touch.layout_buttons()

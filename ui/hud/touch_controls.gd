@@ -4,6 +4,9 @@ extends Control
 ## separately, so holding a move button while tapping Jump works. Buttons press/release the same
 ## InputMap actions as keyboard/gamepad. Handedness, size and opacity come from Settings.
 
+## A touch starts on any control (also used for "tap to retry").
+signal touch_started
+
 const MOVE_SIZE := 72.0
 const JUMP_SIZE := 88.0
 
@@ -16,16 +19,33 @@ var interactive := true          ## false = display only (Settings layout previe
 ## lowest floor, Stage.control_top). -1 = no limit. Buttons shrink to fit, never move up.
 var max_top := -1.0
 ## Sunset Mint (Visual Polish Gate): flat outline rectangles inside the play area, sized in play pt
-## (1 pt = 1 px on a 1600 × 720 phone): Left / Right 180 × 74, Jump 160 × 74, 24 pt from the play
-## edges, tops at play y 622 (under the 580 control line). No fill, shadow, gradient or focus ring.
-const SM_MOVE := Vector2(180, 74)
-const SM_JUMP := Vector2(160, 74)
-const SM_TOP := 622.0
-const SM_INSET := 24.0
-const SM_GAP := 16.0
+## (1 pt = 1 px on a 1600 × 720 phone). No fill, shadow, gradient or focus ring.
+## Phase 4.1.1 Touch Controls Review (2026-12-15): placement and touch zones measured on the
+## reference game on the OPPO (docs/WORLD_01_TOUCH_CONTROLS_REVIEW.md). All three buttons are
+## 174 × 72, 60 pt in from the play edges, Left–Right gap 60, bottoms 30 pt above the play bottom
+## (tops at y 618, under the 580 control line).
+const SM_MOVE := Vector2(174, 72)
+const SM_JUMP := Vector2(174, 72)
+const SM_BOTTOM := 30.0          ## play pt from the play bottom to the buttons' bottom edge
+const SM_MIN_TOP := 580.0        ## buttons never rise above the control line (Stage.CONTROL_LINE + 4)
+const SM_INSET := 60.0
+const SM_GAP := 60.0
+## Touch zones (reference): each button owns a full-height band of the screen. Left / Right split
+## in the middle of their gap; the Right / Jump split lies 208 pt past the Right button (measured
+## 675 ± 5 pt on the reference). Left runs to the screen's left edge and Jump to its right edge.
+const SM_ZONE_RJ := 208.0
+## Responsive: never further from the screen's side edge than on the reference phone (219 px of a
+## 720 px tall screen), so the brick margins of very wide screens do not push the buttons inwards.
+const SM_EDGE_MAX := 219.0 / 720.0   ## × screen height
 var sunset := false
 var play := Rect2()              ## Play area (the stage view) in canvas coords.
 var play_k := 1.0                ## Canvas units per play pt.
+var zones := {}                  ## action -> Rect2 (canvas): the touch band of each button (Sunset Mint).
+## Device safe-area insets (cutout, rounded corners) in canvas units, as position/size fields.
+## Buttons are kept inside them.
+var safe := Rect2()
+## Controls that keep their own touches (HUD pause and restart): never part of a zone.
+var blockers: Array[Control] = []
 
 
 func _ready() -> void:
@@ -58,23 +78,50 @@ func _layout_sunset(scale_k: float) -> void:
 	var k := play_k * scale_k
 	var m := SM_MOVE * k
 	var j := SM_JUMP * k
-	var y := play.position.y + SM_TOP * play_k
+	# Anchored to the screen bottom (the play bottom on 16:9 and wider; in the bar under the room on
+	# taller screens). A bigger size setting grows upwards but never above the control line.
+	var bottom := size.y - safe.size.y
+	var y := maxf(bottom - SM_BOTTOM * play_k - m.y, play.position.y + SM_MIN_TOP * play_k)
 	var inset := SM_INSET * play_k
+	var gap := SM_GAP * k
 	var lefty: bool = Settings.get_value("controls/handedness") == "left"
-	var move_x0 := play.position.x + inset
-	var jump_x := play.end.x - inset - j.x
+	var edge := SM_EDGE_MAX * size.y
+	var lo := maxf(minf(play.position.x + inset, edge), safe.position.x)              # left limit (cutout)
+	var hi := minf(maxf(play.end.x - inset, size.x - edge), size.x - safe.size.x)     # right limit
+	var move_x0 := lo
+	var jump_x := hi - j.x
 	if lefty:
-		jump_x = play.position.x + inset
-		move_x0 = play.end.x - inset - (m.x * 2.0 + SM_GAP * k)
+		jump_x = lo
+		move_x0 = hi - (m.x * 2.0 + gap)
 	buttons = {
 		"move_left": Rect2(Vector2(move_x0, y), m),
-		"move_right": Rect2(Vector2(move_x0 + m.x + SM_GAP * k, y), m),
-		"jump": Rect2(Vector2(jump_x, y), j),
+		"move_right": Rect2(Vector2(move_x0 + m.x + gap, y), m),
+		"jump": Rect2(Vector2(jump_x, y), Vector2(j.x, m.y)),
 	}
+	var l: Rect2 = buttons.move_left
+	var r: Rect2 = buttons.move_right
+	var jb: Rect2 = buttons.jump
+	var split_lr := (l.end.x + r.position.x) / 2.0
+	var h := size.y
+	if not lefty:
+		var split_rj := clampf(r.end.x + SM_ZONE_RJ * play_k, r.end.x, jb.position.x)
+		zones = {
+			"move_left": Rect2(0, 0, split_lr, h),
+			"move_right": Rect2(split_lr, 0, split_rj - split_lr, h),
+			"jump": Rect2(split_rj, 0, size.x - split_rj, h),
+		}
+	else:
+		var split_jl := clampf(l.position.x - SM_ZONE_RJ * play_k, jb.end.x, l.position.x)
+		zones = {
+			"jump": Rect2(0, 0, split_jl, h),
+			"move_left": Rect2(split_jl, 0, split_lr - split_jl, h),
+			"move_right": Rect2(split_lr, 0, size.x - split_lr, h),
+		}
 
 
 func layout_buttons() -> void:
 	var scale_k: float = Settings.get_value("controls/button_size") / 100.0
+	zones = {}
 	if sunset:
 		_layout_sunset(scale_k)
 		modulate.a = Settings.get_value("controls/button_opacity") / 100.0
@@ -114,19 +161,34 @@ func _input(event: InputEvent) -> void:
 				_touch_action[event.index] = a
 				_refresh()
 				get_viewport().set_input_as_handled()
+				touch_started.emit()
 		elif _touch_action.has(event.index):
 			_touch_action.erase(event.index)
 			_refresh()
 			get_viewport().set_input_as_handled()
 	elif event is InputEventScreenDrag and _touch_action.has(event.index):
-		# Sliding a thumb between Left and Right switches direction without lifting.
-		var a := _action_at(event.position)
-		if a != "" and a != _touch_action[event.index] and a != "jump" and _touch_action[event.index] != "jump":
+		var held: String = _touch_action[event.index]
+		if held == "jump":
+			return   # a jump thumb stays a jump thumb, wherever it slides
+		# Sliding a thumb between Left and Right switches direction without lifting. In the zone
+		# layout (reference) a move thumb that slides into the Jump band stops moving and does not
+		# jump; sliding back into a move band moves again.
+		var a := _zone_at(event.position) if not zones.is_empty() else _action_at(event.position)
+		if a == "jump":
+			a = "" if not zones.is_empty() else held
+		elif a == "":
+			a = held
+		if a != held:
 			_touch_action[event.index] = a
 			_refresh()
 
 
 func _action_at(pos: Vector2) -> String:
+	for b in blockers:
+		if is_instance_valid(b) and b.is_visible_in_tree() and b.get_global_rect().grow(8.0 * play_k).has_point(pos):
+			return ""
+	if not zones.is_empty():
+		return _zone_at(pos)
 	for a in buttons:
 		# Generous hit area: +8 pt around each button.
 		if (buttons[a] as Rect2).grow(8.0).has_point(pos):
@@ -134,10 +196,27 @@ func _action_at(pos: Vector2) -> String:
 	return ""
 
 
+func _zone_at(pos: Vector2) -> String:
+	for a in zones:
+		if (zones[a] as Rect2).has_point(pos):
+			return a
+	# Outside the canvas (a drag past the screen edge): the nearest band.
+	var best := ""
+	var d := INF
+	for a in zones:
+		var z: Rect2 = zones[a]
+		var dd := absf(clampf(pos.x, z.position.x, z.end.x) - pos.x)
+		if dd < d:
+			d = dd
+			best = a
+	return best
+
+
 func _refresh() -> void:
 	var want := {}
 	for idx in _touch_action:
-		want[_touch_action[idx]] = true
+		if _touch_action[idx] != "":
+			want[_touch_action[idx]] = true
 	for a in ["move_left", "move_right", "jump"]:
 		var on := want.has(a)
 		if on and not _pressed.has(a):
@@ -153,6 +232,23 @@ func _refresh() -> void:
 func release_all() -> void:
 	_touch_action.clear()
 	_refresh()
+
+
+## After something released the game actions while thumbs are still down (Restart Stage): press
+## the held move buttons again so a held direction keeps working. Jump is not re-pressed (a held
+## jump thumb must not fire a new jump at the spawn).
+func resync() -> void:
+	_pressed.clear()
+	for idx in _touch_action.keys():
+		if _touch_action[idx] == "jump":
+			_touch_action[idx] = ""
+	_refresh()
+
+
+func _notification(what: int) -> void:
+	# The release of a touch in progress never arrives once the app is in the background.
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		release_all()
 
 
 func pressed_actions() -> Array:

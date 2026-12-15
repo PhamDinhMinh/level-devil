@@ -7,6 +7,8 @@ timing accuracy, outcome and failure cause, so timing can be tuned from evidence
 
   python3 -I tools/android/qaplay.py run  NAME  "press right|wait 0.4|hold 0.3 space|wait 1|clear" [opts]
   python3 -I tools/android/qaplay.py run  NAME  @script.txt                     [opts]
+  python3 -I tools/android/qaplay.py run  NAME  "tdown 0 540 654|wait 0.3|ttap 1292 654|wait 0.3|tup 0"
+                                              real multi-touch (pointer ids, screen px); see QaPlay.java
   python3 -I tools/android/qaplay.py sheet NAME [--from MS] [--to MS] [--step MS] [--cols N]
                                               [--crop X,Y,W,H] [--zoom N]
   python3 -I tools/android/qaplay.py track NAME [--crop X,Y,W,H] [--every MS]
@@ -160,6 +162,11 @@ def keys_at(keys, t_ns):
     return held
 
 
+def abbr(k):
+    """Held-input label: keys as letters, touch pointers as their id digit (t0 -> 0)."""
+    return k[1:] if k.startswith("t") and k[1:].isdigit() else ABBR.get(k, "?")
+
+
 ABBR = {"right": "R", "left": "L", "space": "J", "up": "U", "down": "D", "x": "X", "z": "J", "esc": "E",
         "enter": "E", "a": "L", "d": "R", "w": "U", "s": "D"}
 
@@ -214,7 +221,7 @@ def make_sheet(name, t_from=None, t_to=None, step=100, cols=6, crop=None, zoom=1
             for k in range(zoom):
                 o = ((gy + y * zoom + k) * W + gx) * 3
                 buf[o:o + tw * 3] = rgb
-        held = "".join(sorted(ABBR.get(k, "?") for k in keys_at(keys, ts)))
+        held = "".join(sorted(abbr(k) for k in keys_at(keys, ts)))
         draw_text(buf, W, gx, gy, "%d %s" % (round(ms), held or "-"))
     suffix = "" if first else "_%d_%d_%d" % (t_from, t_to, step)
     path = os.path.join(d, "sheet%s.png" % suffix)
@@ -246,7 +253,7 @@ def track(name, crop=None, dark=60, every_ms=0):
                 if row[x * 4] < dark and row[x * 4 + 1] < dark and row[x * 4 + 2] < dark:
                     xs.append(x)
                     ys.append(y)
-        held = "".join(sorted(ABBR.get(k, "?") for k in keys_at(keys, ts))) or "-"
+        held = "".join(sorted(abbr(k) for k in keys_at(keys, ts))) or "-"
         if xs:
             out.append((round(ms), held, round((bx + (min(xs) + max(xs)) / 2) * sx), round((by + max(ys)) * sy),
                         len(xs)))
@@ -300,7 +307,7 @@ def profile(name, row_y, x0, x1, every_ms=0, light=None, diff=False):
                 spans.append((round(start * sx), round(x * sx)))
                 start = None
         if spans != prev:
-            held = "".join(sorted(ABBR.get(k, "?") for k in keys_at(keys, ts))) or "-"
+            held = "".join(sorted(abbr(k) for k in keys_at(keys, ts))) or "-"
             out.append((round(ms), held, spans))
             prev, last = spans, ms
     return out
@@ -374,6 +381,9 @@ def cmd_run(args):
         p = l.split()
         if p and p[0] == "KEY":
             keys.append({"ns": int(p[1]), "act": p[2], "key": p[3], "plan_ms": int(p[5]), "late_us": int(p[7])})
+        elif p and p[0] == "TOUCH" and p[2] in ("DOWN", "UP"):   # touch pointers count as held "keys" t<id>
+            keys.append({"ns": int(p[1]), "act": p[2], "key": "t" + p[3], "plan_ms": int(p[7]), "late_us": int(p[9]),
+                         "x": int(p[4]), "y": int(p[5])})
     end = next((l for l in log if l.startswith("END")), "END frames 0").split()
     meta = {"name": name, "stage": stage, "t0": t0, "cw": cw, "ch": ch, "screen": [w, h], "keys": keys,
             "frames": int(end[2]), "crop": crop}

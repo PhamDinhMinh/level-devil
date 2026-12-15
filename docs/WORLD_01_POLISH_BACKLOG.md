@@ -61,6 +61,8 @@ gameplay, timing or physics change); report [WORLD_01_VISUAL_TRAP_CONSISTENCY_RE
 | W01-018 (new) | Godot 4.7.2 export with text→binary conversion empties `StageDef.solution` and `tags` (`PackedStringArray`); gameplay does not read them, the on-device bot does. Debug perf builds use `editor/export/convert_text_resources_to_binary=false` (not committed) | P3: store the two fields in a form that survives conversion, or keep the debug-build switch; re-check on the next Godot update |
 | W01-019 (new, fixed) | Trap pieces readable before they fire: 002·4 roof block (mint top under the roof), 003·4 clusters 12 pt under their stubs, 003·5 wall foot, 004·3 slab, 001·4 pillar | Fixed (`BlockVisual` drawn as joined terrain at rest, cluster stub piece); suite 27 guards it. Close after the user's re-check |
 
+**Final Touch Controls Review (2026-12-15).** The user accepted the Level 001–005 gameplay; the controls were re-measured against the reference on the OPPO with real touch and matched (W01-020, [WORLD_01_TOUCH_CONTROLS_REVIEW.md](WORLD_01_TOUCH_CONTROLS_REVIEW.md)). Touch zones are verified with W01-002's flip stages 005·2 and 005·5 (suite 28).
+
 **Decisions on 2026-12-15:**
 - The user approved Visual Trap Consistency as mandatory for all 200 levels.
 - W01-018 is recorded here with no separate phase.
@@ -101,6 +103,7 @@ gameplay, timing or physics change); report [WORLD_01_VISUAL_TRAP_CONSISTENCY_RE
 | W01-017 | 004·5 | A non-stop climb drops free before the embers block the drop | P2 | Decide after R4 | Open |
 | W01-018 | Android export (Godot 4.7.2) | Text→binary conversion empties `StageDef.solution` / `tags`; the on-device bot needs them | P3 | Tracked here, no separate phase (user, 2026-12-15); re-check on the next Godot update | Open |
 | W01-019 | 001·4, 002·4, 002·5, 003·4, 003·5, 004·3 | Disguised trap pieces looked different from terrain before firing | P1 | R4 | Fixed `5e6c9ac` (suite 27); close after the user's re-check |
+| W01-020 | Touch controls (`ui/hud/touch_controls.gd`) | Left / Right / Jump felt off-hand: 16 pt gap, Right 70 px left of the reference, small hit areas; held move lost on Restart; control touches did not confirm retry | P1 | Phase 4.1.1 | Fixed: reference layout (174 × 72, gap 60, bottom 30), full-height touch zones, resync on Restart (suite 28; [WORLD_01_TOUCH_CONTROLS_REVIEW.md](WORLD_01_TOUCH_CONTROLS_REVIEW.md)); close after the user plays on the OPPO |
 
 ## Items
 

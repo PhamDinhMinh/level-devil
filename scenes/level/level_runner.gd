@@ -53,6 +53,10 @@ func _ready() -> void:
 	add_child(hud)
 	hud.pause_pressed.connect(pause)
 	hud.restart_pressed.connect(restart_stage)
+	# "Tap to retry" (Auto Retry off): a touch on the controls counts too (they keep their touches).
+	hud.touch.touch_started.connect(func() -> void:
+		if stage and stage.waiting_for_retry:
+			stage.confirm_retry())
 	overlays = CanvasLayer.new()
 	overlays.layer = 20
 	overlays.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -323,6 +327,7 @@ func resume() -> void:
 func restart_stage() -> void:
 	if stage and not transitioning and not level_done and _modals.is_empty():
 		stage.restart()
+		hud.touch.resync()   # a thumb still holding a direction keeps moving after the restart
 
 
 func _confirm_exit() -> void:
