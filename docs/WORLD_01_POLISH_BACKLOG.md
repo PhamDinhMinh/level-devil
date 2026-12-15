@@ -51,6 +51,16 @@ The redesign adds no new backlog item. Its R3 risks are listed per stage in the 
 | W01-016 (new) | Difficulty estimator off by 2 tiers on 9 of 25 R3 stages (layered designs over-counted, control stages under-counted) | P3, recalibrate when Batch 02 adds data |
 | W01-017 (new) | 004·5: a non-stop climb drops free; the drifting embers block the drop only after ≈ 1.4 s on T4 (card: a timed drop) | P2, decide after R4 |
 
+**R4 play and Visual Trap Consistency Review (2026-12-15).** The user played all 25 stages on the OPPO: the gameplay is good; the
+one finding is that disguised trap pieces looked different from terrain before they fired. Fixed in the renderer only (no
+gameplay, timing or physics change); report [WORLD_01_VISUAL_TRAP_CONSISTENCY_REPORT.md](WORLD_01_VISUAL_TRAP_CONSISTENCY_REPORT.md).
+
+| Item | Result | Proposal |
+|---|---|---|
+| W01-014 | OPPO `r3` pass with the brick margins on: 25 / 25 stages at 57.6–59.4 FPS, p95 ≤ 20.3 ms, PSS 184–190 MB flat | Close at the Gameplay Review Gate |
+| W01-018 (new) | Godot 4.7.2 export with text→binary conversion empties `StageDef.solution` and `tags` (`PackedStringArray`); gameplay does not read them, the on-device bot does. Debug perf builds use `editor/export/convert_text_resources_to_binary=false` (not committed) | P3: store the two fields in a form that survives conversion, or keep the debug-build switch; re-check on the next Godot update |
+| W01-019 (new, fixed) | Trap pieces readable before they fire: 002·4 roof block (mint top under the roof), 003·4 clusters 12 pt under their stubs, 003·5 wall foot, 004·3 slab, 001·4 pillar | Fixed (`BlockVisual` drawn as joined terrain at rest, cluster stub piece); suite 27 guards it. Close after the user's re-check |
+
 **Only the R1.3 engine fixes above are implemented** (W01-010, W01-013 fixed; W01-002, W01-011, W01-012 in progress). The closeout only records the other items. Gameplay changes are made in Phase 4.5 (Full World 01 QA and polish), unless an item has an earlier deadline. Batches 4.2–4.4 add their own items here.
 
 **Priority**

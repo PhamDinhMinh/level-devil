@@ -101,7 +101,7 @@ is recorded, not tuned away.
 |---|---|
 | Release APK | Built from `adcaf05` content (`--export-release`, arm64). No release keystore exists (store signing is Phase 6), so it is signed with the editor's debug key, the same certificate as the installed app (SHA-256 `778994c6…`), so `install -r` keeps the data. Package `dev.internal.leveldevil2.debug`, not debuggable. The APK is not committed |
 | Install | `adb install -r`, 2026-12-14 17:58. Save backed up before (outside the repo). Save shows Levels 1–5 completed, so all five are open |
-| FPS, frame time, RAM, stability | **Pending.** Postponed by the user until after their play. Method ready: debug build with the `r3` autoplay (perf save only), per-stage p50 / p95 / p99 / max frame times and slow frames from `PERF_R3` lines in logcat, PSS from `dumpsys meminfo`. Never run while the user plays |
+| FPS, frame time, RAM, stability | **Done 2026-12-15** after the user's play (with the Visual Trap Consistency fix): 25 / 25 cleared, 0 deaths, 57.6–59.4 FPS, p95 ≤ 20.3 ms, PSS 184–190 MB flat. See [WORLD_01_VISUAL_TRAP_CONSISTENCY_REPORT.md](WORLD_01_VISUAL_TRAP_CONSISTENCY_REPORT.md) §4 |
 | 003·4 dodge on the phone | Pending (user decision in R2.1) |
 | W01-002 flip lock on touch (005·2, 005·5) | Pending (R4) |
 
@@ -135,6 +135,11 @@ Not concluded. What the data supports so far:
   in R4, together with the stages flagged above (004·5 drop, 005·3 rows 1–2, 003·4 dodge, 003·3 job 1).
 
 ## 8. Gameplay Review Gate
+
+**Update 2026-12-15.** The user played all 25 stages (gameplay good). Their one finding, visual tells on trap pieces,
+is fixed in [WORLD_01_VISUAL_TRAP_CONSISTENCY_REPORT.md](WORLD_01_VISUAL_TRAP_CONSISTENCY_REPORT.md), which also holds the
+OPPO performance pass. A new release APK is installed for the re-check.
+
 
 Stop here. Next, after the user's play: the OPPO performance pass (§5), the fixes the user asks for, then
 Batch 02 only after approval.
