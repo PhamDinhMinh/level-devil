@@ -61,6 +61,11 @@ gameplay, timing or physics change); report [WORLD_01_VISUAL_TRAP_CONSISTENCY_RE
 | W01-018 (new) | Godot 4.7.2 export with text→binary conversion empties `StageDef.solution` and `tags` (`PackedStringArray`); gameplay does not read them, the on-device bot does. Debug perf builds use `editor/export/convert_text_resources_to_binary=false` (not committed) | P3: store the two fields in a form that survives conversion, or keep the debug-build switch; re-check on the next Godot update |
 | W01-019 (new, fixed) | Trap pieces readable before they fire: 002·4 roof block (mint top under the roof), 003·4 clusters 12 pt under their stubs, 003·5 wall foot, 004·3 slab, 001·4 pillar | Fixed (`BlockVisual` drawn as joined terrain at rest, cluster stub piece); suite 27 guards it. Close after the user's re-check |
 
+**Decisions on 2026-12-15:**
+- The user approved Visual Trap Consistency as mandatory for all 200 levels.
+- W01-018 is recorded here with no separate phase.
+- The Level 001–005 gameplay items stay **Open** until the user accepts them on the phone. Passing tests do not close them.
+
 **Only the R1.3 engine fixes above are implemented** (W01-010, W01-013 fixed; W01-002, W01-011, W01-012 in progress). The closeout only records the other items. Gameplay changes are made in Phase 4.5 (Full World 01 QA and polish), unless an item has an earlier deadline. Batches 4.2–4.4 add their own items here.
 
 **Priority**
@@ -92,6 +97,10 @@ gameplay, timing or physics change); report [WORLD_01_VISUAL_TRAP_CONSISTENCY_RE
 | W01-013 | Touch controls, every reversed rule | **HINT-01**: the arrows swap while reversed, which neutralises the mechanic on touch | **P1** | Phase 4.1.2 | Fixed in R1.3: arrows never swap; memory marks, `keep_revealed` off; rule badge and lines only after a death (suite 24) |
 | W01-014 | Sunset Mint margin walls (`view_mask.gd`, `SunsetMint.draw_margins`) | Brick margins drawn out to `MARGIN_REACH` 640 pt (and `REACH` 6000) though the OPPO shows ≈ 160 pt per side; render cost not measured | P3 | R3 (with the first Sunset Mint stages) | Open |
 | W01-015 | Traps `fake_floor`, `shifting_gap`, `disappearing_platform`, `moving_exit`, `pickup`, `fake_exit`, `hidden_spikes` | Not fully verified on P-S2 (R1.3 checked them on legacy physics only) | P2 | R3, before a redesigned stage uses one | Open |
+| W01-016 | Difficulty estimator | Off by 2 tiers on 9 of 25 R3 stages | P3 | Recalibrate with Batch 02 data | Open |
+| W01-017 | 004·5 | A non-stop climb drops free before the embers block the drop | P2 | Decide after R4 | Open |
+| W01-018 | Android export (Godot 4.7.2) | Text→binary conversion empties `StageDef.solution` / `tags`; the on-device bot needs them | P3 | Tracked here, no separate phase (user, 2026-12-15); re-check on the next Godot update | Open |
+| W01-019 | 001·4, 002·4, 002·5, 003·4, 003·5, 004·3 | Disguised trap pieces looked different from terrain before firing | P1 | R4 | Fixed `5e6c9ac` (suite 27); close after the user's re-check |
 
 ## Items
 

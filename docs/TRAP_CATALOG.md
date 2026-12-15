@@ -79,6 +79,8 @@ Library coverage: entries **01, 03, 04, 05, 06, 09, 11, 14, 15, 23, 24, 25**. Th
 | `pickup` | 004·1 to 004·5 (COLLECT; 004·2 VANISH chained to the stones; 004·5 switch + cure via `fire_on_collect`, drifting hazards with `cure_with`) |
 | `control_rule` | 005·1 (reverse), 005·2 (reverse → normal), 005·3 (REMAP → normal), 005·4 (jump scale 1.5 / 1.0 / 1.5), 005·5 (toggle lines, `flip_velocity`) |
 
+> **From 2026-12-15:** disguised traps follow Visual Trap Consistency ([GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md) §3). A terrain-look piece (`BlockVisual`) is drawn as part of the terrain while at rest, via `BlockVisual.link_stage`, and suite 27 checks every produced stage. New components reuse this renderer. The warning rule below is history.
+
 Warning rule adopted on 2026-12-10, after the user asked to keep the troll ("troll first, fair second", board 45, [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md)). Visible marks before the trigger are removed again, as TRAP_LIBRARY rule 1 requires:
 - A trap's BEFORE state looks ordinary.
 - The tell comes as the trap fires.

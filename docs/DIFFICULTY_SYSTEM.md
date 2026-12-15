@@ -6,7 +6,13 @@
 
 1. **Physics like the original, gameplay harder.** Movement is the approved P-S2 baseline ([PHYSICS_TUNING.md](PHYSICS_TUNING.md)), the same feel as the reference. Difficulty comes from the stages, never from heavier or sloppier controls.
 2. **Every level matches or beats its reference level.** Our lowest stage is at least the reference's lowest + 1; our top stage at least the reference's top.
-3. **Keep the original's good mechanics**, then add more: extra trap layers, surprises, repeats with a twist and combinations.
+3. **Retain all of the original's trap logic, then add (2026-12-15, mandatory from Level 006).**
+   - Every researched reference trap is kept: type, number, order, trigger, behaviour, equivalent timing and challenge sequence.
+   - Extra trap layers, surprises and combinations are added on top.
+   - No reference trap is removed, simplified, slowed or replaced with an easier one.
+   - Each stage's tier is at least its reference stage's tier.
+   - See [GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md).
+   - More traps alone is not proof of difficulty; "harder" is confirmed by play on the phone.
 4. **No safe path that neutralises a trap.** An escape ledge, a spare second or a route around the trap that costs nothing is a design bug unless the stage is about finding it.
 5. **Chase traps are not slower than the player by default.** A collapse wave or tide may match or beat the run speed; it starts with a fixed head start, and a player who never stops wins by ≥ 6 f. The bot proves it (validator: `CHASE_SLOW` warns on a slower chase on baseline stages).
 6. **Not every stage needs a warning.** A tell is optional. If a proximity or chase trap has one, it is ≤ 0.15 s, shorter than a comfortable reaction.
@@ -49,6 +55,8 @@ Hard rules for every tier:
 
 A level teaches **one mechanic in five framings**. The reference research found the same arc ([REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §3.1).
 
+From Level 006 the five stages are not framed by us: stage k follows reference stage k with all its trap logic retained (GAMEPLAY_DESIGN_RULES §1). The roles below describe what the reference usually does, and the tags are filled in from it.
+
 | Stage | Role | Tags | Typical tier (World 01) |
 |---|---|---|---|
 | 1 | **Introduce**: the mechanic, already with a troll | `first_contact` | level's lower tier |
@@ -68,7 +76,7 @@ A level's tier is the highest stage tier (`LevelDef.difficulty()`). A level may 
 | 003 Moving Blocks | L3 D3–D5 | **D3–D5** | |
 | 004 One Object | L4 D2–D6 | **D3–D6** | s3 breather (D3), s5 D6 |
 | 005 Control Rules | L5 D2–D6 | **D4–D6** | s4 D4, s5 D6 |
-| 006–010 (Batch 2) | L6–L10 D2–D6 | **D4–D6** | Research for L6–L10 kept |
+| 006–010 (Batch 2) | L6–L10 D2–D6 | **D4–D6** | Research for L6–L10 kept; each stage ≥ its reference stage (L6 2/4/5/5/4, L7 3/5/3/5/5, L8 3/5/4/5/5, L9 3/6/4/4/3, L10 4/4/3/4/4). The Batch 02 report's curve A (D3–D4) and the 14 f window minimum are void ([BATCH_02_STRATEGY_REVIEW.md](BATCH_02_STRATEGY_REVIEW.md)) |
 | 011–015 | not researched | **D5–D6** (provisional) | Fixed at each batch's Research Gate |
 | 016–019 | not researched | **D5–D7** (provisional) | |
 | 020 Boss | — | **D6–D7** | |
@@ -113,6 +121,12 @@ The estimator was calibrated on the legacy physics. R3 added two P-S2-only facto
 ## Device calibration
 
 After a device playtest, compare real first-play deaths with `expected_deaths`. Do not add tells or widen windows to make a stage easier than its reference; if a stage is unfair, fix the cause (a collision or input problem, an unreadable death, a random element) and keep the difficulty.
+
+## Rules removed on 2026-12-15 (Reference-first, Additive Difficulty Upgrade)
+
+- "The reference contributes mechanics and lessons only; our own solution and trap chain."
+- "Change at least two of … number and order of traps."
+- The Batch 02 proposals: ≥ 14 f for every action, at most 3 repeats of a beat, the risky beat within ≈ 4 s, exit markers and timer cues, and curve A at D3–D4.
 
 ## Rules removed in R1.3 (they made Level 001–005 easy)
 

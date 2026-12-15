@@ -141,6 +141,8 @@ Geometry rules checked on every stage:
 
 ### Trap warning rule: troll first, fair second (adopted 2026-12-10)
 
+> **SUPERSEDED.** Memory marks and added tells were removed in R1.3 (HINT-01). From 2026-12-15 the rules for Level 006–200 are [GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md): Reference-first, Additive Difficulty Upgrade and Visual Trap Consistency. This section is kept as history only.
+
 The user asked to keep the troll. The first design drew honest marks before a trap fired: cracks, grooves, rails, dark lamps, sprouts, rivets. That gave the joke away, so they are removed. Board 45 shows the rule with examples.
 
 1. **Before:** a trap looks like ordinary terrain or an ordinary object. Nothing points at it before it fires. This is TRAP_LIBRARY rule 1 again.
@@ -412,7 +414,7 @@ Current state (Phase 3):
 |---|---|---|
 | Stage palette | Green Kingdom: grass-top terrain (light green 3 pt edge on earth brown), pale sky background, river blue for pits | Flat colours only: no gradient, shadow, bevel or 3D. Keep contrast ≥ 3:1 between terrain and background for hazards. |
 | Terrain tiles | 8×8 art px ×3 = 24 pt tile set: grass top, earth fill, stone (castle levels 016–020), wooden plank (bridges, L001 s04) | Same collision rects; art only |
-| Trap readability | Troll first, fair second (board 45): BEFORE looks ordinary. The tell (crack, twitch, grind, wobble) appears as the trap fires, and a memory mark stays after the first time | TRAP_LIBRARY rule 1 |
+| Trap readability | **Superseded 2026-12-15 by [GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md) §3 (Visual Trap Consistency, no memory marks).** Old text: Troll first, fair second (board 45): BEFORE looks ordinary. The tell (crack, twitch, grind, wobble) appears as the trap fires, and a memory mark stays after the first time | TRAP_LIBRARY rule 1 |
 | Props | Village windmill, castle gate, banners as background-layer decor (no collision) | Do not crowd the 35 × 16 play area; decor stays in the top 4 rows or behind terrain |
 | Map | Keep the background, node coordinates and 20-node layout unchanged | Node coordinates are data; art must align with them |
 | Brand | Nib, icon 1B colours (#FFC83D), flat UI, no focus ring | Phase 3 brand rules |

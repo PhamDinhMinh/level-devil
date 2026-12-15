@@ -4,14 +4,27 @@ This is the pipeline for producing a level, from idea to a validated, bot-verifi
 
 The tools copy and check; they never invent stages. **No procedural mass generation**: every stage is designed by hand against a teaching goal.
 
+> **From Level 006 on, the design source is the reference stage, not a free concept.** The rules are in [GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md) (Reference-first, Additive Difficulty Upgrade, plus Visual Trap Consistency, mandatory for Level 006–200). Each batch of 5 levels passes the Research, Design, Gameplay Review and Closeout gates ([templates/GATE_CHECKLISTS.md](templates/GATE_CHECKLISTS.md)).
+
 ```
-Concept (WORLD_xx_CONTENT_PLAN)  →  Pencil board (stage template)  →  new_level skeleton
+Reference research + trap mapping (RETAINED / ADDED)  →  Pencil board  →  new_level skeleton
    →  build stages in Godot  →  fill StageDef design data + bot solution
    →  validate_levels (static)  →  gameplay bot (dynamic)  →  device check  →  commit
 ```
 
-## 0. Ground rules (R1.3, 2026-12-14)
+## 0. Ground rules (R1.3, 2026-12-14; strategy rules 2026-12-15)
 
+- **Reference-first, Additive Difficulty Upgrade (2026-12-15, mandatory):**
+  - Our Level N / Stage k keeps **all** the trap logic, trigger conditions, order and challenges of reference Level N / Stage k, then adds traps and difficulty.
+  - Never remove, reduce, simplify, slow down or reorder a reference trap, and never replace one with an easier mechanic.
+  - An unresearched mechanic is UNKNOWN, never guessed.
+  - Any exception needs the user's approval first.
+  - See [GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md) §1.
+- **Own expression:** our own layout, art, sound and code. Never copy reference layouts, coordinates or assets.
+- **Visual Trap Consistency (2026-12-15, mandatory):**
+  - A disguised trap is identical to normal terrain until it fires, and resets exactly.
+  - Spike rows use one size, flush to their surface.
+  - Suite 27 checks every produced stage automatically ([GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md) §3).
 - **Physics:** every new or redesigned stage sets `Stage.baseline_physics = true` and is designed for P-S2 ([PHYSICS_TUNING.md](PHYSICS_TUNING.md)). Never re-tune physics for one stage or one trap. Old, non-normalised layouts stay on legacy physics until they are redesigned.
 - **Grid:** design in the **48 pt gameplay module** (2 × 2 internal tiles of 24 pt). Trap holes ≥ 48 pt. With P-S2: pits of 48 / 96 / 120 pt give 23 / 11 / 5 f jump windows and 144 pt is impossible; steps of 24 and 48 pt are climbable, 72 pt is not; a running jump covers ≈ 105 pt.
 - **Difficulty:** at least the reference level ([DIFFICULTY_SYSTEM.md](DIFFICULTY_SYSTEM.md) Principles). Physics like the original, gameplay harder: more trap layers, surprises and combinations. No safe path that neutralises a trap. Chases are not slower than the player by default. Not every stage needs a warning; surprise deaths are allowed.
@@ -19,16 +32,24 @@ Concept (WORLD_xx_CONTENT_PLAN)  →  Pencil board (stage template)  →  new_le
 - **Never** difficulty from collision bugs, imprecise input, randomness or softlocks. What looks like a hole must drop Nib; what looks like floor must hold him; a visual must never move without its collision (or the other way) unless the stage is built on that deception and the board says so.
 - **Camera (R2.0 proposal, pending the user's Camera Gate):** fixed room per stage like the reference: a 1296 × 720 pt room (27 × 15 modules) shown through `Stage.view_rect = Rect2(8, 0, 1280, 720)`. No follow or zoom. Lowest standable floor ≤ 576 (`Stage.CONTROL_LINE`); pits may run to 720; keep the top corners (y < 96) free for the HUD. The touch buttons stay under the 580 line. See [WORLD_01_CAMERA_REFERENCE_REPORT.md](WORLD_01_CAMERA_REFERENCE_REPORT.md) §9.
 
-## 1. Concept
+## 1. Reference mapping (replaces the old free "Concept" step)
 
-1. Pick the level's **teaching goal**: one mechanic in five framings (introduce → repeat → disguise → invert → combine). See [DIFFICULTY_SYSTEM.md](DIFFICULTY_SYSTEM.md) §5-stage structure.
-2. Choose traps from [TRAP_CATALOG.md](TRAP_CATALOG.md) that are allowed at the target tier (`min_tier`).
-3. Write each stage as a single line: goal, trap, trigger, the wrong move, and the counterplay.
-4. Check it against [REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §6 (anti-clone rules).
+The steps below apply from Level 006. The old step had designers pick a teaching goal and traps themselves; that step is void.
+
+1. Take the batch's Research Gate inventory:
+   - every trap of reference Level N / Stage k, with an R-ID;
+   - its trigger, behaviour, timing and order;
+   - the UNKNOWN items.
+2. Fill in the [stage trap mapping](templates/STAGE_TRAP_MAPPING_TEMPLATE.md):
+   - every R-ID is RETAINED, built with an existing component from [TRAP_CATALOG.md](TRAP_CATALOG.md) wherever possible;
+   - then add ADDED traps that add real challenge.
+3. Write the challenge order (reference order kept, additions inserted), the intended solution, the skip check and why the stage is harder.
+4. Use our own layout on the 48 pt module ([REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §6): never the reference's room shapes or coordinates.
+5. Pass the Design Gate checklist before any Godot work.
 
 ## 2. Pencil board
 
-Draw the stage on a copy of the **Stage Template** board in `design/level-devil.pen`, in the Level Production section. Use the 35 × 16 tile grid (840 × 384 pt) and show the BEFORE, TRIGGERED and AFTER states. Keep the Phase 3 brand: flat colours, no shadow, bevel or 3D.
+Draw the stage in the REF frame (1296 × 720 room, 48 pt module, the official Nib components) as on board 50 in `design/level-devil.pen`. Show the BEFORE, TRIGGERED and AFTER states and a DEV overlay with the R- and A-IDs. The old 35 × 16 tile Stage Template board (840 × 384 pt) is outdated. Disguised pieces are drawn exactly like the terrain around them. Pencil has no autosave: ask the user to press Cmd+S before committing the `.pen` file. Keep the Phase 3 brand: flat colours, no shadow, bevel or 3D.
 
 ## 3. Skeleton
 
@@ -103,6 +124,8 @@ Every stage is played by hand: intended route, every declared wrong move, death 
 - [ ] It is on the P-S2 baseline (`baseline_physics`), trap holes ≥ 48 pt, and no hint beyond the engine defaults
 - [ ] Pencil board updated (final layout plus states)
 - [ ] No layout copied from the reference game
+- [ ] From Level 006: the mapping table shows 100 % of the reference traps RETAINED in order, plus ADDED traps, and the Design Gate was approved
+- [ ] Suite 27 (Visual Trap Consistency) passes for the level's stages
 - [ ] Targeted tests for the level's traps and mechanics pass (suites 20 / 21 filtered to them)
 - [ ] Any new polish item is added to the world's polish backlog ([WORLD_01_POLISH_BACKLOG.md](WORLD_01_POLISH_BACKLOG.md) for World 01)
 
