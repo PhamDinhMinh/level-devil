@@ -1119,9 +1119,51 @@ Pencil.
 
 ### Level 006 (implemented 2026-12-15)
 
-Same rule as the review: only a skip, an impossible timing or broken logic was changed. All 15 RETAINED and 10
-ADDED traps of Level 006 are in the game; none was dropped, eased or replaced, and no hint was added. The Pencil
-boards (60.6) carry the same changes.
+Same rule as the review: only a skip, an impossible timing or broken logic was changed. All 20 RETAINED and 10
+ADDED items of Level 006 are in the game (4 R + 2 A per stage, as in the Design Gate); none was dropped, eased or
+replaced, and no hint was added. The Pencil boards (60.6) carry the same changes.
+
+> **Count correction (2026-12-15).** The first implementation note said "15 RETAINED"; that was a counting error,
+> not a missing trap. The audit below matches every one of the 20 R-IDs to the node that implements it in
+> `tools/levels/batch02/l006.py`.
+
+**R-ID audit (20 / 20 present):**
+
+| R-ID | Reference trap | Implemented as | Values in the spec |
+|---|---|---|---|
+| 006·1 R1 | Three joined ferries, blind choice | FerryL / FerryM / FerryR, `fire_with` Start, `chain_delay` 0.5 | 120 pt/s (252 pt / 2.1 s, 672 pt / 5.6 s) |
+| 006·1 R2 | Left ferry drops ≈ 2.1 s | FerryL step 2 (fall + hide) | after 2.1 s of travel |
+| 006·1 R3 | Right ferry drops ≈ 4.2 s | FerryR step 2 | after 4.2 s of travel |
+| 006·1 R4 | Middle ferry docks ≈ 6.1 s | FerryM | 0.5 + 5.6 s; right edge at the ledge x 1056 |
+| 006·2 R1 | First input scrolls the row, it wraps through the wall | Row1–5, `fire_with` Start, `loop` with `snap` | 147 pt/s; hidden behind the wall and the pillar while wrapping |
+| 006·2 R2 | No platform speed in the air | stage `air_keeps_platform_speed = false` | — |
+| 006·2 R3 | Riding past a line reverses the row for good and widens it | Row1 `switch_rect` x 560–600 GROUNDED, Row2–5 `switch_with` Row1 | 96 → 144 in 0.4 s, right at 147 pt/s, no way back |
+| 006·2 R4 | Jump from the block edge to the door ledge | ledge x 1104–1248, top 384 | 48 above the deck |
+| 006·3 R1 | Landing on the floating block starts the build | Seed, zone LANDED | — |
+| 006·3 R2 | Wall blocks slide in at Nib's feet, alternating, 5 layers | Layer1–5, `fire_with` Seed, `behind_terrain` | 1.25 s apart, 0.25 s slide, 48 pt per layer |
+| 006·3 R3 | An arriving block shoves Nib off its path | Layer push, `crush = false` | trace: Nib standing at x 658 is pushed to x 684 by Layer1 |
+| 006·3 R4 | Edge jump from the pillar top to the ledge | Layer5 top 288 → ledge x 768–1248 | — |
+| 006·4 R1 | First input makes the 5-block bridge vanish | Stone1–5 step 1 (`hide`), `fire_with` Start | — |
+| 006·4 R2 | Block 1 returns when Nib nears the edge | step 2 `hold` on the edge zone x 240–288 | appears at once |
+| 006·4 R3 | The rest rebuild one by one and vanish behind Nib | appear 0 / 0.8 / 1.6 / 2.4 s, life 1.2 s | — |
+| 006·4 R4 | Wait on block 4 for block 5 | Stone5 at +1.6 s after Stone4; Stone4 lives 1.8 s | review fix kept |
+| 006·5 R1 | Climbing starts a bottom-up collapse that cannot be outrun | Stairs1 (LANDED on step 2) → Stairs2 +0.5 s → Stairs4 +1.0 s | chained `collapsing_floor`s instead of one `collapse_wave` (the riser must be skipped by the wave) |
+| 006·5 R2 | A middle step rises to ledge height when stood on | Riser (step 3), GROUNDED, `stone = false` | 240 pt in 1.0 s |
+| 006·5 R3 | The top step crumbles on touch | Top (step 5), contact trigger | drops after a 0.1 s shake |
+| 006·5 R4 | Edge jump from the riser to the shelf | shelf x 480–1248, top 192 | — |
+
+**Component substitutions (same logic, different engine part):**
+- 006·4 stones: `moving_block` hide / hold / wait steps instead of `disappearing_platform`, so the edge zone and
+  each stone's own schedule live on one node;
+- 006·2 A1 and 006·4 A1: ceiling `sliding_hazard` rows instead of `hidden_spikes`, because the spikes must hang
+  down and (006·4) slide back when Stone5 appears;
+- 006·5 R1: chained `collapsing_floor`s, as in the table.
+
+**Correction to the Design Gate text (no rule change).** The 006·3 skip check says "Waiting on the seed: layer 1
+shoves Nib into the spike floor". In the game the shove pushes a standing Nib onto the seed's right end, beside
+Layer1. He can still hop onto Layer1 before Layer2 arrives. If he waits longer, Layer2 walls him in and he must
+Restart. R3 works as the reference row describes ("shoves Nib off its path"). Only that skip-check sentence was
+wrong: it is a lost beat, not a spike death.
 
 | Stage | Finding at implementation | Change |
 |---|---|---|
@@ -1150,6 +1192,8 @@ Each extension has a targeted test in Suite 30; Suite 27 checks that ceiling row
 - `--level=006` regression: 376 tests, 6458 checks, 0 failed;
 - OPPO: all five stages cleared by QaPlay replays of the bot routes.
   - This put 80 deaths and 9:01 on the device save's Level 006 record. Those are QA numbers, not a player's.
+  - From Level 007 on, every automated device run uses the separate QA app (`tools/android/qa_app.py`,
+    package `dev.internal.leveldevil2.qa`, its own save). The main app's save is never read or written.
 
 **Skip check:**
 - 006·1: the pit is too wide to jump, and two of the ferries drop.

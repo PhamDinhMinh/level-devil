@@ -73,6 +73,28 @@ Step 2 below is the manual equivalent.
 
 `export_presets.cfg`, `build/`, `*.apk`, `*.aab`, `*.keystore` and `*.jks` are git-ignored on purpose. Presets can contain keystore paths and passwords. Never commit a keystore or its password.
 
+## QA app for automated device runs (separate save)
+
+**Rule (2026-12-15):** automated device runs never touch the player's save. This covers QaPlay replays, solution-bot
+routes and any scripted input. Bot deaths, times and records must never reach the main app. They run in a
+separate QA app: the same game under the package `dev.internal.leveldevil2.qa`, shown as "LD2 QA". Android gives
+it its own data folder, so its `user://save.json` is separate.
+
+```sh
+export ANDROID_SERIAL=<device>                     # several devices may be attached
+python3 -I tools/android/qa_app.py build           # build/level-devil-2-qa.apk (not committed)
+python3 -I tools/android/qa_app.py install         # adb install -r
+python3 -I tools/android/qa_app.py seed 7 1        # QA save: levels 1–6 done, resume 007·1
+python3 -I tools/android/qa_app.py launch
+python3 -I tools/android/qa_app.py uninstall       # when QA is over: removes the app and its data
+```
+
+- `build` rewrites the git-ignored `export_presets.cfg` only for the export (package id, name and output path),
+  then restores it byte for byte.
+- `seed` writes a synthetic save with 0 deaths and no times, through `run-as` of the QA package. The main app is
+  neither read nor written.
+- Focus guards in capture scripts must expect `dev.internal.leveldevil2.qa`.
+
 ## Android checklist (status after Phase 2.1)
 
 | Area | What to check |
