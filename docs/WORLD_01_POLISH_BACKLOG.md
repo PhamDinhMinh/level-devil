@@ -68,6 +68,32 @@ gameplay, timing or physics change); report [WORLD_01_VISUAL_TRAP_CONSISTENCY_RE
 - W01-018 is recorded here with no separate phase.
 - The Level 001–005 gameplay items stay **Open** until the user accepts them on the phone. Passing tests do not close them.
 
+**Phase 4.1.1 closeout (2026-12-15).** The user played the latest release APK on the OPPO, confirmed the touch
+controls and formally accepted Level 001–005: the 25 stages, P-S2, camera REF, G2 Sunset Mint, the brick margins,
+the character / object scale, the minimal HUD, the touch controls, Visual Trap Consistency and the current Trap
+Engine. Level 001–005 is no longer redesigned or made harder. Backlog review against that acceptance:
+
+| Item | Decision | Evidence |
+|---|---|---|
+| W01-001 | **Closed** (decision) | 003·4 rebuilt (walk-back band 11 f ≥ the 8 f rule set in R2.1), played on the OPPO in R4 and accepted |
+| W01-002 | **Fixed** `28b26b0` · closed | Flip lock 8 f (suite 24), 005·2 / 005·5 on touch (suite 28), played on the OPPO and accepted |
+| W01-003 | **Closed** (decision) | 001·2 rebuilt (take-offs 11 / 8 f), played and accepted. The 3-player outside playtest is not done; it stays a Phase 4.5 world-level check, not a Level 001 change |
+| W01-004, W01-005 | **Closed** (superseded) | 002·5 has no sinking step; 004·2 decays at run speed with no blink; both played and accepted |
+| W01-006 | **Closed** | Every Nib spot on the 576 floor, buttons under it (suite 25, suite 28 OPPO layout), checked on the phone |
+| W01-007 | **Closed** (superseded) | The Phase 4.1 boards are replaced by board 50. The R3 build deviations that board 50 does not draw are carried as W01-022 |
+| W01-010 | **Fixed** `28b26b0` · closed | Suites 22 and 24 |
+| W01-011 | **Fixed** · closed | All 25 production stages set `baseline_physics` (P-S2 collider 24 × 36); suite 24 edge tests; played |
+| W01-012 | **Closed** | No production scene uses `nervous_floor` (only the legacy test fixtures do) |
+| W01-013 | **Fixed** `28b26b0` · closed | Suite 24; no hint, badge or line in any R3 stage (suite 21) |
+| W01-014 | **Closed** | OPPO pass 25 / 25 at 57.6–59.4 FPS, PSS flat 184–190 MB |
+| W01-017 | **Closed** (decision) | 004·5 accepted as played; Level 001–005 gameplay is frozen |
+| W01-019 | **Fixed** `5e6c9ac` · closed | Suite 27; re-checked by the user on the OPPO |
+| W01-020 | **Fixed** `8854514` · closed | Suite 28; buttons confirmed by the user on the OPPO |
+| W01-008, W01-009, W01-016, W01-018 | **Open** | Not fixed; unchanged deadlines |
+| W01-015 | **Open** (not verified) | The traps ship inside R3 stages and pass suites 19 / 21 / 27, but there is still no dedicated P-S2 test per trap. Deadline moved to "before a Phase 4.2+ stage uses one" |
+| W01-021 (new) | **Open**, moved to Phase 6 | Multi-device QA: touch controls and camera REF on aspects other than 20:9 are checked by math and layout tests only (suites 25, 28); one phone only |
+| W01-022 (new) | **Open**, Phase 4.5 | R3 build deviations ([R3 report](WORLD_01_BATCH_01_R3_TEST_REPORT.md) §4) not yet drawn back on board 50 (no evidence that they are) |
+
 **Only the R1.3 engine fixes above are implemented** (W01-010, W01-013 fixed; W01-002, W01-011, W01-012 in progress). The closeout only records the other items. Gameplay changes are made in Phase 4.5 (Full World 01 QA and polish), unless an item has an earlier deadline. Batches 4.2–4.4 add their own items here.
 
 **Priority**
@@ -84,26 +110,28 @@ gameplay, timing or physics change); report [WORLD_01_VISUAL_TRAP_CONSISTENCY_RE
 
 | ID | Stage / area | Issue | Priority | Deadline | Status |
 |---|---|---|---|---|---|
-| W01-001 | L003 S4 Ride and Dodge | Dodge windows ≈ 10 f and 12 f, below the approved 14 f minimum | **P1** | Phase 4.5 | Open: redesigned in R2.1 (003·4, target ≥ 8 f at D4); re-time on P-S2 in R3 |
-| W01-002 | L005 S5 Flip Lines | Holding a direction overrides the flip's velocity reversal | **P1** | Before any stage reuses flip lines; Phase 4.5 at the latest | In progress: engine fix R1.3 (`flip_lock_frames` 8, keyboard and touch, suite 24); verify on the redesigned 005·5 and on the phone |
-| W01-003 | L001 S2 Landing Lies | Tight take-off from the cracking ledge B | P2 | Phase 4.5 (human playtest) | Open: redesigned in R2.1 (001·2, ≈ 10 f); measure in R3, play in R4 |
-| W01-004 | L002 S5 Tide | Is the sinking step readable? | P2 | Phase 4.5 (human playtest) | Superseded by the R2.1 002·5 design (no sinking step); close when R3 ships it |
-| W01-005 | L004 S2 Ember Bridge | Is the decay rhythm readable? | P2 | Phase 4.5 (human playtest) | Superseded by the R2.1 004·2 design; readability checked in R4 |
-| W01-006 | L005 S2 Off-beat | Jump button covers Nib's feet at the spawn | P2 | Phase 4.5 | Open for the legacy L005; designed out in R3 by the R2.0 camera rule (floor ≤ 576, buttons under the 580 line; [WORLD_01_CAMERA_REFERENCE_REPORT.md](WORLD_01_CAMERA_REFERENCE_REPORT.md) §9) |
-| W01-007 | Pencil ↔ Godot | 6 stages with build deviations not drawn back into Pencil | P2 | Phase 4.5 | Superseded by board 50 (R2.1); close when R3 builds from it |
+| W01-001 | L003 S4 Ride and Dodge | Dodge windows ≈ 10 f and 12 f, below the approved 14 f minimum | **P1** | Phase 4.5 | Closed 2026-12-15 (decision: 003·4 rebuilt, band 11 f ≥ 8 f, played and accepted on the OPPO) |
+| W01-002 | L005 S5 Flip Lines | Holding a direction overrides the flip's velocity reversal | **P1** | Before any stage reuses flip lines; Phase 4.5 at the latest | Fixed `28b26b0`, closed 2026-12-15 (suites 24 / 28, played on touch) |
+| W01-003 | L001 S2 Landing Lies | Tight take-off from the cracking ledge B | P2 | Phase 4.5 (human playtest) | Closed 2026-12-15 (decision: 001·2 rebuilt, played and accepted; outside playtest is a Phase 4.5 check) |
+| W01-004 | L002 S5 Tide | Is the sinking step readable? | P2 | Phase 4.5 (human playtest) | Closed 2026-12-15 (superseded by 002·5, played) |
+| W01-005 | L004 S2 Ember Bridge | Is the decay rhythm readable? | P2 | Phase 4.5 (human playtest) | Closed 2026-12-15 (superseded by 004·2, played) |
+| W01-006 | L005 S2 Off-beat | Jump button covers Nib's feet at the spawn | P2 | Phase 4.5 | Closed 2026-12-15 (floor ≤ 576, buttons under it; suites 25 / 28; checked on the phone) |
+| W01-007 | Pencil ↔ Godot | 6 stages with build deviations not drawn back into Pencil | P2 | Phase 4.5 | Closed 2026-12-15 (superseded by board 50); remaining R3 deviations tracked as W01-022 |
 | W01-008 | Compact Level Card | No stage list | P3 | Phase 4.5 (design decision) | Open |
 | W01-009 | Startup / engine | 100 ms startup frame; engine memory warnings | P3 | Watch every batch; decide in Phase 4.5 | Open |
-| W01-010 | Every `collapsing_floor` (001·1, ·2, ·5, 004·1) | **HOLE-01**: the falling segment carries Nib, who can jump out of the opened hole | **P1** | Phase 4.1.2 | Fixed in R1.3: support off on the frame the drop starts (suites 22 and 24) |
-| W01-011 | Hole edges | **HOLE-02**: Nib stands with 80 % of the sprite over a hole (collider half-width 9 pt) | P2 | Phase 4.1.2 (with the physics decision) | In progress: P-S2 collider 24 × 36 measured on both edges (holds with ≥ 1 pt, falls with none; suite 24). Applies to a stage when R3 sets `baseline_physics` |
-| W01-012 | 001·1, 001·5 `nervous_floor` | **HOLE-03**: a visible 12 pt dip that never drops Nib reads as a broken hole | P2 | Phase 4.1.2 | In progress: visual and collision proven to move together; `drop` option added (a real drop). R2 removes or converts each Dip |
-| W01-013 | Touch controls, every reversed rule | **HINT-01**: the arrows swap while reversed, which neutralises the mechanic on touch | **P1** | Phase 4.1.2 | Fixed in R1.3: arrows never swap; memory marks, `keep_revealed` off; rule badge and lines only after a death (suite 24) |
-| W01-014 | Sunset Mint margin walls (`view_mask.gd`, `SunsetMint.draw_margins`) | Brick margins drawn out to `MARGIN_REACH` 640 pt (and `REACH` 6000) though the OPPO shows ≈ 160 pt per side; render cost not measured | P3 | R3 (with the first Sunset Mint stages) | Open |
-| W01-015 | Traps `fake_floor`, `shifting_gap`, `disappearing_platform`, `moving_exit`, `pickup`, `fake_exit`, `hidden_spikes` | Not fully verified on P-S2 (R1.3 checked them on legacy physics only) | P2 | R3, before a redesigned stage uses one | Open |
+| W01-010 | Every `collapsing_floor` (001·1, ·2, ·5, 004·1) | **HOLE-01**: the falling segment carries Nib, who can jump out of the opened hole | **P1** | Phase 4.1.2 | Fixed `28b26b0`, closed 2026-12-15 (suites 22, 24) |
+| W01-011 | Hole edges | **HOLE-02**: Nib stands with 80 % of the sprite over a hole (collider half-width 9 pt) | P2 | Phase 4.1.2 (with the physics decision) | Fixed, closed 2026-12-15 (all 25 production stages on P-S2; suite 24) |
+| W01-012 | 001·1, 001·5 `nervous_floor` | **HOLE-03**: a visible 12 pt dip that never drops Nib reads as a broken hole | P2 | Phase 4.1.2 | Closed 2026-12-15 (no production scene uses `nervous_floor`) |
+| W01-013 | Touch controls, every reversed rule | **HINT-01**: the arrows swap while reversed, which neutralises the mechanic on touch | **P1** | Phase 4.1.2 | Fixed `28b26b0`, closed 2026-12-15 (suites 21, 24) |
+| W01-014 | Sunset Mint margin walls (`view_mask.gd`, `SunsetMint.draw_margins`) | Brick margins drawn out to `MARGIN_REACH` 640 pt (and `REACH` 6000) though the OPPO shows ≈ 160 pt per side; render cost not measured | P3 | R3 (with the first Sunset Mint stages) | Closed 2026-12-15 (OPPO 25 / 25 at 57.6–59.4 FPS, PSS flat) |
+| W01-015 | Traps `fake_floor`, `shifting_gap`, `disappearing_platform`, `moving_exit`, `pickup`, `fake_exit`, `hidden_spikes` | Not fully verified on P-S2 (R1.3 checked them on legacy physics only) | P2 | R3, before a redesigned stage uses one | Open: no dedicated P-S2 test per trap yet; deadline is now before a Phase 4.2+ stage uses one |
 | W01-016 | Difficulty estimator | Off by 2 tiers on 9 of 25 R3 stages | P3 | Recalibrate with Batch 02 data | Open |
-| W01-017 | 004·5 | A non-stop climb drops free before the embers block the drop | P2 | Decide after R4 | Open |
+| W01-017 | 004·5 | A non-stop climb drops free before the embers block the drop | P2 | Decide after R4 | Closed 2026-12-15 (decision: accepted as played; Level 001–005 frozen) |
 | W01-018 | Android export (Godot 4.7.2) | Text→binary conversion empties `StageDef.solution` / `tags`; the on-device bot needs them | P3 | Tracked here, no separate phase (user, 2026-12-15); re-check on the next Godot update | Open |
-| W01-019 | 001·4, 002·4, 002·5, 003·4, 003·5, 004·3 | Disguised trap pieces looked different from terrain before firing | P1 | R4 | Fixed `5e6c9ac` (suite 27); close after the user's re-check |
-| W01-020 | Touch controls (`ui/hud/touch_controls.gd`) | Left / Right / Jump felt off-hand: 16 pt gap, Right 70 px left of the reference, small hit areas; held move lost on Restart; control touches did not confirm retry | P1 | Phase 4.1.1 | Fixed: reference layout (174 × 72, gap 60, bottom 30), full-height touch zones, resync on Restart (suite 28; [WORLD_01_TOUCH_CONTROLS_REVIEW.md](WORLD_01_TOUCH_CONTROLS_REVIEW.md)); close after the user plays on the OPPO |
+| W01-019 | 001·4, 002·4, 002·5, 003·4, 003·5, 004·3 | Disguised trap pieces looked different from terrain before firing | P1 | R4 | Fixed `5e6c9ac`, closed 2026-12-15 (suite 27, re-checked by the user) |
+| W01-020 | Touch controls (`ui/hud/touch_controls.gd`) | Left / Right / Jump felt off-hand: 16 pt gap, Right 70 px left of the reference, small hit areas; held move lost on Restart; control touches did not confirm retry | P1 | Phase 4.1.1 | Fixed `8854514`, closed 2026-12-15 (suite 28, confirmed by the user on the OPPO) |
+| W01-021 | Touch controls, camera REF (other screens) | Aspects other than 20:9 (16:9, 21:9, 4:3, cutouts) verified by math and layout tests only (suites 25, 28); one phone (OPPO 20:9) used | P2 | Phase 6 (mandatory multi-device QA); a smoke check in Phase 4.5 if a second device is available | Open |
+| W01-022 | Pencil board 50 ↔ Godot | R3 build deviations (R3 report §4: 002·2 pounce, 003·1 delay, 003·4 band, 003·5 hold, 004·1 zone, 004·5 E3, 005·2 / 005·5 grounded strips, 005·3 rows) not confirmed as drawn on board 50 | P3 | Phase 4.5 (Pencil ↔ Godot sync of World 01) | Open |
 
 ## Items
 

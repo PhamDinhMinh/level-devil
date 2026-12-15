@@ -3,7 +3,10 @@
 Phase 4.1.1, milestone R3 (2026-12-14). Branch `feat/world-01-difficulty-rework`.
 Spec: [WORLD_01_BATCH_01_REDESIGN_REPORT.md](WORLD_01_BATCH_01_REDESIGN_REPORT.md) (R2.1) and Pencil board 50.
 
-**Status: all 25 stages are built and pass every headless check. Waiting at the Gameplay Review Gate.**
+**Status: accepted.** All 25 stages are built and pass every headless check; the user played them on the OPPO (R4) and
+accepted Level 001–005 on 2026-12-15. Closeout: [WORLD_01_BATCH_01_R4_ACCEPTANCE_REPORT.md](WORLD_01_BATCH_01_R4_ACCEPTANCE_REPORT.md).
+
+Original status (2026-12-14): waiting at the Gameplay Review Gate.
 The release APK is installed on the OPPO CPH1933 with the save kept. The user's own play (R4) is the verdict.
 This report does **not** claim the game is harder than the reference: the evidence for that is the user's play,
 which has not happened yet (§7).
@@ -102,8 +105,8 @@ is recorded, not tuned away.
 | Release APK | Built from `adcaf05` content (`--export-release`, arm64). No release keystore exists (store signing is Phase 6), so it is signed with the editor's debug key, the same certificate as the installed app (SHA-256 `778994c6…`), so `install -r` keeps the data. Package `dev.internal.leveldevil2.debug`, not debuggable. The APK is not committed |
 | Install | `adb install -r`, 2026-12-14 17:58. Save backed up before (outside the repo). Save shows Levels 1–5 completed, so all five are open |
 | FPS, frame time, RAM, stability | **Done 2026-12-15** after the user's play (with the Visual Trap Consistency fix): 25 / 25 cleared, 0 deaths, 57.6–59.4 FPS, p95 ≤ 20.3 ms, PSS 184–190 MB flat. See [WORLD_01_VISUAL_TRAP_CONSISTENCY_REPORT.md](WORLD_01_VISUAL_TRAP_CONSISTENCY_REPORT.md) §4 |
-| 003·4 dodge on the phone | Pending (user decision in R2.1) |
-| W01-002 flip lock on touch (005·2, 005·5) | Pending (R4) |
+| 003·4 dodge on the phone | Played by the user in R4, accepted 2026-12-15 (W01-001 closed) |
+| W01-002 flip lock on touch (005·2, 005·5) | Played on touch by the user, accepted 2026-12-15 (W01-002 closed; suite 28) |
 
 Mac headless harness check (not a device number): no frame over 33 ms in any stage, object count 1 870–2 480
 with no growth across 25 stages; 002·4 is the heaviest stage (382 nodes, the wave).
@@ -141,5 +144,8 @@ is fixed in [WORLD_01_VISUAL_TRAP_CONSISTENCY_REPORT.md](WORLD_01_VISUAL_TRAP_CO
 OPPO performance pass. A new release APK is installed for the re-check.
 
 
-Stop here. Next, after the user's play: the OPPO performance pass (§5), the fixes the user asks for, then
-Batch 02 only after approval.
+**Closed 2026-12-15.** The user played the final release APK (touch controls fixed, Visual Trap Consistency
+fixed) and accepted all 25 stages. The stages flagged in §4 and §7 (004·5 drop, 005·3 rows 1–2, 003·4 dodge,
+003·3 job 1) are accepted as built. The comparison with the reference is the user's verdict from their play; this
+report adds no measured "harder" claim beyond §3 and §7. Final regression and closeout:
+[WORLD_01_BATCH_01_R4_ACCEPTANCE_REPORT.md](WORLD_01_BATCH_01_R4_ACCEPTANCE_REPORT.md).
