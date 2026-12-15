@@ -342,10 +342,19 @@ func test_hud_layout_aspects() -> void:
 			rects["deaths"] = hud.deaths_box.get_rect()
 		for b in hud.touch.buttons:
 			rects[b] = hud.touch.buttons[b]
+		# Touch buttons follow the approved reference layout (WORLD_01_TOUCH_CONTROLS_REVIEW §6): on
+		# screens taller than 16:9 they sit in the band under the room, outside the play area, so they are
+		# held to the device safe area. HUD icons stay inside the play area. Suite 28 checks the layout itself.
+		var touch_safe := safe
+		if hud.sunset:
+			var dev2 := Rect2(hud.insets.position - Hud.DESIGN_INSETS.position,
+				hud.insets.size - Hud.DESIGN_INSETS.size)
+			touch_safe = Rect2(dev2.position, sizes[k] - dev2.position - dev2.size)
 		var bad: Array = []
 		for n in rects:
 			var rc: Rect2 = rects[n]
-			if not safe.grow(0.5).encloses(rc):
+			var bound: Rect2 = touch_safe if hud.touch.buttons.has(n) else safe
+			if not bound.grow(0.5).encloses(rc):
 				bad.append(n)
 		eq(bad, [], "%s: all HUD elements inside the safe area" % k)
 		var names := rects.keys()
