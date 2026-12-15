@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1170" viewBox="0 0 1600 2340" font-family="sans-serif">
+<text x="8" y="42" font-size="30" fill="#000">Reference (measured) — fixed room · 48 px grid · buttons are outlines under the floor</text>
+<g transform="translate(0,60)"><rect width="1600" height="720" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="0" y="0" width="160" height="720" fill="#999"/>
+<text x="80" y="360" font-size="24" text-anchor="middle" fill="#000">bar</text>
+<rect x="1440" y="0" width="160" height="720" fill="#999"/>
+<rect x="160" y="0" width="1280" height="720" fill="#c9763c"/>
+<rect x="200" y="48" width="1200" height="528" fill="#f3d27a"/>
+<text x="800" y="312" font-size="24" text-anchor="middle" fill="#000">room interior (L7 S1)</text>
+<line x1="160" y1="576" x2="1440" y2="576" stroke="#b00" stroke-width="3" stroke-dasharray="12 8"/><text x="1020" y="568" font-size="22" fill="#b00">lowest floor 576 (80 %)</text>
+<line x1="160" y1="480" x2="1440" y2="480" stroke="#06c" stroke-width="3" stroke-dasharray="12 8"/><text x="1020" y="472" font-size="22" fill="#06c">L1 floors 480 (67 %)</text>
+<rect x="216" y="618" width="180" height="74" fill="none" stroke="#15122A" stroke-width="4"/><text x="222" y="664" font-size="22">left</text>
+<rect x="450" y="618" width="177" height="74" fill="none" stroke="#15122A" stroke-width="4"/><text x="456" y="664" font-size="22">right</text>
+<rect x="1212" y="618" width="161" height="74" fill="none" stroke="#15122A" stroke-width="4"/><text x="1218" y="664" font-size="22">jump</text>
+<rect x="183" y="24" width="58" height="58" fill="#15122A"/>
+<rect x="264" y="24" width="58" height="58" fill="#15122A"/>
+<rect x="700" y="537" width="16" height="39" fill="#15122A"/><text x="722" y="556" font-size="22">Nib / hero 39 px</text>
+</g>
+<text x="8" y="822" font-size="30" fill="#000">Ours now (production, legacy) — Nib 10 % of the height · buttons over the floor slab</text>
+<g transform="translate(0,840)"><rect width="1600" height="720" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="0" y="0" width="1600" height="720" fill="#CFEAF2"/>
+<rect x="25" y="537" width="1551" height="177" fill="#7A4A2A"/>
+<text x="800" y="626" font-size="24" text-anchor="middle" fill="#000">floor 288 pt (75 %)</text>
+<circle cx="96" cy="646" r="66" fill="none" stroke="#15122A" stroke-width="4"/>
+<text x="30" y="574" font-size="22">move</text>
+<circle cx="258" cy="646" r="66" fill="none" stroke="#15122A" stroke-width="4"/>
+<circle cx="1488" cy="639" r="81" fill="none" stroke="#15122A" stroke-width="4"/>
+<text x="1407" y="552" font-size="22">jump</text>
+<rect x="400" y="465" width="55" height="72" fill="#15122A"/><text x="461" y="501" font-size="22">Nib / hero 72 px</text>
+</g>
+<text x="8" y="1602" font-size="30" fill="#000">Ours REF prototype (R2.0) — fixed room · Nib 5.4 % · buttons capped under 580</text>
+<g transform="translate(0,1620)"><rect width="1600" height="720" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="0" y="0" width="160" height="720" fill="#15122A"/>
+<text x="80" y="360" font-size="24" text-anchor="middle" fill="#000">bar</text>
+<rect x="1440" y="0" width="160" height="720" fill="#15122A"/>
+<rect x="160" y="0" width="1280" height="720" fill="#7A4A2A"/>
+<rect x="200" y="48" width="1200" height="528" fill="#CFEAF2"/>
+<text x="800" y="312" font-size="24" text-anchor="middle" fill="#000">room 1296 x 720 pt, view 1280</text>
+<line x1="160" y1="576" x2="1440" y2="576" stroke="#b00" stroke-width="3" stroke-dasharray="12 8"/><text x="1020" y="568" font-size="22" fill="#b00">control line 576</text>
+<circle cx="96" cy="646" r="66" fill="none" stroke="#fff" stroke-width="4"/>
+<text x="30" y="574" font-size="22">move</text>
+<circle cx="258" cy="646" r="66" fill="none" stroke="#fff" stroke-width="4"/>
+<circle cx="1499" cy="650" r="70" fill="none" stroke="#fff" stroke-width="4"/>
+<text x="1429" y="574" font-size="22">jump</text>
+<rect x="700" y="537" width="30" height="39" fill="#000"/><text x="736" y="556" font-size="22">Nib / hero 39 px</text>
+</g>
+</svg>

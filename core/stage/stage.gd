@@ -17,33 +17,72 @@ const PLAYER_SCENE := preload("res://player/player.tscn")
 const FLASH_TIME := 0.05
 const BURST_AND_SCATTER := 0.32
 const WORLD := Vector2(840, 384)
+## R1.3: the approved official physics baseline for all 200 levels (P-S2, approved 2026-12-14;
+## docs/PHYSICS_TUNING.md). A stage uses it once it is normalised to the 48 pt module
+## (baseline_physics = true); older layouts keep the legacy production tuning until R2/R3
+## redesigns them (no mass application to non-normalised layouts).
+const BASELINE_TUNING := preload("res://player/player_tuning_ps2.tres")
 
 @export var stage_id: StringName = &""
 @export var spawn_point := Vector2(63, 288)    ## Feet position.
 @export var kill_y := 420.0
+@export var baseline_physics := false          ## true = BASELINE_TUNING (P-S2), false = legacy.
+## R2.0 reference camera: a fixed view of this rect (stage coords), scaled to fit the screen and
+## centred, with flat bars outside it. The reference never scrolls: one room per stage. Empty =
+## the legacy camera (centred on WORLD at zoom 1).
+@export var view_rect := Rect2()
+## R3: the art style this stage is drawn in (&"" = leave Game.art_style as it is). World 01's
+## redesigned stages use &"sunset_mint" (Visual Polish Gate). Applied in _enter_tree, before any
+## child draws, so terrain, blocks and background all read the same style.
+@export var art_style: StringName = &""
+## Main floor top (pt): the background ridges sit on it. Legacy stages: 288 (840 × 384 world).
+@export var main_floor_y := 288.0
+
+## R3 reference room (27 × 15 modules); with view_rect = REF_VIEW the camera shows its central 1280 pt.
+const ROOM := Vector2(1296, 720)
+const REF_VIEW := Rect2(8, 0, 1280, 720)
 
 var player: Player
 var camera: Camera2D
 var respawn_times_ms: Array[float] = []   ## Wall-clock, hit → control returned.
 var respawn_frames: Array[int] = []        ## Same span in physics frames (game time = frames / 60).
 var waiting_for_retry := false
+var view_mask: ViewMask
+var deaths := 0      ## Deaths in this stage visit (a Restart does not clear it; rule cues read it).
 var _seq := 0
 var _clearing := false
 var _shake_t := 0.0
 var _shake_amp := 0.0
 
 
+func _enter_tree() -> void:
+	if art_style != &"":
+		Game.art_style = art_style
+	# R3: the terrain's invisible world walls and edge bleed follow the reference room, not the
+	# legacy 840 × 384 world (its wall at x 840 would block a deck above y 384).
+	if view_rect.has_area():
+		for c in get_children():
+			if c is RectTerrain:
+				(c as RectTerrain).world_size = ROOM
+
+
+## Playable bounds in stage coords: the reference room for a fixed-view stage, else the legacy world.
+func world_rect() -> Rect2:
+	return Rect2(Vector2.ZERO, ROOM) if view_rect.has_area() else Rect2(Vector2.ZERO, WORLD)
+
+
 func _ready() -> void:
 	var bg := ColorRect.new()
 	bg.name = "Background"
-	bg.color = UiTheme.C.gp_bg
+	bg.color = SunsetMint.SKY if SunsetMint.active() else UiTheme.C.gp_bg
 	bg.position = Vector2(-1600, -1600)
 	bg.size = Vector2(4040, 3600)
 	bg.z_index = -10
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	move_child(bg, 0)
-	var hills := BackgroundHills.new().setup(String(stage_id) if stage_id != &"" else scene_file_path)
+	var hills := BackgroundHills.new().setup(String(stage_id) if stage_id != &"" else scene_file_path,
+		ROOM.x if view_rect.has_area() else BackgroundHills.WORLD.x, main_floor_y - 288.0)
 	add_child(hills)
 	move_child(hills, 1)
 	camera = Camera2D.new()
@@ -52,7 +91,14 @@ func _ready() -> void:
 	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 	add_child(camera)
 	camera.make_current()
+	view_mask = ViewMask.new()
+	view_mask.name = "ViewMask"
+	add_child(view_mask)
+	get_viewport().size_changed.connect(_apply_view)
+	_apply_view()
 	player = PLAYER_SCENE.instantiate()
+	if baseline_physics:
+		player.tuning = BASELINE_TUNING
 	player.kill_y = kill_y
 	player.add_to_group(&"player")
 	add_child(player)
@@ -62,6 +108,8 @@ func _ready() -> void:
 	for d in exits():
 		d.reached.connect(_on_exit_reached)
 	Game.debug_overlay_changed.connect(func(_on: bool) -> void: queue_redraw())
+	# Visual Trap Consistency: terrain-look trap pieces are drawn as part of the terrain at rest.
+	BlockVisual.link_stage(self)
 
 
 ## All ExitDoor nodes in the stage (including the one inside MovingExit). Fake doors are not ExitDoors.
@@ -132,6 +180,7 @@ func _on_player_died(cause: StringName) -> void:
 	var seq := _seq
 	var t0 := Time.get_ticks_usec()
 	var f0 := Engine.get_physics_frames()
+	deaths += 1
 	player_died.emit(self, cause)
 	Audio.play("death")
 	Game.vibrate(40)
@@ -144,7 +193,11 @@ func _on_player_died(cause: StringName) -> void:
 	burst.position = player.position
 	add_child(burst)
 	player.hide_body()
-	shake(4.0, 0.12)
+	# R2.0: the reference shakes the whole frame ~0.6 s at up to ~6 px of its 720 px view (measured).
+	if view_rect.has_area():
+		shake(REF_SHAKE_AMP, REF_SHAKE_TIME)
+	else:
+		shake(4.0, 0.12)
 	await get_tree().create_timer(BURST_AND_SCATTER, false, true).timeout
 	if seq != _seq:
 		return
@@ -155,7 +208,10 @@ func _on_player_died(cause: StringName) -> void:
 			await get_tree().physics_frame
 		if seq != _seq:
 			return
+	var shake_left := _shake_t if view_rect.has_area() else 0.0
 	reset_stage()
+	if shake_left > 0.0:   # R2.0: the reference shake runs on through the respawn
+		_shake_t = shake_left
 	var my := _seq
 	# Callback instead of awaiting control_returned: a cancelled respawn (restart, scene change)
 	# leaves no coroutine waiting forever on the player.
@@ -201,6 +257,49 @@ func shake(amp: float, dur: float) -> void:
 		return
 	_shake_amp = amp
 	_shake_t = dur
+
+
+## Fixed reference framing (R2.0). Call with an empty rect to go back to the caller's camera.
+func set_view(r: Rect2) -> void:
+	view_rect = r
+	_apply_view()
+
+
+## Lowest floor top a reference-framed stage may use (the reference's lowest, L7 S1 = 12 modules).
+## Under it is ground only, so the touch buttons go there.
+const CONTROL_LINE := 576.0
+const REF_SHAKE_AMP := 6.0
+const REF_SHAKE_TIME := 0.6
+
+
+## Canvas y of CONTROL_LINE (+4 pt margin) for `view` on `canvas`: TouchControls.max_top.
+static func control_top(view: Rect2, canvas: Vector2) -> float:
+	var f := fit_view(view, canvas)
+	return (f.screen as Rect2).position.y + (CONTROL_LINE + 4.0 - view.position.y) * float(f.zoom)
+
+
+## Zoom that fits `view` inside `canvas` (both in their own units) and the screen-space rect the
+## view then covers (centred). Pure math: tests use it for every aspect ratio.
+static func fit_view(view: Rect2, canvas: Vector2) -> Dictionary:
+	var z := minf(canvas.x / view.size.x, canvas.y / view.size.y)
+	var shown := view.size * z
+	return {"zoom": z, "screen": Rect2((canvas - shown) / 2.0, shown)}
+
+
+func _apply_view() -> void:
+	if view_mask:
+		view_mask.set_view(view_rect)
+	if not view_rect.has_area() or camera == null:
+		return
+	var f := fit_view(view_rect, get_viewport_rect().size)
+	camera.zoom = Vector2.ONE * float(f.zoom)
+	camera.position = view_rect.get_center()
+	camera.limit_left = -10000000
+	camera.limit_top = -10000000
+	camera.limit_right = 10000000
+	camera.limit_bottom = 10000000
+	camera.position_smoothing_enabled = false
+	camera.reset_smoothing()
 
 
 func _physics_process(delta: float) -> void:

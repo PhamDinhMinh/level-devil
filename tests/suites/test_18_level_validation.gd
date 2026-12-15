@@ -19,8 +19,9 @@ func _own(n: Node, root: Node) -> void:
 
 
 ## Builds a stage scene, packs it to user://fixtures/<name>.tscn and returns the path.
-func _fixture(fname: String, sid: String, spawn: Vector2, solids: Array[Rect2], extra: Array = [], door := Vector2(795, 288)) -> String:
+func _fixture(fname: String, sid: String, spawn: Vector2, solids: Array[Rect2], extra: Array = [], door := Vector2(795, 288), baseline := false) -> String:
 	var s := Stage.new()
+	s.baseline_physics = baseline
 	s.name = "Fixture"
 	s.stage_id = StringName(sid)
 	s.spawn_point = spawn
@@ -197,6 +198,48 @@ func test_trap_rules() -> void:
 			"TRIGGER_OUT_OF_BOUNDS", "TELL_TOO_SHORT", "TRAP_NO_ID", "TRAP_ID_PREFIX", "TRAP_TIER",
 			"MANIFEST_MISSING", "TRAP_PARAM", "SCHEMA_STAGE_COUNT"]:
 		check(c in codes, "rule %s fires" % c, codes)
+
+
+## R1.3: rules that apply once a stage is on the P-S2 baseline (Stage.baseline_physics).
+func test_baseline_rules_hole_width_and_chase() -> void:
+	_clear_fixtures()
+	var mk := func(baseline: bool, tag: String) -> PackedStringArray:
+		var narrow := CollapsingFloor.new()
+		narrow.name = "Narrow"
+		narrow.trap_id = &"l006_s01_narrow"
+		narrow.segment_rect = Rect2(200, 288, 24, 96)
+		narrow.trigger_rect = Rect2(200, 270, 24, 18)
+		var wide := CollapsingFloor.new()
+		wide.name = "Wide"
+		wide.trap_id = &"l006_s01_wide"
+		wide.segment_rect = Rect2(400, 288, 48, 96)
+		wide.trigger_rect = Rect2(400, 270, 48, 18)
+		var fast := CollapseWave.new()
+		fast.name = "Fast"
+		fast.trap_id = &"l006_s01_fast"
+		fast.strip_rect = Rect2(500, 288, 96, 96)
+		fast.interval = 0.15                 # 320 pt/s, faster than the P-S2 run (244)
+		var slow := CollapseWave.new()
+		slow.name = "Slow"
+		slow.trap_id = &"l006_s01_slow"
+		slow.strip_rect = Rect2(600, 288, 96, 96)
+		slow.interval = 0.5                  # 96 pt/s
+		var solids: Array[Rect2] = [Rect2(0, 288, 200, 96), Rect2(224, 288, 176, 96), Rect2(448, 288, 52, 96), Rect2(696, 288, 144, 96)]
+		var path := _fixture("baseline_" + tag, "l006_s01", Vector2(63, 288), solids, [narrow, wide, fast, slow], Vector2(795, 288), baseline)
+		var v := LevelValidator.new()
+		v.validate_level(_level(6, [path] as Array[String]))
+		var out := PackedStringArray()
+		for i in v.issues:
+			out.append("%s:%s" % [i.code, i.message.get_slice(" ", 0)])
+		return out
+	var b: PackedStringArray = mk.call(true, "on")
+	check("TRAP_HOLE_NARROW:l006_s01_narrow" in b, "baseline: a 24 pt trap hole is an error", b)
+	check(not ("TRAP_HOLE_NARROW:l006_s01_wide" in b), "baseline: a 48 pt trap hole passes", b)
+	check(not b.has("WAVE_SPEED:l006_s01_fast"), "baseline: a chase faster than the player is allowed", b)
+	check("CHASE_SLOW:l006_s01_slow" in b, "baseline: a chase slower than the player is flagged", b)
+	var l: PackedStringArray = mk.call(false, "off")
+	check(not l.has("TRAP_HOLE_NARROW:l006_s01_narrow"), "legacy layout: hole rule not applied (no mass application)", l)
+	check("WAVE_SPEED:l006_s01_fast" in l and not ("CHASE_SLOW:l006_s01_slow" in l), "legacy layout keeps the old wave rule", l)
 
 
 func test_schema_v2_rules_and_tags() -> void:

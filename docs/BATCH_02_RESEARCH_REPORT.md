@@ -2,6 +2,12 @@
 
 Phase 4.2, batch 2, steps 1–3 of the workflow in [REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §0.1. Branch `feat/world-01-batch-02`, 2026-12-11. Reviewed 2026-12-13. **Research Gate pending user approval. M2 has not started.**
 
+> **Superseded in part (2026-12-15).** Under the new mandatory strategy ([GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md)):
+> - §1, §2 and §4 (the research and the per-stage analysis) stay valid and are reused.
+> - §3 (our rules), §5 (upgrade directions and fixture scope) and §6 (the curve) are **void**.
+> - In §7, decisions 2, 4 and 5 are void, and decision 1 is fixed.
+> - See [BATCH_02_STRATEGY_REVIEW.md](BATCH_02_STRATEGY_REVIEW.md) for the corrections.
+
 This report is for **Research Gate review**. It contains upgrade *directions*, not designs:
 - no Pencil board has been started;
 - no Level 006–010 gameplay has been built.

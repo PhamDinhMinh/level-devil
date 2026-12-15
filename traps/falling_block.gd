@@ -47,6 +47,18 @@ func _build() -> void:
 		_art = v
 	else:
 		_art = Node2D.new()
+		# Visual Trap Consistency: a row taller than its teeth hangs under a roof stub. The space above
+		# the teeth is drawn as a piece of that stub (terrain look, joined to it at rest), so the row
+		# hangs flush like any ceiling spike row instead of floating 12 pt under the stub; once it
+		# drops, the piece falls with the teeth. Visual only: the hazard and the fall are unchanged.
+		var teeth_top := block_rect.end.y - 12.0
+		if teeth_top - block_rect.position.y >= 0.5 and SunsetMint.active() and _hangs_from_solid():
+			var chunk := BlockVisual.new()
+			chunk.name = "Stub"
+			chunk.rect = Rect2(block_rect.position, Vector2(block_rect.size.x, teeth_top - block_rect.position.y))
+			chunk.bleed_bottom = 0.0
+			chunk.top = false
+			_art.add_child(chunk)
 		var n := maxi(1, int(block_rect.size.x / 24.0))
 		for i in n:
 			var sp := Sprite2D.new()
@@ -62,6 +74,19 @@ func _build() -> void:
 	body.add_child(hazard)
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
+
+
+## A terrain solid whose bottom is the top of block_rect across its whole width (stage coords).
+func _hangs_from_solid() -> bool:
+	var st := get_parent()
+	for c in st.get_children() if st else []:
+		if c is RectTerrain:
+			for r: Rect2 in (c as RectTerrain).solids:
+				var rr := Rect2(r.position + (c as Node2D).position - position, r.size)
+				if absf(rr.end.y - block_rect.position.y) < 0.5 and rr.position.x <= block_rect.position.x + 0.5 \
+						and rr.end.x >= block_rect.end.x - 0.5:
+					return true
+	return false
 
 
 func _restore() -> void:
@@ -91,6 +116,7 @@ func _physics_process(delta: float) -> void:
 	_vy += fall_gravity * delta
 	var stop := land_y - block_rect.end.y
 	body.position.y = minf(body.position.y + _vy * delta, stop)
+	_crush_check()
 	if body.position.y >= stop:
 		_falling = false
 		hazard.active = false
@@ -99,6 +125,23 @@ func _physics_process(delta: float) -> void:
 			shape.set_deferred("disabled", true)
 		Audio.play("land")
 		_set_state(State.AFTER)
+
+
+## R3: a solid block that comes down on Nib crushes him. The 8 pt hazard strip alone can step past
+## the hurtbox at a fast fall (002·4: 240 pt in 0.3 s), and the moved body would then push Nib into
+## the floor and leave him stuck there alive (softlock). Any overlap of the falling body with his
+## collider is a crush.
+func _crush_check() -> void:
+	if style != Style.BLOCK:
+		return
+	var p := stage_player()
+	if p == null or not p.is_active():
+		return
+	var cs := p.tuning.collider_size
+	var pr := Rect2(p.global_position - Vector2(cs.x / 2.0, cs.y), cs).grow(-1.0)
+	var br := Rect2(global_position + block_rect.position + body.position, block_rect.size)
+	if pr.intersects(br):
+		p.die(&"crush")
 
 
 ## Memory: the slot the block fell from keeps a dashed outline.

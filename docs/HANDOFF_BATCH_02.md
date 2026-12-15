@@ -1,5 +1,12 @@
 # Handoff — Phase 4.2 Batch 2 (Level 006–010), 2026-12-11
 
+> **2026-12-15: the strategy changed.** Batch 02 now follows **Reference-first, Additive Difficulty Upgrade** and **Visual Trap Consistency** ([GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md)).
+> - The 25-stage research is reused as it is.
+> - The old upgrade proposals (report §5), the curve (§6) and decisions 2, 4 and 5 are void.
+> - The corrections, the R-ID trap inventory, the UNKNOWN items and the engine gaps are in [BATCH_02_STRATEGY_REVIEW.md](BATCH_02_STRATEGY_REVIEW.md).
+> - The research was carried onto `feat/world-01-difficulty-rework` (`c3bf4ed`).
+> - Design and implementation wait for the user's confirmation after the Level 001–005 acceptance.
+
 Updated 2026-12-13 for the Research Gate. No chat history and no replay of the reference game are needed: all gameplay knowledge from the 25 reference stages is in the repository.
 
 ## Where we are
@@ -27,32 +34,34 @@ Updated 2026-12-13 for the Research Gate. No chat history and no replay of the r
 
 M1 audit complete. Report §1.2 separates scripts, death evidence, discrepancies and replays. Reference records and the Phase 4.2 checklist are updated. Read §7 of the report for the seven decisions in Vietnamese. Wait for explicit approval before M2. No more reference play is needed.
 
-## Decisions the user must make (report §7)
+## Decisions (report §7), status on 2026-12-15
 
-1. **Themes:** 1:1 mapping, recommended:
-   - 006 Moving Platforms;
-   - 007 Springs;
-   - 008 Teleport Tiles;
-   - 009 Size Domes;
-   - 010 Door Games (chest node).
-2. **Curve:**
-   - A (recommended): D3–D4, with one D5 at 010 s05;
-   - B: D4–D5.
-3. **Size domes (`body_rule`):** build it, the largest engine item, or replace Level 009's theme.
-4. **Teleport exit markers:** shown after first use (recommended), always shown, or never shown.
-5. **Level 010 additions:** approve the `puppet` exit and the "move-while-moving" zone condition for Level 010.
-6. **Flip lines:** not used; W01-002 stays open.
-7. **User-cleared stages:** accept the 8 stages the user cleared as complete.
+1. **Themes:** fixed by the user. The mapping is 006 Moving Platforms, 007 Springs, 008 Teleport Tiles, 009 Size Domes, 010 Door Games (chest node), and reference Stage k is our Stage k.
+2. **Curve:** void. Each stage is at least its reference stage's tier, inside the World 01 target D4–D6 ([DIFFICULTY_SYSTEM.md](DIFFICULTY_SYSTEM.md)).
+3. **Size domes (`body_rule`):** it must be built, because replacing Level 009's theme is not allowed. The engine work still needs the user's approval.
+4. **Teleport exit markers:** void. Exits stay invisible as in the reference (no hints).
+5. **Level 010 additions:**
+   - the puppet door is required, because it retains L10 S5;
+   - `move-while-moving` is not needed, because it served a re-invented stage.
+6. **Flip lines:** not relevant, because L6–L10 have no control flips. W01-002 stays open.
+7. **User-cleared stages:** reused as research evidence, per the user's instruction to reuse the research.
 
 ## Rules in force (from the user)
 
 - Commit and push per milestone. Author **minhpd**, no AI attribution or co-author trailer. Never force-push, rebase, amend or reset.
 - Do not merge `main`. Do not commit APK, AAB, signing keys or secrets.
-- Do not copy reference layouts or artwork. Keep each stage's core idea, with our own layout.
-- Aim for more surprise and thinking. Follow "Troll first, fair second". Reuse existing traps first. Keep a sensible curve after L005 (s05 is D5, so L006 s01 must be ≥ D4).
+- **Gameplay** ([GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md)):
+  - retain 100 % of each reference stage's trap logic, in order, then add traps and difficulty;
+  - never remove, simplify, slow down or replace a reference trap;
+  - no hints, memory marks, exit markers or timer cues;
+  - an unresearched mechanic is UNKNOWN; any exception needs approval first.
+- **Own expression:** do not copy reference layouts, coordinates or artwork.
+- **Visual Trap Consistency:** disguised traps look exactly like terrain until they fire; suite 27 covers every produced stage.
+- Reuse the Trap Engine. Build a new component (spring trap adapter, teleporter, `body_rule`, puppet door) only after the user approves it.
 - **Do not use flip lines** while W01-002 is open.
-- No Pencil boards for the 25 stages, and no Level 006–010 gameplay, before the user approves.
-- Reference play rules, if more play is ever needed:
+- No Pencil boards for the 25 stages, and no Level 006–010 gameplay, before the user confirms.
+- Follow the gates and checklists in [templates/GATE_CHECKLISTS.md](templates/GATE_CHECKLISTS.md).
+- Reference play rules, if more play is ever needed, for example to verify the UNKNOWN items:
   - Close ads only with the ad's own X or Close; Back is allowed after 30–60 s without a close control.
   - Never buy, install, reset progress, use the rewarded "Skip" or tap Ad-free.
   - After 10 failed tries on a stage, ask the user to play. Record passively and send no input while they play. Credit who cleared it.

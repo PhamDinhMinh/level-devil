@@ -16,6 +16,8 @@ extends TrapBase
 ##                   "wait": float   pause before the step
 ##                   "shake": float  telegraph wobble before the move (our fairness rule)
 ##                   "hold": int     wait until hold zone N (hold_triggers[N]) has been entered
+##                   "lethal": bool  R3: touching the block's side during this move kills (a charge)
+##                   "transient": bool  R3: a stop the block only passes (see after_rects())
 ##                   "hide": bool    disappear (no collision) after the move
 ##                 loop = true repeats the sequence forever (the trap then never reaches AFTER);
 ##                 each new lap clears and re-arms the hold zones, so a "hold" step waits for a
@@ -215,6 +217,11 @@ func _push(p: Player, d: Vector2) -> void:
 	var f := p.feet_rect()
 	if not r.intersects(f):
 		return
+	# R3: a step with "lethal": true is a hit, not a push (003·3's charge: contact kills)
+	if _step >= 0 and _step < steps.size() and bool(steps[_step].get("lethal", false)) and d.x != 0.0:
+		crushed_count += 1
+		p.die(&"crush")
+		return
 	var push := Vector2.ZERO
 	if d.x > 0.0:
 		push.x = r.end.x - f.position.x + 0.1
@@ -246,7 +253,20 @@ func solid_rects() -> Array[Rect2]:
 	return [Rect2(block_rect.position + position, block_rect.size)]
 
 
+## R3: a step with "transient": true is a stop the block only passes (a pillar that rises, pushes and
+## sinks): not a solid left after the trap, so the static reachability does not stand on it or
+## treat the floor under it as covered. It still counts as a carry stop (a ride's waypoints).
 func after_rects() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var off := Vector2.ZERO
+	for st in steps:
+		off = st.get("to", off)
+		if not st.get("hide", false) and not st.get("transient", false):
+			out.append(Rect2(block_rect.position + off + position, block_rect.size))
+	return out
+
+
+func _stop_rects() -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	var off := Vector2.ZERO
 	for st in steps:
@@ -260,7 +280,7 @@ func carry_stops() -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	if not start_hidden:
 		out.append(Rect2(block_rect.position + position, block_rect.size))
-	out.append_array(after_rects())
+	out.append_array(_stop_rects())
 	if loop and out.size() >= 2:
 		out.append(out[0])
 	return out

@@ -9,7 +9,13 @@ extends Node
 ##   - otherwise REPORT_AFTER_S seconds after start, in debug builds only.
 ## Debug builds only (autoplay_request(): release builds never read the flag or the argument). If the flag file contains "complete", the autoplay instead starts
 ## Stage 5 and clears it, then stops on Level Complete: a device visual-QA shortcut to the
-## end-of-level screens, still on the perf save.
+## end-of-level screens, still on the perf save. If it contains "r3", the autoplay plays every R3
+## stage (World 01 Levels 001–005) through the LevelRunner with the SolutionBot, records per-stage
+## frame times and memory, prints one "PERF_R3 {json}" line per stage and writes user://perf_r3.json
+## (R3 device performance pass on the OPPO; still on the perf save). If it contains "vis", it shows
+## every R3 stage at rest twice, with the trap pieces drawn as before and after the Visual Trap
+## Consistency fix, and the fixed stages once more just after their trap fired; each shot is announced
+## by a "VIS_SHOT <stage> <look>" line and held VIS_HOLD_S seconds for an adb screencap.
 ## All times are µs since engine start (Time.get_ticks_usec()).
 
 const FRAME_CAP := 900
@@ -43,7 +49,10 @@ static func autoplay_request(debug: bool, flag_path: String, args: PackedStringA
 	if not debug:
 		return ""
 	if FileAccess.file_exists(flag_path):
-		return "complete" if FileAccess.get_file_as_string(flag_path).strip_edges() == "complete" else "perf"
+		var want := FileAccess.get_file_as_string(flag_path).strip_edges()
+		return want if want in ["complete", "r3", "vis"] else "perf"
+	if "--perf-r3" in args:
+		return "r3"
 	return "perf" if "--perf-autoplay" in args else ""
 
 
@@ -76,6 +85,8 @@ func _process(_d: float) -> void:
 	if _last > 0 and frame_us.size() < FRAME_CAP:
 		frame_us.append(now - _last)
 		frame_at.append(now)
+	if _last > 0 and _r3_on:
+		_r3_frames.append(now - _last)
 	_last = now
 
 
@@ -144,6 +155,12 @@ func run_autoplay() -> void:
 	if autoplay_mode == "complete":
 		await _autoplay_complete()
 		return
+	if autoplay_mode == "r3":
+		await _autoplay_r3()
+		return
+	if autoplay_mode == "vis":
+		await _autoplay_vis()
+		return
 	mark("autoplay_play_level")
 	Game.play_level(1, 1)
 	# Wait for the stage, let it run, then clear it to measure one transition.
@@ -168,3 +185,135 @@ func _autoplay_complete() -> void:
 	var r := get_tree().current_scene as LevelRunner
 	await get_tree().create_timer(1.5, true, false, true).timeout
 	r.stage.cleared.emit(r.stage)
+
+
+## R3 device pass: every stage of Levels 001–005 played by its solution, frame times per stage.
+var _r3_frames: PackedInt64Array = []
+var _r3_on := false
+
+
+func _autoplay_r3() -> void:
+	var out: Array = []
+	var levels := [1, 2, 3, 4, 5]
+	for lv in levels:
+		var def := WorldRegistry.level_def(lv)
+		Nav.play_level(lv, 1)
+		for i in range(1, def.stage_count() + 1):
+			var tag := "%03d·%d" % [lv, i]
+			if not await _r3_wait(func() -> bool:
+					var rr := get_tree().current_scene as LevelRunner
+					return rr != null and rr.stage != null and rr.stage_index == i, 20.0, tag + " stage load"):
+				_r3_finish(out, "timeout " + tag + " stage load")
+				return
+			var r := get_tree().current_scene as LevelRunner
+			if not await _r3_wait(func() -> bool:
+					return is_instance_valid(r) and not r.transitioning and r.stage.player.is_active() \
+						and r.stage.player.input_enabled, 20.0, tag + " control"):
+				_r3_finish(out, "timeout " + tag + " control")
+				return
+			_r3_frames = PackedInt64Array()
+			_r3_on = true
+			var bot := SolutionBot.new(get_tree(), r.stage)
+			var res := await bot.run(def.stages[i - 1].solution)
+			_r3_on = false
+			var row := _r3_row(lv, i, res)
+			out.append(row)
+			print("PERF_R3 " + JSON.stringify(row))
+			if not res.get("cleared", false):
+				r.stage.cleared.emit(r.stage)    # keep the pass going; the row records the failure
+		await get_tree().create_timer(3.0, true, false, true).timeout    # Level Complete screen
+	_r3_finish(out, "done")
+
+
+## Waits until cond() is true, at most max_s seconds (real time); false and a PERF_R3_TIMEOUT line on
+## timeout, so a stuck autoplay ends with a report instead of waiting forever.
+func _r3_wait(cond: Callable, max_s: float, what: String) -> bool:
+	var t0 := Time.get_ticks_msec()
+	while not cond.call():
+		if Time.get_ticks_msec() - t0 > int(max_s * 1000.0):
+			var sc := get_tree().current_scene
+			print("PERF_R3_TIMEOUT %s scene=%s" % [what, sc.name if sc else "none"])
+			return false
+		await get_tree().process_frame
+	return true
+
+
+func _r3_finish(out: Array, why: String) -> void:
+	var f := FileAccess.open("user://perf_r3.json", FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(out, "  "))
+		f.close()
+	print("PERF_R3_DONE %d %s" % [out.size(), why])
+	if "--perf-quit" in OS.get_cmdline_user_args():
+		Game.quit_game()
+
+
+func _r3_row(lv: int, i: int, res: Dictionary) -> Dictionary:
+	var sorted := Array(_r3_frames)
+	sorted.sort()
+	var n := sorted.size()
+	var pct := func(p: float) -> float: return sorted[clampi(int(ceil(p * n)) - 1, 0, n - 1)] / 1000.0 if n > 0 else 0.0
+	var total := 0
+	var slow := 0
+	for v in _r3_frames:
+		total += v
+		if v > SLOW_FRAME_US:
+			slow += 1
+	return {"stage": "%03d·%d" % [lv, i], "cleared": res.get("cleared", false), "deaths": res.get("deaths", 0),
+		"reason": res.get("reason", ""), "failed_at": res.get("failed_at", -1),
+		"frames": n, "avg_fps": (n * 1_000_000.0 / total) if total > 0 else 0.0,
+		"p50_ms": pct.call(0.5), "p95_ms": pct.call(0.95), "p99_ms": pct.call(0.99),
+		"max_ms": (sorted[-1] / 1000.0) if n > 0 else 0.0, "slow_frames": slow,
+		"static_mem_mb": Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
+		"objects": Performance.get_monitor(Performance.OBJECT_COUNT),
+		"nodes": Performance.get_monitor(Performance.OBJECT_NODE_COUNT)}
+
+
+## Visual Trap Consistency captures ("vis"): Nib stands still at the spawn (no input), the tree is
+## paused during each shot so nothing moves. Fired shots: [trap names, seconds after the fire].
+const VIS_HOLD_S := 4.0
+const VIS_FIRE := {
+	"001·4": [["Pillar"], 0.62], "002·4": [["Block"], 0.5], "002·5": [["D1"], 0.3],
+	"003·4": [["K1", "K2"], 0.3], "003·5": [["Wall"], 0.75], "004·3": [["Slab"], 0.1],
+}
+
+
+func _autoplay_vis() -> void:
+	for lv in [1, 2, 3, 4, 5]:
+		var def := WorldRegistry.level_def(lv)
+		Nav.play_level(lv, 1)
+		for i in range(1, def.stage_count() + 1):
+			var tag := "%03d·%d" % [lv, i]
+			if not await _r3_wait(func() -> bool:
+					var rr := get_tree().current_scene as LevelRunner
+					return rr != null and rr.stage != null and rr.stage_index == i and not rr.transitioning \
+						and rr.stage.player.is_active(), 20.0, tag + " stage load"):
+				print("VIS_DONE timeout")
+				return
+			var r := get_tree().current_scene as LevelRunner
+			var st := r.stage
+			st.player.input_enabled = false
+			await get_tree().create_timer(1.0, true, false, true).timeout
+			BlockVisual.unlink_stage(st)
+			await _vis_shot(tag, "before")
+			BlockVisual.relink_stage(st)
+			await _vis_shot(tag, "after")
+			if VIS_FIRE.has(tag):
+				for n: String in VIS_FIRE[tag][0]:
+					(st.get_node(n) as TrapBase).fire()
+				await get_tree().create_timer(float(VIS_FIRE[tag][1]), true, false, true).timeout
+				await _vis_shot(tag, "fired")
+			st.cleared.emit(st)
+		await get_tree().create_timer(3.0, true, false, true).timeout
+	print("VIS_DONE ok")
+
+
+func _vis_shot(tag: String, look: String) -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	get_tree().paused = true
+	await RenderingServer.frame_post_draw
+	print("VIS_SHOT %s %s" % [tag, look])
+	await get_tree().create_timer(VIS_HOLD_S, true, false, true).timeout
+	get_tree().paused = false
+

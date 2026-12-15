@@ -36,6 +36,8 @@ enum State { BEFORE, TRIGGERED, AFTER }
 @export var armed_by: NodePath
 @export var zone_require: TriggerZone.Require = TriggerZone.Require.ANY
 @export_range(-1, 1) var zone_dir := 0
+@export var zone_max_speed := -1.0     ## R3: copied onto zones (TriggerZone.max_speed).
+@export var zone_on_exit := false      ## R3: zones fire when the player leaves them (first move).
 @export var memory_mark := false
 
 var state: State = State.BEFORE
@@ -113,7 +115,7 @@ func fire(player: Player = null) -> void:
 	if not enabled or not _chain_armed or state != State.BEFORE:
 		return
 	trigger_count += 1
-	if memory_mark:
+	if memory_mark and GameplayPolicy.memory_marks:   # HINT-01: marks are off by policy
 		remembered = true
 	_set_state(State.TRIGGERED)
 	triggered.emit(self)
@@ -229,10 +231,16 @@ func _zones() -> Array[TriggerZone]:
 ## The player of the Stage this trap belongs to (null outside a stage or before it spawned).
 ## Never the first "player" in the tree: tests and transitions can hold two stages at once.
 func stage_player() -> Player:
+	var st := stage_node()
+	return st.player if st else null
+
+
+## The Stage this trap belongs to (null outside a stage).
+func stage_node() -> Stage:
 	var n := get_parent()
 	while n and not (n is Stage):
 		n = n.get_parent()
-	return (n as Stage).player if n else null
+	return n as Stage
 
 
 ## Helper: make a trigger zone child wired to fire().
@@ -242,6 +250,8 @@ func _add_zone(r: Rect2, zone_name: String = "Trigger") -> TriggerZone:
 	z.rect = r
 	z.require = zone_require
 	z.require_dir = zone_dir
+	z.max_speed = zone_max_speed
+	z.on_exit = zone_on_exit
 	add_child(z)
 	z.player_entered.connect(func(p: Player) -> void: fire(p))
 	return z

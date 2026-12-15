@@ -13,9 +13,37 @@ extends TrapBase
 @export var return_after := -1.0
 @export var twitch_time := 0.0      ## Tell: the row wobbles this long before it slides (L002 s02 row A).
 @export var linear := false         ## Constant speed (a tide); default eases out.
+## Phase 4.1.1 R1.2 (physics lab only so far; defaults keep production), as in Spikes:
+@export var tall := false             ## 15 pt teeth; spikes_pos is still the row's top-left.
+@export var visual_hazard := false    ## Stepped hazard that follows the teeth.
+## R3 (World 01 redesign; defaults keep every older stage unchanged):
+##   start_hidden  the row waits lowered behind the terrain, harmless, and rises in rise_time when
+##                 fired, then slides (a crawler that comes out of the floor, the 002·5 tide)
+##   hide_at_end   after the slide the row sinks away and is harmless (the tide at the far wall)
+##   stage2_*      a second, separate trigger moves the row to stage2_offset (from its BEFORE place)
+##                 in stage2_time, whether or not the first slide happened; then the row is done
+##                 (002·2 row B: creeps away on approach, pounces onto the landing on a jump press)
+@export var start_hidden := false
+@export var rise_time := 0.1
+@export var hide_at_end := false
+@export var stage2_offset := Vector2.ZERO
+@export var stage2_trigger := Rect2()
+@export var stage2_require: TriggerZone.Require = TriggerZone.Require.ANY
+@export var stage2_time := 0.12
+##   sink                the offset sinks the row into the floor: while down it is harmless and drawn
+##                       behind the terrain; it is dangerous again from the start of the return
+##   emerge_after_fires  with start_hidden: the row stays down through this many fires and rises when
+##                       the last one's cycle ends (trigger_delay + move_time + return_after); later
+##                       fires sink it like any other row (005·3 R4: up after the third press)
+@export var sink := false
+@export var emerge_after_fires := 0
 
 var holder: Node2D
 var hazard: Hazard
+var _stage2_zone: TriggerZone
+var _stage2_done := false
+var _fires_seen := 0
+var _emerged := false
 
 
 func _build() -> void:
@@ -26,25 +54,108 @@ func _build() -> void:
 	add_child(holder)
 	for i in count:
 		var s := Sprite2D.new()
-		s.texture = preload("res://art/sprites/props/spike.png")
+		s.texture = Spikes.TEX_TALL if tall else Spikes.TEX
 		s.centered = false
 		s.scale = Vector2(3, 3)
 		s.position = spikes_pos + Vector2(i * 24, 0)
 		holder.add_child(s)
 	hazard = Hazard.new()
-	hazard.rect = Rect2(spikes_pos + Vector2(3, 4), Vector2(count * 24 - 6, 8))
+	if visual_hazard:
+		var rs := Spikes.tooth_rects(count, tall)
+		for i in rs.size():
+			rs[i].position += spikes_pos
+		hazard.rect = rs[0]
+		hazard.extra = rs.slice(1)
+	else:
+		hazard.rect = Rect2(spikes_pos + Vector2(3, 4), Vector2(count * 24 - 6, 8))
 	holder.add_child(hazard)      # moves with the row
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
+	if stage2_trigger.size != Vector2.ZERO:
+		_stage2_zone = TriggerZone.new()
+		_stage2_zone.name = "Trigger2"
+		_stage2_zone.rect = stage2_trigger
+		_stage2_zone.require = stage2_require
+		add_child(_stage2_zone)
+		_stage2_zone.player_entered.connect(func(_p: Player) -> void: _stage2())
+
+
+func fire(player: Player = null) -> void:
+	if emerge_after_fires > 0 and not _emerged:
+		if not enabled or state != State.BEFORE:
+			return
+		_fires_seen += 1
+		if _fires_seen == emerge_after_fires:
+			var g := _gen
+			_after(trigger_delay + move_time + return_after, func() -> void:
+				if g == _gen:
+					_emerge())
+		return
+	super(player)
+
+
+func _emerge() -> void:
+	_emerged = true
+	holder.z_index = 1
+	hazard.active = true
+	var t := _tween()
+	t.tween_property(holder, "position:y", 0.0, rise_time)
 
 
 func _restore() -> void:
-	holder.position = Vector2.ZERO
+	_stage2_done = false
+	_fires_seen = 0
+	_emerged = false
+	holder.position = Vector2(0, _depth()) if start_hidden else Vector2.ZERO
+	holder.visible = true
+	holder.z_index = 0 if start_hidden else 1     # behind the terrain while lowered
+	hazard.active = not start_hidden
+	if _stage2_zone:
+		_stage2_zone.rearm()
+
+
+func _depth() -> float:
+	return 15.0 if tall else 12.0
+
+
+func _stage2() -> void:
+	if not enabled or _stage2_done:
+		return
+	_stage2_done = true
+	for z in _zones():
+		if z != _stage2_zone:
+			z.armed = false
+	if state == State.BEFORE:
+		trigger_count += 1
+		_set_state(State.TRIGGERED)
+		triggered.emit(self)
+	_cue("trap")
+	for old in _tweens:          # a first slide still in flight must not fight the pounce
+		if old and old.is_valid():
+			old.kill()
+	_tweens.clear()
+	if start_hidden:
+		holder.position.y = 0.0
+		hazard.active = true
+		holder.z_index = 1
+	var g := _gen
+	var t := _tween()
+	t.tween_property(holder, "position", stage2_offset, stage2_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_callback(func() -> void:
+		if g == _gen:
+			_set_state(State.AFTER))
 
 
 func _on_trigger(_player: Player) -> void:
+	if _stage2_done:
+		return
 	_cue("trap")
 	var t := _tween()
+	if start_hidden and not _emerged:
+		t.tween_property(holder, "position:y", 0.0, rise_time)
+		t.tween_callback(func() -> void:
+			hazard.active = true
+			holder.z_index = 1)
 	if twitch_time > 0.0:
 		for i in 4:
 			t.tween_property(holder, "position:x", 2.0 if i % 2 == 0 else -2.0, twitch_time / 4.0)
@@ -52,8 +163,21 @@ func _on_trigger(_player: Player) -> void:
 	var mv := t.tween_property(holder, "position", offset, move_time)
 	if not linear:
 		mv.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if hide_at_end:
+		t.tween_callback(func() -> void:
+			hazard.active = false
+			holder.z_index = 0)
+		t.tween_property(holder, "position:y", offset.y + _depth(), rise_time)
+	if sink:
+		t.tween_callback(func() -> void:
+			hazard.active = false
+			holder.z_index = 0)
 	if return_after > 0.0:
 		t.tween_interval(return_after)
+		if sink:
+			t.tween_callback(func() -> void:
+				hazard.active = true
+				holder.z_index = 1)
 		t.tween_property(holder, "position", Vector2.ZERO, move_time)
 		t.tween_callback(func() -> void:
 			_set_state(State.BEFORE)
@@ -77,7 +201,7 @@ func memory_shapes() -> Array[Dictionary]:
 
 ## World-space rect of the row now (validators, tests).
 func row_rect() -> Rect2:
-	return Rect2(global_position + spikes_pos + holder.position, Vector2(count * 24, 12))
+	return Rect2(global_position + spikes_pos + holder.position, Vector2(count * 24, 15 if tall else 12))
 
 
 func _draw() -> void:

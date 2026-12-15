@@ -1,86 +1,103 @@
 # Difficulty System (D1–D7)
 
-Every stage gets a difficulty tier in `StageDef.difficulty`.
+> **Rewritten in Phase 4.1.1 R1.3 (2026-12-14)** after the user approved the Batch 01 difficulty audit ([WORLD_01_BATCH_01_DIFFICULTY_AUDIT.md](WORLD_01_BATCH_01_DIFFICULTY_AUDIT.md) §3.4, §7.2, §8) and the P-S2 physics. The old rules that made Level 001–005 easy are removed (list at the end). The 25 Batch 01 stages are redesigned against this document in R2 / R3; until then their data still reflects the old rules.
 
-- **Designers** set it, against the criteria below.
-- **The bot** sanity-checks it: `DifficultyEstimator` must agree within one tier (suite 19).
-- **The validator** gates traps by tier: `TRAP_TIER` fires when a trap's `min_tier` is above the stage's tier.
+## Principles
 
-The tiers are about *surprise × execution*. A trap seen for the first time is hard once; precision is hard every time.
+1. **Physics like the original, gameplay harder.** Movement is the approved P-S2 baseline ([PHYSICS_TUNING.md](PHYSICS_TUNING.md)), the same feel as the reference. Difficulty comes from the stages, never from heavier or sloppier controls.
+2. **Every level matches or beats its reference level.** Our lowest stage is at least the reference's lowest + 1; our top stage at least the reference's top.
+3. **Retain all of the original's trap logic, then add (2026-12-15, mandatory from Level 006).**
+   - Every researched reference trap is kept: type, number, order, trigger, behaviour, equivalent timing and challenge sequence.
+   - Extra trap layers, surprises and combinations are added on top.
+   - No reference trap is removed, simplified, slowed or replaced with an easier one.
+   - Each stage's tier is at least its reference stage's tier.
+   - See [GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md).
+   - More traps alone is not proof of difficulty; "harder" is confirmed by play on the phone.
+4. **No safe path that neutralises a trap.** An escape ledge, a spare second or a route around the trap that costs nothing is a design bug unless the stage is about finding it.
+5. **Chase traps are not slower than the player by default.** A collapse wave or tide may match or beat the run speed; it starts with a fixed head start, and a player who never stops wins by ≥ 6 f. The bot proves it (validator: `CHASE_SLOW` warns on a slower chase on baseline stages).
+6. **Not every stage needs a warning.** A tell is optional. If a proximity or chase trap has one, it is ≤ 0.15 s, shorter than a comfortable reaction.
+7. **Surprise deaths are allowed.** First-try trolls are the genre; the player learns from them. Each death shows its cause at the moment it happens (the player sees what moved).
+8. **Fair means honest, not easy.** Difficulty never comes from collision bugs, imprecise or laggy input, randomness or softlocks. A visible hole drops Nib, a visible floor holds him, a relocating trap goes to a fixed target, and no trap tracks the player continuously.
+
+## Hints and helper signals (R1.3 HINT-01, enforced by the engine)
+
+Only the state signals the gameplay really needs are shown. The engine defaults (`core/stage/gameplay_policy.gd`) are:
+
+| Signal | Default | Notes |
+|---|---|---|
+| Touch arrows swap while controls are reversed | **never** | The swap neutralised every reversed-control stage on touch |
+| Memory marks (cracks, grooves, rails, outlines) | **off** | `memory_mark` in stage data is ignored; the player remembers the trap, not the screen |
+| Found secret path stays visible after death (`keep_revealed`) | **off** | A hidden route hides again on every life |
+| Control-rule badge over Nib | **never**, not even after a death (`cue_after_deaths` = −1; R2.0 decision) | A stage may opt in (N ≥ 0) only with a reason on its board |
+| Drawn rule lines | **never** (`lines_after_deaths` = −1; R2.0 decision) | Line positions are not a free answer |
+| Secret traps | no warning, no pre-show | No guide lines, arrows or markers that give the answer |
 
 ## Tiers
 
-| Tier | Name | First-play deaths (target) | Execution | Surprise | Allowed |
-|---|---|---|---|---|---|
-| **D1** | Onboarding | 0–2 | Windows ≥ 20 f, 1–3 jumps, no precision | Harmless reaction or one obvious hazard | `nervous_floor`, `collapsing_floor` (slow shake), static spikes, springs |
-| **D2** | First troll | 1–4 | Windows ≥ 14 f | One hidden or proximity trap; counterplay readable after one death | + `hidden_spikes`, `fake_floor`, `shifting_gap`, `sliding_hazard` (approach), `falling_block`, `disappearing_platform`, `moving_exit` |
-| **D3** | Two-step | 2–6 | Windows ≥ 12 f, up to 4 jumps | Repeat or disguise: the same trap twice, a visible hazard that moves, a fake exit | + `fake_exit`, `collapse_wave`, `falling_spikes`, jump-reactive `sliding_hazard`, simple chains |
-| **D4** | Inversion | 3–8 | Windows ≥ 10 f | Punishes the previous lesson (stop → must keep moving), or has 2 trap types | + delays (`trigger_delay`), return triggers (`zone_dir`) |
-| **D5** | Combination | 4–10 | Windows ≥ 8 f, 4–6 jumps | 2–3 traps interacting, or an environmental constraint (low ceiling) | + 3-step chains, `armed_by` gates |
-| **D6** | Gauntlet | 6–14 | Windows ≥ 7 f | Several behaviours on identical-looking hazards; a short memory sequence | anything in the catalogue |
-| **D7** | Boss / finale | 8–20 | Windows ≥ 6 f (hard floor) | Combines the whole world's lessons; may have a fake victory | anything; must have a breather beat |
+| Tier | Name | Window floor | Surprise and load |
+|---|---|---|---|
+| **D1** | Onboarding | ≥ 12 f | One troll; rarely used from now on |
+| **D2** | First troll | ≥ 10 f | One hidden or proximity trap |
+| **D3** | Two-step | ≥ 8 f | Repeat or disguise; a visible hazard that moves; a fake exit |
+| **D4** | Inversion | ≥ 7 f | Punishes the previous lesson, or two trap types |
+| **D5** | Combination | ≥ 6 f | 2–3 interacting traps, or an environmental constraint |
+| **D6** | Gauntlet | ≥ 5 f | Several behaviours on identical-looking hazards; a memory sequence |
+| **D7** | Boss / finale | ≥ 5 f | The world's lessons together; may have a fake victory |
 
 Hard rules for every tier:
-- **Minimum timing window of 6 frames** (validated by the bot).
+- **Hard floor 5 f**, for at most **one** precise action per stage; typical windows are 6–12 f. Anything tighter is forbidden (validated by the bot).
 - No luck: relocating traps move to fixed targets.
-- A collapse wave is slower than run speed.
-- A blink tell is at least 0.2 s.
+- A blink tell is at least 0.1 s (validator `TELL_TOO_SHORT`).
+- Trap holes are at least 48 pt (one gameplay module of two tiles) on baseline stages (validator `TRAP_HOLE_NARROW`).
+- Expected deaths come from human playtests, not from the tool.
 
 ## Five-stage level structure (guideline)
 
 A level teaches **one mechanic in five framings**. The reference research found the same arc ([REFERENCE_GAMEPLAY_RESEARCH.md](REFERENCE_GAMEPLAY_RESEARCH.md) §3.1).
 
+From Level 006 the five stages are not framed by us: stage k follows reference stage k with all its trap logic retained (GAMEPLAY_DESIGN_RULES §1). The roles below describe what the reference usually does, and the tags are filled in from it.
+
 | Stage | Role | Tags | Typical tier (World 01) |
 |---|---|---|---|
-| 1 | **Introduce**: the mechanic in its simplest form | `first_contact` | level tier − 1 |
+| 1 | **Introduce**: the mechanic, already with a troll | `first_contact` | level's lower tier |
 | 2 | **Repeat**: the same trick twice, or at the natural landing spot | `repeat` | level tier |
 | 3 | **Disguise**: a visible or honest-looking variant | `disguise`, `visible_hazard` | level tier |
 | 4 | **Invert**: punishes the lesson just learned | `inversion` | level tier + 1 |
 | 5 | **Combine**: the mechanic plus one earlier mechanic, or a twist finale | `combination`, `finale` | level tier + 1 |
 
-A level's tier is the highest stage tier (`LevelDef.difficulty()`). See [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md).
+A level's tier is the highest stage tier (`LevelDef.difficulty()`). A level may have one **spike stage** up to **+2 tiers** above its neighbours, like the reference's L2 S2 or L4 S5; a breather is allowed but never below the reference's breather. See [WORLD_01_CONTENT_PLAN.md](WORLD_01_CONTENT_PLAN.md).
 
-### Batch 1 curve (decided by the user, 2026-12-10)
+### World 01 curve, Level 001–020 (audit §8, approved 2026-12-14)
 
-Set at the batch 1 Research Gate. It replaces the earlier "D1–D2 for L001–L004" band:
+| Level | Reference | **Target** | Notes |
+|---|---|---|---|
+| 001 The Floor Lies | L1 D2–D4 | **D3–D4** | s1 D3, s4 / s5 D4 |
+| 002 Reactive Hazards | L2 D3–D5 | **D3–D5** | s2 is the spike stage (D5) |
+| 003 Moving Blocks | L3 D3–D5 | **D3–D5** | |
+| 004 One Object | L4 D2–D6 | **D3–D6** | s3 breather (D3), s5 D6 |
+| 005 Control Rules | L5 D2–D6 | **D4–D6** | s4 D4, s5 D6 |
+| 006–010 (Batch 2) | L6–L10 D2–D6 | **D4–D6** | Research for L6–L10 kept; each stage ≥ its reference stage (L6 2/4/5/5/4, L7 3/5/3/5/5, L8 3/5/4/5/5, L9 3/6/4/4/3, L10 4/4/3/4/4). The Batch 02 report's curve A (D3–D4) and the 14 f window minimum are void ([BATCH_02_STRATEGY_REVIEW.md](BATCH_02_STRATEGY_REVIEW.md)) |
+| 011–015 | not researched | **D5–D6** (provisional) | Fixed at each batch's Research Gate |
+| 016–019 | not researched | **D5–D7** (provisional) | |
+| 020 Boss | — | **D6–D7** | |
 
-| Level | Theme | Target range |
-|---|---|---|
-| 001 | The Floor Lies | D1–D2 |
-| 002 | Reactive Hazards | D2–D3 |
-| 003 | Moving Blocks | D2–D4 |
-| 004 | One Object, Multiple Meanings | D3–D4 |
-| 005 | Control Rules | D3–D5 |
+The Batch 01 tiers and expected deaths designed in Phase 4.1 are superseded. Backlog items W01-001 (L003 s04 windows) and W01-003 (L001 s02 take-off) stay open until they are verified on the redesigned stages.
 
-Rules that come with it:
-- The ranges are **targets, not quotas**. A level does not have to reach the top of its range.
-- Difficulty comes from **thinking, observation, memory, choice and reflex**. It never comes from very tight input windows or from randomness. The window floors in the tier table above still apply, and no batch 1 stage goes below 10 f.
-- **At most one tier** between two neighbouring stages, including across a level boundary (the last stage of one level and the first of the next).
-- The tiers of L006–L020 are re-planned batch by batch from their own research; the World 01 arc table in the content plan is a draft beyond batch 1.
+### Batch 01 stage tiers, R2.1 redesign (Pencil board 50, 2026-12-14)
 
-### Batch 1 designed tiers (Pencil, waiting for the Design Gate)
+These are design tiers, waiting at the Design Gate. R3 checks them with the bot (windows against the tier floors and the estimator), and R4 is the user's play on the OPPO. Details: [WORLD_01_BATCH_01_REDESIGN_REPORT.md](WORLD_01_BATCH_01_REDESIGN_REPORT.md).
 
-| Level | s01 | s02 | s03 | s04 | s05 | Expected deaths (range per stage) |
+| Level | s1 | s2 | s3 | s4 | s5 | Range |
 |---|---|---|---|---|---|---|
-| 001 The Floor Lies | D1 | D1 | D2 | D2 | D2 | 0–1 … 1–3 |
-| 002 Reactive Hazards | D2 | D2 | D3 | D3 | D3 | 1–2 … 2–5 |
-| 003 Moving Blocks | D2 | D3 | D3 | D4 | D4 | 0–2 … 3–6 |
-| 004 One Object, Multiple Meanings | D3 | D3 | D3 | D4 | D4 | 1–3 … 2–5 |
-| 005 Control Rules | D3 | D3 | D4 | D4 | D5 | 1–3 … 3–8 |
+| 001 Floor Lies | D3 | D3 | D3 | D4 | D4 | D3–D4 |
+| 002 Reactive Spikes | D3 | **D5** (spike) | D4 | D4 | D5 | D3–D5 |
+| 003 Moving Blocks | D3 | D4 | D5 | D4 | D5 | D3–D5 |
+| 004 One Object | D3 | D4 | D3 (breather) | D5 | D6 | D3–D6 |
+| 005 Controls Lie | D4 | D5 | D5 | D4 (breather) | D6 | D4–D6 |
 
-Notes:
-- **Steps.** No step is bigger than one tier: L001 s05 D2 → L002 s01 D2, L002 s05 D3 → L003 s01 D2, L003 s05 D4 → L004 s01 D3, L004 s05 D4 → L005 s01 D3.
-- **Windows.**
-  - Narrowest designed window: 14 f, in L004 s01/s05, L003 s04 and L005 s02.
-  - Most windows are 20 f or more.
-  - None is below the D-tier floors in the table above.
-  - **Built exception (Phase 4.1):** L003 s04 was built with dodge windows of about 10 f and 12 f (build tuning, bot-verified). That is below the approved 14 f. It is tracked as P1 item W01-001 in [WORLD_01_POLISH_BACKLOG.md](WORLD_01_POLISH_BACKLOG.md) and must be raised to ≥ 14 f in Phase 4.5.
-- **Peak.** Only L005 s05 reaches D5. That is the top of the 005 range; nothing reaches D6.
-- **Estimator.** Built stages must still pass the estimator check. The declared tiers here are design targets.
-- **Surprise budget** (troll-first warning rule, 2026-12-10):
-  - At most one unavoidable surprise death per stage at D1–D2, and two from D3.
-  - The second try is always informed: the trap warns as it fires and leaves a memory mark.
-  - Expected deaths include the first-try troll.
+Two stages are flagged for R3. In 002·3 (crawler window 6–7 f) and 002·4 (wave margin 6 f), the window must reach the D4 floor of 7 f. If it cannot, the stage is re-tiered as D5.
+
+**R3 result (2026-12-14).** Both flagged stages reached the D4 floor and stay D4: 002·3 crawler 10.8 f; 002·4 a stall of 8 f survives, 10 f dies. 003·4's dodge band is 11 f (≥ 8 f, provisional; verify on the phone). Every R3 stage meets its tier floor (D1–D3 8 f, D4 7 f, D5 6 f, D6 5 f); the narrowest are 004·5 6 f (D6), 004·4 7 f (D5) and 005·3 8 f (D5). Table per stage: [WORLD_01_BATCH_01_R3_TEST_REPORT.md](WORLD_01_BATCH_01_R3_TEST_REPORT.md) §3. The tiers stay design tiers until the user's play (R4).
 
 ## Estimator (`core/validation/difficulty_estimator.gd`)
 
@@ -97,8 +114,28 @@ Only traps that can hurt count: a `support_only` helper, a fake door without spi
 
 The result is clamped to 1–7 and is deliberately coarse. If the declared tier and the estimate differ by **2 or more**, suite 19 fails. Then either the rating is wrong or the stage is harder or easier than intended: fix one of them.
 
-Level 001 (bot, fixed step): s01 D1/D1 · s02 D2/D1 · s03 D2/D1 · s04 D3/D3 · s05 D3/D4.
+Legacy Level 001 (Phase 4.1 build; bot, fixed step): s01 D1/D1 · s02 D2/D1 · s03 D2/D1 · s04 D3/D3 · s05 D3/D4. These stages are superseded by the R2.1 designs (D3/D3/D3/D4/D4). The estimates are re-run when R3 builds them.
+
+The estimator was calibrated on the legacy physics. R3 added two P-S2-only factors: +1 for player-reading triggers (jump-press, landing, speed and stage-2 zones) and +1 for a chase by 2 or more pursuers. On the 25 R3 stages it matches or is within 1 tier on 16 and is 2 tiers off on 9 (it over-counts layered designs such as 001·5, 003·1 and 004·1, and under-counts control stages such as 005·5). So for R3 stages suite 19 allows **2 tiers** and enforces the hard rule instead: the narrowest window meets the tier floor. Legacy stages keep the 1-tier rule. Recalibration is backlog W01-016.
 
 ## Device calibration
 
-After a device playtest, compare real first-play deaths with `expected_deaths`. If they are consistently above the tier's range, add a tell or widen the window before re-rating the tier.
+After a device playtest, compare real first-play deaths with `expected_deaths`. Do not add tells or widen windows to make a stage easier than its reference; if a stage is unfair, fix the cause (a collision or input problem, an unreadable death, a random element) and keep the difficulty.
+
+## Rules removed on 2026-12-15 (Reference-first, Additive Difficulty Upgrade)
+
+- "The reference contributes mechanics and lessons only; our own solution and trap chain."
+- "Change at least two of … number and order of traps."
+- The Batch 02 proposals: ≥ 14 f for every action, at most 3 repeats of a beat, the risky beat within ≈ 4 s, exit markers and timer cues, and curve A at D3–D4.
+
+## Rules removed in R1.3 (they made Level 001–005 easy)
+
+- Level 001 capped at D1–D2, Level 002 at D2–D3, and stage 1 at "level tier − 1".
+- Window floors D1 ≥ 20 f, D2 ≥ 14 f, and "no Batch 1 window under 10–14 f".
+- "At most one unavoidable surprise death per stage at D1–D2, two from D3."
+- "The second try is always informed: the trap warns as it fires and leaves a memory mark" (troll-first warning rule as applied).
+- "Tell at trigger ≥ 0.35 s at D1–D2, or the trap only catches a player who stops."
+- Memory marks on by default; `keep_revealed` for hidden routes; touch arrows that swap; rule lines and badge drawn before the first death.
+- "No step bigger than one tier between neighbouring stages."
+- "A collapse wave is slower than run speed" (hard rule).
+- "Add a tell or widen the window" as the answer to a high death count.

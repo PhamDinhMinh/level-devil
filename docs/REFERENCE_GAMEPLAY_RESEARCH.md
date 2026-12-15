@@ -10,7 +10,7 @@ It deliberately does **not** record:
 - stage layouts, tile coordinates or measured positions from the reference;
 - artwork, audio, characters or level data.
 
-Every stage we build must be an original layout that uses our own trap engine (see [TRAP_CATALOG.md](TRAP_CATALOG.md)). Rule 4 below is the guard against cloning.
+Every stage we build is an original layout, built with our own trap engine (see [TRAP_CATALOG.md](TRAP_CATALOG.md)), that **retains all of the reference stage's trap logic** and adds to it ([GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md), §6 below).
 
 ## 0. Research strategy from Phase 4.1 (decided by the user, 2026-12-10)
 
@@ -22,7 +22,7 @@ Phase 4.0 researched a few stages and then planned the whole world from them. Th
 |---|---|---|
 | 1 Research | Play **every** stage of the matching 5 reference levels on the phone. If each level has 5 stages, that is 25 stages. Record the real stage count if it differs | Every stage cleared, or escalated to the user (§0.4). No stage skipped, no gameplay assumed |
 | 2 Analysis | Per stage: gameplay, trap mechanics, how it is beaten, difficulty, surprise (template §0.2) | Analysis table complete for all stages of the batch |
-| 3 Upgrade proposal | For each reference stage, an upgraded design idea for our game (§0.3) | — |
+| 3 Trap mapping | For each reference stage, the full trap inventory (R-IDs) mapped as RETAINED, plus ADDED traps (§0.3, [stage mapping template](templates/STAGE_TRAP_MAPPING_TEMPLATE.md)) | Research Gate ([checklist](templates/GATE_CHECKLISTS.md)): every trap recorded, UNKNOWN items listed |
 | 4 Pencil design | 25 new stage boards (initial state, triggered state, trap sequence, intended route, difficulty, notes), from the board 36 templates | **User approval required** |
 | 5 Godot | Build the approved stages only (schema v2 data, templates, traps) | Starts only after step 4 is approved |
 | 6 QA | `validate_levels` 0 errors, solution bot, test suites, device playtest on the phone | All green; playtest notes recorded |
@@ -47,15 +47,19 @@ Every reference stage gets one row with these fields. Positions are described in
 | Surprise | What the first attempt gets wrong and why it feels fair or unfair |
 | Evidence | Contact-sheet file names in the session folder (not committed if they show reference art) |
 
-### 0.3 Upgrade rules (for steps 3–4)
+### 0.3 Upgrade rules (for steps 3–4): Reference-first, Additive Difficulty Upgrade
 
-- Each of our stages must be **more creative, more surprising and more challenging** than its reference stage, while still fitting the difficulty curve in [DIFFICULTY_SYSTEM.md](DIFFICULTY_SYSTEM.md) (no jump of more than one tier between neighbouring stages; onboarding stays gentle).
-- The reference contributes **mechanics and lessons only**. Our stage has its own layout, solution and trap chain. Typical upgrades:
-  - a second beat after the expected one;
-  - a verb condition (`zone_require`) or direction rule;
-  - a delay or chain the reference does not use;
-  - a reversal of the lesson the previous stage taught.
-- **Never copied:** layout, coordinates, artwork, audio, characters or level data. The anti-clone rules in §6 apply to every stage, and the validator's similarity check runs across our own stages.
+**Replaced on 2026-12-15.** The old rule ("the reference contributes mechanics and lessons only; our stage has its own solution and trap chain", with a one-tier curve limit) is void. The mandatory rules for Level 006–200 are in [GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md):
+
+- Reference Level N / Stage k is our Level N / Stage k. Themes are not changed.
+- **Retain 100 %** of the stage's researched trap logic:
+  - type, number and order;
+  - trigger, behaviour after the trigger, direction and relative speed;
+  - equivalent timing and reaction time;
+  - deception, interactions, special controls and the challenge sequence.
+- **Then add** traps and difficulty. Never remove, reduce, simplify, slow down or reorder so that the surprise is lost; never add safe spots, shortcuts or hints.
+- **Research completeness.** A stage's record must list **every** trap with its trigger, behaviour, timing and order, even when the stage was cleared fast. What is not understood is marked UNKNOWN and verified before the Design Gate. It is never filled in by guessing.
+- **Never copied:** layout, coordinates, artwork, audio, characters or level data (§6).
 
 ### 0.4 When control or observation is hard
 
@@ -638,9 +642,15 @@ Counts below use tool runs / deaths through L9 S1, then user deaths unless label
 | Chains (the second drop arms after the first) | `TrapEvents` coordination: a trap emits `fired`, others can `arm_on` it, all data-driven |
 | Same sprite, different rule | Behaviour is data (TrapDef params); visuals are shared |
 
-## 6. Rules for our own levels (anti-clone)
+## 6. Rules for our own levels (own expression, retained logic)
 
-1. **Do not reproduce any reference stage's layout.** Change at least two of: room shape, spawn and door positions, number and order of traps, direction of travel, and environmental constraints.
+Rewritten on 2026-12-15 for the Reference-first, Additive Difficulty Upgrade strategy. The old rule 1 ("change at least two of … number and order of traps …") is void: trap number and order are now retained.
+
+1. **Keep the logic, never copy the expression.**
+   - Retained from the reference stage: trap types, number, order, triggers, behaviour, timing equivalence and the challenge sequence ([GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md) §1).
+   - Our own: room shape and layout on the 48 pt module, spawn and door placement, terrain design, art, audio and code.
+   - Measured reference positions in the field notes are research input only; they never become stage geometry.
+   - Measured timings are kept as **equivalent behaviour under P-S2**, not copied as scripts.
 2. **Our traps carry our own names and tuning**, from [TRAP_CATALOG.md](TRAP_CATALOG.md).
-3. **Use only our own art direction:** Nib, flat pixel UI, the Phase 3 brand.
-4. **Every level in the content plan states its own teaching goal.** It is a design brief, not "like reference L1".
+3. **Use only our own art direction:** Nib, flat pixel UI and the world's approved style (World 01: G2 Sunset Mint).
+4. **Every stage states its mapping**: R-IDs retained, A-IDs added, and why it is harder ([stage mapping template](templates/STAGE_TRAP_MAPPING_TEMPLATE.md)). It is a design brief built on the reference stage's logic, not a copy of its room.

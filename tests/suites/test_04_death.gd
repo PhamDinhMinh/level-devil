@@ -83,7 +83,7 @@ func test_auto_retry_off_waits_for_input() -> void:
 	Settings.set_value("gameplay/auto_retry", false, false)
 	var r := await add_runner(1, 3)
 	var s := r.stage
-	await run_to(s.player, 200)      # new S03: walking left ends in the slid pit (240–312)
+	await run_to(s.player, 600)      # R3 001·3: walking right ends in pit P1 (it slides to 432–528)
 	hold_dir(0)
 	await seconds(1.5)
 	check(not s.player.is_active() and s.waiting_for_retry, "Auto Retry OFF: waits on the death screen")
@@ -99,14 +99,11 @@ func test_auto_retry_off_waits_for_input() -> void:
 func test_restart_button_resets_without_death() -> void:
 	var r := await add_runner(1, 1)
 	var s := r.stage
-	var cf: CollapsingFloor = s.get_node("Strip")
-	await run_to(s.player, 270)
-	await jump(30)
-	await wait_grounded(s.player)
-	await run_to(s.player, 530)
+	var cf: CollapsingFloor = s.get_node("A")   # R3 001·1: A drops ahead of a runner within 73 pt
+	await run_to(s.player, 700)
 	hold_dir(0)
 	await frames(5)
-	eq(cf.state, TrapBase.State.TRIGGERED, "standing on the strip set it off")
+	eq(cf.state, TrapBase.State.TRIGGERED, "running up to A set it off")
 	r.restart_stage()
 	await frames(2)
 	eq(SaveService.deaths(1), 0, "restart does not count a death")
@@ -129,8 +126,8 @@ func test_stress_100_deaths() -> void:
 	s.player_died.connect(func(_s: Stage, _c: StringName) -> void: died[0] += 1)
 	for i in 100:
 		if i % 10 == 0:
-			# Every 10th death is a real hazard death: walking left into the sliding pit (S03).
-			await run_to(s.player, 200)
+			# Every 10th death is a real fall: walking right into the sliding pit P1 (R3 001·3).
+			await run_to(s.player, 600)
 			hold_dir(0)
 		else:
 			s.player.die(&"stress")

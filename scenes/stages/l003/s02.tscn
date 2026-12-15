@@ -2,36 +2,62 @@
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
-[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="3"]
 [ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
 [ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
 
 [node name="Stage02" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l003_s02"
-spawn_point = Vector2(768, 288)
+spawn_point = Vector2(1176, 576)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 288, 312, 96), Rect2(312, 336, 48, 48), Rect2(360, 288, 480, 96), Rect2(120, 0, 408, 216)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 268, 144), Rect2(412, 576, 836, 144)])
 
-[node name="Spikes" type="Node2D" parent="."]
-position = Vector2(648, 276)
+[node name="Pa" type="Node2D" parent="."]
 script = ExtResource("3")
-count = 2
+segment_rect = Rect2(364, 576, 48, 144)
+shake_time = 0
+trigger_rect = Rect2(460, 400, 2, 176)
+zone_dir = -1
+trap_id = &"l003_s02_pa"
+
+[node name="Pb" type="Node2D" parent="."]
+script = ExtResource("3")
+segment_rect = Rect2(316, 576, 48, 144)
+shake_time = 0
+fire_with = NodePath("../Pa")
+chain_delay = 0.15
+trap_id = &"l003_s02_pb"
 
 [node name="Pusher" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(48, 240, 72, 48)
-trigger_rect = Rect2(432, 216, 48, 72)
-zone_dir = -1
+block_rect = Rect2(520, 576, 48, 48)
+stone = false
+start_hidden = true
+fire_with = NodePath("../Pa")
 steps = Array[Dictionary]([{
-"shake": 0.4,
-"to": Vector2(528, 0),
-"time": 3.52
+"to": Vector2(0, -48),
+"time": 0.08,
+"transient": true
+}, {
+"to": Vector2(-108, -48),
+"time": 0.36,
+"transient": true
+}, {
+"to": Vector2(-108, 0),
+"time": 0.2,
+"wait": 0.3,
+"hide": true
 }])
 trap_id = &"l003_s02_pusher"
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(29, 288)
+position = Vector2(120, 576)
 script = ExtResource("5")

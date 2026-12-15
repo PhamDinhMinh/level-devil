@@ -34,25 +34,87 @@ func _ready() -> void:
 
 
 func visual_rect(r: Rect2) -> Rect2:
+	return bleed_rect(r, world_size, bleed)
+
+
+## Edge bleed of one solid (static: trap pieces drawn as terrain use the same rule, BlockVisual).
+static func bleed_rect(r: Rect2, world: Vector2, amount: float) -> Rect2:
 	var v := r
 	if is_equal_approx(r.position.x, 0.0):
-		v.position.x -= bleed
-		v.size.x += bleed
-	if is_equal_approx(r.end.x, world_size.x):
-		v.size.x += bleed
-	if r.end.y >= world_size.y - 0.5:
-		v.size.y += bleed
+		v.position.x -= amount
+		v.size.x += amount
+	if is_equal_approx(r.end.x, world.x):
+		v.size.x += amount
+	if r.end.y >= world.y - 0.5:
+		v.size.y += amount
 	if r.position.y <= 0.5:
 		# Hangs from the top of the world (ceiling slab): extend upward so its grass top stays
 		# off-screen on tall screens instead of showing a grass line along the top edge.
-		v.position.y -= bleed
-		v.size.y += bleed
+		v.position.y -= amount
+		v.size.y += amount
 	return v
 
 
 func _draw() -> void:
+	if SunsetMint.active():
+		_draw_sunset()
+		return
 	for r in solids:
 		draw_terrain(self, visual_rect(r))
+
+
+## Sunset Mint (R2.0 Visual Polish Gate): bodies first, then the mint tops and ceiling edges on the
+## parts no other solid touches, so joined rects read as one mass. Collision is unchanged.
+## `ci` is this node or a DrawRecorder (suite 27 paints the records into an Image).
+func _draw_sunset() -> void:
+	paint_sunset(self)
+
+
+func paint_sunset(ci: Object) -> void:
+	var vis: Array[Rect2] = []
+	for r in solids:
+		vis.append(visual_rect(r))
+	for i in solids.size():
+		SunsetMint.draw_body(ci, vis[i], body_min_y(solids[i]))
+	for i in solids.size():
+		var r := solids[i]
+		if r.position.y > 0.5:
+			for seg in exposed(vis, i, true):
+				SunsetMint.draw_top(ci, seg.x, seg.y, r.position.y)
+		if r.end.y < world_size.y - 0.5:
+			for seg in exposed(vis, i, false):
+				SunsetMint.draw_bottom_edge(ci, seg.x, seg.y, r.end.y)
+
+
+## First y where a solid's body may show pixel dots (none just under a walkable top).
+static func body_min_y(r: Rect2) -> float:
+	return r.position.y + SunsetMint.TOP_CLEAR if r.position.y > 0.5 else -INF
+
+
+## x-intervals (Vector2(x0, x1)) of rect i's top (or bottom) edge that no other rect touches.
+static func exposed(rects: Array[Rect2], i: int, top: bool) -> Array[Vector2]:
+	var r := rects[i]
+	var y := r.position.y if top else r.end.y
+	var segs: Array[Vector2] = [Vector2(r.position.x, r.end.x)]
+	for j in rects.size():
+		if j == i:
+			continue
+		var o := rects[j]
+		# Another rect covers this edge if it spans across y (touching from the open side or overlapping).
+		var covers := (o.position.y < y - 0.5 and o.end.y >= y - 0.5) if top else (o.position.y <= y + 0.5 and o.end.y > y + 0.5)
+		if not covers:
+			continue
+		var next: Array[Vector2] = []
+		for s in segs:
+			if o.end.x <= s.x or o.position.x >= s.y:
+				next.append(s)
+				continue
+			if o.position.x > s.x:
+				next.append(Vector2(s.x, o.position.x))
+			if o.end.x < s.y:
+				next.append(Vector2(o.end.x, s.y))
+		segs = next
+	return segs
 
 
 ## Bright Hills: flat earth, a 6 pt grass top and a 2 pt light grass line on every walkable top.

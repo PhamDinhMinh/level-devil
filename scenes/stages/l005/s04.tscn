@@ -2,56 +2,84 @@
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
-[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
-[ext_resource type="Script" path="res://traps/control_rule.gd" id="4"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="4"]
 [ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
 
 [node name="Stage04" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l005_s04"
-spawn_point = Vector2(48, 288)
+spawn_point = Vector2(120, 576)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 288, 288, 96), Rect2(288, 144, 96, 240), Rect2(384, 288, 72, 96), Rect2(504, 288, 48, 96), Rect2(600, 288, 240, 96), Rect2(384, 0, 288, 96), Rect2(720, 144, 120, 24)])
-
-[node name="CeilingSpikes" type="Node2D" parent="."]
-position = Vector2(384, 96)
-script = ExtResource("3")
-count = 12
-direction = 1
-
-[node name="Spring1" type="Node2D" parent="."]
-script = ExtResource("4")
-trigger_rect = Rect2(156, 192, 24, 96)
-apply_base = false
-line_color = Color(1, 0.784, 0.239, 1)
-line_style = 2
-fire_jump_scale = 1.5
-trap_id = &"l005_s04_spring1"
-
-[node name="Calm" type="Node2D" parent="."]
-script = ExtResource("4")
-trigger_rect = Rect2(336, 60, 24, 84)
-apply_base = false
-line_color = Color(0.365, 0.827, 0.62, 1)
-line_style = 0
-fire_jump_scale = 1
-trap_id = &"l005_s04_calm"
-
-[node name="Spring2" type="Node2D" parent="."]
-script = ExtResource("4")
-trigger_rect = Rect2(600, 192, 24, 96)
-apply_base = false
-line_color = Color(1, 0.784, 0.239, 1)
-line_style = 2
-fire_jump_scale = 1.5
-trap_id = &"l005_s04_spring2"
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 912, 144), Rect2(1104, 576, 144, 144), Rect2(48, 0, 288, 504), Rect2(336, 0, 624, 360), Rect2(960, 0, 288, 216)])
 
 [node name="Legs" type="Node2D" parent="."]
-script = ExtResource("4")
+script = ExtResource("3")
 trap_id = &"l005_s04_legs"
 
+[node name="L1" type="Node2D" parent="."]
+script = ExtResource("3")
+trigger_rect = Rect2(334, 504, 4, 72)
+apply_base = false
+fire_jump_scale = 1.7362
+trap_id = &"l005_s04_l1"
+
+[node name="L2" type="Node2D" parent="."]
+script = ExtResource("3")
+trigger_rect = Rect2(670, 360, 4, 216)
+apply_base = false
+fire_jump_scale = 1
+trap_id = &"l005_s04_l2"
+
+[node name="L3" type="Node2D" parent="."]
+script = ExtResource("3")
+trigger_rect = Rect2(910, 360, 4, 216)
+apply_base = false
+fire_jump_scale = 1.7362
+trap_id = &"l005_s04_l3"
+
+[node name="c1" type="Node2D" parent="."]
+position = Vector2(384, 360)
+script = ExtResource("4")
+count = 6
+direction = 1
+visual_hazard = true
+
+[node name="c2" type="Node2D" parent="."]
+position = Vector2(600, 360)
+script = ExtResource("4")
+count = 3
+direction = 1
+visual_hazard = true
+
+[node name="c3" type="Node2D" parent="."]
+position = Vector2(888, 360)
+script = ExtResource("4")
+count = 3
+direction = 1
+visual_hazard = true
+
+[node name="f1" type="Node2D" parent="."]
+position = Vector2(528, 561)
+script = ExtResource("4")
+count = 2
+tall = true
+visual_hazard = true
+
+[node name="f2" type="Node2D" parent="."]
+position = Vector2(768, 561)
+script = ExtResource("4")
+count = 2
+tall = true
+visual_hazard = true
+
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(783, 144)
+position = Vector2(1176, 576)
 script = ExtResource("5")

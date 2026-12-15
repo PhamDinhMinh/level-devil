@@ -113,6 +113,9 @@ func _rebuild() -> void:
 		langs.add_child(lb)
 	right.add_child(Kit.label(tr("launcher.language"), "PixelLabel"))
 	right.add_child(langs)
+	var lab := Kit.button(tr("launcher.physics_lab"), "SecondaryButton", func() -> void: Nav.goto(&"physics_lab"))
+	lab.name = "PhysicsLab"
+	right.add_child(lab)
 	var dbg := CheckButton.new()
 	dbg.text = tr("launcher.debug")
 	dbg.button_pressed = Game.debug_overlay

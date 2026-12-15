@@ -8,15 +8,22 @@ extends TrapBase
 ##   jump_scale         jump strength multiplier for this stage (1 = normal)
 ##   toggle_on_landing  every landing swaps reverse_x
 ##   toggle_triggers    one-shot lines: crossing each swaps reverse_x once per life
-##   flip_velocity      a swap also reverses the current horizontal speed
+##   toggle_require     TriggerZone requirement of the toggle lines (R3: GROUNDED, so a flip never
+##                      throws a Nib back in mid-air over a shaft; any landing past the line fires it)
+##   flip_velocity      a swap also reverses the current horizontal speed; the reversed speed is
+##                      held for flip_lock_frames (default 8) so held input cannot cancel it (W01-002)
 ##   on fire (trigger_rect / chains): fire_reverse (KEEP, SET_NORMAL, SET_REVERSED, TOGGLE),
 ##                      fire_jump_mode (-1 keep), fire_jump_scale (0 keep)
-##   show_cue           a visible state badge above Nib, and the touch arrows swap while reversed
-##                      (Game.controls_reversed). Hidden state is what made the reference unfair.
+##   show_cue           a state badge above Nib (ControlCue). R1.3 HINT-01: the touch arrows never
+##                      swap (GameplayPolicy.touch_arrow_swap). R2.0 (user decision): the badge is
+##                      never shown by default (cue_after_deaths = -1), not even after a death; a
+##                      stage may set N ≥ 0 to show it after N deaths, with a reason on its board.
 ##   apply_base         this instance owns the base rule and the cue (default). Extra rules in the
 ##                      same stage (one per trigger line) set it false so they only fire.
 ##   line_color         draws each trigger / toggle line as a fixed vertical band (alpha 0 = none);
 ##                      the lines are part of the level, so they stay drawn after use.
+##   lines_after_deaths the lines are never drawn by default (-1, R2.0 user decision); N ≥ 0 draws
+##                      them after N deaths in this stage visit.
 ##   line_style         SOLID · DASHED · BEADS: the line's pattern, so colour is never the only cue
 ##                      (colour-blind players). Every style has a 1 pt ink edge (gp_hazard) for
 ##                      contrast on sky, hills and terrain. The patterns are abstract on purpose:
@@ -36,7 +43,9 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var jump_scale := 1.0
 @export var toggle_on_landing := false
 @export var toggle_triggers: Array[Rect2] = []
+@export var toggle_require: TriggerZone.Require = TriggerZone.Require.ANY
 @export var flip_velocity := false
+@export var flip_lock_frames := 8
 @export var remap_targets: Array[NodePath] = []
 @export var trigger_rect := Rect2()
 @export var fire_reverse: FireReverse = FireReverse.KEEP
@@ -46,11 +55,14 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var apply_base := true
 @export var line_color := Color(0, 0, 0, 0)
 @export var line_style: LineStyle = LineStyle.SOLID
+@export var cue_after_deaths := -1
+@export var lines_after_deaths := -1
 
 var toggle_count := 0
 var remap_count := 0
 var cue: ControlCue
 var _player_ref: Player
+var _stage_ref: Stage
 
 
 func _build() -> void:
@@ -61,6 +73,7 @@ func _build() -> void:
 		var z := TriggerZone.new()
 		z.name = "Toggle%d" % i
 		z.rect = toggle_triggers[i]
+		z.require = toggle_require
 		add_child(z)
 		z.player_entered.connect(func(_p: Player) -> void: toggle())
 	_attach.call_deferred()     # the Stage creates its player after its children are ready
@@ -71,6 +84,9 @@ func _attach() -> void:
 	if p == null or p == _player_ref:
 		return
 	_player_ref = p
+	_stage_ref = stage_node()
+	if _stage_ref and not _stage_ref.player_died.is_connected(_on_stage_death):
+		_stage_ref.player_died.connect(_on_stage_death)
 	if not p.landed.is_connected(_on_landed):
 		p.landed.connect(_on_landed)
 	if not p.jump_remapped.is_connected(_on_remapped):
@@ -102,6 +118,7 @@ func _publish() -> void:
 		return
 	if cue:
 		cue.set_state(_player_ref.reverse_x, _player_ref.jump_mode, _player_ref.jump_scale)
+		cue.visible = cue.visible and cue_shown()
 	if show_cue:
 		Game.set_controls_reversed(_player_ref.reverse_x)
 
@@ -112,7 +129,26 @@ func toggle() -> void:
 	toggle_count += 1
 	_player_ref.set_controls(not _player_ref.reverse_x, _player_ref.jump_mode, _player_ref.jump_scale)
 	if flip_velocity:
-		_player_ref.velocity.x = -_player_ref.velocity.x
+		_player_ref.push_x(-_player_ref.velocity.x, flip_lock_frames)
+
+
+func _stage_deaths() -> int:
+	return _stage_ref.deaths if _stage_ref else 0
+
+
+## HINT-01: never by default (-1); N ≥ 0 = after N deaths in this stage visit.
+func cue_shown() -> bool:
+	return show_cue and cue_after_deaths >= 0 and _stage_deaths() >= cue_after_deaths
+
+
+## HINT-01: same rule for the drawn trigger / toggle lines.
+func lines_shown() -> bool:
+	return line_color.a > 0.0 and lines_after_deaths >= 0 and _stage_deaths() >= lines_after_deaths
+
+
+func _on_stage_death(_s: Stage, _cause: StringName) -> void:
+	queue_redraw()
+	_publish()
 
 
 func _on_landed() -> void:
@@ -162,7 +198,7 @@ func trigger_rects() -> Array[Rect2]:
 
 func _draw() -> void:
 	super()
-	if line_color.a <= 0.0:
+	if not lines_shown():
 		return
 	var rects: Array[Rect2] = toggle_triggers.duplicate()
 	if trigger_rect.size != Vector2.ZERO:

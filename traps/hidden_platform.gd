@@ -6,7 +6,9 @@ extends TrapBase
 ##                            upgrade over invisible stones: the player sees what held them)
 ##                 ALWAYS     visible from the start (a normal platform that can still act)
 ##   keep_revealed a revealed platform stays visible after a death (like fake_floor's outline);
-##                 an active Restart Stage hides it again, the same clean slate as memory marks
+##                 an active Restart Stage hides it again, the same clean slate as memory marks.
+##                 R1.3 HINT-01: only while GameplayPolicy.keep_revealed is on (off by default),
+##                 so a found secret path hides again on every new life
 ##   on fire (trigger_rect, chains):
 ##                 VANISH     blinks blink_count × blink_time, then is gone (not solid) for the life
 ##                 MOVE       slides by move_offset in move_time (a dodging stepping stone)
@@ -69,7 +71,7 @@ func _restore() -> void:
 	body.visible = true
 	shape.set_deferred("disabled", false)
 	_was_on = false
-	_set_revealed(reveal == Reveal.ALWAYS or (keep_revealed and _ever_revealed))
+	_set_revealed(reveal == Reveal.ALWAYS or (keep_revealed and GameplayPolicy.keep_revealed and _ever_revealed))
 
 
 ## Active Restart Stage: what the player found is forgotten with the memory marks, so a

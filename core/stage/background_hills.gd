@@ -8,24 +8,34 @@ extends Node2D
 const WORLD := Vector2(840, 384)
 
 var hills: Array[Vector3] = []    ## x = centre x, y = top y, z = radius
+var room_width := WORLD.x          ## Room width (Sunset Mint ridges span it).
+var floor_y := 288.0               ## Main floor top (Sunset Mint ridges sit on it).
 
 
-func setup(seed_text: String) -> BackgroundHills:
+## width / y_shift: rooms wider or taller than the 840 × 384 world (R2.0 reference rooms) spread the
+## three hills over the room and lower them with its floor.
+func setup(seed_text: String, width := WORLD.x, y_shift := 0.0) -> BackgroundHills:
 	name = "Hills"
+	hills.clear()
+	room_width = width
+	floor_y = 288.0 + y_shift
 	z_index = -9
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(seed_text if seed_text != "" else "stage")
 	var slots := [0.14, 0.5, 0.86]
 	for i in slots.size():
 		var r := rng.randf_range(110.0, 175.0)
-		var cx: float = WORLD.x * slots[i] + rng.randf_range(-60.0, 60.0)
-		var top := rng.randf_range(170.0, 240.0)
+		var cx: float = width * slots[i] + rng.randf_range(-60.0, 60.0)
+		var top := rng.randf_range(170.0, 240.0) + y_shift
 		hills.append(Vector3(cx, top, r))
 	queue_redraw()
 	return self
 
 
 func _draw() -> void:
+	if SunsetMint.active():
+		SunsetMint.draw_background(self, -SunsetMint.MARGIN_REACH, room_width + SunsetMint.MARGIN_REACH, floor_y, room_width * 0.35)
+		return
 	var c: Color = UiTheme.C.gp_bg_alt
 	for h in hills:
 		var centre := Vector2(h.x, h.y + h.z)

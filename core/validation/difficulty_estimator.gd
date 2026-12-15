@@ -12,7 +12,9 @@ const HARMLESS_TAGS := ["harmless", "fake_danger"]
 ## window_frames: narrowest timing window of the solution (frames at 60 fps, -1 = unknown).
 ## chained: dangerous trap instances linked by fire_with (source or target), see chained_threats().
 ## controls: control-rule changes the player must track, see control_changes().
-static func estimate(sd: StageDef, trap_ids: Array, window_frames: int, chained := 0, controls := 0) -> Dictionary:
+## reads: traps whose trigger reads what the player does (see reads_player()).
+## chase: R3 pursuers (see pursuers()); the bot measures their stall margin separately (8–10 f).
+static func estimate(sd: StageDef, trap_ids: Array, window_frames: int, chained := 0, controls := 0, reads := 0, chase := 0) -> Dictionary:
 	var score := 1
 	var why: Array[String] = []
 	var distinct := {}
@@ -54,6 +56,16 @@ static func estimate(sd: StageDef, trap_ids: Array, window_frames: int, chained 
 	if controls >= 1:
 		score += 1 if controls < 3 else 2
 		why.append("%d control changes" % controls)
+	# R3: a trap that answers the player's own choice (a landing, a jump press, a stop, a first
+	# step) punishes the habit, not the reflex: the R2.1 tier table counts it as one tier.
+	if reads >= 1:
+		score += 1
+		why.append("%d player-reading trigger%s" % [reads, "" if reads == 1 else "s"])
+	# R3: two pursuers (a collapse wave, a tide or crawler, a sprouting chain) chain the pauses that
+	# kill: one tier ("chase"). A single pursuer is already scored as a reactive trap.
+	if chase >= 2:
+		score += 1
+		why.append("%d pursuer%s" % [chase, "" if chase == 1 else "s"])
 	if "low_ceiling" in sd.tags or ("combination" in sd.tags and distinct.size() >= 3):
 		score += 1
 		why.append("constraint/combination")
@@ -61,13 +73,17 @@ static func estimate(sd: StageDef, trap_ids: Array, window_frames: int, chained 
 
 
 ## Dangerous traps (can_hurt) that take part in a fire_with link, as source or target.
-static func chained_threats(traps: Array) -> int:
+## group_sprouts (R3): hidden-spike rows fired by another hidden-spike row are one sprouting wave,
+## counted once through its source (002·4 has ten rows and one threat).
+static func chained_threats(traps: Array, group_sprouts := false) -> int:
 	var linked := {}
 	for t in traps:
 		var tb := t as TrapBase
 		if tb.fire_with.is_empty():
 			continue
 		var src := tb.get_node_or_null(tb.fire_with) as TrapBase
+		if group_sprouts and tb is HiddenSpikes and src is HiddenSpikes:
+			continue
 		for x in [tb, src]:
 			if x and x.can_hurt():
 				linked[x] = true
@@ -89,4 +105,41 @@ static func control_changes(traps: Array) -> int:
 		n += c.toggle_triggers.size()
 		if c.toggle_on_landing:
 			n += 2
+	return n
+
+
+## R3: traps whose trigger depends on the player's choice of action rather than position alone: a jump
+## press or airborne state, a speed limit (stopping), a landing on a chosen spot, or a second-stage
+## trigger. Unavoidable starts do not read anything: a landing anywhere on a wide floor (>= 400 pt,
+## the 002·3 crawler) or the first step out of the spawn zone (on_exit).
+static func reads_player(traps: Array) -> int:
+	var n := 0
+	for t in traps:
+		var tb := t as TrapBase
+		var wide := false
+		for z in tb.find_children("*", "TriggerZone", false, false):
+			wide = wide or (z as TriggerZone).rect.size.x >= 400.0
+		var reads := tb.zone_require in [TriggerZone.Require.AIRBORNE, TriggerZone.Require.JUMP] \
+			or (tb.zone_require == TriggerZone.Require.LANDED and not wide) or tb.zone_max_speed > 0.0
+		if "stage2_trigger" in tb and (tb.get("stage2_trigger") as Rect2).has_area():
+			reads = true
+		if reads:
+			n += 1
+	return n
+
+
+## R3 pursuers: a collapse wave, a constant-speed sliding row (tide, crawler) and the source of a
+## chain of three or more hidden-spike rows (a sprouting wave).
+static func pursuers(traps: Array) -> int:
+	var n := 0
+	var chain := {}
+	for t in traps:
+		var tb := t as TrapBase
+		if tb is CollapseWave or (tb is SlidingHazard and (tb as SlidingHazard).linear):
+			n += 1
+		if tb is HiddenSpikes and not tb.fire_with.is_empty():
+			chain[tb.fire_with] = int(chain.get(tb.fire_with, 0)) + 1
+	for k in chain:
+		if chain[k] >= 3:
+			n += 1
 	return n

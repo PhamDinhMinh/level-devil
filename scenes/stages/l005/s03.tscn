@@ -1,74 +1,94 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
 [ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
 [ext_resource type="Script" path="res://traps/sliding_hazard.gd" id="4"]
-[ext_resource type="Script" path="res://interactables/spikes.gd" id="5"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
 
 [node name="Stage03" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l005_s03"
-spawn_point = Vector2(60, 288)
+spawn_point = Vector2(120, 576)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 288, 840, 96)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 1056, 144), Rect2(1152, 576, 96, 144)])
 
 [node name="Remap" type="Node2D" parent="."]
 script = ExtResource("3")
+reverse_x = true
 jump_mode = 2
-remap_targets = Array[NodePath]([NodePath("../Row1"), NodePath("../Row2"), NodePath("../Row3")])
+remap_targets = Array[NodePath]([NodePath("../R1"), NodePath("../R2"), NodePath("../R3")])
 trap_id = &"l005_s03_remap"
 
-[node name="Row1" type="Node2D" parent="."]
+[node name="R1" type="Node2D" parent="."]
 script = ExtResource("4")
-spikes_pos = Vector2(192, 276)
+spikes_pos = Vector2(336, 561)
 count = 2
-offset = Vector2(0, 14)
-move_time = 0.12
-twitch_time = 0.12
-return_after = 1
-memory_mark = true
-trap_id = &"l005_s03_row1"
+tall = true
+visual_hazard = true
+offset = Vector2(0, 15)
+move_time = 0.06
+trigger_delay = 0.15
+return_after = 0.5
+sink = true
+trap_id = &"l005_s03_r1"
 
-[node name="Row2" type="Node2D" parent="."]
+[node name="R2" type="Node2D" parent="."]
 script = ExtResource("4")
-spikes_pos = Vector2(312, 276)
-count = 3
-offset = Vector2(0, 14)
-move_time = 0.12
-twitch_time = 0.12
-return_after = 1
-memory_mark = true
-trap_id = &"l005_s03_row2"
+spikes_pos = Vector2(576, 561)
+count = 2
+tall = true
+visual_hazard = true
+offset = Vector2(0, 15)
+move_time = 0.06
+trigger_delay = 0.15
+return_after = 0.5
+sink = true
+trap_id = &"l005_s03_r2"
 
-[node name="Row3" type="Node2D" parent="."]
+[node name="R3" type="Node2D" parent="."]
 script = ExtResource("4")
-spikes_pos = Vector2(456, 276)
+spikes_pos = Vector2(816, 561)
 count = 2
-offset = Vector2(0, 14)
-move_time = 0.12
-twitch_time = 0.12
-return_after = 1
-memory_mark = true
-trap_id = &"l005_s03_row3"
+tall = true
+visual_hazard = true
+offset = Vector2(0, 15)
+move_time = 0.06
+trigger_delay = 0.15
+return_after = 0.5
+sink = true
+trap_id = &"l005_s03_r3"
 
-[node name="Row4" type="Node2D" parent="."]
-position = Vector2(624, 276)
-script = ExtResource("5")
+[node name="R4" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(1008, 561)
 count = 2
+tall = true
+visual_hazard = true
+offset = Vector2(0, 15)
+move_time = 0.06
+trigger_delay = 0.15
+return_after = 0.5
+sink = true
+start_hidden = true
+emerge_after_fires = 3
+fire_with = NodePath("../R1")
+trap_id = &"l005_s03_r4"
 
-[node name="Calm" type="Node2D" parent="."]
+[node name="JumpBack" type="Node2D" parent="."]
 script = ExtResource("3")
-trigger_rect = Rect2(564, 192, 24, 96)
+trigger_rect = Rect2(1056, 500, 4, 76)
 apply_base = false
-line_color = Color(0.365, 0.827, 0.62, 1)
-line_style = 0
 fire_jump_mode = 0
-trap_id = &"l005_s03_calm"
+trap_id = &"l005_s03_jumpback"
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(783, 288)
-script = ExtResource("6")
+position = Vector2(1200, 576)
+script = ExtResource("5")

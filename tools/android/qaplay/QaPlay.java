@@ -11,6 +11,7 @@ import android.view.InputDevice;
 import android.view.InputEvent;
 import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.Surface;
 
 import java.io.BufferedOutputStream;
@@ -22,6 +23,7 @@ import java.lang.reflect.Method;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
@@ -40,7 +42,14 @@ import java.util.TreeSet;
  *   System.nanoTime), so frames and inputs share one time base.
  * - Output: DIR/frames.bin (per frame: int64 timestamp_ns + W*H*4 RGBA) and DIR/log.txt.
  *
+ * - Touch input (touch controls QA): multi-pointer MotionEvents from SOURCE_TOUCHSCREEN, injected the same
+ *   way, in display pixels of the current orientation. Each pointer id stays down until its tup, so
+ *   holds, second fingers and slides are real multi-touch for the game.
+ *
  * Script: press K.. | release K.. | hold SEC K.. | wait SEC | clear   (same as hid_keys.py)
+ *         tdown ID X Y | tmove ID X Y | tup ID | tslide ID X1 Y1 X2 Y2 SEC [STEPS]   (touch; tslide moves
+ *         an already-down pointer in STEPS moves, default 12, over SEC and advances the clock)
+ *         ttap X Y [SEC]  (tdown + tup after SEC, default 0.08, on the lowest free id; advances the clock)
  * Keys: right left up down space enter esc a d w s z x
  */
 public final class QaPlay {
@@ -56,7 +65,43 @@ public final class QaPlay {
     }
 
     static final class Step { final double t; final String key; final boolean down;
-        Step(double t, String key, boolean down) { this.t = t; this.key = key; this.down = down; } }
+        int touch = 0, id; float x, y;   // touch: 1 down, 2 move, 3 up
+        Step(double t, String key, boolean down) { this.t = t; this.key = key; this.down = down; }
+        static Step touch(double t, int kind, int id, float x, float y) {
+            Step s = new Step(t, null, kind != 3); s.touch = kind; s.id = id; s.x = x; s.y = y; return s; } }
+
+    static final LinkedHashMap<Integer, float[]> PTRS = new LinkedHashMap<>();
+    static long touchDown;
+
+    static void sendTouch(Object im, Method inject, Step s) throws Exception {
+        int action;
+        if (s.touch == 1) {
+            PTRS.put(s.id, new float[]{s.x, s.y});
+            if (PTRS.size() == 1) { touchDown = SystemClock.uptimeMillis(); action = MotionEvent.ACTION_DOWN; }
+            else action = MotionEvent.ACTION_POINTER_DOWN | (index(s.id) << MotionEvent.ACTION_POINTER_INDEX_SHIFT);
+        } else if (s.touch == 2) {
+            PTRS.put(s.id, new float[]{s.x, s.y});
+            action = MotionEvent.ACTION_MOVE;
+        } else {
+            action = PTRS.size() == 1 ? MotionEvent.ACTION_UP
+                    : MotionEvent.ACTION_POINTER_UP | (index(s.id) << MotionEvent.ACTION_POINTER_INDEX_SHIFT);
+        }
+        int n = PTRS.size(), i = 0;
+        MotionEvent.PointerProperties[] pp = new MotionEvent.PointerProperties[n];
+        MotionEvent.PointerCoords[] pc = new MotionEvent.PointerCoords[n];
+        for (Map.Entry<Integer, float[]> e : PTRS.entrySet()) {
+            pp[i] = new MotionEvent.PointerProperties(); pp[i].id = e.getKey(); pp[i].toolType = MotionEvent.TOOL_TYPE_FINGER;
+            pc[i] = new MotionEvent.PointerCoords(); pc[i].x = e.getValue()[0]; pc[i].y = e.getValue()[1];
+            pc[i].pressure = 1f; pc[i].size = 0.05f; i++;
+        }
+        MotionEvent ev = MotionEvent.obtain(touchDown, SystemClock.uptimeMillis(), action, n, pp, pc, 0, 0, 1f, 1f,
+                0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0);
+        inject.invoke(im, ev, 0);   // INJECT_INPUT_EVENT_MODE_ASYNC
+        ev.recycle();
+        if (s.touch == 3) PTRS.remove(s.id);
+    }
+
+    static int index(int id) { int i = 0; for (Integer k : PTRS.keySet()) { if (k == id) return i; i++; } return -1; }
 
     static PrintStream log;
     static long t0;
@@ -96,6 +141,14 @@ public final class QaPlay {
         long downTime = SystemClock.uptimeMillis();
         for (Step s : steps) {
             waitUntil(t0 + (long) (s.t * 1e9));
+            if (s.touch != 0) {
+                long before = System.nanoTime();
+                sendTouch(im, inject, s);
+                log.println("TOUCH " + before + " " + (s.touch == 1 ? "DOWN" : s.touch == 2 ? "MOVE" : "UP") + " " + s.id
+                        + " " + Math.round(s.x) + " " + Math.round(s.y) + " plan_ms " + Math.round(s.t * 1000)
+                        + " late_us " + (before - t0 - (long) (s.t * 1e9)) / 1000);
+                continue;
+            }
             long now = SystemClock.uptimeMillis();
             KeyEvent ev = new KeyEvent(downTime, now, s.down ? KeyEvent.ACTION_DOWN : KeyEvent.ACTION_UP,
                     KEYS.get(s.key), 0, 0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, 0, InputDevice.SOURCE_KEYBOARD);
@@ -119,6 +172,7 @@ public final class QaPlay {
     static List<Step> compile(String path) throws Exception {
         List<Step> steps = new ArrayList<>();
         TreeSet<String> down = new TreeSet<>();
+        LinkedHashMap<Integer, float[]> tdown = new LinkedHashMap<>();
         double t = 0;
         try (BufferedReader r = new BufferedReader(new FileReader(path))) {
             String raw;
@@ -137,12 +191,37 @@ public final class QaPlay {
                         break;
                     }
                     case "wait": t += Double.parseDouble(p[1]); break;
-                    case "clear": for (String k : down) steps.add(new Step(t, k, false)); down.clear(); break;
+                    case "clear": for (String k : down) steps.add(new Step(t, k, false)); down.clear();
+                        for (Integer id : tdown.keySet()) steps.add(Step.touch(t, 3, id, 0, 0)); tdown.clear(); break;
+                    case "tdown": { int id = Integer.parseInt(p[1]); float x = Float.parseFloat(p[2]), y = Float.parseFloat(p[3]);
+                        if (tdown.containsKey(id)) throw new IllegalArgumentException("pointer already down: " + raw);
+                        tdown.put(id, new float[]{x, y}); steps.add(Step.touch(t, 1, id, x, y)); break; }
+                    case "tmove": { int id = Integer.parseInt(p[1]); float x = Float.parseFloat(p[2]), y = Float.parseFloat(p[3]);
+                        if (!tdown.containsKey(id)) throw new IllegalArgumentException("pointer not down: " + raw);
+                        tdown.put(id, new float[]{x, y}); steps.add(Step.touch(t, 2, id, x, y)); break; }
+                    case "tup": { int id = Integer.parseInt(p[1]);
+                        if (tdown.remove(id) == null) throw new IllegalArgumentException("pointer not down: " + raw);
+                        steps.add(Step.touch(t, 3, id, 0, 0)); break; }
+                    case "tslide": { int id = Integer.parseInt(p[1]);
+                        if (!tdown.containsKey(id)) throw new IllegalArgumentException("pointer not down: " + raw);
+                        float x1 = Float.parseFloat(p[2]), y1 = Float.parseFloat(p[3]), x2 = Float.parseFloat(p[4]), y2 = Float.parseFloat(p[5]);
+                        double d = Double.parseDouble(p[6]); int n = p.length > 7 ? Integer.parseInt(p[7]) : 12;
+                        for (int k = 1; k <= n; k++) {
+                            float f = (float) k / n;
+                            steps.add(Step.touch(t + d * k / n, 2, id, x1 + (x2 - x1) * f, y1 + (y2 - y1) * f));
+                        }
+                        tdown.put(id, new float[]{x2, y2}); t += d; break; }
+                    case "ttap": { int id = 0; while (tdown.containsKey(id)) id++;   // lowest free id, like a real finger
+                        float x = Float.parseFloat(p[1]), y = Float.parseFloat(p[2]);
+                        double d = p.length > 3 ? Double.parseDouble(p[3]) : 0.08;
+                        steps.add(Step.touch(t, 1, id, x, y)); steps.add(Step.touch(t + d, 3, id, 0, 0)); t += d; break; }
                     default: throw new IllegalArgumentException("unknown command: " + raw);
                 }
             }
         }
         for (String k : down) steps.add(new Step(t, k, false));
+        for (Integer id : tdown.keySet()) steps.add(Step.touch(t, 3, id, 0, 0));
+        steps.sort((a, b) -> Double.compare(a.t, b.t));   // stable: same-time steps keep script order
         total = t;
         return steps;
     }

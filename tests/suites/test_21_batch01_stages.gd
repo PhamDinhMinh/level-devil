@@ -9,91 +9,124 @@ extends TestSuite
 
 ## stage id → list of [label, bot script, traps expected to carry a memory mark after the death]
 const WRONG := {
+	# R3 (R2.1 Level 001, board 50): the naive plays each stage is built to punish
 	"l001_s01": [
-		["stop on the cracking strip", ["to 270", "hop", "to 530", "dir 0", "wait 90"], ["Strip"]],
+		["hold run to the door", ["to 120"], ["A"]],
+		["panic jump as A drops", ["to 728", "hop", "to 120"], ["A"]],
+		["jump A and land on B", ["to 690", "hop", "to 120"], ["A", "B"]],
 	],
 	"l001_s02": [
-		["short hop onto the landing and stop", ["to 150", "hop", "to 320", "jump 10", "grounded", "dir 0", "wait 60"], ["Landing"]],
-		["sprint along the top ledge", ["to 150", "hop", "to 320", "hop", "to 505", "hop", "to 800"], ["Landing", "Ahead"]],
+		["hold run to the door", ["to 1176"], ["A"]],
+		["clear A and stop on the landing", ["to 424", "hop", "grounded", "dir 0", "wait 60"], ["A", "L"]],
+		["bunny hop the whole bridge", ["to 424", "hop", "grounded", "hop", "grounded", "hop", "to 1176"], ["A"]],
 	],
 	"l001_s03": [
-		["jump the first pit at full run", ["to 470", "hop", "to 200"], ["Pit"]],
+		["hold run to the door", ["to 1212"], ["P1"]],
+		["full jump over the second strip", ["to 376", "dir 0", "wait 30", "to 418", "hop", "to 940", "jump 20", "to 1212"], ["P2"]],
 	],
 	"l001_s04": [
-		["stop on the bridge", ["to 260", "dir 0", "wait 80"], []],
-		["panic jump under the spiked slab", ["to 470", "to 540", "hop"], []],
+		["hold right under the block", ["dir r", "hop", "to 1200"], ["Wave"]],
+		["rest on the pillar", ["dir r", "hop", "to 540", "hop", "grounded", "dir 0", "wait 120"], ["Wave"]],
 	],
 	"l001_s05": [
-		["hold right while dropping through the hole", ["to 50", "hop", "dir r", "hop", "dir r", "hop", "to 670", "to 480", "dir r", "wait 120"], ["Walkway"]],
+		["hold run to the door", ["to 240"], ["Wave1"]],
+		["stop at the old door", ["to 836", "hop", "to 432", "dir 0", "wait 120"], ["Wave1", "D1"]],
 	],
 	"l002_s01": [
-		["running jump over the row from inside its zone", ["to 265", "hop", "wait 30"], ["Row"]],
-		["walk into the row waiting for it to move", ["to 400"], []],
+		["hold run off the ledge into R1 (no jump, it never moves)", ["to 1176"], []],
+		["slow step off the ledge onto R0", ["to 236", "dir 0", "wait 30", "dir r", "wait 3", "dir 0", "wait 60"], []],
+		["running jump into Z1 lands on the moved row", ["to 500", "hop", "to 1176"], ["R1"]],
+		["bait hop learned on R1, used on R2", ["to 420", "hop", "to 565", "hop", "to 790", "dir 0", "wait 20", "hop", "wait 30"], ["R1", "R2"]],
 	],
 	"l002_s02": [
-		["walk on while row A advances", ["to 300"], ["RowA"]],
+		["walk into A", ["to 110"], ["A"]],
+		["normal jump over B lands on its pounce", ["to 960", "hop 10", "to 700", "hop 10", "to 110"], ["A", "B"]],
 	],
 	"l002_s03": [
-		["fall straight down a shaft", ["to 230", "dir 0", "wait 60"], []],
-		["enter the near (fake) door", ["to 230", "dir l", "grounded", "to 39", "dir 0", "wait 40"], []],
+		["clean shaft without steering", ["to 370", "dir l", "wait 60"], ["SL"]],
+		["take the near door", ["to 900", "grounded", "to 1176", "dir 0", "wait 60"], ["SR", "FakeDoor"]],
+		["wait below", ["to 900", "grounded", "dir 0", "wait 400"], ["Crawler"]],
 	],
 	"l002_s04": [
-		["run straight under the shaking block", ["to 735", "hop", "to 610", "hop", "to 470", "hop", "to 310", "dir 0", "wait 60"], []],
-		["wait on P1 to watch the spikes", ["to 735", "hop", "dir 0", "wait 120"], []],
+		["climb without waiting for the block", ["to 690", "dir r", "hop", "to 775", "dir r", "hop", "dir r", "hop", "dir r", "hop", "dir r", "hop"], ["Block"]],
+		["hold right", ["dir r", "wait 400"], ["WStart"]],
+		["go back down", ["to 690", "dir r", "hop", "to 600", "dir 0", "wait 200"], ["WVb"]],
 	],
 	"l002_s05": [
-		["hide in the shallow pit", ["to 215", "hop", "to 470", "hop", "dir r", "hop", "to 745", "to 528", "dir 0", "wait 420"], []],
+		["hide in the dip ahead", ["to 440", "to 520", "dir 0", "wait 200"], ["Tide"]],
+		["run for the door", ["to 1212"], ["Tide"]],
+		["stand still after the trigger", ["to 440", "dir 0", "wait 200"], ["Tide"]],
 	],
 	"l003_s01": [
-		["ride the lift all the way up", ["to 456", "dir 0", "wait 200"], []],
+		["hold run into the shaft", ["to 1176"], []],
+		["stand at the far edge", ["to 466", "dir r", "hop", "dir 0", "wait 200"], ["Pillar"]],
+		["stay on the retreat spot", ["to 466", "dir r", "hop", "to 588", "dir l", "hop", "dir 0", "wait 200"], ["Pillar", "R"]],
 	],
 	"l003_s02": [
-		["stand in the tunnel as the block comes", ["to 720", "hop", "to 420", "dir 0", "wait 300"], []],
+		["hold run", ["to 120"], ["Pa", "Pusher"]],
+		["stop at the edge", ["to 420", "dir 0", "wait 100"], ["Pa", "Pusher"]],
+		["jump before the pit has grown", ["to 480", "dir l", "hop", "to 120"], ["Pa"]],
 	],
 	"l003_s03": [
-		["linger on the first stone", ["to 115", "hop 20", "dir 0", "grounded", "wait 200"], []],
-		["hop on from stone 3 to stone 4", ["to 115", "hop 20", "dir 0", "grounded", "dir r", "hop 20", "dir 0", "grounded", "dir r", "hop 20", "dir 0", "grounded", "dir r", "hop 20", "dir 0", "wait 200"], ["Stone3"]],
+		["hold right into the block", ["dir r", "wait 300"], ["Block"]],
+		["outrun the charge", ["dir r", "hop", "dir r", "wait 300"], ["Block"]],
 	],
 	"l003_s04": [
-		["stand still at the front of the ride", ["to 537", "dir 0", "wait 200"], []],
-		["dodge the first drop, then stand still", ["to 537", "dir r", "wait 18", "dir 0", "wait 300"], []],
+		["stand still on the ride", ["to 260", "dir r", "hop", "dir 0", "wait 300"], ["Ride", "K1"]],
+		["walk back off the ride", ["to 260", "dir r", "hop", "dir 0", "wait 6", "dir l", "wait 20", "dir 0", "wait 120"], ["Ride"]],
 	],
 	"l003_s05": [
-		["dawdle on the floor until the wall arrives", ["to 250", "dir 0", "wait 600"], []],
+		["hold run into the spikes", ["to 120"], ["Wall"]],
+		["jump the shaft from the strip at once", ["to 790", "dir l", "hop", "to 410", "dir l", "hop", "to 120"], ["Wall", "Pillar"]],
+		["second jump too soon after the bait", ["to 790", "dir l", "hop", "to 410", "dir 0", "grounded", "hop", "dir 0", "wait 4", "dir l", "hop", "to 120"], ["Pillar"]],
 	],
+	# R3 (R2.1 Level 004, board 50)
 	"l004_s01": [
-		["land under the floating embers", ["to 470", "dir 0", "wait 90"], ["Overhang"]],
+		["hold run along the trail", ["to 1176"], ["H1"]],
+		["jump early and land on H1", ["to 530", "dir r", "hop", "to 1176"], ["H1"]],
+		["jump for the floating embers", ["to 612", "dir r", "hop", "to 760", "dir r", "hop", "to 1176"], ["H1", "L2"]],
 	],
 	"l004_s02": [
-		["stop on the first stone to look back", ["to 690", "dir l", "hop 10", "dir 0", "wait 150"], []],
-		["stop on the second stone", ["to 690", "dir l", "hop 10", "to 600", "dir l", "hop 10", "to 504", "dir 0", "wait 120"], []],
+		["stop on the bridge", ["to 250", "dir r", "hop", "to 400", "dir 0", "wait 120"], ["A1"]],
+		["walk on over the decoy ember", ["to 250", "dir r", "hop", "to 1176"], ["A1"]],
+		["walk off the end of the bridge", ["to 250", "dir r", "hop", "to 528", "dir r", "hop", "to 1176"], ["A1", "E"]],
 	],
 	"l004_s03": [
-		["jump for the second ember like the first", ["to 180", "dir 0", "hop", "to 516", "dir 0", "hop", "wait 60"], ["Slab"]],
+		["hold run into the honest hole", ["to 1176"], []],
+		["jump for the raised ember", ["to 410", "dir r", "hop", "to 740", "dir r", "hop", "to 1176"], ["Slab"]],
 	],
 	"l004_s04": [
-		["jump to the last ember out of habit", ["to 250", "dir r", "hop 10", "to 350", "dir 0", "wait 8", "dir r", "hop 14", "to 432", "dir 0", "wait 8", "dir l", "hop 24", "to 336", "dir 0", "wait 50", "dir r", "hop 24", "dir r", "wait 40"], []],
+		["full jump from the ledge", ["to 266", "dir r", "hop", "to 1176"], []],
+		["stop on the third stone", ["to 266", "dir r", "jump 3", "wait 14", "dir 0", "grounded", "to 376", "dir r", "jump 3", "wait 18", "dir 0", "grounded", "to 494", "dir r", "hop", "to 630", "dir 0", "wait 60"], ["S3"]],
+		["short hop to the last ember's old place", ["to 266", "dir r", "jump 3", "wait 14", "dir 0", "grounded", "to 376", "dir r", "jump 3", "wait 18", "dir 0", "grounded", "to 494", "dir r", "hop", "to 640", "dir r", "jump 3", "wait 10", "dir 0", "wait 60"], ["S3", "S4"]],
 	],
 	"l004_s05": [
-		["walk into the switch ember, then climb as usual", ["to 100", "dir 0", "wait 4", "dir r", "hop", "to 216", "dir 0", "wait 8", "dir r", "hop", "to 340", "dir 0", "wait 8", "dir r", "hop 24", "to 456", "dir 0", "wait 8", "dir r", "hop", "to 588", "dir 0", "wait 8", "dir r", "hop 14", "to 783"], []],
+		["jump off the first hill for the ember", ["to 170", "dir r", "hop", "to 280", "dir r", "hop", "to 1176"], []],
+		["rest after the line", ["to 170", "dir r", "hop", "to 300", "dir 0", "grounded", "to 318", "dir r", "hop", "dir 0", "wait 6", "to 466", "dir 0", "wait 10", "dir r", "wait 2", "dir 0", "wait 14", "grounded", "dir r", "hop", "dir 0", "wait 2", "dir r", "hop", "dir 0", "wait 400"], ["E0"]],
 	],
+	# R3 (R2.1 Level 005, board 50). `press` holds the raw button: a player who keeps the old mapping.
 	"l005_s01": [
-		["correct mid-air in the old direction over the pit", ["to 340", "dir 0", "wait 6", "dir r", "jump 30", "press r", "wait 90"], []],
+		["press right on the pillar", ["press r", "wait 60"], []],
+		["normal hands for the gap", ["to 650", "press r", "jump 30", "wait 60"], []],
 	],
 	"l005_s02": [
-		["jump the last gap on the old beat from the middle", ["to 740", "dir 0", "wait 6", "dir l", "hop 14", "to 620", "dir 0", "wait 6", "dir l", "hop 14", "to 500", "dir 0", "wait 6", "dir l", "hop 14", "to 360", "dir 0", "wait 6", "dir l", "hop 14", "wait 30"], []],
+		["keep holding the old key after the line", ["to 1080", "dir l", "hop", "to 890", "dir l", "hop", "press r", "wait 60"], []],
+		["jump set 3 on the old beat", ["to 1080", "dir l", "hop", "to 890", "dir l", "hop", "to 700", "dir l", "hop", "to 120"], []],
 	],
 	"l005_s03": [
-		["try to jump the first row", ["to 170", "dir r", "jump 30", "to 260"], ["Row1", "Row2", "Row3"]],
-		["press too early and arrive as the rows come back", ["to 100", "dir 0", "jump 4", "dir r", "to 500"], ["Row1", "Row2", "Row3"]],
+		["hold run into the first row", ["to 1200"], []],
+		["press as the row is reached", ["to 300", "jump 2", "to 1200"], ["R1"]],
+		["no fourth press for the late row", ["to 250", "jump 2", "to 490", "jump 2", "to 727", "jump 2", "to 1100", "dir r", "hop", "to 1200"], ["R1"]],
+		["walk into the pit after the line", ["to 250", "jump 2", "to 490", "jump 2", "to 727", "jump 2", "to 925", "jump 2", "to 1200"], ["R1", "JumpBack"]],
 	],
 	"l005_s04": [
-		["spring right after the last gold line", ["to 230", "dir 0", "wait 6", "dir r", "hop", "to 395", "dir 0", "grounded", "wait 6", "to 440", "dir 0", "wait 6", "dir r", "hop 10", "to 540", "dir 0", "wait 6", "dir r", "hop 10", "to 615", "dir 0", "wait 4", "dir r", "hop"], []],
-		["spring off the wall before the green line", ["to 230", "dir 0", "wait 6", "dir r", "hop", "to 330", "dir 0", "wait 6", "dir r", "hop", "wait 30"], []],
+		["super jump into the roof spikes", ["to 420", "dir r", "hop", "to 1176"], ["L1"]],
+		["super jump in zone 2 out of habit", ["to 476", "dir r", "hop", "to 860", "dir r", "hop", "to 1176"], ["L1"]],
+		["walk into the pit", ["to 476", "dir r", "hop", "to 735", "dir r", "hop", "to 1176"], ["L1", "L2", "L3"]],
 	],
 	"l005_s05": [
-		["jump on the spiked platform", ["to 190", "dir 0", "wait 6", "dir r", "hop", "to 360", "dir 0", "wait 6", "dir r", "hop", "to 465", "dir 0", "wait 6", "hop", "wait 30"], []],
-		["no correction after the mid-air line", ["to 190", "dir 0", "wait 6", "dir r", "hop", "to 360", "dir 0", "wait 6", "dir r", "hop", "to 540", "dir 0", "wait 6", "dir r", "hop", "to 670", "dir 0", "wait 6", "press l", "jump 30", "wait 90"], []],
+		["keep the first key after shaft 1", ["to 320", "dir r", "hop", "press l", "wait 60"], []],
+		["expect a flip after shaft 3", ["to 320", "dir r", "hop", "to 510", "dir r", "hop", "to 700", "dir r", "hop", "press r", "wait 60"], []],
 	],
 }
 
@@ -118,7 +151,9 @@ func _marked(t: TrapBase) -> bool:
 	return m != null and m.visible
 
 
-func test_wrong_moves_die_and_leave_memory_marks() -> void:
+## R1.3 HINT-01: memory marks are off by policy (GameplayPolicy.memory_marks), so a wrong move
+## fires its traps (w[2]) but leaves no mark, even where the old data sets memory_mark.
+func test_wrong_moves_die_and_leave_no_memory_marks() -> void:
 	runner.timeout_frames = 60 * 30 * WRONG.size() + 60 * 60
 	for id in WRONG:
 		var sd := _def(id)
@@ -133,13 +168,9 @@ func test_wrong_moves_die_and_leave_memory_marks() -> void:
 			check(bot.deaths >= 1 and not bot.cleared, "%s: wrong move '%s' dies" % [id, w[0]], {"deaths": bot.deaths, "cleared": bot.cleared})
 			await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 180)
 			for t in s.traps():
-				var want: bool = t.name in w[2]
-				if t.memory_mark:
-					eq(_marked(t), want and t.remembered, "%s: %s memory mark after '%s'" % [id, t.name, w[0]])
-				else:
-					check(not _marked(t), "%s: %s (no memory_mark) shows nothing" % [id, t.name])
+				check(not _marked(t) and not t.remembered, "%s: %s shows no memory mark after '%s' (HINT-01)" % [id, t.name, w[0]])
 			for n in w[2]:
-				check(_marked(s.get_node(n)), "%s: %s marked after its trigger" % [id, n])
+				check((s.get_node(n) as TrapBase).trigger_count > 0, "%s: %s fired by the wrong move" % [id, n])
 			var bot2 := SolutionBot.new(get_tree(), s)
 			var r := await bot2.run(sd.solution)
 			check(r.ok, "%s: solution clears after '%s' (marks are visual only)" % [id, w[0]], r)
@@ -198,8 +229,11 @@ func test_hud_rule_catches_a_covered_door() -> void:
 ## Level 005 rule lines (M7 readability fix): colour is never the only cue. Every drawn line has a
 ## pattern; one colour always uses the same pattern and two colours never share one, across the
 ## whole level, so the five stages teach one consistent language.
-func test_rule_lines_never_rely_on_colour_alone() -> void:
-	var style_of := {}     # colour html → LineStyle
+## R2.1 Level 005 (cards 005·1–005·5): every rule line is unmarked and no badge is shown, even after
+## deaths (R2.0 user decision). The drawn-line patterns (ControlRule.LineStyle) stay in the engine for a
+## stage that opts in with lines_after_deaths ≥ 0; none in World 01 does.
+func test_level_005_rule_lines_are_unmarked() -> void:
+	var rules := 0
 	var lines := 0
 	for i in range(1, 6):
 		var st: Stage = (load("res://scenes/stages/l005/s%02d.tscn" % i) as PackedScene).instantiate()
@@ -207,30 +241,25 @@ func test_rule_lines_never_rely_on_colour_alone() -> void:
 		while not stack.is_empty():
 			var n: Node = stack.pop_back()
 			stack.append_array(n.get_children())
-			if n is ControlRule and (n as ControlRule).line_color.a > 0.0:
+			if n is ControlRule:
 				var cr := n as ControlRule
-				var key := cr.line_color.to_html(false)
+				rules += 1
 				lines += cr.toggle_triggers.size() + (1 if cr.trigger_rect.size != Vector2.ZERO else 0)
-				if style_of.has(key):
-					eq(cr.line_style, style_of[key], "L005 s%02d %s: same pattern as other %s lines" % [i, cr.name, key])
-				else:
-					style_of[key] = cr.line_style
+				eq(cr.line_color.a, 0.0, "L005 s%02d %s: no line colour" % [i, cr.name])
+				eq(cr.lines_after_deaths, -1, "L005 s%02d %s: lines never drawn" % [i, cr.name])
+				eq(cr.cue_after_deaths, -1, "L005 s%02d %s: badge never shown" % [i, cr.name])
 		st.free()
-	check(lines >= 10, "all L005 rule lines found", lines)
-	eq(style_of.size(), 3, "three line colours (mirror / flip, calm, spring)")
-	var styles := {}
-	for k in style_of:
-		styles[style_of[k]] = true
-	eq(styles.size(), style_of.size(), "every colour has its own pattern %s" % str(style_of))
+	check(rules >= 9, "all L005 rules found", rules)
+	check(lines >= 8, "all L005 rule lines found", lines)
 
 
 func test_reachability_follows_block_carries() -> void:
-	# L003 s01: the ledge is 120 pt above the floor; only the lift carries Nib up there.
-	var st: Stage = (load("res://scenes/stages/l003/s01.tscn") as PackedScene).instantiate()
+	# R3 003·4: the exit ledge is 720 pt across the pit; only the ride carries Nib over there.
+	var st: Stage = (load("res://scenes/stages/l003/s04.tscn") as PackedScene).instantiate()
 	var g := StageGeometry.from_stage(st)
-	var tuning: PlayerTuning = preload("res://player/player_tuning.tres")
-	check(g.carries.size() >= 2, "the lift reports its carry path", g.carries.size())
-	check(g.reachable(st.spawn_point, g.exits[0], tuning), "exit reachable by riding the lift")
+	var tuning: PlayerTuning = Stage.BASELINE_TUNING
+	check(g.carries.size() >= 2, "the ride reports its carry path", g.carries.size())
+	check(g.reachable(st.spawn_point, g.exits[0], tuning), "exit reachable by riding the block")
 	g.carries.clear()
-	check(not g.reachable(st.spawn_point, g.exits[0], tuning), "without the carry the ledge is out of reach")
+	check(not g.reachable(st.spawn_point, g.exits[0], tuning), "without the carry the exit ledge is out of reach")
 	st.free()

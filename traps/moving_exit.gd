@@ -22,6 +22,9 @@ func _build() -> void:
 		var z := TriggerZone.new()
 		z.name = "Trigger%d" % (i + 1)
 		z.rect = triggers[i]
+		z.require = zone_require          # R3: e.g. AIRBORNE (the door hops while Nib is over a hole)
+		z.require_dir = zone_dir
+		z.max_speed = zone_max_speed
 		add_child(z)
 		var idx := i
 		z.player_entered.connect(func(p: Player) -> void: _on_zone(idx, p))

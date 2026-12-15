@@ -8,29 +8,41 @@
 [node name="Stage02" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l001_s02"
-spawn_point = Vector2(60, 288)
+spawn_point = Vector2(120, 480)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 288, 168, 96), Rect2(216, 264, 120, 120), Rect2(432, 240, 96, 144), Rect2(576, 192, 96, 192), Rect2(720, 192, 120, 192)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 480, 192, 240), Rect2(240, 576, 192, 144), Rect2(696, 576, 552, 144)])
 
-[node name="Landing" type="Node2D" parent="."]
+[node name="A" type="Node2D" parent="."]
 script = ExtResource("3")
-segment_rect = Rect2(384, 240, 48, 144)
-trigger_rect = Rect2(384, 206, 48, 34)
+segment_rect = Rect2(432, 576, 96, 144)
+trigger_rect = Rect2(322, 540, 206, 36)
 zone_require = 1
-shake_time = 0.35
-memory_mark = true
-trap_id = &"l001_s02_landing"
+shake_time = 0
+trap_id = &"l001_s02_a"
 
-[node name="Ahead" type="Node2D" parent="."]
+[node name="L" type="Node2D" parent="."]
 script = ExtResource("3")
-segment_rect = Rect2(672, 192, 48, 192)
-trigger_rect = Rect2(624, 144, 24, 48)
-shake_time = 0.1
-memory_mark = true
-trap_id = &"l001_s02_ahead"
+segment_rect = Rect2(528, 576, 72, 144)
+trigger_rect = Rect2(528, 560, 72, 16)
+zone_require = 4
+shake_time = 0
+trigger_delay = 0.25
+trap_id = &"l001_s02_l"
+
+[node name="C" type="Node2D" parent="."]
+script = ExtResource("3")
+segment_rect = Rect2(600, 576, 96, 144)
+shake_time = 0
+fire_with = NodePath("../L")
+trap_id = &"l001_s02_c"
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(783, 192)
+position = Vector2(1176, 576)
 script = ExtResource("4")
