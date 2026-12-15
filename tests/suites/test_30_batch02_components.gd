@@ -157,6 +157,99 @@ func test_snap_jumps_without_pushing_and_size_widens_from_the_top_centre() -> vo
 	near(b.current_rect().size.x, 96, 0.5, "reset restores the size")
 
 
+## ---- Level 006 extensions (Design Gate approval 2026-12-15): speed, show, behind_terrain, -------
+## step_started, sliding_hazard ceiling + return_with, a chain-only collapsing floor.
+
+func test_speed_step_keeps_one_speed_wherever_the_block_switches() -> void:
+	var b := _block(Rect2(400, 240, 96, 24), [{"to": Vector2(-300, 0), "speed": 150.0}])
+	b.switch_steps = [{"to": Vector2(300, 0), "speed": 150.0, "size": Vector2(144, 24), "size_time": 0.4}]
+	var s := await _stage([b], FLOOR, Vector2(100, 288))
+	b.fire(null)
+	await seconds(0.5)
+	near(b.offset.x, -75.0, 4.0, "speed step: 150 pt/s from the start")
+	b.switch_now()
+	var x0 := b.offset.x
+	await seconds(1.0)
+	near(b.offset.x - x0, 150.0, 6.0, "switched rail: still 150 pt/s from where it turned")
+	near(b.current_rect().size.x, 144, 0.5, "size_time: widened in 0.4 s, not over the whole ride")
+	check(b.carry_stops().size() >= 3, "carry stops include the switched rail (static reach)")
+	s.restart()
+	await frames(3)
+
+
+func test_snap_keeps_a_hidden_block_hidden_unless_show() -> void:
+	var a := _block(Rect2(400, 200, 96, 24), [{"to": Vector2(0, 0), "time": 0.05, "hide": true},
+		{"to": Vector2(-200, 0), "snap": true}])
+	a.name = "A"
+	var b := _block(Rect2(400, 120, 96, 24), [{"to": Vector2(0, 0), "time": 0.05, "hide": true},
+		{"to": Vector2(-200, 0), "snap": true, "show": true}])
+	b.name = "B"
+	b.behind_terrain = true
+	var s := await _stage([a, b], FLOOR, Vector2(100, 288))
+	var steps := []
+	a.step_started.connect(func(_blk: MovingBlock, i: int) -> void: steps.append(i))
+	a.fire(null)
+	b.fire(null)
+	await seconds(0.3)
+	check(not a.body.visible and a.shape.disabled, "a snap leaves a hidden block hidden (wraps behind a wall)")
+	check(b.body.visible and not b.shape.disabled, "show: true makes it visible again after the snap")
+	eq(steps, [0, 1], "step_started emitted for every step, in order")
+	var vis := b.find_children("*", "BlockVisual", true, false)
+	check(not vis.is_empty() and (vis[0] as CanvasItem).z_index == 0, "behind_terrain draws the block under the terrain (z 0)")
+	s.restart()
+	await frames(3)
+	check(a.body.visible, "reset shows the block again")
+
+
+func test_ceiling_row_hangs_down_and_returns_with_another_trap() -> void:
+	var src := _block(Rect2(900, 200, 48, 24), [{"to": Vector2(0, 0), "time": 0.05}, {"to": Vector2(0, 0), "time": 0.05}])
+	src.name = "Src"
+	var h := SlidingHazard.new()
+	h.name = "Row"
+	h.spikes_pos = Vector2(300, 150)
+	h.count = 3
+	h.ceiling = true
+	h.start_hidden = true
+	h.visual_hazard = true
+	h.offset = Vector2(0, 30)
+	h.move_time = 0.1
+	h.return_with = NodePath("../Src")
+	h.return_with_step = 1
+	h.return_with_delay = 0.5
+	var sol: Array[Rect2] = [Rect2(0, 288, 1296, 96), Rect2(240, 0, 240, 150)]
+	var s := await _stage([src, h], sol, Vector2(100, 288))
+	check(not h.hazard.active and h.holder.position.y < 0.0, "start_hidden ceiling row waits up inside the ceiling")
+	src.fire(null)                       # the source's step 1 starts before the row fires (006·4)
+	await frames(2)
+	h.fire(null)
+	await seconds(0.25)
+	check(h.hazard.active, "fired: the row is dangerous")
+	near(h.row_rect().position.y, 180, 1.0, "and hangs 30 pt lower")
+	check(h.row_rect().position.y > 150.0, "teeth point down from the ceiling")
+	await seconds(0.5)
+	check(not h.hazard.active, "return_with: harmless once the source's step + delay has passed")
+	near(h.holder.position.y, -12.0, 1.0, "back up inside the ceiling")
+	await _contract(s, h, 0.05, "ceiling sliding_hazard")
+
+
+func test_collapsing_floor_without_a_zone_only_falls_by_chain() -> void:
+	var f := CollapsingFloor.new()
+	f.name = "F"
+	f.segment_rect = Rect2(200, 288, 96, 96)
+	f.trigger_rect = Rect2()
+	f.shake_time = 0.0
+	var sol: Array[Rect2] = [Rect2(0, 288, 200, 96), Rect2(296, 288, 1000, 96)]
+	var s := await _stage([f], sol, Vector2(248, 288))
+	await seconds(0.6)
+	eq(f.state, TrapBase.State.BEFORE, "standing on it does nothing without a zone")
+	check(s.player.is_active(), "Nib still stands on it")
+	f.fire(null)
+	await seconds(0.6)
+	check(f.state == TrapBase.State.AFTER or s.player.global_position.y > 300.0, "a chain fire drops it")
+	s.restart()
+	await frames(3)
+
+
 ## ---- Air carry switch (U2: the reference keeps no platform speed in the air) ------------------
 
 func _air_drift(air_keeps: bool) -> float:

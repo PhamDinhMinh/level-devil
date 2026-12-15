@@ -1,0 +1,103 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="6"]
+[ext_resource type="Script" path="res://traps/collapse_wave.gd" id="7"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="8"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l006_s05"
+spawn_point = Vector2(72, 576)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 48, 144), Rect2(576, 576, 672, 144)])
+
+[node name="Pit" type="Node2D" parent="."]
+position = Vector2(576, 561)
+script = ExtResource("3")
+count = 28
+tall = true
+visual_hazard = true
+
+[node name="Stairs1" type="Node2D" parent="."]
+script = ExtResource("4")
+segment_rect = Rect2(96, 528, 96, 192)
+trigger_rect = Rect2(192, 456, 96, 24)
+zone_require = 4
+shake_time = 0.1
+trap_id = &"l006_s05_stairs1"
+
+[node name="Stairs2" type="Node2D" parent="."]
+script = ExtResource("4")
+segment_rect = Rect2(192, 480, 96, 240)
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Stairs1")
+chain_delay = 0.5
+shake_time = 0.1
+trap_id = &"l006_s05_stairs2"
+
+[node name="Riser" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(288, 432, 96, 288)
+steps = Array[Dictionary]([{
+"to": Vector2(0, -240),
+"time": 1,
+"size": Vector2(96, 48)
+}])
+trigger_rect = Rect2(288, 408, 96, 24)
+zone_require = 1
+stone = false
+trap_id = &"l006_s05_riser"
+
+[node name="Stairs4" type="Node2D" parent="."]
+script = ExtResource("4")
+segment_rect = Rect2(384, 384, 96, 336)
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Stairs1")
+chain_delay = 1
+shake_time = 0.1
+trap_id = &"l006_s05_stairs4"
+
+[node name="Top" type="Node2D" parent="."]
+script = ExtResource("4")
+segment_rect = Rect2(480, 336, 96, 384)
+trigger_rect = Rect2(480, 312, 96, 24)
+shake_time = 0.1
+trap_id = &"l006_s05_top"
+
+[node name="Lip" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(480, 177)
+count = 2
+tall = true
+visual_hazard = true
+trigger_rect = Rect2(480, 168, 96, 24)
+zone_require = 4
+trigger_delay = 0.2
+up_time = -1
+trap_id = &"l006_s05_lip"
+
+[node name="Chase" type="Node2D" parent="."]
+script = ExtResource("7")
+strip_rect = Rect2(480, 192, 768, 48)
+tile_width = 48
+interval = 0.196
+first_delay = 0.4
+trigger_rect = Rect2(480, 168, 768, 24)
+zone_require = 4
+trap_id = &"l006_s05_chase"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1176, 192)
+script = ExtResource("8")

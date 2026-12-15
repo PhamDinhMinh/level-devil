@@ -1,0 +1,99 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/first_input.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="6"]
+[ext_resource type="Script" path="res://traps/falling_block.gd" id="7"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="8"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l006_s01"
+spawn_point = Vector2(120, 432)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 432
+air_keeps_platform_speed = false
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 432, 144, 288), Rect2(192, 576, 864, 144), Rect2(1104, 432, 144, 288), Rect2(1008, 0, 240, 240)])
+
+[node name="Start" type="Node2D" parent="."]
+script = ExtResource("3")
+trap_id = &"l006_s01_start"
+
+[node name="Pit" type="Node2D" parent="."]
+position = Vector2(192, 561)
+script = ExtResource("4")
+count = 36
+tall = true
+visual_hazard = true
+
+[node name="FerryL" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(192, 432, 96, 24)
+steps = Array[Dictionary]([{
+"to": Vector2(252, 0),
+"time": 2.1
+}, {
+"to": Vector2(252, 400),
+"time": 0.35,
+"hide": true
+}])
+fire_with = NodePath("../Start")
+chain_delay = 0.5
+trap_id = &"l006_s01_ferryl"
+
+[node name="FerryM" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(288, 432, 96, 24)
+steps = Array[Dictionary]([{
+"to": Vector2(672, 0),
+"time": 5.6
+}])
+fire_with = NodePath("../Start")
+chain_delay = 0.5
+trap_id = &"l006_s01_ferrym"
+
+[node name="FerryR" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(384, 432, 96, 24)
+steps = Array[Dictionary]([{
+"to": Vector2(504, 0),
+"time": 4.2
+}, {
+"to": Vector2(504, 400),
+"time": 0.35,
+"hide": true
+}])
+fire_with = NodePath("../Start")
+chain_delay = 0.5
+trap_id = &"l006_s01_ferryr"
+
+[node name="Lip" type="Node2D" parent="."]
+script = ExtResource("6")
+segment_rect = Rect2(1056, 432, 48, 288)
+trigger_rect = Rect2(1056, 420, 48, 12)
+zone_require = 1
+shake_time = 0.15
+trap_id = &"l006_s01_lip"
+
+[node name="Lintel" type="Node2D" parent="."]
+script = ExtResource("7")
+block_rect = Rect2(1152, 240, 48, 48)
+land_y = 432
+trigger_rect = Rect2(1104, 240, 144, 192)
+shake_time = 0
+fall_gravity = 2351
+stone = false
+trap_id = &"l006_s01_lintel"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1224, 432)
+script = ExtResource("8")

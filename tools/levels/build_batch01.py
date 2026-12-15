@@ -11,6 +11,7 @@ reproducible. Re-run after changing a spec:
 
   python3 -I tools/levels/build_batch01.py 1        # one level
   python3 -I tools/levels/build_batch01.py 1 2 3    # several
+  python3 -I tools/levels/build_batch01.py 6        # Phase 4.2: Level 006–010 specs in tools/levels/batch02/
 """
 import importlib.util
 import os
@@ -176,6 +177,8 @@ def build_scene(level, idx, st):
                 props["hold_require"] = REQUIRE[props["hold_require"]]
             if "toggle_require" in props:
                 props["toggle_require"] = REQUIRE[props["toggle_require"]]
+            if "switch_require" in props:
+                props["switch_require"] = REQUIRE[props["switch_require"]]
         else:
             script = SCRIPTS[kind]
             if kind == "spikes" and "direction" in props:
@@ -253,7 +256,10 @@ def build_level(level, spec):
 
 
 def load_spec(level):
+    # Phase 4.2: Level 006–010 specs live in tools/levels/batch02/ (same helpers, same output).
     path = os.path.join(SPECS, "l%03d.py" % level)
+    if not os.path.exists(path):
+        path = os.path.join(ROOT, "tools", "levels", "batch02", "l%03d.py" % level)
     sp = importlib.util.spec_from_file_location("l%03d" % level, path)
     mod = importlib.util.module_from_spec(sp)
     mod.__dict__.update({k: globals()[k] for k in ("v", "r", "t", "tr", "Sn", "Path", "Raw", "U")})

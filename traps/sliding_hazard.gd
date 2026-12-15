@@ -37,6 +37,14 @@ extends TrapBase
 ##                       fires sink it like any other row (005·3 R4: up after the third press)
 @export var sink := false
 @export var emerge_after_fires := 0
+## Phase 4.2 (006·2 / 006·4): ceiling = a downward 12 pt row hanging under a ceiling (start_hidden
+## keeps it up inside the ceiling, behind the terrain); return_with = a trap whose signal starts the
+## return (return_with_delay later) instead of return_after: a MovingBlock with return_with_step >= 0
+## waits for that step of its sequence to start (step_started), any other trap for `triggered`.
+@export var ceiling := false
+@export var return_with: NodePath
+@export var return_with_step := -1
+@export var return_with_delay := 0.0
 
 var holder: Node2D
 var hazard: Hazard
@@ -54,20 +62,23 @@ func _build() -> void:
 	add_child(holder)
 	for i in count:
 		var s := Sprite2D.new()
-		s.texture = Spikes.TEX_TALL if tall else Spikes.TEX
+		s.texture = Spikes.TEX_TALL if tall and not ceiling else Spikes.TEX
 		s.centered = false
+		s.flip_v = ceiling
 		s.scale = Vector2(3, 3)
 		s.position = spikes_pos + Vector2(i * 24, 0)
 		holder.add_child(s)
 	hazard = Hazard.new()
 	if visual_hazard:
-		var rs := Spikes.tooth_rects(count, tall)
+		var rs := Spikes.tooth_rects(count, tall and not ceiling)
 		for i in rs.size():
+			if ceiling:      # mirror the stepped teeth inside the 12 pt row
+				rs[i].position.y = 12.0 - rs[i].end.y
 			rs[i].position += spikes_pos
 		hazard.rect = rs[0]
 		hazard.extra = rs.slice(1)
 	else:
-		hazard.rect = Rect2(spikes_pos + Vector2(3, 4), Vector2(count * 24 - 6, 8))
+		hazard.rect = Rect2(spikes_pos + Vector2(3, 0 if ceiling else 4), Vector2(count * 24 - 6, 8))
 	holder.add_child(hazard)      # moves with the row
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
@@ -94,6 +105,44 @@ func fire(player: Player = null) -> void:
 	super(player)
 
 
+func _connect_chain() -> void:
+	super()
+	var src := get_node_or_null(return_with) if not return_with.is_empty() else null
+	if src is MovingBlock and return_with_step >= 0:
+		if not src.step_started.is_connected(_on_return_step):
+			src.step_started.connect(_on_return_step)
+	elif src is TrapBase and not src.triggered.is_connected(_on_return_source):
+		src.triggered.connect(_on_return_source)
+
+
+func _on_return_step(_b: MovingBlock, i: int) -> void:
+	if i == return_with_step:
+		_on_return_source(null)
+
+
+## The return started by return_with: return_with_delay after the signal, a row that has fired by
+## then comes back (the signal may come before the row's own trigger: 006·4's stone 5 schedule).
+func _on_return_source(_t: TrapBase) -> void:
+	var g := _gen
+	_after(return_with_delay, func() -> void:
+		if g != _gen or state == State.BEFORE:
+			return
+		for old in _tweens:          # a slide still in flight must not fight the return
+			if old and old.is_valid():
+				old.kill()
+		_tweens.clear()
+		var t := _tween()
+		t.tween_callback(func() -> void:
+			if start_hidden or sink:
+				hazard.active = false
+				holder.z_index = 0)
+		var home := Vector2(0, _depth()) if start_hidden else Vector2.ZERO
+		t.tween_property(holder, "position", home, move_time)
+		t.tween_callback(func() -> void:
+			if g == _gen:
+				_set_state(State.AFTER)))
+
+
 func _emerge() -> void:
 	_emerged = true
 	holder.z_index = 1
@@ -115,6 +164,8 @@ func _restore() -> void:
 
 
 func _depth() -> float:
+	if ceiling:
+		return -12.0
 	return 15.0 if tall else 12.0
 
 
@@ -201,7 +252,7 @@ func memory_shapes() -> Array[Dictionary]:
 
 ## World-space rect of the row now (validators, tests).
 func row_rect() -> Rect2:
-	return Rect2(global_position + spikes_pos + holder.position, Vector2(count * 24, 15 if tall else 12))
+	return Rect2(global_position + spikes_pos + holder.position, Vector2(count * 24, 15 if tall and not ceiling else 12))
 
 
 func _draw() -> void:

@@ -35,7 +35,8 @@ func _build() -> void:
 	_vis = BlockVisual.new()
 	_vis.rect = segment_rect
 	body.add_child(_vis)
-	_add_zone(trigger_rect)
+	if trigger_rect.size != Vector2.ZERO:     # Phase 4.2: no zone = fired only by a chain (fire_with)
+		_add_zone(trigger_rect)
 
 
 func _restore() -> void:

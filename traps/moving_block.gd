@@ -23,6 +23,13 @@ extends TrapBase
 ##                                   while hidden); never pushes or carries
 ##                   "size": Vector2 Phase 4.2: tween the block's size to this over the step's time
 ##                                   (top edge and horizontal centre stay; a block that widens)
+##                   "show": bool    Phase 4.2: a "snap" step leaves a hidden block hidden (it wraps behind a
+##                                   wall); "show": true makes it visible again after the snap
+##                   "speed": float  Phase 4.2: the move's time is its distance / speed (pt/s), so a block
+##                                   switched anywhere on its rail keeps one speed (006·2's row)
+##                   "size_time": float  Phase 4.2: the "size" tween's own time (default the move's)
+##                 every step emits step_started(block, i) when it starts (after its hold), so other
+##                 traps can follow one stop of the sequence (sliding_hazard.return_with_step).
 ##                 loop = true repeats the sequence forever (the trap then never reaches AFTER);
 ##                 each new lap clears and re-arms the hold zones, so a "hold" step waits for a
 ##                 rider again (a lift that only runs while someone stands on it).
@@ -45,8 +52,12 @@ extends TrapBase
 @export var switch_steps: Array[Dictionary] = []
 @export var switch_loop := false
 @export var switch_with: NodePath
+## Phase 4.2: draw the block behind the terrain (z 0), so it slides into a wall or a ledge and out of it
+## (006·2's wrapping row, 006·3's layers that come out of the shaft walls).
+@export var behind_terrain := false
 
 signal switched(block: MovingBlock)
+signal step_started(block: MovingBlock, index: int)
 
 var body: AnimatableBody2D
 var shape: CollisionShape2D
@@ -87,6 +98,8 @@ func _build() -> void:
 	_vis.bleed_bottom = 0.0
 	_vis.stone = stone
 	body.add_child(_vis)
+	if behind_terrain:
+		_vis.z_index = 0        # after add_child: BlockVisual._ready sets z 1
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
 	if switch_rect.size != Vector2.ZERO:
@@ -208,6 +221,7 @@ func _run(i: int) -> void:
 
 func _continue(i: int) -> void:
 	var st: Dictionary = _seq_steps[i]
+	step_started.emit(self, i)
 	var t := _tween()
 	var wait: float = float(st.get("wait", 0.0))
 	if wait > 0.0:
@@ -218,19 +232,26 @@ func _continue(i: int) -> void:
 			t.tween_property(_vis, "position:x", 2.0 if k % 2 == 0 else -2.0, shake / 4.0)
 		t.tween_property(_vis, "position:x", 0.0, 0.0)
 	var g := _gen
-	t.tween_callback(func() -> void:
-		if g == _gen and _hidden:
-			_set_hidden(false))
+	var snap: bool = st.get("snap", false)
+	if not snap:
+		t.tween_callback(func() -> void:
+			if g == _gen and _hidden:
+				_set_hidden(false))
 	var to: Vector2 = st.get("to", offset)
-	if st.get("snap", false):
+	if snap:
 		t.tween_callback(func() -> void:
 			if g == _gen:
-				_snap_to(to))
+				_snap_to(to)
+				if st.get("show", false) and _hidden:
+					_set_hidden(false))
 	else:
 		var dur := maxf(0.01, float(st.get("time", 0.4)))
+		if st.has("speed"):
+			# the block is still while it waits or shakes, so its distance is known now
+			dur = maxf(0.01, offset.distance_to(to) / maxf(1.0, float(st["speed"])))
 		t.tween_property(self, "offset", to, dur)
 		if st.has("size"):
-			t.parallel().tween_property(self, "size_now", st["size"], dur)
+			t.parallel().tween_property(self, "size_now", st["size"], float(st.get("size_time", dur)))
 	t.tween_callback(func() -> void:
 		if g != _gen:
 			return
@@ -354,30 +375,44 @@ func solid_rects() -> Array[Rect2]:
 func after_rects() -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	var off := Vector2.ZERO
+	var sz := block_rect.size
 	for st in steps:
 		off = st.get("to", off)
+		sz = st.get("size", sz)
 		if not st.get("hide", false) and not st.get("transient", false):
-			out.append(Rect2(block_rect.position + off + position, block_rect.size))
+			out.append(_rect_at(off, sz))
 	return out
 
 
-func _stop_rects() -> Array[Rect2]:
+## Phase 4.2: the block's rect at an offset with a size ("size" steps keep the top edge and centre).
+func _rect_at(off: Vector2, sz: Vector2) -> Rect2:
+	var top_mid := Vector2(block_rect.get_center().x, block_rect.position.y)
+	return Rect2(top_mid - Vector2(sz.x / 2.0, 0) + off + position, sz)
+
+
+func _stop_rects(seq: Array[Dictionary]) -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	var off := Vector2.ZERO
-	for st in steps:
+	var sz := block_rect.size
+	for st in seq:
 		off = st.get("to", off)
-		if not st.get("hide", false):
-			out.append(Rect2(block_rect.position + off + position, block_rect.size))
+		sz = st.get("size", sz)
+		if not st.get("hide", false) and not st.get("snap", false):
+			out.append(_rect_at(off, sz))
 	return out
 
 
+## Static reach: the rail of the sequence, then (Phase 4.2) the switched rail from each stop of the
+## first one (a row that turns wherever the rider crosses the line).
 func carry_stops() -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	if not start_hidden:
 		out.append(Rect2(block_rect.position + position, block_rect.size))
-	out.append_array(_stop_rects())
+	out.append_array(_stop_rects(steps))
 	if loop and out.size() >= 2:
 		out.append(out[0])
+	if not switch_steps.is_empty():
+		out.append_array(_stop_rects(switch_steps))
 	return out
 
 

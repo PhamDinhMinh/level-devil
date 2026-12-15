@@ -1,0 +1,142 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l006_s03"
+spawn_point = Vector2(120, 192)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 192
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 192, 480, 528), Rect2(528, 576, 240, 144), Rect2(768, 288, 480, 432)])
+
+[node name="PitL" type="Node2D" parent="."]
+position = Vector2(528, 561)
+script = ExtResource("3")
+count = 3
+tall = true
+visual_hazard = true
+
+[node name="PitR" type="Node2D" parent="."]
+position = Vector2(696, 561)
+script = ExtResource("3")
+count = 3
+tall = true
+visual_hazard = true
+
+[node name="Seed" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(600, 528, 96, 24)
+trigger_rect = Rect2(600, 504, 96, 24)
+zone_require = 4
+trap_id = &"l006_s03_seed"
+
+[node name="Thorn" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(528, 369)
+count = 6
+tall = true
+visual_hazard = true
+reveal_on_fire = true
+pop_time = 0.05
+up_time = 0.2
+fire_with = NodePath("../Seed")
+chain_delay = 4.2
+trap_id = &"l006_s03_thorn"
+
+[node name="Layer1" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(384, 480, 144, 48)
+steps = Array[Dictionary]([{
+"to": Vector2(144, 0),
+"time": 0.25
+}])
+fire_with = NodePath("../Seed")
+chain_delay = 1
+crush = false
+stone = false
+behind_terrain = true
+trap_id = &"l006_s03_layer1"
+
+[node name="Layer2" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(768, 432, 144, 48)
+steps = Array[Dictionary]([{
+"to": Vector2(-144, 0),
+"time": 0.25
+}])
+fire_with = NodePath("../Seed")
+chain_delay = 2.25
+crush = false
+stone = false
+behind_terrain = true
+trap_id = &"l006_s03_layer2"
+
+[node name="Layer3" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(384, 384, 144, 48)
+steps = Array[Dictionary]([{
+"to": Vector2(144, 0),
+"time": 0.25
+}])
+fire_with = NodePath("../Seed")
+chain_delay = 3.5
+crush = false
+stone = false
+behind_terrain = true
+trap_id = &"l006_s03_layer3"
+
+[node name="Layer4" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(768, 336, 144, 48)
+steps = Array[Dictionary]([{
+"to": Vector2(-144, 0),
+"time": 0.25
+}])
+fire_with = NodePath("../Seed")
+chain_delay = 4.75
+crush = false
+stone = false
+behind_terrain = true
+trap_id = &"l006_s03_layer4"
+
+[node name="Layer5" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(384, 288, 144, 48)
+steps = Array[Dictionary]([{
+"to": Vector2(144, 0),
+"time": 0.25
+}])
+fire_with = NodePath("../Seed")
+chain_delay = 6
+crush = false
+stone = false
+behind_terrain = true
+trap_id = &"l006_s03_layer5"
+
+[node name="Doorstep" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(768, 273)
+count = 2
+tall = true
+visual_hazard = true
+trigger_rect = Rect2(768, 264, 144, 24)
+zone_require = 4
+trigger_delay = 0.25
+up_time = -1
+trap_id = &"l006_s03_doorstep"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1176, 288)
+script = ExtResource("6")

@@ -1114,3 +1114,46 @@ against its tier window floor.
 
 The solution bot re-checks every window at implementation; any further change will be logged here and synced to
 Pencil.
+
+## Implementation log
+
+### Level 006 (implemented 2026-12-15)
+
+Same rule as the review: only a skip, an impossible timing or broken logic was changed. All 15 RETAINED and 10
+ADDED traps of Level 006 are in the game; none was dropped, eased or replaced, and no hint was added. The Pencil
+boards (60.6) carry the same changes.
+
+| Stage | Finding at implementation | Change |
+|---|---|---|
+| 006·1 A2 | The lintel trigger only covered the ledge lip for a GROUNDED Nib: a long jump from the ferry skipped it | Trigger = the whole ledge column x 1104–1248, any contact |
+| 006·2 R2 | A 192 pt pitch could not close an even loop from behind the left wall to behind the ledge pillar | Five blocks, pitch 230.4 pt, 147 pt/s, hidden behind the terrain while they wrap |
+| 006·2 A1 | Popped spikes have to hang flush under the low ceiling with their tips 48 pt over the deck | Ceiling piece y 240–372; six hidden ceiling teeth x 504–648 pop 12 pt 0.2 s after the turn |
+| 006·3 A2 | Doorstep spikes at x 816–864 were still under a running Nib at +0.25 s: no way to beat them | Doorstep on the landing module x 768–816 |
+| 006·4 A1 | Measured exit window from stone 4 | ≈ 11 f (paper: 6 f); the stones are moving blocks with hold/wait steps, Hush is a ceiling row that slides 36 pt down |
+| 006·5 A1 | Lip spikes x 480–576 were still under a running Nib at +0.2 s | Lip on the landing module x 480–528 |
+| 006·5 A2 | The chase at 200 pt/s broke DIFFICULTY_SYSTEM §5 (a chase is never slower than the run) | 244 pt/s; a Nib who never stops wins by ≈ 0.49 s |
+
+**Pars** (measured bot clears 8.05 / 5.02 / 11.35 / 6.7 / 6.1 s): 9.5 / 6.0 / 13.0 / 8.0 / 7.0 s.
+
+**Narrowest bot windows:** 006·1 8 f, 006·2 27 f (dock), 006·3 8 f, 006·4 11 f, 006·5 7 f; every one is at or
+above its tier floor.
+
+**Engine extensions (reuse first):**
+- moving_block: step keys `speed`, `show`, `size_time`; `behind_terrain`; signal `step_started`;
+- sliding_hazard: `ceiling` rows; `return_with` another trap (or one of its steps) after a delay;
+- collapsing_floor: a floor with no trigger zone falls only by chain.
+
+Each extension has a targeted test in Suite 30; Suite 27 checks that ceiling rows hang flush.
+
+**Checks:**
+- validator: 6 levels, 30 stages, 0 errors, 0 warnings;
+- `--level=006` regression: 376 tests, 6458 checks, 0 failed;
+- OPPO: all five stages cleared by QaPlay replays of the bot routes.
+  - This put 80 deaths and 9:01 on the device save's Level 006 record. Those are QA numbers, not a player's.
+
+**Skip check:**
+- 006·1: the pit is too wide to jump, and two of the ferries drop.
+- 006·3: no layer can be skipped.
+- 006·5: the riser cannot be skipped.
+- 006·4: a full jump from stone 5 clears the lip. This is accepted, because the door still hops and the lip is an
+  ADDED trap that still catches a short hop.

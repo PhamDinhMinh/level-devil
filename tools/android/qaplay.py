@@ -26,6 +26,7 @@ timing accuracy, outcome and failure cause, so timing can be tuned from evidence
 Options for run:
   --stage L2S2   group attempts by stage        --tail SEC   capture after the script (default 1.2)
   --lead SEC     delay before the first input   --scale F    capture scale (default 0.35 = 560x252)
+  --every N      capture every Nth frame (default 1; 4–6 for runs over ~6 s on a low-RAM phone)
   --step MS      sheet spacing (default 100)    --note TEXT  why this attempt differs from the last
   --crop X,Y,W,H play area in full-screen pixels, used by sheet / track
   --ready X,Y,W,H wait until the player stands still inside this box (respawn finished) before starting
@@ -389,6 +390,7 @@ def cmd_run(args):
     tail = opt(args, "--tail", 1.2, float)
     lead = opt(args, "--lead", 0.4, float)
     scale = opt(args, "--scale", 0.35, float)
+    every = opt(args, "--every", 1, int)    # capture every Nth frame (long runs: the phone has little free RAM)
     step = opt(args, "--step", 100, int)
     note = opt(args, "--note", "")
     crop = opt(args, "--crop", None, lambda v: [int(x) for x in v.split(",")])
@@ -410,7 +412,7 @@ def cmd_run(args):
     adb("push", "-q", os.path.join(d, "script.txt"), DEV + "/qp/script.txt")
     started = time.time()
     adb("shell", "CLASSPATH=%s/qaplay.jar app_process / QaPlay --out %s/qp --script %s/qp/script.txt "
-        "--size %d %d --scale %s --lead %s --tail %s" % (DEV, DEV, DEV, w, h, scale, lead, tail))
+        "--size %d %d --scale %s --lead %s --tail %s --every %d" % (DEV, DEV, DEV, w, h, scale, lead, tail, every))
     adb("pull", "-q", DEV + "/qp/log.txt", d + "/log.txt")
     adb("pull", "-q", DEV + "/qp/frames.bin", d + "/frames.bin")
     log = open(os.path.join(d, "log.txt")).read().split("\n")

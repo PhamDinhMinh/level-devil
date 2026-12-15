@@ -200,6 +200,10 @@ func test_spike_rows_sit_flush_like_static_rows() -> void:
 					check(_on_top(rs, sp.position.x, sp.position.x + w, sp.position.y + sp.tooth_height()), "%s %s stands on a surface" % [tag, sp.name])
 				elif sp.direction == Spikes.Dir.DOWN:
 					check(_under(rs, sp.position.x, sp.position.x + w, sp.position.y), "%s %s hangs flush" % [tag, sp.name])
+			elif c is SlidingHazard and (c as SlidingHazard).ceiling:
+				# Phase 4.2: a ceiling row (006·2 Turn, 006·4 Hush) hangs flush under a ceiling at rest
+				var cp: Vector2 = c.spikes_pos
+				check(_under(rs, cp.x, cp.x + c.count * 24.0, cp.y), "%s %s hangs flush under a ceiling" % [tag, c.name])
 			elif c is SlidingHazard or c is HiddenSpikes:
 				var p: Vector2 = c.spikes_pos
 				var h := 15.0 if c.tall else 12.0
