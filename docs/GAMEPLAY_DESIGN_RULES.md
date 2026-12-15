@@ -111,8 +111,17 @@ Approved 2026-12-15 ([WORLD_01_VISUAL_TRAP_CONSISTENCY_REPORT.md](WORLD_01_VISUA
     This covers collapsing floors, pits about to open, vanishing floors, hidden spikes, falling ceiling
     blocks, moving walls, collapsing stairs, fake doors and every ADDED trap.
 
-    A trap's own delay stays, but it is invisible. A collapsing floor waits its `shake_time` and then drops,
-    without cracks or wobble (`GameplayPolicy.pre_drop_tells` is off).
+    A trap's own delay stays, but it is invisible. Between TRIGGERED and the moment the trap really moves or
+    changes its physical state, a hidden trap looks, sounds and collides exactly as at rest:
+    - no wobble, shake or twitch (collapsing floor, falling block, nervous floor, hidden platform, moving
+      block `shake` step, sliding hazard `twitch`);
+    - no cracks, no blink, no colour or alpha change (disappearing platform, vanishing hidden platform);
+    - no extra warning sound: the trap's cue and Nib's surprise play when the motion starts, not at the
+      trigger.
+
+    The engine enforces this: `GameplayPolicy.pre_motion_tells` is off, and every trap routes its wait
+    through `TrapBase._wobble_or_wait`, `_announce_before` and `_announce_after`. A new trap kind with a
+    wait reports it in `pre_motion_time()` and uses the same helpers.
 
     After the trigger the trap shows its real state, with no warning added before it.
 
@@ -123,6 +132,9 @@ Approved 2026-12-15 ([WORLD_01_VISUAL_TRAP_CONSISTENCY_REPORT.md](WORLD_01_VISUA
 with content in `WorldRegistry`, reference-room stages) and checks:
 - the stage at rest is pixel-identical to the same shapes drawn as plain terrain;
 - each collapsing floor, half-way between its trigger and its drop, still matches plain terrain;
+- every trap with a wait (`trigger_delay` + `pre_motion_time()`), fired alone, keeps the same picture,
+  collision and silence at the middle of each wait part;
+- one fixture per trap kind waits without a tell and still acts on time after the wait;
 - every spike row stands on, or hangs flush from, a surface;
 - each stage uses one tooth size;
 - the rest look is exact again after every trap fired and the stage reset;
@@ -134,7 +146,7 @@ painter before its first stage passes the Implementation step.
 Intentional, honest objects stay honest. These are designed signals, not tells:
 - ink "stone" movers such as a ride platform;
 - visible spike rows;
-- a designed wobble at the trigger.
+- the motion itself, once the trap really moves (a drop, a slide, a vanish).
 
 ## 4. Reuse the Trap Engine
 

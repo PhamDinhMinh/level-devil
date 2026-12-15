@@ -112,25 +112,28 @@ func current_rect() -> Rect2:
 	return Rect2(global_position + platform_rect.position + body.position, platform_rect.size)
 
 
-func _on_trigger(_player: Player) -> void:
-	_cue("creak" if action == Action.VANISH else "trap")
+func _on_trigger(player: Player) -> void:
+	var cue := "creak" if action == Action.VANISH else "trap"
 	var t := _tween()
-	if wobble_time > 0.0:
-		for k in 4:
-			t.tween_property(_vis, "position:x", 2.0 if k % 2 == 0 else -2.0, wobble_time / 4.0)
-		t.tween_property(_vis, "position:x", 0.0, 0.0)
+	_announce_before(cue, player)
+	_wobble_or_wait(t, _vis, wobble_time)   # VTC: tells off → the same wait, no wobble
 	match action:
 		Action.VANISH:
-			for k in blink_count:
-				t.tween_callback(func() -> void: body.visible = false)
-				t.tween_interval(maxf(0.1, blink_time) / 2.0)
-				t.tween_callback(func() -> void: body.visible = true)
-				t.tween_interval(maxf(0.1, blink_time) / 2.0)
+			if tells():
+				for k in blink_count:
+					t.tween_callback(func() -> void: body.visible = false)
+					t.tween_interval(maxf(0.1, blink_time) / 2.0)
+					t.tween_callback(func() -> void: body.visible = true)
+					t.tween_interval(maxf(0.1, blink_time) / 2.0)
+			elif blink_count > 0:
+				t.tween_interval(blink_count * maxf(0.1, blink_time))   # VTC: the blink's time, no blink
+			_announce_after(t, cue, player)
 			t.tween_callback(func() -> void:
 				body.visible = false
 				shape.set_deferred("disabled", true)
 				_set_state(State.AFTER))
 		Action.MOVE:
+			_announce_after(t, cue, player)
 			t.tween_property(body, "position", move_offset, maxf(0.01, move_time)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			if flash_time > 0.0:
 				t.tween_callback(func() -> void:
@@ -140,6 +143,7 @@ func _on_trigger(_player: Player) -> void:
 				t.tween_callback(func() -> void: _vis.visible = revealed)
 			t.tween_callback(func() -> void: _set_state(State.AFTER))
 		_:
+			_announce_after(t, cue, player)
 			t.tween_callback(func() -> void: _set_state(State.AFTER))
 
 
@@ -161,3 +165,8 @@ func _draw() -> void:
 	super()
 	if Game.debug_overlay:
 		draw_rect(platform_rect, UiTheme.C.tech_collision, false, 1.0)
+
+
+## VTC: the wait between the trigger and the motion (shown as nothing while tells are off).
+func pre_motion_time() -> float:
+	return maxf(wobble_time, 0.0) + (blink_count * maxf(0.1, blink_time) if action == Action.VANISH else 0.0)

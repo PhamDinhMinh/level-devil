@@ -125,6 +125,50 @@ func fire(player: Player = null) -> void:
 		_on_trigger(player)
 
 
+## VTC (2026-12-15, docs/GAMEPLAY_DESIGN_RULES.md §3.12): the wait between a trap's trigger and its
+## motion. With GameplayPolicy.pre_motion_tells off (the default) the wait keeps its length but shows
+## and plays nothing: no wobble, no blink, no cue. Every trap with such a wait goes through these.
+static func tells() -> bool:
+	return GameplayPolicy.pre_motion_tells
+
+
+## Seconds between _on_trigger and the trap's first motion or physical change (its own shake,
+## wobble or blink wait; trigger_delay comes before and is not included). Shared VTC regression
+## (suite 27) looks half-way through trigger_delay + this and expects the rest picture.
+func pre_motion_time() -> float:
+	return 0.0
+
+
+## A ±2 px x-wobble of `node` over `time` in `steps` (+ `settle` back to 0), or the same time idle.
+func _wobble_or_wait(t: Tween, node: Node2D, time: float, steps := 4, settle := 0.0) -> void:
+	if time <= 0.0 and settle <= 0.0:
+		return
+	if tells() and node:
+		for i in steps:
+			t.tween_property(node, "position:x", 2.0 if i % 2 == 0 else -2.0, time / steps)
+		t.tween_property(node, "position:x", 0.0, settle)
+	else:
+		t.tween_interval(time + settle)
+
+
+## The trap's sound and Nib's surprise: at the trigger when tells are on, else queued on `t` so they
+## come with the motion. Call it before the wait (tells on) and after it (tells off) via _announce_*.
+func _announce_before(cue: String, player: Player, surprise := false) -> void:
+	if tells():
+		_announce(cue, player, surprise)
+
+
+func _announce_after(t: Tween, cue: String, player: Player, surprise := false) -> void:
+	if not tells():
+		t.tween_callback(func() -> void: _announce(cue, player, surprise))
+
+
+func _announce(cue: String, player: Player, surprise: bool) -> void:
+	_cue(cue)
+	if surprise and player and is_instance_valid(player):
+		player.play_surprise()
+
+
 ## Plays audio_cue if set ("none" = silent), else the trap's default cue. The audio hook every
 ## trap goes through, so a stage can retune or mute one trap without code.
 func _cue(default_cue: String) -> void:

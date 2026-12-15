@@ -59,6 +59,7 @@ extends TrapBase
 signal switched(block: MovingBlock)
 signal step_started(block: MovingBlock, index: int)
 
+var _cue_pending := false    ## VTC: the trigger's sound waits for the first motion.
 var body: AnimatableBody2D
 var shape: CollisionShape2D
 var offset := Vector2.ZERO:         ## Current offset from BEFORE (tweened; applied at once).
@@ -120,6 +121,7 @@ func _build() -> void:
 
 
 func _restore() -> void:
+	_cue_pending = false
 	offset = Vector2.ZERO        # the setter moves the body; reset never pushes (player respawns)
 	_vis.position = Vector2.ZERO
 	_step = -1
@@ -155,7 +157,10 @@ func _set_hidden(h: bool) -> void:
 
 
 func _on_trigger(_player: Player) -> void:
-	_cue("trap")
+	if tells():
+		_cue("trap")
+	else:
+		_cue_pending = true    # VTC: the sound comes when the block first moves, not during a wait
 	_run(0)
 
 
@@ -228,9 +233,13 @@ func _continue(i: int) -> void:
 		t.tween_interval(wait)
 	var shake: float = float(st.get("shake", 0.0))
 	if shake > 0.0:
-		for k in 4:
-			t.tween_property(_vis, "position:x", 2.0 if k % 2 == 0 else -2.0, shake / 4.0)
-		t.tween_property(_vis, "position:x", 0.0, 0.0)
+		_wobble_or_wait(t, _vis, shake)   # VTC: tells off → the same wait, the block stays still
+	if _cue_pending:
+		_cue_pending = false
+		if wait > 0.0 or shake > 0.0:
+			t.tween_callback(func() -> void: _cue("trap"))
+		else:
+			_cue("trap")
 	var g := _gen
 	var snap: bool = st.get("snap", false)
 	if not snap:

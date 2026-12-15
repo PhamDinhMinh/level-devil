@@ -200,17 +200,20 @@ func _stage2() -> void:
 func _on_trigger(_player: Player) -> void:
 	if _stage2_done:
 		return
-	_cue("trap")
 	var t := _tween()
+	# VTC: a visible row that twitches first plays its sound when it slides (tells off)
+	var late_cue := twitch_time > 0.0 and not (start_hidden and not _emerged) and not tells()
+	if not late_cue:
+		_cue("trap")
 	if start_hidden and not _emerged:
 		t.tween_property(holder, "position:y", 0.0, rise_time)
 		t.tween_callback(func() -> void:
 			hazard.active = true
 			holder.z_index = 1)
 	if twitch_time > 0.0:
-		for i in 4:
-			t.tween_property(holder, "position:x", 2.0 if i % 2 == 0 else -2.0, twitch_time / 4.0)
-		t.tween_property(holder, "position:x", 0.0, 0.0)
+		_wobble_or_wait(t, holder, twitch_time)   # VTC: tells off → the same wait, no twitch
+	if late_cue:
+		t.tween_callback(func() -> void: _cue("trap"))
 	var mv := t.tween_property(holder, "position", offset, move_time)
 	if not linear:
 		mv.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -259,3 +262,8 @@ func _draw() -> void:
 	super()
 	if Game.debug_overlay:
 		draw_rect(Rect2(spikes_pos + offset, Vector2(count * 24, 12)), UiTheme.C.red, false, 1.0)
+
+
+## VTC: a visible row's twitch before it slides (shown as nothing while tells are off).
+func pre_motion_time() -> float:
+	return maxf(twitch_time, 0.0) if not start_hidden else 0.0

@@ -99,12 +99,11 @@ func _restore() -> void:
 	shape.set_deferred("disabled", style != Style.BLOCK)
 
 
-func _on_trigger(_player: Player) -> void:
-	_cue("trap")
+func _on_trigger(player: Player) -> void:
 	var t := _tween()
-	for i in 4:
-		t.tween_property(_art, "position:x", 2.0 if i % 2 == 0 else -2.0, shake_time / 4.0)
-	t.tween_property(_art, "position:x", 0.0, 0.0)
+	_announce_before("trap", player)
+	_wobble_or_wait(t, _art, shake_time)   # VTC: tells off → the same wait, the block stays still
+	_announce_after(t, "trap", player)
 	t.tween_callback(func() -> void:
 		_falling = true
 		hazard.active = true)
@@ -160,3 +159,8 @@ func current_rect() -> Rect2:
 
 func solid_rects() -> Array[Rect2]:
 	return [Rect2(block_rect.position + position, block_rect.size)] if style == Style.BLOCK else [] as Array[Rect2]
+
+
+## VTC: the wait between the trigger and the motion (shown as nothing while tells are off).
+func pre_motion_time() -> float:
+	return maxf(shake_time, 0.0)

@@ -58,13 +58,10 @@ func _restore() -> void:
 
 
 func _on_trigger(player: Player) -> void:
-	_cue("creak")
-	if player:
-		player.play_surprise()
 	var t := _tween()
-	for i in 3:
-		t.tween_property(_vis, "position:x", 2.0 if i % 2 == 0 else -2.0, wobble_time / 3.0)
-	t.tween_property(_vis, "position:x", 0.0, 0.01)
+	_announce_before("creak", player, true)
+	_wobble_or_wait(t, _vis, wobble_time, 3, 0.01)   # VTC: tells off → the same wait, no wobble
+	_announce_after(t, "creak", player, true)
 	if drop:
 		t.tween_callback(_start_drop)
 		return
@@ -106,3 +103,8 @@ func _draw() -> void:
 
 func solid_rects() -> Array[Rect2]:
 	return [Rect2(tile_rect.position + position, tile_rect.size)]
+
+
+## VTC: the wait between the trigger and the motion (shown as nothing while tells are off).
+func pre_motion_time() -> float:
+	return maxf(wobble_time, 0.0) + 0.01

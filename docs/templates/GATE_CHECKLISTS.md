@@ -68,6 +68,8 @@ or a test result. A box without evidence is not ticked.
 - [ ] Suite 27 passes for the new stages:
   - the rest look equals terrain;
   - a collapsing floor shows nothing between its trigger and its drop (no cracks, no wobble);
+  - every hidden trap shows, plays and changes nothing between TRIGGERED and its motion (the shared
+    wait sweep); a new trap kind adds a fixture to `_kind_fixtures()`;
   - the spike rows are consistent;
   - the reset restores the rest look;
   - nothing redraws per frame.

@@ -2,7 +2,7 @@ class_name CollapsingFloor
 extends TrapBase
 ## Trap #05 (Stage 02): identical-looking floor segment. Feet in the trigger band → wait
 ## shake_time → the segment drops. Restored on reset. The wait shows nothing (no cracks, no wobble)
-## unless GameplayPolicy.pre_drop_tells is on (VTC 2026-12-15: no warning before a drop).
+## unless GameplayPolicy.pre_motion_tells is on (VTC 2026-12-15: no warning before a drop).
 ## R1.3 HOLE-01 fix: the support collision is switched off on the frame the drop starts, so the
 ## floor never carries Nib down (before, the AnimatableBody2D fell at Nib's own gravity and kept
 ## him "on floor" for the whole drop). The falling segment is visual only from that moment.
@@ -57,18 +57,12 @@ func _apply_memory(on: bool) -> void:
 
 
 func _on_trigger(player: Player) -> void:
-	_cue("trap")
-	if player:
-		player.play_surprise()
 	var t := _tween()
-	if GameplayPolicy.pre_drop_tells and shake_time > 0.0:
+	_announce_before("trap", player, true)
+	if tells() and shake_time > 0.0:
 		_vis.set_cracks(true)    # legacy tell (off by policy): cracks + a ±2 px wobble
-		var steps := 6
-		for i in steps:
-			t.tween_property(_vis, "position:x", 2.0 if i % 2 == 0 else -2.0, shake_time / steps)
-		t.tween_property(_vis, "position:x", 0.0, 0.0)
-	elif shake_time > 0.0:
-		t.tween_interval(shake_time)   # same timing, no picture change: the floor looks normal until it drops
+	_wobble_or_wait(t, _vis, shake_time, 6)   # tells off: same timing, the floor looks normal until it drops
+	_announce_after(t, "trap", player, true)
 	t.tween_callback(_start_drop)
 
 
@@ -93,3 +87,8 @@ func _physics_process(delta: float) -> void:
 
 func solid_rects() -> Array[Rect2]:
 	return [Rect2(segment_rect.position + position, segment_rect.size)]
+
+
+## VTC: the wait between the trigger and the motion (shown as nothing while tells are off).
+func pre_motion_time() -> float:
+	return maxf(shake_time, 0.0)

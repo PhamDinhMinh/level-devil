@@ -44,12 +44,16 @@ func _restore() -> void:
 	shape.set_deferred("disabled", false)
 
 
-func _on_trigger(_player: Player) -> void:
-	_cue("creak")
+func _on_trigger(player: Player) -> void:
 	var t := _tween()
-	for i in blink_count:
-		t.tween_property(_vis, "modulate:a", 0.25, maxf(blink_time, 0.1) / 2.0)
-		t.tween_property(_vis, "modulate:a", 1.0, maxf(blink_time, 0.1) / 2.0)
+	_announce_before("creak", player)
+	if tells():
+		for i in blink_count:
+			t.tween_property(_vis, "modulate:a", 0.25, maxf(blink_time, 0.1) / 2.0)
+			t.tween_property(_vis, "modulate:a", 1.0, maxf(blink_time, 0.1) / 2.0)
+	elif blink_count > 0:
+		t.tween_interval(blink_count * maxf(blink_time, 0.1))   # VTC: the blink's time, no blink
+	_announce_after(t, "creak", player)
 	t.tween_callback(func() -> void:
 		_vis.visible = false
 		shape.set_deferred("disabled", true)
@@ -68,3 +72,8 @@ func is_solid() -> bool:
 
 func solid_rects() -> Array[Rect2]:
 	return [Rect2(platform_rect.position + position, platform_rect.size)]
+
+
+## VTC: the wait between the trigger and the motion (shown as nothing while tells are off).
+func pre_motion_time() -> float:
+	return blink_count * maxf(blink_time, 0.1)

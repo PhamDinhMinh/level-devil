@@ -322,3 +322,200 @@ func test_collapsing_floor_shows_nothing_before_it_drops() -> void:
 		await frames(2)
 	check(checked >= 6, "every collapsing floor with a wait is covered (%d)" % checked)
 	Game.art_style = &"bright_hills"
+
+
+## ---- VTC shared regression (2026-12-15): the wait between TRIGGERED and the motion ----------------
+## A trap's look: every CanvasItem under it (place, visibility, colour, alpha) plus BlockVisual cracks.
+func _look(n: Node) -> Array:
+	var out := []
+	var items: Array = [n]
+	items.append_array(n.find_children("*", "CanvasItem", true, false))
+	for c in items:
+		if not c is CanvasItem:
+			continue
+		var ci := c as CanvasItem
+		var gp := (ci as Node2D).global_position.snapped(Vector2(0.01, 0.01)) if ci is Node2D else Vector2.ZERO
+		out.append([str(n.get_path_to(ci)), gp, ci.is_visible_in_tree(), ci.modulate, ci.self_modulate,
+			(ci as BlockVisual).cracks if ci is BlockVisual else false])
+	return out
+
+
+## Its physical state: bodies (place, layer), shapes (disabled) and hazards (active).
+func _phys(n: Node) -> Array:
+	var out := []
+	for c in n.find_children("*", "", true, false):
+		if c is CollisionObject2D:
+			out.append([str(n.get_path_to(c)), (c as Node2D).global_position.snapped(Vector2(0.01, 0.01)), (c as CollisionObject2D).collision_layer])
+		elif c is CollisionShape2D:
+			out.append([str(n.get_path_to(c)), (c as CollisionShape2D).disabled])
+		elif c is Hazard:
+			out.append([str(n.get_path_to(c)), (c as Hazard).active])
+	return out
+
+
+func _sounds() -> int:
+	var n := 0
+	for k in Audio.played_count:
+		n += int(Audio.played_count[k])
+	return n
+
+
+## Every produced stage, every trap with a wait (trigger_delay and/or pre_motion_time): fired alone
+## (the other traps disabled), half-way through each wait it must look, sound and act exactly as at
+## rest — no wobble, blink, colour or alpha change, cracks, cue or physical change. New levels are
+## covered as soon as their LevelDef exists (all 200 levels).
+func test_hidden_traps_show_and_play_nothing_while_they_wait() -> void:
+	var checked := 0
+	for e: Array in _produced():
+		var tag: String = e[0]
+		var s := await add_stage(e[1])
+		if not _in_scope(s):
+			s.queue_free()
+			await frames(2)
+			continue
+		s.player.input_enabled = false
+		var traps := s.traps()
+		for x in traps:
+			if x.trigger_delay + x.pre_motion_time() < 0.05:
+				continue
+			s.reset_stage()
+			await frames(3)
+			var was := {}
+			for o in traps:
+				if o != x:
+					was[o] = o.enabled
+					o.enabled = false
+			var look0 := _look(x)
+			var phys0 := _phys(x)
+			var snd0 := _sounds()
+			x.fire(null)
+			if x.state != TrapBase.State.BEFORE:
+				checked += 1
+				var marks: Array[float] = []
+				if x.trigger_delay >= 0.05:
+					marks.append(x.trigger_delay * 0.5)
+				if x.pre_motion_time() >= 0.05:
+					marks.append(x.trigger_delay + x.pre_motion_time() * 0.5)
+				var at := 0.0
+				for m in marks:
+					await seconds(m - at)
+					at = m
+					var what := "%s %s at +%.2f s" % [tag, x.name, m]
+					check(_look(x) == look0, "%s: looks exactly as at rest (no wobble, blink, colour, cracks)" % what)
+					check(_phys(x) == phys0, "%s: nothing physical changed yet" % what)
+					eq(_sounds(), snd0, "%s: no sound yet" % what)
+					if SunsetMint.active():
+						var d := _diff(s, _paint(s, false), _paint(s, true))
+						eq(int(d.get(String(x.name), 0)), 0, "%s: pixel-identical to plain terrain %s" % [what, JSON.stringify(d)])
+			for o in was:
+				o.enabled = was[o]
+			s.reset_stage()
+			await frames(3)
+		s.queue_free()
+		await frames(2)
+	check(checked >= 10, "traps with a wait covered (%d)" % checked)
+	Game.art_style = &"bright_hills"
+
+
+## Each trap kind that can wait before it moves, in a fixture (most are unused by today's stages):
+## with tells off the wait shows and plays nothing and the motion starts when it always did; with
+## the legacy tells on, the same probe sees the tell (so the probe is real).
+func _kind_fixtures() -> Array:
+	var cf := CollapsingFloor.new()
+	cf.name = "CF"
+	cf.segment_rect = Rect2(600, 288, 96, 96)
+	cf.trigger_rect = Rect2()
+	cf.shake_time = 0.3
+	var fb := FallingBlock.new()
+	fb.name = "FB"
+	fb.block_rect = Rect2(300, 96, 48, 48)
+	fb.land_y = 288.0
+	fb.shake_time = 0.3
+	var nf := NervousFloor.new()
+	nf.name = "NF"
+	nf.tile_rect = Rect2(800, 288, 48, 96)
+	nf.trigger_rect = Rect2()
+	nf.wobble_time = 0.3
+	nf.drop = true
+	var hv := HiddenPlatform.new()
+	hv.name = "HV"
+	hv.platform_rect = Rect2(900, 200, 48, 24)
+	hv.reveal = HiddenPlatform.Reveal.ALWAYS
+	hv.action = HiddenPlatform.Action.VANISH
+	hv.wobble_time = 0.1
+	hv.blink_count = 2
+	hv.blink_time = 0.1
+	var hm := HiddenPlatform.new()
+	hm.name = "HM"
+	hm.platform_rect = Rect2(1000, 200, 48, 24)
+	hm.reveal = hv.reveal
+	hm.action = HiddenPlatform.Action.MOVE
+	hm.wobble_time = 0.3
+	var dp := DisappearingPlatform.new()
+	dp.name = "DP"
+	dp.platform_rect = Rect2(450, 200, 96, 24)
+	dp.blink_count = 3
+	dp.blink_time = 0.1
+	dp.gone_time = -1.0
+	var mb := MovingBlock.new()
+	mb.name = "MB"
+	mb.block_rect = Rect2(150, 150, 48, 24)
+	mb.steps = [{"to": Vector2(0, -48), "time": 0.2, "shake": 0.3}] as Array[Dictionary]
+	var sh := SlidingHazard.new()
+	sh.name = "SH"
+	sh.spikes_pos = Vector2(1100, 273)
+	sh.offset = Vector2(-48, 0)
+	sh.twitch_time = 0.3
+	return [[cf, 0.3], [fb, 0.3], [nf, 0.31], [hv, 0.3], [hm, 0.3], [dp, 0.3], [mb, 0.3], [sh, 0.3]]
+
+
+func test_every_trap_kind_waits_without_tells_and_keeps_its_timing() -> void:
+	for tells_on in [false, true]:
+		GameplayPolicy.pre_motion_tells = tells_on
+		var kinds := _kind_fixtures()
+		var nodes: Array = []
+		for k in kinds:
+			nodes.append(k[0])
+		var s := await _fixture_stage(nodes)
+		s.player.input_enabled = false
+		for k in kinds:
+			var x: TrapBase = k[0]
+			var wait: float = k[1]
+			s.reset_stage()
+			await frames(3)
+			var look0 := _look(x)
+			var phys0 := _phys(x)
+			var snd0 := _sounds()
+			x.fire(null)
+			await seconds(wait * 0.5)
+			var still := _look(x) == look0
+			if tells_on:
+				check(not still or _sounds() != snd0, "%s with legacy tells: the probe sees the tell" % x.name)
+			else:
+				check(still, "%s: no wobble, blink, alpha or cracks while it waits" % x.name)
+				eq(_sounds(), snd0, "%s: silent while it waits" % x.name)
+			if not tells_on:
+				check(_phys(x) == phys0, "%s: physically at rest half-way through its wait" % x.name)
+			await seconds(wait * 0.5 + 0.12)
+			check(_phys(x) != phys0 or _look(x) != look0, "%s (tells %s): it acts once the wait is over" % [x.name, tells_on])
+			if not tells_on:
+				check(_sounds() > snd0, "%s: its sound comes with the motion" % x.name)
+		s.queue_free()
+		await frames(2)
+	GameplayPolicy.pre_motion_tells = false
+
+
+func _fixture_stage(traps: Array) -> Stage:
+	var s := Stage.new()
+	s.spawn_point = Vector2(63, 288)
+	s.kill_y = 600.0
+	s.baseline_physics = true
+	var t := RectTerrain.new()
+	t.solids = [Rect2(0, 288, 1296, 96)] as Array[Rect2]
+	t.world_size = Vector2(1296, 720)
+	s.add_child(t)
+	for tr in traps:
+		s.add_child(tr)
+	world.add_child(s)
+	await frames(3)
+	return s

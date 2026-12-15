@@ -45,7 +45,7 @@ Các mục đã kiểm và không có lỗi:
    viền đáy vẫn nằm ở vị trí cũ. Không có bước kiểm tra nào trên board phát hiện loại lỗi này.
 
 **Cách chặn tái phát:**
-- Quy tắc giờ nằm trong engine. Cờ `GameplayPolicy.pre_drop_tells` mặc định tắt, nên mọi sàn sụt, ở bất kỳ level
+- Quy tắc giờ nằm trong engine. Cờ `GameplayPolicy.pre_motion_tells` mặc định tắt, nên mọi sàn sụt, ở bất kỳ level
   nào, đều chờ mà không vẽ gì.
 - Có thêm regression test (mục 5).
 - Có thêm mục kiểm tra trong checklist (mục 7).
@@ -127,7 +127,7 @@ Tất cả nằm trong `docs/screenshots/phase-4-2/vtc/`.
 
 - `traps/collapsing_floor.gd`: khoảng chờ trước khi rơi không vẽ gì; vết nứt và rung chỉ hiện khi cờ chính sách
   được bật.
-- `core/stage/gameplay_policy.gd`: thêm cờ `pre_drop_tells`, mặc định tắt.
+- `core/stage/gameplay_policy.gd`: thêm cờ `pre_motion_tells`, mặc định tắt.
 - `tests/suites/test_27_trap_look.gd`: thêm regression test.
 - `docs/GAMEPLAY_DESIGN_RULES.md` §3 mục 12 và `docs/templates/GATE_CHECKLISTS.md`: quy định bắt buộc cho
   200 Level / 1.000 Stage.
@@ -139,9 +139,66 @@ Tất cả nằm trong `docs/screenshots/phase-4-2/vtc/`.
 Không thay đổi gameplay, số lượng bẫy, trap logic, trigger, timing, độ khó, physics P-S2, camera REF, touch
 controls hay layout đã duyệt.
 
-## 10. Một điểm cần chủ dự án quyết định
+## 10. Một điểm cần chủ dự án quyết định (đã quyết, xem §11)
 
 Level 001–005 đã đóng băng. Ở **003·4**, các khối rơi từ trần (`falling_block`) vẫn rung ±2 px trong 0,15 s trước
 khi rơi. Hiệu ứng này không có sọc hay vết nứt, nhưng theo quy định mới thì đây là một "rung báo trước". Tôi **chưa
 sửa**, vì Level 001–005 phải giữ nguyên. Nếu bạn muốn, có thể áp dụng cùng cách xử lý: giữ nguyên khoảng chờ, bỏ
 rung.
+
+**Đã quyết (2026-12-15):** chủ dự án đồng ý bỏ rung của K1 và K2 ở 003·4. Khoảng chờ 0,15 s, trigger, tốc độ rơi,
+collision và layout giữ nguyên.
+
+## 11. Rà soát toàn bộ Trap Engine (vòng 2)
+
+Phạm vi: mọi script trong `traps/` và `core/traps/`, cả trạng thái IDLE, khoảng chờ giữa TRIGGERED và lúc bẫy
+thực sự chuyển động, và RESET.
+
+| Bẫy | Tín hiệu báo trước cũ | Đang dùng trong stage đã sản xuất? | Sau khi sửa |
+|---|---|---|---|
+| `collapsing_floor` | Vết nứt zigzag + rung ±2 px trong `shake_time` | Có: 6 sàn ở L006 (đã sửa ở vòng 1) | Chờ đúng `shake_time`, không vẽ gì |
+| `falling_block` | Rung ±2 px trong `shake_time` | **Có: 003·4 K1, K2 (0,15 s)** | Chờ đúng 0,15 s rồi rơi, không rung |
+| `nervous_floor` | Rung trong `wobble_time` | Không | Chờ, không rung |
+| `hidden_platform` | Rung; chế độ VANISH nhấp nháy | Không (thời gian chờ = 0) | Chờ đủ thời gian, không rung, không nháy |
+| `disappearing_platform` | Nhấp nháy độ trong suốt | Không | Chờ đủ thời gian, không đổi alpha |
+| `moving_block` (bước `shake`) | Rung | Không | Chờ, không rung |
+| `sliding_hazard` (`twitch`) | Giật nhẹ trước khi trượt | Không | Chờ, không giật |
+| Âm thanh `trap` / `creak` và biểu cảm ngạc nhiên của Nib | Phát ngay lúc trigger, trước khi bẫy chuyển động | Có, ở mọi bẫy có khoảng chờ | Phát đúng lúc bẫy chuyển động |
+| Dấu vết sau khi chết (memory marks) | — | Đã tắt từ trước | Không đổi |
+
+Giữ nguyên vì là cơ chế gameplay của bản gốc, không phải tín hiệu báo trước: lò xo, gai lộ thiên, khối đá
+di chuyển lộ thiên, cửa, và chính chuyển động của bẫy khi nó thật sự xảy ra.
+
+**Cách áp dụng ở cấp engine** (`core/traps/trap_base.gd`):
+- `GameplayPolicy.pre_motion_tells` (mặc định tắt) thay cho cờ cũ `pre_drop_tells`;
+- `_wobble_or_wait(tween, node, time)`: khi cờ tắt chỉ là khoảng chờ cùng độ dài, khi bật mới rung;
+- `_announce_before` / `_announce_after`: khi cờ tắt, âm báo và biểu cảm Nib được dời tới lúc chuyển động;
+- `pre_motion_time()`: mỗi loại bẫy khai báo khoảng chờ của mình để test dùng chung kiểm tra.
+
+Thời gian không đổi: mỗi khoảng chờ được thay bằng `tween_interval` có cùng độ dài, nên thời điểm bẫy chuyển động
+giữ nguyên.
+
+**Regression test dùng chung** (`tests/suites/test_27_trap_look.gd`):
+- `test_hidden_traps_show_and_play_nothing_while_they_wait`: duyệt mọi stage đã sản xuất, kích hoạt riêng từng
+  bẫy có khoảng chờ (`trigger_delay` + `pre_motion_time()` ≥ 0,05 s). Ở giữa mỗi phần của khoảng chờ, test kiểm
+  tra rằng hình ảnh (vị trí, hiển thị, modulate, vết nứt), collision, hazard và âm thanh không đổi, và ảnh chụp
+  khác 0 pixel. Hiện test bao phủ 23 bẫy và yêu cầu ít nhất 10.
+- `test_every_trap_kind_waits_without_tells_and_keeps_its_timing`: một fixture cho mỗi loại bẫy có khoảng chờ
+  (CF, FB, NF, HV, HM, DP, MB, SH). Khi cờ tắt: không đổi gì giữa khoảng chờ, im lặng, collision đứng yên, và sau
+  khoảng chờ thì bẫy hành động và âm thanh phát. Khi bật cờ: test thấy được tín hiệu, chứng tỏ test đủ nhạy.
+- Kiểm chứng ngược: bật tạm `pre_motion_tells` thì test quét báo lỗi đúng 8 bẫy: 003·4 K1, K2; 006·1 Lip;
+  006·4 Lip; 006·5 Stairs1, Stairs2, Stairs4, Top.
+
+Một loại bẫy mới có khoảng chờ phải khai báo `pre_motion_time()` và thêm một fixture vào `_kind_fixtures()`.
+
+**Targeted tests (vòng 2):**
+
+| Lần chạy | Kết quả |
+|---|---|
+| Suite 27, 30, 24 | 48 test, 661 check, 0 lỗi |
+| `--level=003` | 348 pass, 0 lỗi |
+| `--level=006` | 354 pass, 0 lỗi |
+| `--level=001`, `002`, `004`, `005` | 0 lỗi ở cả 4 level |
+| Validator | 6 level, 30 stage, 0 lỗi, 0 cảnh báo |
+
+Theo yêu cầu, vòng này không chạy full real-time hay soak.
