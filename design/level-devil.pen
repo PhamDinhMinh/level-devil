@@ -209226,7 +209226,7 @@
                                       "name": "Pillar (sinks) (SM terrain)",
                                       "clip": true,
                                       "width": 96,
-                                      "height": 48,
+                                      "height": 66,
                                       "layout": "none",
                                       "children": [
                                         {
@@ -209237,7 +209237,7 @@
                                           "name": "body",
                                           "fill": "#1FB39C",
                                           "width": 96,
-                                          "height": 48
+                                          "height": 66
                                         },
                                         {
                                           "type": "rectangle",
@@ -210380,7 +210380,7 @@
                                       "name": "Pillar (sinks) (SM terrain)",
                                       "clip": true,
                                       "width": 96,
-                                      "height": 48,
+                                      "height": 66,
                                       "layout": "none",
                                       "children": [
                                         {
@@ -210391,7 +210391,7 @@
                                           "name": "body",
                                           "fill": "#1FB39C",
                                           "width": 96,
-                                          "height": 48
+                                          "height": 66
                                         },
                                         {
                                           "type": "rectangle",
@@ -211369,7 +211369,7 @@
                                       "name": "Pillar (sinks) (SM terrain)",
                                       "clip": true,
                                       "width": 96,
-                                      "height": 48,
+                                      "height": 66,
                                       "layout": "none",
                                       "children": [
                                         {
@@ -211380,7 +211380,7 @@
                                           "name": "body",
                                           "fill": "#1FB39C",
                                           "width": 96,
-                                          "height": 48
+                                          "height": 66
                                         },
                                         {
                                           "type": "rectangle",
@@ -237855,6 +237855,72 @@
                                       "height": 39
                                     },
                                     {
+                                      "type": "frame",
+                                      "id": "WDL7M",
+                                      "x": 1112,
+                                      "y": 189,
+                                      "name": "Roof block (trap, joined to the roof)",
+                                      "clip": true,
+                                      "width": 48,
+                                      "height": 51,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "hhMuF",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "body",
+                                          "fill": "#1FB39C",
+                                          "width": 48,
+                                          "height": 51
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "tA7S1",
+                                          "x": 27,
+                                          "y": 42,
+                                          "name": "px light",
+                                          "enabled": false,
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "AT0vu",
+                                          "x": 20,
+                                          "y": 105,
+                                          "name": "px dark",
+                                          "enabled": false,
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "tMSsV",
+                                          "x": 12,
+                                          "y": 171,
+                                          "name": "px dark",
+                                          "enabled": false,
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "K8DpT",
+                                          "x": 0,
+                                          "y": 48,
+                                          "name": "bottom edge",
+                                          "fill": "#13897C",
+                                          "width": 48,
+                                          "height": 3
+                                        }
+                                      ]
+                                    },
+                                    {
                                       "id": "S5sLH",
                                       "type": "ref",
                                       "ref": "gyOHe",
@@ -239426,6 +239492,72 @@
                                       "height": 39
                                     },
                                     {
+                                      "type": "frame",
+                                      "id": "bnNHR",
+                                      "x": 1112,
+                                      "y": 189,
+                                      "name": "Roof block (trap, joined to the roof)",
+                                      "clip": true,
+                                      "width": 48,
+                                      "height": 51,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "r6fzr",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "body",
+                                          "fill": "#1FB39C",
+                                          "width": 48,
+                                          "height": 51
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "jhWaM",
+                                          "x": 27,
+                                          "y": 42,
+                                          "name": "px light",
+                                          "enabled": false,
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "ibi6E",
+                                          "x": 20,
+                                          "y": 105,
+                                          "name": "px dark",
+                                          "enabled": false,
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "XI5Mg",
+                                          "x": 12,
+                                          "y": 171,
+                                          "name": "px dark",
+                                          "enabled": false,
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "oZd55",
+                                          "x": 0,
+                                          "y": 48,
+                                          "name": "bottom edge",
+                                          "fill": "#13897C",
+                                          "width": 48,
+                                          "height": 3
+                                        }
+                                      ]
+                                    },
+                                    {
                                       "id": "XDQDw",
                                       "type": "ref",
                                       "ref": "gyOHe",
@@ -240781,37 +240913,6 @@
                                       ]
                                     },
                                     {
-                                      "type": "rectangle",
-                                      "cornerRadius": 3,
-                                      "id": "isTgf",
-                                      "x": 1112,
-                                      "y": 300,
-                                      "name": "Falling block",
-                                      "fill": "#2B2233",
-                                      "width": 48,
-                                      "height": 48
-                                    },
-                                    {
-                                      "type": "rectangle",
-                                      "id": "S8F6OG",
-                                      "x": 1121,
-                                      "y": 309,
-                                      "name": "Rivet",
-                                      "fill": "#C8FFEA",
-                                      "width": 6,
-                                      "height": 6
-                                    },
-                                    {
-                                      "type": "rectangle",
-                                      "id": "KKY9L",
-                                      "x": 1145,
-                                      "y": 309,
-                                      "name": "Rivet",
-                                      "fill": "#C8FFEA",
-                                      "width": 6,
-                                      "height": 6
-                                    },
-                                    {
                                       "type": "path",
                                       "id": "SNpj8",
                                       "x": 200,
@@ -241204,6 +241305,99 @@
                                       "y": 441,
                                       "width": 30,
                                       "height": 39
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "CLdWZ",
+                                      "x": 1112,
+                                      "y": 300,
+                                      "name": "Roof block falling (own block)",
+                                      "clip": true,
+                                      "width": 48,
+                                      "height": 48,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "be0FK",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "body",
+                                          "fill": "#1FB39C",
+                                          "width": 48,
+                                          "height": 48
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "afi53",
+                                          "x": 21,
+                                          "y": 180,
+                                          "name": "px dark",
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "Z9U7O6",
+                                          "x": 78,
+                                          "y": 185,
+                                          "name": "px light",
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "oqGTS",
+                                          "x": 68,
+                                          "y": 232,
+                                          "name": "px light",
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "DwQR2",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "surface",
+                                          "fill": "#C8FFEA",
+                                          "width": 48,
+                                          "height": 9
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "Wz3vK",
+                                          "x": 0,
+                                          "y": 9,
+                                          "name": "edge",
+                                          "fill": "#13897C",
+                                          "width": 48,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "ActVz",
+                                          "x": 16,
+                                          "y": 9,
+                                          "name": "surface notch",
+                                          "fill": "#C8FFEA",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "F5sHAQ",
+                                          "x": 0,
+                                          "y": 45,
+                                          "name": "bottom edge",
+                                          "fill": "#13897C",
+                                          "width": 48,
+                                          "height": 3
+                                        }
+                                      ]
                                     },
                                     {
                                       "id": "zAQCe",
@@ -242553,37 +242747,6 @@
                                       ]
                                     },
                                     {
-                                      "type": "rectangle",
-                                      "cornerRadius": 3,
-                                      "id": "IjjcK",
-                                      "x": 1112,
-                                      "y": 384,
-                                      "name": "Falling block (landed)",
-                                      "fill": "#2B2233",
-                                      "width": 48,
-                                      "height": 48
-                                    },
-                                    {
-                                      "type": "rectangle",
-                                      "id": "Nt7Yr",
-                                      "x": 1121,
-                                      "y": 393,
-                                      "name": "Rivet",
-                                      "fill": "#C8FFEA",
-                                      "width": 6,
-                                      "height": 6
-                                    },
-                                    {
-                                      "type": "rectangle",
-                                      "id": "D7Nfg",
-                                      "x": 1145,
-                                      "y": 393,
-                                      "name": "Rivet",
-                                      "fill": "#C8FFEA",
-                                      "width": 6,
-                                      "height": 6
-                                    },
-                                    {
                                       "type": "path",
                                       "id": "JB3EL",
                                       "x": 200,
@@ -243146,6 +243309,99 @@
                                       "y": 345,
                                       "width": 30,
                                       "height": 39
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "ST5Z7",
+                                      "x": 1112,
+                                      "y": 384,
+                                      "name": "Roof block landed = the step",
+                                      "clip": true,
+                                      "width": 48,
+                                      "height": 48,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "ySWk7",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "body",
+                                          "fill": "#1FB39C",
+                                          "width": 48,
+                                          "height": 48
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "lYSHV",
+                                          "x": 21,
+                                          "y": 180,
+                                          "name": "px dark",
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "F4NTzt",
+                                          "x": 78,
+                                          "y": 185,
+                                          "name": "px light",
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "iHOKs",
+                                          "x": 68,
+                                          "y": 232,
+                                          "name": "px light",
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "CC4VZ",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "surface",
+                                          "fill": "#C8FFEA",
+                                          "width": 48,
+                                          "height": 9
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "fR62V",
+                                          "x": 0,
+                                          "y": 9,
+                                          "name": "edge",
+                                          "fill": "#13897C",
+                                          "width": 48,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "qK1PZ",
+                                          "x": 16,
+                                          "y": 9,
+                                          "name": "surface notch",
+                                          "fill": "#C8FFEA",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "BHgbv",
+                                          "x": 0,
+                                          "y": 45,
+                                          "name": "bottom edge",
+                                          "fill": "#13897C",
+                                          "width": 48,
+                                          "height": 3
+                                        }
+                                      ]
                                     },
                                     {
                                       "id": "tmG3Z",
@@ -268191,7 +268447,7 @@
                                       "name": "Roof stub (SM terrain)",
                                       "clip": true,
                                       "width": 48,
-                                      "height": 240,
+                                      "height": 252,
                                       "layout": "none",
                                       "children": [
                                         {
@@ -268202,7 +268458,7 @@
                                           "name": "body",
                                           "fill": "#1FB39C",
                                           "width": 48,
-                                          "height": 240
+                                          "height": 252
                                         },
                                         {
                                           "type": "rectangle",
@@ -268238,7 +268494,7 @@
                                           "type": "rectangle",
                                           "id": "tpT4W",
                                           "x": 0,
-                                          "y": 237,
+                                          "y": 249,
                                           "name": "bottom edge",
                                           "fill": "#13897C",
                                           "width": 48,
@@ -268254,7 +268510,7 @@
                                       "name": "Roof stub (SM terrain)",
                                       "clip": true,
                                       "width": 48,
-                                      "height": 240,
+                                      "height": 252,
                                       "layout": "none",
                                       "children": [
                                         {
@@ -268265,7 +268521,7 @@
                                           "name": "body",
                                           "fill": "#1FB39C",
                                           "width": 48,
-                                          "height": 240
+                                          "height": 252
                                         },
                                         {
                                           "type": "rectangle",
@@ -268281,7 +268537,7 @@
                                           "type": "rectangle",
                                           "id": "j78JVn",
                                           "x": 0,
-                                          "y": 237,
+                                          "y": 249,
                                           "name": "bottom edge",
                                           "fill": "#13897C",
                                           "width": 48,
@@ -268293,7 +268549,7 @@
                                       "type": "path",
                                       "id": "zXnRb",
                                       "x": 632,
-                                      "y": 240,
+                                      "y": 252,
                                       "name": "Spikes (official 15 pt)",
                                       "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                                       "viewBox": [
@@ -268310,7 +268566,7 @@
                                       "type": "path",
                                       "id": "XVdUy",
                                       "x": 656,
-                                      "y": 240,
+                                      "y": 252,
                                       "name": "Spikes (official 15 pt)",
                                       "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                                       "viewBox": [
@@ -268327,7 +268583,7 @@
                                       "type": "path",
                                       "id": "k8CC8K",
                                       "x": 896,
-                                      "y": 240,
+                                      "y": 252,
                                       "name": "Spikes (official 15 pt)",
                                       "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                                       "viewBox": [
@@ -268344,7 +268600,7 @@
                                       "type": "path",
                                       "id": "B5Mwx",
                                       "x": 920,
-                                      "y": 240,
+                                      "y": 252,
                                       "name": "Spikes (official 15 pt)",
                                       "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                                       "viewBox": [
@@ -268828,7 +269084,7 @@
                                       "name": "Roof stub (SM terrain)",
                                       "clip": true,
                                       "width": 48,
-                                      "height": 240,
+                                      "height": 252,
                                       "layout": "none",
                                       "children": [
                                         {
@@ -268839,7 +269095,7 @@
                                           "name": "body",
                                           "fill": "#1FB39C",
                                           "width": 48,
-                                          "height": 240
+                                          "height": 252
                                         },
                                         {
                                           "type": "rectangle",
@@ -268875,7 +269131,7 @@
                                           "type": "rectangle",
                                           "id": "pu9NJ",
                                           "x": 0,
-                                          "y": 237,
+                                          "y": 249,
                                           "name": "bottom edge",
                                           "fill": "#13897C",
                                           "width": 48,
@@ -268891,7 +269147,7 @@
                                       "name": "Roof stub (SM terrain)",
                                       "clip": true,
                                       "width": 48,
-                                      "height": 240,
+                                      "height": 252,
                                       "layout": "none",
                                       "children": [
                                         {
@@ -268902,7 +269158,7 @@
                                           "name": "body",
                                           "fill": "#1FB39C",
                                           "width": 48,
-                                          "height": 240
+                                          "height": 252
                                         },
                                         {
                                           "type": "rectangle",
@@ -268918,7 +269174,7 @@
                                           "type": "rectangle",
                                           "id": "x94UUI",
                                           "x": 0,
-                                          "y": 237,
+                                          "y": 249,
                                           "name": "bottom edge",
                                           "fill": "#13897C",
                                           "width": 48,
@@ -268961,7 +269217,7 @@
                                       "type": "path",
                                       "id": "PZ4yZ",
                                       "x": 632,
-                                      "y": 240,
+                                      "y": 252,
                                       "name": "Spikes (official 15 pt)",
                                       "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                                       "viewBox": [
@@ -268978,7 +269234,7 @@
                                       "type": "path",
                                       "id": "HLtuN",
                                       "x": 656,
-                                      "y": 240,
+                                      "y": 252,
                                       "name": "Spikes (official 15 pt)",
                                       "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                                       "viewBox": [
@@ -268995,7 +269251,7 @@
                                       "type": "path",
                                       "id": "LKwgA",
                                       "x": 896,
-                                      "y": 240,
+                                      "y": 252,
                                       "name": "Spikes (official 15 pt)",
                                       "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                                       "viewBox": [
@@ -269012,7 +269268,7 @@
                                       "type": "path",
                                       "id": "Q1f5XH",
                                       "x": 920,
-                                      "y": 240,
+                                      "y": 252,
                                       "name": "Spikes (official 15 pt)",
                                       "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                                       "viewBox": [
@@ -269567,7 +269823,7 @@
                                       "name": "Roof stub (SM terrain)",
                                       "clip": true,
                                       "width": 48,
-                                      "height": 240,
+                                      "height": 252,
                                       "layout": "none",
                                       "children": [
                                         {
@@ -269578,7 +269834,7 @@
                                           "name": "body",
                                           "fill": "#1FB39C",
                                           "width": 48,
-                                          "height": 240
+                                          "height": 252
                                         },
                                         {
                                           "type": "rectangle",
@@ -269594,7 +269850,7 @@
                                           "type": "rectangle",
                                           "id": "y8ESI",
                                           "x": 0,
-                                          "y": 237,
+                                          "y": 249,
                                           "name": "bottom edge",
                                           "fill": "#13897C",
                                           "width": 48,
@@ -269671,7 +269927,7 @@
                                       "type": "path",
                                       "id": "t9LOas",
                                       "x": 896,
-                                      "y": 240,
+                                      "y": 252,
                                       "name": "Spikes (official 15 pt)",
                                       "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                                       "viewBox": [
@@ -269688,7 +269944,7 @@
                                       "type": "path",
                                       "id": "XEmX8",
                                       "x": 920,
-                                      "y": 240,
+                                      "y": 252,
                                       "name": "Spikes (official 15 pt)",
                                       "geometry": "M0 0h8v1h-8z m1 1h6v1h-6z m1 1h4v1h-4z m1 1h2v2h-2z",
                                       "viewBox": [
@@ -269721,6 +269977,72 @@
                                       "width": 30,
                                       "height": 39,
                                       "flipX": true
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "E1Gx4",
+                                      "x": 632,
+                                      "y": 388,
+                                      "name": "Cluster stub piece (falls with the teeth)",
+                                      "clip": true,
+                                      "width": 48,
+                                      "height": 12,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "wCs1L",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "body",
+                                          "fill": "#1FB39C",
+                                          "width": 48,
+                                          "height": 12
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "q2GOkZ",
+                                          "x": 27,
+                                          "y": 42,
+                                          "name": "px light",
+                                          "enabled": false,
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "N72xJ",
+                                          "x": 20,
+                                          "y": 105,
+                                          "name": "px dark",
+                                          "enabled": false,
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "uGWT1",
+                                          "x": 12,
+                                          "y": 171,
+                                          "name": "px dark",
+                                          "enabled": false,
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "hcoWR",
+                                          "x": 0,
+                                          "y": 9,
+                                          "name": "bottom edge",
+                                          "fill": "#13897C",
+                                          "width": 48,
+                                          "height": 3
+                                        }
+                                      ]
                                     },
                                     {
                                       "id": "E5Pp3",
@@ -270389,6 +270711,138 @@
                                       "y": 381,
                                       "width": 30,
                                       "height": 39
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "mbwrE",
+                                      "x": 632,
+                                      "y": 688,
+                                      "name": "Cluster stub piece (falls with the teeth)",
+                                      "clip": true,
+                                      "width": 48,
+                                      "height": 12,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "fOXWY",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "body",
+                                          "fill": "#1FB39C",
+                                          "width": 48,
+                                          "height": 12
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "S4nHH8",
+                                          "x": 27,
+                                          "y": 42,
+                                          "name": "px light",
+                                          "enabled": false,
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "oYswk",
+                                          "x": 20,
+                                          "y": 105,
+                                          "name": "px dark",
+                                          "enabled": false,
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "A5JCL",
+                                          "x": 12,
+                                          "y": 171,
+                                          "name": "px dark",
+                                          "enabled": false,
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "msj7b",
+                                          "x": 0,
+                                          "y": 9,
+                                          "name": "bottom edge",
+                                          "fill": "#13897C",
+                                          "width": 48,
+                                          "height": 3
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "Rfd9G",
+                                      "x": 896,
+                                      "y": 688,
+                                      "name": "Cluster stub piece (falls with the teeth)",
+                                      "clip": true,
+                                      "width": 48,
+                                      "height": 12,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "HIVdP",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "body",
+                                          "fill": "#1FB39C",
+                                          "width": 48,
+                                          "height": 12
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "YZjhq",
+                                          "x": 27,
+                                          "y": 42,
+                                          "name": "px light",
+                                          "enabled": false,
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "W2AlS",
+                                          "x": 20,
+                                          "y": 105,
+                                          "name": "px dark",
+                                          "enabled": false,
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "OoWKS",
+                                          "x": 12,
+                                          "y": 171,
+                                          "name": "px dark",
+                                          "enabled": false,
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "vuUZW",
+                                          "x": 0,
+                                          "y": 9,
+                                          "name": "bottom edge",
+                                          "fill": "#13897C",
+                                          "width": 48,
+                                          "height": 3
+                                        }
+                                      ]
                                     },
                                     {
                                       "id": "zYckV",
@@ -272103,17 +272557,6 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "cornerRadius": 3,
-                                      "id": "PU8Q8",
-                                      "x": 1352,
-                                      "y": 0,
-                                      "name": "Closing wall",
-                                      "fill": "#2B2233",
-                                      "width": 48,
-                                      "height": 576
-                                    },
-                                    {
-                                      "type": "rectangle",
                                       "id": "nCGqy",
                                       "x": 1361,
                                       "y": 9,
@@ -272186,6 +272629,70 @@
                                       "width": 30,
                                       "height": 39,
                                       "flipX": true
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "gsGXe",
+                                      "x": 1352,
+                                      "y": 0,
+                                      "name": "Closing wall (trap, joined to the floor)",
+                                      "clip": true,
+                                      "width": 48,
+                                      "height": 594,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "GP7TX",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "body",
+                                          "fill": "#1FB39C",
+                                          "width": 48,
+                                          "height": 594
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "VrQzd",
+                                          "x": 27,
+                                          "y": 42,
+                                          "name": "px light",
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "DJjxO",
+                                          "x": 20,
+                                          "y": 105,
+                                          "name": "px dark",
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "GkQmL",
+                                          "x": 12,
+                                          "y": 171,
+                                          "name": "px dark",
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "IWBT4",
+                                          "x": 0,
+                                          "y": 249,
+                                          "name": "bottom edge",
+                                          "enabled": false,
+                                          "fill": "#13897C",
+                                          "width": 48,
+                                          "height": 3
+                                        }
+                                      ]
                                     },
                                     {
                                       "id": "v7kX1",
@@ -272809,17 +273316,6 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "cornerRadius": 3,
-                                      "id": "B6ZHlf",
-                                      "x": 992,
-                                      "y": 0,
-                                      "name": "Closing wall",
-                                      "fill": "#2B2233",
-                                      "width": 48,
-                                      "height": 576
-                                    },
-                                    {
-                                      "type": "rectangle",
                                       "id": "OlKQH",
                                       "x": 1001,
                                       "y": 9,
@@ -272892,6 +273388,69 @@
                                       "width": 30,
                                       "height": 39,
                                       "flipX": true
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "ntWWu",
+                                      "x": 992,
+                                      "y": 0,
+                                      "name": "Closing wall (moving: own block)",
+                                      "clip": true,
+                                      "width": 48,
+                                      "height": 576,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "g48ng",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "body",
+                                          "fill": "#1FB39C",
+                                          "width": 48,
+                                          "height": 576
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "oxhQ5",
+                                          "x": 27,
+                                          "y": 42,
+                                          "name": "px light",
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "w39Uc",
+                                          "x": 20,
+                                          "y": 105,
+                                          "name": "px dark",
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "YUPRm",
+                                          "x": 12,
+                                          "y": 171,
+                                          "name": "px dark",
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "TzNFw",
+                                          "x": 0,
+                                          "y": 573,
+                                          "name": "bottom edge",
+                                          "fill": "#13897C",
+                                          "width": 48,
+                                          "height": 3
+                                        }
+                                      ]
                                     },
                                     {
                                       "id": "vKHus",
@@ -273523,17 +274082,6 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "cornerRadius": 3,
-                                      "id": "r9phHA",
-                                      "x": 584,
-                                      "y": 0,
-                                      "name": "Closing wall",
-                                      "fill": "#2B2233",
-                                      "width": 48,
-                                      "height": 576
-                                    },
-                                    {
-                                      "type": "rectangle",
                                       "id": "LY3EI",
                                       "x": 593,
                                       "y": 9,
@@ -273551,17 +274099,6 @@
                                       "fill": "#C8FFEA",
                                       "width": 6,
                                       "height": 6
-                                    },
-                                    {
-                                      "type": "rectangle",
-                                      "cornerRadius": 3,
-                                      "id": "v75qap",
-                                      "x": 392,
-                                      "y": 480,
-                                      "name": "Pillar",
-                                      "fill": "#2B2233",
-                                      "width": 48,
-                                      "height": 96
                                     },
                                     {
                                       "type": "rectangle",
@@ -273637,6 +274174,152 @@
                                       "width": 30,
                                       "height": 39,
                                       "flipX": true
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "xKBtZ",
+                                      "x": 584,
+                                      "y": 0,
+                                      "name": "Closing wall (moving: own block)",
+                                      "clip": true,
+                                      "width": 48,
+                                      "height": 576,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "hBqu6",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "body",
+                                          "fill": "#1FB39C",
+                                          "width": 48,
+                                          "height": 576
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "H3Q4dP",
+                                          "x": 27,
+                                          "y": 42,
+                                          "name": "px light",
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "zlEn7",
+                                          "x": 20,
+                                          "y": 105,
+                                          "name": "px dark",
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "VgY6w",
+                                          "x": 12,
+                                          "y": 171,
+                                          "name": "px dark",
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "LSYJQ",
+                                          "x": 0,
+                                          "y": 573,
+                                          "name": "bottom edge",
+                                          "fill": "#13897C",
+                                          "width": 48,
+                                          "height": 3
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "tn2Of",
+                                      "x": 392,
+                                      "y": 480,
+                                      "name": "Pillar (risen: terrain look)",
+                                      "clip": true,
+                                      "width": 48,
+                                      "height": 96,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "eJVMX",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "body",
+                                          "fill": "#1FB39C",
+                                          "width": 48,
+                                          "height": 96
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "I1W0X5",
+                                          "x": 21,
+                                          "y": 180,
+                                          "name": "px dark",
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "JGYhy",
+                                          "x": 78,
+                                          "y": 185,
+                                          "name": "px light",
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "V17eG",
+                                          "x": 68,
+                                          "y": 232,
+                                          "name": "px light",
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "vO5hb",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "surface",
+                                          "fill": "#C8FFEA",
+                                          "width": 48,
+                                          "height": 9
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "dCb9l",
+                                          "x": 0,
+                                          "y": 9,
+                                          "name": "edge",
+                                          "fill": "#13897C",
+                                          "width": 48,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "eBPam",
+                                          "x": 16,
+                                          "y": 9,
+                                          "name": "surface notch",
+                                          "fill": "#C8FFEA",
+                                          "width": 6,
+                                          "height": 6
+                                        }
+                                      ]
                                     },
                                     {
                                       "id": "ccZ2O",
@@ -274260,17 +274943,6 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "cornerRadius": 3,
-                                      "id": "fXsdE",
-                                      "x": 584,
-                                      "y": 0,
-                                      "name": "Closing wall",
-                                      "fill": "#2B2233",
-                                      "width": 48,
-                                      "height": 576
-                                    },
-                                    {
-                                      "type": "rectangle",
                                       "id": "Alned",
                                       "x": 593,
                                       "y": 9,
@@ -274288,17 +274960,6 @@
                                       "fill": "#C8FFEA",
                                       "width": 6,
                                       "height": 6
-                                    },
-                                    {
-                                      "type": "rectangle",
-                                      "cornerRadius": 3,
-                                      "id": "FacNx",
-                                      "x": 392,
-                                      "y": 540,
-                                      "name": "Pillar (sinking)",
-                                      "fill": "#2B2233",
-                                      "width": 48,
-                                      "height": 36
                                     },
                                     {
                                       "type": "rectangle",
@@ -274374,6 +275035,152 @@
                                       "width": 30,
                                       "height": 39,
                                       "flipX": true
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "LSjcv",
+                                      "x": 584,
+                                      "y": 0,
+                                      "name": "Closing wall (moving: own block)",
+                                      "clip": true,
+                                      "width": 48,
+                                      "height": 576,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "V0HWJr",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "body",
+                                          "fill": "#1FB39C",
+                                          "width": 48,
+                                          "height": 576
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "sCsAx",
+                                          "x": 27,
+                                          "y": 42,
+                                          "name": "px light",
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "GJU5L",
+                                          "x": 20,
+                                          "y": 105,
+                                          "name": "px dark",
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "j0SxO",
+                                          "x": 12,
+                                          "y": 171,
+                                          "name": "px dark",
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "M0yN9",
+                                          "x": 0,
+                                          "y": 573,
+                                          "name": "bottom edge",
+                                          "fill": "#13897C",
+                                          "width": 48,
+                                          "height": 3
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "Nz4pr",
+                                      "x": 392,
+                                      "y": 540,
+                                      "name": "Pillar sinking (terrain look)",
+                                      "clip": true,
+                                      "width": 48,
+                                      "height": 36,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "igReN",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "body",
+                                          "fill": "#1FB39C",
+                                          "width": 48,
+                                          "height": 36
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "zzmfw",
+                                          "x": 21,
+                                          "y": 180,
+                                          "name": "px dark",
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "BvWAI",
+                                          "x": 78,
+                                          "y": 185,
+                                          "name": "px light",
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "xIT8p",
+                                          "x": 68,
+                                          "y": 232,
+                                          "name": "px light",
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "f0XrZ",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "surface",
+                                          "fill": "#C8FFEA",
+                                          "width": 48,
+                                          "height": 9
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "l6bMt",
+                                          "x": 0,
+                                          "y": 9,
+                                          "name": "edge",
+                                          "fill": "#13897C",
+                                          "width": 48,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "JopvD",
+                                          "x": 16,
+                                          "y": 9,
+                                          "name": "surface notch",
+                                          "fill": "#C8FFEA",
+                                          "width": 6,
+                                          "height": 6
+                                        }
+                                      ]
                                     },
                                     {
                                       "id": "Izj6O",
@@ -286546,17 +287353,6 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "cornerRadius": 3,
-                                      "id": "N08wu",
-                                      "x": 824,
-                                      "y": 420,
-                                      "name": "Roof slab (hidden until it falls)",
-                                      "fill": "#2B2233",
-                                      "width": 192,
-                                      "height": 156
-                                    },
-                                    {
-                                      "type": "rectangle",
                                       "id": "Ke3Qz",
                                       "x": 833,
                                       "y": 429,
@@ -286714,6 +287510,99 @@
                                       "y": 521,
                                       "width": 30,
                                       "height": 39
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "g8RIB9",
+                                      "x": 824,
+                                      "y": 552,
+                                      "name": "Roof slab dropped (own block, terrain look)",
+                                      "clip": true,
+                                      "width": 192,
+                                      "height": 24,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "t3chfO",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "body",
+                                          "fill": "#1FB39C",
+                                          "width": 192,
+                                          "height": 24
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "SxgLi",
+                                          "x": 21,
+                                          "y": 180,
+                                          "name": "px dark",
+                                          "fill": "#17A08C",
+                                          "width": 12,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "Fd812",
+                                          "x": 78,
+                                          "y": 185,
+                                          "name": "px light",
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "M1V8uD",
+                                          "x": 68,
+                                          "y": 232,
+                                          "name": "px light",
+                                          "fill": "#3FC6AF",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "CcpSy",
+                                          "x": 0,
+                                          "y": 0,
+                                          "name": "surface",
+                                          "fill": "#C8FFEA",
+                                          "width": 192,
+                                          "height": 9
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "JWQBW",
+                                          "x": 0,
+                                          "y": 9,
+                                          "name": "edge",
+                                          "fill": "#13897C",
+                                          "width": 192,
+                                          "height": 3
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "v2AJZ",
+                                          "x": 16,
+                                          "y": 9,
+                                          "name": "surface notch",
+                                          "fill": "#C8FFEA",
+                                          "width": 6,
+                                          "height": 6
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "KLOQh",
+                                          "x": 0,
+                                          "y": 21,
+                                          "name": "bottom edge",
+                                          "fill": "#13897C",
+                                          "width": 192,
+                                          "height": 3
+                                        }
+                                      ]
                                     },
                                     {
                                       "id": "a1KNl",
