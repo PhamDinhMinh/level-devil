@@ -110,7 +110,7 @@ static func notch_rects(x0: float, x1: float, top: float) -> Array[Rect2]:
 	return out
 
 
-static func draw_body(ci: CanvasItem, r: Rect2, min_y: float) -> void:
+static func draw_body(ci: Object, r: Rect2, min_y: float) -> void:
 	var v := r
 	if v.end.y > DOT_MAX_Y and v.position.y < DOT_MAX_Y:
 		v.size.y = DOT_MAX_Y - v.position.y
@@ -120,7 +120,7 @@ static func draw_body(ci: CanvasItem, r: Rect2, min_y: float) -> void:
 
 
 ## A walkable top from x0 to x1 at collision y `top`.
-static func draw_top(ci: CanvasItem, x0: float, x1: float, top: float) -> void:
+static func draw_top(ci: Object, x0: float, x1: float, top: float) -> void:
 	ci.draw_rect(Rect2(x0, top, x1 - x0, SURFACE_H), SURFACE)
 	ci.draw_rect(Rect2(x0, top + SURFACE_H, x1 - x0, EDGE_H), EDGE)
 	for n in notch_rects(x0, x1, top):
@@ -128,19 +128,19 @@ static func draw_top(ci: CanvasItem, x0: float, x1: float, top: float) -> void:
 
 
 ## The underside of a ceiling or shelf (bottom collision y `bottom`).
-static func draw_bottom_edge(ci: CanvasItem, x0: float, x1: float, bottom: float) -> void:
+static func draw_bottom_edge(ci: Object, x0: float, x1: float, bottom: float) -> void:
 	ci.draw_rect(Rect2(x0, bottom - EDGE_H, x1 - x0, EDGE_H), EDGE)
 
 
 ## One terrain-look block with an exposed top (moving / falling pieces, BlockVisual).
-static func draw_block(ci: CanvasItem, r: Rect2) -> void:
+static func draw_block(ci: Object, r: Rect2) -> void:
 	draw_body(ci, r, r.position.y + TOP_CLEAR)
 	if r.position.y > 0.5:
 		draw_top(ci, r.position.x, r.end.x, r.position.y)
 
 
 ## Honest moving platform: an ink block with pixel-cut corners and two mint rivets.
-static func draw_mover(ci: CanvasItem, r: Rect2) -> void:
+static func draw_mover(ci: Object, r: Rect2) -> void:
 	ci.draw_rect(Rect2(r.position.x + 3, r.position.y, r.size.x - 6, r.size.y), INK)
 	ci.draw_rect(Rect2(r.position.x, r.position.y + 3, r.size.x, r.size.y - 6), INK)
 	var y := r.position.y + (r.size.y - 6.0) / 2.0

@@ -6,6 +6,17 @@ extends Node2D
 ##                      (moving_block, falling slab), board 46.
 ## Cracks are the collapsing-floor tell and memory mark: two short sky-coloured strokes per tile
 ## (the pattern of the design boards).
+##
+## Visual Trap Consistency (Sunset Mint, after the user's R4 play): a terrain-look piece is drawn as
+## if its REST rect were one more solid of the stage's RectTerrain. Stage._ready links every piece
+## to the terrain (link_stage); while the piece sits at its rest place it then
+##   - draws the mint top and the underside edge only where the joined terrain would (a block hanging
+##     under the roof has no top of its own; a wall standing on the floor has no edge at its foot),
+##   - bleeds like terrain (room edges and bottom), with the same dot rule,
+##   - paints over the terrain's own top / underside edge where the joined mass would hide it
+##     ("covers": the floor line under a wall, the roof edge over a hanging block).
+## Once it leaves its rest place (it was triggered: dropping, rising, sliding) it is drawn as its own
+## block: full top, own underside edge, no covers. Nothing here touches collision, hazards or timing.
 
 const CRACK_A := [Vector2(4, 2), Vector2(9, 9), Vector2(7, 14), Vector2(12, 20)]
 const CRACK_B := [Vector2(16, 3), Vector2(19, 8), Vector2(15, 13)]
@@ -13,29 +24,190 @@ const CRACK_B := [Vector2(16, 3), Vector2(19, 8), Vector2(15, 13)]
 @export var rect := Rect2()
 @export var bleed_bottom := 1200.0
 @export var stone := false
+@export var top := true              ## false: a piece of roof (never a walkable mint top of its own).
 var cracks := false
+
+## Link to the stage terrain (set by link_stage; stage coordinates). Unlinked pieces keep the plain
+## draw_block look (tests and legacy callers that build a BlockVisual alone).
+var _linked := false
+var _stage: Node2D
+var _rest := Vector2.ZERO            ## This node's origin in stage coords at rest.
+var _ctx: Array[Rect2] = []          ## Other solids as drawn (bled): terrain + other pieces at rest.
+var _terrain: Array[Rect2] = []      ## Terrain solids (raw) whose edges a piece may cover.
+var _world := Vector2.ZERO
+var _bleed := 1200.0
+var _at_rest := true
+
 
 func _ready() -> void:
 	z_index = 1
 
+
+## Links every terrain-look BlockVisual under `stage` to its RectTerrain (called once from
+## Stage._ready, when every trap has built its pieces at rest).
+static func link_stage(stage: Node2D) -> void:
+	var terrain: RectTerrain = null
+	for c in stage.get_children():
+		if c is RectTerrain:
+			terrain = c
+			break
+	if terrain == null:
+		return
+	var pieces: Array[BlockVisual] = []
+	_collect(stage, pieces)
+	var to_stage := stage.global_transform.affine_inverse()
+	var t_off := (to_stage * terrain.global_transform).origin
+	var raw: Array[Rect2] = []
+	for r in terrain.solids:
+		raw.append(Rect2(r.position + t_off, r.size))
+	var rest: Array[Rect2] = []
+	for v in pieces:
+		v._rest = (to_stage * v.global_transform).origin
+		rest.append(Rect2(v.rect.position + v._rest, v.rect.size))
+	for i in pieces.size():
+		var v := pieces[i]
+		v._stage = stage
+		v._world = terrain.world_size
+		v._bleed = terrain.bleed
+		v._terrain = raw
+		v._ctx = []
+		for r in raw:
+			v._ctx.append(RectTerrain.bleed_rect(r, v._world, v._bleed))
+		for j in pieces.size():
+			# Peers count only when they are seen at rest (a start-hidden pillar is not there yet).
+			if j != i and pieces[j].is_visible_in_tree():
+				v._ctx.append(RectTerrain.bleed_rect(rest[j], v._world, v._bleed))
+		v._linked = true
+		v._at_rest = true
+		v.set_notify_transform(true)
+		v.queue_redraw()
+
+
+## Debug QA only (PerfTrace "vis" captures): draws every piece under `stage` the way it was drawn
+## before the Visual Trap Consistency fix (unlinked draw_block, no stub pieces), for before/after shots.
+static func unlink_stage(stage: Node2D) -> void:
+	var pieces: Array[BlockVisual] = []
+	_collect(stage, pieces)
+	for v in pieces:
+		v._linked = false
+		v.set_notify_transform(false)
+		if v.name == &"Stub":
+			v.visible = false
+		v.queue_redraw()
+
+
+## Undoes unlink_stage.
+static func relink_stage(stage: Node2D) -> void:
+	var pieces: Array[BlockVisual] = []
+	_collect(stage, pieces)
+	for v in pieces:
+		if v.name == &"Stub":
+			v.visible = true
+	link_stage(stage)
+
+
+static func _collect(n: Node, out: Array[BlockVisual]) -> void:
+	for c in n.get_children():
+		if c is BlockVisual and not (c as BlockVisual).stone:
+			out.append(c)
+		_collect(c, out)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSFORM_CHANGED and _linked and is_instance_valid(_stage):
+		var here := (_stage.global_transform.affine_inverse() * global_transform).origin
+		var r := here.is_equal_approx(_rest)
+		if r != _at_rest:
+			_at_rest = r
+			queue_redraw()
+
+
+func is_at_rest() -> bool:
+	return _at_rest
+
+
 func _draw() -> void:
-	var v := rect
-	if v.end.y >= 383.5:
-		v.size.y += bleed_bottom
+	paint(self)
+
+
+## Draws the block on `ci` (this node, or a DrawRecorder in the headless visual tests).
+func paint(ci: Object) -> void:
 	if SunsetMint.active():
 		if stone:
-			SunsetMint.draw_mover(self, rect)
+			SunsetMint.draw_mover(ci, rect)
+		elif _linked:
+			_paint_as_terrain(ci)
 		else:
-			SunsetMint.draw_block(self, v)
+			var v := rect
+			if v.end.y >= 383.5:
+				v.size.y += bleed_bottom
+			SunsetMint.draw_block(ci, v)
 		if cracks:
-			draw_cracks(self, rect, SunsetMint.SKY)
+			draw_cracks(ci, rect, SunsetMint.SKY)
 		return
+	var v2 := rect
+	if v2.end.y >= 383.5:
+		v2.size.y += bleed_bottom
 	if stone:
 		draw_stone(self, rect)
 	else:
-		RectTerrain.draw_terrain(self, v)
+		RectTerrain.draw_terrain(self, v2)
 	if cracks:
 		draw_cracks(self, rect, UiTheme.C.gp_bg)
+
+
+## The RectTerrain look of this piece (see the class comment). Everything is worked out and drawn in
+## stage coords (the dot and notch grids belong to the world) through a proxy that moves it local.
+func _paint_as_terrain(target: Object) -> void:
+	var ci := Shift.new(target, -_rest)
+	var r := Rect2(rect.position + _rest, rect.size)       # rest rect, stage coords
+	var vr := RectTerrain.bleed_rect(r, _world, _bleed)
+	var all: Array[Rect2] = [vr]
+	all.append_array(_ctx)
+	SunsetMint.draw_body(ci, vr, RectTerrain.body_min_y(r))
+	var whole: Array[Vector2] = [Vector2(vr.position.x, vr.end.x)]
+	if r.position.y > 0.5 and (top or _at_rest):
+		for seg in (RectTerrain.exposed(all, 0, true) if _at_rest else whole):
+			SunsetMint.draw_top(ci, seg.x, seg.y, r.position.y)
+	if r.end.y < _world.y - 0.5:
+		for seg in (RectTerrain.exposed(all, 0, false) if _at_rest else whole):
+			SunsetMint.draw_bottom_edge(ci, seg.x, seg.y, r.end.y)
+	if not _at_rest:
+		return
+	# Covers: terrain edges the joined mass would not draw, repainted as that terrain's body (+ dots).
+	for t in _terrain:
+		var tv := RectTerrain.bleed_rect(t, _world, _bleed)
+		var x0 := maxf(t.position.x, vr.position.x)
+		var x1 := minf(t.end.x, vr.end.x)
+		if x1 - x0 < 0.5:
+			continue
+		var y := t.position.y
+		if y > 0.5 and vr.position.y < y - 0.5 and vr.end.y >= y - 0.5:
+			_cover(ci, Rect2(x0, y, x1 - x0, SunsetMint.SURFACE_H + SunsetMint.NOTCH).intersection(tv), t)
+		var yb := t.end.y
+		if yb < _world.y - 0.5 and vr.position.y <= yb + 0.5 and vr.end.y > yb + 0.5:
+			_cover(ci, Rect2(x0, yb - SunsetMint.EDGE_H, x1 - x0, SunsetMint.EDGE_H).intersection(tv), t)
+
+
+func _cover(ci: Object, band: Rect2, t: Rect2) -> void:
+	if not band.has_area():
+		return
+	ci.draw_rect(band, SunsetMint.BODY)
+	for d in SunsetMint.dot_rects(band, RectTerrain.body_min_y(t)):
+		ci.draw_rect(d[0], d[1])
+
+
+## Forwards draw_rect to a CanvasItem (or DrawRecorder) moved by `o`.
+class Shift:
+	var ci: Object
+	var o: Vector2
+
+	func _init(target: Object, off: Vector2) -> void:
+		ci = target
+		o = off
+
+	func draw_rect(r: Rect2, c: Color, _filled := true, _width := -1.0, _aa := false) -> void:
+		ci.draw_rect(Rect2(r.position + o, r.size), c)
 
 
 static func draw_stone(ci: CanvasItem, r: Rect2) -> void:
@@ -46,7 +218,7 @@ static func draw_stone(ci: CanvasItem, r: Rect2) -> void:
 		ci.draw_rect(Rect2(c - Vector2(2, 2), Vector2(4, 4)), UiTheme.C.gp_bg)
 
 
-static func draw_cracks(ci: CanvasItem, r: Rect2, col: Color) -> void:
+static func draw_cracks(ci: Object, r: Rect2, col: Color) -> void:
 	var n := maxi(1, int(round(r.size.x / 24.0)))
 	for i in n:
 		var o := r.position + Vector2(i * 24, 0)

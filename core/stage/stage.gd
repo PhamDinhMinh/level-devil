@@ -108,6 +108,8 @@ func _ready() -> void:
 	for d in exits():
 		d.reached.connect(_on_exit_reached)
 	Game.debug_overlay_changed.connect(func(_on: bool) -> void: queue_redraw())
+	# Visual Trap Consistency: terrain-look trap pieces are drawn as part of the terrain at rest.
+	BlockVisual.link_stage(self)
 
 
 ## All ExitDoor nodes in the stage (including the one inside MovingExit). Fake doors are not ExitDoors.

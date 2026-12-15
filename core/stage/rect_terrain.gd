@@ -34,19 +34,24 @@ func _ready() -> void:
 
 
 func visual_rect(r: Rect2) -> Rect2:
+	return bleed_rect(r, world_size, bleed)
+
+
+## Edge bleed of one solid (static: trap pieces drawn as terrain use the same rule, BlockVisual).
+static func bleed_rect(r: Rect2, world: Vector2, amount: float) -> Rect2:
 	var v := r
 	if is_equal_approx(r.position.x, 0.0):
-		v.position.x -= bleed
-		v.size.x += bleed
-	if is_equal_approx(r.end.x, world_size.x):
-		v.size.x += bleed
-	if r.end.y >= world_size.y - 0.5:
-		v.size.y += bleed
+		v.position.x -= amount
+		v.size.x += amount
+	if is_equal_approx(r.end.x, world.x):
+		v.size.x += amount
+	if r.end.y >= world.y - 0.5:
+		v.size.y += amount
 	if r.position.y <= 0.5:
 		# Hangs from the top of the world (ceiling slab): extend upward so its grass top stays
 		# off-screen on tall screens instead of showing a grass line along the top edge.
-		v.position.y -= bleed
-		v.size.y += bleed
+		v.position.y -= amount
+		v.size.y += amount
 	return v
 
 
@@ -60,21 +65,30 @@ func _draw() -> void:
 
 ## Sunset Mint (R2.0 Visual Polish Gate): bodies first, then the mint tops and ceiling edges on the
 ## parts no other solid touches, so joined rects read as one mass. Collision is unchanged.
+## `ci` is this node or a DrawRecorder (suite 27 paints the records into an Image).
 func _draw_sunset() -> void:
+	paint_sunset(self)
+
+
+func paint_sunset(ci: Object) -> void:
 	var vis: Array[Rect2] = []
 	for r in solids:
 		vis.append(visual_rect(r))
 	for i in solids.size():
-		var r := solids[i]
-		SunsetMint.draw_body(self, vis[i], r.position.y + SunsetMint.TOP_CLEAR if r.position.y > 0.5 else -INF)
+		SunsetMint.draw_body(ci, vis[i], body_min_y(solids[i]))
 	for i in solids.size():
 		var r := solids[i]
 		if r.position.y > 0.5:
 			for seg in exposed(vis, i, true):
-				SunsetMint.draw_top(self, seg.x, seg.y, r.position.y)
+				SunsetMint.draw_top(ci, seg.x, seg.y, r.position.y)
 		if r.end.y < world_size.y - 0.5:
 			for seg in exposed(vis, i, false):
-				SunsetMint.draw_bottom_edge(self, seg.x, seg.y, r.end.y)
+				SunsetMint.draw_bottom_edge(ci, seg.x, seg.y, r.end.y)
+
+
+## First y where a solid's body may show pixel dots (none just under a walkable top).
+static func body_min_y(r: Rect2) -> float:
+	return r.position.y + SunsetMint.TOP_CLEAR if r.position.y > 0.5 else -INF
 
 
 ## x-intervals (Vector2(x0, x1)) of rect i's top (or bottom) edge that no other rect touches.

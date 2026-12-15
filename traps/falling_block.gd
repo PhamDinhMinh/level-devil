@@ -47,6 +47,18 @@ func _build() -> void:
 		_art = v
 	else:
 		_art = Node2D.new()
+		# Visual Trap Consistency: a row taller than its teeth hangs under a roof stub. The space above
+		# the teeth is drawn as a piece of that stub (terrain look, joined to it at rest), so the row
+		# hangs flush like any ceiling spike row instead of floating 12 pt under the stub; once it
+		# drops, the piece falls with the teeth. Visual only: the hazard and the fall are unchanged.
+		var teeth_top := block_rect.end.y - 12.0
+		if teeth_top - block_rect.position.y >= 0.5 and SunsetMint.active() and _hangs_from_solid():
+			var chunk := BlockVisual.new()
+			chunk.name = "Stub"
+			chunk.rect = Rect2(block_rect.position, Vector2(block_rect.size.x, teeth_top - block_rect.position.y))
+			chunk.bleed_bottom = 0.0
+			chunk.top = false
+			_art.add_child(chunk)
 		var n := maxi(1, int(block_rect.size.x / 24.0))
 		for i in n:
 			var sp := Sprite2D.new()
@@ -62,6 +74,19 @@ func _build() -> void:
 	body.add_child(hazard)
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
+
+
+## A terrain solid whose bottom is the top of block_rect across its whole width (stage coords).
+func _hangs_from_solid() -> bool:
+	var st := get_parent()
+	for c in st.get_children() if st else []:
+		if c is RectTerrain:
+			for r: Rect2 in (c as RectTerrain).solids:
+				var rr := Rect2(r.position + (c as Node2D).position - position, r.size)
+				if absf(rr.end.y - block_rect.position.y) < 0.5 and rr.position.x <= block_rect.position.x + 0.5 \
+						and rr.end.x >= block_rect.end.x - 0.5:
+					return true
+	return false
 
 
 func _restore() -> void:
