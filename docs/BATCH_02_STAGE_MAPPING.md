@@ -473,8 +473,198 @@ non-stop run.
 
 **Skip check:**
 - The pit is 648 pt.
-- Skipping a spring falls short (144 pitch vs 183 reach, but the shifts move the target).
+- Skipping a spring needs 288 pt; a bounce reaches ≈ 183, so it falls into the pit.
 
 **Visual Trap Consistency:** the springs float on hidden rails (the shift is the reference's surprise); the lip
 and landing spikes are flush.
 **Engine needs:** `spring_trap` (`to` steps, `fire_with`), `collapsing_floor`, `hidden_spikes`.
+
+---
+
+## Level 008 · Teleport Tiles (reference L8 "the tile sends you")
+
+The reference rule in every stage (U3):
+- touching a tile dissolves Nib; Nib reforms at the tile's exit 0.65 s later with no speed;
+- an exit in mid-air drops Nib straight down (then normal air control);
+- exits are fixed points, except a drifting tile's exit, which moves with it;
+- exits are never next to another tile.
+
+All tiles are `teleporter` with the same look (`_TileVisual`); exits are never drawn. The DEV overlays show them as
+ghost Nibs.
+
+Tiers (each ≥ the reference stage, inside the World 01 D4–D6 target):
+
+| Stage | 008·1 | 008·2 | 008·3 | 008·4 | 008·5 |
+|---|---|---|---|---|---|
+| Reference | D3 | D5 | D4 | D5 | D5 |
+| Ours | D4 | D6 | D5 | D6 | D6 |
+
+### 008·1 · First Jumps
+
+**Reference sources:**
+- reference L8 S1 (field notes "L8 S1");
+- U3 exits for S1;
+- research status: COMPLETE.
+
+**Reference order:** R1 → R2 → R3 → R4 → Door
+**Our order:** R1 → R2 → A1 → R3 → R4 → A2 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | Two pits too wide to jump | Pit 1 (x 288–576) and pit 2 (x 720–1008), 288 pt each, spiked | — | RETAINED |
+| R2 | Tile 1 drops Nib past pit 1 | `teleporter` T1 (start floor, x 192), exit (600, 240) | Nib falls onto the pillar's near edge | RETAINED |
+| A1 | — | `collapsing_floor` "PillarLip" (x 576–624, terrain look) | LANDED + 0.25 s: walk on toward tile 2 at once | ADDED |
+| R3 | Tile 2 drops Nib over pit 2's spikes, and a narrow shaft holding tile 3 opens during the fall | T2 (pillar, x 648), exit (864, 240); `moving_block` "Lid" (48 pt of the pit floor, x 816–864, terrain look) `fire_with` T2 | The lid slides away on T2's use, opening a 48 pt shaft with T3 at its floor | RETAINED |
+| R4 | Steer into the shaft; tile 3 drops Nib beside the door, on its far side | T3 (shaft floor), exit (1176, 288); door at x 1104 | Steer ≈ 48 pt left during a ≈ 0.5 s fall; walk back left into the door | RETAINED |
+| A2 | — | `hidden_spikes` "Landing" (x 1152–1200) | LANDED + 0.25 s: turn back into the door at once | ADDED |
+
+**Timing equivalence:** 0.65 s dissolve (U3); the reference's ≈ 0.4 s steer into the shaft becomes ≈ 0.2 s of
+held input inside a 0.5 s fall.
+**Why ours is harder:** each reform is followed by a beat that kills a pause.
+**Intended solution:**
+1. Walk into tile 1.
+2. Walk right off the lip.
+3. Walk into tile 2.
+4. Steer left into the shaft.
+5. Turn and walk left into the door.
+
+**Skip check:** both pits are 288 pt (jump ≈ 105); the shaft is closed until T2 is used.
+**Visual Trap Consistency:** the lid and the pillar lip are terrain; the landing spikes are flush; the tiles are
+identical.
+**Engine needs:** `teleporter`, `moving_block`, `collapsing_floor`, `hidden_spikes`.
+
+### 008·2 · Drifter
+
+**Reference sources:**
+- reference L8 S2 (field notes "L8 S2", 9 attempts / 8 deaths);
+- U3 (the drifting exit moves with its tile);
+- U7 (drift ≈ 67 pt/s);
+- research status: COMPLETE.
+
+**Reference order:** R1 → R2 → R3 → R4 → R5 → R6 → Door
+**Our order:** R1 → R2 → R3 → R4 + A1 → R5 → R6 → A2 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | No floor: a fall kills | Spike floor at the bottom (x 48–912) | — | RETAINED |
+| R2 | A low ceiling blocks jumps; a narrow slot cannot be jumped through | Ceilings 48 pt over P1, P2 and P3 (12 pt over Nib); slot x 528–576 between P2 and a column | No jump anywhere on the top tier | RETAINED |
+| R3 | Tile 1 drifts, and its exit drifts with it | `teleporter` T1 on a `moving_block` raft (x 240, y 336), `exit_follows`, exit offset (+144, −96) | The raft drifts right at 67 pt/s from the first use. Use 1 puts Nib on P2 (x 384); a use under the slot puts Nib on P3 (x 672) | RETAINED |
+| R4 | Tile 2 under the slot falls away (a trap) | T2 on a `falling_block` ledge (x 528, y 432) | Dropping early lands on T2; the ledge falls with Nib (death) | RETAINED |
+| A1 | — | `collapsing_floor` "P2Edge" (x 480–528, terrain look) | Drops 0.4 s after Nib stands on it: waiting at the slot's edge kills; wait further back and walk in on time | ADDED |
+| R5 | Wait ≈ 4.6 s, then drop through the slot as tile 1 passes under | The raft is under the slot ≈ 4.3 s after its start | — | RETAINED |
+| R6 | Tile 3 dodges to the wall when approached; meet it there | T3 on raft 3 (x 768, y 480), step `on: approach` (Nib on P3) `to` (+48), against the door column; exit (1104, 144) above the shelf | Walk off P3 and steer right | RETAINED |
+| A2 | — | Raft 3 second step: `on: approach` (falling Nib below y 400), `to` (−48) | It steps back as Nib falls: re-steer left (≥ 14 f) | ADDED |
+
+**Timing equivalence:** drift 67 pt/s (U7); the slot passage ≈ 4.3 s (reference ≈ 4.6 s).
+**Why ours is harder:** the natural waiting spot is a trap, and the final dodge has a second step.
+**Intended solution:**
+1. Drop onto tile 1.
+2. On P2, wait away from the slot edge.
+3. Walk off into the slot as the raft passes under it.
+4. On P3, walk off the end and steer right to tile 3, then left as it steps back.
+5. Walk to the door.
+
+**Skip check:** the slot cannot be crossed (low ceiling); the door column is full height; nothing else reaches the
+shelf.
+**Visual Trap Consistency:** the rafts and the bait ledge are honest stone; P2Edge is terrain; all tiles are
+identical.
+**Engine needs:** `teleporter` (`exit_follows`, steps `on: approach`), `moving_block`, `falling_block`,
+`collapsing_floor`. The tile riding a raft uses the same step list as the raft (no `ride` needed).
+
+### 008·3 · Compartments
+
+**Reference sources:**
+- reference L8 S3 (field notes "L8 S3");
+- U3 exits for S3;
+- research status: COMPLETE.
+
+**Reference order:** R1 → R2 → R3 → R4 → R5 → Door
+**Our order:** R1 (bait) → R2 + A1 → R3 → R4 → A2 → R5 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | The tile next to spawn is bait: it drops Nib into a sealed column | `teleporter` A (x 552, next to the spawn at x 660), exit (96, 96) above the sealed spiked column (x 48–144) | Death | RETAINED |
+| R2 | Walking on retracts the corridor ceiling; climb to the upper corridor | `moving_block` "Hatch" (ceiling x 960–1008, terrain look), zone x 768–864 | Climb onto the end block (48), then up through the hatch (48) | RETAINED |
+| A1 | — | Hatch step `wait` 1.5 s, close | A 90 f window; walking back past the zone opens it again | ADDED |
+| R3 | A pit opens above the bait tile; jump it | `moving_block` "Trap" (upper floor x 528–624, terrain look), zone walking left on the upper floor | A 96 pt gap; a running jump needs 72 | RETAINED |
+| R4 | One tile retreats | `teleporter` B (x 336), step `on: approach` `to` (−144), against the column pillar; exit (240, 264) on the notch | Nib walks after it to the wall | RETAINED |
+| A2 | — | `moving_block` "Trap2" (top floor x 624–720) + `hidden_spikes` on the upper floor below it, zone walking right on the top floor | R3 again one floor up, now over spikes | ADDED |
+| R5 | One tile dodges to a wall; meet it there | `teleporter` C on raft C (x 1008, y 432), step `on: approach` `to` (+48) against the door column; exit (1176, 144) | Drop off the top floor's end and steer right | RETAINED |
+
+**Timing equivalence:** event-driven, as in the reference.
+**Why ours is harder:** the climb is timed, and the top floor repeats the trapdoor with a deadly landing.
+**Intended solution:**
+1. Ignore tile A and walk right.
+2. Climb through the hatch at once.
+3. Walk left on the upper floor and jump the new pit.
+4. Follow tile B to the wall.
+5. From the notch, walk right and jump trapdoor 2.
+6. Drop and steer onto tile C.
+7. Walk into the door.
+
+**Skip check:** each floor is sealed except through the hatch, tile B and tile C; the door room is behind a
+full-height column.
+**Visual Trap Consistency:** hatch, trapdoors and the notch are terrain; raft C is stone; all tiles are identical.
+**Engine needs:** `teleporter` (steps `on: approach`), `moving_block`, `hidden_spikes`.
+
+### 008·4 · Push-back
+
+**Reference sources:**
+- reference L8 S4 (field notes "L8 S4", 8 attempts / 7 deaths);
+- U3 (reform standing ≈ 2 modules behind the contact);
+- U7 (one approach cycle ≈ 1.33 s);
+- research status: COMPLETE.
+
+**Reference order:** R1 → R2 (× 6) → R3 → R4 → Door
+**Our order:** R1 → R2 (× 6, with A1) → R3 → R4 + A2 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | A tile at body height that cannot be jumped | `teleporter` V (wall tile, 6 × 96, the full corridor height), corridor 96 pt tall | — | RETAINED |
+| R2 | Each touch sends Nib back, steps the tile on and drops one floor chunk | V: `exit_follows`, exit offset (−96, 0) standing; steps `on: use` `to` (+96); 5 × `collapsing_floor` chunks K1–K5 chained to the uses (1.4 s each) | Six approaches, all kept | RETAINED |
+| A1 | — | The chunk order is K1 → K5, from the start side | The space behind Nib disappears; there is no backing off | ADDED |
+| R3 | On the sixth approach the floor collapses, one chunk comes to rest low, and a tile spawns beside it | Use 6: V hides; `collapsing_floor` "Far" (x 768–1104) drops; `moving_block` "Rest chunk" ends at y 528 (x 816–912); `teleporter` N (`start_hidden`) beside it | Nib falls with the floor | RETAINED |
+| R4 | Steer onto the chunk and walk into the new tile | N's exit (1176, 432) on the door floor | — | RETAINED |
+| A2 | — | Rest chunk step `wait` 0.5 s, sink 48 pt/s into the spikes | 30 f to walk into N | ADDED |
+
+**Timing equivalence:** an approach cycle ≈ 1.33 s (U7) → about 8 s of setup per try (the research weakness is
+kept, not lengthened).
+**Why ours is harder:** no safe space behind, and the last chunk is not a resting place.
+**Intended solution:**
+1. Walk into the tile six times.
+2. Fall with the collapse and steer onto the low chunk.
+3. Walk into the new tile at once.
+
+**Skip check:** the tile fills the corridor height; the door floor is behind a column.
+**Visual Trap Consistency:** the chunks are terrain; all tiles are identical.
+**Engine needs:** `teleporter` (`exit_follows`, steps `on: use`, `start_hidden`, `hide`), `collapsing_floor`,
+`moving_block`, chains.
+
+### 008·5 · Hunter
+
+**Reference sources:**
+- reference L8 S5 (field notes "L8 S5", 6 attempts / 5 deaths);
+- U4 (the hunter is scripted, not reactive);
+- U3 exits for S5;
+- research status: COMPLETE.
+
+**Reference order:** R1 → R2 → R3 → R4 → Door
+**Our order:** R1 → R2 → R3 + R4 (with A1) → A2 → Door
+
+| ID | Reference trap | Our trap (component) | Logic & trigger | Status |
+|---|---|---|---|---|
+| R1 | An open pit | Spike floor x 144–1104 | — | RETAINED |
+| R2 | Two floating blocks just under the ceiling, so no jumping | B1 (x 336–432) and B2 (x 720–816), 48 pt under the ceiling | — | RETAINED |
+| R3 | A floating bait tile moves over the tile Nib heads for, in a scripted order, and drops Nib to death | `teleporter` H (same look), exit off the room (death); steps advanced by Nib's progress | Script: over T2 at the start → over T3 after transfer 2 → over T5 after transfer 3 → off T5 at transfer 4 | RETAINED |
+| R4 | A fixed sequence of five tiles avoids the hunter | Row T1 (x 168) → B1; T3 (x 288, under B1's left edge) → B1; T2 (x 432, under its right edge) → B2; T4 (x 816) → exit (1056, 96), falling onto T5 (x 1032) → door ledge | The far tile first (T3), which moves the hunter off the near one | RETAINED |
+| A1 | — | `collapsing_floor` "B2" (terrain look) | 1.0 s after Nib arrives (60 f to step off its right edge) | ADDED |
+| A2 | — | H's last step: a wall tile (6 × 48) in front of the door at x 1152 | After the last transfer, jump over it (no ceiling on the ledge) | ADDED |
+
+**Timing equivalence:** the script advances on events, as in the reference (U4); no timer.
+**Why ours is harder:** no waiting on block 2, and the hunter makes one last move at the door.
+**Intended solution:** T1, T3, T2, T4 (falling onto T5), then jump over the hunter into the door.
+**Skip check:** jumping is blocked under the ceiling; the pit is 960 pt; the door ledge is reached only by T5's exit.
+**Visual Trap Consistency:** the hunter is the same art as every tile (the reference's lie); blocks are terrain.
+**Engine needs:** `teleporter`, `collapsing_floor`. **Small extension at implementation:** a step event that
+waits for another trap's signal (`on: "signal"` with a source path), so H can advance on the other tiles' `used`
+signals. Today `on` covers only `now`, `approach` and this tile's own `use`.
