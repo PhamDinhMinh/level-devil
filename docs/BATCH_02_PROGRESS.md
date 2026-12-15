@@ -9,7 +9,8 @@ section lists every change made at implementation.
 | Level | Stages | State | Commits |
 |---|---|---|---|
 | 006 Moving Platforms | 5 / 5 | Done: validator, bot, `--level=006` regression, OPPO, skip check, Pencil sync. R-ID audit 20 / 20 | 3f0f16e (code + docs), 3d14107 (Pencil) |
-| 007 Springs | 0 / 5 | Next | — |
+| VTC review | — | Done: collapsing-floor cracks removed (engine), 006·2 board seam fixed, rule + checklist + suite 27 test. See [BATCH_02_VTC_REVIEW.md](BATCH_02_VTC_REVIEW.md) | see git log |
+| 007 Springs | 0 / 5 | Next. Engine work in progress, not committed: `fire_signal`, `spring_rects`, `approach_require` | — |
 | 008 Teleport Tiles | 0 / 5 | Planned. Engine: Teleporter signal step (008·5) | — |
 | 009 Size Domes | 0 / 5 | Planned. Engine: BodyDome shrink time (009·4) | — |
 | 010 Door Games | 0 / 5 | Planned. Engine: stand-timer pads (010·2) | — |
@@ -46,3 +47,5 @@ Then **stop at the Gameplay Review Gate**: the owner plays all 25 stages. No mer
 - QaPlay script files take one step per line; pipe-joined scripts crash `QaPlay.compile`. A 1.5 % time stretch
   can be needed on the device.
 - Headless Godot runs restart the adb server: reconnect with `adb connect <device>`.
+- VTC: no picture change before a hidden trap fires. A collapsing floor's `shake_time` is an invisible
+  delay. Check device frames by eye, as well as suite 27.

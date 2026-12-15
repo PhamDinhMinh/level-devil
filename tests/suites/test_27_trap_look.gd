@@ -281,3 +281,44 @@ func test_reset_restores_the_rest_look_and_no_per_frame_redraw() -> void:
 		s.queue_free()
 		await frames(2)
 	Game.art_style = &"bright_hills"
+
+
+## VTC 2026-12-15 (user report: "sọc sọc khi bắt đầu rơi hố"). Between its trigger and its drop
+## (shake_time) a collapsing floor used to draw zigzag cracks and wobble ±2 px: a warning before the
+## drop. The rest checks above never looked inside that window. Now: fire each collapsing floor of
+## every produced stage, look half-way through its wait, and the stage must still be pixel-identical
+## to plain terrain; the drop itself still comes after the full shake_time (timing unchanged).
+func test_collapsing_floor_shows_nothing_before_it_drops() -> void:
+	var checked := 0
+	for e: Array in _produced():
+		var tag: String = e[0]
+		var s := await add_stage(e[1])
+		if not _in_scope(s) or not SunsetMint.active():
+			s.queue_free()
+			await frames(2)
+			continue
+		s.player.input_enabled = false
+		for t in s.traps():
+			if not t is CollapsingFloor or (t as CollapsingFloor).shake_time < 0.05:
+				continue
+			var cf := t as CollapsingFloor
+			checked += 1
+			cf.fire()
+			await seconds(cf.trigger_delay + cf.shake_time * 0.5)
+			var v := cf.find_children("*", "BlockVisual", true, false)[0] as BlockVisual
+			check(not v.cracks and v.position == Vector2.ZERO, "%s %s: no cracks, no wobble while it waits" % [tag, cf.name])
+			var mid := _paint(s, false)
+			var rest := _paint(s, true)
+			var d := _diff(s, mid, rest)
+			if not d.is_empty():
+				_dump(("%s_%s_midwait" % [tag, cf.name]).replace("·", "_"), mid, rest)
+			eq(d.size(), 0, "%s %s: mid-wait the stage is pixel-identical to plain terrain %s" % [tag, cf.name, JSON.stringify(d)])
+			check(cf.body.collision_layer != 0, "%s %s: still solid mid-wait (the drop keeps its timing)" % [tag, cf.name])
+			await seconds(cf.shake_time * 0.5 + 0.05)
+			check(cf.body.collision_layer == 0, "%s %s: dropped after its full wait" % [tag, cf.name])
+			s.reset_stage()
+			await frames(3)
+		s.queue_free()
+		await frames(2)
+	check(checked >= 6, "every collapsing floor with a wait is covered (%d)" % checked)
+	Game.art_style = &"bright_hills"

@@ -1195,6 +1195,11 @@ Each extension has a targeted test in Suite 30; Suite 27 checks that ceiling row
   - From Level 007 on, every automated device run uses the separate QA app (`tools/android/qa_app.py`,
     package `dev.internal.leveldevil2.qa`, its own save). The main app's save is never read or written.
 
+**Visual Trap Consistency fix (2026-12-15, [BATCH_02_VTC_REVIEW.md](BATCH_02_VTC_REVIEW.md)).** Six collapsing
+floors (006·1 Lip, 006·4 Lip, 006·5 Stairs1/2/4 and Top) drew zigzag cracks and wobbled during their 0.1–0.15 s
+wait before the drop. They now wait the same time with no picture change: the timing and the logic are unchanged.
+The engine enforces this (`GameplayPolicy.pre_drop_tells` off), and suite 27 checks the mid-wait picture.
+
 **Skip check:**
 - 006·1: the pit is too wide to jump, and two of the ferries drop.
 - 006·3: no layer can be skipped.

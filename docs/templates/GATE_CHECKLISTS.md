@@ -44,6 +44,15 @@ or a test result. A box without evidence is not ticked.
   - our own layout on the 48 pt module, in the REF frame;
   - the official Nib components;
   - DEV overlays for trap IDs.
+- [ ] **Player View vs DEV View (mandatory, all 200 levels).**
+  - Before a hidden trap fires, a Player view shows it exactly as plain terrain or the object it imitates.
+  - No wavy or zigzag stripes, cracks, dashed lines, odd seams or joins, outlines around the trap, other
+    textures or colours, warning icons, flicker or memory marks.
+  - Every terrain piece's parts sit on its own border: no stray edge line inside a block, and no top strip of
+    one piece drawn over another.
+  - Trigger zones, paths, hidden-trap positions, timings, the intended solution and RETAINED / ADDED tags
+    appear only in DEV views (captioned "DEV VIEW") and DEV notes.
+  - Objects the reference shows openly (stone movers, visible spikes, springs) stay visible as normal.
 - [ ] The boards are exported to PNG and presented. Ask the user to press Cmd+S before committing the `.pen` file.
 - [ ] The user has approved before implementation starts.
 
@@ -52,10 +61,13 @@ or a test result. A box without evidence is not ticked.
 - [ ] Only existing components are used, or a new component is justified by an engine gap.
 - [ ] Trap lifecycle is correct: BEFORE → TRIGGERED → AFTER.
 - [ ] The reset after a death or restart is exact in both state and picture.
+- [ ] On the device (QA app), frames before each hidden trap fires match plain terrain: same edges, texture
+  and colour, no stripes or seams. This is checked by eye as well as by suite 27.
 - [ ] Collision is correct before, during and after the trigger.
 - [ ] Triggers fire exactly as mapped, including chains and delays.
 - [ ] Suite 27 passes for the new stages:
   - the rest look equals terrain;
+  - a collapsing floor shows nothing between its trigger and its drop (no cracks, no wobble);
   - the spike rows are consistent;
   - the reset restores the rest look;
   - nothing redraws per frame.

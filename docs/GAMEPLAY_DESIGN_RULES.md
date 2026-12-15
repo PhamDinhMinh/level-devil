@@ -102,10 +102,27 @@ Approved 2026-12-15 ([WORLD_01_VISUAL_TRAP_CONSISTENCY_REPORT.md](WORLD_01_VISUA
    official spike art). No trap-only assets unless they are needed.
 10. No per-frame redraw unless it is needed: pieces redraw only when they leave or rejoin their rest place.
 11. No hints that reveal the answer.
+12. **No trap marks before the trigger, in the Player View or in the game (2026-12-15, all 200 levels /
+    1,000 stages).** Never use these on a hidden trap before it fires:
+    - wavy or zigzag stripes, cracks, dashed lines, odd seams or joins, outlines marking the trap;
+    - a different texture or colour, a warning icon, a flicker or wobble that warns;
+    - a memory mark after a death.
+
+    This covers collapsing floors, pits about to open, vanishing floors, hidden spikes, falling ceiling
+    blocks, moving walls, collapsing stairs, fake doors and every ADDED trap.
+
+    A trap's own delay stays, but it is invisible. A collapsing floor waits its `shake_time` and then drops,
+    without cracks or wobble (`GameplayPolicy.pre_drop_tells` is off).
+
+    After the trigger the trap shows its real state, with no warning added before it.
+
+    These marks are allowed only in DEV views and DEV notes. On a Pencil board, DEV material belongs in panels
+    captioned "DEV VIEW" and never in a Player view.
 
 **Enforced by suite 27** (`tests/suites/test_27_trap_look.gd`). It walks every produced stage (every level
 with content in `WorldRegistry`, reference-room stages) and checks:
 - the stage at rest is pixel-identical to the same shapes drawn as plain terrain;
+- each collapsing floor, half-way between its trigger and its drop, still matches plain terrain;
 - every spike row stands on, or hangs flush from, a surface;
 - each stage uses one tooth size;
 - the rest look is exact again after every trap fired and the stage reset;
