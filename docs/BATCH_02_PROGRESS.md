@@ -12,15 +12,15 @@ section lists every change made at implementation.
 | VTC review | — | Done: collapsing-floor cracks removed (engine), 006·2 board seam fixed, rule + checklist + suite 27 test. See [BATCH_02_VTC_REVIEW.md](BATCH_02_VTC_REVIEW.md) | ab118af |
 | VTC engine round 2 | — | Done: every trap's trigger→motion wait is silent (`pre_motion_tells` off); 003·4 K1/K2 wobble removed (0.15 s kept); cue at the motion; shared suite 27 wait sweep (23 traps) + per-kind fixtures. See review §11 | 2eaabfd (engine), e992da1 (Pencil) |
 | 007 Springs | 5 / 5 | Done: validator 0/0, bot 5/5 (0 deaths), `--level=002-007` 383 tests 0 failed, `--level=007` after fixes 0 real fails (1 flaky count, see log), OPPO in the QA app (LEVEL 007 CLEAR, 0 deaths), skip check, R-ID audit 20 / 20. Fixes: 007·1 A1 spikes x 960–1056, A2 SpringTrap `scoop`; 007·5 A2 spikes on the landing module. Pencil 60.7 synced (.pen waits for Cmd+S) | see git log |
-| 008 Teleport Tiles | 5 / 5 | Done: validator 0/0, bot 5/5 (0 deaths), `--level=008` 387 tests 0 failed (also in a clean worktree), skip check, R-ID audit 23 / 23. Fixes: 008·4 rest chunk under the last reform (a held run cleared it), 008·3 A2 6 spikes, 008·5 door tile 42 pt (window). Engine: Teleporter `on: signal`, `free_feet_near`, `can_hurt` for deadly exits, TrapBase `fire_count`, validator warp edges. OPPO: 008·1–2 cleared; 008·3–5 **pending** (phone dropped off adb). Pencil 60.8 synced, **pending Cmd+S** | see git log |
-| 009 Size Domes | 5 / 5 | Done: validator 0/0, bot 5/5 (0 deaths), `--level=009` 391 tests 0 failed, Suites 27 / 30 green, skip check, R-ID audit 21 / 21. Engine: BodyDome `crush` / `revert_time` / `reach_rects`, rising `collapse_wave`, wall `hidden_spikes`, per-spring launch in the validator. OPPO and Pencil 60.9 **pending** (see the Handoff) | see git log |
-| 010 Door Games | 5 / 5 | Done: validator 0/0, bot 5/5 (0 deaths), `--level=010` 391 tests 0 failed, Suite 30 35 / 35, skip check, R-ID audit 19 / 19. Engine: MovingExit `hop_arcs` / `hop_times` / `hop_open`, MovingBlock `stand_time`, PuppetDoor `marks`; validator open slide / puppet exit / decoy spring. OPPO and Pencil 60.10 **pending** | see git log |
+| 008 Teleport Tiles | 5 / 5 | Done: validator 0/0, bot 5/5 (0 deaths), `--level=008` 387 tests 0 failed (also in a clean worktree), skip check, R-ID audit 23 / 23. Fixes: 008·4 rest chunk under the last reform (a held run cleared it), 008·3 A2 6 spikes, 008·5 door tile 42 pt (window). Engine: Teleporter `on: signal`, `free_feet_near`, `can_hurt` for deadly exits, TrapBase `fire_count`, validator warp edges. OPPO (QA app) 5 / 5 cleared. Pencil 60.8 synced and committed | see git log |
+| 009 Size Domes | 5 / 5 | Done: validator 0/0, bot 5/5 (0 deaths), `--level=009` 391 tests 0 failed, Suites 27 / 30 green, skip check, R-ID audit 21 / 21. Engine: BodyDome `crush` / `revert_time` / `reach_rects`, rising `collapse_wave`, wall `hidden_spikes`, per-spring launch in the validator. OPPO (QA app) 5 / 5 cleared; Pencil 60.9 synced 2026-12-16 | see git log |
+| 010 Door Games | 5 / 5 | Done: validator 0/0, bot 5/5 (0 deaths), `--level=010` 391 tests 0 failed, Suite 30 35 / 35, skip check, R-ID audit 19 / 19. Engine: MovingExit `hop_arcs` / `hop_times` / `hop_open`, MovingBlock `stand_time`, PuppetDoor `marks`; validator open slide / puppet exit / decoy spring. OPPO (QA app) 5 / 5 cleared; Pencil 60.10 synced | see git log |
 
 After 010:
 - full fixed regression and Suite 27: **done** (see the Handoff);
-- FPS, RAM and trap lifecycle on the device: **pending** (phone offline);
-- release APK via `adb install -r` (keep the save): **built, install pending**;
-- report in `docs/`: [BATCH_02_QA_REPORT.md](BATCH_02_QA_REPORT.md) (device sections pending).
+- FPS, RAM and trap lifecycle on the device: **done** 2026-12-16 (`r3 6-10`, 25 / 25);
+- release APK via `adb install -r` (keep the save): **installed** 2026-12-16, save kept;
+- report in `docs/`: [BATCH_02_QA_REPORT.md](BATCH_02_QA_REPORT.md) (complete).
 
 Then **stop at the Gameplay Review Gate**: the owner plays all 25 stages. No merge to main and no Level 011+.
 
@@ -53,7 +53,33 @@ Then **stop at the Gameplay Review Gate**: the owner plays all 25 stages. No mer
   `_wobble_or_wait` / `_announce_*`, and adds a fixture to suite 27's `_kind_fixtures()`. Check device
   frames by eye, as well as suite 27.
 
-## Handoff (2026-12-15 evening: moving to the home machine)
+## Handoff (2026-12-16: at the Gameplay Review Gate)
+
+Device QA, Pencil and the release install are done; the game is open on the OPPO. **Waiting for the owner** to
+play all 25 stages of Level 006–010. Results: [BATCH_02_QA_REPORT.md](BATCH_02_QA_REPORT.md).
+
+Done on 2026-12-16 (all on `feat/world-01-batch-02`, pushed):
+- QA-app replays 008·3–010·5 cleared (010 needed per-stage open-loop time stretch, see the report);
+- device perf / RAM 006–010 with the debug `r3 6-10` autoplay (perf_trace now takes a level range and unlocks the
+  earlier levels on the perf save); 25 / 25, 0 deaths;
+- Pencil board 60.9 rebuilt to the built 009 geometry (renderer R2.1), `.pen` saved by the owner, own commit;
+- release APK rebuilt, signed (cert `778994c6…`), main save backed up to `~/ld2-save-backup-20261216-1023.json`,
+  `adb install -r` Success; menu shows CONTINUE · LV 007, 6 / 200 as before.
+
+Next, only after the owner's play: fix what the owner reports (no difficulty cut, no trap removed, VTC), then the
+owner decides on merge to `main` and Level 011+. Not allowed until then: merge to `main`, Level 011+.
+
+Gotchas from this session:
+- The release build is not debuggable: `run-as` on the main app is refused after the release install. Back up the
+  save **before** installing (done); check the save afterwards on the main menu.
+- Open-loop QaPlay replays drift per stage on the OPPO: try waits ×1.008 / ×1.015 / ×1.022 per stage from a fresh
+  `seed L S`; the HUD pips (y 44) tell the current stage.
+- `r3` autoplay needs a QA build with `[editor] export/convert_text_resources_to_binary=false` (temporary edit of
+  `project.godot`, restored after the build), or the bot has no solution.
+
+## Previous handoff
+
+### Handoff (2026-12-15 evening: moving to the home machine)
 
 Everything needed to continue is in the repository; no chat history or local Claude memory is needed. Read
 `CLAUDE.md`, then [SESSION_CONTINUITY_NOTES.md](SESSION_CONTINUITY_NOTES.md) (all standing rules, decisions,

@@ -16,10 +16,10 @@ are in [BATCH_02_STAGE_MAPPING.md](BATCH_02_STAGE_MAPPING.md); progress and hand
 | Suite 30 (batch 02 components) | 35 / 35 |
 | Solution bot | 25 / 25 stages clear with 0 deaths; restart, death reset and soak green |
 | Frozen Level 001–005 | unchanged behaviour (a 005·3 regression from 008's `fire_count` was found and fixed) |
-| OPPO replays (QA app) | 006, 007 and 008·1–2 cleared; 008·3–5, 009, 010 **pending** (phone offline) |
-| FPS / RAM on the device | **pending** (phone offline) |
-| Release APK | built and signed (`build/level-devil-2-b02-release-signed.apk`, not committed); `adb install -r` **pending** |
-| Pencil boards | 60.7–60.10: 60.7 and 60.8 synced, 60.9 and 60.10 **pending**; the `.pen` waits for the owner's Cmd+S |
+| OPPO replays (QA app) | 25 / 25 stages cleared (006, 007, 008·1–2 on 2026-12-15; 008·3–010·5 on 2026-12-16) |
+| FPS / RAM on the device | 25 / 25 by the debug `r3 6-10` autoplay in the QA app: avg 58.2–59.6 FPS, p95 ≤ 18.9 ms, PSS flat ≈ 182–188 MB |
+| Release APK | rebuilt and signed 2026-12-16 (`build/level-devil-2-b02-release-signed.apk`, not committed); installed with `adb install -r`, save kept |
+| Pencil boards | 60.6–60.10 synced to the built stages; 60.9 geometry rebuilt 2026-12-16 (owner's Cmd+S, own commit) |
 
 ## Narrowest take-off windows (fixed step)
 
@@ -40,13 +40,80 @@ Every window meets its tier floor (D4 7 f, D5 6 f, D6 5 f). Levels 006–008: se
 - **010·3 skip.** Steering in the drop skipped `Land`; a terrain lip closes it.
 - Full list per level: the mapping doc's implementation logs.
 
-## Device QA (pending)
+## Device QA (OPPO CPH1933, Android 11, 2026-12-16)
 
-To fill once the phone is back on adb:
-- QA app replays: 008·3–5, 009·1–5, 010·1–5 (clear, deaths, any visible pre-motion tell);
-- FPS (p50 / p95 / slow frames) and RAM per level 006–010; trap lifecycle (node count flat across restarts);
-- release install with `adb install -r` after a save backup; the save must match the backup.
+All automated runs are in the QA app `dev.internal.leveldevil2.qa` (own save, seeded with `qa_app.py seed`);
+the main app was touched only by the release install.
+
+### QA app replays (QaPlay, open-loop, keys from `trace_solution --inputs=1`)
+
+| Stages | Result | Notes |
+|---|---|---|
+| 008·3, 008·4, 008·5 | cleared, 0 deaths | "LEVEL 008 CLEAR" 0 deaths on the 008·5 seed |
+| 009·1–5 | cleared in one run, 0 deaths | "LEVEL 009 CLEAR" 0 deaths, 1:55 |
+| 010·1 | cleared | open-loop timing drift: died at the third set (≈ 2.2 s) unstretched and at +1.5 %; cleared with waits +2.2 % |
+| 010·2 | cleared | cleared unstretched, +0.8 % and +1.5 %; +2.2 % died |
+| 010·3 | cleared | unstretched |
+| 010·4 | cleared | +0.8 % (unstretched and +1.5 % fell short) |
+| 010·5 | cleared, 0 deaths | "LEVEL 010 CLEAR" (Level 011 shows "Coming soon") |
+
+The failed attempts are replay timing, not stage faults: the same scripts clear headless with 0 deaths and the
+bot clears 25 / 25 on the device (below). Each 010 stage was replayed from a fresh seed of that stage.
+VTC: frames checked by eye (008·3, 009·2, 010·1): the waiting 009·2 platform, the 009·2 start floor and the 010·1
+pop spikes look like plain terrain until they move; no crack, flicker or early cue was seen.
+
+### Performance and trap lifecycle (debug `r3 6-10` autoplay, QA app, perf save)
+
+The R3 perf pass now takes a level range (flag file `r3 6-10`, debug builds only; the earlier levels are unlocked
+on the perf save, which is wiped on every autoplay). Every stage is played by its SolutionBot route.
+
+| Stage | FPS | p50 ms | p95 ms | p99 ms | max ms | slow | static MB | nodes |
+|---|---|---|---|---|---|---|---|---|
+| 006·1 | 58.2 | 16.65 | 18.24 | 20.5 | 205.9 | 2 | 47.9 | 317 |
+| 006·2 | 58.9 | 16.68 | 18.57 | 22.9 | 67.5 | 2 | 48.5 | 395 |
+| 006·3 | 59.6 | 16.68 | 18.16 | 19.5 | 60.0 | 2 | 48.0 | 193 |
+| 006·4 | 59.5 | 16.69 | 18.27 | 19.2 | 65.8 | 1 | 48.4 | 317 |
+| 006·5 | 59.0 | 16.74 | 18.77 | 20.0 | 103.0 | 1 | 49.4 | 339 |
+| 007·1 | 58.3 | 16.69 | 18.09 | 23.5 | 119.3 | 2 | 49.0 | 271 |
+| 007·2 | 59.3 | 16.69 | 18.55 | 19.5 | 70.6 | 2 | 48.9 | 216 |
+| 007·3 | 59.5 | 16.66 | 17.88 | 19.6 | 64.4 | 1 | 49.1 | 303 |
+| 007·4 | 59.5 | 16.67 | 18.17 | 19.0 | 73.1 | 1 | 49.5 | 416 |
+| 007·5 | 59.1 | 16.71 | 18.16 | 19.1 | 99.0 | 1 | 49.3 | 294 |
+| 008·1 | 58.4 | 16.61 | 17.98 | 20.0 | 98.3 | 2 | 49.1 | 261 |
+| 008·2 | 59.5 | 16.68 | 18.09 | 18.8 | 60.1 | 2 | 49.3 | 325 |
+| 008·3 | 59.6 | 16.69 | 18.45 | 19.9 | 54.6 | 2 | 48.9 | 177 |
+| 008·4 | 59.6 | 16.69 | 18.31 | 20.5 | 49.0 | 1 | 49.5 | 375 |
+| 008·5 | 59.3 | 16.69 | 18.14 | 19.2 | 93.5 | 1 | 49.6 | 355 |
+| 009·1 | 58.4 | 16.70 | 17.97 | 51.4 | 90.4 | 3 | 48.8 | 136 |
+| 009·2 | 59.6 | 16.72 | 18.27 | 19.3 | 60.9 | 1 | 49.4 | 307 |
+| 009·3 | 59.5 | 16.67 | 18.82 | 20.3 | 66.7 | 2 | 48.8 | 115 |
+| 009·4 | 59.5 | 16.71 | 18.35 | 19.9 | 74.0 | 1 | 49.2 | 233 |
+| 009·5 | 59.4 | 16.74 | 18.37 | 19.2 | 87.3 | 2 | 49.2 | 185 |
+| 010·1 | 59.2 | 16.64 | 18.66 | 20.6 | 72.8 | 3 | 49.1 | 180 |
+| 010·2 | 59.5 | 16.62 | 18.92 | 22.8 | 65.5 | 1 | 49.6 | 341 |
+| 010·3 | 59.6 | 16.68 | 18.70 | 20.2 | 58.2 | 2 | 49.0 | 168 |
+| 010·4 | 59.4 | 16.72 | 18.59 | 20.4 | 72.2 | 2 | 49.4 | 304 |
+| 010·5 | 59.5 | 16.72 | 18.26 | 20.5 | 80.8 | 1 | 49.1 | 129 |
+
+- 25 / 25 cleared by the bot, 0 deaths, no timeout (`PERF_R3_DONE 25 done`). "slow" = frames over 33.3 ms (1–3 per
+  stage). Which frames the max-ms values come from was not traced; the worst is 006·1 (205.9 ms, the first stage
+  of the pass).
+- Memory: Godot static memory stays 47.9–49.6 MB over the 25 stages and their transitions; `dumpsys meminfo`
+  TOTAL PSS sampled every 15 s stayed 182–188 MB with no upward trend. Node counts vary with each stage's
+  content (115–416) with no growth from 006 to 010. Restart / death resets are covered
+  headless by `09_lifecycle` and `10_trap_stress` (green in the fixed regression).
+- Debug build, one device; release-build and low-end-device timing are not measured here.
+
+### Release install
+
+- `build/level-devil-2-b02-release-signed.apk` rebuilt from `feat/world-01-batch-02`, signed with the editor debug
+  key, certificate SHA-256 `778994c6…53a2de` (matches the installed app). Not committed.
+- Main save backed up first (`~/ld2-save-backup-20261216-1023.json`, outside the repo, read-only: schema 3,
+  current level 7, 6 levels, 527 deaths), then `adb install -r`: Success.
+- The release build is not debuggable, so `run-as` can no longer read the save; checked on the main menu instead:
+  "CONTINUE · LV 007" and progress 6 / 200, as in the backup; no DEBUG button.
 
 ## Gameplay Review Gate
 
-After the device QA, the game is opened on the OPPO and work stops for the owner to play all 25 stages.
+The game is open on the OPPO (main menu, release build). Work stops here: the owner plays all 25 stages of Level
+006–010. No merge to `main` and no Level 011+ until the owner says so.
