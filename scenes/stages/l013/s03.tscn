@@ -40,13 +40,13 @@ trap_id = &"l013_s03_p2"
 
 [node name="I3" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(816, 48, 144, 48)
+block_rect = Rect2(768, 48, 144, 48)
 stone = false
 steps = Array[Dictionary]([{
 "to": Vector2(96, 0),
 "time": 0.3
 }])
-trigger_rect = Rect2(720, 192, 96, 384)
+trigger_rect = Rect2(720, 192, 48, 384)
 zone_require = 2
 trap_id = &"l013_s03_i3"
 

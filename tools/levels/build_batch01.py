@@ -35,7 +35,7 @@ SCRIPTS = {
     "oneway": "res://core/stage/one_way_platform.gd",
 }
 SPIKE_DIR = {"u": 0, "d": 1, "l": 2, "r": 3}
-REQUIRE = {"any": 0, "grounded": 1, "airborne": 2, "jump": 3, "landed": 4}
+REQUIRE = {"any": 0, "grounded": 1, "airborne": 2, "jump": 3, "landed": 4, "floor": 5, "ceiling": 6}
 # Phase 4.3 (Batch 03): enum params by name (control_rule fire_flight). An int value passes through.
 ENUMS = {
     "fire_flight": {"keep": -1, "off": 0, "on": 1},

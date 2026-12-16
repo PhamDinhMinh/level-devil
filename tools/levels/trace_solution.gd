@@ -4,7 +4,8 @@ extends Node
 ##     --stage=1,5 [--solution="to 50|hop|to 125"] [--every=10] [--inputs=1] [--pause_at=F]
 ## --inputs prints the bot's real input changes as a QaPlay script (device replay of the route), ending
 ## with a wait up to the frame the run ended, so the replay holds its last inputs until the exit.
-## Prints the player's feet position every N frames (--every, default 10) and the result. Without --solution the StageDef's own solution is used.
+## Prints the player's feet position every N frames (--every, default 10) and the result; "flipped" marks a
+## reversed gravity (then the position is the top of the body); --dbg=1 adds the velocity and the floor normal. Without --solution the StageDef's own solution is used.
 
 var _embers := 0   ## Embers collected in the current life.
 
@@ -59,6 +60,12 @@ func _tick(s: Stage, every: int) -> void:
 		var extra := ""
 		for d in s.find_children("*", "PuppetDoor", true, false):
 			extra += " door=(%.1f, %.1f)" % [(d as PuppetDoor).feet().x, (d as PuppetDoor).feet().y]
+		if p.grav_sign < 0:
+			extra += " flipped"
+		if OS.get_cmdline_user_args().has("--dbg=1"):
+			extra += " v=(%.0f, %.0f) up=(%.0f, %.0f) rot=%.2f" % [p.velocity.x, p.velocity.y, p.up_direction.x, p.up_direction.y, p.global_rotation]
+			if p.is_on_floor():
+				extra += " fn=(%.2f, %.2f)" % [p.get_floor_normal().x, p.get_floor_normal().y]
 		print("   f%-5d (%.1f, %.1f) floor=%s%s%s" % [Engine.get_physics_frames(), p.global_position.x, p.global_position.y, p.is_on_floor(), "" if p.body_scale == Vector2.ONE else " s=(%.2f,%.2f)" % [p.body_scale.x, p.body_scale.y], extra])
 
 

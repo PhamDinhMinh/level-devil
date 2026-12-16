@@ -16,7 +16,7 @@ mechanic = &"control_rule"
 tags = PackedStringArray("controls", "first_contact", "inversion", "ceiling", "hidden", "spikes")
 par_time_s = 9
 expected_deaths = Vector2i(3, 7)
-solution = PackedStringArray("grounded", "dir r", "to 200", "jump 2", "wait 30", "to 470", "jump 2", "wait 30", "to 560", "jump 2", "wait 30", "to 760", "jump 2", "to 1152", "clear 240")
+solution = PackedStringArray("grounded", "dir r", "to 200", "jump 2", "grounded", "dir 0", "wait 8", "jump 2", "dir r", "wait 28", "dir 0", "grounded", "wait 8", "jump 2", "dir r", "grounded", "to 780", "jump 2", "grounded", "to 1152", "clear 240")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_2"]
@@ -27,13 +27,13 @@ name_key = "stage.l013.s02"
 scene = "res://scenes/stages/l013/s02.tscn"
 spawn = Vector2(72, 480)
 difficulty = 5
-teaching_goal = "Hop the pillars by flipping to the islands while the sky slides away; aim for the middle of each island."
+teaching_goal = "Hop the pillars by flipping to the islands while the sky slides away; aim for the right end of each island."
 mechanic = &"moving_block"
-tags = PackedStringArray("controls", "inversion", "ceiling", "relocate", "size", "bait", "timing")
+tags = PackedStringArray("controls", "inversion", "ceiling", "relocate", "size", "bait", "timing", "spikes")
 par_time_s = 14
 expected_deaths = Vector2i(4, 9)
-solution = PackedStringArray("grounded", "dir r", "to 140", "jump 2", "wait 30", "to 250", "jump 2", "wait 30", "to 400", "jump 2", "wait 30", "to 500", "jump 2", "wait 30", "to 640", "jump 2", "wait 30", "to 740", "jump 2", "wait 30", "to 860", "jump 2", "wait 30", "to 980", "jump 2", "wait 30", "to 1212", "clear 240")
-naive_dies = true
+solution = PackedStringArray("grounded", "dir r", "to 100", "dir 0", "wait 6", "jump 2", "grounded", "dir r", "to 228", "jump 2", "grounded", "wait 8", "jump 2", "wait 26", "dir 0", "grounded", "wait 4", "dir r", "jump 2", "wait 30", "dir 0", "grounded", "wait 8", "dir r", "jump 2", "wait 24", "dir 0", "grounded", "wait 4", "dir r", "jump 2", "grounded", "dir 0", "wait 8", "jump 2", "grounded", "wait 8", "dir r", "jump 2", "grounded", "to 1056", "clear 240")
+naive_dies = false
 
 [sub_resource type="Resource" id="Stage_3"]
 script = ExtResource("2_stage")
@@ -48,7 +48,7 @@ mechanic = &"control_rule"
 tags = PackedStringArray("controls", "inversion", "ceiling", "relocate", "timing")
 par_time_s = 12
 expected_deaths = Vector2i(3, 7)
-solution = PackedStringArray("grounded", "dir r", "to 150", "jump 2", "wait 30", "to 280", "jump 2", "wait 30", "to 430", "jump 2", "wait 30", "to 500", "jump 2", "wait 30", "to 620", "jump 2", "wait 30", "to 960", "jump 2", "wait 30", "to 1176", "clear 240")
+solution = PackedStringArray("grounded", "dir r", "to 100", "dir 0", "wait 4", "jump 2", "grounded", "dir r", "to 200", "jump 2", "wait 28", "dir 0", "grounded", "wait 4", "dir r", "jump 2", "wait 36", "dir 0", "grounded", "wait 4", "dir r", "to 528", "jump 2", "grounded", "wait 1", "jump 2", "grounded", "to 960", "jump 2", "grounded", "to 1176", "clear 240")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_4"]
@@ -57,14 +57,14 @@ id = &"l013_s04"
 index = 4
 name_key = "stage.l013.s04"
 scene = "res://scenes/stages/l013/s04.tscn"
-spawn = Vector2(384, 672)
+spawn = Vector2(96, 672)
 difficulty = 5
-teaching_goal = "Every flip moves the spiked block too: cross its lane only while it is at the other end."
+teaching_goal = "Every flip moves the spiked block too: cross its lane in the air, right after a flip up, before it comes."
 mechanic = &"moving_block"
-tags = PackedStringArray("controls", "inversion", "ceiling", "crush", "timing", "memory")
-par_time_s = 16
+tags = PackedStringArray("controls", "inversion", "ceiling", "crush", "timing", "spikes")
+par_time_s = 12
 expected_deaths = Vector2i(5, 12)
-solution = PackedStringArray("grounded", "dir l", "to 360", "jump 2", "wait 40", "dir l", "to 220", "jump 2", "wait 40", "dir r", "to 450", "jump 2", "wait 40", "to 940", "jump 2", "wait 40", "to 1176", "clear 300")
+solution = PackedStringArray("grounded", "dir r", "to 372", "jump 2", "grounded", "to 560", "dir 0", "wait 4", "jump 2", "grounded", "dir r", "to 756", "jump 2", "grounded", "to 1000", "jump 2", "grounded", "to 1176", "clear 240")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_5"]
@@ -80,7 +80,7 @@ mechanic = &"saw_blade"
 tags = PackedStringArray("controls", "inversion", "ceiling", "saw", "chase", "hidden", "relocate", "finale")
 par_time_s = 18
 expected_deaths = Vector2i(4, 9)
-solution = PackedStringArray("grounded", "dir r", "to 300", "jump 2", "wait 20", "to 440", "jump 2", "wait 20", "to 590", "jump 2", "wait 20", "to 730", "jump 2", "wait 20", "to 880", "jump 2", "wait 20", "to 1020", "jump 2", "wait 20", "to 1150", "jump 2", "wait 6", "dir l", "wait 20", "to 1060", "jump 2", "wait 20", "to 920", "jump 2", "wait 20", "to 760", "jump 2", "wait 20", "to 620", "jump 2", "wait 20", "to 470", "jump 2", "wait 20", "to 330", "jump 2", "wait 20", "to 200", "jump 2", "to 120", "clear 240")
+solution = PackedStringArray("grounded", "dir r", "to 280", "jump 2", "to 424", "jump 2", "to 568", "jump 2", "to 712", "jump 2", "to 856", "jump 2", "to 1000", "jump 2", "grounded", "to 1116", "dir 0", "jump 2", "wait 27", "dir l", "grounded", "jump 2", "to 960", "jump 2", "to 815", "jump 2", "to 672", "jump 2", "to 527", "jump 2", "to 384", "jump 2", "to 180", "jump 2", "clear 240")
 naive_dies = true
 
 [resource]

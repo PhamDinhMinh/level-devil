@@ -390,6 +390,10 @@ func _flip_gravity() -> void:
 func _set_grav_sign(s: int) -> void:
 	grav_sign = 1 if s >= 0 else -1
 	up_direction = Vector2(0, -grav_sign)
+	# Flipped, Godot's "wall as floor" corner rule (floor_block_on_wall) reads the stale on-floor state of the
+	# side Nib just left and keeps a wall face as his floor (he sticks to an inner corner): off while flipped
+	# (rect terrain has no slopes for it to serve).
+	floor_block_on_wall = grav_sign > 0
 	if shape:
 		_fit_shapes()
 

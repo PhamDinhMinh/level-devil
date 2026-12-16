@@ -4,7 +4,9 @@ extends TestSuite
 ## that restarts from its spec point, regrow, step sequences — wait / grow / roll / fall / rush / swap /
 ## climb / shrink away / pop-up / hold —, jump-over at the leading edge, patrol-turn decision, chains,
 ## stage reset), the flight movement mode (ControlRule.flight: the measured L12 auto-run flapper,
-## docs/research/batch03_l12_measured.md §A), turnaround bumpers as triggers, and Stage.open_sides.
+## docs/research/batch03_l12_measured.md §A), turnaround bumpers as triggers, Stage.open_sides, and the gravity
+## flip of reference L13 (docs/research/batch03_l13_measured.md §B: ControlRule.gravity_flip, Stage.kill_top_y,
+## MovingBlock.follow_gravity + spiked, TriggerZone FLOOR / CEILING).
 ## Real input where Nib is involved, P-S2 physics (baseline_physics), the shared reset contract, and
 ## global physics untouched. Every number here is a fixture value; the reference numbers are measured
 ## separately (docs/research), the components only take them as spec parameters.
@@ -935,3 +937,211 @@ func test_catalog_and_params_for_the_new_components() -> void:
 	eq(b.apply_params({"rect": Rect2(1, 2, 3, 4), "margin": 15, "side": 1, "attach_to": NodePath("../X")}).size(), 0, "bumper params apply")
 	check(not b.can_hurt(), "a bumper never hurts")
 	b.free()
+
+
+## ---- Gravity flip (reference L13, batch03_l13_measured.md §B) -------------------------------------
+
+## Floor top 288, ceiling underside 144 (a 144 pt corridor, as the reference S5 corridors).
+const CORRIDOR: Array[Rect2] = [Rect2(0, 288, 1296, 96), Rect2(0, 96, 1296, 48)]
+
+
+func _flip_rule(on := true) -> ControlRule:
+	var c := ControlRule.new()
+	c.name = "Flip"
+	c.gravity_flip = on
+	c.flip_gravity = 3900.0
+	c.flip_max_fall = 746.0
+	c.flip_in_air = true
+	c.show_cue = false
+	return c
+
+
+func test_gravity_flip_rule_flips_on_each_press_and_every_life_starts_upright() -> void:
+	var s := await _stage([], CORRIDOR)
+	await wait_grounded(s.player)
+	await _tap()
+	await frames(20)
+	eq(s.player.grav_sign, 1, "no rule: a press never flips")
+	await _free(s)
+	var s2 := await _stage([_flip_rule()], CORRIDOR)
+	var p := s2.player
+	await wait_grounded(p)
+	check(p.gravity_flip and p.grav_sign == 1, "the rule turns the mode on, gravity starts down")
+	await _tap()
+	eq(p.grav_sign, -1, "a press flips the gravity")
+	await until(func() -> bool: return p.on_ceiling(), 60)
+	check(p.on_ceiling(), "Nib falls up and stands on the underside", p.global_position)
+	near(p.global_position.y, 144.0, 1.0, "flipped, the origin is the top of the body, on the underside")
+	check(p.is_on_floor() and p.is_flipped(), "on_floor = standing on the underside while flipped")
+	hold_dir(1)
+	await seconds(0.25)
+	hold_dir(0)
+	check(p.on_ceiling() and p.global_position.x > 100.0, "he walks upside down", p.global_position)
+	await _tap()
+	await until(func() -> bool: return p.is_on_floor() and not p.is_flipped(), 60)
+	near(p.global_position.y, 288.0, 1.0, "the next press flips him back onto the floor")
+	eq(p.flip_count, 2, "two presses, two flips")
+	await _tap()
+	await frames(8)
+	s2.restart()
+	await until(func() -> bool: return p.is_active(), 120)
+	eq(p.grav_sign, 1, "a restart puts gravity back down")
+	check(p.gravity_flip, "and the rule is still on")
+	await _free(s2)
+
+
+func test_gravity_flip_motion_matches_the_measured_accel_and_cap() -> void:
+	var s := await _stage([_flip_rule()], [Rect2(0, 600, 1296, 96)] as Array[Rect2], Vector2(63, 600))
+	var p := s.player
+	await wait_grounded(p)
+	press("jump")
+	await frames(1)
+	release("jump")
+	var vys: Array[float] = []
+	for i in 20:
+		await frames(1)
+		vys.append(p.velocity.y)
+	near(vys[5] - vys[4], -3900.0 / 60.0, 1.0, "accel 3 900 pt/s² up")
+	near(vys[19], -746.0, 0.5, "cap 746 pt/s")
+	check(not p.is_on_floor(), "in the air")
+	await _free(s)
+
+
+func test_gravity_flip_in_the_air_and_at_an_inner_corner() -> void:
+	# A floor with a pillar: Nib pressed into the pillar face, flipped, must rise along it (no wall-as-floor stick).
+	var solids: Array[Rect2] = [Rect2(0, 288, 1296, 96), Rect2(0, 0, 1296, 48), Rect2(300, 192, 48, 96)]
+	var s := await _stage([_flip_rule()], solids, Vector2(200, 288))
+	var p := s.player
+	await wait_grounded(p)
+	hold_dir(1)
+	await until(func() -> bool: return p.global_position.x >= 287.0, 60)
+	await frames(4)
+	await _tap()
+	await frames(14)
+	check(not p.is_on_floor(), "flipped beside a wall: the wall is not a floor", p.get_floor_normal())
+	check(p.global_position.y < 200.0, "he rises along the face", p.global_position)
+	await until(func() -> bool: return p.on_ceiling(), 60)
+	check(p.on_ceiling() and p.global_position.x > 300.0, "over the pillar, up to the ceiling", p.global_position)
+	hold_dir(0)
+	await _free(s)
+	# Walking off a ledge and flipping in the air (measured S1 26.84 s).
+	var s2 := await _stage([_flip_rule()], [Rect2(0, 288, 200, 96), Rect2(0, 0, 1296, 48)] as Array[Rect2])
+	var p2 := s2.player
+	await wait_grounded(p2)
+	hold_dir(1)
+	await until(func() -> bool: return not p2.is_on_floor(), 120)
+	await frames(3)
+	await _tap()
+	await until(func() -> bool: return p2.on_ceiling(), 90)
+	check(p2.on_ceiling(), "a flip in the air carries him up to the ceiling", p2.global_position)
+	hold_dir(0)
+	await _free(s2)
+
+
+func test_kill_top_y_kills_a_flip_under_the_open_sky() -> void:
+	var s := Stage.new()
+	s.spawn_point = Vector2(100, 288)
+	s.kill_y = 800.0
+	s.kill_top_y = -60.0
+	s.baseline_physics = true
+	var t := RectTerrain.new()
+	t.solids = [Rect2(0, 288, 1296, 96)] as Array[Rect2]
+	t.world_size = Vector2(1296, 720)
+	s.add_child(t)
+	s.add_child(_flip_rule())
+	world.add_child(s)
+	await frames(3)
+	var died := _watch(s)
+	await wait_grounded(s.player)
+	await _tap()
+	eq(await _death(died, 120), "fall", "open top: a flip with no ceiling leaves the room (death)")
+	eq(s.player.grav_sign if s.player.is_active() else 1, 1, "and the next life is upright")
+	await _free(s)
+
+
+func test_follow_gravity_block_moves_with_each_flip_and_its_teeth_kill() -> void:
+	var b := MovingBlock.new()
+	b.name = "FlipBlock"
+	b.block_rect = Rect2(600, 144, 48, 48)
+	b.stone = false
+	b.follow_gravity = true
+	b.gravity_speed = 900.0
+	b.rest_top = Rect2(600, 144, 48, 48)
+	b.rest_bottom = Rect2(600, 900, 48, 48)
+	b.spiked = true
+	var solids: Array[Rect2] = [Rect2(0, 288, 560, 96), Rect2(688, 288, 608, 96), Rect2(0, 96, 1296, 48)]
+	var s := await _stage([_flip_rule(), b], solids)
+	var p := s.player
+	await wait_grounded(p)
+	near(b.offset.y, 756.0, 0.5, "a life starts with normal gravity: the block is at its bottom rest")
+	eq(b.state, TrapBase.State.BEFORE, "not triggered before the first flip")
+	eq(b.live_tween_count(), 0, "no motion at a life start")
+	await _tap()
+	check(b.state != TrapBase.State.BEFORE, "the first flip triggers it")
+	await seconds(0.2)
+	var y0 := b.offset.y
+	await seconds(0.3)
+	near(y0 - b.offset.y, 900.0 * 0.3, 8.0, "it rises at 900 pt/s after a flip up")
+	await until(func() -> bool: return is_zero_approx(b.offset.y), 60)
+	near(b.offset.y, 0.0, 0.5, "and docks at rest_top")
+	await _tap()
+	await seconds(0.2)
+	check(b.offset.y > 150.0, "a flip down sends it down at once", b.offset.y)
+	check(b.teeth_hazard != null and b.teeth_hazard.get_child_count() == 16, "spiked: 2 teeth × 4 art rows × 2 faces")
+	await _free(s)
+	# The teeth kill (crush off, so only the teeth can): flipped under an open sky, Nib rises slower (746 pt/s)
+	# than the block coming up his lane (900 pt/s): its top teeth catch him.
+	var b2 := MovingBlock.new()
+	b2.name = "FlipBlock"
+	b2.block_rect = Rect2(40, 0, 48, 48)
+	b2.crush = false
+	b2.follow_gravity = true
+	b2.rest_top = Rect2(40, -400, 48, 48)
+	b2.rest_bottom = Rect2(40, 400, 48, 48)
+	b2.spiked = true
+	var s2 := await _stage([_flip_rule(), b2], [Rect2(0, 288, 1296, 96)] as Array[Rect2])
+	var died := _watch(s2)
+	await wait_grounded(s2.player)
+	await _tap()
+	eq(await _death(died, 120), "hazard", "its teeth kill")
+	await _free(s2)
+
+
+func test_zone_require_floor_and_ceiling() -> void:
+	var zf := TriggerZone.new()
+	zf.name = "OnFloor"
+	zf.rect = Rect2(0, 96, 1296, 288)
+	zf.require = TriggerZone.Require.FLOOR
+	zf.one_shot = false
+	var zc := TriggerZone.new()
+	zc.name = "OnCeiling"
+	zc.rect = Rect2(0, 96, 1296, 288)
+	zc.require = TriggerZone.Require.CEILING
+	zc.one_shot = false
+	var s := await _stage([_flip_rule()], CORRIDOR)
+	s.add_child(zf)
+	s.add_child(zc)
+	var p := s.player
+	await wait_grounded(p)
+	check(zf.conditions_met(p) and not zc.conditions_met(p), "standing on the floor: FLOOR, not CEILING")
+	await _tap()
+	await frames(2)
+	check(not zf.conditions_met(p) and not zc.conditions_met(p), "in the air: neither")
+	await until(func() -> bool: return p.on_ceiling(), 60)
+	check(zc.conditions_met(p) and not zf.conditions_met(p), "on the underside: CEILING, not FLOOR")
+	await _free(s)
+
+
+func test_catalog_params_for_the_gravity_flip() -> void:
+	var c := ControlRule.new()
+	eq(c.apply_params({"gravity_flip": true, "flip_gravity": 3900, "flip_max_fall": 746, "flip_in_air": true,
+		"flip_jump": false, "fire_gravity_flip": 0}).size(), 0, "gravity flip params apply")
+	check(c.dynamic_reach(), "a flip stage has no static reach model")
+	c.free()
+	var b := MovingBlock.new()
+	eq(b.apply_params({"follow_gravity": true, "gravity_speed": 900, "rest_top": Rect2(0, 0, 48, 48),
+		"rest_bottom": Rect2(0, 900, 48, 48), "spiked": true}).size(), 0, "follow_gravity params apply")
+	b.free()
+	var s := Stage.new()
+	check(s.kill_top_y == -INF, "kill_top_y off by default")
+	s.free()

@@ -14,10 +14,13 @@ extends Area2D
 ##   LANDED     inside and landed (airborne → floor) this frame or the previous one
 ##   max_speed  ≥ 0: only while |velocity.x| < max_speed (a standing hop, a stop on a pillar)
 ##   on_exit    fire when the player LEAVES the zone instead of entering it (a first move)
+## Phase 4.3 (gravity flip, reference L13): GROUNDED is "standing", on a floor or, flipped, on an underside.
+##   FLOOR      inside and standing on a floor with normal gravity
+##   CEILING    inside and standing on an underside with the gravity flipped (Player.on_ceiling())
 
 signal player_entered(player: Player)
 
-enum Require { ANY, GROUNDED, AIRBORNE, JUMP, LANDED }
+enum Require { ANY, GROUNDED, AIRBORNE, JUMP, LANDED, FLOOR, CEILING }
 
 @export var rect := Rect2(0, 0, 24, 24)     ## Local rect.
 @export var one_shot := true
@@ -92,6 +95,12 @@ func conditions_met(p: Player) -> bool:
 				return false
 		Require.LANDED:
 			if not p.is_on_floor() or Engine.get_physics_frames() - p.last_land_frame > 1:
+				return false
+		Require.FLOOR:
+			if not p.is_on_floor() or p.is_flipped():
+				return false
+		Require.CEILING:
+			if not p.on_ceiling():
 				return false
 	if max_speed >= 0.0 and absf(p.velocity.x) >= max_speed:
 		return false

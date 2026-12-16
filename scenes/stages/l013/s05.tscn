@@ -106,12 +106,14 @@ center = Vector2(1368, 168)
 radius = 72
 start_hidden = true
 steps = Array[Dictionary]([{
-"to": Vector2(-120, 168),
-"speed": 190.1235,
-"hide": true
+"to": Vector2(192, 168),
+"speed": 281.1523
+}, {
+"to": Vector2(192, 312),
+"time": 0.3
 }])
 trigger_rect = Rect2(912, 192, 192, 48)
-zone_require = 1
+zone_require = 5
 trap_id = &"l013_s05_chase"
 
 [node name="Pit" type="Node2D" parent="."]

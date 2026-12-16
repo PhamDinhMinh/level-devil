@@ -58,6 +58,16 @@ extends TrapBase
 ## Phase 4.2: draw the block behind the terrain (z 0), so it slides into a wall or a ledge and out of it
 ## (006·2's wrapping row, 006·3's layers that come out of the shaft walls).
 @export var behind_terrain := false
+## Phase 4.3 (reference L13 S4, docs/research/batch03_l13_measured.md §C S4): follow_gravity = the block falls with
+## the player's gravity sign (Player.gravity_flipped): after a flip up it moves at gravity_speed (pt/s, linear) to
+## rest_top, after a flip down to rest_bottom (either may lie outside the room). A life starts with normal
+## gravity, so reset puts the block at rest_bottom (block_rect is its drawn / top place). The first flip is the trigger.
+## spiked = a row of teeth on its top face and one under its bottom face (Spikes art; touching a tooth kills).
+@export var follow_gravity := false
+@export var gravity_speed := 900.0
+@export var rest_top := Rect2()
+@export var rest_bottom := Rect2()
+@export var spiked := false
 
 signal switched(block: MovingBlock)
 signal step_started(block: MovingBlock, index: int)
@@ -80,6 +90,7 @@ var is_switched := false
 var _snapping := false
 var switch_count := 0
 var stood := 0.0                    ## Seconds Nib has stood on the block without a break.
+var teeth_hazard: Hazard            ## spiked: the teeth's hazard (rides on the body).
 var size_now := Vector2.ZERO:       ## Current size (tweened by "size" steps).
 	set = _set_size
 
@@ -105,6 +116,10 @@ func _build() -> void:
 	body.add_child(_vis)
 	if behind_terrain:
 		_vis.z_index = 0        # after add_child: BlockVisual._ready sets z 1
+	if spiked:
+		_build_teeth()
+	if follow_gravity:
+		_attach_gravity.call_deferred()      # the Stage creates its player after its children are ready
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
 	if switch_rect.size != Vector2.ZERO:
@@ -138,6 +153,8 @@ func _restore() -> void:
 	is_switched = false
 	size_now = block_rect.size
 	stood = 0.0
+	if follow_gravity and rest_bottom.size != Vector2.ZERO:
+		offset = rest_bottom.position - block_rect.position   # a life starts upright: the block at its bottom rest
 
 
 ## Memory: the rail the block rides, through its centre at every stop, drawn behind the block.
@@ -318,6 +335,72 @@ func _set_offset(v: Vector2) -> void:
 		_carry(p, d)
 	else:
 		_push(p, d)
+
+
+## Teeth: Spikes art (24 pt per tooth, 12 pt tall) along the top (pointing up) and under the bottom (pointing
+## down), with the stepped hazard rects of interactables/spikes.gd. They ride on the body.
+func _build_teeth() -> void:
+	var n := maxi(1, int(round(block_rect.size.x / 24.0)))
+	var x0 := block_rect.position.x + (block_rect.size.x - n * 24.0) / 2.0
+	var holder := Node2D.new()
+	holder.name = "Teeth"
+	holder.z_index = 1
+	body.add_child(holder)
+	var hz := Hazard.new()
+	hz.name = "TeethHazard"
+	var rects: Array[Rect2] = []
+	for down in [false, true]:
+		var y0 := block_rect.end.y if down else block_rect.position.y - 12.0
+		for i in n:
+			var sp := Sprite2D.new()
+			sp.texture = Spikes.TEX
+			sp.centered = false
+			sp.flip_v = down
+			sp.scale = Vector2(3, 3)
+			sp.position = Vector2(x0 + i * 24.0, y0)
+			holder.add_child(sp)
+		for t in Spikes.tooth_rects(n, false):
+			if down:
+				t.position.y = 12.0 - t.end.y
+			t.position += Vector2(x0, y0)
+			rects.append(t)
+	hz.rect = rects[0]
+	hz.extra = rects.slice(1)
+	holder.add_child(hz)
+	teeth_hazard = hz
+
+
+func _attach_gravity() -> void:
+	var p := stage_player()
+	if p and not p.gravity_flipped.is_connected(_on_gravity_flipped):
+		p.gravity_flipped.connect(_on_gravity_flipped)
+
+
+func _on_gravity_flipped(sign: int) -> void:
+	if not enabled:
+		return
+	if state == State.BEFORE:
+		trigger_count += 1
+		_set_state(State.TRIGGERED)
+		triggered.emit(self)
+	_follow(sign)
+
+
+## Move to the rest of gravity `sign` (−1 up → rest_top, +1 down → rest_bottom) at gravity_speed.
+func _follow(sign: int) -> void:
+	var dest := rest_top if sign < 0 else rest_bottom
+	if dest.size == Vector2.ZERO:
+		return
+	_gen += 1
+	for t in _tweens:
+		if t and t.is_valid():
+			t.kill()
+	_tweens.clear()
+	var to := dest.position - block_rect.position
+	if offset.is_equal_approx(to):
+		return
+	var t := _tween()
+	t.tween_property(self, "offset", to, maxf(0.01, offset.distance_to(to) / maxf(1.0, gravity_speed)))
 
 
 func _player() -> Player:

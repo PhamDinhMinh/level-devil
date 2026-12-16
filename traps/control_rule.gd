@@ -37,6 +37,11 @@ extends TrapBase
 ##                      off). Bumpers (traps/bumper.gd) reverse it. flap_max (per airtime, 0 = unlimited),
 ##                      flap_cooldown (s). Off by default.
 ##                      fire_flight on fire: -1 keep, 0 off, 1 on (with this rule's numbers).
+##   gravity_flip       Batch 03 (reference L13, docs/research/batch03_l13_measured.md §B) movement mode
+##                      "flip" (Player.set_gravity_flip): every jump PRESS flips the gravity sign instead of
+##                      jumping (flip_in_air: also in the air); flip_gravity / flip_max_fall (> 0) replace the
+##                      gravity / max fall speed; flip_jump keeps a normal ground jump and flips only in the
+##                      air. fire_gravity_flip on fire: -1 keep, 0 off, 1 on (with this rule's numbers).
 ## Every life starts from the base rule: reset() re-applies it.
 
 enum FireReverse { KEEP, SET_NORMAL, SET_REVERSED, TOGGLE }
@@ -76,6 +81,12 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var flap_max := 0
 @export var flap_cooldown := 0.0
 @export var fire_flight := -1
+@export var gravity_flip := false
+@export var flip_gravity := 0.0
+@export var flip_max_fall := 0.0
+@export var flip_in_air := true
+@export var flip_jump := false
+@export var fire_gravity_flip := -1
 
 var toggle_count := 0
 var remap_count := 0
@@ -131,12 +142,18 @@ func _apply_base() -> void:
 	_player_ref.set_controls(reverse_x, jump_mode, jump_scale)
 	if flight or _player_ref.flight:
 		_set_flight(flight)
+	if gravity_flip or _player_ref.gravity_flip:
+		_set_gravity_flip(gravity_flip)
 	_publish()
 
 
 func _set_flight(on: bool) -> void:
 	_player_ref.set_flight(on, flap_velocity, flight_gravity, flight_max_fall, flight_speed, flight_air_steer,
 		flap_max, flap_cooldown, flight_start_dir)
+
+
+func _set_gravity_flip(on: bool) -> void:
+	_player_ref.set_gravity_flip(on, flip_gravity, flip_max_fall, flip_in_air, flip_jump)
 
 
 func _publish() -> void:
@@ -149,9 +166,10 @@ func _publish() -> void:
 		Game.set_controls_reversed(_player_ref.reverse_x)
 
 
-## Flight (base rule on, or switched on by a fire): the static reachability estimate has no flap model.
+## Flight or gravity flip (base rule on, or switched on by a fire): the static reachability estimate has no
+## flap or flip model.
 func dynamic_reach() -> bool:
-	return flight or fire_flight == 1
+	return flight or fire_flight == 1 or gravity_flip or fire_gravity_flip == 1
 
 
 func toggle() -> void:
@@ -214,6 +232,8 @@ func _on_trigger(_player: Player) -> void:
 	_player_ref.set_controls(rev, mode, sc)
 	if fire_flight >= 0:
 		_set_flight(fire_flight == 1)
+	if fire_gravity_flip >= 0:
+		_set_gravity_flip(fire_gravity_flip == 1)
 	_set_state(State.AFTER)
 
 

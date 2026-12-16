@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
 [ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
 [ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+[ext_resource type="Script" path="res://traps/sliding_hazard.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
 
 [node name="Stage02" type="Node2D"]
 script = ExtResource("1")
@@ -19,7 +20,7 @@ kill_top_y = -60
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 480, 1200, 240), Rect2(96, 48, 144, 48), Rect2(816, 48, 144, 48), Rect2(168, 384, 48, 96), Rect2(408, 384, 48, 96), Rect2(648, 384, 48, 96), Rect2(888, 384, 48, 96)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 480, 1200, 240), Rect2(96, 48, 144, 48), Rect2(816, 48, 144, 48), Rect2(168, 384, 48, 96), Rect2(408, 384, 48, 96), Rect2(648, 384, 48, 96), Rect2(888, 384, 48, 96), Rect2(1128, 384, 48, 96)])
 
 [node name="Flip" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -36,7 +37,7 @@ block_rect = Rect2(144, 0, 1104, 48)
 stone = false
 steps = Array[Dictionary]([{
 "to": Vector2(1104, 0),
-"speed": 116.1111,
+"speed": 171.7037,
 "hide": true
 }])
 trigger_rect = Rect2(96, 96, 144, 288)
@@ -67,24 +68,24 @@ steps = Array[Dictionary]([{
 "time": 0.23,
 "size": Vector2(48, 48)
 }])
-trigger_rect = Rect2(600, 192, 96, 192)
+trigger_rect = Rect2(552, 192, 72, 192)
 zone_require = 2
 trap_id = &"l013_s02_i3"
 
-[node name="P5" type="Node2D" parent="."]
-script = ExtResource("4")
-block_rect = Rect2(1128, 384, 48, 96)
-stone = false
-steps = Array[Dictionary]([{
-"to": Vector2(0, -48),
-"time": 0.2
-}])
-trigger_rect = Rect2(984, 96, 120, 288)
-zone_require = 2
-zone_dir = 1
-trap_id = &"l013_s02_p5"
+[node name="I4Teeth" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(816, 96)
+count = 6
+ceiling = true
+start_hidden = true
+offset = Vector2(0, 0)
+rise_time = 0.05
+trigger_rect = Rect2(816, 96, 144, 48)
+zone_require = 6
+trigger_delay = 0.3
+trap_id = &"l013_s02_i4teeth"
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(1212, 480)
-script = ExtResource("5")
+position = Vector2(1056, 480)
+script = ExtResource("6")
 enter_airborne = true

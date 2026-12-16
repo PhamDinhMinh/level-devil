@@ -45,6 +45,9 @@ const BASELINE_TUNING := preload("res://player/player_tuning_ps2.tres")
 ## (cause fall) when his feet point leaves the playable bounds (world_rect) through the left or right
 ## edge. Default false keeps every stage walled as before.
 @export var open_sides := false
+## Phase 4.3 (reference L13, open top): Nib dies (cause fall) once his whole body is above this y (a gravity
+## flip under an open sky). -INF (default) = off.
+@export var kill_top_y := -INF
 
 ## R3 reference room (27 × 15 modules); with view_rect = REF_VIEW the camera shows its central 1280 pt.
 const ROOM := Vector2(1296, 720)
@@ -112,6 +115,7 @@ func _ready() -> void:
 	if baseline_physics:
 		player.tuning = BASELINE_TUNING
 	player.kill_y = kill_y
+	player.kill_top_y = kill_top_y
 	if open_sides:
 		player.kill_x = Vector2(world_rect().position.x, world_rect().end.x)
 	if not air_keeps_platform_speed:
