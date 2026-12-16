@@ -1136,6 +1136,45 @@
      ]
     },
     {
+     "label": "let P3 pass and stay on E2",
+     "route": [
+      "grounded",
+      "dir l",
+      "to 904",
+      "jump 6",
+      "grounded",
+      "to 784",
+      "jump 6",
+      "grounded",
+      "to 664",
+      "jump 6",
+      "grounded",
+      "dir 0",
+      "wait 198",
+      "dir l",
+      "to 540",
+      "dir 0",
+      "grounded",
+      "wait 150",
+      "grounded",
+      "wait 226",
+      "dir r",
+      "to 360",
+      "dir 0",
+      "grounded",
+      "wait 64",
+      "dir r",
+      "wait 30",
+      "dir 0",
+      "grounded",
+      "wait 1000"
+     ],
+     "fires": [
+      "E2",
+      "P3"
+     ]
+    },
+    {
      "label": "drop off P3 onto the pillar's front",
      "route": [
       "grounded",
@@ -1312,9 +1351,10 @@
     },
     {
      "id": "R9",
-     "reference": "Lift E2 rises at 86 pt/s (top 429 at 14.35 s), stops under the opening (top 96) at ≈ 18.2 s and stays",
+     "reference": "Lift E2 rises at 86 pt/s (top 429 at 14.35 s), stops under the opening (top 96) at ≈ 18.2 s; once P3 is out of reach (23 s) it rises on through the opening like E1 (ours, softlock guard)",
      "nodes": [
-      "E2"
+      "E2",
+      "@stage.kill_top_y"
      ],
      "status": "RETAINED"
     },

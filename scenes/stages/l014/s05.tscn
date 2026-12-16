@@ -157,6 +157,11 @@ stone = false
 steps = Array[Dictionary]([{
 "to": Vector2(0, -624),
 "speed": 86
+}, {
+"to": Vector2(0, -816),
+"speed": 86,
+"hide": true,
+"wait": 4.78
 }])
 fire_with = NodePath("../PillarA")
 chain_delay = 10.97

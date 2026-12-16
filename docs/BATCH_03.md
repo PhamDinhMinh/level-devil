@@ -44,29 +44,14 @@ pit by the door, as measured.
 
 ### Phone checks before the Design Gate (owner plays, Claude records)
 
-From the UNKNOWN lists (details in the measured notes; every one is also an "UNKNOWN (phone check)" line in the
-stage decisions):
-- L11: S1 jump the saw while it moves away; S2 early vs late crossing (chase rule), the no-chase walk to the door,
-  the post-giant pop-up; S3 does the small bump kill, does the giant come if Nib stands still, spring from the corridor;
-  S4 a full replay (the second recording was paused), hitbox vs sprite, chaser climb trigger, pop-up trigger;
-  S5 does saw side / bottom contact kill, does saw 1 come again, saw 3 trigger; a jump held > 350 ms.
-- L12: the second flight regime (fall cap, lower gravity) and its cause; bumper shape (margin vs punch); L / R in the
-  air; S1 low approach; S3 the door before the stub and the slow-down; S4 the wrap trigger; S5 R1 run-away and ceiling
-  stub (x vs time); the L12 death counter.
-- L13 (details: [batch03_l13_measured.md §E](research/batch03_l13_measured.md)): **replay S1–S4 in landscape**
-  (right halves); **clear S2 and S4 by play** (door + solution); flip again in the air (two presses)? any normal jump?
-  S5 do the small half saws kill, does the chasing saw start on landing or at an x line, does the pit by the door
-  open for a floor walker; S4 does the flip block kill on its sides, where it rests at a life start, the wall nub;
-  S2 do I3 / I4 shrink, how far the ceiling slides.
-- L14 (details: [batch03_l14_measured.md §E](research/batch03_l14_measured.md)): S3 do the floor buttons toggle or set
-  the speed, the gap at the right end of shelf 1, what drops saw 2 into corridor 3; S4 any jump at all, does Nib run on
-  with no button held; S2 is plate D never solid, does lift E stop after it shrinks; S5 are the plates timed or
-  waiting for Nib, does riding lift E1 out through the ceiling kill, where P3 ends; the two restarts with no death
-  screen (c04 143.95 / 206.64 s); is each stage's physics fixed from the spawn.
-- L15 (details: [batch03_l15_measured.md §E](research/batch03_l15_measured.md)): does leaving through the top wrap, do
-  saws / balls wrap; S1 what moves the door (x line or distance); S2 a second row shift, do the roof spikes kill;
-  S3 does the bar rise under gaps 2–4, the plug trigger; S4 what starts the belt, the c07 121.58 reset; S5 can Nib drop
-  through a dashed line, do the C4 spikes fire from the right, is the left-edge C2 ball the popped one.
+**One consolidated pass (PENDING, phone busy): [research/batch03_phone_checklist.md](research/batch03_phone_checklist.md)**
+— 25 steps in level / stage order, class A only (gameplay; the video cannot answer them), ★ = L013 S1–S4 and 014·5.
+Triage of every UNKNOWN (A phone / B video / C minor) and the evidence:
+[batch03_unknowns_l11_l12.md](research/batch03_unknowns_l11_l12.md),
+[batch03_unknowns_l13.md](research/batch03_unknowns_l13.md),
+[batch03_unknowns_l14_l15.md](research/batch03_unknowns_l14_l15.md). The 16 points where the video contradicts the
+draft are listed at the end of the checklist (owner decision at the Design Gate). Every open item is also an
+"UNKNOWN (phone check)" line in the stage decisions.
 
 ## Overview
 
@@ -100,7 +85,7 @@ stage decisions):
 | 014·2 | Rising Plates | D5 | 22.0 | 5–10 | 19.53 | 16 | 10 | 1 | 7 |
 | 014·3 | Speed Buttons | D5 | 30.0 | 6–11 | 25.28 | 10 | 8 | 1 | 7 |
 | 014·4 | Shrinking Saw | D5 | 12.0 | 1–4 | 9.73 | – | 7 | 1 | 3 |
-| 014·5 | Plate Conveyor | D5 | 30.0 | 8–19 | 26.83 | 7 | 11 | 1 | 10 |
+| 014·5 | Plate Conveyor | D5 | 30.0 | 8–19 | 27.37 | 8 | 11 | 1 | 11 |
 | 015·1 | Pillar Swap | D3 | 12.0 | 2–6 | 9.38 | – | 3 | 1 | 2 |
 | 015·2 | Saw Row Shift | D5 | 14.0 | 5–10 | 6.17 | – | 4 | 1 | 3 |
 | 015·3 | Closed Niche | D5 | 16.0 | 4–9 | 8.97 | – | 4 | 1 | 3 |
@@ -385,7 +370,7 @@ Why harder: The same heavy stairs and timed plate conveyor; the door pillar grow
 | R6 | The five stairs fall together at 5.1 s (129 pt/s) | B1, B2, B3, B4, B5 | RETAINED |
 | R7 | Lift E1 rises at 89 pt/s under the opening, lifts the rider off P1 at 6.7 s and leaves the room through the opening | E1, @stage.kill_top_y | RETAINED |
 | R8 | Plate P2 comes out of the right wall at 3.74 s (top 336), left at 132 pt/s through pillar B into the left wall | P2 | RETAINED |
-| R9 | Lift E2 rises at 86 pt/s (top 429 at 14.35 s), stops under the opening (top 96) at ≈ 18.2 s and stays | E2 | RETAINED |
+| R9 | Lift E2 rises at 86 pt/s (top 429 at 14.35 s), stops under the opening (top 96) at ≈ 18.2 s; once P3 is out of reach (23 s) it rises on through the opening like E1 (ours, softlock guard) | E2, @stage.kill_top_y | RETAINED |
 | R10 | Plate P3 comes out of the left wall at 17.18 s (top 144) and moves right at 132 pt/s over the door into the right wall | P3 | RETAINED |
 | R11 | The door is entered falling (from P3) | @exit | RETAINED |
 | A1 | Teeth pop on pillar B's left half as Nib on P3 passes x 900: drop onto the door, not before it | DoorTeeth | ADDED |
@@ -683,6 +668,7 @@ Solution: `grounded · dir l · to 904 · jump 6 · grounded · to 784 · jump 6
 | wait on B3 | PillarA, B3 |
 | ride E1 out | E1 |
 | ride P2 into the left wall | P2 |
+| let P3 pass and stay on E2 | E2, P3 |
 | drop off P3 onto the pillar's front | DoorTeeth |
 | drop off P3 too early | – |
 
@@ -742,7 +728,7 @@ Solution: `hop · dir l · to 10 · wait 4 · to 936 · dir 0 · hop · hop · d
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-16T20:15:44 · Godot 4.7.2-stable (official) · 440 tests · 12740 checks · 0 failed · 1 skipped · 277.1 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-16T22:43:41 · Godot 4.7.2-stable (official) · 440 tests · 12757 checks · 0 failed · 1 skipped · 284.1 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 
@@ -846,17 +832,17 @@ below counted as solids outside the room); feasibility probes 11–15. Pencil: t
 reached for this billing period, so the cards are generated as data (`design/specs/lNNN.pencil.js`) but **not placed
 in Pencil**; placing them needs the owner (plan upgrade or the next period).
 
-### Owner checklist (one pass with the phone; Claude records passively, landscape, no input)
+**2026-12-16 evening (home).** Pencil reconnected: board **70 — Batch 03 Design Gate** holds the 25 cards of
+L011–L015 generated from the spec (R21 renderer + saws, one-way lines, gravity flip; UNKNOWN / not-approved notes in
+pink). 014·5 reworked to the measured pure timer (owner-approved: no plate waits for Nib) and its softlock closed
+(owner-approved: once P3 is out of reach, E2 rises on through the opening at 23 s, the same death as riding E1 out;
+new wrong route "let P3 pass and stay on E2"). Full regression green (see the test run line above).
 
-1. **L13 replay**: S1 and S3 once each in landscape (right halves); S2 and S4 cleared **by play to the door** (no
-   Skip). While playing: two flips in the air, any normal jump, S5 half saws / saw start / pit for a floor walker,
-   S4 block sides and rest place, the wall nub, S2 I3 / I4 shrink and how far the sky slides.
-2. **L11 / L12 phone checks** (list above).
-3. **L14** checks (list above, §E1–E7 of the notes).
-4. **L15** checks (list above, §E1–E6 of the notes).
-5. **Design Gate**: review the 25 draft stages (generated sections below; card data in `design/specs/l011–l015`), the
-   open decisions (012·1 ceiling band, 014·3 saw-2 drop 2.2 s vs the measured 2.97 s, every UNKNOWN placeholder).
+### Owner checklist
 
+1. **Phone pass** (pending, phone busy): [research/batch03_phone_checklist.md](research/batch03_phone_checklist.md).
+2. **Design Gate**: review board 70 in `design/level-devil.pen`, the video contradictions (end of the checklist) and
+   the open decisions (012·1 ceiling band, 014·3 saw-2 drop 2.2 s vs the measured 2.97 s, every UNKNOWN placeholder).
 
 ## Production timing (Phase 4.3, measured)
 

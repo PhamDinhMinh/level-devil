@@ -66,8 +66,9 @@ Finish each stage by clearing it. ★ = priority (L013 S1–S4 and 014·5).
     again, does anything kill or reset? (Optional: ride P3 into the right wall.) Clear.
 
   The 014·5 "timer or wait for Nib" question is **answered from the video** (pure timer from the pillar sink, 6/6
-  lives); no phone check needed for it. Owner decision still open: a Nib who lets P3 pass is stuck on E2 with no
-  death (as in the reference up to 26 s) and must restart — keep, or add a kill/reset?
+  lives); no phone check needed for it. The softlock when Nib lets P3 pass is closed (owner-approved): at 23 s,
+  once P3 is out of reach, E2 rises on through the opening (the same death as riding E1 out); no plate timing changed.
+  Step 22 still records what the reference does there.
 
 ## Level 015
 

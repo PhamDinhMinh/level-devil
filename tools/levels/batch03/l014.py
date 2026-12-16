@@ -468,6 +468,8 @@ S5_P1_AT = (478.0, 3.79)            # P1's left end at x 478 (the B2–B3 drop c
 S5_FALL = 5.1                       # the stairs fall (measured 5.07–5.10)
 S5_E1_AT_P1 = 6.7                  # E1's top at P1's top (ref 6.9, see decisions)
 S5_E2_AT = (429.0, 14.35)           # E2's top at y 429 at 14.35 s (measured 14.3–14.4)
+S5_E2_TOP_T = S5_E2_AT[1] + (S5_E2_AT[0] - 96.0) / 86.0   # E2 reaches the top (96) at ≈ 18.22 s
+S5_E2_ON = 23.0                     # softlock guard: E2 rises on through the opening once P3 is out of reach
 
 
 def s5_timed(name, rect, steps, delay, **kw):
@@ -503,7 +505,9 @@ S5 = {
                  S5_E1_AT_P1 - (720 - S5_P1_TOP) / 89.0),
         s5_timed("P2", r(1248, 336, 144, 48), [{"to": v(-1392, 0), "speed": S5_P_SPEED, "hide": True}], 3.74,
                  behind_terrain=True),
-        s5_timed("E2", r(192, 720, 144, 48), [{"to": v(0, 96 - 720), "speed": 86.0}],
+        s5_timed("E2", r(192, 720, 144, 48), [{"to": v(0, 96 - 720), "speed": 86.0},
+                                              {"to": v(0, -816), "speed": 86.0, "hide": True,
+                                               "wait": round(S5_E2_ON - S5_E2_TOP_T, 2)}],
                  S5_E2_AT[1] - (720 - S5_E2_AT[0]) / 86.0),
         s5_timed("P3", r(-96, 144, 144, 48), [{"to": v(1392, 0), "speed": S5_P_SPEED, "hide": True}], 17.18,
                  behind_terrain=True),
@@ -535,8 +539,9 @@ S5 = {
                "through the opening", ["E1", "@stage.kill_top_y"], "RETAINED"),
         ("R8", "Plate P2 comes out of the right wall at 3.74 s (top 336), left at 132 pt/s through pillar B into "
                "the left wall", ["P2"], "RETAINED"),
-        ("R9", "Lift E2 rises at 86 pt/s (top 429 at 14.35 s), stops under the opening (top 96) at ≈ 18.2 s and "
-               "stays", ["E2"], "RETAINED"),
+        ("R9", "Lift E2 rises at 86 pt/s (top 429 at 14.35 s), stops under the opening (top 96) at ≈ 18.2 s; "
+               "once P3 is out of reach (23 s) it rises on through the opening like E1 (ours, softlock guard)",
+         ["E2", "@stage.kill_top_y"], "RETAINED"),
         ("R10", "Plate P3 comes out of the left wall at 17.18 s (top 144) and moves right at 132 pt/s over the "
                 "door into the right wall", ["P3"], "RETAINED"),
         ("R11", "The door is entered falling (from P3)", ["@exit"], "RETAINED"),
@@ -552,6 +557,7 @@ S5 = {
         ("wait on B3", S5_STEPS + ["wait 600"], ["PillarA", "B3"]),
         ("ride E1 out", S5_STEPS + S5_TO_E1 + ["wait 520"], ["E1"]),
         ("ride P2 into the left wall", S5_ON_P2 + ["wait 240"], ["P2"]),
+        ("let P3 pass and stay on E2", S5_STEPS + S5_TO_E1 + S5_TO_E2 + ["wait 1000"], ["E2", "P3"]),
         ("drop off P3 onto the pillar's front", S5_SOLUTION[:-5] + ["wait 240", "dir r", "wait 14", "dir 0", "wait 70"],
          ["DoorTeeth"]),
         ("drop off P3 too early", S5_SOLUTION[:-5] + ["wait 200", "dir r", "wait 14", "dir 0", "wait 70"], []),
@@ -569,7 +575,7 @@ S5 = {
         "131), E1 89, E2 86; P2 out of the right wall 3.74 s (ref 3.72–3.77), the stairs fall 5.1 s (ref 5.07–5.10), "
         "E2 top 429 at 14.35 s (ref 14.3–14.4), stops at top 96 at ≈ 18.2 s (ref 18.3–18.5), P3 out of the left "
         "wall 17.18 s (ref 17.17–17.19), left end at x 551 at 22.08 s (ref 554 at 22.06–22.11); no pause, no loop; "
-        "P1 / P2 into the left wall, E1 out through the opening, E2 stays at the top, P3 over the door into the "
+        "P1 / P2 into the left wall, E1 out through the opening, E2 stays at the top (until the softlock guard), P3 over the door into the "
         "right wall (L14-10)",
         "Our layout back to the reference (L14-11): P1 runs at top 528 = B1's bottom (ref 531 / 529), so Nib boards "
         "it from B3 BEFORE the stairs fall and B1 pins him on the sliding P1 until they fall; P1's left end is under "
@@ -584,9 +590,12 @@ S5 = {
         "P2 → E2 36 f = 0.6 s for the bot's fixed 0.5 s walk-off (ref ≈ 2 s; a free walk-off has ≈ 1 s), E2 → P3 "
         "44 f = 0.73 s (ref ≈ 0.9 s), P3 → door 14 f = 0.23 s (A1 teeth left, the pillar's end right; ref ≈ 1 s "
         "with no teeth); the stair jumps keep ≥ 6 f (suite 19)",
-        "UNKNOWN (phone check L14-9): riding E1 out the top kills (ours, kill_top_y). UNKNOWN (L14-15): a Nib "
-        "who lets P3 pass is stuck on E2 (nothing comes again in the reference up to 26 s): ours the same, he "
-        "restarts (no death)",
+        "UNKNOWN (phone check L14-9): riding E1 out the top kills (ours, kill_top_y)",
+        "Softlock guard (owner-approved 2026-12-16; UNKNOWN L14-15: in the reference nothing came again up to 26 s and "
+        "the stuck Nib restarted by hand): E2 waits at the top, then at 23 s rises on at its own 86 pt/s through the "
+        "opening and out (kill_top_y), the same death as riding E1 out. 23 s is ≈ 2 s after the last possible "
+        "boarding of P3 from E2 (P3's left end passes E2's edge + a jump's reach, x ≈ 415, at ≈ 21.05 s); no plate "
+        "time or speed changes, nothing comes back to save him. Wrong route 'let P3 pass and stay on E2' must die",
         "UNKNOWN (phone check §E6): the two restarts without a death screen (HUD restart?) — no design effect",
     ],
 }
