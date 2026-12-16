@@ -175,6 +175,15 @@ STAGES = [
         ],
         "why": "The reference already sits at D6; the additions take away the safe wait on the platform and the stop "
                "before the last gap, with no window under the D6 floor.",
+        # Pencil card (tools/levels/pencil_export.py): the approved board 60.9 views, kept here so a re-export
+        # reproduces them: view 3 = large Nib backed off under the hood (frame 380), DEV overlay on view 3
+        "views": {"frames": [139, 380], "dev_on": 2, "captions": [
+            "1 · A floor dome by the start under a ceiling dome; a wide spike pit; a far floor under a spiked hood "
+            "with a tall dome; the door past one more gap",
+            "2 · Tall, then tiny (R1): the start floor falls away and a platform rises across the pit (R2). The far "
+            "dome is the only way on: the take-off edge rises only with its revert (R3)",
+            "3 · Large under the hood = death: back onto the platform while large (R4); the revert is uncued (R5) "
+            "and starts the platform sinking (A1); then jump the last gap"]},
         "decisions": [
             "R5 stays uncued, as in the reference (no body flicker before the revert)",
             "Review fix: Hole starts at x 192, chain_delay 0.3; the platform rises in 0.3 s so tiny Nib can escape",

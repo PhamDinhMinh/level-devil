@@ -1,0 +1,262 @@
+extends Node
+## Stage snapshot for the Pencil exporter (Phase 4.2.1 M3, tools/levels/pencil_export.py).
+##   godot --headless --path . res://tools/levels/stage_snapshot.tscn --fixed-fps 60 -- \
+##     --stage=9,2 --out=/abs/path.json [--frames=0,120,300] [--every=4]
+## Plays the stage's solution (QaSpec / StageDef) with the SolutionBot, exactly as the tests do, and
+## records what the game itself shows, in stage coordinates:
+##   - snapshots: the visible pieces at frame 0, at every trap burst (+BURST_SETTLE frames), at the
+##     clear, and at any --frames; each piece read from the node tree (terrain solids, BlockVisual
+##     rects, spike / spring / door sprites, domes, teleport tiles, embers, Nib and his body scale);
+##   - fires: [frame, trap] for every TrapBase.triggered;
+##   - route: Nib's feet every --every frames (the DEV solution line);
+##   - zones: every trap's trigger rects (the DEV zones).
+## Pieces sunk inside terrain (a lowered hidden spike row) are dropped: the player cannot see them.
+
+const BURST_GAP := 30       ## fires closer than this belong to one burst
+const BURST_SETTLE := 24    ## snapshot this many frames after a burst starts
+
+var _out := {}
+var _stage: Stage
+var _f0 := 0
+var _want: Dictionary = {}
+var _fires: Array = []
+var _route: Array = []
+var _snaps: Array = []
+var _every := 4
+var _last_burst := -1000
+
+
+func _ready() -> void:
+	var args := {}
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--") and "=" in a:
+			var kv := a.substr(2).split("=", true, 1)
+			args[kv[0]] = kv[1]
+	var ls := String(args.get("stage", "1,1")).split(",")
+	var def := WorldRegistry.level_def(int(ls[0]))
+	var sd: StageDef = def.stages[int(ls[1]) - 1]
+	_every = int(args.get("every", "4"))
+	for f in String(args.get("frames", "")).split(",", false):
+		_want[int(f)] = "override"
+	Settings.set_value("gameplay/auto_retry", true, false)
+	_stage = (load(sd.scene) as PackedScene).instantiate()
+	add_child(_stage)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	_f0 = Engine.get_physics_frames()
+	for t in _stage.traps():
+		t.triggered.connect(_on_fire)
+	_snaps.append(_snap(0, "rest", []))
+	_watch()
+	var bot := SolutionBot.new(get_tree(), _stage)
+	var r := await bot.run(QaSpec.solution(sd))
+	var fr := Engine.get_physics_frames() - _f0
+	_out = {"stage": String(sd.id), "level": int(ls[0]), "index": int(ls[1]), "difficulty": sd.difficulty,
+		"par": sd.par_time_s, "result": {"ok": r.ok, "frames": r.frames, "reason": r.reason},
+		"room": {"w": 1296, "h": 720}, "spawn": [_stage.spawn_point.x, _stage.spawn_point.y],
+		"fires": _fires, "route": _route, "zones": _zones(), "snapshots": _snaps, "end_frame": fr}
+	var f := FileAccess.open(String(args.get("out", "user://stage_snapshot.json")), FileAccess.WRITE)
+	f.store_string(JSON.stringify(_out, " "))
+	f.close()
+	print("SNAPSHOT %s ok=%s frames=%d snapshots=%d fires=%d" % [sd.id, r.ok, r.frames, _snaps.size(), _fires.size()])
+	get_tree().quit()
+
+
+func _on_fire(t: TrapBase) -> void:
+	var f := Engine.get_physics_frames() - _f0
+	_fires.append([f, String(t.name)])
+	if f - _last_burst >= BURST_GAP:
+		_last_burst = f
+		_want[f + BURST_SETTLE] = "burst"
+
+
+func _watch() -> void:
+	while is_instance_valid(_stage):
+		await get_tree().physics_frame
+		var f := Engine.get_physics_frames() - _f0
+		var p := _stage.player
+		if f % _every == 0 and p.is_active():
+			_route.append([snappedf(p.global_position.x, 0.5), snappedf(p.global_position.y, 0.5)])
+		if _want.has(f):
+			var since: Array = []
+			for e in _fires:
+				if e[0] <= f and e[0] > f - BURST_SETTLE - BURST_GAP:
+					since.append(e[1])
+			_snaps.append(_snap(f, _want[f], since))
+
+
+## ---- one snapshot ---------------------------------------------------------------------------
+
+func _local(n: Node2D) -> Transform2D:
+	return _stage.global_transform.affine_inverse() * n.global_transform
+
+
+func _snap(frame: int, why: String, fired: Array) -> Dictionary:
+	var terrain: Array = []
+	var t := _stage.get_node("Terrain") as RectTerrain
+	for r in t.solids:
+		var rr := Rect2(r.position + t.position, r.size)
+		terrain.append({"x": rr.position.x, "y": rr.position.y, "w": rr.size.x, "h": rr.size.y,
+			"top": rr.position.y > 0.5, "bot": rr.position.y < 0.5 and rr.end.y < 719.5, "k": "solid"})
+	var solid_rects: Array[Rect2] = []
+	for r in t.solids:
+		solid_rects.append(Rect2(r.position + t.position, r.size))
+	var blocks: Array = []
+	var spikes: Array = []
+	var springs: Array = []
+	var doors: Array = []
+	var domes: Array = []
+	var tiles: Array = []
+	var embers: Array = []
+	var stack: Array[Node] = [_stage]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		for c in n.get_children():
+			stack.push_front(c)
+		if not n is CanvasItem or not (n as CanvasItem).is_visible_in_tree():
+			continue
+		var owner_trap := _trap_of(n)
+		var key := String(owner_trap.name) if owner_trap else _top_name(n)
+		if n is BlockVisual:
+			var bv := n as BlockVisual
+			var o := _local(bv).origin
+			var r := Rect2(bv.rect.position + o, bv.rect.size)
+			if bv.stone:
+				blocks.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "n": key, "k": key})
+			else:
+				terrain.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "top": bv.top,
+					"bot": false, "n": key, "k": key})
+				solid_rects.append(r)
+		elif n is Sprite2D and (n as Sprite2D).texture:
+			var sp := n as Sprite2D
+			if sp.modulate.a < 0.05 or sp.self_modulate.a < 0.05:
+				continue
+			var path := sp.texture.resource_path.get_file()
+			var r := _sprite_rect(sp)
+			if path.begins_with("spike"):
+				spikes.append({"r": r, "d": _spike_dir(sp), "k": key})
+			elif path.begins_with("spring"):
+				springs.append({"x": r.position.x, "y": r.end.y, "pressed": "compressed" in path, "n": key, "k": key})
+			elif path.begins_with("door"):
+				doors.append({"x": r.get_center().x, "y": r.end.y, "open": "open" in path,
+					"fake": owner_trap is FakeExit, "k": key})
+		elif n is BodyDome:
+			var d := n as BodyDome
+			var r := Rect2(d.dome_rect.position + _local(d).origin, d.dome_rect.size)
+			domes.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y,
+				"flip": _hangs(r, solid_rects), "n": key, "k": key})
+		elif n is Teleporter:
+			var tp := n as Teleporter
+			if tp.tile and tp.tile.is_visible_in_tree():
+				var o := _local(tp.tile).origin
+				tiles.append({"x": tp.tile_rect.position.x + o.x, "y": tp.tile_rect.position.y + o.y,
+					"w": tp.tile_rect.size.x, "h": tp.tile_rect.size.y, "n": key, "k": key})
+		elif n is Pickup:
+			var pk := n as Pickup
+			var o := _local(pk).origin
+			embers.append({"x": pk.pos.x + o.x, "y": pk.pos.y + o.y, "k": key})
+	# drop sprites sunk in terrain (hidden rows), then join teeth into rows
+	var rows: Array = []
+	for s in spikes:
+		if _inside(s.r, solid_rects):
+			continue
+		rows.append(s)
+	var p := _stage.player
+	var pose := "idle"
+	if not p.is_on_floor():
+		pose = "jump" if p.velocity.y < 0.0 else "fall"
+	elif absf(p.velocity.x) > 10.0:
+		pose = "run"
+	var nib := {"x": snappedf(p.global_position.x, 0.5), "y": snappedf(p.global_position.y, 0.5), "p": pose,
+		"sx": snappedf(p.body_scale.x, 0.01), "sy": snappedf(p.body_scale.y, 0.01), "fl": p.facing < 0,
+		"alive": p.is_active()}
+	return {"frame": frame, "why": why, "fired": fired, "terrain": terrain, "blocks": blocks,
+		"spikes": _join_rows(rows), "springs": springs, "doors": doors, "domes": domes, "tiles": tiles,
+		"embers": embers, "nib": nib}
+
+
+## The stage child a node belongs to ("PitSp" for a tooth sprite of a static Spikes row).
+func _top_name(n: Node) -> String:
+	var q := n
+	while q.get_parent() and q.get_parent() != _stage:
+		q = q.get_parent()
+	return String(q.name)
+
+
+func _trap_of(n: Node) -> TrapBase:
+	var q := n
+	while q and q != _stage:
+		if q is TrapBase:
+			return q
+		q = q.get_parent()
+	return null
+
+
+func _sprite_rect(sp: Sprite2D) -> Rect2:
+	var sz := sp.texture.get_size()
+	var r := Rect2(-sz / 2.0 if sp.centered else Vector2.ZERO, sz)
+	var xf := _local(sp)
+	var pts := [xf * r.position, xf * Vector2(r.end.x, r.position.y), xf * r.end, xf * Vector2(r.position.x, r.end.y)]
+	var out := Rect2(pts[0], Vector2.ZERO)
+	for q in pts:
+		out = out.expand(q)
+	return Rect2(out.position.round(), out.size.round())
+
+
+func _spike_dir(sp: Sprite2D) -> String:
+	var rot := wrapf(rad_to_deg(_local(sp).get_rotation()), -180.0, 180.0)
+	if absf(rot - 90.0) < 5.0:
+		return "r"
+	if absf(rot + 90.0) < 5.0:
+		return "l"
+	var flipped := sp.flip_v != (absf(absf(rot) - 180.0) < 5.0)
+	return "d" if flipped else "u"
+
+
+func _hangs(r: Rect2, solids: Array[Rect2]) -> bool:
+	for s in solids:
+		if absf(s.end.y - r.position.y) < 1.5 and s.position.x < r.end.x and s.end.x > r.position.x:
+			return true
+	return false
+
+
+func _inside(r: Rect2, solids: Array[Rect2]) -> bool:
+	for s in solids:
+		if s.grow(0.5).encloses(r):
+			return true
+	return false
+
+
+## Adjacent teeth (same row, same direction, 24 pt apart) → one row {x, y, n, d, k}.
+func _join_rows(teeth: Array) -> Array:
+	teeth.sort_custom(func(a, b) -> bool:
+		if a.d != b.d:
+			return a.d < b.d
+		if a.k != b.k:
+			return a.k < b.k
+		var vert: bool = a.d == "r" or a.d == "l"
+		var pa: Vector2 = a.r.position
+		var pb: Vector2 = b.r.position
+		if vert:
+			return pa.x < pb.x or (pa.x == pb.x and pa.y < pb.y)
+		return pa.y < pb.y or (pa.y == pb.y and pa.x < pb.x))
+	var out: Array = []
+	for s in teeth:
+		var vertical: bool = s.d == "r" or s.d == "l"
+		if not out.is_empty():
+			var last: Dictionary = out[-1]
+			var step: Vector2 = Vector2(0, 24 * int(last.n)) if vertical else Vector2(24 * int(last.n), 0)
+			if last.d == s.d and last.k == s.k and Vector2(last.x, last.y) + step == (s.r as Rect2).position:
+				last.n += 1
+				continue
+		out.append({"x": s.r.position.x, "y": s.r.position.y, "n": 1, "d": s.d, "k": s.k})
+	return out
+
+
+func _zones() -> Array:
+	var out: Array = []
+	for t in _stage.traps():
+		for r in t.trigger_rects():
+			if r.size.x > 0.0 and r.size.y > 0.0:
+				out.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "trap": String(t.name)})
+	return out
