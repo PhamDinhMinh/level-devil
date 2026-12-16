@@ -1,0 +1,103 @@
+# Batch 03 · consolidated phone checklist (Level 011–015) — PENDING
+
+Status: **PENDING** (the OPPO phone is busy; written 2026-12-16). Nothing here is official gameplay until the
+owner's pass confirms it. The Design Gate is **not** passed.
+
+Sources (full tables, evidence and frame times): `batch03_unknowns_l11_l12.md`, `batch03_unknowns_l13.md`,
+`batch03_unknowns_l14_l15.md`. Only class **A** items (they change gameplay and the video cannot answer them) are
+listed. Class B items were answered from the existing video; class C items are minor and left to the owner.
+
+How to play the pass: phone in **landscape before** `tools/research/recorder.py` starts (passive recording, no input
+from Claude). Play in the order below, one stage after the other; deaths are fine; no Skip in 013·2 and 013·4.
+Finish each stage by clearing it. ★ = priority (L013 S1–S4 and 014·5).
+
+## Level 011 · Saw Blades
+
+1. **011·1** (if time, 011-1a): wait left of the saw's left turn; when it moves right, follow it and jump over it
+   while it still moves right. Does it stop, grow or change direction? Two tries, then clear.
+2. **011·2** (011-2c): cross late so the chase starts, then jump back **left** over the saw during its 1 s wait and
+   stand near the start. Does it still roll right, park and grow into the giant?
+3. **011·2** (011-2d): after a giant has gone, walk right; when the pop-up rises, jump straight over it toward the
+   door. Can it be cleared? (If time, 011-2a: cross early, stand just past its left end for the next left turn:
+   chase or not?) Clear.
+4. **011·3** (011-3a): walk onto the platform and keep walking while the saw shrinks, **into** the small bump without
+   jumping. Death or not? Clear.
+5. **011·4** (011-4f, 011-4b): play to the door without pausing; when the corridor saw parks at the foot of the second
+   ladder, stand on the lowest rung 2–3 s. Does it climb anyway? Clear.
+6. **011·5** (011-5b): move once from the spawn (saw 1 comes out), do not board it, drop into the bottom-left pocket
+   and wait ≈ 20 s. Does saw 1 come out again? (If time, 011-5a: touch saw 1's underside from the ledge.) Clear.
+
+## Level 012 · Flight
+
+7. **012·1** (012-8): fly toward the door ledge **below** its top. Does it rise at the same distance? Clear.
+8. **012·2** (012-5): stand on the pillar ≈ 10 s, flap right, stop flapping ≈ 0.5 s before B2; after the B2 turn
+   stop ≈ 0.5 s again.
+9. **012·2** (012-7): three lives into B2's stub: level, ½ Nib above, ½ Nib below. Which turn? Clear.
+10. **012·3** (012-11): at the spawn press **R** into the door before any flap. Does he enter? Clear.
+11. **012·4** (012-14): pass P6 through the middle of its gap without touching it. Does the door wrap? Clear.
+12. **012·5** (012-16): first life, fly up toward the ceiling-stub spot (≈ ¾ of the width) before the chain. Any
+    stub, does the door open?
+13. **012·5** (012-15): do the chain but delay Nib after the L2 and L1 turns (a slower, higher loop). Does R1 move at
+    the x or at the time? Clear. (If time, 012-18: read the map death counter before step 7 and after step 13.)
+
+## Level 013 · Gravity flip ★
+
+14. ★ **013·1** (U3, U1): walk off the start ledge and press Jump **twice quickly** in the air: does Nib flip back a
+    second time? Then play to the door and watch the right half and the door.
+15. ★ **013·2** (U5, U6, U7): play to the door, **no Skip**. Rise under the left part of I3 and of I4: do they shrink
+    or move? Note every death place in the right half, and whether the door is there from the start or appears.
+16. ★ **013·3** (U9): play to the door; watch the right half and what killed at the old death place.
+17. ★ **013·4** (U14, U15, U10; optional U16): stand still 1 s at a life start (spawn x). On the left ledge flip up
+    pressed against the left wall so Nib touches the **wall nub**. Watch the **hanging piece at the top centre**.
+    Clear by play, **no Skip**: when and where does the door appear?
+18. **013·5** (U17, U18, U19): one life walk into the first floor half saw; one life flip down **at once** at the right
+    end of the upper corridor and stand 2 s (does the saw come?); one life go to the door **on the floor** (where does
+    the pit open?). Clear.
+
+## Level 014
+
+- 014·1, 014·2: nothing to test; clear them.
+19. **014·3** (L14-5): normal route to button 3, drop into corridor 3 ahead of saw 2, **stop left of the corridor-3
+    button without pressing it**, wait ≈ 8 s. Does saw 2 drop anyway (timer) or only after the button? Clear.
+20. **014·4** (L14-6): at a life start on the spawn block press **Jump once** before moving. Does Nib jump? Clear.
+21. ★ **014·5** (L14-9): normal route to E1, **stay on E1** (no jump to P2). At the ceiling opening: death, or ride
+    out and back?
+22. ★ **014·5** (L14-15): normal route to E2 at the top, **let P3 pass** and wait ≈ 15 s on E2. Does any plate come
+    again, does anything kill or reset? (Optional: ride P3 into the right wall.) Clear.
+
+  The 014·5 "timer or wait for Nib" question is **answered from the video** (pure timer from the pillar sink, 6/6
+  lives); no phone check needed for it.
+
+## Level 015
+
+- 015·1: nothing to test; clear it.
+23. **015·2** (L15-4): walk left off the spawn shelf and press nothing (Nib wraps onto the shelter roof with its
+    teeth up). Does the landing kill? Clear.
+- 015·3, 015·4: nothing to test; clear them.
+24. **015·5** (L15-16): on reaching C2 through H3 stand still ≈ 5 s. When does the left-edge ball come?
+25. **015·5** (L15-15): arrive in C4 from the right, walk left under H4 and past the teeth spot (play x ≈ 811–851).
+    Do the teeth pop? Clear.
+
+## Contradictions already found in the video (for the owner's Design Gate decision)
+
+The specs keep their current placeholders except 014·5 (being reworked to the measured timer, see below). Each item
+needs the owner's call: follow the reference, or keep ours with a written reason (never easier than the reference).
+
+| id | stage | reference (video) | ours now |
+|---|---|---|---|
+| 011-2a | 011·2 | the chase is not decided at every left turn | chases at every left turn; wrong route "cross it, then wait" relies on it |
+| 011-2b | 011·2 | the chaser sinks to a small bump under an airborne Nib | taller (engine gap), harder |
+| 011-4d | 011·4 | shaft saws start after the first step on the floor | on the landing |
+| 011-5a | 011·5 | flying saw sides do not kill | sides kill (harder) |
+| 012-1 / 012-9 | 012·1, 012·2 | any ground L/R starts the auto-run; no wall-turn rule | release stops; wall turn at 57 pt |
+| 012-13 | 012·3 | closing rows are slab edges (look only) | rows grow |
+| 012-17 | 012·5 | R1 stub retracted from the slide-up until the L1 turn | stub stays |
+| U11 | 013·x | the flip block kills on its side | solid sides, only teeth kill |
+| U13 | 013·x | the flip block accelerates; mid-life re-entry 1.0–1.3 s | linear, 0.5 s |
+| U16 | 013·4 | spawn on the lower middle bar, play x ≈ 570–700 | x 96 |
+| L14-2 | 014·2 | plate E never stops while visible, gone at ≈ 217 | stops at y 264 |
+| L14-8/11/12 | 014·5 | pure timer from the pillar sink; P1 at top 531; boarding from B3 before the stairs fall; sink fires in the air crossing B3's right edge | plates wait for Nib (NOT APPROVED) → **rework to the timer in progress** |
+| L15-6 | 015·3 | plug trigger is an x line at any height | line above the blocks only |
+| L15-7 | 015·4 | belt starts from bump B, first saw 0.22 s later, rolling ≈ 122 | column-3 bottom exit |
+| L15-8 | 015·4 | C reached by a column-4 fall and wrap onto T4's branch before the belt closes it | C's branch one jump from the T3 stub |
+| L15-13 | 015·5 | C2 left-edge ball delay varies (0.64–0.94 s) | fixed 0.6 s |

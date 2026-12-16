@@ -148,7 +148,11 @@ def route_path(route):
             last = (x, y)
     if len(pts) < 2:
         return None
-    return "M" + " L".join("%g %g" % p for p in pts)
+    # a wrap through a room edge starts a new subpath (no line across the room)
+    out = ["M%g %g" % pts[0]]
+    for a, b in zip(pts, pts[1:]):
+        out.append(("M%g %g" if abs(b[0] - a[0]) > 300 or abs(b[1] - a[1]) > 300 else "L%g %g") % b)
+    return " ".join(out)
 
 
 def build_sp(level, idx, st, snap, spec):
