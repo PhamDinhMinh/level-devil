@@ -1,0 +1,403 @@
+class_name SawBlade
+extends TrapBase
+## Saw blade (Batch 03 engine component; reference L11, docs/research/batch03_l11_measured.md). A spinning
+## disc whose kill shape is the disc (a circle, radius − hazard_inset; side and bottom contact kill by
+## default). Positions are trap-local = stage coords and always the disc CENTRE: a "half disc" on a floor
+## or wall is a disc whose centre sits on the surface, drawn behind the terrain (behind_terrain / "z").
+##
+## Base behaviour (from the start of every life, until the trap fires):
+##   patrol_a / patrol_b   the two ends of a straight patrol (both zero = no patrol: the saw rests at
+##                         `center`). It starts at `center` moving toward b (patrol_dir +1) or a (−1), at
+##                         patrol_speed, turns at once or after patrol_pause. Every reset puts it back at
+##                         `center` with patrol_dir (L11: all saws restart on respawn).
+##   regrow_from > 0       after each (re)start the radius starts here and grows to `radius` in regrow_time,
+##                         whatever Nib does (L11 S3 R2).
+##   start_hidden          fully hidden (invisible, harmless, not standable) until a step acts (VTC).
+## Firing stops the base patrol where the saw is and runs `steps` in order (once per life; then AFTER).
+## Step keys (all optional):
+##   "hold": int      wait until hold zone N (hold_triggers[N], hold_require) has been entered
+##   "wait": float    pause, the saw still
+##   "to": Vector2    straight move of the centre to this point, at "speed" (pt/s) or in "time" s
+##                    (time 0 = snap). Rush-and-park, a wall swap (time 0.1), a climb, a bounce leg.
+##   "roll": ±1       roll along x at "speed" until "until_x" (then the step ends). "fall" (default true):
+##                    with nothing solid at "probe" pt under the centre (default 2 = a half disc on its
+##                    surface) it falls with "gravity" (default 1800 pt/s²) and is removed below despawn_y.
+##                    A roll with neither until_x nor a radius change ends only when the saw is removed.
+##   "radius": float  resize to this in "radius_time" s (default: "time", else 0.3), in parallel with the
+##                    move; radius ≤ 0.5 at the end removes the saw (a shrink to nothing)
+##   "rise": float    pop-up: the disc rises from one diameter below its place (behind the terrain) in
+##                    this many s, then is drawn in front (L11: ≤ 0.07 s, then it stays)
+##   "z": 0 | 1       behind / in front of the terrain from this step on
+##   "show": false    the step acts without showing a hidden saw (default: acting shows it)
+##   "hide": true     removed (hidden, harmless) at the end of the step
+## Every step emits step_started(saw, i) when its action starts, so another trap can chain to one step
+## (fire_with = this saw, fire_signal = "step_started", fire_count = i + 1).
+## Triggers (besides trigger_rect + zone_require / zone_dir, fire_with + chain_delay (e.g. after a
+## FirstInput = "Nib first moves + delay"), armed_by, trigger_delay):
+##   jump_over        while the saw moves, its leading edge reaches the centre x of an AIRBORNE Nib whose
+##                    feet are above the disc top (at most jump_over_height above). jump_over_dir: 0 any,
+##                    +1 / −1 only while the saw moves right / left. The saw stops on that frame (L11 S1).
+##   turn_end ±1      a decision at a patrol turn: when the patrol turns at end b (+1) or a (−1) and Nib's
+##                    centre x is beyond turn_x (turn_side +1: ≥, −1: ≤), the trap fires (the saw stays at
+##                    the turn); otherwise it keeps patrolling (L11 S2, a hypothesis in the research).
+## Rideable top (rideable): a one-way cap, the chord of a ride_arc° arc on top of the disc (60° = one
+## radius wide); Nib stands on it and is carried (engine platform velocity).
+
+signal step_started(saw: SawBlade, index: int)
+
+const BODY_OFFSET := Vector2(0, -18)    ## Nib's body centre from his feet (P-S2 collider 36 pt).
+const CAP_H := 6.0
+const METAL := Color("#C9C2D1")
+
+@export var center := Vector2(400, 288)
+@export var radius := 24.0
+@export var hazard_inset := 2.0
+@export var spin := 9.0                  ## rad/s (look only), rolls with the horizontal motion.
+@export var behind_terrain := false
+@export var start_hidden := false
+@export var regrow_from := 0.0
+@export var regrow_time := 1.0
+@export var patrol_a := Vector2.ZERO
+@export var patrol_b := Vector2.ZERO
+@export_range(-1, 1) var patrol_dir := 1
+@export var patrol_speed := 200.0
+@export var patrol_pause := 0.0
+@export var steps: Array[Dictionary] = []
+@export var hold_triggers: Array[Rect2] = []
+@export var hold_require: TriggerZone.Require = TriggerZone.Require.ANY
+@export var despawn_y := 800.0
+@export var rideable := false
+@export var ride_arc := 60.0
+@export var trigger_rect := Rect2()
+@export var jump_over := false
+@export_range(-1, 1) var jump_over_dir := 0
+@export var jump_over_height := 240.0
+@export_range(-1, 1) var turn_end := 0
+@export var turn_x := 0.0
+@export_range(-1, 1) var turn_side := 1
+
+var disc: SawDisc
+var pos := Vector2.ZERO              ## Centre now (trap-local).
+var radius_now := 24.0
+var patrolling := false
+var step_index := -1                 ## Running step (−1 = none).
+var removed := false                 ## Hidden for good this life (despawned / shrunk away / "hide").
+var jump_overs := 0
+var turn_checks := 0
+var _dir := 1
+var _pause := 0.0
+var _vx := 0.0
+var _phase := 0                      ## 0 hold, 1 wait, 2 act.
+var _t := 0.0
+var _move_speed := 0.0
+var _rise_k := 1.0                   ## 1 = risen.
+var _rise_time := 0.0
+var _vy := 0.0
+var _rad_from := 0.0
+var _rad_to := -1.0
+var _rad_t := 0.0
+var _rad_T := 0.0
+var _regrow := false
+var _regrow_t := 0.0
+var _hold_hit: Array[bool] = []
+var _lead_prev := 0.0                ## Signed leading edge − Nib x on the last frame (jump_over).
+var _lead_ok := false
+
+
+func _build() -> void:
+	def_id = &"saw_blade"
+	disc = SawDisc.new()
+	disc.name = "Disc"
+	disc.inset = hazard_inset
+	disc.rideable = rideable
+	disc.arc = ride_arc
+	add_child(disc)
+	if trigger_rect.size != Vector2.ZERO:
+		_add_zone(trigger_rect)
+	for i in hold_triggers.size():
+		var z := TriggerZone.new()
+		z.name = "Hold%d" % i
+		z.rect = hold_triggers[i]
+		z.require = hold_require
+		add_child(z)
+		z.player_entered.connect(func(_p: Player) -> void: _hold_hit[i] = true)
+
+
+func _restore() -> void:
+	pos = center
+	_dir = 1 if patrol_dir >= 0 else -1
+	_pause = 0.0
+	_vx = 0.0
+	_vy = 0.0
+	patrolling = has_patrol()
+	step_index = -1
+	removed = false
+	_phase = 0
+	_t = 0.0
+	_rise_k = 1.0
+	_rad_to = -1.0
+	_regrow = regrow_from > 0.0
+	_regrow_t = 0.0
+	radius_now = regrow_from if _regrow else radius
+	_hold_hit.resize(hold_triggers.size())
+	_hold_hit.fill(false)
+	for z in _zones():
+		if z.name.begins_with("Hold"):
+			z.rearm()
+	_lead_ok = false
+	disc.z_index = 0 if behind_terrain else 1
+	disc.art.rotation = 0.0
+	disc.set_radius(radius_now)
+	disc.position = pos
+	disc.set_live(not start_hidden)
+
+
+func has_patrol() -> bool:
+	return patrol_a != patrol_b
+
+
+## ---- per frame -------------------------------------------------------------------------------
+
+func _physics_process(delta: float) -> void:
+	if disc == null:
+		return
+	var before := disc.position
+	var p := _player()
+	if patrolling:
+		_patrol(delta, p)
+	elif step_index >= 0:
+		_run_step(delta)
+	if _regrow:
+		_regrow_t += delta
+		radius_now = lerpf(regrow_from, radius, clampf(_regrow_t / maxf(regrow_time, 0.001), 0.0, 1.0))
+		_regrow = _regrow_t < regrow_time
+	disc.set_radius(radius_now)
+	disc.position = pos + Vector2(0, 2.0 * radius_now * (1.0 - _rise_k))
+	_vx = (disc.position.x - before.x) / delta if delta > 0.0 else 0.0
+	if disc.visible and spin != 0.0 and absf(_vx) > 1.0:
+		disc.art.rotation += spin * delta * signf(_vx)
+	_check_jump_over(p)
+
+
+func _patrol(delta: float, p: Player) -> void:
+	if _pause > 0.0:
+		_pause -= delta
+		return
+	var target := patrol_b if _dir > 0 else patrol_a
+	pos = pos.move_toward(target, patrol_speed * delta)
+	if pos.is_equal_approx(target):
+		pos = target
+		_dir = -_dir
+		_pause = patrol_pause
+		var end := 1 if target == patrol_b else -1
+		if turn_end != 0 and end == turn_end:
+			turn_checks += 1
+			if p and (p.global_position.x - global_position.x - turn_x) * turn_side >= 0.0:
+				fire(p)
+
+
+func _run_step(delta: float) -> void:
+	var st: Dictionary = steps[step_index]
+	if _phase == 0:
+		var h := int(st.get("hold", -1))
+		if h >= 0 and h < _hold_hit.size() and not _hold_hit[h]:
+			return
+		_phase = 1
+		_t = 0.0
+	if _phase == 1:
+		_t += delta
+		if _t < float(st.get("wait", 0.0)) - 0.0001:
+			return
+		_begin_act(st)
+	var moved := _act_move(st, delta)
+	var sized := true
+	if _rad_to >= 0.0:
+		_rad_t += delta
+		radius_now = lerpf(_rad_from, _rad_to, clampf(_rad_t / maxf(_rad_T, 0.0001), 0.0, 1.0))
+		sized = _rad_t >= _rad_T
+		if sized:
+			_rad_to = -1.0
+			if radius_now <= 0.5:
+				_remove()
+	if removed:
+		_next()
+		return
+	if st.has("roll") and not st.has("until_x"):
+		if not st.has("radius") or not sized:
+			return                        # an open roll ends with its resize, or when it is removed
+		moved = true
+	if moved and sized:
+		if st.get("hide", false):
+			_remove()
+		_next()
+
+
+func _begin_act(st: Dictionary) -> void:
+	_phase = 2
+	_t = 0.0
+	_vy = 0.0
+	_regrow = false if st.has("radius") else _regrow
+	if st.has("z"):
+		disc.z_index = int(st["z"])
+	if not disc.live and not removed and st.get("show", true):
+		disc.set_live(true)
+	if st.has("rise"):
+		_rise_time = maxf(float(st["rise"]), 0.001)
+		_rise_k = 0.0
+		disc.z_index = 0
+	if st.has("to"):
+		var to: Vector2 = st["to"]
+		if st.has("speed"):
+			_move_speed = maxf(float(st["speed"]), 1.0)
+		else:
+			var tm := float(st.get("time", 0.3))
+			_move_speed = INF if tm <= 0.0 else maxf(pos.distance_to(to) / tm, 0.001)
+	if st.has("radius"):
+		_rad_from = radius_now
+		_rad_to = maxf(float(st["radius"]), 0.0)
+		_rad_t = 0.0
+		_rad_T = float(st.get("radius_time", st.get("time", 0.3)))
+	if tells():
+		_cue("trap")
+	step_started.emit(self, step_index)
+
+
+## Moves for this frame; true when the step's move is done (or it has none).
+func _act_move(st: Dictionary, delta: float) -> bool:
+	if st.has("rise") and _rise_k < 1.0:
+		_rise_k = minf(1.0, _rise_k + delta / _rise_time)
+		if _rise_k >= 1.0 and not st.has("z"):
+			disc.z_index = 1
+		return _rise_k >= 1.0 and not st.has("to") and not st.has("roll")
+	if st.has("to"):
+		var to: Vector2 = st["to"]
+		pos = to if _move_speed == INF else pos.move_toward(to, _move_speed * delta)
+		return pos.is_equal_approx(to)
+	if st.has("roll"):
+		var dir := signf(float(st["roll"]))
+		var sp := float(st.get("speed", 200.0))
+		pos.x += dir * sp * delta
+		if st.has("until_x"):
+			var ux := float(st["until_x"])
+			if (pos.x - ux) * dir >= 0.0:
+				pos.x = ux
+				return true
+		if st.get("fall", true):
+			if _vy > 0.0 or not _supported(float(st.get("probe", 2.0))):
+				_vy += float(st.get("gravity", 1800.0)) * delta
+				pos.y += _vy * delta
+		if pos.y > despawn_y or pos.x < -radius_now - 200.0 or pos.x > 1500.0 + radius_now:
+			_remove()
+		return false
+	return true
+
+
+## Something solid (L1 World) `probe` pt under the centre.
+func _supported(probe: float) -> bool:
+	if not is_inside_tree():
+		return true
+	var q := PhysicsPointQueryParameters2D.new()
+	q.position = to_global(pos + Vector2(0, probe))
+	q.collision_mask = 1 << 0
+	q.collide_with_bodies = true
+	return not get_world_2d().direct_space_state.intersect_point(q, 1).is_empty()
+
+
+func _next() -> void:
+	step_index += 1
+	_phase = 0
+	_t = 0.0
+	_rad_to = -1.0
+	if step_index >= steps.size():
+		step_index = -1
+		_set_state(State.AFTER)
+
+
+func _remove() -> void:
+	removed = true
+	disc.set_live(false)
+
+
+func _check_jump_over(p: Player) -> void:
+	if not jump_over or p == null or absf(_vx) <= 1.0 or not disc.live:
+		_lead_ok = false
+		return
+	var dir := signf(_vx)
+	var lead := disc.position.x + dir * radius_now
+	var d := (lead - to_local(p.global_position).x) * dir     # < 0 before the edge reaches Nib
+	var was := _lead_prev
+	var had := _lead_ok
+	_lead_prev = d
+	_lead_ok = true
+	if not had or not (was < 0.0 and d >= 0.0):
+		return
+	if jump_over_dir != 0 and int(dir) != jump_over_dir:
+		return
+	var feet := to_local(p.global_position).y
+	var top := disc.position.y - radius_now
+	if p.is_on_floor() or feet > top + 2.0 or feet < top - jump_over_height:
+		return
+	if state == State.BEFORE and enabled and _chain_armed:
+		jump_overs += 1
+		fire(p)
+
+
+func fire(player: Player = null) -> void:
+	var was := state
+	super(player)
+	if was == State.BEFORE and state != State.BEFORE:
+		patrolling = false           # it stops on the trigger frame, then its steps run
+		_vx = 0.0
+
+
+func _on_trigger(_player: Player) -> void:
+	if not tells():
+		_cue("trap")
+	patrolling = false
+	if steps.is_empty():
+		_set_state(State.AFTER)
+		return
+	step_index = 0
+	_phase = 0
+
+
+func _player() -> Player:
+	var p := stage_player()
+	return p if p and p.is_active() else null
+
+
+## ---- validators / tests --------------------------------------------------------------------
+
+## World-space centre of the disc now.
+func disc_center() -> Vector2:
+	return disc.global_position
+
+
+func floor_only_rects() -> Array[Rect2]:
+	if not rideable or start_hidden:
+		return []
+	var w := SawDisc.cap_width(radius, ride_arc)
+	return [Rect2(center + position + Vector2(-w / 2.0, -radius), Vector2(w, CAP_H))]
+
+
+func trigger_rects() -> Array[Rect2]:
+	var out := super()
+	for r in hold_triggers:
+		out.append(Rect2(r.position + position, r.size))
+	return out
+
+
+func pre_motion_time() -> float:
+	return 0.0
+
+
+func _draw() -> void:
+	super()
+	if Game.debug_overlay:
+		if has_patrol():
+			draw_line(patrol_a, patrol_b, UiTheme.C.red, 1.0)
+		var at := center
+		for st in steps:
+			if st.has("to"):
+				draw_line(at, st["to"], UiTheme.C.red, 1.0)
+				at = st["to"]

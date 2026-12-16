@@ -41,6 +41,10 @@ const BASELINE_TUNING := preload("res://player/player_tuning_ps2.tres")
 @export var art_style: StringName = &""
 ## Main floor top (pt): the background ridges sit on it. Legacy stages: 288 (840 × 384 world).
 @export var main_floor_y := 288.0
+## Phase 4.3 (reference L12, no side walls): true = the terrain adds no invisible side walls and Nib dies
+## (cause fall) when his feet point leaves the playable bounds (world_rect) through the left or right
+## edge. Default false keeps every stage walled as before.
+@export var open_sides := false
 
 ## R3 reference room (27 × 15 modules); with view_rect = REF_VIEW the camera shows its central 1280 pt.
 const ROOM := Vector2(1296, 720)
@@ -68,6 +72,10 @@ func _enter_tree() -> void:
 		for c in get_children():
 			if c is RectTerrain:
 				(c as RectTerrain).world_size = ROOM
+	if open_sides:
+		for c in get_children():
+			if c is RectTerrain:
+				(c as RectTerrain).side_walls = false
 
 
 ## Playable bounds in stage coords: the reference room for a fixed-view stage, else the legacy world.
@@ -104,6 +112,8 @@ func _ready() -> void:
 	if baseline_physics:
 		player.tuning = BASELINE_TUNING
 	player.kill_y = kill_y
+	if open_sides:
+		player.kill_x = Vector2(world_rect().position.x, world_rect().end.x)
 	if not air_keeps_platform_speed:
 		player.platform_on_leave = CharacterBody2D.PLATFORM_ON_LEAVE_DO_NOTHING
 	player.add_to_group(&"player")

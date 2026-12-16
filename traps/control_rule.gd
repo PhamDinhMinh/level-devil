@@ -28,6 +28,15 @@ extends TrapBase
 ##                      (colour-blind players). Every style has a 1 pt ink edge (gp_hazard) for
 ##                      contrast on sky, hills and terrain. The patterns are abstract on purpose:
 ##                      no arrow or chevron hints at what the line does.
+##   flight             Batch 03 (reference L12, docs/research/batch03_l12_measured.md §A) movement mode
+##                      "flap" (Player.set_flight): each jump PRESS in the air sets vy = flap_velocity
+##                      (pt/s, negative = up; unlimited, no cooldown by default). flight_gravity /
+##                      flight_max_fall (> 0) replace the gravity / max fall speed while flying.
+##                      flight_speed > 0 = auto-run: the first flap starts a constant run (flight_start_dir:
+##                      0 = Nib's facing, ±1 forced); flight_air_steer lets L / R turn it in the air (default
+##                      off). Bumpers (traps/bumper.gd) reverse it. flap_max (per airtime, 0 = unlimited),
+##                      flap_cooldown (s). Off by default.
+##                      fire_flight on fire: -1 keep, 0 off, 1 on (with this rule's numbers).
 ## Every life starts from the base rule: reset() re-applies it.
 
 enum FireReverse { KEEP, SET_NORMAL, SET_REVERSED, TOGGLE }
@@ -57,6 +66,16 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var line_style: LineStyle = LineStyle.SOLID
 @export var cue_after_deaths := -1
 @export var lines_after_deaths := -1
+@export var flight := false
+@export var flap_velocity := -566.0
+@export var flight_gravity := 2980.0
+@export var flight_max_fall := 0.0
+@export var flight_speed := 194.0
+@export var flight_air_steer := false
+@export_range(-1, 1) var flight_start_dir := 0
+@export var flap_max := 0
+@export var flap_cooldown := 0.0
+@export var fire_flight := -1
 
 var toggle_count := 0
 var remap_count := 0
@@ -110,7 +129,14 @@ func _apply_base() -> void:
 	if not apply_base:
 		return
 	_player_ref.set_controls(reverse_x, jump_mode, jump_scale)
+	if flight or _player_ref.flight:
+		_set_flight(flight)
 	_publish()
+
+
+func _set_flight(on: bool) -> void:
+	_player_ref.set_flight(on, flap_velocity, flight_gravity, flight_max_fall, flight_speed, flight_air_steer,
+		flap_max, flap_cooldown, flight_start_dir)
 
 
 func _publish() -> void:
@@ -181,6 +207,8 @@ func _on_trigger(_player: Player) -> void:
 	var mode: Player.JumpMode = _player_ref.jump_mode if fire_jump_mode < 0 else fire_jump_mode as Player.JumpMode
 	var sc := _player_ref.jump_scale if fire_jump_scale <= 0.0 else fire_jump_scale
 	_player_ref.set_controls(rev, mode, sc)
+	if fire_flight >= 0:
+		_set_flight(fire_flight == 1)
 	_set_state(State.AFTER)
 
 

@@ -53,6 +53,11 @@ const TRAPS := {
 		"tags": ["body", "size", "timed"]},
 	&"puppet_door": {"script": "res://traps/puppet_door.gd", "library": 0, "min_tier": 3,
 		"tags": ["exit", "controls", "puppet"]},
+	# Batch 3 engine components (Phase 4.3, reference L11–L12). Flight is a ControlRule mode.
+	&"saw_blade": {"script": "res://traps/saw_blade.gd", "library": 0, "min_tier": 2,
+		"tags": ["saw", "chase", "relocate", "size", "hidden", "carry", "reactive"]},
+	&"bumper": {"script": "res://traps/bumper.gd", "library": 0, "min_tier": 2,
+		"tags": ["bumper", "controls", "chain", "harmless"]},
 }
 
 ## Engine features that implement library entries without their own script.

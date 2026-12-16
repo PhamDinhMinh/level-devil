@@ -11,6 +11,7 @@ signal jumped
 signal landed
 signal jump_remapped        ## Jump pressed while a ControlRule remaps it (no jump happens).
 signal controls_changed     ## A ControlRule changed reverse_x / jump_mode / jump_scale.
+signal flapped              ## Flight mode: a jump press in the air gave a flap.
 
 enum State { ACTIVE, DEAD, RESPAWNING, DOOR, FROZEN }
 enum JumpMode { NORMAL, DISABLED, REMAP }
@@ -63,6 +64,34 @@ var form_jump := 1.0            ## × jump_velocity
 var form_gravity := 1.0         ## × gravity
 var form_fall := 1.0            ## × max_fall_speed (slow fall < 1)
 var form_changes := 0           ## Number of form changes this life (tests, validators).
+## Batch 03 flight mode (ControlRule.flight; reference L12, docs/research/batch03_l12_measured.md §A).
+## Off by default, so the global PlayerTuning (P-S2) and every stage without the rule are unchanged. While on:
+##   each jump PRESS with no ground / coyote jump available is a flap: it SETS vy = flap_velocity (holding
+##   does nothing more; not cut by releasing; it counts as a jump press for JUMP zones);
+##   flight_gravity > 0 replaces the gravity and flight_max_fall > 0 the max fall speed (ground and air);
+##   flight_speed > 0 = auto-run: the first flap starts a constant run at that speed in the facing
+##   direction (flight_dir); before it Nib walks normally. flight_air_steer: L / R in the air turn the
+##   run (default off: no air steering); on the ground L / R always steer it. A Bumper (traps/bumper.gd)
+##   reverses it (turn_around);
+##   flap_max > 0 caps the flaps per airtime (a landing gives them back), flap_cooldown is the least
+##   time between two flaps (both off by default: unlimited, no cooldown, as measured).
+var flight := false
+var flap_velocity := -566.0
+var flight_gravity := 0.0
+var flight_max_fall := 0.0
+var flight_speed := 0.0
+var flight_air_steer := false
+var flap_max := 0
+var flap_cooldown := 0.0
+var flight_dir := 0             ## Auto-run direction (0 = not started this life).
+var flight_start := 0           ## Direction the first flap starts the run in (0 = Nib's facing).
+var turnarounds := 0            ## Bumper turnarounds this life.
+var flaps_used := 0             ## Flaps since the last landing.
+var flap_count := 0             ## Flaps this life (tests).
+var last_flap_frame := -1000
+var _flap_cd := 0.0
+## Phase 4.3 Stage.open_sides: x bounds (feet) outside which Nib dies (cause fall). ZERO = off.
+var kill_x := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -168,6 +197,12 @@ func _physics_process(delta: float) -> void:
 		# Horizontal: accelerate toward target, decelerate faster (spec accel 0.06 s / decel 0.04 s).
 		var run := tuning.run_speed * form_run
 		var target := axis * run
+		if flight and flight_dir != 0:
+			# auto-run: constant speed; L / R steer it on the ground (and in the air with air steer)
+			if absf(axis) > 0.01 and (is_on_floor() or flight_air_steer):
+				flight_dir = 1 if axis > 0.0 else -1
+			target = flight_dir * flight_speed
+			velocity.x = target
 		var accelerating := absf(target) > 0.01 and (signf(target) == signf(velocity.x) or is_zero_approx(velocity.x))
 		var reversing := absf(target) > 0.01 and not accelerating
 		if reversing and tuning.instant_turn:
@@ -199,6 +234,10 @@ func _physics_process(delta: float) -> void:
 	var press_ok := _buffer > 0.0 if tuning.buffer_frames < 0 else _press_age <= tuning.buffer_frames
 	if press_ok and grounded_ok:
 		_do_jump(tuning.jump_velocity * jump_scale * form_jump, true)
+		if flight:
+			_start_run()      # L12: the first jump press from standing starts the auto-run too
+	if flight:
+		_flight_step(delta, on_floor, jump_pressed and jump_mode == JumpMode.NORMAL and not grounded_ok)
 	# Variable jump height: releasing while rising multiplies vy once.
 	if _jumping and not _cut_done and velocity.y < 0.0 and not (input_enabled and Input.is_action_pressed("jump")):
 		velocity.y *= tuning.jump_cut
@@ -206,6 +245,11 @@ func _physics_process(delta: float) -> void:
 	# Gravity split around the move (exact for constant acceleration → apex = v²/2g).
 	var g := tuning.gravity * form_gravity
 	var fall_cap := tuning.max_fall_speed * form_fall
+	if flight:
+		if flight_gravity > 0.0:
+			g = flight_gravity
+		if flight_max_fall > 0.0:
+			fall_cap = flight_max_fall
 	velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
 	move_and_slide()
 	velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
@@ -225,7 +269,12 @@ func _physics_process(delta: float) -> void:
 	_was_on_floor = on_floor
 	if absf(axis) > 0.01:
 		facing = 1 if axis > 0.0 else -1
+	if flight and flight_dir != 0:
+		facing = flight_dir
 	if global_position.y > kill_y:
+		die(&"fall")
+		return
+	if kill_x != Vector2.ZERO and (global_position.x < kill_x.x or global_position.x > kill_x.y):
 		die(&"fall")
 		return
 	_check_hazards()
@@ -248,6 +297,66 @@ func _do_jump(v: float, cuttable: bool) -> void:
 		last_jump_frame = Engine.get_physics_frames()
 		Audio.play("jump")
 		jumped.emit()
+
+
+## Flight mode, once per physics frame while it is on: a press in the air with no ground jump
+## available flaps (unless capped or cooling down); a floor gives the flaps back.
+func _flight_step(delta: float, on_floor: bool, air_press: bool) -> void:
+	_flap_cd -= delta
+	if on_floor:
+		flaps_used = 0
+	if not air_press or _flap_cd > 0.0 or (flap_max > 0 and flaps_used >= flap_max):
+		return
+	velocity.y = flap_velocity
+	_start_run()
+	_buffer = 0.0
+	_press_age = NO_PRESS
+	_jumping = false               # a flap is not cut by releasing jump
+	_was_on_floor = false
+	_fall_peak_y = global_position.y
+	flaps_used += 1
+	flap_count += 1
+	_flap_cd = flap_cooldown
+	last_flap_frame = Engine.get_physics_frames()
+	last_jump_frame = last_flap_frame   # a jump press for JUMP zones
+	Audio.play("jump")
+	flapped.emit()
+
+
+## Flight auto-run: the first jump or flap of a life starts it (flight_speed > 0).
+func _start_run() -> void:
+	if flight_speed > 0.0 and flight_dir == 0:
+		flight_dir = facing if flight_start == 0 else signi(flight_start)
+		facing = flight_dir
+		velocity.x = flight_dir * flight_speed
+
+
+## ControlRule flight entry point (traps/control_rule.gd). off = the normal movement.
+func set_flight(on: bool, vel := -566.0, gravity := 0.0, max_fall := 0.0, speed := 0.0, air_steer := false, max_flaps := 0, cooldown := 0.0, start_dir := 0) -> void:
+	flight = on
+	flight_start = start_dir
+	flap_velocity = vel
+	flight_gravity = gravity
+	flight_max_fall = max_fall
+	flight_speed = speed
+	flight_air_steer = air_steer
+	flap_max = max_flaps
+	flap_cooldown = cooldown
+	flaps_used = 0
+	_flap_cd = 0.0
+	if not on:
+		flight_dir = 0
+
+
+## Bumper: reverse the auto-run (and the facing). Returns false when there is no run to reverse.
+func turn_around() -> bool:
+	if state != State.ACTIVE or not flight or flight_dir == 0:
+		return false
+	flight_dir = -flight_dir
+	facing = flight_dir
+	velocity.x = flight_dir * flight_speed
+	turnarounds += 1
+	return true
 
 
 ## ControlRule entry point. Emits controls_changed only when something actually changed.
@@ -539,4 +648,9 @@ func _clear_motion() -> void:
 	sprite.modulate = Color.WHITE
 	sprite.flip_h = false
 	sprite.speed_scale = 1.0
+	flaps_used = 0
+	flap_count = 0
+	flight_dir = 0
+	turnarounds = 0
+	_flap_cd = 0.0
 	reset_form()

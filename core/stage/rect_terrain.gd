@@ -8,6 +8,8 @@ extends Node2D
 @export var solids: Array[Rect2] = []
 @export var world_size := Vector2(840, 384)
 @export var bleed := 1200.0
+## Phase 4.3: false = no invisible side walls (Stage.open_sides; Nib dies leaving the room sideways).
+@export var side_walls := true
 
 func _ready() -> void:
 	z_index = 1
@@ -24,7 +26,7 @@ func _ready() -> void:
 		cs.position = r.position + r.size / 2.0
 		body.add_child(cs)
 	# World side walls (invisible) so the player cannot leave the 840 pt stage.
-	for x in [-24.0, world_size.x]:
+	for x in ([-24.0, world_size.x] if side_walls else []):
 		var w := CollisionShape2D.new()
 		var ws := RectangleShape2D.new()
 		ws.size = Vector2(24, 2000)

@@ -36,6 +36,10 @@ SCRIPTS = {
 }
 SPIKE_DIR = {"u": 0, "d": 1, "l": 2, "r": 3}
 REQUIRE = {"any": 0, "grounded": 1, "airborne": 2, "jump": 3, "landed": 4}
+# Phase 4.3 (Batch 03): enum params by name (control_rule fire_flight). An int value passes through.
+ENUMS = {
+    "fire_flight": {"keep": -1, "off": 0, "on": 1},
+}
 
 
 class V2(tuple):
@@ -186,6 +190,9 @@ def build_scene(level, idx, st):
                 props["switch_require"] = REQUIRE[props["switch_require"]]
             if "approach_require" in props:
                 props["approach_require"] = REQUIRE[props["approach_require"]]
+            for k, names in ENUMS.items():
+                if isinstance(props.get(k), str):
+                    props[k] = names[props[k]]
         else:
             script = SCRIPTS[kind]
             if kind == "spikes" and "direction" in props:
@@ -257,16 +264,48 @@ def build_level(level, spec):
     return out, "\n".join(text) + "\n"
 
 
+def spec_path(level):
+    """Phase 4.2: Level 006–010 specs live in tools/levels/batch02/, Phase 4.3 Level 011–015 in batch03/,
+    and so on (same helpers, same output): the first tools/levels/batchNN/lNNN.py found, batch01 first."""
+    base = os.path.join(ROOT, "tools", "levels")
+    for d in sorted(x for x in os.listdir(base) if x.startswith("batch") and os.path.isdir(os.path.join(base, x))):
+        path = os.path.join(base, d, "l%03d.py" % level)
+        if os.path.exists(path):
+            return path
+    return os.path.join(SPECS, "l%03d.py" % level)
+
+
+def saw(name, center, radius, **kw):
+    """Phase 4.3: a saw blade (traps/saw_blade.gd): base patrol (patrol_a / patrol_b / patrol_dir), regrow,
+    start_hidden, and a step sequence run on fire (steps=[{"wait": 0.5}, {"radius": 50, "time": 0.4},
+    {"roll": 1, "speed": 410}]); the step keys are listed in the script header."""
+    props = {"script": "saw_blade", "center": center, "radius": float(radius)}
+    props.update(kw)
+    return ("trap", name, props)
+
+
+def flight_rule(name, **kw):
+    """Phase 4.3: the flight movement mode (a ControlRule with flight = true and its flap numbers)."""
+    props = {"script": "control_rule", "flight": True}
+    props.update(kw)
+    return ("trap", name, props)
+
+
+def bumper(name, rect, **kw):
+    """Phase 4.3: a turnaround bumper over a stub / block face (traps/bumper.gd): reverses the flight
+    auto-run within `margin`; its turns are triggers (fire_with = it; fire_signal "bumped", fire_count n)."""
+    props = {"script": "bumper", "rect": rect}
+    props.update(kw)
+    return ("trap", name, props)
+
+
 def load_spec(level):
-    # Phase 4.2: Level 006–010 specs live in tools/levels/batch02/ (same helpers, same output).
-    path = os.path.join(SPECS, "l%03d.py" % level)
-    if not os.path.exists(path):
-        path = os.path.join(ROOT, "tools", "levels", "batch02", "l%03d.py" % level)
+    path = spec_path(level)
     sp = importlib.util.spec_from_file_location("l%03d" % level, path)
     mod = importlib.util.module_from_spec(sp)
     mod.__dict__.update({k: globals()[k] for k in ("v", "r", "t", "tr", "Sn", "Path", "Raw", "U")})
     mod.__dict__.update({k: globals()[k] for k in ("V2", "R2", "ground", "walls", "ref_props", "spikes_up",
-                                                     "spikes_down", "ROOM_H")})
+                                                     "spikes_down", "ROOM_H", "saw", "flight_rule", "bumper")})
     sp.loader.exec_module(mod)
     return mod
 

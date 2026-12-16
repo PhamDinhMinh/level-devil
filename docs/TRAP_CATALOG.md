@@ -77,6 +77,26 @@ Rules for the batch 2 pieces:
 - **No answer-revealing look.** Every teleport tile and every dome looks the same whatever it does; a decoy
   door looks like a door. A stage that adds a cue (for example before a timed revert) says so on its board.
 
+### Batch 3 engine components (Phase 4.3)
+
+Generic pieces for reference L11–L12 (saw blades, flight), built to the measured L11 behaviour
+([research/batch03_l11_measured.md](research/batch03_l11_measured.md)); fixture tests in
+`tests/suites/test_31_batch03_components.gd`. Every number is a spec parameter with a placeholder default; the
+reference values come from the batch research. No stage uses them before the Design Gate. Full parameter list:
+the header of each script.
+
+| id | Script | Trigger | States (Triggered → After) | Collision | Min tier | Tags |
+|---|---|---|---|---|---|---|
+| `saw_blade` | `traps/saw_blade.gd` (+ `core/traps/saw_disc.gd`) | `trigger_rect` zone (an x line), chains (`fire_with`; after a `first_input` + `chain_delay` = "first move + delay"; `fire_signal = "step_started"` = after one step of another saw), `jump_over` (its leading edge reaches an airborne Nib's centre x; `jump_over_dir`), `turn_end` (decision at a patrol turn: Nib beyond `turn_x`) | base: rest or straight patrol (`patrol_a` / `patrol_b`, starts at `center` with `patrol_dir`, `patrol_speed`, `patrol_pause`), `regrow_from` → `radius` in `regrow_time` after every (re)start, `start_hidden`. On fire the patrol stops on that frame and `steps` run: `hold`, `wait`, `to` (+`speed`/`time`; time 0 = snap), `roll` (±1, `speed`, `until_x`, falls into pits, removed below `despawn_y`), `radius` (+`radius_time`, in parallel; ≤ 0.5 removes it), `rise` (pop-up), `z`, `hide`; each step emits `step_started`. Everything resets on respawn | kill circle (radius − `hazard_inset`); `rideable`: a one-way cap (chord of `ride_arc`°) that carries Nib | D2 | saw, chase, relocate, size, hidden, carry, reactive |
+| `control_rule` `flight` | `traps/control_rule.gd` → `Player.set_flight` | per stage (base rule) or `fire_flight` on fire | measured L12 auto-run flapper: each jump PRESS sets vy = `flap_velocity` (−566), `flight_gravity` (2980) and `flight_max_fall` (0 = the normal cap) replace gravity / fall cap; `flight_speed` (194) > 0 = the first jump / flap starts a constant run (`flight_start_dir`, 0 = facing); `flight_air_steer` (off); `flap_max`, `flap_cooldown` (off = unlimited). Off by default | — | D3 | controls |
+| `bumper` | `traps/bumper.gd` | Nib's flight auto-run reaches `margin` pt before its face (`rect`, `side`, `v_margin`; `attach_to` a MovingBlock stub: hidden = retracted, no turn) | reverses the run (`Player.turn_around`); first turn = `triggered`, every turn = `bumped(n)`: chain stubs, blocks, doors, spikes with `fire_with` (+ `fire_signal = "bumped"`, `fire_count = n`) | none (the stub / block is terrain or a MovingBlock) | D2 | bumper, controls, chain, harmless |
+| Stage `open_sides` | `core/stage/stage.gd` | per stage | no invisible side walls; Nib dies (cause fall) leaving the room through the left or right edge (L12). Default false | — | — | layout |
+
+Spec helpers (`build_batch01.py`): `saw(name, center, radius, steps=[...], ...)` and
+`flight_rule(name, flap_velocity=..., ...)`, `bumper(name, rect, margin=..., ...)`; `fire_flight` takes `"keep"` / `"off"` /
+`"on"`. Pillars are plain terrain (they block, never turn). A rising ledge on an x line is a `moving_block` with a
+`trigger_rect`.
+
 Engine features that implement library entries without a script of their own:
 - **#24 Delayed Trap**: `trigger_delay` on any trap.
 - **#25 Chain Reaction**: `fire_with` and `armed_by`.

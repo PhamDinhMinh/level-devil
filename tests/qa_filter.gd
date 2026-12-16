@@ -24,7 +24,7 @@ const TRAP_SUITES := ["03_traps", "10_trap_stress", "17_trap_engine_v2", "20_eng
 ## CONTENT suites loop over produced stages and follow the level / stage filter; the trap suites hold
 ## the component tests. Every other suite is shared engine / UI / tooling.
 ##   stage: CONTENT suites only, for the selected stages;
-##   level: CONTENT + TRAP_SUITES (trap-named tests of the level's traps, plus suite 30);
+##   level: CONTENT + TRAP_SUITES (trap-named tests of the level's traps, plus suites 30 and 31);
 ##   batch: every suite, no narrowing (the full fixed regression).
 ## A shared suite is skipped at stage / level scope ONLY when --shared=0 is passed, which
 ## tools/qa_scope.py does after proving from git that no shared file changed. Without it the shared
@@ -32,7 +32,7 @@ const TRAP_SUITES := ["03_traps", "10_trap_stress", "17_trap_engine_v2", "20_eng
 const CONTENT_SUITES := ["18_level_validation", "19_gameplay_bot", "21_batch01_stages", "22_hole_audit",
 	"27_trap_look"]
 const LEVEL_SUITES := ["03_traps", "10_trap_stress", "17_trap_engine_v2", "20_engine_foundation",
-	"30_batch02_components"]
+	"30_batch02_components", "31_batch03_components"]
 const SCOPES := ["stage", "level", "batch"]
 const LEVELS_PER_BATCH := 5
 ## Test-name prefixes that name a trap without its id (matched at the start of the name only,
