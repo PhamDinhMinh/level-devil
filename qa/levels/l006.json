@@ -1,0 +1,814 @@
+{
+ "level": 6,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l006_s01",
+   "solution": [
+    "to 380",
+    "dir 0",
+    "wait 310",
+    "to 1036",
+    "jump 20",
+    "dir 0",
+    "grounded",
+    "wait 30",
+    "dir r",
+    "jump 30",
+    "grounded",
+    "to 1224"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "ride the left ferry",
+     "route": [
+      "to 230",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "FerryL"
+     ]
+    },
+    {
+     "label": "ride the right ferry",
+     "route": [
+      "to 520",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "FerryR"
+     ]
+    },
+    {
+     "label": "jump off the middle ferry before the dock",
+     "route": [
+      "to 330",
+      "dir 0",
+      "wait 200",
+      "dir r",
+      "jump 30",
+      "grounded"
+     ],
+     "fires": []
+    },
+    {
+     "label": "walk off the docked ferry onto the lip",
+     "route": [
+      "to 380",
+      "dir 0",
+      "wait 310",
+      "to 1080",
+      "dir 0",
+      "wait 60"
+     ],
+     "fires": [
+      "Lip"
+     ]
+    },
+    {
+     "label": "run on for the door",
+     "route": [
+      "to 380",
+      "dir 0",
+      "wait 310",
+      "to 1036",
+      "jump 20",
+      "dir 0",
+      "grounded",
+      "to 1224"
+     ],
+     "fires": [
+      "Lintel"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Three joined ferries leave 0.5 s after the first input (120 pt/s); the choice is blind",
+     "nodes": [
+      "Start",
+      "FerryL",
+      "FerryM",
+      "FerryR",
+      "Pit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "The left ferry drops ≈ 2.1 s after the start",
+     "nodes": [
+      "FerryL"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "The right ferry drops ≈ 4.2 s after the start",
+     "nodes": [
+      "FerryR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "The middle ferry docks at the door ledge ≈ 6.1 s after the start",
+     "nodes": [
+      "FerryM",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Ours: the ledge lip collapses 0.15 s after Nib lands on it; jump off the ferry at once",
+     "nodes": [
+      "Lip"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "Ours: the lintel falls on a Nib on the ledge; stop, let it land, hop it to the door",
+     "nodes": [
+      "Lintel",
+      "Exit"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l006_s02",
+   "solution": [
+    "to 760",
+    "dir 0",
+    "wait 234",
+    "dir r",
+    "jump 30",
+    "grounded",
+    "to 1176"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "jump toward the ledge before the turn",
+     "route": [
+      "dir r",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "wait 300"
+     ],
+     "fires": []
+    },
+    {
+     "label": "jump at the turn",
+     "route": [
+      "to 760",
+      "dir 0",
+      "wait 70",
+      "jump 30",
+      "grounded",
+      "wait 200"
+     ],
+     "fires": [
+      "Turn"
+     ]
+    },
+    {
+     "label": "wait on the docked block",
+     "route": [
+      "to 760",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Turn"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "The first input scrolls a row of blocks toward a wall, where they wrap into it (147 pt/s)",
+     "nodes": [
+      "Start",
+      "Row1",
+      "Row2",
+      "Row3",
+      "Row4",
+      "Row5",
+      "Pit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Nib keeps no platform speed in the air",
+     "nodes": [
+      "@stage.air_keeps_platform_speed"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "Riding past a line reverses the row for good, and the blocks widen 96 → 144",
+     "nodes": [
+      "Row1",
+      "Row2",
+      "Row3",
+      "Row4",
+      "Row5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Ours: hidden ceiling spikes pop 0.2 s after the turn, so a jump at the turn kills",
+     "nodes": [
+      "Turn"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "Ours: a block that meets the ledge sinks 48 pt 0.4 s later, then drops away",
+     "nodes": [
+      "Row1",
+      "Row2",
+      "Row3",
+      "Row4",
+      "Row5"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R4",
+     "reference": "The door ledge is reached by a jump from the block's edge",
+     "nodes": [
+      "@terrain",
+      "Exit"
+     ],
+     "status": "RETAINED"
+    }
+   ]
+  },
+  {
+   "id": "l006_s03",
+   "solution": [
+    "to 600",
+    "dir 0",
+    "grounded 120",
+    "dir r",
+    "to 646",
+    "dir 0",
+    "wait 49",
+    "jump 30",
+    "grounded",
+    "wait 48",
+    "jump 30",
+    "grounded",
+    "wait 41",
+    "jump 30",
+    "grounded",
+    "wait 4",
+    "jump 30",
+    "grounded",
+    "wait 11",
+    "jump 30",
+    "grounded",
+    "wait 45",
+    "jump 30",
+    "grounded",
+    "to 676",
+    "jump 30",
+    "grounded",
+    "to 1176"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "one jump on layer 3",
+     "route": [
+      "to 600",
+      "dir 0",
+      "grounded 120",
+      "dir r",
+      "to 646",
+      "dir 0",
+      "wait 49",
+      "jump 30",
+      "grounded",
+      "wait 48",
+      "jump 30",
+      "grounded",
+      "wait 41",
+      "jump 30",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "Thorn"
+     ]
+    },
+    {
+     "label": "stop on the ledge landing",
+     "route": [
+      "to 600",
+      "dir 0",
+      "grounded 120",
+      "dir r",
+      "to 646",
+      "dir 0",
+      "wait 49",
+      "jump 30",
+      "grounded",
+      "wait 48",
+      "jump 30",
+      "grounded",
+      "wait 41",
+      "jump 30",
+      "grounded",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "wait 11",
+      "jump 30",
+      "grounded",
+      "wait 45",
+      "jump 30",
+      "grounded",
+      "to 676",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "wait 60"
+     ],
+     "fires": [
+      "Doorstep"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Landing on a floating block in a shaft starts the build",
+     "nodes": [
+      "Seed"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Wall blocks slide in at Nib's feet from alternating sides, ≈ 1.25 s apart, 5 layers",
+     "nodes": [
+      "Layer1",
+      "Layer2",
+      "Layer3",
+      "Layer4",
+      "Layer5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "A block that arrives while Nib is in its path shoves Nib off",
+     "nodes": [
+      "Layer1",
+      "Layer2",
+      "Layer3",
+      "Layer4",
+      "Layer5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Ours: a spike pulse on layer 3 (+0.45 to +0.70 s): two jumps on that beat",
+     "nodes": [
+      "Thorn",
+      "Layer3"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R4",
+     "reference": "From the pillar top, walk to its edge and jump to the ledge",
+     "nodes": [
+      "Layer5",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A2",
+     "reference": "Ours: the ledge landing module pops spikes 0.25 s after the landing; keep running",
+     "nodes": [
+      "Doorstep",
+      "Exit"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l006_s04",
+   "solution": [
+    "to 250",
+    "jump 17",
+    "dir 0",
+    "grounded",
+    "wait 12",
+    "dir r",
+    "to 376",
+    "jump 17",
+    "dir 0",
+    "grounded",
+    "wait 12",
+    "dir r",
+    "to 508",
+    "jump 17",
+    "dir 0",
+    "grounded",
+    "wait 12",
+    "dir r",
+    "to 640",
+    "jump 17",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 760",
+    "dir 0",
+    "wait 53",
+    "dir r",
+    "jump 22",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 900",
+    "hop",
+    "to 1200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk the bridge",
+     "route": [
+      "dir r",
+      "wait 400"
+     ],
+     "fires": []
+    },
+    {
+     "label": "wait on stone 3",
+     "route": [
+      "to 250",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir r",
+      "to 376",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir r",
+      "to 508",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": []
+    },
+    {
+     "label": "jump during the wait on stone 4",
+     "route": [
+      "to 250",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir r",
+      "to 376",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir r",
+      "to 508",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir r",
+      "to 640",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 760",
+      "dir 0",
+      "wait 20",
+      "jump 30",
+      "grounded",
+      "wait 100"
+     ],
+     "fires": [
+      "Hush"
+     ]
+    },
+    {
+     "label": "wait too long on stone 4",
+     "route": [
+      "to 250",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir r",
+      "to 376",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir r",
+      "to 508",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir r",
+      "to 640",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 760",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Hush"
+     ]
+    },
+    {
+     "label": "short hop onto the lip and stop",
+     "route": [
+      "to 250",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir r",
+      "to 376",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir r",
+      "to 508",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir r",
+      "to 640",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 760",
+      "dir 0",
+      "wait 53",
+      "dir r",
+      "jump 22",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 905",
+      "jump 12",
+      "wait 6",
+      "dir 0",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "Lip"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "The first input makes a bridge of 5 small blocks vanish",
+     "nodes": [
+      "Start",
+      "Stone1",
+      "Stone2",
+      "Stone3",
+      "Stone4",
+      "Stone5",
+      "Pit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Block 1 returns when Nib nears the edge",
+     "nodes": [
+      "Stone1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "The rest rebuild one at a time (0.8 s) and vanish behind Nib (1.2 s)",
+     "nodes": [
+      "Stone2",
+      "Stone3",
+      "Stone4",
+      "Stone5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "Hop, never walk; wait on block 4 for block 5 (Stone5 +1.6 s, Stone4 lives 1.8 s)",
+     "nodes": [
+      "Stone4",
+      "Stone5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Ours: ceiling spikes come down over stone 4 during the wait; rise back 0.1 s after Stone5 appears",
+     "nodes": [
+      "Hush"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "Ours: the door hops 1056 → 1200 on the ledge landing; the ledge lip drops 0.4 s after a step",
+     "nodes": [
+      "Door",
+      "Lip"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l006_s05",
+   "solution": [
+    "dir r",
+    "hop",
+    "hop",
+    "hop",
+    "dir 0",
+    "wait 60",
+    "dir r",
+    "to 390",
+    "hop",
+    "to 1176"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "stand on the stairs",
+     "route": [
+      "dir r",
+      "hop",
+      "hop",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Stairs1",
+      "Stairs2"
+     ]
+    },
+    {
+     "label": "climb past the riser onto step 5",
+     "route": [
+      "dir r",
+      "hop",
+      "hop",
+      "hop",
+      "hop",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Top"
+     ]
+    },
+    {
+     "label": "stop on the shelf landing",
+     "route": [
+      "dir r",
+      "hop",
+      "hop",
+      "hop",
+      "dir 0",
+      "wait 60",
+      "dir r",
+      "to 390",
+      "hop",
+      "dir 0",
+      "wait 60"
+     ],
+     "fires": [
+      "Lip"
+     ]
+    },
+    {
+     "label": "stop on the shelf",
+     "route": [
+      "dir r",
+      "hop",
+      "hop",
+      "hop",
+      "dir 0",
+      "wait 60",
+      "dir r",
+      "to 390",
+      "hop",
+      "to 800",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Chase"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Climbing the stairs starts a bottom-up collapse that cannot be outrun",
+     "nodes": [
+      "Stairs1",
+      "Stairs2",
+      "Stairs4",
+      "Pit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "A middle step rises to ledge height when stood on (240 pt in 1.0 s), the others drop",
+     "nodes": [
+      "Riser"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "The top step crumbles on touch",
+     "nodes": [
+      "Top"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "From the riser, walk to its edge and jump to the ledge",
+     "nodes": [
+      "Riser",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Ours: the shelf's landing module pops spikes 0.2 s after the landing",
+     "nodes": [
+      "Lip"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "Ours: the shelf collapses behind Nib 0.4 s after the landing, at the run speed; never stop",
+     "nodes": [
+      "Chase",
+      "Exit"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

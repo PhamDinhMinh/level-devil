@@ -1,0 +1,741 @@
+{
+ "level": 8,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l008_s01",
+   "solution": [
+    "dir r",
+    "to 700",
+    "aim 840",
+    "dir l",
+    "to 1104"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "jump over tile 1 and pit 1",
+     "route": [
+      "dir r",
+      "to 170",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": []
+    },
+    {
+     "label": "stop on the pillar lip",
+     "route": [
+      "dir r",
+      "to 590",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "T1",
+      "PillarLip"
+     ]
+    },
+    {
+     "label": "no steer: fall past the shaft",
+     "route": [
+      "dir r",
+      "to 700",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "T2",
+      "Lid",
+      "LidSp"
+     ]
+    },
+    {
+     "label": "stop after tile 3",
+     "route": [
+      "dir r",
+      "to 700",
+      "dir l",
+      "to 845",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "T3",
+      "Landing"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Two pits too wide to jump (288 pt each, spiked)",
+     "nodes": [
+      "@terrain",
+      "Pit1",
+      "Pit2a",
+      "Pit2b"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Tile 1 drops Nib past pit 1, onto the pillar's near edge",
+     "nodes": [
+      "T1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "The pillar's lip (terrain look) drops 0.25 s after the landing: walk on to tile 2 at once",
+     "nodes": [
+      "PillarLip"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R3",
+     "reference": "Tile 2 drops Nib over pit 2; a shaft holding tile 3 opens during the fall (lid + its spikes slide)",
+     "nodes": [
+      "T2",
+      "Lid",
+      "LidSp"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "Steer into the shaft; tile 3 drops Nib past the door, on its far side",
+     "nodes": [
+      "T3",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A2",
+     "reference": "Flush spikes rise under tile 3's landing 0.25 s after it: turn back into the door at once",
+     "nodes": [
+      "Landing"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l008_s02",
+   "solution": [
+    "dir r",
+    "to 252",
+    "dir 0",
+    "wait 248",
+    "dir r",
+    "to 548",
+    "dir 0",
+    "wait 70",
+    "dir r",
+    "to 790",
+    "aim 840",
+    "wait 70",
+    "dir r",
+    "to 1200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "wait on the slot edge",
+     "route": [
+      "dir r",
+      "to 252",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "to 500",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "T1",
+      "P2Edge"
+     ]
+    },
+    {
+     "label": "early drop onto the bait tile",
+     "route": [
+      "dir r",
+      "to 252",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "to 548",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "T2",
+      "Ledge"
+     ]
+    },
+    {
+     "label": "no steer after P3",
+     "route": [
+      "dir r",
+      "to 252",
+      "dir 0",
+      "wait 248",
+      "dir r",
+      "to 548",
+      "dir 0",
+      "wait 70",
+      "dir r",
+      "to 790",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "Raft3"
+     ]
+    },
+    {
+     "label": "no re-steer as raft 3 steps back",
+     "route": [
+      "dir r",
+      "to 252",
+      "dir 0",
+      "wait 248",
+      "dir r",
+      "to 548",
+      "dir 0",
+      "wait 70",
+      "dir r",
+      "to 790",
+      "wait 60",
+      "dir 0",
+      "wait 100"
+     ],
+     "fires": [
+      "Raft3"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "No floor: a fall kills (spike floor x 48–912)",
+     "nodes": [
+      "Floor"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "A low ceiling blocks jumps; the slot (x 528–576) cannot be jumped through",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "Tile 1 drifts on a raft (67 pt/s), and its exit drifts with it",
+     "nodes": [
+      "Raft1",
+      "T1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "Tile 2 under the slot falls away with its ledge (exit off the room)",
+     "nodes": [
+      "T2",
+      "Ledge"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "The 48 pt beside the slot (terrain look) drops 0.4 s after Nib stands on it",
+     "nodes": [
+      "P2Edge"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R5",
+     "reference": "Wait, then drop through the slot as tile 1 passes under (≈ 4.3 s)",
+     "nodes": [
+      "T1",
+      "Raft1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "Tile 3 dodges to the door column when approached (+96); meet it there",
+     "nodes": [
+      "Raft3",
+      "T3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A2",
+     "reference": "Raft 3 steps back 48 while Nib falls toward it: re-steer",
+     "nodes": [
+      "Raft3",
+      "T3"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l008_s03",
+   "solution": [
+    "dir r",
+    "to 978",
+    "jump 6",
+    "aim 1024",
+    "dir l",
+    "jump 30",
+    "grounded",
+    "to 628",
+    "jump 30",
+    "grounded",
+    "dir l",
+    "wait 120",
+    "dir r",
+    "to 618",
+    "jump 30",
+    "grounded",
+    "to 1024",
+    "dir 0",
+    "aim 1080",
+    "wait 60",
+    "dir r",
+    "to 1212"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "walk into the bait tile",
+     "route": [
+      "dir l",
+      "to 560",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "A"
+     ]
+    },
+    {
+     "label": "late climb under the closing hatch",
+     "route": [
+      "dir r",
+      "to 978",
+      "dir 0",
+      "wait 49",
+      "jump 6",
+      "wait 60"
+     ],
+     "fires": [
+      "Hatch"
+     ]
+    },
+    {
+     "label": "walk into the opened pit",
+     "route": [
+      "dir r",
+      "to 978",
+      "jump 6",
+      "aim 1024",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "to 500",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Trap",
+      "A"
+     ]
+    },
+    {
+     "label": "run over trapdoor 2",
+     "route": [
+      "dir r",
+      "to 978",
+      "jump 6",
+      "aim 1024",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "to 628",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "wait 120",
+      "dir r",
+      "to 700",
+      "wait 120"
+     ],
+     "fires": [
+      "B",
+      "Trap2",
+      "Trap2Sp"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "The tile next to spawn is bait: it drops Nib into the sealed spiked column",
+     "nodes": [
+      "A",
+      "Column"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Walking on opens the corridor ceiling (hatch); climb to the upper corridor",
+     "nodes": [
+      "Hatch",
+      "Start"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "The hatch closes 1.5 s after it opens (crushes); walking back past the zone opens it again",
+     "nodes": [
+      "Hatch"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R3",
+     "reference": "A pit opens above the bait tile when Nib walks left; jump it (96 pt gap)",
+     "nodes": [
+      "Trap"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "One tile retreats to the wall (−144); its exit is the notch",
+     "nodes": [
+      "B"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A2",
+     "reference": "Trapdoor 2 on the top floor opens over hidden spikes on the upper floor",
+     "nodes": [
+      "Trap2",
+      "Trap2Sp"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R5",
+     "reference": "One tile dodges to the door column (+48) on its raft; drop and meet it",
+     "nodes": [
+      "RaftC",
+      "C",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    }
+   ]
+  },
+  {
+   "id": "l008_s04",
+   "solution": [
+    "dir r",
+    "to 950",
+    "wait 10",
+    "dir l",
+    "wait 90",
+    "dir r",
+    "to 1212"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "back off after touch 3",
+     "route": [
+      "dir r",
+      "to 680",
+      "dir l",
+      "to 240",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "V",
+      "K3"
+     ]
+    },
+    {
+     "label": "held run after touch 6",
+     "route": [
+      "dir r",
+      "wait 600",
+      "dir 0",
+      "wait 1"
+     ],
+     "fires": [
+      "V",
+      "FarA",
+      "Rest"
+     ]
+    },
+    {
+     "label": "stand on the rest chunk",
+     "route": [
+      "dir r",
+      "to 950",
+      "wait 10",
+      "dir l",
+      "wait 25",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Rest"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "A body-height wall tile that cannot be jumped (6 × 96, full corridor height)",
+     "nodes": [
+      "V"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Each touch sends Nib back, steps the tile on (+96) and drops one floor chunk",
+     "nodes": [
+      "V",
+      "K1",
+      "K2",
+      "K3",
+      "K4",
+      "K5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "The chunks fall from the start side (K1 → K5): no backing off",
+     "nodes": [
+      "K1",
+      "K2",
+      "K3",
+      "K4",
+      "K5"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R3",
+     "reference": "Sixth touch: the tile hides, the far floor collapses, a chunk rests low, a tile appears beside it",
+     "nodes": [
+      "V",
+      "FarA",
+      "FarB",
+      "Rest",
+      "N"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "Steer back onto the chunk and walk into the new tile (exit on the door floor)",
+     "nodes": [
+      "N",
+      "Rest",
+      "Pit",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A2",
+     "reference": "The rest chunk sinks into the spikes 1.1 s after its drop (48 pt/s)",
+     "nodes": [
+      "Rest"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l008_s05",
+   "solution": [
+    "dir r",
+    "to 150",
+    "dir 0",
+    "wait 80",
+    "dir l",
+    "to 325",
+    "dir 0",
+    "wait 80",
+    "dir r",
+    "to 440",
+    "dir 0",
+    "wait 80",
+    "dir r",
+    "to 830",
+    "dir 0",
+    "wait 160",
+    "dir l",
+    "wait 5",
+    "dir r",
+    "jump 30",
+    "grounded",
+    "to 1212"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "near tile first",
+     "route": [
+      "dir r",
+      "to 150",
+      "dir 0",
+      "wait 80",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "T1",
+      "Hunter"
+     ]
+    },
+    {
+     "label": "wait on block 2",
+     "route": [
+      "dir r",
+      "to 150",
+      "dir 0",
+      "wait 80",
+      "dir l",
+      "to 325",
+      "dir 0",
+      "wait 80",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "T2",
+      "B2"
+     ]
+    },
+    {
+     "label": "walk into the door tile",
+     "route": [
+      "dir r",
+      "to 150",
+      "dir 0",
+      "wait 80",
+      "dir l",
+      "to 325",
+      "dir 0",
+      "wait 80",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "wait 80",
+      "dir r",
+      "to 830",
+      "dir 0",
+      "wait 160",
+      "dir l",
+      "wait 5",
+      "dir r",
+      "to 1160",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "T5",
+      "HunterDoor"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "An open spike pit (x 144–1104)",
+     "nodes": [
+      "Pit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Two blocks just under the ceiling, so no jumping (B1 terrain, B2)",
+     "nodes": [
+      "@terrain",
+      "B2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "A floating bait tile (same look) moves over the tile Nib heads for, on a fixed script",
+     "nodes": [
+      "Hunter"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "A fixed order T1, T3, T2, T4 (falling onto T5) avoids it",
+     "nodes": [
+      "T1",
+      "T3",
+      "T2",
+      "T4",
+      "T5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Block 2 (terrain look) crumbles 1.0 s after Nib arrives",
+     "nodes": [
+      "B2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "After the last transfer the hunter becomes a 42 pt wall tile in front of the door: jump it",
+     "nodes": [
+      "HunterDoor",
+      "@exit"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

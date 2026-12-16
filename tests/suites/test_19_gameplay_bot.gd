@@ -127,6 +127,39 @@ func test_restart_mid_route_then_solution_clears() -> void:
 		check(r.ok, "%s: solution clears after a mid-route restart" % sd.id, r)
 
 
+## Phase 4.2.1 M1: the wrong routes kept in each stage spec ("wrong", qa/levels/lNNN.json) must die,
+## fire the traps they name, and leave the stage fully reset (the solution clears right after).
+## Batch 01 keeps its own table in suite 21; from Level 006 every stage carries at least one route
+## (tools/levels/build_batch01.py --check enforces it).
+func test_spec_wrong_routes_die() -> void:
+	var n := 0
+	for sd in _stages_with_solution():
+		n += QaSpec.wrong_routes(String(sd.id)).size()
+	if n == 0:
+		skip("no spec wrong routes in the selected levels (Batch 01 keeps its table in suite 21)")
+		return
+	runner.timeout_frames = 60 * 30 * n + 60 * 60
+	for sd in _stages_with_solution():
+		for w: Dictionary in QaSpec.wrong_routes(String(sd.id)):
+			var pair := await _fresh(sd)
+			var s: Stage = pair[0]
+			var bot: SolutionBot = pair[1]
+			await bot.run(PackedStringArray(w.route))
+			check(bot.deaths >= 1 and not bot.cleared, "%s: wrong route '%s' dies" % [sd.id, w.label],
+				{"deaths": bot.deaths, "cleared": bot.cleared})
+			for t: String in w.get("fires", []):
+				check((s.get_node(t) as TrapBase).trigger_count > 0, "%s: '%s' fires %s" % [sd.id, w.label, t])
+			check(await _wait_control(s), "%s: control returns after '%s'" % [sd.id, w.label])
+			# a route may end with a direction held through the respawn: start the solution from a clean
+			# Restart, as a player would (death resets are covered by test_death_resets_traps_…)
+			bot.release_all()
+			s.restart()
+			await _wait_control(s)
+			var r := await SolutionBot.new(get_tree(), s).run(sd.solution)
+			check(r.ok, "%s: solution clears after '%s' (full reset)" % [sd.id, w.label], r)
+	metric("spec_wrong_routes", n)
+
+
 ## Timing window: each scripted take-off (a `to X` right before a hop/jump) is moved ±36 pt in
 ## 3 pt steps; the contiguous range around the scripted X that still clears is the window.
 func test_timing_windows_and_difficulty_estimate() -> void:

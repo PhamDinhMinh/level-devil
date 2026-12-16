@@ -1,0 +1,903 @@
+{
+ "level": 7,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l007_s01",
+   "solution": [
+    "dir r",
+    "to 165",
+    "jump 10",
+    "wait 2",
+    "dir 0",
+    "launched",
+    "dir r",
+    "grounded",
+    "launched",
+    "grounded",
+    "to 764",
+    "jump 10",
+    "wait 2",
+    "dir 0",
+    "launched",
+    "dir r",
+    "grounded",
+    "hop",
+    "to 1212"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "jump strip A without F1",
+     "route": [
+      "dir r",
+      "to 165",
+      "jump 10",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "dir r",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "to 505",
+      "jump 30",
+      "grounded"
+     ],
+     "fires": []
+    },
+    {
+     "label": "stop after the F2 landing (A1)",
+     "route": [
+      "dir r",
+      "to 165",
+      "jump 10",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "dir r",
+      "grounded",
+      "launched",
+      "grounded",
+      "to 764",
+      "jump 10",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 60"
+     ],
+     "fires": [
+      "Landing"
+     ]
+    },
+    {
+     "label": "walk into S3 without jumping",
+     "route": [
+      "dir r",
+      "to 165",
+      "jump 10",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "dir r",
+      "grounded",
+      "launched",
+      "grounded",
+      "to 764",
+      "jump 10",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "dir r",
+      "grounded",
+      "to 1100",
+      "wait 60"
+     ],
+     "fires": [
+      "Landing"
+     ]
+    },
+    {
+     "label": "bounce on S3 (R4)",
+     "route": [
+      "dir r",
+      "to 165",
+      "jump 10",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "dir r",
+      "grounded",
+      "launched",
+      "grounded",
+      "to 764",
+      "jump 10",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "dir r",
+      "grounded",
+      "to 1040",
+      "jump 4",
+      "wait 6",
+      "dir 0",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "S3",
+      "Hood"
+     ]
+    },
+    {
+     "label": "stop under the hood past S3 (A2)",
+     "route": [
+      "dir r",
+      "to 165",
+      "jump 10",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "dir r",
+      "grounded",
+      "launched",
+      "grounded",
+      "to 764",
+      "jump 10",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "dir r",
+      "grounded",
+      "hop",
+      "dir 0",
+      "wait 90"
+     ],
+     "fires": [
+      "S3",
+      "Hood"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "The shelf spring's bounce spawns shelf spikes; hold toward the gap and bounce over them",
+     "nodes": [
+      "Shelf",
+      "ShelfSp",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Floor spring 1 spawns spikes behind Nib; the bounce clears them and strip A",
+     "nodes": [
+      "F1",
+      "Trail1",
+      "StripA"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "Floor spring 2 does the same (strip B)",
+     "nodes": [
+      "F2",
+      "Trail2",
+      "StripB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "The third spring spawns ceiling spikes, so jump over it",
+     "nodes": [
+      "S3",
+      "Hood"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Landing spikes x 960-1056 after F2, LANDED + 0.25 s: no resting place",
+     "nodes": [
+      "Landing"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "S3 slides +120 after Nib lands past it and scoops a stopped Nib into the hood spikes",
+     "nodes": [
+      "S3",
+      "Hood",
+      "@exit"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l007_s02",
+   "solution": [
+    "dir r",
+    "launched",
+    "grounded",
+    "to 525",
+    "jump 30",
+    "grounded",
+    "to 765",
+    "jump 8",
+    "dir 0",
+    "launched",
+    "dir l",
+    "grounded",
+    "dir r",
+    "to 680",
+    "jump 30",
+    "grounded",
+    "jump 6",
+    "wait 4",
+    "dir 0",
+    "launched",
+    "dir r",
+    "grounded",
+    "to 1200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold right into pit 2 (bait)",
+     "route": [
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "P2",
+      "P2Back"
+     ]
+    },
+    {
+     "label": "jump at the ledge face over pit 3 (R3)",
+     "route": [
+      "dir r",
+      "launched",
+      "grounded",
+      "to 525",
+      "jump 30",
+      "grounded",
+      "to 755",
+      "jump 30",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "P3Ext"
+     ]
+    },
+    {
+     "label": "pit-3 bounce held right toward the ledge",
+     "route": [
+      "dir r",
+      "launched",
+      "grounded",
+      "to 525",
+      "jump 30",
+      "grounded",
+      "to 765",
+      "jump 8",
+      "dir 0",
+      "launched",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "Pit3"
+     ]
+    },
+    {
+     "label": "arrive late at the raised spring (A2)",
+     "route": [
+      "dir r",
+      "launched",
+      "grounded",
+      "to 525",
+      "jump 30",
+      "grounded",
+      "to 765",
+      "jump 8",
+      "dir 0",
+      "launched",
+      "dir l",
+      "grounded",
+      "dir 0",
+      "wait 90",
+      "dir r",
+      "to 680",
+      "jump 30",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "Raised"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Three pits; pits 1 and 3 have springs",
+     "nodes": [
+      "Pit1",
+      "Pit3",
+      "Pit1L",
+      "Pit1R",
+      "Pit3L",
+      "Pit3R",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Pit 2 has no spring; its spikes retract when Nib lands on the middle floor (bait)",
+     "nodes": [
+      "P2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A weak bait spring rises in pit 2 with R2 (40 pt bounce); the spikes return 1.0 s after Nib enters",
+     "nodes": [
+      "Bait",
+      "P2Back"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R3",
+     "reference": "Flying over pit 3 extends its spikes",
+     "nodes": [
+      "P3Ext"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "Bouncing in pit 3 and leaving it raises a block with a spring at its edge",
+     "nodes": [
+      "Raised",
+      "RaisedSp",
+      "Pit3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "Jump up beside the block and land on its far end for a high bounce to the ledge",
+     "nodes": [
+      "RaisedSp",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A2",
+     "reference": "The raised block sinks 1.2 s after it rises; the next pit-3 bounce re-arms it",
+     "nodes": [
+      "Raised",
+      "RaisedSp"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l007_s03",
+   "solution": [
+    "dir r",
+    "to 230",
+    "jump 14",
+    "wait 2",
+    "dir 0",
+    "launched",
+    "dir r",
+    "wait 26",
+    "dir 0",
+    "launched",
+    "dir r",
+    "wait 26",
+    "dir 0",
+    "launched",
+    "dir r",
+    "wait 24",
+    "dir 0",
+    "launched",
+    "dir r",
+    "wait 26",
+    "dir 0",
+    "launched",
+    "dir r",
+    "wait 32",
+    "dir 0",
+    "launched",
+    "dir r",
+    "grounded",
+    "to 1100",
+    "hop",
+    "to 1212"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk off the start ledge",
+     "route": [
+      "dir r",
+      "to 250",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": []
+    },
+    {
+     "label": "hold right on the first bounce (no steering taps)",
+     "route": [
+      "dir r",
+      "to 230",
+      "jump 14",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "dir r",
+      "wait 40",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Runaway"
+     ]
+    },
+    {
+     "label": "jump the pit from the start ledge",
+     "route": [
+      "dir r",
+      "to 236",
+      "jump 30",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "walk into the pop-up spring (A2)",
+     "route": [
+      "dir r",
+      "to 230",
+      "jump 14",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "dir r",
+      "wait 26",
+      "dir 0",
+      "launched",
+      "dir r",
+      "wait 26",
+      "dir 0",
+      "launched",
+      "dir r",
+      "wait 24",
+      "dir 0",
+      "launched",
+      "dir r",
+      "wait 26",
+      "dir 0",
+      "launched",
+      "dir r",
+      "wait 32",
+      "dir 0",
+      "launched",
+      "dir r",
+      "grounded",
+      "to 1212"
+     ],
+     "fires": [
+      "Pop",
+      "Lintel"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "A spring on a pillar slides away (139 pt/s) after the first contact",
+     "nodes": [
+      "Pillar",
+      "Runaway",
+      "Pit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "After ~3 s the spring detaches and floats on (pillar stops after 417 pt)",
+     "nodes": [
+      "Pillar",
+      "Runaway"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Alone after the detach the spring speeds up to 180 pt/s: re-time the taps",
+     "nodes": [
+      "Runaway"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R3",
+     "reference": "Ride it with steering taps; the last bounce held right lands on the far ledge",
+     "nodes": [
+      "Runaway",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A2",
+     "reference": "0.3 s after the ledge landing a spring pops up under the lintel: a jump clears, a bounce meets the spikes",
+     "nodes": [
+      "Pop",
+      "Lintel",
+      "@exit"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l007_s04",
+   "solution": [
+    "dir r",
+    "to 245",
+    "dir 0",
+    "wait 6",
+    "dir l",
+    "launched",
+    "dir r",
+    "grounded",
+    "to 593",
+    "jump 6",
+    "wait 2",
+    "dir 0",
+    "launched",
+    "dir r",
+    "wait 20",
+    "launched",
+    "wait 10",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "to 1170",
+    "grounded",
+    "dir l",
+    "to 1008"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold right into the shaft",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Pedestal"
+     ]
+    },
+    {
+     "label": "walk off the tall block onto the pop-up (R4)",
+     "route": [
+      "dir r",
+      "to 245",
+      "dir 0",
+      "wait 6",
+      "dir l",
+      "launched",
+      "dir r",
+      "grounded",
+      "to 593",
+      "jump 6",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "dir r",
+      "wait 20",
+      "launched",
+      "wait 10",
+      "grounded",
+      "to 1100",
+      "wait 60"
+     ],
+     "fires": [
+      "Ceil",
+      "Pop"
+     ]
+    },
+    {
+     "label": "wait at the shaft bottom (A2)",
+     "route": [
+      "dir r",
+      "to 245",
+      "dir 0",
+      "wait 6",
+      "dir l",
+      "launched",
+      "dir r",
+      "grounded",
+      "to 593",
+      "jump 6",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "dir r",
+      "wait 20",
+      "launched",
+      "wait 10",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "to 1170",
+      "grounded",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Carpet1"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "The shaft spring dodges 48 pt sideways while Nib falls; the shaft floor is spikes",
+     "nodes": [
+      "Pedestal",
+      "S1",
+      "Shaft"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Chained bounces under the overhang onto platform 1",
+     "nodes": [
+      "S1",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Spring 2 on P1 runs 48 pt right on approach, the opposite way to R1",
+     "nodes": [
+      "S2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R3",
+     "reference": "Ceiling spikes appear over the tall block (spring 3 lifts Nib onto it)",
+     "nodes": [
+      "Ceil",
+      "S3",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "A spring pops up past the tall block, so jump over it",
+     "nodes": [
+      "Pop"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "Drop down the far shaft and walk back to the door",
+     "nodes": [
+      "@terrain",
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A2",
+     "reference": "A spike carpet runs left from the right wall 0.5 s after the shaft landing (160 pt/s)",
+     "nodes": [
+      "Carpet1",
+      "Carpet2",
+      "Carpet3",
+      "Carpet4",
+      "Carpet5",
+      "Carpet6"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l007_s05",
+   "solution": [
+    "dir r",
+    "to 192",
+    "jump 14",
+    "wait 2",
+    "dir 0",
+    "launched",
+    "aim 420",
+    "aim 612",
+    "aim 708",
+    "aim 756",
+    "dir r",
+    "grounded",
+    "to 1200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold right into the pit",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "skip a spring",
+     "route": [
+      "dir r",
+      "to 192",
+      "jump 14",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "aim 564",
+      "wait 120"
+     ],
+     "fires": [
+      "Row1"
+     ]
+    },
+    {
+     "label": "short last bounce onto the lip (A1)",
+     "route": [
+      "dir r",
+      "to 192",
+      "jump 14",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "aim 420",
+      "aim 612",
+      "aim 708",
+      "aim 756",
+      "dir r",
+      "wait 24",
+      "dir 0",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "Lip"
+     ]
+    },
+    {
+     "label": "short last bounce onto the lip, then run (A2)",
+     "route": [
+      "dir r",
+      "to 192",
+      "jump 14",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "aim 420",
+      "aim 612",
+      "aim 708",
+      "aim 756",
+      "dir r",
+      "wait 22",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 1200"
+     ],
+     "fires": [
+      "Landing"
+     ]
+    },
+    {
+     "label": "stop after the ledge landing (A2)",
+     "route": [
+      "dir r",
+      "to 192",
+      "jump 14",
+      "wait 2",
+      "dir 0",
+      "launched",
+      "aim 420",
+      "aim 612",
+      "aim 708",
+      "aim 756",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 60"
+     ],
+     "fires": [
+      "Landing"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Four springs, 144 apart, float over an open spike pit",
+     "nodes": [
+      "Row1",
+      "Row2",
+      "Row3",
+      "Row4",
+      "Pit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "The row shifts +48 / back / +48 / +48 at 0.86 / 1.67 / 2.57 / 3.2 s from the first contact",
+     "nodes": [
+      "Row1",
+      "Row2",
+      "Row3",
+      "Row4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "After the third contact hold toward the ledge",
+     "nodes": [
+      "Row4",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "The lip drops 0.15 s after landing: a short last bounce dies",
+     "nodes": [
+      "Lip"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "Landing spikes pop at +0.25 s (zone x 840-936): keep running to the door",
+     "nodes": [
+      "Landing",
+      "@exit"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

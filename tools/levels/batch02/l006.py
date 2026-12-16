@@ -4,6 +4,8 @@
 # Helpers injected by build_batch01.py: ground, walls, ref_props, spikes_up, spikes_down, v, r, Path, Sn.
 
 LEVEL = {
+    "name": "Moving Platforms",
+    "reference": "reference L6",
     "goal": "Platforms keep a schedule: read when each block moves, then ride the one that keeps its promise.",
     "tags": ["platform", "carry", "sequence", "timing"],
 }
@@ -100,6 +102,33 @@ STAGES = [
     # drops at 2.1 s, R3 right at 4.2 s, R4 middle docks at 6.1 s; A1 the lip collapses under a step,
     # A2 the lintel falls on a run for the door: stop, let it land, climb it.
     {
+        "name": "Three Ferries",
+        "map": [
+            ("R1", "Three joined ferries leave 0.5 s after the first input (120 pt/s); the choice is blind",
+             ["Start", "FerryL", "FerryM", "FerryR", "Pit"], "RETAINED"),
+            ("R2", "The left ferry drops ≈ 2.1 s after the start", ["FerryL"], "RETAINED"),
+            ("R3", "The right ferry drops ≈ 4.2 s after the start", ["FerryR"], "RETAINED"),
+            ("R4", "The middle ferry docks at the door ledge ≈ 6.1 s after the start", ["FerryM", "@terrain"], "RETAINED"),
+            ("A1", "Ours: the ledge lip collapses 0.15 s after Nib lands on it; jump off the ferry at once",
+             ["Lip"], "ADDED"),
+            ("A2", "Ours: the lintel falls on a Nib on the ledge; stop, let it land, hop it to the door",
+             ["Lintel", "Exit"], "ADDED"),
+        ],
+        "wrong": [
+            ("ride the left ferry", ["to 230", "dir 0", "wait 400"], ["FerryL"]),
+            ("ride the right ferry", ["to 520", "dir 0", "wait 400"], ["FerryR"]),
+            ("jump off the middle ferry before the dock", ["to 330", "dir 0", "wait 200", "dir r", "jump 30", "grounded"], []),
+            ("walk off the docked ferry onto the lip", ["to 380", "dir 0", "wait 310", "to 1080", "dir 0", "wait 60"], ["Lip"]),
+            ("run on for the door", ["to 380", "dir 0", "wait 310", "to 1036", "jump 20", "dir 0", "grounded", "to 1224"],
+             ["Lintel"]),
+        ],
+        "why": "The reference ends when the middle ferry docks; ours punishes the natural walk off the ferry, then the "
+               "natural run to the door, with opposite answers (jump at once, then wait).",
+        "decisions": [
+            "Implementation: the lintel trigger only covered the ledge lip for a GROUNDED Nib (a long jump skipped it) "
+            "→ trigger = the whole ledge column x 1104–1248, any contact",
+            "VTC review: the Lip waits 0.15 s with no cracks or wobble (pre_motion_tells off)",
+        ],
         "spawn": v(120, 432), "kill_y": KILL_Y, "props": dict(ref_props(432.0), air_keeps_platform_speed=False),
         "solids": walls() + [ground(48, 144, 432), ground(192, 864, 576), ground(1104, 144, 432),
                              r(1008, 0, 240, 240)],
@@ -136,6 +165,31 @@ STAGES = [
     # R2 no air carry; R3 riding past the line turns it right for good and widens it; A1 hidden ceiling
     # spikes pop 0.2 s after the turn; A2 the docking block sinks 0.4 s after it meets the ledge; R4 jump up.
     {
+        "name": "Turnstile Row",
+        "map": [
+            ("R1", "The first input scrolls a row of blocks toward a wall, where they wrap into it (147 pt/s)",
+             ["Start", "Row1", "Row2", "Row3", "Row4", "Row5", "Pit"], "RETAINED"),
+            ("R2", "Nib keeps no platform speed in the air", ["@stage.air_keeps_platform_speed"], "RETAINED"),
+            ("R3", "Riding past a line reverses the row for good, and the blocks widen 96 → 144",
+             ["Row1", "Row2", "Row3", "Row4", "Row5"], "RETAINED"),
+            ("A1", "Ours: hidden ceiling spikes pop 0.2 s after the turn, so a jump at the turn kills", ["Turn"], "ADDED"),
+            ("A2", "Ours: a block that meets the ledge sinks 48 pt 0.4 s later, then drops away",
+             ["Row1", "Row2", "Row3", "Row4", "Row5"], "ADDED"),
+            ("R4", "The door ledge is reached by a jump from the block's edge", ["@terrain", "Exit"], "RETAINED"),
+        ],
+        "wrong": [
+            ("jump toward the ledge before the turn", ["dir r", "jump 30", "grounded", "jump 30", "grounded", "wait 300"], []),
+            ("jump at the turn", ["to 760", "dir 0", "wait 70", "jump 30", "grounded", "wait 200"], ["Turn"]),
+            ("wait on the docked block", ["to 760", "dir 0", "wait 400"], ["Turn"]),
+        ],
+        "why": "The relief jump at the turn is now deadly, and the reference lets Nib wait on the block at the ledge; "
+               "ours sinks it.",
+        "decisions": [
+            "Implementation: a 192 pt pitch could not close an even loop → five blocks, pitch 230.4 pt, 147 pt/s, "
+            "hidden behind the terrain while they wrap",
+            "Implementation: the popped spikes must hang flush under a low ceiling → ceiling piece y 240–372, six "
+            "ceiling teeth x 504–648 pop 12 pt 0.2 s after the turn (ceiling sliding_hazard instead of hidden_spikes)",
+        ],
         "spawn": v(768, 432), "kill_y": KILL_Y, "props": dict(ref_props(432.0), air_keeps_platform_speed=False),
         "solids": walls() + [ground(48, 1056, 576), ground(1104, 144, 384), r(480, 240, 240, 132)],
         "nodes": [
@@ -161,6 +215,39 @@ STAGES = [
     # alternating, 1.25 s apart; R3 a layer shoves a standing Nib; A1 a spike pulse on layer 3 (+0.45 to
     # +0.70 s after it lands); R4 the edge jump to the ledge; A2 the landing module's spikes pop at +0.25 s.
     {
+        "name": "Stacker",
+        "map": [
+            ("R1", "Landing on a floating block in a shaft starts the build", ["Seed"], "RETAINED"),
+            ("R2", "Wall blocks slide in at Nib's feet from alternating sides, ≈ 1.25 s apart, 5 layers",
+             ["Layer1", "Layer2", "Layer3", "Layer4", "Layer5"], "RETAINED"),
+            ("R3", "A block that arrives while Nib is in its path shoves Nib off",
+             ["Layer1", "Layer2", "Layer3", "Layer4", "Layer5"], "RETAINED"),
+            ("A1", "Ours: a spike pulse on layer 3 (+0.45 to +0.70 s): two jumps on that beat", ["Thorn", "Layer3"],
+             "ADDED"),
+            ("R4", "From the pillar top, walk to its edge and jump to the ledge", ["Layer5", "@terrain"], "RETAINED"),
+            ("A2", "Ours: the ledge landing module pops spikes 0.25 s after the landing; keep running",
+             ["Doorstep", "Exit"], "ADDED"),
+        ],
+        "wrong": [
+            ("one jump on layer 3", ["to 600", "dir 0", "grounded 120", "dir r", "to 646", "dir 0", "wait 49", "jump 30",
+                                     "grounded", "wait 48", "jump 30", "grounded", "wait 41", "jump 30", "grounded",
+                                     "wait 60"], ["Thorn"]),
+            ("stop on the ledge landing", ["to 600", "dir 0", "grounded 120", "dir r", "to 646", "dir 0", "wait 49",
+                                           "jump 30", "grounded", "wait 48", "jump 30", "grounded", "wait 41", "jump 30",
+                                           "grounded", "wait 4", "jump 30", "grounded", "wait 11", "jump 30", "grounded",
+                                           "wait 45", "jump 30", "grounded", "to 676", "jump 30", "grounded", "dir 0",
+                                           "wait 60"], ["Doorstep"]),
+        ],
+        "why": "The reference's rhythm is one jump per layer; layer 3 now forces an off-beat double jump, and the "
+               "landing on the ledge cannot be a rest.",
+        "decisions": [
+            "Pre-implementation review: spikes up for good at +0.6 s made Layer4 unreachable → the Thorn is a pulse "
+            "(+0.45 to +0.70 s), 11 f take-off window",
+            "Implementation: Doorstep at x 816–864 was still under a running Nib at +0.25 s → Doorstep on the landing "
+            "module x 768–816",
+            "Doc correction: waiting on the seed is a lost beat (Layer1 shoves Nib onto the seed's end, Layer2 walls "
+            "him in, Restart), not a spike death",
+        ],
         "spawn": v(120, 192), "kill_y": KILL_Y, "props": ref_props(192.0),
         "solids": walls() + [ground(48, 480, 192), ground(528, 240, 576), ground(768, 480, 288)],
         "nodes": [
@@ -197,6 +284,49 @@ STAGES = [
     # Stone4 lives 1.8 s); A1 ceiling spikes come down over stone 4 during the wait; A2 the door hops on and
     # the ledge lip drops 0.4 s after the landing.
     {
+        "name": "Vanishing Bridge",
+        "map": [
+            ("R1", "The first input makes a bridge of 5 small blocks vanish",
+             ["Start", "Stone1", "Stone2", "Stone3", "Stone4", "Stone5", "Pit"], "RETAINED"),
+            ("R2", "Block 1 returns when Nib nears the edge", ["Stone1"], "RETAINED"),
+            ("R3", "The rest rebuild one at a time (0.8 s) and vanish behind Nib (1.2 s)",
+             ["Stone2", "Stone3", "Stone4", "Stone5"], "RETAINED"),
+            ("R4", "Hop, never walk; wait on block 4 for block 5 (Stone5 +1.6 s, Stone4 lives 1.8 s)",
+             ["Stone4", "Stone5"], "RETAINED"),
+            ("A1", "Ours: ceiling spikes come down over stone 4 during the wait; rise back 0.1 s after Stone5 appears",
+             ["Hush"], "ADDED"),
+            ("A2", "Ours: the door hops 1056 → 1200 on the ledge landing; the ledge lip drops 0.4 s after a step",
+             ["Door", "Lip"], "ADDED"),
+        ],
+        "wrong": [
+            ("walk the bridge", ["dir r", "wait 400"], []),
+            ("wait on stone 3", ["to 250", "jump 17", "dir 0", "grounded", "wait 12", "dir r", "to 376", "jump 17", "dir 0",
+                                 "grounded", "wait 12", "dir r", "to 508", "jump 17", "dir 0", "grounded", "wait 12",
+                                 "dir 0", "wait 120"], []),
+            ("jump during the wait on stone 4", ["to 250", "jump 17", "dir 0", "grounded", "wait 12", "dir r", "to 376",
+                                                 "jump 17", "dir 0", "grounded", "wait 12", "dir r", "to 508", "jump 17",
+                                                 "dir 0", "grounded", "wait 12", "dir r", "to 640", "jump 17", "dir 0",
+                                                 "grounded", "dir r", "to 760", "dir 0", "wait 20", "jump 30",
+                                                 "grounded", "wait 100"], ["Hush"]),
+            ("wait too long on stone 4", ["to 250", "jump 17", "dir 0", "grounded", "wait 12", "dir r", "to 376", "jump 17",
+                                          "dir 0", "grounded", "wait 12", "dir r", "to 508", "jump 17", "dir 0", "grounded",
+                                          "wait 12", "dir r", "to 640", "jump 17", "dir 0", "grounded", "dir r", "to 760",
+                                          "dir 0", "wait 200"], ["Hush"]),
+            ("short hop onto the lip and stop", ["to 250", "jump 17", "dir 0", "grounded", "wait 12", "dir r", "to 376",
+                                                 "jump 17", "dir 0", "grounded", "wait 12", "dir r", "to 508", "jump 17",
+                                                 "dir 0", "grounded", "wait 12", "dir r", "to 640", "jump 17", "dir 0",
+                                                 "grounded", "dir r", "to 760", "dir 0", "wait 53", "dir r", "jump 22",
+                                                 "dir 0", "grounded", "dir r", "to 905", "jump 12", "wait 6", "dir 0",
+                                                 "grounded", "wait 60"], ["Lip"]),
+        ],
+        "why": "The reference's wait on block 4 is a safe pause; ours is a frozen pause under spikes with a short exit "
+               "window, and the ledge is not a finish line.",
+        "decisions": [
+            "Pre-implementation review: Stone4 lived 1.2 s but Stone5 came at +1.6 s (impossible) → Stone4 lives 1.8 s",
+            "Implementation: stones are moving_block hide / hold / wait steps (not disappearing_platform); Hush is a "
+            "ceiling sliding_hazard that slides 36 pt down; measured exit window ≈ 11 f (paper 6 f)",
+            "Accepted: a full jump from stone 5 clears the lip (the door still hops; a short hop is still caught)",
+        ],
         "spawn": v(120, 432), "kill_y": KILL_Y, "props": ref_props(432.0),
         "solids": walls() + [ground(48, 240, 432), ground(288, 672, 576), ground(1008, 240, 432),
                              r(672, 0, 144, 336)],
@@ -233,6 +363,36 @@ STAGES = [
     # (implementation fix: the board's 200 pt/s broke DIFFICULTY_SYSTEM rule 5, a chase is never slower
     # than the run; with the 0.4 s head start a Nib who never stops still wins by ≈ 0.49 s).
     {
+        "name": "Riser",
+        "map": [
+            ("R1", "Climbing the stairs starts a bottom-up collapse that cannot be outrun",
+             ["Stairs1", "Stairs2", "Stairs4", "Pit"], "RETAINED"),
+            ("R2", "A middle step rises to ledge height when stood on (240 pt in 1.0 s), the others drop",
+             ["Riser"], "RETAINED"),
+            ("R3", "The top step crumbles on touch", ["Top"], "RETAINED"),
+            ("R4", "From the riser, walk to its edge and jump to the ledge", ["Riser", "@terrain"], "RETAINED"),
+            ("A1", "Ours: the shelf's landing module pops spikes 0.2 s after the landing", ["Lip"], "ADDED"),
+            ("A2", "Ours: the shelf collapses behind Nib 0.4 s after the landing, at the run speed; never stop",
+             ["Chase", "Exit"], "ADDED"),
+        ],
+        "wrong": [
+            ("stand on the stairs", ["dir r", "hop", "hop", "dir 0", "wait 300"], ["Stairs1", "Stairs2"]),
+            ("climb past the riser onto step 5", ["dir r", "hop", "hop", "hop", "hop", "dir 0", "wait 120"], ["Top"]),
+            ("stop on the shelf landing", ["dir r", "hop", "hop", "hop", "dir 0", "wait 60", "dir r", "to 390", "hop",
+                                           "dir 0", "wait 60"], ["Lip"]),
+            ("stop on the shelf", ["dir r", "hop", "hop", "hop", "dir 0", "wait 60", "dir r", "to 390", "hop", "to 800",
+                                   "dir 0", "wait 120"], ["Chase"]),
+        ],
+        "why": "The reference ends at the riser's jump; ours turns the shelf into a second escape, so the player cannot "
+               "rest after the riser's aha.",
+        "decisions": [
+            "Implementation: R1 is chained collapsing_floors (Stairs1 → Stairs2 +0.5 s → Stairs4 +1.0 s) instead of one "
+            "collapse_wave, so the wave skips the riser",
+            "Implementation: Lip spikes x 480–576 were still under a running Nib at +0.2 s → Lip on the landing module "
+            "x 480–528",
+            "Implementation: the 200 pt/s chase broke DIFFICULTY_SYSTEM §5 → 244 pt/s; a Nib who never stops wins by "
+            "≈ 0.49 s",
+        ],
         "spawn": v(72, 576), "kill_y": KILL_Y, "props": ref_props(576.0),
         "solids": walls() + [ground(48, 48, 576), ground(576, 672, 576)],
         "nodes": [

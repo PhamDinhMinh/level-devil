@@ -12,8 +12,13 @@ reproducible. Re-run after changing a spec:
   python3 -I tools/levels/build_batch01.py 1        # one level
   python3 -I tools/levels/build_batch01.py 1 2 3    # several
   python3 -I tools/levels/build_batch01.py 6        # Phase 4.2: Level 006–010 specs in tools/levels/batch02/
+  python3 -I tools/levels/build_batch01.py 1-10     # a range
+  python3 -I tools/levels/build_batch01.py --check 1-10
+                                                    # write nothing: exit 1 if any output differs from the
+                                                    # spec or a map / wrong / solution key is broken
 """
 import importlib.util
+import json
 import os
 import sys
 
@@ -200,10 +205,7 @@ def build_scene(level, idx, st):
         head.append('[ext_resource type="Script" path="%s" id="%s"]' % (path, i))
     head.append("")
     out = os.path.join(ROOT, "scenes", "stages", "l%03d" % level, "s%02d.tscn" % idx)
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "w") as f:
-        f.write("\n".join(head + body) + "\n")
-    return out
+    return out, "\n".join(head + body) + "\n"
 
 
 def build_level(level, spec):
@@ -252,9 +254,7 @@ def build_level(level, spec):
         "tags = %s" % gd(lv["tags"]),
     ]
     out = os.path.join(ROOT, "data", "levels", "l%03d.tres" % level)
-    with open(out, "w") as f:
-        f.write("\n".join(text) + "\n")
-    return out
+    return out, "\n".join(text) + "\n"
 
 
 def load_spec(level):
@@ -271,10 +271,174 @@ def load_spec(level):
     return mod
 
 
-if __name__ == "__main__":
-    for a in sys.argv[1:] or ["1"]:
-        n = int(a)
+# ---- Phase 4.2.1 M1: the spec is the single source ---------------------------------------------
+# Optional stage keys, read here and never written into the .tscn / .tres (so the scenes of the
+# accepted levels stay byte-identical):
+#   "map":   [(id, reference text, [node names], status), ...]   R/A mapping (Reference-first, L006+)
+#            id R1.. (RETAINED, or "CHANGED (approved <date>)") / A1.. (ADDED); node names must exist in
+#            the stage; "@terrain", "@exit" or "@stage.<prop>" name a non-node piece; every trap node of
+#            the stage must be listed by some row
+#   "wrong": [(label, [bot lines], [traps that must fire]), ...]  each route must die (suite 19)
+#   "why":   "why ours is harder" (one or two sentences)
+#   "decisions": ["owner decision or finding → change", ...]
+#   "views": {...}   Pencil card overrides (tools/levels/pencil_export.py)
+# Level keys: LEVEL["name"], LEVEL["reference"] (e.g. "reference L9"), LEVEL["names"] (stage names).
+# The generator also writes qa/levels/lNNN.json: solutions, wrong routes and mapping for the QA tools
+# (suite 19, the device replay, the batch report). qa/ is debug/QA data: excluded from the release export.
+QA_DIR = os.path.join(ROOT, "qa", "levels")
+MAP_FROM = 6          # Reference-first (mandatory from Level 006): a stage without "map" is an error
+SPECIAL = ("@terrain", "@exit", "@stage.", "@spawn")
+
+
+def _syntax(lines):
+    """The SolutionBot grammar (core/validation/solution_bot.gd check_syntax)."""
+    bad = []
+    nargs = {"to": 1, "dir": 1, "press": 1, "wait": 1, "jump": 1, "aim": 1}
+    opt = {"hop", "grounded", "clear"}
+    for raw in lines:
+        line = raw.split("#")[0].strip()
+        if not line:
+            continue
+        op, *a = line.split()
+        if op in nargs:
+            if len(a) != 1 or (op in ("dir", "press") and a[0] not in ("r", "l", "0")):
+                bad.append(raw)
+            elif op not in ("dir", "press"):
+                try:
+                    float(a[0])
+                except ValueError:
+                    bad.append(raw)
+        elif op in opt or op == "launched":
+            if len(a) > (0 if op == "launched" else 1):
+                bad.append(raw)
+        else:
+            bad.append(raw)
+    return bad
+
+
+def check_meta(level, spec):
+    """Errors in the optional keys: R/A mapping, wrong routes, solution grammar."""
+    errs = []
+    for i, st in enumerate(spec.STAGES, start=1):
+        sid = "%03d·%d" % (level, i)
+        names = {n[1] for n in st["nodes"]}
+        traps = {n[1] for n in st["nodes"] if n[0] == "trap"}
+        for b in _syntax(st["def"]["solution"]):
+            errs.append("%s solution: bad line %r" % (sid, b))
+        rows = st.get("map")
+        if rows is None:
+            if level >= MAP_FROM:
+                errs.append("%s: no \"map\" (Reference-first R/A mapping is mandatory from Level %03d)" % (sid, MAP_FROM))
+        else:
+            seen = {"R": [], "A": []}
+            mapped = set()
+            for row in rows:
+                if len(row) != 4:
+                    errs.append("%s map row %r: want (id, reference, [nodes], status)" % (sid, row))
+                    continue
+                rid, ref, nodes, status = row
+                k = rid[:1]
+                if k not in seen or not rid[1:].isdigit():
+                    errs.append("%s map: bad id %r" % (sid, rid))
+                    continue
+                seen[k].append(int(rid[1:]))
+                if k == "R" and not (status == "RETAINED" or status.startswith("CHANGED (approved")):
+                    errs.append("%s map %s: status %r (R rows are RETAINED or CHANGED (approved …))" % (sid, rid, status))
+                if k == "A" and status != "ADDED":
+                    errs.append("%s map %s: status %r (A rows are ADDED)" % (sid, rid, status))
+                if k == "R" and not ref.strip():
+                    errs.append("%s map %s: empty reference text" % (sid, rid))
+                if not nodes:
+                    errs.append("%s map %s: no node" % (sid, rid))
+                for n in nodes:
+                    if n.startswith(SPECIAL):
+                        continue
+                    if n not in names:
+                        errs.append("%s map %s: node %r not in the stage" % (sid, rid, n))
+                    mapped.add(n)
+            for k in ("R", "A"):
+                if sorted(seen[k]) != list(range(1, len(seen[k]) + 1)):
+                    errs.append("%s map: %s ids not 1..n without gaps or repeats: %s" % (sid, k, sorted(seen[k])))
+            if not seen["R"]:
+                errs.append("%s map: no R row (Reference-first keeps every reference trap)" % sid)
+            for n in sorted(traps - mapped):
+                errs.append("%s map: trap node %r is in no R/A row" % (sid, n))
+        if level >= MAP_FROM and not st.get("wrong"):
+            errs.append("%s: no \"wrong\" route (every stage from Level %03d keeps its skip checks)" % (sid, MAP_FROM))
+        for w in st.get("wrong", []):
+            if len(w) not in (2, 3) or not w[1]:
+                errs.append("%s wrong %r: want (label, [bot lines], [fired traps])" % (sid, w))
+                continue
+            for b in _syntax(w[1]):
+                errs.append("%s wrong %r: bad line %r" % (sid, w[0], b))
+            for n in (w[2] if len(w) == 3 else []):
+                if n not in traps:
+                    errs.append("%s wrong %r: fired trap %r not a trap node" % (sid, w[0], n))
+    return errs
+
+
+def build_qa(level, spec):
+    """qa/levels/lNNN.json: what the QA tools need from the spec (generated, never hand-edited)."""
+    stages = []
+    for i, st in enumerate(spec.STAGES, start=1):
+        sd = st["def"]
+        stages.append({
+            "id": "l%03d_s%02d" % (level, i),
+            "solution": list(sd["solution"]),
+            "naive_dies": bool(sd["naive_dies"]),
+            "wrong": [{"label": w[0], "route": list(w[1]), "fires": list(w[2]) if len(w) > 2 else []}
+                      for w in st.get("wrong", [])],
+            "map": [{"id": m[0], "reference": m[1], "nodes": list(m[2]), "status": m[3]}
+                    for m in st.get("map", [])],
+        })
+    out = os.path.join(QA_DIR, "l%03d.json" % level)
+    return out, json.dumps({"level": level, "generated_by": "tools/levels/build_batch01.py", "stages": stages},
+                           indent=1, ensure_ascii=False) + "\n"
+
+
+def outputs(n, spec):
+    res = [build_scene(n, i, st) for i, st in enumerate(spec.STAGES, start=1)]
+    res.append(build_level(n, spec))
+    res.append(build_qa(n, spec))
+    return res
+
+
+def main(argv):
+    check = "--check" in argv
+    nums = []
+    for a in argv:
+        if a.startswith("--"):
+            continue
+        if "-" in a:
+            lo, hi = a.split("-")
+            nums += list(range(int(lo), int(hi) + 1))
+        else:
+            nums.append(int(a))
+    nums = nums or [1]
+    bad = 0
+    for n in nums:
         spec = load_spec(n)
-        for i, st in enumerate(spec.STAGES, start=1):
-            print(os.path.relpath(build_scene(n, i, st), ROOT))
-        print(os.path.relpath(build_level(n, spec), ROOT))
+        errs = check_meta(n, spec)
+        for e in errs:
+            print("ERROR " + e)
+        bad += len(errs)
+        for path, text in outputs(n, spec):
+            rel = os.path.relpath(path, ROOT)
+            old = open(path).read() if os.path.exists(path) else None
+            if check:
+                if old != text:
+                    print("DIFFERS " + rel)
+                    bad += 1
+                continue
+            if old != text:
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w") as f:
+                    f.write(text)
+            print(rel)
+    if check:
+        print("check: %d level(s), %s" % (len(nums), "all outputs match the specs" if bad == 0 else "%d problem(s)" % bad))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

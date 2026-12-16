@@ -1,0 +1,956 @@
+{
+ "level": 10,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l010_s01",
+   "solution": [
+    "dir r",
+    "to 543",
+    "jump 20",
+    "aim 648",
+    "dir r",
+    "to 664",
+    "jump 20",
+    "aim 766",
+    "dir r",
+    "to 784",
+    "jump 20",
+    "aim 880",
+    "dir r",
+    "to 900",
+    "jump 20",
+    "aim 1030",
+    "dir r",
+    "to 1040",
+    "dir l",
+    "to 1016",
+    "jump 20",
+    "aim 912",
+    "dir l",
+    "to 894",
+    "jump 20",
+    "aim 792",
+    "dir l",
+    "to 772",
+    "jump 20",
+    "aim 672",
+    "dir l",
+    "to 652",
+    "jump 20",
+    "aim 540",
+    "dir l",
+    "to 262",
+    "jump 20",
+    "aim 140",
+    "dir l",
+    "to 96"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "held run right",
+     "route": [
+      "dir r",
+      "to 1200"
+     ],
+     "fires": [
+      "SetA"
+     ]
+    },
+    {
+     "label": "walk on after the first landing",
+     "route": [
+      "dir r",
+      "to 543",
+      "jump 20",
+      "aim 648",
+      "dir r",
+      "to 800"
+     ],
+     "fires": [
+      "LandA"
+     ]
+    },
+    {
+     "label": "30 f pause before the way back",
+     "route": [
+      "dir r",
+      "to 543",
+      "jump 20",
+      "aim 648",
+      "dir r",
+      "to 664",
+      "jump 20",
+      "aim 766",
+      "dir r",
+      "to 784",
+      "jump 20",
+      "aim 880",
+      "dir r",
+      "to 900",
+      "jump 20",
+      "aim 1030",
+      "dir r",
+      "to 1040",
+      "dir 0",
+      "wait 30",
+      "dir l",
+      "to 1016",
+      "jump 20",
+      "aim 912",
+      "dir l",
+      "to 894",
+      "jump 20",
+      "aim 792",
+      "dir l",
+      "to 772",
+      "jump 20",
+      "aim 672",
+      "dir l",
+      "to 652",
+      "jump 20",
+      "aim 540",
+      "dir l",
+      "to 96"
+     ],
+     "fires": [
+      "Creeper"
+     ]
+    },
+    {
+     "label": "walk straight into the returned door",
+     "route": [
+      "dir r",
+      "to 543",
+      "jump 20",
+      "aim 648",
+      "dir r",
+      "to 664",
+      "jump 20",
+      "aim 766",
+      "dir r",
+      "to 784",
+      "jump 20",
+      "aim 880",
+      "dir r",
+      "to 900",
+      "jump 20",
+      "aim 1030",
+      "dir r",
+      "to 1040",
+      "dir l",
+      "to 1016",
+      "jump 20",
+      "aim 912",
+      "dir l",
+      "to 894",
+      "jump 20",
+      "aim 792",
+      "dir l",
+      "to 772",
+      "jump 20",
+      "aim 672",
+      "dir l",
+      "to 652",
+      "jump 20",
+      "aim 540",
+      "dir l",
+      "to 96"
+     ],
+     "fires": [
+      "SetW"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "On approach the door slides away; spikes pop where it stood",
+     "nodes": [
+      "Door",
+      "SetA"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "The same happens a second time",
+     "nodes": [
+      "Door",
+      "SetB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "Jumping toward the door pops spikes where Nib lands (land, jump)",
+     "nodes": [
+      "LandA",
+      "LandB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "The door sinks and comes up by the spawn",
+     "nodes": [
+      "Door"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "A spike pair creeps after Nib on the way back",
+     "nodes": [
+      "Creeper"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "The returned door retreats once more to the wall (x 96) over new spikes SetW",
+     "nodes": [
+      "Door",
+      "SetW"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "The creeper runs 260 pt/s after 0.6 s: any hesitation is caught",
+     "nodes": [
+      "Creeper"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l010_s02",
+   "solution": [
+    "dir r",
+    "to 296",
+    "jump 20",
+    "aim 410",
+    "dir r",
+    "to 450",
+    "jump 20",
+    "aim 578",
+    "dir r",
+    "to 618",
+    "jump 20",
+    "aim 746",
+    "dir r",
+    "to 786",
+    "jump 20",
+    "aim 914",
+    "dir r",
+    "to 954",
+    "jump 20",
+    "aim 1080",
+    "dir l",
+    "to 1064",
+    "jump 20",
+    "aim 920",
+    "dir l",
+    "to 896",
+    "jump 20",
+    "aim 752",
+    "dir l",
+    "to 728",
+    "jump 20",
+    "aim 584",
+    "dir l",
+    "to 560",
+    "jump 20",
+    "aim 416",
+    "dir l",
+    "to 392",
+    "jump 20",
+    "aim 250",
+    "dir l",
+    "to 96"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "1.0 s stand on P1",
+     "route": [
+      "dir r",
+      "to 296",
+      "jump 20",
+      "aim 410",
+      "dir 0",
+      "wait 70",
+      "dir r",
+      "to 450",
+      "jump 20",
+      "aim 578"
+     ],
+     "fires": [
+      "P1"
+     ]
+    },
+    {
+     "label": "50 f pause on P2, then the way back",
+     "route": [
+      "dir r",
+      "to 296",
+      "jump 20",
+      "aim 410",
+      "dir r",
+      "to 450",
+      "jump 20",
+      "aim 578",
+      "dir 0",
+      "wait 50",
+      "dir r",
+      "to 618",
+      "jump 20",
+      "aim 746",
+      "dir r",
+      "to 786",
+      "jump 20",
+      "aim 914",
+      "dir r",
+      "to 954",
+      "jump 20",
+      "aim 1080",
+      "dir l",
+      "to 1064",
+      "jump 20",
+      "aim 920",
+      "dir l",
+      "to 896",
+      "jump 20",
+      "aim 752",
+      "dir l",
+      "to 728",
+      "jump 20",
+      "aim 584",
+      "dir l",
+      "to 560",
+      "jump 20",
+      "aim 416",
+      "dir l",
+      "to 392",
+      "jump 20",
+      "aim 250",
+      "dir l",
+      "to 96"
+     ],
+     "fires": [
+      "P2"
+     ]
+    },
+    {
+     "label": "12 f pause on P5",
+     "route": [
+      "dir r",
+      "to 296",
+      "jump 20",
+      "aim 410",
+      "dir r",
+      "to 450",
+      "jump 20",
+      "aim 578",
+      "dir r",
+      "to 618",
+      "jump 20",
+      "aim 746",
+      "dir r",
+      "to 786",
+      "jump 20",
+      "aim 914",
+      "dir r",
+      "to 954",
+      "jump 20",
+      "aim 1080",
+      "dir 0",
+      "wait 12",
+      "dir l",
+      "to 1064",
+      "jump 20",
+      "aim 920",
+      "dir l",
+      "to 896",
+      "jump 20",
+      "aim 752",
+      "dir l",
+      "to 728",
+      "jump 20",
+      "aim 584",
+      "dir l",
+      "to 560",
+      "jump 20",
+      "aim 416",
+      "dir l",
+      "to 392",
+      "jump 20",
+      "aim 250",
+      "dir l",
+      "to 96"
+     ],
+     "fires": [
+      "P5",
+      "Door"
+     ]
+    },
+    {
+     "label": "stop on the safe floor after the return",
+     "route": [
+      "dir r",
+      "to 296",
+      "jump 20",
+      "aim 410",
+      "dir r",
+      "to 450",
+      "jump 20",
+      "aim 578",
+      "dir r",
+      "to 618",
+      "jump 20",
+      "aim 746",
+      "dir r",
+      "to 786",
+      "jump 20",
+      "aim 914",
+      "dir r",
+      "to 954",
+      "jump 20",
+      "aim 1080",
+      "dir l",
+      "to 1064",
+      "jump 20",
+      "aim 920",
+      "dir l",
+      "to 896",
+      "jump 20",
+      "aim 752",
+      "dir l",
+      "to 728",
+      "jump 20",
+      "aim 584",
+      "dir l",
+      "to 560",
+      "jump 20",
+      "aim 416",
+      "dir l",
+      "to 392",
+      "jump 20",
+      "aim 250",
+      "dir 0",
+      "wait 60"
+     ],
+     "fires": [
+      "Edge"
+     ]
+    },
+    {
+     "label": "run on past P5",
+     "route": [
+      "dir r",
+      "to 296",
+      "jump 20",
+      "aim 410",
+      "dir r",
+      "to 450",
+      "jump 20",
+      "aim 578",
+      "dir r",
+      "to 618",
+      "jump 20",
+      "aim 746",
+      "dir r",
+      "to 786",
+      "jump 20",
+      "aim 914",
+      "dir r",
+      "to 954",
+      "jump 20",
+      "aim 1080",
+      "dir r",
+      "to 1200"
+     ],
+     "fires": [
+      "P5"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "A spike field with one pad",
+     "nodes": [
+      "Field",
+      "P1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Each landing shows the next pad further from the door (pitch 168, gaps 96)",
+     "nodes": [
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A pad stood on for 1.0 s without a break sinks (stand_time); leaving resets it",
+     "nodes": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R3",
+     "reference": "At the end the far door goes and the real door appears back on the safe floor",
+     "nodes": [
+      "Door"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "The pads sink into the spikes in order (P5 → P1); hop back quickly",
+     "nodes": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A2",
+     "reference": "Spikes pop at the safe floor's edge 0.25 s after the landing back (Edge)",
+     "nodes": [
+      "Edge"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l010_s03",
+   "solution": [
+    "dir r",
+    "to 1200",
+    "dir l",
+    "to 128",
+    "dir r",
+    "to 436",
+    "jump 20",
+    "grounded",
+    "to 700",
+    "jump 20",
+    "grounded",
+    "to 1060"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "20 f pause under the chunk",
+     "route": [
+      "dir r",
+      "to 1200",
+      "dir l",
+      "to 672",
+      "dir 0",
+      "wait 20",
+      "dir l",
+      "to 128"
+     ],
+     "fires": [
+      "Chunk"
+     ]
+    },
+    {
+     "label": "24 f pause on the landing",
+     "route": [
+      "dir r",
+      "to 1200",
+      "dir l",
+      "to 128",
+      "grounded",
+      "dir 0",
+      "wait 24",
+      "dir r",
+      "to 300"
+     ],
+     "fires": [
+      "Land"
+     ]
+    },
+    {
+     "label": "held run into the first bump",
+     "route": [
+      "dir r",
+      "to 1200",
+      "dir l",
+      "to 128",
+      "dir r",
+      "to 1000"
+     ],
+     "fires": [
+      "Bump"
+     ]
+    },
+    {
+     "label": "no jump at the second bump",
+     "route": [
+      "dir r",
+      "to 1200",
+      "dir l",
+      "to 128",
+      "dir r",
+      "to 436",
+      "jump 20",
+      "grounded",
+      "to 900"
+     ],
+     "fires": [
+      "Bump2"
+     ]
+    },
+    {
+     "label": "40 f pause before the bumps loses the door",
+     "route": [
+      "dir r",
+      "to 1200",
+      "dir l",
+      "to 128",
+      "dir r",
+      "to 400",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "to 436",
+      "jump 20",
+      "grounded",
+      "to 700",
+      "jump 20",
+      "grounded",
+      "to 1200"
+     ],
+     "fires": [
+      "Door",
+      "Bump"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "A descending zigzag corridor (floors y 192 / 384 / 576, drops right then left)",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A terrain chunk of floor 1 falls 0.35 s after Nib passes under it",
+     "nodes": [
+      "Chunk"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "The landing at the bottom crumbles 0.3 s after the landing (terrain lip keeps the drop on it)",
+     "nodes": [
+      "Land",
+      "@terrain"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R2",
+     "reference": "At the bottom the door slides toward a spike bed as Nib approaches (open while it slides)",
+     "nodes": [
+      "Door",
+      "Bed"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "A spike bump pops up in front of Nib; jump it and catch the door",
+     "nodes": [
+      "Bump"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A3",
+     "reference": "A second bump at x 720, 0.3 s after the landing past the first",
+     "nodes": [
+      "Bump2"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l010_s04",
+   "solution": [
+    "dir r",
+    "to 186",
+    "jump 20",
+    "aim 288",
+    "aim 361",
+    "aim 470",
+    "aim 578",
+    "aim 629",
+    "aim 743",
+    "aim 890",
+    "dir r",
+    "to 1176"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk off the start ledge",
+     "route": [
+      "dir r",
+      "to 600"
+     ],
+     "fires": []
+    },
+    {
+     "label": "pause on the lip",
+     "route": [
+      "dir r",
+      "to 186",
+      "jump 20",
+      "aim 288",
+      "aim 361",
+      "aim 470",
+      "aim 578",
+      "aim 629",
+      "aim 743",
+      "aim 890",
+      "dir r",
+      "to 1070",
+      "dir 0",
+      "grounded",
+      "wait 40"
+     ],
+     "fires": [
+      "Lip"
+     ]
+    },
+    {
+     "label": "wait for a 7th bounce",
+     "route": [
+      "dir r",
+      "to 186",
+      "jump 20",
+      "aim 288",
+      "aim 361",
+      "aim 470",
+      "aim 578",
+      "aim 629",
+      "aim 743",
+      "aim 881",
+      "aim 885",
+      "aim 890",
+      "dir r",
+      "to 1176"
+     ],
+     "fires": [
+      "Decoy",
+      "Stem"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "A room with no floor (spike pit x 192–1056)",
+     "nodes": [
+      "Pit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "A door on a floating stem is a decoy: contact bounces Nib and starts it sliding to the ledge",
+     "nodes": [
+      "Decoy",
+      "Stem"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "At the end of the slide the real door appears on the ledge and the decoy falls",
+     "nodes": [
+      "Door",
+      "Stem",
+      "Decoy"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A 0.4 s pause half-way splits the slide: re-time the bounce rhythm once",
+     "nodes": [
+      "Stem"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "The lip (terrain look) crumbles 0.2 s after the landing: keep running",
+     "nodes": [
+      "Lip"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l010_s05",
+   "solution": [
+    "dir l",
+    "wait 82",
+    "jump 20",
+    "wait 24",
+    "jump 20",
+    "wait 26",
+    "jump 20",
+    "wait 120",
+    "clear"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold right: the door walks into the gap",
+     "route": [
+      "dir r",
+      "wait 44"
+     ],
+     "fires": [
+      "Door"
+     ]
+    },
+    {
+     "label": "no jump at the bump",
+     "route": [
+      "dir l",
+      "wait 96"
+     ],
+     "fires": [
+      "Door"
+     ]
+    },
+    {
+     "label": "no jump at the late spikes",
+     "route": [
+      "dir l",
+      "wait 82",
+      "jump 20",
+      "wait 37"
+     ],
+     "fires": [
+      "Late"
+     ]
+    },
+    {
+     "label": "jump before the late spikes pop",
+     "route": [
+      "dir l",
+      "wait 82",
+      "jump 20",
+      "wait 12",
+      "jump 20",
+      "wait 12"
+     ],
+     "fires": [
+      "Late"
+     ]
+    },
+    {
+     "label": "no jump at the pit",
+     "route": [
+      "dir l",
+      "wait 82",
+      "jump 20",
+      "wait 24",
+      "jump 20",
+      "wait 64"
+     ],
+     "fires": [
+      "PitLid"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Nib is walled in at one end of the platform (pocket x 48–168, 96 deep)",
+     "nodes": [
+      "@terrain",
+      "@spawn"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "The door copies Nib's input (left, right, jump)",
+     "nodes": [
+      "Door"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "Door hazards: a gap at the far edge, a spike bump mid-way and a pit that opens near Nib",
+     "nodes": [
+      "@terrain",
+      "Bump",
+      "PitLid"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "The door moves at 1.25× Nib's speed (speed_k): every door jump comes a fifth sooner",
+     "nodes": [
+      "Door"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "Two spikes pop at x 456, 0.3 s after the door clears the bump: a third door jump",
+     "nodes": [
+      "Late"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R4",
+     "reference": "Steer the door to Nib: it drops 96 pt into the pocket",
+     "nodes": [
+      "Door",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    }
+   ]
+  }
+ ]
+}

@@ -69,3 +69,31 @@ func test_every_trap_is_known_to_the_filter() -> void:
 		check(path.get_file().get_basename() in known, "catalog trap %s is filterable (%s)" % [id, path])
 	check(known.size() >= 15, "all trap scripts are listed", known.size())
 	check("moving_block" in known and "control_rule" in known and "pickup" in known, "batch 1 traps are listed")
+
+
+## Phase 4.2.1 M1/M2: qa/levels/lNNN.json is generated with the scenes from the same spec, so its
+## solutions equal the .tres ones; and the Android preset template keeps qa/* out of every export but
+## the QA app (tools/android/qa_app.py build lifts the exclusion for that build only).
+func test_qa_spec_files_match_the_levels_and_stay_out_of_release() -> void:
+	var n := 0
+	for lv in range(1, WorldRegistry.total_levels() + 1):
+		if not WorldRegistry.has_content(lv):
+			continue
+		var def := WorldRegistry.level_def(lv)
+		check(not QaSpec.level(lv).is_empty(), "qa/levels/l%03d.json exists" % lv)
+		for sd in def.stages:
+			eq(PackedStringArray(QaSpec.stage(String(sd.id)).get("solution", [])), sd.solution,
+				"%s: QA solution equals the .tres solution" % sd.id)
+			eq(QaSpec.solution(sd), sd.solution, "%s: QaSpec.solution prefers the resource" % sd.id)
+			n += 1
+		if lv >= 6:
+			for sd in def.stages:
+				check(not QaSpec.wrong_routes(String(sd.id)).is_empty(), "%s keeps wrong routes" % sd.id)
+				check(not QaSpec.stage(String(sd.id)).get("map", []).is_empty(), "%s keeps its R/A map" % sd.id)
+	check(n >= 50, "every produced stage checked", n)
+	var tpl := FileAccess.get_file_as_string("res://tools/android/export_presets.template.cfg")
+	check("qa/*" in tpl.get_slice("exclude_filter=", 1).get_slice("\n", 0), "preset template excludes qa/*")
+	var empty := StageDef.new()
+	empty.id = &"l009_s02"
+	eq(QaSpec.solution(empty), PackedStringArray(QaSpec.stage("l009_s02").solution),
+		"an emptied resource (binary export) falls back to the QA file")

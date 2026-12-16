@@ -1,0 +1,120 @@
+{
+ "level": 4,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l004_s01",
+   "solution": [
+    "to 612",
+    "dir r",
+    "hop",
+    "to 1176"
+   ],
+   "naive_dies": true,
+   "wrong": [],
+   "map": []
+  },
+  {
+   "id": "l004_s02",
+   "solution": [
+    "to 250",
+    "dir r",
+    "hop",
+    "to 528",
+    "dir r",
+    "hop",
+    "to 770",
+    "dir r",
+    "hop",
+    "to 1176"
+   ],
+   "naive_dies": false,
+   "wrong": [],
+   "map": []
+  },
+  {
+   "id": "l004_s03",
+   "solution": [
+    "to 410",
+    "dir r",
+    "hop",
+    "to 1176"
+   ],
+   "naive_dies": true,
+   "wrong": [],
+   "map": []
+  },
+  {
+   "id": "l004_s04",
+   "solution": [
+    "to 266",
+    "dir r",
+    "jump 3",
+    "wait 14",
+    "dir 0",
+    "grounded",
+    "to 376",
+    "dir r",
+    "jump 3",
+    "wait 18",
+    "dir 0",
+    "grounded",
+    "to 494",
+    "dir r",
+    "hop",
+    "to 652",
+    "dir r",
+    "hop",
+    "to 786",
+    "dir r",
+    "hop",
+    "to 1176"
+   ],
+   "naive_dies": true,
+   "wrong": [],
+   "map": []
+  },
+  {
+   "id": "l004_s05",
+   "solution": [
+    "to 170",
+    "dir r",
+    "hop",
+    "to 300",
+    "dir 0",
+    "grounded",
+    "to 318",
+    "dir r",
+    "hop",
+    "dir 0",
+    "wait 6",
+    "to 466",
+    "dir 0",
+    "wait 10",
+    "dir r",
+    "wait 2",
+    "dir 0",
+    "wait 14",
+    "grounded",
+    "dir r",
+    "hop",
+    "dir 0",
+    "wait 2",
+    "dir r",
+    "hop",
+    "dir r",
+    "hop 12",
+    "dir r",
+    "hop 12",
+    "dir r",
+    "hop 12",
+    "dir r",
+    "hop 12",
+    "to 1176"
+   ],
+   "naive_dies": false,
+   "wrong": [],
+   "map": []
+  }
+ ]
+}
