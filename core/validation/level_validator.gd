@@ -10,6 +10,10 @@ extends RefCounted
 
 const ERROR := "error"
 const WARNING := "warning"
+## Report-only finding (not counted as a warning): the accepted levels 001–010 are frozen, so a
+## new stricter check reports on them as INFO and becomes a WARNING from REPORT_ONLY_MAX + 1 on.
+const INFO := "info"
+const REPORT_ONLY_MAX := 10
 const STAGES_PER_LEVEL := 5
 const SIMILARITY_WARN := 0.8
 ## Gameplay HUD footprint in world pt (pause + level chip, stage pips, deaths + restart), measured
@@ -207,6 +211,9 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 			_add(n, sid, "EXIT_BLOCKED", ERROR, "exit %s is inside a solid" % e)
 		elif not g.reachable(sp, e, tn):
 			_add(n, sid, "EXIT_UNREACHABLE", ERROR, "no jump path from spawn to exit %s (static estimate)" % e)
+		elif not g.reachable(sp, e, tn, true):
+			_add(n, sid, "CEILING_REACH", INFO if n <= REPORT_ONLY_MAX else WARNING,
+					"with ceilings no jump path reaches exit %s (head bonk; dynamic pieces ignored) → bot / Design Gate check" % e)
 	if sp.distance_to(g.exits[0] if g.exits.size() > 0 else sp + Vector2(999, 0)) < 48.0:
 		_add(n, sid, "EXIT_TOO_CLOSE", WARNING, "exit within 2 tiles of spawn")
 	# Bounds

@@ -79,7 +79,7 @@ This writes `scenes/stages/l002/s01..s05.tscn`, copied from `scenes/stages/_temp
 
 ## 5. Design data
 
-In `data/levels/lNNN.tres`, for every stage, set:
+From Level 006 the stage spec `tools/levels/batch0N/lNNN.py` is the only source (Phase 4.2.1, §11): the generator writes the `.tres` below and the scenes; never edit them by hand. For every stage, set:
 - `difficulty` (D1–D7);
 - `teaching_goal`;
 - `mechanic`;
@@ -128,6 +128,7 @@ Every stage is played by hand: intended route, every declared wrong move, death 
 - [ ] Suite 27 (Visual Trap Consistency) passes for the level's stages
 - [ ] Targeted tests for the level's traps and mechanics pass (suites 20 / 21 filtered to them)
 - [ ] Any new polish item is added to the world's polish backlog ([WORLD_01_POLISH_BACKLOG.md](WORLD_01_POLISH_BACKLOG.md) for World 01)
+- [ ] From Level 011 (Phase 4.2.1): `build_batch01.py --check` passes, the spec has `map`, `wrong` and `why`, the wrong routes die (suite 19), `CEILING_REACH` and the feasibility probe findings each have a decision, and the batch doc's generated sections are current (`batch_report.py --check`)
 
 ## 10. QA cadence (from Phase 4.2)
 
@@ -154,3 +155,50 @@ tools/run_tests.sh                                      # full fixed-step suite 
 ```
 
 The summary prints the time per suite, `PASS · FAIL · SKIP · TIMEOUT · NOT RUN`, and `SLOW` / `LONG` warnings against the last complete, unfiltered, green run of the same mode (`tests/output/timing_<mode>.json`). A filtered run never replaces that baseline.
+
+## 11. Mass-production workflow (Phase 4.2.1)
+
+Approved by the owner on 2026-12-16; report: [PHASE_4_2_1_IMPLEMENTATION_REPORT.md](PHASE_4_2_1_IMPLEMENTATION_REPORT.md).
+
+**One source.** The spec `tools/levels/batch0N/lNNN.py` holds the layout, the traps, the solution and, per stage:
+`map` (R/A rows: id, reference text, node names, status), `wrong` (label, bot route, traps that must fire), `why`,
+`decisions`, `name`, and optional `views` (Pencil card frames / captions). `LEVEL` holds `name`, `reference`, `goal`, `tags`.
+The generator checks the mapping (ids in order, statuses, node names, every trap mapped, map + a wrong route mandatory
+from Level 006) and writes the scenes, the `.tres` and `qa/levels/lNNN.json` (QA data, excluded from the release export).
+
+```
+python3 tools/levels/build_batch01.py 11-15            # write scenes, .tres and qa/levels/*.json
+python3 tools/levels/build_batch01.py 1-10 --check     # nothing written; exit 1 if any output differs from its spec
+```
+
+**QA scopes.** `tools/qa_scope.py` picks the run from what changed since the last green full run
+(`tests/output/qa_scope_state.json`): any change outside the level content (engine, generator, validator, runner,
+tests, shared scripts) runs the full regression; a spec / scene / QA-data change runs only those levels.
+
+```
+python3 tools/qa_scope.py stage 11 3      # one stage while iterating (content suites only, when nothing shared changed)
+python3 tools/qa_scope.py level 11        # one level
+python3 tools/qa_scope.py batch           # always the full fixed regression + build_batch01 --check 1-N
+python3 tools/qa_scope.py level 11 --dry  # show the decision
+```
+
+**Device replay.** `python3 tools/android/qa_app.py play 11-15 [S-T]` plays the spec solutions on the phone in the QA app
+(`dev.internal.leveldevil2.qa`, separate save) with the SolutionBot, frame-synchronised (no time stretch), and writes
+`tests/output/device_play_*.json`. QaPlay stays for real touch-input checks. `qa_app.py check-release APK` proves a release APK
+carries no QA data. Never run it while the owner is playing.
+
+**Pencil cards.** `python3 tools/levels/pencil_export.py 11` plays each stage headless (`tools/levels/stage_snapshot.tscn`),
+reads what the game shows (so disguised pieces look like terrain: VTC by construction) and writes
+`design/specs/l011.json` + `l011.pencil.js` (R2.1 cards: Player view, triggered, late, DEV overlay, notes). Run the `.js`
+in Pencil (`DEST_ID` = the target frame). Never patch a generated card: change the spec or its `views`, then regenerate.
+Approved boards are never overwritten; new cards go to a new frame. The owner saves (Cmd+S) before the `.pen` commit.
+
+**Feasibility probes (report only).** `godot --headless --path . res://tools/levels/feasibility_probe.tscn --fixed-fps 60 -- --level=11 --out=$PWD/tests/output/feas/l011.json`
+pauses 2 s after each standing step and tries a run-on toward the exit: stuck (script desync or softlock), blocked
+(a wall), bypass (a run-on clears while the skipped steps still held a jump / wait / aim). Each finding gets a decision
+at the Design Gate. Jump windows are measured by suite 19 (timing windows); the ceiling rule is `CEILING_REACH`.
+
+**Batch doc.** One `docs/BATCH_NN.md` from [templates/BATCH_NN.md](templates/BATCH_NN.md):
+`python3 tools/levels/batch_report.py 11-15 --doc docs/BATCH_03.md` fills the generated sections (overview, R/A mapping,
+routes, evidence, feasibility) from the spec and `tests/output`; `--check` fails when the doc is stale. Research notes,
+decisions and the handoff are hand-written; rules are linked, not repeated. The QA report is written once, at the batch end.

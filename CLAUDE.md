@@ -28,3 +28,13 @@ A report is a `.md` file written directly in the local repository, never an Arti
 - Commit only at clean, verified checkpoints. Never force-push or rewrite history without explicit permission.
 - Never commit APK, AAB, keystore files or secrets.
 - `.pen` files: the owner saves in Pencil first (Cmd+S), then the design is committed separately.
+
+## Level production (Phase 4.2.1, approved 2026-12-16)
+
+- The stage spec `tools/levels/batch0N/lNNN.py` is the single source: never hand-edit generated scenes, `.tres`,
+  `qa/levels/*.json`, `design/specs/*` or the generated sections of `docs/BATCH_NN.md`. Regenerate.
+- Level 001–010 are frozen: `python3 tools/levels/build_batch01.py 1-10 --check` must stay clean. New checks
+  report on them only (validator severity `info`); never change their gameplay without the owner.
+- QA scope: `python3 tools/qa_scope.py stage|level|batch`; when unsure what a change touches, run `batch` (full).
+- QA data, QA hooks and autoplay stay out of the release export (`qa_app.py check-release APK`).
+- Workflow and commands: `docs/LEVEL_PRODUCTION_GUIDE.md` §11.

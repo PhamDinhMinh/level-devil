@@ -124,6 +124,26 @@ func test_spawn_and_exit_rules() -> void:
 	check("EXIT_OUT_OF_BOUNDS" in codes, "exit outside the world flagged")
 
 
+func test_ceiling_reach_is_report_only_on_accepted_levels() -> void:
+	_clear_fixtures()
+	# 72 pt step; an 80 pt-high corridor caps the rise at 47 pt (head 33) → only the ceiling check fails.
+	var solids: Array[Rect2] = [Rect2(0, 288, 840, 96), Rect2(600, 216, 240, 72), Rect2(0, 150, 600, 58)]
+	var low := _fixture("ceiling_low", "l005_s01", Vector2(63, 288), solids, [], Vector2(795, 216))
+	var open := _fixture("ceiling_open", "l005_s02", Vector2(63, 288), [Rect2(0, 288, 840, 96), Rect2(600, 216, 240, 72)] as Array[Rect2], [], Vector2(795, 216))
+	var sev := func(n: int, path: String) -> String:
+		var v := LevelValidator.new()
+		v.validate_level(_level(n, [path] as Array[String]))
+		for i in v.issues:
+			if i.code == "EXIT_UNREACHABLE":
+				return "unreachable"
+			if i.code == "CEILING_REACH":
+				return i.severity
+		return ""
+	eq(sev.call(5, low), LevelValidator.INFO, "accepted level (≤ 010): ceiling finding is info only")
+	eq(sev.call(11, low), LevelValidator.WARNING, "new level (011+): ceiling finding is a warning")
+	eq(sev.call(11, open), "", "no ceiling: no finding")
+
+
 func test_reachability_uses_jump_physics() -> void:
 	_clear_fixtures()
 	# 96 pt gap: a running jump clears ≈ 120 pt → reachable. 168 pt gap → unreachable.

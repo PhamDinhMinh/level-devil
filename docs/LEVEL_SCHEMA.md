@@ -71,7 +71,7 @@ There is one vocabulary (`GameplayTags`), so the similarity checker compares lik
 
 ## Validation codes
 
-**Errors** block the level. **Warnings** need a human decision.
+**Errors** block the level. **Warnings** need a human decision. **Info** (Phase 4.2.1) is report-only: a stricter check that is a warning from Level 011 on reports on the frozen Level 001–010 as info, which never fails `test_18`.
 
 | Group | Codes |
 |---|---|
@@ -80,10 +80,12 @@ There is one vocabulary (`GameplayTags`), so the similarity checker compares lik
 | Design (v2) | `DESIGN_NO_GOAL`, `DESIGN_DIFFICULTY`, `BOT_NO_SOLUTION` · warnings: `DESIGN_MECHANIC`, `TAG_UNKNOWN` |
 | Assets | `ASSET_SCENE_MISSING`, `ASSET_DEPENDENCY` |
 | Spawn | `SPAWN_MISMATCH`, `SPAWN_OUT_OF_BOUNDS`, `SPAWN_NO_GROUND`, `SPAWN_BLOCKED`, `SPAWN_UNDER_HUD`, `SPAWN_HAZARD` |
-| Exit | `EXIT_MISSING`, `EXIT_OUT_OF_BOUNDS`, `EXIT_NO_GROUND`, `EXIT_BLOCKED`, `EXIT_UNREACHABLE`, `EXIT_UNDER_HUD` · warning: `EXIT_TOO_CLOSE` |
+| Exit | `EXIT_MISSING`, `EXIT_OUT_OF_BOUNDS`, `EXIT_NO_GROUND`, `EXIT_BLOCKED`, `EXIT_UNREACHABLE`, `EXIT_UNDER_HUD` · warning: `EXIT_TOO_CLOSE`, `CEILING_REACH` (Level 011+; info on 001–010) |
 | Collision | `COLLISION_DEGENERATE`, `TRIGGER_OUT_OF_BOUNDS` · warning: `COLLISION_OUT_OF_BOUNDS` |
 | Traps | `TRAP_UNKNOWN`, `TRAP_NO_ID`, `TRAP_ID_DUPLICATE`, `TRAP_PARAM`, `TRAP_AUDIO`, `WAVE_SPEED` (legacy stages only), `TELL_TOO_SHORT`, `TRAP_HOLE_NARROW` (baseline stages: a trap hole < 48 pt) · warnings: `TRAP_ID_PREFIX`, `TRAP_TIER`, `CHASE_SLOW` (baseline stages: a chase slower than the run) |
 | Dependencies | `DEP_MISSING`, `DEP_CYCLE`, `MANIFEST_MISSING`, `MANIFEST_DEF` |
 | Similarity | `DUPLICATE_LAYOUT` (same solids, spawn and exit) · warning: `SIMILAR_STAGE` (Jaccard ≥ 0.8 over tags, mechanic and trap types; only for stages with ≥ 3 features) |
 
 `EXIT_UNREACHABLE` is a static estimate. Surfaces are linked with the player's real jump physics (`PlayerTuning`: apex ≈ 78 pt, running jump ≈ 120 pt, spring apex ≈ 181 pt), with static spikes removed from walkable floor. Ceilings are ignored. "Unreachable" is therefore always a real error; "reachable" still needs the bot run.
+
+`CEILING_REACH` (Phase 4.2.1) runs the same graph with ceilings: each jump's rise is capped by the best headroom on its take-off surface (feet to the lowest solid overhead, minus the 33 pt body). Moving and opening pieces are ignored, so a stage whose path opens during play (008·3, the hatch) is flagged: confirm it with the bot and record the decision at the Design Gate.

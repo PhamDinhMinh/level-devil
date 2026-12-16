@@ -77,6 +77,12 @@ Reply to the owner in **Vietnamese**.
 | Android preset (fresh clone) | `python3 -I tools/setup_android_preset.py` (creates the git-ignored `export_presets.cfg`) |
 | QA app | `python3 -I tools/android/qa_app.py build\|install\|seed L S\|launch\|uninstall` |
 | Device replay | `tools/android/qaplay.py` (QaPlay; `t*` steps give real multi-touch) |
+| Spec check (Phase 4.2.1) | `python3 tools/levels/build_batch01.py 1-10 --check` (writes nothing; exit 1 if a scene / `.tres` / QA json differs) |
+| Scoped QA | `python3 tools/qa_scope.py stage L S \| level L \| batch [--dry] [--force]` (state in `tests/output/qa_scope_state.json`) |
+| State-based device replay | `python3 tools/android/qa_app.py play 6-10 [S-T]` (QA app; frame-synchronised bot; `tests/output/device_play_*.json`) · `check-release APK` |
+| Pencil cards from the spec | `python3 tools/levels/pencil_export.py L [stages] [--no-run]` → `design/specs/lNNN.pencil.js`; run it in Pencil with `DEST_ID` set |
+| Feasibility probes | `godot --headless --path . res://tools/levels/feasibility_probe.tscn --fixed-fps 60 -- --level=L --out=$PWD/tests/output/feas/lNNN.json` |
+| Batch doc | `python3 tools/levels/batch_report.py 6-10 --doc docs/BATCH_02.md [--check]` |
 
 Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS.md) and
 [ANDROID_BUILD_GUIDE.md](ANDROID_BUILD_GUIDE.md).
@@ -91,6 +97,13 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
   afterwards. Do not run Godot while a passive capture is recording.
 - Godot 4.7.2 export text→binary empties StageDef PackedStringArrays (solution / tags), so the on-device bot does
   nothing; for a debug perf build set `[editor] export/convert_text_resources_to_binary=false` temporarily.
+
+- Phase 4.2.1: a new `class_name` (e.g. `QaSpec`) needs `godot --headless --path . --import` once, or scripts
+  that use it fail to compile. The QA app build adds `qa/levels/*.json`; a release export excludes `qa/*`.
+- `qa_scope.py` escalates to the full run whenever a non-content file changed since the last green full run; files
+  that were dirty at that run and are byte-identical still count as verified.
+- `pencil_export.py` splits big cards: run one stage per Pencil `execute` (≈ 6–10 KB each); `Export` takes
+  `(ids, "png", dir, {scale})` with no `await`.
 
 **Solution bot**
 - `to X` leaves the direction held (add `dir 0`) and walks back if Nib is already past X.

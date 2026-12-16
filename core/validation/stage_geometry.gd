@@ -114,10 +114,12 @@ func blocked(p: Vector2, size := Vector2(18, 33)) -> bool:
 	return false
 
 
-## ---- reachability (necessary condition, ignores ceilings) -------------------------------
+## ---- reachability (necessary condition) ------------------------------------------------
 ## Surfaces = solid / one-way tops not covered from above and not covered by static spikes.
-## Edges use the player's real jump physics (PlayerTuning). Ceilings are ignored, so a stage
-## flagged unreachable is definitely broken; one flagged reachable still needs the bot.
+## Edges use the player's real jump physics (PlayerTuning). By default ceilings are ignored, so a
+## stage flagged unreachable is definitely broken; one flagged reachable still needs the bot.
+## ceilings = true (Phase 4.2.1 M4) also caps each jump by the best headroom on its take-off
+## surface: a stricter estimate, reported by the validator as CEILING_REACH, never an error.
 
 class Surface:
 	var y: float
@@ -172,7 +174,23 @@ static func jump_reach(t: PlayerTuning, v: float, dy: float) -> float:
 	return t.run_speed * (v + sqrt(disc)) / t.gravity
 
 
-func reachable(from: Vector2, to: Vector2, tuning: PlayerTuning) -> bool:
+## Most free height above any point of surface a (feet to the lowest solid overhead), INF if open.
+func headroom(a: Surface) -> float:
+	var best := 0.0
+	var x := a.x0
+	while x <= a.x1 + 0.1:
+		var room := INF
+		for o in solids:
+			if o.end.y <= a.y - 1.0 and x + 8.0 > o.position.x and x - 8.0 < o.end.x:
+				room = minf(room, a.y - o.end.y)
+		best = maxf(best, room)
+		if best == INF:
+			return INF
+		x += 8.0
+	return best
+
+
+func reachable(from: Vector2, to: Vector2, tuning: PlayerTuning, ceilings := false) -> bool:
 	var surf := surfaces()
 	var start := _on(surf, from)
 	var goal := _on(surf, to)
@@ -198,6 +216,12 @@ func reachable(from: Vector2, to: Vector2, tuning: PlayerTuning) -> bool:
 		var a := surf[i]
 		var sv := a.launch if a.launch > 0.0 else -tuning.spring_velocity   # upward speed (> 0)
 		var v := sv if a.spring else -tuning.jump_velocity * jump_scale_max
+		var v_jump := -tuning.jump_velocity * jump_scale_max
+		if ceilings:   # the head (33 pt) bonks: the rise is capped by the headroom
+			var rise := headroom(a) - 33.0
+			var cap := sqrt(2.0 * tuning.gravity * maxf(rise, 0.0)) if rise < INF else INF
+			v = minf(v, cap)
+			v_jump = minf(v_jump, cap)
 		for j in surf.size():
 			if seen.has(j):
 				continue
@@ -206,7 +230,7 @@ func reachable(from: Vector2, to: Vector2, tuning: PlayerTuning) -> bool:
 			var dy := b.y - a.y                                              # > 0: b is lower
 			var reach := jump_reach(tuning, v, dy - 4.0)                     # 4 pt clearance
 			if a.spring:
-				reach = maxf(reach, jump_reach(tuning, -tuning.jump_velocity * jump_scale_max, dy - 4.0))
+				reach = maxf(reach, jump_reach(tuning, v_jump, dy - 4.0))
 			if reach >= 0.0 and gap <= reach:
 				seen[j] = true
 				queue.append(j)
