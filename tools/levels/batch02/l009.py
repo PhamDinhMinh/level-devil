@@ -101,11 +101,11 @@ STAGES = [
     {
         "spawn": v(72, 528), "kill_y": KILL_Y, "props": ref_props(528.0),
         "solids": walls() + [ground(48, 144, 528), r(168, 0, 96, 450), r(288, 672, 624, 48),
-                             ground(912, 120, 528), r(912, 0, 120, 468), r(1080, 672, 72, 48),
-                             ground(1152, 96, 528)],
+                             ground(912, 120, 528), r(912, 0, 120, 468), r(1080, 672, 96, 48),
+                             ground(1176, 72, 528)],
         "nodes": [
             spikes_up("PitSp", 288, 672, 26),
-            spikes_up("GapSp", 1080, 672, 3),
+            spikes_up("GapSp", 1080, 672, 4),
             spikes_down("HoodSp", 912, 468, 5),
             dome("Grow", r(117, 510, 30, 18), TALL, delay=0.3, grow_time=0.6),
             dome("Shrink", r(201, 450, 30, 18), TINY, delay=0.0, grow_time=0.3),
@@ -118,8 +118,14 @@ STAGES = [
                                   "rise_from": 96.0, "rise_time": 0.3,
                                   "fire_with": Path("../R"), "fire_signal": Sn("form_reverted")}),
             dome("R", r(957, 510, 30, 18), TALL, delay=0.6, grow_time=0.6, revert_after=1.3, crush=True),
-            crumble("Takeoff", r(1032, 528, 48, 192), 0.3, trigger_rect=r(1032, 516, 48, 12),
-                    zone_require="grounded"),
+            # A2 + R5: the take-off edge rises only with R's revert (sunk below the room until then, so a
+            # body that skipped R, or ran on after touching it, cannot reach the far ledge), then drops
+            # 0.3 s after Nib stands on it
+            ("trap", "Takeoff", {"script": "collapse_wave", "strip_rect": r(1032, 528, 48, 192),
+                                 "tile_width": 48.0, "interval": 0.15, "first_delay": 0.3, "direction": 1,
+                                 "trigger_rect": r(1032, 516, 48, 12), "zone_require": "grounded",
+                                 "rise_with": Path("../R"), "rise_signal": Sn("form_reverted"),
+                                 "rise_from": 192.0, "rise_time": 0.3}),
             ("exit", "Exit", {"position": v(1200, 528)}),
         ],
         "def": {

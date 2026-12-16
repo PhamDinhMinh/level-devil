@@ -20,7 +20,7 @@ main_floor_y = 528
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 528, 144, 192), Rect2(168, 0, 96, 450), Rect2(288, 672, 624, 48), Rect2(912, 528, 120, 192), Rect2(912, 0, 120, 468), Rect2(1080, 672, 72, 48), Rect2(1152, 528, 96, 192)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 528, 144, 192), Rect2(168, 0, 96, 450), Rect2(288, 672, 624, 48), Rect2(912, 528, 120, 192), Rect2(912, 0, 120, 468), Rect2(1080, 672, 96, 48), Rect2(1176, 528, 72, 192)])
 
 [node name="PitSp" type="Node2D" parent="."]
 position = Vector2(288, 657)
@@ -32,7 +32,7 @@ visual_hazard = true
 [node name="GapSp" type="Node2D" parent="."]
 position = Vector2(1080, 657)
 script = ExtResource("3")
-count = 3
+count = 4
 tall = true
 visual_hazard = true
 
@@ -94,11 +94,18 @@ crush = true
 trap_id = &"l009_s02_r"
 
 [node name="Takeoff" type="Node2D" parent="."]
-script = ExtResource("5")
-segment_rect = Rect2(1032, 528, 48, 192)
-shake_time = 0.3
+script = ExtResource("6")
+strip_rect = Rect2(1032, 528, 48, 192)
+tile_width = 48
+interval = 0.15
+first_delay = 0.3
+direction = 1
 trigger_rect = Rect2(1032, 516, 48, 12)
 zone_require = 1
+rise_with = NodePath("../R")
+rise_signal = &"form_reverted"
+rise_from = 192
+rise_time = 0.3
 trap_id = &"l009_s02_takeoff"
 
 [node name="Exit" type="Node2D" parent="."]

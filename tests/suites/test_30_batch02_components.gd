@@ -652,6 +652,27 @@ func test_body_dome_level_009_trigger_is_the_mound() -> void:
 		await frames(2)
 
 
+## 009·2 (owner review 2026-12-16): the take-off edge stays sunk below the room until R reverts Nib, so the
+## far dome cannot be skipped (tiny hop) and Nib cannot run on after touching it (no back-off, no wave).
+func test_009_2_takeoff_rises_only_with_the_revert() -> void:
+	var sd: StageDef = WorldRegistry.level_def(9).stages[1]
+	var st: Stage = (load(sd.scene) as PackedScene).instantiate()
+	world.add_child(st)
+	await frames(4)
+	var tk: CollapseWave = st.find_child("Takeoff", true, false)
+	var r: BodyDome = st.find_child("R", true, false)
+	check(tk != null and r != null, "Takeoff and R exist")
+	eq(tk.body.position.y, 192.0, "the take-off edge starts sunk below the room")
+	r.form_applied.emit(r, r.form)
+	await seconds(0.4)
+	eq(tk.body.position.y, 192.0, "R's form alone does not raise it")
+	r.form_reverted.emit(r)
+	await seconds(0.45)
+	eq(tk.body.position.y, 0.0, "R's revert raises it into place")
+	st.queue_free()
+	await frames(2)
+
+
 ## Nib standing 1 pt beside the mound's foot is not changed; touching it is.
 func test_body_dome_changes_nib_only_on_contact() -> void:
 	var d := BodyDome.new()

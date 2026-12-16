@@ -151,10 +151,13 @@ and are not committed). Both screenshots are 1600 × 720, so 1 px = 1 pt in both
 - Hop-window sweeps (bot take-off x, before → after):
   - 009·1 Last: 972–1002 → 972–1002 (with the notch; on a flat floor it would shrink to 980–990, about 3 f).
   - 009·5 Lintel: 984–1072 → 986–1058, still above the D5 floor.
-- **009·2 R (owner to review):** tiny Nib can now hop the 18 pt dome from x ≈ 924–932 (≈ 2 f) and still clear
-  the last gap. The bot also found a shortcut that **already existed in the accepted 1d0f4c2 version**, also
-  370 frames: touch R, walk on, and jump the last gap. That shortcut is easier than the new hop, so the change
-  adds no easier route. Nothing was changed for either.
+- **009·2 R (fixed after the owner's review):** with the 30 × 18 trigger, tiny could hop R and clear the 72 pt
+  last gap. A shortcut that already existed (touch R, walk on, jump the gap with TALL's jump multiplier; 370 f)
+  skipped R4, R5 and A1. Both broke required challenges, so both are now closed:
+  - "Takeoff" waits sunk below the room and rises with R's revert;
+  - the last gap is 96 pt (far ledge x 1176).
+  Bot: the intended route clears; every skip attempt dies. Last-jump window 16.7 → 10.8 f; the narrowest window
+  in the stage is still 9.8 f. Device: `oppo_009-2_takeoff_sunk.png`.
 
 **Tests:**
 - `test_body_dome_look_is_the_reference_mound`: fixed 30 × 18 for any trigger size, centred, foot anchor for floor
@@ -164,6 +167,7 @@ and are not committed). Both screenshots are 1600 × 720, so 1 px = 1 pt in both
 - `test_body_dome_changes_nib_only_on_contact`: 1 pt from the foot leaves Nib unchanged; touching the foot fires
   the dome.
 - `test_body_dome_level_009_orientation` (unchanged).
+- `test_009_2_takeoff_rises_only_with_the_revert`: the edge starts sunk, R's form alone leaves it, R's revert raises it.
 
 **Device:**
 - QA-app screenshots of the new build:

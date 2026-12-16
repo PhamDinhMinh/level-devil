@@ -746,9 +746,9 @@ art.
 | R2 | The shrink opens a hole by the start (death if waiting) and raises a platform across the pit, with gaps at both ends | `collapsing_floor` "Hole" (x 192–288, under the ceiling dome) + `moving_block` "Platform" (x 336–864, stone, rises 48 pt in 0.3 s), both `fire_with` the tiny form, the hole `chain_delay` 0.3 (review fix: the hole began at x 168 and the platform had no rise time, so tiny Nib could not escape) | Gaps of 48 pt at both ends. Tiny walks right and jumps at the hole's edge onto the rising platform (take-off window ≈ 6–8 f, D6) | RETAINED |
 | R3 | Tiny Nib jumps very low, and the far dome cannot be avoided | `body_dome` "R" (x 957–987, 30 × 18 since 2026-12-16; was 48 × 48) | Was: tiny's hop (≈ 34) cannot clear 48 pt. Now a tiny hop from x ≈ 924–932 (≈ 2 f) clears it; see "Dome trigger 30 × 18" below | RETAINED |
 | R4 | The far dome makes Nib large; cross back over the platform while large | R = TALL, under the "Hood" (x 912–1032) with spikes, clearance 60 | Tall Nib under the hood dies: retreat left onto the platform during the 0.6 s delay | RETAINED |
-| R5 | An uncued timed revert to normal at ≈ 1.3 s; a normal jump clears the last gap | R `revert_after` 1.3; last gap x 1080–1152 (72 pt) | No cue (as in the reference) | RETAINED |
+| R5 | An uncued timed revert to normal at ≈ 1.3 s; a normal jump clears the last gap | R `revert_after` 1.3; last gap x 1080–1176 (96 pt; was 72 until the 2026-12-16 fix) | No cue (as in the reference) | RETAINED |
 | A1 | — | `collapse_wave` on the platform from its left end at 200 pt/s, `fire_with` R's `form_reverted` | Nib cannot wait far left; walk right as soon as the body is normal | ADDED |
-| A2 | — | `collapsing_floor` "Takeoff" (x 1032–1080, terrain look) | 0.3 s after Nib steps on it: run and jump in one motion | ADDED |
+| A2 | — | "Takeoff" (x 1032–1080, terrain look): since 2026-12-16 a one-tile `collapse_wave` that waits sunk below the room and rises in 0.3 s with R's `form_reverted` | 0.3 s after Nib stands on it, it drops: run and jump in one motion | ADDED |
 
 **Timing equivalence:** U10 timings; revert 1.3 s.
 **Why ours is harder:** the reference already sits at D6. The additions take away the safe wait on the platform
@@ -764,9 +764,10 @@ state cue, not a route hint. The research flagged the blind deaths as this stage
 4. When Nib is normal again, run right under the hood and jump the last gap from its end.
 
 **Skip check:**
-- Tiny Nib can pass the far dome only with a ≈ 2 f hop (since the 30 × 18 trigger, 2026-12-16). The walk-through shortcut found then already existed (see "Dome trigger 30 × 18").
+- Tiny Nib can hop the 30 × 18 far dome, but without R's revert there is no take-off edge: the gap from the hood's end to the far ledge is 144 pt (normal reach ≈ 117 with coyote), so a body that skipped R is stuck (bot: dies).
+- Running on after touching R (the 370 f walk-through found 2026-12-16) fails the same way: the edge is still sunk, and waiting under the hood is death (bot: every wait and take-off dies).
 - Tall Nib cannot stand under the hood.
-- The last gap needs a normal jump (tiny's reach is 6 pt short). **Correction 2026-12-16:** bot traces show tiny can clear it (take-off x ≈ 1075, landing x ≈ 1160).
+- The last gap needs a normal jump: 96 pt since 2026-12-16 (tiny lands ≈ 5 pt short). The old 72 pt gap was not enough: tiny cleared it.
 
 **Visual Trap Consistency:** all domes alike; the platform is honest stone (the reference shows it as an object);
 the hole and the take-off edge are terrain.
@@ -1590,12 +1591,16 @@ dome. This is a gameplay change; the geometry moved so that each dome is reached
 | 009·5 Flat (ceiling) | (384, 490, 96, 48) → (417, 520, 30, 18) | `Stal` bottom 490 → 520 | dome bottom 538: tiny's jump reaches it, standing normal Nib clears it by 2 pt |
 | 009·5 Lintel | (1092, 276, 24, 12) → (1089, 270, 30, 18) | — | hop window x 986–1058 (was 984–1072); still above the D5 floor |
 
-**009·2 R:** with 18 pt height a tiny hop from x ≈ 924–932 (≈ 2 f) clears R, and tiny can then clear the last gap,
-so R can be skipped with a precise hop. The bot also found a shortcut that **already existed in the accepted
-version** (same 370 frames on the 1d0f4c2 geometry): touch R, walk on through it, step onto `Takeoff` and jump
-the gap once TALL's jump multiplier applies, so there is no back-off and no platform wave. That shortcut is easier
-than the new hop, so the change adds no easier route. Both are reported to the owner for the 009 replay; nothing
-was changed for them (gameplay was accepted).
+**009·2 R:** with 18 pt height a tiny hop from x ≈ 924–932 (≈ 2 f) cleared R, and tiny could then clear the 72 pt
+last gap, so R could be skipped. The bot also found a shortcut that already existed in the accepted version (370
+frames): touch R, walk on, and jump the last gap once TALL's jump multiplier applies, skipping R4, R5 and A1.
+**Fixed after the owner's review (2026-12-16):** the take-off edge waits sunk below the room and rises with R's
+`form_reverted`, and the far ledge starts at x 1176 (last gap 96 pt; `GapSp` 4 spikes). A body that skipped R, or
+ran on after touching it, has no edge: the gap from the hood's end is 144 pt, and a normal jump falls ≈ 9–12 pt
+short. The dome, the hood, the platform and every timing are unchanged. Bot: the intended route clears (599 f).
+Every skip attempt dies: walk-through with waits 0–40 f, edge jumps after the TALL multiplier, the tiny hop. The
+last-jump window went from 16.7 f to 10.8 f; the stage's narrowest window is still 9.8 f, above the D6 floor.
+Suite 30 `test_009_2_takeoff_rises_only_with_the_revert`.
 
 Checks: bot clears 009·1–5 (frames 281 / 599 / 562 / 428 / 608, unchanged); validator 0 / 0; `--level=009`
 399 tests, 0 failed (Suite 30 39 / 39, Suite 27 7 / 7).
