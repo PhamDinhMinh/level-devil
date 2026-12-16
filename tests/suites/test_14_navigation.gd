@@ -116,6 +116,9 @@ func test_release_cannot_read_autoplay_or_jump_stages() -> void:
 	eq(PerfTrace.autoplay_request(true, "user://__missing__.flag", PackedStringArray()), "", "debug: no flag → off")
 	eq(PerfTrace.autoplay_request(true, "user://__missing__.flag", PackedStringArray(["--perf-autoplay"])), "perf",
 		"debug: arg → perf")
+	eq(PerfTrace.parse_r3_levels("r3"), [1, 2, 3, 4, 5], "r3 alone → 001–005")
+	eq(PerfTrace.parse_r3_levels("r3 6-10"), [6, 7, 8, 9, 10], "r3 6-10 → 006–010")
+	eq(PerfTrace.parse_r3_levels("r3 x"), [1, 2, 3, 4, 5], "r3 junk → 001–005")
 	Game.force_release = true
 	Game.play_level(1, 4)
 	eq(Game.pending_stage, 0, "release: a stage jump becomes resume")

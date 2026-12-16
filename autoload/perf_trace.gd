@@ -40,7 +40,23 @@ func _init() -> void:
 	var mode := autoplay_request(OS.is_debug_build(), AUTOPLAY_FLAG, OS.get_cmdline_user_args())
 	autoplay = mode != ""
 	autoplay_mode = mode if autoplay else "perf"
+	if mode == "r3" and FileAccess.file_exists(AUTOPLAY_FLAG):
+		r3_levels = parse_r3_levels(FileAccess.get_file_as_string(AUTOPLAY_FLAG))
 	mark("perf_trace_init")
+
+
+## Levels for the "r3" autoplay: "r3" alone → 001–005 (the R3 pass); "r3 A-B" → A..B (e.g. "r3 6-10" for
+## Batch 02). Anything unreadable falls back to 001–005.
+static func parse_r3_levels(want: String) -> Array:
+	var parts := want.strip_edges().split(" ", false)
+	if parts.size() >= 2:
+		var ab := parts[1].split("-")
+		if ab.size() == 2 and ab[0].is_valid_int() and ab[1].is_valid_int():
+			var a := int(ab[0])
+			var b := int(ab[1])
+			if a >= 1 and b >= a:
+				return range(a, b + 1)
+	return [1, 2, 3, 4, 5]
 
 
 ## Which autoplay (if any) is requested. Release builds (debug == false) return "" without even
@@ -50,7 +66,9 @@ static func autoplay_request(debug: bool, flag_path: String, args: PackedStringA
 		return ""
 	if FileAccess.file_exists(flag_path):
 		var want := FileAccess.get_file_as_string(flag_path).strip_edges()
-		return want if want in ["complete", "r3", "vis"] else "perf"
+		if want.begins_with("r3"):
+			return "r3"
+		return want if want in ["complete", "vis"] else "perf"
 	if "--perf-r3" in args:
 		return "r3"
 	return "perf" if "--perf-autoplay" in args else ""
@@ -187,15 +205,15 @@ func _autoplay_complete() -> void:
 	r.stage.cleared.emit(r.stage)
 
 
-## R3 device pass: every stage of Levels 001–005 played by its solution, frame times per stage.
+## R3 device pass: every stage of Levels 001–005 (or the flag's "r3 A-B" range) played by its solution, frame times per stage.
 var _r3_frames: PackedInt64Array = []
 var _r3_on := false
+var r3_levels: Array = [1, 2, 3, 4, 5]
 
 
 func _autoplay_r3() -> void:
 	var out: Array = []
-	var levels := [1, 2, 3, 4, 5]
-	for lv in levels:
+	for lv in r3_levels:
 		var def := WorldRegistry.level_def(lv)
 		Nav.play_level(lv, 1)
 		for i in range(1, def.stage_count() + 1):
