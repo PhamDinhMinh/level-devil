@@ -60,7 +60,7 @@ func test_solution_scripts_parse() -> void:
 		var errs := SolutionBot.check_syntax(sd.solution)
 		eq(errs.size(), 0, "%s solution parses %s" % [sd.id, errs])
 		n += 1
-	check(n >= 5, "Level 001 stages carry solutions", n)
+	check(n >= (5 if not runner.filter.active() else 1), "Level 001 stages carry solutions (any selected stage with --level / --stage)", n)
 	eq(SolutionBot.check_syntax(PackedStringArray(["to x", "fly 3", "dir up"])).size(), 3, "bad commands rejected")
 	eq(SolutionBot.check_syntax(PackedStringArray(["aim 420", "launched"])).size(), 0, "aim X is a command (steer onto a seen spring)")
 	eq(SolutionBot.check_syntax(PackedStringArray(["aim"])).size(), 1, "aim needs a number")

@@ -10,10 +10,12 @@ How the decision is made:
 - Changed files = commits since the last green FULL run on this machine (tests/output/qa_scope_state.json,
   git-ignored) + staged, unstaged and untracked files.
 - CONTENT files are only the level data: tools/levels/batchNN/lNNN.py, scenes/stages/lNNN/*,
-  data/levels/lNNN.tres, qa/levels/lNNN.json; docs/ and design/ and *.md are not code.
+  data/levels/lNNN.tres, qa/levels/lNNN.json; docs/, design/, *.md and the host-side Python tools no Godot
+  test loads (this tool, tools/android/*.py, pencil_export.py, batch_report.py) are not test inputs.
 - ANY other change (core/, traps/, player/, autoload/, ui/, scenes/ outside stages, project.godot, the
   generator, the validator, the bot, the test runner, a suite, a tool, an asset...) means the impact on the
   shared engine is not proven, and the run becomes the full fixed regression (scope batch).
+- Files that were uncommitted during the last green full run and are byte-identical now count as verified.
 - No state yet (fresh clone, other machine), or the recorded commit is not an ancestor: full regression.
 - Every level whose content changed since its last green run joins the level list, so a level scope never
   leaves another edited level untested.
@@ -35,7 +37,9 @@ CONTENT = [
     re.compile(r"^data/levels/l(\d{3})\.tres$"),
     re.compile(r"^qa/levels/l(\d{3})\.json$"),
 ]
-NOT_CODE = re.compile(r"^(docs/|design/|[^/]+\.md$)")
+NOT_CODE = re.compile(r"^(docs/|design/|[^/]+\.md$"
+                      # host-side Python tools that no Godot test loads (the generator is NOT here: it is code)
+                      r"|tools/qa_scope\.py$|tools/android/[^/]+\.py$|tools/levels/(pencil_export|batch_report)\.py$)")
 
 
 def git(*a):
@@ -85,6 +89,14 @@ def all_levels():
     return sorted(int(f[1:4]) for f in os.listdir(d) if re.match(r"^l\d{3}\.tres$", f))
 
 
+def file_hash(p):
+    try:
+        with open(os.path.join(ROOT, p), "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()
+    except OSError:
+        return "deleted"
+
+
 def changed_files(base):
     files = set()
     r = git("diff", "--name-only", "%s..HEAD" % base)
@@ -106,7 +118,10 @@ def decide(scope, levels, state):
         return "batch", [], True, ["last green full run %s is not an ancestor of HEAD → full regression" % base[:7]]
     shared = []
     touched = set()
+    verified = state.get("green_full", {}).get("dirty", {})
     for p in changed_files(base):
+        if verified.get(p) == file_hash(p):
+            continue      # uncommitted at the green full run, unchanged since: already verified
         if NOT_CODE.match(p):
             continue
         m = next((c.match(p) for c in CONTENT if c.match(p)), None)
@@ -186,10 +201,10 @@ def main(argv):
           summ.get("wall_ms", 0) / 1000.0, "GREEN" if green else "NOT GREEN"))
     if green:
         if run_scope == "batch":
-            # a dirty tree is recorded against HEAD only if nothing shared is uncommitted (else no shortcut later)
-            if not dirty or not any(not NOT_CODE.match(p) and not any(c.match(p) for c in CONTENT)
-                                    for p in changed_files("HEAD")):
-                state["green_full"] = {"commit": head, "report": out}
+            # the run covered HEAD plus the uncommitted files as they are now: keep their hashes, so committing
+            # exactly this content later does not trigger the same full run again
+            state["green_full"] = {"commit": head, "report": out,
+                                   "dirty": {p: file_hash(p) for p in changed_files("HEAD")} if dirty else {}}
             state["levels"] = {str(n): level_hash(n) for n in all_levels()}
             state["levels_scope"] = {}
         else:
