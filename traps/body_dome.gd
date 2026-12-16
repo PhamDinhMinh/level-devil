@@ -156,14 +156,68 @@ func trigger_rects() -> Array[Rect2]:
 	return [Rect2(dome_rect.position + position, dome_rect.size)]
 
 
-## Dome look: a translucent half-capsule over the rect (one look for every form: the form is not
-## shown — Visual Trap Consistency, no answer-revealing hint).
+## Dome look (reference L9, re-drawn 2026-12-16 from the OPPO capture of the original): a solid stepped
+## mound in the terrain colours, one look for every form (the form is not shown — Visual Trap
+## Consistency, no answer-revealing hint). The reference mound is 10 × 6 art px (3 pt each): a 10-wide
+## 1-high foot, an 8-wide 4-high body and a 6-wide 1-high cap. It is stretched to fill `dome_rect`
+## exactly (the trigger is the visible shape's box, as before) and snapped to the 3 pt art grid.
+## Up-facing steps get a 3 pt surface strip like a terrain top; a dome hanging from a ceiling is the
+## same mound flipped, with the 3 pt dark edge of a ceiling bottom. VISUAL ONLY: no collision.
 class _DomeVisual extends Node2D:
+	const ART := 3.0
 	var rect := Rect2()
+	var hang := false     ## Ceiling dome (found once at load: solid above, none below).
+
+	func _ready() -> void:
+		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
+		hang = _solid_at(Vector2(rect.get_center().x, rect.position.y - 4.0)) \
+			and not _solid_at(Vector2(rect.get_center().x, rect.end.y + 4.0))
+		queue_redraw()
+
+	func _solid_at(local: Vector2) -> bool:
+		var q := PhysicsPointQueryParameters2D.new()
+		q.position = global_transform * local
+		q.collide_with_areas = false
+		for hit in get_world_2d().direct_space_state.intersect_point(q, 8):
+			if not hit.collider is Player:
+				return true
+		return false
+
+	static func snap(v: float) -> float:
+		return maxf(ART, roundf(v / ART) * ART)
+
+	## The three tiers as rects in a "floor" frame (y down from the rect top), foot last.
+	static func tiers(r: Rect2) -> Array[Rect2]:
+		var w := r.size.x
+		var h := r.size.y
+		var t := snap(h / 6.0)
+		var body_h := maxf(ART, h - 2.0 * t)
+		var in1 := minf(snap(w * 0.1), w / 2.0 - ART)
+		var in2 := minf(maxf(snap(w * 0.2), in1 + ART), w / 2.0 - ART)
+		return [Rect2(r.position.x + in2, r.position.y, w - 2.0 * in2, t),
+			Rect2(r.position.x + in1, r.position.y + t, w - 2.0 * in1, body_h),
+			Rect2(r.position.x, r.position.y + t + body_h, w, h - t - body_h)]
+
+	func _flip(q: Rect2) -> Rect2:
+		return Rect2(q.position.x, rect.position.y + rect.end.y - q.end.y, q.size.x, q.size.y)
 
 	func _draw() -> void:
-		var c := Color(UiTheme.C.blue, 0.22)
-		var r := minf(rect.size.x / 2.0, rect.size.y)
-		draw_rect(Rect2(rect.position + Vector2(0, r), Vector2(rect.size.x, rect.size.y - r)), c)
-		draw_circle(Vector2(rect.get_center().x, rect.position.y + r), r, c)
-		draw_arc(Vector2(rect.get_center().x, rect.position.y + r), r, PI, TAU, 24, UiTheme.C.gp_hazard, 2.0)
+		var sm := SunsetMint.active()
+		var body: Color = SunsetMint.BODY if sm else UiTheme.C.gp_terrain
+		var lip: Color = (SunsetMint.EDGE if hang else SunsetMint.SURFACE) if sm \
+			else (UiTheme.C.gp_terrain_edge if hang else UiTheme.C.gp_terrain_light)
+		var ts := tiers(rect)
+		for q in ts:
+			draw_rect(_flip(q) if hang else q, body)
+		# 3 pt strip on every outward step face: the cap, then each tier's shoulders beside the one above.
+		var strips: Array[Rect2] = [Rect2(ts[0].position, Vector2(ts[0].size.x, ART))]
+		for k in [1, 2]:
+			var lo: Rect2 = ts[k]
+			var up: Rect2 = ts[k - 1]
+			strips.append(Rect2(lo.position.x, lo.position.y, up.position.x - lo.position.x, ART))
+			strips.append(Rect2(up.end.x, lo.position.y, lo.end.x - up.end.x, ART))
+		for q in strips:
+			if q.size.x > 0.0:
+				draw_rect(_flip(q) if hang else q, lip)

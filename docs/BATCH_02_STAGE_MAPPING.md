@@ -676,7 +676,7 @@ signals. Today `on` covers only `now`, `approach` and this tile's own `use`.
 
 The reference rule (corrected by U8a–U8d and U10): domes on floors and ceilings change Nib's body on touch. Most
 changes are gradual: they start after a short delay, then grow steadily. Some changes are timed, and none slows
-the fall. Every dome is a `body_dome` with the same translucent look. Death or Restart always resets the form.
+the fall. Every dome is a `body_dome` with the same look (since 2026-12-16 the reference stepped mound, see the QA report's "Dome look"). Death or Restart always resets the form.
 
 Forms used (Player collider 24 × 36 pt):
 

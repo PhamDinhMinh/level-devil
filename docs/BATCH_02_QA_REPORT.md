@@ -113,7 +113,33 @@ on the perf save, which is wiped on every autoplay). Every stage is played by it
 - The release build is not debuggable, so `run-as` can no longer read the save; checked on the main menu instead:
   "CONTINUE · LV 007" and progress 6 / 200, as in the backup; no DEBUG button.
 
+## Dome look (owner request after the gameplay acceptance, 2026-12-16)
+
+The owner accepted Level 006–010 gameplay (difficulty, traps, controls) and asked for a cleaner size-dome
+look, taken from the original game. **Visual only:** trigger rects, forms, scales, timing, collision and
+difficulty are unchanged.
+
+- **Reference:** a fresh OPPO capture of the original Level 9 (paused, no input; the research captures stay on the
+  office machine and are not committed). The original object is a solid stepped mound in the terrain colour,
+  10 × 6 art px at 3 px each (≈ 30 × 18 px on a 48 px module): foot 10 × 1, body 8 × 4, cap 6 × 1. The capture
+  shows floor domes only; the ceiling dome is drawn as the same mound flipped (**assumption**, not seen).
+- **Shared component:** `traps/body_dome.gd` `_DomeVisual` (every level using `body_dome`) and Pencil
+  `SM/Size dome` / `SM/Size dome (ceiling)` (board 49 kit, card "Size dome"), renderer R2.1 `R21.dome`.
+- **Drawing:** the mound is stretched to fill `dome_rect` exactly (foot = rect width, body inset 10 %, cap inset
+  20 %, tiers 1 : 4 : 1 of the height), snapped to the 3 pt art grid. Sunset Mint body `#1FB39C`; a 3 pt surface
+  strip `#C8FFEA` on each up-facing step, like a terrain top; a ceiling dome gets the 3 pt dark edge `#13897C` of a
+  ceiling bottom instead. No outline, transparency, shadow, gradient, animation or tell. Floor or ceiling is found
+  once at load (solid above and none below = hanging). A standard 48 × 24 rect is slightly flatter than the
+  reference's 5 : 3, because the trigger rect is kept.
+- **Pencil:** the 48 dome nodes of board 60.9 redrawn with the new renderer; the 009·1 note updated.
+- **Tests (targeted):** suite 30 `test_body_dome_look_is_the_reference_mound` (tiers fill the rect, 3 pt grid,
+  centred; floor vs ceiling) and `test_body_dome_level_009_orientation` (009·1 / 009·2 Shrink and 009·5 Flat hang,
+  every other dome stands); `--level=009`: 397 tests, 0 failed (Suite 27 7 / 7, Suite 30 37 / 37); validator 0 / 0.
+- **Device:** QA app screenshots `docs/screenshots/phase-4-2/dome_look/oppo_009-1_domes.png` and
+  `oppo_009-5_domes.png` (both orientations correct). Release APK rebuilt and installed with `adb install -r`
+  (cert `778994c6…`); the main menu still shows the owner's progress (CONTINUE · LV 009, 8 / 200). The release app
+  is not debuggable, so the save file itself could not be backed up before this install; `install -r` keeps app data.
+
 ## Gameplay Review Gate
 
-The game is open on the OPPO (main menu, release build). Work stops here: the owner plays all 25 stages of Level
-006–010. No merge to `main` and no Level 011+ until the owner says so.
+**Gameplay accepted by the owner (2026-12-16).** The dome-look update is installed for the owner's visual check. No merge to `main` and no Level 011+ until the owner says so.

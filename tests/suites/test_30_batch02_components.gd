@@ -595,6 +595,49 @@ func test_validator_follows_teleport_tiles() -> void:
 
 ## ---- BodyDome (U8) -------------------------------------------------------------------------
 
+## Look (2026-12-16): the reference stepped mound, on the 3 pt grid, inside the trigger rect; one look
+## for every form; a ceiling dome is the same mound flipped. Visual only.
+func test_body_dome_look_is_the_reference_mound() -> void:
+	for r in [Rect2(144, 504, 48, 24), Rect2(504, 372, 96, 48), Rect2(948, 480, 48, 48), Rect2(1020, 564, 24, 12)]:
+		var ts: Array[Rect2] = BodyDome._DomeVisual.tiers(r)
+		eq(ts.size(), 3, "three tiers %s" % r)
+		var box := ts[0].merge(ts[1]).merge(ts[2])
+		eq(box, r, "the mound fills the trigger rect exactly %s" % r)
+		check(ts[0].size.x < ts[1].size.x and ts[1].size.x < ts[2].size.x, "cap < body < foot %s" % r, ts)
+		near(ts[0].get_center().x, r.get_center().x, 0.01, "centred %s" % r)
+		for q in ts:
+			check(is_equal_approx(fmod(q.size.y, 3.0), 0.0) and is_equal_approx(fmod(q.position.x - r.position.x, 3.0), 0.0),
+				"3 pt art grid %s" % r, q)
+	var up := BodyDome.new()
+	up.dome_rect = Rect2(300, 264, 48, 24)
+	var hung := BodyDome.new()
+	hung.dome_rect = Rect2(600, 120, 96, 48)
+	var sl: Array[Rect2] = [Rect2(0, 288, 1296, 96), Rect2(552, 0, 192, 120)]
+	var s := await _stage([up, hung], sl, Vector2(63, 288))
+	await frames(3)
+	check(not up.get_node("Look").hang, "a dome on a floor stands up")
+	check(hung.get_node("Look").hang, "a dome under a ceiling hangs")
+	s.queue_free()
+
+
+func test_body_dome_level_009_orientation() -> void:
+	var hanging := {"009·1": ["Shrink"], "009·2": ["Shrink"], "009·5": ["Flat"]}
+	var def := WorldRegistry.level_def(9)
+	for sd in def.stages:
+		var tag := "009·%d" % sd.index
+		var st: Stage = (load(sd.scene) as PackedScene).instantiate()
+		world.add_child(st)
+		await frames(4)
+		var n := 0
+		for d in st.find_children("*", "BodyDome", true, false):
+			n += 1
+			var want: bool = d.name in hanging.get(tag, [])
+			eq(d.get_node("Look").hang, want, "%s %s %s" % [tag, d.name, "hangs" if want else "stands"])
+		check(n > 0, tag + ": has domes")
+		st.queue_free()
+		await frames(2)
+
+
 func test_body_dome_grows_gradually_after_the_delay() -> void:
 	var d := BodyDome.new()
 	d.dome_rect = Rect2(300, 240, 48, 48)

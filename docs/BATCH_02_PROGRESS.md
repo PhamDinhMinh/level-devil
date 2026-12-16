@@ -55,6 +55,10 @@ Then **stop at the Gameplay Review Gate**: the owner plays all 25 stages. No mer
 
 ## Handoff (2026-12-16: at the Gameplay Review Gate)
 
+**Update 2026-12-16 afternoon:** the owner played Level 006–010 and **accepted the gameplay**. Their one request,
+a cleaner size-dome look from the original, is done (visual only; see "Dome look" in the QA report) and installed
+on the OPPO for the owner's visual check. Still no merge to `main` and no Level 011+.
+
 Device QA, Pencil and the release install are done; the game is open on the OPPO. **Waiting for the owner** to
 play all 25 stages of Level 006–010. Results: [BATCH_02_QA_REPORT.md](BATCH_02_QA_REPORT.md).
 
