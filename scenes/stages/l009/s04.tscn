@@ -23,7 +23,7 @@ solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 
 
 [node name="Grow" type="Node2D" parent="."]
 script = ExtResource("3")
-dome_rect = Rect2(168, 552, 48, 24)
+dome_rect = Rect2(177, 558, 30, 18)
 form = 5
 delay = 0.35
 grow_time = 2.5

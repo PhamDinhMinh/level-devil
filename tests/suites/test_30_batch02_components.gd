@@ -598,16 +598,28 @@ func test_validator_follows_teleport_tiles() -> void:
 ## Look (2026-12-16): the reference stepped mound, on the 3 pt grid, inside the trigger rect; one look
 ## for every form; a ceiling dome is the same mound flipped. Visual only.
 func test_body_dome_look_is_the_reference_mound() -> void:
-	for r in [Rect2(144, 504, 48, 24), Rect2(504, 372, 96, 48), Rect2(948, 480, 48, 48), Rect2(1020, 564, 24, 12)]:
-		var ts: Array[Rect2] = BodyDome._DomeVisual.tiers(r)
-		eq(ts.size(), 3, "three tiers %s" % r)
-		var box := ts[0].merge(ts[1]).merge(ts[2])
-		eq(box, r, "the mound fills the trigger rect exactly %s" % r)
-		check(ts[0].size.x < ts[1].size.x and ts[1].size.x < ts[2].size.x, "cap < body < foot %s" % r, ts)
-		near(ts[0].get_center().x, r.get_center().x, 0.01, "centred %s" % r)
-		for q in ts:
-			check(is_equal_approx(fmod(q.size.y, 3.0), 0.0) and is_equal_approx(fmod(q.position.x - r.position.x, 3.0), 0.0),
-				"3 pt art grid %s" % r, q)
+	# Measured on the reference (OPPO, L9 S1 and a later L9 stage): 10 × 6 art px = 30 × 18 pt, a 10 × 1
+	# foot, an 8 × 4 body and a 6 × 1 cap; the ceiling dome is the exact vertical flip. The size is fixed:
+	# it never stretches to the trigger rect, whatever that rect is.
+	var V := BodyDome._DomeVisual
+	eq(V.SIZE, Vector2(30, 18), "the reference size")
+	for r in [Rect2(153, 510, 30, 18), Rect2(144, 504, 48, 24), Rect2(504, 372, 96, 48), Rect2(1020, 564, 24, 12)]:
+		for hanging in [false, true]:
+			var v: Rect2 = V.visual_rect(r, hanging)
+			var tag := "%s %s" % [r, "hangs" if hanging else "stands"]
+			eq(v.size, Vector2(30, 18), "fixed 30 × 18, not stretched " + tag)
+			near(v.get_center().x, r.get_center().x, 0.01, "centred on the trigger " + tag)
+			if hanging:
+				eq(v.position.y, r.position.y, "foot against the ceiling side " + tag)
+			else:
+				eq(v.end.y, r.end.y, "foot on the floor side " + tag)
+			var ts: Array[Rect2] = V.tiers(v)
+			eq(ts.size(), 3, "three tiers " + tag)
+			eq([ts[0].size, ts[1].size, ts[2].size], [Vector2(18, 3), Vector2(24, 12), Vector2(30, 3)],
+				"cap 6 × 1, body 8 × 4, foot 10 × 1 art px " + tag)
+			eq(ts[0].merge(ts[1]).merge(ts[2]), v, "the tiers make the 30 × 18 box " + tag)
+			for q in ts:
+				near(q.get_center().x, v.get_center().x, 0.01, "tier centred " + tag)
 	var up := BodyDome.new()
 	up.dome_rect = Rect2(300, 264, 48, 24)
 	var hung := BodyDome.new()
@@ -617,6 +629,46 @@ func test_body_dome_look_is_the_reference_mound() -> void:
 	await frames(3)
 	check(not up.get_node("Look").hang, "a dome on a floor stands up")
 	check(hung.get_node("Look").hang, "a dome under a ceiling hangs")
+	s.queue_free()
+
+
+## Every Level 009 dome: the trigger is the visible 30 × 18 mound (no early change), its foot rests on
+## terrain (floor below, or ceiling above when it hangs).
+func test_body_dome_level_009_trigger_is_the_mound() -> void:
+	var def := WorldRegistry.level_def(9)
+	for sd in def.stages:
+		var tag := "009·%d" % sd.index
+		var st: Stage = (load(sd.scene) as PackedScene).instantiate()
+		world.add_child(st)
+		await frames(4)
+		for d in st.find_children("*", "BodyDome", true, false):
+			var look = d.get_node("Look")
+			eq(d.dome_rect.size, Vector2(30, 18), "%s %s trigger is 30 × 18" % [tag, d.name])
+			eq(BodyDome._DomeVisual.visual_rect(d.dome_rect, look.hang), d.dome_rect,
+				"%s %s trigger == visual" % [tag, d.name])
+			var foot_y: float = d.dome_rect.position.y - 1.0 if look.hang else d.dome_rect.end.y + 1.0
+			check(look._solid_at(Vector2(d.dome_rect.get_center().x, foot_y)), "%s %s foot rests on terrain" % [tag, d.name])
+		st.queue_free()
+		await frames(2)
+
+
+## Nib standing 1 pt beside the mound's foot is not changed; touching it is.
+func test_body_dome_changes_nib_only_on_contact() -> void:
+	var d := BodyDome.new()
+	d.dome_rect = Rect2(300, 270, 30, 18)
+	d.form = BodyDome.Form.TINY
+	d.delay = 0.0
+	var s := await _stage([d], FLOOR, Vector2(200, 288))
+	var half: float = s.player.tuning.collider_size.x / 2.0
+	s.player.global_position.x = 300.0 - half - 1.0
+	await wait_grounded(s.player)
+	await frames(10)
+	eq(d.state, TrapBase.State.BEFORE, "1 pt from the foot: no change")
+	eq(s.player.body_scale, Vector2.ONE, "1 pt from the foot: normal body")
+	s.player.global_position.x += 2.0
+	await frames(4)
+	check(d.state != TrapBase.State.BEFORE, "touching the foot fires the dome", d.state)
+	s.player.die(&"test")
 	s.queue_free()
 
 

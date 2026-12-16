@@ -115,30 +115,65 @@ on the perf save, which is wiped on every autoplay). Every stage is played by it
 
 ## Dome look (owner request after the gameplay acceptance, 2026-12-16)
 
-The owner accepted Level 006–010 gameplay (difficulty, traps, controls) and asked for a cleaner size-dome
-look, taken from the original game. **Visual only:** trigger rects, forms, scales, timing, collision and
-difficulty are unchanged.
+**First pass (1d0f4c2, rejected):** the reference mound was stretched to fill each trigger rect. The owner found
+it too big. **Second pass (this update):** a fixed reference size, with the trigger shrunk to the mound by the
+owner's decision.
 
-- **Reference:** a fresh OPPO capture of the original Level 9 (paused, no input; the research captures stay on the
-  office machine and are not committed). The original object is a solid stepped mound in the terrain colour,
-  10 × 6 art px at 3 px each (≈ 30 × 18 px on a 48 px module): foot 10 × 1, body 8 × 4, cap 6 × 1. The capture
-  shows floor domes only; the ceiling dome is drawn as the same mound flipped (**assumption**, not seen).
-- **Shared component:** `traps/body_dome.gd` `_DomeVisual` (every level using `body_dome`) and Pencil
-  `SM/Size dome` / `SM/Size dome (ceiling)` (board 49 kit, card "Size dome"), renderer R2.1 `R21.dome`.
-- **Drawing:** the mound is stretched to fill `dome_rect` exactly (foot = rect width, body inset 10 %, cap inset
-  20 %, tiers 1 : 4 : 1 of the height), snapped to the 3 pt art grid. Sunset Mint body `#1FB39C`; a 3 pt surface
-  strip `#C8FFEA` on each up-facing step, like a terrain top; a ceiling dome gets the 3 pt dark edge `#13897C` of a
-  ceiling bottom instead. No outline, transparency, shadow, gradient, animation or tell. Floor or ceiling is found
-  once at load (solid above and none below = hanging). A standard 48 × 24 rect is slightly flatter than the
-  reference's 5 : 3, because the trigger rect is kept.
-- **Pencil:** the 48 dome nodes of board 60.9 redrawn with the new renderer; the 009·1 note updated.
-- **Tests (targeted):** suite 30 `test_body_dome_look_is_the_reference_mound` (tiers fill the rect, 3 pt grid,
-  centred; floor vs ceiling) and `test_body_dome_level_009_orientation` (009·1 / 009·2 Shrink and 009·5 Flat hang,
-  every other dome stands); `--level=009`: 397 tests, 0 failed (Suite 27 7 / 7, Suite 30 37 / 37); validator 0 / 0.
-- **Device:** QA app screenshots `docs/screenshots/phase-4-2/dome_look/oppo_009-1_domes.png` and
-  `oppo_009-5_domes.png` (both orientations correct). Release APK rebuilt and installed with `adb install -r`
-  (cert `778994c6…`); the main menu still shows the owner's progress (CONTINUE · LV 009, 8 / 200). The release app
-  is not debuggable, so the save file itself could not be backed up before this install; `install -r` keeps app data.
+**Reference, measured on the OPPO** (original Level 9, paused, no gameplay input; captures stay on the office machine
+and are not committed). Both screenshots are 1600 × 720, so 1 px = 1 pt in both games:
+
+| | Original | Ours |
+|---|---|---|
+| Terrain module | 48 px block | 48 pt |
+| Floor dome | 30 × 18: foot 30 × 3, body 24 × 12, cap 18 × 3 (10 × 6 art px of 3 px) | the same, fixed |
+| Ceiling dome (L9 S1, under a ceiling at y 192) | foot 30 × 3 at y 192–194, body 24 × 12, cap 18 × 3: the exact vertical flip (**measured**, no longer an assumption) | the same, flipped |
+| Character | 15 × 39 px figure | Nib sprite 30 × 39 (collider 24 × 36) |
+| Dome : module | 0.63 × 0.38 | 0.63 × 0.38 |
+| Dome height : character height | 18 : 39 | 18 : 39 |
+
+**Implementation:**
+- `traps/body_dome.gd` `_DomeVisual`: `SIZE` = 30 × 18 and `visual_rect(trigger, hanging)`. The mound is centred
+  on the trigger, with its foot on the trigger's bottom (floor) or top (ceiling). It is never stretched. Tiers
+  are 6 × 1, 8 × 4 and 10 × 1 art px. Up-facing steps get a 3 pt surface strip `#C8FFEA`; a hanging dome gets the
+  3 pt dark edge `#13897C`. No outline, shadow, gradient, animation or tell.
+- **Trigger = visual** (owner's choice "Thu trigger về 30 × 18"). Every Level 009 `dome_rect` is now the 30 × 18
+  mound, so Nib changes only on contact. The geometry moved so each dome is reached exactly as before: `Ceil2`,
+  `CeilC` and `Stal` are 30 pt lower, and a 30 × 12 floor notch under the last 009·1 dome keeps its hop window.
+  The full table is in `docs/BATCH_02_STAGE_MAPPING.md` under "Dome trigger 30 × 18".
+- **Pencil:** board 49 `SM/Size dome` and `SM/Size dome (ceiling)` are 30 × 18 (Spec text updated). Renderer
+  R2.1 `R21.dome` always places the fixed component, anchored. On board 60.9, the 48 dome nodes and the moved
+  terrain (`Ceil2`, `CeilC`, `Stal`, the `Lower` notch) match the build, and the note is updated.
+
+**Gameplay checks (the trigger change is a gameplay change):**
+- Bot clears 009·1–5 in 281 / 599 / 562 / 428 / 608 frames, the same as before.
+- Validator: 10 levels, 50 stages, 0 errors, 0 warnings.
+- `--level=009`: 399 tests, 7091 checks, 0 failed.
+- Hop-window sweeps (bot take-off x, before → after):
+  - 009·1 Last: 972–1002 → 972–1002 (with the notch; on a flat floor it would shrink to 980–990, about 3 f).
+  - 009·5 Lintel: 984–1072 → 986–1058, still above the D5 floor.
+- **009·2 R (owner to review):** tiny Nib can now hop the 18 pt dome from x ≈ 924–932 (≈ 2 f) and still clear
+  the last gap. The bot also found a shortcut that **already existed in the accepted 1d0f4c2 version**, also
+  370 frames: touch R, walk on, and jump the last gap. That shortcut is easier than the new hop, so the change
+  adds no easier route. Nothing was changed for either.
+
+**Tests:**
+- `test_body_dome_look_is_the_reference_mound`: fixed 30 × 18 for any trigger size, centred, foot anchor for floor
+  and ceiling, and tier sizes.
+- `test_body_dome_level_009_trigger_is_the_mound`: every 009 trigger is 30 × 18, equals the visual, and its foot
+  rests on terrain.
+- `test_body_dome_changes_nib_only_on_contact`: 1 pt from the foot leaves Nib unchanged; touching the foot fires
+  the dome.
+- `test_body_dome_level_009_orientation` (unchanged).
+
+**Device:**
+- QA-app screenshots of the new build:
+  - `docs/screenshots/phase-4-2/dome_look/oppo_009-{1..5}_domes_30x18.png`.
+  - Our-game crops, 1d0f4c2 against the fix at ×3: `cmp_009-1_floor_1d0f4c2_vs_30x18.png` and
+    `cmp_009-1_ceiling_1d0f4c2_vs_30x18.png`.
+- The three-way comparisons (original | 1d0f4c2 | fix) contain pixels from the original game, so they stay on the
+  office machine, outside the repository: `~/ld2-dome-compare-20261216/` (`floor_…`, `ceiling_…`, `full_…`).
+- Release APK rebuilt and signed (cert `778994c6…`), then installed with `adb install -r`: Success. The main menu
+  still shows the owner's progress (CONTINUE · LV 009, 8 / 200).
 
 ## Gameplay Review Gate
 

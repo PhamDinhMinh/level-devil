@@ -714,7 +714,7 @@ Room note: the floor top is y 528, stepping down to 576 after the pit.
 | R3 | A ceiling dome shrinks Nib very small: a pit's spikes go away and Nib fits under a column | `body_dome` TINY (ceiling, x 528, reached by tall Nib's jump only); `hidden_spikes` "PitSp" (inverse, retract) `fire_with` the dome; "Column" (x 816–912) with a 12 pt slit | — | RETAINED |
 | A1 | — | PitSp `wait` 1.5 s, rise again | Drop past the step-down at once | ADDED |
 | A2 | — | `moving_block` "Column" (terrain look), zone under it | Comes down 12 pt 0.6 s after tiny Nib enters (96 pt at 244 pt/s = 0.4 s; review fix: 0.5 s left 3.6 f, under the 5 f hard floor; 0.6 s leaves 9.6 f, the D4 floor is 7 f) | ADDED |
-| R4 | A last floor dome would grow Nib from floor to ceiling into a spike block, so hop it | `body_dome` (`custom_scale` ×(1, 8)) under the spiked "Block" | Tiny's hop (≈ 34) clears the 24 pt dome | RETAINED |
+| R4 | A last floor dome would grow Nib from floor to ceiling into a spike block, so hop it | `body_dome` (`custom_scale` ×(1, 8)) under the spiked "Block" | Tiny's hop (≈ 34) clears the dome. Since 2026-12-16 the 30 × 18 dome sits in a 30 × 12 floor notch (6 pt above the floor), so the take-off window stays x 972–1002, as before | RETAINED |
 
 **Timing equivalence:** delay 0.6 s and ≈ 45 pt/s as measured.
 **Why ours is harder:** the tiny phase is timed twice.
@@ -744,7 +744,7 @@ art.
 |---|---|---|---|---|
 | R1 | Grow, then hit a ceiling dome and shrink to tiny | `body_dome` TALL (floor, x 120) → tall head meets `body_dome` TINY (ceiling, x 216, bottom 468) | Tall at ≈ 0.9 s, tiny at ≈ 1.2 s | RETAINED |
 | R2 | The shrink opens a hole by the start (death if waiting) and raises a platform across the pit, with gaps at both ends | `collapsing_floor` "Hole" (x 192–288, under the ceiling dome) + `moving_block` "Platform" (x 336–864, stone, rises 48 pt in 0.3 s), both `fire_with` the tiny form, the hole `chain_delay` 0.3 (review fix: the hole began at x 168 and the platform had no rise time, so tiny Nib could not escape) | Gaps of 48 pt at both ends. Tiny walks right and jumps at the hole's edge onto the rising platform (take-off window ≈ 6–8 f, D6) | RETAINED |
-| R3 | Tiny Nib jumps very low, and the far dome cannot be avoided | `body_dome` "R" (48 pt tall, x 960) | Tiny's hop (≈ 34) cannot clear it | RETAINED |
+| R3 | Tiny Nib jumps very low, and the far dome cannot be avoided | `body_dome` "R" (x 957–987, 30 × 18 since 2026-12-16; was 48 × 48) | Was: tiny's hop (≈ 34) cannot clear 48 pt. Now a tiny hop from x ≈ 924–932 (≈ 2 f) clears it; see "Dome trigger 30 × 18" below | RETAINED |
 | R4 | The far dome makes Nib large; cross back over the platform while large | R = TALL, under the "Hood" (x 912–1032) with spikes, clearance 60 | Tall Nib under the hood dies: retreat left onto the platform during the 0.6 s delay | RETAINED |
 | R5 | An uncued timed revert to normal at ≈ 1.3 s; a normal jump clears the last gap | R `revert_after` 1.3; last gap x 1080–1152 (72 pt) | No cue (as in the reference) | RETAINED |
 | A1 | — | `collapse_wave` on the platform from its left end at 200 pt/s, `fire_with` R's `form_reverted` | Nib cannot wait far left; walk right as soon as the body is normal | ADDED |
@@ -764,9 +764,9 @@ state cue, not a route hint. The research flagged the blind deaths as this stage
 4. When Nib is normal again, run right under the hood and jump the last gap from its end.
 
 **Skip check:**
-- Tiny Nib cannot pass the far dome.
+- Tiny Nib can pass the far dome only with a ≈ 2 f hop (since the 30 × 18 trigger, 2026-12-16). The walk-through shortcut found then already existed (see "Dome trigger 30 × 18").
 - Tall Nib cannot stand under the hood.
-- The last gap needs a normal jump (tiny's reach is 6 pt short).
+- The last gap needs a normal jump (tiny's reach is 6 pt short). **Correction 2026-12-16:** bot traces show tiny can clear it (take-off x ≈ 1075, landing x ≈ 1160).
 
 **Visual Trap Consistency:** all domes alike; the platform is honest stone (the reference shows it as an object);
 the hole and the take-off edge are terrain.
@@ -1404,7 +1404,7 @@ and no hint was added. Every dome has the one dome look; the form is never shown
 | 009·1 R4 | The last dome grows Nib into a spiked block: hop it | `Last` ×(1, 8), 24 × 12 at x 1020, `crush`; block bottom 500 + `BlockSp` | hop window ≈ 7 f |
 | 009·2 R1 | Grow, then the tall head meets a ceiling dome and shrinks | `Grow` TALL (x 108) → `Shrink` TINY (bottom 468) | tall ≈ 0.9 s, tiny ≈ 1.2 s |
 | 009·2 R2 | The shrink opens a hole by the start and raises the platform | `Hole` (x 192–288, +0.3 s) + `Platform` rising `fire_with` Shrink `form_applied` | 48 pt gaps both ends; take-off ≈ 8 f |
-| 009·2 R3 | Tiny cannot pass the far dome | `R` 48 pt tall (x 948) | tiny hop ≈ 34 |
+| 009·2 R3 | Tiny cannot pass the far dome | `R` 30 × 18 (x 957) since 2026-12-16, was 48 pt tall (x 948) | tiny hop ≈ 34 clears 18 pt with a ≈ 2 f take-off |
 | 009·2 R4 | The far dome makes Nib tall under the spiked hood: back off | `R` TALL, delay 0.6, `crush`; hood x 912–1032 bottom 468 + `HoodSp` | — |
 | 009·2 R5 | An uncued revert 1.3 s later; a normal jump clears the last gap | `R` `revert_after` 1.3; gap x 1080–1152 | no cue |
 | 009·3 R1 | An upper dome makes Nib thin for the 18 pt shaft | `Thin` (x 744), shaft x 510–528 beside the full-height divider | — |
@@ -1570,3 +1570,32 @@ points.
 - 010·4: a pause on the lip falls; a 7th bounce falls into the pit;
 - 010·5: holding right walks the door into the gap; no jump at `Late` or at the pit breaks the door; jumping
   before `Late` pops lands the door on it.
+
+### Dome trigger 30 × 18 (owner decision, 2026-12-16)
+
+The owner rejected the stretched dome look (1d0f4c2: too big) and chose **trigger = the visible 30 × 18 mound** for every
+dome. This is a gameplay change; the geometry moved so that each dome is reached exactly as before:
+
+| Stage · dome | Trigger before → after | Geometry change | Kept |
+|---|---|---|---|
+| 009·1 Grow | (144, 504, 48, 24) → (153, 510, 30, 18) | — | centre x 168 |
+| 009·1 Shrink (ceiling) | (504, 372, 96, 48) → (537, 402, 30, 18) | `Ceil2` bottom 372 → 402 | dome bottom 420: normal jump still 12 pt short |
+| 009·1 Last | (1020, 564, 24, 12) → (1017, 570, 30, 18) | 30 × 12 notch in `Lower` (x 1017–1047, floor 588) | hop window x 972–1002 (bot sweep, same as before; on the floor it fell to 980–990) |
+| 009·2 Grow | (108, 504, 48, 24) → (117, 510, 30, 18) | — | — |
+| 009·2 Shrink (ceiling) | (192, 420, 48, 48) → (201, 450, 30, 18) | `CeilC` bottom 420 → 450 | dome bottom 468; tall Nib (72) fits under 450 |
+| 009·2 R | (948, 480, 48, 48) → (957, 510, 30, 18) | — | see below |
+| 009·3 Thin / Wide | (744, 264) / (872, 552) 48 × 24 → (753, 270) / (881, 558) 30 × 18 | — | — |
+| 009·4 Grow | (168, 552, 48, 24) → (177, 558, 30, 18) | — | — |
+| 009·5 Tiny | (168, 264, 48, 24) → (177, 270, 30, 18) | — | — |
+| 009·5 Flat (ceiling) | (384, 490, 96, 48) → (417, 520, 30, 18) | `Stal` bottom 490 → 520 | dome bottom 538: tiny's jump reaches it, standing normal Nib clears it by 2 pt |
+| 009·5 Lintel | (1092, 276, 24, 12) → (1089, 270, 30, 18) | — | hop window x 986–1058 (was 984–1072); still above the D5 floor |
+
+**009·2 R:** with 18 pt height a tiny hop from x ≈ 924–932 (≈ 2 f) clears R, and tiny can then clear the last gap,
+so R can be skipped with a precise hop. The bot also found a shortcut that **already existed in the accepted
+version** (same 370 frames on the 1d0f4c2 geometry): touch R, walk on through it, step onto `Takeoff` and jump
+the gap once TALL's jump multiplier applies, so there is no back-off and no platform wave. That shortcut is easier
+than the new hop, so the change adds no easier route. Both are reported to the owner for the 009 replay; nothing
+was changed for them (gameplay was accepted).
+
+Checks: bot clears 009·1–5 (frames 281 / 599 / 562 / 428 / 608, unchanged); validator 0 / 0; `--level=009`
+399 tests, 0 failed (Suite 30 39 / 39, Suite 27 7 / 7).

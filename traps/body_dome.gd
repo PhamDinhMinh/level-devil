@@ -156,16 +156,18 @@ func trigger_rects() -> Array[Rect2]:
 	return [Rect2(dome_rect.position + position, dome_rect.size)]
 
 
-## Dome look (reference L9, re-drawn 2026-12-16 from the OPPO capture of the original): a solid stepped
-## mound in the terrain colours, one look for every form (the form is not shown — Visual Trap
-## Consistency, no answer-revealing hint). The reference mound is 10 × 6 art px (3 pt each): a 10-wide
-## 1-high foot, an 8-wide 4-high body and a 6-wide 1-high cap. It is stretched to fill `dome_rect`
-## exactly (the trigger is the visible shape's box, as before) and snapped to the 3 pt art grid.
-## Up-facing steps get a 3 pt surface strip like a terrain top; a dome hanging from a ceiling is the
-## same mound flipped, with the 3 pt dark edge of a ceiling bottom. VISUAL ONLY: no collision.
+## Dome look (reference L9, measured 2026-12-16 on the OPPO capture of the original): a solid stepped
+## mound in the terrain colours, one look for every form (the form is not shown: Visual Trap
+## Consistency, no answer-revealing hint). The reference mound is 10 × 6 art px (3 pt each) = 30 × 18 pt:
+## a 10 × 1 foot, an 8 × 4 body and a 6 × 1 cap. The size is FIXED (never stretched to the trigger):
+## `visual_rect()` centres it on `rect` (the trigger) and anchors the foot to the rect's floor side, or
+## its ceiling side for a hanging dome (measured on the reference: the exact vertical flip).
+## Up-facing steps get a 3 pt surface strip like a terrain top; a hanging dome gets the 3 pt dark edge
+## of a ceiling bottom. VISUAL ONLY: no collision; the trigger stays `dome_rect`.
 class _DomeVisual extends Node2D:
 	const ART := 3.0
-	var rect := Rect2()
+	const SIZE := Vector2(30, 18)   ## 10 × 6 art px, measured on the reference.
+	var rect := Rect2()   ## The trigger rect (anchor only; the look never stretches to it).
 	var hang := false     ## Ceiling dome (found once at load: solid above, none below).
 
 	func _ready() -> void:
@@ -185,32 +187,31 @@ class _DomeVisual extends Node2D:
 				return true
 		return false
 
-	static func snap(v: float) -> float:
-		return maxf(ART, roundf(v / ART) * ART)
+	## The fixed 30 × 18 box: centred on the trigger, foot on its floor side (top side if hanging).
+	static func visual_rect(r: Rect2, hanging: bool) -> Rect2:
+		var x := r.get_center().x - SIZE.x / 2.0
+		var y := r.position.y if hanging else r.end.y - SIZE.y
+		return Rect2(Vector2(x, y), SIZE)
 
-	## The three tiers as rects in a "floor" frame (y down from the rect top), foot last.
-	static func tiers(r: Rect2) -> Array[Rect2]:
-		var w := r.size.x
-		var h := r.size.y
-		var t := snap(h / 6.0)
-		var body_h := maxf(ART, h - 2.0 * t)
-		var in1 := minf(snap(w * 0.1), w / 2.0 - ART)
-		var in2 := minf(maxf(snap(w * 0.2), in1 + ART), w / 2.0 - ART)
-		return [Rect2(r.position.x + in2, r.position.y, w - 2.0 * in2, t),
-			Rect2(r.position.x + in1, r.position.y + t, w - 2.0 * in1, body_h),
-			Rect2(r.position.x, r.position.y + t + body_h, w, h - t - body_h)]
+	## The three tiers in a "floor" frame (cap first, foot last): 6 × 1, 8 × 4, 10 × 1 art px.
+	static func tiers(v: Rect2) -> Array[Rect2]:
+		var p := v.position
+		return [Rect2(p + Vector2(2, 0) * ART, Vector2(6, 1) * ART),
+			Rect2(p + Vector2(1, 1) * ART, Vector2(8, 4) * ART),
+			Rect2(p + Vector2(0, 5) * ART, Vector2(10, 1) * ART)]
 
-	func _flip(q: Rect2) -> Rect2:
-		return Rect2(q.position.x, rect.position.y + rect.end.y - q.end.y, q.size.x, q.size.y)
+	func _flip(q: Rect2, v: Rect2) -> Rect2:
+		return Rect2(q.position.x, v.position.y + v.end.y - q.end.y, q.size.x, q.size.y)
 
 	func _draw() -> void:
 		var sm := SunsetMint.active()
 		var body: Color = SunsetMint.BODY if sm else UiTheme.C.gp_terrain
 		var lip: Color = (SunsetMint.EDGE if hang else SunsetMint.SURFACE) if sm \
 			else (UiTheme.C.gp_terrain_edge if hang else UiTheme.C.gp_terrain_light)
-		var ts := tiers(rect)
+		var v := visual_rect(rect, hang)
+		var ts := tiers(v)
 		for q in ts:
-			draw_rect(_flip(q) if hang else q, body)
+			draw_rect(_flip(q, v) if hang else q, body)
 		# 3 pt strip on every outward step face: the cap, then each tier's shoulders beside the one above.
 		var strips: Array[Rect2] = [Rect2(ts[0].position, Vector2(ts[0].size.x, ART))]
 		for k in [1, 2]:
@@ -220,4 +221,4 @@ class _DomeVisual extends Node2D:
 			strips.append(Rect2(up.end.x, lo.position.y, lo.end.x - up.end.x, ART))
 		for q in strips:
 			if q.size.x > 0.0:
-				draw_rect(_flip(q) if hang else q, lip)
+				draw_rect(_flip(q, v) if hang else q, lip)

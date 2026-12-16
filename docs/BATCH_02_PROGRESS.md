@@ -55,6 +55,14 @@ Then **stop at the Gameplay Review Gate**: the owner plays all 25 stages. No mer
 
 ## Handoff (2026-12-16: at the Gameplay Review Gate)
 
+**Update 2026-12-16, dome size:** the owner rejected the stretched dome (1d0f4c2: too big). The dome is now a fixed
+30 × 18 pt mound, measured on the original for both floor and ceiling domes, and **trigger = mound** by the owner's
+choice. That is a gameplay change for Level 009. The geometry moved so each dome is reached as before (QA report,
+"Dome look"; mapping, "Dome trigger 30 × 18"). **The owner must replay Level 009.** Open point for that replay:
+009·2 R can be hopped by tiny with a precise ≈ 2 f take-off, and an easier walk-through shortcut already existed in
+the accepted version. Pencil boards 49 and 60.9 are synced; the `.pen` waits for the owner's Cmd+S, then gets its
+own commit.
+
 **Update 2026-12-16 afternoon:** the owner played Level 006–010 and **accepted the gameplay**. Their one request,
 a cleaner size-dome look from the original, is done (visual only; see "Dome look" in the QA report) and installed
 on the OPPO for the owner's visual check. Still no merge to `main` and no Level 011+.

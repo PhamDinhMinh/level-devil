@@ -25,7 +25,7 @@ solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(528,
 
 [node name="Thin" type="Node2D" parent="."]
 script = ExtResource("3")
-dome_rect = Rect2(744, 264, 48, 24)
+dome_rect = Rect2(753, 270, 30, 18)
 form = 2
 delay = 0.3
 grow_time = 0.3
@@ -74,7 +74,7 @@ trap_id = &"l009_s03_edge"
 
 [node name="Wide" type="Node2D" parent="."]
 script = ExtResource("3")
-dome_rect = Rect2(872, 552, 48, 24)
+dome_rect = Rect2(881, 558, 30, 18)
 form = 3
 delay = 0.1
 grow_time = 0.9

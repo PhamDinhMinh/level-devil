@@ -21,11 +21,11 @@ main_floor_y = 288
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 288, 292, 48), Rect2(48, 336, 192, 384), Rect2(360, 0, 48, 336), Rect2(408, 288, 232, 48), Rect2(684, 288, 564, 48), Rect2(384, 336, 96, 154), Rect2(240, 576, 410, 144), Rect2(674, 576, 46, 144), Rect2(650, 594, 24, 126), Rect2(720, 336, 528, 384), Rect2(1056, 0, 96, 176)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 288, 292, 48), Rect2(48, 336, 192, 384), Rect2(360, 0, 48, 336), Rect2(408, 288, 232, 48), Rect2(684, 288, 564, 48), Rect2(384, 336, 96, 184), Rect2(240, 576, 410, 144), Rect2(674, 576, 46, 144), Rect2(650, 594, 24, 126), Rect2(720, 336, 528, 384), Rect2(1056, 0, 96, 176)])
 
 [node name="Tiny" type="Node2D" parent="."]
 script = ExtResource("3")
-dome_rect = Rect2(168, 264, 48, 24)
+dome_rect = Rect2(177, 270, 30, 18)
 form = 1
 delay = 0
 grow_time = 0.6
@@ -48,7 +48,7 @@ trap_id = &"l009_s05_holep"
 
 [node name="Flat" type="Node2D" parent="."]
 script = ExtResource("3")
-dome_rect = Rect2(384, 490, 96, 48)
+dome_rect = Rect2(417, 520, 30, 18)
 form = 4
 delay = 0.2
 grow_time = 2.8
@@ -115,7 +115,7 @@ trap_id = &"l009_s05_shaft"
 
 [node name="Lintel" type="Node2D" parent="."]
 script = ExtResource("3")
-dome_rect = Rect2(1092, 276, 24, 12)
+dome_rect = Rect2(1089, 270, 30, 18)
 form = 6
 delay = 0
 grow_time = 0.4

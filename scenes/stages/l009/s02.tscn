@@ -20,7 +20,7 @@ main_floor_y = 528
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 528, 144, 192), Rect2(168, 0, 96, 420), Rect2(288, 672, 624, 48), Rect2(912, 528, 120, 192), Rect2(912, 0, 120, 468), Rect2(1080, 672, 72, 48), Rect2(1152, 528, 96, 192)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 528, 144, 192), Rect2(168, 0, 96, 450), Rect2(288, 672, 624, 48), Rect2(912, 528, 120, 192), Rect2(912, 0, 120, 468), Rect2(1080, 672, 72, 48), Rect2(1152, 528, 96, 192)])
 
 [node name="PitSp" type="Node2D" parent="."]
 position = Vector2(288, 657)
@@ -45,7 +45,7 @@ visual_hazard = true
 
 [node name="Grow" type="Node2D" parent="."]
 script = ExtResource("4")
-dome_rect = Rect2(108, 504, 48, 24)
+dome_rect = Rect2(117, 510, 30, 18)
 form = 0
 delay = 0.3
 grow_time = 0.6
@@ -53,7 +53,7 @@ trap_id = &"l009_s02_grow"
 
 [node name="Shrink" type="Node2D" parent="."]
 script = ExtResource("4")
-dome_rect = Rect2(192, 420, 48, 48)
+dome_rect = Rect2(201, 450, 30, 18)
 form = 1
 delay = 0
 grow_time = 0.3
@@ -85,7 +85,7 @@ trap_id = &"l009_s02_platform"
 
 [node name="R" type="Node2D" parent="."]
 script = ExtResource("4")
-dome_rect = Rect2(948, 480, 48, 48)
+dome_rect = Rect2(957, 510, 30, 18)
 form = 0
 delay = 0.6
 grow_time = 0.6
