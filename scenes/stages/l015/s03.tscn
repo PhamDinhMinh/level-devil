@@ -1,0 +1,107 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l015_s03"
+spawn_point = Vector2(48, 480)
+kill_y = 2000
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+wrap_room = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 384), Rect2(0, 528, 48, 192), Rect2(0, 384, 288, 48), Rect2(240, 432, 48, 48), Rect2(0, 480, 288, 48), Rect2(1248, 0, 48, 432), Rect2(1248, 528, 48, 192), Rect2(432, 480, 96, 48), Rect2(672, 480, 96, 48), Rect2(912, 480, 96, 48), Rect2(1152, 480, 144, 48)])
+
+[node name="Plug" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(96, 432, 48, 48)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, 48),
+"time": 0.57
+}])
+trigger_rect = Rect2(504, 48, 24, 432)
+zone_require = 2
+zone_dir = -1
+behind_terrain = true
+trap_id = &"l015_s03_plug"
+
+[node name="B2Teeth" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(672, 465)
+count = 4
+tall = true
+visual_hazard = true
+up_time = -1
+reveal_on_fire = true
+pop_time = 0.017
+fire_with = NodePath("../Plug")
+chain_delay = 0.1
+trap_id = &"l015_s03_b2teeth"
+
+[node name="B3Teeth" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(912, 465)
+count = 4
+tall = true
+visual_hazard = true
+up_time = -1
+reveal_on_fire = true
+pop_time = 0.017
+fire_with = NodePath("../Plug")
+chain_delay = 0.1
+trap_id = &"l015_s03_b3teeth"
+
+[node name="B4Teeth" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(1152, 465)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+reveal_on_fire = true
+pop_time = 0.017
+fire_with = NodePath("../Plug")
+chain_delay = 0.1
+trap_id = &"l015_s03_b4teeth"
+
+[node name="Bar" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(240, 720, 288, 48)
+stone = true
+steps = Array[Dictionary]([{
+"to": Vector2(0, -144),
+"time": 0.22
+}])
+trigger_rect = Rect2(288, 528, 144, 192)
+spiked = true
+crush = true
+trap_id = &"l015_s03_bar"
+
+[node name="SafeTeeth" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(1200, 465)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+reveal_on_fire = true
+pop_time = 0.017
+trigger_rect = Rect2(1152, 432, 144, 48)
+zone_require = 4
+trigger_delay = 0.3
+armed_by = NodePath("../Plug")
+trap_id = &"l015_s03_safeteeth"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(192, 480)
+script = ExtResource("5")

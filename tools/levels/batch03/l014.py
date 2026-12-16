@@ -1,0 +1,583 @@
+# Level 014 · Physics Swap (D4–D5). Phase 4.3 Batch 03. DRAFT (pre Design Gate): not for production; every
+# stage waits for the owner's review and the phone checks listed in "decisions".
+# Reference: reference L14, measured in docs/research/batch03_l14_measured.md (movement §B, stages §C, engine §D).
+# Reference-room world coords (room 1296 × 720, view x 8–1288), P-S2 (baseline_physics), Sunset Mint.
+# Helpers injected by build_batch01.py: ground, walls, ref_props, spikes_up, spikes_down, v, r, Path, Sn, saw.
+#
+# The reference verb is the ordinary run-and-jump; what changes is the PHYSICS, per stage (§B):
+#   014·1 P-S2 as measured (walk 246, gravity 2 350–2 700, jump ≈ 57–66 pt: our 244 / 2 596 / 60);
+#   014·2 low gravity 400 pt/s², fall cap 150, jump rise ≈ 206 (v0 406);
+#   014·3 walk changes at floor buttons: 244 → 89 → 500 → 91 pt/s (jump as P-S2);
+#   014·4 walk 594, constant fall 54 pt/s (the reference never jumped: our P-S2 jump kept);
+#   014·5 heavy gravity 4 800, fall cap 900, walk 234, jump rise ≈ 18 pt (v0 420, see 014·5).
+# Engine (Phase 4.3, done for L14; no engine file is changed by this spec):
+#   gap 1  ControlRule phys_run_speed / phys_gravity / phys_max_fall / phys_jump_velocity (per-stage physics);
+#   gap 2  ControlRule fire_run_speed (a zone-fired speed change: the 014·3 floor buttons);
+#   gap 3  pressed-button look: a non-solid moving_block hump that sinks 6 pt (solid = false), no new art;
+#   gap 4  moving_block solid = false (014·2 fake plate D);
+#   gap 5  moving_block "size" step (014·2 plate E shrinks from both ends about its centre);
+#   also   saw_blade "radius" steps (014·4 growing / shrinking saw), Stage kill_top_y (014·5 lift out the top).
+# ENGINE GAP left (014·2): a solid = false moving_block still pushes / lifts Nib (manual _push); see 014·2.
+# Button presses use "snap" steps: a non-solid button that tweens down pushes (crushes) the Nib standing on it.
+# Conversion: play px ≈ our pt (§0). Our Nib collider is 24 pt wide (the reference Nib ≈ 14 play): gaps that must
+# NOT be crossable (014·5 stairs and pillars) keep the reference's gap / Nib-width ratio, not its raw width.
+
+LEVEL = {
+    "name": "Physics Swap",
+    "reference": "reference L14",
+    "goal": "Same run and jump, different physics in every stage: floaty, slow, fast, sinking, heavy.",
+    "tags": ["controls", "spikes", "saw", "relocate", "timing"],
+}
+
+KILL_Y = 780.0
+KILL_TOP = -60.0
+NO_ZONE = r(0, 0, 0, 0)
+PRESS = [{"to": v(0, 6), "snap": True}]      # a pressed button sinks 6 pt (snap: never pushes Nib)
+
+
+def props(**kw):
+    p = ref_props(576.0)
+    p.update(kw)
+    return p
+
+
+def block(name, rect, steps=None, **kw):
+    """A terrain-look moving block (VTC: drawn as terrain at rest)."""
+    p = {"script": "moving_block", "block_rect": rect, "stone": False}
+    if steps:
+        p["steps"] = steps
+    p.update(kw)
+    return ("trap", name, p)
+
+
+def pop_spikes(name, x, base, n, **kw):
+    """A hidden 15 pt row flush under the surface `base`; pops in 2 frames and stays up once fired."""
+    p = {"script": "hidden_spikes", "spikes_pos": v(x, base - 15.0), "count": n, "tall": True,
+         "visual_hazard": True, "up_time": -1.0, "reveal_on_fire": True, "pop_time": 0.07}
+    p.update(kw)
+    return ("trap", name, p)
+
+
+def rule(name, **kw):
+    """A ControlRule (per-stage physics base, or a fired change with apply_base False)."""
+    p = {"script": "control_rule", "show_cue": False}
+    p.update(kw)
+    return ("trap", name, p)
+
+
+# ================================================================================================
+# 014·1 Spike Corridor — R1 physics = P-S2 (measured walk 246, jump 57–66, gravity 2 350–2 700); R2 two floors:
+# floor and a shelf above it, the door at the shelf's left end; R3 floor spikes pop 117 pt ahead of Nib;
+# R4 a spring at the floor's right end throws Nib up through the gap right of the shelf; R5 shelf spikes pop
+# 112 pt ahead of a Nib walking left; R6 just past them the shelf erodes into a hole over the floor spikes;
+# R7 spikes pop in front of the door (80 pt ahead); R8 the door is entered in the air.
+# A1 a second floor strip pops before the spring when Nib lands past the first; A2 the shelf's right end, where
+# the spring throw lands, has teeth that pop 0.25 s after the landing.
+# ================================================================================================
+S1_SOLUTION = ["grounded", "dir r", "to 538", "jump 30", "grounded", "to 920", "jump 30", "grounded",
+               "to 1130", "jump 30", "aim 1212", "aim 1100", "dir l", "to 800", "jump 30", "grounded",
+               "wait 2", "to 656", "jump 30", "grounded", "to 222", "jump 30", "clear 240"]
+S1 = {
+    "spawn": v(96, 576), "kill_y": KILL_Y, "props": props(),
+    "solids": walls() + [r(48, 0, 1200, 48), ground(48, 1200), r(48, 432, 528, 48), r(624, 432, 528, 48)],
+    "nodes": [
+        pop_spikes("FloorSpikes", 576, 576, 2, trigger_rect=r(447, 528, 12, 48)),
+        pop_spikes("FloorSpikes2", 960, 576, 2, trigger_rect=r(624, 552, 240, 24), zone_require="landed"),
+        ("trap", "Spring", {"script": "spring_trap", "pad_pos": v(1212, 576)}),
+        pop_spikes("LandTeeth", 1056, 432, 4, trigger_rect=r(1056, 408, 96, 24), zone_require="landed",
+                   trigger_delay=0.25),
+        pop_spikes("ShelfSpikes", 720, 432, 2, trigger_rect=r(800, 396, 80, 36), zone_require="grounded",
+                   zone_dir=-1),
+        ("trap", "Hole", {"script": "collapsing_floor", "segment_rect": r(576, 432, 48, 48),
+                          "trigger_rect": r(636, 396, 48, 36), "shake_time": 0.1,
+                          "zone_require": "grounded", "zone_dir": -1}),
+        pop_spikes("DoorSpikes", 144, 432, 2, trigger_rect=r(232, 396, 40, 36), zone_dir=-1),
+        ("exit", "Exit", {"position": v(108, 432), "enter_airborne": True}),
+    ],
+    "def": {
+        "difficulty": 4,
+        "goal": "Every strip of floor can grow teeth: jump them as they pop, ride the spring up and walk the shelf home.",
+        "mechanic": "hidden_spikes",
+        "tags": ["spikes", "hidden", "spring", "two_tier", "keep_moving", "first_contact"],
+        "par": 12.0, "deaths": (3, 6), "naive_dies": True,
+        "solution": S1_SOLUTION,
+    },
+    "name": "Spike Corridor",
+    "map": [
+        ("R1", "Physics: the normal run and jump (measured walk 246, jump 57–66 pt, gravity 2 350–2 700 = P-S2)",
+         ["@stage.baseline_physics"], "RETAINED"),
+        ("R2", "Two floors: the floor and a shelf over it, the door at the shelf's left end, a gap right of it",
+         ["@terrain", "@exit"], "RETAINED"),
+        ("R3", "Floor spikes (2 teeth) pop in 2 frames when Nib on the floor is 117 pt before them",
+         ["FloorSpikes"], "RETAINED"),
+        ("R4", "A spring at the floor's right end throws Nib up through the gap to shelf height",
+         ["Spring"], "RETAINED"),
+        ("R5", "Shelf spikes pop when Nib walking left on the shelf is 112 pt before them", ["ShelfSpikes"],
+         "RETAINED"),
+        ("R6", "Just past the shelf spikes the shelf erodes into a 48 pt hole over the floor spikes (≤ 0.13 s)",
+         ["Hole"], "RETAINED"),
+        ("R7", "Spikes pop right in front of the door when Nib walking left is 80 pt before them",
+         ["DoorSpikes"], "RETAINED"),
+        ("R8", "The door is entered in the air (the jump over the door spikes)", ["@exit"], "RETAINED"),
+        ("A1", "A second floor strip pops before the spring when Nib lands past the first strip",
+         ["FloorSpikes2"], "ADDED"),
+        ("A2", "The shelf's right end, where the spring throw lands, grows teeth 0.25 s after the landing",
+         ["LandTeeth"], "ADDED"),
+    ],
+    "wrong": [
+        ("walk the floor", ["dir r", "to 700"], ["FloorSpikes"]),
+        ("walk on after the first strip", ["grounded", "dir r", "to 538", "jump 30", "grounded", "to 1100"],
+         ["FloorSpikes2"]),
+        ("stand where the spring lands", S1_SOLUTION[:12] + ["dir 0", "grounded", "wait 40"], ["LandTeeth"]),
+        ("walk the shelf", S1_SOLUTION[:12] + ["dir l", "to 600"], ["ShelfSpikes"]),
+        ("step into the hole", S1_SOLUTION[:16] + ["dir 0", "wait 20", "to 606", "dir 0", "wait 60"],
+         ["Hole", "FloorSpikes"]),
+        ("walk into the door", S1_SOLUTION[:20] + ["to 110"], ["DoorSpikes"]),
+    ],
+    "why": "Same two floors and four pop-up surprises; a second floor strip and a biting landing spot add two jumps.",
+    "decisions": [
+        "Physics: the measured S1 numbers equal P-S2 (walk 246 vs 244, jump ≈ 60): no ControlRule",
+        "Hole: collapsing_floor with a 0.1 s wait (the reference erodes open in 0.13 s), fired 60 pt right of it",
+        "Shelf 48 pt thick over a 96 pt floor corridor (ref 46 / 97): a floor jump grazes the shelf, as in the "
+        "reference",
+        "Feasibility probe: stuck=2 are bot-script desyncs (the probe's run-on misses the timed hole), not a "
+        "softlock: traced, both clear after a 2 s pause",
+    ],
+}
+
+# ================================================================================================
+# 014·2 Rising Plates — R1 low gravity: 400 pt/s², fall cap 150, jump rise 206 (v0 406); R2 no floor (open
+# bottom); start ledge left, door ledge high on the right wall; R3 a spike block stands out of the bottom edge, its
+# teeth pop when Nib in the air passes x 448; R4 pillar A rises 0.5 s later at 285 pt/s (a real landing);
+# R5 pillar B rises 1.0 s after A (the "bridge" over the spike block); R6 both sink at 77 pt/s when Nib passes
+# x 560–600; R7 lift C rises 1.8 s after the sink at 92 pt/s to y 192 (carries Nib up); R8 three saws drop from
+# the ceiling onto C at 151 pt/s when C's top passes y 251; R9 plate D rises 1.45 s after the saws at 91 pt/s to
+# the ceiling: it is NOT solid; R10 plate E rises 2.0 s after D at 92 pt/s to y 264 and shrinks from both ends
+# (86 pt/s a side) from y 304: jump to the door ledge before it is gone.
+# A1 the door ledge's front module drops 0.2 s after a landing on it (walk on or jump into the door).
+# ================================================================================================
+S2_PHYS = {"phys_gravity": 400.0, "phys_max_fall": 150.0, "phys_jump_velocity": -406.0}
+S2_LOW = 720.0                                       # plates wait just under the bottom edge
+S2_SINK = r(560, 0, 40, 720)                          # R6 line (hold zone of A and B)
+S2_C_T = 5.1                                          # C's top at y 251: (720 − 251) / 92
+S2_TO_A = ["grounded", "dir r", "to 128", "jump 30", "to 456", "dir 0", "grounded"]
+S2_TO_C = ["wait 8", "dir r", "jump 30", "wait 22", "dir l", "to 330", "dir 0", "grounded"]
+S2_SOLUTION = S2_TO_A + S2_TO_C + ["to 370", "dir 0", "wait 240", "dir r", "jump 30", "to 1030", "dir 0",
+                                   "grounded", "wait 200", "dir r", "jump 30", "to 1180", "clear 240"]
+S2 = {
+    "spawn": v(84, 528), "kill_y": KILL_Y, "props": props(),
+    "solids": walls() + [r(48, 0, 1200, 48), r(48, 528, 96, 48), r(576, 576, 96, 144), r(1200, 144, 48, 48)],
+    "nodes": [
+        rule("Phys", **S2_PHYS),
+        pop_spikes("Teeth", 576, 576, 4, trigger_rect=r(448, 48, 24, 528), zone_require="airborne"),
+        block("PillarA", r(384, S2_LOW + 12, 96, 144),
+              [{"to": v(0, -144), "speed": 285.0}, {"hold": 0, "to": v(0, 0), "speed": 77.0, "hide": True}],
+              hold_triggers=[S2_SINK], fire_with=Path("../Teeth"), chain_delay=0.5),
+        block("PillarB", r(720, S2_LOW + 12, 96, 144),
+              [{"to": v(0, -144), "speed": 285.0}, {"hold": 0, "to": v(0, 0), "speed": 77.0, "hide": True}],
+              hold_triggers=[S2_SINK], fire_with=Path("../Teeth"), chain_delay=1.5),
+        block("LiftC", r(240, S2_LOW, 144, 48), [{"to": v(0, 192 - S2_LOW), "speed": 92.0}],
+              fire_with=Path("../PillarA"), fire_signal=Sn("step_started"), fire_count=2, chain_delay=1.8),
+    ] + [saw("Saw%d" % (i + 1), v(x, 70), 22.0, start_hidden=True,
+             steps=[{"to": v(x, 192 - 22), "speed": 151.0}],
+             fire_with=Path("../LiftC"), chain_delay=S2_C_T) for i, x in enumerate([264.0, 312.0, 360.0])] + [
+        block("PlateD", r(816, S2_LOW, 144, 48), [{"to": v(0, 48 - S2_LOW), "speed": 91.0}], solid=False,
+              fire_with=Path("../LiftC"), chain_delay=S2_C_T + 1.45),
+        block("PlateE", r(960, S2_LOW, 144, 48),
+              [{"to": v(0, 304 - S2_LOW), "speed": 92.0},
+               {"to": v(0, 264 - S2_LOW), "speed": 92.0, "size": v(0, 48), "size_time": 0.84, "hide": True}],
+              fire_with=Path("../LiftC"), chain_delay=S2_C_T + 3.45),
+        ("trap", "LedgeFront", {"script": "collapsing_floor", "segment_rect": r(1152, 144, 48, 48),
+                                "trigger_rect": r(1152, 120, 48, 24), "shake_time": 0.2}),
+        ("exit", "Exit", {"position": v(1224, 144), "enter_airborne": True}),
+    ],
+    "def": {
+        "difficulty": 5,
+        "goal": "Float across on platforms that rise from below; half of them lie: the bridge sinks, a plate is air, a lift brings saws.",
+        "mechanic": "moving_block",
+        "tags": ["controls", "relocate", "fake", "saw", "timing", "patience", "chain"],
+        "par": 22.0, "deaths": (5, 10), "naive_dies": True,
+        "solution": S2_SOLUTION,
+    },
+    "name": "Rising Plates",
+    "map": [
+        ("R1", "Low gravity: 400 pt/s², fall cap 150, jump rise 206 (measured 390–410, 150, 206)", ["Phys"],
+         "RETAINED"),
+        ("R2", "No floor (open bottom); start ledge left, door ledge high on the right wall", ["@terrain", "@exit"],
+         "RETAINED"),
+        ("R3", "A spike block stands out of the bottom edge; its teeth pop in 2 frames when Nib in the air "
+               "passes x 448", ["Teeth", "@terrain"], "RETAINED"),
+        ("R4", "Pillar A rises 0.5 s after the teeth at 285 pt/s: a real landing", ["PillarA"], "RETAINED"),
+        ("R5", "Pillar B rises 1.0 s after A at 285 pt/s, right of the spike block (looks like the bridge)",
+         ["PillarB"], "RETAINED"),
+        ("R6", "A and B sink at 77 pt/s when Nib passes x 560–600", ["PillarA", "PillarB"], "RETAINED"),
+        ("R7", "Lift C rises 1.8 s after the sink starts at 92 pt/s to y 192 and carries Nib up", ["LiftC"],
+         "RETAINED"),
+        ("R8", "Three saws (Ø 44) appear under the ceiling when C's top passes y 251 and drop onto C at 151 pt/s",
+         ["Saw1", "Saw2", "Saw3"], "RETAINED"),
+        ("R9", "Plate D rises 1.45 s after the saws at 91 pt/s to the ceiling: not solid", ["PlateD"], "RETAINED"),
+        ("R10", "Plate E rises 2.0 s after D at 92 pt/s to y 264; from y 304 it shrinks from both ends "
+                "(86 pt/s a side, gone in 0.84 s)", ["PlateE"], "RETAINED"),
+        ("A1", "The door ledge's front module drops 0.2 s after a landing on it", ["LedgeFront"], "ADDED"),
+    ],
+    "wrong": [
+        ("walk off the start ledge", ["dir r", "to 300"], []),
+        ("float straight right", ["grounded", "dir r", "to 128", "jump 30", "to 700", "wait 200"], ["Teeth"]),
+        ("jump to the bridge", S2_TO_A + ["wait 8", "dir r", "jump 30", "to 768", "dir 0", "wait 300"],
+         ["PillarA", "PillarB"]),
+        ("ride C to the top", S2_TO_A + S2_TO_C + ["to 330", "dir 0", "wait 600"], ["Saw2"]),
+        ("land on plate D", S2_SOLUTION[:20] + ["to 888", "dir 0", "wait 400"], ["PlateD"]),
+        ("wait on plate E", S2_SOLUTION[:24] + ["wait 400"], ["PlateE"]),
+        ("stop on the door ledge's front", S2_SOLUTION[:26] + ["to 1160", "dir 0", "wait 330"], ["LedgeFront"]),
+    ],
+    "why": "The same timed chain of rising plates in floaty gravity; the door ledge bites a slow landing.",
+    "decisions": [
+        "Timer chain as measured: teeth → A +0.5 → B +1.0; A/B sink on the x 560 line; C +1.8 after the sink; "
+        "saws when C's top passes y 251 (5.1 s of C's rise); D +1.45; E +2.0",
+        "UNKNOWN (phone check §E4): plate D never solid (ours: solid = false), E's end (ours: rises to y 264 and is "
+        "gone 0.84 s after it starts shrinking)",
+        "Jump: P-S2 has no variable jump (jump_cut 1), so the rise is always the measured 206",
+        "Engine: moving_block solid = false never pushes, carries or crushes (fixed 2026-12-16): Nib falls through "
+        "plate D as measured (the wrong route dies by the open bottom)",
+    ],
+}
+
+# ================================================================================================
+# 014·3 Speed Buttons — R1 three corridors (spawn ledge top left, door at the bottom right), a post hangs in
+# the middle of each with a floor button under it (Nib walks under, 48 pt clear); every life starts at the P-S2
+# walk; R2 button 1 sets the walk to 89 pt/s; R3 saw 1 (Ø 72) comes out of the right wall 0.4 s later and rolls
+# left at 197 pt/s to the left end; R4 1.6 s after the saw a hole opens in shelf 1 by the left wall (the only way
+# down); R5 button 2 sets the walk to 500 pt/s and spikes pop 0.1 s later 216 pt ahead; R6 button 3 at the right
+# end of corridor 2: the spikes go down, a hole opens by the left wall 0.5 s later and saw 2 (Ø 88, fills the
+# corridor) appears at the right end 0.67 s later rolling left at 585 pt/s; R7 saw 2 rests at the hole, then
+# drops into corridor 3 and rolls right at 300 pt/s; button 3 there sets the walk to 91 pt/s; R8 the gap at the
+# right end of shelf 1 (kept; its use UNKNOWN).
+# A1 a second strip pops by button 3 when Nib lands past the first one, and stays up for the run back.
+# ================================================================================================
+S3_RUN1 = ["grounded", "dir r", "to 640", "to 120", "grounded"]
+S3_RUN2 = ["to 640", "to 836", "jump 8", "grounded", "wait 3", "jump 8", "grounded"]
+S3_BACK = ["dir l", "jump 8", "grounded", "to 120", "grounded"]
+S3_SOLUTION = S3_RUN1 + S3_RUN2 + S3_BACK + ["to 640", "to 1176", "clear 300"]
+S3_SAW2_HOLD = r(632, 492, 32, 36)
+S3 = {
+    "spawn": v(84, 144), "kill_y": KILL_Y, "props": props(main_floor_y=528.0),
+    "solids": [r(0, 0, 48, 240), r(0, 240, 96, 480), r(1248, 0, 48, 720), r(48, 0, 1200, 96),
+               r(48, 144, 96, 48), r(48, 240, 48, 48), r(144, 240, 1056, 48), r(144, 384, 1104, 48),
+               ground(96, 1152, 528), r(624, 96, 48, 96), r(624, 288, 48, 48), r(624, 432, 48, 48)],
+    "nodes": [
+        rule("Phys"),
+        block("Btn1", r(632, 228, 32, 12), PRESS, solid=False,
+              trigger_rect=r(632, 204, 32, 36)),
+        rule("Slow1", apply_base=False, fire_run_speed=89.0, fire_with=Path("../Btn1")),
+        saw("Saw1", v(1284, 204), 36.0, start_hidden=True, steps=[{"to": v(84, 204), "speed": 197.0}],
+            fire_with=Path("../Btn1"), chain_delay=0.4),
+        block("Hole1", r(96, 240, 48, 48), [{"to": v(0, 0), "time": 0.3, "size": v(0, 48), "hide": True}],
+              fire_with=Path("../Saw1"), chain_delay=1.6),
+        block("Btn2", r(632, 372, 32, 12), PRESS, solid=False,
+              trigger_rect=r(632, 348, 32, 36)),
+        rule("Fast", apply_base=False, fire_run_speed=500.0, fire_with=Path("../Btn2")),
+        ("trap", "Spikes2", {"script": "sliding_hazard", "spikes_pos": v(864, 369), "count": 2, "tall": True,
+                             "visual_hazard": True, "start_hidden": True, "offset": v(0, 0), "rise_time": 0.07,
+                             "move_time": 0.05, "fire_with": Path("../Btn2"), "chain_delay": 0.1,
+                             "return_with": Path("../Btn3")}),
+        pop_spikes("Strip2", 1152, 384, 2, trigger_rect=r(936, 360, 216, 24), zone_require="landed"),
+        block("Btn3", r(1208, 372, 32, 12), PRESS, solid=False,
+              trigger_rect=r(1200, 348, 48, 36)),
+        block("Hole2", r(96, 384, 48, 48), [{"to": v(0, 0), "time": 0.15, "size": v(0, 48), "hide": True}],
+              fire_with=Path("../Btn3"), chain_delay=0.5),
+        saw("Saw2", v(1204, 340), 44.0, start_hidden=True,
+            steps=[{"to": v(140, 340), "speed": 585.0}, {"hold": 0}, {"wait": 2.2},
+                   {"to": v(140, 484), "time": 0.3}, {"to": v(1340, 484), "speed": 300.0}],
+            hold_triggers=[S3_SAW2_HOLD], fire_with=Path("../Btn3"), chain_delay=0.67),
+        block("Btn4", r(632, 516, 32, 12), PRESS, solid=False,
+              trigger_rect=S3_SAW2_HOLD),
+        rule("Slow2", apply_base=False, fire_run_speed=91.0, fire_with=Path("../Btn4")),
+        ("exit", "Exit", {"position": v(1176, 528)}),
+    ],
+    "def": {
+        "difficulty": 5,
+        "goal": "Every button changes your speed: crawl from a saw, sprint over spikes, then outrun the next saw.",
+        "mechanic": "control_rule",
+        "tags": ["controls", "speed", "saw", "chase", "spikes", "hidden", "backtrack", "timing"],
+        "par": 30.0, "deaths": (6, 11), "naive_dies": True,
+        "solution": S3_SOLUTION,
+    },
+    "name": "Speed Buttons",
+    "map": [
+        ("R1", "Three corridors (spawn ledge top left, door bottom right), a post with a floor button under it in "
+               "each; every life starts at the normal walk", ["Phys", "@terrain", "@exit"], "RETAINED"),
+        ("R2", "Button 1 sets the walk to 89 pt/s", ["Btn1", "Slow1"], "RETAINED"),
+        ("R3", "Saw 1 (Ø 72) comes out of the right wall 0.4 s after button 1, rolls left at 197 pt/s to the left "
+               "end", ["Saw1"], "RETAINED"),
+        ("R4", "1.6 s after saw 1 appears a hole opens in shelf 1 by the left wall (0.3 s)", ["Hole1"], "RETAINED"),
+        ("R5", "Button 2 sets the walk to 500 pt/s; spikes pop 0.1 s later 216 pt ahead", ["Btn2", "Fast", "Spikes2"],
+         "RETAINED"),
+        ("R6", "Button 3 at the right end: the spikes go down, a hole opens by the left wall 0.5 s later, saw 2 "
+               "(Ø 88) appears at the right end 0.67 s later and rolls left at 585 pt/s",
+         ["Btn3", "Spikes2", "Hole2", "Saw2"], "RETAINED"),
+        ("R7", "Saw 2 rests at the hole, then drops into corridor 3 and rolls right at 300 pt/s; the corridor-3 "
+               "button sets the walk to 91 pt/s", ["Saw2", "Btn4", "Slow2"], "RETAINED"),
+        ("R8", "A 48 pt gap at the right end of shelf 1 (by saw 1's entry)", ["@terrain"], "RETAINED"),
+        ("A1", "A second strip pops before button 3 when Nib lands past the first one and stays up for the run "
+               "back: two fast jumps each way", ["Strip2"], "ADDED"),
+    ],
+    "wrong": [
+        ("walk on after button 1", ["grounded", "dir r", "to 1000"], ["Saw1"]),
+        ("wait at button 1", ["grounded", "dir r", "to 640", "dir 0", "wait 400"], ["Saw1"]),
+        ("run on after button 2", S3_RUN1 + ["to 640", "to 1000"], ["Spikes2"]),
+        ("run on after the first strip", S3_RUN1 + S3_RUN2[:4] + ["wait 60"], ["Strip2"]),
+        ("wait at button 3", S3_RUN1 + S3_RUN2 + ["dir 0", "wait 120"], ["Saw2"]),
+        ("walk back without a jump", S3_RUN1 + S3_RUN2 + ["to 900"], ["Strip2"]),
+        ("rest in corridor 3", S3_RUN1 + S3_RUN2 + S3_BACK + ["to 640", "to 800", "dir 0", "wait 600"], ["Saw2"]),
+    ],
+    "why": "The same three speed buttons and saw runs; a second strip makes both fast runs a double jump.",
+    "decisions": [
+        "UNKNOWN (phone check §E1): buttons set fixed speeds (89 / 500 / 91) or toggle? Ours set (both fit the "
+        "recording); the shelf-1 gap kept as terrain: reaching it means passing saw 1",
+        "UNKNOWN (phone check §E2): what drops saw 2 into corridor 3. Ours: 2.2 s after the corridor-3 button; "
+        "the reference waited 2.97 s (39.3 → 42.27) but its corridor is shorter: 2.2 s keeps the measured race "
+        "(saw ≈ 0.2–0.3 s behind Nib at the door); with 2.97 our saw would arrive ≈ 1 s late",
+        "Button look: a 32 × 12 terrain hump that sinks 6 pt (no new art; gap 3), not solid",
+        "Every life starts at the P-S2 walk: the base ControlRule (no change) resets the fired speeds",
+    ],
+}
+
+# ================================================================================================
+# 014·4 Shrinking Saw — R1 walk 594 pt/s, constant fall 54 pt/s (also down the walls); R2 open room, no floor,
+# spawn block at the top centre, a pole at the bottom centre; R3 a saw on the pole grows to r 183 in 1.1 s at
+# every life start; R4 one wall button shown at a time (right, left, right, left, each ≈ 95 pt lower): touching it
+# removes it, shows the next and shrinks the saw a step (183 → 149 → 100 → 51); touching the wall elsewhere does
+# nothing; R5 button 4 shows on the left wall and moves to the right wall 0.87 s later; R6 touching it there
+# retracts the saw and puts the door on the pole; R7 the door is entered in the air (falling onto it).
+# A1 teeth pop on the right wall just above button 3 when button 2 is touched: a Nib who crosses at once arrives
+# too high and is cut; he must wait ≈ 0.2–0.6 s at button 2 and arrive under the teeth, still on the button.
+# ================================================================================================
+S4_PHYS = {"phys_run_speed": 594.0, "phys_max_fall": 54.0}
+S4_BTN = {"solid": False, "behind_terrain": False}
+S4_Z1 = r(1224, 232, 24, 24)      # button zones: Nib's body against the wall at the button
+S4_Z2 = r(48, 326, 24, 24)
+S4_Z3 = r(1224, 423, 24, 24)
+S4_Z4L = r(48, 517, 24, 24)
+S4_Z4 = r(1224, 517, 24, 24)
+SHOW = {"to": v(0, 0), "snap": True, "show": True}
+
+
+def s4_btn(name, rect, after, zone, steps=None, **kw):
+    """A wall button: hidden until the button `after` is touched, removed when its zone is touched."""
+    out = steps or [dict(SHOW), {"hold": 0, "to": v(12 if rect[0] > 600 else -12, 0), "snap": True, "hide": True}]
+    p = dict(S4_BTN, start_hidden=True, hold_triggers=[zone], fire_with=Path("../" + after),
+             fire_signal=Sn("step_started"), fire_count=2, armed_by=Path("../" + after), chain_delay=0.02)
+    p.update(kw)
+    return block(name, rect, out, **p)
+
+
+S4_SOLUTION = ["dir r", "to 1230", "wait 70", "to 70", "dir 0", "wait 15", "to 1230", "dir 0", "wait 100", "to 676", "dir 0",
+               "clear 300"]
+S4 = {
+    "spawn": v(648, 120), "kill_y": KILL_Y, "props": props(main_floor_y=672.0),
+    "solids": walls() + [r(48, 0, 1200, 48), r(624, 120, 48, 48), r(624, 672, 48, 48)],
+    "nodes": [
+        rule("Phys", **S4_PHYS),
+        saw("Saw", v(648, 648), 183.0, regrow_from=2.0, regrow_time=1.1, behind_terrain=True,
+            steps=[{"radius": 149.0, "radius_time": 0.7}, {"hold": 0}, {"radius": 100.0, "radius_time": 0.7},
+                   {"hold": 1}, {"radius": 51.0, "radius_time": 0.7}, {"hold": 2},
+                   {"radius": 0.0, "radius_time": 0.15, "hide": True}],
+            hold_triggers=[S4_Z2, S4_Z3, S4_Z4], fire_with=Path("../Btn1"), armed_by=Path("../Btn1"),
+            chain_delay=0.02),
+        block("Btn1", r(1236, 232, 12, 24), [{"to": v(12, 0), "snap": True, "hide": True}],
+              trigger_rect=S4_Z1, **S4_BTN),
+        s4_btn("Btn2", r(48, 326, 12, 24), "Btn1", S4_Z2, fire_signal=Sn("triggered"), fire_count=1),
+        s4_btn("Btn3", r(1236, 423, 12, 24), "Btn2", S4_Z3),
+        s4_btn("Btn4", r(48, 517, 12, 24), "Btn3", S4_Z4,
+               steps=[dict(SHOW), {"wait": 0.87, "to": v(1188, 0), "snap": True, "show": True},
+                      {"hold": 0, "to": v(1200, 0), "snap": True, "hide": True}]),
+        ("trap", "WallTeeth", {"script": "hidden_spikes", "spikes_pos": v(1236, 375), "count": 2, "wall_dir": -1,
+                               "up_time": -1.0, "reveal_on_fire": True, "pop_time": 0.07,
+                               "fire_with": Path("../Btn2"), "fire_signal": Sn("step_started"), "fire_count": 2}),
+        ("trap", "Door", {"script": "moving_exit", "anchors": [v(648, 800), v(648, 672)], "triggers": [],
+                          "hop_times": [0.05], "hop_arcs": [0.0], "door_enter_airborne": True,
+                          "fire_with": Path("../Btn4"), "fire_signal": Sn("step_started"), "fire_count": 3}),
+    ],
+    "def": {
+        "difficulty": 5,
+        "goal": "You run fast and sink slowly: touch each wall button before you sink past it, and the saw shrinks to a door.",
+        "mechanic": "saw_blade",
+        "tags": ["controls", "saw", "size", "sequence", "relocate", "timing", "keep_moving"],
+        "par": 12.0, "deaths": (1, 4), "naive_dies": True,
+        "solution": S4_SOLUTION,
+    },
+    "name": "Shrinking Saw",
+    "map": [
+        ("R1", "Walk 594 pt/s, constant fall 54 pt/s (measured 594, 54)", ["Phys"], "RETAINED"),
+        ("R2", "Open room, no floor; spawn block top centre, a pole bottom centre", ["@terrain", "@spawn"],
+         "RETAINED"),
+        ("R3", "A saw on the pole grows to r 183 in 1.1 s at every life start", ["Saw"], "RETAINED"),
+        ("R4", "One wall button at a time (right, left, right, left, ≈ 95 pt apart): touching it removes it, shows "
+               "the next and shrinks the saw 183 → 149 → 100 → 51; the wall elsewhere does nothing",
+         ["Btn1", "Btn2", "Btn3", "Saw"], "RETAINED"),
+        ("R5", "Button 4 shows on the left wall and moves to the right wall 0.87 s later", ["Btn4"], "RETAINED"),
+        ("R6", "Touching button 4 retracts the saw and puts the door on the pole at once", ["Saw", "Door"],
+         "RETAINED"),
+        ("R7", "The door is entered in the air (Nib sinks onto it)", ["Door"], "RETAINED"),
+        ("A1", "Teeth pop on the right wall just above button 3 when button 2 is touched: cross too early and "
+               "they cut", ["WallTeeth"], "ADDED"),
+    ],
+    "wrong": [
+        ("sink by the first button", ["dir r", "to 1230", "dir 0", "wait 600"], []),
+        ("go to button 4's first place", S4_SOLUTION[:8] + ["wait 2", "to 70", "dir 0", "wait 400"], ["Btn4"]),
+        ("cross to button 3 at once", ["dir r", "to 1230", "wait 70", "to 70", "to 1230", "dir 0", "wait 300"],
+         ["WallTeeth"]),
+    ],
+    "why": "The same pulsing saw and wall-button run; the third button now has teeth above it, so the crossing is timed.",
+    "decisions": [
+        "UNKNOWN (phone check §E3): a jump in S4 (none seen) and an auto-run (Nib ran on 0.26 s with no button). "
+        "Ours: the P-S2 jump from the spawn block, no auto-run (the 0.09 s P-S2 stop)",
+        "Buttons: 12 × 24 non-solid wall bumps in the terrain colour (gap 3); a touch = Nib's body against the wall "
+        "at the button; each next button's zone only arms when its button shows (armed_by)",
+        "Constant fall: phys_max_fall 54 with the P-S2 gravity (54 is reached in 1 frame), also down the walls",
+        "Saw radii as measured (183, 149, 100, 51 = 64, 52, 35, 18 cap); door on the pole top (feet 672, room "
+        "bottom, main_floor_y 672 as 013·4)",
+    ],
+}
+
+# ================================================================================================
+# 014·5 Plate Conveyor — R1 heavy gravity 4 800 pt/s², fall cap 900, walk 234, jump rise ≈ 18 pt; R2 no floor,
+# spawn on pillar A, the door on pillar B across a gap no jump clears, a ceiling opening top left; R3 five stair
+# blocks go DOWN to the left, away from the door: a walk-off falls between two of them, every step needs a jump;
+# R4 reaching B3 sinks pillar A (131 pt/s) and starts a timer chain: R5 plate P1 out of pillar A at 1.8 s, left
+# at 131 pt/s into the left wall; R6 the stairs fall together at 4.6 s (129 pt/s); R7 lift E1 rises at 4.6 s
+# (91 pt/s) and leaves through the ceiling opening (riding it out kills); R8 plate P2 out of the right wall at
+# 3.3 s, left at 131 pt/s through pillar B into the left wall; R9 lift E2 at 10.5 s (88 pt/s) stops under the
+# opening; R10 plate P3 out of the left wall at 16.8 s, right at 134 pt/s; R11 the door is entered falling.
+# A1 teeth pop on pillar B's left half (left of the door) as Nib on P3 passes x 900: drop exactly onto the door.
+# UNKNOWN §E5 (timer or waiting for Nib), our placeholder: the chain starts on the measured timer, but P1, E1, P2
+# and P3 each move on time to a stop next to the route and WAIT there until Nib stands on them (hold steps), so
+# every transfer is read off the screen, not frame-timed (the all-timer draft left a 1 f window). Route: ride B3
+# down after the stairs fall and step off its left end onto P1 (waiting at x 384–528, top 624); P1 carries Nib
+# onto E1 (waiting flush at top 624); E1 rises, walk off right onto P2 (waiting at x 336–480); P2 carries Nib
+# left, walk off its right end onto E2; from E2 at the top walk off right onto P3 (waiting at x 336–480).
+# ================================================================================================
+S5_PHYS = {"phys_run_speed": 234.0, "phys_gravity": 4800.0, "phys_max_fall": 900.0, "phys_jump_velocity": -420.0}
+S5_ON_B3 = r(552, 360, 48, 24)
+S5_STAIRS = [("B1", 312.0, 480.0, 48.0), ("B2", 432.0, 456.0 - 24.0, 48.0), ("B3", 552.0, 384.0, 60.0),
+             ("B4", 672.0, 336.0, 60.0), ("B5", 792.0, 288.0, 60.0)]   # jumped gaps 60 (pillar→B5→B4→B3)
+S5_LOW = 624.0                     # P1's path and E1's stop (top): one stair block's height under B1's bottom
+S5_P1_STOP = 384.0                 # P1 waits at x 384–528: its right end under the B2–B3 gap (the drop column)
+S5_P2_STOP = 336.0                 # P2 waits at x 336–480, right of the lift column (E1 / E2 at x 192–336)
+S5_P3_STOP = 336.0                 # P3 waits at x 336–480, under E2's right edge
+
+
+def s5_timed(name, rect, steps, delay, **kw):
+    """A block of the timer chain started by the pillar sink (R4)."""
+    return block(name, rect, steps, fire_with=Path("../PillarA"), chain_delay=delay, **kw)
+
+
+def s5_wait(name, rect, stop, rest, delay, zone, **kw):
+    """A plate / lift of the chain that moves to a stop on time, waits there until Nib stands on it (zone),
+    then goes on (UNKNOWN §E5, our placeholder)."""
+    return s5_timed(name, rect, [stop, dict(rest, hold=0)], delay, hold_triggers=[zone], hold_require="grounded",
+                    **kw)
+
+
+S5_STEPS = ["grounded", "dir l", "to 904", "jump 6", "grounded", "to 784", "jump 6", "grounded", "to 664",
+            "jump 6", "grounded", "dir 0"]
+# on B3 (the chain starts): ride B3 down after the stairs fall, step off left onto the waiting P1 before B3 sinks
+# under it (window: wait 295–375 f); P1 carries Nib onto the waiting E1
+S5_TO_E1 = ["wait 335", "dir l", "to 530", "dir 0", "grounded", "to 300", "dir 0", "grounded"]
+# E1 rises: walk off right onto the waiting P2 once E1's top is above it; P2 carries Nib left, walk off its
+# right end over the lift column onto E2 (it rises and stops under the opening)
+S5_TO_E2 = ["wait 240", "dir r", "to 400", "dir 0", "grounded", "wait 90", "dir r", "wait 30", "dir 0",
+            "grounded"]
+# E2 at the top: walk off right onto the waiting P3; P3 carries Nib right, walk off its front over the door
+S5_TO_P3 = ["wait 380", "dir r", "to 400", "dir 0", "grounded", "dir r", "wait 20", "dir 0"]
+S5_SOLUTION = S5_STEPS + S5_TO_E1 + S5_TO_E2 + S5_TO_P3 + ["wait 262", "dir r", "wait 10", "dir 0", "clear 300"]
+S5 = {
+    "spawn": v(960, 240), "kill_y": KILL_Y, "props": props(kill_top_y=KILL_TOP),
+    "solids": walls() + [r(48, 0, 96, 48), r(384, 0, 864, 48), r(1104, 240, 96, 480)],
+    "nodes": [
+        rule("Phys", **S5_PHYS),
+        block("PillarA", r(912, 240, 96, 480), [{"to": v(0, 480), "speed": 131.0, "hide": True}],
+              trigger_rect=S5_ON_B3, zone_require="grounded"),
+    ] + [s5_timed(n, r(x, y, w, 48), [{"to": v(0, 480), "speed": 129.0, "hide": True}], 4.6)
+         for n, x, y, w in S5_STAIRS] + [
+        s5_wait("P1", r(912, S5_LOW, 144, 48), {"to": v(S5_P1_STOP - 912, 0), "speed": 131.0},
+                {"to": v(-1056, 0), "speed": 131.0, "hide": True}, 1.8, r(384, S5_LOW - 24, 144, 24),
+                start_hidden=True, behind_terrain=True),
+        s5_wait("E1", r(192, 720, 144, 48), {"to": v(0, S5_LOW - 720), "speed": 91.0},
+                {"to": v(0, -816), "speed": 91.0, "hide": True}, 4.6, r(216, S5_LOW - 24, 96, 24)),
+        s5_wait("P2", r(1248, 336, 144, 48), {"to": v(S5_P2_STOP - 1248, 0), "speed": 131.0},
+                {"to": v(-1392, 0), "speed": 131.0, "hide": True}, 3.3, r(372, 312, 108, 24),
+                behind_terrain=True),
+        s5_timed("E2", r(192, 720, 144, 48), [{"to": v(0, 96 - 720), "speed": 88.0}], 10.5),
+        s5_wait("P3", r(-96, 144, 144, 48), {"to": v(S5_P3_STOP + 96, 0), "speed": 134.0},
+                {"to": v(1392, 0), "speed": 134.0, "hide": True}, 16.8, r(372, 120, 108, 24),
+                behind_terrain=True),
+        pop_spikes("DoorTeeth", 1104, 240, 2, trigger_rect=r(900, 96, 24, 48)),
+        ("exit", "Exit", {"position": v(1176, 240), "enter_airborne": True}),
+    ],
+    "def": {
+        "difficulty": 5,
+        "goal": "Heavy as stone: hop down the stairs away from the door, then ride the plates and lifts round the room to it.",
+        "mechanic": "moving_block",
+        "tags": ["controls", "precision_jump", "relocate", "timing", "chain", "patience", "finale"],
+        "par": 30.0, "deaths": (8, 19), "naive_dies": True,
+        "solution": S5_SOLUTION,
+    },
+    "name": "Plate Conveyor",
+    "map": [
+        ("R1", "Heavy gravity 4 800 pt/s², fall cap 900, walk 234, jump rise ≈ 18 pt (measured)", ["Phys"],
+         "RETAINED"),
+        ("R2", "No floor; spawn on pillar A, door on pillar B across a 96 pt gap no jump clears; ceiling opening "
+               "top left", ["@terrain", "@exit", "@spawn"], "RETAINED"),
+        ("R3", "Five stair blocks go down to the left, away from the door; a walk-off falls between them",
+         ["B1", "B2", "B3", "B4", "B5"], "RETAINED"),
+        ("R4", "Reaching B3 sinks pillar A at 131 pt/s (the way back is gone) and starts the chain",
+         ["PillarA"], "RETAINED"),
+        ("R5", "Plate P1 comes out of pillar A at 1.8 s (top 624) and moves left at 131 pt/s into the left wall; "
+               "it waits at x 384–528 until Nib stands on it (UNKNOWN §E5)", ["P1"], "RETAINED"),
+        ("R6", "The five stairs fall together at 4.6 s (129 pt/s)", ["B1", "B2", "B3", "B4", "B5"], "RETAINED"),
+        ("R7", "Lift E1 rises at 4.6 s (91 pt/s) under the opening and leaves the room through it; it waits "
+               "flush with P1 (top 624) until Nib stands on it (UNKNOWN §E5)", ["E1", "@stage.kill_top_y"], "RETAINED"),
+        ("R8", "Plate P2 comes out of the right wall at 3.3 s (top 336), left at 131 pt/s through pillar B into "
+               "the left wall; it waits at x 336–480 until Nib stands on it (UNKNOWN §E5)", ["P2"], "RETAINED"),
+        ("R9", "Lift E2 rises at 10.5 s (88 pt/s) and stops under the opening (top 96)", ["E2"], "RETAINED"),
+        ("R10", "Plate P3 comes out of the left wall at 16.8 s (top 144) and moves right at 134 pt/s; it waits at "
+                "x 336–480 until Nib stands on it (UNKNOWN §E5)", ["P3"], "RETAINED"),
+        ("R11", "The door is entered falling (from P3)", ["@exit"], "RETAINED"),
+        ("A1", "Teeth pop on pillar B's left half as Nib on P3 passes x 900: drop onto the door, not before it",
+         ["DoorTeeth"], "ADDED"),
+    ],
+    "wrong": [
+        ("walk off pillar A", ["dir l", "to 700"], []),
+        ("jump the pillar gap", ["dir r", "to 1000", "jump 6", "wait 60"], []),
+        ("walk down the stairs", ["grounded", "dir l", "to 904", "jump 6", "grounded", "to 700", "wait 60"], []),
+        ("wait on B3", S5_STEPS + ["wait 400"], ["PillarA", "B3"]),
+        ("ride E1 out", S5_STEPS + S5_TO_E1 + ["wait 520"], ["E1"]),
+        ("drop off P3 onto the pillar's front", S5_SOLUTION[:-5] + ["wait 244", "dir r", "wait 10", "dir 0", "wait 70"],
+         ["DoorTeeth"]),
+        ("drop off P3 too early", S5_SOLUTION[:-5] + ["wait 200", "dir r", "wait 10", "dir 0", "wait 70"], []),
+    ],
+    "why": "The same heavy stairs and timed plate conveyor; the door pillar grows teeth, so the last drop is aimed.",
+    "decisions": [
+        "Jump v0 420 (rise 18.4 pt, the measured 17–20) instead of the fitted v0 ≈ 300 (rise 9 at 4 800): the rise "
+        "is what the stairs are built on",
+        "The jumped stair gaps (pillar → B5 → B4 → B3) are 60 (ref gap 49): a walk-off "
+        "falls between steps, a jump down one step lands with a take-off window of ≥ 6 f (the first draft's 72 pt gaps left a 1 f window: "
+        "unfair, below the D5 floor); the pillar gap 96 (ref 49, our Nib is wider) is never crossed by a jump",
+        "UNKNOWN (phone check §E5): the chain is a timer from the sink (ours, as measured); riding E1 out the top "
+        "kills (ours, kill_top_y); P3 ends in the right wall (ours)",
+        "UNKNOWN (phone check §E5): timed or waiting for Nib — ours: each plate / lift moves on its measured time "
+        "and speed to a stop and waits there until Nib stands on it (hold step, zone = its top): P1 at x 384–528, E1 "
+        "flush with P1, P2 and P3 at x 336–480. The all-timer draft needed a 1 f drop onto P1 (crushed by the "
+        "falling stairs or a missed lift otherwise); now every wait of the route has ≥ 15 f (B3 step-off 80 f, "
+        "E1→P2 ≥ 160 f, P2→E2 ≥ 60 f, E2→P3 open-ended, last drop 15 f)",
+        "UNKNOWN (phone check §E5), our layout: P1's path and E1's stop are at top 624 (ref P1 531): one block under "
+        "B1, so P1 waits clear of the stairs and Nib boards it by riding B3 down after the stairs fall (ref: Nib "
+        "dropped from B3 before they fell); the drop column is B3's left end (P1's right end, in the B2–B3 gap)",
+        "UNKNOWN (phone check §E5), our layout: the P2 / P3 hold zones start 36 pt in from the plates' left ends "
+        "(x 372–480): Nib on the rising E1 / E2 at its right edge never counts as standing on the plate",
+        "UNKNOWN (phone check §E6): the two restarts without a death screen (HUD restart?) — no design effect",
+    ],
+}
+
+STAGES = [S1, S2, S3, S4, S5]

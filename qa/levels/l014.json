@@ -1,0 +1,1269 @@
+{
+ "level": 14,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l014_s01",
+   "solution": [
+    "grounded",
+    "dir r",
+    "to 538",
+    "jump 30",
+    "grounded",
+    "to 920",
+    "jump 30",
+    "grounded",
+    "to 1130",
+    "jump 30",
+    "aim 1212",
+    "aim 1100",
+    "dir l",
+    "to 800",
+    "jump 30",
+    "grounded",
+    "wait 2",
+    "to 656",
+    "jump 30",
+    "grounded",
+    "to 222",
+    "jump 30",
+    "clear 240"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk the floor",
+     "route": [
+      "dir r",
+      "to 700"
+     ],
+     "fires": [
+      "FloorSpikes"
+     ]
+    },
+    {
+     "label": "walk on after the first strip",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 538",
+      "jump 30",
+      "grounded",
+      "to 1100"
+     ],
+     "fires": [
+      "FloorSpikes2"
+     ]
+    },
+    {
+     "label": "stand where the spring lands",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 538",
+      "jump 30",
+      "grounded",
+      "to 920",
+      "jump 30",
+      "grounded",
+      "to 1130",
+      "jump 30",
+      "aim 1212",
+      "aim 1100",
+      "dir 0",
+      "grounded",
+      "wait 40"
+     ],
+     "fires": [
+      "LandTeeth"
+     ]
+    },
+    {
+     "label": "walk the shelf",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 538",
+      "jump 30",
+      "grounded",
+      "to 920",
+      "jump 30",
+      "grounded",
+      "to 1130",
+      "jump 30",
+      "aim 1212",
+      "aim 1100",
+      "dir l",
+      "to 600"
+     ],
+     "fires": [
+      "ShelfSpikes"
+     ]
+    },
+    {
+     "label": "step into the hole",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 538",
+      "jump 30",
+      "grounded",
+      "to 920",
+      "jump 30",
+      "grounded",
+      "to 1130",
+      "jump 30",
+      "aim 1212",
+      "aim 1100",
+      "dir l",
+      "to 800",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "wait 20",
+      "to 606",
+      "dir 0",
+      "wait 60"
+     ],
+     "fires": [
+      "Hole",
+      "FloorSpikes"
+     ]
+    },
+    {
+     "label": "walk into the door",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 538",
+      "jump 30",
+      "grounded",
+      "to 920",
+      "jump 30",
+      "grounded",
+      "to 1130",
+      "jump 30",
+      "aim 1212",
+      "aim 1100",
+      "dir l",
+      "to 800",
+      "jump 30",
+      "grounded",
+      "wait 2",
+      "to 656",
+      "jump 30",
+      "grounded",
+      "to 110"
+     ],
+     "fires": [
+      "DoorSpikes"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Physics: the normal run and jump (measured walk 246, jump 57–66 pt, gravity 2 350–2 700 = P-S2)",
+     "nodes": [
+      "@stage.baseline_physics"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Two floors: the floor and a shelf over it, the door at the shelf's left end, a gap right of it",
+     "nodes": [
+      "@terrain",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "Floor spikes (2 teeth) pop in 2 frames when Nib on the floor is 117 pt before them",
+     "nodes": [
+      "FloorSpikes"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "A spring at the floor's right end throws Nib up through the gap to shelf height",
+     "nodes": [
+      "Spring"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "Shelf spikes pop when Nib walking left on the shelf is 112 pt before them",
+     "nodes": [
+      "ShelfSpikes"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "Just past the shelf spikes the shelf erodes into a 48 pt hole over the floor spikes (≤ 0.13 s)",
+     "nodes": [
+      "Hole"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "Spikes pop right in front of the door when Nib walking left is 80 pt before them",
+     "nodes": [
+      "DoorSpikes"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "The door is entered in the air (the jump over the door spikes)",
+     "nodes": [
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A second floor strip pops before the spring when Nib lands past the first strip",
+     "nodes": [
+      "FloorSpikes2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "The shelf's right end, where the spring throw lands, grows teeth 0.25 s after the landing",
+     "nodes": [
+      "LandTeeth"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l014_s02",
+   "solution": [
+    "grounded",
+    "dir r",
+    "to 128",
+    "jump 30",
+    "to 456",
+    "dir 0",
+    "grounded",
+    "wait 8",
+    "dir r",
+    "jump 30",
+    "wait 22",
+    "dir l",
+    "to 330",
+    "dir 0",
+    "grounded",
+    "to 370",
+    "dir 0",
+    "wait 240",
+    "dir r",
+    "jump 30",
+    "to 1030",
+    "dir 0",
+    "grounded",
+    "wait 200",
+    "dir r",
+    "jump 30",
+    "to 1180",
+    "clear 240"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk off the start ledge",
+     "route": [
+      "dir r",
+      "to 300"
+     ],
+     "fires": []
+    },
+    {
+     "label": "float straight right",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 128",
+      "jump 30",
+      "to 700",
+      "wait 200"
+     ],
+     "fires": [
+      "Teeth"
+     ]
+    },
+    {
+     "label": "jump to the bridge",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 128",
+      "jump 30",
+      "to 456",
+      "dir 0",
+      "grounded",
+      "wait 8",
+      "dir r",
+      "jump 30",
+      "to 768",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "PillarA",
+      "PillarB"
+     ]
+    },
+    {
+     "label": "ride C to the top",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 128",
+      "jump 30",
+      "to 456",
+      "dir 0",
+      "grounded",
+      "wait 8",
+      "dir r",
+      "jump 30",
+      "wait 22",
+      "dir l",
+      "to 330",
+      "dir 0",
+      "grounded",
+      "to 330",
+      "dir 0",
+      "wait 600"
+     ],
+     "fires": [
+      "Saw2"
+     ]
+    },
+    {
+     "label": "land on plate D",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 128",
+      "jump 30",
+      "to 456",
+      "dir 0",
+      "grounded",
+      "wait 8",
+      "dir r",
+      "jump 30",
+      "wait 22",
+      "dir l",
+      "to 330",
+      "dir 0",
+      "grounded",
+      "to 370",
+      "dir 0",
+      "wait 240",
+      "dir r",
+      "jump 30",
+      "to 888",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "PlateD"
+     ]
+    },
+    {
+     "label": "wait on plate E",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 128",
+      "jump 30",
+      "to 456",
+      "dir 0",
+      "grounded",
+      "wait 8",
+      "dir r",
+      "jump 30",
+      "wait 22",
+      "dir l",
+      "to 330",
+      "dir 0",
+      "grounded",
+      "to 370",
+      "dir 0",
+      "wait 240",
+      "dir r",
+      "jump 30",
+      "to 1030",
+      "dir 0",
+      "grounded",
+      "wait 200",
+      "wait 400"
+     ],
+     "fires": [
+      "PlateE"
+     ]
+    },
+    {
+     "label": "stop on the door ledge's front",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 128",
+      "jump 30",
+      "to 456",
+      "dir 0",
+      "grounded",
+      "wait 8",
+      "dir r",
+      "jump 30",
+      "wait 22",
+      "dir l",
+      "to 330",
+      "dir 0",
+      "grounded",
+      "to 370",
+      "dir 0",
+      "wait 240",
+      "dir r",
+      "jump 30",
+      "to 1030",
+      "dir 0",
+      "grounded",
+      "wait 200",
+      "dir r",
+      "jump 30",
+      "to 1160",
+      "dir 0",
+      "wait 330"
+     ],
+     "fires": [
+      "LedgeFront"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Low gravity: 400 pt/s², fall cap 150, jump rise 206 (measured 390–410, 150, 206)",
+     "nodes": [
+      "Phys"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "No floor (open bottom); start ledge left, door ledge high on the right wall",
+     "nodes": [
+      "@terrain",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "A spike block stands out of the bottom edge; its teeth pop in 2 frames when Nib in the air passes x 448",
+     "nodes": [
+      "Teeth",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "Pillar A rises 0.5 s after the teeth at 285 pt/s: a real landing",
+     "nodes": [
+      "PillarA"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "Pillar B rises 1.0 s after A at 285 pt/s, right of the spike block (looks like the bridge)",
+     "nodes": [
+      "PillarB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "A and B sink at 77 pt/s when Nib passes x 560–600",
+     "nodes": [
+      "PillarA",
+      "PillarB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "Lift C rises 1.8 s after the sink starts at 92 pt/s to y 192 and carries Nib up",
+     "nodes": [
+      "LiftC"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "Three saws (Ø 44) appear under the ceiling when C's top passes y 251 and drop onto C at 151 pt/s",
+     "nodes": [
+      "Saw1",
+      "Saw2",
+      "Saw3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "Plate D rises 1.45 s after the saws at 91 pt/s to the ceiling: not solid",
+     "nodes": [
+      "PlateD"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R10",
+     "reference": "Plate E rises 2.0 s after D at 92 pt/s to y 264; from y 304 it shrinks from both ends (86 pt/s a side, gone in 0.84 s)",
+     "nodes": [
+      "PlateE"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "The door ledge's front module drops 0.2 s after a landing on it",
+     "nodes": [
+      "LedgeFront"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l014_s03",
+   "solution": [
+    "grounded",
+    "dir r",
+    "to 640",
+    "to 120",
+    "grounded",
+    "to 640",
+    "to 836",
+    "jump 8",
+    "grounded",
+    "wait 3",
+    "jump 8",
+    "grounded",
+    "dir l",
+    "jump 8",
+    "grounded",
+    "to 120",
+    "grounded",
+    "to 640",
+    "to 1176",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk on after button 1",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 1000"
+     ],
+     "fires": [
+      "Saw1"
+     ]
+    },
+    {
+     "label": "wait at button 1",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 640",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Saw1"
+     ]
+    },
+    {
+     "label": "run on after button 2",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 640",
+      "to 120",
+      "grounded",
+      "to 640",
+      "to 1000"
+     ],
+     "fires": [
+      "Spikes2"
+     ]
+    },
+    {
+     "label": "run on after the first strip",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 640",
+      "to 120",
+      "grounded",
+      "to 640",
+      "to 836",
+      "jump 8",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "Strip2"
+     ]
+    },
+    {
+     "label": "wait at button 3",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 640",
+      "to 120",
+      "grounded",
+      "to 640",
+      "to 836",
+      "jump 8",
+      "grounded",
+      "wait 3",
+      "jump 8",
+      "grounded",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Saw2"
+     ]
+    },
+    {
+     "label": "walk back without a jump",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 640",
+      "to 120",
+      "grounded",
+      "to 640",
+      "to 836",
+      "jump 8",
+      "grounded",
+      "wait 3",
+      "jump 8",
+      "grounded",
+      "to 900"
+     ],
+     "fires": [
+      "Strip2"
+     ]
+    },
+    {
+     "label": "rest in corridor 3",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 640",
+      "to 120",
+      "grounded",
+      "to 640",
+      "to 836",
+      "jump 8",
+      "grounded",
+      "wait 3",
+      "jump 8",
+      "grounded",
+      "dir l",
+      "jump 8",
+      "grounded",
+      "to 120",
+      "grounded",
+      "to 640",
+      "to 800",
+      "dir 0",
+      "wait 600"
+     ],
+     "fires": [
+      "Saw2"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Three corridors (spawn ledge top left, door bottom right), a post with a floor button under it in each; every life starts at the normal walk",
+     "nodes": [
+      "Phys",
+      "@terrain",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Button 1 sets the walk to 89 pt/s",
+     "nodes": [
+      "Btn1",
+      "Slow1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "Saw 1 (Ø 72) comes out of the right wall 0.4 s after button 1, rolls left at 197 pt/s to the left end",
+     "nodes": [
+      "Saw1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "1.6 s after saw 1 appears a hole opens in shelf 1 by the left wall (0.3 s)",
+     "nodes": [
+      "Hole1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "Button 2 sets the walk to 500 pt/s; spikes pop 0.1 s later 216 pt ahead",
+     "nodes": [
+      "Btn2",
+      "Fast",
+      "Spikes2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "Button 3 at the right end: the spikes go down, a hole opens by the left wall 0.5 s later, saw 2 (Ø 88) appears at the right end 0.67 s later and rolls left at 585 pt/s",
+     "nodes": [
+      "Btn3",
+      "Spikes2",
+      "Hole2",
+      "Saw2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "Saw 2 rests at the hole, then drops into corridor 3 and rolls right at 300 pt/s; the corridor-3 button sets the walk to 91 pt/s",
+     "nodes": [
+      "Saw2",
+      "Btn4",
+      "Slow2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "A 48 pt gap at the right end of shelf 1 (by saw 1's entry)",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A second strip pops before button 3 when Nib lands past the first one and stays up for the run back: two fast jumps each way",
+     "nodes": [
+      "Strip2"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l014_s04",
+   "solution": [
+    "dir r",
+    "to 1230",
+    "wait 70",
+    "to 70",
+    "dir 0",
+    "wait 15",
+    "to 1230",
+    "dir 0",
+    "wait 100",
+    "to 676",
+    "dir 0",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "sink by the first button",
+     "route": [
+      "dir r",
+      "to 1230",
+      "dir 0",
+      "wait 600"
+     ],
+     "fires": []
+    },
+    {
+     "label": "go to button 4's first place",
+     "route": [
+      "dir r",
+      "to 1230",
+      "wait 70",
+      "to 70",
+      "dir 0",
+      "wait 15",
+      "to 1230",
+      "dir 0",
+      "wait 2",
+      "to 70",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Btn4"
+     ]
+    },
+    {
+     "label": "cross to button 3 at once",
+     "route": [
+      "dir r",
+      "to 1230",
+      "wait 70",
+      "to 70",
+      "to 1230",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "WallTeeth"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Walk 594 pt/s, constant fall 54 pt/s (measured 594, 54)",
+     "nodes": [
+      "Phys"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Open room, no floor; spawn block top centre, a pole bottom centre",
+     "nodes": [
+      "@terrain",
+      "@spawn"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "A saw on the pole grows to r 183 in 1.1 s at every life start",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "One wall button at a time (right, left, right, left, ≈ 95 pt apart): touching it removes it, shows the next and shrinks the saw 183 → 149 → 100 → 51; the wall elsewhere does nothing",
+     "nodes": [
+      "Btn1",
+      "Btn2",
+      "Btn3",
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "Button 4 shows on the left wall and moves to the right wall 0.87 s later",
+     "nodes": [
+      "Btn4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "Touching button 4 retracts the saw and puts the door on the pole at once",
+     "nodes": [
+      "Saw",
+      "Door"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "The door is entered in the air (Nib sinks onto it)",
+     "nodes": [
+      "Door"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Teeth pop on the right wall just above button 3 when button 2 is touched: cross too early and they cut",
+     "nodes": [
+      "WallTeeth"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l014_s05",
+   "solution": [
+    "grounded",
+    "dir l",
+    "to 904",
+    "jump 6",
+    "grounded",
+    "to 784",
+    "jump 6",
+    "grounded",
+    "to 664",
+    "jump 6",
+    "grounded",
+    "dir 0",
+    "wait 335",
+    "dir l",
+    "to 530",
+    "dir 0",
+    "grounded",
+    "to 300",
+    "dir 0",
+    "grounded",
+    "wait 240",
+    "dir r",
+    "to 400",
+    "dir 0",
+    "grounded",
+    "wait 90",
+    "dir r",
+    "wait 30",
+    "dir 0",
+    "grounded",
+    "wait 380",
+    "dir r",
+    "to 400",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "wait 20",
+    "dir 0",
+    "wait 262",
+    "dir r",
+    "wait 10",
+    "dir 0",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk off pillar A",
+     "route": [
+      "dir l",
+      "to 700"
+     ],
+     "fires": []
+    },
+    {
+     "label": "jump the pillar gap",
+     "route": [
+      "dir r",
+      "to 1000",
+      "jump 6",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "walk down the stairs",
+     "route": [
+      "grounded",
+      "dir l",
+      "to 904",
+      "jump 6",
+      "grounded",
+      "to 700",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "wait on B3",
+     "route": [
+      "grounded",
+      "dir l",
+      "to 904",
+      "jump 6",
+      "grounded",
+      "to 784",
+      "jump 6",
+      "grounded",
+      "to 664",
+      "jump 6",
+      "grounded",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "PillarA",
+      "B3"
+     ]
+    },
+    {
+     "label": "ride E1 out",
+     "route": [
+      "grounded",
+      "dir l",
+      "to 904",
+      "jump 6",
+      "grounded",
+      "to 784",
+      "jump 6",
+      "grounded",
+      "to 664",
+      "jump 6",
+      "grounded",
+      "dir 0",
+      "wait 335",
+      "dir l",
+      "to 530",
+      "dir 0",
+      "grounded",
+      "to 300",
+      "dir 0",
+      "grounded",
+      "wait 520"
+     ],
+     "fires": [
+      "E1"
+     ]
+    },
+    {
+     "label": "drop off P3 onto the pillar's front",
+     "route": [
+      "grounded",
+      "dir l",
+      "to 904",
+      "jump 6",
+      "grounded",
+      "to 784",
+      "jump 6",
+      "grounded",
+      "to 664",
+      "jump 6",
+      "grounded",
+      "dir 0",
+      "wait 335",
+      "dir l",
+      "to 530",
+      "dir 0",
+      "grounded",
+      "to 300",
+      "dir 0",
+      "grounded",
+      "wait 240",
+      "dir r",
+      "to 400",
+      "dir 0",
+      "grounded",
+      "wait 90",
+      "dir r",
+      "wait 30",
+      "dir 0",
+      "grounded",
+      "wait 380",
+      "dir r",
+      "to 400",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "wait 20",
+      "dir 0",
+      "wait 244",
+      "dir r",
+      "wait 10",
+      "dir 0",
+      "wait 70"
+     ],
+     "fires": [
+      "DoorTeeth"
+     ]
+    },
+    {
+     "label": "drop off P3 too early",
+     "route": [
+      "grounded",
+      "dir l",
+      "to 904",
+      "jump 6",
+      "grounded",
+      "to 784",
+      "jump 6",
+      "grounded",
+      "to 664",
+      "jump 6",
+      "grounded",
+      "dir 0",
+      "wait 335",
+      "dir l",
+      "to 530",
+      "dir 0",
+      "grounded",
+      "to 300",
+      "dir 0",
+      "grounded",
+      "wait 240",
+      "dir r",
+      "to 400",
+      "dir 0",
+      "grounded",
+      "wait 90",
+      "dir r",
+      "wait 30",
+      "dir 0",
+      "grounded",
+      "wait 380",
+      "dir r",
+      "to 400",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "wait 20",
+      "dir 0",
+      "wait 200",
+      "dir r",
+      "wait 10",
+      "dir 0",
+      "wait 70"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Heavy gravity 4 800 pt/s², fall cap 900, walk 234, jump rise ≈ 18 pt (measured)",
+     "nodes": [
+      "Phys"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "No floor; spawn on pillar A, door on pillar B across a 96 pt gap no jump clears; ceiling opening top left",
+     "nodes": [
+      "@terrain",
+      "@exit",
+      "@spawn"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "Five stair blocks go down to the left, away from the door; a walk-off falls between them",
+     "nodes": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "Reaching B3 sinks pillar A at 131 pt/s (the way back is gone) and starts the chain",
+     "nodes": [
+      "PillarA"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "Plate P1 comes out of pillar A at 1.8 s (top 624) and moves left at 131 pt/s into the left wall; it waits at x 384–528 until Nib stands on it (UNKNOWN §E5)",
+     "nodes": [
+      "P1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "The five stairs fall together at 4.6 s (129 pt/s)",
+     "nodes": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "Lift E1 rises at 4.6 s (91 pt/s) under the opening and leaves the room through it; it waits flush with P1 (top 624) until Nib stands on it (UNKNOWN §E5)",
+     "nodes": [
+      "E1",
+      "@stage.kill_top_y"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "Plate P2 comes out of the right wall at 3.3 s (top 336), left at 131 pt/s through pillar B into the left wall; it waits at x 336–480 until Nib stands on it (UNKNOWN §E5)",
+     "nodes": [
+      "P2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "Lift E2 rises at 10.5 s (88 pt/s) and stops under the opening (top 96)",
+     "nodes": [
+      "E2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R10",
+     "reference": "Plate P3 comes out of the left wall at 16.8 s (top 144) and moves right at 134 pt/s; it waits at x 336–480 until Nib stands on it (UNKNOWN §E5)",
+     "nodes": [
+      "P3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R11",
+     "reference": "The door is entered falling (from P3)",
+     "nodes": [
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Teeth pop on pillar B's left half as Nib on P3 passes x 900: drop onto the door, not before it",
+     "nodes": [
+      "DoorTeeth"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

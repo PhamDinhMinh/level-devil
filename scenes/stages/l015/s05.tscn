@@ -1,0 +1,185 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="3"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="4"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l015_s05"
+spawn_point = Vector2(648, 576)
+kill_y = 2000
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+wrap_room = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 144, 960, 48), Rect2(1104, 144, 192, 48), Rect2(0, 240, 576, 48), Rect2(720, 240, 576, 48), Rect2(0, 336, 288, 48), Rect2(432, 336, 864, 48), Rect2(0, 432, 864, 48), Rect2(1008, 432, 288, 48), Rect2(0, 528, 576, 48), Rect2(720, 528, 576, 48), Rect2(576, 576, 144, 96)])
+
+[node name="H1Top" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(960, 144, 144, 12)
+
+[node name="H1Bot" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(960, 192, 144, 12)
+
+[node name="H2Top" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(576, 240, 144, 12)
+
+[node name="H2Bot" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(576, 288, 144, 12)
+
+[node name="H3Top" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(288, 336, 144, 12)
+
+[node name="H3Bot" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(288, 384, 144, 12)
+
+[node name="H4Top" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(864, 432, 144, 12)
+
+[node name="H4Bot" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(864, 480, 144, 12)
+
+[node name="H5Top" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(576, 528, 144, 12)
+
+[node name="C3Saw" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(360, 472)
+radius = 20
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"to": Vector2(360, 432),
+"time": 0.1
+}, {
+"wait": 0.4
+}, {
+"roll": 0,
+"speed": 215.8848,
+"fall": false
+}])
+trigger_rect = Rect2(96, 384, 528, 48)
+trap_id = &"l015_s05_c3saw"
+
+[node name="C4Teeth" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(792, 513)
+count = 3
+tall = true
+visual_hazard = true
+up_time = -1
+reveal_on_fire = true
+pop_time = 0.017
+trigger_rect = Rect2(770, 480, 8, 48)
+zone_dir = 1
+trap_id = &"l015_s05_c4teeth"
+
+[node name="C2Ball" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(540, 354)
+radius = 18
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"to": Vector2(540, 318),
+"time": 0.1,
+"z": 1
+}, {
+"wait": 0.5
+}, {
+"to": Vector2(-20, 318),
+"time": 0
+}, {
+"roll": 1,
+"speed": 386.5844,
+"fall": false
+}])
+trigger_rect = Rect2(288, 288, 144, 32)
+trap_id = &"l015_s05_c2ball"
+
+[node name="C1BallA" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(1176, 260)
+radius = 20
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"to": Vector2(1176, 220),
+"time": 0.1,
+"z": 1
+}, {
+"roll": -1,
+"speed": 321.3169,
+"until_x": 648,
+"fall": false
+}, {
+"wait": 1.7
+}, {
+"roll": 1,
+"speed": 321.3169,
+"fall": false
+}])
+trigger_rect = Rect2(576, 192, 144, 32)
+trap_id = &"l015_s05_c1balla"
+
+[node name="C1BallB" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(-24, 220)
+radius = 20
+start_hidden = true
+fire_with = NodePath("../C1BallA")
+chain_delay = 2.5
+steps = Array[Dictionary]([{
+"roll": 1,
+"speed": 316.2963,
+"fall": false
+}])
+trap_id = &"l015_s05_c1ballb"
+
+[node name="GiantSaw" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(-170, -8)
+radius = 150
+start_hidden = true
+trigger_rect = Rect2(696, 96, 48, 48)
+zone_dir = -1
+fire_with = NodePath("../EdgeTeeth")
+steps = Array[Dictionary]([{
+"to": Vector2(1480, -8),
+"speed": 431.7695,
+"hide": true
+}])
+trap_id = &"l015_s05_giantsaw"
+
+[node name="EdgeTeeth" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(1248, 129)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+reveal_on_fire = true
+pop_time = 0.017
+trigger_rect = Rect2(1216, 96, 8, 48)
+zone_dir = 1
+trap_id = &"l015_s05_edgeteeth"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(304, 144)
+script = ExtResource("6")

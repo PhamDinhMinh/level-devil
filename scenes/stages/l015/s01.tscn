@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="4"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l015_s01"
+spawn_point = Vector2(780, 336)
+kill_y = 2000
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+wrap_room = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(624, 0, 48, 720), Rect2(528, 336, 96, 48), Rect2(672, 336, 144, 48)])
+
+[node name="Door" type="Node2D" parent="."]
+script = ExtResource("3")
+anchors = Array[Vector2]([Vector2(576, 336), Vector2(708, 336)])
+triggers = Array[Rect2]([Rect2(432, 0, 192, 720)])
+hop_arcs = [0]
+hop_times = [0.3]
+door_enter_airborne = true
+trap_id = &"l015_s01_door"
+
+[node name="OldTeeth" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(528, 321)
+count = 4
+tall = true
+visual_hazard = true
+up_time = -1
+reveal_on_fire = true
+pop_time = 0.017
+fire_with = NodePath("../Door")
+chain_delay = 0.1
+trap_id = &"l015_s01_oldteeth"
+
+[node name="NewTeeth" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(744, 321)
+count = 3
+tall = true
+visual_hazard = true
+up_time = -1
+reveal_on_fire = true
+pop_time = 0.017
+fire_with = NodePath("../Door")
+chain_delay = 0.3
+trap_id = &"l015_s01_newteeth"

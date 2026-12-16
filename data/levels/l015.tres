@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l015_s01"
+index = 1
+name_key = "stage.l015.s01"
+scene = "res://scenes/stages/l015/s01.tscn"
+spawn = Vector2(780, 336)
+difficulty = 3
+teaching_goal = "Walk off the edge to come back from the other side; the door runs from you, so fall into it."
+mechanic = &"moving_exit"
+tags = PackedStringArray("wrap", "first_contact", "relocate", "hidden", "spikes")
+par_time_s = 12
+expected_deaths = Vector2i(2, 6)
+solution = PackedStringArray("dir r", "to 1290", "wait 6", "to 440", "dir 0", "wait 20", "dir l", "to 10", "wait 4", "to 708", "dir 0", "clear 300")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l015_s02"
+index = 2
+name_key = "stage.l015.s02"
+scene = "res://scenes/stages/l015/s02.tscn"
+spawn = Vector2(1200, 288)
+difficulty = 5
+teaching_goal = "Fall through the saw row's gaps, but never twice in the same place: the row moves after you."
+mechanic = &"saw_blade"
+tags = PackedStringArray("wrap", "saw", "relocate", "hidden", "spikes", "timing")
+par_time_s = 14
+expected_deaths = Vector2i(5, 10)
+solution = PackedStringArray("dir l", "to 380", "dir 0", "wait 40", "dir l", "to 72", "dir 0", "clear 300")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l015_s03"
+index = 3
+name_key = "stage.l015.s03"
+scene = "res://scenes/stages/l015/s03.tscn"
+spawn = Vector2(48, 480)
+difficulty = 5
+teaching_goal = "The door is behind the wall next to you: go out the other way, open it from afar and come back around."
+mechanic = &"moving_block"
+tags = PackedStringArray("wrap", "relocate", "hidden", "spikes", "bait", "timing")
+par_time_s = 16
+expected_deaths = Vector2i(4, 9)
+solution = PackedStringArray("dir l", "to 10", "wait 4", "to 1160", "wait 60", "to 520", "grounded", "dir 0", "wait 6", "dir r", "to 600", "dir 0", "wait 18", "dir r", "to 1230", "dir 0", "grounded", "dir r", "to 1290", "wait 8", "to 192", "dir 0", "clear 240")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l015_s04"
+index = 4
+name_key = "stage.l015.s04"
+scene = "res://scenes/stages/l015/s04.tscn"
+spawn = Vector2(96, 288)
+difficulty = 5
+teaching_goal = "Open the trunks one by one from above, then drop down the slit between two saws to reach the door from the top."
+mechanic = &"moving_block"
+tags = PackedStringArray("wrap", "switch", "saw", "chase", "timing", "relocate")
+par_time_s = 30
+expected_deaths = Vector2i(2, 6)
+solution = PackedStringArray("dir r", "to 200", "wait 20", "dir l", "to 110", "dir 0", "grounded", "wait 30", "dir r", "to 350", "wait 60", "grounded", "dir l", "to 498", "dir 0", "wait 30", "dir l", "to 420", "dir 0", "grounded", "dir r", "to 700", "grounded", "to 840", "wait 10", "grounded", "dir l", "to 660", "dir 0", "grounded", "dir r", "to 750", "dir 0", "wait 30", "dir r", "to 900", "dir 0", "grounded", "dir r", "jump 30", "grounded", "to 1176", "dir 0", "grounded", "wait 22", "dir r", "clear 200")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l015_s05"
+index = 5
+name_key = "stage.l015.s05"
+scene = "res://scenes/stages/l015/s05.tscn"
+spawn = Vector2(648, 576)
+difficulty = 5
+teaching_goal = "Climb five bands through one-way holes; every corridor sends something, and the edges are your escape."
+mechanic = &"saw_blade"
+tags = PackedStringArray("wrap", "saw", "chase", "hidden", "spikes", "timing", "finale")
+par_time_s = 30
+expected_deaths = Vector2i(6, 12)
+solution = PackedStringArray("hop", "dir l", "to 10", "wait 4", "to 936", "dir 0", "hop", "hop", "dir l", "to 630", "dir r", "to 1290", "wait 4", "to 360", "dir 0", "hop", "hop", "dir r", "to 648", "dir 0", "hop", "wait 20", "hop", "dir l", "to 540", "dir 0", "wait 145", "dir r", "to 1030", "dir 0", "hop", "hop", "dir l", "to 730", "dir r", "to 1200", "jump 30", "wait 30", "to 304", "dir 0", "clear 200")
+naive_dies = false
+
+[resource]
+script = ExtResource("1_level")
+number = 15
+world = 1
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l015"
+teaching_goal = "The room has no edges: leave through one side to come in at the other, and fall to arrive from above."
+tags = PackedStringArray("wrap", "relocate", "saw", "chase", "hidden", "spikes")

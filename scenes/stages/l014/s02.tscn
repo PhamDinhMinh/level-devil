@@ -1,0 +1,177 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="6"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="7"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="8"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l014_s02"
+spawn_point = Vector2(84, 528)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 1200, 48), Rect2(48, 528, 96, 48), Rect2(576, 576, 96, 144), Rect2(1200, 144, 48, 48)])
+
+[node name="Phys" type="Node2D" parent="."]
+script = ExtResource("3")
+show_cue = false
+phys_gravity = 400
+phys_max_fall = 150
+phys_jump_velocity = -406
+trap_id = &"l014_s02_phys"
+
+[node name="Teeth" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(576, 561)
+count = 4
+tall = true
+visual_hazard = true
+up_time = -1
+reveal_on_fire = true
+pop_time = 0.07
+trigger_rect = Rect2(448, 48, 24, 528)
+zone_require = 2
+trap_id = &"l014_s02_teeth"
+
+[node name="PillarA" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(384, 732, 96, 144)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, -144),
+"speed": 285
+}, {
+"hold": 0,
+"to": Vector2(0, 0),
+"speed": 77,
+"hide": true
+}])
+hold_triggers = Array[Rect2]([Rect2(560, 0, 40, 720)])
+fire_with = NodePath("../Teeth")
+chain_delay = 0.5
+trap_id = &"l014_s02_pillara"
+
+[node name="PillarB" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(720, 732, 96, 144)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, -144),
+"speed": 285
+}, {
+"hold": 0,
+"to": Vector2(0, 0),
+"speed": 77,
+"hide": true
+}])
+hold_triggers = Array[Rect2]([Rect2(560, 0, 40, 720)])
+fire_with = NodePath("../Teeth")
+chain_delay = 1.5
+trap_id = &"l014_s02_pillarb"
+
+[node name="LiftC" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(240, 720, 144, 48)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, -528),
+"speed": 92
+}])
+fire_with = NodePath("../PillarA")
+fire_signal = &"step_started"
+fire_count = 2
+chain_delay = 1.8
+trap_id = &"l014_s02_liftc"
+
+[node name="Saw1" type="Node2D" parent="."]
+script = ExtResource("6")
+center = Vector2(264, 70)
+radius = 22
+start_hidden = true
+steps = Array[Dictionary]([{
+"to": Vector2(264, 170),
+"speed": 151
+}])
+fire_with = NodePath("../LiftC")
+chain_delay = 5.1
+trap_id = &"l014_s02_saw1"
+
+[node name="Saw2" type="Node2D" parent="."]
+script = ExtResource("6")
+center = Vector2(312, 70)
+radius = 22
+start_hidden = true
+steps = Array[Dictionary]([{
+"to": Vector2(312, 170),
+"speed": 151
+}])
+fire_with = NodePath("../LiftC")
+chain_delay = 5.1
+trap_id = &"l014_s02_saw2"
+
+[node name="Saw3" type="Node2D" parent="."]
+script = ExtResource("6")
+center = Vector2(360, 70)
+radius = 22
+start_hidden = true
+steps = Array[Dictionary]([{
+"to": Vector2(360, 170),
+"speed": 151
+}])
+fire_with = NodePath("../LiftC")
+chain_delay = 5.1
+trap_id = &"l014_s02_saw3"
+
+[node name="PlateD" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(816, 720, 144, 48)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, -672),
+"speed": 91
+}])
+solid = false
+fire_with = NodePath("../LiftC")
+chain_delay = 6.55
+trap_id = &"l014_s02_plated"
+
+[node name="PlateE" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(960, 720, 144, 48)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, -416),
+"speed": 92
+}, {
+"to": Vector2(0, -456),
+"speed": 92,
+"size": Vector2(0, 48),
+"size_time": 0.84,
+"hide": true
+}])
+fire_with = NodePath("../LiftC")
+chain_delay = 8.55
+trap_id = &"l014_s02_platee"
+
+[node name="LedgeFront" type="Node2D" parent="."]
+script = ExtResource("7")
+segment_rect = Rect2(1152, 144, 48, 48)
+trigger_rect = Rect2(1152, 120, 48, 24)
+shake_time = 0.2
+trap_id = &"l014_s02_ledgefront"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1224, 144)
+script = ExtResource("8")
+enter_airborne = true

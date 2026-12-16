@@ -1,0 +1,926 @@
+{
+ "level": 15,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l015_s01",
+   "solution": [
+    "dir r",
+    "to 1290",
+    "wait 6",
+    "to 440",
+    "dir 0",
+    "wait 20",
+    "dir l",
+    "to 10",
+    "wait 4",
+    "to 708",
+    "dir 0",
+    "clear 300"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "fall onto the old door place",
+     "route": [
+      "dir r",
+      "to 1290",
+      "wait 6",
+      "to 576",
+      "dir 0",
+      "wait 240"
+     ],
+     "fires": [
+      "Door",
+      "OldTeeth"
+     ]
+    },
+    {
+     "label": "land beside the moved door",
+     "route": [
+      "dir r",
+      "to 1290",
+      "wait 6",
+      "to 440",
+      "dir 0",
+      "wait 20",
+      "dir l",
+      "to 10",
+      "wait 4",
+      "to 790",
+      "dir 0",
+      "wait 240"
+     ],
+     "fires": [
+      "Door",
+      "NewTeeth"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Full-height pillar, a ledge across it, door on the left part, spawn on the right; no floor, no walls: the left half is reached only by wrapping through a side",
+     "nodes": [
+      "@terrain",
+      "@stage.wrap_room"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Nib in the left half past x 432 sends the door sliding right behind the pillar in 0.30 s (≈ 440 pt/s) to the right part",
+     "nodes": [
+      "Door"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "0.10 s after the door starts, teeth appear in 1 frame where the door was",
+     "nodes": [
+      "OldTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "When the door arrives, teeth appear on the right part beyond it: land in the door, not beside it",
+     "nodes": [
+      "NewTeeth"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l015_s02",
+   "solution": [
+    "dir l",
+    "to 380",
+    "dir 0",
+    "wait 40",
+    "dir l",
+    "to 72",
+    "dir 0",
+    "clear 300"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "drop out of the shelter straight down",
+     "route": [
+      "dir l",
+      "to 1080",
+      "dir 0",
+      "wait 240"
+     ],
+     "fires": [
+      "RoofTeeth"
+     ]
+    },
+    {
+     "label": "fall through the same gap twice",
+     "route": [
+      "dir l",
+      "to 412",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Row3"
+     ]
+    },
+    {
+     "label": "land on the ledge beside the door",
+     "route": [
+      "dir l",
+      "to 380",
+      "dir 0",
+      "wait 40",
+      "dir l",
+      "to 120",
+      "dir 0",
+      "wait 240"
+     ],
+     "fires": [
+      "LedgeTeethL",
+      "LedgeTeethR"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "C shelter on the right wall (roof, arm, spawn shelf, a slot to drop through), door on a ledge at the left edge; no floor, no ceiling, no left wall",
+     "nodes": [
+      "@terrain",
+      "@stage.wrap_room",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Falling below the shelter raises teeth on its roof (≈ 0.1 s): a wrap down onto it lands on them",
+     "nodes": [
+      "RoofTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "Falling on the right side to the row's height raises 5 saws (Ø 48, gaps 96) from the bottom edge in 0.45 s",
+     "nodes": [
+      "Row1",
+      "Row2",
+      "Row3",
+      "Row4",
+      "Row5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "After the first pass through a gap, leaving the bottom slides the row right 96 pt at 135 pt/s: falling straight again hits a saw",
+     "nodes": [
+      "Row1",
+      "Row2",
+      "Row3",
+      "Row4",
+      "Row5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Teeth grow on the door ledge on both sides of the door as Nib comes down over it",
+     "nodes": [
+      "LedgeTeethL",
+      "LedgeTeethR"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l015_s03",
+   "solution": [
+    "dir l",
+    "to 10",
+    "wait 4",
+    "to 1160",
+    "wait 60",
+    "to 520",
+    "grounded",
+    "dir 0",
+    "wait 6",
+    "dir r",
+    "to 600",
+    "dir 0",
+    "wait 18",
+    "dir r",
+    "to 1230",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 1290",
+    "wait 8",
+    "to 192",
+    "dir 0",
+    "clear 240"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "jump from block 1 toward the door",
+     "route": [
+      "dir l",
+      "to 10",
+      "wait 4",
+      "to 1160",
+      "wait 60",
+      "to 520",
+      "grounded",
+      "dir 0",
+      "wait 6",
+      "dir l",
+      "to 470",
+      "jump 30",
+      "wait 120"
+     ],
+     "fires": [
+      "Plug",
+      "Bar"
+     ]
+    },
+    {
+     "label": "fall back onto block 2",
+     "route": [
+      "dir l",
+      "to 10",
+      "wait 4",
+      "to 1160",
+      "wait 60",
+      "to 520",
+      "grounded",
+      "dir 0",
+      "wait 6",
+      "dir r",
+      "to 600",
+      "dir 0",
+      "wait 45",
+      "dir r",
+      "to 720",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Plug",
+      "B2Teeth"
+     ]
+    },
+    {
+     "label": "stop on block 4",
+     "route": [
+      "dir l",
+      "to 10",
+      "wait 4",
+      "to 1160",
+      "wait 60",
+      "to 520",
+      "grounded",
+      "dir 0",
+      "wait 6",
+      "dir r",
+      "to 600",
+      "dir 0",
+      "wait 18",
+      "dir r",
+      "to 1230",
+      "dir 0",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "Plug",
+      "SafeTeeth"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Spawn in a niche, the door behind a plug; out through the side tunnel (wraps) onto block 4; blocks with 144 gaps (wider than a jump) over an open bottom",
+     "nodes": [
+      "@terrain",
+      "@stage.wrap_room",
+      "@spawn"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Moving left in the air over block 1's right end sinks the plug (48 pt in 0.57 s): the niche opens",
+     "nodes": [
+      "Plug"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "0.1 s later teeth appear in 1 frame on blocks 2, 3 and the left third of block 4",
+     "nodes": [
+      "B2Teeth",
+      "B3Teeth",
+      "B4Teeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "Falling into gap 1 below the floor line raises a spiked bar from the bottom edge in 0.22 s under gap 1 and the floor ends",
+     "nodes": [
+      "Bar"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "After the plug sank, a landing on block 4's safe part grows teeth there 0.3 s later",
+     "nodes": [
+      "SafeTeeth"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l015_s04",
+   "solution": [
+    "dir r",
+    "to 200",
+    "wait 20",
+    "dir l",
+    "to 110",
+    "dir 0",
+    "grounded",
+    "wait 30",
+    "dir r",
+    "to 350",
+    "wait 60",
+    "grounded",
+    "dir l",
+    "to 498",
+    "dir 0",
+    "wait 30",
+    "dir l",
+    "to 420",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 700",
+    "grounded",
+    "to 840",
+    "wait 10",
+    "grounded",
+    "dir l",
+    "to 660",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 750",
+    "dir 0",
+    "wait 30",
+    "dir r",
+    "to 900",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "jump 30",
+    "grounded",
+    "to 1176",
+    "dir 0",
+    "grounded",
+    "wait 22",
+    "dir r",
+    "clear 200"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "wait on the T3 stub",
+     "route": [
+      "dir r",
+      "to 200",
+      "wait 20",
+      "dir l",
+      "to 110",
+      "dir 0",
+      "grounded",
+      "wait 30",
+      "dir r",
+      "to 350",
+      "wait 60",
+      "grounded",
+      "dir l",
+      "to 498",
+      "dir 0",
+      "wait 30",
+      "dir l",
+      "to 420",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 700",
+      "grounded",
+      "to 840",
+      "wait 10",
+      "grounded",
+      "dir l",
+      "to 660",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 750",
+      "dir 0",
+      "wait 30",
+      "dir r",
+      "to 900",
+      "dir 0",
+      "grounded",
+      "wait 90"
+     ],
+     "fires": [
+      "BumpA",
+      "BumpB",
+      "BumpD",
+      "Belt01",
+      "T3Stub"
+     ]
+    },
+    {
+     "label": "walk off the T3 stub",
+     "route": [
+      "dir r",
+      "to 200",
+      "wait 20",
+      "dir l",
+      "to 110",
+      "dir 0",
+      "grounded",
+      "wait 30",
+      "dir r",
+      "to 350",
+      "wait 60",
+      "grounded",
+      "dir l",
+      "to 498",
+      "dir 0",
+      "wait 30",
+      "dir l",
+      "to 420",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 700",
+      "grounded",
+      "to 840",
+      "wait 10",
+      "grounded",
+      "dir l",
+      "to 660",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 750",
+      "dir 0",
+      "wait 30",
+      "dir r",
+      "to 900",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 945",
+      "dir 0",
+      "wait 90"
+     ],
+     "fires": [
+      "Belt01"
+     ]
+    },
+    {
+     "label": "drop down the slit onto a saw",
+     "route": [
+      "dir r",
+      "to 200",
+      "wait 20",
+      "dir l",
+      "to 110",
+      "dir 0",
+      "grounded",
+      "wait 30",
+      "dir r",
+      "to 350",
+      "wait 60",
+      "grounded",
+      "dir l",
+      "to 498",
+      "dir 0",
+      "wait 30",
+      "dir l",
+      "to 420",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 700",
+      "grounded",
+      "to 840",
+      "wait 10",
+      "grounded",
+      "dir l",
+      "to 660",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 750",
+      "dir 0",
+      "wait 30",
+      "dir r",
+      "to 900",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 30",
+      "grounded",
+      "to 1176",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "dir r",
+      "wait 100"
+     ],
+     "fires": [
+      "BumpC",
+      "Belt01"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Four full-height trunks make five columns; branches at three heights; the door on a ledge right of T4 over a slit; no floor, no ceiling: falls wrap",
+     "nodes": [
+      "@terrain",
+      "@stage.wrap_room",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Standing on a bump opens a trunk door (its lower segment retracts up in 0.47 s; the stub stays): A → T1, B → T2, D → T3, C → T4",
+     "nodes": [
+      "BumpA",
+      "BumpB",
+      "BumpD",
+      "BumpC",
+      "T1Door",
+      "T2Door",
+      "T3Door",
+      "T4Door"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "Falling out of the bottom in column 3 raises a saw belt (0.3 s) rolling right for good at 123 pt/s, pitch 96: wrapping down now kills, except down the slit between two saws",
+     "nodes": [
+      "Belt01",
+      "Belt02",
+      "Belt03",
+      "Belt04",
+      "Belt05",
+      "Belt06",
+      "Belt07",
+      "Belt08",
+      "Belt09",
+      "Belt10",
+      "Belt11",
+      "Belt12"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "The T3 stub sinks 0.4 s after Nib lands on it: jump on to C's branch at once",
+     "nodes": [
+      "T3Stub"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l015_s05",
+   "solution": [
+    "hop",
+    "dir l",
+    "to 10",
+    "wait 4",
+    "to 936",
+    "dir 0",
+    "hop",
+    "hop",
+    "dir l",
+    "to 630",
+    "dir r",
+    "to 1290",
+    "wait 4",
+    "to 360",
+    "dir 0",
+    "hop",
+    "hop",
+    "dir r",
+    "to 648",
+    "dir 0",
+    "hop",
+    "wait 20",
+    "hop",
+    "dir l",
+    "to 540",
+    "dir 0",
+    "wait 145",
+    "dir r",
+    "to 1030",
+    "dir 0",
+    "hop",
+    "hop",
+    "dir l",
+    "to 730",
+    "dir r",
+    "to 1200",
+    "jump 30",
+    "wait 30",
+    "to 304",
+    "dir 0",
+    "clear 200"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "walk right in C4",
+     "route": [
+      "hop",
+      "dir r",
+      "to 900",
+      "wait 30"
+     ],
+     "fires": [
+      "C4Teeth"
+     ]
+    },
+    {
+     "label": "walk straight to H3 in C3",
+     "route": [
+      "hop",
+      "dir l",
+      "to 10",
+      "wait 4",
+      "to 936",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir l",
+      "to 380",
+      "dir 0",
+      "wait 90"
+     ],
+     "fires": [
+      "C3Saw"
+     ]
+    },
+    {
+     "label": "wait on H3 in C2",
+     "route": [
+      "hop",
+      "dir l",
+      "to 10",
+      "wait 4",
+      "to 936",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir l",
+      "to 630",
+      "dir r",
+      "to 1290",
+      "wait 4",
+      "to 360",
+      "dir 0",
+      "hop",
+      "hop",
+      "wait 90"
+     ],
+     "fires": [
+      "C2Ball"
+     ]
+    },
+    {
+     "label": "stay on H2 in C1",
+     "route": [
+      "hop",
+      "dir l",
+      "to 10",
+      "wait 4",
+      "to 936",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir l",
+      "to 630",
+      "dir r",
+      "to 1290",
+      "wait 4",
+      "to 360",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir r",
+      "to 648",
+      "dir 0",
+      "hop",
+      "wait 20",
+      "hop",
+      "wait 120"
+     ],
+     "fires": [
+      "C1BallA"
+     ]
+    },
+    {
+     "label": "walk left to the door on B1",
+     "route": [
+      "hop",
+      "dir l",
+      "to 10",
+      "wait 4",
+      "to 936",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir l",
+      "to 630",
+      "dir r",
+      "to 1290",
+      "wait 4",
+      "to 360",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir r",
+      "to 648",
+      "dir 0",
+      "hop",
+      "wait 20",
+      "hop",
+      "dir l",
+      "to 540",
+      "dir 0",
+      "wait 145",
+      "dir r",
+      "to 1030",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir l",
+      "to 304",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "GiantSaw"
+     ]
+    },
+    {
+     "label": "go right from H1 and wrap",
+     "route": [
+      "hop",
+      "dir l",
+      "to 10",
+      "wait 4",
+      "to 936",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir l",
+      "to 630",
+      "dir r",
+      "to 1290",
+      "wait 4",
+      "to 360",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir r",
+      "to 648",
+      "dir 0",
+      "hop",
+      "wait 20",
+      "hop",
+      "dir l",
+      "to 540",
+      "dir 0",
+      "wait 145",
+      "dir r",
+      "to 1030",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir r",
+      "to 1200",
+      "jump 30",
+      "wait 30",
+      "to 304",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "EdgeTeeth",
+      "GiantSaw"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Five full-width bands; holes with one-way lines at both edges (jump up through, stand on); sides wrap; climb C4 → C0 through H4, H3, H2, H1",
+     "nodes": [
+      "@terrain",
+      "@stage.wrap_room",
+      "H1Top",
+      "H1Bot",
+      "H2Top",
+      "H2Bot",
+      "H3Top",
+      "H3Bot",
+      "H4Top",
+      "H4Bot",
+      "H5Top"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "C3: within ≈ 270 of it a half saw pops out of B4 under H3, waits 0.4 s, rolls toward Nib at 215 pt/s",
+     "nodes": [
+      "C3Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "C4: walking right, teeth pop 20 pt ahead (not when coming from the right)",
+     "nodes": [
+      "C4Teeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "C2: entering through H3 pops a ball between H3 and H2; 0.6 s later a ball rolls in through the left edge at 385 pt/s",
+     "nodes": [
+      "C2Ball"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "C1: entering through H2 raises ball A at the right: left at 320, stops over H2 1.7 s, right again; ball B in through the left edge 2.5 s after A at 315",
+     "nodes": [
+      "C1BallA",
+      "C1BallB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "C0: walking left on B1 past x 720 sends a giant saw (r 150, fills C0) in through the left edge at 430 pt/s",
+     "nodes": [
+      "GiantSaw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "C0: walking right to the right edge pops teeth at the edge and also sends the giant saw",
+     "nodes": [
+      "EdgeTeeth",
+      "GiantSaw"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}
