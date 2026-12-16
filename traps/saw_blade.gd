@@ -26,6 +26,9 @@ extends TrapBase
 ##                    with nothing solid at "probe" pt under the centre (default 2 = a half disc on its
 ##                    surface) it falls with "gravity" (default 1800 pt/s²) and is removed below despawn_y.
 ##                    A roll with neither until_x nor a radius change ends only when the saw is removed.
+##                    Phase 4.3 (reference L15): "roll": 0 rolls TOWARD Nib (his side when the step starts);
+##                    "wrap_x": [x0, x1] makes the roll a conveyor: past x1 it comes back in at x0 (and the
+##                    other way), so the roll never ends (L15 S4 belt; no removal at the room's sides).
 ##   "radius": float  resize to this in "radius_time" s (default: "time", else 0.3), in parallel with the
 ##                    move; radius ≤ 0.5 at the end removes the saw (a shrink to nothing)
 ##   "rise": float    pop-up: the disc rises from one diameter below its place (behind the terrain) in
@@ -97,6 +100,7 @@ var _move_speed := 0.0
 var _rise_k := 1.0                   ## 1 = risen.
 var _rise_time := 0.0
 var _vy := 0.0
+var _roll_dir := 1.0         ## The running roll step's direction (+1 right, -1 left).
 var _rad_from := 0.0
 var _rad_to := -1.0
 var _rad_t := 0.0
@@ -251,6 +255,11 @@ func _begin_act(st: Dictionary) -> void:
 		disc.z_index = int(st["z"])
 	if not disc.live and not removed and st.get("show", true):
 		disc.set_live(true)
+	if st.has("roll"):
+		_roll_dir = signf(float(st["roll"]))
+		if _roll_dir == 0.0:
+			var p := _player()
+			_roll_dir = 1.0 if p == null or to_local(p.global_position).x >= pos.x else -1.0
 	if st.has("rise"):
 		_rise_time = maxf(float(st["rise"]), 0.001)
 		_rise_k = 0.0
@@ -284,9 +293,18 @@ func _act_move(st: Dictionary, delta: float) -> bool:
 		pos = to if _move_speed == INF else pos.move_toward(to, _move_speed * delta)
 		return pos.is_equal_approx(to)
 	if st.has("roll"):
-		var dir := signf(float(st["roll"]))
+		var dir := _roll_dir
 		var sp := float(st.get("speed", 200.0))
 		pos.x += dir * sp * delta
+		if st.has("wrap_x"):
+			var w: Array = st["wrap_x"]
+			var x0 := float(w[0])
+			var x1 := float(w[1])
+			if pos.x > x1:
+				pos.x -= x1 - x0
+			elif pos.x < x0:
+				pos.x += x1 - x0
+			return false
 		if st.has("until_x"):
 			var ux := float(st["until_x"])
 			if (pos.x - ux) * dir >= 0.0:

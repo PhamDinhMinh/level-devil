@@ -6,7 +6,9 @@ extends TestSuite
 ## stage reset), the flight movement mode (ControlRule.flight: the measured L12 auto-run flapper,
 ## docs/research/batch03_l12_measured.md §A), turnaround bumpers as triggers, Stage.open_sides, and the gravity
 ## flip of reference L13 (docs/research/batch03_l13_measured.md §B: ControlRule.gravity_flip, Stage.kill_top_y,
-## MovingBlock.follow_gravity + spiked, TriggerZone FLOOR / CEILING).
+## MovingBlock.follow_gravity + spiked, TriggerZone FLOOR / CEILING), the per-stage physics of reference L14
+## (ControlRule phys_* / fire_run_speed, MovingBlock.solid) and the wrap-around room of reference L15
+## (Stage.wrap_room, saw roll toward Nib / conveyor wrap_x).
 ## Real input where Nib is involved, P-S2 physics (baseline_physics), the shared reset contract, and
 ## global physics untouched. Every number here is a fixture value; the reference numbers are measured
 ## separately (docs/research), the components only take them as spec parameters.
@@ -1144,4 +1146,155 @@ func test_catalog_params_for_the_gravity_flip() -> void:
 	b.free()
 	var s := Stage.new()
 	check(s.kill_top_y == -INF, "kill_top_y off by default")
+	s.free()
+
+
+## ---- Per-stage physics (reference L14 §B) and the wrap room (reference L15 §B) -------------------
+
+func test_physics_rule_sets_stage_physics_and_a_button_changes_the_run() -> void:
+	var c := ControlRule.new()
+	c.name = "Phys"
+	c.show_cue = false
+	c.phys_gravity = 400.0
+	c.phys_max_fall = 150.0
+	c.phys_run_speed = 243.0
+	var btn := ControlRule.new()
+	btn.name = "Button"
+	btn.apply_base = false
+	btn.show_cue = false
+	btn.trigger_rect = Rect2(400, 240, 48, 48)
+	btn.fire_run_speed = 500.0
+	var s := await _stage([c, btn])
+	var p := s.player
+	await wait_grounded(p)
+	await _tap()
+	var vys: Array[float] = []
+	for i in 6:
+		await frames(1)
+		vys.append(p.velocity.y)
+	near(vys[3] - vys[2], 400.0 / 60.0, 0.5, "phys_gravity replaces the P-S2 gravity")
+	await wait_grounded(p)
+	hold_dir(1)
+	await frames(10)
+	near(absf(p.velocity.x), 243.0, 0.5, "phys_run_speed")
+	await until(func() -> bool: return p.global_position.x > 460.0, 120)
+	await frames(3)
+	near(absf(p.velocity.x), 500.0, 0.5, "the button (a zone) sets the run to 500")
+	hold_dir(0)
+	s.restart()
+	await until(func() -> bool: return p.is_active(), 120)
+	near(p.rule_run_speed, 243.0, 0.01, "a new life starts from the base rule")
+	eq((load("res://player/player_tuning_ps2.tres") as PlayerTuning).gravity, 2596.0, "P-S2 tuning untouched")
+	await _free(s)
+	# a slow constant fall (L14 S4): huge gravity, low cap
+	var c2 := ControlRule.new()
+	c2.name = "Phys"
+	c2.show_cue = false
+	c2.phys_gravity = 20000.0
+	c2.phys_max_fall = 54.0
+	var s2 := await _stage([c2], [Rect2(0, 288, 200, 96)] as Array[Rect2])
+	await wait_grounded(s2.player)
+	hold_dir(1)
+	await until(func() -> bool: return not s2.player.is_on_floor(), 120)
+	await frames(4)
+	near(s2.player.velocity.y, 54.0, 0.5, "falls at a constant 54 pt/s")
+	hold_dir(0)
+	await _free(s2)
+
+
+func test_non_solid_block_is_drawn_but_never_holds_nib() -> void:
+	var b := MovingBlock.new()
+	b.name = "PlateD"
+	b.block_rect = Rect2(48, 200, 144, 24)
+	b.stone = false
+	b.solid = false
+	var s := await _stage([b], [Rect2(0, 288, 1296, 96)] as Array[Rect2], Vector2(100, 150))
+	await wait_grounded(s.player)
+	near(s.player.global_position.y, 288.0, 1.0, "Nib falls through the plate onto the floor")
+	check(b.body.visible, "the plate is drawn")
+	eq(b.solid_rects().size(), 0, "no solid for the static checks")
+	await _free(s)
+
+
+func _wrap_stage(solids: Array[Rect2], spawn: Vector2) -> Stage:
+	var s := Stage.new()
+	s.spawn_point = spawn
+	s.kill_y = 800.0
+	s.baseline_physics = true
+	s.view_rect = Rect2(8, 0, 1280, 720)
+	s.wrap_room = true
+	var t := RectTerrain.new()
+	t.solids = solids
+	s.add_child(t)
+	world.add_child(s)
+	await frames(3)
+	return s
+
+
+func test_wrap_room_sides_and_bottom_bring_nib_back_in() -> void:
+	var s := await _wrap_stage([Rect2(0, 288, 1296, 96)] as Array[Rect2], Vector2(1200, 288))
+	var p := s.player
+	await wait_grounded(p)
+	hold_dir(1)
+	await until(func() -> bool: return p.wrap_count > 0, 120)
+	await frames(2)
+	check(p.is_active() and p.global_position.x < 100.0, "out through the right side, in at the left", p.global_position)
+	hold_dir(0)
+	await _free(s)
+	var died := []
+	var s2 := await _wrap_stage([Rect2(0, 288, 300, 96)] as Array[Rect2], Vector2(250, 288))
+	s2.player_died.connect(func(_st: Stage, c: StringName) -> void: died.append(c))
+	var p2 := s2.player
+	await wait_grounded(p2)
+	hold_dir(1)
+	await until(func() -> bool: return not p2.is_on_floor(), 60)
+	hold_dir(0)
+	await until(func() -> bool: return p2.wrap_count > 0, 180)
+	var vy := p2.velocity.y
+	await frames(1)
+	check(p2.global_position.y < 100.0, "out through the bottom, in at the top", p2.global_position)
+	check(p2.velocity.y >= vy - 1.0, "the fall speed is kept")
+	await seconds(2.0)
+	check(died.is_empty() and p2.is_active(), "an endless fall is not a death")
+	await _free(s2)
+
+
+func test_saw_rolls_toward_nib_and_a_conveyor_wraps() -> void:
+	var w := _saw("Roller", Vector2(600, 288), 20.0)
+	w.steps = _steps([{"roll": 0, "speed": 215.0, "fall": false}])
+	var s := await _stage([w])
+	await wait_grounded(s.player)
+	w.fire(null)
+	await seconds(0.5)
+	check(w.pos.x < 600.0 - 90.0, "Nib on the left: it rolls left", w.pos)
+	await _free(s)
+	var w2 := _saw("Roller", Vector2(600, 288), 20.0)
+	w2.steps = _steps([{"roll": 0, "speed": 215.0, "fall": false}])
+	var s2 := await _stage([w2], FLOOR, Vector2(900, 288))
+	await wait_grounded(s2.player)
+	w2.fire(null)
+	await seconds(0.5)
+	check(w2.pos.x > 600.0 + 90.0, "Nib on the right: it rolls right", w2.pos)
+	await _free(s2)
+	var belt := _saw("Belt", Vector2(1200, 300), 47.0)
+	belt.steps = _steps([{"roll": 1, "speed": 123.0, "fall": false, "wrap_x": [-50.0, 1300.0]}])
+	var s3 := await _stage([belt])
+	belt.fire(null)
+	await seconds(1.5)
+	check(belt.pos.x < 300.0 and not belt.removed, "past the right end it comes back in at the left", belt.pos)
+	check(belt.state != TrapBase.State.AFTER, "a conveyor never ends")
+	await _free(s3)
+
+
+func test_catalog_params_for_physics_and_wrap() -> void:
+	var c := ControlRule.new()
+	eq(c.apply_params({"phys_run_speed": 594, "phys_gravity": 4800, "phys_max_fall": 900, "phys_jump_velocity": -300,
+		"fire_run_speed": 500, "fire_gravity": 400, "fire_max_fall": 150}).size(), 0, "physics params apply")
+	check(c.dynamic_reach(), "a physics stage has no static reach model")
+	c.free()
+	var b := MovingBlock.new()
+	eq(b.apply_params({"solid": false}).size(), 0, "solid applies")
+	b.free()
+	var s := Stage.new()
+	check(not s.wrap_room, "wrap_room off by default")
 	s.free()

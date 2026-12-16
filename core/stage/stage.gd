@@ -48,6 +48,10 @@ const BASELINE_TUNING := preload("res://player/player_tuning_ps2.tres")
 ## Phase 4.3 (reference L13, open top): Nib dies (cause fall) once his whole body is above this y (a gravity
 ## flip under an open sky). -INF (default) = off.
 @export var kill_top_y := -INF
+## Phase 4.3 (reference L15, wrap-around room): true = no side walls, and Nib leaving the room (world_rect) through a
+## side comes in on the other side, through the bottom in at the top (and top → bottom), speed kept; kill_y is
+## then off (an endless fall is not a death).
+@export var wrap_room := false
 
 ## R3 reference room (27 × 15 modules); with view_rect = REF_VIEW the camera shows its central 1280 pt.
 const ROOM := Vector2(1296, 720)
@@ -75,7 +79,7 @@ func _enter_tree() -> void:
 		for c in get_children():
 			if c is RectTerrain:
 				(c as RectTerrain).world_size = ROOM
-	if open_sides:
+	if open_sides or wrap_room:
 		for c in get_children():
 			if c is RectTerrain:
 				(c as RectTerrain).side_walls = false
@@ -116,6 +120,9 @@ func _ready() -> void:
 		player.tuning = BASELINE_TUNING
 	player.kill_y = kill_y
 	player.kill_top_y = kill_top_y
+	if wrap_room:
+		player.wrap_rect = world_rect()
+		player.kill_y = INF
 	if open_sides:
 		player.kill_x = Vector2(world_rect().position.x, world_rect().end.x)
 	if not air_keeps_platform_speed:

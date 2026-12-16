@@ -68,6 +68,8 @@ extends TrapBase
 @export var rest_top := Rect2()
 @export var rest_bottom := Rect2()
 @export var spiked := false
+## Phase 4.3 (reference L14 S2 plate D): solid = false draws the block but never collides (a plate Nib falls through).
+@export var solid := true
 
 signal switched(block: MovingBlock)
 signal step_started(block: MovingBlock, index: int)
@@ -175,7 +177,7 @@ func memory_shapes() -> Array[Dictionary]:
 func _set_hidden(h: bool) -> void:
 	_hidden = h
 	body.visible = not h
-	shape.set_deferred("disabled", h)
+	shape.set_deferred("disabled", h or not solid)
 
 
 func _on_trigger(_player: Player) -> void:
@@ -473,7 +475,7 @@ func _push(p: Player, d: Vector2) -> void:
 
 
 func solid_rects() -> Array[Rect2]:
-	if start_hidden:
+	if start_hidden or not solid:
 		return []
 	return [Rect2(block_rect.position + position, block_rect.size)]
 
@@ -483,6 +485,8 @@ func solid_rects() -> Array[Rect2]:
 ## treat the floor under it as covered. It still counts as a carry stop (a ride's waypoints).
 func after_rects() -> Array[Rect2]:
 	var out: Array[Rect2] = []
+	if not solid:
+		return out
 	var off := Vector2.ZERO
 	var sz := block_rect.size
 	for st in steps:
@@ -515,6 +519,8 @@ func _stop_rects(seq: Array[Dictionary]) -> Array[Rect2]:
 ## first one (a row that turns wherever the rider crosses the line).
 func carry_stops() -> Array[Rect2]:
 	var out: Array[Rect2] = []
+	if not solid:
+		return out
 	if not start_hidden:
 		out.append(Rect2(block_rect.position + position, block_rect.size))
 	out.append_array(_stop_rects(steps))

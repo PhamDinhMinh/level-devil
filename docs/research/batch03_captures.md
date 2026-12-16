@@ -36,17 +36,17 @@ hold a picture, and only the **left 720 screen px** of the landscape game (see `
 | `owner_rec3` | — | — | — | empty (never recorded) | — |
 | `L13_c01` | 17:04:36 | 240 s | 90 MB | L13 S1–S4 (portrait, left half only) | yes, `batch03_l13_measured.md` |
 | `L13_c02` | 17:08:38 | ≈ 97 s | 47 MB | L13 S4 + rewarded ad (portrait) | yes, L13 |
-| `L13b_c01` | 17:10:17 | 240 s | 366 MB | 0–160 s L13 S4 skip, **S5**, end (analysed); **160–240 s L14 S1** | L13 part yes; **L14 no** |
-| `L13b_c02` | 17:14:20 | 240 s | 201 MB | **L14** S1 (end), S2, S3 | **no** |
-| `L13b_c03` | 17:18:22 | 240 s | 61 MB | **L14** S3 | **no** |
-| `L13b_c04` | 17:22:24 | 240 s | 167 MB | **L14** S3 (end), S4, S5 | **no** |
-| `L13b_c05` | 17:26:26 | 240 s | 170 MB | **L14** S5 (end) → ad → map → **L15** S1, S2 | **no** |
-| `L13b_c06` | 17:30:27 | 240 s | 175 MB | **L15** S2 (end) → ad → S3 | **no** |
-| `L13b_c07` | 17:34:29 | 240 s | 119 MB | **L15** S3 (end), S4, S5 | **no** |
-| `L13b_c08` | 17:38:31 | 240 s | 208 MB | **L15** S5 (end) → ad → map (from ≈ 101 s) | **no** |
+| `L13b_c01` | 17:10:17 | 240 s | 366 MB | 0–160 s L13 S4 skip, **S5**, end; 160–240 s L14 S1 | yes (L13, L14) |
+| `L13b_c02` | 17:14:20 | 240 s | 201 MB | **L14** S1 (end), S2, S3 | yes (`batch03_l14_measured.md` / `batch03_l15_measured.md`, 2026-12-16 home) |
+| `L13b_c03` | 17:18:22 | 240 s | 61 MB | **L14** S3 | yes (`batch03_l14_measured.md` / `batch03_l15_measured.md`, 2026-12-16 home) |
+| `L13b_c04` | 17:22:24 | 240 s | 167 MB | **L14** S3 (end), S4, S5 | yes (`batch03_l14_measured.md` / `batch03_l15_measured.md`, 2026-12-16 home) |
+| `L13b_c05` | 17:26:26 | 240 s | 170 MB | **L14** S5 (end) → ad → map → **L15** S1, S2 | yes (`batch03_l14_measured.md` / `batch03_l15_measured.md`, 2026-12-16 home) |
+| `L13b_c06` | 17:30:27 | 240 s | 175 MB | **L15** S2 (end) → ad → S3 | yes (`batch03_l14_measured.md` / `batch03_l15_measured.md`, 2026-12-16 home) |
+| `L13b_c07` | 17:34:29 | 240 s | 119 MB | **L15** S3 (end), S4, S5 | yes (`batch03_l14_measured.md` / `batch03_l15_measured.md`, 2026-12-16 home) |
+| `L13b_c08` | 17:38:31 | 240 s | 208 MB | **L15** S5 (end) → ad → map (from ≈ 101 s) | yes (`batch03_l14_measured.md` / `batch03_l15_measured.md`, 2026-12-16 home) |
 | `L13b_c09` … `c13` | 17:42:33–18:04:28 | 5 × 240 s | ≈ 205 MB each | map screen only (owner done) | nothing to analyse |
 
-Unanalysed gameplay to work on: **`L13b_c01` (from 160 s) to `L13b_c08` (to 101 s)**, ≈ 1.47 GB of `.gz`.
+All gameplay chunks are analysed (L14 and L15 on the home Mac, 2026-12-16, from the transfer archive; checksum OK).
 
 ## 4. Stage timeline L13 end, L14, L15 (verified on contact sheets, 2026-12-16)
 

@@ -93,6 +93,17 @@ var last_flap_frame := -1000
 var _flap_cd := 0.0
 ## Phase 4.3 Stage.open_sides: x bounds (feet) outside which Nib dies (cause fall). ZERO = off.
 var kill_x := Vector2.ZERO
+## Phase 4.3 Stage.wrap_room (reference L15, docs/research/batch03_l15_measured.md §B): leaving this rect through
+## a side brings Nib in on the other side, through the bottom (or top) in at the other end, speed kept. No area = off.
+var wrap_rect := Rect2()
+signal wrapped(axis: int, dir: int)     ## axis 0 = x, 1 = y; dir = the edge he left through (+1 right / bottom).
+var wrap_count := 0
+## Phase 4.3 per-stage physics (ControlRule phys_*; reference L14 §B): absolute overrides of the P-S2 values,
+## 0 = the tuning's own value. The global PlayerTuning is never changed.
+var rule_run_speed := 0.0
+var rule_gravity := 0.0
+var rule_max_fall := 0.0
+var rule_jump_velocity := 0.0
 ## Phase 4.3 Stage.kill_top_y (open top): Nib dies (cause fall) once his whole body is above this y. -INF = off.
 var kill_top_y := -INF
 ## Batch 03 gravity-flip mode (ControlRule.gravity_flip; reference L13, docs/research/batch03_l13_measured.md §B).
@@ -239,7 +250,7 @@ func _physics_process(delta: float) -> void:
 		axis = 0.0
 	else:
 		# Horizontal: accelerate toward target, decelerate faster (spec accel 0.06 s / decel 0.04 s).
-		var run := tuning.run_speed * form_run
+		var run := (rule_run_speed if rule_run_speed > 0.0 else tuning.run_speed) * form_run
 		var target := axis * run
 		if flight and flight_dir != 0:
 			# auto-run: constant speed; L / R steer it on the ground (and in the air with air steer)
@@ -278,11 +289,11 @@ func _physics_process(delta: float) -> void:
 	var press_ok := _buffer > 0.0 if tuning.buffer_frames < 0 else _press_age <= tuning.buffer_frames
 	if gravity_flip and press_ok:
 		if flip_jump and grounded_ok:
-			_do_jump(tuning.jump_velocity * jump_scale * form_jump * grav_sign, true)
+			_do_jump(_jump_v() * jump_scale * form_jump * grav_sign, true)
 		elif grounded_ok or flip_in_air:
 			_flip_gravity()
 	elif press_ok and grounded_ok:
-		_do_jump(tuning.jump_velocity * jump_scale * form_jump, true)
+		_do_jump(_jump_v() * jump_scale * form_jump, true)
 		if flight:
 			_start_run()      # L12: the first jump press from standing starts the auto-run too
 	if flight:
@@ -292,8 +303,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y *= tuning.jump_cut
 		_cut_done = true
 	# Gravity split around the move (exact for constant acceleration → apex = v²/2g).
-	var g := tuning.gravity * form_gravity
-	var fall_cap := tuning.max_fall_speed * form_fall
+	var g := (rule_gravity if rule_gravity > 0.0 else tuning.gravity) * form_gravity
+	var fall_cap := (rule_max_fall if rule_max_fall > 0.0 else tuning.max_fall_speed) * form_fall
 	if flight:
 		if flight_gravity > 0.0:
 			g = flight_gravity
@@ -333,6 +344,8 @@ func _physics_process(delta: float) -> void:
 		facing = 1 if axis > 0.0 else -1
 	if flight and flight_dir != 0:
 		facing = flight_dir
+	if wrap_rect.has_area():
+		_wrap()
 	if global_position.y > kill_y:
 		die(&"fall")
 		return
@@ -346,6 +359,43 @@ func _physics_process(delta: float) -> void:
 	if state != State.ACTIVE:
 		return
 	_update_anim(delta)
+
+
+func _jump_v() -> float:
+	return rule_jump_velocity if rule_jump_velocity < 0.0 else tuning.jump_velocity
+
+
+## ControlRule per-stage physics (0 = the tuning's value; jump_velocity < 0 = up).
+func set_physics_rule(run_speed := 0.0, gravity := 0.0, max_fall := 0.0, jump_velocity := 0.0) -> void:
+	rule_run_speed = run_speed
+	rule_gravity = gravity
+	rule_max_fall = max_fall
+	rule_jump_velocity = jump_velocity
+
+
+## Room wrap: the feet point (x) and the body (y) past an edge come in at the other edge, speed kept.
+func _wrap() -> void:
+	var r := wrap_rect
+	var gp := global_position
+	if gp.x < r.position.x:
+		global_position.x += r.size.x
+		_wrapped(0, -1)
+	elif gp.x >= r.end.x:
+		global_position.x -= r.size.x
+		_wrapped(0, 1)
+	var f := feet_rect()
+	if f.position.y >= r.end.y:
+		global_position.y -= r.size.y + f.size.y
+		_wrapped(1, 1)
+	elif f.end.y <= r.position.y:
+		global_position.y += r.size.y + f.size.y
+		_wrapped(1, -1)
+
+
+func _wrapped(axis: int, dir: int) -> void:
+	wrap_count += 1
+	_hurt_stale = maxi(_hurt_stale, 1)
+	wrapped.emit(axis, dir)
 
 
 func _do_jump(v: float, cuttable: bool) -> void:

@@ -42,6 +42,10 @@ extends TrapBase
 ##                      jumping (flip_in_air: also in the air); flip_gravity / flip_max_fall (> 0) replace the
 ##                      gravity / max fall speed; flip_jump keeps a normal ground jump and flips only in the
 ##                      air. fire_gravity_flip on fire: -1 keep, 0 off, 1 on (with this rule's numbers).
+##   phys_run_speed / phys_gravity / phys_max_fall / phys_jump_velocity  Phase 4.3 (reference L14 §B) per-stage
+##                      physics: absolute values that replace the P-S2 ones for this stage (0 = keep;
+##                      jump velocity < 0 = up). fire_run_speed > 0 sets the run speed on fire (a floor button,
+##                      L14 S3); fire_gravity / fire_max_fall likewise (0 = keep).
 ## Every life starts from the base rule: reset() re-applies it.
 
 enum FireReverse { KEEP, SET_NORMAL, SET_REVERSED, TOGGLE }
@@ -87,6 +91,13 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var flip_in_air := true
 @export var flip_jump := false
 @export var fire_gravity_flip := -1
+@export var phys_run_speed := 0.0
+@export var phys_gravity := 0.0
+@export var phys_max_fall := 0.0
+@export var phys_jump_velocity := 0.0
+@export var fire_run_speed := 0.0
+@export var fire_gravity := 0.0
+@export var fire_max_fall := 0.0
 
 var toggle_count := 0
 var remap_count := 0
@@ -144,6 +155,7 @@ func _apply_base() -> void:
 		_set_flight(flight)
 	if gravity_flip or _player_ref.gravity_flip:
 		_set_gravity_flip(gravity_flip)
+	_player_ref.set_physics_rule(phys_run_speed, phys_gravity, phys_max_fall, phys_jump_velocity)
 	_publish()
 
 
@@ -169,7 +181,12 @@ func _publish() -> void:
 ## Flight or gravity flip (base rule on, or switched on by a fire): the static reachability estimate has no
 ## flap or flip model.
 func dynamic_reach() -> bool:
-	return flight or fire_flight == 1 or gravity_flip or fire_gravity_flip == 1
+	return flight or fire_flight == 1 or gravity_flip or fire_gravity_flip == 1 or _changes_physics()
+
+
+func _changes_physics() -> bool:
+	return phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
+		or fire_run_speed > 0.0 or fire_gravity > 0.0 or fire_max_fall > 0.0
 
 
 func toggle() -> void:
@@ -234,6 +251,11 @@ func _on_trigger(_player: Player) -> void:
 		_set_flight(fire_flight == 1)
 	if fire_gravity_flip >= 0:
 		_set_gravity_flip(fire_gravity_flip == 1)
+	if fire_run_speed > 0.0 or fire_gravity > 0.0 or fire_max_fall > 0.0:
+		var pr := _player_ref
+		pr.set_physics_rule(fire_run_speed if fire_run_speed > 0.0 else pr.rule_run_speed,
+			fire_gravity if fire_gravity > 0.0 else pr.rule_gravity,
+			fire_max_fall if fire_max_fall > 0.0 else pr.rule_max_fall, pr.rule_jump_velocity)
 	_set_state(State.AFTER)
 
 

@@ -17,29 +17,30 @@ L15 cleared by the owner. Capture inventory, L14/L15 stage timeline and how to m
 [research/batch03_captures.md](research/batch03_captures.md); tools: [tools/research/](../tools/research/README.md).
 - Measured notes (authoritative): [research/batch03_l11_measured.md](research/batch03_l11_measured.md),
   [research/batch03_l12_measured.md](research/batch03_l12_measured.md),
-  [research/batch03_l13_measured.md](research/batch03_l13_measured.md); field log
+  [research/batch03_l13_measured.md](research/batch03_l13_measured.md),
+  [research/batch03_l14_measured.md](research/batch03_l14_measured.md),
+  [research/batch03_l15_measured.md](research/batch03_l15_measured.md); field log
   [research/batch03_field_notes.md](research/batch03_field_notes.md); attempts `docs/research/batch03_attempts.jsonl`.
 
-**Research status (2026-12-16 18:15)**
+**Research status (2026-12-16, home session)**
 
 | Level | Played | Video | Measured notes | Spec | Engine | Tests |
 |---|---|---|---|---|---|---|
 | 011 Saw Blades | S1 Claude, S2–S5 owner, all cleared | analysed | done | DRAFT `l011.py`, generated | saw_blade, bumper, start_on_control (suite 31) | bots clear 5/5, wrong routes die; full regression green |
 | 012 Flight | owner, all cleared | analysed | done | DRAFT `l012.py`, generated | flight ControlRule, open_sides, airborne door | bots clear 5/5; full regression green |
-| 013 Gravity Flip | owner; **S2, S4 skipped** with a rewarded ad | analysed | done (with gaps) | DRAFT `l013.py`, generated, **suite 19 red** | gravity flip in `player.gd` only (WIP, see below) | L013 bots fail (expected until the engine is wired) |
-| 014 | owner, **all 5 cleared** | **not analysed** | — | — | — | — |
-| 015 | owner, **all 5 cleared** | **not analysed** | — | — | — | — |
+| 013 Gravity Flip | owner; **S2, S4 skipped** with a rewarded ad | analysed | done (with gaps) | DRAFT `l013.py`, generated | gravity flip wired: ControlRule `gravity_flip`, Stage `kill_top_y`, `moving_block` `follow_gravity` + `spiked`, zones FLOOR / CEILING (suite 31) | bots clear 5/5, wrong routes die; full regression green (433 PASS) |
+| 014 Physics Rooms | owner, **all 5 cleared** (47 deaths) | analysed | done | DRAFT `l014.py` (in progress) | per-stage physics `ControlRule phys_*`, button `fire_run_speed`, `moving_block solid` (suite 31) | — |
+| 015 Wrap Rooms | owner, **all 5 cleared** (27 deaths) | analysed | done | DRAFT `l015.py` (in progress) | Stage `wrap_room`, saw `roll: 0` (toward Nib), conveyor `wrap_x` (suite 31) | — |
 
 L13 gaps: the S1–S4 captures were portrait, so the **right half of S1–S4 is UNKNOWN**; **S2 and S4 were never cleared
 by play** (door, solution and right-half traps UNKNOWN). Our S1–S4 right halves and the S2/S4 doors are our own
 placeholders, marked UNKNOWN in the spec decisions. Owner replay list: §"Phone checks" below.
 
-L13 engine (gravity flip, `tools/levels/batch03/l013.py` header gaps 1–4): `player/player.gd` has the flip mode
-(`set_gravity_flip`, `grav_sign`, flipped collider / sprite / floor, `kill_top_y`); still missing: the
-`ControlRule` fields (`gravity_flip`, `flip_gravity`, `flip_max_fall`, `flip_in_air`) that call it, the Stage prop
-`kill_top_y`, the `moving_block` `follow_gravity` mode (013·4 flip block), "on ceiling" / flip trigger conditions,
-fixtures and a suite. With the flip mode off the full regression is green (426 PASS, 0 FAIL, 1 SKIP, L013 files set
-aside); with the L013 drafts present, suites 18/19 fail only on `l013_*` (9 tests).
+L13 engine (2026-12-16 home): done. Found and fixed on the way: a flipped Nib pressed into a wall at an inner corner
+stuck to the wall (Godot's `floor_block_on_wall` read the wall as his floor); the draft's `WALK_K = 165/243` was wrong
+(our P-S2 run is 244 pt/s, the reference 243), which had slowed the S2 sky and the S5 saw: both now run at the
+measured speeds. S2's right part and S4 were rebuilt (the first drafts were not solvable); S5's saw now ends in the
+pit by the door, as measured.
 
 ### Phone checks before the Design Gate (owner plays, Claude records)
 
@@ -57,7 +58,15 @@ stage decisions):
   S5 do the small half saws kill, does the chasing saw start on landing or at an x line, does the pit by the door
   open for a floor walker; S4 does the flip block kill on its sides, where it rests at a life start, the wall nub;
   S2 do I3 / I4 shrink, how far the ceiling slides.
-- L14, L15: none yet; the UNKNOWN lists come with the measured notes.
+- L14 (details: [batch03_l14_measured.md §E](research/batch03_l14_measured.md)): S3 do the floor buttons toggle or set
+  the speed, the gap at the right end of shelf 1, what drops saw 2 into corridor 3; S4 any jump at all, does Nib run on
+  with no button held; S2 is plate D never solid, does lift E stop after it shrinks; S5 are the plates timed or
+  waiting for Nib, does riding lift E1 out through the ceiling kill, where P3 ends; the two restarts with no death
+  screen (c04 143.95 / 206.64 s); is each stage's physics fixed from the spawn.
+- L15 (details: [batch03_l15_measured.md §E](research/batch03_l15_measured.md)): does leaving through the top wrap, do
+  saws / balls wrap; S1 what moves the door (x line or distance); S2 a second row shift, do the roof spikes kill;
+  S3 does the bar rise under gaps 2–4, the plug trigger; S4 what starts the belt, the c07 121.58 reset; S5 can Nib drop
+  through a dashed line, do the C4 spikes fire from the right, is the left-edge C2 ball the popped one.
 
 ## Overview
 
