@@ -6,6 +6,11 @@ section lists every change made at implementation.
 
 ## Status
 
+**Phase 4.2 CLOSED (2026-12-16).** The user accepted Level 006–010, including the re-review of Level 009 (Size
+Dome 30 × 18, 009·2 fix). `feat/world-01-batch-02` is merged into `main`, tag `phase-4.2-complete`. Level 011–015 is
+on hold until the mass-production workflow is optimised (user, 2026-12-16).
+
+
 | Level | Stages | State | Commits |
 |---|---|---|---|
 | 006 Moving Platforms | 5 / 5 | Done: validator, bot, `--level=006` regression, OPPO, skip check, Pencil sync. R-ID audit 20 / 20 | 3f0f16e (code + docs), 3d14107 (Pencil) |

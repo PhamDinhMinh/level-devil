@@ -1,6 +1,6 @@
 # Batch 02 (Level 006–010) · end-of-batch QA report
 
-Branch `feat/world-01-batch-02`, 2026-12-15. Not merged to main. The design and the per-level implementation logs
+Branch `feat/world-01-batch-02`, 2026-12-15 to 2026-12-16. **Accepted by the user 2026-12-16; merged into `main`, tag `phase-4.2-complete`.** The design and the per-level implementation logs
 are in [BATCH_02_STAGE_MAPPING.md](BATCH_02_STAGE_MAPPING.md); progress and handoff are in
 [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS.md).
 
@@ -179,6 +179,24 @@ and are not committed). Both screenshots are 1600 × 720, so 1 px = 1 pt in both
 - Release APK rebuilt and signed (cert `778994c6…`), then installed with `adb install -r`: Success. The main menu
   still shows the owner's progress (CONTINUE · LV 009, 8 / 200).
 
-## Gameplay Review Gate
+## Gameplay Review Gate (closed)
 
-**Gameplay accepted by the owner (2026-12-16).** The dome-look update is installed for the owner's visual check. No merge to `main` and no Level 011+ until the owner says so.
+- **2026-12-16:** the user played Level 006–010 on the OPPO release build and accepted the gameplay (difficulty,
+  traps, controls).
+- Follow-up requests, done the same day:
+  - the size-dome look at the measured reference 30 × 18, with trigger = mound;
+  - the 009·2 skip closed (take-off edge rises with R's revert, last gap 96 pt).
+- **The user replayed Level 009 and accepted the gameplay and the Size Dome design.**
+- Phase 4.2 is closed: merged into `main`, tag `phase-4.2-complete`.
+- Level 011–015 is on hold: the user first wants the workflow optimised for mass production.
+
+### Final checks (no code changed after them)
+
+| Check | Result |
+|---|---|
+| Validator | 10 levels, 50 stages, 0 errors, 0 warnings |
+| `--level=009` after the last change (009·2 fix) | 400 tests, 7087 checks, 0 failed |
+| `--level=001-010` (before the dome / 009·2 changes, which touch only Level 009 and `body_dome`) | 395 tests, 0 failed |
+| Bot | 25 / 25 stages clear; 009·2 skip attempts all die |
+| OPPO | QA-app replays 25 / 25; perf `r3 6-10` 25 / 25, 0 deaths, avg FPS 58.2–59.6, p95 ≤ 18.9 ms, PSS 182–188 MB; release (cert `778994c6…`) installed with `adb install -r`, save kept |
+| Pencil | boards 49 and 60.6–60.10 synced; `.pen` committed (last 2c02fd5) |
