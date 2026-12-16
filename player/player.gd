@@ -12,6 +12,7 @@ signal landed
 signal jump_remapped        ## Jump pressed while a ControlRule remaps it (no jump happens).
 signal controls_changed     ## A ControlRule changed reverse_x / jump_mode / jump_scale.
 signal flapped              ## Flight mode: a jump press in the air gave a flap.
+signal gravity_flipped(sign: int)   ## Gravity-flip mode: a jump press flipped gravity (sign −1 = up).
 
 enum State { ACTIVE, DEAD, RESPAWNING, DOOR, FROZEN }
 enum JumpMode { NORMAL, DISABLED, REMAP }
@@ -92,6 +93,26 @@ var last_flap_frame := -1000
 var _flap_cd := 0.0
 ## Phase 4.3 Stage.open_sides: x bounds (feet) outside which Nib dies (cause fall). ZERO = off.
 var kill_x := Vector2.ZERO
+## Phase 4.3 Stage.kill_top_y (open top): Nib dies (cause fall) once his whole body is above this y. -INF = off.
+var kill_top_y := -INF
+## Batch 03 gravity-flip mode (ControlRule.gravity_flip; reference L13, docs/research/batch03_l13_measured.md §B).
+## Off by default, so the global PlayerTuning and every stage without the rule are unchanged. While on:
+##   each jump PRESS flips the gravity sign (grav_sign −1 = Nib falls up), with no jump (flip_jump = true keeps
+##   a normal jump from the ground, away from the current gravity side, and flips only in the air); in the air
+##   too when flip_in_air (else only while grounded / in coyote time, with the jump buffer);
+##   the flip zeroes the vertical speed; flip_gravity > 0 replaces the gravity and flip_max_fall > 0 the max
+##   fall speed (both directions); the horizontal speed and steering are untouched.
+## Flipped, up_direction points down: is_on_floor() = standing on an underside (a ceiling), the feet point
+## (origin) is the top of the body and the official sprite is drawn flipped vertically. A death, respawn or
+## Restart puts gravity back to normal.
+var gravity_flip := false
+var flip_gravity := 0.0
+var flip_max_fall := 0.0
+var flip_in_air := true
+var flip_jump := false
+var grav_sign := 1              ## +1 normal (down), −1 flipped (up).
+var flip_count := 0             ## Flips this life (tests, triggers).
+var last_flip_frame := -1000
 ## Phase 4.3 (restart during a hazard death): the hurtbox's overlap list is refreshed by the physics step,
 ## so for the frames right after an instant teleport (reset_to) it still holds what Nib touched before.
 ## While this counts down, a reported overlap kills only if the hazard really overlaps him now.
@@ -133,11 +154,19 @@ func _fit_shapes() -> void:
 	var cs := tuning.collider_size * body_scale
 	var hs := tuning.hurtbox_size * body_scale
 	(shape.shape as RectangleShape2D).size = cs
-	shape.position = Vector2(0, -cs.y / 2.0)
+	shape.position = Vector2(0, -cs.y / 2.0 * grav_sign)
 	(hurt_shape.shape as RectangleShape2D).size = hs
-	hurt_shape.position = Vector2(0, -hs.y / 2.0 - 1.5 * body_scale.y)
+	hurt_shape.position = Vector2(0, (-hs.y / 2.0 - 1.5 * body_scale.y) * grav_sign)
 	if sprite:
 		sprite.scale = ART_SCALE * body_scale
+		_orient_sprite()
+
+
+## Gravity flip: the official sprite drawn upside down with its feet line on the origin (feet row FEET.y of
+## the CELL.y cell; flipped, the cell spans CELL.y − FEET.y art px above the origin).
+func _orient_sprite() -> void:
+	sprite.flip_v = grav_sign < 0
+	sprite.offset = -FEET if grav_sign > 0 else Vector2(-FEET.x, -(CELL.y - FEET.y))
 
 
 ## Physics lab (debug only): swap the whole movement set at runtime. Clears motion and grace state;
@@ -185,7 +214,17 @@ func is_active() -> bool:
 
 func feet_rect() -> Rect2:
 	var s := tuning.collider_size * body_scale
-	return Rect2(global_position.x - s.x / 2.0, global_position.y - s.y, s.x, s.y)
+	var top := global_position.y - s.y if grav_sign > 0 else global_position.y
+	return Rect2(global_position.x - s.x / 2.0, top, s.x, s.y)
+
+
+func is_flipped() -> bool:
+	return grav_sign < 0
+
+
+## Standing on an underside (gravity flipped and on the floor in the current gravity direction).
+func on_ceiling() -> bool:
+	return grav_sign < 0 and is_on_floor()
 
 
 func _physics_process(delta: float) -> void:
@@ -237,14 +276,19 @@ func _physics_process(delta: float) -> void:
 		jump_remapped.emit()
 	var grounded_ok := _coyote > 0.0 if tuning.coyote_frames < 0 else _air_frames <= tuning.coyote_frames
 	var press_ok := _buffer > 0.0 if tuning.buffer_frames < 0 else _press_age <= tuning.buffer_frames
-	if press_ok and grounded_ok:
+	if gravity_flip and press_ok:
+		if flip_jump and grounded_ok:
+			_do_jump(tuning.jump_velocity * jump_scale * form_jump * grav_sign, true)
+		elif grounded_ok or flip_in_air:
+			_flip_gravity()
+	elif press_ok and grounded_ok:
 		_do_jump(tuning.jump_velocity * jump_scale * form_jump, true)
 		if flight:
 			_start_run()      # L12: the first jump press from standing starts the auto-run too
 	if flight:
 		_flight_step(delta, on_floor, jump_pressed and jump_mode == JumpMode.NORMAL and not grounded_ok)
 	# Variable jump height: releasing while rising multiplies vy once.
-	if _jumping and not _cut_done and velocity.y < 0.0 and not (input_enabled and Input.is_action_pressed("jump")):
+	if _jumping and not _cut_done and velocity.y * grav_sign < 0.0 and not (input_enabled and Input.is_action_pressed("jump")):
 		velocity.y *= tuning.jump_cut
 		_cut_done = true
 	# Gravity split around the move (exact for constant acceleration → apex = v²/2g).
@@ -255,19 +299,32 @@ func _physics_process(delta: float) -> void:
 			g = flight_gravity
 		if flight_max_fall > 0.0:
 			fall_cap = flight_max_fall
-	velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
-	move_and_slide()
-	velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
-	if is_on_floor() and velocity.y > 0.0:
+	if gravity_flip:
+		if flip_gravity > 0.0:
+			g = flip_gravity
+		if flip_max_fall > 0.0:
+			fall_cap = flip_max_fall
+	if grav_sign > 0:
+		velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
+		move_and_slide()
+		velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
+	else:
+		velocity.y = maxf(velocity.y - g * delta * 0.5, -fall_cap)
+		move_and_slide()
+		velocity.y = maxf(velocity.y - g * delta * 0.5, -fall_cap)
+	if is_on_floor() and velocity.y * grav_sign > 0.0:
 		velocity.y = 0.0
-	if is_on_ceiling() and velocity.y < 0.0:
+	if is_on_ceiling() and velocity.y * grav_sign < 0.0:
 		velocity.y = 0.0
 	on_floor = is_on_floor()
 	if not on_floor:
-		_fall_peak_y = minf(_fall_peak_y, global_position.y) if not _was_on_floor else global_position.y
+		if _was_on_floor:
+			_fall_peak_y = global_position.y
+		else:
+			_fall_peak_y = minf(_fall_peak_y, global_position.y) if grav_sign > 0 else maxf(_fall_peak_y, global_position.y)
 	if on_floor and not _was_on_floor:
 		_land_timer = tuning.land_anim_time
-		if global_position.y - _fall_peak_y > 20.0:
+		if (global_position.y - _fall_peak_y) * grav_sign > 20.0:
 			Audio.play("land")
 		last_land_frame = Engine.get_physics_frames()
 		landed.emit()
@@ -280,6 +337,9 @@ func _physics_process(delta: float) -> void:
 		die(&"fall")
 		return
 	if kill_x != Vector2.ZERO and (global_position.x < kill_x.x or global_position.x > kill_x.y):
+		die(&"fall")
+		return
+	if feet_rect().end.y < kill_top_y:
 		die(&"fall")
 		return
 	_check_hazards()
@@ -302,6 +362,53 @@ func _do_jump(v: float, cuttable: bool) -> void:
 		last_jump_frame = Engine.get_physics_frames()
 		Audio.play("jump")
 		jumped.emit()
+
+
+## Gravity flip: reverse the gravity sign. The body keeps the space it occupies (the origin moves from the
+## bottom of the body to its top or back), the vertical speed starts from 0 (measured: the motion builds up
+## from the press, §B), coyote and buffer are spent. Counts as a jump press for JUMP zones.
+func _flip_gravity() -> void:
+	var h := tuning.collider_size.y * body_scale.y
+	_set_grav_sign(-grav_sign)
+	global_position.y += h * grav_sign
+	velocity.y = 0.0
+	_buffer = 0.0
+	_coyote = 0.0
+	_press_age = NO_PRESS
+	_air_frames = NO_PRESS
+	_jumping = false
+	_was_on_floor = false
+	_fall_peak_y = global_position.y
+	flip_count += 1
+	last_flip_frame = Engine.get_physics_frames()
+	last_jump_frame = last_flip_frame
+	Audio.play("jump")
+	gravity_flipped.emit(grav_sign)
+
+
+## Sets the sign, the up direction (is_on_floor follows it), the shapes and the sprite. No motion.
+func _set_grav_sign(s: int) -> void:
+	grav_sign = 1 if s >= 0 else -1
+	up_direction = Vector2(0, -grav_sign)
+	if shape:
+		_fit_shapes()
+
+
+## ControlRule gravity-flip entry point (traps/control_rule.gd). off = normal movement (and gravity down).
+func set_gravity_flip(on: bool, gravity := 0.0, max_fall := 0.0, in_air := true, jump := false) -> void:
+	gravity_flip = on
+	flip_gravity = gravity
+	flip_max_fall = max_fall
+	flip_in_air = in_air
+	flip_jump = jump
+	if not on and grav_sign < 0:
+		_flip_back_in_place()
+
+
+func _flip_back_in_place() -> void:
+	var h := tuning.collider_size.y * body_scale.y
+	_set_grav_sign(1)
+	global_position.y += h
 
 
 ## Flight mode, once per physics frame while it is on: a press in the air with no ground jump
@@ -424,7 +531,7 @@ func _update_anim(delta: float) -> void:
 	_land_timer -= delta
 	var a := "idle"
 	if not is_on_floor():
-		a = "jump" if velocity.y < 0.0 else "fall"
+		a = "jump" if velocity.y * grav_sign < 0.0 else "fall"
 	elif _land_timer > 0.0:
 		a = "land"
 	elif absf(velocity.x) > 8.0:
@@ -676,4 +783,7 @@ func _clear_motion() -> void:
 	flight_dir = 0
 	turnarounds = 0
 	_flap_cd = 0.0
+	flip_count = 0
+	if grav_sign != 1:
+		_set_grav_sign(1)      # the caller has just put the feet at the spawn: no shift
 	reset_form()
