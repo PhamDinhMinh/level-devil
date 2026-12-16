@@ -50,6 +50,10 @@ import java.util.TreeSet;
  *         tdown ID X Y | tmove ID X Y | tup ID | tslide ID X1 Y1 X2 Y2 SEC [STEPS]   (touch; tslide moves
  *         an already-down pointer in STEPS moves, default 12, over SEC and advances the clock)
  *         ttap X Y [SEC]  (tdown + tup after SEC, default 0.08, on the lowest free id; advances the clock)
+ *         sync X0 X1 Y RMIN RMAX [TIMEOUT]   closed loop (reference research, moving hazards): wait until a
+ *         captured frame shows a pixel with RMIN <= red <= RMAX on screen row Y between X0 and X1 (full-screen
+ *         px), then time every later step from that frame's timestamp, like a player reacting to what he
+ *         sees. Logs "SYNC <frame_ns> <x>" or "SYNC TIMEOUT" (then continues on the clock).
  * Keys: right left up down space enter esc a d w s z x
  */
 public final class QaPlay {
@@ -66,6 +70,7 @@ public final class QaPlay {
 
     static final class Step { final double t; final String key; final boolean down;
         int touch = 0, id; float x, y;   // touch: 1 down, 2 move, 3 up
+        int[] sync; double timeout;      // sync step: x0 x1 y rmin rmax
         Step(double t, String key, boolean down) { this.t = t; this.key = key; this.down = down; }
         static Step touch(double t, int kind, int id, float x, float y) {
             Step s = new Step(t, null, kind != 3); s.touch = kind; s.id = id; s.x = x; s.y = y; return s; } }
@@ -140,6 +145,13 @@ public final class QaPlay {
         log.println("T0 " + t0);
         long downTime = SystemClock.uptimeMillis();
         for (Step s : steps) {
+            if (s.sync != null) {
+                waitUntil(t0 + (long) (s.t * 1e9));
+                long hit = cap.waitFor(s.sync, (long) (s.timeout * 1e9));
+                if (hit > 0) { t0 = hit - (long) (s.t * 1e9); log.println("SYNC " + hit + " " + cap.syncX + " plan_ms " + Math.round(s.t * 1000)); }
+                else log.println("SYNC TIMEOUT plan_ms " + Math.round(s.t * 1000));
+                continue;
+            }
             waitUntil(t0 + (long) (s.t * 1e9));
             if (s.touch != 0) {
                 long before = System.nanoTime();
@@ -191,6 +203,10 @@ public final class QaPlay {
                         break;
                     }
                     case "wait": t += Double.parseDouble(p[1]); break;
+                    case "sync": { Step st = new Step(t, null, false);
+                        st.sync = new int[]{Integer.parseInt(p[1]), Integer.parseInt(p[2]), Integer.parseInt(p[3]),
+                                Integer.parseInt(p[4]), Integer.parseInt(p[5])};
+                        st.timeout = p.length > 6 ? Double.parseDouble(p[6]) : 10.0; steps.add(st); break; }
                     case "clear": for (String k : down) steps.add(new Step(t, k, false)); down.clear();
                         for (Integer id : tdown.keySet()) steps.add(Step.touch(t, 3, id, 0, 0)); tdown.clear(); break;
                     case "tdown": { int id = Integer.parseInt(p[1]); float x = Float.parseFloat(p[2]), y = Float.parseFloat(p[3]);
@@ -237,6 +253,18 @@ public final class QaPlay {
         final byte[] row;
         IBinder display;
         volatile int frames, busy, seen;
+        volatile int[] want;            // armed sync condition (full-screen px)
+        volatile long syncTs;
+        volatile int syncX;
+
+        /** Blocks until a frame after now matches want, returns its timestamp (0 on timeout). */
+        long waitFor(int[] cond, long timeoutNs) throws InterruptedException {
+            syncTs = 0; want = cond;
+            long end = System.nanoTime() + timeoutNs;
+            while (syncTs == 0 && System.nanoTime() < end) Thread.sleep(1);
+            want = null;
+            return syncTs;
+        }
 
         Capture(int w, int h, int cw, int ch, int every, String path) throws Exception {
             this.w = w; this.h = h; this.cw = cw; this.ch = ch; this.every = every;
@@ -266,11 +294,19 @@ public final class QaPlay {
             Image img = r.acquireNextImage();
             if (img == null) return;
             try {
-                if (seen++ % every != 0) return;
                 Image.Plane pl = img.getPlanes()[0];
                 ByteBuffer b = pl.getBuffer();
                 int stride = pl.getRowStride();
                 long ts = img.getTimestamp();
+                int[] c = want;
+                if (c != null && syncTs == 0) {
+                    int yy = Math.min(ch - 1, (int) ((long) c[2] * ch / h));
+                    for (int xx = (int) ((long) c[0] * cw / w); xx <= Math.min(cw - 1, (int) ((long) c[1] * cw / w)); xx++) {
+                        int red = b.get(yy * stride + xx * 4) & 0xff;
+                        if (red >= c[3] && red <= c[4]) { syncX = (int) ((long) xx * w / cw); syncTs = ts; break; }
+                    }
+                }
+                if (seen++ % every != 0 && c == null) return;
                 for (int i = 7; i >= 0; i--) os.write((int) (ts >>> (8 * i)) & 0xff);
                 for (int y = 0; y < ch; y++) { b.position(y * stride); b.get(row, 0, cw * 4); os.write(row); }
                 frames++;

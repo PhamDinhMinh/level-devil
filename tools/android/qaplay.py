@@ -182,8 +182,10 @@ def compress_frames(d):
 
 def load_frames(d, cw, ch):
     raw = os.path.join(d, "frames.bin")
-    if os.path.exists(raw):
-        data = open(raw, "rb").read()
+    if os.path.exists(raw):                 # mapped, not read: a 10-minute capture is ~9 GB raw
+        import mmap
+        with open(raw, "rb") as f:
+            data = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)
     else:                                   # compressed after the run (flat colours: ~50x smaller)
         import gzip
         data = gzip.open(raw + ".gz", "rb").read()
@@ -408,13 +410,15 @@ def cmd_run(args):
         adb("shell", "input tap %d %d" % (restart[0], restart[1]))
         time.sleep(0.8)
     waited = wait_ready(ready, retry_tap=retry) if ready else None
-    adb("shell", "rm -rf %s/qp && mkdir -p %s/qp" % (DEV, DEV))
-    adb("push", "-q", os.path.join(d, "script.txt"), DEV + "/qp/script.txt")
+    qp = "%s/qp_%s" % (DEV, name)   # one folder per run: a new run may start while the last one is still pulled
+    adb("shell", "rm -rf %s && mkdir -p %s" % (qp, qp))
+    adb("push", "-q", os.path.join(d, "script.txt"), qp + "/script.txt")
     started = time.time()
-    adb("shell", "CLASSPATH=%s/qaplay.jar app_process / QaPlay --out %s/qp --script %s/qp/script.txt "
-        "--size %d %d --scale %s --lead %s --tail %s --every %d" % (DEV, DEV, DEV, w, h, scale, lead, tail, every))
-    adb("pull", "-q", DEV + "/qp/log.txt", d + "/log.txt")
-    adb("pull", "-q", DEV + "/qp/frames.bin", d + "/frames.bin")
+    adb("shell", "CLASSPATH=%s/qaplay.jar app_process / QaPlay --out %s --script %s/script.txt "
+        "--size %d %d --scale %s --lead %s --tail %s --every %d" % (DEV, qp, qp, w, h, scale, lead, tail, every))
+    adb("pull", "-q", qp + "/log.txt", d + "/log.txt")
+    adb("pull", "-q", qp + "/frames.bin", d + "/frames.bin")
+    adb("shell", "rm -rf %s" % qp)
     log = open(os.path.join(d, "log.txt")).read().split("\n")
     t0 = int(next(l for l in log if l.startswith("T0")).split()[1])
     cap = next(l for l in log if l.startswith("START")).split()
