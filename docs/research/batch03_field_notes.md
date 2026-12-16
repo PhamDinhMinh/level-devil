@@ -72,6 +72,10 @@ A big open room: start ledge top-left over a tall block, stepped blocks on the r
 
 ## L12 (salmon) — flight
 
+> **Superseded by the measured notes [batch03_l12_measured.md](batch03_l12_measured.md)** (frame tracking and
+> the owner's button presses read from the screen, 2026-12-16). Where they differ, the measured notes win (e.g.
+> horizontal motion is automatic and stubs turn Nib around; the S5 door opens through a chain of stub turns).
+
 Owner play, recording `owner_rec2` (passive, no input; 600 s, 15448 frames). All five stages cleared by the OWNER.
 The level's verb: Nib FLIES. Each jump press is a flap in the air (he climbs and holds height while tapping and
 drifts with left/right); falling out of the room kills. Map death counter 348 → 372 (≈ 24 deaths) for L12.
