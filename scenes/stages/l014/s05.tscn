@@ -40,8 +40,7 @@ steps = Array[Dictionary]([{
 "speed": 131,
 "hide": true
 }])
-trigger_rect = Rect2(552, 360, 48, 24)
-zone_require = 1
+trigger_rect = Rect2(552, 300, 60, 84)
 trap_id = &"l014_s05_pillara"
 
 [node name="B1" type="Node2D" parent="."]
@@ -54,7 +53,7 @@ steps = Array[Dictionary]([{
 "hide": true
 }])
 fire_with = NodePath("../PillarA")
-chain_delay = 4.6
+chain_delay = 5.1
 trap_id = &"l014_s05_b1"
 
 [node name="B2" type="Node2D" parent="."]
@@ -67,7 +66,7 @@ steps = Array[Dictionary]([{
 "hide": true
 }])
 fire_with = NodePath("../PillarA")
-chain_delay = 4.6
+chain_delay = 5.1
 trap_id = &"l014_s05_b2"
 
 [node name="B3" type="Node2D" parent="."]
@@ -80,7 +79,7 @@ steps = Array[Dictionary]([{
 "hide": true
 }])
 fire_with = NodePath("../PillarA")
-chain_delay = 4.6
+chain_delay = 5.1
 trap_id = &"l014_s05_b3"
 
 [node name="B4" type="Node2D" parent="."]
@@ -93,7 +92,7 @@ steps = Array[Dictionary]([{
 "hide": true
 }])
 fire_with = NodePath("../PillarA")
-chain_delay = 4.6
+chain_delay = 5.1
 trap_id = &"l014_s05_b4"
 
 [node name="B5" type="Node2D" parent="."]
@@ -106,26 +105,20 @@ steps = Array[Dictionary]([{
 "hide": true
 }])
 fire_with = NodePath("../PillarA")
-chain_delay = 4.6
+chain_delay = 5.1
 trap_id = &"l014_s05_b5"
 
 [node name="P1" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(912, 624, 144, 48)
+block_rect = Rect2(912, 528, 144, 48)
 stone = false
 steps = Array[Dictionary]([{
-"to": Vector2(-528, 0),
-"speed": 131
-}, {
 "to": Vector2(-1056, 0),
-"speed": 131,
-"hide": true,
-"hold": 0
+"speed": 132,
+"hide": true
 }])
 fire_with = NodePath("../PillarA")
-chain_delay = 1.8
-hold_triggers = Array[Rect2]([Rect2(384, 600, 144, 24)])
-hold_require = 1
+chain_delay = 0.5
 start_hidden = true
 behind_terrain = true
 trap_id = &"l014_s05_p1"
@@ -135,18 +128,12 @@ script = ExtResource("4")
 block_rect = Rect2(192, 720, 144, 48)
 stone = false
 steps = Array[Dictionary]([{
-"to": Vector2(0, -96),
-"speed": 91
-}, {
 "to": Vector2(0, -816),
-"speed": 91,
-"hide": true,
-"hold": 0
+"speed": 89,
+"hide": true
 }])
 fire_with = NodePath("../PillarA")
-chain_delay = 4.6
-hold_triggers = Array[Rect2]([Rect2(216, 600, 96, 24)])
-hold_require = 1
+chain_delay = 4.54
 trap_id = &"l014_s05_e1"
 
 [node name="P2" type="Node2D" parent="."]
@@ -154,18 +141,12 @@ script = ExtResource("4")
 block_rect = Rect2(1248, 336, 144, 48)
 stone = false
 steps = Array[Dictionary]([{
-"to": Vector2(-912, 0),
-"speed": 131
-}, {
 "to": Vector2(-1392, 0),
-"speed": 131,
-"hide": true,
-"hold": 0
+"speed": 132,
+"hide": true
 }])
 fire_with = NodePath("../PillarA")
-chain_delay = 3.3
-hold_triggers = Array[Rect2]([Rect2(372, 312, 108, 24)])
-hold_require = 1
+chain_delay = 3.74
 behind_terrain = true
 trap_id = &"l014_s05_p2"
 
@@ -175,10 +156,10 @@ block_rect = Rect2(192, 720, 144, 48)
 stone = false
 steps = Array[Dictionary]([{
 "to": Vector2(0, -624),
-"speed": 88
+"speed": 86
 }])
 fire_with = NodePath("../PillarA")
-chain_delay = 10.5
+chain_delay = 10.97
 trap_id = &"l014_s05_e2"
 
 [node name="P3" type="Node2D" parent="."]
@@ -186,18 +167,12 @@ script = ExtResource("4")
 block_rect = Rect2(-96, 144, 144, 48)
 stone = false
 steps = Array[Dictionary]([{
-"to": Vector2(432, 0),
-"speed": 134
-}, {
 "to": Vector2(1392, 0),
-"speed": 134,
-"hide": true,
-"hold": 0
+"speed": 132,
+"hide": true
 }])
 fire_with = NodePath("../PillarA")
-chain_delay = 16.8
-hold_triggers = Array[Rect2]([Rect2(372, 120, 108, 24)])
-hold_require = 1
+chain_delay = 17.18
 behind_terrain = true
 trap_id = &"l014_s05_p3"
 

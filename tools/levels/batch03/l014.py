@@ -444,74 +444,69 @@ S4 = {
 # 014·5 Plate Conveyor — R1 heavy gravity 4 800 pt/s², fall cap 900, walk 234, jump rise ≈ 18 pt; R2 no floor,
 # spawn on pillar A, the door on pillar B across a gap no jump clears, a ceiling opening top left; R3 five stair
 # blocks go DOWN to the left, away from the door: a walk-off falls between two of them, every step needs a jump;
-# R4 reaching B3 sinks pillar A (131 pt/s) and starts a timer chain: R5 plate P1 out of pillar A at 1.8 s, left
-# at 131 pt/s into the left wall; R6 the stairs fall together at 4.6 s (129 pt/s); R7 lift E1 rises at 4.6 s
-# (91 pt/s) and leaves through the ceiling opening (riding it out kills); R8 plate P2 out of the right wall at
-# 3.3 s, left at 131 pt/s through pillar B into the left wall; R9 lift E2 at 10.5 s (88 pt/s) stops under the
-# opening; R10 plate P3 out of the left wall at 16.8 s, right at 134 pt/s; R11 the door is entered falling.
+# R4 Nib crossing B3's right edge (in the air, hopping down from B4) sinks pillar A (131 pt/s) and starts a PURE
+# TIMER chain (measured, docs/research/batch03_unknowns_l14_l15.md §1: every plate / lift crosses its reference
+# point at the same time ± 0.05 s in 6/6 lives, whatever Nib does; no pause, no loop): R5 plate P1 (top 528, ref
+# 531) comes out of pillar A and moves left at 132 pt/s into the left wall; R6 the stairs fall together at 5.1 s
+# (129 pt/s); R7 lift E1 rises (89 pt/s) and leaves through the ceiling opening (riding it out kills); R8 plate P2
+# out of the right wall at 3.74 s, left at 132 pt/s through pillar B into the left wall; R9 lift E2 (86 pt/s) stops
+# under the opening (top 96, ≈ 18.2 s) and stays; R10 plate P3 out of the left wall at 17.18 s, right at 132 pt/s,
+# over the door into the right wall; R11 the door is entered falling.
 # A1 teeth pop on pillar B's left half (left of the door) as Nib on P3 passes x 900: drop exactly onto the door.
-# UNKNOWN §E5 (timer or waiting for Nib), our placeholder: the chain starts on the measured timer, but P1, E1, P2
-# and P3 each move on time to a stop next to the route and WAIT there until Nib stands on them (hold steps), so
-# every transfer is read off the screen, not frame-timed (the all-timer draft left a 1 f window). Route: ride B3
-# down after the stairs fall and step off its left end onto P1 (waiting at x 384–528, top 624); P1 carries Nib
-# onto E1 (waiting flush at top 624); E1 rises, walk off right onto P2 (waiting at x 336–480); P2 carries Nib
-# left, walk off its right end onto E2; from E2 at the top walk off right onto P3 (waiting at x 336–480).
+# Route (as the reference win): step off B3's left end onto P1 BEFORE the stairs fall; P1 slides under B1, which
+# pins Nib (B1's bottom = P1's top) until the stairs fall; P1 then carries him left and E1 rises under him with no
+# input; walk off E1's right edge onto P2; P2 carries him left, walk off its right end over the lift column onto
+# E2; at the top walk off E2's right edge onto P3; P3 carries him right, step off over the door.
 # ================================================================================================
 S5_PHYS = {"phys_run_speed": 234.0, "phys_gravity": 4800.0, "phys_max_fall": 900.0, "phys_jump_velocity": -420.0}
-S5_ON_B3 = r(552, 360, 48, 24)
+S5_SINK_LINE = r(552, 300, 60, 84)  # B3's column up to 84 pt above it: crossing its right edge in the air fires
 S5_STAIRS = [("B1", 312.0, 480.0, 48.0), ("B2", 432.0, 456.0 - 24.0, 48.0), ("B3", 552.0, 384.0, 60.0),
              ("B4", 672.0, 336.0, 60.0), ("B5", 792.0, 288.0, 60.0)]   # jumped gaps 60 (pillar→B5→B4→B3)
-S5_LOW = 624.0                     # P1's path and E1's stop (top): one stair block's height under B1's bottom
-S5_P1_STOP = 384.0                 # P1 waits at x 384–528: its right end under the B2–B3 gap (the drop column)
-S5_P2_STOP = 336.0                 # P2 waits at x 336–480, right of the lift column (E1 / E2 at x 192–336)
-S5_P3_STOP = 336.0                 # P3 waits at x 336–480, under E2's right edge
+S5_P_SPEED = 132.0                  # P1 / P2 / P3 (measured 132 / 133 / 131)
+S5_P1_TOP = 528.0                   # = B1's bottom (ref P1 531, B1 529): B1 pins a rider until the stairs fall
+S5_P1_AT = (478.0, 3.79)            # P1's left end at x 478 (the B2–B3 drop column) at 3.79 s (ref: at x 554)
+S5_FALL = 5.1                       # the stairs fall (measured 5.07–5.10)
+S5_E1_AT_P1 = 6.7                  # E1's top at P1's top (ref 6.9, see decisions)
+S5_E2_AT = (429.0, 14.35)           # E2's top at y 429 at 14.35 s (measured 14.3–14.4)
 
 
 def s5_timed(name, rect, steps, delay, **kw):
     """A block of the timer chain started by the pillar sink (R4)."""
-    return block(name, rect, steps, fire_with=Path("../PillarA"), chain_delay=delay, **kw)
-
-
-def s5_wait(name, rect, stop, rest, delay, zone, **kw):
-    """A plate / lift of the chain that moves to a stop on time, waits there until Nib stands on it (zone),
-    then goes on (UNKNOWN §E5, our placeholder)."""
-    return s5_timed(name, rect, [stop, dict(rest, hold=0)], delay, hold_triggers=[zone], hold_require="grounded",
-                    **kw)
+    return block(name, rect, steps, fire_with=Path("../PillarA"), chain_delay=round(delay, 2), **kw)
 
 
 S5_STEPS = ["grounded", "dir l", "to 904", "jump 6", "grounded", "to 784", "jump 6", "grounded", "to 664",
             "jump 6", "grounded", "dir 0"]
-# on B3 (the chain starts): ride B3 down after the stairs fall, step off left onto the waiting P1 before B3 sinks
-# under it (window: wait 295–375 f); P1 carries Nib onto the waiting E1
-S5_TO_E1 = ["wait 335", "dir l", "to 530", "dir 0", "grounded", "to 300", "dir 0", "grounded"]
-# E1 rises: walk off right onto the waiting P2 once E1's top is above it; P2 carries Nib left, walk off its
-# right end over the lift column onto E2 (it rises and stops under the opening)
-S5_TO_E2 = ["wait 240", "dir r", "to 400", "dir 0", "grounded", "wait 90", "dir r", "wait 30", "dir 0",
-            "grounded"]
-# E2 at the top: walk off right onto the waiting P3; P3 carries Nib right, walk off its front over the door
-S5_TO_P3 = ["wait 380", "dir r", "to 400", "dir 0", "grounded", "dir r", "wait 20", "dir 0"]
-S5_SOLUTION = S5_STEPS + S5_TO_E1 + S5_TO_E2 + S5_TO_P3 + ["wait 262", "dir r", "wait 10", "dir 0", "clear 300"]
+# on B3 (the chain started in the air): step off its left end onto P1 as it passes under the B2–B3 gap, before the
+# stairs fall (window 62 f); B1 pins Nib on the sliding P1 until they fall, then E1 rises under him (no input)
+S5_TO_E1 = ["wait 198", "dir l", "to 540", "dir 0", "grounded", "wait 150", "grounded"]
+# E1 rises: walk off its right edge onto P2 passing under it (70 f); P2 carries Nib left, walk off its right end
+# over the lift column onto the rising E2 (36 f)
+S5_TO_E2 = ["wait 226", "dir r", "to 360", "dir 0", "grounded", "wait 64", "dir r", "wait 30", "dir 0", "grounded"]
+# E2 at the top: walk off its right edge onto P3 passing under it (44 f), walk up to P3's front
+S5_TO_P3 = ["wait 441", "dir r", "to 360", "dir 0", "grounded", "dir r", "wait 16", "dir 0"]
+# P3 carries Nib right: step off its front over the door, past the teeth (14 f)
+S5_SOLUTION = S5_STEPS + S5_TO_E1 + S5_TO_E2 + S5_TO_P3 + ["wait 268", "dir r", "wait 14", "dir 0", "clear 300"]
+S5_ON_P2 = S5_STEPS + S5_TO_E1 + S5_TO_E2[:5]
 S5 = {
     "spawn": v(960, 240), "kill_y": KILL_Y, "props": props(kill_top_y=KILL_TOP),
     "solids": walls() + [r(48, 0, 96, 48), r(384, 0, 864, 48), r(1104, 240, 96, 480)],
     "nodes": [
         rule("Phys", **S5_PHYS),
         block("PillarA", r(912, 240, 96, 480), [{"to": v(0, 480), "speed": 131.0, "hide": True}],
-              trigger_rect=S5_ON_B3, zone_require="grounded"),
-    ] + [s5_timed(n, r(x, y, w, 48), [{"to": v(0, 480), "speed": 129.0, "hide": True}], 4.6)
+              trigger_rect=S5_SINK_LINE),
+    ] + [s5_timed(n, r(x, y, w, 48), [{"to": v(0, 480), "speed": 129.0, "hide": True}], S5_FALL)
          for n, x, y, w in S5_STAIRS] + [
-        s5_wait("P1", r(912, S5_LOW, 144, 48), {"to": v(S5_P1_STOP - 912, 0), "speed": 131.0},
-                {"to": v(-1056, 0), "speed": 131.0, "hide": True}, 1.8, r(384, S5_LOW - 24, 144, 24),
-                start_hidden=True, behind_terrain=True),
-        s5_wait("E1", r(192, 720, 144, 48), {"to": v(0, S5_LOW - 720), "speed": 91.0},
-                {"to": v(0, -816), "speed": 91.0, "hide": True}, 4.6, r(216, S5_LOW - 24, 96, 24)),
-        s5_wait("P2", r(1248, 336, 144, 48), {"to": v(S5_P2_STOP - 1248, 0), "speed": 131.0},
-                {"to": v(-1392, 0), "speed": 131.0, "hide": True}, 3.3, r(372, 312, 108, 24),
-                behind_terrain=True),
-        s5_timed("E2", r(192, 720, 144, 48), [{"to": v(0, 96 - 720), "speed": 88.0}], 10.5),
-        s5_wait("P3", r(-96, 144, 144, 48), {"to": v(S5_P3_STOP + 96, 0), "speed": 134.0},
-                {"to": v(1392, 0), "speed": 134.0, "hide": True}, 16.8, r(372, 120, 108, 24),
-                behind_terrain=True),
+        s5_timed("P1", r(912, S5_P1_TOP, 144, 48), [{"to": v(-1056, 0), "speed": S5_P_SPEED, "hide": True}],
+                 S5_P1_AT[1] - (912 - S5_P1_AT[0]) / S5_P_SPEED, start_hidden=True, behind_terrain=True),
+        s5_timed("E1", r(192, 720, 144, 48), [{"to": v(0, -816), "speed": 89.0, "hide": True}],
+                 S5_E1_AT_P1 - (720 - S5_P1_TOP) / 89.0),
+        s5_timed("P2", r(1248, 336, 144, 48), [{"to": v(-1392, 0), "speed": S5_P_SPEED, "hide": True}], 3.74,
+                 behind_terrain=True),
+        s5_timed("E2", r(192, 720, 144, 48), [{"to": v(0, 96 - 720), "speed": 86.0}],
+                 S5_E2_AT[1] - (720 - S5_E2_AT[0]) / 86.0),
+        s5_timed("P3", r(-96, 144, 144, 48), [{"to": v(1392, 0), "speed": S5_P_SPEED, "hide": True}], 17.18,
+                 behind_terrain=True),
         pop_spikes("DoorTeeth", 1104, 240, 2, trigger_rect=r(900, 96, 24, 48)),
         ("exit", "Exit", {"position": v(1176, 240), "enter_airborne": True}),
     ],
@@ -531,18 +526,19 @@ S5 = {
                "top left", ["@terrain", "@exit", "@spawn"], "RETAINED"),
         ("R3", "Five stair blocks go down to the left, away from the door; a walk-off falls between them",
          ["B1", "B2", "B3", "B4", "B5"], "RETAINED"),
-        ("R4", "Reaching B3 sinks pillar A at 131 pt/s (the way back is gone) and starts the chain",
-         ["PillarA"], "RETAINED"),
-        ("R5", "Plate P1 comes out of pillar A at 1.8 s (top 624) and moves left at 131 pt/s into the left wall; "
-               "it waits at x 384–528 until Nib stands on it (UNKNOWN §E5)", ["P1"], "RETAINED"),
-        ("R6", "The five stairs fall together at 4.6 s (129 pt/s)", ["B1", "B2", "B3", "B4", "B5"], "RETAINED"),
-        ("R7", "Lift E1 rises at 4.6 s (91 pt/s) under the opening and leaves the room through it; it waits "
-               "flush with P1 (top 624) until Nib stands on it (UNKNOWN §E5)", ["E1", "@stage.kill_top_y"], "RETAINED"),
-        ("R8", "Plate P2 comes out of the right wall at 3.3 s (top 336), left at 131 pt/s through pillar B into "
-               "the left wall; it waits at x 336–480 until Nib stands on it (UNKNOWN §E5)", ["P2"], "RETAINED"),
-        ("R9", "Lift E2 rises at 10.5 s (88 pt/s) and stops under the opening (top 96)", ["E2"], "RETAINED"),
-        ("R10", "Plate P3 comes out of the left wall at 16.8 s (top 144) and moves right at 134 pt/s; it waits at "
-                "x 336–480 until Nib stands on it (UNKNOWN §E5)", ["P3"], "RETAINED"),
+        ("R4", "Crossing B3's right edge (in the air, hopping down from B4) sinks pillar A at 131 pt/s (the way "
+               "back is gone) and starts a pure timer chain (measured, no waiting for Nib)", ["PillarA"], "RETAINED"),
+        ("R5", "Plate P1 (top 528) comes out of pillar A and moves left at 132 pt/s into the left wall; its left "
+               "end is under the B2–B3 gap at 3.79 s; B1 pins a rider until the stairs fall", ["P1"], "RETAINED"),
+        ("R6", "The five stairs fall together at 5.1 s (129 pt/s)", ["B1", "B2", "B3", "B4", "B5"], "RETAINED"),
+        ("R7", "Lift E1 rises at 89 pt/s under the opening, lifts the rider off P1 at 6.7 s and leaves the room "
+               "through the opening", ["E1", "@stage.kill_top_y"], "RETAINED"),
+        ("R8", "Plate P2 comes out of the right wall at 3.74 s (top 336), left at 132 pt/s through pillar B into "
+               "the left wall", ["P2"], "RETAINED"),
+        ("R9", "Lift E2 rises at 86 pt/s (top 429 at 14.35 s), stops under the opening (top 96) at ≈ 18.2 s and "
+               "stays", ["E2"], "RETAINED"),
+        ("R10", "Plate P3 comes out of the left wall at 17.18 s (top 144) and moves right at 132 pt/s over the "
+                "door into the right wall", ["P3"], "RETAINED"),
         ("R11", "The door is entered falling (from P3)", ["@exit"], "RETAINED"),
         ("A1", "Teeth pop on pillar B's left half as Nib on P3 passes x 900: drop onto the door, not before it",
          ["DoorTeeth"], "ADDED"),
@@ -551,11 +547,14 @@ S5 = {
         ("walk off pillar A", ["dir l", "to 700"], []),
         ("jump the pillar gap", ["dir r", "to 1000", "jump 6", "wait 60"], []),
         ("walk down the stairs", ["grounded", "dir l", "to 904", "jump 6", "grounded", "to 700", "wait 60"], []),
-        ("wait on B3", S5_STEPS + ["wait 400"], ["PillarA", "B3"]),
+        ("drop off B3 before P1 comes", S5_STEPS + ["wait 20", "dir l", "to 540", "dir 0", "wait 120"], ["PillarA"]),
+        ("step off B3 after P1 has passed", S5_STEPS + ["wait 280", "dir l", "to 540", "dir 0", "wait 120"], ["P1"]),
+        ("wait on B3", S5_STEPS + ["wait 600"], ["PillarA", "B3"]),
         ("ride E1 out", S5_STEPS + S5_TO_E1 + ["wait 520"], ["E1"]),
-        ("drop off P3 onto the pillar's front", S5_SOLUTION[:-5] + ["wait 244", "dir r", "wait 10", "dir 0", "wait 70"],
+        ("ride P2 into the left wall", S5_ON_P2 + ["wait 240"], ["P2"]),
+        ("drop off P3 onto the pillar's front", S5_SOLUTION[:-5] + ["wait 240", "dir r", "wait 14", "dir 0", "wait 70"],
          ["DoorTeeth"]),
-        ("drop off P3 too early", S5_SOLUTION[:-5] + ["wait 200", "dir r", "wait 10", "dir 0", "wait 70"], []),
+        ("drop off P3 too early", S5_SOLUTION[:-5] + ["wait 200", "dir r", "wait 14", "dir 0", "wait 70"], []),
     ],
     "why": "The same heavy stairs and timed plate conveyor; the door pillar grows teeth, so the last drop is aimed.",
     "decisions": [
@@ -564,18 +563,30 @@ S5 = {
         "The jumped stair gaps (pillar → B5 → B4 → B3) are 60 (ref gap 49): a walk-off "
         "falls between steps, a jump down one step lands with a take-off window of ≥ 6 f (the first draft's 72 pt gaps left a 1 f window: "
         "unfair, below the D5 floor); the pillar gap 96 (ref 49, our Nib is wider) is never crossed by a jump",
-        "UNKNOWN (phone check §E5): the chain is a timer from the sink (ours, as measured); riding E1 out the top "
-        "kills (ours, kill_top_y); P3 ends in the right wall (ours)",
-        "UNKNOWN (phone check §E5): timed or waiting for Nib — ours: each plate / lift moves on its measured time "
-        "and speed to a stop and waits there until Nib stands on it (hold step, zone = its top): P1 at x 384–528, E1 "
-        "flush with P1, P2 and P3 at x 336–480. The all-timer draft needed a 1 f drop onto P1 (crushed by the "
-        "falling stairs or a missed lift otherwise); now every wait of the route has ≥ 15 f (B3 step-off 80 f, "
-        "E1→P2 ≥ 160 f, P2→E2 ≥ 60 f, E2→P3 open-ended, last drop 15 f)",
-        "UNKNOWN (phone check §E5), our layout: P1's path and E1's stop are at top 624 (ref P1 531): one block under "
-        "B1, so P1 waits clear of the stairs and Nib boards it by riding B3 down after the stairs fall (ref: Nib "
-        "dropped from B3 before they fell); the drop column is B3's left end (P1's right end, in the B2–B3 gap)",
-        "UNKNOWN (phone check §E5), our layout: the P2 / P3 hold zones start 36 pt in from the plates' left ends "
-        "(x 372–480): Nib on the rising E1 / E2 at its right edge never counts as standing on the plate",
+        "Pure timer from the pillar sink, no waiting for Nib (video evidence, docs/research/batch03_unknowns_l14_l15.md "
+        "§1, L14-8): in 6/6 lives every plate and lift crossed its reference point at the same time ± 0.05 s whatever "
+        "Nib did (dead or alive, boarding 0.2–1.2 s apart). Ours, measured: P1 / P2 / P3 132 pt/s (ref 132 / 133 / "
+        "131), E1 89, E2 86; P2 out of the right wall 3.74 s (ref 3.72–3.77), the stairs fall 5.1 s (ref 5.07–5.10), "
+        "E2 top 429 at 14.35 s (ref 14.3–14.4), stops at top 96 at ≈ 18.2 s (ref 18.3–18.5), P3 out of the left "
+        "wall 17.18 s (ref 17.17–17.19), left end at x 551 at 22.08 s (ref 554 at 22.06–22.11); no pause, no loop; "
+        "P1 / P2 into the left wall, E1 out through the opening, E2 stays at the top, P3 over the door into the "
+        "right wall (L14-10)",
+        "Our layout back to the reference (L14-11): P1 runs at top 528 = B1's bottom (ref 531 / 529), so Nib boards "
+        "it from B3 BEFORE the stairs fall and B1 pins him on the sliding P1 until they fall; P1's left end is under "
+        "the B2–B3 drop column at 3.79 s (ref: 63 pt left of B3 at 3.79 s; our stair pitch is 120, ref 95). The "
+        "sink fires on crossing B3's right edge, in the air (TriggerZone ANY over B3's column, ref 6/6 lives)",
+        "E1 reaches P1's top at 6.7 s (ref ≈ 6.9; its top at 429 at 7.81 s, ref 8.04–8.07): our B1 stands 24 pt "
+        "from the lift column (ref 194), so a rider released when the stairs fall (B1's top passes his feet 0.37 s "
+        "later) reaches the column sooner; at the measured 6.95 s the pinned rider is already past E1's left edge "
+        "and is scraped into the wall. 0.25 s earlier, never slower",
+        "Windows (bot, 60 fps, each wait of the route moved frame by frame, the next one kept on the clock): "
+        "B3 → P1 62 f = 1.03 s (ref ≈ 0.95 s), P1 → E1 no input (ref the same), E1 → P2 70 f = 1.17 s (ref ≈ 1.0 s), "
+        "P2 → E2 36 f = 0.6 s for the bot's fixed 0.5 s walk-off (ref ≈ 2 s; a free walk-off has ≈ 1 s), E2 → P3 "
+        "44 f = 0.73 s (ref ≈ 0.9 s), P3 → door 14 f = 0.23 s (A1 teeth left, the pillar's end right; ref ≈ 1 s "
+        "with no teeth); the stair jumps keep ≥ 6 f (suite 19)",
+        "UNKNOWN (phone check L14-9): riding E1 out the top kills (ours, kill_top_y). UNKNOWN (L14-15): a Nib "
+        "who lets P3 pass is stuck on E2 (nothing comes again in the reference up to 26 s): ours the same, he "
+        "restarts (no death)",
         "UNKNOWN (phone check §E6): the two restarts without a death screen (HUD restart?) — no design effect",
     ],
 }

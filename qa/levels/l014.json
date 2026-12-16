@@ -938,35 +938,34 @@
     "jump 6",
     "grounded",
     "dir 0",
-    "wait 335",
+    "wait 198",
     "dir l",
-    "to 530",
+    "to 540",
     "dir 0",
     "grounded",
-    "to 300",
-    "dir 0",
+    "wait 150",
     "grounded",
-    "wait 240",
+    "wait 226",
     "dir r",
-    "to 400",
+    "to 360",
     "dir 0",
     "grounded",
-    "wait 90",
+    "wait 64",
     "dir r",
     "wait 30",
     "dir 0",
     "grounded",
-    "wait 380",
+    "wait 441",
     "dir r",
-    "to 400",
+    "to 360",
     "dir 0",
     "grounded",
     "dir r",
-    "wait 20",
+    "wait 16",
     "dir 0",
-    "wait 262",
+    "wait 268",
     "dir r",
-    "wait 10",
+    "wait 14",
     "dir 0",
     "clear 300"
    ],
@@ -1004,6 +1003,56 @@
      "fires": []
     },
     {
+     "label": "drop off B3 before P1 comes",
+     "route": [
+      "grounded",
+      "dir l",
+      "to 904",
+      "jump 6",
+      "grounded",
+      "to 784",
+      "jump 6",
+      "grounded",
+      "to 664",
+      "jump 6",
+      "grounded",
+      "dir 0",
+      "wait 20",
+      "dir l",
+      "to 540",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "PillarA"
+     ]
+    },
+    {
+     "label": "step off B3 after P1 has passed",
+     "route": [
+      "grounded",
+      "dir l",
+      "to 904",
+      "jump 6",
+      "grounded",
+      "to 784",
+      "jump 6",
+      "grounded",
+      "to 664",
+      "jump 6",
+      "grounded",
+      "dir 0",
+      "wait 280",
+      "dir l",
+      "to 540",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "P1"
+     ]
+    },
+    {
      "label": "wait on B3",
      "route": [
       "grounded",
@@ -1018,7 +1067,7 @@
       "jump 6",
       "grounded",
       "dir 0",
-      "wait 400"
+      "wait 600"
      ],
      "fires": [
       "PillarA",
@@ -1040,18 +1089,50 @@
       "jump 6",
       "grounded",
       "dir 0",
-      "wait 335",
+      "wait 198",
       "dir l",
-      "to 530",
+      "to 540",
       "dir 0",
       "grounded",
-      "to 300",
-      "dir 0",
+      "wait 150",
       "grounded",
       "wait 520"
      ],
      "fires": [
       "E1"
+     ]
+    },
+    {
+     "label": "ride P2 into the left wall",
+     "route": [
+      "grounded",
+      "dir l",
+      "to 904",
+      "jump 6",
+      "grounded",
+      "to 784",
+      "jump 6",
+      "grounded",
+      "to 664",
+      "jump 6",
+      "grounded",
+      "dir 0",
+      "wait 198",
+      "dir l",
+      "to 540",
+      "dir 0",
+      "grounded",
+      "wait 150",
+      "grounded",
+      "wait 226",
+      "dir r",
+      "to 360",
+      "dir 0",
+      "grounded",
+      "wait 240"
+     ],
+     "fires": [
+      "P2"
      ]
     },
     {
@@ -1069,35 +1150,34 @@
       "jump 6",
       "grounded",
       "dir 0",
-      "wait 335",
+      "wait 198",
       "dir l",
-      "to 530",
+      "to 540",
       "dir 0",
       "grounded",
-      "to 300",
-      "dir 0",
+      "wait 150",
       "grounded",
-      "wait 240",
+      "wait 226",
       "dir r",
-      "to 400",
+      "to 360",
       "dir 0",
       "grounded",
-      "wait 90",
+      "wait 64",
       "dir r",
       "wait 30",
       "dir 0",
       "grounded",
-      "wait 380",
+      "wait 441",
       "dir r",
-      "to 400",
+      "to 360",
       "dir 0",
       "grounded",
       "dir r",
-      "wait 20",
+      "wait 16",
       "dir 0",
-      "wait 244",
+      "wait 240",
       "dir r",
-      "wait 10",
+      "wait 14",
       "dir 0",
       "wait 70"
      ],
@@ -1120,35 +1200,34 @@
       "jump 6",
       "grounded",
       "dir 0",
-      "wait 335",
+      "wait 198",
       "dir l",
-      "to 530",
+      "to 540",
       "dir 0",
       "grounded",
-      "to 300",
-      "dir 0",
+      "wait 150",
       "grounded",
-      "wait 240",
+      "wait 226",
       "dir r",
-      "to 400",
+      "to 360",
       "dir 0",
       "grounded",
-      "wait 90",
+      "wait 64",
       "dir r",
       "wait 30",
       "dir 0",
       "grounded",
-      "wait 380",
+      "wait 441",
       "dir r",
-      "to 400",
+      "to 360",
       "dir 0",
       "grounded",
       "dir r",
-      "wait 20",
+      "wait 16",
       "dir 0",
       "wait 200",
       "dir r",
-      "wait 10",
+      "wait 14",
       "dir 0",
       "wait 70"
      ],
@@ -1188,7 +1267,7 @@
     },
     {
      "id": "R4",
-     "reference": "Reaching B3 sinks pillar A at 131 pt/s (the way back is gone) and starts the chain",
+     "reference": "Crossing B3's right edge (in the air, hopping down from B4) sinks pillar A at 131 pt/s (the way back is gone) and starts a pure timer chain (measured, no waiting for Nib)",
      "nodes": [
       "PillarA"
      ],
@@ -1196,7 +1275,7 @@
     },
     {
      "id": "R5",
-     "reference": "Plate P1 comes out of pillar A at 1.8 s (top 624) and moves left at 131 pt/s into the left wall; it waits at x 384–528 until Nib stands on it (UNKNOWN §E5)",
+     "reference": "Plate P1 (top 528) comes out of pillar A and moves left at 132 pt/s into the left wall; its left end is under the B2–B3 gap at 3.79 s; B1 pins a rider until the stairs fall",
      "nodes": [
       "P1"
      ],
@@ -1204,7 +1283,7 @@
     },
     {
      "id": "R6",
-     "reference": "The five stairs fall together at 4.6 s (129 pt/s)",
+     "reference": "The five stairs fall together at 5.1 s (129 pt/s)",
      "nodes": [
       "B1",
       "B2",
@@ -1216,7 +1295,7 @@
     },
     {
      "id": "R7",
-     "reference": "Lift E1 rises at 4.6 s (91 pt/s) under the opening and leaves the room through it; it waits flush with P1 (top 624) until Nib stands on it (UNKNOWN §E5)",
+     "reference": "Lift E1 rises at 89 pt/s under the opening, lifts the rider off P1 at 6.7 s and leaves the room through the opening",
      "nodes": [
       "E1",
       "@stage.kill_top_y"
@@ -1225,7 +1304,7 @@
     },
     {
      "id": "R8",
-     "reference": "Plate P2 comes out of the right wall at 3.3 s (top 336), left at 131 pt/s through pillar B into the left wall; it waits at x 336–480 until Nib stands on it (UNKNOWN §E5)",
+     "reference": "Plate P2 comes out of the right wall at 3.74 s (top 336), left at 132 pt/s through pillar B into the left wall",
      "nodes": [
       "P2"
      ],
@@ -1233,7 +1312,7 @@
     },
     {
      "id": "R9",
-     "reference": "Lift E2 rises at 10.5 s (88 pt/s) and stops under the opening (top 96)",
+     "reference": "Lift E2 rises at 86 pt/s (top 429 at 14.35 s), stops under the opening (top 96) at ≈ 18.2 s and stays",
      "nodes": [
       "E2"
      ],
@@ -1241,7 +1320,7 @@
     },
     {
      "id": "R10",
-     "reference": "Plate P3 comes out of the left wall at 16.8 s (top 144) and moves right at 134 pt/s; it waits at x 336–480 until Nib stands on it (UNKNOWN §E5)",
+     "reference": "Plate P3 comes out of the left wall at 17.18 s (top 144) and moves right at 132 pt/s over the door into the right wall",
      "nodes": [
       "P3"
      ],

@@ -100,7 +100,7 @@ stage decisions):
 | 014·2 | Rising Plates | D5 | 22.0 | 5–10 | 19.53 | 16 | 10 | 1 | 7 |
 | 014·3 | Speed Buttons | D5 | 30.0 | 6–11 | 25.28 | 10 | 8 | 1 | 7 |
 | 014·4 | Shrinking Saw | D5 | 12.0 | 1–4 | 9.73 | – | 7 | 1 | 3 |
-| 014·5 | Plate Conveyor | D5 | 30.0 | 8–19 | 26.83 | 7 | 11 | 1 | 7 |
+| 014·5 | Plate Conveyor | D5 | 30.0 | 8–19 | 26.83 | 7 | 11 | 1 | 10 |
 | 015·1 | Pillar Swap | D3 | 12.0 | 2–6 | 9.38 | – | 3 | 1 | 2 |
 | 015·2 | Saw Row Shift | D5 | 14.0 | 5–10 | 6.17 | – | 4 | 1 | 3 |
 | 015·3 | Closed Niche | D5 | 16.0 | 4–9 | 8.97 | – | 4 | 1 | 3 |
@@ -380,13 +380,13 @@ Why harder: The same heavy stairs and timed plate conveyor; the door pillar grow
 | R1 | Heavy gravity 4 800 pt/s², fall cap 900, walk 234, jump rise ≈ 18 pt (measured) | Phys | RETAINED |
 | R2 | No floor; spawn on pillar A, door on pillar B across a 96 pt gap no jump clears; ceiling opening top left | @terrain, @exit, @spawn | RETAINED |
 | R3 | Five stair blocks go down to the left, away from the door; a walk-off falls between them | B1, B2, B3, B4, B5 | RETAINED |
-| R4 | Reaching B3 sinks pillar A at 131 pt/s (the way back is gone) and starts the chain | PillarA | RETAINED |
-| R5 | Plate P1 comes out of pillar A at 1.8 s (top 624) and moves left at 131 pt/s into the left wall; it waits at x 384–528 until Nib stands on it (UNKNOWN §E5) | P1 | RETAINED |
-| R6 | The five stairs fall together at 4.6 s (129 pt/s) | B1, B2, B3, B4, B5 | RETAINED |
-| R7 | Lift E1 rises at 4.6 s (91 pt/s) under the opening and leaves the room through it; it waits flush with P1 (top 624) until Nib stands on it (UNKNOWN §E5) | E1, @stage.kill_top_y | RETAINED |
-| R8 | Plate P2 comes out of the right wall at 3.3 s (top 336), left at 131 pt/s through pillar B into the left wall; it waits at x 336–480 until Nib stands on it (UNKNOWN §E5) | P2 | RETAINED |
-| R9 | Lift E2 rises at 10.5 s (88 pt/s) and stops under the opening (top 96) | E2 | RETAINED |
-| R10 | Plate P3 comes out of the left wall at 16.8 s (top 144) and moves right at 134 pt/s; it waits at x 336–480 until Nib stands on it (UNKNOWN §E5) | P3 | RETAINED |
+| R4 | Crossing B3's right edge (in the air, hopping down from B4) sinks pillar A at 131 pt/s (the way back is gone) and starts a pure timer chain (measured, no waiting for Nib) | PillarA | RETAINED |
+| R5 | Plate P1 (top 528) comes out of pillar A and moves left at 132 pt/s into the left wall; its left end is under the B2–B3 gap at 3.79 s; B1 pins a rider until the stairs fall | P1 | RETAINED |
+| R6 | The five stairs fall together at 5.1 s (129 pt/s) | B1, B2, B3, B4, B5 | RETAINED |
+| R7 | Lift E1 rises at 89 pt/s under the opening, lifts the rider off P1 at 6.7 s and leaves the room through the opening | E1, @stage.kill_top_y | RETAINED |
+| R8 | Plate P2 comes out of the right wall at 3.74 s (top 336), left at 132 pt/s through pillar B into the left wall | P2 | RETAINED |
+| R9 | Lift E2 rises at 86 pt/s (top 429 at 14.35 s), stops under the opening (top 96) at ≈ 18.2 s and stays | E2 | RETAINED |
+| R10 | Plate P3 comes out of the left wall at 17.18 s (top 144) and moves right at 132 pt/s over the door into the right wall | P3 | RETAINED |
 | R11 | The door is entered falling (from P3) | @exit | RETAINED |
 | A1 | Teeth pop on pillar B's left half as Nib on P3 passes x 900: drop onto the door, not before it | DoorTeeth | ADDED |
 
@@ -671,15 +671,18 @@ Solution: `dir r · to 1230 · wait 70 · to 70 · dir 0 · wait 15 · to 1230 �
 
 #### 014·5 · Plate Conveyor
 
-Solution: `grounded · dir l · to 904 · jump 6 · grounded · to 784 · jump 6 · grounded · to 664 · jump 6 · grounded · dir 0 · wait 335 · dir l · to 530 · dir 0 · grounded · to 300 · dir 0 · grounded · wait 240 · dir r · to 400 · dir 0 · grounded · wait 90 · dir r · wait 30 · dir 0 · grounded · wait 380 · dir r · to 400 · dir 0 · grounded · dir r · wait 20 · dir 0 · wait 262 · dir r · wait 10 · dir 0 · clear 300`
+Solution: `grounded · dir l · to 904 · jump 6 · grounded · to 784 · jump 6 · grounded · to 664 · jump 6 · grounded · dir 0 · wait 198 · dir l · to 540 · dir 0 · grounded · wait 150 · grounded · wait 226 · dir r · to 360 · dir 0 · grounded · wait 64 · dir r · wait 30 · dir 0 · grounded · wait 441 · dir r · to 360 · dir 0 · grounded · dir r · wait 16 · dir 0 · wait 268 · dir r · wait 14 · dir 0 · clear 300`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
 | walk off pillar A | – |
 | jump the pillar gap | – |
 | walk down the stairs | – |
+| drop off B3 before P1 comes | PillarA |
+| step off B3 after P1 has passed | P1 |
 | wait on B3 | PillarA, B3 |
 | ride E1 out | E1 |
+| ride P2 into the left wall | P2 |
 | drop off P3 onto the pillar's front | DoorTeeth |
 | drop off P3 too early | – |
 

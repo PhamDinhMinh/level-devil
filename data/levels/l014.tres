@@ -80,7 +80,7 @@ mechanic = &"moving_block"
 tags = PackedStringArray("controls", "precision_jump", "relocate", "timing", "chain", "patience", "finale")
 par_time_s = 30
 expected_deaths = Vector2i(8, 19)
-solution = PackedStringArray("grounded", "dir l", "to 904", "jump 6", "grounded", "to 784", "jump 6", "grounded", "to 664", "jump 6", "grounded", "dir 0", "wait 335", "dir l", "to 530", "dir 0", "grounded", "to 300", "dir 0", "grounded", "wait 240", "dir r", "to 400", "dir 0", "grounded", "wait 90", "dir r", "wait 30", "dir 0", "grounded", "wait 380", "dir r", "to 400", "dir 0", "grounded", "dir r", "wait 20", "dir 0", "wait 262", "dir r", "wait 10", "dir 0", "clear 300")
+solution = PackedStringArray("grounded", "dir l", "to 904", "jump 6", "grounded", "to 784", "jump 6", "grounded", "to 664", "jump 6", "grounded", "dir 0", "wait 198", "dir l", "to 540", "dir 0", "grounded", "wait 150", "grounded", "wait 226", "dir r", "to 360", "dir 0", "grounded", "wait 64", "dir r", "wait 30", "dir 0", "grounded", "wait 441", "dir r", "to 360", "dir 0", "grounded", "dir r", "wait 16", "dir 0", "wait 268", "dir r", "wait 14", "dir 0", "clear 300")
 naive_dies = true
 
 [resource]

@@ -66,7 +66,8 @@ Finish each stage by clearing it. ★ = priority (L013 S1–S4 and 014·5).
     again, does anything kill or reset? (Optional: ride P3 into the right wall.) Clear.
 
   The 014·5 "timer or wait for Nib" question is **answered from the video** (pure timer from the pillar sink, 6/6
-  lives); no phone check needed for it.
+  lives); no phone check needed for it. Owner decision still open: a Nib who lets P3 pass is stuck on E2 with no
+  death (as in the reference up to 26 s) and must restart — keep, or add a kill/reset?
 
 ## Level 015
 
@@ -96,7 +97,7 @@ needs the owner's call: follow the reference, or keep ours with a written reason
 | U13 | 013·x | the flip block accelerates; mid-life re-entry 1.0–1.3 s | linear, 0.5 s |
 | U16 | 013·4 | spawn on the lower middle bar, play x ≈ 570–700 | x 96 |
 | L14-2 | 014·2 | plate E never stops while visible, gone at ≈ 217 | stops at y 264 |
-| L14-8/11/12 | 014·5 | pure timer from the pillar sink; P1 at top 531; boarding from B3 before the stairs fall; sink fires in the air crossing B3's right edge | plates wait for Nib (NOT APPROVED) → **rework to the timer in progress** |
+| L14-8/11/12 | 014·5 | pure timer from the pillar sink; P1 at top 531; boarding from B3 before the stairs fall; sink fires in the air crossing B3's right edge | **reworked to the measured pure timer** (2026-12-16; P1 top 528, boarding before the stairs fall, sink in the air). One deviation: E1 reaches P1 0.25 s early (our B1 is 24 pt from the lift column, ref 194), never slower. Windows: B3→P1 62 f, E1→P2 70 f, P2→E2 36 f, E2→P3 44 f, P3→door 14 f |
 | L15-6 | 015·3 | plug trigger is an x line at any height | line above the blocks only |
 | L15-7 | 015·4 | belt starts from bump B, first saw 0.22 s later, rolling ≈ 122 | column-3 bottom exit |
 | L15-8 | 015·4 | C reached by a column-4 fall and wrap onto T4's branch before the belt closes it | C's branch one jump from the T3 stub |

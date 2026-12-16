@@ -1376,7 +1376,7 @@
    "id": "014·5",
    "title": "Plate Conveyor",
    "tier": "D5",
-   "line": "R1 heavy gravity 4 800 pt/s², fall cap 900, walk 234, jump rise ≈ 18 pt (measured) · R2 no floor; spawn on pillar A, door on pillar B across a 96 pt gap no jump clears; ceiling opening top left · R3 five stair blocks go down to the left, away from the door; a walk-off falls between them · R4 reaching B3 sinks pillar A at 131 pt/s (the way back is gone) and starts the chain · R5 plate P1 comes out of pillar A at 1.8 s (top 624) and moves left at 131 pt/s into the left wall; it waits at x 384–528 until Nib stands on it (UNKNOWN §E5) · R6 the five stairs fall together at 4.6 s (129 pt/s) · R7 lift E1 rises at 4.6 s (91 pt/s) under the opening and leaves the room through it; it waits flush with P1 (top 624) until Nib stands on it (UNKNOWN §E5) · R8 plate P2 comes out of the right wall at 3.3 s (top 336), left at 131 pt/s through pillar B into the left wall; it waits at x 336–480 until Nib stands on it (UNKNOWN §E5) · R9 lift E2 rises at 10.5 s (88 pt/s) and stops under the opening (top 96) · R10 plate P3 comes out of the left wall at 16.8 s (top 144) and moves right at 134 pt/s; it waits at x 336–480 until Nib stands on it (UNKNOWN §E5) · R11 the door is entered falling (from P3) · A1 teeth pop on pillar B's left half as Nib on P3 passes x 900: drop onto the door, not before it",
+   "line": "R1 heavy gravity 4 800 pt/s², fall cap 900, walk 234, jump rise ≈ 18 pt (measured) · R2 no floor; spawn on pillar A, door on pillar B across a 96 pt gap no jump clears; ceiling opening top left · R3 five stair blocks go down to the left, away from the door; a walk-off falls between them · R4 crossing B3's right edge (in the air, hopping down from B4) sinks pillar A at 131 pt/s (the way back is gone) and starts a pure timer chain (measured, no waiting for Nib) · R5 plate P1 (top 528) comes out of pillar A and moves left at 132 pt/s into the left wall; its left end is under the B2–B3 gap at 3.79 s; B1 pins a rider until the stairs fall · R6 the five stairs fall together at 5.1 s (129 pt/s) · R7 lift E1 rises at 89 pt/s under the opening, lifts the rider off P1 at 6.7 s and leaves the room through the opening · R8 plate P2 comes out of the right wall at 3.74 s (top 336), left at 132 pt/s through pillar B into the left wall · R9 lift E2 rises at 86 pt/s (top 429 at 14.35 s), stops under the opening (top 96) at ≈ 18.2 s and stays · R10 plate P3 comes out of the left wall at 17.18 s (top 144) and moves right at 132 pt/s over the door into the right wall · R11 the door is entered falling (from P3) · A1 teeth pop on pillar B's left half as Nib on P3 passes x 900: drop onto the door, not before it",
    "stage": 5,
    "base": {
     "terrain": [
@@ -1544,110 +1544,55 @@
     },
     {
      "name": "Triggered view",
-     "cap": "2 · 6.57 s (frame 394): fired R4 PillarA, R5 P1, R8 P2, R3/R6 B1, R3/R6 B2, R3/R6 B3, R3/R6 B4, R3/R6 B5, R7 E1",
+     "cap": "2 · 6.42 s (frame 385): fired R4 PillarA, R5 P1, R8 P2, R7 E1",
      "rm": [
-      "te4ac7b7",
-      "te80e09a",
-      "te9d58c7",
-      "tec4f679",
       "tec7d536",
-      "ted4ab21",
-      "tee437a0"
+      "ted4ab21"
      ],
      "add": {
       "terrain": [
        {
-        "x": 312.0,
-        "y": 529.5,
-        "w": 48.0,
-        "h": 48.0,
-        "top": true,
-        "bot": false,
-        "n": "B1",
-        "k": "teda2462"
-       },
-       {
-        "x": 432.0,
-        "y": 481.5,
-        "w": 48.0,
-        "h": 48.0,
-        "top": true,
-        "bot": false,
-        "n": "B2",
-        "k": "te324840"
-       },
-       {
-        "x": 552.0,
-        "y": 433.5,
-        "w": 60.0,
-        "h": 48.0,
-        "top": true,
-        "bot": false,
-        "n": "B3",
-        "k": "te90d5fa"
-       },
-       {
-        "x": 672.0,
-        "y": 385.5,
-        "w": 60.0,
-        "h": 48.0,
-        "top": true,
-        "bot": false,
-        "n": "B4",
-        "k": "te8c8391"
-       },
-       {
-        "x": 792.0,
-        "y": 337.5,
-        "w": 60.0,
-        "h": 48.0,
-        "top": true,
-        "bot": false,
-        "n": "B5",
-        "k": "te95adbb"
-       },
-       {
-        "x": 495.0,
-        "y": 624.0,
+        "x": 329.0,
+        "y": 528.0,
         "w": 144.0,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "P1",
-        "k": "te547657"
+        "k": "tedb1f4d"
        },
        {
         "x": 192.0,
-        "y": 685.1,
+        "y": 685.9,
         "w": 144.0,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "E1",
-        "k": "te2119c0"
+        "k": "te32a3af"
        },
        {
-        "x": 1027.5,
+        "x": 1091.8,
         "y": 336.0,
         "w": 144.0,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "P2",
-        "k": "te049b24"
+        "k": "te48b31c"
        }
       ]
      },
      "nib": {
       "fl": true,
       "p": "idle",
-      "x": 588.5,
-      "y": 431.0
+      "x": 388.5,
+      "y": 528.0
      }
     },
     {
      "name": "Late view",
-     "cap": "3 · 25.02 s (frame 1501): fired R9 E2, R10 P3, A1 DoorTeeth",
+     "cap": "3 · 25.77 s (frame 1546): fired R3/R6 B1, R3/R6 B2, R3/R6 B3, R3/R6 B4, R3/R6 B5, R9 E2, R10 P3, A1 DoorTeeth",
      "rm": [
       "te4ac7b7",
       "te80e09a",
@@ -1671,14 +1616,14 @@
         "k": "te8d6fa9"
        },
        {
-        "x": 793.8,
+        "x": 841.2,
         "y": 144.0,
         "w": 144.0,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "P3",
-        "k": "teb3a354"
+        "k": "te4c5fe5"
        }
       ],
       "spikes": [
@@ -1694,7 +1639,7 @@
      },
      "nib": {
       "p": "idle",
-      "x": 946.0,
+      "x": 945.0,
       "y": 144.0
      }
     }
@@ -1704,38 +1649,10 @@
     "zones": [
      {
       "x": 552.0,
-      "y": 360.0,
-      "w": 48.0,
-      "h": 24.0,
+      "y": 300.0,
+      "w": 60.0,
+      "h": 84.0,
       "t": "R4 PillarA"
-     },
-     {
-      "x": 384.0,
-      "y": 600.0,
-      "w": 144.0,
-      "h": 24.0,
-      "t": "R5 P1"
-     },
-     {
-      "x": 216.0,
-      "y": 600.0,
-      "w": 96.0,
-      "h": 24.0,
-      "t": "R7 E1"
-     },
-     {
-      "x": 372.0,
-      "y": 312.0,
-      "w": 108.0,
-      "h": 24.0,
-      "t": "R8 P2"
-     },
-     {
-      "x": 372.0,
-      "y": 120.0,
-      "w": 108.0,
-      "h": 24.0,
-      "t": "R10 P3"
      },
      {
       "x": 900.0,
@@ -1747,8 +1664,8 @@
     ],
     "sol": [
      {
-      "g": "M948.5 220 L932.5 220 L917 220 L901.5 220 L886 205 L870.5 203.5 L854.5 223.5 L839 265 L823.5 268 L808 268 L792.5 268 L776.5 268.5 L761 251 L745.5 255 L730 280.5 L714.5 316 L698.5 316 L683 316 L667.5 316 L652 304.5 L636.5 298 L620.5 312.5 L605 348.5 L591.5 364 L588.5 372.5 L588.5 389.5 L588.5 407 L588.5 424 L588.5 441.5 L588.5 458.5 L588.5 475.5 L577 493 L561.5 501.5 L545.5 510 L530 521.5 L519 551.5 L517.5 602.5 L501.5 604 L476 604 L451.5 604 L427.5 604 L403 604 L378.5 604 L354.5 604 L332 604 L308 604 L292 598 L289 585.5 L289 573.5 L289 561.5 L289 549.5 L289 537 L289 525 L289 513 L289 501 L289 488.5 L289 476.5 L289 464.5 L289 452.5 L289 440 L289 428 L289 416 L289 403.5 L289 391.5 L289 379.5 L289 367.5 L289 355 L289 343 L289 331 L289 319 L289 306.5 L289 294.5 L289 282.5 L289 270.5 L289 258 L289 246 L293 234 L308.5 228 L324 221.5 L340 215.5 L355.5 210.5 L371 226 L386.5 262.5 L402 316 L387 316 L369.5 316 L352 316 L334.5 316 L317 316 L299.5 316 L282 316 L264.5 316 L247 316 L229.5 316 L216 316 L230 316 L243.5 316 L264 326.5 L279.5 358.5 L290.5 411.5 L292 455 L292 443.5 L292 431.5 L292 420 L292 408 L292 396.5 L292 384.5 L292 373 L292 361 L292 349.5 L292 337.5 L292 326 L292 314.5 L292 302.5 L292 291 L292 279 L292 267.5 L292 255.5 L292 244 L292 232 L292 220.5 L292 208.5 L292 197 L292 185 L292 173.5 L292 161.5 L292 150 L292 138.5 L292 126.5 L292 115 L292 103 L292 91.5 L292 79.5 L311.5 76 L327 76 L342.5 76 L358.5 78.5 L374 100 L392 124 L414.5 124 L439 124 L463.5 124 L488 124 L512.5 124 L536.5 124 L550.5 124 L568.5 124 L586.5 124 L604.5 124 L622 124 L640 124 L658 124 L675.5 124 L693.5 124 L711.5 124 L729.5 124 L747 124 L765 124 L783 124 L801 124 L818.5 124 L836.5 124 L854.5 124 L872.5 124 L890 124 L908 124 L926 124 L943.5 124 L961.5 124 L979.5 124 L997.5 124 L1015 124 L1033 124 L1051 124 L1069 124 L1086.5 124 L1104.5 124 L1122.5 124 L1141 126.5 L1156.5 148",
-      "t": "solution (bot, 26.83 s)",
+      "g": "M948.5 220 L932.5 220 L917 220 L901.5 220 L886 205 L870.5 203.5 L854.5 223.5 L839 265 L823.5 268 L808 268 L792.5 268 L776.5 268.5 L761 251 L745.5 255 L730 280.5 L714.5 316 L698.5 316 L683 316 L667.5 316 L652 304.5 L636.5 298 L620.5 312.5 L605 348.5 L591.5 364 L573 364 L557.5 364 L542 364 L530.5 370 L529.5 396.5 L529.5 444.5 L529.5 504.5 L522.5 508 L505 508 L487.5 508 L470 508 L452.5 508 L434.5 508 L417 508 L399.5 508 L382 508 L372 508 L361 508 L343.5 508 L326 508 L308 508 L290.5 508 L273 508 L255.5 508 L238 508 L220 508 L209 502.5 L209 491 L209 479 L209 467 L209 455 L209 443.5 L209 431.5 L209 419.5 L209 407.5 L209 396 L209 384 L209 372 L209 360.5 L209 348.5 L209 336.5 L209 324.5 L209 313 L209 301 L209 289 L209 277 L209 265.5 L209 253.5 L209 241.5 L209 229.5 L209 218 L209 206 L217 200 L232.5 194 L248 188 L264 182 L279.5 176.5 L295 170.5 L310.5 164.5 L326 158.5 L342 152.5 L357.5 149.5 L368.5 164.5 L370 201.5 L370 258 L370 316 L352.5 316 L335 316 L317 316 L299.5 316 L282 316 L264.5 316 L247 316 L229 316 L243 316 L256.5 316 L279 332.5 L294.5 370 L308 426.5 L311 486.5 L311 545 L311 535 L311 523.5 L311 512 L311 500.5 L311 489.5 L311 478 L311 466.5 L311 455 L311 443.5 L311 432 L311 420.5 L311 409 L311 397.5 L311 386 L311 374.5 L311 363 L311 351.5 L311 340 L311 328.5 L311 317.5 L311 306 L311 294.5 L311 283 L311 271.5 L311 260 L311 248.5 L311 237 L311 225.5 L311 214 L311 202.5 L311 191 L311 179.5 L311 168 L311 156.5 L311 145.5 L311 134 L311 122.5 L311 111 L311 99.5 L311 88 L311 76.5 L334 76 L350 76 L364.5 86.5 L370 118.5 L388.5 124 L413 124 L437.5 124 L461.5 124 L482 124 L492 124 L509.5 124 L527 124 L544.5 124 L562.5 124 L580 124 L597.5 124 L615 124 L632.5 124 L650.5 124 L668 124 L685.5 124 L703 124 L720.5 124 L738.5 124 L756 124 L773.5 124 L791 124 L808.5 124 L826.5 124 L844 124 L861.5 124 L879 124 L896.5 124 L914.5 124 L932 124 L949.5 124 L967 124 L984.5 124 L1002.5 124 L1020 124 L1037.5 124 L1055 124 L1084.5 124 L1109 124 L1133 124 L1157 126.5 L1171 148",
+      "t": "solution (bot, 27.37 s)",
       "lx": 940.0,
       "ly": 130.0
      }
@@ -1767,7 +1684,22 @@
      {
       "x": 192.0,
       "y": 686.0,
+      "t": "R7 E1"
+     },
+     {
+      "x": 1248.0,
+      "y": 302.0,
+      "t": "R8 P2"
+     },
+     {
+      "x": 192.0,
+      "y": 686.0,
       "t": "R9 E2"
+     },
+     {
+      "x": -96.0,
+      "y": 110.0,
+      "t": "R10 P3"
      }
     ]
    },
@@ -1776,30 +1708,34 @@
     "R1 RETAINED · Heavy gravity 4 800 pt/s², fall cap 900, walk 234, jump rise ≈ 18 pt (measured) → Phys",
     "R2 RETAINED · No floor; spawn on pillar A, door on pillar B across a 96 pt gap no jump clears; ceiling opening top left → @terrain, @exit, @spawn",
     "R3 RETAINED · Five stair blocks go down to the left, away from the door; a walk-off falls between them → B1, B2, B3, B4, B5",
-    "R4 RETAINED · Reaching B3 sinks pillar A at 131 pt/s (the way back is gone) and starts the chain → PillarA",
-    "R5 RETAINED · Plate P1 comes out of pillar A at 1.8 s (top 624) and moves left at 131 pt/s into the left wall; it waits at x 384–528 until Nib stands on it (UNKNOWN §E5) → P1",
-    "R6 RETAINED · The five stairs fall together at 4.6 s (129 pt/s) → B1, B2, B3, B4, B5",
-    "R7 RETAINED · Lift E1 rises at 4.6 s (91 pt/s) under the opening and leaves the room through it; it waits flush with P1 (top 624) until Nib stands on it (UNKNOWN §E5) → E1, @stage.kill_top_y",
-    "R8 RETAINED · Plate P2 comes out of the right wall at 3.3 s (top 336), left at 131 pt/s through pillar B into the left wall; it waits at x 336–480 until Nib stands on it (UNKNOWN §E5) → P2",
-    "R9 RETAINED · Lift E2 rises at 10.5 s (88 pt/s) and stops under the opening (top 96) → E2",
-    "R10 RETAINED · Plate P3 comes out of the left wall at 16.8 s (top 144) and moves right at 134 pt/s; it waits at x 336–480 until Nib stands on it (UNKNOWN §E5) → P3",
+    "R4 RETAINED · Crossing B3's right edge (in the air, hopping down from B4) sinks pillar A at 131 pt/s (the way back is gone) and starts a pure timer chain (measured, no waiting for Nib) → PillarA",
+    "R5 RETAINED · Plate P1 (top 528) comes out of pillar A and moves left at 132 pt/s into the left wall; its left end is under the B2–B3 gap at 3.79 s; B1 pins a rider until the stairs fall → P1",
+    "R6 RETAINED · The five stairs fall together at 5.1 s (129 pt/s) → B1, B2, B3, B4, B5",
+    "R7 RETAINED · Lift E1 rises at 89 pt/s under the opening, lifts the rider off P1 at 6.7 s and leaves the room through the opening → E1, @stage.kill_top_y",
+    "R8 RETAINED · Plate P2 comes out of the right wall at 3.74 s (top 336), left at 132 pt/s through pillar B into the left wall → P2",
+    "R9 RETAINED · Lift E2 rises at 86 pt/s (top 429 at 14.35 s), stops under the opening (top 96) at ≈ 18.2 s and stays → E2",
+    "R10 RETAINED · Plate P3 comes out of the left wall at 17.18 s (top 144) and moves right at 132 pt/s over the door into the right wall → P3",
     "R11 RETAINED · The door is entered falling (from P3) → @exit",
     "A1 ADDED · Teeth pop on pillar B's left half as Nib on P3 passes x 900: drop onto the door, not before it → DoorTeeth",
-    "Fires on the solution run: R4 PillarA 1.57 s → R5 P1 3.37 s → R8 P2 4.87 s → R3/R6 B1 6.17 s → R3/R6 B2 6.17 s → R3/R6 B3 6.17 s → R3/R6 B4 6.17 s → R3/R6 B5 6.17 s → R7 E1 6.17 s → R9 E2 12.05 s → R10 P3 18.35 s → A1 DoorTeeth 24.62 s",
-    "Par 30 s · bot clear 26.83 s · deaths expected 8–19 · tier D5",
+    "Fires on the solution run: R4 PillarA 1.48 s → R5 P1 1.98 s → R8 P2 5.22 s → R7 E1 6.02 s → R3/R6 B1 6.58 s → R3/R6 B2 6.58 s → R3/R6 B3 6.58 s → R3/R6 B4 6.58 s → R3/R6 B5 6.58 s → R9 E2 12.45 s → R10 P3 18.65 s → A1 DoorTeeth 25.37 s",
+    "Par 30 s · bot clear 27.37 s · deaths expected 8–19 · tier D5",
     "Wrong (must die, suite 19): walk off pillar A",
     "Wrong (must die, suite 19): jump the pillar gap",
     "Wrong (must die, suite 19): walk down the stairs",
+    "Wrong (must die, suite 19): drop off B3 before P1 comes",
+    "Wrong (must die, suite 19): step off B3 after P1 has passed",
     "Wrong (must die, suite 19): wait on B3",
     "Wrong (must die, suite 19): ride E1 out",
+    "Wrong (must die, suite 19): ride P2 into the left wall",
     "Wrong (must die, suite 19): drop off P3 onto the pillar's front",
     "Wrong (must die, suite 19): drop off P3 too early",
     "Decision: Jump v0 420 (rise 18.4 pt, the measured 17–20) instead of the fitted v0 ≈ 300 (rise 9 at 4 800): the rise is what the stairs are built on",
     "Decision: The jumped stair gaps (pillar → B5 → B4 → B3) are 60 (ref gap 49): a walk-off falls between steps, a jump down one step lands with a take-off window of ≥ 6 f (the first draft's 72 pt gaps left a 1 f window: unfair, below the D5 floor); the pillar gap 96 (ref 49, our Nib is wider) is never crossed by a jump",
-    "Decision: UNKNOWN (phone check §E5): the chain is a timer from the sink (ours, as measured); riding E1 out the top kills (ours, kill_top_y); P3 ends in the right wall (ours)",
-    "Decision: UNKNOWN (phone check §E5): timed or waiting for Nib — ours: each plate / lift moves on its measured time and speed to a stop and waits there until Nib stands on it (hold step, zone = its top): P1 at x 384–528, E1 flush with P1, P2 and P3 at x 336–480. The all-timer draft needed a 1 f drop onto P1 (crushed by the falling stairs or a missed lift otherwise); now every wait of the route has ≥ 15 f (B3 step-off 80 f, E1→P2 ≥ 160 f, P2→E2 ≥ 60 f, E2→P3 open-ended, last drop 15 f)",
-    "Decision: UNKNOWN (phone check §E5), our layout: P1's path and E1's stop are at top 624 (ref P1 531): one block under B1, so P1 waits clear of the stairs and Nib boards it by riding B3 down after the stairs fall (ref: Nib dropped from B3 before they fell); the drop column is B3's left end (P1's right end, in the B2–B3 gap)",
-    "Decision: UNKNOWN (phone check §E5), our layout: the P2 / P3 hold zones start 36 pt in from the plates' left ends (x 372–480): Nib on the rising E1 / E2 at its right edge never counts as standing on the plate",
+    "Decision: Pure timer from the pillar sink, no waiting for Nib (video evidence, docs/research/batch03_unknowns_l14_l15.md §1, L14-8): in 6/6 lives every plate and lift crossed its reference point at the same time ± 0.05 s whatever Nib did (dead or alive, boarding 0.2–1.2 s apart). Ours, measured: P1 / P2 / P3 132 pt/s (ref 132 / 133 / 131), E1 89, E2 86; P2 out of the right wall 3.74 s (ref 3.72–3.77), the stairs fall 5.1 s (ref 5.07–5.10), E2 top 429 at 14.35 s (ref 14.3–14.4), stops at top 96 at ≈ 18.2 s (ref 18.3–18.5), P3 out of the left wall 17.18 s (ref 17.17–17.19), left end at x 551 at 22.08 s (ref 554 at 22.06–22.11); no pause, no loop; P1 / P2 into the left wall, E1 out through the opening, E2 stays at the top, P3 over the door into the right wall (L14-10)",
+    "Decision: Our layout back to the reference (L14-11): P1 runs at top 528 = B1's bottom (ref 531 / 529), so Nib boards it from B3 BEFORE the stairs fall and B1 pins him on the sliding P1 until they fall; P1's left end is under the B2–B3 drop column at 3.79 s (ref: 63 pt left of B3 at 3.79 s; our stair pitch is 120, ref 95). The sink fires on crossing B3's right edge, in the air (TriggerZone ANY over B3's column, ref 6/6 lives)",
+    "Decision: E1 reaches P1's top at 6.7 s (ref ≈ 6.9; its top at 429 at 7.81 s, ref 8.04–8.07): our B1 stands 24 pt from the lift column (ref 194), so a rider released when the stairs fall (B1's top passes his feet 0.37 s later) reaches the column sooner; at the measured 6.95 s the pinned rider is already past E1's left edge and is scraped into the wall. 0.25 s earlier, never slower",
+    "Decision: Windows (bot, 60 fps, each wait of the route moved frame by frame, the next one kept on the clock): B3 → P1 62 f = 1.03 s (ref ≈ 0.95 s), P1 → E1 no input (ref the same), E1 → P2 70 f = 1.17 s (ref ≈ 1.0 s), P2 → E2 36 f = 0.6 s for the bot's fixed 0.5 s walk-off (ref ≈ 2 s; a free walk-off has ≈ 1 s), E2 → P3 44 f = 0.73 s (ref ≈ 0.9 s), P3 → door 14 f = 0.23 s (A1 teeth left, the pillar's end right; ref ≈ 1 s with no teeth); the stair jumps keep ≥ 6 f (suite 19)",
+    "Decision: UNKNOWN (phone check L14-9): riding E1 out the top kills (ours, kill_top_y). UNKNOWN (L14-15): a Nib who lets P3 pass is stuck on E2 (nothing comes again in the reference up to 26 s): ours the same, he restarts (no death)",
     "Decision: UNKNOWN (phone check §E6): the two restarts without a death screen (HUD restart?) — no design effect",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l014.py: edit the spec (or its \"views\"), never this card."
    ]
