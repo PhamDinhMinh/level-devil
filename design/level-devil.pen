@@ -471430,7 +471430,7 @@
                   "fill": "#2B2233BB",
                   "textGrowth": "fixed-width",
                   "width": 3240,
-                  "content": "R1 grow, then hit a ceiling dome and shrink to tiny · R2 the shrink opens a hole by the start (wait = death) and raises a platform across the pit, with gaps at both ends · R3 tiny Nib jumps very low: the far dome cannot be avoided · R4 the far dome makes Nib large under a spiked hood: cross back onto the platform while large · R5 an uncued revert to normal ≈ 1.3 s later; a normal jump clears the last gap · A1 the revert also starts the platform sinking from its left end · A2 the take-off edge crumbles 0.3 s after Nib steps on it.",
+                  "content": "R1 grow, then hit a ceiling dome and shrink to tiny · R2 the shrink opens a hole by the start (wait = death) and raises a platform across the pit, with gaps at both ends · R3 tiny Nib jumps very low: the far dome cannot be avoided (the take-off edge only exists after its revert) · R4 the far dome makes Nib large under a spiked hood: cross back onto the platform while large · R5 an uncued revert to normal ≈ 1.3 s later; the take-off edge rises with it and a normal jump clears the last gap (96 pt) · A1 the revert also starts the platform sinking from its left end · A2 the take-off edge drops 0.3 s after Nib stands on it.",
                   "lineHeight": 1.35,
                   "fontFamily": "$font-body",
                   "fontSize": 24,
@@ -472318,145 +472318,72 @@
                             },
                             {
                               "type": "frame",
-                              "id": "mTYEI",
-                              "x": 1184,
-                              "y": 528,
-                              "name": "Takeoff (SM terrain)",
-                              "clip": true,
-                              "width": 48,
-                              "height": 192,
-                              "layout": "none",
-                              "children": [
-                                {
-                                  "type": "rectangle",
-                                  "id": "qoLdy",
-                                  "x": 0,
-                                  "y": 0,
-                                  "name": "body",
-                                  "fill": "#1FB39C",
-                                  "width": 48,
-                                  "height": 192
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "C0wer",
-                                  "x": 36,
-                                  "y": 136,
-                                  "name": "px light",
-                                  "fill": "#3FC6AF",
-                                  "width": 6,
-                                  "height": 6
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "Lmjcu",
-                                  "x": 0,
-                                  "y": 0,
-                                  "name": "surface",
-                                  "fill": "#C8FFEA",
-                                  "width": 48,
-                                  "height": 9
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "RnOm7",
-                                  "x": 0,
-                                  "y": 9,
-                                  "name": "edge",
-                                  "fill": "#13897C",
-                                  "width": 48,
-                                  "height": 3
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "S7tJK",
-                                  "x": 24,
-                                  "y": 9,
-                                  "name": "surface notch",
-                                  "fill": "#C8FFEA",
-                                  "width": 6,
-                                  "height": 6
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "lxuwo",
+                              "id": "LZVT0",
                               "x": 1232,
                               "y": 672,
                               "name": "GapFloor (SM terrain)",
                               "clip": true,
-                              "width": 72,
+                              "width": 96,
                               "height": 48,
                               "layout": "none",
                               "children": [
                                 {
                                   "type": "rectangle",
-                                  "id": "dMHhw",
+                                  "id": "Q4GkWu",
                                   "x": 0,
                                   "y": 0,
                                   "name": "body",
                                   "fill": "#1FB39C",
-                                  "width": 72,
+                                  "width": 96,
                                   "height": 48
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "sX7a3",
+                                  "id": "j0kNB",
                                   "x": 0,
                                   "y": 0,
                                   "name": "surface",
                                   "fill": "#C8FFEA",
-                                  "width": 72,
+                                  "width": 96,
                                   "height": 9
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "FR4KC",
+                                  "id": "NY44G",
                                   "x": 0,
                                   "y": 9,
                                   "name": "edge",
                                   "fill": "#13897C",
-                                  "width": 72,
+                                  "width": 96,
                                   "height": 3
                                 }
                               ]
                             },
                             {
                               "type": "frame",
-                              "id": "p9dGIX",
-                              "x": 1304,
+                              "id": "fOC6P",
+                              "x": 1328,
                               "y": 528,
                               "name": "DoorLedge (SM terrain)",
                               "clip": true,
-                              "width": 96,
+                              "width": 72,
                               "height": 192,
                               "layout": "none",
                               "children": [
                                 {
                                   "type": "rectangle",
-                                  "id": "J5yYA",
+                                  "id": "X889YF",
                                   "x": 0,
                                   "y": 0,
                                   "name": "body",
                                   "fill": "#1FB39C",
-                                  "width": 96,
+                                  "width": 72,
                                   "height": 192
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "FW1kS",
-                                  "x": 11,
-                                  "y": 72,
-                                  "name": "px dark",
-                                  "fill": "#17A08C",
-                                  "width": 12,
-                                  "height": 3
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "NGDTT",
-                                  "x": 41,
+                                  "id": "dWEIb",
+                                  "x": 17,
                                   "y": 150,
                                   "name": "px light",
                                   "fill": "#3FC6AF",
@@ -472465,28 +472392,28 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "JNCSJ",
+                                  "id": "qZSgv",
                                   "x": 0,
                                   "y": 0,
                                   "name": "surface",
                                   "fill": "#C8FFEA",
-                                  "width": 96,
+                                  "width": 72,
                                   "height": 9
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "UnFyt",
+                                  "id": "I5NJ0o",
                                   "x": 0,
                                   "y": 9,
                                   "name": "edge",
                                   "fill": "#13897C",
-                                  "width": 96,
+                                  "width": 72,
                                   "height": 3
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "FxOS5",
-                                  "x": 32,
+                                  "id": "KB3DQ",
+                                  "x": 8,
                                   "y": 9,
                                   "name": "surface notch",
                                   "fill": "#C8FFEA",
@@ -473146,6 +473073,23 @@
                                   "width": 24
                                 }
                               }
+                            },
+                            {
+                              "type": "path",
+                              "id": "Li59o",
+                              "x": 1304,
+                              "y": 657,
+                              "name": "Spikes (official 15 pt)",
+                              "geometry": "M3 0h2v2h-2z m-1 2h4v1h-4z m-1 1h6v1h-6z m-1 1h8v1h-8z",
+                              "viewBox": [
+                                0,
+                                0,
+                                8,
+                                5
+                              ],
+                              "fill": "#2B2233",
+                              "width": 24,
+                              "height": 15
                             }
                           ]
                         }
@@ -473165,7 +473109,7 @@
                           "fill": "#2B2233",
                           "textGrowth": "fixed-width",
                           "width": 1600,
-                          "content": "2 · Tall, then tiny (R1): the start floor falls away and a platform rises across the pit (R2). Tiny cannot hop the far dome (R3)",
+                          "content": "2 · Tall, then tiny (R1): the start floor falls away and a platform rises across the pit (R2). The far dome is the only way on: the take-off edge rises only with its revert (R3)",
                           "fontFamily": "$font-body",
                           "fontSize": 24,
                           "fontWeight": "700"
@@ -473954,145 +473898,72 @@
                             },
                             {
                               "type": "frame",
-                              "id": "oR1bz",
-                              "x": 1184,
-                              "y": 528,
-                              "name": "Takeoff (SM terrain)",
-                              "clip": true,
-                              "width": 48,
-                              "height": 192,
-                              "layout": "none",
-                              "children": [
-                                {
-                                  "type": "rectangle",
-                                  "id": "SUqgh",
-                                  "x": 0,
-                                  "y": 0,
-                                  "name": "body",
-                                  "fill": "#1FB39C",
-                                  "width": 48,
-                                  "height": 192
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "S6Q88",
-                                  "x": 36,
-                                  "y": 136,
-                                  "name": "px light",
-                                  "fill": "#3FC6AF",
-                                  "width": 6,
-                                  "height": 6
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "M1IQz",
-                                  "x": 0,
-                                  "y": 0,
-                                  "name": "surface",
-                                  "fill": "#C8FFEA",
-                                  "width": 48,
-                                  "height": 9
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "IeZHU",
-                                  "x": 0,
-                                  "y": 9,
-                                  "name": "edge",
-                                  "fill": "#13897C",
-                                  "width": 48,
-                                  "height": 3
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "yWaMP",
-                                  "x": 24,
-                                  "y": 9,
-                                  "name": "surface notch",
-                                  "fill": "#C8FFEA",
-                                  "width": 6,
-                                  "height": 6
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "xm5oP",
+                              "id": "ASM7j",
                               "x": 1232,
                               "y": 672,
                               "name": "GapFloor (SM terrain)",
                               "clip": true,
-                              "width": 72,
+                              "width": 96,
                               "height": 48,
                               "layout": "none",
                               "children": [
                                 {
                                   "type": "rectangle",
-                                  "id": "rbzEt",
+                                  "id": "Ohzu8",
                                   "x": 0,
                                   "y": 0,
                                   "name": "body",
                                   "fill": "#1FB39C",
-                                  "width": 72,
+                                  "width": 96,
                                   "height": 48
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "noMlb",
+                                  "id": "o0mVp",
                                   "x": 0,
                                   "y": 0,
                                   "name": "surface",
                                   "fill": "#C8FFEA",
-                                  "width": 72,
+                                  "width": 96,
                                   "height": 9
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "j1Pvsz",
+                                  "id": "fsF9q",
                                   "x": 0,
                                   "y": 9,
                                   "name": "edge",
                                   "fill": "#13897C",
-                                  "width": 72,
+                                  "width": 96,
                                   "height": 3
                                 }
                               ]
                             },
                             {
                               "type": "frame",
-                              "id": "vYdjx",
-                              "x": 1304,
+                              "id": "VKCRi",
+                              "x": 1328,
                               "y": 528,
                               "name": "DoorLedge (SM terrain)",
                               "clip": true,
-                              "width": 96,
+                              "width": 72,
                               "height": 192,
                               "layout": "none",
                               "children": [
                                 {
                                   "type": "rectangle",
-                                  "id": "ugBbH",
+                                  "id": "XEgOG",
                                   "x": 0,
                                   "y": 0,
                                   "name": "body",
                                   "fill": "#1FB39C",
-                                  "width": 96,
+                                  "width": 72,
                                   "height": 192
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "HBI2O",
-                                  "x": 11,
-                                  "y": 72,
-                                  "name": "px dark",
-                                  "fill": "#17A08C",
-                                  "width": 12,
-                                  "height": 3
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "Q8PgqX",
-                                  "x": 41,
+                                  "id": "H2RxN8",
+                                  "x": 17,
                                   "y": 150,
                                   "name": "px light",
                                   "fill": "#3FC6AF",
@@ -474101,28 +473972,28 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "e4bma",
+                                  "id": "g4pPto",
                                   "x": 0,
                                   "y": 0,
                                   "name": "surface",
                                   "fill": "#C8FFEA",
-                                  "width": 96,
+                                  "width": 72,
                                   "height": 9
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "XIxwa",
+                                  "id": "JrTRe",
                                   "x": 0,
                                   "y": 9,
                                   "name": "edge",
                                   "fill": "#13897C",
-                                  "width": 96,
+                                  "width": 72,
                                   "height": 3
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "pvig6",
-                                  "x": 32,
+                                  "id": "Fdl8x",
+                                  "x": 8,
                                   "y": 9,
                                   "name": "surface notch",
                                   "fill": "#C8FFEA",
@@ -474796,6 +474667,23 @@
                                   "width": 24
                                 }
                               }
+                            },
+                            {
+                              "type": "path",
+                              "id": "F8CnM",
+                              "x": 1304,
+                              "y": 657,
+                              "name": "Spikes (official 15 pt)",
+                              "geometry": "M3 0h2v2h-2z m-1 2h4v1h-4z m-1 1h6v1h-6z m-1 1h8v1h-8z",
+                              "viewBox": [
+                                0,
+                                0,
+                                8,
+                                5
+                              ],
+                              "fill": "#2B2233",
+                              "width": 24,
+                              "height": 15
                             }
                           ]
                         }
@@ -475612,145 +475500,72 @@
                             },
                             {
                               "type": "frame",
-                              "id": "FFOSK",
-                              "x": 1184,
-                              "y": 528,
-                              "name": "Takeoff (SM terrain)",
-                              "clip": true,
-                              "width": 48,
-                              "height": 192,
-                              "layout": "none",
-                              "children": [
-                                {
-                                  "type": "rectangle",
-                                  "id": "t2wJU",
-                                  "x": 0,
-                                  "y": 0,
-                                  "name": "body",
-                                  "fill": "#1FB39C",
-                                  "width": 48,
-                                  "height": 192
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "N9vgbV",
-                                  "x": 36,
-                                  "y": 136,
-                                  "name": "px light",
-                                  "fill": "#3FC6AF",
-                                  "width": 6,
-                                  "height": 6
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "PmrGM",
-                                  "x": 0,
-                                  "y": 0,
-                                  "name": "surface",
-                                  "fill": "#C8FFEA",
-                                  "width": 48,
-                                  "height": 9
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "Y4FlqG",
-                                  "x": 0,
-                                  "y": 9,
-                                  "name": "edge",
-                                  "fill": "#13897C",
-                                  "width": 48,
-                                  "height": 3
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "Raolg",
-                                  "x": 24,
-                                  "y": 9,
-                                  "name": "surface notch",
-                                  "fill": "#C8FFEA",
-                                  "width": 6,
-                                  "height": 6
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "FpXwz",
+                              "id": "kK06C",
                               "x": 1232,
                               "y": 672,
                               "name": "GapFloor (SM terrain)",
                               "clip": true,
-                              "width": 72,
+                              "width": 96,
                               "height": 48,
                               "layout": "none",
                               "children": [
                                 {
                                   "type": "rectangle",
-                                  "id": "e8l8Gf",
+                                  "id": "IwwkK",
                                   "x": 0,
                                   "y": 0,
                                   "name": "body",
                                   "fill": "#1FB39C",
-                                  "width": 72,
+                                  "width": 96,
                                   "height": 48
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "PnKl9",
+                                  "id": "PEdiq",
                                   "x": 0,
                                   "y": 0,
                                   "name": "surface",
                                   "fill": "#C8FFEA",
-                                  "width": 72,
+                                  "width": 96,
                                   "height": 9
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "A4YZkT",
+                                  "id": "wifNJ",
                                   "x": 0,
                                   "y": 9,
                                   "name": "edge",
                                   "fill": "#13897C",
-                                  "width": 72,
+                                  "width": 96,
                                   "height": 3
                                 }
                               ]
                             },
                             {
                               "type": "frame",
-                              "id": "uXN8q",
-                              "x": 1304,
+                              "id": "kjC9t",
+                              "x": 1328,
                               "y": 528,
                               "name": "DoorLedge (SM terrain)",
                               "clip": true,
-                              "width": 96,
+                              "width": 72,
                               "height": 192,
                               "layout": "none",
                               "children": [
                                 {
                                   "type": "rectangle",
-                                  "id": "Y04ZKs",
+                                  "id": "KMVoa",
                                   "x": 0,
                                   "y": 0,
                                   "name": "body",
                                   "fill": "#1FB39C",
-                                  "width": 96,
+                                  "width": 72,
                                   "height": 192
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "I3ezuQ",
-                                  "x": 11,
-                                  "y": 72,
-                                  "name": "px dark",
-                                  "fill": "#17A08C",
-                                  "width": 12,
-                                  "height": 3
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "zXVYJ",
-                                  "x": 41,
+                                  "id": "mPeGi",
+                                  "x": 17,
                                   "y": 150,
                                   "name": "px light",
                                   "fill": "#3FC6AF",
@@ -475759,28 +475574,28 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "v8pdQZ",
+                                  "id": "V79o8P",
                                   "x": 0,
                                   "y": 0,
                                   "name": "surface",
                                   "fill": "#C8FFEA",
-                                  "width": 96,
+                                  "width": 72,
                                   "height": 9
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "NgOQy",
+                                  "id": "Iyrmb",
                                   "x": 0,
                                   "y": 9,
                                   "name": "edge",
                                   "fill": "#13897C",
-                                  "width": 96,
+                                  "width": 72,
                                   "height": 3
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "Q4HKPx",
-                                  "x": 32,
+                                  "id": "uSgNV",
+                                  "x": 8,
                                   "y": 9,
                                   "name": "surface notch",
                                   "fill": "#C8FFEA",
@@ -476455,6 +476270,23 @@
                                   "width": 24
                                 }
                               }
+                            },
+                            {
+                              "type": "path",
+                              "id": "lgPD3",
+                              "x": 1304,
+                              "y": 657,
+                              "name": "Spikes (official 15 pt)",
+                              "geometry": "M3 0h2v2h-2z m-1 2h4v1h-4z m-1 1h6v1h-6z m-1 1h8v1h-8z",
+                              "viewBox": [
+                                0,
+                                0,
+                                8,
+                                5
+                              ],
+                              "fill": "#2B2233",
+                              "width": 24,
+                              "height": 15
                             }
                           ]
                         }
@@ -477277,7 +477109,8 @@
                               "id": "IH5WA",
                               "x": 1184,
                               "y": 528,
-                              "name": "Takeoff (SM terrain)",
+                              "name": "Takeoff (sunk until R reverts) (SM terrain)",
+                              "opacity": 0.35,
                               "clip": true,
                               "width": 48,
                               "height": 192,
@@ -477337,82 +477170,72 @@
                             },
                             {
                               "type": "frame",
-                              "id": "p7v98W",
+                              "id": "QrSp4",
                               "x": 1232,
                               "y": 672,
                               "name": "GapFloor (SM terrain)",
                               "clip": true,
-                              "width": 72,
+                              "width": 96,
                               "height": 48,
                               "layout": "none",
                               "children": [
                                 {
                                   "type": "rectangle",
-                                  "id": "KLVC9",
+                                  "id": "dLCCr",
                                   "x": 0,
                                   "y": 0,
                                   "name": "body",
                                   "fill": "#1FB39C",
-                                  "width": 72,
+                                  "width": 96,
                                   "height": 48
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "YZiL6",
+                                  "id": "E7XYJA",
                                   "x": 0,
                                   "y": 0,
                                   "name": "surface",
                                   "fill": "#C8FFEA",
-                                  "width": 72,
+                                  "width": 96,
                                   "height": 9
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "iTUcT",
+                                  "id": "XyUMo",
                                   "x": 0,
                                   "y": 9,
                                   "name": "edge",
                                   "fill": "#13897C",
-                                  "width": 72,
+                                  "width": 96,
                                   "height": 3
                                 }
                               ]
                             },
                             {
                               "type": "frame",
-                              "id": "l0Scv",
-                              "x": 1304,
+                              "id": "hbfvQ",
+                              "x": 1328,
                               "y": 528,
                               "name": "DoorLedge (SM terrain)",
                               "clip": true,
-                              "width": 96,
+                              "width": 72,
                               "height": 192,
                               "layout": "none",
                               "children": [
                                 {
                                   "type": "rectangle",
-                                  "id": "My3bm",
+                                  "id": "YzxI2",
                                   "x": 0,
                                   "y": 0,
                                   "name": "body",
                                   "fill": "#1FB39C",
-                                  "width": 96,
+                                  "width": 72,
                                   "height": 192
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "vOUsy",
-                                  "x": 11,
-                                  "y": 72,
-                                  "name": "px dark",
-                                  "fill": "#17A08C",
-                                  "width": 12,
-                                  "height": 3
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "hx1K6",
-                                  "x": 41,
+                                  "id": "XIKXo",
+                                  "x": 17,
                                   "y": 150,
                                   "name": "px light",
                                   "fill": "#3FC6AF",
@@ -477421,28 +477244,28 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "mv2l2",
+                                  "id": "Y8Dnvy",
                                   "x": 0,
                                   "y": 0,
                                   "name": "surface",
                                   "fill": "#C8FFEA",
-                                  "width": 96,
+                                  "width": 72,
                                   "height": 9
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "J8HqkH",
+                                  "id": "xjibv",
                                   "x": 0,
                                   "y": 9,
                                   "name": "edge",
                                   "fill": "#13897C",
-                                  "width": 96,
+                                  "width": 72,
                                   "height": 3
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "cx3CX",
-                                  "x": 32,
+                                  "id": "GrZ2C",
+                                  "x": 8,
                                   "y": 9,
                                   "name": "surface notch",
                                   "fill": "#C8FFEA",
@@ -478185,7 +478008,7 @@
                                   "id": "XPHdc",
                                   "name": "t",
                                   "fill": "#FFFFFF",
-                                  "content": "A2 0.3 s",
+                                  "content": "A2 0.3 s · rises on R revert",
                                   "fontFamily": "$font-body",
                                   "fontSize": 16,
                                   "fontWeight": "700"
@@ -478385,6 +478208,23 @@
                                   "fontWeight": "700"
                                 }
                               ]
+                            },
+                            {
+                              "type": "path",
+                              "id": "FmBmu",
+                              "x": 1304,
+                              "y": 657,
+                              "name": "Spikes (official 15 pt)",
+                              "geometry": "M3 0h2v2h-2z m-1 2h4v1h-4z m-1 1h6v1h-6z m-1 1h8v1h-8z",
+                              "viewBox": [
+                                0,
+                                0,
+                                8,
+                                5
+                              ],
+                              "fill": "#2B2233",
+                              "width": 24,
+                              "height": 15
                             }
                           ]
                         }
@@ -478446,7 +478286,7 @@
                       "fill": "#2B2233",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "A1 removes waiting far left (wave 0.19 s per 48 pt, 253 pt/s: a chase may not be slower than the run); A2 makes the last gap one motion. Impl. 2026-12-15: the platform waits 96 pt down, out of reach, and rises 96 pt in 0.3 s (a platform 48 pt down was a skip); tiny take-off ≈ 8 f.",
+                      "content": "A1 removes waiting far left (wave 0.19 s per 48 pt, 253 pt/s: a chase may not be slower than the run); A2 makes the last gap one motion. Impl. 2026-12-15: the platform waits 96 pt down, out of reach, and rises 96 pt in 0.3 s (a platform 48 pt down was a skip); tiny take-off ≈ 8 f. Fix 2026-12-16 (owner review): the take-off edge waits sunk below the room and rises with R's revert; the last gap is 96 pt (far ledge x 1176). Skipping R (tiny hop) or running on after touching it can no longer reach the door; last-jump window 10.8 f.",
                       "lineHeight": 1.35,
                       "fontFamily": "$font-body",
                       "fontSize": 19,
