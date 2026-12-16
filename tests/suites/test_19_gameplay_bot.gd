@@ -290,6 +290,22 @@ func test_bot_never_hangs_on_a_broken_route() -> void:
 	check(Engine.get_physics_frames() - f0 <= SolutionBot.MAX_TO_FRAMES + 130, "bounded run time (no softlock in the validator)")
 
 
+## Object count once the audio thread has caught up. Every Audio.play makes an AudioStreamPlayback that the
+## audio server frees on its own, wall-clock thread; a fixed-step run plays faster than real time, so a
+## sound-heavy route (012's flight: one "jump" per flap) leaves a few dozen playbacks pending for ≈ 0.5 s.
+## Waits (wall clock, ≤ 2 s) until the count holds still over 100 ms; a real leak never goes away.
+func _settled_object_count() -> int:
+	var n := int(Performance.get_monitor(Performance.OBJECT_COUNT))
+	for i in 20:
+		OS.delay_msec(100)
+		await frames(1)
+		var m := int(Performance.get_monitor(Performance.OBJECT_COUNT))
+		if m == n:
+			break
+		n = m
+	return n
+
+
 func test_soak_solutions_repeat_without_growth() -> void:
 	var sds := _stages_with_solution()
 	if sds.is_empty():
@@ -307,7 +323,7 @@ func test_soak_solutions_repeat_without_growth() -> void:
 		for c in world.get_children():
 			c.queue_free()
 		await frames(4)
-		objs.append(int(Performance.get_monitor(Performance.OBJECT_COUNT)))
+		objs.append(await _settled_object_count())
 		if rep == 0:
 			nodes0 = int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
 	var nodes1 := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))

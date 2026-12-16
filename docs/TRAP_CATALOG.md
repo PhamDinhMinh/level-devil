@@ -92,6 +92,13 @@ the header of each script.
 | `bumper` | `traps/bumper.gd` | Nib's flight auto-run reaches `margin` pt before its face (`rect`, `side`, `v_margin`; `attach_to` a MovingBlock stub: hidden = retracted, no turn) | reverses the run (`Player.turn_around`); first turn = `triggered`, every turn = `bumped(n)`: chain stubs, blocks, doors, spikes with `fire_with` (+ `fire_signal = "bumped"`, `fire_count = n`) | none (the stub / block is terrain or a MovingBlock) | D2 | bumper, controls, chain, harmless |
 | Stage `open_sides` | `core/stage/stage.gd` | per stage | no invisible side walls; Nib dies (cause fall) leaving the room through the left or right edge (L12). Default false | — | — | layout |
 
+Phase 4.3 engine options (defaults keep every older stage unchanged): `saw_blade.start_on_control` (patrol and
+regrow start when Nib has control, the same moment in every life), `ExitDoor.enter_airborne` /
+`moving_exit.door_enter_airborne` (door entered on overlap in the air, L12 flight, L11 S5 ride), bumper `margin` 0 =
+on contact. A Restart puts every moved kinematic body home in the physics server at once and ignores the hurtbox's
+stale overlaps (no push or second death on the spawn). The validator reports `EXIT_UNREACHABLE` as info
+("dynamic: bot-verified") only on a stage with flight or a rideable saw (`TrapBase.dynamic_reach`) and a bot solution.
+
 Spec helpers (`build_batch01.py`): `saw(name, center, radius, steps=[...], ...)` and
 `flight_rule(name, flap_velocity=..., ...)`, `bumper(name, rect, margin=..., ...)`; `fire_flight` takes `"keep"` / `"off"` /
 `"on"`. Pillars are plain terrain (they block, never turn). A rising ledge on an x line is a `moving_block` with a

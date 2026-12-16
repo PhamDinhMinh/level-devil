@@ -15,6 +15,8 @@ extends TrapBase
 ## Per hop: true = the door stays open while it moves, so Nib can catch it (010·3 R2: the door runs for
 ## the spike bed); default false (the door cannot be entered mid-hop).
 @export var hop_open: Array[bool] = []
+## Phase 4.3: the door is also entered on overlap in the air (ExitDoor.enter_airborne; default off).
+@export var door_enter_airborne := false
 
 var door: ExitDoor
 var hop_index := 0
@@ -25,6 +27,7 @@ func _build() -> void:
 	def_id = &"moving_exit"
 	door = ExitDoor.new()
 	door.name = "Door"
+	door.enter_airborne = door_enter_airborne
 	add_child(door)
 	for i in triggers.size():
 		var z := TriggerZone.new()

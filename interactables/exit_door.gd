@@ -2,6 +2,8 @@ class_name ExitDoor
 extends Node2D
 ## Exit door (GP/Door 30×48). Position = bottom-centre. Reached when the grounded player's
 ## collider overlaps the door by ≥ 50 % horizontally (|dx| ≤ 15) at the door's floor level.
+## Phase 4.3 enter_airborne (reference L12 flight, L11 S5 saw ride; default off): also reached on overlap in
+## the air or riding above the floor: ≥ 50 % horizontally and Nib's collider overlapping the door's height.
 
 signal reached(door: ExitDoor)
 
@@ -10,6 +12,7 @@ const TEX_OPEN := preload("res://art/sprites/props/door_open.png")
 const HALF_W := 15.0
 
 @export var enabled := true
+@export var enter_airborne := false
 var sprite: Sprite2D
 
 
@@ -36,9 +39,16 @@ func overlaps(p: Player) -> bool:
 	return absf(feet.x - global_position.x) <= HALF_W and absf(feet.y - global_position.y) <= 6.0
 
 
+## enter_airborne: the collider overlaps the door picture (≥ 50 % horizontally, any part of its height).
+func overlaps_body(p: Player) -> bool:
+	var f := p.feet_rect()
+	return absf(p.global_position.x - global_position.x) <= HALF_W \
+		and f.position.y < global_position.y and f.end.y > global_position.y - 48.0
+
+
 func _physics_process(_d: float) -> void:
 	if not enabled or not visible:
 		return
 	var p := get_tree().get_first_node_in_group(&"player") as Player
-	if p and p.is_active() and p.is_on_floor() and overlaps(p):
+	if p and p.is_active() and ((p.is_on_floor() and overlaps(p)) or (enter_airborne and overlaps_body(p))):
 		reached.emit(self)

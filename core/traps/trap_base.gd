@@ -415,6 +415,13 @@ func spring_rects() -> Array[Rect2]:
 	return []
 
 
+## Phase 4.3: true when the trap moves Nib in a way the static reachability estimate cannot model (flight
+## mode, a rideable mover without carry_stops). The validator then reports an unreachable exit as info
+## ("dynamic: bot-verified") on a stage whose bot solution suite 19 plays; never for other stages.
+func dynamic_reach() -> bool:
+	return false
+
+
 ## Every trigger rect the trap will create.
 func trigger_rects() -> Array[Rect2]:
 	var out: Array[Rect2] = []

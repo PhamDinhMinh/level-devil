@@ -763,6 +763,155 @@ func test_open_sides_kill_when_nib_leaves_the_room_sideways() -> void:
 	await _free(s2)
 
 
+## ---- Restart, door, patrol start, contact bumper (Phase 4.3 engine fixes) ---------------------------
+
+func test_restart_mid_motion_puts_blocks_home_before_nib_moves() -> void:
+	var b := MovingBlock.new()
+	b.name = "Slider"
+	b.block_rect = Rect2(500, 240, 48, 48)
+	b.crush = false
+	b.steps = [{"to": Vector2(-300, 0), "time": 1.5}] as Array[Dictionary]   # passes over the spawn (x 308–332)
+	var s := await _stage([b], FLOOR, Vector2(320, 288))
+	var p := s.player
+	await wait_grounded(p)
+	await run_to(p, 700)
+	hold_dir(0)
+	b.fire(null)
+	await until(func() -> bool: return b.offset.x <= -190.0, 120)
+	check(b.current_rect().intersects(Rect2(308, 252, 24, 36)), "mid-motion the block covers the spawn", b.current_rect())
+	s.restart()
+	var xs: Array[float] = []
+	for i in 6:
+		await frames(1)
+		xs.append(p.global_position.x)
+	var srv: Transform2D = PhysicsServer2D.body_get_state(b.body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
+	near(srv.origin.x, 0.0, 0.01, "the physics server has the block home at once")
+	check(xs.all(func(x: float) -> bool: return absf(x - 320.0) < 0.01), "Nib stays on the spawn (no stale box pushes him)", xs)
+	check(p.is_active() and p.is_on_floor(), "standing, alive")
+	await _free(s)
+
+
+func test_restart_during_a_hazard_death_does_not_kill_again() -> void:
+	var w := _saw("Wall", Vector2(400, 288), 24)
+	var h := Hazard.new()
+	h.name = "Moved"
+	h.rect = Rect2(-12, -24, 24, 24)
+	h.position = Vector2(900, 288)
+	var s := await _stage([w, h], FLOOR, Vector2(200, 288))
+	var died := _watch(s)
+	await wait_grounded(s.player)
+	await run_to(s.player, 500)
+	hold_dir(0)
+	eq(await _death(died, 60), "hazard", "Nib dies on the saw")
+	s.restart()          # inside the death sequence: the hurtbox still lists the saw
+	await frames(10)
+	eq(died.size(), 1, "the restart does not kill him again on the spawn")
+	check(s.player.is_active() and absf(s.player.global_position.x - 200.0) < 0.01, "alive at the spawn")
+	s.restart()
+	h.position = Vector2(200, 288)       # a hazard that really is on the spawn still kills at once
+	await frames(3)
+	eq(died.size(), 2, "a real overlap right after the restart still kills")
+	await _free(s)
+
+
+func test_exit_door_enter_airborne_option() -> void:
+	for airborne in [false, true]:
+		var d := ExitDoor.new()
+		d.name = "Exit"
+		d.position = Vector2(500, 240)             # 48 pt above the floor: reached only in the air
+		d.enter_airborne = airborne
+		var s := await _stage([d], FLOOR, Vector2(500, 288))
+		var cleared := [false]
+		s.cleared.connect(func(_s: Stage) -> void: cleared[0] = true)
+		await wait_grounded(s.player)
+		await frames(10)
+		check(not cleared[0], "airborne %s: standing under the door does not enter" % airborne)
+		press("jump")
+		await frames(40)
+		release("jump")
+		await frames(30)
+		eq(cleared[0], airborne, "airborne %s: a jump through the door enters only with enter_airborne" % airborne)
+		await _free(s)
+	var d2 := ExitDoor.new()
+	d2.name = "Exit"
+	d2.position = Vector2(400, 288)
+	d2.enter_airborne = true
+	var s2 := await _stage([d2], FLOOR, Vector2(200, 288))
+	var done := [false]
+	s2.cleared.connect(func(_s: Stage) -> void: done[0] = true)
+	await wait_grounded(s2.player)
+	await run_to(s2.player, 450, 120)
+	hold_dir(0)
+	await until(func() -> bool: return done[0], 60)
+	check(done[0], "enter_airborne still enters on foot")
+	await _free(s2)
+	var m := MovingExit.new()
+	check(not ExitDoor.new().enter_airborne, "ExitDoor default: grounded only")
+	eq(m.apply_params({"door_enter_airborne": true, "anchors": [Vector2(1, 2)] as Array[Vector2], "triggers": [] as Array[Rect2]}).size(), 0, "moving_exit param applies")
+	var s3 := await _stage([m])
+	check(m.door.enter_airborne, "MovingExit passes door_enter_airborne to its door")
+	await _free(s3)
+
+
+func test_saw_start_on_control_waits_for_nib_every_life() -> void:
+	var on := _saw("OnControl", Vector2(700, 100), 20)
+	on.patrol_a = Vector2(600, 100)
+	on.patrol_b = Vector2(1000, 100)
+	on.patrol_speed = 200.0
+	on.start_on_control = true
+	on.regrow_from = 5.0
+	var off := _saw("FromReset", Vector2(700, 160), 20)
+	off.patrol_a = Vector2(600, 160)
+	off.patrol_b = Vector2(1000, 160)
+	off.patrol_speed = 200.0
+	var s := await _stage([on, off])
+	var p := s.player
+	check(on.disc_center().x > 700.0, "first life: Nib has control from the start, the patrol runs", on.disc_center().x)
+	var lives: Array[float] = []
+	for k in 2:
+		p.die(&"test")
+		await until(func() -> bool: return not p.is_active(), 10)
+		await until(func() -> bool: return on.step_index == -1 and on.disc_center().x == 700.0, 60)
+		var off_at := [0.0]
+		await until(func() -> bool:
+			off_at[0] = off.disc_center().x
+			return p.is_active() and p.input_enabled, 120)
+		near(on.disc_center().x, 700.0, 0.01, "life %d: held at its start through the respawn" % k)
+		near(on.radius_now, 5.0, 0.01, "life %d: the regrow waits too" % k)
+		check(off_at[0] > 720.0, "life %d: default: the patrol already ran during the respawn" % k, off_at[0])
+		await frames(30)
+		lives.append(on.disc_center().x)
+	near(lives[0], lives[1], 0.01, "the same phase after control in every life")
+	check(lives[0] > 780.0, "then it patrols", lives[0])
+	s.restart()
+	p.input_enabled = false
+	await frames(10)
+	near(on.disc_center().x, 700.0, 0.01, "input off (a transition): still waiting")
+	p.input_enabled = true
+	await frames(10)
+	check(on.disc_center().x > 700.0, "input back: it starts")
+	await _free(s)
+
+
+func test_bumper_margin_zero_turns_on_contact() -> void:
+	var stub := Rect2(600, 240, 24, 48)
+	var b := _bumper("Contact", stub)
+	b.margin = 0.0
+	var nine := _bumper("Nine", Rect2(200, 240, 24, 48))
+	var s := await _stage([_flight(), b, nine], [Rect2(0, 288, 1296, 96), stub, Rect2(200, 240, 24, 48)] as Array[Rect2],
+		Vector2(400, 288))
+	var p := s.player
+	var xs := []
+	b.bumped.connect(func(_b: Bumper, _n: int) -> void: xs.append(p.global_position.x))
+	nine.bumped.connect(func(_b: Bumper, _n: int) -> void: xs.append(p.global_position.x))
+	await _start_run(p)
+	await until(func() -> bool: return xs.size() >= 2, 600)
+	eq(b.turns, 1, "margin 0: the face turns Nib on contact")
+	near(xs[0], 600 - 12, 0.6, "turned touching the face")
+	near(xs[1], 224 + 12 + 9, 4.0, "a nonzero margin (9) is unchanged")
+	await _free(s)
+
+
 ## ---- Catalogue and generator --------------------------------------------------------------------
 
 func test_catalog_and_params_for_the_new_components() -> void:

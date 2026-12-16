@@ -180,6 +180,28 @@ func reset_stage() -> void:
 	for n in get_tree().get_nodes_in_group(&"stage_resettable"):
 		if is_ancestor_of(n):
 			n.reset()
+	_sync_moved_bodies(self)
+
+
+## Phase 4.3 (restart mid-motion): the physics server applies a moved kinematic body's new transform only
+## at its next step, so right after a reset a block caught mid-motion would still stand where it was for one
+## frame: a Restart puts Nib on the spawn at once and that stale box pushes him (012·2's rising pillar). Every
+## kinematic body the reset moved is placed home in the server now (no motion, so it carries or pushes nobody).
+## Bodies already in place are left alone, so a reset with nothing moving changes nothing.
+func _sync_moved_bodies(n: Node) -> void:
+	for c in n.get_children():
+		if c is PhysicsBody2D and c.is_inside_tree():
+			var rid: RID = (c as PhysicsBody2D).get_rid()
+			if PhysicsServer2D.body_get_mode(rid) == PhysicsServer2D.BODY_MODE_KINEMATIC:
+				var want: Transform2D = (c as PhysicsBody2D).global_transform
+				var now: Transform2D = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
+				if not now.is_equal_approx(want):
+					# a kinematic body takes a transform at once only on its first kinematic frame (mode change)
+					PhysicsServer2D.body_set_mode(rid, PhysicsServer2D.BODY_MODE_STATIC)
+					PhysicsServer2D.body_set_mode(rid, PhysicsServer2D.BODY_MODE_KINEMATIC)
+					PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM, want)
+		if not (c is Player):
+			_sync_moved_bodies(c)
 
 
 ## HUD / pause Restart Stage: instant stage reset, no death counted. An ACTIVE restart also

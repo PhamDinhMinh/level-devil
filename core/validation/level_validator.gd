@@ -210,7 +210,14 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 		elif g.blocked(e):
 			_add(n, sid, "EXIT_BLOCKED", ERROR, "exit %s is inside a solid" % e)
 		elif not g.reachable(sp, e, tn):
-			_add(n, sid, "EXIT_UNREACHABLE", ERROR, "no jump path from spawn to exit %s (static estimate)" % e)
+			# Phase 4.3: flight and rides on movers without carry stops are outside the static model; a stage
+			# that uses them and has a bot solution (played by suite 19) is reported, not blocked
+			var dyn := g.traps.filter(func(t: TrapBase) -> bool: return t.dynamic_reach())
+			if not dyn.is_empty() and not sd.solution.is_empty():
+				_add(n, sid, "EXIT_UNREACHABLE", INFO, "no static jump path to exit %s; dynamic: bot-verified (%s: suite 19 plays the solution)"
+						% [e, ", ".join(dyn.map(func(t: TrapBase) -> String: return String(t.name)))])
+			else:
+				_add(n, sid, "EXIT_UNREACHABLE", ERROR, "no jump path from spawn to exit %s (static estimate)" % e)
 		elif not g.reachable(sp, e, tn, true):
 			_add(n, sid, "CEILING_REACH", INFO if n <= REPORT_ONLY_MAX else WARNING,
 					"with ceilings no jump path reaches exit %s (head bonk; dynamic pieces ignored) → bot / Design Gate check" % e)

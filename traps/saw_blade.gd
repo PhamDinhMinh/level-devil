@@ -13,6 +13,9 @@ extends TrapBase
 ##   regrow_from > 0       after each (re)start the radius starts here and grows to `radius` in regrow_time,
 ##                         whatever Nib does (L11 S3 R2).
 ##   start_hidden          fully hidden (invisible, harmless, not standable) until a step acts (VTC).
+##   start_on_control      (default off) the patrol and the regrow wait at their start until Nib has control
+##                         (active with input on), so every life starts them at the same moment relative to Nib:
+##                         after a death the respawn takes ≈ 11 f, which otherwise shifts the patrol phase.
 ## Firing stops the base patrol where the saw is and runs `steps` in order (once per life; then AFTER).
 ## Step keys (all optional):
 ##   "hold": int      wait until hold zone N (hold_triggers[N], hold_require) has been entered
@@ -75,6 +78,7 @@ const METAL := Color("#C9C2D1")
 @export_range(-1, 1) var turn_end := 0
 @export var turn_x := 0.0
 @export_range(-1, 1) var turn_side := 1
+@export var start_on_control := false
 
 var disc: SawDisc
 var pos := Vector2.ZERO              ## Centre now (trap-local).
@@ -102,6 +106,7 @@ var _regrow_t := 0.0
 var _hold_hit: Array[bool] = []
 var _lead_prev := 0.0                ## Signed leading edge − Nib x on the last frame (jump_over).
 var _lead_ok := false
+var _await_control := false          ## start_on_control: still waiting for Nib's control this life.
 
 
 func _build() -> void:
@@ -145,6 +150,7 @@ func _restore() -> void:
 		if z.name.begins_with("Hold"):
 			z.rearm()
 	_lead_ok = false
+	_await_control = start_on_control
 	disc.z_index = 0 if behind_terrain else 1
 	disc.art.rotation = 0.0
 	disc.set_radius(radius_now)
@@ -163,6 +169,10 @@ func _physics_process(delta: float) -> void:
 		return
 	var before := disc.position
 	var p := _player()
+	if _await_control:
+		if p == null or not p.input_enabled:
+			return
+		_await_control = false
 	if patrolling:
 		_patrol(delta, p)
 	elif step_index >= 0:
@@ -378,6 +388,11 @@ func floor_only_rects() -> Array[Rect2]:
 		return []
 	var w := SawDisc.cap_width(radius, ride_arc)
 	return [Rect2(center + position + Vector2(-w / 2.0, -radius), Vector2(w, CAP_H))]
+
+
+## A rideable saw carries Nib along its steps: the static estimate has no carry stops for it.
+func dynamic_reach() -> bool:
+	return rideable
 
 
 func trigger_rects() -> Array[Rect2]:

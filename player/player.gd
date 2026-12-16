@@ -92,6 +92,11 @@ var last_flap_frame := -1000
 var _flap_cd := 0.0
 ## Phase 4.3 Stage.open_sides: x bounds (feet) outside which Nib dies (cause fall). ZERO = off.
 var kill_x := Vector2.ZERO
+## Phase 4.3 (restart during a hazard death): the hurtbox's overlap list is refreshed by the physics step,
+## so for the frames right after an instant teleport (reset_to) it still holds what Nib touched before.
+## While this counts down, a reported overlap kills only if the hazard really overlaps him now.
+const STALE_HURT_FRAMES := 2
+var _hurt_stale := 0
 
 
 func _ready() -> void:
@@ -386,10 +391,27 @@ func launch(v: float) -> void:
 
 
 func _check_hazards() -> void:
+	var stale := _hurt_stale > 0
+	if stale:
+		_hurt_stale -= 1
 	for a in hurtbox.get_overlapping_areas():
-		if a is Hazard and a.active:
+		if a is Hazard and a.active and (not stale or _hurts_now(a)):
 			die(&"hazard")
 			return
+
+
+## A direct query at the current transforms: does `a` overlap the hurtbox now?
+func _hurts_now(a: Area2D) -> bool:
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = hurt_shape.shape
+	q.transform = hurt_shape.global_transform
+	q.collision_mask = hurtbox.collision_mask
+	q.collide_with_areas = true
+	q.collide_with_bodies = false
+	for hit in get_world_2d().direct_space_state.intersect_shape(q, 32):
+		if hit.collider == a:
+			return true
+	return false
 
 
 func _update_anim(delta: float) -> void:
@@ -583,6 +605,7 @@ func reset_to(feet: Vector2) -> void:
 	state = State.ACTIVE
 	global_position = feet
 	_clear_motion()
+	_hurt_stale = STALE_HURT_FRAMES
 	sprite.play("idle")
 
 

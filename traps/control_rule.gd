@@ -149,6 +149,11 @@ func _publish() -> void:
 		Game.set_controls_reversed(_player_ref.reverse_x)
 
 
+## Flight (base rule on, or switched on by a fire): the static reachability estimate has no flap model.
+func dynamic_reach() -> bool:
+	return flight or fire_flight == 1
+
+
 func toggle() -> void:
 	if not enabled or _player_ref == null or not _player_ref.is_active():
 		return

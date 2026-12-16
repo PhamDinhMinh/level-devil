@@ -4,7 +4,7 @@ extends TrapBase
 ## piece laid over a stub or block face that is drawn by the terrain or a MovingBlock. When Nib, in the
 ## flight auto-run (Player.flight_dir ≠ 0), comes within `margin` pt of its face (his collider's leading
 ## edge; the reference turned Nib ≈ 9 px before a stub tip, ≈ 15 px before a block face), his run is
-## reversed (Player.turn_around). Plain terrain (a pillar) never turns him: it just blocks.
+## reversed (Player.turn_around); margin 0 = on contact. Plain terrain (a pillar) never turns him: it just blocks.
 ##   rect        the stub / block (stage coords). Both side faces turn Nib unless `side` limits it:
 ##               +1 = only the left face (Nib running right), −1 = only the right face.
 ##   v_margin    extra vertical reach above and below the rect (0 = Nib's collider must overlap it).
@@ -16,6 +16,10 @@ extends TrapBase
 ## fire_count = n. It cannot hurt. Resets every life.
 
 signal bumped(bumper: Bumper, count: int)
+
+## margin 0 = contact: the collision stops Nib a hair short of the face (CharacterBody2D safe margin ≈ 0.08 pt),
+## so a zero margin counts a gap up to this as touching. Nonzero margins are used as they are.
+const CONTACT_GAP := 0.5
 
 @export var rect := Rect2(600, 200, 24, 48)
 @export var margin := 9.0
@@ -69,7 +73,8 @@ func _physics_process(_d: float) -> void:
 	var lead := f.end.x if dir > 0 else f.position.x
 	var face := r.position.x if dir > 0 else r.end.x
 	var gap := (face - lead) * dir
-	if gap > margin or gap < -(r.size.x + f.size.x):
+	var reach := margin if margin > 0.0 else CONTACT_GAP
+	if gap > reach or gap < -(r.size.x + f.size.x):
 		return
 	if not p.turn_around():
 		return

@@ -144,6 +144,34 @@ func test_ceiling_reach_is_report_only_on_accepted_levels() -> void:
 	eq(sev.call(11, open), "", "no ceiling: no finding")
 
 
+func test_unreachable_exit_is_info_only_for_bot_verified_dynamic_stages() -> void:
+	_clear_fixtures()
+	# exit 168 pt above the floor: statically unreachable. Flight (or a rideable saw) is outside the static model.
+	var solids: Array[Rect2] = [Rect2(0, 288, 840, 96), Rect2(720, 120, 120, 24)]
+	var fly := ControlRule.new()
+	fly.name = "Flight"
+	fly.flight = true
+	var flight := _fixture("dyn_flight", "l011_s01", Vector2(63, 288), solids, [fly], Vector2(795, 120))
+	var ride := SawBlade.new()
+	ride.name = "Ride"
+	ride.center = Vector2(400, 400)
+	ride.rideable = true
+	var rider := _fixture("dyn_ride", "l011_s02", Vector2(63, 288), solids, [ride], Vector2(795, 120))
+	var plain := _fixture("dyn_plain", "l011_s03", Vector2(63, 288), solids, [], Vector2(795, 120))
+	var sev := func(path: String, with_solution: bool) -> String:
+		var def := _level(11, [path] as Array[String], with_solution)
+		var v := LevelValidator.new()
+		v.validate_level(def)
+		for i in v.issues:
+			if i.code == "EXIT_UNREACHABLE":
+				return i.severity
+		return ""
+	eq(sev.call(flight, true), LevelValidator.INFO, "flight + bot solution: info (dynamic: bot-verified)")
+	eq(sev.call(rider, true), LevelValidator.INFO, "rideable saw + bot solution: info")
+	eq(sev.call(flight, false), LevelValidator.ERROR, "flight without a bot solution: still an error")
+	eq(sev.call(plain, true), LevelValidator.ERROR, "no dynamic piece: still an error, even with a solution")
+
+
 func test_reachability_uses_jump_physics() -> void:
 	_clear_fixtures()
 	# 96 pt gap: a running jump clears ≈ 120 pt → reachable. 168 pt gap → unreachable.
