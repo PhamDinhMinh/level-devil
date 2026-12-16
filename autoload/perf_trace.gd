@@ -213,6 +213,10 @@ var r3_levels: Array = [1, 2, 3, 4, 5]
 
 func _autoplay_r3() -> void:
 	var out: Array = []
+	# The perf save starts empty (SaveService wipes it on autoplay): unlock the range on it.
+	for prev in range(1, int(r3_levels[0])):
+		var pdef := WorldRegistry.level_def(prev)
+		SaveService.complete_stage(prev, pdef.stage_count(), pdef.stage_count())
 	for lv in r3_levels:
 		var def := WorldRegistry.level_def(lv)
 		Nav.play_level(lv, 1)
