@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l013_s01"
+index = 1
+name_key = "stage.l013.s01"
+scene = "res://scenes/stages/l013/s01.tscn"
+spawn = Vector2(96, 528)
+difficulty = 4
+teaching_goal = "Find the flip: off the ledge, up to the ceiling, down to the next ledge, and down again before the ceiling ends."
+mechanic = &"control_rule"
+tags = PackedStringArray("controls", "first_contact", "inversion", "ceiling", "hidden", "spikes")
+par_time_s = 9
+expected_deaths = Vector2i(3, 7)
+solution = PackedStringArray("grounded", "dir r", "to 200", "jump 2", "wait 30", "to 470", "jump 2", "wait 30", "to 560", "jump 2", "wait 30", "to 760", "jump 2", "to 1152", "clear 240")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l013_s02"
+index = 2
+name_key = "stage.l013.s02"
+scene = "res://scenes/stages/l013/s02.tscn"
+spawn = Vector2(72, 480)
+difficulty = 5
+teaching_goal = "Hop the pillars by flipping to the islands while the sky slides away; aim for the middle of each island."
+mechanic = &"moving_block"
+tags = PackedStringArray("controls", "inversion", "ceiling", "relocate", "size", "bait", "timing")
+par_time_s = 14
+expected_deaths = Vector2i(4, 9)
+solution = PackedStringArray("grounded", "dir r", "to 140", "jump 2", "wait 30", "to 250", "jump 2", "wait 30", "to 400", "jump 2", "wait 30", "to 500", "jump 2", "wait 30", "to 640", "jump 2", "wait 30", "to 740", "jump 2", "wait 30", "to 860", "jump 2", "wait 30", "to 980", "jump 2", "wait 30", "to 1212", "clear 240")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l013_s03"
+index = 3
+name_key = "stage.l013.s03"
+scene = "res://scenes/stages/l013/s03.tscn"
+spawn = Vector2(72, 528)
+difficulty = 4
+teaching_goal = "Flip from platform to island and back without a floor under you or a roof over you."
+mechanic = &"control_rule"
+tags = PackedStringArray("controls", "inversion", "ceiling", "relocate", "timing")
+par_time_s = 12
+expected_deaths = Vector2i(3, 7)
+solution = PackedStringArray("grounded", "dir r", "to 150", "jump 2", "wait 30", "to 280", "jump 2", "wait 30", "to 430", "jump 2", "wait 30", "to 500", "jump 2", "wait 30", "to 620", "jump 2", "wait 30", "to 960", "jump 2", "wait 30", "to 1176", "clear 240")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l013_s04"
+index = 4
+name_key = "stage.l013.s04"
+scene = "res://scenes/stages/l013/s04.tscn"
+spawn = Vector2(384, 672)
+difficulty = 5
+teaching_goal = "Every flip moves the spiked block too: cross its lane only while it is at the other end."
+mechanic = &"moving_block"
+tags = PackedStringArray("controls", "inversion", "ceiling", "crush", "timing", "memory")
+par_time_s = 16
+expected_deaths = Vector2i(5, 12)
+solution = PackedStringArray("grounded", "dir l", "to 360", "jump 2", "wait 40", "dir l", "to 220", "jump 2", "wait 40", "dir r", "to 450", "jump 2", "wait 40", "to 940", "jump 2", "wait 40", "to 1176", "clear 300")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l013_s05"
+index = 5
+name_key = "stage.l013.s05"
+scene = "res://scenes/stages/l013/s05.tscn"
+spawn = Vector2(96, 528)
+difficulty = 5
+teaching_goal = "Flip past every saw and block, up the shaft without leaving the roof, and outrun the saw to the door."
+mechanic = &"saw_blade"
+tags = PackedStringArray("controls", "inversion", "ceiling", "saw", "chase", "hidden", "relocate", "finale")
+par_time_s = 18
+expected_deaths = Vector2i(4, 9)
+solution = PackedStringArray("grounded", "dir r", "to 300", "jump 2", "wait 20", "to 440", "jump 2", "wait 20", "to 590", "jump 2", "wait 20", "to 730", "jump 2", "wait 20", "to 880", "jump 2", "wait 20", "to 1020", "jump 2", "wait 20", "to 1150", "jump 2", "wait 6", "dir l", "wait 20", "to 1060", "jump 2", "wait 20", "to 920", "jump 2", "wait 20", "to 760", "jump 2", "wait 20", "to 620", "jump 2", "wait 20", "to 470", "jump 2", "wait 20", "to 330", "jump 2", "wait 20", "to 200", "jump 2", "to 120", "clear 240")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 13
+world = 1
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l013"
+teaching_goal = "Jump no longer jumps: it flips gravity. Ceilings are floors, and the sky is a pit."
+tags = PackedStringArray("controls", "inversion", "ceiling", "chase", "saw")

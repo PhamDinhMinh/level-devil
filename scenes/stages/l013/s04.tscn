@@ -1,0 +1,59 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l013_s04"
+spawn_point = Vector2(384, 672)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 672
+kill_top_y = -60
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 48, 48), Rect2(192, 0, 144, 48), Rect2(912, 0, 144, 48), Rect2(48, 528, 192, 48), Rect2(1056, 528, 192, 48), Rect2(432, 576, 384, 48), Rect2(336, 672, 480, 48)])
+
+[node name="Flip" type="Node2D" parent="."]
+script = ExtResource("3")
+gravity_flip = true
+flip_gravity = 3900
+flip_max_fall = 746
+flip_in_air = true
+show_cue = false
+trap_id = &"l013_s04_flip"
+
+[node name="FlipBlock" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(288, 48, 48, 48)
+stone = false
+behind_terrain = false
+crush = true
+follow_gravity = true
+gravity_speed = 900
+rest_top = Rect2(288, 48, 48, 48)
+rest_bottom = Rect2(288, 900, 48, 48)
+trap_id = &"l013_s04_flipblock"
+
+[node name="FlipBlock2" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(864, 48, 48, 48)
+stone = false
+crush = true
+follow_gravity = true
+gravity_speed = 900
+rest_top = Rect2(864, 48, 48, 48)
+rest_bottom = Rect2(864, 900, 48, 48)
+trap_id = &"l013_s04_flipblock2"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1176, 528)
+script = ExtResource("5")
+enter_airborne = true

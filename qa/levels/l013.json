@@ -1,0 +1,490 @@
+{
+ "level": 13,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l013_s01",
+   "solution": [
+    "grounded",
+    "dir r",
+    "to 200",
+    "jump 2",
+    "wait 30",
+    "to 470",
+    "jump 2",
+    "wait 30",
+    "to 560",
+    "jump 2",
+    "wait 30",
+    "to 760",
+    "jump 2",
+    "to 1152",
+    "clear 240"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk off the start ledge",
+     "route": [
+      "dir r",
+      "to 300"
+     ],
+     "fires": []
+    },
+    {
+     "label": "ride the second ceiling to its end",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 200",
+      "jump 2",
+      "wait 30",
+      "to 470",
+      "jump 2",
+      "wait 30",
+      "to 560",
+      "jump 2",
+      "wait 30",
+      "to 900"
+     ],
+     "fires": [
+      "C2End"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Jump flips gravity (no jump); no floor under the ledges: falling out of the bottom kills",
+     "nodes": [
+      "Flip",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Walk off the start ledge and flip in the air: Nib falls up onto the first ceiling block",
+     "nodes": [
+      "Flip",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "Gap in the ceiling: a flip under it leaves the room through the top",
+     "nodes": [
+      "@stage.kill_top_y"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "The second ceiling's last 96 pt retract as Nib walks under them: flip down before its end",
+     "nodes": [
+      "C2End"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "Teeth pop on the door ledge's front 0.25 s after a landing there: walk on to the door",
+     "nodes": [
+      "LandTeeth"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l013_s02",
+   "solution": [
+    "grounded",
+    "dir r",
+    "to 140",
+    "jump 2",
+    "wait 30",
+    "to 250",
+    "jump 2",
+    "wait 30",
+    "to 400",
+    "jump 2",
+    "wait 30",
+    "to 500",
+    "jump 2",
+    "wait 30",
+    "to 640",
+    "jump 2",
+    "wait 30",
+    "to 740",
+    "jump 2",
+    "wait 30",
+    "to 860",
+    "jump 2",
+    "wait 30",
+    "to 980",
+    "jump 2",
+    "wait 30",
+    "to 1212",
+    "clear 240"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk right into P1",
+     "route": [
+      "dir r",
+      "to 160",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "flip under I2's left edge",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 140",
+      "jump 2",
+      "wait 30",
+      "to 250",
+      "jump 2",
+      "wait 30",
+      "to 350",
+      "jump 2",
+      "wait 90"
+     ],
+     "fires": [
+      "Sky",
+      "I2"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Floor with five pillars; hanging islands: flip up to an island to pass a pillar, flip down after it",
+     "nodes": [
+      "Flip",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "The first flip under I1 starts the sky ceiling sliding right (116 pt/s = 171 x WALK_K) until it is gone: the top is open",
+     "nodes": [
+      "Sky",
+      "@stage.kill_top_y"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "Rising under I2's left part shrinks it to its middle 48 pt in 0.23 s: miss it and leave through the top",
+     "nodes": [
+      "I2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "I3 shrinks the same way when Nib rises under it",
+     "nodes": [
+      "I3"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "P5 rises 48 pt as Nib comes down before it (a taller last pillar)",
+     "nodes": [
+      "P5"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l013_s03",
+   "solution": [
+    "grounded",
+    "dir r",
+    "to 150",
+    "jump 2",
+    "wait 30",
+    "to 280",
+    "jump 2",
+    "wait 30",
+    "to 430",
+    "jump 2",
+    "wait 30",
+    "to 500",
+    "jump 2",
+    "wait 30",
+    "to 620",
+    "jump 2",
+    "wait 30",
+    "to 960",
+    "jump 2",
+    "wait 30",
+    "to 1176",
+    "clear 240"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk off the start ledge",
+     "route": [
+      "dir r",
+      "to 300"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "No floor, no ceiling: platforms and islands alternate, each reached by a flip",
+     "nodes": [
+      "Flip",
+      "@terrain",
+      "@stage.kill_top_y"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Walking off the start ledge without a flip falls out of the bottom",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Platform 2 falls 0.35 s after Nib lands on it: flip up at once",
+     "nodes": [
+      "P2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "Island 3 slides 96 pt right as Nib rises toward it",
+     "nodes": [
+      "I3"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l013_s04",
+   "solution": [
+    "grounded",
+    "dir l",
+    "to 360",
+    "jump 2",
+    "wait 40",
+    "dir l",
+    "to 220",
+    "jump 2",
+    "wait 40",
+    "dir r",
+    "to 450",
+    "jump 2",
+    "wait 40",
+    "to 940",
+    "jump 2",
+    "wait 40",
+    "to 1176",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk left off the bar",
+     "route": [
+      "dir l",
+      "to 300",
+      "wait 60"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Ceiling blocks with open gaps (a flip under a gap leaves the room), ledges, bars, open bottom; spawn low on the lower bar",
+     "nodes": [
+      "Flip",
+      "@terrain",
+      "@stage.kill_top_y",
+      "@spawn"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "A spiked block in a vertical lane falls with the gravity (≈ 900 pt/s): down after a flip down, up to its dock under ceiling block 2 after a flip up",
+     "nodes": [
+      "FlipBlock"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A second lane block right of the bars does the same",
+     "nodes": [
+      "FlipBlock2"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l013_s05",
+   "solution": [
+    "grounded",
+    "dir r",
+    "to 300",
+    "jump 2",
+    "wait 20",
+    "to 440",
+    "jump 2",
+    "wait 20",
+    "to 590",
+    "jump 2",
+    "wait 20",
+    "to 730",
+    "jump 2",
+    "wait 20",
+    "to 880",
+    "jump 2",
+    "wait 20",
+    "to 1020",
+    "jump 2",
+    "wait 20",
+    "to 1150",
+    "jump 2",
+    "wait 6",
+    "dir l",
+    "wait 20",
+    "to 1060",
+    "jump 2",
+    "wait 20",
+    "to 920",
+    "jump 2",
+    "wait 20",
+    "to 760",
+    "jump 2",
+    "wait 20",
+    "to 620",
+    "jump 2",
+    "wait 20",
+    "to 470",
+    "jump 2",
+    "wait 20",
+    "to 330",
+    "jump 2",
+    "wait 20",
+    "to 200",
+    "jump 2",
+    "to 120",
+    "clear 240"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk into the first floor saw",
+     "route": [
+      "dir r",
+      "to 400",
+      "wait 30"
+     ],
+     "fires": []
+    },
+    {
+     "label": "wait in the shaft",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 1150",
+      "wait 90"
+     ],
+     "fires": [
+      "ShaftSaw"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "S of corridors (lower → shaft → upper, door upper left); half saws alternate floor / ceiling below, blocks alternate above: flip before each",
+     "nodes": [
+      "Flip",
+      "@terrain",
+      "LowF1",
+      "LowC1",
+      "LowF2",
+      "LowC2",
+      "LowF3",
+      "LowC3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "The shaft roof opens as Nib rises in the shaft: a straight flip leaves the room; steer left onto the corridor ceiling",
+     "nodes": [
+      "Roof",
+      "@stage.kill_top_y"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "Landing on the upper corridor floor starts a saw (Ø 144, fills the corridor) through the right wall at 1.15 x Nib's walk (190 pt/s; measured 280 vs 243)",
+     "nodes": [
+      "Chase"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "Passing x 264 heading left opens the floor right of the door into a pit",
+     "nodes": [
+      "Pit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "The door is entered in the air (during the last flip down)",
+     "nodes": [
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A half saw pops out of the shaft floor 0.3 s after Nib lands there: flip at once",
+     "nodes": [
+      "ShaftSaw"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "The second upper floor block slides 48 pt right as Nib flips over it",
+     "nodes": [
+      "B2"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}
