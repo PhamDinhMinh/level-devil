@@ -1,0 +1,61 @@
+# Batch 03 · Levels 011–015
+
+One file per batch (Phase 4.2.1). Sections between `generated` markers are written by
+`python3 tools/levels/batch_report.py <A-B> --doc docs/BATCH_03.md`: never edit them by hand. Edit the
+spec (`tools/levels/batch*/lNNN.py`) or rerun the tests, then regenerate. `--check` fails when the
+doc no longer matches the spec and the latest runs.
+
+Rules live in one place and are linked, not repeated: [CLAUDE.md](../CLAUDE.md) (no cloud storage, git),
+[LEVEL_PRODUCTION_GUIDE.md](LEVEL_PRODUCTION_GUIDE.md) (Reference-first, VTC, gates),
+[templates/GATE_CHECKLISTS.md](templates/GATE_CHECKLISTS.md).
+
+## Research notes (hand-written)
+
+Not started: reference L11–L15 are played on the OPPO (`com.unept.leveldevil`, save at L11). Attempt log:
+`docs/research/batch03_attempts.jsonl`; field notes: `docs/research/batch03_field_notes.md`.
+
+## Overview
+
+<!-- generated:begin overview -->
+<!-- generated:end overview -->
+
+## Reference → ours (R/A mapping)
+
+<!-- generated:begin mapping -->
+<!-- generated:end mapping -->
+
+## Solutions and wrong routes
+
+<!-- generated:begin routes -->
+<!-- generated:end routes -->
+
+## Evidence (tests, device, validator)
+
+<!-- generated:begin evidence -->
+<!-- generated:end evidence -->
+
+## Feasibility probes (report only)
+
+<!-- generated:begin feasibility -->
+<!-- generated:end feasibility -->
+
+## Decisions (hand-written)
+
+<!-- Owner decisions and their dates; design reasoning the spec "decisions" lines do not carry. -->
+
+## Handoff (hand-written)
+
+Branch `feat/world-01-batch-03` from `main` `bd5fd33` (tag `phase-4.2.1-complete`). Phase 4.3 started 2026-12-16 14:08.
+
+Order: Research (device) → engine gaps (fixtures + tests) → 25 specs with `map` / `wrong` / `why` → generator checks,
+bot, wrong routes, feasibility probes, `CEILING_REACH` → generated Pencil cards (new frame) → this doc →
+**Design Gate (owner)**. Draft stages are not merged into a production build before approval.
+
+**2026-12-16 14:09 — blocked:** the OPPO is at 1 % battery and not charging; research cannot start until it is charged.
+
+## Production timing (Phase 4.3, measured)
+
+| Step | Start | End | Wall time | Notes |
+|---|---|---|---|---|
+| Phase 4.2.1 closeout (fix 006·4, QA, merge, tag) | 13:5x | 14:08 | — | before Batch 03 |
+| Research L11–L15 (device) | — | — | — | blocked 14:09: phone battery 1 % |
