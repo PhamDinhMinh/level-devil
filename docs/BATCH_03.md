@@ -857,11 +857,22 @@ pink). 014·5 reworked to the measured pure timer (owner-approved: no plate wait
 (owner-approved: once P3 is out of reach, E2 rises on through the opening at 23 s, the same death as riding E1 out;
 new wrong route "let P3 pass and stay on E2"). Full regression green (see the test run line above).
 
+**2026-12-17 00:05 — end of day checkpoint.** Offline Design Gate pass committed (`95c7ac2`): softlocks 011·5,
+014·2, 015·3 closed by a natural death only once the level can no longer be cleared (no timing / difficulty change,
+one wrong route each); bypasses 013·5 and 015·5 confirmed in Godot and closed, 011·1 none; clear video contradictions
+applied reference-first with A rows; generic engine options (TRAP_CATALOG). Board 70: the 13 changed cards re-placed
+from the spec, saved by the owner and committed (`46178c8`). Last full regression GREEN 451 pass / 0 fail / 1 skip
+(suite 19 timing LONG, warning only); `1-10 --check` clean; probes bypass 0. Pending: phone checklist, contradictions
+011-4d / U11 / U16 / L15-13, the owner decisions below. Resume card: [HANDOFF_BATCH_03.md](HANDOFF_BATCH_03.md).
+
 ### Owner checklist
 
 1. **Phone pass** (pending, phone busy): [research/batch03_phone_checklist.md](research/batch03_phone_checklist.md).
 2. **Design Gate**: review board 70 in `design/level-devil.pen`, the video contradictions (end of the checklist) and
    the open decisions (012·1 ceiling band, 014·3 saw-2 drop 2.2 s vs the measured 2.97 s, every UNKNOWN placeholder).
+3. **Offline pass decisions** (2026-12-16 late): 011·5 unguarded bottom-left pocket (as the reference) and the kept
+   creative route (ride saw 1 back, drop onto saw 3); 015·4 C branch 48 pt short of T4 and one switch art for 014/015;
+   new A rows 014·2 FaceTeeth, 015·3 SafeTeeth sink + re-arm, 015·4 CTeeth.
 
 ## Production timing (Phase 4.3, measured)
 

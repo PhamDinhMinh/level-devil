@@ -1,71 +1,83 @@
-# Handoff · Batch 03 · office → home (2026-12-16 18:20)
+# Handoff · Batch 03 · end of day (2026-12-17 00:05)
 
-Short resume card. The full state is in [BATCH_03.md](BATCH_03.md) (research status table, phone checks, Handoff
-order); the rules are in [SESSION_CONTINUITY_NOTES.md](SESSION_CONTINUITY_NOTES.md) and [CLAUDE.md](../CLAUDE.md).
+Short resume card. The full state is in [BATCH_03.md](BATCH_03.md) (R/A mapping, solutions, evidence, Handoff
+section); the rules are in [SESSION_CONTINUITY_NOTES.md](SESSION_CONTINUITY_NOTES.md) and [CLAUDE.md](../CLAUDE.md).
+Earlier checkpoints are in the git history of this file.
 
 ## Branch
 
-`feat/world-01-batch-03`. The last commit of this checkpoint is the one that adds this file
+`feat/world-01-batch-03`, pushed to `origin`. The last commit of this checkpoint adds this file
 (`git log -1 -- docs/HANDOFF_BATCH_03.md`). No merge to `main`. Author `minhpd`, no AI co-author or signature.
+**Design Gate NOT passed. Level 016 not started.**
 
-## Done
+## Done (all offline, phone busy)
 
-- Research play L11–L15 on the OPPO (owner clears; Claude cleared L11 S1). Measured notes L11, L12, L13.
-- Engine for L11/L12 (saw blade, bumper, flight rule, open sides, airborne door entry, restart fixes; suite 31).
-- DRAFT specs L011, L012: generated, bots clear all 10 stages, wrong routes die, full regression green.
-- DRAFT spec L013: generated; bots fail until the gravity-flip engine is wired (expected, see BATCH_03).
-- Gravity flip in `player/player.gd` (off by default; with it off the full regression is green, 426 PASS / 0 FAIL).
-- Capture tools in `tools/research/`; capture inventory and L14/L15 stage timeline in
-  [research/batch03_captures.md](research/batch03_captures.md).
+- Research L11–L15 (owner play, passive capture), measured notes L11–L15, engine for all five levels.
+- DRAFT specs L011–L015 (25 stages): generated, bots clear, wrong routes die, feasibility probes run.
+- Pencil board **70 — Batch 03 Design Gate** (`GvLBc`): 25 cards generated from the spec with the R21 renderer, saved
+  by the owner and committed (`46178c8`). Level frames: 11 `XNRms`, 12 `U70bui`, 13 `zsRVg`, 14 `UBbS2`, 15 `rpjX2`.
+- 014·5: pure timer (owner-approved) + softlock guard (E2 rises on at 23 s).
+- Offline Design Gate pass (`95c7ac2`):
+  - Softlocks closed by a natural death only when the level can no longer be cleared, no timing or difficulty
+    change, one wrong route each: 011·5 (saw 1 / saw 2b come back, `again_rect`), 014·2 (start ledge sinks 2 s
+    after plate E is gone), 015·3 (SafeTeeth sink after 1 s and re-arm).
+  - Bypasses checked in Godot: 011·1 none; 013·5 confirmed and closed (ChaseLine); 015·5 confirmed and closed
+    (EdgeTeeth over C0's full height).
+  - Video contradictions with clear evidence applied reference-first (A rows add the difficulty back).
+  - Generic engine options (default off, [TRAP_CATALOG.md](TRAP_CATALOG.md)): saw `turn_once`, `timer_*`,
+    `kill_band`, `duck`, `again_rect`; `flight_ground_start`; moving_block `gravity_accel`, `gravity_speed`, `rest_fall`.
 
-## Missing
+## Tests (last runs, 2026-12-16 evening)
 
-- Measured notes L14 and L15 (video recorded, all 10 stages cleared, **not analysed**).
-- L13: the right half of S1–S4 (portrait capture) and S2 / S4 by play (skipped): UNKNOWN.
-- L13 engine wiring (ControlRule fields, `kill_top_y`, `follow_gravity` block, flip / ceiling trigger conditions,
-  fixtures, suite); specs L014, L015; phone checks L11–L13; Pencil cards; generated doc for L013–L015; Design Gate.
+- `python3 tools/qa_scope.py batch`: GREEN, 452 tests, 451 pass, 0 fail, 1 skip (302.6 s).
+  Warning: suite 19 timing test is LONG (158 s vs the 120 s budget). Not a failure.
+- `build_batch01.py 1-10 --check` and `11-15 --check`: clean (Level 001–010 unchanged).
+- `batch_report.py 11-15 --doc docs/BATCH_03.md --check`: exit 0.
+- Feasibility probes 11–15: bypass 0 on all 25 stages; stuck only 014·1 = 2 and 015·4 = 1 (bot script desyncs,
+  not softlocks).
+
+## Known issues
+
+- Suite 19 timing test runs over its time budget (warning only).
+- Probe "stuck" on 014·1 / 015·4 are bot-script desyncs (documented in the cards); not fixed.
+
+## UNKNOWN and pending (need the phone)
+
+- Contradictions still PENDING: 011-4d, U11 (013·4 block sides), U16 (013·4 spawn bar), L15-13.
+- Every UNKNOWN line on the cards (pink) and in the checklist.
+- Phone checklist (25 steps + N1–N4, one pass): [research/batch03_phone_checklist.md](research/batch03_phone_checklist.md).
+
+## Open owner decisions (Design Gate)
+
+1. 011·5: bottom-left pocket has no guard (the reference has it too); creative route "ride saw 1 back, drop onto
+   saw 3" kept.
+2. 012·1: a ceiling flyer passes over A1.
+3. 015·4: C's branch stops 48 pt short of T4; one switch art for 014 and 015.
+4. New A rows: 014·2 FaceTeeth, 015·3 SafeTeeth sink + re-arm, 015·4 CTeeth.
+5. 014·3: saw-2 drop 2.2 s (ours) vs the measured 2.97 s.
 
 ## Next, in order
 
-1. Bring the captures home (no cloud): copy `~/qaplay-runs/batch03_transfer.tar` (3.39 GB) and its `.sha256` from the
-   office Mac by USB disk / AirDrop / local network, unpack to `~/qaplay-runs/` (commands in
-   [batch03_captures.md §6](research/batch03_captures.md)), `export QAPLAY_DIR=~/qaplay-runs/batch03`.
-2. Analyse L14 (`L13b_c01` @ 160 s → `L13b_c05` @ 53 s) → `docs/research/batch03_l14_measured.md`.
-3. Analyse L15 (`L13b_c05` @ 145 s → `L13b_c08` @ 101 s) → `docs/research/batch03_l15_measured.md`.
-4. Finish the L13 engine until `python3 tools/qa_scope.py level 13` is green, then `python3 tools/qa_scope.py batch`.
-5. Engine gaps + DRAFT specs L014, L015; generator, bots, wrong routes, feasibility probes.
-6. Phone + owner (office): phone checks (BATCH_03 "Phone checks"), the L13 replay below, passive capture.
-7. Generated doc sections 11–15, Pencil cards, Design Gate.
+1. `git fetch && git switch feat/world-01-batch-03 && git pull --ff-only`; on a fresh clone
+   `godot --headless --path . --import` once.
+2. Owner reviews board 70 + the decisions above (no code needed until the owner answers).
+3. When the phone is free: run the phone checklist with the owner (passive capture), then update the specs, regenerate
+   (`build_batch01.py 11-15`, `batch_report.py 11-15 --doc docs/BATCH_03.md`, `pencil_export.py N`), re-place only
+   the changed cards in Pencil, owner Cmd+S once, commit the `.pen` separately.
+4. Design Gate by the owner. Only after approval: production / merge planning. No Level 016 before that.
 
-## What the owner needs to play again (reference game, phone in landscape)
+## Re-placing a card in Pencil (how it was done)
 
-- **L13 S1, S3**: one more clear each, in landscape (right half of the room).
-- **L13 S2, S4**: clear by play to the door, no Skip (door position, solution, right-half traps).
-- L13 questions while playing: two flips in the air, any normal jump, S5 half saws / chasing saw start / pit by the
-  door, S4 flip block sides and rest position, S2 I3 / I4 shrink.
-- L11 / L12 phone checks (listed in BATCH_03). L14 / L15: only after their measured notes list UNKNOWNs.
+`python3 tools/levels/pencil_export.py N` → `design/specs/lNNN.pencil.js` (array in `var SPS=[...];var DEST=`).
+For one stage card, in Pencil `execute`: find the old child of the level frame whose name starts with `"<id> ·"`,
+remember its index, `Delete` it, `eval(Get("P179g9").content)`, `var nid=R21.card(frame, sp)`, then
+`Move(nid, frame, index)`. One card per call; a 60 s timeout may still have succeeded (check the frame); a random
+"node id already exists" error is fixed by simply re-running.
 
-## Commands
+## Prompt for Claude tomorrow
 
-```
-git fetch && git switch feat/world-01-batch-03 && git pull --ff-only
-godot --headless --path . --import                   # once on a fresh clone
-python3 -I tools/setup_android_preset.py             # only for device builds
-export QAPLAY_DIR=~/qaplay-runs/batch03
-gunzip -k $QAPLAY_DIR/L13b_c01/frames.bin.gz         # one chunk at a time
-python3 -I tools/research/sh.py L13b_c01 160000 240000 2000 6     # contact sheet (in a work folder)
-python3 -I tools/research/extract.py L13b_c01 && python3 -I tools/research/tl.py L13b_c01
-python3 tools/levels/build_batch01.py 11-13          # regenerate from specs
-python3 tools/qa_scope.py level 13 | batch
-python3 tools/levels/batch_report.py 11-12 --doc docs/BATCH_03.md --check
-# recording (phone + owner): python3 -I tools/research/recorder.py L13c 240 30 ; stop: touch $QAPLAY_DIR/L13c.STOP
-```
-
-## Prompt for Claude on the home machine
-
-> Tiếp tục Phase 4.3 Batch 03 trên branch `feat/world-01-batch-03` từ checkpoint 2026-12-16. Đọc `CLAUDE.md`,
-> `docs/HANDOFF_BATCH_03.md`, `docs/SESSION_CONTINUITY_NOTES.md` và `docs/BATCH_03.md` trước. Video nghiên cứu đã
-> giải nén ở `~/qaplay-runs/batch03` (`QAPLAY_DIR`). Làm bước 2–3 của Handoff: phân tích video L14 và L15 thành
-> `docs/research/batch03_l14_measured.md` và `batch03_l15_measured.md` theo đúng cách làm của L13, chỉ ghi những gì
-> đo được, phần không thấy ghi UNKNOWN. Không dùng Artifacts / cloud, commit bằng `minhpd`, không AI co-author,
-> không merge `main`. Trả lời bằng tiếng Việt.
+> Tiếp tục Phase 4.3 Batch 03 trên branch `feat/world-01-batch-03` từ checkpoint 2026-12-17. Đọc `CLAUDE.md`,
+> `docs/HANDOFF_BATCH_03.md`, `docs/SESSION_CONTINUITY_NOTES.md` và `docs/BATCH_03.md` trước. Design Gate chưa duyệt;
+> chờ quyết định của owner về các mục "Open owner decisions"; nếu có điện thoại thì làm checklist
+> `docs/research/batch03_phone_checklist.md`. Không dùng Artifacts / cloud, commit bằng `minhpd`, không AI
+> co-author, không merge `main`, không làm Level 016. Trả lời bằng tiếng Việt.

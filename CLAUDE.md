@@ -38,3 +38,9 @@ A report is a `.md` file written directly in the local repository, never an Arti
 - QA scope: `python3 tools/qa_scope.py stage|level|batch`; when unsure what a change touches, run `batch` (full).
 - QA data, QA hooks and autoplay stay out of the release export (`qa_app.py check-release APK`).
 - Workflow and commands: `docs/LEVEL_PRODUCTION_GUIDE.md` §11.
+
+## Current state (update at each checkpoint)
+
+- Phase 4.3 Batch 03 (Level 011–015) on `feat/world-01-batch-03`: DRAFT, **Design Gate not passed**, no merge to
+  `main`, no Level 016. Resume from `docs/HANDOFF_BATCH_03.md` (then `docs/SESSION_CONTINUITY_NOTES.md`,
+  `docs/BATCH_03.md`). Reply to the owner in Vietnamese.

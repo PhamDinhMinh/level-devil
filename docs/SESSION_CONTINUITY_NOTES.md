@@ -151,4 +151,11 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
 - Insert-built nodes may not render: build in a temp frame, then Copy. Large or far-away (x ≳ 10.5 k) frames
   export blank: export at scale 1, small or top-level frames, and retry a blank export once.
 - When moving a block, move its bottom-edge parts with it (a 006·2 seam came from resizing without them).
+- Batch 03 board 70 `GvLBc` (level frames 11 `XNRms`, 12 `U70bui`, 13 `zsRVg`, 14 `UBbS2`, 15 `rpjX2`; index 0 is the
+  title, cards at 1–5). Re-place a changed card from `design/specs/lNNN.pencil.js` one per `execute` (Delete old →
+  `R21.card` → `Move` to the old index); recipe in [HANDOFF_BATCH_03.md](HANDOFF_BATCH_03.md). A random "node id
+  already exists" error: just re-run. Ask the owner for one Cmd+S after all cards are placed.
+- Softlock / bypass principle (owner, 2026-12-16): a stuck-alive state ends by a natural death only once the level
+  can no longer be cleared (no invisible kill zones, no timing change to rescue, no difficulty cut), with a wrong
+  route as regression; a creative route is fine if it still faces every required challenge.
 - Design Gate PNGs go to `docs/screenshots/phase-4-2/design_gate/` (`design/exports` is git-ignored).
