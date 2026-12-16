@@ -1,0 +1,753 @@
+{
+ "level": 11,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l011_s01",
+   "solution": [
+    "dir r",
+    "to 640",
+    "jump 30",
+    "grounded",
+    "to 960",
+    "jump 30",
+    "grounded",
+    "to 1104"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk into the patrol saw",
+     "route": [
+      "dir r",
+      "wait 300"
+     ],
+     "fires": []
+    },
+    {
+     "label": "jump it, then stand",
+     "route": [
+      "dir r",
+      "to 640",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "wait 240"
+     ],
+     "fires": [
+      "Saw"
+     ]
+    },
+    {
+     "label": "run to the door on the ground",
+     "route": [
+      "dir r",
+      "to 640",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "wait 240"
+     ],
+     "fires": [
+      "Saw",
+      "PopUp"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "A floor half disc (r 25) patrols 520 pt at 220 pt/s from 59 % along, moving right; restarts on death",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "Jumped while it moves toward Nib, it stops under him; 0.5 s later it grows to r 50 in 0.4 s and 1.0 s after the stop rolls right at 410 pt/s whatever Nib does",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "The big saw rolls on and falls into the pit; outrun it to the door or jump back over it",
+     "nodes": [
+      "Saw",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A hidden saw pops up (70 ms) 54 pt ahead of a running Nib, 50 pt before the door, inside the race with the big saw",
+     "nodes": [
+      "PopUp",
+      "@exit"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l011_s02",
+   "solution": [
+    "wait 14",
+    "dir r",
+    "to 352",
+    "jump 30",
+    "grounded",
+    "to 640",
+    "jump 30",
+    "grounded",
+    "to 1080"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk into the patrol saw",
+     "route": [
+      "dir r",
+      "wait 300"
+     ],
+     "fires": []
+    },
+    {
+     "label": "cross it, then wait",
+     "route": [
+      "wait 14",
+      "dir r",
+      "to 352",
+      "jump 30",
+      "grounded",
+      "to 550",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Saw"
+     ]
+    },
+    {
+     "label": "walk into the roller",
+     "route": [
+      "wait 14",
+      "dir r",
+      "to 352",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "Roller"
+     ]
+    },
+    {
+     "label": "cross late, jump back, then walk to the door after the giant",
+     "route": [
+      "dir r",
+      "to 340",
+      "jump 30",
+      "grounded",
+      "to 520",
+      "dir l",
+      "to 440",
+      "jump 30",
+      "grounded",
+      "to 230",
+      "dir 0",
+      "wait 330",
+      "dir r",
+      "to 640",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Saw",
+      "Roller",
+      "PopUp"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "A floor half disc (r 24) patrols 138 pt at 210 pt/s (35 ms turns) from its spec point; restarts on death",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "At its left turn: Nib's centre past its right edge (+4) → it waits 1.0 s, then rushes right at 637 pt/s and parks 172 pt before the door; Nib over it → it keeps patrolling",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "Parked, it grows to a giant (r 137) in 1.5 s, holds 0.3 s, rolls left at 390 pt/s and shrinks away in 0.5 s",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "After the giant, a saw pops up (70 ms) 48 pt before the door when Nib comes back; it stays",
+     "nodes": [
+      "PopUp",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Past the patrol saw, a hidden saw pops up 288 pt ahead and rolls at Nib (220 pt/s): a second jump on the run, inside the window before the first saw's next left turn",
+     "nodes": [
+      "Roller"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l011_s03",
+   "solution": [
+    "dir r",
+    "to 175",
+    "jump 30",
+    "grounded",
+    "to 590",
+    "jump 30",
+    "grounded",
+    "to 1210"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk into the corridor (bait)",
+     "route": [
+      "dir r",
+      "wait 400"
+     ],
+     "fires": [
+      "Stab"
+     ]
+    },
+    {
+     "label": "walk into the bump",
+     "route": [
+      "dir r",
+      "to 175",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "Saw"
+     ]
+    },
+    {
+     "label": "stop on the platform",
+     "route": [
+      "dir r",
+      "to 175",
+      "jump 30",
+      "grounded",
+      "to 590",
+      "jump 30",
+      "grounded",
+      "to 720",
+      "dir 0",
+      "wait 240"
+     ],
+     "fires": [
+      "Saw"
+     ]
+    },
+    {
+     "label": "jump the shaft to the ledge",
+     "route": [
+      "dir r",
+      "to 175",
+      "jump 30",
+      "grounded",
+      "to 590",
+      "jump 30",
+      "grounded",
+      "to 1040",
+      "jump 30",
+      "wait 90"
+     ],
+     "fires": [
+      "PopUp"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "A big saw (r 83) sunk in the middle of a long platform",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "After every respawn it starts at r 23 and regrows to r 83 in 1.0 s, whatever Nib does",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "The corridor under the platform is the bait: 35 pt before the saw's centre it stabs down (r 166 in 0.23 s) and shrinks back in 0.3 s",
+     "nodes": [
+      "Stab",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "On top, 170 pt before its centre, a timed shrink to a r 23 bump (0.48 s) starts; hop it",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "2.25 s after that trigger it swells to r 174 in 0.25 s, holds 0.5 s and rolls left shrinking to r 106 in 1.1 s",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "A spring at the bottom of the right shaft launches Nib ≈ 3 jumps high",
+     "nodes": [
+      "Spring",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A hidden saw (r 36) pops up on the door ledge's edge when Nib is in the air over the shaft: a direct jump lands on it, the spring's launch carries Nib over it",
+     "nodes": [
+      "PopUp",
+      "@exit"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l011_s04",
+   "solution": [
+    "dir r",
+    "to 270",
+    "wait 6",
+    "dir l",
+    "wait 9",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 750",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir l",
+    "to 362",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir r",
+    "to 860",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "to 1176"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold right down the shaft",
+     "route": [
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "SawA",
+      "SawB"
+     ]
+    },
+    {
+     "label": "stand at the shaft bottom",
+     "route": [
+      "dir r",
+      "to 270",
+      "wait 6",
+      "dir l",
+      "wait 9",
+      "dir 0",
+      "grounded",
+      "wait 120"
+     ],
+     "fires": [
+      "SawA",
+      "SawB"
+     ]
+    },
+    {
+     "label": "wait at the foot of ladder 2",
+     "route": [
+      "dir r",
+      "to 270",
+      "wait 6",
+      "dir l",
+      "wait 9",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 750",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "SawB"
+     ]
+    },
+    {
+     "label": "stop in the middle corridor",
+     "route": [
+      "dir r",
+      "to 270",
+      "wait 6",
+      "dir l",
+      "wait 9",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 750",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 420",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "MidSaw"
+     ]
+    },
+    {
+     "label": "walk on after landing in the room",
+     "route": [
+      "dir r",
+      "to 270",
+      "wait 6",
+      "dir l",
+      "wait 9",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 750",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 362",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 860",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "Peek",
+      "RoomPop"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "Two wall saws (r 38) in the start shaft swap walls in 0.1 s as Nib leaves the ledge",
+     "nodes": [
+      "SawA",
+      "SawB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "When Nib lands at the bottom the upper saw runs down the wall to the corner (1200 pt/s); the lower one comes down to the floor 0.54 s later and sinks",
+     "nodes": [
+      "SawA",
+      "SawB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "106 pt before ladder 2 the corner saw rolls (600 pt/s) to the ladder foot, parks 0.8 s and climbs the column wall at 150 pt/s, then sinks into it",
+     "nodes": [
+      "SawB",
+      "R2a",
+      "R2b",
+      "R2c",
+      "R2d"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A saw comes back out of the ladder-2 wall along the middle corridor floor (600 pt/s) and parks at the foot of ladder 1: no stopping between the ladders",
+     "nodes": [
+      "MidSaw",
+      "R1a",
+      "R1b",
+      "R1c",
+      "R1d"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R4",
+     "reference": "A peek saw in the right shaft wall comes out, retracts as Nib nears and comes out again once he is below it",
+     "nodes": [
+      "Peek"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "Landing in the room, a floor saw pops up (70 ms) 69 pt ahead and stays; jump it to the door",
+     "nodes": [
+      "RoomPop",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    }
+   ]
+  },
+  {
+   "id": "l011_s05",
+   "solution": [
+    "dir r",
+    "to 262",
+    "dir 0",
+    "wait 72",
+    "jump 30",
+    "grounded",
+    "wait 270",
+    "dir r",
+    "to 1070",
+    "grounded",
+    "dir 0",
+    "wait 92",
+    "dir r",
+    "jump 30",
+    "grounded",
+    "dir 0",
+    "wait 28",
+    "dir l",
+    "to 1040",
+    "dir 0",
+    "grounded",
+    "wait 100",
+    "dir l",
+    "to 1176"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk off the ledge",
+     "route": [
+      "dir r",
+      "wait 240"
+     ],
+     "fires": [
+      "Saw1"
+     ]
+    },
+    {
+     "label": "wait on the ledge for saw 1",
+     "route": [
+      "dir r",
+      "to 262",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Saw1"
+     ]
+    },
+    {
+     "label": "stand in the opening",
+     "route": [
+      "dir r",
+      "to 262",
+      "dir 0",
+      "wait 72",
+      "jump 30",
+      "grounded",
+      "wait 270",
+      "dir r",
+      "to 1070",
+      "grounded",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Saw2b"
+     ]
+    },
+    {
+     "label": "drop early",
+     "route": [
+      "dir r",
+      "to 262",
+      "dir 0",
+      "wait 72",
+      "jump 30",
+      "grounded",
+      "wait 270",
+      "dir r",
+      "to 1070",
+      "grounded",
+      "dir 0",
+      "wait 92",
+      "dir r",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 1040",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Saw3"
+     ]
+    },
+    {
+     "label": "walk off saw 3's front onto the ledge",
+     "route": [
+      "dir r",
+      "to 262",
+      "dir 0",
+      "wait 72",
+      "jump 30",
+      "grounded",
+      "wait 270",
+      "dir r",
+      "to 1070",
+      "grounded",
+      "dir 0",
+      "wait 92",
+      "dir r",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "wait 28",
+      "dir l",
+      "to 1040",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 1176"
+     ],
+     "fires": [
+      "Saw3"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "No floor between the ledges (a fall kills); a low ceiling over the start ledge: Nib can jump only at its end",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "0.35 s after Nib first moves, saw 1 (r 50) comes out of the left wall, flies right at 165 pt/s, bounces at the right block and flies back at 188 pt/s into the wall; its top carries Nib",
+     "nodes": [
+      "Start",
+      "Saw1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "At Nib x ≈ 398 saw 2 (r 50) comes out of the right opening and flies left at 280 pt/s under the rider, into the left block",
+     "nodes": [
+      "Saw2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "1.2 s after Nib lands in the opening, a second saw on saw 2's line comes out of the right wall (280 pt/s): hop it under the 96 pt opening",
+     "nodes": [
+      "Saw2b"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R4",
+     "reference": "At Nib x ≈ 980 saw 3 (r 45) comes out of the bottom-left pocket and runs at 225 pt/s through the door ledge; drop onto it and ride or walk to the door",
+     "nodes": [
+      "Saw3",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    }
+   ]
+  }
+ ]
+}

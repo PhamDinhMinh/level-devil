@@ -1,0 +1,164 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="3"]
+[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l011_s04"
+spawn_point = Vector2(120, 144)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 144, 144, 576), Rect2(288, 0, 48, 528), Rect2(336, 0, 912, 144), Rect2(384, 192, 432, 144), Rect2(336, 384, 384, 144), Rect2(768, 336, 48, 240), Rect2(864, 144, 384, 288), Rect2(192, 576, 1056, 144)])
+
+[node name="SawA" type="Node2D" parent="."]
+script = ExtResource("3")
+center = Vector2(192, 480)
+radius = 38
+behind_terrain = true
+trigger_rect = Rect2(227, 96, 4, 96)
+hold_triggers = Array[Rect2]([Rect2(192, 552, 96, 24)])
+steps = Array[Dictionary]([{
+"to": Vector2(288, 480),
+"time": 0.1
+}, {
+"hold": 0,
+"wait": 0.44,
+"to": Vector2(288, 576),
+"speed": 1200
+}, {
+"to": Vector2(300, 576),
+"time": 0.1
+}, {
+"to": Vector2(300, 640),
+"time": 0.33,
+"hide": true
+}])
+trap_id = &"l011_s04_sawa"
+
+[node name="SawB" type="Node2D" parent="."]
+script = ExtResource("3")
+center = Vector2(288, 230)
+radius = 38
+behind_terrain = true
+fire_with = NodePath("../SawA")
+hold_triggers = Array[Rect2]([Rect2(192, 552, 96, 24), Rect2(626, 528, 8, 48)])
+steps = Array[Dictionary]([{
+"to": Vector2(192, 230),
+"time": 0.1
+}, {
+"hold": 0,
+"to": Vector2(192, 576),
+"speed": 1200
+}, {
+"hold": 1,
+"roll": 1,
+"speed": 600,
+"until_x": 768,
+"fall": false
+}, {
+"wait": 0.8
+}, {
+"to": Vector2(768, 336),
+"speed": 150
+}, {
+"to": Vector2(816, 336),
+"time": 0.3,
+"hide": true
+}])
+trap_id = &"l011_s04_sawb"
+
+[node name="R2a" type="StaticBody2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(720, 528, 48, 12)
+
+[node name="R2b" type="StaticBody2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(720, 480, 48, 12)
+
+[node name="R2c" type="StaticBody2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(720, 432, 48, 12)
+
+[node name="R2d" type="StaticBody2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(720, 384, 48, 12)
+
+[node name="MidSaw" type="Node2D" parent="."]
+script = ExtResource("3")
+center = Vector2(800, 384)
+radius = 37
+behind_terrain = true
+start_hidden = true
+trigger_rect = Rect2(466, 336, 4, 48)
+steps = Array[Dictionary]([{
+"roll": -1,
+"speed": 600,
+"until_x": 360,
+"fall": false
+}])
+trap_id = &"l011_s04_midsaw"
+
+[node name="R1a" type="StaticBody2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(336, 336, 48, 12)
+
+[node name="R1b" type="StaticBody2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(336, 288, 48, 12)
+
+[node name="R1c" type="StaticBody2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(336, 240, 48, 12)
+
+[node name="R1d" type="StaticBody2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(336, 192, 48, 12)
+
+[node name="Peek" type="Node2D" parent="."]
+script = ExtResource("3")
+center = Vector2(778, 240)
+radius = 37
+behind_terrain = true
+start_hidden = true
+trigger_rect = Rect2(746, 144, 4, 48)
+hold_triggers = Array[Rect2]([Rect2(795, 144, 4, 48), Rect2(816, 300, 48, 276)])
+steps = Array[Dictionary]([{
+"to": Vector2(816, 240),
+"time": 0.1
+}, {
+"hold": 0,
+"to": Vector2(778, 240),
+"time": 0.47
+}, {
+"hold": 1,
+"to": Vector2(816, 240),
+"time": 0.07
+}])
+trap_id = &"l011_s04_peek"
+
+[node name="RoomPop" type="Node2D" parent="."]
+script = ExtResource("3")
+center = Vector2(958, 576)
+radius = 25
+start_hidden = true
+behind_terrain = true
+trigger_rect = Rect2(816, 552, 96, 24)
+zone_require = 4
+steps = Array[Dictionary]([{
+"rise": 0.07
+}])
+trap_id = &"l011_s04_roompop"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1176, 576)
+script = ExtResource("5")

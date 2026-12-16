@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="4"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l011_s01"
+spawn_point = Vector2(192, 528)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 528
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(96, 528, 1056, 192)])
+
+[node name="Saw" type="Node2D" parent="."]
+script = ExtResource("3")
+center = Vector2(710, 528)
+radius = 25
+behind_terrain = true
+patrol_a = Vector2(400, 528)
+patrol_b = Vector2(920, 528)
+patrol_dir = 1
+patrol_speed = 220
+jump_over = true
+jump_over_dir = -1
+start_on_control = true
+steps = Array[Dictionary]([{
+"wait": 0.5
+}, {
+"radius": 50,
+"time": 0.4
+}, {
+"wait": 0.1
+}, {
+"roll": 1,
+"speed": 410
+}])
+trap_id = &"l011_s01_saw"
+
+[node name="PopUp" type="Node2D" parent="."]
+script = ExtResource("3")
+center = Vector2(1030, 528)
+radius = 25
+start_hidden = true
+behind_terrain = true
+trigger_rect = Rect2(956, 400, 8, 128)
+steps = Array[Dictionary]([{
+"rise": 0.07
+}])
+trap_id = &"l011_s01_popup"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1104, 528)
+script = ExtResource("4")

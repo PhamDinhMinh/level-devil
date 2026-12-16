@@ -1,0 +1,90 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
+[ext_resource type="Script" path="res://traps/bumper.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="6"]
+[ext_resource type="Script" path="res://traps/sliding_hazard.gd" id="7"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="8"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l012_s01"
+spawn_point = Vector2(108, 432)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 672), Rect2(48, 432, 96, 48)])
+
+[node name="Flight" type="Node2D" parent="."]
+script = ExtResource("3")
+flight = true
+flap_velocity = -566
+flight_gravity = 2980
+flight_max_fall = 1490
+flight_speed = 194
+show_cue = false
+trap_id = &"l012_s01_flight"
+
+[node name="WallTurn" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(0, 48, 48, 672)
+margin = 57
+side = -1
+trap_id = &"l012_s01_wallturn"
+
+[node name="Ledge" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(1056, 480, 144, 48)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, -144),
+"time": 0.17
+}])
+trigger_rect = Rect2(969, 48, 24, 672)
+trap_id = &"l012_s01_ledge"
+
+[node name="Door" type="Node2D" parent="."]
+script = ExtResource("6")
+anchors = Array[Vector2]([Vector2(1152, 480), Vector2(1152, 336)])
+triggers = []
+hop_arcs = [0]
+hop_times = [0.17]
+fire_with = NodePath("../Ledge")
+door_enter_airborne = true
+trap_id = &"l012_s01_door"
+
+[node name="CeilTeeth" type="Node2D" parent="."]
+script = ExtResource("7")
+spikes_pos = Vector2(768, 48)
+count = 10
+ceiling = true
+start_hidden = true
+offset = Vector2(0, 132)
+rise_time = 0.06
+move_time = 0.3
+visual_hazard = true
+trigger_rect = Rect2(612, 48, 24, 672)
+trap_id = &"l012_s01_ceilteeth"
+
+[node name="LandTeeth" type="Node2D" parent="."]
+script = ExtResource("8")
+spikes_pos = Vector2(1056, 321)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+reveal_on_fire = true
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../Ledge")
+chain_delay = 0.37
+pop_time = 0.05
+trap_id = &"l012_s01_landteeth"

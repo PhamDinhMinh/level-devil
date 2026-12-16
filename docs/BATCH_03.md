@@ -63,4 +63,7 @@ bot, wrong routes, feasibility probes, `CEILING_REACH` → generated Pencil card
 | L11 S2–S5 + L12 played by the owner, recorded passively | 14:40 | 15:07 | 27 min | owner clears; Claude sends no input |
 | Pull + first analysis L11 + L12 | 14:57 | 15:20 | 23 min | 10 min of capture ≈ 9 GB raw; pull via on-phone gzip (≈ 6 min) |
 | Owner decision: research by owner play + passive recording | 15:22 | — | — | faster than scripted play |
-| Offline: measured research L11/L12, engine, draft specs | 15:24 | — | — | phone unplugged to charge |
+| Offline: measured research L11 + L12 (frame tracking, 2 agents in parallel) | 15:24 | 15:50 | ≈ 26 min | L11 ≈ 16 min, L12 ≈ 21 min |
+| Engine: saw blade, bumper, flight rule + suite 31 (in parallel) | 15:25 | 15:56 | ≈ 31 min | full regression 421 tests green |
+| Draft specs L011 + L012 (2 agents in parallel) | 15:56 | 16:44 | ≈ 48 min | L011 ≈ 36 min, L012 ≈ 48 min; bots clear all 10 stages |
+| Engine fixes found by the drafts (restart, airborne door, patrol phase, validator) | 16:45 | — | — | |

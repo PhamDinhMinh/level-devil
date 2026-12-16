@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l011_s01"
+index = 1
+name_key = "stage.l011.s01"
+scene = "res://scenes/stages/l011/s01.tscn"
+spawn = Vector2(192, 528)
+difficulty = 4
+teaching_goal = "Jump the saw as it comes at you, then outrun or jump back over what it grows into, and hop the pop-up on the way."
+mechanic = &"saw_blade"
+tags = PackedStringArray("saw", "chase", "size", "hidden", "precision_jump", "keep_moving", "first_contact", "pit")
+par_time_s = 7
+expected_deaths = Vector2i(3, 7)
+solution = PackedStringArray("dir r", "to 640", "jump 30", "grounded", "to 960", "jump 30", "grounded", "to 1104")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l011_s02"
+index = 2
+name_key = "stage.l011.s02"
+scene = "res://scenes/stages/l011/s02.tscn"
+spawn = Vector2(156, 528)
+difficulty = 4
+teaching_goal = "Be over the saw when it turns, or it hunts you; then clear the second saw before it turns again."
+mechanic = &"saw_blade"
+tags = PackedStringArray("saw", "chase", "size", "hidden", "precision_jump", "timing", "reading", "keep_moving", "multi_trap")
+par_time_s = 7
+expected_deaths = Vector2i(4, 9)
+solution = PackedStringArray("wait 14", "dir r", "to 352", "jump 30", "grounded", "to 640", "jump 30", "grounded", "to 1080")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l011_s03"
+index = 3
+name_key = "stage.l011.s03"
+scene = "res://scenes/stages/l011/s03.tscn"
+spawn = Vector2(120, 336)
+difficulty = 5
+teaching_goal = "Skip the corridor, walk at the big saw while it shrinks, hop the bump, and take the spring, not the jump."
+mechanic = &"saw_blade"
+tags = PackedStringArray("saw", "size", "bait", "hidden", "timing", "keep_moving", "reading", "commit_late")
+par_time_s = 7.5
+expected_deaths = Vector2i(3, 7)
+solution = PackedStringArray("dir r", "to 175", "jump 30", "grounded", "to 590", "jump 30", "grounded", "to 1210")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l011_s04"
+index = 4
+name_key = "stage.l011.s04"
+scene = "res://scenes/stages/l011/s04.tscn"
+spawn = Vector2(120, 144)
+difficulty = 5
+teaching_goal = "Fall down the right wall, slip left past the lower saw, and never stop until the door."
+mechanic = &"saw_blade"
+tags = PackedStringArray("saw", "chase", "hidden", "vertical", "keep_moving", "precision_jump", "multi_trap", "low_ceiling")
+par_time_s = 14
+expected_deaths = Vector2i(3, 7)
+solution = PackedStringArray("dir r", "to 270", "wait 6", "dir l", "wait 9", "dir 0", "grounded", "dir r", "to 750", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "dir l", "to 362", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "dir r", "to 860", "grounded", "jump 30", "grounded", "to 1176")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l011_s05"
+index = 5
+name_key = "stage.l011.s05"
+scene = "res://scenes/stages/l011/s05.tscn"
+spawn = Vector2(168, 192)
+difficulty = 5
+teaching_goal = "Board the saw at the ledge end, ride it across, run at the second pass in the opening, drop onto the low saw and ride it home."
+mechanic = &"saw_blade"
+tags = PackedStringArray("saw", "carry", "hidden", "timing", "patience", "precision_jump", "low_ceiling", "pit", "finale")
+par_time_s = 14
+expected_deaths = Vector2i(4, 9)
+solution = PackedStringArray("dir r", "to 262", "dir 0", "wait 72", "jump 30", "grounded", "wait 270", "dir r", "to 1070", "grounded", "dir 0", "wait 92", "dir r", "jump 30", "grounded", "dir 0", "wait 28", "dir l", "to 1040", "dir 0", "grounded", "wait 100", "dir l", "to 1176")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 11
+world = 1
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l011"
+teaching_goal = "Every saw answers what you do: jump it, pass it, wait on it or ride it, and it changes."
+tags = PackedStringArray("saw", "chase", "reactive", "hidden")

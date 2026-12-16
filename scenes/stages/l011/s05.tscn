@@ -1,0 +1,94 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/first_input.gd" id="3"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l011_s05"
+spawn_point = Vector2(168, 192)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 96, 192, 48), Rect2(48, 192, 240, 288), Rect2(48, 576, 240, 144), Rect2(1056, 48, 192, 144), Rect2(1056, 288, 192, 192), Rect2(1104, 576, 144, 144)])
+
+[node name="Start" type="Node2D" parent="."]
+script = ExtResource("3")
+trap_id = &"l011_s05_start"
+
+[node name="Saw1" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(-4, 217)
+radius = 50
+behind_terrain = true
+start_hidden = true
+rideable = true
+fire_with = NodePath("../Start")
+chain_delay = 0.35
+steps = Array[Dictionary]([{
+"to": Vector2(1006, 217),
+"speed": 165
+}, {
+"to": Vector2(-60, 217),
+"speed": 188,
+"hide": true
+}])
+trap_id = &"l011_s05_saw1"
+
+[node name="Saw2" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(1306, 310)
+radius = 50
+behind_terrain = true
+start_hidden = true
+trigger_rect = Rect2(410, 0, 4, 480)
+steps = Array[Dictionary]([{
+"to": Vector2(-60, 310),
+"speed": 280,
+"hide": true
+}])
+trap_id = &"l011_s05_saw2"
+
+[node name="Saw2b" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(1306, 310)
+radius = 50
+behind_terrain = true
+start_hidden = true
+trigger_rect = Rect2(1056, 240, 192, 48)
+zone_require = 4
+trigger_delay = 1.2
+steps = Array[Dictionary]([{
+"to": Vector2(-60, 310),
+"speed": 280,
+"hide": true
+}])
+trap_id = &"l011_s05_saw2b"
+
+[node name="Saw3" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(-4, 595)
+radius = 45
+behind_terrain = true
+start_hidden = true
+rideable = true
+trigger_rect = Rect2(992, 0, 4, 288)
+steps = Array[Dictionary]([{
+"to": Vector2(1340, 595),
+"speed": 225,
+"hide": true
+}])
+trap_id = &"l011_s05_saw3"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1176, 576)
+script = ExtResource("5")
+enter_airborne = true

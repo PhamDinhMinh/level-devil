@@ -1,0 +1,433 @@
+# Level 011 · Saw Blades (D4–D5). Phase 4.3 Batch 03 — DRAFT (pre Design Gate): not approved, not in production.
+# Research: docs/research/batch03_l11_measured.md (authoritative) + batch03_field_notes.md §L11.
+# Reference-room world coords (room 1296 × 720, view x 8–1288), P-S2, Sunset Mint; reference px ≈ our pt 1:1.
+# Helpers injected by build_batch01.py: ground, walls, ref_props, spikes_up, spikes_down, v, r, Path, Sn, saw.
+# Every saw is traps/saw_blade.gd. Positions are disc CENTRES; a "half disc" sits with its centre on its surface,
+# drawn behind the terrain. Hidden saws (pop-ups, saws that come out of a wall) are start_hidden: nothing shows
+# before they move (VTC). Every saw restarts from its spec point on every respawn (measured, all stages).
+# Distances and timings that make a reference challenge (patrol ranges, trigger offsets, speeds, delays) are the
+# measured ones; rooms, heights, pits, spawn / door places and the ADDED traps are ours.
+
+LEVEL = {
+    "name": "Saw Blades",
+    "reference": "reference L11",
+    "goal": "Every saw answers what you do: jump it, pass it, wait on it or ride it, and it changes.",
+    "tags": ["saw", "chase", "reactive", "hidden"],
+}
+
+KILL_Y = 780.0
+
+
+def popup(name, center, radius, **kw):
+    """A floor saw hidden in its surface that pops up in 70 ms and stays (measured L11 S2 / S4)."""
+    kw.setdefault("steps", [{"rise": 0.07}])
+    return saw(name, center, radius, start_hidden=True, behind_terrain=True, **kw)
+
+
+def rung(name, x, y):
+    """A thin one-way ladder rung, one module wide (S4 ladders)."""
+    return ("oneway", name, {"rect": r(x, y, 48, 12)})
+
+
+# ---- 011·1 Turnabout: the measured S1 saw (half disc r 25, patrol 520 pt at 220 pt/s, starts 59 % along
+# the patrol moving right; jumped while it moves left it stops under Nib, grows to r 50 after 0.5 s in 0.4 s,
+# rolls right at 410 pt/s 1.0 s after the stop and falls into the pit) ------------------------------------
+S1_FLOOR = 528.0
+S1_GROW = [{"wait": 0.5}, {"radius": 50.0, "time": 0.4}, {"wait": 0.1}, {"roll": 1, "speed": 410.0}]
+
+# ---- 011·2 Turn Decision: the measured S2 saw (half disc r 24, patrol 138 pt at 210 pt/s, 35 ms pause;
+# the chase is decided at its left turn: Nib's centre ≥ the saw's right edge + 4 → wait 1.0 s, rush at
+# 637 pt/s, park; giant r 137 in 1.5 s, hold 0.3 s, roll left at 390 pt/s, shrink away in 0.5 s) ---------
+S2_FLOOR = 528.0
+S2_A, S2_B = 386.0, 524.0
+S2_PARK = 884.0                    # door left edge − 172 (measured: park centre 925, door 1097)
+S2_CHASE = [{"wait": 1.0}, {"to": v(S2_PARK, S2_FLOOR), "speed": 637.0}, {"wait": 0.13},
+            {"radius": 137.0, "time": 1.5}, {"wait": 0.3},
+            {"roll": -1, "speed": 390.0, "fall": False, "until_x": S2_PARK - 388.0},
+            {"roll": -1, "speed": 390.0, "fall": False, "radius": 0.0, "radius_time": 0.5}]
+
+# ---- 011·3 Sunk Saw: the measured S3 saw (r 83 half disc in the platform; regrows from r 23 in 1.0 s after
+# every respawn; corridor stab at 35 pt left of its centre; timed shrink to r 23 in 0.48 s from 170 pt left of
+# its centre; giant r 174 2.25 s after that trigger, holds 0.5 s, rolls left shrinking to r 106 in 1.1 s) -----
+S3_TOP = 336.0
+S3_CX = 648.0
+S3_SAW = [{"radius": 23.0, "time": 0.48}, {"wait": 1.77}, {"radius": 174.0, "time": 0.25}, {"wait": 0.5},
+          {"roll": -1, "speed": 172.0, "fall": False, "radius": 106.0, "radius_time": 1.1}]
+
+# ---- 011·4 S-Maze: our S-shaped maze (start ledge 144, top corridor 144–192, middle 336–384, bottom 528–576)
+S4_SHAFT_L, S4_SHAFT_R = 192.0, 288.0
+S4_UP_Y, S4_LO_Y = 230.0, 480.0      # the two shaft saws (r 38) before / after the wall swap
+S4_LAND = r(192, 552, 96, 24)       # the shaft bottom (Nib lands)
+S4_CHASE_X = r(626, 528, 8, 48)     # bottom corridor x line (Nib centre ≈ 614, 106 before ladder 2)
+
+# ---- 011·5 Saw Riders: three straight saw lines over a bottomless room (measured y offsets from their
+# surfaces, speeds and triggers) -----------------------------------------------------------------------------
+S5_Y1, S5_Y2, S5_Y3 = 217.0, 310.0, 595.0
+
+
+STAGES = [
+    # 011·1 Turnabout — R1 a floor saw patrols at 220 pt/s (Nib only 1.12× faster) and restarts on death;
+    # R2 jumped while it moves toward Nib it stops under him, grows to r 50 and rolls right at 410 pt/s; R3 it
+    # falls into the pit past the door; A1 a pop-up saw rises 54 pt ahead of a running Nib on the way to the door.
+    {
+        "spawn": v(192, S1_FLOOR), "kill_y": KILL_Y, "props": ref_props(S1_FLOOR),
+        "solids": walls() + [ground(96, 1056, S1_FLOOR)],
+        "nodes": [
+            saw("Saw", v(710, S1_FLOOR), 25, behind_terrain=True, patrol_a=v(400, S1_FLOOR),
+                patrol_b=v(920, S1_FLOOR), patrol_dir=1, patrol_speed=220.0, jump_over=True, jump_over_dir=-1,
+                start_on_control=True, steps=S1_GROW),
+            popup("PopUp", v(1030, S1_FLOOR), 25, trigger_rect=r(956, 400, 8, 128)),
+            ("exit", "Exit", {"position": v(1104, S1_FLOOR)}),
+        ],
+        "def": {
+            "difficulty": 4,
+            "goal": "Jump the saw as it comes at you, then outrun or jump back over what it grows into, and hop the pop-up on the way.",
+            "mechanic": "saw_blade",
+            "tags": ["saw", "chase", "size", "hidden", "precision_jump", "keep_moving", "first_contact", "pit"],
+            "par": 7.0, "deaths": (3, 7), "naive_dies": True,
+            "solution": ["dir r", "to 640", "jump 30", "grounded", "to 960", "jump 30", "grounded", "to 1104"],
+        },
+        "name": "Turnabout",
+        "map": [
+            ("R1", "A floor half disc (r 25) patrols 520 pt at 220 pt/s from 59 % along, moving right; restarts on death",
+             ["Saw"], "RETAINED"),
+            ("R2", "Jumped while it moves toward Nib, it stops under him; 0.5 s later it grows to r 50 in 0.4 s and "
+                   "1.0 s after the stop rolls right at 410 pt/s whatever Nib does", ["Saw"], "RETAINED"),
+            ("R3", "The big saw rolls on and falls into the pit; outrun it to the door or jump back over it",
+             ["Saw", "@terrain"], "RETAINED"),
+            ("A1", "A hidden saw pops up (70 ms) 54 pt ahead of a running Nib, 50 pt before the door, inside the "
+                   "race with the big saw", ["PopUp", "@exit"], "ADDED"),
+        ],
+        "wrong": [
+            ("walk into the patrol saw", ["dir r", "wait 300"], []),
+            ("jump it, then stand", ["dir r", "to 640", "jump 30", "grounded", "dir 0", "wait 240"], ["Saw"]),
+            ("run to the door on the ground", ["dir r", "to 640", "jump 30", "grounded", "dir r", "wait 240"],
+             ["Saw", "PopUp"]),
+        ],
+        "why": "The reference race to the door is a straight run; ours puts a pop-up jump inside it.",
+        "decisions": [
+            "UNKNOWN (phone check): does the saw also stop when jumped while it moves away (right)? Only the left-moving stop was measured → jump_over_dir −1",
+            "UNKNOWN (phone check): does the big saw always roll right? Measured right in every run → always right",
+            "Patrol start: start_on_control (as 011·2): the patrol starts when Nib has control, the same moment in every life",
+        ],
+    },
+    # 011·2 Turn Decision — R1 a floor saw patrols 138 pt at 210 pt/s; R2 at its left turn, if Nib's centre is
+    # past its right edge (+4) it waits 1.0 s and rushes right at 637 pt/s, then parks 172 pt before the door;
+    # R3 it grows to a giant (r 137), rolls left at 390 pt/s and shrinks away; R4 after the giant, a pop-up rises
+    # 48 pt before the door when Nib comes back; A1 past the patrol saw a hidden saw pops up and rolls at Nib, so
+    # the run to the door has a second jump inside the window before the first saw's next left turn.
+    {
+        "spawn": v(156, S2_FLOOR), "kill_y": KILL_Y, "props": ref_props(S2_FLOOR),
+        "solids": walls() + [ground(96, 1008, S2_FLOOR)],
+        "nodes": [
+            saw("Saw", v(406, S2_FLOOR), 24, behind_terrain=True, patrol_a=v(S2_A, S2_FLOOR),
+                patrol_b=v(S2_B, S2_FLOOR), patrol_dir=1, patrol_speed=210.0, patrol_pause=0.035,
+                turn_end=-1, turn_x=S2_A + 28.0, turn_side=1, start_on_control=True, steps=S2_CHASE),
+            saw("Roller", v(860, S2_FLOOR), 24, start_hidden=True, behind_terrain=True,
+                trigger_rect=r(572, 400, 8, 128), steps=[{"rise": 0.07}, {"roll": -1, "speed": 220.0}]),
+            popup("PopUp", v(992, S2_FLOOR), 25, fire_with=Path("../Saw"), fire_signal=Sn("step_started"),
+                  fire_count=len(S2_CHASE), hold_triggers=[r(886, 400, 8, 128)],
+                  steps=[{"hold": 0}, {"rise": 0.07}]),
+            ("exit", "Exit", {"position": v(1080, S2_FLOOR)}),
+        ],
+        "def": {
+            "difficulty": 4,
+            "goal": "Be over the saw when it turns, or it hunts you; then clear the second saw before it turns again.",
+            "mechanic": "saw_blade",
+            "tags": ["saw", "chase", "size", "hidden", "precision_jump", "timing", "reading", "keep_moving",
+                     "multi_trap"],
+            "par": 7.0, "deaths": (4, 9), "naive_dies": True,
+            "solution": ["wait 14", "dir r", "to 352", "jump 30", "grounded", "to 640", "jump 30", "grounded", "to 1080"],
+        },
+        "name": "Turn Decision",
+        "map": [
+            ("R1", "A floor half disc (r 24) patrols 138 pt at 210 pt/s (35 ms turns) from its spec point; restarts on death",
+             ["Saw"], "RETAINED"),
+            ("R2", "At its left turn: Nib's centre past its right edge (+4) → it waits 1.0 s, then rushes right at "
+                   "637 pt/s and parks 172 pt before the door; Nib over it → it keeps patrolling", ["Saw"],
+             "RETAINED"),
+            ("R3", "Parked, it grows to a giant (r 137) in 1.5 s, holds 0.3 s, rolls left at 390 pt/s and shrinks "
+                   "away in 0.5 s", ["Saw"], "RETAINED"),
+            ("R4", "After the giant, a saw pops up (70 ms) 48 pt before the door when Nib comes back; it stays",
+             ["PopUp", "@exit"], "RETAINED"),
+            ("A1", "Past the patrol saw, a hidden saw pops up 288 pt ahead and rolls at Nib (220 pt/s): a second "
+                   "jump on the run, inside the window before the first saw's next left turn", ["Roller"], "ADDED"),
+        ],
+        "wrong": [
+            ("walk into the patrol saw", ["dir r", "wait 300"], []),
+            ("cross it, then wait", ["wait 14", "dir r", "to 352", "jump 30", "grounded", "to 550", "dir 0",
+                                     "wait 300"], ["Saw"]),
+            ("walk into the roller", ["wait 14", "dir r", "to 352", "jump 30", "grounded", "dir r", "wait 300"],
+             ["Roller"]),
+            ("cross late, jump back, then walk to the door after the giant",
+             ["dir r", "to 340", "jump 30", "grounded", "to 520", "dir l", "to 440", "jump 30", "grounded", "to 230",
+              "dir 0", "wait 330", "dir r", "to 640", "jump 30", "grounded", "dir r", "wait 200"], ["Saw", "Roller", "PopUp"]),
+        ],
+        "why": "The reference has one saw and a free run to the door; ours sends a second saw at Nib on that run, "
+               "and any pause there lets the first saw's next left turn start the chase.",
+        "decisions": [
+            "Hypothesis kept (6/6 measured, phone check open): the chase is decided at every left turn (turn_end −1); "
+            "the owner's no-chase clear reached the door before the next left turn, so it does not contradict it",
+            "UNKNOWN (phone check): the chaser sinks to a 23 × 11 bump when it passes under an airborne Nib. "
+            "ENGINE GAP: saw_blade has no 'sink under Nib' step → ours stays r 24 (24 pt tall, harder than the 11 pt bump)",
+            "Patrol start: start_on_control. The no-chase crossing is a ≈ 6 f window; a patrol that ran from the stage "
+            "reset drifted ≈ 11 f after a death (the respawn), so the saw now starts its patrol when Nib gets control, "
+            "the same moment in every life (first life, after a death, after Restart, through the level runner). Same "
+            "rule on 011·1's patrol saw; 011·3's regrow (a timer from the respawn, not a patrol) and the triggered saws "
+            "of 011·4–5 keep the default (their timing starts from Nib's own trigger)",
+            "Implementation: a patrolling second saw (first A1 draft) made the route depend on two free-running phases → "
+            "replaced by a pop-up roller fired by Nib's x (phase-locked to him)",
+            "UNKNOWN (phone check): does the giant come without a jump back over the chaser? Ours: it grows 0.13 s after it parks",
+            "UNKNOWN (phone check): the post-giant pop-up was never passed; ours keeps the measured place (48 pt before the door) "
+            "and trigger (Nib x ≈ 874) and fires once the giant starts shrinking (step_started of its last step); it rises "
+            "0.37 s ahead of a walking Nib, so ours can be jumped (the chase branch is a longer second way to the door)",
+        ],
+    },
+    # 011·3 Sunk Saw — R1 a big saw (r 83) sunk in a long platform; R2 it regrows from r 23 in 1.0 s after a
+    # respawn; R3 the corridor under the platform is the bait: the saw stabs down into it; R4 walking on top, a
+    # timed shrink to a r 23 bump starts 170 pt before it; R5 2.25 s after that trigger it swells to a giant
+    # (r 174) and rolls left; R6 a spring at the bottom of the right shaft; A1 a hidden saw (r 36) pops up on the
+    # door ledge's edge when Nib is in the air over the shaft: a direct jump to the ledge lands on it, the spring's
+    # launch carries Nib over it.
+    {
+        "spawn": v(120, S3_TOP), "kill_y": KILL_Y, "props": ref_props(S3_TOP),
+        "solids": walls() + [r(48, S3_TOP, 144, 384), r(240, S3_TOP, 816, 96), r(192, 480, 912, 240),
+                             r(1104, S3_TOP, 144, 384)],
+        "nodes": [
+            saw("Saw", v(S3_CX, S3_TOP), 83, behind_terrain=True, regrow_from=23.0, regrow_time=1.0,
+                trigger_rect=r(S3_CX - 158, 240, 8, 96), steps=S3_SAW),
+            saw("Stab", v(S3_CX, S3_TOP), 83, behind_terrain=True, start_hidden=True,
+                trigger_rect=r(S3_CX - 23, 432, 8, 48),
+                steps=[{"radius": 166.0, "time": 0.23}, {"radius": 83.0, "time": 0.3, "hide": True}]),
+            ("spring", "Spring", {"position": v(1080, 480)}),
+            popup("PopUp", v(1138, S3_TOP), 36, trigger_rect=r(1056, 200, 48, 136), zone_require="airborne"),
+            ("exit", "Exit", {"position": v(1210, S3_TOP)}),
+        ],
+        "def": {
+            "difficulty": 5,
+            "goal": "Skip the corridor, walk at the big saw while it shrinks, hop the bump, and take the spring, not the jump.",
+            "mechanic": "saw_blade",
+            "tags": ["saw", "size", "bait", "hidden", "timing", "keep_moving", "reading", "commit_late"],
+            "par": 7.5, "deaths": (3, 7), "naive_dies": True,
+            "solution": ["dir r", "to 175", "jump 30", "grounded", "to 590", "jump 30", "grounded", "to 1210"],
+        },
+        "name": "Sunk Saw",
+        "map": [
+            ("R1", "A big saw (r 83) sunk in the middle of a long platform", ["Saw"], "RETAINED"),
+            ("R2", "After every respawn it starts at r 23 and regrows to r 83 in 1.0 s, whatever Nib does",
+             ["Saw"], "RETAINED"),
+            ("R3", "The corridor under the platform is the bait: 35 pt before the saw's centre it stabs down "
+                   "(r 166 in 0.23 s) and shrinks back in 0.3 s", ["Stab", "@terrain"], "RETAINED"),
+            ("R4", "On top, 170 pt before its centre, a timed shrink to a r 23 bump (0.48 s) starts; hop it",
+             ["Saw"], "RETAINED"),
+            ("R5", "2.25 s after that trigger it swells to r 174 in 0.25 s, holds 0.5 s and rolls left shrinking "
+                   "to r 106 in 1.1 s", ["Saw"], "RETAINED"),
+            ("R6", "A spring at the bottom of the right shaft launches Nib ≈ 3 jumps high", ["Spring", "@terrain"],
+             "RETAINED"),
+            ("A1", "A hidden saw (r 36) pops up on the door ledge's edge when Nib is in the air over the shaft: a "
+                   "direct jump lands on it, the spring's launch carries Nib over it", ["PopUp", "@exit"], "ADDED"),
+        ],
+        "wrong": [
+            ("walk into the corridor (bait)", ["dir r", "wait 400"], ["Stab"]),
+            ("walk into the bump", ["dir r", "to 175", "jump 30", "grounded", "dir r", "wait 300"], ["Saw"]),
+            ("stop on the platform", ["dir r", "to 175", "jump 30", "grounded", "to 590", "jump 30", "grounded",
+                                      "to 720", "dir 0", "wait 240"], ["Saw"]),
+            ("jump the shaft to the ledge", ["dir r", "to 175", "jump 30", "grounded", "to 590", "jump 30", "grounded",
+                                             "to 1040", "jump 30", "wait 90"], ["PopUp"]),
+        ],
+        "why": "The reference lets Nib jump straight to the door ledge; ours turns that jump into a death, so the "
+               "spring in the shaft, a fall the reference only offers, becomes the way.",
+        "decisions": [
+            "UNKNOWN (phone check): does touching the r 23 bump kill? Ours: yes (every saw kills on contact)",
+            "UNKNOWN (phone check): does the giant come at 2.25 s when Nib stands still after the shrink? Ours: timed, yes",
+            "UNKNOWN (phone check): can the spring be reached from the corridor? Ours: the corridor joins the shaft "
+            "(field notes: a U corridor), the stab kills first",
+            "Feasibility probe: holding right from the bump to the door clears (run-on = the intended spring route; "
+            "the spring launch is automatic), so the solution has no separate 'launched' step",
+            "Implementation: the stab is a second, hidden saw on the same centre (one saw runs one sequence per life); "
+            "it shows at r 83 exactly over the resting saw and hides again at r 83",
+        ],
+    },
+    # 011·4 S-Maze — R1 two wall saws in the start shaft swap walls in 0.1 s as Nib leaves the ledge; R2 when
+    # he lands at the bottom the upper one runs down to the corner (1200 pt/s) and the lower one comes down to
+    # the floor 0.54 s later and sinks; R3 a corridor x line sends the corner saw rolling (600 pt/s) to the foot of
+    # ladder 2: it parks 0.8 s and climbs the column wall at 150 pt/s; R4 a peek saw in the right shaft comes out,
+    # retracts as Nib nears and comes out again once he is below; R5 a pop-up in the room as he lands; A1 a saw
+    # comes back out of the ladder-2 wall along the middle corridor floor (600 pt/s) and parks at the foot of
+    # ladder 1: no stopping between the ladders.
+    {
+        "spawn": v(120, 144), "kill_y": KILL_Y, "props": ref_props(576.0),
+        "solids": walls() + [r(48, 144, 144, 576), r(288, 0, 48, 528), r(336, 0, 912, 144), r(384, 192, 432, 144),
+                             r(336, 384, 384, 144), r(768, 336, 48, 240), r(864, 144, 384, 288),
+                             r(192, 576, 1056, 144)],
+        "nodes": [
+            saw("SawA", v(S4_SHAFT_L, S4_LO_Y), 38, behind_terrain=True, trigger_rect=r(227, 96, 4, 96),
+                hold_triggers=[S4_LAND],
+                steps=[{"to": v(S4_SHAFT_R, S4_LO_Y), "time": 0.1},
+                       {"hold": 0, "wait": 0.44, "to": v(S4_SHAFT_R, 576), "speed": 1200.0},
+                       {"to": v(S4_SHAFT_R + 12, 576), "time": 0.1},
+                       {"to": v(S4_SHAFT_R + 12, 640), "time": 0.33, "hide": True}]),
+            saw("SawB", v(S4_SHAFT_R, S4_UP_Y), 38, behind_terrain=True, fire_with=Path("../SawA"),
+                hold_triggers=[S4_LAND, S4_CHASE_X],
+                steps=[{"to": v(S4_SHAFT_L, S4_UP_Y), "time": 0.1},
+                       {"hold": 0, "to": v(S4_SHAFT_L, 576), "speed": 1200.0},
+                       {"hold": 1, "roll": 1, "speed": 600.0, "until_x": 768.0, "fall": False},
+                       {"wait": 0.8},
+                       {"to": v(768, 336), "speed": 150.0},
+                       {"to": v(816, 336), "time": 0.3, "hide": True}]),
+            rung("R2a", 720, 528), rung("R2b", 720, 480), rung("R2c", 720, 432), rung("R2d", 720, 384),
+            saw("MidSaw", v(800, 384), 37, behind_terrain=True, start_hidden=True,
+                trigger_rect=r(466, 336, 4, 48),
+                steps=[{"roll": -1, "speed": 600.0, "until_x": 360.0, "fall": False}]),
+            rung("R1a", 336, 336), rung("R1b", 336, 288), rung("R1c", 336, 240), rung("R1d", 336, 192),
+            saw("Peek", v(778, 240), 37, behind_terrain=True, start_hidden=True, trigger_rect=r(746, 144, 4, 48),
+                hold_triggers=[r(795, 144, 4, 48), r(816, 300, 48, 276)],
+                steps=[{"to": v(816, 240), "time": 0.1}, {"hold": 0, "to": v(778, 240), "time": 0.47},
+                       {"hold": 1, "to": v(816, 240), "time": 0.07}]),
+            popup("RoomPop", v(958, 576), 25, trigger_rect=r(816, 552, 96, 24), zone_require="landed"),
+            ("exit", "Exit", {"position": v(1176, 576)}),
+        ],
+        "def": {
+            "difficulty": 5,
+            "goal": "Fall down the right wall, slip left past the lower saw, and never stop until the door.",
+            "mechanic": "saw_blade",
+            "tags": ["saw", "chase", "hidden", "vertical", "keep_moving", "precision_jump", "multi_trap",
+                     "low_ceiling"],
+            "par": 14.0, "deaths": (3, 7), "naive_dies": True,
+            "solution": ["dir r", "to 270", "wait 6", "dir l", "wait 9", "dir 0", "grounded", "dir r", "to 750",
+                         "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded",
+                         "dir l", "to 362", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded",
+                         "jump 30", "grounded", "dir r", "to 860", "grounded", "jump 30", "grounded", "to 1176"],
+        },
+        "name": "S-Maze",
+        "map": [
+            ("R1", "Two wall saws (r 38) in the start shaft swap walls in 0.1 s as Nib leaves the ledge",
+             ["SawA", "SawB"], "RETAINED"),
+            ("R2", "When Nib lands at the bottom the upper saw runs down the wall to the corner (1200 pt/s); the "
+                   "lower one comes down to the floor 0.54 s later and sinks", ["SawA", "SawB"], "RETAINED"),
+            ("R3", "106 pt before ladder 2 the corner saw rolls (600 pt/s) to the ladder foot, parks 0.8 s and "
+                   "climbs the column wall at 150 pt/s, then sinks into it",
+             ["SawB", "R2a", "R2b", "R2c", "R2d"], "RETAINED"),
+            ("A1", "A saw comes back out of the ladder-2 wall along the middle corridor floor (600 pt/s) and parks "
+                   "at the foot of ladder 1: no stopping between the ladders", ["MidSaw", "R1a", "R1b", "R1c", "R1d"],
+             "ADDED"),
+            ("R4", "A peek saw in the right shaft wall comes out, retracts as Nib nears and comes out again once "
+                   "he is below it", ["Peek"], "RETAINED"),
+            ("R5", "Landing in the room, a floor saw pops up (70 ms) 69 pt ahead and stays; jump it to the door",
+             ["RoomPop", "@exit"], "RETAINED"),
+        ],
+        "wrong": [
+            ("hold right down the shaft", ["dir r", "wait 300"], ["SawA", "SawB"]),
+            ("stand at the shaft bottom", ["dir r", "to 270", "wait 6", "dir l", "wait 9", "dir 0", "grounded",
+                                           "wait 120"], ["SawA", "SawB"]),
+            ("wait at the foot of ladder 2", ["dir r", "to 270", "wait 6", "dir l", "wait 9", "dir 0", "grounded", "dir r",
+                                              "to 750", "dir 0", "wait 120"], ["SawB"]),
+            ("stop in the middle corridor", ["dir r", "to 270", "wait 6", "dir l", "wait 9", "dir 0", "grounded", "dir r",
+                                             "to 750", "jump 30", "grounded", "jump 30", "grounded", "jump 30",
+                                             "grounded", "jump 30", "grounded", "dir l", "to 420", "dir 0", "wait 120"],
+             ["MidSaw"]),
+            ("walk on after landing in the room",
+             ["dir r", "to 270", "wait 6", "dir l", "wait 9", "dir 0", "grounded", "dir r", "to 750", "jump 30", "grounded",
+              "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "dir l", "to 362", "jump 30",
+              "grounded", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "dir r", "to 860",
+              "grounded", "wait 60"], ["Peek", "RoomPop"]),
+        ],
+        "why": "The reference lets Nib rest between the ladders; ours sends the chaser back out along the middle "
+               "corridor, so the whole maze is one run.",
+        "decisions": [
+            "UNKNOWN (phone check): saw hitbox vs sprite (death 1, ≈ 9 px gap). Ours: kill circle = radius − 2",
+            "UNKNOWN (phone check): does the corridor chaser climb because Nib climbs, or on a timer? Ours: a timer (0.8 s park)",
+            "UNKNOWN (phone check): is the room pop-up triggered by the landing or by x? Ours: the landing",
+            "UNKNOWN (phone check): the wall saws run down when Nib 'lands and moves'; ours: when he reaches the floor",
+            "UNKNOWN (phone check): the peek saw's come-out time and its retract trigger (timer 0.2 s vs Nib's x); "
+            "ours: 0.1 s out, retract at Nib x ≈ 783 over 0.47 s, out again in 0.07 s once he is below it",
+            "Feasibility: between the swapped shaft saws (r 38, reference D ≈ 75) a straight fall fits a 6 pt band "
+            "(Nib centre x 237–243); the reference band is ≈ 9 px. Kept: it still passes both saws, the drift is the readable way",
+            "Polish: the one-way rung art is 72 pt wide; a 48 pt rung draws 24 pt into the wall (no collision change)",
+        ],
+    },
+    # 011·5 Saw Riders — R1 a bottomless room under a low ceiling at the start: Nib can jump only at the ledge
+    # end; R2 0.35 s after Nib first moves, saw 1 comes out of the left wall, flies right at 165 pt/s, bounces at
+    # the right block and flies back at 188 pt/s; its top carries Nib; R3 saw 2 comes out of the right opening at
+    # Nib x ≈ 398 and flies left at 280 pt/s under the rider; R4 saw 3 comes out of the bottom-left pocket at Nib
+    # x ≈ 980 and runs at 225 pt/s through the door ledge; ride it to the door; A1 while Nib waits in the opening,
+    # a second saw on saw 2's line comes out of the right wall 1.2 s after he lands there: hop it.
+    {
+        "spawn": v(168, 192), "kill_y": KILL_Y, "props": ref_props(576.0),
+        "solids": walls() + [r(48, 96, 192, 48), r(48, 192, 240, 288), r(48, 576, 240, 144), r(1056, 48, 192, 144),
+                             r(1056, 288, 192, 192), r(1104, 576, 144, 144)],
+        "nodes": [
+            ("trap", "Start", {"script": "first_input"}),
+            saw("Saw1", v(-4, S5_Y1), 50, behind_terrain=True, start_hidden=True, rideable=True,
+                fire_with=Path("../Start"), chain_delay=0.35,
+                steps=[{"to": v(1006, S5_Y1), "speed": 165.0}, {"to": v(-60, S5_Y1), "speed": 188.0, "hide": True}]),
+            saw("Saw2", v(1306, S5_Y2), 50, behind_terrain=True, start_hidden=True, trigger_rect=r(410, 0, 4, 480),
+                steps=[{"to": v(-60, S5_Y2), "speed": 280.0, "hide": True}]),
+            saw("Saw2b", v(1306, S5_Y2), 50, behind_terrain=True, start_hidden=True,
+                trigger_rect=r(1056, 240, 192, 48), zone_require="landed", trigger_delay=1.2,
+                steps=[{"to": v(-60, S5_Y2), "speed": 280.0, "hide": True}]),
+            saw("Saw3", v(-4, S5_Y3), 45, behind_terrain=True, start_hidden=True, rideable=True,
+                trigger_rect=r(992, 0, 4, 288),
+                steps=[{"to": v(1340, S5_Y3), "speed": 225.0, "hide": True}]),
+            ("exit", "Exit", {"position": v(1176, 576), "enter_airborne": True}),
+        ],
+        "def": {
+            "difficulty": 5,
+            "goal": "Board the saw at the ledge end, ride it across, run at the second pass in the opening, drop onto the low saw and ride it home.",
+            "mechanic": "saw_blade",
+            "tags": ["saw", "carry", "hidden", "timing", "patience", "precision_jump", "low_ceiling", "pit", "finale"],
+            "par": 14.0, "deaths": (4, 9), "naive_dies": True,
+            "solution": ["dir r", "to 262", "dir 0", "wait 72", "jump 30", "grounded", "wait 270", "dir r",
+                         "to 1070", "grounded", "dir 0", "wait 92", "dir r", "jump 30", "grounded", "dir 0", "wait 28",
+                         "dir l", "to 1040", "dir 0", "grounded", "wait 100", "dir l", "to 1176"],
+        },
+        "name": "Saw Riders",
+        "map": [
+            ("R1", "No floor between the ledges (a fall kills); a low ceiling over the start ledge: Nib can jump "
+                   "only at its end", ["@terrain"], "RETAINED"),
+            ("R2", "0.35 s after Nib first moves, saw 1 (r 50) comes out of the left wall, flies right at 165 pt/s, "
+                   "bounces at the right block and flies back at 188 pt/s into the wall; its top carries Nib",
+             ["Start", "Saw1"], "RETAINED"),
+            ("R3", "At Nib x ≈ 398 saw 2 (r 50) comes out of the right opening and flies left at 280 pt/s under the "
+                   "rider, into the left block", ["Saw2"], "RETAINED"),
+            ("A1", "1.2 s after Nib lands in the opening, a second saw on saw 2's line comes out of the right wall "
+                   "(280 pt/s): hop it under the 96 pt opening", ["Saw2b"], "ADDED"),
+            ("R4", "At Nib x ≈ 980 saw 3 (r 45) comes out of the bottom-left pocket and runs at 225 pt/s through the "
+                   "door ledge; drop onto it and ride or walk to the door", ["Saw3", "@exit"], "RETAINED"),
+        ],
+        "wrong": [
+            ("walk off the ledge", ["dir r", "wait 240"], ["Saw1"]),
+            ("wait on the ledge for saw 1", ["dir r", "to 262", "dir 0", "wait 200"], ["Saw1"]),
+            ("stand in the opening", ["dir r", "to 262", "dir 0", "wait 72", "jump 30", "grounded", "wait 270",
+                                      "dir r", "to 1070", "grounded", "dir 0", "wait 200"], ["Saw2b"]),
+            ("drop early", ["dir r", "to 262", "dir 0", "wait 72", "jump 30", "grounded", "wait 270", "dir r",
+                            "to 1070", "grounded", "dir 0", "wait 92", "dir r", "jump 30", "grounded", "dir l",
+                            "to 1040", "dir 0", "wait 120"], ["Saw3"]),
+            ("walk off saw 3's front onto the ledge", ["dir r", "to 262", "dir 0", "wait 72", "jump 30", "grounded",
+                                                       "wait 270", "dir r", "to 1070", "grounded", "dir 0", "wait 92",
+                                                       "dir r", "jump 30", "grounded", "dir 0", "wait 28", "dir l",
+                                                       "to 1040", "dir 0", "grounded", "dir r", "to 1176"], ["Saw3"]),
+        ],
+        "why": "The reference wait in the opening is free; ours sends a second saw through it, so the wait for "
+               "saw 3 has a hop in it.",
+        "decisions": [
+            "UNKNOWN (phone check): do the sides / bottom of a flying saw kill? No S5 contact death was seen. Ours: "
+            "every saw kills on side / bottom contact (engine default); only the top carries",
+            "Validator: EXIT_UNREACHABLE is info here (dynamic: bot-verified): the static estimate has no carry stops "
+            "for a rideable saw; suite 19 plays the solution",
+            "UNKNOWN (phone check): does saw 1 come again after it returns into the wall? Ours: one round trip per life",
+            "UNKNOWN (phone check): is saw 3 triggered by Nib x ≈ 980 or chained from saw 2? Ours: the x line (3/3 measured)",
+            "UNKNOWN: saw 1's start point inside the wall and the width of the rideable top were not measured; "
+            "ours: centre just behind the left wall, a 60° cap (one radius wide)",
+            "Saw 2 cannot reach Nib on the intended route (it passes under the rider), as in the reference: no wrong route kills by it",
+            "Finding for the phone check: with a deadly disc side, stepping off saw 1 at the bounce (where the owner did) "
+            "touches its shoulder beside the right block; ours works only after the bounce, once saw 1 moves away (≈ 18 f window). "
+            "This hints that the reference flying saws do not kill on side contact",
+            "Door: enter_airborne (entered on overlap): the owner rode saw 3 (26 pt above the ledge) into the door, and "
+            "so does ours; walking off saw 3's front dies on its side",
+            "Riding saw 1 all the way back leaves Nib alive on the start ledge with no saw (one round trip per life): "
+            "the pit or Restart is the way out (reference repeat UNKNOWN)",
+            "Implementation: a standing hop cannot clear a r 50 saw under the 96 pt opening; a running hop toward it can (≥ 16 f)",
+        ],
+    },
+]

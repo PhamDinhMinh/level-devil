@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l012_s01"
+index = 1
+name_key = "stage.l012.s01"
+scene = "res://scenes/stages/l012/s01.tscn"
+spawn = Vector2(108, 432)
+difficulty = 3
+teaching_goal = "Find the flap, cross the gap in the band under the dropped teeth, and land deep on the risen ledge."
+mechanic = &"control_rule"
+tags = PackedStringArray("controls", "first_contact", "floor", "relocate", "spikes", "hidden", "ceiling", "timing")
+par_time_s = 7
+expected_deaths = Vector2i(3, 8)
+solution = PackedStringArray("grounded", "jump 2", "wait 10", "jump 2", "wait 10", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "clear 120")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l012_s02"
+index = 2
+name_key = "stage.l012.s02"
+scene = "res://scenes/stages/l012/s02.tscn"
+spawn = Vector2(120, 144)
+difficulty = 4
+teaching_goal = "Loop the room on the stubs (B2, the wall, B1) to free the door, then drop in by the lid."
+mechanic = &"bumper"
+tags = PackedStringArray("bumper", "controls", "chain", "relocate", "hidden", "spikes", "sequence", "direction_reversal", "bait")
+par_time_s = 21
+expected_deaths = Vector2i(3, 7)
+solution = PackedStringArray("grounded", "jump 2", "wait 34", "jump 2", "wait 20", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 32", "jump 2", "wait 19", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 10", "jump 2", "wait 10", "jump 2", "wait 10", "jump 2", "wait 10", "jump 2", "wait 17", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 27", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "clear 120")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l012_s03"
+index = 3
+name_key = "stage.l012.s03"
+scene = "res://scenes/stages/l012/s03.tscn"
+spawn = Vector2(1032, 384)
+difficulty = 5
+teaching_goal = "Fly left to the stub, then ride the slowing run back between the closing rows onto the moved pedestal."
+mechanic = &"sliding_hazard"
+tags = PackedStringArray("bumper", "controls", "chain", "spikes", "timed", "relocate", "size", "hidden", "keep_moving")
+par_time_s = 16
+expected_deaths = Vector2i(2, 5)
+solution = PackedStringArray("grounded", "jump 2", "wait 18", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "clear 120")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l012_s04"
+index = 4
+name_key = "stage.l012.s04"
+scene = "res://scenes/stages/l012/s04.tscn"
+spawn = Vector2(24, 384)
+difficulty = 4
+teaching_goal = "Slalom out through the gaps, turn on the far ledge, and slalom back without touching a toothed face."
+mechanic = &"moving_exit"
+tags = PackedStringArray("controls", "exit", "relocate", "spikes", "hidden", "bumper", "direction_reversal", "backtrack", "timing")
+par_time_s = 14
+expected_deaths = Vector2i(3, 6)
+solution = PackedStringArray("grounded", "jump 2", "wait 1", "jump 2", "wait 1", "jump 2", "wait 1", "jump 2", "wait 1", "jump 2", "wait 19", "jump 2", "wait 21", "jump 2", "wait 43", "jump 2", "wait 21", "jump 2", "wait 10", "jump 2", "wait 10", "jump 2", "wait 10", "jump 2", "wait 71", "jump 2", "wait 10", "jump 2", "wait 10", "jump 2", "wait 10", "jump 2", "wait 16", "jump 2", "wait 25", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 32", "jump 2", "wait 16", "jump 2", "wait 21", "jump 2", "wait 31", "jump 2", "wait 10", "jump 2", "wait 21", "jump 2", "wait 52", "jump 2", "wait 10", "jump 2", "wait 10", "jump 2", "wait 10", "jump 2", "wait 10", "jump 2", "wait 17", "jump 2", "wait 54", "jump 2", "wait 10", "jump 2", "wait 13", "jump 2", "wait 22", "jump 2", "clear 120")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l012_s05"
+index = 5
+name_key = "stage.l012.s05"
+scene = "res://scenes/stages/l012/s05.tscn"
+spawn = Vector2(24, 576)
+difficulty = 5
+teaching_goal = "Play the stub chain R3 → L2 → R2 → L1 → ceiling: each turn arms the next, and the last opens the door."
+mechanic = &"bumper"
+tags = PackedStringArray("bumper", "controls", "chain", "sequence", "bait", "relocate", "reveal", "memory", "finale")
+par_time_s = 34
+expected_deaths = Vector2i(4, 9)
+solution = PackedStringArray("grounded", "jump 2", "wait 16", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 10", "jump 2", "wait 10", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 10", "jump 2", "wait 15", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 28", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 10", "jump 2", "wait 10", "jump 2", "wait 15", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 20", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 21", "jump 2", "wait 10", "jump 2", "wait 10", "jump 2", "wait 10", "jump 2", "wait 17", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "wait 13", "jump 2", "clear 120")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 12
+world = 1
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l012"
+teaching_goal = "Nib flies: every tap is a flap, the run never stops, and only the stubs turn him around."
+tags = PackedStringArray("controls", "bumper", "chain", "relocate", "sequence")
