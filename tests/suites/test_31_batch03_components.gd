@@ -1298,3 +1298,20 @@ func test_catalog_params_for_physics_and_wrap() -> void:
 	var s := Stage.new()
 	check(not s.wrap_room, "wrap_room off by default")
 	s.free()
+
+
+func test_hidden_saw_rise_is_never_live_at_full_height_on_its_first_frame() -> void:
+	# Found by the 015·4 draft: a hidden saw whose first step is a rise killed for one frame at its full height.
+	var w := _saw("Pop", Vector2(200, 270), 24.0)
+	w.start_hidden = true
+	w.behind_terrain = true
+	w.steps = _steps([{"rise": 1.0}])
+	var s := await _stage([w], FLOOR, Vector2(200, 288))
+	var died := _watch(s)
+	await wait_grounded(s.player)
+	w.fire(null)
+	await frames(4)
+	check(died.is_empty() and s.player.is_active(), "no kill while the disc is still below its place")
+	check(w.disc.live, "live from the frame after the step starts")
+	eq(await _death(died, 120), "hazard", "the risen saw kills")
+	await _free(s)

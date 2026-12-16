@@ -138,7 +138,9 @@ func test_spec_wrong_routes_die() -> void:
 	if n == 0:
 		skip("no spec wrong routes in the selected levels (Batch 01 keeps its table in suite 21)")
 		return
-	runner.timeout_frames = 60 * 30 * n + 60 * 60
+	# Hang guard only: each route plus the solution replayed after it. 45 s per route since Batch 03
+	# (014·5 replays a 27 s ride-the-plates solution after each of its 7 routes).
+	runner.timeout_frames = 60 * 45 * n + 60 * 60
 	for sd in _stages_with_solution():
 		for w: Dictionary in QaSpec.wrong_routes(String(sd.id)):
 			var pair := await _fresh(sd)

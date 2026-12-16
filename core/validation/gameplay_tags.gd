@@ -12,6 +12,8 @@ const STRUCTURE := [
 	"first_contact", "repeat", "disguise", "inversion", "combination", "finale",
 	"direction_reversal", "low_ceiling", "vertical", "two_tier", "visible_hazard",
 	"fake_exit", "multi_trap", "chain", "breather",
+	"wrap",     # Phase 4.3 (reference L15): a wrap-around room (Stage.wrap_room)
+	"switch",   # Phase 4.3 (reference L14 / L15): Nib presses a switch or button that changes the room
 	"tier_exception",   # a trap used below its min tier under the catalog's exception_tier rule
 ]
 

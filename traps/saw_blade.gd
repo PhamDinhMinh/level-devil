@@ -98,6 +98,8 @@ var _phase := 0                      ## 0 hold, 1 wait, 2 act.
 var _t := 0.0
 var _move_speed := 0.0
 var _rise_k := 1.0                   ## 1 = risen.
+var _live_next := false              ## A hidden saw that starts a "rise": made live on the next frame, once its
+                                     ## disc sits below its place (the overlaps then see the lowered disc).
 var _rise_time := 0.0
 var _vy := 0.0
 var _roll_dir := 1.0         ## The running roll step's direction (+1 right, -1 left).
@@ -144,6 +146,7 @@ func _restore() -> void:
 	_phase = 0
 	_t = 0.0
 	_rise_k = 1.0
+	_live_next = false
 	_rad_to = -1.0
 	_regrow = regrow_from > 0.0
 	_regrow_t = 0.0
@@ -171,6 +174,10 @@ func has_patrol() -> bool:
 func _physics_process(delta: float) -> void:
 	if disc == null:
 		return
+	if _live_next:
+		_live_next = false
+		if not removed:
+			disc.set_live(true)
 	var before := disc.position
 	var p := _player()
 	if _await_control:
@@ -253,7 +260,11 @@ func _begin_act(st: Dictionary) -> void:
 	_regrow = false if st.has("radius") else _regrow
 	if st.has("z"):
 		disc.z_index = int(st["z"])
-	if not disc.live and not removed and st.get("show", true):
+	var go_live: bool = not disc.live and not removed and st.get("show", true)
+	if go_live and st.has("rise"):
+		disc.position = pos + Vector2(0, 2.0 * radius_now)   # lowered first: never live at full height
+		_live_next = true
+	elif go_live:
 		disc.set_live(true)
 	if st.has("roll"):
 		_roll_dir = signf(float(st["roll"]))

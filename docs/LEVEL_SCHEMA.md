@@ -67,7 +67,7 @@ There is one vocabulary (`GameplayTags`), so the similarity checker compares lik
 
 - **Trap tags** come from `TrapCatalog`: `floor, drop, proximity, spikes, hidden, exit, relocate, fake, chain, reactive, pit, chase, pressure, ceiling, bait, platform, timed, tell, fake_danger, tutorial`.
 - **Skill tags:** `precision_jump, timing, patience, reading, speed, momentum, backtrack, memory, bait, commit_late, stop_and_look, keep_moving`.
-- **Structure tags:** `first_contact, repeat, disguise, inversion, combination, finale, direction_reversal, low_ceiling, vertical, two_tier, visible_hazard, fake_exit, multi_trap, chain, breather`.
+- **Structure tags:** `first_contact, repeat, disguise, inversion, combination, finale, direction_reversal, low_ceiling, vertical, two_tier, visible_hazard, fake_exit, multi_trap, chain, breather, wrap, switch` (`wrap`, `switch`: Phase 4.3).
 
 ## Validation codes
 

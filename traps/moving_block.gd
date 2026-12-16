@@ -331,8 +331,8 @@ func _set_offset(v: Vector2) -> void:
 	if body == null:
 		return
 	body.position = v
-	if p == null or _hidden:
-		return
+	if p == null or _hidden or not solid:
+		return                      # a non-solid block never pushes, carries or crushes
 	if riding:
 		_carry(p, d)
 	else:
@@ -477,7 +477,10 @@ func _push(p: Player, d: Vector2) -> void:
 func solid_rects() -> Array[Rect2]:
 	if start_hidden or not solid:
 		return []
-	return [Rect2(block_rect.position + position, block_rect.size)]
+	var r := Rect2(block_rect.position + position, block_rect.size)
+	if not r.intersects(Rect2(Vector2.ZERO, Stage.ROOM)):
+		return []          # Phase 4.3: a block that starts outside the room only enters it later (a lift from below)
+	return [r]
 
 
 ## R3: a step with "transient": true is a stop the block only passes (a pillar that rises, pushes and
