@@ -1,0 +1,1429 @@
+{
+ "level": 13,
+ "generated_by": "tools/levels/pencil_export.py",
+ "cards": [
+  {
+   "id": "013·1",
+   "title": "Ceiling Hop",
+   "tier": "D4",
+   "line": "R1 jump flips gravity (no jump); no floor under the ledges: falling out of the bottom kills · R2 walk off the start ledge and flip in the air: Nib falls up onto the first ceiling block · R3 gap in the ceiling: a flip under it leaves the room through the top · A1 the second ceiling's last 96 pt retract as Nib walks under them: flip down before its end · A2 teeth pop on the door ledge's front 0.25 s after a landing there: walk on to the door",
+   "stage": 1,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tedabaf5"
+     },
+     {
+      "x": 48.0,
+      "y": 528.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tec8ccb3"
+     },
+     {
+      "x": 240.0,
+      "y": 0.0,
+      "w": 192.0,
+      "h": 48.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te90ab92"
+     },
+     {
+      "x": 432.0,
+      "y": 528.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tea441f6"
+     },
+     {
+      "x": 528.0,
+      "y": 0.0,
+      "w": 288.0,
+      "h": 48.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te858b3d"
+     },
+     {
+      "x": 912.0,
+      "y": 528.0,
+      "w": 288.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te2d90fe"
+     },
+     {
+      "x": 1200.0,
+      "y": 0.0,
+      "w": 96.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te14b853"
+     },
+     {
+      "x": 816.0,
+      "y": 0.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "C2End",
+      "k": "teb57079"
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do5e45ca",
+      "open": false,
+      "x": 1152.0,
+      "y": 528.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 96.0,
+      "y": 528.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 3.82 s (frame 229): fired A1 C2End",
+     "rm": [
+      "teb57079"
+     ],
+     "add": {},
+     "nib": {
+      "p": "fall",
+      "x": 907.0,
+      "y": 386.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 4.42 s (frame 265): fired A2 LandTeeth",
+     "rm": [
+      "teb57079"
+     ],
+     "add": {
+      "spikes": [
+       {
+        "d": "u",
+        "k": "sp1e00be",
+        "n": 4,
+        "x": 912.0,
+        "y": 513.0,
+        "nm": "LandTeeth"
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 1053.5,
+      "y": 528.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 816.0,
+      "y": 48.0,
+      "w": 96.0,
+      "h": 48.0,
+      "t": "A1 C2End"
+     },
+     {
+      "x": 912.0,
+      "y": 480.0,
+      "w": 288.0,
+      "h": 48.0,
+      "t": "A2 LandTeeth"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M108 508 L124.5 508 L140.5 508 L157 508 L173.5 508 L189.5 508 L206 508 L222 463.5 L238.5 437.5 L254.5 394 L271 344 L287 294.5 L303.5 245 L319.5 195 L336 145.5 L352 95.5 L368.5 46 L382.5 28 L385.5 64.5 L402 77.5 L418 108 L434.5 154.5 L450.5 204 L467 254 L483 303.5 L499.5 353.5 L508 403 L508.5 453 L508.5 502.5 L512.5 470 L529 452.5 L545 418 L561.5 369 L577.5 319.5 L594 269.5 L610 220 L626.5 170 L642.5 120.5 L659 70.5 L675.5 28 L691.5 28 L708 28 L724 28 L740.5 28 L756.5 28 L773 28 L789 64.5 L805.5 77.5 L821.5 108 L838 154.5 L854 204 L870.5 254 L886.5 303.5 L903 353.5 L919.5 403 L935.5 453 L952 502.5 L968 508 L984.5 508 L1000.5 508 L1017 508 L1033 508 L1049.5 508 L1065.5 508 L1082 508 L1098 508 L1114.5 508 L1130.5 508",
+      "t": "solution (bot, 5.08 s)",
+      "lx": 76.0,
+      "ly": 418.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: Same flip-off-the-ledge opening and open sky; the ceiling then ends under your feet and the landing bites.",
+    "R1 RETAINED · Jump flips gravity (no jump); no floor under the ledges: falling out of the bottom kills → Flip, @terrain",
+    "R2 RETAINED · Walk off the start ledge and flip in the air: Nib falls up onto the first ceiling block → Flip, @terrain",
+    "R3 RETAINED · Gap in the ceiling: a flip under it leaves the room through the top → @stage.kill_top_y",
+    "A1 ADDED · The second ceiling's last 96 pt retract as Nib walks under them: flip down before its end → C2End",
+    "A2 ADDED · Teeth pop on the door ledge's front 0.25 s after a landing there: walk on to the door → LandTeeth",
+    "Fires on the solution run: A1 C2End 3.42 s → A2 LandTeeth 4.02 s",
+    "Par 9 s · bot clear 5.08 s · deaths expected 3–7 · tier D4",
+    "Wrong (must die, suite 19): walk off the start ledge",
+    "Wrong (must die, suite 19): ride the second ceiling to its end",
+    "Wrong (must die, suite 19): walk off the first ceiling block",
+    "Decision: ENGINE GAP 1 (gravity flip) and 2 (open top): see the file header; the stage cannot be played before them",
+    "Decision: UNKNOWN (phone check §E1): the reference right half (traps, door) was not captured; ours is our own continuation (door ledge 912–1200)",
+    "Decision: UNKNOWN (phone check §E2): repeated flips in the air; the route uses one flip per surface",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l013.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "013·2",
+   "title": "Sliding Sky",
+   "tier": "D5",
+   "line": "R1 floor with five pillars; hanging islands: flip up to an island to pass a pillar, flip down after it · R2 the first flip under I1 starts the sky ceiling sliding right (171 pt/s) until it is gone: the top is open · R3 rising under I2's left part shrinks it to a 48 pt piece at its right end in 0.23 s: miss it and leave through the top · A1 i3 shrinks the same way when Nib rises under it · A2 teeth come down under I4 0.3 s after Nib stands on it: flip down at once",
+   "stage": 2,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tedabaf5"
+     },
+     {
+      "x": 1248.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tef3a640"
+     },
+     {
+      "x": 48.0,
+      "y": 480.0,
+      "w": 1200.0,
+      "h": 240.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te2ef649"
+     },
+     {
+      "x": 96.0,
+      "y": 48.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te3633c4"
+     },
+     {
+      "x": 816.0,
+      "y": 48.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te2d659d"
+     },
+     {
+      "x": 168.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te088f56"
+     },
+     {
+      "x": 408.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te1ed6a0"
+     },
+     {
+      "x": 648.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tefba811"
+     },
+     {
+      "x": 888.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te06d27b"
+     },
+     {
+      "x": 1128.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tefdc49c"
+     },
+     {
+      "x": 144.0,
+      "y": 0.0,
+      "w": 1104.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Sky",
+      "k": "tef4c8e5"
+     },
+     {
+      "x": 336.0,
+      "y": 48.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "I2",
+      "k": "tef3f5fd"
+     },
+     {
+      "x": 576.0,
+      "y": 48.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "I3",
+      "k": "te2e0490"
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do3e9671",
+      "open": false,
+      "x": 1056.0,
+      "y": 480.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 72.0,
+      "y": 480.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 2.02 s (frame 121): fired R2 Sky, R3 I2",
+     "rm": [
+      "tef3f5fd",
+      "tef4c8e5"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 375.8,
+        "y": 0.0,
+        "w": 1104.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Sky",
+        "k": "te40e2c7"
+       },
+       {
+        "x": 432.0,
+        "y": 48.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "I2",
+        "k": "tec2deab"
+       }
+      ]
+     },
+     "nib": {
+      "p": "idle",
+      "x": 396.0,
+      "y": 480.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 5.75 s (frame 345): fired A1 I3, A2 I4Teeth",
+     "rm": [
+      "te2e0490",
+      "tef3f5fd",
+      "tef4c8e5"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 1016.8,
+        "y": 0.0,
+        "w": 1104.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Sky",
+        "k": "teb6a01f"
+       },
+       {
+        "x": 432.0,
+        "y": 48.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "I2",
+        "k": "tec2deab"
+       },
+       {
+        "x": 672.0,
+        "y": 48.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "I3",
+        "k": "tec66957"
+       }
+      ],
+      "spikes": [
+       {
+        "d": "d",
+        "k": "spaceb0c",
+        "n": 6,
+        "x": 816.0,
+        "y": 96.0,
+        "nm": "I4Teeth"
+       }
+      ]
+     },
+     "nib": {
+      "p": "fall",
+      "x": 906.0,
+      "y": 247.5
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 96.0,
+      "y": 96.0,
+      "w": 144.0,
+      "h": 288.0,
+      "t": "R2 Sky"
+     },
+     {
+      "x": 312.0,
+      "y": 192.0,
+      "w": 72.0,
+      "h": 192.0,
+      "t": "R3 I2"
+     },
+     {
+      "x": 552.0,
+      "y": 192.0,
+      "w": 72.0,
+      "h": 192.0,
+      "t": "A1 I3"
+     },
+     {
+      "x": 816.0,
+      "y": 96.0,
+      "w": 144.0,
+      "h": 48.0,
+      "t": "A2 I4Teeth"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M84 460 L100.5 460 L109.5 423.5 L109.5 410.5 L109.5 380 L109.5 333.5 L109.5 284 L109.5 234 L109.5 184.5 L109.5 134.5 L109.5 85 L121.5 76 L138 76 L154 76 L170.5 76 L187 76 L203 76 L219.5 76 L235.5 76 L252 120.5 L268 146.5 L284.5 190 L300.5 240 L317 289.5 L333 339 L349.5 389 L365.5 438.5 L382 460 L396 460 L396 423.5 L396 410.5 L396 380 L396 333.5 L408 284 L424.5 234 L440.5 184.5 L454.5 134.5 L458 85 L470 114 L486.5 131.5 L502.5 166 L519 215 L535 264.5 L551.5 314.5 L567.5 364 L584 414 L595.5 460 L613.5 419 L629.5 397.5 L636 358.5 L640 308.5 L656.5 259 L672.5 209 L686.5 159.5 L689.5 109.5 L689.5 76 L710 120.5 L726.5 146.5 L742.5 190 L759 240 L775 289.5 L791.5 339 L807.5 389 L824 438.5 L838 460 L841 423.5 L841 410.5 L841 380 L841 333.5 L841 284 L841 234 L841 184.5 L841 134.5 L841 85 L853.5 114 L869.5 131.5 L886 166 L902 215 L918.5 264.5 L934.5 314.5 L951 364 L967 414 L983.5 460 L999.5 460 L1016 460 L1032 460",
+      "t": "solution (bot, 6.63 s)",
+      "lx": 52.0,
+      "ly": 370.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: Same sliding sky and shrinking island, a second island that shrinks too and teeth under the last one.",
+    "R1 RETAINED · Floor with five pillars; hanging islands: flip up to an island to pass a pillar, flip down after it → Flip, @terrain",
+    "R2 RETAINED · The first flip under I1 starts the sky ceiling sliding right (171 pt/s) until it is gone: the top is open → Sky, @stage.kill_top_y",
+    "R3 RETAINED · Rising under I2's left part shrinks it to a 48 pt piece at its right end in 0.23 s: miss it and leave through the top → I2",
+    "A1 ADDED · I3 shrinks the same way when Nib rises under it → I3",
+    "A2 ADDED · Teeth come down under I4 0.3 s after Nib stands on it: flip down at once → I4Teeth",
+    "Fires on the solution run: R2 Sky 0.45 s → R3 I2 1.62 s → A1 I3 3.05 s → A2 I4Teeth 5.35 s",
+    "Par 14 s · bot clear 6.63 s · deaths expected 4–9 · tier D5",
+    "Wrong (must die, suite 19): flip under I2's left edge",
+    "Wrong (must die, suite 19): stand on I4",
+    "Decision: ENGINE GAP 1, 2: see the header",
+    "Decision: UNKNOWN (phone check §E1): the door was never seen (the owner skipped S2) → ours on the floor between P4 and P5; P5 kept as a plain pillar (no flip from I4 clears it)",
+    "Decision: UNKNOWN (phone check §E5): do I3 / I4 shrink, how far the sky slides; ours slides out of the room",
+    "Decision: naive_dies off: a Nib who only holds right stops at P1 (no jump in this level) and lives; every flip route is tested by the wrong routes",
+    "Decision: Sky speed 171 pt/s as measured (our walk 244 = the reference 243). Sky trigger: 0.2 s after Nib is airborne under I1 (measured 0.17–0.43 s after leaving the floor)",
+    "Decision: Proportions: pillars 48 × 96 (ref 46 × 94), islands 144 → 48 (ref 140 → 46), on the 48 pt module",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l013.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "013·3",
+   "title": "Stepping Islands",
+   "tier": "D4",
+   "line": "R1 no floor, no ceiling: platforms and islands alternate, each reached by a flip · R2 walking off the start ledge without a flip falls out of the bottom · A1 platform 2 falls 0.35 s after Nib lands on it: flip up at once · A2 island 3 slides 96 pt right as Nib rises toward it",
+   "stage": 3,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tedabaf5"
+     },
+     {
+      "x": 48.0,
+      "y": 528.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te32bcce"
+     },
+     {
+      "x": 240.0,
+      "y": 576.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tefbd814"
+     },
+     {
+      "x": 96.0,
+      "y": 48.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te3633c4"
+     },
+     {
+      "x": 384.0,
+      "y": 48.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted5e8ee"
+     },
+     {
+      "x": 1056.0,
+      "y": 576.0,
+      "w": 192.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te07ebff"
+     },
+     {
+      "x": 1248.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tef3a640"
+     },
+     {
+      "x": 576.0,
+      "y": 576.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "P2",
+      "k": "tead07cf"
+     },
+     {
+      "x": 768.0,
+      "y": 48.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "I3",
+      "k": "teb3a5fc"
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "dofbc0b7",
+      "open": false,
+      "x": 1176.0,
+      "y": 576.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 72.0,
+      "y": 528.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 4.03 s (frame 242): fired A1 P2, A2 I3",
+     "rm": [
+      "tead07cf",
+      "teb3a5fc"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 576.0,
+        "y": 576.9,
+        "w": 144.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "P2",
+        "k": "te5c4cda"
+       },
+       {
+        "x": 864.0,
+        "y": 48.0,
+        "w": 144.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "I3",
+        "k": "te6291b6"
+       }
+      ]
+     },
+     "nib": {
+      "p": "jump",
+      "x": 798.5,
+      "y": 350.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 4.03 s (frame 242): no new trap",
+     "rm": [
+      "tead07cf",
+      "teb3a5fc"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 576.0,
+        "y": 576.9,
+        "w": 144.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "P2",
+        "k": "te5c4cda"
+       },
+       {
+        "x": 864.0,
+        "y": 48.0,
+        "w": 144.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "I3",
+        "k": "te6291b6"
+       }
+      ]
+     },
+     "nib": {
+      "p": "jump",
+      "x": 798.5,
+      "y": 350.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 576.0,
+      "y": 552.0,
+      "w": 144.0,
+      "h": 24.0,
+      "t": "A1 P2"
+     },
+     {
+      "x": 720.0,
+      "y": 192.0,
+      "w": 48.0,
+      "h": 384.0,
+      "t": "A2 I3"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M84 508 L100.5 508 L109.5 467 L109.5 445.5 L109.5 406.5 L109.5 356.5 L109.5 307 L109.5 257 L109.5 207.5 L109.5 157.5 L109.5 108 L113.5 76 L130 76 L146 76 L162.5 76 L178.5 76 L195 76 L211 112.5 L227.5 125.5 L243.5 156 L260 202.5 L276 252 L292.5 302 L309 351.5 L325 401.5 L334 451 L334 501 L334 550.5 L346.5 518 L362.5 500.5 L379 466 L395 417 L411.5 367.5 L427.5 317.5 L444 268 L460 218 L476.5 168.5 L492 118.5 L497.5 76 L514 76 L530 76 L546.5 117 L562.5 138.5 L579 177.5 L595 227.5 L611.5 277 L628 327 L644 376.5 L660.5 426.5 L676.5 476 L693 526 L709 556 L725.5 515 L741.5 493.5 L758 454.5 L774 404.5 L790.5 355 L806.5 305 L823 255.5 L839 205.5 L855.5 156 L872 106 L888 76 L904.5 76 L920.5 76 L937 76 L953 76 L969.5 112.5 L985.5 125.5 L1002 156 L1018 202.5 L1034.5 252 L1050.5 302 L1067 351.5 L1083 401.5 L1099.5 451 L1116 501 L1132 550.5 L1148.5 556 L1164.5 556",
+      "t": "solution (bot, 5.85 s)",
+      "lx": 52.0,
+      "ly": 418.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: Same open room of flips; a platform gives way and an island moves.",
+    "R1 RETAINED · No floor, no ceiling: platforms and islands alternate, each reached by a flip → Flip, @terrain, @stage.kill_top_y",
+    "R2 RETAINED · Walking off the start ledge without a flip falls out of the bottom → @terrain",
+    "A1 ADDED · Platform 2 falls 0.35 s after Nib lands on it: flip up at once → P2",
+    "A2 ADDED · Island 3 slides 96 pt right as Nib rises toward it → I3",
+    "Fires on the solution run: A1 P2 3.63 s → A2 I3 3.70 s",
+    "Par 12 s · bot clear 5.85 s · deaths expected 3–7 · tier D4",
+    "Wrong (must die, suite 19): walk off the start ledge",
+    "Wrong (must die, suite 19): stand on platform 2",
+    "Wrong (must die, suite 19): aim at island 3's first place",
+    "Decision: ENGINE GAP 1, 2: see the header",
+    "Decision: UNKNOWN (phone check §E1): the reference right half (traps, door) was not captured; ours from x 576",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l013.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "013·4",
+   "title": "Flip Block",
+   "tier": "D5",
+   "line": "R1 ceiling blocks with open gaps (a flip under a gap leaves the room), bars over an open bottom; spawn low on the lower bar · R2 a spiked block in a vertical lane falls with the gravity (≈ 900 pt/s): out of the bottom after a flip down, up to its dock under a ceiling block after a flip up (in the room 0.5 s later) · A1 a second lane and spiked block on the way to the door",
+   "stage": 4,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tedabaf5"
+     },
+     {
+      "x": 1248.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tef3a640"
+     },
+     {
+      "x": 48.0,
+      "y": 672.0,
+      "w": 336.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tef064fc"
+     },
+     {
+      "x": 432.0,
+      "y": 672.0,
+      "w": 336.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te91db54"
+     },
+     {
+      "x": 816.0,
+      "y": 672.0,
+      "w": 432.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te6164ca"
+     },
+     {
+      "x": 336.0,
+      "y": 0.0,
+      "w": 336.0,
+      "h": 48.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te5b179d"
+     },
+     {
+      "x": 720.0,
+      "y": 0.0,
+      "w": 336.0,
+      "h": 48.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te46abea"
+     }
+    ],
+    "spikes": [
+     {
+      "d": "d",
+      "k": "sp496fd5",
+      "n": 2,
+      "x": 384.0,
+      "y": 1218.0,
+      "nm": "FlipBlock"
+     },
+     {
+      "d": "d",
+      "k": "sp3d4830",
+      "n": 2,
+      "x": 768.0,
+      "y": 1218.0,
+      "nm": "FlipBlock2"
+     },
+     {
+      "d": "u",
+      "k": "sp3ca627",
+      "n": 2,
+      "x": 384.0,
+      "y": 1158.0,
+      "nm": "FlipBlock"
+     },
+     {
+      "d": "u",
+      "k": "sp0795c5",
+      "n": 2,
+      "x": 768.0,
+      "y": 1158.0,
+      "nm": "FlipBlock2"
+     }
+    ],
+    "blocks": [
+     {
+      "h": 48.0,
+      "k": "ble0a10e",
+      "n": "FlipBlock",
+      "w": 48.0,
+      "x": 384.0,
+      "y": 1170.0
+     },
+     {
+      "h": 48.0,
+      "k": "bl185ec7",
+      "n": "FlipBlock2",
+      "w": 48.0,
+      "x": 768.0,
+      "y": 1170.0
+     }
+    ],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do929f9d",
+      "open": false,
+      "x": 1176.0,
+      "y": 672.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 96.0,
+      "y": 672.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 1.57 s (frame 94): fired R2 FlipBlock, A1 FlipBlock2",
+     "rm": [
+      "bl185ec7",
+      "ble0a10e",
+      "sp0795c5",
+      "sp3ca627",
+      "sp3d4830",
+      "sp496fd5"
+     ],
+     "add": {
+      "spikes": [
+       {
+        "d": "d",
+        "k": "sp6a22b2",
+        "n": 2,
+        "x": 384.0,
+        "y": 858.0,
+        "nm": "FlipBlock"
+       },
+       {
+        "d": "d",
+        "k": "spa05d98",
+        "n": 2,
+        "x": 768.0,
+        "y": 858.0,
+        "nm": "FlipBlock2"
+       },
+       {
+        "d": "u",
+        "k": "sp56eb24",
+        "n": 2,
+        "x": 384.0,
+        "y": 798.0,
+        "nm": "FlipBlock"
+       },
+       {
+        "d": "u",
+        "k": "sp6e44ff",
+        "n": 2,
+        "x": 768.0,
+        "y": 798.0,
+        "nm": "FlipBlock2"
+       }
+      ],
+      "blocks": [
+       {
+        "h": 48.0,
+        "k": "bl97d2dc",
+        "n": "FlipBlock",
+        "w": 48.0,
+        "x": 384.0,
+        "y": 810.0
+       },
+       {
+        "h": 48.0,
+        "k": "bl3370d2",
+        "n": "FlipBlock2",
+        "w": 48.0,
+        "x": 768.0,
+        "y": 810.0
+       }
+      ]
+     },
+     "nib": {
+      "p": "jump",
+      "x": 474.0,
+      "y": 409.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 1.57 s (frame 94): no new trap",
+     "rm": [
+      "bl185ec7",
+      "ble0a10e",
+      "sp0795c5",
+      "sp3ca627",
+      "sp3d4830",
+      "sp496fd5"
+     ],
+     "add": {
+      "spikes": [
+       {
+        "d": "d",
+        "k": "sp6a22b2",
+        "n": 2,
+        "x": 384.0,
+        "y": 858.0,
+        "nm": "FlipBlock"
+       },
+       {
+        "d": "d",
+        "k": "spa05d98",
+        "n": 2,
+        "x": 768.0,
+        "y": 858.0,
+        "nm": "FlipBlock2"
+       },
+       {
+        "d": "u",
+        "k": "sp56eb24",
+        "n": 2,
+        "x": 384.0,
+        "y": 798.0,
+        "nm": "FlipBlock"
+       },
+       {
+        "d": "u",
+        "k": "sp6e44ff",
+        "n": 2,
+        "x": 768.0,
+        "y": 798.0,
+        "nm": "FlipBlock2"
+       }
+      ],
+      "blocks": [
+       {
+        "h": 48.0,
+        "k": "bl97d2dc",
+        "n": "FlipBlock",
+        "w": 48.0,
+        "x": 384.0,
+        "y": 810.0
+       },
+       {
+        "h": 48.0,
+        "k": "bl3370d2",
+        "n": "FlipBlock2",
+        "w": 48.0,
+        "x": 768.0,
+        "y": 810.0
+       }
+      ]
+     },
+     "nib": {
+      "p": "jump",
+      "x": 474.0,
+      "y": 409.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [],
+    "sol": [
+     {
+      "g": "M108 652 L124.5 652 L140.5 652 L157 652 L173.5 652 L189.5 652 L206 652 L222 652 L238.5 652 L254.5 652 L271 652 L287 652 L303.5 652 L319.5 652 L336 652 L352 652 L368.5 652 L384.5 614 L401 596.5 L417.5 562 L433.5 513 L450 463.5 L466 413.5 L482.5 364 L498.5 314 L515 264.5 L531 214.5 L547.5 165 L563.5 115 L580 65.5 L596 28 L580 28 L563.5 28 L552 28 L550.5 66 L550.5 83.5 L550.5 118 L550.5 167 L550.5 216.5 L550.5 266.5 L550.5 316 L550.5 366 L550.5 415.5 L550.5 465.5 L550.5 515 L550.5 565 L550.5 614.5 L550.5 652 L567 652 L583 652 L599.5 652 L615.5 652 L632 652 L648 652 L664.5 652 L680.5 652 L697 652 L713 652 L729.5 652 L746 652 L762 652 L778.5 607.5 L794.5 581.5 L811 538 L827 488 L843.5 438.5 L859.5 389 L876 339 L892 289.5 L908.5 239.5 L924.5 190 L941 140 L957 90.5 L973.5 40.5 L990 28 L1006 28 L1022.5 72.5 L1038.5 98.5 L1055 142 L1071 192 L1087.5 241.5 L1103.5 291 L1120 341 L1136 390.5 L1152.5 440.5 L1168.5 490 L1185 540 L1201 589.5 L1217.5 639.5 L1217.5 652 L1201 652",
+      "t": "solution (bot, 6.43 s)",
+      "lx": 76.0,
+      "ly": 562.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 384.0,
+      "y": 1136.0,
+      "t": "R2 FlipBlock"
+     },
+     {
+      "x": 768.0,
+      "y": 1136.0,
+      "t": "A1 FlipBlock2"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: Same gravity-bound spiked block and open sky, plus a second lane on the way to the door.",
+    "R1 RETAINED · Ceiling blocks with open gaps (a flip under a gap leaves the room), bars over an open bottom; spawn low on the lower bar → Flip, @terrain, @stage.kill_top_y, @spawn",
+    "R2 RETAINED · A spiked block in a vertical lane falls with the gravity (≈ 900 pt/s): out of the bottom after a flip down, up to its dock under a ceiling block after a flip up (in the room 0.5 s later) → FlipBlock",
+    "A1 ADDED · A second lane and spiked block on the way to the door → FlipBlock2",
+    "Fires on the solution run: R2 FlipBlock 1.17 s → A1 FlipBlock2 1.17 s",
+    "Par 12 s · bot clear 6.43 s · deaths expected 5–12 · tier D5",
+    "Wrong (must die, suite 19): walk into the lane",
+    "Wrong (must die, suite 19): flip up under the open sky",
+    "Wrong (must die, suite 19): cross the lane late, under the dock",
+    "Decision: ENGINE (gap 3 done): moving_block follow_gravity / gravity_speed / rest_top / rest_bottom + spiked teeth",
+    "Decision: UNKNOWN (phone check §E1): door and right half (the owner skipped S4) → ours on the lower right bar",
+    "Decision: UNKNOWN (phone check §E4): does the block kill on its sides (ours: solid sides, teeth top and bottom), its state at a life start (ours: falls to its bottom rest), the wall nub (not built)",
+    "Decision: Rest depth: 0.5 s at 900 pt/s below the room (the lower end of the measured 0.5–0.9 s entry delay)",
+    "Decision: Full-height room (spawn feet 672) as the reference (spawn feet ≈ 669): main_floor_y 672",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l013.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "013·5",
+   "title": "Saw Chase",
+   "tier": "D5",
+   "line": "R1 s of corridors (lower → shaft → upper, door upper left); half saws alternate floor / ceiling below, blocks alternate above: flip before each · R2 the shaft roof opens as Nib rises in the shaft: a straight flip leaves the room; steer left onto the corridor ceiling · R3 landing on the upper corridor floor starts a saw (Ø 144, fills the corridor) through the right wall at 1.15 x Nib's walk (281 pt/s; measured 280 vs 243) · R4 passing x 264 heading left opens the floor right of the door into a pit; the saw ends its run in it (measured: it rolled into the pit 103–104 s) · R5 the door is entered in the air (during the last flip down) · A1 a half saw pops out of the shaft floor 0.3 s after Nib lands there: flip at once · A2 the second upper floor block slides 48 pt right as Nib flips over it",
+   "stage": 5,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tedabaf5"
+     },
+     {
+      "x": 1248.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tef3a640"
+     },
+     {
+      "x": 48.0,
+      "y": 0.0,
+      "w": 1056.0,
+      "h": 96.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te194904"
+     },
+     {
+      "x": 48.0,
+      "y": 528.0,
+      "w": 1200.0,
+      "h": 192.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te1ecbfb"
+     },
+     {
+      "x": 48.0,
+      "y": 240.0,
+      "w": 96.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te7e4b70"
+     },
+     {
+      "x": 144.0,
+      "y": 336.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tea999f2"
+     },
+     {
+      "x": 240.0,
+      "y": 240.0,
+      "w": 864.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te5e1dc6"
+     },
+     {
+      "x": 432.0,
+      "y": 96.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tecfdfac"
+     },
+     {
+      "x": 720.0,
+      "y": 96.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te661860"
+     },
+     {
+      "x": 1008.0,
+      "y": 96.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te43b684"
+     },
+     {
+      "x": 288.0,
+      "y": 192.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te7e1498"
+     },
+     {
+      "x": 864.0,
+      "y": 192.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tec3ddea"
+     },
+     {
+      "x": 1104.0,
+      "y": 0.0,
+      "w": 144.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Roof",
+      "k": "te4b07bb"
+     },
+     {
+      "x": 144.0,
+      "y": 240.0,
+      "w": 96.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Pit",
+      "k": "tea43c9e"
+     },
+     {
+      "x": 576.0,
+      "y": 192.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "B2",
+      "k": "te4f01db"
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "doabcf44",
+      "open": false,
+      "x": 120.0,
+      "y": 240.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 96.0,
+      "y": 528.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 5.52 s (frame 331): fired A1 ShaftSaw, R2 Roof, R3/R4 Chase",
+     "rm": [
+      "te4b07bb"
+     ],
+     "add": {},
+     "nib": {
+      "fl": true,
+      "p": "jump",
+      "x": 950.0,
+      "y": 203.5
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 8.98 s (frame 539): fired A2 B2, R4 Pit",
+     "rm": [
+      "te4b07bb",
+      "te4f01db",
+      "tea43c9e"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 624.0,
+        "y": 192.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "B2",
+        "k": "te57377d"
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "run",
+      "x": 173.0,
+      "y": 96.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 1104.0,
+      "y": 288.0,
+      "w": 144.0,
+      "h": 96.0,
+      "t": "R2 Roof"
+     },
+     {
+      "x": 1104.0,
+      "y": 480.0,
+      "w": 144.0,
+      "h": 48.0,
+      "t": "A1 ShaftSaw"
+     },
+     {
+      "x": 912.0,
+      "y": 192.0,
+      "w": 192.0,
+      "h": 48.0,
+      "t": "R3/R4 Chase"
+     },
+     {
+      "x": 240.0,
+      "y": 96.0,
+      "w": 24.0,
+      "h": 144.0,
+      "t": "R4 Pit"
+     },
+     {
+      "x": 624.0,
+      "y": 96.0,
+      "w": 48.0,
+      "h": 96.0,
+      "t": "A2 B2"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M108 508 L124.5 508 L140.5 508 L157 508 L173.5 508 L189.5 508 L206 508 L222 508 L238.5 508 L254.5 508 L271 508 L287 508 L303.5 463.5 L319.5 437.5 L336 394 L352 364 L368.5 364 L384.5 364 L401 364 L417.5 364 L433.5 400.5 L450 413.5 L466 444 L482.5 490.5 L498.5 508 L515 508 L531 508 L547.5 508 L563.5 508 L580 471.5 L596 458.5 L612.5 428 L628.5 381.5 L645 364 L661.5 364 L677.5 364 L694 364 L710 364 L726.5 402 L742.5 419.5 L759 454 L775 503 L791.5 508 L807.5 508 L824 508 L840 508 L856.5 508 L872.5 467 L889 445.5 L905.5 406.5 L921.5 364 L938 364 L954 364 L970.5 364 L986.5 364 L1003 364 L1019 405 L1035.5 426.5 L1051.5 465.5 L1068 508 L1084 508 L1100.5 508 L1116.5 508 L1125.5 467 L1126 445.5 L1126 406.5 L1126 356.5 L1126 307 L1126 257 L1126 207.5 L1113.5 157.5 L1097.5 108 L1081 76 L1068 120.5 L1068 146.5 L1060 190 L1043.5 220 L1027.5 220 L1011 220 L995 220 L978.5 220 L962.5 220 L946 182 L930 164.5 L924 130 L908 81 L891.5 76 L875.5 76 L859 76 L842.5 76 L826.5 76 L810 76 L794 120.5 L780 146.5 L772 190 L755.5 220 L739.5 220 L723 220 L707 220 L690.5 220 L674.5 220 L658 182 L642 164.5 L652 130 L636 81 L619.5 76 L603.5 76 L587 76 L570.5 76 L554.5 76 L538 76 L522 76 L505.5 120.5 L492 146.5 L484 190 L467.5 220 L451.5 220 L435 220 L419 220 L402.5 220 L386.5 220 L370 182 L354 164.5 L348 130 L332 81 L315.5 76 L299.5 76 L283 76 L266.5 76 L250.5 76 L234 76 L218 76 L201.5 76 L185.5 76 L169 112.5 L153 125.5 L136.5 156",
+      "t": "solution (bot, 9.48 s)",
+      "lx": 76.0,
+      "ly": 418.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: The full measured chase room; the shaft floor bites and an upper block moves under the flip.",
+    "R1 RETAINED · S of corridors (lower → shaft → upper, door upper left); half saws alternate floor / ceiling below, blocks alternate above: flip before each → Flip, @terrain, LowF1, LowC1, LowF2, LowC2, LowF3, LowC3",
+    "R2 RETAINED · The shaft roof opens as Nib rises in the shaft: a straight flip leaves the room; steer left onto the corridor ceiling → Roof, @stage.kill_top_y",
+    "R3 RETAINED · Landing on the upper corridor floor starts a saw (Ø 144, fills the corridor) through the right wall at 1.15 x Nib's walk (281 pt/s; measured 280 vs 243) → Chase",
+    "R4 RETAINED · Passing x 264 heading left opens the floor right of the door into a pit; the saw ends its run in it (measured: it rolled into the pit 103–104 s) → Pit, Chase",
+    "R5 RETAINED · The door is entered in the air (during the last flip down) → @exit",
+    "A1 ADDED · A half saw pops out of the shaft floor 0.3 s after Nib lands there: flip at once → ShaftSaw",
+    "A2 ADDED · The second upper floor block slides 48 pt right as Nib flips over it → B2",
+    "Fires on the solution run: A1 ShaftSaw 4.12 s → R2 Roof 4.48 s → R3/R4 Chase 5.12 s → A2 B2 6.87 s → R4 Pit 8.58 s",
+    "Par 18 s · bot clear 9.48 s · deaths expected 4–9 · tier D5",
+    "Wrong (must die, suite 19): walk into the first floor saw",
+    "Wrong (must die, suite 19): wait in the shaft",
+    "Wrong (must die, suite 19): flip straight up the shaft",
+    "Wrong (must die, suite 19): stop in the upper corridor",
+    "Wrong (must die, suite 19): walk to the door on the floor",
+    "Decision: ENGINE GAP 1, 2, 4 done. Saw trigger: zone_require FLOOR (standing on the upper corridor floor; a ceiling walker does not start it)",
+    "Decision: UNKNOWN (phone check §E3): do the small half saws kill (never touched)? Ours kill (saw_blade)",
+    "Decision: UNKNOWN (phone check §E3): saw start on landing or an x line (≈ 1026 pt); pit for a floor walker",
+    "Decision: Saw speed 281 pt/s = the measured 280 (our walk 244 = the reference 243: the same 1.15 x race). Ø 144 in a 144 corridor, roof 144, pit 96 in 0.27 s",
+    "Decision: Door: enter_airborne (the owner entered it while flipping down)",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l013.py: edit the spec (or its \"views\"), never this card."
+   ]
+  }
+ ]
+}
