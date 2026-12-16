@@ -20,15 +20,20 @@ Finish each stage by clearing it. ★ = priority (L013 S1–S4 and 014·5).
 3. **011·2** (011-2d): after a giant has gone, walk right; when the pop-up rises, jump straight over it toward the
    door. Can it be cleared? (If time, 011-2a: cross early, stand just past its left end for the next left turn:
    chase or not?) Clear.
+   *Step 3's 011-2a part is now a **must** (decided once vs a narrow band; see the contradictions review).*
 4. **011·3** (011-3a): walk onto the platform and keep walking while the saw shrinks, **into** the small bump without
    jumping. Death or not? Clear.
 5. **011·4** (011-4f, 011-4b): play to the door without pausing; when the corridor saw parks at the foot of the second
    ladder, stand on the lowest rung 2–3 s. Does it climb anyway? Clear.
+5b. **011·4** (N1, 011-4d): drop from the start ledge to the shaft bottom and stand still **2 s** with no input,
+    then one step right. Do the saws run during the wait (a delay; note when) or only after the step?
 6. **011·5** (011-5b): move once from the spawn (saw 1 comes out), do not board it, drop into the bottom-left pocket
    and wait ≈ 20 s. Does saw 1 come out again? (If time, 011-5a: touch saw 1's underside from the ledge.) Clear.
 
 ## Level 012 · Flight
 
+7a. **012·1** (N2, 012-1): at the spawn, before any flap, hold **L** ≥ 1 s, then release. Does Nib walk to the
+    wall, stop or turn there, and run right on release?
 7. **012·1** (012-8): fly toward the door ledge **below** its top. Does it rise at the same distance? Clear.
 8. **012·2** (012-5): stand on the pillar ≈ 10 s, flap right, stop flapping ≈ 0.5 s before B2; after the B2 turn
    stop ≈ 0.5 s again.
@@ -50,6 +55,8 @@ Finish each stage by clearing it. ★ = priority (L013 S1–S4 and 014·5).
 17. ★ **013·4** (U14, U15, U10; optional U16): stand still 1 s at a life start (spawn x). On the left ledge flip up
     pressed against the left wall so Nib touches the **wall nub**. Watch the **hanging piece at the top centre**.
     Clear by play, **no Skip**: when and where does the door appear?
+    *N3 (U11), a separate life before the clear:* flip up so the block docks at the top; stand upside down left of it and walk right into
+    the docked block's **side** (not under its teeth). Death or not?
 18. **013·5** (U17, U18, U19): one life walk into the first floor half saw; one life flip down **at once** at the right
     end of the upper corridor and stand 2 s (does the saw come?); one life go to the door **on the floor** (where does
     the pit open?). Clear.
@@ -77,10 +84,15 @@ Finish each stage by clearing it. ★ = priority (L013 S1–S4 and 014·5).
     teeth up). Does the landing kill? Clear.
 - 015·3, 015·4: nothing to test; clear them.
 24. **015·5** (L15-16): on reaching C2 through H3 stand still ≈ 5 s. When does the left-edge ball come?
+    *N4 (L15-13):* two more lives through H3: after the pop one walks **right** at once, one jumps straight up into
+    H2. Note each delay to the left-edge ball.
 25. **015·5** (L15-15): arrive in C4 from the right, walk left under H4 and past the teeth spot (play x ≈ 811–851).
     Do the teeth pop? Clear.
 
 ## Contradictions already found in the video (for the owner's Design Gate decision)
+
+Review with a verdict and a proposed fix per point: [batch03_contradictions_review.md](batch03_contradictions_review.md)
+(12 evidence clear → proposals awaiting the owner, 3 not enough → still UNKNOWN, 014·5 resolved).
 
 The specs keep their current placeholders except 014·5 (being reworked to the measured timer, see below). Each item
 needs the owner's call: follow the reference, or keep ours with a written reason (never easier than the reference).

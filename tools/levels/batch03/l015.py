@@ -214,7 +214,7 @@ S3 = {
         pop_spikes("B2Teeth", 672, 480, 4, fire_with=Path("../Plug"), chain_delay=0.1),
         pop_spikes("B3Teeth", 912, 480, 4, fire_with=Path("../Plug"), chain_delay=0.1),
         pop_spikes("B4Teeth", 1152, 480, 2, fire_with=Path("../Plug"), chain_delay=0.1),
-        block("Bar", r(240, 720, 288, 48), [{"to": v(0, -144), "time": 0.22}], trigger_rect=r(288, 528, 144, 192),
+        block("Bar", r(240, 732, 288, 48), [{"to": v(0, -156), "time": 0.22}], trigger_rect=r(288, 528, 144, 192),
               spiked=True, stone=True, crush=True),
         pop_spikes("SafeTeeth", 1200, 480, 2, trigger_rect=r(1152, 432, 144, 48), zone_require="landed",
                    trigger_delay=0.3, armed_by=Path("../Plug")),
@@ -255,7 +255,7 @@ S3 = {
         "block 1's right end, moving left in the air, any height above the blocks",
         "Ours: the door sits under the niche roof with a lip on its right (the reference door is open from above: a "
         "fall from the top onto it would skip the plug; the lip closes that)",
-        "Bar: a spiked moving block 288 wide, hidden below the bottom edge, top at 576 when up (≈ 655 pt/s)",
+        "Bar: a spiked moving block 288 wide, hidden with its teeth below the bottom edge (block top 732, teeth from 720: nothing shows before it fires, VTC), top at 576 when up in the measured 0.22 s (≈ 709 pt/s)",
         "naive_dies off: holding right in the niche stops at the plug and lives; the routes are in the wrong list",
     ],
 }

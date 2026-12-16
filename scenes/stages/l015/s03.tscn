@@ -76,10 +76,10 @@ trap_id = &"l015_s03_b4teeth"
 
 [node name="Bar" type="Node2D" parent="."]
 script = ExtResource("3")
-block_rect = Rect2(240, 720, 288, 48)
+block_rect = Rect2(240, 732, 288, 48)
 stone = true
 steps = Array[Dictionary]([{
-"to": Vector2(0, -144),
+"to": Vector2(0, -156),
 "time": 0.22
 }])
 trigger_rect = Rect2(288, 528, 144, 192)
