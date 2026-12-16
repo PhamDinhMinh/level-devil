@@ -6,6 +6,10 @@ Device: OPPO CPH1933, reference app `com.unept.leveldevil` (map death counter 32
 
 ## L11 (sand / brown) — saw blades
 
+> **Superseded by the measured notes [batch03_l11_measured.md](batch03_l11_measured.md)** (frame tracking,
+> 2026-12-16). The first reading below is kept as the field log; where they differ, the measured notes win
+> (e.g. no distance-based "breathing" in S3, S4 shaft saws swap walls, S5 deaths were falls).
+
 ### S1 · 7 attempts / 6 deaths · Claude
 Flat floor from wall to wall, door at the right end, one small floor saw (half disc ≈ 45 px wide).
 - R1 The saw patrols the floor by itself, from the start and without input: left edge ≈ x 520 ↔ 1000, ≈ 230 px/s

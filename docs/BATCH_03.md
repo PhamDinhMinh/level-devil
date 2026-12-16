@@ -58,4 +58,9 @@ bot, wrong routes, feasibility probes, `CEILING_REACH` → generated Pencil card
 | Step | Start | End | Wall time | Notes |
 |---|---|---|---|---|
 | Phase 4.2.1 closeout (fix 006·4, QA, merge, tag) | 13:5x | 14:08 | — | before Batch 03 |
-| Research L11–L15 (device) | — | — | — | blocked 14:09: phone battery 1 % |
+| Research L11–L15 (device) | 14:09 | — | — | blocked 14:09–14:18: phone battery 1 % |
+| L11 S1–S2 played by Claude (scripted, QaPlay + sync) | 14:18 | 14:35 | 17 min | S1 cleared in 7 tries; S2 10 tries failed → owner |
+| L11 S2–S5 + L12 played by the owner, recorded passively | 14:40 | 15:07 | 27 min | owner clears; Claude sends no input |
+| Pull + first analysis L11 + L12 | 14:57 | 15:20 | 23 min | 10 min of capture ≈ 9 GB raw; pull via on-phone gzip (≈ 6 min) |
+| Owner decision: research by owner play + passive recording | 15:22 | — | — | faster than scripted play |
+| Offline: measured research L11/L12, engine, draft specs | 15:24 | — | — | phone unplugged to charge |
