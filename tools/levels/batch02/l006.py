@@ -318,6 +318,12 @@ STAGES = [
                                                  "grounded", "dir r", "to 760", "dir 0", "wait 53", "dir r", "jump 22",
                                                  "dir 0", "grounded", "dir r", "to 905", "jump 12", "wait 6", "dir 0",
                                                  "grounded", "wait 60"], ["Lip"]),
+            # Phase 4.2.1 regression (owner 2026-12-16): this route once left Nib alive on the pit corner (970, 576)
+            ("step back onto the Lip from the ledge: the hole kills", ["to 250", "jump 17", "dir 0", "grounded", "wait 12",
+                "dir r", "to 376", "jump 17", "dir 0", "grounded", "wait 12", "dir r", "to 508", "jump 17", "dir 0",
+                "grounded", "wait 12", "dir r", "to 640", "jump 17", "dir 0", "grounded", "dir r", "to 760", "dir 0",
+                "wait 53", "dir r", "jump 22", "dir 0", "grounded", "dir r", "to 900", "hop", "to 980", "dir 0",
+                "wait 300"], ["Lip"]),
         ],
         "why": "The reference's wait on block 4 is a safe pause; ours is a frozen pause under spikes with a short exit "
                "window, and the ledge is not a finish line.",
@@ -326,13 +332,16 @@ STAGES = [
             "Implementation: stones are moving_block hide / hold / wait steps (not disappearing_platform); Hush is a "
             "ceiling sliding_hazard that slides 36 pt down; measured exit window ≈ 11 f (paper 6 f)",
             "Accepted: a full jump from stone 5 clears the lip (the door still hops; a short hop is still caught)",
+            "Owner 2026-12-16 (Phase 4.2.1 fix): stepping back onto the dropped Lip left Nib alive on the pit floor's "
+            "corner (24 pt collider on 1.6 pt of floor past the last tooth's hazard) → the pit floor and its spikes run "
+            "on under the Lip column (x 960–1008, hidden inside the Lip until it drops): the hole kills",
         ],
         "spawn": v(120, 432), "kill_y": KILL_Y, "props": ref_props(432.0),
-        "solids": walls() + [ground(48, 240, 432), ground(288, 672, 576), ground(1008, 240, 432),
+        "solids": walls() + [ground(48, 240, 432), ground(288, 720, 576), ground(1008, 240, 432),
                              r(672, 0, 144, 336)],
         "nodes": [
             start(),
-            spikes_up("Pit", 288, 576, 28),
+            spikes_up("Pit", 288, 576, 30),
             stone(1), stone(2), stone(3), stone(4), stone(5),
             ("trap", "Hush", {"script": "sliding_hazard", "spikes_pos": v(672, 336), "count": 6, "ceiling": True,
                               "start_hidden": True, "offset": v(0, 36), "rise_time": 0.06, "move_time": 0.12,

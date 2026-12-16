@@ -31,7 +31,7 @@ not copied: [BATCH_02_RESEARCH_REPORT.md](BATCH_02_RESEARCH_REPORT.md), [researc
 | 006·1 | Three Ferries | D4 | 9.5 | 1–3 | 8.05 | 8 | 4 | 2 | 5 |
 | 006·2 | Turnstile Row | D5 | 6.0 | 1–3 | 4.85 | – | 4 | 2 | 3 |
 | 006·3 | Stacker | D6 | 13.0 | 2–4 | 11.35 | 8 | 4 | 2 | 2 |
-| 006·4 | Vanishing Bridge | D6 | 8.0 | 2–4 | 6.70 | 11 | 4 | 2 | 5 |
+| 006·4 | Vanishing Bridge | D6 | 8.0 | 2–4 | 6.70 | 11 | 4 | 2 | 6 |
 | 006·5 | Riser | D5 | 7.0 | 1–3 | 6.10 | 7 | 4 | 2 | 4 |
 | 007·1 | Spawners | D4 | 6.0 | 1–3 | 5.23 | 11 | 4 | 2 | 5 |
 | 007·2 | Bait Pit | D6 | 9.0 | 2–4 | 7.03 | 6 | 5 | 2 | 4 |
@@ -433,6 +433,7 @@ Solution: `to 250 · jump 17 · dir 0 · grounded · wait 12 · dir r · to 376 
 | jump during the wait on stone 4 | Hush |
 | wait too long on stone 4 | Hush |
 | short hop onto the lip and stop | Lip |
+| step back onto the Lip from the ledge: the hole kills | Lip |
 
 #### 006·5 · Riser
 
@@ -675,7 +676,7 @@ Solution: `dir l · wait 82 · jump 20 · wait 24 · jump 20 · wait 26 · jump 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-16T13:53:26 · Godot 4.7.2-stable (official) · 403 tests · 10751 checks · 0 failed · 1 skipped · 127.4 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-16T14:05:17 · Godot 4.7.2-stable (official) · 403 tests · 10755 checks · 0 failed · 1 skipped · 114.0 s · scope batch
 
 Device replay (state-based, `qa_app.py play`): 25/25 stages cleared first try, 0 time stretch, avg FPS 58.0–59.7 (device_play_6-10.json, device_play_9_s2-3.json)
 

@@ -158,7 +158,7 @@ The summary prints the time per suite, `PASS · FAIL · SKIP · TIMEOUT · NOT R
 
 ## 11. Mass-production workflow (Phase 4.2.1)
 
-Approved by the owner on 2026-12-16; report: [PHASE_4_2_1_IMPLEMENTATION_REPORT.md](PHASE_4_2_1_IMPLEMENTATION_REPORT.md).
+Approved by the owner on 2026-12-16 and in force from Batch 03 (Level 011+); report: [PHASE_4_2_1_IMPLEMENTATION_REPORT.md](PHASE_4_2_1_IMPLEMENTATION_REPORT.md). Generated-card reference: Pencil scratch frame `f83yk7` (Level 009).
 
 **One source.** The spec `tools/levels/batch0N/lNNN.py` holds the layout, the traps, the solution and, per stage:
 `map` (R/A rows: id, reference text, node names, status), `wrong` (label, bot route, traps that must fire), `why`,
@@ -202,3 +202,6 @@ at the Design Gate. Jump windows are measured by suite 19 (timing windows); the 
 `python3 tools/levels/batch_report.py 11-15 --doc docs/BATCH_03.md` fills the generated sections (overview, R/A mapping,
 routes, evidence, feasibility) from the spec and `tests/output`; `--check` fails when the doc is stale. Research notes,
 decisions and the handoff are hand-written; rules are linked, not repeated. The QA report is written once, at the batch end.
+
+**A fix to an accepted level** (as 006·4, Phase 4.2.1) goes into its spec, adds the failing route to `wrong` as the
+regression, and is proven both ways (the route fails on the old scene, passes on the fix) before the commit.

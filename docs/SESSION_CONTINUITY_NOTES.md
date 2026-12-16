@@ -2,7 +2,8 @@
 
 Written 2026-12-15 so that work can continue on another machine without the chat history or the local Claude
 memory of the office Mac. Everything below was in that local memory; it is now in the repository. The current
-batch state and the resume order are in the **Handoff** section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS.md).
+batch state and the resume order are in the **Handoff** section of the current batch doc: from Batch 03,
+`docs/BATCH_03.md` (one file per batch, Phase 4.2.1). Batch 02 history: [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS.md).
 
 Reply to the owner in **Vietnamese**.
 

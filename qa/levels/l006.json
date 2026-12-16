@@ -605,6 +605,50 @@
      "fires": [
       "Lip"
      ]
+    },
+    {
+     "label": "step back onto the Lip from the ledge: the hole kills",
+     "route": [
+      "to 250",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir r",
+      "to 376",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir r",
+      "to 508",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir r",
+      "to 640",
+      "jump 17",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 760",
+      "dir 0",
+      "wait 53",
+      "dir r",
+      "jump 22",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 900",
+      "hop",
+      "to 980",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Lip"
+     ]
     }
    ],
    "map": [

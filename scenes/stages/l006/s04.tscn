@@ -21,7 +21,7 @@ main_floor_y = 432
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 432, 240, 288), Rect2(288, 576, 672, 144), Rect2(1008, 432, 240, 288), Rect2(672, 0, 144, 336)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 432, 240, 288), Rect2(288, 576, 720, 144), Rect2(1008, 432, 240, 288), Rect2(672, 0, 144, 336)])
 
 [node name="Start" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -30,7 +30,7 @@ trap_id = &"l006_s04_start"
 [node name="Pit" type="Node2D" parent="."]
 position = Vector2(288, 561)
 script = ExtResource("4")
-count = 28
+count = 30
 tall = true
 visual_hazard = true
 

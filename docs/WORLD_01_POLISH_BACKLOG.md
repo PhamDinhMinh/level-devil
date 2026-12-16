@@ -132,6 +132,10 @@ Engine. Level 001–005 is no longer redesigned or made harder. Backlog review a
 | W01-020 | Touch controls (`ui/hud/touch_controls.gd`) | Left / Right / Jump felt off-hand: 16 pt gap, Right 70 px left of the reference, small hit areas; held move lost on Restart; control touches did not confirm retry | P1 | Phase 4.1.1 | Fixed `8854514`, closed 2026-12-15 (suite 28, confirmed by the user on the OPPO) |
 | W01-021 | Touch controls, camera REF (other screens) | Aspects other than 20:9 (16:9, 21:9, 4:3, cutouts) verified by math and layout tests only (suites 25, 28); one phone (OPPO 20:9) used | P2 | Phase 6 (mandatory multi-device QA); a smoke check in Phase 4.5 if a second device is available | Open |
 | W01-022 | Pencil board 50 ↔ Godot | R3 build deviations (R3 report §4: 002·2 pounce, 003·1 delay, 003·4 band, 003·5 hold, 004·1 zone, 004·5 E3, 005·2 / 005·5 grounded strips, 005·3 rows) not confirmed as drawn on board 50 | P3 | Phase 4.5 (Pencil ↔ Godot sync of World 01) | Open |
+| W01-023 | 006·4 Vanishing Bridge | Stepping back onto the dropped Lip left Nib alive on the pit floor's corner (970, 576): Restart-only softlock | **P1** | Phase 4.2.1 (owner, 2026-12-16) | Fixed in Phase 4.2.1, closed 2026-12-16 (pit floor and spikes run on under the Lip; spec wrong route + suite 19) |
+| W01-024 | 006·3, 006·5, 007·1–007·5, 008·3, 009·4 | Feasibility probe "pause-stuck": after a 2 s pause the scripted rest no longer clears (script desync or softlock, not confirmed) | P3 | Check by hand before Phase 4.5; no gameplay change until confirmed | Open (owner, 2026-12-16) |
+| W01-025 | 008·3 Compartments | Validator `CEILING_REACH` (info): the static estimate ignores the hatch that opens the way up | P3 | None: recorded false positive | Closed 2026-12-16 (owner: false positive, no change) |
+| W01-026 | Test runner / engine (technical) | Flaky `14_navigation.test_settings_open_close_100_cycles_no_growth` (object samples −32 … +33 against a ±20 limit); exit leak warnings (2 RIDs, 5 ObjectDB); "Unicode parsing error" printed in `00_project` compile | P3 | Technical backlog; no refactor round now (owner, 2026-12-16) | Open |
 
 ## Items
 
@@ -284,3 +288,27 @@ Engine. Level 001–005 is no longer redesigned or made harder. Backlog review a
   - [ ] Every R2.1 stage that uses one lists it in its R3 risk notes.
   - [ ] Played on the OPPO in R4.
 
+### W01-023 · 006·4 Vanishing Bridge — Lip pocket softlock · P1 (closed)
+
+- **Issue.** After landing on the ledge, walking back onto the dropped Lip dropped Nib onto the pit floor's right corner (970, 576). The 24 pt P-S2 collider stood on 1.6 pt of floor past the last tooth's hazard (inset 3 pt), the 18 pt hurtbox missed it: alive, Restart only.
+- **Fix (Phase 4.2.1, owner 2026-12-16).** The pit floor and the `Pit` spike row run on two modules under the Lip column (x 960–1008, 28 → 30 teeth). They sit inside the Lip until it drops (nothing new to see: VTC); after the drop the hole kills like the rest of the pit. No stage redesign, no trap removed, no easier route.
+- **Acceptance criteria.**
+  - [x] Spec wrong route "step back onto the Lip from the ledge: the hole kills" fails on the old scene and passes on the fix (suite 19 `spec_wrong_routes_die`).
+  - [x] Stepping back to any x 962–1000 dies (cause = hazard) and respawns.
+  - [x] Level 006 scope green; Level 001–010 otherwise byte-identical.
+
+### W01-024 · Feasibility pause-stuck points · P3
+
+- **Issue.** `tools/levels/feasibility_probe.gd` pauses 2 s after each standing step: in 006·3 (8 points), 006·5 (1), 007·1 (2), 007·2 (3), 007·3 (2), 007·4 (1), 007·5 (1), 008·3 (1), 009·4 (1) the scripted rest no longer clears and Nib stays alive. Most are moving-block / spring stages where a fixed script loses sync; a player may simply wait for the next cycle. Data: [BATCH_02.md](BATCH_02.md) §Feasibility.
+- **Fix direction.** Play each point by hand (or a bot route that waits for the next cycle). Only a confirmed softlock becomes a fix item, decided by the owner.
+- **Acceptance criteria.**
+  - [ ] Each point marked "desync" or "softlock" with evidence.
+  - [ ] No gameplay change without the owner's decision.
+
+### W01-026 · Test-runner and engine noise · P3 (technical)
+
+- **Issue.** (1) `14_navigation.test_settings_open_close_100_cycles_no_growth` fails now and then: the object-count samples moved between −32 and +33 from 2026-12-10 to 2026-12-16 against a +20 limit (fails 2026-12-15 +33, 2026-12-16 +24). (2) Exit warnings: 2 CanvasItem RIDs and 5 ObjectDB instances leaked. (3) A "Unicode parsing error … NUL character" line printed during `00_project.test_all_scripts_compile` (the test passes).
+- **Fix direction.** No refactor round now. When the runner is next touched: measure the settings cycle after a warm-up cycle, find the file that prints the Unicode error, recheck the exit warnings on each Godot update (see W01-009).
+- **Acceptance criteria.**
+  - [ ] The settings cycle test is stable over 10 full runs.
+  - [ ] The Unicode line is explained or gone.

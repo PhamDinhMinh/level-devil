@@ -150,10 +150,31 @@ From M4:
   crosses the pit, so no trap is skipped; the scripted wait is just slack.
 - No real shortcut was found in any level.
 
-## 8. Review Gate: what the owner decides
+## 8. Review Gate: owner decisions (2026-12-16) and closeout
 
-1. Accept M1–M4 and merge `feat/mass-production-optimization` into `main`.
-2. Press Cmd+S in Pencil, so the scratch frame `f83yk7` (generated Level 009 cards) can be committed on its own, or
-   ask for it to be deleted.
-3. Whether any finding in §7 should become a backlog item (no gameplay change was made).
-4. Start Batch 03 (Level 011–015) with the new workflow.
+The owner accepted M1–M4 on 2026-12-16 and decided:
+
+1. **006·4 softlock: fixed** (the only gameplay change to Level 001–010 in this phase, allowed by the owner). Cause:
+   the 24 pt P-S2 collider stood on 1.6 pt of pit floor past the last tooth's hazard (inset 3 pt); the 18 pt hurtbox
+   missed it. Fix: the pit floor and the `Pit` row run on under the Lip column (x 960–1008, 28 → 30 teeth), hidden
+   inside the Lip until it drops; after the drop the hole kills like the rest of the pit. No redesign, no trap removed,
+   no easier route. Regression: spec wrong route "step back onto the Lip from the ledge: the hole kills" (suite 19)
+   fails on the old scene (`deaths 0`) and passes on the fix; stepping back to any x 962–1000 dies and respawns.
+   Backlog W01-023 (closed).
+2. `CEILING_REACH` on 008·3: recorded false positive, no change (W01-025).
+3. Pause-stuck points: backlog W01-024, no gameplay change until confirmed.
+4. Flaky navigation test, leak and Unicode warnings: technical backlog W01-026, no refactor round.
+5. The scratch frame `f83yk7` stays in Pencil as the reference for the card generator (`.pen` committed on its own).
+
+Closeout results:
+
+| Check | Result |
+|---|---|
+| Targeted QA for the fix (`qa_scope.py level 6`) | GREEN: 135 tests run (268 out of scope), 0 failed, 15.9 s |
+| Regression route before / after the fix | old scene: fails (`deaths 0`); fixed scene: passes (suite 19, 22 checks) |
+| Final full fixed regression (`qa_scope.py batch`) | **GREEN: 403 tests · 0 failed · 114.0 s**, plus `build_batch01 --check 1-10` clean |
+| Level 001–010 changed since `ab7b161` | only `scenes/stages/l006/s04.tscn` (pit floor 672 → 720 pt, `Pit` 28 → 30 teeth) and the 006 QA json (one more wrong route); every other scene and every `.tres` byte-identical |
+| M1–M4 done conditions (§1) | all still hold; `BATCH_02.md --check` passes after the fix |
+| Device | not re-run for this geometry-only fix (headless bot covers it; Batch 03 device QA will include 006 in the regression replay) |
+
+Merged into `main`; tag `phase-4.2.1-complete`.
