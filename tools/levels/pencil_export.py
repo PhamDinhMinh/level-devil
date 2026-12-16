@@ -100,6 +100,8 @@ def room(s):
         nib.pop("sy")
     if not nib.get("fl"):
         nib.pop("fl", None)
+    if not nib.get("gf"):
+        nib.pop("gf", None)
     return {
         "terrain": [{"x": t["x"], "y": t["y"], "w": t["w"], "h": t["h"], "top": t["top"], "bot": t["bot"],
                      "n": t.get("n", "Terrain"), "k": t["k"]} for t in s["terrain"] if t["y"] < 720],
@@ -107,14 +109,15 @@ def room(s):
         "springs": s["springs"], "doors": s["doors"],
         "domes": [{"x": d["x"], "y": d["y"], "w": d["w"], "h": d["h"], "flip": d["flip"], "n": d["n"], "k": d["k"]}
                   for d in s["domes"]],
-        "tiles": s["tiles"], "embers": s["embers"], "nib": nib,
+        "tiles": s["tiles"], "embers": s["embers"], "saws": s.get("saws", []),
+        "oneways": s.get("oneways", []), "nib": nib,
     }
 
 
 def keyed(r):
     """Give every piece a key from its content, so views can be diffed against the Player view."""
     out = dict(r)
-    for k in ("terrain", "spikes", "blocks", "embers", "doors", "springs", "tiles", "domes"):
+    for k in ("terrain", "spikes", "blocks", "embers", "doors", "springs", "tiles", "domes", "saws", "oneways"):
         items = []
         for e in r[k]:
             e = {a: (round(b, 1) if isinstance(b, float) else b) for a, b in e.items()}
@@ -127,7 +130,7 @@ def keyed(r):
 
 
 def anchor(s, name):
-    for kind in ("domes", "blocks", "tiles", "terrain", "springs", "spikes"):
+    for kind in ("domes", "blocks", "tiles", "terrain", "springs", "spikes", "saws"):
         for e in s[kind]:
             if e.get("k") == name:
                 return e["x"], e["y"]
@@ -170,7 +173,7 @@ def build_sp(level, idx, st, snap, spec):
         caps[i] = c
     dev_on = int(views.get("dev_on", 1))
     # the Player view is the base; the other views carry only what differs (R21.merge rm / add by key)
-    kinds = ("terrain", "spikes", "blocks", "embers", "doors", "springs", "tiles", "domes")
+    kinds = ("terrain", "spikes", "blocks", "embers", "doors", "springs", "tiles", "domes", "saws", "oneways")
     rooms = [keyed(room(s)) for s in picked]
     base = {k: rooms[0][k] for k in kinds}
     base_keys = {e["k"] for k in kinds for e in base[k]}

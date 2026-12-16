@@ -105,6 +105,7 @@ S1 = {
     ],
     "why": "Same pillar, swapping door and teeth in its old place; the door's new side bites too, so only a fall "
            "straight into it is safe.",
+    "views": {"frames": [242, 300]},
     "decisions": [
         "naive_dies off: holding right walks off the ledge and wraps forever (an endless fall is not a death); "
         "D3 declared (the reference S1 cost the owner 0 deaths; the estimator reads D1): the A1 teeth make it harder",

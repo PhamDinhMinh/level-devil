@@ -249,6 +249,7 @@ S3 = {
                                            "wait 90"], ["I3"]),
     ],
     "why": "Same open room of flips; a platform gives way and an island moves.",
+    "views": {"frames": [236, 290]},
     "decisions": [
         "ENGINE GAP 1, 2: see the header",
         "UNKNOWN (phone check §E1): the reference right half (traps, door) was not captured; ours from x 576",
@@ -305,6 +306,7 @@ S4 = {
                                                  "grounded", "dir r", "wait 60"], ["FlipBlock"]),
     ],
     "why": "Same gravity-bound spiked block and open sky, plus a second lane on the way to the door.",
+    "views": {"frames": [110, 240]},
     "decisions": [
         "ENGINE (gap 3 done): moving_block follow_gravity / gravity_speed / rest_top / rest_bottom + spiked teeth",
         "UNKNOWN (phone check §E1): door and right half (the owner skipped S4) → ours on the lower right bar",

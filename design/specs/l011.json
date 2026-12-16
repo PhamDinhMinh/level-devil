@@ -56,7 +56,18 @@
     ],
     "springs": [],
     "tiles": [],
-    "domes": []
+    "domes": [],
+    "saws": [
+     {
+      "b": true,
+      "k": "sa44a68b",
+      "r": 25.0,
+      "x": 713.5,
+      "y": 528.0,
+      "n": "Saw"
+     }
+    ],
+    "oneways": []
    },
    "states": [
     {
@@ -73,8 +84,21 @@
     {
      "name": "Triggered view",
      "cap": "2 · 2.37 s (frame 142): fired R1/R2/R3 Saw",
-     "rm": [],
-     "add": {},
+     "rm": [
+      "sa44a68b"
+     ],
+     "add": {
+      "saws": [
+       {
+        "b": true,
+        "k": "sa27c4eb",
+        "r": 25.0,
+        "x": 692.5,
+        "y": 528.0,
+        "n": "Saw"
+       }
+      ]
+     },
      "nib": {
       "p": "run",
       "x": 769.5,
@@ -84,8 +108,29 @@
     {
      "name": "Late view",
      "cap": "3 · 3.50 s (frame 210): fired A1 PopUp",
-     "rm": [],
-     "add": {},
+     "rm": [
+      "sa44a68b"
+     ],
+     "add": {
+      "saws": [
+       {
+        "b": true,
+        "k": "sa179a9c",
+        "r": 50.0,
+        "x": 897.5,
+        "y": 528.0,
+        "n": "Saw"
+       },
+       {
+        "b": false,
+        "k": "sa47c127",
+        "r": 25.0,
+        "x": 1030.0,
+        "y": 528.0,
+        "n": "PopUp"
+       }
+      ]
+     },
      "nib": {
       "p": "fall",
       "x": 1046.0,
@@ -112,7 +157,23 @@
       "ly": 418.0
      }
     ],
-    "labels": []
+    "labels": [
+     {
+      "x": 713.5,
+      "y": 494.0,
+      "t": "R1 Saw"
+     },
+     {
+      "x": 713.5,
+      "y": 494.0,
+      "t": "R2 Saw"
+     },
+     {
+      "x": 713.5,
+      "y": 494.0,
+      "t": "R3 Saw"
+     }
+    ]
    },
    "notes": [
     "Why harder: The reference race to the door is a straight run; ours puts a pop-up jump inside it.",
@@ -185,7 +246,18 @@
     ],
     "springs": [],
     "tiles": [],
-    "domes": []
+    "domes": [],
+    "saws": [
+     {
+      "b": true,
+      "k": "sa08405d",
+      "r": 24.0,
+      "x": 409.5,
+      "y": 528.0,
+      "n": "Saw"
+     }
+    ],
+    "oneways": []
    },
    "states": [
     {
@@ -202,8 +274,29 @@
     {
      "name": "Triggered view",
      "cap": "2 · 2.32 s (frame 139): fired A1 Roller",
-     "rm": [],
-     "add": {},
+     "rm": [
+      "sa08405d"
+     ],
+     "add": {
+      "saws": [
+       {
+        "b": true,
+        "k": "sa54728f",
+        "r": 24.0,
+        "x": 464.5,
+        "y": 528.0,
+        "n": "Saw"
+       },
+       {
+        "b": false,
+        "k": "sa9f6de3",
+        "r": 24.0,
+        "x": 790.5,
+        "y": 528.0,
+        "n": "Roller"
+       }
+      ]
+     },
      "nib": {
       "p": "jump",
       "x": 664.5,
@@ -213,8 +306,29 @@
     {
      "name": "Late view",
      "cap": "3 · 3.08 s (frame 185): fired R1/R2/R3 Saw",
-     "rm": [],
-     "add": {},
+     "rm": [
+      "sa08405d"
+     ],
+     "add": {
+      "saws": [
+       {
+        "b": true,
+        "k": "sa926754",
+        "r": 24.0,
+        "x": 386.0,
+        "y": 528.0,
+        "n": "Saw"
+       },
+       {
+        "b": false,
+        "k": "sa9def0a",
+        "r": 24.0,
+        "x": 621.5,
+        "y": 528.0,
+        "n": "Roller"
+       }
+      ]
+     },
      "nib": {
       "p": "run",
       "x": 851.5,
@@ -248,7 +362,23 @@
       "ly": 418.0
      }
     ],
-    "labels": []
+    "labels": [
+     {
+      "x": 409.5,
+      "y": 494.0,
+      "t": "R1 Saw"
+     },
+     {
+      "x": 409.5,
+      "y": 494.0,
+      "t": "R2 Saw"
+     },
+     {
+      "x": 409.5,
+      "y": 494.0,
+      "t": "R3 Saw"
+     }
+    ]
    },
    "notes": [
     "Why harder: The reference has one saw and a free run to the door; ours sends a second saw at Nib on that run, and any pause there lets the first saw's next left turn start the chase.",
@@ -364,7 +494,18 @@
      }
     ],
     "tiles": [],
-    "domes": []
+    "domes": [],
+    "saws": [
+     {
+      "b": true,
+      "k": "sacfcac2",
+      "r": 24.0,
+      "x": 648.0,
+      "y": 336.0,
+      "n": "Saw"
+     }
+    ],
+    "oneways": []
    },
    "states": [
     {
@@ -381,8 +522,21 @@
     {
      "name": "Triggered view",
      "cap": "2 · 1.90 s (frame 114): fired R1/R2/R4/R5 Saw",
-     "rm": [],
-     "add": {},
+     "rm": [
+      "sacfcac2"
+     ],
+     "add": {
+      "saws": [
+       {
+        "b": true,
+        "k": "saaa6698",
+        "r": 33.0,
+        "x": 648.0,
+        "y": 336.0,
+        "n": "Saw"
+       }
+      ]
+     },
      "nib": {
       "p": "run",
       "x": 583.5,
@@ -393,6 +547,7 @@
      "name": "Late view",
      "cap": "3 · 4.30 s (frame 258): fired A1 PopUp",
      "rm": [
+      "sacfcac2",
       "speff668"
      ],
      "add": {
@@ -403,6 +558,24 @@
         "pressed": true,
         "x": 1068.0,
         "y": 480.0
+       }
+      ],
+      "saws": [
+       {
+        "b": true,
+        "k": "sa4468b4",
+        "r": 174.0,
+        "x": 648.0,
+        "y": 336.0,
+        "n": "Saw"
+       },
+       {
+        "b": false,
+        "k": "sa482bc2",
+        "r": 36.0,
+        "x": 1138.0,
+        "y": 336.0,
+        "n": "PopUp"
        }
       ]
      },
@@ -601,7 +774,91 @@
     ],
     "springs": [],
     "tiles": [],
-    "domes": []
+    "domes": [],
+    "saws": [
+     {
+      "b": true,
+      "k": "sa4b7874",
+      "r": 38.0,
+      "x": 192.0,
+      "y": 480.0,
+      "n": "SawA"
+     },
+     {
+      "b": true,
+      "k": "sad96732",
+      "r": 38.0,
+      "x": 288.0,
+      "y": 230.0,
+      "n": "SawB"
+     }
+    ],
+    "oneways": [
+     {
+      "h": 12.0,
+      "k": "ond3bfd9",
+      "w": 72.0,
+      "x": 720.0,
+      "y": 528.0,
+      "n": "R2a"
+     },
+     {
+      "h": 12.0,
+      "k": "on63802c",
+      "w": 72.0,
+      "x": 720.0,
+      "y": 480.0,
+      "n": "R2b"
+     },
+     {
+      "h": 12.0,
+      "k": "on43d25f",
+      "w": 72.0,
+      "x": 720.0,
+      "y": 432.0,
+      "n": "R2c"
+     },
+     {
+      "h": 12.0,
+      "k": "on91f1d3",
+      "w": 72.0,
+      "x": 720.0,
+      "y": 384.0,
+      "n": "R2d"
+     },
+     {
+      "h": 12.0,
+      "k": "one9a57f",
+      "w": 72.0,
+      "x": 336.0,
+      "y": 336.0,
+      "n": "R1a"
+     },
+     {
+      "h": 12.0,
+      "k": "on7c1fbc",
+      "w": 72.0,
+      "x": 336.0,
+      "y": 288.0,
+      "n": "R1b"
+     },
+     {
+      "h": 12.0,
+      "k": "on079a19",
+      "w": 72.0,
+      "x": 336.0,
+      "y": 240.0,
+      "n": "R1c"
+     },
+     {
+      "h": 12.0,
+      "k": "on98f40f",
+      "w": 72.0,
+      "x": 336.0,
+      "y": 192.0,
+      "n": "R1d"
+     }
+    ]
    },
    "states": [
     {
@@ -618,8 +875,22 @@
     {
      "name": "Triggered view",
      "cap": "2 · 6.95 s (frame 417): fired R1/R2/R3 SawB, R1/R2 SawA, A1 MidSaw",
-     "rm": [],
-     "add": {},
+     "rm": [
+      "sa4b7874",
+      "sad96732"
+     ],
+     "add": {
+      "saws": [
+       {
+        "b": true,
+        "k": "sa8224d0",
+        "r": 37.0,
+        "x": 560.0,
+        "y": 384.0,
+        "n": "MidSaw"
+       }
+      ]
+     },
      "nib": {
       "fl": true,
       "p": "run",
@@ -630,8 +901,38 @@
     {
      "name": "Late view",
      "cap": "3 · 12.22 s (frame 733): fired R4 Peek, R5 RoomPop",
-     "rm": [],
-     "add": {},
+     "rm": [
+      "sa4b7874",
+      "sad96732"
+     ],
+     "add": {
+      "saws": [
+       {
+        "b": true,
+        "k": "sadfbc97",
+        "r": 37.0,
+        "x": 360.0,
+        "y": 384.0,
+        "n": "MidSaw"
+       },
+       {
+        "b": true,
+        "k": "sa138e54",
+        "r": 37.0,
+        "x": 816.0,
+        "y": 240.0,
+        "n": "Peek"
+       },
+       {
+        "b": false,
+        "k": "sa07183a",
+        "r": 25.0,
+        "x": 958.0,
+        "y": 576.0,
+        "n": "RoomPop"
+       }
+      ]
+     },
      "nib": {
       "p": "fall",
       "x": 994.5,
@@ -845,7 +1146,9 @@
     ],
     "springs": [],
     "tiles": [],
-    "domes": []
+    "domes": [],
+    "saws": [],
+    "oneways": []
    },
    "states": [
     {
@@ -863,7 +1166,26 @@
      "name": "Triggered view",
      "cap": "2 · 3.17 s (frame 190): fired R2 Start, R2 Saw1, R3 Saw2",
      "rm": [],
-     "add": {},
+     "add": {
+      "saws": [
+       {
+        "b": true,
+        "k": "sa7776b5",
+        "r": 50.0,
+        "x": 458.0,
+        "y": 217.0,
+        "n": "Saw1"
+       },
+       {
+        "b": true,
+        "k": "sacc877f",
+        "r": 50.0,
+        "x": 1194.0,
+        "y": 310.0,
+        "n": "Saw2"
+       }
+      ]
+     },
      "nib": {
       "p": "idle",
       "x": 467.0,
@@ -874,7 +1196,34 @@
      "name": "Late view",
      "cap": "3 · 7.45 s (frame 447): fired R4 Saw3, A1 Saw2b",
      "rm": [],
-     "add": {},
+     "add": {
+      "saws": [
+       {
+        "b": true,
+        "k": "sad9c3d3",
+        "r": 50.0,
+        "x": 827.5,
+        "y": 217.0,
+        "n": "Saw1"
+       },
+       {
+        "b": true,
+        "k": "sa7be473",
+        "r": 50.0,
+        "x": -5.5,
+        "y": 310.0,
+        "n": "Saw2"
+       },
+       {
+        "b": true,
+        "k": "sa268d34",
+        "r": 45.0,
+        "x": 255.0,
+        "y": 595.0,
+        "n": "Saw3"
+       }
+      ]
+     },
      "nib": {
       "p": "idle",
       "x": 1085.5,

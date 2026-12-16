@@ -108,6 +108,8 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 	var domes: Array = []
 	var tiles: Array = []
 	var embers: Array = []
+	var saws: Array = []
+	var oneways: Array = []
 	var stack: Array[Node] = [_stage]
 	while not stack.is_empty():
 		var n: Node = stack.pop_back()
@@ -137,6 +139,8 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 				spikes.append({"r": r, "d": _spike_dir(sp), "k": key})
 			elif path.begins_with("spring"):
 				springs.append({"x": r.position.x, "y": r.end.y, "pressed": "compressed" in path, "n": key, "k": key})
+			elif path.begins_with("one_way"):
+				oneways.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "k": key})
 			elif path.begins_with("door"):
 				doors.append({"x": r.get_center().x, "y": r.end.y, "open": "open" in path,
 					"fake": owner_trap is FakeExit, "k": key})
@@ -151,6 +155,12 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 				var o := _local(tp.tile).origin
 				tiles.append({"x": tp.tile_rect.position.x + o.x, "y": tp.tile_rect.position.y + o.y,
 					"w": tp.tile_rect.size.x, "h": tp.tile_rect.size.y, "n": key, "k": key})
+		elif n is SawDisc:
+			var sd := n as SawDisc
+			if sd.live:
+				var o := _local(sd).origin
+				saws.append({"x": snappedf(o.x, 0.5), "y": snappedf(o.y, 0.5), "r": snappedf(sd.r, 0.5), "k": key,
+					"b": sd.z_index <= 0})   # behind the terrain (half discs in a floor or wall)
 		elif n is Pickup:
 			var pk := n as Pickup
 			var o := _local(pk).origin
@@ -169,10 +179,10 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 		pose = "run"
 	var nib := {"x": snappedf(p.global_position.x, 0.5), "y": snappedf(p.global_position.y, 0.5), "p": pose,
 		"sx": snappedf(p.body_scale.x, 0.01), "sy": snappedf(p.body_scale.y, 0.01), "fl": p.facing < 0,
-		"alive": p.is_active()}
+		"alive": p.is_active(), "gf": p.is_flipped()}
 	return {"frame": frame, "why": why, "fired": fired, "terrain": terrain, "blocks": blocks,
 		"spikes": _join_rows(rows), "springs": springs, "doors": doors, "domes": domes, "tiles": tiles,
-		"embers": embers, "nib": nib}
+		"embers": embers, "saws": saws, "oneways": oneways, "nib": nib}
 
 
 ## The stage child a node belongs to ("PitSp" for a tooth sprite of a static Spikes row).

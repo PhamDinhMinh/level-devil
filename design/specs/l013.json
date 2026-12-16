@@ -106,7 +106,9 @@
     ],
     "springs": [],
     "tiles": [],
-    "domes": []
+    "domes": [],
+    "saws": [],
+    "oneways": []
    },
    "states": [
     {
@@ -358,7 +360,9 @@
     ],
     "springs": [],
     "tiles": [],
-    "domes": []
+    "domes": [],
+    "saws": [],
+    "oneways": []
    },
    "states": [
     {
@@ -644,7 +648,9 @@
     ],
     "springs": [],
     "tiles": [],
-    "domes": []
+    "domes": [],
+    "saws": [],
+    "oneways": []
    },
    "states": [
     {
@@ -660,60 +666,40 @@
     },
     {
      "name": "Triggered view",
-     "cap": "2 · 4.03 s (frame 242): fired A1 P2, A2 I3",
+     "cap": "2 · 3.93 s (frame 236): fired A1 P2, A2 I3",
      "rm": [
-      "tead07cf",
       "teb3a5fc"
      ],
      "add": {
       "terrain": [
        {
-        "x": 576.0,
-        "y": 576.9,
-        "w": 144.0,
-        "h": 48.0,
-        "top": true,
-        "bot": false,
-        "n": "P2",
-        "k": "te5c4cda"
-       },
-       {
-        "x": 864.0,
+        "x": 842.7,
         "y": 48.0,
         "w": 144.0,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "I3",
-        "k": "te6291b6"
+        "k": "te8a6258"
        }
       ]
      },
      "nib": {
+      "gf": true,
       "p": "jump",
-      "x": 798.5,
-      "y": 350.0
+      "x": 774.0,
+      "y": 424.5
      }
     },
     {
      "name": "Late view",
-     "cap": "3 · 4.03 s (frame 242): no new trap",
+     "cap": "3 · 4.83 s (frame 290): no new trap",
      "rm": [
       "tead07cf",
       "teb3a5fc"
      ],
      "add": {
       "terrain": [
-       {
-        "x": 576.0,
-        "y": 576.9,
-        "w": 144.0,
-        "h": 48.0,
-        "top": true,
-        "bot": false,
-        "n": "P2",
-        "k": "te5c4cda"
-       },
        {
         "x": 864.0,
         "y": 48.0,
@@ -727,9 +713,9 @@
       ]
      },
      "nib": {
-      "p": "jump",
-      "x": 798.5,
-      "y": 350.0
+      "p": "fall",
+      "x": 994.0,
+      "y": 158.5
      }
     }
    ],
@@ -921,7 +907,9 @@
     ],
     "springs": [],
     "tiles": [],
-    "domes": []
+    "domes": [],
+    "saws": [],
+    "oneways": []
    },
    "states": [
     {
@@ -937,7 +925,7 @@
     },
     {
      "name": "Triggered view",
-     "cap": "2 · 1.57 s (frame 94): fired R2 FlipBlock, A1 FlipBlock2",
+     "cap": "2 · 1.83 s (frame 110): fired R2 FlipBlock, A1 FlipBlock2",
      "rm": [
       "bl185ec7",
       "ble0a10e",
@@ -950,131 +938,72 @@
       "spikes": [
        {
         "d": "d",
-        "k": "sp6a22b2",
+        "k": "sp1d2f0d",
         "n": 2,
         "x": 384.0,
-        "y": 858.0,
+        "y": 618.0,
         "nm": "FlipBlock"
        },
        {
         "d": "d",
-        "k": "spa05d98",
+        "k": "sp1acd6e",
         "n": 2,
         "x": 768.0,
-        "y": 858.0,
+        "y": 618.0,
         "nm": "FlipBlock2"
        },
        {
         "d": "u",
-        "k": "sp56eb24",
+        "k": "sp03464b",
         "n": 2,
         "x": 384.0,
-        "y": 798.0,
+        "y": 558.0,
         "nm": "FlipBlock"
        },
        {
         "d": "u",
-        "k": "sp6e44ff",
+        "k": "sp80b130",
         "n": 2,
         "x": 768.0,
-        "y": 798.0,
+        "y": 558.0,
         "nm": "FlipBlock2"
        }
       ],
       "blocks": [
        {
         "h": 48.0,
-        "k": "bl97d2dc",
+        "k": "bl76788b",
         "n": "FlipBlock",
         "w": 48.0,
         "x": 384.0,
-        "y": 810.0
+        "y": 570.0
        },
        {
         "h": 48.0,
-        "k": "bl3370d2",
+        "k": "bl99e883",
         "n": "FlipBlock2",
         "w": 48.0,
         "x": 768.0,
-        "y": 810.0
+        "y": 570.0
        }
       ]
      },
      "nib": {
+      "gf": true,
       "p": "jump",
-      "x": 474.0,
-      "y": 409.0
+      "x": 539.5,
+      "y": 210.0
      }
     },
     {
      "name": "Late view",
-     "cap": "3 · 1.57 s (frame 94): no new trap",
-     "rm": [
-      "bl185ec7",
-      "ble0a10e",
-      "sp0795c5",
-      "sp3ca627",
-      "sp3d4830",
-      "sp496fd5"
-     ],
-     "add": {
-      "spikes": [
-       {
-        "d": "d",
-        "k": "sp6a22b2",
-        "n": 2,
-        "x": 384.0,
-        "y": 858.0,
-        "nm": "FlipBlock"
-       },
-       {
-        "d": "d",
-        "k": "spa05d98",
-        "n": 2,
-        "x": 768.0,
-        "y": 858.0,
-        "nm": "FlipBlock2"
-       },
-       {
-        "d": "u",
-        "k": "sp56eb24",
-        "n": 2,
-        "x": 384.0,
-        "y": 798.0,
-        "nm": "FlipBlock"
-       },
-       {
-        "d": "u",
-        "k": "sp6e44ff",
-        "n": 2,
-        "x": 768.0,
-        "y": 798.0,
-        "nm": "FlipBlock2"
-       }
-      ],
-      "blocks": [
-       {
-        "h": 48.0,
-        "k": "bl97d2dc",
-        "n": "FlipBlock",
-        "w": 48.0,
-        "x": 384.0,
-        "y": 810.0
-       },
-       {
-        "h": 48.0,
-        "k": "bl3370d2",
-        "n": "FlipBlock2",
-        "w": 48.0,
-        "x": 768.0,
-        "y": 810.0
-       }
-      ]
-     },
+     "cap": "3 · 4.00 s (frame 240): no new trap",
+     "rm": [],
+     "add": {},
      "nib": {
-      "p": "jump",
-      "x": 474.0,
-      "y": 409.0
+      "p": "run",
+      "x": 746.0,
+      "y": 672.0
      }
     }
    ],
@@ -1294,7 +1223,58 @@
     ],
     "springs": [],
     "tiles": [],
-    "domes": []
+    "domes": [],
+    "saws": [
+     {
+      "b": true,
+      "k": "sa268fd3",
+      "r": 24.0,
+      "x": 336.0,
+      "y": 528.0,
+      "n": "LowF1"
+     },
+     {
+      "b": true,
+      "k": "sa8aab10",
+      "r": 24.0,
+      "x": 480.0,
+      "y": 384.0,
+      "n": "LowC1"
+     },
+     {
+      "b": true,
+      "k": "sa5df229",
+      "r": 24.0,
+      "x": 624.0,
+      "y": 528.0,
+      "n": "LowF2"
+     },
+     {
+      "b": true,
+      "k": "sa55b4c0",
+      "r": 24.0,
+      "x": 768.0,
+      "y": 384.0,
+      "n": "LowC2"
+     },
+     {
+      "b": true,
+      "k": "sa69adb2",
+      "r": 24.0,
+      "x": 912.0,
+      "y": 528.0,
+      "n": "LowF3"
+     },
+     {
+      "b": true,
+      "k": "sa00a241",
+      "r": 24.0,
+      "x": 1056.0,
+      "y": 384.0,
+      "n": "LowC3"
+     }
+    ],
+    "oneways": []
    },
    "states": [
     {
@@ -1314,9 +1294,29 @@
      "rm": [
       "te4b07bb"
      ],
-     "add": {},
+     "add": {
+      "saws": [
+       {
+        "b": false,
+        "k": "sa779ad6",
+        "r": 24.0,
+        "x": 1176.0,
+        "y": 528.0,
+        "n": "ShaftSaw"
+       },
+       {
+        "b": false,
+        "k": "sa06ab00",
+        "r": 72.0,
+        "x": 1260.0,
+        "y": 168.0,
+        "n": "Chase"
+       }
+      ]
+     },
      "nib": {
       "fl": true,
+      "gf": true,
       "p": "jump",
       "x": 950.0,
       "y": 203.5
@@ -1342,10 +1342,29 @@
         "n": "B2",
         "k": "te57377d"
        }
+      ],
+      "saws": [
+       {
+        "b": false,
+        "k": "sa779ad6",
+        "r": 24.0,
+        "x": 1176.0,
+        "y": 528.0,
+        "n": "ShaftSaw"
+       },
+       {
+        "b": false,
+        "k": "sae9cdda",
+        "r": 72.0,
+        "x": 285.5,
+        "y": 168.0,
+        "n": "Chase"
+       }
       ]
      },
      "nib": {
       "fl": true,
+      "gf": true,
       "p": "run",
       "x": 173.0,
       "y": 96.0
