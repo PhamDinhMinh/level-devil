@@ -16,6 +16,13 @@ extends Node
 ## every R3 stage at rest twice, with the trap pieces drawn as before and after the Visual Trap
 ## Consistency fix, and the fixed stages once more just after their trap fired; each shot is announced
 ## by a "VIS_SHOT <stage> <look>" line and held VIS_HOLD_S seconds for an adb screencap.
+## Phase 4.2.1 M2: "play A[-B] [S[-T]]" is the state-based device replay (tools/android/qa_app.py play):
+## the same LevelRunner + SolutionBot pass as r3, frame-synchronised with the game (the bot waits on
+## physics frames and game state, never on wall time, so no time stretch is needed), for Levels A..B,
+## starting at stage S of A and ending after stage T of B. Each event is one logcat line:
+##   QA_EVENT {"ev":"start"|"death"|"clear"|"result", "stage":"009·2", "frame":…, …}  and  QA_DONE <n> <why>.
+## Solutions come from res://qa/levels/lNNN.json (QaSpec), which only the QA app build carries, so the
+## binary export no longer needs the old temporary project.godot edit. Debug builds only, like r3.
 ## All times are µs since engine start (Time.get_ticks_usec()).
 
 const FRAME_CAP := 900
@@ -42,6 +49,9 @@ func _init() -> void:
 	autoplay_mode = mode if autoplay else "perf"
 	if mode == "r3" and FileAccess.file_exists(AUTOPLAY_FLAG):
 		r3_levels = parse_r3_levels(FileAccess.get_file_as_string(AUTOPLAY_FLAG))
+	if mode == "play" and FileAccess.file_exists(AUTOPLAY_FLAG):
+		play_range = parse_play(FileAccess.get_file_as_string(AUTOPLAY_FLAG))
+		r3_levels = range(int(play_range.a), int(play_range.b) + 1)
 	mark("perf_trace_init")
 
 
@@ -59,6 +69,24 @@ static func parse_r3_levels(want: String) -> Array:
 	return [1, 2, 3, 4, 5]
 
 
+## "play A[-B] [S[-T]]" → {a, b, first, last}: levels A..B, from stage S of A to stage T of B (1..5).
+## Unreadable parts fall back to Level 1, stages 1–5.
+static func parse_play(want: String) -> Dictionary:
+	var out := {"a": 1, "b": 1, "first": 1, "last": 5}
+	var parts := want.strip_edges().split(" ", false)
+	if parts.size() >= 2:
+		var ab := parts[1].split("-")
+		if ab[0].is_valid_int() and int(ab[0]) >= 1:
+			out.a = int(ab[0])
+			out.b = int(ab[1]) if ab.size() == 2 and ab[1].is_valid_int() and int(ab[1]) >= out.a else out.a
+	if parts.size() >= 3:
+		var st := parts[2].split("-")
+		if st[0].is_valid_int():
+			out.first = clampi(int(st[0]), 1, 5)
+			out.last = clampi(int(st[1]), out.first, 5) if st.size() == 2 and st[1].is_valid_int() else out.first
+	return out
+
+
 ## Which autoplay (if any) is requested. Release builds (debug == false) return "" without even
 ## reading the flag file: no debug entry point exists in a release build.
 static func autoplay_request(debug: bool, flag_path: String, args: PackedStringArray) -> String:
@@ -68,6 +96,8 @@ static func autoplay_request(debug: bool, flag_path: String, args: PackedStringA
 		var want := FileAccess.get_file_as_string(flag_path).strip_edges()
 		if want.begins_with("r3"):
 			return "r3"
+		if want.begins_with("play"):
+			return "play"
 		return want if want in ["complete", "vis"] else "perf"
 	if "--perf-r3" in args:
 		return "r3"
@@ -173,7 +203,7 @@ func run_autoplay() -> void:
 	if autoplay_mode == "complete":
 		await _autoplay_complete()
 		return
-	if autoplay_mode == "r3":
+	if autoplay_mode == "r3" or autoplay_mode == "play":
 		await _autoplay_r3()
 		return
 	if autoplay_mode == "vis":
@@ -209,6 +239,12 @@ func _autoplay_complete() -> void:
 var _r3_frames: PackedInt64Array = []
 var _r3_on := false
 var r3_levels: Array = [1, 2, 3, 4, 5]
+var play_range := {}   ## "play" mode: {a, b, first, last} (parse_play)
+
+
+func _qa_event(ev: Dictionary) -> void:
+	if autoplay_mode == "play":
+		print("QA_EVENT " + JSON.stringify(ev))
 
 
 func _autoplay_r3() -> void:
@@ -217,10 +253,15 @@ func _autoplay_r3() -> void:
 	for prev in range(1, int(r3_levels[0])):
 		var pdef := WorldRegistry.level_def(prev)
 		SaveService.complete_stage(prev, pdef.stage_count(), pdef.stage_count())
+	var play := autoplay_mode == "play"
 	for lv in r3_levels:
 		var def := WorldRegistry.level_def(lv)
-		Nav.play_level(lv, 1)
-		for i in range(1, def.stage_count() + 1):
+		var first: int = play_range.first if play and lv == r3_levels[0] else 1
+		var last: int = play_range.last if play and lv == r3_levels[-1] else def.stage_count()
+		if play and first > 1:
+			SaveService.complete_stage(lv, first - 1, def.stage_count())   # resume at stage `first`
+		Nav.play_level(lv, first)
+		for i in range(first, last + 1):
 			var tag := "%03d·%d" % [lv, i]
 			if not await _r3_wait(func() -> bool:
 					var rr := get_tree().current_scene as LevelRunner
@@ -235,14 +276,34 @@ func _autoplay_r3() -> void:
 				return
 			_r3_frames = PackedInt64Array()
 			_r3_on = true
+			var f0 := Engine.get_physics_frames()
+			var on_death := func(_s: Stage, cause: StringName) -> void:
+				_qa_event({"ev": "death", "stage": tag, "cause": String(cause), "frame": Engine.get_physics_frames() - f0,
+					"x": snappedf(r.stage.player.global_position.x, 0.1), "y": snappedf(r.stage.player.global_position.y, 0.1)})
+			var on_clear := func(_s: Stage) -> void:
+				_qa_event({"ev": "clear", "stage": tag, "frame": Engine.get_physics_frames() - f0})
+			r.stage.player_died.connect(on_death)
+			r.stage.cleared.connect(on_clear)
+			var sol := QaSpec.solution(def.stages[i - 1])   # the .tres copy is empty in a binary export
+			_qa_event({"ev": "start", "stage": tag, "frame": 0, "lines": sol.size()})
 			var bot := SolutionBot.new(get_tree(), r.stage)
-			var res := await bot.run(def.stages[i - 1].solution)
+			var res := {"cleared": false, "reason": "no solution (qa/levels missing)"}
+			if not sol.is_empty():
+				res = await bot.run(sol)
+			res["deaths"] = bot.deaths
 			_r3_on = false
+			r.stage.player_died.disconnect(on_death)
+			r.stage.cleared.disconnect(on_clear)
 			var row := _r3_row(lv, i, res)
 			out.append(row)
 			print("PERF_R3 " + JSON.stringify(row))
+			_qa_event({"ev": "result", "stage": tag, "cleared": res.get("cleared", false), "deaths": res.get("deaths", 0),
+				"frames": res.get("frames", 0), "reason": res.get("reason", ""), "failed_at": res.get("failed_at", -1),
+				"avg_fps": snappedf(row.avg_fps, 0.1)})
 			if not res.get("cleared", false):
 				r.stage.cleared.emit(r.stage)    # keep the pass going; the row records the failure
+		if play and lv == r3_levels[-1] and last < def.stage_count():
+			break
 		await get_tree().create_timer(3.0, true, false, true).timeout    # Level Complete screen
 	_r3_finish(out, "done")
 
@@ -266,6 +327,8 @@ func _r3_finish(out: Array, why: String) -> void:
 		f.store_string(JSON.stringify(out, "  "))
 		f.close()
 	print("PERF_R3_DONE %d %s" % [out.size(), why])
+	if autoplay_mode == "play":
+		print("QA_DONE %d %s" % [out.size(), why])
 	if "--perf-quit" in OS.get_cmdline_user_args():
 		Game.quit_game()
 

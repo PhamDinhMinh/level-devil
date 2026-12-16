@@ -26,7 +26,7 @@ func _stage_path(lv: int, i: int) -> String:
 	return "res://scenes/stages/l%03d/s%02d.tscn" % [lv, i]
 
 
-## Every produced stage: [tag, scene path] for each level with content, in level / stage order.
+## Every produced stage (of the selected levels / stages): [tag, scene path] for each level with content, in level / stage order.
 ## Legacy stages outside the reference room are filtered after loading (_in_scope).
 func _produced() -> Array:
 	var out := []
@@ -35,7 +35,8 @@ func _produced() -> Array:
 			continue
 		var def := WorldRegistry.level_def(lv)
 		for sd in def.stages:
-			out.append(["%03d·%d" % [lv, sd.index], sd.scene])
+			if runner.filter.stage_ok(sd):    # --level / --stage narrow the stage loop (tests/qa_filter.gd)
+				out.append(["%03d·%d" % [lv, sd.index], sd.scene])
 	return out
 
 
@@ -143,7 +144,8 @@ func test_disguised_pieces_match_the_terrain_at_rest() -> void:
 			other.append(tag)
 		s.queue_free()
 		await frames(2)
-	check(covered >= 25, "pixel check covers every produced Sunset Mint stage (%d)" % covered)
+	# a --level / --stage run covers only its stages: the coverage floor holds for the full run
+	check(covered >= (25 if not runner.filter.active() else 1), "pixel check covers every produced Sunset Mint stage (%d)" % covered)
 	if not other.is_empty():
 		print("TRAP_LOOK_OTHER_STYLE ", ", ".join(other))
 	if not report.is_empty():
@@ -334,7 +336,10 @@ func test_collapsing_floor_shows_nothing_before_it_drops() -> void:
 			await frames(3)
 		s.queue_free()
 		await frames(2)
-	check(checked >= 6, "every collapsing floor with a wait is covered (%d)" % checked)
+	if runner.filter.active():
+		metric("collapsing_floors_with_wait", checked)   # coverage floor: full run only
+	else:
+		check(checked >= 6, "every collapsing floor with a wait is covered (%d)" % checked)
 	Game.art_style = &"bright_hills"
 
 
@@ -427,7 +432,10 @@ func test_hidden_traps_show_and_play_nothing_while_they_wait() -> void:
 			await frames(3)
 		s.queue_free()
 		await frames(2)
-	check(checked >= 10, "traps with a wait covered (%d)" % checked)
+	if runner.filter.active():
+		metric("traps_with_wait", checked)   # coverage floor: full run only
+	else:
+		check(checked >= 10, "traps with a wait covered (%d)" % checked)
 	Game.art_style = &"bright_hills"
 
 

@@ -6,6 +6,9 @@ extends Node
 ## Options (all optional; with none of them the run is the full suite, as before):
 ##   --suite=physics,traps        only these suites (exact names without "test_")
 ##   --test=apex                  only test methods whose name contains this text
+##   --scope=stage|level|batch    Phase 4.2.1 QA scopes (tests/qa_filter.gd); stage/level need --level,
+##                                --stage=2,3 narrows to stages; --shared=0 skips shared suites (passed by
+##                                tools/qa_scope.py only when git shows no shared file changed); batch = full
 ##   --world=01 --level=006-010 --batch=2 --trap=moving_block   content filters (tests/qa_filter.gd):
 ##                                they narrow stage loops and trap-named tests; every other suite
 ##                                and every shared-engine test still runs in full
@@ -30,7 +33,7 @@ const SLOW_TEST_MIN_EXTRA_MS := 2000.0
 const SLOW_SUITE_MIN_EXTRA_MS := 5000.0
 const LONG_TEST_FIXED_MS := 120000.0
 const LONG_SUITE_FIXED_MS := 600000.0
-const FILTER_ARGS := ["suite", "test", "world", "level", "batch", "trap", "soak"]
+const FILTER_ARGS := ["suite", "test", "world", "level", "batch", "trap", "soak", "stage", "shared"]
 
 var world: Node
 var filter: QaFilter
@@ -126,6 +129,14 @@ func _run() -> void:
 	var i := 0
 	while i < _plan.size() and not _finished:
 		var sname: String = _plan[i].suite
+		var why_out := filter.scope_skip_reason(sname)
+		if why_out != "":
+			print("● %s  [%s]" % [sname, why_out])
+			while i < _plan.size() and _plan[i].suite == sname:
+				_record(sname, "%s.%s" % [sname, _plan[i].test], "skip", [], {}, 0.0, why_out)
+				i += 1
+			_suite_time(sname, 0)
+			continue
 		var scr: GDScript = scripts[sname]
 		var suite: TestSuite = scr.new()
 		suite.name = sname
@@ -233,7 +244,7 @@ func _print_plan() -> void:
 		if p.suite != cur:
 			cur = p.suite
 			print("● %s" % cur)
-		print("  %s %s" % ["·" if filter.test_ok(p.suite, p.test) else "- (skipped by filter)", p.test])
+		print("  %s %s" % ["·" if filter.test_ok(p.suite, p.test) and filter.suite_in_scope(p.suite) else "- (skipped by filter/scope)", p.test])
 	print("%d tests planned" % _plan.size())
 
 
@@ -296,9 +307,12 @@ func _finish() -> void:
 		scope.append("suites " + String(a.suite))
 	if a.has("test"):
 		scope.append("tests *%s*" % a.test)
+	if filter and filter.scope != "":
+		scope.append("scope=%s%s" % [filter.scope, " shared=0" if filter.shared_off else ""])
 	if filter and filter.active():
 		scope.append(filter.describe())
 	report.summary.filter = " · ".join(scope) if not scope.is_empty() else "none (full run)"
+	report.summary.scope = filter.scope if filter and filter.scope != "" else ("batch" if scope.is_empty() else "filtered")
 	_timing_warnings()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))
 	var f := FileAccess.open("%s/%s.json" % [OUT_DIR, _out], FileAccess.WRITE)

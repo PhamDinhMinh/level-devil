@@ -119,6 +119,13 @@ func test_release_cannot_read_autoplay_or_jump_stages() -> void:
 	eq(PerfTrace.parse_r3_levels("r3"), [1, 2, 3, 4, 5], "r3 alone → 001–005")
 	eq(PerfTrace.parse_r3_levels("r3 6-10"), [6, 7, 8, 9, 10], "r3 6-10 → 006–010")
 	eq(PerfTrace.parse_r3_levels("r3 x"), [1, 2, 3, 4, 5], "r3 junk → 001–005")
+	# Phase 4.2.1 M2: the state-based device replay (qa_app.py play), debug builds only like r3
+	eq(PerfTrace.autoplay_request(false, "user://__missing__.flag", PackedStringArray(["--perf-r3"])), "", "release: no r3/play")
+	eq(PerfTrace.parse_play("play 9"), {"a": 9, "b": 9, "first": 1, "last": 5}, "play 9 → all of 009")
+	eq(PerfTrace.parse_play("play 6-10"), {"a": 6, "b": 10, "first": 1, "last": 5}, "play 6-10 → 006–010")
+	eq(PerfTrace.parse_play("play 9 2-3"), {"a": 9, "b": 9, "first": 2, "last": 3}, "play 9 2-3 → 009·2–009·3")
+	eq(PerfTrace.parse_play("play 9 4"), {"a": 9, "b": 9, "first": 4, "last": 4}, "play 9 4 → 009·4 only")
+	eq(PerfTrace.parse_play("play x"), {"a": 1, "b": 1, "first": 1, "last": 5}, "play junk → 001")
 	Game.force_release = true
 	Game.play_level(1, 4)
 	eq(Game.pending_stage, 0, "release: a stage jump becomes resume")

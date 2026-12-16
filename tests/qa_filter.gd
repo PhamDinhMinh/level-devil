@@ -20,6 +20,20 @@ extends RefCounted
 ## test names exactly as before; with no filter at all the run is the full suite.
 
 const TRAP_SUITES := ["03_traps", "10_trap_stress", "17_trap_engine_v2", "20_engine_foundation"]
+## Phase 4.2.1 M2 QA scopes (--scope=stage|level|batch, docs/LEVEL_PRODUCTION_GUIDE.md § QA scopes).
+## CONTENT suites loop over produced stages and follow the level / stage filter; the trap suites hold
+## the component tests. Every other suite is shared engine / UI / tooling.
+##   stage: CONTENT suites only, for the selected stages;
+##   level: CONTENT + TRAP_SUITES (trap-named tests of the level's traps, plus suite 30);
+##   batch: every suite, no narrowing (the full fixed regression).
+## A shared suite is skipped at stage / level scope ONLY when --shared=0 is passed, which
+## tools/qa_scope.py does after proving from git that no shared file changed. Without it the shared
+## suites run (the old filtered behaviour): when the impact is not known, the run is the wide one.
+const CONTENT_SUITES := ["18_level_validation", "19_gameplay_bot", "21_batch01_stages", "22_hole_audit",
+	"27_trap_look"]
+const LEVEL_SUITES := ["03_traps", "10_trap_stress", "17_trap_engine_v2", "20_engine_foundation",
+	"30_batch02_components"]
+const SCOPES := ["stage", "level", "batch"]
 const LEVELS_PER_BATCH := 5
 ## Test-name prefixes that name a trap without its id (matched at the start of the name only,
 ## so "test_falling_block_…" is not read as a moving block).
@@ -30,6 +44,9 @@ const TRAP_ALIASES := {
 }
 
 var levels: Dictionary = {}       ## level number → true; empty = any level
+var stages: Dictionary = {}       ## stage index (1–5) → true; empty = any stage (--stage=2,3)
+var scope := ""                   ## "" (as before), stage, level or batch
+var shared_off := false           ## --shared=0: shared suites skipped at stage / level scope
 var traps: Dictionary = {}        ## trap id → true; empty = any trap
 var explicit_traps := false
 var errors: PackedStringArray = []
@@ -47,14 +64,36 @@ func active() -> bool:
 	return not levels.is_empty() or not traps.is_empty()
 
 
+## Whether a whole suite belongs to the run under --scope (always true without a scope, or at batch).
+func suite_in_scope(suite: String) -> bool:
+	if scope == "" or scope == "batch":
+		return true
+	if suite in CONTENT_SUITES:
+		return true
+	if scope == "level" and suite in LEVEL_SUITES:
+		return true
+	return not shared_off
+
+
+func scope_skip_reason(suite: String) -> String:
+	if suite_in_scope(suite):
+		return ""
+	var what := "component suite (runs at level scope)" if suite in LEVEL_SUITES else "shared suite"
+	return "scope=%s: %s skipped; --shared=0 = no shared file changed (tools/qa_scope.py)" % [scope, what]
+
+
 func describe() -> String:
 	if not active():
-		return "none (full run)"
+		return "none (full run)" if scope == "" else "scope=batch (full run)"
 	var parts: PackedStringArray = []
 	if not levels.is_empty():
 		var ls: Array = levels.keys()
 		ls.sort()
 		parts.append("levels %s" % ",".join(ls.map(func(n: int) -> String: return "%03d" % n)))
+	if not stages.is_empty():
+		var ss: Array = stages.keys()
+		ss.sort()
+		parts.append("stages %s" % ",".join(ss.map(func(n: int) -> String: return str(n))))
 	if not traps.is_empty():
 		var ts: Array = traps.keys()
 		ts.sort()
@@ -113,6 +152,23 @@ func _parse(args: Dictionary) -> void:
 			levels = keep
 		if levels.is_empty():
 			levels = {-1: true}      # filters that intersect to nothing select nothing, not everything
+	if args.has("stage"):
+		for tok in String(args.stage).split(",", false):
+			if int(tok) < 1:
+				errors.append("bad stage '%s'" % tok)
+				continue
+			stages[int(tok)] = true
+		if levels.is_empty():
+			errors.append("--stage needs --level (or --batch / --world)")
+	if args.has("scope"):
+		scope = String(args.scope)
+		if not scope in SCOPES:
+			errors.append("unknown scope '%s' (stage, level, batch)" % scope)
+		elif scope == "batch" and (not levels.is_empty() or args.has("trap")):
+			errors.append("--scope=batch is the full run: no --level / --batch / --world / --trap / --stage")
+		elif scope != "batch" and levels.is_empty():
+			errors.append("--scope=%s needs --level (or --batch / --world)" % scope)
+	shared_off = scope in ["stage", "level"] and String(args.get("shared", "1")) == "0"
 	if args.has("trap"):
 		explicit_traps = true
 		var known := all_traps()
@@ -155,6 +211,8 @@ func stage_ok(sd: StageDef) -> bool:
 	if sd == null:
 		return false
 	if not level_ok(level_of(sd)):
+		return false
+	if not stages.is_empty() and not stages.has(sd.index):
 		return false
 	if not explicit_traps:
 		return true
