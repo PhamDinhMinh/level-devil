@@ -12,11 +12,34 @@ Rules live in one place and are linked, not repeated: [CLAUDE.md](../CLAUDE.md) 
 ## Research notes (hand-written)
 
 Method (owner, 2026-12-16): the owner plays the reference game on the OPPO, Claude records passively (no input)
-and analyses the video. L11 S1 cleared by Claude; L11 S2–S5 and all of L12 cleared by the owner.
+and analyses the video. L11 S1 cleared by Claude; L11 S2–S5, all of L12, L13 S1/S3/S5, all of L14 and all of
+L15 cleared by the owner. Capture inventory, L14/L15 stage timeline and how to move the video between machines:
+[research/batch03_captures.md](research/batch03_captures.md); tools: [tools/research/](../tools/research/README.md).
 - Measured notes (authoritative): [research/batch03_l11_measured.md](research/batch03_l11_measured.md),
-  [research/batch03_l12_measured.md](research/batch03_l12_measured.md); field log
+  [research/batch03_l12_measured.md](research/batch03_l12_measured.md),
+  [research/batch03_l13_measured.md](research/batch03_l13_measured.md); field log
   [research/batch03_field_notes.md](research/batch03_field_notes.md); attempts `docs/research/batch03_attempts.jsonl`.
-- L13–L15: not researched yet (phone away). Nothing is designed for them.
+
+**Research status (2026-12-16 18:15)**
+
+| Level | Played | Video | Measured notes | Spec | Engine | Tests |
+|---|---|---|---|---|---|---|
+| 011 Saw Blades | S1 Claude, S2–S5 owner, all cleared | analysed | done | DRAFT `l011.py`, generated | saw_blade, bumper, start_on_control (suite 31) | bots clear 5/5, wrong routes die; full regression green |
+| 012 Flight | owner, all cleared | analysed | done | DRAFT `l012.py`, generated | flight ControlRule, open_sides, airborne door | bots clear 5/5; full regression green |
+| 013 Gravity Flip | owner; **S2, S4 skipped** with a rewarded ad | analysed | done (with gaps) | DRAFT `l013.py`, generated, **suite 19 red** | gravity flip in `player.gd` only (WIP, see below) | L013 bots fail (expected until the engine is wired) |
+| 014 | owner, **all 5 cleared** | **not analysed** | — | — | — | — |
+| 015 | owner, **all 5 cleared** | **not analysed** | — | — | — | — |
+
+L13 gaps: the S1–S4 captures were portrait, so the **right half of S1–S4 is UNKNOWN**; **S2 and S4 were never cleared
+by play** (door, solution and right-half traps UNKNOWN). Our S1–S4 right halves and the S2/S4 doors are our own
+placeholders, marked UNKNOWN in the spec decisions. Owner replay list: §"Phone checks" below.
+
+L13 engine (gravity flip, `tools/levels/batch03/l013.py` header gaps 1–4): `player/player.gd` has the flip mode
+(`set_gravity_flip`, `grav_sign`, flipped collider / sprite / floor, `kill_top_y`); still missing: the
+`ControlRule` fields (`gravity_flip`, `flip_gravity`, `flip_max_fall`, `flip_in_air`) that call it, the Stage prop
+`kill_top_y`, the `moving_block` `follow_gravity` mode (013·4 flip block), "on ceiling" / flip trigger conditions,
+fixtures and a suite. With the flip mode off the full regression is green (426 PASS, 0 FAIL, 1 SKIP, L013 files set
+aside); with the L013 drafts present, suites 18/19 fail only on `l013_*` (9 tests).
 
 ### Phone checks before the Design Gate (owner plays, Claude records)
 
@@ -29,7 +52,12 @@ stage decisions):
 - L12: the second flight regime (fall cap, lower gravity) and its cause; bumper shape (margin vs punch); L / R in the
   air; S1 low approach; S3 the door before the stub and the slow-down; S4 the wrap trigger; S5 R1 run-away and ceiling
   stub (x vs time); the L12 death counter.
-- Then L13–L15: owner play, 10-minute passive recordings back to back.
+- L13 (details: [batch03_l13_measured.md §E](research/batch03_l13_measured.md)): **replay S1–S4 in landscape**
+  (right halves); **clear S2 and S4 by play** (door + solution); flip again in the air (two presses)? any normal jump?
+  S5 do the small half saws kill, does the chasing saw start on landing or at an x line, does the pit by the door
+  open for a floor walker; S4 does the flip block kill on its sides, where it rests at a life start, the wall nub;
+  S2 do I3 / I4 shrink, how far the ceiling slides.
+- L14, L15: none yet; the UNKNOWN lists come with the measured notes.
 
 ## Overview
 
@@ -312,7 +340,7 @@ Solution: `grounded · jump 2 · wait 16 · jump 2 · wait 21 · jump 2 · wait 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-16T16:56:18 · Godot 4.7.2-stable (official) · 427 tests · 11611 checks · 0 failed · 1 skipped · 127.7 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-16T18:09:05 · Godot 4.7.2-stable (official) · 427 tests · 11611 checks · 0 failed · 1 skipped · 128.9 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 
@@ -353,6 +381,8 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 - Open for the Design Gate: **012·1 ceiling band.** A flyer who keeps to the ceiling passes over the added ceiling
   teeth (A1, they finish dropping to y ≈ 180 first) and drops into the door: A1 can be neutralised. Options: trigger
   A1 later so it drops onto a ceiling flyer, or extend it to the top band. Not changed in the draft.
+- 2026-12-16 18:15 (owner): stop at this checkpoint and continue on the home machine; captures stay local and are
+  carried by hand (no cloud); no merge to `main`.
 - Open: engine gaps kept as approximations: the L12 S5 ceiling stub turning Nib from below (`v_margin`), the L12 S4
   door wrap path drawn as a dip, no bot "hold altitude" command (flight routes are fixed tap schedules), the
   feasibility probe and the static validator do not model flight / saw rides (bot-verified instead, info only).
@@ -366,6 +396,23 @@ bot, wrong routes, feasibility probes, `CEILING_REACH` → generated Pencil card
 **Design Gate (owner)**. Draft stages are not merged into a production build before approval.
 
 **2026-12-16 14:09 — blocked:** the OPPO is at 1 % battery and not charging; research cannot start until it is charged.
+
+**2026-12-16 18:15 — checkpoint (office → home).** Done: research play of L11–L15 (all owner clears except L13 S2/S4),
+measured notes L11/L12/L13, engine for L11/L12 (suite 31), DRAFT specs L011/L012 (generated, bots green) and L013
+(generated, bots red: engine gap), L13 gravity flip in `player.gd`, generated doc sections for L011–L012.
+
+Next, in order:
+1. Copy `~/qaplay-runs/batch03_transfer.tar` to the home machine and unpack it
+   ([research/batch03_captures.md](research/batch03_captures.md) §6). Needs no phone.
+2. Measured notes **L14** (`L13b_c01` @ 160 s → `L13b_c05` @ 53 s) and **L15** (`L13b_c05` @ 145 s → `L13b_c08`
+   @ 101 s): `docs/research/batch03_l14_measured.md`, `batch03_l15_measured.md`, same layout as L13 (timeline, movement,
+   per-stage R rows with times, engine mapping, §E phone checks). No phone needed.
+3. Finish the L13 gravity-flip engine (ControlRule fields, `kill_top_y` prop, `follow_gravity` block, trigger
+   conditions, fixtures + suite) until `qa_scope.py level 13` is green; then the full `qa_scope.py batch`.
+4. Engine gaps + DRAFT specs L014, L015 from their measured notes; generator, bots, wrong routes, feasibility.
+5. With the phone and the owner: the phone checks above (L11, L12, **L13 replay S1–S4 in landscape, clear S2/S4**,
+   then L14/L15 checks), passive capture with `tools/research/recorder.py`; then update the L13 spec right halves.
+6. `batch_report.py 11-15 --doc docs/BATCH_03.md`, Pencil cards (new frame), Design Gate (owner).
 
 ## Production timing (Phase 4.3, measured)
 
@@ -382,3 +429,7 @@ bot, wrong routes, feasibility probes, `CEILING_REACH` → generated Pencil card
 | Draft specs L011 + L012 (2 agents in parallel) | 15:56 | 16:44 | ≈ 48 min | L011 ≈ 36 min, L012 ≈ 48 min; bots clear all 10 stages |
 | Engine fixes found by the drafts (restart, airborne door, patrol phase, validator) | 16:45 | 16:57 | ≈ 12 min | full regression 427 tests green, 1-12 --check clean |
 | Batch doc generated sections (L011–L012) | 16:58 | 17:00 | 2 min | `batch_report.py 11-12 --doc` |
+| Owner plays L13 (passive capture, portrait by mistake until 17:10) | 17:04 | 17:13 | 9 min | S2, S4 skipped by the owner with a rewarded ad |
+| Offline: measured research L13; L013 draft spec; gravity flip in `player.gd` | 17:13 | 17:40 | ≈ 27 min | in parallel with the owner's play |
+| Owner plays L14 + L15 (passive capture `L13b_c01`–`c08`) | 17:13 | 17:40 | 27 min | all 10 stages cleared by play |
+| Capture stop, inventory, checkpoint (handoff, transfer archive) | 17:58 | 18:20 | ≈ 22 min | recorder stopped via STOP file |

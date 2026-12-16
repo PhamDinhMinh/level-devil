@@ -1,0 +1,35 @@
+# Reference research tools (passive capture + video analysis)
+
+Batch 03 method (owner, 2026-12-16): the **owner plays** the reference game on the OPPO; Claude records
+**passively** (QaPlay wait-only scripts: no tap, key or ADB input) and analyses the frames afterwards.
+Never send input while the owner plays. Never record our own QA app with these tools.
+
+Captures live **outside the repo** in `QAPLAY_DIR` (default `~/qaplay-runs`; Batch 03: `~/qaplay-runs/batch03`).
+Never commit them and never put them on a cloud drive. Inventory: `docs/research/batch03_captures.md`.
+
+| Script | Use |
+|---|---|
+| `recorder.py PREFIX CHUNK_S MAX_CHUNKS` | back-to-back passive chunks (`PREFIX_c01`, `_c02`, …) of `CHUNK_S` s (240 used). Each finished chunk is gzipped **on the phone**, streamed to `QAPLAY_DIR/PREFIX_cNN/frames.bin.gz`, tested and deleted on the phone. Progress: `QAPLAY_DIR/PREFIX.status`. Stop: `touch QAPLAY_DIR/PREFIX.STOP` (the running chunk finishes). Forces a 1600 × 720 landscape capture: start it with the game already in landscape. `ANDROID_SERIAL` selects the phone if several are connected. |
+| `timeline.py RUN…` | coarse screen timeline per ≈ 0.5 s (map / devil transition / ad / game by background colour). Reads `.gz` directly. |
+| `sh.py RUN FROM_MS TO_MS STEP_MS COLS [x,y,w,h] [zoom]` | contact sheet PNG (max 40 frames) in the current folder, time stamp on each tile. Needs the decompressed `frames.bin`. |
+| `fr.py` | helpers used by `sh.py` (`open_run`, `idx`, `png`). |
+| `extract.py RUN [FROM_S TO_S]` | per-frame features → `RUN.feats.jsonl` (Nib bbox, held buttons L/R/J, retry text, background share) and `RUN.maps.bin` (coarse class map). Run it in a work folder. |
+| `tl.py RUN…` | stage timeline from `extract.py` output (stage = HUD progress squares, `/RETRY` = death screens). |
+| `runreader.py`, `maps.py` | frame reader (mmap) and class-map helpers for `extract.py` / `tl.py`. |
+
+Typical session:
+
+```
+export QAPLAY_DIR=~/qaplay-runs/batch03
+adb devices                                   # phone over Wi-Fi: adb connect <ip>:5555
+python3 -I tools/research/recorder.py L13c 240 30 &   # owner plays; 240 s chunks, ≤ 2 h
+touch $QAPLAY_DIR/L13c.STOP                   # when the owner says done
+gunzip -k $QAPLAY_DIR/L13c_c01/frames.bin.gz  # ≈ 3.8 GB per 240 s chunk
+mkdir -p /tmp/ana && cd /tmp/ana
+python3 -I ~/…/tools/research/sh.py L13c_c01 0 240000 8000 6     # overview, then zoom on events
+python3 -I ~/…/tools/research/extract.py L13c_c01 && python3 -I ~/…/tools/research/tl.py L13c_c01
+```
+
+Units used in the measured notes: cap px = capture px (scale 0.35); play px ≈ our pt:
+`play_x = cap_x × 2.857 − 160`, `play_y = cap_y × 2.857` (see `docs/research/batch03_l13_measured.md` §0).
+Disk: 240 s ≈ 3.8 GB raw / 60–370 MB gz. Do not run Godot while a capture is recording (Godot restarts adb).

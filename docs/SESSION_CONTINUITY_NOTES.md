@@ -26,8 +26,9 @@ Reply to the owner in **Vietnamese**.
 - Never commit APK, AAB, keystores or secrets (`build/`, `*.apk`, `*.aab`, `*.keystore`, `*.jks`,
   `export_presets.cfg` are git-ignored).
 - `.pen`: the owner presses **Cmd+S in Pencil first**; the `.pen` then gets its own commit.
-- Phase 4.2 work stays on `feat/world-01-batch-02`. **No merge to `main`** and **no Level 011+** until the owner
-  says so.
+- Phase 4.3 (Batch 03, Level 011–015) is on `feat/world-01-batch-03` (from `main` `bd5fd33`, tag
+  `phase-4.2.1-complete`). **No merge to `main`** until the owner approves at the Design Gate. Draft stages never go
+  into a production build before that.
 
 ### Gameplay design (owner, 2026-12-15, Level 006–200)
 - **Reference-first, Additive Difficulty Upgrade:** reference Level N / Stage k = our Level N / Stage k. Keep
@@ -66,6 +67,13 @@ Reply to the owner in **Vietnamese**.
 - Reference-game research (phone): Back may close an ad with no X or leave the Play Store; never buy, install an
   advertised app, reset progress or skip a stage with a rewarded ad. After 10 failed tries on a reference stage,
   ask the owner to play; record passively and send no input meanwhile; credit who cleared.
+- **From Batch 03 the owner plays the reference game and Claude only records** (owner, 2026-12-16): passive
+  back-to-back chunks with `tools/research/recorder.py` (no input at all), then frame analysis. Anything the video
+  cannot show is **UNKNOWN** and goes on the phone-check list; nothing is designed by guessing. While the phone is
+  away, do offline work (measured notes, engine, draft specs).
+- Research captures are project data: keep them in `~/qaplay-runs/` (never in git, never on a cloud drive, chat
+  upload or shared link); move them between machines by USB disk / AirDrop / local network
+  ([research/batch03_captures.md](research/batch03_captures.md)).
 
 ## 2. Tools and commands
 
@@ -78,6 +86,7 @@ Reply to the owner in **Vietnamese**.
 | Android preset (fresh clone) | `python3 -I tools/setup_android_preset.py` (creates the git-ignored `export_presets.cfg`) |
 | QA app | `python3 -I tools/android/qa_app.py build\|install\|seed L S\|launch\|uninstall` |
 | Device replay | `tools/android/qaplay.py` (QaPlay; `t*` steps give real multi-touch) |
+| Passive research capture + analysis | `tools/research/` ([README](../tools/research/README.md)): `recorder.py`, `timeline.py`, `sh.py`, `extract.py`, `tl.py`; `QAPLAY_DIR=~/qaplay-runs/batch03` |
 | Spec check (Phase 4.2.1) | `python3 tools/levels/build_batch01.py 1-10 --check` (writes nothing; exit 1 if a scene / `.tres` / QA json differs) |
 | Scoped QA | `python3 tools/qa_scope.py stage L S \| level L \| batch [--dry] [--force]` (state in `tests/output/qa_scope_state.json`) |
 | State-based device replay | `python3 tools/android/qa_app.py play 6-10 [S-T]` (QA app; frame-synchronised bot; `tests/output/device_play_*.json`) · `check-release APK` |
@@ -124,6 +133,14 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
 - The OPPO refuses `adb shell wm size` (WRITE_SECURE_SETTINGS); don't retry. It has no `screenrecord`; passive
   capture runs the QaPlay jar with a wait-only script (≈ 18 MB/s).
 - Gameplay HUD covers the top ≈ 60 pt; the validator's EXIT_UNDER_HUD / SPAWN_UNDER_HUD enforce it.
+- Passive capture: ≈ 3.8 GB raw per 240 s chunk (≈ 60–370 MB gzipped). Pull with on-phone gzip
+  (`adb exec-out "gzip -1 -c …"`, `recorder.py` does it). Watch the Mac disk (it reached 99 % once): keep the
+  `.gz`, decompress only the chunk being analysed, delete that `frames.bin` afterwards.
+- Start a capture only with the game in **landscape**: L13 S1–S4 were recorded portrait (only the left half of the
+  game visible). Never keep captures in the session scratchpad (`/private/tmp`, cleared on reboot).
+- Reference game ads: an "AD-FREE" offer can follow any ad, so it does not mean a skip. A clear by play shows the
+  door entry before the ad; a skip shows the rewarded ad, then the same stage with the "Skip >>" screen.
+- Two Godot runs at once break each other's save tests: run one at a time.
 
 **Pencil (`design/level-devil.pen`)**
 - No autosave: ask the owner for Cmd+S before committing the `.pen`. The file must be open in Pencil for the
