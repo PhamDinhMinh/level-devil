@@ -4,11 +4,15 @@ extends Node2D
 ## rideable cap and the look. Placed and sized by its SawBlade; the origin is the disc centre.
 ##   live   visible, deadly and (rideable) standable; not live = fully hidden and harmless.
 ## The art spins by rotating its node (no per-frame redraw); it is redrawn only when the radius changes.
+##   band   (default 1.0 = the whole disc) the kill shape is the disc's middle only: |x| ≤ band · r. The
+##          sides are safe (reference L11 S5 flying saws: side overlaps did not kill); top (outside a
+##          rideable cap) and bottom inside the band still kill.
 
 var r := 24.0
 var inset := 2.0
 var rideable := false
 var arc := 60.0
+var band := 1.0
 var live := true
 var hazard: DiscHazard
 var top: AnimatableBody2D
@@ -20,14 +24,35 @@ var _top_rect: RectangleShape2D
 ## The kill area: a circle on L3 Hazard (Player._check_hazards reads any Hazard).
 class DiscHazard extends Hazard:
 	var circle := CircleShape2D.new()
+	var clipped: ConvexPolygonShape2D       ## band < 1: the circle clipped to |x| ≤ half width.
+	var cs: CollisionShape2D
 
 	func _ready() -> void:
 		collision_layer = 1 << 2
 		collision_mask = 0
 		monitoring = false
-		var cs := CollisionShape2D.new()
-		cs.shape = circle
+		cs = CollisionShape2D.new()
+		cs.shape = clipped if clipped else circle
 		add_child(cs)
+
+	## Kill shape: the circle (half_w ≥ radius) or the circle clipped to the band |x| ≤ half_w.
+	func shape_to(radius: float, half_w: float) -> void:
+		circle.radius = radius
+		if half_w >= radius:
+			if clipped and cs:
+				cs.shape = circle
+			clipped = null
+			return
+		if clipped == null:
+			clipped = ConvexPolygonShape2D.new()
+		var pts := PackedVector2Array()
+		var n := 32
+		for i in n:
+			var a := TAU * i / n
+			pts.append(Vector2(clampf(cos(a) * radius, -half_w, half_w), sin(a) * radius))
+		clipped.set_point_cloud(pts)
+		if cs:
+			cs.shape = clipped
 
 
 ## Flat saw look: ink teeth, a metal ring, an ink hub (Phase 3 brand: flat colours, no shading).
@@ -83,7 +108,10 @@ func _ready() -> void:
 
 func set_radius(v: float) -> void:
 	r = maxf(v, 1.0)
-	hazard.circle.radius = maxf(r - inset, 0.5)
+	if band >= 1.0:
+		hazard.circle.radius = maxf(r - inset, 0.5)
+	elif hazard.clipped == null or not is_equal_approx(hazard.circle.radius, maxf(r - inset, 0.5)):
+		hazard.shape_to(maxf(r - inset, 0.5), maxf(band * r, 0.5))
 	art.r = r
 	art.queue_redraw()
 	if _top_rect:

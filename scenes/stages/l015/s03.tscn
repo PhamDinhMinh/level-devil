@@ -29,7 +29,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, 48),
 "time": 0.57
 }])
-trigger_rect = Rect2(504, 48, 24, 432)
+trigger_rect = Rect2(504, 0, 24, 720)
 zone_require = 2
 zone_dir = -1
 behind_terrain = true
@@ -93,7 +93,7 @@ spikes_pos = Vector2(1200, 465)
 count = 2
 tall = true
 visual_hazard = true
-up_time = -1
+up_time = 1
 reveal_on_fire = true
 pop_time = 0.017
 trigger_rect = Rect2(1152, 432, 144, 48)

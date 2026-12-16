@@ -114,7 +114,16 @@ steps = Array[Dictionary]([{
 }])
 trigger_rect = Rect2(912, 192, 192, 48)
 zone_require = 5
+fire_with = NodePath("../ChaseLine")
 trap_id = &"l013_s05_chase"
+
+[node name="ChaseLine" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(1008, 144, 28, 96)
+stone = false
+start_hidden = true
+trigger_rect = Rect2(1008, 144, 28, 96)
+trap_id = &"l013_s05_chaseline"
 
 [node name="Pit" type="Node2D" parent="."]
 script = ExtResource("5")

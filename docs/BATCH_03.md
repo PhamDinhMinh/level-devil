@@ -66,31 +66,31 @@ draft are listed at the end of the checklist (owner decision at the Design Gate)
 
 | Stage | Name | Tier | Par (s) | Deaths exp. | Bot clear (s) | Narrowest window (f) | R | A | Wrong routes |
 |---|---|---|---|---|---|---|---|---|---|
-| 011·1 | Turnabout | D4 | 7.0 | 3–7 | 4.00 | 8 | 3 | 1 | 3 |
-| 011·2 | Turn Decision | D4 | 7.0 | 4–9 | 4.28 | 9 | 4 | 1 | 4 |
+| 011·1 | Turnabout | D4 | 7.0 | 3–7 | 4.00 | 8 | 3 | 1 | 4 |
+| 011·2 | Turn Decision | D4 | 7.0 | 4–9 | 4.28 | 9 | 4 | 2 | 4 |
 | 011·3 | Sunk Saw | D5 | 7.5 | 3–7 | 5.15 | 11 | 6 | 1 | 4 |
 | 011·4 | S-Maze | D5 | 14.0 | 3–7 | 13.23 | 8 | 5 | 1 | 5 |
-| 011·5 | Saw Riders | D5 | 14.0 | 4–9 | 12.55 | – | 4 | 1 | 5 |
-| 012·1 | Rising Ledge | D3 | 7.0 | 3–8 | 5.67 | – | 4 | 2 | 4 |
-| 012·2 | Pillar Drop | D4 | 21.0 | 3–7 | 19.05 | – | 6 | 1 | 5 |
+| 011·5 | Saw Riders | D5 | 14.0 | 4–9 | 12.55 | – | 5 | 2 | 7 |
+| 012·1 | Rising Ledge | D3 | 7.0 | 3–8 | 5.67 | – | 3 | 2 | 5 |
+| 012·2 | Pillar Drop | D4 | 21.0 | 3–7 | 19.05 | – | 6 | 1 | 6 |
 | 012·3 | Closing Spikes | D5 | 16.0 | 2–5 | 14.72 | – | 6 | 2 | 4 |
 | 012·4 | Pillar Slalom | D4 | 14.0 | 3–6 | 13.08 | – | 4 | 2 | 4 |
-| 012·5 | Bumper Chain | D5 | 34.0 | 4–9 | 32.22 | – | 9 | 2 | 5 |
+| 012·5 | Bumper Chain | D5 | 34.0 | 4–9 | 32.22 | – | 9 | 2 | 6 |
 | 013·1 | Ceiling Hop | D4 | 9.0 | 3–7 | 5.08 | 11 | 3 | 2 | 3 |
 | 013·2 | Sliding Sky | D5 | 14.0 | 4–9 | 6.63 | 18 | 3 | 2 | 2 |
 | 013·3 | Stepping Islands | D4 | 12.0 | 3–7 | 5.85 | 14 | 2 | 2 | 3 |
-| 013·4 | Flip Block | D5 | 12.0 | 5–12 | 6.43 | 14 | 2 | 1 | 3 |
-| 013·5 | Saw Chase | D5 | 18.0 | 4–9 | 9.48 | 9 | 5 | 2 | 5 |
+| 013·4 | Flip Block | D5 | 12.0 | 5–12 | 6.43 | 14 | 2 | 2 | 3 |
+| 013·5 | Saw Chase | D5 | 18.0 | 4–9 | 9.48 | 9 | 5 | 2 | 6 |
 | 014·1 | Spike Corridor | D4 | 12.0 | 3–6 | 10.42 | 7 | 8 | 2 | 6 |
-| 014·2 | Rising Plates | D5 | 22.0 | 5–10 | 19.53 | 16 | 10 | 1 | 7 |
+| 014·2 | Rising Plates | D5 | 22.0 | 5–10 | 19.70 | 16 | 10 | 2 | 9 |
 | 014·3 | Speed Buttons | D5 | 30.0 | 6–11 | 25.28 | 10 | 8 | 1 | 7 |
 | 014·4 | Shrinking Saw | D5 | 12.0 | 1–4 | 9.73 | – | 7 | 1 | 3 |
 | 014·5 | Plate Conveyor | D5 | 30.0 | 8–19 | 27.37 | 8 | 11 | 1 | 11 |
 | 015·1 | Pillar Swap | D3 | 12.0 | 2–6 | 9.38 | – | 3 | 1 | 2 |
 | 015·2 | Saw Row Shift | D5 | 14.0 | 5–10 | 6.17 | – | 4 | 1 | 3 |
-| 015·3 | Closed Niche | D5 | 16.0 | 4–9 | 8.97 | – | 4 | 1 | 3 |
-| 015·4 | Trunk Switches | D5 | 30.0 | 2–6 | 13.95 | – | 3 | 1 | 3 |
-| 015·5 | Five Bands | D5 | 30.0 | 6–12 | 25.80 | 11 | 6 | 1 | 6 |
+| 015·3 | Closed Niche | D5 | 16.0 | 4–9 | 8.97 | – | 4 | 1 | 4 |
+| 015·4 | Trunk Switches | D5 | 30.0 | 2–6 | 16.45 | – | 4 | 2 | 5 |
+| 015·5 | Five Bands | D5 | 30.0 | 6–12 | 25.80 | 11 | 6 | 1 | 7 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
@@ -109,15 +109,16 @@ Why harder: The reference race to the door is a straight run; ours puts a pop-up
 
 #### 011·2 · Turn Decision
 
-Why harder: The reference has one saw and a free run to the door; ours sends a second saw at Nib on that run, and any pause there lets the first saw's next left turn start the chase.
+Why harder: The reference has one saw and a free run to the door (and, once crossed, a free pause); ours sends a second saw at Nib on that run and sends it at once when he pauses after the crossing.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
 | R1 | A floor half disc (r 24) patrols 138 pt at 210 pt/s (35 ms turns) from its spec point; restarts on death | Saw | RETAINED |
-| R2 | At its left turn: Nib's centre past its right edge (+4) → it waits 1.0 s, then rushes right at 637 pt/s and parks 172 pt before the door; Nib over it → it keeps patrolling | Saw | RETAINED |
+| R2 | Decided once, at the first left turn with Nib's centre at or past the saw's centre: past its right edge (+4) → it waits 1.0 s, then rushes right at 637 pt/s (sinking to a 23 × 11 bump while it passes under an airborne Nib, re-emerging at its park) and parks 172 pt before the door; Nib over it → it patrols on for the rest of the life | Saw | RETAINED |
 | R3 | Parked, it grows to a giant (r 137) in 1.5 s, holds 0.3 s, rolls left at 390 pt/s and shrinks away in 0.5 s | Saw | RETAINED |
 | R4 | After the giant, a saw pops up (70 ms) 48 pt before the door when Nib comes back; it stays | PopUp, @exit | RETAINED |
-| A1 | Past the patrol saw, a hidden saw pops up 288 pt ahead and rolls at Nib (220 pt/s): a second jump on the run, inside the window before the first saw's next left turn | Roller | ADDED |
+| A1 | Past the patrol saw, a hidden saw pops up 288 pt ahead and rolls at Nib (220 pt/s): a second jump on the run (fired at Nib x 572) | Roller | ADDED |
+| A2 | The same roller also fires 0.55 s after Nib lands past the patrol saw's left end: a pause after the crossing gets it at once (the reference pause there is free since the chase is decided once) | Roller | ADDED |
 
 #### 011·3 · Sunk Saw
 
@@ -148,15 +149,17 @@ Why harder: The reference lets Nib rest between the ladders; ours sends the chas
 
 #### 011·5 · Saw Riders
 
-Why harder: The reference wait in the opening is free; ours sends a second saw through it, so the wait for saw 3 has a hop in it.
+Why harder: The reference wait in the opening is free and the door ledge can be walked; ours sends a second saw through the opening, so the wait for saw 3 has a hop in it, and only the ride on saw 3 reaches the door.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
 | R1 | No floor between the ledges (a fall kills); a low ceiling over the start ledge: Nib can jump only at its end | @terrain | RETAINED |
-| R2 | 0.35 s after Nib first moves, saw 1 (r 50) comes out of the left wall, flies right at 165 pt/s, bounces at the right block and flies back at 188 pt/s into the wall; its top carries Nib | Start, Saw1 | RETAINED |
+| R2 | 0.35 s after Nib first moves, saw 1 (r 50) comes out of the left wall, flies right at 165 pt/s, bounces at the right block and flies back at 188 pt/s into the wall; its top carries Nib. Once back in the wall, while Nib stays on the start ledge it comes again 0.35 s later (ours, softlock guard) | Start, Saw1 | RETAINED |
 | R3 | At Nib x ≈ 398 saw 2 (r 50) comes out of the right opening and flies left at 280 pt/s under the rider, into the left block | Saw2 | RETAINED |
-| A1 | 1.2 s after Nib lands in the opening, a second saw on saw 2's line comes out of the right wall (280 pt/s): hop it under the 96 pt opening | Saw2b | ADDED |
+| A1 | 1.2 s after Nib lands in the opening, a second saw on saw 2's line comes out of the right wall (280 pt/s): hop it under the 96 pt opening. Once it has gone, while Nib stays in the opening it comes again 1.2 s later (softlock guard) | Saw2b | ADDED |
 | R4 | At Nib x ≈ 980 saw 3 (r 45) comes out of the bottom-left pocket and runs at 225 pt/s through the door ledge; drop onto it and ride or walk to the door | Saw3, @exit | RETAINED |
+| R5 | A flying saw's sides do not kill (Nib slid down a side overlapping it): only the middle band (\|dx\| ≤ r/2) kills, the cap carries | Saw1, Saw2, Saw3 | RETAINED |
+| A2 | Landing on the door ledge (walking off saw 3's front) a hidden saw (r 36) pops up (70 ms) under Nib: ride saw 3 into the door | DoorPop, @exit | ADDED |
 
 #### 012·1 · Rising Ledge
 
@@ -167,7 +170,6 @@ Why harder: Same rising ledge and open edge, plus a height band (ceiling teeth) 
 | R1 | No floor: the gap is far wider than a jump; walking or jumping off the start ledge falls out | @terrain, Flight | RETAINED |
 | R2 | The door ledge and its door rise 144 pt in 0.17 s when Nib's left edge is 111 pt short of it | Ledge, Door | RETAINED |
 | R3 | Open right side: flying over the raised ledge leaves the room (death) | @stage.open_sides | RETAINED |
-| R4 | A started run turns 57 pt before the left wall (no stub drawn) | WallTurn | RETAINED |
 | A1 | Teeth drop 132 pt out of the ceiling over x 768–1008 as Nib passes x 600: fly the band between them and the risen ledge | CeilTeeth | ADDED |
 | A2 | Two teeth pop on the risen ledge's front half 0.2 s after it stops: land by the door | LandTeeth | ADDED |
 
@@ -194,7 +196,7 @@ Why harder: Same closing room, slide and slowdown; the early walk-in kills and t
 | R1 | Spike rows above and below; Nib starts on a block by the door, the run starts to the left | CeilRow, FloorRow, Flight | RETAINED |
 | R2 | The block shrinks to a pedestal under the door once Nib takes off (1.45 s, not while he stands) | Block | RETAINED |
 | R3 | The stub at the left edge turns him (open sides: under or over it leaves the room) | StubTurn, @stage.open_sides | RETAINED |
-| R4 | That turn starts both rows closing at 18.6 pt/s each (full close ≈ 14 s) | CeilRow, FloorRow | RETAINED |
+| R4 | That turn starts both rows closing at 18.6 pt/s each (full close ≈ 14 s); the rows are the edges of terrain slabs that grow with them | CeilRow, FloorRow, CeilSlab, FloorSlab | RETAINED |
 | R5 | 6.9 s after the turn the door and its pedestal slide 48 pt right in 1.47 s | Door, Block | RETAINED |
 | R6 | After the turn the run slows to ≈ 71 pt/s within ≈ 4 s (approximated in two steps) | Slow1, Slow2 | RETAINED |
 | A1 | Walking toward the door before take-off pops a tooth between Nib and the door | WalkTeeth | ADDED |
@@ -223,9 +225,9 @@ Why harder: The full measured chain, with two more blocks that move away from th
 | R2 | R3's stub (armed at spawn) turns him and retracts; L2's stub arms | R3Stub, R3Turn, L2Stub | RETAINED |
 | R3 | Heading left, L2 jumps up 48 pt (any height) as his left edge passes x 237: at the old height he flies under it and out | L2, L2Stub | RETAINED |
 | R4 | L2's stub turns him and retracts; R1's stub arms | L2Turn, L2Stub, R1Stub | RETAINED |
-| R5 | Heading right high, R1 slides up 48 pt (0.33 s) and R2's stub arms | R1, R1Stub, R2Stub | RETAINED |
+| R5 | Heading right high, R1 slides up 48 pt (0.33 s) and R2's stub arms; R1's stub retracts two frames into the slide (a bare face: R1 turns nobody) | R1, R1Stub, R2Stub | RETAINED |
 | R6 | R2's stub turns him and retracts; L1's stub arms | R2Turn, R2Stub, L1Stub | RETAINED |
-| R7 | L1's stub turns him and retracts; R1's stub is armed (a lure) | L1Turn, L1Stub, R1Turn | RETAINED |
+| R7 | L1's stub turns him and retracts; R1's stub comes back out with that turn (a lure) | L1Turn, L1Stub, R1Stub, R1Turn | RETAINED |
 | R8 | 3.4 s after the L1 turn R1 runs out of the room (0.17 s) and a stub appears under the ceiling | R1, R1Stub, CeilStub | RETAINED |
 | R9 | Rising under the ceiling stub turns him; it retracts and the door's cover retracts up (137 pt/s); fly left onto the door shelf | CeilTurn, CeilStub, Cover | RETAINED |
 | A1 | R2 drops 48 pt as he heads for it (its stub with it) | R2, R2Stub | ADDED |
@@ -273,8 +275,9 @@ Why harder: Same gravity-bound spiked block and open sky, plus a second lane on 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
 | R1 | Ceiling blocks with open gaps (a flip under a gap leaves the room), bars over an open bottom; spawn low on the lower bar | Flip, @terrain, @stage.kill_top_y, @spawn | RETAINED |
-| R2 | A spiked block in a vertical lane falls with the gravity (≈ 900 pt/s): out of the bottom after a flip down, up to its dock under a ceiling block after a flip up (in the room 0.5 s later) | FlipBlock | RETAINED |
+| R2 | A spiked block in a vertical lane falls with the gravity like a body (accelerates to ≈ 900 pt/s, a flip slows and reverses it): out of the bottom after a flip down, up to its dock under a ceiling block after a flip up; in the room 0.5 s after the first flip up of a life, 1.0 s after a later one | FlipBlock | RETAINED |
 | A1 | A second lane and spiked block on the way to the door | FlipBlock2 | ADDED |
+| A2 | The second block moves out of step with the first: linear 900 pt/s with one shallow rest, so it is in the room 0.5 s after every flip up (the first block, learned in lane 1, takes 1.0 s mid-life) | FlipBlock2 | ADDED |
 
 #### 013·5 · Saw Chase
 
@@ -284,7 +287,7 @@ Why harder: The full measured chase room; the shaft floor bites and an upper blo
 |---|---|---|---|
 | R1 | S of corridors (lower → shaft → upper, door upper left); half saws alternate floor / ceiling below, blocks alternate above: flip before each | Flip, @terrain, LowF1, LowC1, LowF2, LowC2, LowF3, LowC3 | RETAINED |
 | R2 | The shaft roof opens as Nib rises in the shaft: a straight flip leaves the room; steer left onto the corridor ceiling | Roof, @stage.kill_top_y | RETAINED |
-| R3 | Landing on the upper corridor floor starts a saw (Ø 144, fills the corridor) through the right wall at 1.15 x Nib's walk (281 pt/s; measured 280 vs 243) | Chase | RETAINED |
+| R3 | Landing on the upper corridor floor starts a saw (Ø 144, fills the corridor) through the right wall at 1.15 x Nib's walk (281 pt/s; measured 280 vs 243); a Nib who comes down under the first ceiling block without landing starts it there, at the x a lander does (any state) | Chase, ChaseLine | RETAINED |
 | R4 | Passing x 264 heading left opens the floor right of the door into a pit; the saw ends its run in it (measured: it rolled into the pit 103–104 s) | Pit, Chase | RETAINED |
 | R5 | The door is entered in the air (during the last flip down) | @exit | RETAINED |
 | A1 | A half saw pops out of the shaft floor 0.3 s after Nib lands there: flip at once | ShaftSaw | ADDED |
@@ -309,12 +312,12 @@ Why harder: Same two floors and four pop-up surprises; a second floor strip and 
 
 #### 014·2 · Rising Plates
 
-Why harder: The same timed chain of rising plates in floaty gravity; the door ledge bites a slow landing.
+Why harder: The same timed chain of rising plates in floaty gravity; the door ledge bites a slow landing and a short jump that scrapes up its face.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
 | R1 | Low gravity: 400 pt/s², fall cap 150, jump rise 206 (measured 390–410, 150, 206) | Phys | RETAINED |
-| R2 | No floor (open bottom); start ledge left, door ledge high on the right wall | @terrain, @exit | RETAINED |
+| R2 | No floor (open bottom); start ledge left, door ledge high on the right wall; once plate E is gone (no way left to the door) the start ledge sinks like the pillars (ours, softlock guard) | @terrain, @exit, StartLedge | RETAINED |
 | R3 | A spike block stands out of the bottom edge; its teeth pop in 2 frames when Nib in the air passes x 448 | Teeth, @terrain | RETAINED |
 | R4 | Pillar A rises 0.5 s after the teeth at 285 pt/s: a real landing | PillarA | RETAINED |
 | R5 | Pillar B rises 1.0 s after A at 285 pt/s, right of the spike block (looks like the bridge) | PillarB | RETAINED |
@@ -322,8 +325,9 @@ Why harder: The same timed chain of rising plates in floaty gravity; the door le
 | R7 | Lift C rises 1.8 s after the sink starts at 92 pt/s to y 192 and carries Nib up | LiftC | RETAINED |
 | R8 | Three saws (Ø 44) appear under the ceiling when C's top passes y 251 and drop onto C at 151 pt/s | Saw1, Saw2, Saw3 | RETAINED |
 | R9 | Plate D rises 1.45 s after the saws at 91 pt/s to the ceiling: not solid | PlateD | RETAINED |
-| R10 | Plate E rises 2.0 s after D at 92 pt/s to y 264; from y 304 it shrinks from both ends (86 pt/s a side, gone in 0.84 s) | PlateE | RETAINED |
+| R10 | Plate E rises 2.0 s after D at 86 pt/s and never stops while visible: from top 294 it shrinks from both ends while rising on, gone at top 220 in 0.85 s | PlateE | RETAINED |
 | A1 | The door ledge's front module drops 0.2 s after a landing on it | LedgeFront | ADDED |
+| A2 | Teeth pop on the door ledge's left face 0.4 s after Nib in the air comes up beside it: a short jump that scrapes up the face is cut | FaceTeeth | ADDED |
 
 #### 014·3 · Speed Buttons
 
@@ -405,21 +409,23 @@ Why harder: Same niche, plug, spiking blocks and rising bar; block 4's safe end 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
 | R1 | Spawn in a niche, the door behind a plug; out through the side tunnel (wraps) onto block 4; blocks with 144 gaps (wider than a jump) over an open bottom | @terrain, @stage.wrap_room, @spawn | RETAINED |
-| R2 | Moving left in the air over block 1's right end sinks the plug (48 pt in 0.57 s): the niche opens | Plug | RETAINED |
+| R2 | Moving left in the air across an x line at block 1's right end, at any height (also below the blocks, falling out of gap 2), sinks the plug (48 pt in 0.57 s): the niche opens | Plug | RETAINED |
 | R3 | 0.1 s later teeth appear in 1 frame on blocks 2, 3 and the left third of block 4 | B2Teeth, B3Teeth, B4Teeth | RETAINED |
 | R4 | Falling into gap 1 below the floor line raises a spiked bar from the bottom edge in 0.22 s under gap 1 and the floor ends | Bar | RETAINED |
-| A1 | After the plug sank, a landing on block 4's safe part grows teeth there 0.3 s later | SafeTeeth | ADDED |
+| A1 | After the plug sank, a landing on block 4's safe part grows teeth there 0.3 s later (down again after 1 s) | SafeTeeth | ADDED |
 
 #### 015·4 · Trunk Switches
 
-Why harder: Same trunks, bumps and rising saw belt; the last foothold before C sinks under Nib.
+Why harder: Same trunks and bumps; the saw belt now rolls in after B as a front to race, C sits high on T4's branch and its landing bites; the T3 stub still sinks under a resting Nib.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
 | R1 | Four full-height trunks make five columns; branches at three heights; the door on a ledge right of T4 over a slit; no floor, no ceiling: falls wrap | @terrain, @stage.wrap_room, @exit | RETAINED |
 | R2 | Standing on a bump opens a trunk door (its lower segment retracts up in 0.47 s; the stub stays): A → T1, B → T2, D → T3, C → T4 | BumpA, BumpB, BumpD, BumpC, T1Door, T2Door, T3Door, T4Door | RETAINED |
-| R3 | Falling out of the bottom in column 3 raises a saw belt (0.3 s) rolling right for good at 123 pt/s, pitch 96: wrapping down now kills, except down the slit between two saws | Belt01, Belt02, Belt03, Belt04, Belt05, Belt06, Belt07, Belt08, Belt09, Belt10, Belt11, Belt12 | RETAINED |
-| A1 | The T3 stub sinks 0.4 s after Nib lands on it: jump on to C's branch at once | T3Stub | ADDED |
+| R3 | 0.22 s after B opens T2 a saw belt rolls in from behind the left wall as a front at 123 pt/s (pitch 96) and rolls right for good: behind the front wrapping down kills, ahead of it the bottom is open (the race to C); at the end only the slit between two saws | Belt01, Belt02, Belt03, Belt04, Belt05, Belt06, Belt07, Belt08, Belt09, Belt10, Belt11, Belt12 | RETAINED |
+| R4 | C sits on T4's high branch: reached by falling through the T3 opening, out of column 4's bottom ahead of the belt front and wrapping onto the branches above | BumpC, @terrain | RETAINED |
+| A1 | The T3 stub sinks 0.4 s after Nib lands on it: no rest between D and the column-4 fall | T3Stub | ADDED |
+| A2 | A landing on C's branch grows teeth on its right part 0.3 s later (walk left onto C at once); they sink after 1 s | CTeeth | ADDED |
 
 #### 015·5 · Five Bands
 
@@ -448,6 +454,7 @@ Solution: `dir r · to 640 · jump 30 · grounded · to 960 · jump 30 · ground
 | walk into the patrol saw | – |
 | jump it, then stand | Saw |
 | run to the door on the ground | Saw, PopUp |
+| jump it at its left turn (bypass check) | – |
 
 #### 011·2 · Turn Decision
 
@@ -456,7 +463,7 @@ Solution: `wait 14 · dir r · to 352 · jump 30 · grounded · to 640 · jump 3
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
 | walk into the patrol saw | – |
-| cross it, then wait | Saw |
+| cross it, then wait | Roller |
 | walk into the roller | Roller |
 | cross late, jump back, then walk to the door after the giant | Saw, Roller, PopUp |
 
@@ -493,7 +500,9 @@ Solution: `dir r · to 262 · dir 0 · wait 72 · jump 30 · grounded · wait 27
 | wait on the ledge for saw 1 | Saw1 |
 | stand in the opening | Saw2b |
 | drop early | Saw3 |
-| walk off saw 3's front onto the ledge | Saw3 |
+| walk off saw 3's front onto the ledge | Saw3, DoorPop |
+| ride saw 1 all the way back (softlock guard) | Saw1 |
+| hop the second saw, then miss saw 3 (softlock guard) | Saw2b, Saw3 |
 
 #### 012·1 · Rising Ledge
 
@@ -502,6 +511,7 @@ Solution: `grounded · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
 | walk off the start ledge | – |
+| tap L once and let go: the run goes on right off the ledge | – |
 | one ground jump, no flap | – |
 | fly at the ceiling over the teeth and the door | CeilTeeth |
 | fly low at the ledge's old height | Ledge |
@@ -513,6 +523,7 @@ Solution: `grounded · jump 2 · wait 34 · jump 2 · wait 20 · jump 2 · wait 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
 | walk off the pillar | – |
+| tap L on the pillar and let go: the run goes on right off it | – |
 | fly left over the pillar before it goes | B2Turn |
 | stay low after the wall turn: follow B3 out | B3, B3Stub |
 | fly over the lid and the door | B1Turn |
@@ -550,6 +561,7 @@ Solution: `grounded · jump 2 · wait 16 · jump 2 · wait 21 · jump 2 · wait 
 | stay at L2's old height | R3Turn, L2 |
 | stay at R2's old height | R1, R2 |
 | stay at L1's old height | R2Turn, L1 |
+| fly on at R1's height after its slide (its stub is in: no turn, out of the room) | R1 |
 | follow R1's lure at the end | L1Turn, R1, CeilStub |
 
 #### 013·1 · Ceiling Hop
@@ -601,6 +613,7 @@ Solution: `grounded · dir r · to 280 · jump 2 · to 424 · jump 2 · to 568 �
 | wait in the shaft | ShaftSaw |
 | flip straight up the shaft | Roof |
 | stop in the upper corridor | Chase |
+| dip under the first ceiling block without landing, stop on the ceiling | ChaseLine, Chase |
 | walk to the door on the floor | Pit, Chase |
 
 #### 014·1 · Spike Corridor
@@ -629,6 +642,8 @@ Solution: `grounded · dir r · to 128 · jump 30 · to 456 · dir 0 · grounded
 | land on plate D | PlateD |
 | wait on plate E | PlateE |
 | stop on the door ledge's front | LedgeFront |
+| jump short and scrape up the ledge face | FaceTeeth |
+| float back to the start ledge and wait | PlateE, StartLedge |
 
 #### 014·3 · Speed Buttons
 
@@ -700,15 +715,18 @@ Solution: `dir l · to 10 · wait 4 · to 1160 · wait 60 · to 520 · grounded 
 | jump from block 1 toward the door | Plug, Bar |
 | fall back onto block 2 | Plug, B2Teeth |
 | stop on block 4 | Plug, SafeTeeth |
+| jump off block 4, come back and stop | Plug, SafeTeeth |
 
 #### 015·4 · Trunk Switches
 
-Solution: `dir r · to 200 · wait 20 · dir l · to 110 · dir 0 · grounded · wait 30 · dir r · to 350 · wait 60 · grounded · dir l · to 498 · dir 0 · wait 30 · dir l · to 420 · dir 0 · grounded · dir r · to 700 · grounded · to 840 · wait 10 · grounded · dir l · to 660 · dir 0 · grounded · dir r · to 750 · dir 0 · wait 30 · dir r · to 900 · dir 0 · grounded · dir r · jump 30 · grounded · to 1176 · dir 0 · grounded · wait 22 · dir r · clear 200`
+Solution: `dir r · to 200 · wait 20 · dir l · to 110 · dir 0 · grounded · wait 30 · dir r · to 350 · wait 60 · grounded · dir l · to 498 · dir 0 · wait 30 · dir l · to 420 · dir 0 · grounded · dir r · to 700 · grounded · to 840 · wait 10 · grounded · dir l · to 660 · dir 0 · grounded · dir r · to 750 · dir 0 · wait 30 · dir r · to 1000 · dir 0 · grounded · dir r · to 1070 · dir 0 · grounded · dir l · to 1014 · dir 0 · grounded · wait 60 · dir r · to 1180 · dir 0 · grounded · wait 26 · dir r · clear 200`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
 | wait on the T3 stub | BumpA, BumpB, BumpD, Belt01, T3Stub |
-| walk off the T3 stub | Belt01 |
+| dawdle after D: the belt closes column 4 | Belt01 |
+| stand where you land on C's branch | CTeeth |
+| walk right from C at once | BumpC, CTeeth |
 | drop down the slit onto a saw | BumpC, Belt01 |
 
 #### 015·5 · Five Bands
@@ -723,12 +741,13 @@ Solution: `hop · dir l · to 10 · wait 4 · to 936 · dir 0 · hop · hop · d
 | stay on H2 in C1 | C1BallA |
 | walk left to the door on B1 | GiantSaw |
 | go right from H1 and wrap | EdgeTeeth, GiantSaw |
+| jump over the edge line and wrap | EdgeTeeth, GiantSaw |
 <!-- generated:end routes -->
 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-16T22:43:41 · Godot 4.7.2-stable (official) · 440 tests · 12757 checks · 0 failed · 1 skipped · 284.1 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-16T23:38:59 · Godot 4.7.2-stable (official) · 452 tests · 12914 checks · 0 failed · 1 skipped · 302.6 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 
@@ -758,7 +777,7 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 | 011·2 | 4 | 0 / 4 / 0 | 4 / 0 / 0 | – |
 | 011·3 | 4 | 2 / 2 / 0 | 4 / 0 / 0 | – |
 | 011·4 | 15 | 5 / 10 / 0 | 12 / 3 / 0 | – |
-| 011·5 | 8 | 3 / 5 / 0 | 7 / 1 / 0 | – |
+| 011·5 | 8 | 3 / 5 / 0 | 8 / 0 / 0 | – |
 | 012·1 | 2 | 2 / 0 / 0 | 2 / 0 / 0 | – |
 | 012·2 | 2 | 2 / 0 / 0 | 2 / 0 / 0 | – |
 | 012·3 | 2 | 2 / 0 / 0 | 2 / 0 / 0 | – |
@@ -777,7 +796,7 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 | 015·1 | 4 | 1 / 3 / 0 | 2 / 2 / 0 | – |
 | 015·2 | 2 | 1 / 1 / 0 | 2 / 0 / 0 | – |
 | 015·3 | 9 | 6 / 3 / 0 | 7 / 2 / 0 | – |
-| 015·4 | 21 | 18 / 2 / 1 | 5 / 13 / 3 | pause-stuck after step 9 'to 350'<br>BYPASS run-on after step 40 'grounded' clears; skipped: wait 22<br>BYPASS run-on after step 41 'to 1176' clears; skipped: wait 22<br>BYPASS run-on after step 43 'grounded' clears; skipped: wait 22 |
+| 015·4 | 24 | 10 / 13 / 1 | 11 / 13 / 0 | pause-stuck after step 9 'to 350' |
 | 015·5 | 20 | 11 / 9 / 0 | 12 / 8 / 0 | – |
 <!-- generated:end feasibility -->
 

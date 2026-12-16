@@ -1315,3 +1315,328 @@ func test_hidden_saw_rise_is_never_live_at_full_height_on_its_first_frame() -> v
 	check(w.disc.live, "live from the frame after the step starts")
 	eq(await _death(died, 120), "hazard", "the risen saw kills")
 	await _free(s)
+
+
+## ---- Flight ground start (reference L12 012-1 / 012-9, batch03_unknowns_l11_l12.md) ----------------
+
+func test_flight_ground_start_off_by_default_keeps_the_free_pre_flap_walk() -> void:
+	var c := _flight()
+	check(not c.flight_ground_start, "ControlRule.flight_ground_start off by default")
+	var s := await _stage([c], FLOOR, Vector2(300, 288))
+	var p := s.player
+	await wait_grounded(p)
+	check(not p.flight_ground_start, "Player: off")
+	hold_dir(-1)
+	await frames(20)
+	hold_dir(0)
+	await frames(30)
+	eq(p.flight_dir, 0, "off: a ground L walk does not start the run")
+	check(p.global_position.x < 290.0, "he walked left (normal walk)")
+	var x := p.global_position.x
+	await frames(20)
+	near(p.global_position.x, x, 0.5, "off: the release stops him")
+	await _free(s)
+
+
+func test_flight_ground_start_first_press_starts_the_run_and_a_release_never_stops_it() -> void:
+	var c := _flight()
+	c.flight_ground_start = true
+	var wall := Rect2(100, 0, 24, 288)
+	var s := await _stage([c], [Rect2(0, 288, 1296, 96), wall] as Array[Rect2], Vector2(300, 288))
+	var p := s.player
+	await wait_grounded(p)
+	await frames(30)
+	eq(p.flight_dir, 0, "no input: he stands (no run yet)")
+	near(p.global_position.x, 300.0, 0.5, "standing still before any input")
+	# A short L tap (3 frames): a few pt left, then the run goes RIGHT (the start direction, not the pressed one).
+	hold_dir(-1)
+	await frames(3)
+	eq(p.flight_dir, 1, "the first ground L press starts the run in the start direction (facing right)")
+	check(p.global_position.x < 300.0, "while L is held he moves left")
+	hold_dir(0)
+	await frames(30)
+	eq(p.flight_dir, 1, "the release does not stop or turn the run")
+	near(p.velocity.x, 194.0, 0.5, "he runs right at flight_speed after the release")
+	eq(p.flap_count, 0, "no flap needed")
+	# A long L hold on the ground: he walks left at flight_speed into the wall; no stop / turn rule.
+	hold_dir(-1)
+	await frames(2)
+	near(p.velocity.x, -194.0, 0.5, "held L: that way at flight_speed")
+	await frames(120)
+	near(p.global_position.x, 124.0 + 12.0, 1.0, "the wall just blocks him")
+	eq(p.flight_dir, 1, "a ground hold never turns the run")
+	hold_dir(0)
+	await frames(20)
+	check(p.global_position.x > 150.0 and p.velocity.x > 0.0, "released at the wall: runs right again")
+	# A life starts with no run again.
+	s.restart()
+	await wait_grounded(p)
+	await frames(10)
+	eq(p.flight_dir, 0, "restart: no run until the first press")
+	hold_dir(1)
+	await frames(2)
+	hold_dir(0)
+	await frames(10)
+	eq(p.flight_dir, 1, "an R press starts it too")
+	near(p.velocity.x, 194.0, 0.5, "and it goes on after the release")
+	await _free(s)
+
+
+func test_flight_ground_start_uses_the_forced_start_direction() -> void:
+	var c := _flight()
+	c.flight_ground_start = true
+	c.flight_start_dir = -1
+	var s := await _stage([c], FLOOR, Vector2(600, 288))
+	var p := s.player
+	await wait_grounded(p)
+	hold_dir(1)
+	await frames(6)
+	eq(p.flight_dir, -1, "an R press starts the run in flight_start_dir (left)")
+	check(p.global_position.x > 600.0, "while R is held he moves right")
+	hold_dir(0)
+	await frames(10)
+	near(p.velocity.x, -194.0, 0.5, "released: the run goes left")
+	eq(ControlRule.new().apply_params({"flight_ground_start": true}).size(), 0, "flight_ground_start applies as a param")
+	await _free(s)
+
+
+func test_stub_snapped_in_hidden_turns_nobody_and_turns_again_when_snapped_out() -> void:
+	# 012-17 pattern: a stub retracts (snap + hide) and is re-armed later (snap + show) on a hold zone.
+	var stub := MovingBlock.new()
+	stub.name = "Stub"
+	stub.block_rect = Rect2(600, 240, 24, 48)
+	stub.stone = false
+	stub.crush = false
+	stub.steps = _steps([{"to": Vector2(0, -4), "time": 0.033}, {"to": Vector2(24, 0), "snap": true, "hide": true},
+		{"hold": 0, "to": Vector2.ZERO, "snap": true, "show": true}])
+	stub.hold_triggers = [Rect2(800, 200, 30, 88)] as Array[Rect2]
+	var b := _bumper("OnStub", Rect2(600, 240, 24, 48))
+	b.attach_to = NodePath("../Stub")
+	var far := _bumper("Far", Rect2(1000, 240, 24, 48))
+	var s := await _stage([_flight(), stub, b, far], [Rect2(0, 288, 1296, 96), Rect2(1000, 240, 24, 48)] as Array[Rect2],
+		Vector2(300, 288))
+	var p := s.player
+	await wait_grounded(p)
+	stub.fire(null)
+	await frames(6)
+	await _start_run(p)
+	await until(func() -> bool: return p.global_position.x > 700, 240)
+	eq(b.turns, 0, "snapped in and hidden: the stub turns nobody")
+	check(p.is_active() and p.global_position.x > 700, "he runs on through its place")
+	await until(func() -> bool: return far.turns > 0, 240)
+	await until(func() -> bool: return b.turns > 0 or p.global_position.x < 560, 240)
+	eq(b.turns, 1, "snapped out again (show) after the hold zone: it turns him")
+	check(p.global_position.x > 624, "turned before its face")
+	await _free(s)
+
+
+func test_follow_gravity_accelerating_block_and_post_fall_rest() -> void:
+	# 013·4 U13: gravity_accel > 0 moves the block like a falling body (accelerates to the cap, a flip slows,
+	# stops and reverses it, it stops dead at a rest); rest_fall is the rest after a flip down, rest_bottom the
+	# reset place. Defaults (0 / empty) keep the linear block of every older level.
+	var d := MovingBlock.new()
+	check(d.gravity_accel == 0.0 and d.rest_fall.size == Vector2.ZERO, "defaults: linear, no post-fall rest")
+	eq(d.apply_params({"gravity_accel": 3900, "rest_fall": Rect2(0, 1500, 48, 48)}).size(), 0, "params apply")
+	d.free()
+	var b := MovingBlock.new()
+	b.name = "FlipBlock"
+	b.block_rect = Rect2(600, 144, 48, 48)
+	b.stone = false
+	b.follow_gravity = true
+	b.gravity_speed = 900.0
+	b.gravity_accel = 3900.0
+	b.rest_top = Rect2(600, 144, 48, 48)
+	b.rest_bottom = Rect2(600, 900, 48, 48)
+	b.rest_fall = Rect2(600, 1400, 48, 48)
+	var solids: Array[Rect2] = [Rect2(0, 288, 560, 96), Rect2(688, 288, 608, 96), Rect2(0, 96, 1296, 48)]
+	var s := await _stage([_flip_rule(), b], solids)
+	var p := s.player
+	await wait_grounded(p)
+	near(b.offset.y, 756.0, 0.5, "a life starts at rest_bottom (the reset rest)")
+	await _tap()
+	await frames(3)
+	var v1 := -b.gravity_vel.y
+	check(v1 > 100.0 and v1 < 500.0, "it starts slowly after a flip up (≈ 3 900 pt/s² from rest)", v1)
+	await seconds(0.1)
+	var v2 := -b.gravity_vel.y
+	check(v2 > v1 + 250.0, "and accelerates", [v1, v2])
+	await seconds(0.25)
+	near(-b.gravity_vel.y, 900.0, 0.5, "to the 900 pt/s cap")
+	await _tap()                      # flip down while it rises at the cap
+	await frames(6)
+	check(b.gravity_vel.y < 0.0, "a flip does not turn it at once: it still rises, slower", b.gravity_vel.y)
+	var top := b.offset.y
+	await until(func() -> bool: return b.gravity_vel.y > 0.0, 60)
+	check(b.offset.y < top, "it slowed, stopped and now falls", [top, b.offset.y])
+	await until(func() -> bool: return not b._g_active, 180)
+	near(b.offset.y, 1256.0, 0.5, "a fall rests at rest_fall (deeper than the reset rest)")
+	eq(b.gravity_vel, Vector2.ZERO, "and stops dead there")
+	s.restart()
+	await frames(3)
+	near(b.offset.y, 756.0, 0.5, "a new life puts it back at rest_bottom")
+	eq(b.gravity_vel, Vector2.ZERO, "at rest")
+	await _free(s)
+
+
+## ---- L011 review fixes (2026-12-16): turn_once, timer trigger, kill band, duck, comes again ----------------
+
+func test_saw_new_l011_options_default_to_the_old_behaviour() -> void:
+	var w := _saw("Plain", Vector2(400, 200), 30.0)
+	check(not w.turn_once and w.kill_band == 1.0 and w.again_rect.size == Vector2.ZERO
+		and w.timer_trigger_rect.size == Vector2.ZERO, "turn_once off, kill_band 1, no again / timer rect")
+	var s := await _stage([w])
+	check(w.disc.hazard.cs.shape is CircleShape2D, "default kill shape is the full circle")
+	check(w.get_node_or_null("Timer") == null, "no timer zone by default")
+	await _free(s)
+
+
+func test_saw_turn_once_decides_at_the_first_turn_with_nib_past_its_centre() -> void:
+	# A saw patrolling in the air (y 100: it never touches Nib on the floor) decides on x only.
+	var mk := func() -> SawBlade:
+		var w := _saw("Once", Vector2(447, 100), 24)
+		w.patrol_a = Vector2(427, 100)
+		w.patrol_b = Vector2(565, 100)
+		w.patrol_speed = 210.0
+		w.turn_end = -1
+		w.turn_x = 455.0
+		w.turn_side = 1
+		w.turn_once = true
+		w.steps = _steps([{"wait": 5.0}])
+		return w
+	var a: SawBlade = mk.call()
+	var s := await _stage([a])
+	await seconds(3.0)
+	check(a.turn_checks >= 2 and a.state == TrapBase.State.BEFORE, "Nib left of its centre: turns do not decide", a.turn_checks)
+	await run_to(s.player, 600)
+	hold_dir(0)
+	await until(func() -> bool: return a.state != TrapBase.State.BEFORE, 120)
+	eq(a.state, TrapBase.State.TRIGGERED, "first turn with Nib past it and beyond turn_x: it fires")
+	await _free(s)
+	var b: SawBlade = mk.call()
+	var s2 := await _stage([b], FLOOR, Vector2(440, 288))
+	await seconds(1.5)
+	check(b.turn_checks >= 1 and b.state == TrapBase.State.BEFORE, "Nib over it (427 ≤ x < 455) at the turn: no chase")
+	await run_to(s2.player, 600)
+	hold_dir(0)
+	var n0 := b.turn_checks
+	await seconds(2.0)
+	eq(b.state, TrapBase.State.BEFORE, "decided once: later turns with Nib far past do not chase")
+	eq(b.turn_checks, n0, "no more decisions this life")
+	s2.restart()
+	await frames(3)
+	await run_to(s2.player, 600)
+	hold_dir(0)
+	await until(func() -> bool: return b.state != TrapBase.State.BEFORE, 120)
+	eq(b.state, TrapBase.State.TRIGGERED, "a new life decides again")
+	await _free(s2)
+
+
+func test_saw_timer_trigger_fires_after_its_delay_from_a_landing() -> void:
+	var w := _saw("Timed", Vector2(900, 100), 24)
+	w.start_hidden = true
+	w.timer_trigger_rect = Rect2(0, 200, 300, 88)
+	w.timer_require = TriggerZone.Require.LANDED
+	w.timer_delay = 0.5
+	w.steps = _steps([{"wait": 5.0}])
+	var s := await _stage([w])
+	await wait_grounded(s.player)
+	await seconds(0.6)
+	eq(w.state, TrapBase.State.BEFORE, "standing (no landing): no fire")
+	await _tap(4)
+	await until(func() -> bool: return not s.player.is_on_floor(), 30)
+	await wait_grounded(s.player)
+	await seconds(0.3)
+	eq(w.state, TrapBase.State.BEFORE, "0.3 s after the landing: still waiting")
+	await seconds(0.35)
+	eq(w.state, TrapBase.State.TRIGGERED, "0.5 s after the landing: it fires")
+	s.restart()
+	await frames(3)
+	eq(w.state, TrapBase.State.BEFORE, "reset cancels it")
+	await _free(s)
+
+
+func test_saw_kill_band_makes_the_sides_safe() -> void:
+	for band in [1.0, 0.5]:
+		var w := _saw("Band", Vector2(400, 250), 50.0)
+		w.kill_band = band
+		var s := await _stage([w])
+		var died := _watch(s)
+		await wait_grounded(s.player)
+		await run_to(s.player, 350)
+		hold_dir(0)
+		await frames(6)
+		if band == 1.0:
+			eq(died.size(), 1, "band 1 (default): the side kills")
+		else:
+			check(died.is_empty() and s.player.is_active(), "band 0.5: overlapping the side is safe", s.player.global_position)
+			await run_to(s.player, 400)
+			eq(await _death(died, 60), "hazard", "band 0.5: the middle still kills")
+		await _free(s)
+
+
+func test_saw_duck_sinks_under_an_airborne_nib_and_re_emerges() -> void:
+	var w := _saw("Ducker", Vector2(700, 288), 24.0)
+	w.behind_terrain = true
+	w.steps = _steps([{"to": Vector2(20, 288), "speed": 300.0, "duck": 11.5}, {"wait": 5.0}])
+	var s := await _stage([w], FLOOR, Vector2(150, 288))
+	var died := _watch(s)
+	await wait_grounded(s.player)
+	w.fire(null)
+	await until(func() -> bool: return w.pos.x - 24.0 - s.player.global_position.x < 40.0, 240)
+	var low := 99.0
+	for i in 12:
+		press("jump")
+		await frames(1)
+		low = minf(low, w.radius_now)
+	release("jump")
+	for i in 30:
+		await frames(1)
+		low = minf(low, w.radius_now)
+	check(low <= 11.6, "it sank to the bump under the airborne Nib", low)
+	check(died.is_empty(), "Nib passed over it")
+	await until(func() -> bool: return w.step_index == 1, 120)
+	near(w.radius_now, 24.0, 0.01, "re-emerged to r 24 before its next step")
+	near(w.pos.x, 20.0, 0.01, "at the end of its move")
+	await _free(s)
+
+
+func test_saw_comes_again_while_nib_stays_in_its_rect() -> void:
+	var w := _saw("Again", Vector2(600, 150), 24.0)
+	w.start_hidden = true
+	w.again_rect = Rect2(0, 270, 300, 30)
+	w.again_delay = 0.2
+	w.steps = _steps([{"to": Vector2(700, 150), "speed": 1000.0, "hide": true}])
+	var s := await _stage([w])
+	await seconds(1.0)
+	check(w.state == TrapBase.State.BEFORE and w.again_count == 0, "never before its first run")
+	w.fire(null)
+	await until(func() -> bool: return w.state == TrapBase.State.AFTER, 60)
+	await seconds(0.3)
+	check(w.again_count >= 1, "Nib in the rect: it came again", w.again_count)
+	await seconds(1.0)
+	check(w.again_count >= 3, "as often as he stays", w.again_count)
+	await run_to(s.player, 500)
+	hold_dir(0)
+	await until(func() -> bool: return w.state == TrapBase.State.AFTER, 60)
+	var n := w.again_count
+	await seconds(0.6)
+	eq(w.again_count, n, "Nib out of the rect: it stays gone")
+	check(not w.disc.live, "hidden")
+	s.restart()
+	await frames(3)
+	check(w.state == TrapBase.State.BEFORE and w.again_count == 0, "reset: back to BEFORE, count 0")
+	await _free(s)
+
+
+## 015·3 no dead end (l015.py S3_SAFE_UP): after the plug, a Nib who jumps off block 4's safe part comes back once
+## the A1 teeth sink and still reaches the door through the tunnel (first draft: the teeth stayed up, 33 pt left
+## under the wall for a 36 pt Nib, the door was out of reach for good).
+func test_l015_s03_jump_off_block_4_and_back_still_clears() -> void:
+	var sd: StageDef = WorldRegistry.level_def(15).stages[2]
+	var s := await add_stage(sd.scene)
+	var route := PackedStringArray(("dir l|to 10|wait 4|to 1160|wait 60|to 520|grounded|dir 0|wait 6|dir r|to 600|dir 0|"
+		+ "wait 18|dir r|to 1230|dir 0|grounded|dir l|jump 30|wait 12|dir 0|wait 90|dir r|to 1224|dir 0|grounded|"
+		+ "dir r|to 1290|wait 8|to 192|dir 0|clear 240").split("|"))
+	var r := await SolutionBot.new(get_tree(), s).run(route)
+	check(r.ok, "off block 4 and back: the door is still reachable", r)
+	await _free(s)

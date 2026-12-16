@@ -99,6 +99,21 @@ on contact. A Restart puts every moved kinematic body home in the physics server
 stale overlaps (no push or second death on the spawn). The validator reports `EXIT_UNREACHABLE` as info
 ("dynamic: bot-verified") only on a stage with flight or a rideable saw (`TrapBase.dynamic_reach`) and a bot solution.
 
+Batch 03 engine options (2026-12-16, from the video evidence; every default keeps older stages unchanged; tests in
+suite 31):
+- `saw_blade.turn_once` (false): the chase is decided once per life, at the first left turn with Nib at or past the
+  saw (L11 S2, 011-2a). `timer_trigger_rect` / `timer_require` / `timer_delay`: a second trigger that fires the saw
+  a fixed time after Nib enters the zone. `kill_band` (1.0 = whole disc): only the middle |dx| ≤ band × r kills, the
+  sides are safe (L11 S5 flying saws, 011-5a). Step key `"duck"` (+ `duck_time` 0.05): during a move the saw sinks to
+  that radius under an airborne Nib (011-2b). `again_rect` / `again_delay`: softlock guard, the finished saw runs its
+  steps again while Nib stays in the rect.
+- `control_rule.flight_ground_start` (false) → `Player.set_flight(..., ground_start)`: in flight, the first L / R
+  press on the ground starts the auto-run (in `flight_start_dir` or the facing), a ground hold walks, a release never
+  stops the run, no wall turn (L12, 012-1 / 012-9).
+- `moving_block.gravity_accel` (0 = linear) / `gravity_speed`: a `follow_gravity` block speeds up toward its rest and
+  a flip slows, stops and reverses it (L13 flip block, U13). `rest_fall` (empty = `rest_bottom`): the deeper rest after
+  a fall from the dock.
+
 Spec helpers (`build_batch01.py`): `saw(name, center, radius, steps=[...], ...)` and
 `flight_rule(name, flap_velocity=..., ...)`, `bumper(name, rect, margin=..., ...)`; `fire_flight` takes `"keep"` / `"off"` /
 `"on"`. Pillars are plain terrain (they block, never turn). A rising ledge on an x line is a `moving_block` with a

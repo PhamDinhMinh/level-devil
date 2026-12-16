@@ -16,9 +16,9 @@
 #   gap 4  saw_blade "roll": 0 = roll toward Nib (015·5 C3 half saw).
 #   one-way lines: core/stage/one_way_platform.gd placed with the generator's "oneway" node kind (015·5 holes).
 # Engine gaps left: none blocking. Approximations are listed per stage (decisions, "ENGINE GAP").
-# Engine finding (not fixed here): a start_hidden saw whose first step is "rise" is live at its full place for one
-# frame before the rise offset applies (it killed Nib over the 015·4 belt); every pop-up here uses a short "to"
-# move from below the surface instead (behind the terrain), which has no such frame.
+# Engine note: the one-frame "rise" bug of a start_hidden saw (live at its full place for one frame) is fixed
+# (commit a7e948b, saw_blade _live_next). The pop-ups here still use a short "to" move from below the surface
+# (behind the terrain): it reads the same and needs no change.
 
 LEVEL = {
     "name": "Wrap Room",
@@ -200,6 +200,8 @@ S2 = {
 # below the floor line raises a spiked bar from the bottom edge (0.22 s) under gap 1 and the floor ends.
 # A1 once the plug has sunk, landing on block 4's safe part grows teeth there after 0.3 s: walk on at once.
 # ================================================================================================
+S3_SAFE_UP = 1.0                  # A1 teeth sink back after 1 s (no dead end: the tunnel is the only way to the door)
+S3_AWAY = ["dir l", "jump 30", "wait 12", "dir 0", "wait 90", "dir r", "to 1224", "dir 0", "grounded"]   # off B4 and back
 S3_TO_B1 = ["dir l", "to 10", "wait 4", "to 1160", "wait 60", "to 520", "grounded", "dir 0", "wait 6"]
 S3_TO_B4 = S3_TO_B1 + ["dir r", "to 600", "dir 0", "wait 18", "dir r", "to 1230", "dir 0", "grounded"]
 S3_SOLUTION = S3_TO_B4 + ["dir r", "to 1290", "wait 8", "to 192", "dir 0", "clear 240"]
@@ -209,7 +211,7 @@ S3 = {
                r(1248, 0, 48, 432), r(1248, 528, 48, 192),
                r(432, 480, 96, 48), r(672, 480, 96, 48), r(912, 480, 96, 48), r(1152, 480, 144, 48)],
     "nodes": [
-        block("Plug", r(96, 432, 48, 48), [{"to": v(0, 48), "time": 0.57}], trigger_rect=r(504, 48, 24, 432),
+        block("Plug", r(96, 432, 48, 48), [{"to": v(0, 48), "time": 0.57}], trigger_rect=r(504, 0, 24, 720),
               zone_require="airborne", zone_dir=-1, behind_terrain=True),
         pop_spikes("B2Teeth", 672, 480, 4, fire_with=Path("../Plug"), chain_delay=0.1),
         pop_spikes("B3Teeth", 912, 480, 4, fire_with=Path("../Plug"), chain_delay=0.1),
@@ -217,7 +219,7 @@ S3 = {
         block("Bar", r(240, 732, 288, 48), [{"to": v(0, -156), "time": 0.22}], trigger_rect=r(288, 528, 144, 192),
               spiked=True, stone=True, crush=True),
         pop_spikes("SafeTeeth", 1200, 480, 2, trigger_rect=r(1152, 432, 144, 48), zone_require="landed",
-                   trigger_delay=0.3, armed_by=Path("../Plug")),
+                   trigger_delay=0.3, armed_by=Path("../Plug"), up_time=S3_SAFE_UP),
         ("exit", "Exit", {"position": v(192, 480)}),
     ],
     "def": {
@@ -233,13 +235,15 @@ S3 = {
         ("R1", "Spawn in a niche, the door behind a plug; out through the side tunnel (wraps) onto block 4; blocks "
                "with 144 gaps (wider than a jump) over an open bottom", ["@terrain", "@stage.wrap_room", "@spawn"],
          "RETAINED"),
-        ("R2", "Moving left in the air over block 1's right end sinks the plug (48 pt in 0.57 s): the niche opens",
+        ("R2", "Moving left in the air across an x line at block 1's right end, at any height (also below the "
+               "blocks, falling out of gap 2), sinks the plug (48 pt in 0.57 s): the niche opens",
          ["Plug"], "RETAINED"),
         ("R3", "0.1 s later teeth appear in 1 frame on blocks 2, 3 and the left third of block 4",
          ["B2Teeth", "B3Teeth", "B4Teeth"], "RETAINED"),
         ("R4", "Falling into gap 1 below the floor line raises a spiked bar from the bottom edge in 0.22 s under "
                "gap 1 and the floor ends", ["Bar"], "RETAINED"),
-        ("A1", "After the plug sank, a landing on block 4's safe part grows teeth there 0.3 s later",
+        ("A1", "After the plug sank, a landing on block 4's safe part grows teeth there 0.3 s later (down again "
+               "after 1 s)",
          ["SafeTeeth"], "ADDED"),
     ],
     "wrong": [
@@ -247,12 +251,19 @@ S3 = {
         ("fall back onto block 2", S3_TO_B1 + ["dir r", "to 600", "dir 0", "wait 45", "dir r", "to 720", "dir 0",
                                                "wait 120"], ["Plug", "B2Teeth"]),
         ("stop on block 4", S3_TO_B4 + ["wait 60"], ["Plug", "SafeTeeth"]),
+        ("jump off block 4, come back and stop", S3_TO_B4 + S3_AWAY + ["wait 60"], ["Plug", "SafeTeeth"]),
     ],
     "why": "Same niche, plug, spiking blocks and rising bar; block 4's safe end bites too if Nib stops there.",
     "decisions": [
         "UNKNOWN (phone check §E4): does the bar rise under gaps 2–4 too; ours under gap 1 only (as seen)",
-        "UNKNOWN (phone check §E4): the plug trigger (an x line or a zone over block 1); ours a 24 pt line at "
-        "block 1's right end, moving left in the air, any height above the blocks",
+        "Plug trigger as measured (L15-6, video 8/8 fires: an x line at any height, 7 of them falling out of the "
+        "bottom edge under gap 2): a 24 pt line at block 1's right end over the full height (y 0–720), moving "
+        "left in the air. The first draft only fired above the blocks (y 48–480)",
+        "No dead end (A1): with block 4's teeth up the only free part (x 1248–1296) lies in the tunnel under the "
+        "right wall, 33 pt between wall and tips for a 36 pt Nib, so a Nib who jumped off block 4 could never reach "
+        "the door again (stuck alive, wrap-falling forever). The A1 teeth sink back after 1 s and re-arm: a stop "
+        "still dies at 0.3 s, coming back means the same landing again. No reference trap changes. Wrong route "
+        "'jump off block 4, come back and stop' must die",
         "Ours: the door sits under the niche roof with a lip on its right (the reference door is open from above: a "
         "fall from the top onto it would skip the plug; the lip closes that)",
         "Bar: a spiked moving block 288 wide, hidden with its teeth below the bottom edge (block top 732, teeth from 720: nothing shows before it fires, VTC), top at 576 when up in the measured 0.22 s (≈ 709 pt/s)",
@@ -264,18 +275,24 @@ S3 = {
 # 015·4 Trunk Switches — R1 four full-height trunks split the room into columns (walls at both sides, no floor,
 # no ceiling: falls wrap); branches at three heights; the door on a ledge right of T4 over a slit; R2 standing on a
 # bump opens a trunk door (the segment 432–576 retracts up into the trunk in 0.47 s, the stub below stays):
-# A → T1, B → T2, D → T3, C → T4; R3 falling out of the bottom in column 3 raises a saw belt (0.3 s) that rolls
-# right for good at 123 pt/s, pitch 96: no more wrapping down, except down the slit between two saws.
-# A1 the T3 stub (the only foothold under column 4) sinks 0.4 s after Nib lands on it.
+# A → T1, B → T2, D → T3, C → T4; R3 0.22 s after B opens T2 a saw belt rolls in from behind the left wall as a
+# front (123 pt/s, pitch 96) and rolls right for good: behind the front the bottom is closed, ahead of it still
+# open; the route races it (after D, through the T3 opening, out of the bottom of column 4 ahead of the front, wrap,
+# onto T4's high branch and C), then down the slit between two saws. C sits on the high branch left of T4 (y 144).
+# A1 the T3 stub sinks 0.4 s after Nib lands on it. A2 a landing on C's branch grows teeth on its right part 0.3 s
+# later (walk left onto C at once); they sink after 1 s, then the way right to T4's opening is free.
 # ================================================================================================
 S4_T = [288.0, 576.0, 864.0, 1152.0]
-S4_BELT = [48.0 + 96.0 * k for k in range(12)]
+S4_PITCH = 96.0                   # belt pitch (ref 33.6 cap ≈ 96); 12 saws fill the 1152 pt conveyor
+S4_BELT_V = 123.0 * WALK_K        # belt front and roll speed (ref ≈ 122–123 pt/s)
+S4_CTEETH_UP = 1.0                # A2 teeth on C's branch stay up 1 s, then sink and re-arm
+S4_BELT_AFTER_B = 0.22            # the first saw comes out of the left wall 0.22 s after B opens T2 (ref 0.22–0.24)
 
 
 def bump(name, x, top, **kw):
-    """A switch bump (stone look, an honest object): walking onto it flattens it and fires its trunk. Not solid: the
-    reference bump (17 pt) under a 49 pt branch gap could not be stood on by a 40 pt Nib, so it is soft."""
-    return block(name, r(x, top - 12, 36, 12), stone=True, crush=False, solid=False,
+    """A switch bump (terrain-coloured hump, the L14 button look): walking onto it flattens it and fires its trunk.
+    Not solid: the reference bump (17 pt) under a 49 pt branch gap could not be stood on by a 40 pt Nib."""
+    return block(name, r(x, top - 12, 36, 12), stone=False, crush=False, solid=False,
                  switch_rect=r(x + 6, top - 30, 24, 28),
                  switch_steps=[{"to": v(0, 8), "time": 0.1}], **kw)
 
@@ -285,17 +302,24 @@ def trunk_door(name, x, bump_name):
                  fire_signal=Sn("switched"), behind_terrain=True, crush=False)
 
 
-def belt_saw(i, x):
-    kw = {"trigger_rect": r(624, 672, 240, 48)} if i == 0 else {"fire_with": Path("../Belt01")}
-    return saw("Belt%02d" % (i + 1), v(x, 814), 47.0, start_hidden=True, behind_terrain=True,
-               steps=[{"to": v(x, 720), "time": 0.3}, {"roll": 1, "speed": 123.0 * WALK_K, "wrap_x": [48.0, 1200.0]}], **kw)
+def belt_saw(i):
+    """Saw i of the belt: out of the left wall 0.22 s after bump B (+ one pitch per saw), rolling right for good."""
+    return saw("Belt%02d" % (i + 1), v(48, 720), 47.0, start_hidden=True, behind_terrain=True,
+               fire_with=Path("../BumpB"), fire_signal=Sn("switched"),
+               chain_delay=round(S4_BELT_AFTER_B + i * S4_PITCH / S4_BELT_V, 3),
+               steps=[{"roll": 1, "speed": S4_BELT_V, "wrap_x": [48.0, 1200.0]}])
 
 
-S4_TO_STUB = ("dir r|to 200|wait 20|dir l|to 110|dir 0|grounded|wait 30|dir r|to 350|wait 60|grounded|dir l|to 498|"
-              "dir 0|wait 30|dir l|to 420|dir 0|grounded|dir r|to 700|grounded|to 840|wait 10|grounded|dir l|to 660|"
-              "dir 0|grounded|dir r|to 750|dir 0|wait 30|dir r|to 900|dir 0|grounded").split("|")   # A, B, belt, D, T3 stub
-S4_TO_T4 = S4_TO_STUB + ["dir r", "jump 30", "grounded", "to 1176", "dir 0", "grounded"]          # C, the T4 stub
-S4_SOLUTION = S4_TO_T4 + ["wait 22", "dir r", "clear 200"]
+S4_TO_D = ("dir r|to 200|wait 20|dir l|to 110|dir 0|grounded|wait 30|dir r|to 350|wait 60|grounded|dir l|to 498|"
+           "dir 0|wait 30|dir l|to 420|dir 0|grounded|dir r|to 700|grounded|to 840|wait 10|grounded|dir l|to 660|"
+           "dir 0|grounded|dir r|to 750|dir 0|wait 30").split("|")       # A, B (the belt starts), D
+# after D: off the branch, through the T3 opening, out of column 4's bottom ahead of the belt front, wrap onto the
+# col-4 top branch; off its right end onto C's branch (right part), walk left onto C at once (A2)
+S4_TO_C = ["dir r", "to 1000", "dir 0", "grounded", "dir r", "to 1070", "dir 0", "grounded", "dir l", "to 1014",
+           "dir 0", "grounded"]
+# T4 open, the A2 teeth down again: off C's branch's right end, down T4's face into its opening, onto the T4 stub
+S4_TO_T4 = S4_TO_D + S4_TO_C + ["wait 60", "dir r", "to 1180", "dir 0", "grounded"]
+S4_SOLUTION = S4_TO_T4 + ["wait 26", "dir r", "clear 200"]      # down the slit between two saws (window 12–40 f)
 S4 = {
     "spawn": v(96, 288), "kill_y": NO_KILL, "props": props(),
     "solids": [r(0, 0, 48, 720), r(1248, 0, 48, 720)]
@@ -303,13 +327,15 @@ S4 = {
     + [r(48, 144, 144, 48), r(48, 288, 144, 48),
        r(336, 48, 192, 48), r(336, 240, 96, 48), r(432, 144, 144, 48),
        r(624, 48, 192, 48), r(624, 240, 192, 48), r(672, 144, 192, 48),
-       r(912, 48, 192, 48), r(960, 528, 192, 48),
+       r(912, 48, 144, 48), r(960, 144, 144, 48),
        r(1200, 384, 48, 48)],
     "nodes": [
-        bump("BumpA", 96, 144), bump("BumpB", 480, 144), bump("BumpD", 732, 240), bump("BumpC", 1056, 528),
+        bump("BumpA", 96, 144), bump("BumpB", 480, 144), bump("BumpD", 732, 240), bump("BumpC", 996, 144),
         trunk_door("T1Door", 288, "BumpA"), trunk_door("T2Door", 576, "BumpB"),
         trunk_door("T3Door", 864, "BumpD"), trunk_door("T4Door", 1152, "BumpC"),
-    ] + [belt_saw(i, x) for i, x in enumerate(S4_BELT)] + [
+    ] + [belt_saw(i) for i in range(12)] + [
+        pop_spikes("CTeeth", 1056, 144, 2, trigger_rect=r(960, 120, 144, 24), zone_require="landed",
+                   trigger_delay=0.3, up_time=S4_CTEETH_UP),
         block("T3Stub", r(864, 576, 48, 144), [{"to": v(0, 144), "time": 0.3, "hide": True}],
               trigger_rect=r(864, 552, 48, 24), zone_require="landed", trigger_delay=0.4, crush=False),
         ("exit", "Exit", {"position": v(1224, 384), "enter_airborne": True}),
@@ -330,31 +356,63 @@ S4 = {
         ("R2", "Standing on a bump opens a trunk door (its lower segment retracts up in 0.47 s; the stub stays): "
                "A → T1, B → T2, D → T3, C → T4",
          ["BumpA", "BumpB", "BumpD", "BumpC", "T1Door", "T2Door", "T3Door", "T4Door"], "RETAINED"),
-        ("R3", "Falling out of the bottom in column 3 raises a saw belt (0.3 s) rolling right for good at 123 pt/s, "
-               "pitch 96: wrapping down now kills, except down the slit between two saws",
+        ("R3", "0.22 s after B opens T2 a saw belt rolls in from behind the left wall as a front at 123 pt/s "
+               "(pitch 96) and rolls right for good: behind the front wrapping down kills, ahead of it the bottom "
+               "is open (the race to C); at the end only the slit between two saws",
          ["Belt%02d" % (i + 1) for i in range(12)], "RETAINED"),
-        ("A1", "The T3 stub sinks 0.4 s after Nib lands on it: jump on to C's branch at once", ["T3Stub"], "ADDED"),
+        ("R4", "C sits on T4's high branch: reached by falling through the T3 opening, out of column 4's bottom "
+               "ahead of the belt front and wrapping onto the branches above", ["BumpC", "@terrain"], "RETAINED"),
+        ("A1", "The T3 stub sinks 0.4 s after Nib lands on it: no rest between D and the column-4 fall",
+         ["T3Stub"], "ADDED"),
+        ("A2", "A landing on C's branch grows teeth on its right part 0.3 s later (walk left onto C at once); "
+               "they sink after 1 s", ["CTeeth"], "ADDED"),
     ],
     "wrong": [
-        ("wait on the T3 stub", S4_TO_STUB + ["wait 90"], ["BumpA", "BumpB", "BumpD", "Belt01", "T3Stub"]),
-        ("walk off the T3 stub", S4_TO_STUB + ["dir r", "to 945", "dir 0", "wait 90"], ["Belt01"]),
-        ("drop down the slit onto a saw", S4_TO_T4 + ["wait 10", "dir r", "wait 100"], ["BumpC", "Belt01"]),
+        ("wait on the T3 stub", S4_TO_D + ["dir r", "to 900", "dir 0", "grounded", "wait 300"],
+         ["BumpA", "BumpB", "BumpD", "Belt01", "T3Stub"]),
+        ("dawdle after D: the belt closes column 4", S4_TO_D + ["wait 120", "dir r", "to 1000", "dir 0", "wait 200"],
+         ["Belt01"]),
+        ("stand where you land on C's branch", S4_TO_D + S4_TO_C[:8] + ["wait 60"], ["CTeeth"]),
+        ("walk right from C at once", S4_TO_D + S4_TO_C + ["wait 10", "dir r", "to 1180", "dir 0", "wait 60"],
+         ["BumpC", "CTeeth"]),
+        ("drop down the slit onto a saw", S4_TO_T4 + ["wait 0", "dir r", "wait 100"], ["BumpC", "Belt01"]),
     ],
-    "why": "Same trunks, bumps and rising saw belt; the last foothold before C sinks under Nib.",
+    "why": "Same trunks and bumps; the saw belt now rolls in after B as a front to race, C sits high on T4's branch "
+           "and its landing bites; the T3 stub still sinks under a resting Nib.",
     "decisions": [
-        "UNKNOWN (phone check §E5): the belt trigger (column 3 or the first bottom exit after B); ours column 3",
-        "Feasibility probe: bypass=3 are run-ons that skip the 'wait 22' before the slit drop and clear only "
-        "when the belt phase lines up (timing alignment, no trap skipped); stuck=1 is a script desync (traced, "
-        "clears)",
-        "UNKNOWN (phone check §E5): how the owner reached C (on a high branch) after the belt closed the bottom; "
-        "ours puts C's branch one jump up from the T3 stub (960–1152 at 528)",
+        "Belt as measured (L15-7, video 3/3 lives: the first saw comes out at the left edge 0.22–0.24 s after B "
+        "opens T2, the front rolls in at ≈ 122 pt/s, bottom closed behind it, open ahead): each saw starts hidden "
+        "in the left wall's face (centre x 48, y 720) and starts rolling 0.22 s + k × 96 / 123 s after B. The "
+        "first draft raised the whole belt at once on a column-3 bottom exit",
+        "C as measured (L15-8, video 1 life, matching the measured layout: C on T4's y 143–189 branch at x "
+        "1011–1034): ours C's branch 960–1104 at y 144, BumpC at 996–1032. Route: after D fall through the T3 opening "
+        "into column 4, out of the bottom ahead of the front (bot: ≈ 1.2 s ahead; ref ≈ 1.5 s), wrap onto the "
+        "column-4 top branch, off its right end onto C's branch. The first draft put C on a low branch one jump "
+        "from the T3 stub",
+        "Ours (geometry): C's branch stops 48 pt short of T4 and the column-4 top branch ends at 1056 (ref "
+        "attached to T4 / 1094): with our wider Nib a fall from the branch's left end cannot reach T4's opening "
+        "(≈ 190 pt across in a 350 pt fall at the 600 cap), so the way to the opening is the 48 pt strip along "
+        "T4's face, and the landing on C's branch is its right part (the strip right of the top branch, as the "
+        "owner landed). How the owner got from C into T4's opening is not seen",
+        "A2 (proposed in docs/research/batch03_contradictions_review.md, L15-8): teeth on C's branch right part "
+        "0.3 s after any landing on the branch; they sink after 1 s (the hidden_spikes default), because the "
+        "right end is the only way on to T4's opening. Bot: C reached 0.3 s after the landing, waits ≥ 1 s",
+        "Slit drop (bot, wait on the T4 stub frame by frame): clear for 12–40 f of each 0.78 s belt period; the "
+        "solution waits 26",
+        "Feasibility probe: bypass 0 (the first draft's 3 belt-phase run-ons are gone); stuck=1 after step 9 (a "
+        "2 s pause during the fall after A, before B: nothing runs on a timer yet) is a script desync, not a softlock",
+        "Race lost (as the reference): once the belt front has passed column 4, C can no longer be reached; Nib "
+        "can stand on a branch, but every way on is a fall onto the belt (the whole bottom is closed). No guard "
+        "added: it is the reference race, and the next move restarts",
         "UNKNOWN (phone check §E1): do the belt saws wrap; ours a conveyor (wrap_x 48 → 1200, under the walls)",
         "Ours: right wall full height (the reference's right edge above the door ledge is not measured)",
-        "UNKNOWN (phone check §E5): do the bumps kill; ours are plain switches (stone look, never kill)",
+        "UNKNOWN (phone check §E5): do the bumps kill; ours are plain switches (never kill)",
+        "Switch look (VTC, cross-stage): the bumps are terrain-coloured humps like the 014·3 floor buttons and "
+        "014·4 wall buttons (one honest switch look, no new art; the first draft used the stone look). OWNER "
+        "DECISION: one switch art for both levels",
         "Bumps are soft (not solid): the reference bump (17 pt) sits under a 49 pt branch gap that a 40 pt Nib "
         "could not stand in on top of it; walking onto it flattens it (switch)",
-        "Belt rise as a 0.3 s move from below the bottom edge (see the header's engine finding); the slit is clear "
-        "about 2/3 of each 0.78 s period (wrap at centre x 1200)",
+        "Belt conveyor wrap_x 48 → 1200 (under the slit); the saws come out of the left wall's face, no rise",
     ],
 }
 
@@ -413,7 +471,7 @@ S5 = {
             steps=[{"roll": 1, "speed": 315.0 * WALK_K, "fall": False}]),
         saw("GiantSaw", v(-170, -8), 150.0, start_hidden=True, trigger_rect=r(696, 96, 48, 48), zone_dir=-1,
             fire_with=Path("../EdgeTeeth"), steps=[{"to": v(1480, -8), "speed": 430.0 * WALK_K, "hide": True}]),
-        pop_spikes("EdgeTeeth", 1248, 144, 2, trigger_rect=r(1216, 96, 8, 48), zone_dir=1),
+        pop_spikes("EdgeTeeth", 1248, 144, 2, trigger_rect=r(1216, 0, 8, 144), zone_dir=1),
         ("exit", "Exit", {"position": v(304, 144)}),
     ],
     "def": {
@@ -449,6 +507,8 @@ S5 = {
         ("walk left to the door on B1", S5_C0 + ["dir l", "to 304", "dir 0", "wait 120"], ["GiantSaw"]),
         ("go right from H1 and wrap", S5_C0 + ["dir r", "to 1200", "jump 30", "wait 30", "to 304", "dir 0",
                                               "wait 120"], ["EdgeTeeth", "GiantSaw"]),
+        ("jump over the edge line and wrap", S5_C0 + ["dir r", "to 1160", "jump 30", "wait 40",
+                                                     "to 304", "dir 0", "wait 120"], ["EdgeTeeth", "GiantSaw"]),
     ],
     "why": "The full measured climb; the right-hand way to the door, untouched in the reference, now bites and "
            "sends the saw too.",
@@ -458,7 +518,10 @@ S5 = {
         "then re-enters at the left edge 0.6 s after the pop",
         "UNKNOWN (phone check §E6): can Nib drop down through a dashed line; ours cannot (one-way up)",
         "UNKNOWN (phone check §E6): C4 teeth from the right; ours fire only walking right (zone_dir +1)",
-        "A1 closes a skip: going right from H1 and wrapping to the door never crossed the R6 line",
+        "A1 closes a skip: going right from H1 and wrapping to the door never crossed the R6 line. Its line covers "
+        "C0's full height (y 0–144): the first draft's 48 pt line was cleared by a jump from x ≈ 1160 that "
+        "wrapped to the door with neither the teeth nor the giant saw (verified in Godot; wrong route 'jump over "
+        "the edge line and wrap')",
         "Corridors are 48 tall (Nib 36): no jump over a ball; dodge by holes and timing, as the owner did",
         "Pop-ups as short moves from below the band (header: engine finding). Entry zones sit inside the corridor "
         "(Nib's body above the hole's top line), so a hop onto a bottom line does not fire the next corridor",

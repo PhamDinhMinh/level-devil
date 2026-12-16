@@ -519,7 +519,7 @@
     },
     {
      "id": "R2",
-     "reference": "A spiked block in a vertical lane falls with the gravity (≈ 900 pt/s): out of the bottom after a flip down, up to its dock under a ceiling block after a flip up (in the room 0.5 s later)",
+     "reference": "A spiked block in a vertical lane falls with the gravity like a body (accelerates to ≈ 900 pt/s, a flip slows and reverses it): out of the bottom after a flip down, up to its dock under a ceiling block after a flip up; in the room 0.5 s after the first flip up of a life, 1.0 s after a later one",
      "nodes": [
       "FlipBlock"
      ],
@@ -528,6 +528,14 @@
     {
      "id": "A1",
      "reference": "A second lane and spiked block on the way to the door",
+     "nodes": [
+      "FlipBlock2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "The second block moves out of step with the first: linear 900 pt/s with one shallow rest, so it is in the room 0.5 s after every flip up (the first block, learned in lane 1, takes 1.0 s mid-life)",
      "nodes": [
       "FlipBlock2"
      ],
@@ -672,6 +680,43 @@
      ]
     },
     {
+     "label": "dip under the first ceiling block without landing, stop on the ceiling",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 280",
+      "jump 2",
+      "to 424",
+      "jump 2",
+      "to 568",
+      "jump 2",
+      "to 712",
+      "jump 2",
+      "to 856",
+      "jump 2",
+      "to 1000",
+      "jump 2",
+      "grounded",
+      "to 1116",
+      "dir 0",
+      "jump 2",
+      "wait 27",
+      "dir l",
+      "grounded",
+      "jump 2",
+      "wait 8",
+      "jump 2",
+      "grounded",
+      "to 800",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "ChaseLine",
+      "Chase"
+     ]
+    },
+    {
      "label": "walk to the door on the floor",
      "route": [
       "grounded",
@@ -745,9 +790,10 @@
     },
     {
      "id": "R3",
-     "reference": "Landing on the upper corridor floor starts a saw (Ø 144, fills the corridor) through the right wall at 1.15 x Nib's walk (281 pt/s; measured 280 vs 243)",
+     "reference": "Landing on the upper corridor floor starts a saw (Ø 144, fills the corridor) through the right wall at 1.15 x Nib's walk (281 pt/s; measured 280 vs 243); a Nib who comes down under the first ceiling block without landing starts it there, at the x a lander does (any state)",
      "nodes": [
-      "Chase"
+      "Chase",
+      "ChaseLine"
      ],
      "status": "RETAINED"
     },

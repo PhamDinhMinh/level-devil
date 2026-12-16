@@ -561,7 +561,7 @@
    "id": "015·3",
    "title": "Closed Niche",
    "tier": "D5",
-   "line": "R1 spawn in a niche, the door behind a plug; out through the side tunnel (wraps) onto block 4; blocks with 144 gaps (wider than a jump) over an open bottom · R2 moving left in the air over block 1's right end sinks the plug (48 pt in 0.57 s): the niche opens · R3 0.1 s later teeth appear in 1 frame on blocks 2, 3 and the left third of block 4 · R4 falling into gap 1 below the floor line raises a spiked bar from the bottom edge in 0.22 s under gap 1 and the floor ends · A1 after the plug sank, a landing on block 4's safe part grows teeth there 0.3 s later",
+   "line": "R1 spawn in a niche, the door behind a plug; out through the side tunnel (wraps) onto block 4; blocks with 144 gaps (wider than a jump) over an open bottom · R2 moving left in the air across an x line at block 1's right end, at any height (also below the blocks, falling out of gap 2), sinks the plug (48 pt in 0.57 s): the niche opens · R3 0.1 s later teeth appear in 1 frame on blocks 2, 3 and the left third of block 4 · R4 falling into gap 1 below the floor line raises a spiked bar from the bottom edge in 0.22 s under gap 1 and the floor ends · A1 after the plug sank, a landing on block 4's safe part grows teeth there 0.3 s later (down again after 1 s)",
    "stage": 3,
    "base": {
     "terrain": [
@@ -861,9 +861,9 @@
     "zones": [
      {
       "x": 504.0,
-      "y": 48.0,
+      "y": 0.0,
       "w": 24.0,
-      "h": 432.0,
+      "h": 720.0,
       "t": "R2 Plug"
      },
      {
@@ -894,17 +894,19 @@
    "notes": [
     "Why harder: Same niche, plug, spiking blocks and rising bar; block 4's safe end bites too if Nib stops there.",
     "R1 RETAINED · Spawn in a niche, the door behind a plug; out through the side tunnel (wraps) onto block 4; blocks with 144 gaps (wider than a jump) over an open bottom → @terrain, @stage.wrap_room, @spawn",
-    "R2 RETAINED · Moving left in the air over block 1's right end sinks the plug (48 pt in 0.57 s): the niche opens → Plug",
+    "R2 RETAINED · Moving left in the air across an x line at block 1's right end, at any height (also below the blocks, falling out of gap 2), sinks the plug (48 pt in 0.57 s): the niche opens → Plug",
     "R3 RETAINED · 0.1 s later teeth appear in 1 frame on blocks 2, 3 and the left third of block 4 → B2Teeth, B3Teeth, B4Teeth",
     "R4 RETAINED · Falling into gap 1 below the floor line raises a spiked bar from the bottom edge in 0.22 s under gap 1 and the floor ends → Bar",
-    "A1 ADDED · After the plug sank, a landing on block 4's safe part grows teeth there 0.3 s later → SafeTeeth",
+    "A1 ADDED · After the plug sank, a landing on block 4's safe part grows teeth there 0.3 s later (down again after 1 s) → SafeTeeth",
     "Fires on the solution run: R2 Plug 3.37 s → R3 B2Teeth 3.47 s → R3 B3Teeth 3.47 s → R3 B4Teeth 3.47 s → A1 SafeTeeth 7.67 s",
     "Par 16 s · bot clear 8.97 s · deaths expected 4–9 · tier D5",
     "Wrong (must die, suite 19): jump from block 1 toward the door",
     "Wrong (must die, suite 19): fall back onto block 2",
     "Wrong (must die, suite 19): stop on block 4",
+    "Wrong (must die, suite 19): jump off block 4, come back and stop",
     "Decision: UNKNOWN (phone check §E4): does the bar rise under gaps 2–4 too; ours under gap 1 only (as seen)",
-    "Decision: UNKNOWN (phone check §E4): the plug trigger (an x line or a zone over block 1); ours a 24 pt line at block 1's right end, moving left in the air, any height above the blocks",
+    "Decision: Plug trigger as measured (L15-6, video 8/8 fires: an x line at any height, 7 of them falling out of the bottom edge under gap 2): a 24 pt line at block 1's right end over the full height (y 0–720), moving left in the air. The first draft only fired above the blocks (y 48–480)",
+    "Decision: No dead end (A1): with block 4's teeth up the only free part (x 1248–1296) lies in the tunnel under the right wall, 33 pt between wall and tips for a 36 pt Nib, so a Nib who jumped off block 4 could never reach the door again (stuck alive, wrap-falling forever). The A1 teeth sink back after 1 s and re-arm: a stop still dies at 0.3 s, coming back means the same landing again. No reference trap changes. Wrong route 'jump off block 4, come back and stop' must die",
     "Decision: Ours: the door sits under the niche roof with a lip on its right (the reference door is open from above: a fall from the top onto it would skip the plug; the lip closes that)",
     "Decision: Bar: a spiked moving block 288 wide, hidden with its teeth below the bottom edge (block top 732, teeth from 720: nothing shows before it fires, VTC), top at 576 when up in the measured 0.22 s (≈ 709 pt/s)",
     "Decision: naive_dies off: holding right in the niche stops at the plug and lives; the routes are in the wrong list",
@@ -915,7 +917,7 @@
    "id": "015·4",
    "title": "Trunk Switches",
    "tier": "D5",
-   "line": "R1 four full-height trunks make five columns; branches at three heights; the door on a ledge right of T4 over a slit; no floor, no ceiling: falls wrap · R2 standing on a bump opens a trunk door (its lower segment retracts up in 0.47 s; the stub stays): A → T1, B → T2, D → T3, C → T4 · R3 falling out of the bottom in column 3 raises a saw belt (0.3 s) rolling right for good at 123 pt/s, pitch 96: wrapping down now kills, except down the slit between two saws · A1 the T3 stub sinks 0.4 s after Nib lands on it: jump on to C's branch at once",
+   "line": "R1 four full-height trunks make five columns; branches at three heights; the door on a ledge right of T4 over a slit; no floor, no ceiling: falls wrap · R2 standing on a bump opens a trunk door (its lower segment retracts up in 0.47 s; the stub stays): A → T1, B → T2, D → T3, C → T4 · R3 0.22 s after B opens T2 a saw belt rolls in from behind the left wall as a front at 123 pt/s (pitch 96) and rolls right for good: behind the front wrapping down kills, ahead of it the bottom is open (the race to C); at the end only the slit between two saws · R4 c sits on T4's high branch: reached by falling through the T3 opening, out of column 4's bottom ahead of the belt front and wrapping onto the branches above · A1 the T3 stub sinks 0.4 s after Nib lands on it: no rest between D and the column-4 fall · A2 a landing on C's branch grows teeth on its right part 0.3 s later (walk left onto C at once); they sink after 1 s",
    "stage": 4,
    "base": {
     "terrain": [
@@ -1092,22 +1094,22 @@
      {
       "x": 912.0,
       "y": 48.0,
-      "w": 192.0,
+      "w": 144.0,
       "h": 48.0,
       "top": true,
       "bot": false,
       "n": "Terrain",
-      "k": "te591dd7"
+      "k": "te347794"
      },
      {
       "x": 960.0,
-      "y": 528.0,
-      "w": 192.0,
+      "y": 144.0,
+      "w": 144.0,
       "h": 48.0,
       "top": true,
       "bot": false,
       "n": "Terrain",
-      "k": "teb18989"
+      "k": "tef36bc1"
      },
      {
       "x": 1200.0,
@@ -1118,6 +1120,46 @@
       "bot": false,
       "n": "Terrain",
       "k": "te4e1151"
+     },
+     {
+      "x": 96.0,
+      "y": 132.0,
+      "w": 36.0,
+      "h": 12.0,
+      "top": true,
+      "bot": false,
+      "n": "BumpA",
+      "k": "te39e631"
+     },
+     {
+      "x": 480.0,
+      "y": 132.0,
+      "w": 36.0,
+      "h": 12.0,
+      "top": true,
+      "bot": false,
+      "n": "BumpB",
+      "k": "teffc4b7"
+     },
+     {
+      "x": 732.0,
+      "y": 228.0,
+      "w": 36.0,
+      "h": 12.0,
+      "top": true,
+      "bot": false,
+      "n": "BumpD",
+      "k": "te2c6119"
+     },
+     {
+      "x": 996.0,
+      "y": 132.0,
+      "w": 36.0,
+      "h": 12.0,
+      "top": true,
+      "bot": false,
+      "n": "BumpC",
+      "k": "te47d9df"
      },
      {
       "x": 288.0,
@@ -1171,40 +1213,7 @@
      }
     ],
     "spikes": [],
-    "blocks": [
-     {
-      "h": 12.0,
-      "k": "bl462274",
-      "n": "BumpA",
-      "w": 36.0,
-      "x": 96.0,
-      "y": 132.0
-     },
-     {
-      "h": 12.0,
-      "k": "bl15234c",
-      "n": "BumpB",
-      "w": 36.0,
-      "x": 480.0,
-      "y": 132.0
-     },
-     {
-      "h": 12.0,
-      "k": "bl0d90ef",
-      "n": "BumpD",
-      "w": 36.0,
-      "x": 732.0,
-      "y": 228.0
-     },
-     {
-      "h": 12.0,
-      "k": "bla10fb0",
-      "n": "BumpC",
-      "w": 36.0,
-      "x": 1056.0,
-      "y": 516.0
-     }
-    ],
+    "blocks": [],
     "embers": [],
     "doors": [
      {
@@ -1236,15 +1245,35 @@
     },
     {
      "name": "Triggered view",
-     "cap": "2 · 7.55 s (frame 453): fired R2 BumpA, R2 T1Door, R2 BumpB, R2 T2Door, R3 Belt02, R3 Belt03, R3 Belt04, R3 Belt05, R3 Belt06, R3 Belt07, R3 Belt08, R3 Belt09, R3 Belt10, R3 Belt11, R3 Belt12, R3 Belt01",
+     "cap": "2 · 9.27 s (frame 556): fired R2 BumpA, R2 T1Door, R2 BumpB, R2 T2Door, R3 Belt01, R3 Belt02, R3 Belt03, R3 Belt04, R3 Belt05, R3 Belt06",
      "rm": [
-      "bl15234c",
-      "bl462274",
+      "te39e631",
       "te3d4114",
-      "tecc156c"
+      "tecc156c",
+      "teffc4b7"
      ],
      "add": {
       "terrain": [
+       {
+        "x": 96.0,
+        "y": 140.0,
+        "w": 36.0,
+        "h": 12.0,
+        "top": true,
+        "bot": false,
+        "n": "BumpA",
+        "k": "te4c491e"
+       },
+       {
+        "x": 480.0,
+        "y": 140.0,
+        "w": 36.0,
+        "h": 12.0,
+        "top": true,
+        "bot": false,
+        "n": "BumpB",
+        "k": "tef80fb0"
+       },
        {
         "x": 288.0,
         "y": 288.0,
@@ -1266,145 +1295,119 @@
         "k": "te77f98c"
        }
       ],
-      "blocks": [
-       {
-        "h": 12.0,
-        "k": "bl2648ed",
-        "n": "BumpA",
-        "w": 36.0,
-        "x": 96.0,
-        "y": 140.0
-       },
-       {
-        "h": 12.0,
-        "k": "bl6238d8",
-        "n": "BumpB",
-        "w": 36.0,
-        "x": 480.0,
-        "y": 140.0
-       }
-      ],
       "saws": [
        {
         "b": true,
-        "k": "saba7ea3",
+        "k": "sac8a2e9",
         "r": 47.0,
-        "x": 60.5,
+        "x": 575.0,
         "y": 720.0,
         "n": "Belt01"
        },
        {
         "b": true,
-        "k": "sae2054b",
+        "k": "sad5e6c0",
         "r": 47.0,
-        "x": 156.5,
+        "x": 480.5,
         "y": 720.0,
         "n": "Belt02"
        },
        {
         "b": true,
-        "k": "sa5a8ede",
+        "k": "sa1443b5",
         "r": 47.0,
-        "x": 252.5,
+        "x": 383.5,
         "y": 720.0,
         "n": "Belt03"
        },
        {
         "b": true,
-        "k": "sa656766",
+        "k": "sa1348fb",
         "r": 47.0,
-        "x": 348.5,
+        "x": 287.0,
         "y": 720.0,
         "n": "Belt04"
        },
        {
         "b": true,
-        "k": "sa23cbf0",
+        "k": "sa360f77",
         "r": 47.0,
-        "x": 444.5,
+        "x": 192.0,
         "y": 720.0,
         "n": "Belt05"
        },
        {
         "b": true,
-        "k": "sa6de254",
+        "k": "sa06086d",
         "r": 47.0,
-        "x": 540.5,
+        "x": 95.5,
         "y": 720.0,
         "n": "Belt06"
-       },
-       {
-        "b": true,
-        "k": "saeb4e58",
-        "r": 47.0,
-        "x": 636.5,
-        "y": 720.0,
-        "n": "Belt07"
-       },
-       {
-        "b": true,
-        "k": "sa878b9b",
-        "r": 47.0,
-        "x": 732.5,
-        "y": 720.0,
-        "n": "Belt08"
-       },
-       {
-        "b": true,
-        "k": "sa8fe199",
-        "r": 47.0,
-        "x": 828.5,
-        "y": 720.0,
-        "n": "Belt09"
-       },
-       {
-        "b": true,
-        "k": "sad7af71",
-        "r": 47.0,
-        "x": 924.5,
-        "y": 720.0,
-        "n": "Belt10"
-       },
-       {
-        "b": true,
-        "k": "sa12913c",
-        "r": 47.0,
-        "x": 1020.5,
-        "y": 720.0,
-        "n": "Belt11"
-       },
-       {
-        "b": true,
-        "k": "saeb18b8",
-        "r": 47.0,
-        "x": 1116.5,
-        "y": 720.0,
-        "n": "Belt12"
        }
       ]
      },
      "nib": {
       "p": "run",
-      "x": 808.0,
-      "y": 48.0
+      "x": 717.0,
+      "y": 240.0
      }
     },
     {
      "name": "Late view",
-     "cap": "3 · 11.92 s (frame 715): fired R2 BumpD, R2 T3Door, A1 T3Stub, R2 BumpC, R2 T4Door",
+     "cap": "3 · 13.93 s (frame 836): fired R2 BumpD, R2 T3Door, R3 Belt07, R3 Belt08, A1 T3Stub, R3 Belt09, R3 Belt10, A2 CTeeth, R2/R4 BumpC, R2 T4Door, R3 Belt11, R3 Belt12",
      "rm": [
-      "bl0d90ef",
-      "bl15234c",
-      "bl462274",
-      "bla10fb0",
+      "te2c6119",
+      "te39e631",
       "te3d4114",
+      "te47d9df",
       "te6aef4c",
       "te832b17",
       "tec1ce46",
-      "tecc156c"
+      "tecc156c",
+      "teffc4b7"
      ],
      "add": {
       "terrain": [
+       {
+        "x": 96.0,
+        "y": 140.0,
+        "w": 36.0,
+        "h": 12.0,
+        "top": true,
+        "bot": false,
+        "n": "BumpA",
+        "k": "te4c491e"
+       },
+       {
+        "x": 480.0,
+        "y": 140.0,
+        "w": 36.0,
+        "h": 12.0,
+        "top": true,
+        "bot": false,
+        "n": "BumpB",
+        "k": "tef80fb0"
+       },
+       {
+        "x": 732.0,
+        "y": 236.0,
+        "w": 36.0,
+        "h": 12.0,
+        "top": true,
+        "bot": false,
+        "n": "BumpD",
+        "k": "te712238"
+       },
+       {
+        "x": 996.0,
+        "y": 140.0,
+        "w": 36.0,
+        "h": 12.0,
+        "top": true,
+        "bot": false,
+        "n": "BumpC",
+        "k": "ted2b6d6"
+       },
        {
         "x": 288.0,
         "y": 288.0,
@@ -1437,152 +1440,118 @@
        },
        {
         "x": 1152.0,
-        "y": 309.4,
+        "y": 288.0,
         "w": 48.0,
         "h": 144.0,
         "top": true,
         "bot": false,
         "n": "T4Door",
-        "k": "tecff41d"
-       }
-      ],
-      "blocks": [
-       {
-        "h": 12.0,
-        "k": "bl2648ed",
-        "n": "BumpA",
-        "w": 36.0,
-        "x": 96.0,
-        "y": 140.0
-       },
-       {
-        "h": 12.0,
-        "k": "bl6238d8",
-        "n": "BumpB",
-        "w": 36.0,
-        "x": 480.0,
-        "y": 140.0
-       },
-       {
-        "h": 12.0,
-        "k": "bla09124",
-        "n": "BumpD",
-        "w": 36.0,
-        "x": 732.0,
-        "y": 236.0
-       },
-       {
-        "h": 12.0,
-        "k": "blb1767c",
-        "n": "BumpC",
-        "w": 36.0,
-        "x": 1056.0,
-        "y": 524.0
+        "k": "te72d0d1"
        }
       ],
       "saws": [
        {
         "b": true,
-        "k": "sa28c7c5",
+        "k": "sa42fc31",
         "r": 47.0,
-        "x": 599.5,
+        "x": 1151.5,
         "y": 720.0,
         "n": "Belt01"
        },
        {
         "b": true,
-        "k": "sa4efd07",
+        "k": "sad1af95",
         "r": 47.0,
-        "x": 695.5,
+        "x": 1056.5,
         "y": 720.0,
         "n": "Belt02"
        },
        {
         "b": true,
-        "k": "sacd1708",
+        "k": "sa9832f9",
         "r": 47.0,
-        "x": 791.5,
+        "x": 960.0,
         "y": 720.0,
         "n": "Belt03"
        },
        {
         "b": true,
-        "k": "sa324a1a",
+        "k": "sa79547b",
         "r": 47.0,
-        "x": 887.5,
+        "x": 863.0,
         "y": 720.0,
         "n": "Belt04"
        },
        {
         "b": true,
-        "k": "sae95c1c",
+        "k": "sa50f0e7",
         "r": 47.0,
-        "x": 983.5,
+        "x": 768.5,
         "y": 720.0,
         "n": "Belt05"
        },
        {
         "b": true,
-        "k": "sa3155b5",
+        "k": "sa33f366",
         "r": 47.0,
-        "x": 1079.5,
+        "x": 671.5,
         "y": 720.0,
         "n": "Belt06"
        },
        {
         "b": true,
-        "k": "saf2320c",
+        "k": "safd1ec0",
         "r": 47.0,
-        "x": 1175.5,
+        "x": 575.0,
         "y": 720.0,
         "n": "Belt07"
        },
        {
         "b": true,
-        "k": "sa0d2316",
+        "k": "sae233d3",
         "r": 47.0,
-        "x": 119.5,
+        "x": 480.5,
         "y": 720.0,
         "n": "Belt08"
        },
        {
         "b": true,
-        "k": "sada2d94",
+        "k": "sa213fd6",
         "r": 47.0,
-        "x": 215.5,
+        "x": 383.5,
         "y": 720.0,
         "n": "Belt09"
        },
        {
         "b": true,
-        "k": "sa4af244",
+        "k": "sa7363e5",
         "r": 47.0,
-        "x": 311.5,
+        "x": 289.0,
         "y": 720.0,
         "n": "Belt10"
        },
        {
         "b": true,
-        "k": "sa31d443",
+        "k": "sa8d753f",
         "r": 47.0,
-        "x": 407.5,
+        "x": 192.0,
         "y": 720.0,
         "n": "Belt11"
        },
        {
         "b": true,
-        "k": "saf3e619",
+        "k": "sac68693",
         "r": 47.0,
-        "x": 503.5,
+        "x": 95.5,
         "y": 720.0,
         "n": "Belt12"
        }
       ]
      },
      "nib": {
-      "p": "run",
-      "x": 1152.0,
-      "y": 528.0
+      "p": "fall",
+      "x": 1140.0,
+      "y": 180.0
      }
     }
    ],
@@ -1590,11 +1559,11 @@
     "on": 1,
     "zones": [
      {
-      "x": 624.0,
-      "y": 672.0,
-      "w": 240.0,
-      "h": 48.0,
-      "t": "R3 Belt01"
+      "x": 960.0,
+      "y": 120.0,
+      "w": 144.0,
+      "h": 24.0,
+      "t": "A2 CTeeth"
      },
      {
       "x": 864.0,
@@ -1606,8 +1575,8 @@
     ],
     "sol": [
      {
-      "g": "M112.5 268 L128.5 268 L145 268 L161 268 L177.5 268 L193.5 268 L210 268.5 L226 277 L242.5 297 L258.5 329 L275 368.5 L268 408.5 L251.5 448.5 L235.5 488.5 L219 528.5 L202.5 568.5 L186.5 608.5 L170 648.5 L154 688.5 L137.5 728.5 M121.5 12.5 L106 52.5 L100 92.5 L100 124 L124.5 124 L141 124 L157 124 L173.5 124 L189.5 124 L206 124 L222 129.5 L238.5 147 L254.5 176 L271 214.5 L276 254.5 L276 294.5 L276 334.5 L276 374.5 L276 414.5 L276 454.5 L292 494.5 L308.5 534.5 L324.5 556 L341 556 L357.5 557.5 L373.5 569 L390 592 L406 626.5 L422.5 666.5 L438.5 706.5 M455 -9.5 L471 28 L487.5 28 L503.5 28 L520 28 L536 28 L552.5 31 L564 45.5 L564 71.5 L564 108.5 L556 124 L539.5 124 L523.5 124 L507 124 L491.5 124 L473.5 124 L457.5 124 L441 124 L425 124 L410.5 127 L407.5 141.5 L407.5 167.5 L407.5 204.5 L415.5 220 L432 220 L448.5 220.5 L464.5 229 L481 249 L497 281 L513.5 320.5 L529.5 360.5 L546 400.5 L562 440.5 L576 480.5 L592.5 520.5 L608.5 556 L625 556 L641 556.5 L657.5 565 L673.5 585 L690 617 L706.5 656.5 L722.5 696.5 M739 -19.5 L755 20.5 L771.5 28 L787.5 28 L804 28 L820 28 L836.5 29.5 L852 41 L852 64 L852 98.5 L848 124 L831.5 124 L815.5 124 L799 124 L783 124 L766.5 124 L750.5 124 L734 124 L717.5 124 L701.5 124 L685 124 L669 124 L653.5 125.5 L647.5 137 L647.5 160 L647.5 194.5 L652 220 L668 220 L684.5 220 L700.5 220 L717 220 L733 220 L749.5 220 L761 220 L783 220 L799 220 L815.5 220 L831.5 220.5 L848 229 L852 249 L852 281 L852 320.5 L852 360.5 L852 400.5 L852 440.5 L864 480.5 L880.5 520.5 L896.5 556 L912 547 L928.5 518.5 L944.5 501.5 L961 496 L977 502 L993.5 508 L1010 508 L1026 508 L1042.5 508 L1058.5 508 L1075 508 L1091 508 L1107.5 508 L1123.5 508 L1140 508 L1156 508 L1172.5 509.5 L1184 521 L1185.5 544 L1185.5 556 L1202 556 L1218 556.5 L1234.5 565 L1236 585 L1236 617 L1236 656.5 L1236 696.5 M1236 -19.5 L1236 20.5 L1236 60.5 L1236 100.5 L1236 140.5 L1236 180.5 L1236 220.5 L1236 260.5 L1236 300.5",
-      "t": "solution (bot, 13.95 s)",
+      "g": "M112.5 268 L128.5 268 L145 268 L161 268 L177.5 268 L193.5 268 L210 268.5 L226 277 L242.5 297 L258.5 329 L275 368.5 L268 408.5 L251.5 448.5 L235.5 488.5 L219 528.5 L202.5 568.5 L186.5 608.5 L170 648.5 L154 688.5 L137.5 728.5 M121.5 12.5 L106 52.5 L100 92.5 L100 124 L124.5 124 L141 124 L157 124 L173.5 124 L189.5 124 L206 124 L222 129.5 L238.5 147 L254.5 176 L271 214.5 L276 254.5 L276 294.5 L276 334.5 L276 374.5 L276 414.5 L276 454.5 L292 494.5 L308.5 534.5 L324.5 556 L341 556 L357.5 557.5 L373.5 569 L390 592 L406 626.5 L422.5 666.5 L438.5 706.5 M455 -9.5 L471 28 L487.5 28 L503.5 28 L520 28 L536 28 L552.5 31 L564 45.5 L564 71.5 L564 108.5 L556 124 L539.5 124 L523.5 124 L507 124 L491.5 124 L473.5 124 L457.5 124 L441 124 L425 124 L410.5 127 L407.5 141.5 L407.5 167.5 L407.5 204.5 L415.5 220 L432 220 L448.5 220.5 L464.5 229 L481 249 L497 281 L513.5 320.5 L529.5 360.5 L546 400.5 L562 440.5 L576 480.5 L592.5 520.5 L608.5 556 L625 556 L641 556.5 L657.5 565 L673.5 585 L690 617 L706.5 656.5 L722.5 696.5 M739 -19.5 L755 20.5 L771.5 28 L787.5 28 L804 28 L820 28 L836.5 29.5 L852 41 L852 64 L852 98.5 L848 124 L831.5 124 L815.5 124 L799 124 L783 124 L766.5 124 L750.5 124 L734 124 L717.5 124 L701.5 124 L685 124 L669 124 L653.5 125.5 L647.5 137 L647.5 160 L647.5 194.5 L652 220 L668 220 L684.5 220 L700.5 220 L717 220 L733 220 L749.5 220 L761 220 L783 220 L799 220 L815.5 220 L831.5 220.5 L848 229 L852 249 L852 281 L852 320.5 L852 360.5 L852 400.5 L852 440.5 L864 480.5 L880.5 520.5 L896.5 556 L913 556 L929 556.5 L945.5 565 L961.5 585 L978 617 L994.5 656.5 L1008.5 696.5 M1011.5 -19.5 L1011.5 20.5 L1023.5 28 L1040 28 L1056 28 L1072.5 28.5 L1081 37 L1081.5 57 L1081.5 89 L1081.5 124 L1065 124 L1049 124 L1032.5 124 L1016.5 124 L1004.5 124 L1027.5 124 L1044 124 L1060 124 L1076.5 124 L1093 124 L1109 124 L1125.5 125.5 L1140 137 L1140 160 L1140 194.5 L1140 234.5 L1140 274.5 L1140 314.5 L1140 354.5 L1140 394.5 L1140 434.5 L1148 474.5 L1164.5 514.5 L1180.5 554.5 L1189.5 556 L1210 556 L1226 559 L1236 573.5 L1236 599.5 L1236 636.5 L1236 676.5 L1236 716.5 M1236 0.5 L1236 40.5 L1236 80.5 L1236 120.5 L1236 160.5 L1236 200.5 L1236 240.5 L1236 280.5 L1236 320.5",
+      "t": "solution (bot, 16.45 s)",
       "lx": 76.0,
       "ly": 178.0
      }
@@ -1617,28 +1586,42 @@
       "x": 96.0,
       "y": 98.0,
       "t": "R2 BumpA"
+     },
+     {
+      "x": 996.0,
+      "y": 98.0,
+      "t": "R4 BumpC"
      }
     ]
    },
    "notes": [
-    "Why harder: Same trunks, bumps and rising saw belt; the last foothold before C sinks under Nib.",
+    "Why harder: Same trunks and bumps; the saw belt now rolls in after B as a front to race, C sits high on T4's branch and its landing bites; the T3 stub still sinks under a resting Nib.",
     "R1 RETAINED · Four full-height trunks make five columns; branches at three heights; the door on a ledge right of T4 over a slit; no floor, no ceiling: falls wrap → @terrain, @stage.wrap_room, @exit",
     "R2 RETAINED · Standing on a bump opens a trunk door (its lower segment retracts up in 0.47 s; the stub stays): A → T1, B → T2, D → T3, C → T4 → BumpA, BumpB, BumpD, BumpC, T1Door, T2Door, T3Door, T4Door",
-    "R3 RETAINED · Falling out of the bottom in column 3 raises a saw belt (0.3 s) rolling right for good at 123 pt/s, pitch 96: wrapping down now kills, except down the slit between two saws → Belt01, Belt02, Belt03, Belt04, Belt05, Belt06, Belt07, Belt08, Belt09, Belt10, Belt11, Belt12",
-    "A1 ADDED · The T3 stub sinks 0.4 s after Nib lands on it: jump on to C's branch at once → T3Stub",
-    "Fires on the solution run: R2 BumpA 1.60 s → R2 T1Door 1.60 s → R2 BumpB 4.77 s → R2 T2Door 4.77 s → R3 Belt02 7.15 s → R3 Belt03 7.15 s → R3 Belt04 7.15 s → R3 Belt05 7.15 s → R3 Belt06 7.15 s → R3 Belt07 7.15 s → R3 Belt08 7.15 s → R3 Belt09 7.15 s → R3 Belt10 7.15 s → R3 Belt11 7.15 s → R3 Belt12 7.15 s → R3 Belt01 7.15 s → R2 BumpD 9.33 s → R2 T3Door 9.33 s → A1 T3Stub 10.87 s → R2 BumpC 11.52 s → R2 T4Door 11.52 s",
-    "Par 30 s · bot clear 13.95 s · deaths expected 2–6 · tier D5",
+    "R3 RETAINED · 0.22 s after B opens T2 a saw belt rolls in from behind the left wall as a front at 123 pt/s (pitch 96) and rolls right for good: behind the front wrapping down kills, ahead of it the bottom is open (the race to C); at the end only the slit between two saws → Belt01, Belt02, Belt03, Belt04, Belt05, Belt06, Belt07, Belt08, Belt09, Belt10, Belt11, Belt12",
+    "R4 RETAINED · C sits on T4's high branch: reached by falling through the T3 opening, out of column 4's bottom ahead of the belt front and wrapping onto the branches above → BumpC, @terrain",
+    "A1 ADDED · The T3 stub sinks 0.4 s after Nib lands on it: no rest between D and the column-4 fall → T3Stub",
+    "A2 ADDED · A landing on C's branch grows teeth on its right part 0.3 s later (walk left onto C at once); they sink after 1 s → CTeeth",
+    "Fires on the solution run: R2 BumpA 1.60 s → R2 T1Door 1.60 s → R2 BumpB 4.77 s → R2 T2Door 4.77 s → R3 Belt01 4.98 s → R3 Belt02 5.75 s → R3 Belt03 6.53 s → R3 Belt04 7.32 s → R3 Belt05 8.08 s → R3 Belt06 8.87 s → R2 BumpD 9.33 s → R2 T3Door 9.33 s → R3 Belt07 9.65 s → R3 Belt08 10.42 s → A1 T3Stub 10.87 s → R3 Belt09 11.20 s → R3 Belt10 11.97 s → A2 CTeeth 12.00 s → R2/R4 BumpC 12.20 s → R2 T4Door 12.20 s → R3 Belt11 12.75 s → R3 Belt12 13.53 s",
+    "Par 30 s · bot clear 16.45 s · deaths expected 2–6 · tier D5",
     "Wrong (must die, suite 19): wait on the T3 stub",
-    "Wrong (must die, suite 19): walk off the T3 stub",
+    "Wrong (must die, suite 19): dawdle after D: the belt closes column 4",
+    "Wrong (must die, suite 19): stand where you land on C's branch",
+    "Wrong (must die, suite 19): walk right from C at once",
     "Wrong (must die, suite 19): drop down the slit onto a saw",
-    "Decision: UNKNOWN (phone check §E5): the belt trigger (column 3 or the first bottom exit after B); ours column 3",
-    "Decision: Feasibility probe: bypass=3 are run-ons that skip the 'wait 22' before the slit drop and clear only when the belt phase lines up (timing alignment, no trap skipped); stuck=1 is a script desync (traced, clears)",
-    "Decision: UNKNOWN (phone check §E5): how the owner reached C (on a high branch) after the belt closed the bottom; ours puts C's branch one jump up from the T3 stub (960–1152 at 528)",
+    "Decision: Belt as measured (L15-7, video 3/3 lives: the first saw comes out at the left edge 0.22–0.24 s after B opens T2, the front rolls in at ≈ 122 pt/s, bottom closed behind it, open ahead): each saw starts hidden in the left wall's face (centre x 48, y 720) and starts rolling 0.22 s + k × 96 / 123 s after B. The first draft raised the whole belt at once on a column-3 bottom exit",
+    "Decision: C as measured (L15-8, video 1 life, matching the measured layout: C on T4's y 143–189 branch at x 1011–1034): ours C's branch 960–1104 at y 144, BumpC at 996–1032. Route: after D fall through the T3 opening into column 4, out of the bottom ahead of the front (bot: ≈ 1.2 s ahead; ref ≈ 1.5 s), wrap onto the column-4 top branch, off its right end onto C's branch. The first draft put C on a low branch one jump from the T3 stub",
+    "Decision: Ours (geometry): C's branch stops 48 pt short of T4 and the column-4 top branch ends at 1056 (ref attached to T4 / 1094): with our wider Nib a fall from the branch's left end cannot reach T4's opening (≈ 190 pt across in a 350 pt fall at the 600 cap), so the way to the opening is the 48 pt strip along T4's face, and the landing on C's branch is its right part (the strip right of the top branch, as the owner landed). How the owner got from C into T4's opening is not seen",
+    "Decision: A2 (proposed in docs/research/batch03_contradictions_review.md, L15-8): teeth on C's branch right part 0.3 s after any landing on the branch; they sink after 1 s (the hidden_spikes default), because the right end is the only way on to T4's opening. Bot: C reached 0.3 s after the landing, waits ≥ 1 s",
+    "Decision: Slit drop (bot, wait on the T4 stub frame by frame): clear for 12–40 f of each 0.78 s belt period; the solution waits 26",
+    "Decision: Feasibility probe: bypass 0 (the first draft's 3 belt-phase run-ons are gone); stuck=1 after step 9 (a 2 s pause during the fall after A, before B: nothing runs on a timer yet) is a script desync, not a softlock",
+    "Decision: Race lost (as the reference): once the belt front has passed column 4, C can no longer be reached; Nib can stand on a branch, but every way on is a fall onto the belt (the whole bottom is closed). No guard added: it is the reference race, and the next move restarts",
     "Decision: UNKNOWN (phone check §E1): do the belt saws wrap; ours a conveyor (wrap_x 48 → 1200, under the walls)",
     "Decision: Ours: right wall full height (the reference's right edge above the door ledge is not measured)",
-    "Decision: UNKNOWN (phone check §E5): do the bumps kill; ours are plain switches (stone look, never kill)",
+    "Decision: UNKNOWN (phone check §E5): do the bumps kill; ours are plain switches (never kill)",
+    "Decision: Switch look (VTC, cross-stage): the bumps are terrain-coloured humps like the 014·3 floor buttons and 014·4 wall buttons (one honest switch look, no new art; the first draft used the stone look). OWNER DECISION: one switch art for both levels",
     "Decision: Bumps are soft (not solid): the reference bump (17 pt) sits under a 49 pt branch gap that a 40 pt Nib could not stand in on top of it; walking onto it flattens it (switch)",
-    "Decision: Belt rise as a 0.3 s move from below the bottom edge (see the header's engine finding); the slit is clear about 2/3 of each 0.78 s period (wrap at centre x 1200)",
+    "Decision: Belt conveyor wrap_x 48 → 1200 (under the slit); the saws come out of the left wall's face, no rise",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l015.py: edit the spec (or its \"views\"), never this card."
    ]
   },
@@ -2040,9 +2023,9 @@
      },
      {
       "x": 1216.0,
-      "y": 96.0,
+      "y": 0.0,
       "w": 8.0,
-      "h": 48.0,
+      "h": 144.0,
       "t": "A1 EdgeTeeth"
      }
     ],
@@ -2073,11 +2056,12 @@
     "Wrong (must die, suite 19): stay on H2 in C1",
     "Wrong (must die, suite 19): walk left to the door on B1",
     "Wrong (must die, suite 19): go right from H1 and wrap",
+    "Wrong (must die, suite 19): jump over the edge line and wrap",
     "Decision: UNKNOWN (phone check §E1): do the half saw and the balls wrap; ours do not (they leave the room)",
     "Decision: UNKNOWN (phone check §E6): is the C2 left-edge ball the same as the popped one; ours one ball that pops, then re-enters at the left edge 0.6 s after the pop",
     "Decision: UNKNOWN (phone check §E6): can Nib drop down through a dashed line; ours cannot (one-way up)",
     "Decision: UNKNOWN (phone check §E6): C4 teeth from the right; ours fire only walking right (zone_dir +1)",
-    "Decision: A1 closes a skip: going right from H1 and wrapping to the door never crossed the R6 line",
+    "Decision: A1 closes a skip: going right from H1 and wrapping to the door never crossed the R6 line. Its line covers C0's full height (y 0–144): the first draft's 48 pt line was cleared by a jump from x ≈ 1160 that wrapped to the door with neither the teeth nor the giant saw (verified in Godot; wrong route 'jump over the edge line and wrap')",
     "Decision: Corridors are 48 tall (Nib 36): no jump over a ball; dodge by holes and timing, as the owner did",
     "Decision: Pop-ups as short moves from below the band (header: engine finding). Entry zones sit inside the corridor (Nib's body above the hole's top line), so a hop onto a bottom line does not fire the next corridor",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l015.py: edit the spec (or its \"views\"), never this card."

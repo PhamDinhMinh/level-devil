@@ -35,7 +35,9 @@ extends TrapBase
 ##                      flight_speed > 0 = auto-run: the first flap starts a constant run (flight_start_dir:
 ##                      0 = Nib's facing, ±1 forced); flight_air_steer lets L / R turn it in the air (default
 ##                      off). Bumpers (traps/bumper.gd) reverse it. flap_max (per airtime, 0 = unlimited),
-##                      flap_cooldown (s). Off by default.
+##                      flap_cooldown (s). Off by default. flight_ground_start (default off): the first L / R
+##                      press on the ground also starts the run (start direction, not the pressed one); a
+##                      ground hold moves Nib that way only while held, a release never stops the run.
 ##                      fire_flight on fire: -1 keep, 0 off, 1 on (with this rule's numbers).
 ##   gravity_flip       Batch 03 (reference L13, docs/research/batch03_l13_measured.md §B) movement mode
 ##                      "flip" (Player.set_gravity_flip): every jump PRESS flips the gravity sign instead of
@@ -82,6 +84,7 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var flight_speed := 194.0
 @export var flight_air_steer := false
 @export_range(-1, 1) var flight_start_dir := 0
+@export var flight_ground_start := false
 @export var flap_max := 0
 @export var flap_cooldown := 0.0
 @export var fire_flight := -1
@@ -161,7 +164,7 @@ func _apply_base() -> void:
 
 func _set_flight(on: bool) -> void:
 	_player_ref.set_flight(on, flap_velocity, flight_gravity, flight_max_fall, flight_speed, flight_air_steer,
-		flap_max, flap_cooldown, flight_start_dir)
+		flap_max, flap_cooldown, flight_start_dir, flight_ground_start)
 
 
 func _set_gravity_flip(on: bool) -> void:

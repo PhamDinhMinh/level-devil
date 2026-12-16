@@ -31,6 +31,7 @@ flap_velocity = -566
 flight_gravity = 2980
 flight_max_fall = 1490
 flight_speed = 194
+flight_ground_start = true
 show_cue = false
 flight_start_dir = -1
 trap_id = &"l012_s03_flight"
@@ -58,6 +59,36 @@ linear = true
 visual_hazard = true
 fire_with = NodePath("../StubTurn")
 trap_id = &"l012_s03_floorrow"
+
+[node name="CeilSlab" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(0, 0, 1296, 84)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, 0),
+"time": 14.19,
+"size": Vector2(1296, 348)
+}])
+crush = false
+solid = false
+behind_terrain = true
+fire_with = NodePath("../StubTurn")
+trap_id = &"l012_s03_ceilslab"
+
+[node name="FloorSlab" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(0, 639, 1296, 81)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, -264),
+"time": 14.19,
+"size": Vector2(1296, 345)
+}])
+crush = false
+solid = false
+behind_terrain = true
+fire_with = NodePath("../StubTurn")
+trap_id = &"l012_s03_floorslab"
 
 [node name="Block" type="Node2D" parent="."]
 script = ExtResource("5")
@@ -104,6 +135,7 @@ flap_velocity = -566
 flight_gravity = 2980
 flight_max_fall = 1490
 flight_speed = 130
+flight_ground_start = true
 show_cue = false
 apply_base = false
 fire_flight = 1
@@ -117,6 +149,7 @@ flap_velocity = -566
 flight_gravity = 2980
 flight_max_fall = 1490
 flight_speed = 71
+flight_ground_start = true
 show_cue = false
 apply_base = false
 fire_flight = 1

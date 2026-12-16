@@ -21,7 +21,7 @@ main_floor_y = 576
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 1200, 48), Rect2(48, 528, 96, 48), Rect2(576, 576, 96, 144), Rect2(1200, 144, 48, 48)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 1200, 48), Rect2(576, 576, 96, 144), Rect2(1200, 144, 48, 48)])
 
 [node name="Phys" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -151,18 +151,46 @@ script = ExtResource("5")
 block_rect = Rect2(960, 720, 144, 48)
 stone = false
 steps = Array[Dictionary]([{
-"to": Vector2(0, -416),
-"speed": 92
+"to": Vector2(0, -426),
+"speed": 86
 }, {
-"to": Vector2(0, -456),
-"speed": 92,
+"to": Vector2(0, -500),
+"time": 0.85,
 "size": Vector2(0, 48),
-"size_time": 0.84,
+"size_time": 0.85,
 "hide": true
 }])
 fire_with = NodePath("../LiftC")
 chain_delay = 8.55
 trap_id = &"l014_s02_platee"
+
+[node name="StartLedge" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(48, 528, 96, 48)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, 240),
+"speed": 77,
+"hide": true
+}])
+fire_with = NodePath("../PlateE")
+fire_signal = &"step_started"
+fire_count = 2
+chain_delay = 2.85
+trap_id = &"l014_s02_startledge"
+
+[node name="FaceTeeth" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(1140, 144)
+count = 2
+wall_dir = -1
+up_time = -1
+reveal_on_fire = true
+pop_time = 0.07
+trigger_rect = Rect2(1068, 144, 72, 144)
+zone_require = 2
+trigger_delay = 0.4
+trap_id = &"l014_s02_faceteeth"
 
 [node name="LedgeFront" type="Node2D" parent="."]
 script = ExtResource("7")

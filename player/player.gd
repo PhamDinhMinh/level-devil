@@ -76,6 +76,12 @@ var form_changes := 0           ## Number of form changes this life (tests, vali
 ##   reverses it (turn_around);
 ##   flap_max > 0 caps the flaps per airtime (a landing gives them back), flap_cooldown is the least
 ##   time between two flaps (both off by default: unlimited, no cooldown, as measured).
+##   flight_ground_start (default off = the behaviour above): the first L / R press on the ground also
+##   starts the auto-run, in the start direction (flight_start, else the facing before that press), not
+##   in the pressed one; while L / R is held on the ground Nib moves that way at flight_speed, and on the
+##   release the run goes on in flight_dir (a release never stops it; a ground hold never turns the run).
+##   Reference L12 012-1 / 012-9 (docs/research/batch03_unknowns_l11_l12.md). A long hold into a wall is
+##   unmeasured (phone step N2): Nib just walks into it (no stop / turn rule).
 var flight := false
 var flap_velocity := -566.0
 var flight_gravity := 0.0
@@ -86,6 +92,7 @@ var flap_max := 0
 var flap_cooldown := 0.0
 var flight_dir := 0             ## Auto-run direction (0 = not started this life).
 var flight_start := 0           ## Direction the first flap starts the run in (0 = Nib's facing).
+var flight_ground_start := false   ## A ground L / R press starts the run; a ground hold is temporary.
 var turnarounds := 0            ## Bumper turnarounds this life.
 var flaps_used := 0             ## Flaps since the last landing.
 var flap_count := 0             ## Flaps this life (tests).
@@ -252,11 +259,16 @@ func _physics_process(delta: float) -> void:
 		# Horizontal: accelerate toward target, decelerate faster (spec accel 0.06 s / decel 0.04 s).
 		var run := (rule_run_speed if rule_run_speed > 0.0 else tuning.run_speed) * form_run
 		var target := axis * run
+		if flight and flight_ground_start and flight_dir == 0 and absf(axis) > 0.01 and is_on_floor():
+			_start_run()      # L12 012-1: the first ground L / R press starts the run (start direction)
 		if flight and flight_dir != 0:
 			# auto-run: constant speed; L / R steer it on the ground (and in the air with air steer)
-			if absf(axis) > 0.01 and (is_on_floor() or flight_air_steer):
-				flight_dir = 1 if axis > 0.0 else -1
-			target = flight_dir * flight_speed
+			if flight_ground_start and absf(axis) > 0.01 and is_on_floor():
+				target = (1.0 if axis > 0.0 else -1.0) * flight_speed   # held: that way, run kept
+			else:
+				if absf(axis) > 0.01 and (is_on_floor() or flight_air_steer):
+					flight_dir = 1 if axis > 0.0 else -1
+				target = flight_dir * flight_speed
 			velocity.x = target
 		var accelerating := absf(target) > 0.01 and (signf(target) == signf(velocity.x) or is_zero_approx(velocity.x))
 		var reversing := absf(target) > 0.01 and not accelerating
@@ -342,7 +354,7 @@ func _physics_process(delta: float) -> void:
 	_was_on_floor = on_floor
 	if absf(axis) > 0.01:
 		facing = 1 if axis > 0.0 else -1
-	if flight and flight_dir != 0:
+	if flight and flight_dir != 0 and not (flight_ground_start and absf(axis) > 0.01 and on_floor):
 		facing = flight_dir
 	if wrap_rect.has_area():
 		_wrap()
@@ -498,9 +510,10 @@ func _start_run() -> void:
 
 
 ## ControlRule flight entry point (traps/control_rule.gd). off = the normal movement.
-func set_flight(on: bool, vel := -566.0, gravity := 0.0, max_fall := 0.0, speed := 0.0, air_steer := false, max_flaps := 0, cooldown := 0.0, start_dir := 0) -> void:
+func set_flight(on: bool, vel := -566.0, gravity := 0.0, max_fall := 0.0, speed := 0.0, air_steer := false, max_flaps := 0, cooldown := 0.0, start_dir := 0, ground_start := false) -> void:
 	flight = on
 	flight_start = start_dir
+	flight_ground_start = ground_start
 	flap_velocity = vel
 	flight_gravity = gravity
 	flight_max_fall = max_fall

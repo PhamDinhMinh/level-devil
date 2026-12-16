@@ -52,6 +52,23 @@
       "Saw",
       "PopUp"
      ]
+    },
+    {
+     "label": "jump it at its left turn (bypass check)",
+     "route": [
+      "dir r",
+      "to 350",
+      "dir 0",
+      "wait 185",
+      "dir r",
+      "jump 30",
+      "grounded",
+      "to 960",
+      "jump 30",
+      "grounded",
+      "to 1104"
+     ],
+     "fires": []
     }
    ],
    "map": [
@@ -127,7 +144,7 @@
       "wait 300"
      ],
      "fires": [
-      "Saw"
+      "Roller"
      ]
     },
     {
@@ -159,7 +176,14 @@
       "grounded",
       "to 230",
       "dir 0",
-      "wait 330",
+      "wait 88",
+      "dir r",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 230",
+      "dir 0",
+      "wait 150",
       "dir r",
       "to 640",
       "jump 30",
@@ -185,7 +209,7 @@
     },
     {
      "id": "R2",
-     "reference": "At its left turn: Nib's centre past its right edge (+4) → it waits 1.0 s, then rushes right at 637 pt/s and parks 172 pt before the door; Nib over it → it keeps patrolling",
+     "reference": "Decided once, at the first left turn with Nib's centre at or past the saw's centre: past its right edge (+4) → it waits 1.0 s, then rushes right at 637 pt/s (sinking to a 23 × 11 bump while it passes under an airborne Nib, re-emerging at its park) and parks 172 pt before the door; Nib over it → it patrols on for the rest of the life",
      "nodes": [
       "Saw"
      ],
@@ -210,7 +234,15 @@
     },
     {
      "id": "A1",
-     "reference": "Past the patrol saw, a hidden saw pops up 288 pt ahead and rolls at Nib (220 pt/s): a second jump on the run, inside the window before the first saw's next left turn",
+     "reference": "Past the patrol saw, a hidden saw pops up 288 pt ahead and rolls at Nib (220 pt/s): a second jump on the run (fired at Nib x 572)",
+     "nodes": [
+      "Roller"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "The same roller also fires 0.55 s after Nib lands past the patrol saw's left end: a pause after the crossing gets it at once (the reference pause there is free since the chase is decided once)",
      "nodes": [
       "Roller"
      ],
@@ -700,6 +732,48 @@
       "to 1176"
      ],
      "fires": [
+      "Saw3",
+      "DoorPop"
+     ]
+    },
+    {
+     "label": "ride saw 1 all the way back (softlock guard)",
+     "route": [
+      "dir r",
+      "to 262",
+      "dir 0",
+      "wait 72",
+      "jump 30",
+      "grounded",
+      "wait 900"
+     ],
+     "fires": [
+      "Saw1"
+     ]
+    },
+    {
+     "label": "hop the second saw, then miss saw 3 (softlock guard)",
+     "route": [
+      "dir r",
+      "to 262",
+      "dir 0",
+      "wait 72",
+      "jump 30",
+      "grounded",
+      "wait 270",
+      "dir r",
+      "to 1070",
+      "grounded",
+      "dir 0",
+      "wait 92",
+      "dir r",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "wait 600"
+     ],
+     "fires": [
+      "Saw2b",
       "Saw3"
      ]
     }
@@ -715,7 +789,7 @@
     },
     {
      "id": "R2",
-     "reference": "0.35 s after Nib first moves, saw 1 (r 50) comes out of the left wall, flies right at 165 pt/s, bounces at the right block and flies back at 188 pt/s into the wall; its top carries Nib",
+     "reference": "0.35 s after Nib first moves, saw 1 (r 50) comes out of the left wall, flies right at 165 pt/s, bounces at the right block and flies back at 188 pt/s into the wall; its top carries Nib. Once back in the wall, while Nib stays on the start ledge it comes again 0.35 s later (ours, softlock guard)",
      "nodes": [
       "Start",
       "Saw1"
@@ -732,7 +806,7 @@
     },
     {
      "id": "A1",
-     "reference": "1.2 s after Nib lands in the opening, a second saw on saw 2's line comes out of the right wall (280 pt/s): hop it under the 96 pt opening",
+     "reference": "1.2 s after Nib lands in the opening, a second saw on saw 2's line comes out of the right wall (280 pt/s): hop it under the 96 pt opening. Once it has gone, while Nib stays in the opening it comes again 1.2 s later (softlock guard)",
      "nodes": [
       "Saw2b"
      ],
@@ -746,6 +820,25 @@
       "@exit"
      ],
      "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "A flying saw's sides do not kill (Nib slid down a side overlapping it): only the middle band (|dx| ≤ r/2) kills, the cap carries",
+     "nodes": [
+      "Saw1",
+      "Saw2",
+      "Saw3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A2",
+     "reference": "Landing on the door ledge (walking off saw 3's front) a hidden saw (r 36) pops up (70 ms) under Nib: ride saw 3 into the door",
+     "nodes": [
+      "DoorPop",
+      "@exit"
+     ],
+     "status": "ADDED"
     }
    ]
   }

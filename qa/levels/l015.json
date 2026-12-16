@@ -306,6 +306,42 @@
       "Plug",
       "SafeTeeth"
      ]
+    },
+    {
+     "label": "jump off block 4, come back and stop",
+     "route": [
+      "dir l",
+      "to 10",
+      "wait 4",
+      "to 1160",
+      "wait 60",
+      "to 520",
+      "grounded",
+      "dir 0",
+      "wait 6",
+      "dir r",
+      "to 600",
+      "dir 0",
+      "wait 18",
+      "dir r",
+      "to 1230",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "jump 30",
+      "wait 12",
+      "dir 0",
+      "wait 90",
+      "dir r",
+      "to 1224",
+      "dir 0",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "Plug",
+      "SafeTeeth"
+     ]
     }
    ],
    "map": [
@@ -321,7 +357,7 @@
     },
     {
      "id": "R2",
-     "reference": "Moving left in the air over block 1's right end sinks the plug (48 pt in 0.57 s): the niche opens",
+     "reference": "Moving left in the air across an x line at block 1's right end, at any height (also below the blocks, falling out of gap 2), sinks the plug (48 pt in 0.57 s): the niche opens",
      "nodes": [
       "Plug"
      ],
@@ -347,7 +383,7 @@
     },
     {
      "id": "A1",
-     "reference": "After the plug sank, a landing on block 4's safe part grows teeth there 0.3 s later",
+     "reference": "After the plug sank, a landing on block 4's safe part grows teeth there 0.3 s later (down again after 1 s)",
      "nodes": [
       "SafeTeeth"
      ],
@@ -393,16 +429,23 @@
     "dir 0",
     "wait 30",
     "dir r",
-    "to 900",
+    "to 1000",
     "dir 0",
     "grounded",
     "dir r",
-    "jump 30",
-    "grounded",
-    "to 1176",
+    "to 1070",
     "dir 0",
     "grounded",
-    "wait 22",
+    "dir l",
+    "to 1014",
+    "dir 0",
+    "grounded",
+    "wait 60",
+    "dir r",
+    "to 1180",
+    "dir 0",
+    "grounded",
+    "wait 26",
     "dir r",
     "clear 200"
    ],
@@ -449,7 +492,7 @@
       "to 900",
       "dir 0",
       "grounded",
-      "wait 90"
+      "wait 300"
      ],
      "fires": [
       "BumpA",
@@ -460,7 +503,54 @@
      ]
     },
     {
-     "label": "walk off the T3 stub",
+     "label": "dawdle after D: the belt closes column 4",
+     "route": [
+      "dir r",
+      "to 200",
+      "wait 20",
+      "dir l",
+      "to 110",
+      "dir 0",
+      "grounded",
+      "wait 30",
+      "dir r",
+      "to 350",
+      "wait 60",
+      "grounded",
+      "dir l",
+      "to 498",
+      "dir 0",
+      "wait 30",
+      "dir l",
+      "to 420",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 700",
+      "grounded",
+      "to 840",
+      "wait 10",
+      "grounded",
+      "dir l",
+      "to 660",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 750",
+      "dir 0",
+      "wait 30",
+      "wait 120",
+      "dir r",
+      "to 1000",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Belt01"
+     ]
+    },
+    {
+     "label": "stand where you land on C's branch",
      "route": [
       "dir r",
       "to 200",
@@ -497,16 +587,77 @@
       "dir 0",
       "wait 30",
       "dir r",
-      "to 900",
+      "to 1000",
       "dir 0",
       "grounded",
       "dir r",
-      "to 945",
+      "to 1070",
       "dir 0",
-      "wait 90"
+      "grounded",
+      "wait 60"
      ],
      "fires": [
-      "Belt01"
+      "CTeeth"
+     ]
+    },
+    {
+     "label": "walk right from C at once",
+     "route": [
+      "dir r",
+      "to 200",
+      "wait 20",
+      "dir l",
+      "to 110",
+      "dir 0",
+      "grounded",
+      "wait 30",
+      "dir r",
+      "to 350",
+      "wait 60",
+      "grounded",
+      "dir l",
+      "to 498",
+      "dir 0",
+      "wait 30",
+      "dir l",
+      "to 420",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 700",
+      "grounded",
+      "to 840",
+      "wait 10",
+      "grounded",
+      "dir l",
+      "to 660",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 750",
+      "dir 0",
+      "wait 30",
+      "dir r",
+      "to 1000",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 1070",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 1014",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "dir r",
+      "to 1180",
+      "dir 0",
+      "wait 60"
+     ],
+     "fires": [
+      "BumpC",
+      "CTeeth"
      ]
     },
     {
@@ -547,16 +698,23 @@
       "dir 0",
       "wait 30",
       "dir r",
-      "to 900",
+      "to 1000",
       "dir 0",
       "grounded",
       "dir r",
-      "jump 30",
-      "grounded",
-      "to 1176",
+      "to 1070",
       "dir 0",
       "grounded",
-      "wait 10",
+      "dir l",
+      "to 1014",
+      "dir 0",
+      "grounded",
+      "wait 60",
+      "dir r",
+      "to 1180",
+      "dir 0",
+      "grounded",
+      "wait 0",
       "dir r",
       "wait 100"
      ],
@@ -594,7 +752,7 @@
     },
     {
      "id": "R3",
-     "reference": "Falling out of the bottom in column 3 raises a saw belt (0.3 s) rolling right for good at 123 pt/s, pitch 96: wrapping down now kills, except down the slit between two saws",
+     "reference": "0.22 s after B opens T2 a saw belt rolls in from behind the left wall as a front at 123 pt/s (pitch 96) and rolls right for good: behind the front wrapping down kills, ahead of it the bottom is open (the race to C); at the end only the slit between two saws",
      "nodes": [
       "Belt01",
       "Belt02",
@@ -612,10 +770,27 @@
      "status": "RETAINED"
     },
     {
+     "id": "R4",
+     "reference": "C sits on T4's high branch: reached by falling through the T3 opening, out of column 4's bottom ahead of the belt front and wrapping onto the branches above",
+     "nodes": [
+      "BumpC",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
      "id": "A1",
-     "reference": "The T3 stub sinks 0.4 s after Nib lands on it: jump on to C's branch at once",
+     "reference": "The T3 stub sinks 0.4 s after Nib lands on it: no rest between D and the column-4 fall",
      "nodes": [
       "T3Stub"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A landing on C's branch grows teeth on its right part 0.3 s later (walk left onto C at once); they sink after 1 s",
+     "nodes": [
+      "CTeeth"
      ],
      "status": "ADDED"
     }
@@ -841,6 +1016,54 @@
       "to 1200",
       "jump 30",
       "wait 30",
+      "to 304",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "EdgeTeeth",
+      "GiantSaw"
+     ]
+    },
+    {
+     "label": "jump over the edge line and wrap",
+     "route": [
+      "hop",
+      "dir l",
+      "to 10",
+      "wait 4",
+      "to 936",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir l",
+      "to 630",
+      "dir r",
+      "to 1290",
+      "wait 4",
+      "to 360",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir r",
+      "to 648",
+      "dir 0",
+      "hop",
+      "wait 20",
+      "hop",
+      "dir l",
+      "to 540",
+      "dir 0",
+      "wait 145",
+      "dir r",
+      "to 1030",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir r",
+      "to 1160",
+      "jump 30",
+      "wait 40",
       "to 304",
       "dir 0",
       "wait 120"

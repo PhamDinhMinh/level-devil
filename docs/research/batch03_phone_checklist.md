@@ -94,24 +94,32 @@ Finish each stage by clearing it. ★ = priority (L013 S1–S4 and 014·5).
 Review with a verdict and a proposed fix per point: [batch03_contradictions_review.md](batch03_contradictions_review.md)
 (12 evidence clear → proposals awaiting the owner, 3 not enough → still UNKNOWN, 014·5 resolved).
 
-The specs keep their current placeholders except 014·5 (being reworked to the measured timer, see below). Each item
-needs the owner's call: follow the reference, or keep ours with a written reason (never easier than the reference).
+Status after the offline pass of 2026-12-16 (owner rule: keep every reference behaviour as an R row, add A rows for
+difficulty; full regression green, probes 0 bypass). APPLIED = the draft now follows the video; PENDING = needs the
+phone.
 
-| id | stage | reference (video) | ours now |
+| id | stage | reference (video) | status / what the draft does now |
 |---|---|---|---|
-| 011-2a | 011·2 | the chase is not decided at every left turn | chases at every left turn; wrong route "cross it, then wait" relies on it |
-| 011-2b | 011·2 | the chaser sinks to a small bump under an airborne Nib | taller (engine gap), harder |
-| 011-4d | 011·4 | shaft saws start after the first step on the floor | on the landing |
-| 011-5a | 011·5 | flying saw sides do not kill | sides kill (harder) |
-| 012-1 / 012-9 | 012·1, 012·2 | any ground L/R starts the auto-run; no wall-turn rule | release stops; wall turn at 57 pt |
-| 012-13 | 012·3 | closing rows are slab edges (look only) | rows grow |
-| 012-17 | 012·5 | R1 stub retracted from the slide-up until the L1 turn | stub stays |
-| U11 | 013·x | the flip block kills on its side | solid sides, only teeth kill |
-| U13 | 013·x | the flip block accelerates; mid-life re-entry 1.0–1.3 s | linear, 0.5 s |
-| U16 | 013·4 | spawn on the lower middle bar, play x ≈ 570–700 | x 96 |
-| L14-2 | 014·2 | plate E never stops while visible, gone at ≈ 217 | stops at y 264 |
-| L14-8/11/12 | 014·5 | pure timer from the pillar sink; P1 at top 531; boarding from B3 before the stairs fall; sink fires in the air crossing B3's right edge | **reworked to the measured pure timer** (2026-12-16; P1 top 528, boarding before the stairs fall, sink in the air). One deviation: E1 reaches P1 0.25 s early (our B1 is 24 pt from the lift column, ref 194), never slower. Windows: B3→P1 62 f, E1→P2 70 f, P2→E2 36 f, E2→P3 44 f, P3→door 14 f |
-| L15-6 | 015·3 | plug trigger is an x line at any height | line above the blocks only |
-| L15-7 | 015·4 | belt starts from bump B, first saw 0.22 s later, rolling ≈ 122 | column-3 bottom exit |
-| L15-8 | 015·4 | C reached by a column-4 fall and wrap onto T4's branch before the belt closes it | C's branch one jump from the T3 stub |
-| L15-13 | 015·5 | C2 left-edge ball delay varies (0.64–0.94 s) | fixed 0.6 s |
+| 011-2a | 011·2 | the chase is not decided at every left turn | APPLIED: `turn_once` (decided once); new A2 roller 0.55 s after landing past the saw; "cross it, then wait" dies by it. Step 3's 011-2a part (once vs narrow band) is optional now: both readings play the same |
+| 011-2b | 011·2 | the chaser sinks to a small bump under an airborne Nib | APPLIED: saw step `duck` (23 × 11 bump) |
+| 011-4d | 011·4 | shaft saws start after the first step on the floor | PENDING (1 sample): ours on the landing (earliest bound); step 5b (N1) |
+| 011-5a | 011·5 | flying saw sides do not kill | APPLIED: `kill_band 0.5` (sides safe, as the video); new A2 `DoorPop` closes the walk-off from saw 3 the safe sides opened; bottom contact still kills (never seen, optional in step 6) |
+| 012-1 / 012-9 | 012·1–012·5 | any ground L/R starts the auto-run; no wall-turn rule | APPLIED: `flight_ground_start`; 012·1 R4 WallTurn removed; a long L hold is still step 7a (N2) |
+| 012-13 | 012·3 | closing rows are slab edges (look only) | APPLIED: terrain-look slabs grow with the rows |
+| 012-17 | 012·5 | R1 stub retracted from the slide-up until the L1 turn | APPLIED: stub retracts and re-arms on the L1 turn; new wrong route |
+| U11 | 013·4 | the flip block kills on its side | PENDING (1 death, contact likely the bottom teeth): solid sides; N3 in step 17 |
+| U13 | 013·4 | the flip block accelerates; mid-life re-entry 1.0–1.3 s | APPLIED: `gravity_accel` + `rest_fall` (0.52 s first flip, 1.02 s after a fall); A2 FlipBlock2 stays out of step (linear 0.5 s) |
+| U16 | 013·4 | spawn on the lower middle bar, play x ≈ 570–700 | PENDING: tied to the door (U10, step 17) |
+| L14-2 | 014·2 | plate E never stops while visible, gone at ≈ 217 | APPLIED: rises on while shrinking, gone at 220; new A2 `FaceTeeth` |
+| L14-8/11/12 | 014·5 | pure timer from the pillar sink | APPLIED (owner-approved), with the E2 softlock guard |
+| L15-6 | 015·3 | plug trigger is an x line at any height | APPLIED: full-height line |
+| L15-7 | 015·4 | belt starts from bump B, first saw 0.22 s later, rolling ≈ 122 | APPLIED: belt front from the left edge, 0.22 s + k·96/123 s after B |
+| L15-8 | 015·4 | C reached by a column-4 fall and wrap onto T4's branch | APPLIED: C's branch at y 144 left of T4 (48 pt short of T4: our Nib is wider, owner note); new A2 `CTeeth` |
+| L15-13 | 015·5 | C2 left-edge ball delay varies (0.64–0.94 s) | PENDING: ours 0.6 s (hardest bound); step 24 + N4 |
+
+Also fixed offline (quality review): softlocks 011·5 (saw 1 / saw 2b come again), 014·2 (the start ledge sinks 2 s
+after plate E is gone), 015·3 (SafeTeeth sink after 1 s and re-arm); bypasses 013·5 (double flip under the ceiling
+block: a `ChaseLine` column now starts the chase on the same frame) and 015·5 (EdgeTeeth line now full C0 height);
+011·1 jump at the left turn checked: no bypass. Each has a wrong route in suite 19. Owner notes still open: the
+011·5 bottom-left pocket (same dead end as the reference; a guard saw there could be ridden to the door), the 011·5
+creative route (ride saw 1 back, drop onto saw 3: faces R1–R4, skips the A1 hop, ≈ 9 f window), 015·4 switch art.

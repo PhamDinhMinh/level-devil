@@ -36,12 +36,16 @@ S1_FLOOR = 528.0
 S1_GROW = [{"wait": 0.5}, {"radius": 50.0, "time": 0.4}, {"wait": 0.1}, {"roll": 1, "speed": 410.0}]
 
 # ---- 011·2 Turn Decision: the measured S2 saw (half disc r 24, patrol 138 pt at 210 pt/s, 35 ms pause;
-# the chase is decided at its left turn: Nib's centre ≥ the saw's right edge + 4 → wait 1.0 s, rush at
-# 637 pt/s, park; giant r 137 in 1.5 s, hold 0.3 s, roll left at 390 pt/s, shrink away in 0.5 s) ---------
+# the chase is decided once, at the first left turn with Nib at or past its centre: Nib's centre ≥ the saw's
+# right edge + 4 → wait 1.0 s, rush at 637 pt/s (sinking to a 23 × 11 bump under an airborne Nib), park; giant
+# r 137 in 1.5 s, hold 0.3 s, roll left at 390 pt/s, shrink away in 0.5 s) ----------------------------------
 S2_FLOOR = 528.0
 S2_A, S2_B = 386.0, 524.0
 S2_PARK = 884.0                    # door left edge − 172 (measured: park centre 925, door 1097)
-S2_CHASE = [{"wait": 1.0}, {"to": v(S2_PARK, S2_FLOOR), "speed": 637.0}, {"wait": 0.13},
+S2_LANDED = r(S2_A + 24.0, 400, 572.0 - S2_A - 24.0, 128)   # A2: Nib lands past the patrol saw's left end …
+S2_ROLLER_T = 0.55                 # … and the roller fires 0.55 s later if the x 572 line has not fired it
+LANDED = 4                         # TriggerZone.Require.LANDED (timer_require is not in the generator's name map)
+S2_CHASE = [{"wait": 1.0}, {"to": v(S2_PARK, S2_FLOOR), "speed": 637.0, "duck": 11.5}, {"wait": 0.13},
             {"radius": 137.0, "time": 1.5}, {"wait": 0.3},
             {"roll": -1, "speed": 390.0, "fall": False, "until_x": S2_PARK - 388.0},
             {"roll": -1, "speed": 390.0, "fall": False, "radius": 0.0, "radius_time": 0.5}]
@@ -63,6 +67,9 @@ S4_CHASE_X = r(626, 528, 8, 48)     # bottom corridor x line (Nib centre ≈ 614
 # ---- 011·5 Saw Riders: three straight saw lines over a bottomless room (measured y offsets from their
 # surfaces, speeds and triggers) -----------------------------------------------------------------------------
 S5_Y1, S5_Y2, S5_Y3 = 217.0, 310.0, 595.0
+S5_BAND = 0.5                      # 011-5a: the flying saws kill only in their middle band (|dx| ≤ r/2); sides safe
+S5_LEDGE = r(48, 176, 240, 20)     # softlock guard: Nib's feet on the start ledge (saw 1 comes again)
+S5_SLOT = r(1056, 270, 192, 20)    # softlock guard: Nib's feet in the opening (saw 2b comes again)
 
 
 STAGES = [
@@ -103,28 +110,36 @@ STAGES = [
             ("jump it, then stand", ["dir r", "to 640", "jump 30", "grounded", "dir 0", "wait 240"], ["Saw"]),
             ("run to the door on the ground", ["dir r", "to 640", "jump 30", "grounded", "dir r", "wait 240"],
              ["Saw", "PopUp"]),
+            ("jump it at its left turn (bypass check)", ["dir r", "to 350", "dir 0", "wait 185", "dir r", "jump 30",
+                                                         "grounded", "to 960", "jump 30", "grounded", "to 1104"], []),
         ],
         "why": "The reference race to the door is a straight run; ours puts a pop-up jump inside it.",
         "decisions": [
             "UNKNOWN (phone check): does the saw also stop when jumped while it moves away (right)? Only the left-moving stop was measured → jump_over_dir −1",
             "UNKNOWN (phone check): does the big saw always roll right? Measured right in every run → always right",
+            "Bypass check (card review, 2026-12-16): a jump over the saw at its left turn, while it moves right (away), "
+            "cannot pass it: Nib is only 1.12× faster, so he lands behind it and meets it at its right turn. Wrong route "
+            "'jump it at its left turn' dies (suite 19) → jump_over_dir −1 kept until the phone check",
             "Patrol start: start_on_control (as 011·2): the patrol starts when Nib has control, the same moment in every life",
         ],
     },
-    # 011·2 Turn Decision — R1 a floor saw patrols 138 pt at 210 pt/s; R2 at its left turn, if Nib's centre is
-    # past its right edge (+4) it waits 1.0 s and rushes right at 637 pt/s, then parks 172 pt before the door;
-    # R3 it grows to a giant (r 137), rolls left at 390 pt/s and shrinks away; R4 after the giant, a pop-up rises
-    # 48 pt before the door when Nib comes back; A1 past the patrol saw a hidden saw pops up and rolls at Nib, so
-    # the run to the door has a second jump inside the window before the first saw's next left turn.
+    # 011·2 Turn Decision — R1 a floor saw patrols 138 pt at 210 pt/s; R2 decided once, at the first left turn
+    # with Nib at or past its centre: Nib's centre past its right edge (+4) → it waits 1.0 s and rushes right at
+    # 637 pt/s (a bump under an airborne Nib), then parks 172 pt before the door; R3 it grows to a giant (r 137),
+    # rolls left at 390 pt/s and shrinks away; R4 after the giant, a pop-up rises 48 pt before the door when Nib
+    # comes back; A1 past the patrol saw a hidden saw pops up and rolls at Nib (a second jump on the run); A2 the
+    # same roller also comes 0.55 s after Nib lands past the patrol saw, so no pause on the run.
     {
         "spawn": v(156, S2_FLOOR), "kill_y": KILL_Y, "props": ref_props(S2_FLOOR),
         "solids": walls() + [ground(96, 1008, S2_FLOOR)],
         "nodes": [
             saw("Saw", v(406, S2_FLOOR), 24, behind_terrain=True, patrol_a=v(S2_A, S2_FLOOR),
                 patrol_b=v(S2_B, S2_FLOOR), patrol_dir=1, patrol_speed=210.0, patrol_pause=0.035,
-                turn_end=-1, turn_x=S2_A + 28.0, turn_side=1, start_on_control=True, steps=S2_CHASE),
+                turn_end=-1, turn_x=S2_A + 28.0, turn_side=1, turn_once=True, start_on_control=True,
+                steps=S2_CHASE),
             saw("Roller", v(860, S2_FLOOR), 24, start_hidden=True, behind_terrain=True,
-                trigger_rect=r(572, 400, 8, 128), steps=[{"rise": 0.07}, {"roll": -1, "speed": 220.0}]),
+                trigger_rect=r(572, 400, 8, 128), timer_trigger_rect=S2_LANDED, timer_require=LANDED,
+                timer_delay=S2_ROLLER_T, steps=[{"rise": 0.07}, {"roll": -1, "speed": 220.0}]),
             popup("PopUp", v(992, S2_FLOOR), 25, fire_with=Path("../Saw"), fire_signal=Sn("step_started"),
                   fire_count=len(S2_CHASE), hold_triggers=[r(886, 400, 8, 128)],
                   steps=[{"hold": 0}, {"rise": 0.07}]),
@@ -143,34 +158,46 @@ STAGES = [
         "map": [
             ("R1", "A floor half disc (r 24) patrols 138 pt at 210 pt/s (35 ms turns) from its spec point; restarts on death",
              ["Saw"], "RETAINED"),
-            ("R2", "At its left turn: Nib's centre past its right edge (+4) → it waits 1.0 s, then rushes right at "
-                   "637 pt/s and parks 172 pt before the door; Nib over it → it keeps patrolling", ["Saw"],
-             "RETAINED"),
+            ("R2", "Decided once, at the first left turn with Nib's centre at or past the saw's centre: past its right "
+                   "edge (+4) → it waits 1.0 s, then rushes right at 637 pt/s (sinking to a 23 × 11 bump while it "
+                   "passes under an airborne Nib, re-emerging at its park) and parks 172 pt before the door; Nib over "
+                   "it → it patrols on for the rest of the life", ["Saw"], "RETAINED"),
             ("R3", "Parked, it grows to a giant (r 137) in 1.5 s, holds 0.3 s, rolls left at 390 pt/s and shrinks "
                    "away in 0.5 s", ["Saw"], "RETAINED"),
             ("R4", "After the giant, a saw pops up (70 ms) 48 pt before the door when Nib comes back; it stays",
              ["PopUp", "@exit"], "RETAINED"),
             ("A1", "Past the patrol saw, a hidden saw pops up 288 pt ahead and rolls at Nib (220 pt/s): a second "
-                   "jump on the run, inside the window before the first saw's next left turn", ["Roller"], "ADDED"),
+                   "jump on the run (fired at Nib x 572)", ["Roller"], "ADDED"),
+            ("A2", "The same roller also fires 0.55 s after Nib lands past the patrol saw's left end: a pause after "
+                   "the crossing gets it at once (the reference pause there is free since the chase is decided once)",
+             ["Roller"], "ADDED"),
         ],
         "wrong": [
             ("walk into the patrol saw", ["dir r", "wait 300"], []),
             ("cross it, then wait", ["wait 14", "dir r", "to 352", "jump 30", "grounded", "to 550", "dir 0",
-                                     "wait 300"], ["Saw"]),
+                                     "wait 300"], ["Roller"]),
             ("walk into the roller", ["wait 14", "dir r", "to 352", "jump 30", "grounded", "dir r", "wait 300"],
              ["Roller"]),
             ("cross late, jump back, then walk to the door after the giant",
              ["dir r", "to 340", "jump 30", "grounded", "to 520", "dir l", "to 440", "jump 30", "grounded", "to 230",
-              "dir 0", "wait 330", "dir r", "to 640", "jump 30", "grounded", "dir r", "wait 200"], ["Saw", "Roller", "PopUp"]),
+              "dir 0", "wait 88", "dir r", "jump 30", "grounded", "dir l", "to 230", "dir 0", "wait 150", "dir r",
+              "to 640", "jump 30", "grounded", "dir r", "wait 200"], ["Saw", "Roller", "PopUp"]),
         ],
-        "why": "The reference has one saw and a free run to the door; ours sends a second saw at Nib on that run, "
-               "and any pause there lets the first saw's next left turn start the chase.",
+        "why": "The reference has one saw and a free run to the door (and, once crossed, a free pause); ours sends a "
+               "second saw at Nib on that run and sends it at once when he pauses after the crossing.",
         "decisions": [
-            "Hypothesis kept (6/6 measured, phone check open): the chase is decided at every left turn (turn_end −1); "
-            "the owner's no-chase clear reached the door before the next left turn, so it does not contradict it",
-            "UNKNOWN (phone check): the chaser sinks to a 23 × 11 bump when it passes under an airborne Nib. "
-            "ENGINE GAP: saw_blade has no 'sink under Nib' step → ours stays r 24 (24 pt tall, harder than the 11 pt bump)",
-            "Patrol start: start_on_control. The no-chase crossing is a ≈ 6 f window; a patrol that ran from the stage "
+            "Evidence (011-2a, contradictions review CLEAR, applied 2026-12-16): later left turns with Nib far past "
+            "did not chase (a9 2763 cx 781, a9 4120 cx 495, own1@214697 cx 781) → the chase is decided ONCE "
+            "(saw_blade turn_once): at the first left turn with Nib's centre at or past the saw's centre; turns with "
+            "Nib still left of it do not count. 'Decided once' vs 'only a narrow band ≈ 455–475' agree on every case "
+            "we build; phone step 3's 011-2a part (must) picks one. The pause it frees is taken back by A2",
+            "Evidence (011-2b, 3/3: a4 3783–3848, a5 4050–4121, a8 4005, applied 2026-12-16): the chaser sinks to a "
+            "23 × 11 bump while it passes under an airborne Nib and re-emerges at its park → rush step duck 11.5 "
+            "(sink / re-emerge 0.05 s: ours, not measured). The jump over the rusher is in the chase branch, where "
+            "the roller (A1 / A2) also comes; the main route never meets it",
+            "A2 roller timer: landed zone x 410–572 (past the patrol saw's left end) + 0.55 s (contradictions review); "
+            "a running Nib lands ≈ x 462 and reaches the x 572 line ≈ 0.45 s later, so the main route is unchanged",
+            "Patrol start: start_on_control. The no-chase crossing window is measured by suite 19; a patrol that ran from the stage "
             "reset drifted ≈ 11 f after a death (the respawn), so the saw now starts its patrol when Nib gets control, "
             "the same moment in every life (first life, after a death, after Restart, through the level runner). Same "
             "rule on 011·1's patrol saw; 011·3's regrow (a timer from the respawn, not a patrol) and the triggered saws "
@@ -350,8 +377,11 @@ STAGES = [
     # end; R2 0.35 s after Nib first moves, saw 1 comes out of the left wall, flies right at 165 pt/s, bounces at
     # the right block and flies back at 188 pt/s; its top carries Nib; R3 saw 2 comes out of the right opening at
     # Nib x ≈ 398 and flies left at 280 pt/s under the rider; R4 saw 3 comes out of the bottom-left pocket at Nib
-    # x ≈ 980 and runs at 225 pt/s through the door ledge; ride it to the door; A1 while Nib waits in the opening,
-    # a second saw on saw 2's line comes out of the right wall 1.2 s after he lands there: hop it.
+    # x ≈ 980 and runs at 225 pt/s through the door ledge; ride it to the door; R5 the flying saws' sides are safe
+    # (only their middle band kills); A1 while Nib waits in the opening, a second saw on saw 2's line comes out of
+    # the right wall 1.2 s after he lands there: hop it; A2 landing on the door ledge (stepping off saw 3's front)
+    # a hidden saw pops up under Nib: ride saw 3 into the door. Softlock guards: saw 1 comes again while Nib is on
+    # the start ledge after its round trip; saw 2b comes again while he stays in the opening.
     {
         "spawn": v(168, 192), "kill_y": KILL_Y, "props": ref_props(576.0),
         "solids": walls() + [r(48, 96, 192, 48), r(48, 192, 240, 288), r(48, 576, 240, 144), r(1056, 48, 192, 144),
@@ -359,16 +389,20 @@ STAGES = [
         "nodes": [
             ("trap", "Start", {"script": "first_input"}),
             saw("Saw1", v(-4, S5_Y1), 50, behind_terrain=True, start_hidden=True, rideable=True,
-                fire_with=Path("../Start"), chain_delay=0.35,
+                fire_with=Path("../Start"), chain_delay=0.35, kill_band=S5_BAND, again_rect=S5_LEDGE,
+                again_delay=0.35,
                 steps=[{"to": v(1006, S5_Y1), "speed": 165.0}, {"to": v(-60, S5_Y1), "speed": 188.0, "hide": True}]),
             saw("Saw2", v(1306, S5_Y2), 50, behind_terrain=True, start_hidden=True, trigger_rect=r(410, 0, 4, 480),
+                kill_band=S5_BAND,
                 steps=[{"to": v(-60, S5_Y2), "speed": 280.0, "hide": True}]),
             saw("Saw2b", v(1306, S5_Y2), 50, behind_terrain=True, start_hidden=True,
-                trigger_rect=r(1056, 240, 192, 48), zone_require="landed", trigger_delay=1.2,
+                trigger_rect=r(1056, 240, 192, 48), zone_require="landed", trigger_delay=1.2, kill_band=S5_BAND,
+                again_rect=S5_SLOT, again_delay=1.2,
                 steps=[{"to": v(-60, S5_Y2), "speed": 280.0, "hide": True}]),
             saw("Saw3", v(-4, S5_Y3), 45, behind_terrain=True, start_hidden=True, rideable=True,
-                trigger_rect=r(992, 0, 4, 288),
+                trigger_rect=r(992, 0, 4, 288), kill_band=S5_BAND,
                 steps=[{"to": v(1340, S5_Y3), "speed": 225.0, "hide": True}]),
+            popup("DoorPop", v(1140, 576), 36, trigger_rect=r(1104, 560, 144, 16), zone_require="landed"),
             ("exit", "Exit", {"position": v(1176, 576), "enter_airborne": True}),
         ],
         "def": {
@@ -386,14 +420,20 @@ STAGES = [
             ("R1", "No floor between the ledges (a fall kills); a low ceiling over the start ledge: Nib can jump "
                    "only at its end", ["@terrain"], "RETAINED"),
             ("R2", "0.35 s after Nib first moves, saw 1 (r 50) comes out of the left wall, flies right at 165 pt/s, "
-                   "bounces at the right block and flies back at 188 pt/s into the wall; its top carries Nib",
+                   "bounces at the right block and flies back at 188 pt/s into the wall; its top carries Nib. Once "
+                   "back in the wall, while Nib stays on the start ledge it comes again 0.35 s later (ours, softlock guard)",
              ["Start", "Saw1"], "RETAINED"),
             ("R3", "At Nib x ≈ 398 saw 2 (r 50) comes out of the right opening and flies left at 280 pt/s under the "
                    "rider, into the left block", ["Saw2"], "RETAINED"),
             ("A1", "1.2 s after Nib lands in the opening, a second saw on saw 2's line comes out of the right wall "
-                   "(280 pt/s): hop it under the 96 pt opening", ["Saw2b"], "ADDED"),
+                   "(280 pt/s): hop it under the 96 pt opening. Once it has gone, while Nib stays in the opening it "
+                   "comes again 1.2 s later (softlock guard)", ["Saw2b"], "ADDED"),
             ("R4", "At Nib x ≈ 980 saw 3 (r 45) comes out of the bottom-left pocket and runs at 225 pt/s through the "
                    "door ledge; drop onto it and ride or walk to the door", ["Saw3", "@exit"], "RETAINED"),
+            ("R5", "A flying saw's sides do not kill (Nib slid down a side overlapping it): only the middle band "
+                   "(|dx| ≤ r/2) kills, the cap carries", ["Saw1", "Saw2", "Saw3"], "RETAINED"),
+            ("A2", "Landing on the door ledge (walking off saw 3's front) a hidden saw (r 36) pops up (70 ms) under "
+                   "Nib: ride saw 3 into the door", ["DoorPop", "@exit"], "ADDED"),
         ],
         "wrong": [
             ("walk off the ledge", ["dir r", "wait 240"], ["Saw1"]),
@@ -406,27 +446,46 @@ STAGES = [
             ("walk off saw 3's front onto the ledge", ["dir r", "to 262", "dir 0", "wait 72", "jump 30", "grounded",
                                                        "wait 270", "dir r", "to 1070", "grounded", "dir 0", "wait 92",
                                                        "dir r", "jump 30", "grounded", "dir 0", "wait 28", "dir l",
-                                                       "to 1040", "dir 0", "grounded", "dir r", "to 1176"], ["Saw3"]),
+                                                       "to 1040", "dir 0", "grounded", "dir r", "to 1176"],
+             ["Saw3", "DoorPop"]),
+            ("ride saw 1 all the way back (softlock guard)", ["dir r", "to 262", "dir 0", "wait 72", "jump 30",
+                                                              "grounded", "wait 900"], ["Saw1"]),
+            ("hop the second saw, then miss saw 3 (softlock guard)",
+             ["dir r", "to 262", "dir 0", "wait 72", "jump 30", "grounded", "wait 270", "dir r", "to 1070", "grounded",
+              "dir 0", "wait 92", "dir r", "jump 30", "grounded", "dir 0", "wait 600"], ["Saw2b", "Saw3"]),
         ],
-        "why": "The reference wait in the opening is free; ours sends a second saw through it, so the wait for "
-               "saw 3 has a hop in it.",
+        "why": "The reference wait in the opening is free and the door ledge can be walked; ours sends a second saw "
+               "through the opening, so the wait for saw 3 has a hop in it, and only the ride on saw 3 reaches the door.",
         "decisions": [
-            "UNKNOWN (phone check): do the sides / bottom of a flying saw kill? No S5 contact death was seen. Ours: "
-            "every saw kills on side / bottom contact (engine default); only the top carries",
+            "Evidence (011-5a, contradictions review CLEAR for the sides, applied 2026-12-16): two side overlaps "
+            "without death (own1@150004–150070 ≈ 7 px for 3 frames, own1@127781–127815) → R5: saw_blade kill_band 0.5 "
+            "on saws 1, 2, 3 and 2b (same look, same rule in the room): only |dx| ≤ r/2 kills (the band = the 60° "
+            "cap's width; a 7 px side overlap is far outside it). Bottom contact was never seen: it still kills in the "
+            "band (UNKNOWN, optional phone 011-5a). Measured with the bot: the bounce step-off window (15 f) and the "
+            "saw 2b hop window (17 f) are the same as with deadly sides; only walking off saw 3's front opened → A2",
             "Validator: EXIT_UNREACHABLE is info here (dynamic: bot-verified): the static estimate has no carry stops "
             "for a rideable saw; suite 19 plays the solution",
-            "UNKNOWN (phone check): does saw 1 come again after it returns into the wall? Ours: one round trip per life",
+            "UNKNOWN (phone check step 6, 011-5b): does saw 1 come again after it returns into the wall? Ours: one round "
+            "trip per life, except the softlock guard below",
             "UNKNOWN (phone check): is saw 3 triggered by Nib x ≈ 980 or chained from saw 2? Ours: the x line (3/3 measured)",
             "UNKNOWN: saw 1's start point inside the wall and the width of the rideable top were not measured; "
             "ours: centre just behind the left wall, a 60° cap (one radius wide)",
             "Saw 2 cannot reach Nib on the intended route (it passes under the rider), as in the reference: no wrong route kills by it",
-            "Finding for the phone check: with a deadly disc side, stepping off saw 1 at the bounce (where the owner did) "
-            "touches its shoulder beside the right block; ours works only after the bounce, once saw 1 moves away (≈ 18 f window). "
-            "This hints that the reference flying saws do not kill on side contact",
             "Door: enter_airborne (entered on overlap): the owner rode saw 3 (26 pt above the ledge) into the door, and "
-            "so does ours; walking off saw 3's front dies on its side",
-            "Riding saw 1 all the way back leaves Nib alive on the start ledge with no saw (one round trip per life): "
-            "the pit or Restart is the way out (reference repeat UNKNOWN)",
+            "so does ours; with safe sides a walk off saw 3's front would reach the ledge, so A2's pop-up (landed zone on "
+            "the ledge surface, the 011·3 A1 pattern) takes that back; the rider never lands on the ledge",
+            "Softlock guards (ours, the 014·5 principle; card review 011·5 a/b): (a) riding saw 1 all the way back puts "
+            "Nib on the start ledge after saw 3 has gone; saw 1 comes again (saw_blade again_rect = the ledge, 0.35 s, "
+            "as often as he stays): the same death as 'wait on the ledge for saw 1'; boarding it again only leads to "
+            "the opening. (b) missing saw 3 leaves Nib in the opening; saw 2b comes again 1.2 s after it has gone "
+            "(≥ 6 s after his landing, long after saw 3's last boarding point): a standing hop cannot clear it. No "
+            "trigger, time or speed of the reference saws changed; wrong routes 'ride saw 1 all the way back' and "
+            "'hop the second saw, then miss saw 3' must die",
+            "Open finding (not guarded, for the lead / owner): a fall off the ledge end steered left lands in the "
+            "bottom-left pocket (as the reference, phone step 6); nothing comes there (saw 3 needs Nib x ≈ 980) and a "
+            "saw sent through it would be a ride to the door that skips the room. The pit or Restart is the way out",
+            "Creative route (kept, report): riding saw 1 back and dropping onto saw 3 mid-room clears (≈ 9 f window per "
+            "step-off timing, bot); it faces R1–R4 and skips the opening (A1). Harder than the A1 hop window (17 f)",
             "Implementation: a standing hop cannot clear a r 50 saw under the 96 pt opening; a running hop toward it can (≥ 16 f)",
         ],
     },

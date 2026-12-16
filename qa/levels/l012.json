@@ -48,6 +48,16 @@
      "fires": []
     },
     {
+     "label": "tap L once and let go: the run goes on right off the ledge",
+     "route": [
+      "dir l",
+      "wait 3",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": []
+    },
+    {
      "label": "one ground jump, no flap",
      "route": [
       "jump 2",
@@ -202,14 +212,6 @@
      "status": "RETAINED"
     },
     {
-     "id": "R4",
-     "reference": "A started run turns 57 pt before the left wall (no stub drawn)",
-     "nodes": [
-      "WallTurn"
-     ],
-     "status": "RETAINED"
-    },
-    {
      "id": "A1",
      "reference": "Teeth drop 132 pt out of the ceiling over x 768–1008 as Nib passes x 600: fly the band between them and the risen ledge",
      "nodes": [
@@ -337,6 +339,16 @@
      "route": [
       "dir l",
       "to 40"
+     ],
+     "fires": []
+    },
+    {
+     "label": "tap L on the pillar and let go: the run goes on right off it",
+     "route": [
+      "dir l",
+      "wait 3",
+      "dir 0",
+      "wait 120"
      ],
      "fires": []
     },
@@ -1149,10 +1161,12 @@
     },
     {
      "id": "R4",
-     "reference": "That turn starts both rows closing at 18.6 pt/s each (full close ≈ 14 s)",
+     "reference": "That turn starts both rows closing at 18.6 pt/s each (full close ≈ 14 s); the rows are the edges of terrain slabs that grow with them",
      "nodes": [
       "CeilRow",
-      "FloorRow"
+      "FloorRow",
+      "CeilSlab",
+      "FloorSlab"
      ],
      "status": "RETAINED"
     },
@@ -2084,6 +2098,125 @@
      ]
     },
     {
+     "label": "fly on at R1's height after its slide (its stub is in: no turn, out of the room)",
+     "route": [
+      "grounded",
+      "jump 2",
+      "wait 16",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 20",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 20",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 20",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 10",
+      "jump 2",
+      "wait 10",
+      "jump 2",
+      "wait 20",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 20",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 20",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 10",
+      "jump 2",
+      "wait 15",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 20",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 10",
+      "jump 2",
+      "wait 10",
+      "jump 2",
+      "wait 10",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 21",
+      "jump 2",
+      "wait 60"
+     ],
+     "fires": [
+      "R1"
+     ]
+    },
+    {
      "label": "follow R1's lure at the end",
      "route": [
       "grounded",
@@ -2301,7 +2434,7 @@
     },
     {
      "id": "R5",
-     "reference": "Heading right high, R1 slides up 48 pt (0.33 s) and R2's stub arms",
+     "reference": "Heading right high, R1 slides up 48 pt (0.33 s) and R2's stub arms; R1's stub retracts two frames into the slide (a bare face: R1 turns nobody)",
      "nodes": [
       "R1",
       "R1Stub",
@@ -2321,10 +2454,11 @@
     },
     {
      "id": "R7",
-     "reference": "L1's stub turns him and retracts; R1's stub is armed (a lure)",
+     "reference": "L1's stub turns him and retracts; R1's stub comes back out with that turn (a lure)",
      "nodes": [
       "L1Turn",
       "L1Stub",
+      "R1Stub",
       "R1Turn"
      ],
      "status": "RETAINED"

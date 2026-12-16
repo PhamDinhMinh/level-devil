@@ -310,7 +310,7 @@
    "id": "014·2",
    "title": "Rising Plates",
    "tier": "D5",
-   "line": "R1 low gravity: 400 pt/s², fall cap 150, jump rise 206 (measured 390–410, 150, 206) · R2 no floor (open bottom); start ledge left, door ledge high on the right wall · R3 a spike block stands out of the bottom edge; its teeth pop in 2 frames when Nib in the air passes x 448 · R4 pillar A rises 0.5 s after the teeth at 285 pt/s: a real landing · R5 pillar B rises 1.0 s after A at 285 pt/s, right of the spike block (looks like the bridge) · R6 a and B sink at 77 pt/s when Nib passes x 560–600 · R7 lift C rises 1.8 s after the sink starts at 92 pt/s to y 192 and carries Nib up · R8 three saws (Ø 44) appear under the ceiling when C's top passes y 251 and drop onto C at 151 pt/s · R9 plate D rises 1.45 s after the saws at 91 pt/s to the ceiling: not solid · R10 plate E rises 2.0 s after D at 92 pt/s to y 264; from y 304 it shrinks from both ends (86 pt/s a side, gone in 0.84 s) · A1 the door ledge's front module drops 0.2 s after a landing on it",
+   "line": "R1 low gravity: 400 pt/s², fall cap 150, jump rise 206 (measured 390–410, 150, 206) · R2 no floor (open bottom); start ledge left, door ledge high on the right wall; once plate E is gone (no way left to the door) the start ledge sinks like the pillars (ours, softlock guard) · R3 a spike block stands out of the bottom edge; its teeth pop in 2 frames when Nib in the air passes x 448 · R4 pillar A rises 0.5 s after the teeth at 285 pt/s: a real landing · R5 pillar B rises 1.0 s after A at 285 pt/s, right of the spike block (looks like the bridge) · R6 a and B sink at 77 pt/s when Nib passes x 560–600 · R7 lift C rises 1.8 s after the sink starts at 92 pt/s to y 192 and carries Nib up · R8 three saws (Ø 44) appear under the ceiling when C's top passes y 251 and drop onto C at 151 pt/s · R9 plate D rises 1.45 s after the saws at 91 pt/s to the ceiling: not solid · R10 plate E rises 2.0 s after D at 86 pt/s and never stops while visible: from top 294 it shrinks from both ends while rising on, gone at top 220 in 0.85 s · A1 the door ledge's front module drops 0.2 s after a landing on it · A2 teeth pop on the door ledge's left face 0.4 s after Nib in the air comes up beside it: a short jump that scrapes up the face is cut",
    "stage": 2,
    "base": {
     "terrain": [
@@ -345,16 +345,6 @@
       "k": "te6c6a0e"
      },
      {
-      "x": 48.0,
-      "y": 528.0,
-      "w": 96.0,
-      "h": 48.0,
-      "top": true,
-      "bot": false,
-      "n": "Terrain",
-      "k": "te32bcce"
-     },
-     {
       "x": 576.0,
       "y": 576.0,
       "w": 96.0,
@@ -373,6 +363,16 @@
       "bot": false,
       "n": "Terrain",
       "k": "tefd3c57"
+     },
+     {
+      "x": 48.0,
+      "y": 528.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "StartLedge",
+      "k": "tea630d3"
      },
      {
       "x": 1152.0,
@@ -418,19 +418,19 @@
     },
     {
      "name": "Triggered view",
-     "cap": "2 · 5.88 s (frame 353): fired R3 Teeth, R4/R6 PillarA, R5/R6 PillarB, R7 LiftC",
+     "cap": "2 · 11.00 s (frame 660): fired R3 Teeth, R4/R6 PillarA, R5/R6 PillarB, R7 LiftC, R8 Saw1, R8 Saw2, R8 Saw3",
      "rm": [],
      "add": {
       "terrain": [
        {
         "x": 240.0,
-        "y": 684.7,
+        "y": 214.0,
         "w": 144.0,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "LiftC",
-        "k": "te3cf78f"
+        "k": "teae72e3"
        }
       ],
       "spikes": [
@@ -442,18 +442,43 @@
         "y": 561.0,
         "nm": "Teeth"
        }
+      ],
+      "saws": [
+       {
+        "b": false,
+        "k": "sa63e17a",
+        "r": 22.0,
+        "x": 264.0,
+        "y": 128.0,
+        "n": "Saw1"
+       },
+       {
+        "b": false,
+        "k": "sa208ec6",
+        "r": 22.0,
+        "x": 312.0,
+        "y": 128.0,
+        "n": "Saw2"
+       },
+       {
+        "b": false,
+        "k": "sa4a590b",
+        "r": 22.0,
+        "x": 360.0,
+        "y": 128.0,
+        "n": "Saw3"
+       }
       ]
      },
      "nib": {
-      "fl": true,
       "p": "fall",
-      "x": 320.0,
-      "y": 581.5
+      "x": 495.5,
+      "y": 84.0
      }
     },
     {
      "name": "Late view",
-     "cap": "3 · 19.17 s (frame 1150): fired R8 Saw1, R8 Saw2, R8 Saw3, R9 PlateD, R10 PlateE, A1 LedgeFront",
+     "cap": "3 · 19.28 s (frame 1157): fired R9 PlateD, R10 PlateE, A2 FaceTeeth, A1 LedgeFront",
      "rm": [
       "te910154"
      ],
@@ -471,23 +496,23 @@
        },
        {
         "x": 816.0,
-        "y": 73.9,
+        "y": 63.3,
         "w": 144.0,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "PlateD",
-        "k": "te71ae5a"
+        "k": "tea9cf68"
        },
        {
-        "x": 1010.0,
-        "y": 264.0,
-        "w": 44.0,
+        "x": 982.6,
+        "y": 270.8,
+        "w": 98.8,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "PlateE",
-        "k": "te7687ea"
+        "k": "te45e2f8"
        },
        {
         "x": 1152.0,
@@ -501,6 +526,14 @@
        }
       ],
       "spikes": [
+       {
+        "d": "l",
+        "k": "spa49f61",
+        "n": 2,
+        "x": 1140.0,
+        "y": 144.0,
+        "nm": "FaceTeeth"
+       },
        {
         "d": "u",
         "k": "sped7012",
@@ -540,7 +573,7 @@
      "nib": {
       "p": "fall",
       "x": 1236.0,
-      "y": 92.5
+      "y": 89.0
      }
     }
    ],
@@ -569,6 +602,13 @@
       "t": "R5/R6 PillarB"
      },
      {
+      "x": 1068.0,
+      "y": 144.0,
+      "w": 72.0,
+      "h": 144.0,
+      "t": "A2 FaceTeeth"
+     },
+     {
       "x": 1152.0,
       "y": 120.0,
       "w": 48.0,
@@ -578,13 +618,18 @@
     ],
     "sol": [
      {
-      "g": "M96 508 L112.5 508 L128.5 508 L145 488 L161.5 463.5 L177.5 440 L194 419 L210 399.5 L226.5 381.5 L242.5 365.5 L259 351.5 L275 339 L291.5 328.5 L307.5 319.5 L324 312.5 L340 307.5 L356.5 304 L372.5 302 L389 302 L405.5 304 L421.5 307.5 L438 313 L454 320 L466 329 L467 339 L467 349 L467 359 L467 369 L467 379 L467 389 L467 399 L467 409 L467 419 L467 429 L467 439 L467 449 L467 459 L467 469 L467 479 L467 489 L467 499 L467 509 L467 519 L467 529 L467 539 L467 549 L467 559 L483.5 548 L499.5 523.5 L516 500 L532 479 L548.5 459.5 L565 441.5 L581 425.5 L597.5 411.5 L613.5 399 L630 388.5 L646 379.5 L662.5 372.5 L678.5 367.5 L662.5 364 L646 362 L630 362 L613.5 364 L597.5 367.5 L581 373 L565 380 L548.5 389 L532 399 L516 409 L499.5 419 L483.5 429 L467 439 L451 449 L434.5 459 L418.5 469 L402 479 L386 489 L369.5 499 L353.5 509 L337 519 L323 529 L320 539 L320 549 L320 559 L320 569 L320 579 L320 589 L320 599 L320 609 L320 619 L324 625 L340 618.5 L356.5 612.5 L372.5 606.5 L381.5 600.5 L382 588 L382 575.5 L382 563.5 L382 551 L382 539 L382 526.5 L382 514.5 L382 502 L382 490 L382 477.5 L382 465.5 L382 453 L382 441 L382 428.5 L382 416.5 L382 404 L382 391.5 L382 379.5 L382 367 L382 355 L382 342.5 L382 330.5 L382 318 L382 306 L382 293.5 L382 281.5 L382 269 L382 257 L382 244.5 L398 212.5 L414.5 181.5 L430.5 152.5 L447 125 L463 99 L479.5 75.5 L495.5 64 L512 65.5 L528 69 L544.5 74 L560.5 81 L577 89.5 L593 99.5 L609.5 109.5 L626 119.5 L642 129.5 L658.5 139.5 L674.5 149.5 L691 159.5 L707 169.5 L723.5 179.5 L739.5 189.5 L756 199.5 L772 209.5 L788.5 219.5 L804.5 229.5 L821 239.5 L837 249.5 L853.5 259.5 L870 269.5 L886 279.5 L902.5 289.5 L918.5 299.5 L935 309.5 L951 319.5 L967.5 329.5 L983.5 339.5 L1000 349.5 L1016 359.5 L1032.5 369.5 L1041 379.5 L1041.5 389.5 L1041.5 399.5 L1041.5 409.5 L1041.5 419.5 L1041.5 429.5 L1041.5 439.5 L1041.5 449.5 L1041.5 459.5 L1041.5 469.5 L1041.5 479.5 L1041.5 489.5 L1041.5 499.5 L1041.5 509.5 L1041.5 519.5 L1041.5 529.5 L1041.5 539.5 L1041.5 549.5 L1041.5 559.5 L1041.5 569.5 L1041.5 579.5 L1041.5 589.5 L1041.5 599.5 L1041.5 609.5 L1041.5 619.5 L1041.5 608 L1041.5 595.5 L1041.5 583.5 L1041.5 571 L1041.5 559 L1041.5 546.5 L1041.5 534.5 L1041.5 522 L1041.5 510 L1041.5 497.5 L1041.5 485.5 L1041.5 473 L1041.5 461 L1041.5 448.5 L1041.5 436.5 L1041.5 424 L1041.5 411.5 L1041.5 399.5 L1041.5 387 L1041.5 375 L1041.5 362.5 L1041.5 350.5 L1041.5 338 L1041.5 326 L1049.5 307 L1066 275 L1082 245 L1098.5 216.5 L1114.5 190 L1131 165.5 L1140 142.5 L1140 121 L1156 101.5 L1172.5 84 L1188.5 68 L1205 64.5 L1221.5 66.5 L1236 70",
-      "t": "solution (bot, 19.53 s)",
+      "g": "M96 508 L112.5 508 L128.5 508 L145 488 L161.5 463.5 L177.5 440 L194 419 L210 399.5 L226.5 381.5 L242.5 365.5 L259 351.5 L275 339 L291.5 328.5 L307.5 319.5 L324 312.5 L340 307.5 L356.5 304 L372.5 302 L389 302 L405.5 304 L421.5 307.5 L438 313 L454 320 L466 329 L467 339 L467 349 L467 359 L467 369 L467 379 L467 389 L467 399 L467 409 L467 419 L467 429 L467 439 L467 449 L467 459 L467 469 L467 479 L467 489 L467 499 L467 509 L467 519 L467 529 L467 539 L467 549 L467 559 L483.5 548 L499.5 523.5 L516 500 L532 479 L548.5 459.5 L565 441.5 L581 425.5 L597.5 411.5 L613.5 399 L630 388.5 L646 379.5 L662.5 372.5 L678.5 367.5 L662.5 364 L646 362 L630 362 L613.5 364 L597.5 367.5 L581 373 L565 380 L548.5 389 L532 399 L516 409 L499.5 419 L483.5 429 L467 439 L451 449 L434.5 459 L418.5 469 L402 479 L386 489 L369.5 499 L353.5 509 L337 519 L323 529 L320 539 L320 549 L320 559 L320 569 L320 579 L320 589 L320 599 L320 609 L320 619 L324 625 L340 618.5 L356.5 612.5 L372.5 606.5 L381.5 600.5 L382 588 L382 575.5 L382 563.5 L382 551 L382 539 L382 526.5 L382 514.5 L382 502 L382 490 L382 477.5 L382 465.5 L382 453 L382 441 L382 428.5 L382 416.5 L382 404 L382 391.5 L382 379.5 L382 367 L382 355 L382 342.5 L382 330.5 L382 318 L382 306 L382 293.5 L382 281.5 L382 269 L382 257 L382 244.5 L398 212.5 L414.5 181.5 L430.5 152.5 L447 125 L463 99 L479.5 75.5 L495.5 64 L512 65.5 L528 69 L544.5 74 L560.5 81 L577 89.5 L593 99.5 L609.5 109.5 L626 119.5 L642 129.5 L658.5 139.5 L674.5 149.5 L691 159.5 L707 169.5 L723.5 179.5 L739.5 189.5 L756 199.5 L772 209.5 L788.5 219.5 L804.5 229.5 L821 239.5 L837 249.5 L853.5 259.5 L870 269.5 L886 279.5 L902.5 289.5 L918.5 299.5 L935 309.5 L951 319.5 L967.5 329.5 L983.5 339.5 L1000 349.5 L1016 359.5 L1032.5 369.5 L1041 379.5 L1041.5 389.5 L1041.5 399.5 L1041.5 409.5 L1041.5 419.5 L1041.5 429.5 L1041.5 439.5 L1041.5 449.5 L1041.5 459.5 L1041.5 469.5 L1041.5 479.5 L1041.5 489.5 L1041.5 499.5 L1041.5 509.5 L1041.5 519.5 L1041.5 529.5 L1041.5 539.5 L1041.5 549.5 L1041.5 559.5 L1041.5 569.5 L1041.5 579.5 L1041.5 589.5 L1041.5 599.5 L1041.5 609.5 L1041.5 619.5 L1041.5 608.5 L1041.5 597 L1041.5 585.5 L1041.5 574 L1041.5 562.5 L1041.5 551 L1041.5 539.5 L1041.5 528 L1041.5 516.5 L1041.5 505 L1041.5 493.5 L1041.5 482 L1041.5 470.5 L1041.5 459 L1041.5 447.5 L1041.5 436.5 L1041.5 425 L1041.5 413.5 L1041.5 402 L1041.5 390.5 L1041.5 379 L1041.5 367.5 L1041.5 356 L1041.5 344.5 L1045.5 338.5 L1062 307 L1078 276.5 L1094.5 248.5 L1110.5 221.5 L1127 197 L1140 174 L1140 152.5 L1140 133 L1144 115.5 L1160.5 99.5 L1176.5 85.5 L1193 73 L1209 64 L1225.5 65 L1236 68",
+      "t": "solution (bot, 19.70 s)",
       "lx": 64.0,
       "ly": 418.0
      }
     ],
     "labels": [
+     {
+      "x": 48.0,
+      "y": 494.0,
+      "t": "R2 StartLedge"
+     },
      {
       "x": 240.0,
       "y": 686.0,
@@ -603,9 +648,9 @@
     ]
    },
    "notes": [
-    "Why harder: The same timed chain of rising plates in floaty gravity; the door ledge bites a slow landing.",
+    "Why harder: The same timed chain of rising plates in floaty gravity; the door ledge bites a slow landing and a short jump that scrapes up its face.",
     "R1 RETAINED · Low gravity: 400 pt/s², fall cap 150, jump rise 206 (measured 390–410, 150, 206) → Phys",
-    "R2 RETAINED · No floor (open bottom); start ledge left, door ledge high on the right wall → @terrain, @exit",
+    "R2 RETAINED · No floor (open bottom); start ledge left, door ledge high on the right wall; once plate E is gone (no way left to the door) the start ledge sinks like the pillars (ours, softlock guard) → @terrain, @exit, StartLedge",
     "R3 RETAINED · A spike block stands out of the bottom edge; its teeth pop in 2 frames when Nib in the air passes x 448 → Teeth, @terrain",
     "R4 RETAINED · Pillar A rises 0.5 s after the teeth at 285 pt/s: a real landing → PillarA",
     "R5 RETAINED · Pillar B rises 1.0 s after A at 285 pt/s, right of the spike block (looks like the bridge) → PillarB",
@@ -613,10 +658,11 @@
     "R7 RETAINED · Lift C rises 1.8 s after the sink starts at 92 pt/s to y 192 and carries Nib up → LiftC",
     "R8 RETAINED · Three saws (Ø 44) appear under the ceiling when C's top passes y 251 and drop onto C at 151 pt/s → Saw1, Saw2, Saw3",
     "R9 RETAINED · Plate D rises 1.45 s after the saws at 91 pt/s to the ceiling: not solid → PlateD",
-    "R10 RETAINED · Plate E rises 2.0 s after D at 92 pt/s to y 264; from y 304 it shrinks from both ends (86 pt/s a side, gone in 0.84 s) → PlateE",
+    "R10 RETAINED · Plate E rises 2.0 s after D at 86 pt/s and never stops while visible: from top 294 it shrinks from both ends while rising on, gone at top 220 in 0.85 s → PlateE",
     "A1 ADDED · The door ledge's front module drops 0.2 s after a landing on it → LedgeFront",
-    "Fires on the solution run: R3 Teeth 1.48 s → R4/R6 PillarA 1.98 s → R5/R6 PillarB 2.98 s → R7 LiftC 5.48 s → R8 Saw1 10.60 s → R8 Saw2 10.60 s → R8 Saw3 10.60 s → R9 PlateD 12.05 s → R10 PlateE 14.03 s → A1 LedgeFront 18.77 s",
-    "Par 22 s · bot clear 19.53 s · deaths expected 5–10 · tier D5",
+    "A2 ADDED · Teeth pop on the door ledge's left face 0.4 s after Nib in the air comes up beside it: a short jump that scrapes up the face is cut → FaceTeeth",
+    "Fires on the solution run: R3 Teeth 1.48 s → R4/R6 PillarA 1.98 s → R5/R6 PillarB 2.98 s → R7 LiftC 5.48 s → R8 Saw1 10.60 s → R8 Saw2 10.60 s → R8 Saw3 10.60 s → R9 PlateD 12.05 s → R10 PlateE 14.03 s → A2 FaceTeeth 18.37 s → A1 LedgeFront 18.88 s",
+    "Par 22 s · bot clear 19.70 s · deaths expected 5–10 · tier D5",
     "Wrong (must die, suite 19): walk off the start ledge",
     "Wrong (must die, suite 19): float straight right",
     "Wrong (must die, suite 19): jump to the bridge",
@@ -624,8 +670,12 @@
     "Wrong (must die, suite 19): land on plate D",
     "Wrong (must die, suite 19): wait on plate E",
     "Wrong (must die, suite 19): stop on the door ledge's front",
+    "Wrong (must die, suite 19): jump short and scrape up the ledge face",
+    "Wrong (must die, suite 19): float back to the start ledge and wait",
     "Decision: Timer chain as measured: teeth → A +0.5 → B +1.0; A/B sink on the x 560 line; C +1.8 after the sink; saws when C's top passes y 251 (5.1 s of C's rise); D +1.45; E +2.0",
-    "Decision: UNKNOWN (phone check §E4): plate D never solid (ours: solid = false), E's end (ours: rises to y 264 and is gone 0.84 s after it starts shrinking)",
+    "Decision: Plate E as measured (L14-2, video 2/2 lives, docs/research/batch03_contradictions_review.md): rises at 86 pt/s, never stops while visible, starts shrinking at top ≈ 291–297 (ours 294), rises on while shrinking and is gone at ≈ 217 after ≈ 0.85 s (ours 220, 0.85 s). The first draft stopped at 264 at 92 pt/s. Window E → door ledge (the bot's wait on E before the jump, frame by frame, 60 fps): first draft 164–273 = 110 f; the measured E alone 180–298 = 119 f (≈ 9 f easier: E ends 44 pt higher); with A2 194–298 = 105 f. A2 (FaceTeeth) puts the difficulty back without touching R10: the shrinking end of E stays the last chance",
+    "Decision: UNKNOWN (phone check §E4): plate D never solid (ours: solid = false)",
+    "Decision: Softlock guard (ours, the 014·5 principle): after the sink C, D and E run on a timer and nothing comes back, so a Nib who floats back to the start ledge was stuck alive once E is gone. 2 s after E is gone (no route to the door is left: D is air, C carries the saws, A and B have sunk) the start ledge sinks at the pillars' 77 pt/s out of the bottom edge (the open bottom kills, R2). No plate time or speed changes. Wrong route 'float back to the start ledge and wait' must die",
     "Decision: Jump: P-S2 has no variable jump (jump_cut 1), so the rise is always the measured 206",
     "Decision: Engine: moving_block solid = false never pushes, carries or crushes (fixed 2026-12-16): Nib falls through plate D as measured (the wrong route dies by the open bottom)",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l014.py: edit the spec (or its \"views\"), never this card."

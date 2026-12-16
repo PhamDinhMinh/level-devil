@@ -36,6 +36,11 @@ extends TrapBase
 ##   "z": 0 | 1       behind / in front of the terrain from this step on
 ##   "show": false    the step acts without showing a hidden saw (default: acting shows it)
 ##   "hide": true     removed (hidden, harmless) at the end of the step
+##   "duck": float    (with a "to" or "roll") the saw sinks under a jumper: once an AIRBORNE Nib's centre x is
+##                    over the disc (|dx| ≤ its radius) with his feet above its top, it shrinks to this radius in
+##                    "duck_time" s (default 0.05) and stays so for the rest of the move; when the move ends it
+##                    re-emerges to its radius in duck_time before the next step (L11 S2: the chaser sinks to a
+##                    23 × 11 bump under an airborne Nib, then re-emerges at its park point)
 ## Every step emits step_started(saw, i) when its action starts, so another trap can chain to one step
 ## (fire_with = this saw, fire_signal = "step_started", fire_count = i + 1).
 ## Triggers (besides trigger_rect + zone_require / zone_dir, fire_with + chain_delay (e.g. after a
@@ -46,6 +51,18 @@ extends TrapBase
 ##   turn_end ±1      a decision at a patrol turn: when the patrol turns at end b (+1) or a (−1) and Nib's
 ##                    centre x is beyond turn_x (turn_side +1: ≥, −1: ≤), the trap fires (the saw stays at
 ##                    the turn); otherwise it keeps patrolling (L11 S2, a hypothesis in the research).
+##   turn_once        (default off) the turn decision is taken once per life: at the first turn at turn_end
+##                    with Nib's centre at or past the disc centre (on turn_side), it fires if Nib is beyond
+##                    turn_x, else it patrols on for the rest of the life. Turns with Nib short of the centre
+##                    do not count (L11 S2 011-2a: later left turns with Nib far past did not chase).
+##   timer_trigger_rect  (default none) a second trigger: Nib entering it (timer_require) starts a timer and
+##                    the saw fires timer_delay s later unless it has fired already (e.g. "0.55 s after Nib
+##                    lands past the saw" next to an x line; phase-locked to Nib).
+## Kill shape: kill_band (default 1.0 = the whole disc) < 1 makes only the middle band |x| ≤ kill_band · r
+## deadly: the sides are safe (L11 S5 011-5a: flying saws' side overlaps did not kill).
+## Comes again (softlock guard, default off): again_rect set, once the steps have ended (AFTER) and Nib's
+## feet have been inside again_rect for again_delay s, the saw runs its steps again from `center` (a hidden
+## saw stays hidden until its first step acts), as often as that holds. Never before its first run.
 ## Rideable top (rideable): a one-way cap, the chord of a ride_arc° arc on top of the disc (60° = one
 ## radius wide); Nib stands on it and is carried (engine platform velocity).
 
@@ -82,6 +99,13 @@ const METAL := Color("#C9C2D1")
 @export var turn_x := 0.0
 @export_range(-1, 1) var turn_side := 1
 @export var start_on_control := false
+@export var turn_once := false
+@export var timer_trigger_rect := Rect2()
+@export var timer_require: TriggerZone.Require = TriggerZone.Require.ANY
+@export var timer_delay := 0.0
+@export_range(0.0, 1.0) var kill_band := 1.0
+@export var again_rect := Rect2()
+@export var again_delay := 0.0
 
 var disc: SawDisc
 var pos := Vector2.ZERO              ## Centre now (trap-local).
@@ -113,6 +137,12 @@ var _hold_hit: Array[bool] = []
 var _lead_prev := 0.0                ## Signed leading edge − Nib x on the last frame (jump_over).
 var _lead_ok := false
 var _await_control := false          ## start_on_control: still waiting for Nib's control this life.
+var _turn_decided := false           ## turn_once: the decision has been taken this life.
+var _duck := false                   ## The running step has ducked under Nib.
+var _duck_from := 0.0                ## Radius before the duck (re-emerges to it).
+var _emerge := -1.0                  ## Re-emerging after a duck: time left (−1 = not).
+var _again_t := 0.0
+var again_count := 0                 ## Times it came again (this life).
 
 
 func _build() -> void:
@@ -122,9 +152,17 @@ func _build() -> void:
 	disc.inset = hazard_inset
 	disc.rideable = rideable
 	disc.arc = ride_arc
+	disc.band = kill_band
 	add_child(disc)
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
+	if timer_trigger_rect.size != Vector2.ZERO:
+		var tz := TriggerZone.new()
+		tz.name = "Timer"
+		tz.rect = timer_trigger_rect
+		tz.require = timer_require
+		add_child(tz)
+		tz.player_entered.connect(func(p: Player) -> void: _after(timer_delay, func() -> void: fire(p)))
 	for i in hold_triggers.size():
 		var z := TriggerZone.new()
 		z.name = "Hold%d" % i
@@ -158,6 +196,11 @@ func _restore() -> void:
 			z.rearm()
 	_lead_ok = false
 	_await_control = start_on_control
+	_turn_decided = false
+	_duck = false
+	_emerge = -1.0
+	_again_t = 0.0
+	again_count = 0
 	disc.z_index = 0 if behind_terrain else 1
 	disc.art.rotation = 0.0
 	disc.set_radius(radius_now)
@@ -188,6 +231,8 @@ func _physics_process(delta: float) -> void:
 		_patrol(delta, p)
 	elif step_index >= 0:
 		_run_step(delta)
+	elif again_rect.size != Vector2.ZERO and state == State.AFTER:
+		_check_again(delta, p)
 	if _regrow:
 		_regrow_t += delta
 		radius_now = lerpf(regrow_from, radius, clampf(_regrow_t / maxf(regrow_time, 0.001), 0.0, 1.0))
@@ -211,8 +256,10 @@ func _patrol(delta: float, p: Player) -> void:
 		_dir = -_dir
 		_pause = patrol_pause
 		var end := 1 if target == patrol_b else -1
-		if turn_end != 0 and end == turn_end:
+		if turn_end != 0 and end == turn_end and not _turn_decided:
 			turn_checks += 1
+			if turn_once and p:
+				_turn_decided = (to_local(p.global_position).x - pos.x) * turn_side >= 0.0
 			if p and (p.global_position.x - global_position.x - turn_x) * turn_side >= 0.0:
 				fire(p)
 
@@ -230,7 +277,18 @@ func _run_step(delta: float) -> void:
 		if _t < float(st.get("wait", 0.0)) - 0.0001:
 			return
 		_begin_act(st)
+	if _emerge >= 0.0:
+		_emerge -= delta
+		var dt := maxf(float(st.get("duck_time", 0.05)), 0.0001)
+		radius_now = lerpf(_duck_from, _rad_from, clampf(_emerge / dt, 0.0, 1.0))
+		if _emerge <= 0.0:
+			radius_now = _duck_from
+			_emerge = -1.0
+			_next()
+		return
 	var moved := _act_move(st, delta)
+	if st.has("duck"):
+		_duck_step(st)
 	var sized := true
 	if _rad_to >= 0.0:
 		_rad_t += delta
@@ -250,6 +308,12 @@ func _run_step(delta: float) -> void:
 	if moved and sized:
 		if st.get("hide", false):
 			_remove()
+		if _duck and not removed:
+			_duck = false
+			_rad_to = -1.0
+			_rad_from = radius_now               # the bump re-emerges to the pre-duck radius
+			_emerge = maxf(float(st.get("duck_time", 0.05)), 0.0001)
+			return
 		_next()
 
 
@@ -329,6 +393,50 @@ func _act_move(st: Dictionary, delta: float) -> bool:
 			_remove()
 		return false
 	return true
+
+
+## "duck": sink once under an airborne Nib over the disc (see the header).
+func _duck_step(st: Dictionary) -> void:
+	if _duck:
+		return
+	var p := _player()
+	if p == null or p.is_on_floor():
+		return
+	var lp := to_local(p.global_position)
+	if absf(lp.x - pos.x) > radius_now or lp.y > pos.y - radius_now + 2.0:
+		return
+	_duck = true
+	_duck_from = radius_now
+	_rad_from = radius_now
+	_rad_to = maxf(float(st["duck"]), 0.5)
+	_rad_t = 0.0
+	_rad_T = float(st.get("duck_time", 0.05))
+
+
+## Comes again (again_rect): Nib's feet in the rect for again_delay s after the steps ended → run them again.
+func _check_again(delta: float, p: Player) -> void:
+	if steps.is_empty() or p == null or not again_rect.has_point(to_local(p.global_position)):
+		_again_t = 0.0
+		return
+	_again_t += delta
+	if _again_t < again_delay - 0.0001:
+		return
+	_again_t = 0.0
+	again_count += 1
+	pos = center
+	removed = false
+	_rise_k = 1.0
+	_live_next = false
+	_rad_to = -1.0
+	_duck = false
+	_emerge = -1.0
+	radius_now = radius
+	_vy = 0.0
+	disc.z_index = 0 if behind_terrain else 1
+	disc.set_live(not start_hidden)
+	_set_state(State.TRIGGERED)
+	step_index = 0
+	_phase = 0
 
 
 ## Something solid (L1 World) `probe` pt under the centre.

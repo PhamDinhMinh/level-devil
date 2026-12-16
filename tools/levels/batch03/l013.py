@@ -259,15 +259,29 @@ S3 = {
 # ================================================================================================
 # 013·4 Flip Block — R1 ceiling blocks with open gaps (a flip under a gap leaves the room), bars over an open
 # bottom, spawn low on the lower bar (the reference uses the full height); R2 a spiked block (teeth on top and
-# under it) in a vertical lane falls with the gravity at ≈ 900 pt/s: down out of the room after a flip down, back
-# up to its dock under a ceiling block after a flip up, entering the room 0.5 s after the flip (its rest depth is
-# derived from the measured 0.5–0.9 s; the depth itself is UNKNOWN). The lane is a hole in the bars: Nib crosses it
-# in the air, right after a flip up, before the block arrives. Door UNKNOWN (the owner skipped) → ours on the
-# lower right bar. A1 a second lane and block on the way to the door.
+# under it) in a vertical lane falls with the gravity like a body (U13, measured: accelerates to ≈ 900 pt/s, a
+# flip while it moves slows, stops and reverses it): down out of the room after a flip down, back up to its dock
+# under a ceiling block after a flip up. It rests at two depths: at a life start it enters the room 0.5 s after the
+# first flip up (measured 0.45–0.74 s), after a fall from the dock 1.0 s after a flip up (measured 0.97–1.30 s).
+# The lane is a hole in the bars: Nib crosses it in the air, right after a flip up, before the block arrives.
+# Door UNKNOWN (the owner skipped) → ours on the lower right bar. A1 a second lane and block on the way to the
+# door; A2 that block moves OUT OF STEP with the reference one (linear, one shallow rest: 0.5 s after any flip up).
 # ================================================================================================
+S4_ACC = 3900.0                     # U13: the block's gravity = Nib's flip gravity (step growth 1.5–2 cap/frame²)
+S4_CAP = 900.0                      # U13: cap 10.5 cap/frame ≈ 315 cap/s ≈ 900 pt/s
+S4_RAMP = S4_CAP * S4_CAP / (2.0 * S4_ACC)      # 103.8 pt to reach the cap from a rest
+
+
+def s4_depth(t):
+    """Top of a rest below the room (y 720) from which the accelerating block enters the room t s after a flip up."""
+    return 720.0 + S4_RAMP + S4_CAP * (t - S4_CAP / S4_ACC)
+
+
 S4_SOLUTION = ["grounded", "dir r", "to 372", "jump 2", "grounded", "to 560", "dir 0", "wait 4", "jump 2", "grounded",
                "dir r", "to 756", "jump 2", "grounded", "to 1000", "jump 2", "grounded", "to 1176", "clear 240"]
-S4_DEEP = 720.0 + 0.5 * 900.0       # rest_bottom top: the block enters the room 0.5 s after a flip up
+S4_DEEP = 720.0 + 0.5 * 900.0       # FlipBlock2 (linear, A2): rest top, in the room 0.5 s after any flip up
+S4_RESET = round(s4_depth(0.5))     # FlipBlock reset rest (1066): in the room 0.5 s after the first flip up
+S4_FALL = round(s4_depth(1.0))      # FlipBlock post-fall rest (1516): in the room 1.0 s after a flip up
 S4 = {
     "spawn": v(96, 672), "kill_y": KILL_Y, "props": props(main_floor_y=672.0),
     "solids": [r(0, 0, 48, 720), r(1248, 0, 48, 720), r(48, 672, 336, 48), r(432, 672, 336, 48),
@@ -275,8 +289,8 @@ S4 = {
     "nodes": [
         FLIP(),
         block("FlipBlock", r(384, 48, 48, 48), behind_terrain=False, crush=True, spiked=True, stone=True,
-              follow_gravity=True, gravity_speed=900.0, rest_top=r(384, 48, 48, 48),
-              rest_bottom=r(384, S4_DEEP, 48, 48)),
+              follow_gravity=True, gravity_speed=S4_CAP, gravity_accel=S4_ACC, rest_top=r(384, 48, 48, 48),
+              rest_bottom=r(384, S4_RESET, 48, 48), rest_fall=r(384, S4_FALL, 48, 48)),
         block("FlipBlock2", r(768, 48, 48, 48), behind_terrain=False, crush=True, spiked=True, stone=True,
               follow_gravity=True, gravity_speed=900.0, rest_top=r(768, 48, 48, 48),
               rest_bottom=r(768, S4_DEEP, 48, 48)),
@@ -294,10 +308,14 @@ S4 = {
     "map": [
         ("R1", "Ceiling blocks with open gaps (a flip under a gap leaves the room), bars over an open bottom; "
                "spawn low on the lower bar", ["Flip", "@terrain", "@stage.kill_top_y", "@spawn"], "RETAINED"),
-        ("R2", "A spiked block in a vertical lane falls with the gravity (≈ 900 pt/s): out of the bottom after a "
-               "flip down, up to its dock under a ceiling block after a flip up (in the room 0.5 s later)",
+        ("R2", "A spiked block in a vertical lane falls with the gravity like a body (accelerates to ≈ 900 pt/s, a "
+               "flip slows and reverses it): out of the bottom after a flip down, up to its dock under a ceiling "
+               "block after a flip up; in the room 0.5 s after the first flip up of a life, 1.0 s after a later one",
          ["FlipBlock"], "RETAINED"),
         ("A1", "A second lane and spiked block on the way to the door", ["FlipBlock2"], "ADDED"),
+        ("A2", "The second block moves out of step with the first: linear 900 pt/s with one shallow rest, so it is "
+               "in the room 0.5 s after every flip up (the first block, learned in lane 1, takes 1.0 s mid-life)",
+         ["FlipBlock2"], "ADDED"),
     ],
     "wrong": [
         ("walk into the lane", ["dir r", "to 420", "wait 60"], []),
@@ -309,10 +327,22 @@ S4 = {
     "views": {"frames": [110, 240]},
     "decisions": [
         "ENGINE (gap 3 done): moving_block follow_gravity / gravity_speed / rest_top / rest_bottom + spiked teeth",
+        "U13 (video CLEAR, contradictions review): moving_block gravity_accel (falling-body motion, default 0 = "
+        "linear) + rest_fall (post-fall rest, default empty = rest_bottom). FlipBlock: accel 3 900 pt/s² (= Nib's "
+        "flip gravity; measured step growth 1.5–2 cap/frame²), cap 900; reset rest y 1066 (entry 0.5 s, the lower "
+        "end of the measured 0.45–0.74 s, as before), post-fall rest y 1516 (entry 1.0 s, the lower end of the "
+        "measured 0.97–1.30 s)",
+        "A2 (out of step, rules §1 'falling blocks out of step'): following U13 opens lane 1 mid-life 0.5 s longer "
+        "(equal to the reference); our route crosses lane 1 at the life's first flip (unchanged 0.5 s) and lane 2 "
+        "mid-life, where FlipBlock2 keeps the linear 0.5 s model, so the route's two crossings keep today's windows "
+        "(suite 19: 18 / 14 / 14 f, as before; Godot: lane 1 entry 0.517 s at a life start, 1.017 s after a fall, "
+        "lane 2 0.517 s). A two-step lane 1 (flip up left of the lane, down, up again) gets the 1.0 s, equal to "
+        "the reference",
+        "Pending (not changed): U11 block sides (NOT ENOUGH evidence, phone N3 in step 17); U16 spawn on the middle "
+        "bar (blocked by U10, the door, phone step 17); U14, U15",
         "UNKNOWN (phone check §E1): door and right half (the owner skipped S4) → ours on the lower right bar",
         "UNKNOWN (phone check §E4): does the block kill on its sides (ours: solid sides, teeth top and bottom), "
         "its state at a life start (ours: falls to its bottom rest), the wall nub (not built)",
-        "Rest depth: 0.5 s at 900 pt/s below the room (the lower end of the measured 0.5–0.9 s entry delay)",
         "Full-height room (spawn feet 672) as the reference (spawn feet ≈ 669): main_floor_y 672",
     ],
 }
@@ -330,6 +360,8 @@ S4 = {
 S5_LOW = ["grounded", "dir r", "to 280", "jump 2", "to 424", "jump 2", "to 568", "jump 2", "to 712", "jump 2",
           "to 856", "jump 2", "to 1000", "jump 2", "grounded"]          # lower corridor: flip before each half saw
 S5_SHAFT = ["to 1116", "dir 0", "jump 2", "wait 27", "dir l", "grounded", "jump 2"]   # up the shaft, steer left
+S5_DIP = S5_LOW + S5_SHAFT[:-1] + ["jump 2", "wait 8", "jump 2", "grounded"]   # flip down, back up at once:
+#        Nib lands on the 1008 block's underside and never stands on the corridor floor (013·5 bypass, card review)
 S5_UP = ["to 960", "jump 2", "to 815", "jump 2", "to 672", "jump 2", "to 527", "jump 2", "to 384", "jump 2"]
 S5_LOW_SAWS = [("F1", 336.0, 528.0), ("C1", 480.0, 384.0), ("F2", 624.0, 528.0), ("C2", 768.0, 384.0),
                ("F3", 912.0, 528.0), ("C3", 1056.0, 384.0)]
@@ -346,7 +378,8 @@ S5 = {
             trigger_rect=r(1104, 480, 144, 48), zone_require="grounded", trigger_delay=0.3),
         saw("Chase", v(1368, 168), 72.0, start_hidden=True,
             steps=[{"to": v(192, 168), "speed": 280.0 * WALK_K}, {"to": v(192, 312), "time": 0.3}],
-            trigger_rect=r(912, 192, 192, 48), zone_require="floor"),
+            trigger_rect=r(912, 192, 192, 48), zone_require="floor", fire_with=Path("../ChaseLine")),
+        block("ChaseLine", r(1008, 144, 28, 96), start_hidden=True, trigger_rect=r(1008, 144, 28, 96)),
         block("Pit", r(144, 240, 96, 96), [{"to": v(0, 0), "time": 0.27, "hide": True}],
               trigger_rect=col(240, 24, 96, 144), zone_dir=-1),
         block("B2", r(576, 192, 48, 48), [{"to": v(48, 0), "time": 0.15}],
@@ -369,7 +402,9 @@ S5 = {
         ("R2", "The shaft roof opens as Nib rises in the shaft: a straight flip leaves the room; steer left onto "
                "the corridor ceiling", ["Roof", "@stage.kill_top_y"], "RETAINED"),
         ("R3", "Landing on the upper corridor floor starts a saw (Ø 144, fills the corridor) through the right "
-               "wall at 1.15 x Nib's walk (281 pt/s; measured 280 vs 243)", ["Chase"], "RETAINED"),
+               "wall at 1.15 x Nib's walk (281 pt/s; measured 280 vs 243); a Nib who comes down under the first "
+               "ceiling block without landing starts it there, at the x a lander does (any state)",
+         ["Chase", "ChaseLine"], "RETAINED"),
         ("R4", "Passing x 264 heading left opens the floor right of the door into a pit; the saw ends its run in "
                "it (measured: it rolled into the pit 103–104 s)", ["Pit", "Chase"], "RETAINED"),
         ("R5", "The door is entered in the air (during the last flip down)", ["@exit"], "RETAINED"),
@@ -382,6 +417,9 @@ S5 = {
         ("wait in the shaft", S5_LOW + ["to 1176", "dir 0", "wait 90"], ["ShaftSaw"]),
         ("flip straight up the shaft", S5_LOW + ["to 1128", "dir 0", "jump 2", "wait 90"], ["Roof"]),
         ("stop in the upper corridor", S5_LOW + S5_SHAFT + ["grounded", "dir 0", "wait 120"], ["Chase"]),
+        ("dip under the first ceiling block without landing, stop on the ceiling", S5_DIP + ["to 800", "dir 0",
+                                                                                         "wait 150"],
+         ["ChaseLine", "Chase"]),
         ("walk to the door on the floor", S5_LOW + S5_SHAFT + S5_UP + ["to 330", "jump 2", "grounded", "to 120",
                                                                     "wait 120"], ["Pit", "Chase"]),
     ],
@@ -391,6 +429,18 @@ S5 = {
         "walker does not start it)",
         "UNKNOWN (phone check §E3): do the small half saws kill (never touched)? Ours kill (saw_blade)",
         "UNKNOWN (phone check §E3): saw start on landing or an x line (≈ 1026 pt); pit for a floor walker",
+        "BYPASS FIX (card review, Godot-verified): flipping down and back up at once under the 1008 ceiling block "
+        "lands Nib on its underside; on the ceiling and the block undersides he reached the door with no floor "
+        "landing in 912–1104 and the chase never started (cleared, 0 deaths). ChaseLine (a hidden, stepless block "
+        "used as a trigger) fires the saw too (fire_with): column x 1008–1036 under the block (y 144–240), any "
+        "state; a Nib's body (24 wide) enters it when his centre passes x 1048, where our route's lander starts "
+        "the saw, so the dip gains no time. A ceiling walker cannot reach it without dropping (the block fills "
+        "y 96–144), so 'a ceiling crossing does not start it' (U18 evidence) holds. A floor lander right of x 1048 "
+        "is unchanged; one who comes down left of it starts the saw at most a few frames before his landing. "
+        "Regression: wrong route 'dip under the first ceiling block ...'. The whole ceiling route (dip under "
+        "each ceiling block, flip down to the door) now starts the saw on the same frame as our route and clears "
+        "(564 f vs 569 f): a legitimate alternative, it races the saw like the reference owner (who walked the "
+        "ceiling) and fires Pit and B2",
         "Saw speed 281 pt/s = the measured 280 (our walk 244 = the reference 243: the same 1.15 x race). "
         "Ø 144 in a 144 corridor, roof 144, pit 96 in 0.27 s",
         "Door: enter_airborne (the owner entered it while flipping down)",

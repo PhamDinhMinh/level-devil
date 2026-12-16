@@ -29,6 +29,7 @@ flap_velocity = -566
 flight_gravity = 2980
 flight_max_fall = 1490
 flight_speed = 194
+flight_ground_start = true
 show_cue = false
 trap_id = &"l012_s05_flight"
 
@@ -138,25 +139,33 @@ trap_id = &"l012_s05_r1"
 script = ExtResource("4")
 block_rect = Rect2(1236, 180, 12, 24)
 stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, 0),
+"time": 0.01
+}, {
+"hold": 0,
+"to": Vector2(0, -4.8),
+"time": 0.033
+}, {
+"to": Vector2(12, -48),
+"snap": true,
+"hide": true
+}, {
+"hold": 1,
+"to": Vector2(0, -48),
+"snap": true,
+"show": true
+}, {
+"wait": 3.4,
+"to": Vector2(96, -48),
+"time": 0.17,
+"hide": true
+}])
 crush = false
 start_hidden = true
 fire_with = NodePath("../L2Turn")
 chain_delay = 0.01
 armed_by = NodePath("../L2Turn")
-steps = Array[Dictionary]([{
-"to": Vector2(0, 0),
-"time": 0.01
-}, {
-"to": Vector2(0, -48),
-"time": 0.33,
-"hold": 0
-}, {
-"wait": 3.4,
-"to": Vector2(96, -48),
-"time": 0.17,
-"hide": true,
-"hold": 1
-}])
 hold_triggers = Array[Rect2]([Rect2(965, 48, 24, 288), Rect2(60, 216, 30, 48)])
 trap_id = &"l012_s05_r1stub"
 

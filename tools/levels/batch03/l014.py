@@ -152,21 +152,27 @@ S1 = {
 # R5 pillar B rises 1.0 s after A (the "bridge" over the spike block); R6 both sink at 77 pt/s when Nib passes
 # x 560–600; R7 lift C rises 1.8 s after the sink at 92 pt/s to y 192 (carries Nib up); R8 three saws drop from
 # the ceiling onto C at 151 pt/s when C's top passes y 251; R9 plate D rises 1.45 s after the saws at 91 pt/s to
-# the ceiling: it is NOT solid; R10 plate E rises 2.0 s after D at 92 pt/s to y 264 and shrinks from both ends
-# (86 pt/s a side) from y 304: jump to the door ledge before it is gone.
+# the ceiling: it is NOT solid; R10 plate E rises 2.0 s after D at 86 pt/s and never stops while visible: from top
+# 294 it shrinks from both ends while rising on, gone at top 220 in 0.85 s: jump to the door ledge before it is gone.
+# Softlock guard (ours, as 014·5): 2 s after E is gone the start ledge sinks like the pillars (77 pt/s).
 # A1 the door ledge's front module drops 0.2 s after a landing on it (walk on or jump into the door).
+# A2 teeth pop on the door ledge's left face 0.4 s after Nib in the air comes up beside it: a short jump that
+# scrapes up the face is cut (added with L14-2: the measured E ends higher, so the jump got ≈ 9 f easier).
 # ================================================================================================
 S2_PHYS = {"phys_gravity": 400.0, "phys_max_fall": 150.0, "phys_jump_velocity": -406.0}
 S2_LOW = 720.0                                       # plates wait just under the bottom edge
 S2_SINK = r(560, 0, 40, 720)                          # R6 line (hold zone of A and B)
 S2_C_T = 5.1                                          # C's top at y 251: (720 − 251) / 92
+S2_E_SHRINK = 294.0                                   # E starts shrinking at top 294 (ref ≈ 291–297) ...
+S2_E_GONE = 220.0                                     # ... rises on while shrinking, gone at top 220 (ref ≈ 217)
+S2_GUARD = 2.0                                        # softlock guard: the start ledge sinks 2 s after E is gone
 S2_TO_A = ["grounded", "dir r", "to 128", "jump 30", "to 456", "dir 0", "grounded"]
 S2_TO_C = ["wait 8", "dir r", "jump 30", "wait 22", "dir l", "to 330", "dir 0", "grounded"]
 S2_SOLUTION = S2_TO_A + S2_TO_C + ["to 370", "dir 0", "wait 240", "dir r", "jump 30", "to 1030", "dir 0",
                                    "grounded", "wait 200", "dir r", "jump 30", "to 1180", "clear 240"]
 S2 = {
     "spawn": v(84, 528), "kill_y": KILL_Y, "props": props(),
-    "solids": walls() + [r(48, 0, 1200, 48), r(48, 528, 96, 48), r(576, 576, 96, 144), r(1200, 144, 48, 48)],
+    "solids": walls() + [r(48, 0, 1200, 48), r(576, 576, 96, 144), r(1200, 144, 48, 48)],
     "nodes": [
         rule("Phys", **S2_PHYS),
         pop_spikes("Teeth", 576, 576, 4, trigger_rect=r(448, 48, 24, 528), zone_require="airborne"),
@@ -184,9 +190,15 @@ S2 = {
         block("PlateD", r(816, S2_LOW, 144, 48), [{"to": v(0, 48 - S2_LOW), "speed": 91.0}], solid=False,
               fire_with=Path("../LiftC"), chain_delay=S2_C_T + 1.45),
         block("PlateE", r(960, S2_LOW, 144, 48),
-              [{"to": v(0, 304 - S2_LOW), "speed": 92.0},
-               {"to": v(0, 264 - S2_LOW), "speed": 92.0, "size": v(0, 48), "size_time": 0.84, "hide": True}],
+              [{"to": v(0, S2_E_SHRINK - S2_LOW), "speed": 86.0},
+               {"to": v(0, S2_E_GONE - S2_LOW), "time": 0.85, "size": v(0, 48), "size_time": 0.85, "hide": True}],
               fire_with=Path("../LiftC"), chain_delay=S2_C_T + 3.45),
+        block("StartLedge", r(48, 528, 96, 48), [{"to": v(0, 240), "speed": 77.0, "hide": True}],
+              fire_with=Path("../PlateE"), fire_signal=Sn("step_started"), fire_count=2,
+              chain_delay=0.85 + S2_GUARD),
+        ("trap", "FaceTeeth", {"script": "hidden_spikes", "spikes_pos": v(1140, 144), "count": 2, "wall_dir": -1,
+                               "up_time": -1.0, "reveal_on_fire": True, "pop_time": 0.07,
+                               "trigger_rect": r(1068, 144, 72, 144), "zone_require": "airborne", "trigger_delay": 0.4}),
         ("trap", "LedgeFront", {"script": "collapsing_floor", "segment_rect": r(1152, 144, 48, 48),
                                 "trigger_rect": r(1152, 120, 48, 24), "shake_time": 0.2}),
         ("exit", "Exit", {"position": v(1224, 144), "enter_airborne": True}),
@@ -203,8 +215,9 @@ S2 = {
     "map": [
         ("R1", "Low gravity: 400 pt/s², fall cap 150, jump rise 206 (measured 390–410, 150, 206)", ["Phys"],
          "RETAINED"),
-        ("R2", "No floor (open bottom); start ledge left, door ledge high on the right wall", ["@terrain", "@exit"],
-         "RETAINED"),
+        ("R2", "No floor (open bottom); start ledge left, door ledge high on the right wall; once plate E is gone "
+               "(no way left to the door) the start ledge sinks like the pillars (ours, softlock guard)",
+         ["@terrain", "@exit", "StartLedge"], "RETAINED"),
         ("R3", "A spike block stands out of the bottom edge; its teeth pop in 2 frames when Nib in the air "
                "passes x 448", ["Teeth", "@terrain"], "RETAINED"),
         ("R4", "Pillar A rises 0.5 s after the teeth at 285 pt/s: a real landing", ["PillarA"], "RETAINED"),
@@ -216,9 +229,11 @@ S2 = {
         ("R8", "Three saws (Ø 44) appear under the ceiling when C's top passes y 251 and drop onto C at 151 pt/s",
          ["Saw1", "Saw2", "Saw3"], "RETAINED"),
         ("R9", "Plate D rises 1.45 s after the saws at 91 pt/s to the ceiling: not solid", ["PlateD"], "RETAINED"),
-        ("R10", "Plate E rises 2.0 s after D at 92 pt/s to y 264; from y 304 it shrinks from both ends "
-                "(86 pt/s a side, gone in 0.84 s)", ["PlateE"], "RETAINED"),
+        ("R10", "Plate E rises 2.0 s after D at 86 pt/s and never stops while visible: from top 294 it shrinks "
+                "from both ends while rising on, gone at top 220 in 0.85 s", ["PlateE"], "RETAINED"),
         ("A1", "The door ledge's front module drops 0.2 s after a landing on it", ["LedgeFront"], "ADDED"),
+        ("A2", "Teeth pop on the door ledge's left face 0.4 s after Nib in the air comes up beside it: a short "
+               "jump that scrapes up the face is cut", ["FaceTeeth"], "ADDED"),
     ],
     "wrong": [
         ("walk off the start ledge", ["dir r", "to 300"], []),
@@ -229,13 +244,29 @@ S2 = {
         ("land on plate D", S2_SOLUTION[:20] + ["to 888", "dir 0", "wait 400"], ["PlateD"]),
         ("wait on plate E", S2_SOLUTION[:24] + ["wait 400"], ["PlateE"]),
         ("stop on the door ledge's front", S2_SOLUTION[:26] + ["to 1160", "dir 0", "wait 330"], ["LedgeFront"]),
+        ("jump short and scrape up the ledge face", S2_SOLUTION[:23] + ["wait 186", "dir r", "jump 30", "wait 120"],
+         ["FaceTeeth"]),
+        ("float back to the start ledge and wait", S2_TO_A + S2_TO_C + ["wait 90", "dir l", "to 100", "dir 0",
+                                                                         "grounded", "wait 1200"],
+         ["PlateE", "StartLedge"]),
     ],
-    "why": "The same timed chain of rising plates in floaty gravity; the door ledge bites a slow landing.",
+    "why": "The same timed chain of rising plates in floaty gravity; the door ledge bites a slow landing and a "
+           "short jump that scrapes up its face.",
     "decisions": [
         "Timer chain as measured: teeth → A +0.5 → B +1.0; A/B sink on the x 560 line; C +1.8 after the sink; "
         "saws when C's top passes y 251 (5.1 s of C's rise); D +1.45; E +2.0",
-        "UNKNOWN (phone check §E4): plate D never solid (ours: solid = false), E's end (ours: rises to y 264 and is "
-        "gone 0.84 s after it starts shrinking)",
+        "Plate E as measured (L14-2, video 2/2 lives, docs/research/batch03_contradictions_review.md): rises at "
+        "86 pt/s, never stops while visible, starts shrinking at top ≈ 291–297 (ours 294), rises on while shrinking "
+        "and is gone at ≈ 217 after ≈ 0.85 s (ours 220, 0.85 s). The first draft stopped at 264 at 92 pt/s. "
+        "Window E → door ledge (the bot's wait on E before the jump, frame by frame, 60 fps): first draft 164–273 = "
+        "110 f; the measured E alone 180–298 = 119 f (≈ 9 f easier: E ends 44 pt higher); with A2 194–298 = 105 f. "
+        "A2 (FaceTeeth) puts the difficulty back without touching R10: the shrinking end of E stays the last chance",
+        "UNKNOWN (phone check §E4): plate D never solid (ours: solid = false)",
+        "Softlock guard (ours, the 014·5 principle): after the sink C, D and E run on a timer and nothing comes "
+        "back, so a Nib who floats back to the start ledge was stuck alive once E is gone. 2 s after E is gone "
+        "(no route to the door is left: D is air, C carries the saws, A and B have sunk) the start ledge sinks at "
+        "the pillars' 77 pt/s out of the bottom edge (the open bottom kills, R2). No plate time or speed changes. "
+        "Wrong route 'float back to the start ledge and wait' must die",
         "Jump: P-S2 has no variable jump (jump_cut 1), so the rise is always the measured 206",
         "Engine: moving_block solid = false never pushes, carries or crushes (fixed 2026-12-16): Nib falls through "
         "plate D as measured (the wrong route dies by the open bottom)",

@@ -448,6 +448,71 @@
      "fires": [
       "LedgeFront"
      ]
+    },
+    {
+     "label": "jump short and scrape up the ledge face",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 128",
+      "jump 30",
+      "to 456",
+      "dir 0",
+      "grounded",
+      "wait 8",
+      "dir r",
+      "jump 30",
+      "wait 22",
+      "dir l",
+      "to 330",
+      "dir 0",
+      "grounded",
+      "to 370",
+      "dir 0",
+      "wait 240",
+      "dir r",
+      "jump 30",
+      "to 1030",
+      "dir 0",
+      "grounded",
+      "wait 186",
+      "dir r",
+      "jump 30",
+      "wait 120"
+     ],
+     "fires": [
+      "FaceTeeth"
+     ]
+    },
+    {
+     "label": "float back to the start ledge and wait",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 128",
+      "jump 30",
+      "to 456",
+      "dir 0",
+      "grounded",
+      "wait 8",
+      "dir r",
+      "jump 30",
+      "wait 22",
+      "dir l",
+      "to 330",
+      "dir 0",
+      "grounded",
+      "wait 90",
+      "dir l",
+      "to 100",
+      "dir 0",
+      "grounded",
+      "wait 1200"
+     ],
+     "fires": [
+      "PlateE",
+      "StartLedge"
+     ]
     }
    ],
    "map": [
@@ -461,10 +526,11 @@
     },
     {
      "id": "R2",
-     "reference": "No floor (open bottom); start ledge left, door ledge high on the right wall",
+     "reference": "No floor (open bottom); start ledge left, door ledge high on the right wall; once plate E is gone (no way left to the door) the start ledge sinks like the pillars (ours, softlock guard)",
      "nodes": [
       "@terrain",
-      "@exit"
+      "@exit",
+      "StartLedge"
      ],
      "status": "RETAINED"
     },
@@ -530,7 +596,7 @@
     },
     {
      "id": "R10",
-     "reference": "Plate E rises 2.0 s after D at 92 pt/s to y 264; from y 304 it shrinks from both ends (86 pt/s a side, gone in 0.84 s)",
+     "reference": "Plate E rises 2.0 s after D at 86 pt/s and never stops while visible: from top 294 it shrinks from both ends while rising on, gone at top 220 in 0.85 s",
      "nodes": [
       "PlateE"
      ],
@@ -541,6 +607,14 @@
      "reference": "The door ledge's front module drops 0.2 s after a landing on it",
      "nodes": [
       "LedgeFront"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "Teeth pop on the door ledge's left face 0.4 s after Nib in the air comes up beside it: a short jump that scrapes up the face is cut",
+     "nodes": [
+      "FaceTeeth"
      ],
      "status": "ADDED"
     }

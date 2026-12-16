@@ -68,6 +68,14 @@ extends TrapBase
 @export var rest_top := Rect2()
 @export var rest_bottom := Rect2()
 @export var spiked := false
+## Phase 4.3 (reference L13 S4, U13 in docs/research/batch03_unknowns_l13.md): gravity_accel > 0 = the block moves
+## like a falling body instead of at a constant speed: toward its rest it accelerates at gravity_accel (pt/s²) up
+## to gravity_speed; a flip while it moves the other way slows it, stops it and reverses it (no instant turn); it
+## stops dead at the rest. 0 (default) = the linear tween at gravity_speed, as before.
+## rest_fall = the rest after a flip down when set (a deeper post-fall rest); rest_bottom stays the place a life
+## starts at (the reset rest). Empty (default) = rest_bottom for both, as before. The rests should lie on one line.
+@export var gravity_accel := 0.0
+@export var rest_fall := Rect2()
 ## Phase 4.3 (reference L14 S2 plate D): solid = false draws the block but never collides (a plate Nib falls through).
 @export var solid := true
 
@@ -95,6 +103,9 @@ var stood := 0.0                    ## Seconds Nib has stood on the block withou
 var teeth_hazard: Hazard            ## spiked: the teeth's hazard (rides on the body).
 var size_now := Vector2.ZERO:       ## Current size (tweened by "size" steps).
 	set = _set_size
+var gravity_vel := Vector2.ZERO     ## gravity_accel mode: the block's velocity now (pt/s).
+var _g_dest := Vector2.ZERO         ## gravity_accel mode: the offset of the rest it moves to.
+var _g_active := false              ## gravity_accel mode: moving (stepped in _physics_process).
 
 
 func _build() -> void:
@@ -155,6 +166,8 @@ func _restore() -> void:
 	is_switched = false
 	size_now = block_rect.size
 	stood = 0.0
+	gravity_vel = Vector2.ZERO
+	_g_active = false
 	if follow_gravity and rest_bottom.size != Vector2.ZERO:
 		offset = rest_bottom.position - block_rect.position   # a life starts upright: the block at its bottom rest
 
@@ -196,6 +209,8 @@ func _on_hold(_p: Player, i: int) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _g_active:
+		_gravity_step(delta)
 	if stand_time <= 0.0 or is_switched or not enabled or _hidden or body == null:
 		return
 	var p := _player()
@@ -388,9 +403,10 @@ func _on_gravity_flipped(sign: int) -> void:
 	_follow(sign)
 
 
-## Move to the rest of gravity `sign` (−1 up → rest_top, +1 down → rest_bottom) at gravity_speed.
+## Move to the rest of gravity `sign` (−1 up → rest_top, +1 down → rest_fall if set, else rest_bottom) at
+## gravity_speed (linear), or as a falling body when gravity_accel > 0.
 func _follow(sign: int) -> void:
-	var dest := rest_top if sign < 0 else rest_bottom
+	var dest := rest_top if sign < 0 else (rest_fall if rest_fall.size != Vector2.ZERO else rest_bottom)
 	if dest.size == Vector2.ZERO:
 		return
 	_gen += 1
@@ -399,10 +415,33 @@ func _follow(sign: int) -> void:
 			t.kill()
 	_tweens.clear()
 	var to := dest.position - block_rect.position
+	if gravity_accel > 0.0:
+		_g_dest = to                 # keeps gravity_vel: a reversal slows down first
+		_g_active = not (offset.is_equal_approx(to) and gravity_vel == Vector2.ZERO)
+		return
 	if offset.is_equal_approx(to):
 		return
 	var t := _tween()
 	t.tween_property(self, "offset", to, maxf(0.01, offset.distance_to(to) / maxf(1.0, gravity_speed)))
+
+
+## gravity_accel mode, one physics frame: accelerate toward the rest (capped at gravity_speed), stop dead on it.
+func _gravity_step(delta: float) -> void:
+	var rel := _g_dest - offset
+	var dist := rel.length()
+	if dist < 0.001 and gravity_vel == Vector2.ZERO:
+		_g_active = false
+		return
+	if dist >= 0.001:
+		gravity_vel += rel / dist * gravity_accel * delta
+	gravity_vel = gravity_vel.limit_length(gravity_speed)
+	var step := gravity_vel * delta
+	if step.dot(rel) > 0.0 and step.length() >= dist:
+		gravity_vel = Vector2.ZERO
+		_g_active = false
+		offset = _g_dest
+		return
+	offset += step
 
 
 func _player() -> Player:

@@ -64,7 +64,7 @@ mechanic = &"moving_block"
 tags = PackedStringArray("wrap", "switch", "saw", "chase", "timing", "relocate")
 par_time_s = 30
 expected_deaths = Vector2i(2, 6)
-solution = PackedStringArray("dir r", "to 200", "wait 20", "dir l", "to 110", "dir 0", "grounded", "wait 30", "dir r", "to 350", "wait 60", "grounded", "dir l", "to 498", "dir 0", "wait 30", "dir l", "to 420", "dir 0", "grounded", "dir r", "to 700", "grounded", "to 840", "wait 10", "grounded", "dir l", "to 660", "dir 0", "grounded", "dir r", "to 750", "dir 0", "wait 30", "dir r", "to 900", "dir 0", "grounded", "dir r", "jump 30", "grounded", "to 1176", "dir 0", "grounded", "wait 22", "dir r", "clear 200")
+solution = PackedStringArray("dir r", "to 200", "wait 20", "dir l", "to 110", "dir 0", "grounded", "wait 30", "dir r", "to 350", "wait 60", "grounded", "dir l", "to 498", "dir 0", "wait 30", "dir l", "to 420", "dir 0", "grounded", "dir r", "to 700", "grounded", "to 840", "wait 10", "grounded", "dir l", "to 660", "dir 0", "grounded", "dir r", "to 750", "dir 0", "wait 30", "dir r", "to 1000", "dir 0", "grounded", "dir r", "to 1070", "dir 0", "grounded", "dir l", "to 1014", "dir 0", "grounded", "wait 60", "dir r", "to 1180", "dir 0", "grounded", "wait 26", "dir r", "clear 200")
 naive_dies = false
 
 [sub_resource type="Resource" id="Stage_5"]

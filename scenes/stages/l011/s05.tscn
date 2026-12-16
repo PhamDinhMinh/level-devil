@@ -33,6 +33,9 @@ start_hidden = true
 rideable = true
 fire_with = NodePath("../Start")
 chain_delay = 0.35
+kill_band = 0.5
+again_rect = Rect2(48, 176, 240, 20)
+again_delay = 0.35
 steps = Array[Dictionary]([{
 "to": Vector2(1006, 217),
 "speed": 165
@@ -50,6 +53,7 @@ radius = 50
 behind_terrain = true
 start_hidden = true
 trigger_rect = Rect2(410, 0, 4, 480)
+kill_band = 0.5
 steps = Array[Dictionary]([{
 "to": Vector2(-60, 310),
 "speed": 280,
@@ -66,6 +70,9 @@ start_hidden = true
 trigger_rect = Rect2(1056, 240, 192, 48)
 zone_require = 4
 trigger_delay = 1.2
+kill_band = 0.5
+again_rect = Rect2(1056, 270, 192, 20)
+again_delay = 1.2
 steps = Array[Dictionary]([{
 "to": Vector2(-60, 310),
 "speed": 280,
@@ -81,12 +88,26 @@ behind_terrain = true
 start_hidden = true
 rideable = true
 trigger_rect = Rect2(992, 0, 4, 288)
+kill_band = 0.5
 steps = Array[Dictionary]([{
 "to": Vector2(1340, 595),
 "speed": 225,
 "hide": true
 }])
 trap_id = &"l011_s05_saw3"
+
+[node name="DoorPop" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(1140, 576)
+radius = 36
+start_hidden = true
+behind_terrain = true
+trigger_rect = Rect2(1104, 560, 144, 16)
+zone_require = 4
+steps = Array[Dictionary]([{
+"rise": 0.07
+}])
+trap_id = &"l011_s05_doorpop"
 
 [node name="Exit" type="Node2D" parent="."]
 position = Vector2(1176, 576)

@@ -176,7 +176,7 @@ visual_hazard = true
 up_time = -1
 reveal_on_fire = true
 pop_time = 0.017
-trigger_rect = Rect2(1216, 96, 8, 48)
+trigger_rect = Rect2(1216, 0, 8, 144)
 zone_dir = 1
 trap_id = &"l015_s05_edgeteeth"
 
