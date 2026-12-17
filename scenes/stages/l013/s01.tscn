@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
 [ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
 [ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+[ext_resource type="Script" path="res://traps/sliding_hazard.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
 
 [node name="Stage01" type="Node2D"]
 script = ExtResource("1")
@@ -72,6 +73,19 @@ trigger_rect = Rect2(528, 48, 96, 48)
 zone_require = 6
 trap_id = &"l013_s01_c2end"
 
+[node name="C3Teeth" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(672, 48)
+count = 10
+ceiling = true
+start_hidden = true
+offset = Vector2(0, 0)
+rise_time = 0.05
+trigger_rect = Rect2(672, 48, 240, 48)
+zone_require = 6
+trigger_delay = 0.25
+trap_id = &"l013_s01_c3teeth"
+
 [node name="Exit" type="Node2D" parent="."]
 position = Vector2(1170, 480)
-script = ExtResource("5")
+script = ExtResource("6")

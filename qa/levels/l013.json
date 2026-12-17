@@ -194,6 +194,43 @@
      "fires": [
       "L3"
      ]
+    },
+    {
+     "label": "rest on C3",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 110",
+      "jump 2",
+      "wait 30",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 320",
+      "dir 0",
+      "wait 4",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "to 410",
+      "dir 0",
+      "wait 4",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "to 480",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "wait 30",
+      "dir 0",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "L2",
+      "C3Teeth"
+     ]
     }
    ],
    "map": [
@@ -244,6 +281,14 @@
      "reference": "C2's last 96 pt retract as Nib walks under them upside down: he falls up out of the room",
      "nodes": [
       "C2End"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "Teeth come down under C3 0.25 s after Nib lands on it upside down: flip down to L3 at once",
+     "nodes": [
+      "C3Teeth"
      ],
      "status": "ADDED"
     }
@@ -1008,6 +1053,44 @@
      ],
      "fires": [
       "Nub"
+     ]
+    },
+    {
+     "label": "flip up under the centre piece's place before the nub",
+     "route": [
+      "grounded",
+      "dir l",
+      "to 445",
+      "jump 2",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "wait 8",
+      "jump 2",
+      "wait 12",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 200",
+      "jump 2",
+      "wait 20",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 2",
+      "wait 30",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 640",
+      "dir 0",
+      "wait 2",
+      "jump 2",
+      "wait 90"
+     ],
+     "fires": [
+      "FlipBlock"
      ]
     }
    ],

@@ -40,6 +40,7 @@ behind_terrain = false
 crush = true
 spiked = true
 spiked_sides = true
+spiked_silhouette = true
 follow_gravity = true
 gravity_speed = 900
 gravity_accel = 3900
@@ -69,6 +70,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, 48),
 "time": 0.13
 }])
+start_hidden = true
 fire_with = NodePath("../Nub")
 trap_id = &"l013_s04_piecel"
 
@@ -80,6 +82,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, 48),
 "time": 0.13
 }])
+start_hidden = true
 fire_with = NodePath("../Nub")
 trap_id = &"l013_s04_piecec"
 
@@ -91,6 +94,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, 66),
 "time": 0.13
 }])
+start_hidden = true
 fire_with = NodePath("../Nub")
 trap_id = &"l013_s04_piecebump"
 
@@ -102,6 +106,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, 48),
 "time": 0.13
 }])
+start_hidden = true
 fire_with = NodePath("../Nub")
 trap_id = &"l013_s04_piecer"
 

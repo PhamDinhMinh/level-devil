@@ -133,6 +133,10 @@ every default keeps older stages unchanged; tests in suite 31, "D12" block):
   Restart turns it off. Kill lines, hazards and airborne doors work as usual (013·3 I4).
 - `moving_block.spiked_sides` (false; needs `spiked`): teeth on the left and right faces too (Spikes art turned
   outward, stepped hazard rects): the whole block kills and every lethal face looks lethal (VTC; 013·4, U11).
+- `moving_block.spiked_silhouette` (false; needs `spiked`): the reference L13 block look: body and teeth drawn as one
+  silhouette in the spike ink, 16 pt stepped teeth (12 pt tall) on the top and under the bottom, straight sides, no
+  stone face; with `spiked_sides` the sides kill on contact (a 4 pt strip outside each face) instead of side teeth
+  (013·4 owner playtest 2026-12-17).
 - `moving_exit.hop_linear` (false): every hop moves the door in a straight line at constant speed (a door that
   rises on a pedestal, 013·3).
 
