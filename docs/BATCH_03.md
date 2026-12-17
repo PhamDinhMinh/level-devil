@@ -1038,6 +1038,11 @@ feedback is logged here as given (no change is made without the owner's go).
 | 014·3 | – | – | jumping down into the hole right where the lift rises survives even before any lift has come up (must die) | – | fix |
 | 014·4 | – | floor 2 too fast to react: make sure a human has enough time (not easier than the reference) | – | touch-point (button) look is ugly | fix |
 | 014·5 | – | ok (owner, 15:30) | – | – | none |
+| 015·1 | – | feels easier than the reference (owner, 15:50) | the opening ("cửa sổ") disappears too early, so Nib crosses to the other side too early | – | check reference timing + fix |
+| 015·2 | – | ok (owner) | – | – | none |
+| 015·3 | – | ok (owner) | – | – | none |
+| 015·4 | – | ok (owner; corrected 15:55) | – | – | none |
+| 015·5 | – | – | – | the black bar looks ugly (an earlier stage uses the same bar and it looks ugly there too) | restyle |
 
 ## Production timing (Phase 4.3, measured)
 
