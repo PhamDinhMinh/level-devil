@@ -52,7 +52,8 @@ start_hidden = true
 behind_terrain = true
 trigger_rect = Rect2(956, 400, 8, 128)
 steps = Array[Dictionary]([{
-"rise": 0.07
+"rise": 0.07,
+"z": 0
 }])
 trap_id = &"l011_s01_popup"
 

@@ -12,6 +12,9 @@ extends TrapBase
 ##                         `center` with patrol_dir (L11: all saws restart on respawn).
 ##   regrow_from > 0       after each (re)start the radius starts here and grows to `radius` in regrow_time,
 ##                         whatever Nib does (L11 S3 R2).
+##   regrow_first          (default true) the regrow also runs in the first life of the stage visit. false: the
+##                         first life starts at full `radius` and only a stage reset (death / Restart) starts the
+##                         regrow (L11 S3 R1 / R2: idle at r 83 on entry, r 23 → 83 after every respawn).
 ##   start_hidden          fully hidden (invisible, harmless, not standable) until a step acts (VTC).
 ##   start_on_control      (default off) the patrol and the regrow wait at their start until Nib has control
 ##                         (active with input on), so every life starts them at the same moment relative to Nib:
@@ -87,6 +90,7 @@ const METAL := Color("#C9C2D1")
 @export var start_hidden := false
 @export var regrow_from := 0.0
 @export var regrow_time := 1.0
+@export var regrow_first := true
 @export var patrol_a := Vector2.ZERO
 @export var patrol_b := Vector2.ZERO
 @export_range(-1, 1) var patrol_dir := 1
@@ -197,7 +201,7 @@ func _restore() -> void:
 	_rise_k = 1.0
 	_live_next = false
 	_rad_to = -1.0
-	_regrow = regrow_from > 0.0
+	_regrow = regrow_from > 0.0 and (regrow_first or reset_count > 0)
 	_regrow_t = 0.0
 	radius_now = regrow_from if _regrow else radius
 	_hold_hit.resize(hold_triggers.size())

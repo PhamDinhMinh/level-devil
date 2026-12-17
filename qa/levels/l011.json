@@ -365,7 +365,7 @@
     },
     {
      "id": "R2",
-     "reference": "After every respawn it starts at r 23 and regrows to r 83 in 1.0 s, whatever Nib does",
+     "reference": "On entry it is big (r 83); after every respawn it starts at r 23 and regrows to r 83 in 1.0 s, whatever Nib does",
      "nodes": [
       "Saw"
      ],
@@ -460,6 +460,19 @@
      "route": [
       "dir r",
       "wait 300"
+     ],
+     "fires": [
+      "SawA",
+      "SawB"
+     ]
+    },
+    {
+     "label": "drop straight off the ledge (the swap fires for any drop)",
+     "route": [
+      "dir r",
+      "to 200",
+      "dir 0",
+      "wait 150"
      ],
      "fires": [
       "SawA",
@@ -575,7 +588,7 @@
    "map": [
     {
      "id": "R1",
-     "reference": "Two wall saws (r 38) in the start shaft swap walls in 0.1 s as Nib leaves the ledge",
+     "reference": "Two wall saws (r 38) in the start shaft swap walls in 0.1 s as Nib leaves the ledge (his feet 6 pt into the shaft, any x)",
      "nodes": [
       "SawA",
       "SawB"
@@ -857,6 +870,14 @@
       "Saw1",
       "Saw2",
       "Saw3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "Narrow footing (owner playtest): Nib slips off a ledge edge once his centre is 7 pt past it, as the reference Nib (a 14 px body) does",
+     "nodes": [
+      "@terrain"
      ],
      "status": "RETAINED"
     },

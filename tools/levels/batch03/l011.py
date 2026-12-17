@@ -16,11 +16,15 @@ LEVEL = {
 }
 
 KILL_Y = 780.0
+RISE = {"rise": 0.07, "z": 0}      # a pop-up's rise; z 0 keeps it a half disc behind its surface (owner playtest)
 
 
 def popup(name, center, radius, **kw):
-    """A floor saw hidden in its surface that pops up in 70 ms and stays (measured L11 S2 / S4)."""
-    kw.setdefault("steps", [{"rise": 0.07}])
+    """A floor saw hidden in its surface that pops up in 70 ms and stays (measured L11 S2 / S4), a HALF disc:
+    it stays behind the terrain after the rise (z 0), so only the part above the surface shows, as the
+    reference pop-ups (S2 D ≈ 50, 23–26 tall; S4 room D ≈ 50). Owner playtest 2026-12-17: drawn in front, the
+    whole disc showed."""
+    kw.setdefault("steps", [dict(RISE)])
     return saw(name, center, radius, start_hidden=True, behind_terrain=True, **kw)
 
 
@@ -67,6 +71,7 @@ S4_UP_Y, S4_LO_Y = 230.0, 480.0      # the two shaft saws (r 38) before / after 
 S4_TOP_RUN = 0.95                  # D14: the top saw (now on the left wall) runs down 0.95 s after the swap starts
 S4_LOW_RUN = 1.44                  # D14: the lower saw (now on the right wall) comes down 1.44 s after it
 S4_CHASE_X = r(626, 528, 8, 48)     # bottom corridor x line (Nib centre ≈ 614, 106 before ladder 2)
+S4_WALKOFF = r(S4_SHAFT_L, 150, S4_SHAFT_R - S4_SHAFT_L, 42)   # the shaft just under the ledge top: Nib has left the ledge
 
 # ---- 011·5 Saw Riders: three straight saw lines over a bottomless room (measured y offsets from their
 # surfaces, speeds and triggers) -----------------------------------------------------------------------------
@@ -74,6 +79,8 @@ S5_Y1, S5_Y2, S5_Y3 = 217.0, 310.0, 595.0
 S5_BAND = 0.5                      # 011-5a: the flying saws kill only in their middle band (|dx| ≤ r/2); sides safe
 S5_LEDGE = r(48, 176, 240, 20)     # softlock guard: Nib's feet on the start ledge (saw 1 comes again)
 S5_SLOT = r(1056, 270, 192, 20)    # softlock guard: Nib's feet in the opening (saw 2b comes again)
+S5_FOOTING = 7.0                   # owner playtest 2026-12-17: Nib slips off a ledge edge once his centre is 7 pt past it
+                                   # (the reference Nib's measured body is 14 px wide; ours stands up to 12 pt past)
 
 
 STAGES = [
@@ -127,6 +134,9 @@ STAGES = [
             "cannot pass it: Nib is only 1.12× faster, so he lands behind it and meets it at its right turn. Wrong route "
             "'jump it at its left turn' dies (suite 19) → jump_over_dir −1 kept (011-1a deferred)",
             "Patrol start: start_on_control (as 011·2): the patrol starts when Nib has control, the same moment in every life",
+            "Owner playtest 2026-12-17 (pop-up showed its whole disc): every pop-up rises with z 0 and stays behind its "
+            "surface, a half disc as the reference pop-ups (S2 D ≈ 50, 23–26 tall; S4 room D ≈ 50); the kill circle is "
+            "unchanged (its lower half is inside the floor, out of Nib's reach), so no timing or window changed",
         ],
     },
     # 011·2 Turn Decision — R1 a floor saw patrols 138 pt at 210 pt/s; R2 decided once: a jumper airborne 4 pt
@@ -147,10 +157,10 @@ STAGES = [
                 start_on_control=True, steps=S2_CHASE),
             saw("Roller", v(860, S2_FLOOR), 24, start_hidden=True, behind_terrain=True,
                 trigger_rect=r(572, 400, 8, 128), timer_trigger_rect=S2_LANDED, timer_require=LANDED,
-                timer_delay=S2_ROLLER_T, steps=[{"rise": 0.07}, {"roll": -1, "speed": 220.0}]),
+                timer_delay=S2_ROLLER_T, steps=[dict(RISE), {"roll": -1, "speed": 220.0}]),
             popup("PopUp", v(992, S2_FLOOR), 25, fire_with=Path("../Saw"), fire_signal=Sn("step_started"),
                   fire_count=len(S2_CHASE), hold_triggers=[r(886, 400, 8, 128)],
-                  steps=[{"hold": 0}, {"rise": 0.07}]),
+                  steps=[{"hold": 0}, dict(RISE)]),
             ("exit", "Exit", {"position": v(1080, S2_FLOOR)}),
         ],
         "def": {
@@ -229,6 +239,8 @@ STAGES = [
             "the same moment in every life (first life, after a death, after Restart, through the level runner). Same "
             "rule on 011·1's patrol saw; 011·3's regrow (a timer from the respawn, not a patrol) and the triggered saws "
             "of 011·4–5 keep the default (their timing starts from Nib's own trigger)",
+            "Owner playtest 2026-12-17: the roller and the post-giant pop-up rise with z 0 and stay half discs behind "
+            "the floor (they showed their whole disc); kill shape and timing unchanged",
             "Implementation: a patrolling second saw (first A1 draft) made the route depend on two free-running phases → "
             "replaced by a pop-up roller fired by Nib's x (phase-locked to him)",
             "011-2d (phone check 2026-12-17): the post-giant pop-up was not passed by a jump from the trigger point "
@@ -248,7 +260,7 @@ STAGES = [
         "solids": walls() + [r(48, S3_TOP, 144, 384), r(240, S3_TOP, 816, 96), r(192, 480, 912, 240),
                              r(1104, S3_TOP, 144, 384)],
         "nodes": [
-            saw("Saw", v(S3_CX, S3_TOP), 83, behind_terrain=True, regrow_from=23.0, regrow_time=1.0,
+            saw("Saw", v(S3_CX, S3_TOP), 83, behind_terrain=True, regrow_from=23.0, regrow_time=1.0, regrow_first=False,
                 trigger_rect=r(S3_CX - 158, 240, 8, 96), steps=S3_SAW),
             saw("Stab", v(S3_CX, S3_TOP), 83, behind_terrain=True, start_hidden=True,
                 trigger_rect=r(S3_CX - 23, 432, 8, 48),
@@ -268,7 +280,8 @@ STAGES = [
         "name": "Sunk Saw",
         "map": [
             ("R1", "A big saw (r 83) sunk in the middle of a long platform", ["Saw"], "RETAINED"),
-            ("R2", "After every respawn it starts at r 23 and regrows to r 83 in 1.0 s, whatever Nib does",
+            ("R2", "On entry it is big (r 83); after every respawn it starts at r 23 and regrows to r 83 in 1.0 s, "
+                   "whatever Nib does",
              ["Saw"], "RETAINED"),
             ("R3", "The corridor under the platform is the bait: 35 pt before the saw's centre it stabs down "
                    "(r 166 in 0.23 s) and shrinks back in 0.3 s", ["Stab", "@terrain"], "RETAINED"),
@@ -300,6 +313,11 @@ STAGES = [
             "(field notes: a U corridor), the stab kills first",
             "Feasibility probe: holding right from the bump to the door clears (run-on = the intended spring route; "
             "the spring launch is automatic), so the solution has no separate 'launched' step",
+            "Owner playtest 2026-12-17 (saw 1 big or small at first?): measured R1 r 83 constant while Nib idles from "
+            "the stage start (l11s3_a1 7 s; own 0–24 s), R2 r 23 → 83 in 1.0 s only after a respawn → saw_blade "
+            "regrow_first false: the first life starts at r 83, every reset (death or Restart) regrows from r 23 "
+            "(Restart in the reference: UNKNOWN, treated as a respawn). The pop-up on the ledge edge rises with z 0 and "
+            "stays a half disc (it showed its whole disc)",
             "Implementation: the stab is a second, hidden saw on the same centre (one saw runs one sequence per life); "
             "it shows at r 83 exactly over the resting saw and hides again at r 83",
         ],
@@ -317,7 +335,7 @@ STAGES = [
                              r(336, 384, 384, 144), r(768, 336, 48, 240), r(864, 144, 384, 288),
                              r(192, 576, 1056, 144)],
         "nodes": [
-            saw("SawA", v(S4_SHAFT_L, S4_LO_Y), 38, behind_terrain=True, trigger_rect=r(227, 96, 4, 96),
+            saw("SawA", v(S4_SHAFT_L, S4_LO_Y), 38, behind_terrain=True, trigger_rect=S4_WALKOFF,
                 steps=[{"to": v(S4_SHAFT_R, S4_LO_Y), "time": 0.1},
                        {"wait": round(S4_LOW_RUN - 0.1, 2), "to": v(S4_SHAFT_R, 576), "speed": 1200.0},
                        {"to": v(S4_SHAFT_R + 12, 576), "time": 0.1},
@@ -356,7 +374,8 @@ STAGES = [
         },
         "name": "S-Maze",
         "map": [
-            ("R1", "Two wall saws (r 38) in the start shaft swap walls in 0.1 s as Nib leaves the ledge",
+            ("R1", "Two wall saws (r 38) in the start shaft swap walls in 0.1 s as Nib leaves the ledge (his feet "
+                   "6 pt into the shaft, any x)",
              ["SawA", "SawB"], "RETAINED"),
             ("R2", "On a timer from the swap (landed or not): 0.95 s after it the upper saw runs down the wall to "
                    "the corner (1200 pt/s); 1.44 s after it the lower one comes down to the floor and sinks",
@@ -374,6 +393,8 @@ STAGES = [
         ],
         "wrong": [
             ("hold right down the shaft", ["dir r", "wait 300"], ["SawA", "SawB"]),
+            ("drop straight off the ledge (the swap fires for any drop)", ["dir r", "to 200", "dir 0", "wait 150"],
+             ["SawA", "SawB"]),
             ("stand at the shaft bottom", ["dir r", "to 270", "wait 6", "dir l", "wait 9", "dir 0", "grounded",
                                            "wait 120"], ["SawA", "SawB"]),
             ("wait at the foot of ladder 2", ["dir r", "to 270", "wait 6", "dir l", "wait 9", "dir 0", "grounded", "dir r",
@@ -402,6 +423,19 @@ STAGES = [
             "1.436–1.438 s after the swap. D14 (owner-approved 2026-12-17): ours 0.95 s / 1.44 s from the swap's "
             "start (the old draft ran them at the landing, 0.17 / 0.23 s earlier on a straight fall, and only if Nib "
             "landed). Wrong routes 'hold right down the shaft' and 'stand at the shaft bottom' still die by them",
+            "Owner playtest 2026-12-17 (the shaft saws neither swapped nor ran down): the swap trigger was a thin x line "
+            "(x 227–231) that the bot's run crosses but a Nib who steps off and drops near the wall (centre ≈ 210) "
+            "never touches, so nothing fired and the timers never started. Reference: the swap comes as Nib walks off "
+            "the start ledge (cx 215–221, 3 + 5 lives, ≈ 32–38 px past the ledge edge). Ours now: the whole shaft width "
+            "just under the ledge top (feet 6 pt below it), so every way into the shaft fires it; a running walk-off "
+            "fires at centre ≈ 221 (1 frame later than the old line). The 0.95 / 1.44 s timers (D14) run from it. New "
+            "wrong route 'drop straight off the ledge' dies by the swapped top saw (the reference death 1). RoomPop "
+            "rises with z 0: a half disc (it showed its whole disc)",
+            "Owner playtest 2026-12-17 (frame looks wider): measured vs ours, ref px → pt: start shaft 183–280 (97) → "
+            "192–288 (96); bottom corridor 183–760 × 48 → 192–768 × 48; middle corridor 329–760 × 46 → 336–768 × 48; "
+            "top corridor 329–857 × 48 → 336–864 × 48; ladder columns 49 → 48; right shaft 809–857 → 816–864; room "
+            "857–1240 × 146 → 864–1248 × 144. Every width already matches the measured one (± 1); nothing changed. "
+            "Open: our Nib is 36 pt tall against the reference 40 px, so the same room reads ≈ 11 % roomier around him",
             "UNKNOWN (phone check): the peek saw's come-out time and its retract trigger (timer 0.2 s vs Nib's x); "
             "ours: 0.1 s out, retract at Nib x ≈ 783 over 0.47 s, out again in 0.07 s once he is below it",
             "Feasibility: between the swapped shaft saws (r 38, reference D ≈ 75) a straight fall fits a 6 pt band "
@@ -419,7 +453,7 @@ STAGES = [
     # a hidden saw pops up under Nib: ride saw 3 into the door. Softlock guards: saw 1 comes again while Nib is on
     # the start ledge after its round trip; saw 2b comes again while he stays in the opening.
     {
-        "spawn": v(168, 192), "kill_y": KILL_Y, "props": ref_props(576.0),
+        "spawn": v(168, 192), "kill_y": KILL_Y, "props": dict(ref_props(576.0), edge_footing=S5_FOOTING),
         "solids": walls() + [r(48, 96, 192, 48), r(48, 192, 240, 288), r(48, 576, 240, 144), r(1056, 48, 192, 144),
                              r(1056, 288, 192, 192), r(1104, 576, 144, 144)],
         "nodes": [
@@ -468,6 +502,8 @@ STAGES = [
                    "door ledge; drop onto it and ride or walk to the door", ["Saw3", "@exit"], "RETAINED"),
             ("R5", "A flying saw's sides do not kill (Nib slid down a side overlapping it): only the middle band "
                    "(|dx| ≤ r/2) kills, the cap carries", ["Saw1", "Saw2", "Saw3"], "RETAINED"),
+            ("R6", "Narrow footing (owner playtest): Nib slips off a ledge edge once his centre is 7 pt past it, as "
+                   "the reference Nib (a 14 px body) does", ["@terrain"], "RETAINED"),
             ("A2", "Landing on the door ledge (walking off saw 3's front) a hidden saw (r 36) pops up (70 ms) under "
                    "Nib: ride saw 3 into the door", ["DoorPop", "@exit"], "ADDED"),
         ],
@@ -529,6 +565,17 @@ STAGES = [
             "D15 (owner-approved 2026-12-17): saw 1 shows ≈ 1.0 s after the first R in the phone check (ours fires "
             "0.35 s after the first move) and saw 3 ≈ 0.5 s after x 980 (ours at once): ours kept (earlier = harder) "
             "until the old capture is re-read with the same method",
+            "Owner playtest 2026-12-17 ('không bị tuột như bản gốc' = standing right at a ledge edge, the reference Nib "
+            "slips off, ours stays): the measured notes have no slip sample; the only measured cause is the reference "
+            "Nib's standing body, 14 px wide (ours: P-S2 collider 24, which stands until its centre is 12 pt past an "
+            "edge). Stage-level, P-S2 untouched: Stage.edge_footing 7 (= half the measured body): on still terrain with "
+            "nothing under Nib within ±7 pt of his centre he slides off (120 pt/s, ours) and falls. Saw caps (carriers) "
+            "are left alone (their footing: UNKNOWN). Only harder (less standing room at the start-ledge end, the "
+            "opening's edge and the door ledge); the solution and wrong routes are unchanged; suite 31 checks it",
+            "Owner playtest 2026-12-17 ('ô chứa' too wide): measured vs ours, ref px → pt: bottom-left pocket x 40–280 × "
+            "y 480–577 → 48–288 × 480–576 (240 × 96 both); start ledge headroom 143–191 → 144–192; ceiling end 231 → 240; "
+            "ledge end 280 → 288; opening y 191–289 → 192–288. Every size already matches; nothing changed. Which space "
+            "the owner meant is open (see 011·4: our Nib is 36 pt tall vs 40 px). DoorPop rises with z 0: a half disc",
             "Implementation: a standing hop cannot clear a r 50 saw under the 96 pt opening; a running hop toward it can (≥ 16 f)",
         ],
     },

@@ -15,6 +15,7 @@ view_rect = Rect2(8, 0, 1280, 720)
 baseline_physics = true
 art_style = &"sunset_mint"
 main_floor_y = 576
+edge_footing = 7
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
@@ -105,7 +106,8 @@ behind_terrain = true
 trigger_rect = Rect2(1104, 560, 144, 16)
 zone_require = 4
 steps = Array[Dictionary]([{
-"rise": 0.07
+"rise": 0.07,
+"z": 0
 }])
 trap_id = &"l011_s05_doorpop"
 

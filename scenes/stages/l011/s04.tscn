@@ -25,7 +25,7 @@ script = ExtResource("3")
 center = Vector2(192, 480)
 radius = 38
 behind_terrain = true
-trigger_rect = Rect2(227, 96, 4, 96)
+trigger_rect = Rect2(192, 150, 96, 42)
 steps = Array[Dictionary]([{
 "to": Vector2(288, 480),
 "time": 0.1
@@ -153,7 +153,8 @@ behind_terrain = true
 trigger_rect = Rect2(816, 552, 96, 24)
 zone_require = 4
 steps = Array[Dictionary]([{
-"rise": 0.07
+"rise": 0.07,
+"z": 0
 }])
 trap_id = &"l011_s04_roompop"
 

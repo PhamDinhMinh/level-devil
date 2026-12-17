@@ -52,6 +52,13 @@ const BASELINE_TUNING := preload("res://player/player_tuning_ps2.tres")
 ## side comes in on the other side, through the bottom in at the top (and top → bottom), speed kept; kill_y is
 ## then off (an endless fall is not a death).
 @export var wrap_room := false
+## Phase 4.3 (reference L11 S5, owner playtest 2026-12-17): the reference Nib (a 14 px wide body, measured) slips off a
+## ledge once his centre is ≈ 7 px past its edge; ours (P-S2 collider 24 wide) would stand up to 12 pt past it.
+## edge_footing > 0: while Nib stands on still terrain with nothing solid under his feet within ±edge_footing of his
+## centre, he slides off toward the open side at edge_slip_speed until he falls. Carriers (moving platforms, saw caps)
+## are left alone. 0 (default) = off: the P-S2 collider and its footing are unchanged everywhere else.
+@export var edge_footing := 0.0
+@export var edge_slip_speed := 120.0
 
 ## R3 reference room (27 × 15 modules); with view_rect = REF_VIEW the camera shows its central 1280 pt.
 const ROOM := Vector2(1296, 720)
@@ -355,6 +362,48 @@ func _physics_process(delta: float) -> void:
 	if _shake_t > 0.0:
 		_shake_t -= delta
 		camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake_amp if _shake_t > 0.0 else Vector2.ZERO
+	if edge_footing > 0.0:
+		_edge_slip(delta)
+
+
+## edge_footing: slide a Nib standing on a ledge edge only by his collider's outer part off it (see the export).
+func _edge_slip(delta: float) -> void:
+	var p := player
+	if p == null or not p.is_active() or not p.is_on_floor() or p.grav_sign < 0:
+		return
+	if p.get_platform_velocity() != Vector2.ZERO:
+		return
+	var feet := p.global_position
+	for dx in [0.0, -edge_footing, edge_footing]:
+		if _support_at(feet + Vector2(dx, 2.0)) != 0:
+			return
+	var half: float = (p.shape.shape as RectangleShape2D).size.x / 2.0 - 0.05
+	var l := 0
+	var r := 0
+	var d := edge_footing + 1.0
+	while d <= half + 0.99:              # the outer part of the collider, 1 pt apart, out to its edge
+		var dd := minf(d, half)
+		l = maxi(l, _support_at(feet + Vector2(-dd, 2.0)))
+		r = maxi(r, _support_at(feet + Vector2(dd, 2.0)))
+		d += 1.0
+	if l == 2 or r == 2 or (l == 0) == (r == 0):
+		return                     # a carrier, a crack narrower than the footing, or no floor found
+	p.global_position.x += (1.0 if l != 0 else -1.0) * edge_slip_speed * delta
+
+
+## 0 nothing solid at `pt`, 1 still terrain (L1 World / L6 one-way), 2 a carrier (an AnimatableBody2D).
+func _support_at(pt: Vector2) -> int:
+	var q := PhysicsPointQueryParameters2D.new()
+	q.position = pt
+	q.collision_mask = (1 << 0) | (1 << 5)
+	q.collide_with_bodies = true
+	var hits := get_world_2d().direct_space_state.intersect_point(q, 4)
+	var out := 0
+	for h in hits:
+		if h.collider is AnimatableBody2D:
+			return 2
+		out = 1
+	return out
 
 
 func _draw() -> void:
