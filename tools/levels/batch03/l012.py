@@ -19,8 +19,9 @@
 # measured "wall turns" were L releases).
 # Units: reference play px ≈ our pt 1:1. Turns (owner playtest 2026-12-17): a stub turns Nib only on real contact
 # with the stub itself (bumper rect = the stub, margin 0, 0.5 pt contact on every side), not 27 pt before it
-# (§A5's measured margin) and not at the block's full height. Stubs are drawn as small honest movers (the L003
-# stone-mover look: ink nub with a mint rivet, stone = True), not as terrain nubs; 012·3's stub and 012·4's
+# (§A5's measured margin) and not at the block's full height. Stubs are drawn in the shared nub look (nub = True,
+# SunsetMint.draw_nub: a rounded little ledge of the terrain material; the owner rejected the dark stone-mover
+# look, "no black lump, like the picture"); 012·3's stub and 012·4's
 # turn ledge (once the door has left it) are not drawn at all (owner request) but still turn Nib on contact.
 # A bumper rides each stub (attach_to): a hidden (retracted) stub turns nobody (§A5). A stub armed later is
 # gated by the trap that arms it (armed_by), so its hold zones (follow its block, retract on its own turn
@@ -102,7 +103,8 @@ def stub(name, rect, out, arm=None, moves=(), turn_zone=None, retract_on=None, *
     retracts into the face 0.05 s after Nib enters it. retract_on: a spawn-armed stub retracts on that
     bumper's first turn instead."""
     steps, holds = [], []
-    p = {"script": "moving_block", "block_rect": rect, "stone": True, "crush": False, "behind_terrain": True}
+    p = {"script": "moving_block", "block_rect": rect, "stone": False, "nub": True, "nub_base": v(-out, 0),
+         "crush": False, "behind_terrain": True}
     off = v(0, 0)
     if arm is not None:
         p.update(start_hidden=True, fire_with=Path("../" + arm), chain_delay=0.01, armed_by=Path("../" + arm))
@@ -405,8 +407,12 @@ STAGES = [
             "block's full height: the B2 band is now feet 348–408 (stub y 348–372), still only at B2's own height; "
             "touching a bare block face never turns (he slides along it, as a pillar). Harder than the reference "
             "(later, narrower turns); taps re-planned. The left-wall stub is a stub node too (was terrain)",
-            "Owner playtest 2026-12-17: stubs are drawn as small honest movers (the L003 stone-mover look: ink nub, "
-            "mint rivet) instead of 12 × 24 terrain nubs with a mint top; visible = what they are (VTC)",
+            "Owner playtest 2026-12-17: stubs are drawn in the shared nub look of the L014 buttons and L015 switches "
+            "(moving_block nub, SunsetMint.draw_nub): a rounded little ledge of the terrain material sticking out of "
+            "its face, 3 pt mint top and dark-teal edge line, teal body, dark-teal underside, pixel-cut outer corners, "
+            "drawn behind the terrain so a retract slides it into the face. The first draft's terrain-linked 12 × 24 "
+            "nubs (a 9 pt mint top) looked ugly and the dark stone-mover look that replaced them was rejected ('a "
+            "black lump'); visible = what they are (VTC)",
             "Door: entered on overlap in flight, as the reference (enter_airborne)",
             "Pillar: up 288 pt at 300 pt/s into the ceiling, then hidden (no collision box left outside the room)",
         ],
@@ -660,7 +666,8 @@ STAGES = [
                    {"to": v(12, -48), "snap": True, "hide": True},
                    {"hold": 1, "to": v(0, -48), "snap": True, "show": True},
                    {"wait": 3.4, "to": v(96, -48), "time": 0.17, "hide": True}],
-                  crush=False, stone=True, behind_terrain=True, start_hidden=True, fire_with=Path("../L2Turn"),
+                  crush=False, stone=False, nub=True, nub_base=v(1, 0), behind_terrain=True, start_hidden=True,
+                  fire_with=Path("../L2Turn"),
                   chain_delay=0.01,
                   armed_by=Path("../L2Turn"), hold_triggers=[R1_LINE, L1_TURN]),
             bump("R1Turn", r(1236, 180, 12, 24), "R1Stub", side=1),
@@ -677,7 +684,8 @@ STAGES = [
             block("CeilStub", r(960, 48, 36, 18),
                   [{"to": v(0, 0), "time": 0.01},
                    {"hold": 0, "wait": 0.05, "to": v(0, -18), "time": 0.05, "hide": True}],
-                  start_hidden=True, crush=False, stone=True, behind_terrain=True, fire_with=Path("../R1"),
+                  start_hidden=True, crush=False, stone=False, nub=True, nub_base=v(0, -1), behind_terrain=True,
+                  fire_with=Path("../R1"),
                   fire_signal=Sn("step_started"), fire_count=2, chain_delay=3.4, armed_by=Path("../L1Turn"),
                   hold_triggers=[CEIL_TURN]),
             bump("CeilTurn", r(960, 48, 36, 18), "CeilStub", max_turns=1),
@@ -746,7 +754,8 @@ STAGES = [
             "Owner playtest 2026-12-17 (012·2 / 012·3 rule applied here for consistency, 012·5 not yet played): every "
             "stub turns Nib only on contact with the stub (any side, 0.5 pt; was 27 pt before the tip and the "
             "block's full height); the ceiling stub needs his head (or side) to touch it (was 29 pt under it). "
-            "Retract zones are 1 pt strips at the tips. Stubs drawn as small stone movers. Taps re-planned",
+            "Retract zones are 1 pt strips at the tips. Stubs drawn in the shared nub look (terrain material, see 012·2). "
+            "Taps re-planned",
             "012-15 (owner 2026-12-17: not performable): R1's slide-up is an x line here (Nib's right edge 283 pt "
             "short, upper half) and R1's run-out a 3.4 s timer from the L1 turn; the run speed is fixed, so x and "
             "time cannot be told apart in play: kept as is",

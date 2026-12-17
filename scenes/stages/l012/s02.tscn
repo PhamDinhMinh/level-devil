@@ -55,7 +55,9 @@ trap_id = &"l012_s02_pillar"
 [node name="B2Stub" type="Node2D" parent="."]
 script = ExtResource("4")
 block_rect = Rect2(1044, 348, 12, 24)
-stone = true
+stone = false
+nub = true
+nub_base = Vector2(1, 0)
 crush = false
 behind_terrain = true
 fire_with = NodePath("../B2Turn")
@@ -79,7 +81,9 @@ trap_id = &"l012_s02_b2turn"
 [node name="WallStub" type="Node2D" parent="."]
 script = ExtResource("4")
 block_rect = Rect2(48, 456, 24, 24)
-stone = true
+stone = false
+nub = true
+nub_base = Vector2(-1, 0)
 crush = false
 behind_terrain = true
 steps = []
@@ -111,7 +115,9 @@ trap_id = &"l012_s02_b3"
 [node name="B3Stub" type="Node2D" parent="."]
 script = ExtResource("4")
 block_rect = Rect2(1044, 516, 12, 24)
-stone = true
+stone = false
+nub = true
+nub_base = Vector2(1, 0)
 crush = false
 behind_terrain = true
 start_hidden = true
@@ -142,7 +148,9 @@ trap_id = &"l012_s02_b3turn"
 [node name="B1Stub" type="Node2D" parent="."]
 script = ExtResource("4")
 block_rect = Rect2(1044, 180, 12, 24)
-stone = true
+stone = false
+nub = true
+nub_base = Vector2(1, 0)
 crush = false
 behind_terrain = true
 start_hidden = true

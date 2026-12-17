@@ -94,6 +94,14 @@ extends TrapBase
 @export var side_gravity_dir := 0
 ## Phase 4.3 (reference L14 S2 plate D): solid = false draws the block but never collides (a plate Nib falls through).
 @export var solid := true
+## Batch 03 (owner playtest 2026-12-17): nub = the one look of the small pieces that stick out of the terrain, the
+## 014·3 / 014·4 buttons, the 015·4 switch bumps and the L012 turn stubs (SunsetMint.draw_nub: a rounded little
+## piece of the terrain material, teal body, mint top, dark-teal edges) instead of the terrain-linked or stone
+## look. Drawn behind the terrain, so a press that sinks it into its floor, or a stub that retracts into its face,
+## leaves only what is still out. nub_base: the side touching the terrain ((0, 0) = auto, BlockVisual.base_side).
+## Look only: collision, zones and steps are unchanged.
+@export var nub := false
+@export var nub_base := Vector2.ZERO
 
 signal switched(block: MovingBlock)
 signal step_started(block: MovingBlock, index: int)
@@ -142,8 +150,10 @@ func _build() -> void:
 	_vis.rect = block_rect
 	_vis.bleed_bottom = 0.0
 	_vis.stone = stone
+	_vis.nub = nub
+	_vis.nub_base = nub_base
 	body.add_child(_vis)
-	if behind_terrain:
+	if behind_terrain or nub:
 		_vis.z_index = 0        # after add_child: BlockVisual._ready sets z 1
 	if spiked:
 		_build_teeth()

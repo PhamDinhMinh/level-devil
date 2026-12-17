@@ -63,17 +63,18 @@ def oneway(name, x, y, w):
 # ================================================================================================
 # 015·1 Pillar Swap — R1 a full-height pillar splits the room; a ledge crosses it; the door is on the left part,
 # the spawn on the right: the left half is reached only by wrapping through a side; R2 Nib in the left half past
-# x 432 sends the door sliding right behind the pillar (0.30 s) to the right part, next to the spawn; R3 0.10 s
+# x 474 sends the door sliding right behind the pillar (0.30 s) to the right part, next to the spawn; R3 0.10 s
 # after the door starts, teeth appear in 1 frame where the door was. A1 when the door arrives, teeth appear on the
 # right part beyond its new place: only a fall straight into the door (entered in the air) is safe.
 # ================================================================================================
-S1_SOLUTION = ["dir r", "to 1290", "wait 6", "to 440", "dir 0", "wait 20", "dir l", "to 10", "wait 4", "to 708", "dir 0", "clear 300"]
+S1_FIRE_X = 474.0                 # the swap line (Nib's right edge), measured fire at play right edge ≈ 474 (see decisions)
+S1_SOLUTION = ["dir r", "to 1290", "wait 6", "to 470", "dir 0", "wait 20", "dir l", "to 10", "wait 4", "to 708", "dir 0", "clear 300"]
 S1 = {
     "spawn": v(780, 336), "kill_y": NO_KILL, "props": props(),
     "solids": [r(624, 0, 48, 720), r(528, 336, 96, 48), r(672, 336, 144, 48)],
     "nodes": [
         ("trap", "Door", {"script": "moving_exit", "anchors": [v(576, 336), v(708, 336)],
-                          "triggers": [r(432, 0, 192, 720)], "hop_arcs": [0.0], "hop_times": [0.3],
+                          "triggers": [r(S1_FIRE_X, 0, 624.0 - S1_FIRE_X, 720)], "hop_arcs": [0.0], "hop_times": [0.3],
                           "door_enter_airborne": True}),
         pop_spikes("OldTeeth", 528, 336, 4, fire_with=Path("../Door"), chain_delay=0.1),
         pop_spikes("NewTeeth", 744, 336, 3, fire_with=Path("../Door"), chain_delay=0.3),
@@ -91,7 +92,7 @@ S1 = {
         ("R1", "Full-height pillar, a ledge across it, door on the left part, spawn on the right; no floor, no "
                "walls: the left half is reached only by wrapping through a side", ["@terrain", "@stage.wrap_room"],
          "RETAINED"),
-        ("R2", "Nib in the left half past x 432 sends the door sliding right behind the pillar in 0.30 s (≈ 440 "
+        ("R2", "Nib in the left half past x 474 sends the door sliding right behind the pillar in 0.30 s (≈ 440 "
                "pt/s) to the right part", ["Door"], "RETAINED"),
         ("R3", "0.10 s after the door starts, teeth appear in 1 frame where the door was", ["OldTeeth"], "RETAINED"),
         ("A1", "When the door arrives, teeth appear on the right part beyond it: land in the door, not beside it",
@@ -100,7 +101,7 @@ S1 = {
     "wrong": [
         ("fall onto the old door place", ["dir r", "to 1290", "wait 6", "to 576", "dir 0", "wait 240"],
          ["Door", "OldTeeth"]),
-        ("land beside the moved door", ["dir r", "to 1290", "wait 6", "to 440", "dir 0", "wait 20", "dir l",
+        ("land beside the moved door", ["dir r", "to 1290", "wait 6", "to 470", "dir 0", "wait 20", "dir l",
                                         "to 10", "wait 4", "to 790", "dir 0", "wait 240"], ["Door", "NewTeeth"]),
     ],
     "why": "Same pillar, swapping door and teeth in its old place; the door's new side bites too, so only a fall "
@@ -110,7 +111,13 @@ S1 = {
         "naive_dies off: holding right walks off the ledge and wraps forever (an endless fall is not a death); "
         "D3 declared (the reference S1 cost the owner 0 deaths; the estimator reads D1): the A1 teeth make it harder",
         "UNKNOWN (phone check §E2): what moves the door (an x line in the left half or getting near it); ours an x "
-        "line at 432 (measured fire at play x ≈ 450, earlier passes at ≤ 410 did not fire), any height",
+        "line at any height. Owner playtest 2026-12-17 ('feels easier: the door leaves for the other side too "
+        "early'): the first draft's line was x 432 (Nib's right edge), but the measured fire (batch03_l15_measured "
+        "§C S1, 167.48 s) was with Nib's box at cap x 214–222 = play 451–474, earlier passes up to cap 199 (play "
+        "409) did not fire. Fire → reaching the door's left edge at the walk: ours 432 → 561 = 129 pt (0.53 s), "
+        "reference 474 → 569 = 95 (0.39 s): ours moved the door ≈ 0.14 s early. Now the line is the latest bound "
+        "of the measured fire, Nib's right edge at x 474 (S1_FIRE_X; the same x in play px): fire → door edge 87 pt "
+        "(0.36 s, not easier than the reference 0.39 s); the door slide (0.30 s) and the teeth (+0.10 s) as before",
         "UNKNOWN (phone check §E1): does leaving through the top wrap to the bottom; ours yes (engine), never needed",
         "Door slide 0.30 s as measured (our distance 132 pt vs ≈ 103): the measured time is kept",
         "Ours: pillar 48, ledge 528–816 (left part 96, right 144), door 576 → 708; spawn on the right part",
@@ -291,9 +298,9 @@ S4_BELT_AFTER_B = 0.22            # the first saw comes out of the left wall 0.2
 
 
 def bump(name, x, top, **kw):
-    """A switch bump (terrain-coloured hump, the L14 button look): walking onto it flattens it and fires its trunk.
+    """A switch bump (the shared nub look of the L14 buttons): walking onto it flattens it and fires its trunk.
     Not solid: the reference bump (17 pt) under a 49 pt branch gap could not be stood on by a 40 pt Nib."""
-    return block(name, r(x, top - 12, 36, 12), stone=False, crush=False, solid=False,
+    return block(name, r(x, top - 12, 36, 12), stone=False, crush=False, solid=False, nub=True,
                  switch_rect=r(x + 6, top - 30, 24, 28),
                  switch_steps=[{"to": v(0, 8), "time": 0.1}], **kw)
 
@@ -410,9 +417,12 @@ S4 = {
         "UNKNOWN (phone check §E1): do the belt saws wrap; ours a conveyor (wrap_x 48 → 1200, under the walls)",
         "Ours: right wall full height (the reference's right edge above the door ledge is not measured)",
         "UNKNOWN (phone check §E5): do the bumps kill; ours are plain switches (never kill)",
-        "Switch look (VTC, cross-stage): the bumps are terrain-coloured humps like the 014·3 floor buttons and "
-        "014·4 wall buttons (one honest switch look, no new art; the first draft used the stone look). D4 "
-        "(owner-approved 2026-12-17): one switch art for both levels",
+        "Switch look (VTC, cross-stage): the bumps share the button look of the 014·3 floor buttons and 014·4 wall "
+        "buttons (D4, owner-approved 2026-12-17: one switch art for both levels). Owner playtest 2026-12-17 ('the "
+        "touch point looks ugly', then 'like the picture, no black lump'): that look is now moving_block nub "
+        "(SunsetMint.draw_nub: a rounded 36 × 12 piece of the terrain material, mint top with pixel-cut corners, "
+        "dark-teal edge line, teal body; drawn behind the branch, so the 8 pt press leaves only its mint top and "
+        "1 pt of edge out); the first drafts used the stone look, then terrain-linked humps",
         "Bumps are soft (not solid): the reference bump (17 pt) sits under a 49 pt branch gap that a 40 pt Nib "
         "could not stand in on top of it; walking onto it flattens it (switch)",
         "Belt conveyor wrap_x 48 → 1200 (under the slit); the saws come out of the left wall's face, no rise",
@@ -550,6 +560,10 @@ S5 = {
         "wrapped to the door with neither the teeth nor the giant saw (verified in Godot; wrong route 'jump over "
         "the edge line and wrap')",
         "Corridors are 48 tall (Nib 36): no jump over a ball; dodge by holes and timing, as the owner did",
+        "One-way line look (owner playtest 2026-12-17, 'the black bar looks ugly'; the 011·4 rungs used the same "
+        "bar): no more dark 72 pt sprite tiles; OneWayPlatform under Sunset Mint draws SunsetMint.draw_oneway over "
+        "its 6 pt collision band and its own width: 18 pt dashes (mint top over the dark-teal edge, 6 pt gaps), "
+        "a thin floor you can pass from below. Lines, rects and collision unchanged",
         "Pop-ups as short moves from below the band (header: engine finding). Entry zones sit inside the corridor "
         "(Nib's body above the hole's top line), so a hop onto a bottom line does not fire the next corridor",
     ],

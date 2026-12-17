@@ -14,7 +14,9 @@
 # Engine (Phase 4.3, done for L14; no engine file is changed by this spec):
 #   gap 1  ControlRule phys_run_speed / phys_gravity / phys_max_fall / phys_jump_velocity (per-stage physics);
 #   gap 2  ControlRule fire_run_speed (a zone-fired speed change: the 014·3 floor buttons);
-#   gap 3  pressed-button look: a non-solid moving_block hump that sinks 6 pt (solid = false), no new art;
+#   gap 3  pressed-button look: a non-solid moving_block (solid = false) with the shared nub look (nub = true,
+#          SunsetMint.draw_nub: a rounded little piece of the terrain material) that sinks 6 pt behind its floor
+#          (owner playtest 2026-12-17: the first terrain hump looked ugly, the dark look was rejected);
 #   gap 4  moving_block solid = false (014·2 fake plate D);
 #   gap 5  moving_block "size" step (014·2 plate E shrinks from both ends about its centre);
 #   also   saw_blade "radius" steps (014·4 growing / shrinking saw), Stage kill_top_y (014·5 lift out the top),
@@ -336,14 +338,14 @@ S3 = {
                ground(96, 1152, 528), r(624, 96, 48, 96), r(624, 288, 48, 48), r(624, 432, 48, 48)],
     "nodes": [
         rule("Phys"),
-        block("Btn1", r(632, 228, 32, 12), PRESS, solid=False,
+        block("Btn1", r(632, 228, 32, 12), PRESS, solid=False, nub=True,
               trigger_rect=r(632, 204, 32, 36)),
         rule("Slow1", apply_base=False, fire_run_speed=89.0, fire_with=Path("../Btn1")),
         saw("Saw1", v(1284, 204), 36.0, start_hidden=True, steps=[{"to": v(84, 204), "speed": 197.0}],
             fire_with=Path("../Btn1"), chain_delay=0.4),
         block("Hole1", r(96, 240, 48, 48), [{"to": v(0, 0), "time": 0.3, "size": v(0, 48), "hide": True}],
               fire_with=Path("../Saw1"), chain_delay=1.6),
-        block("Btn2", r(632, 372, 32, 12), PRESS, solid=False,
+        block("Btn2", r(632, 372, 32, 12), PRESS, solid=False, nub=True,
               trigger_rect=r(632, 348, 32, 36)),
         rule("Fast", apply_base=False, fire_run_speed=500.0, fire_with=Path("../Btn2")),
         ("trap", "Spikes2", {"script": "sliding_hazard", "spikes_pos": v(864, 369), "count": 2, "tall": True,
@@ -351,7 +353,7 @@ S3 = {
                              "move_time": 0.05, "fire_with": Path("../Btn2"), "chain_delay": 0.1,
                              "return_with": Path("../Btn3")}),
         pop_spikes("Strip2", 1152, 384, 2, trigger_rect=r(936, 360, 216, 24), zone_require="landed"),
-        block("Btn3", r(1208, 372, 32, 12), PRESS, solid=False,
+        block("Btn3", r(1208, 372, 32, 12), PRESS, solid=False, nub=True,
               trigger_rect=r(1200, 348, 48, 36)),
         block("Hole2", r(96, 384, 48, 48), [{"to": v(0, 0), "time": 0.15, "size": v(0, 48), "hide": True}],
               fire_with=Path("../Btn3"), chain_delay=0.5),
@@ -360,7 +362,7 @@ S3 = {
                    {"wait": S3_SAW2_LEAVE, "to": v(140, 484), "time": S3_SAW2_FLOOR - S3_SAW2_LEAVE},
                    {"wait": round(S3_SAW2_ROLL - S3_SAW2_FLOOR, 2), "to": v(1340, 484), "speed": 300.0}],
             hold_triggers=[S3_SAW2_HOLD], fire_with=Path("../Btn3"), chain_delay=0.67),
-        block("Btn4", r(624, 516, 32, 12), PRESS, solid=False,
+        block("Btn4", r(624, 516, 32, 12), PRESS, solid=False, nub=True,
               trigger_rect=S3_SAW2_HOLD),
         rule("Slow2", apply_base=False, fire_run_speed=91.0, fire_with=Path("../Btn4")),
         ("exit", "Exit", {"position": v(S3_DOOR, 528)}),
@@ -414,7 +416,11 @@ S3 = {
         "behind Nib at the door (reference ≈ 29 pt, 0.1 s), so the door moves 48 pt right (1176 → 1224, against the "
         "right wall as 014·2) and button 4 8 pt left (still under the post): the saw is ≈ 0.1 s behind again "
         "(suite 19 'rest in corridor 3' and the solution check it)",
-        "Button look: a 32 × 12 terrain hump that sinks 6 pt (no new art; gap 3), not solid",
+        "Button look (owner playtest 2026-12-17, 'the touch point looks ugly', then 'like the picture, no black "
+        "lump'): the shared nub look (moving_block nub, SunsetMint.draw_nub: a rounded 32 × 12 piece of the terrain "
+        "material, 3 pt mint top with pixel-cut corners, 3 pt dark-teal edge line, teal body) instead of the first "
+        "draft's terrain-linked hump; a press sinks it 6 pt behind the floor (only its mint top and edge stay out: "
+        "the pressed state); not solid; same rects, zones and steps",
         "Every life starts at the P-S2 walk: the base ControlRule (no change) resets the fired speeds",
     ],
 }
@@ -431,7 +437,7 @@ S3 = {
 # ================================================================================================
 S4_PHYS = {"phys_run_speed": 594.0, "phys_max_fall": 54.0}
 S4_CEIL = 72.0                     # D17: ceiling bottom 48 pt over the spawn block top (120), as the reference
-S4_BTN = {"solid": False, "behind_terrain": False}
+S4_BTN = {"solid": False, "behind_terrain": False, "nub": True}   # nub: the shared terrain-nub look
 # button zones: Nib's body against the wall at the button. Owner playtest 2026-12-17 ("too fast on floor 2"): a zone
 # reaches 3 pt above and 9 pt below its 24 pt bump, as the reference's touch does (L13b_c04: touches counted with
 # Nib's top 3 cap = 9 pt below the bump and his bottom 4–7 cap = 11–20 pt above it); the bumps are unchanged.
@@ -522,8 +528,12 @@ S4 = {
         "(owner-approved 2026-12-17): the ceiling over the room is lowered to 48 pt headroom over the spawn block "
         "(ceiling bottom 72, was 48 = 72 pt headroom): our P-S2 jump there is a ≈ 12 pt hop into the ceiling, no "
         "advantage. UNKNOWN (§E3): an auto-run (Nib ran on 0.26 s with no button); ours none (the 0.09 s P-S2 stop)",
-        "Buttons: 12 × 24 non-solid wall bumps in the terrain colour (gap 3); a touch = Nib's body against the wall "
-        "at the button; each next button's zone only arms when its button shows (armed_by)",
+        "Buttons: 12 × 24 non-solid wall bumps (gap 3) with the shared nub look (owner playtest 2026-12-17, "
+        "'the touch point looks ugly', then 'like the picture, no black lump': moving_block nub, SunsetMint.draw_nub, "
+        "a rounded little ledge of the wall's own material, mint top, dark-teal edge line and underside, teal body, "
+        "pixel-cut outer corners; button 4 turns with it when it jumps walls; the first draft drew a terrain-linked "
+        "bump); a touch = Nib's body against the wall at the button; each next button's zone only "
+        "arms when its button shows (armed_by)",
         "Touch zones (owner playtest 2026-12-17, 'too fast on floor 2, no time to run'): the zones were the 24 pt "
         "bumps, tighter than the reference's touch (L13b_c04: button 2 counted with Nib's top 3 cap = 9 pt below "
         "the bump, life 1, 96.9 s; button 1 with his bottom 4–7 cap = 11–20 pt above it, lives 2 / 3). Window "

@@ -28,6 +28,7 @@ block_rect = Rect2(96, 132, 36, 12)
 stone = false
 crush = false
 solid = false
+nub = true
 switch_rect = Rect2(102, 114, 24, 28)
 switch_steps = Array[Dictionary]([{
 "to": Vector2(0, 8),
@@ -41,6 +42,7 @@ block_rect = Rect2(480, 132, 36, 12)
 stone = false
 crush = false
 solid = false
+nub = true
 switch_rect = Rect2(486, 114, 24, 28)
 switch_steps = Array[Dictionary]([{
 "to": Vector2(0, 8),
@@ -54,6 +56,7 @@ block_rect = Rect2(732, 228, 36, 12)
 stone = false
 crush = false
 solid = false
+nub = true
 switch_rect = Rect2(738, 210, 24, 28)
 switch_steps = Array[Dictionary]([{
 "to": Vector2(0, 8),
@@ -67,6 +70,7 @@ block_rect = Rect2(996, 132, 36, 12)
 stone = false
 crush = false
 solid = false
+nub = true
 switch_rect = Rect2(1002, 114, 24, 28)
 switch_steps = Array[Dictionary]([{
 "to": Vector2(0, 8),

@@ -37,6 +37,7 @@ steps = Array[Dictionary]([{
 "snap": true
 }])
 solid = false
+nub = true
 trigger_rect = Rect2(632, 204, 32, 36)
 trap_id = &"l014_s03_btn1"
 
@@ -84,6 +85,7 @@ steps = Array[Dictionary]([{
 "snap": true
 }])
 solid = false
+nub = true
 trigger_rect = Rect2(632, 348, 32, 36)
 trap_id = &"l014_s03_btn2"
 
@@ -132,6 +134,7 @@ steps = Array[Dictionary]([{
 "snap": true
 }])
 solid = false
+nub = true
 trigger_rect = Rect2(1200, 348, 48, 36)
 trap_id = &"l014_s03_btn3"
 
@@ -182,6 +185,7 @@ steps = Array[Dictionary]([{
 "snap": true
 }])
 solid = false
+nub = true
 trigger_rect = Rect2(624, 492, 32, 36)
 trap_id = &"l014_s03_btn4"
 

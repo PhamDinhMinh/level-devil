@@ -74,6 +74,7 @@ steps = Array[Dictionary]([{
 trigger_rect = Rect2(1224, 229, 24, 36)
 solid = false
 behind_terrain = false
+nub = true
 trap_id = &"l014_s04_btn1"
 
 [node name="Btn2" type="Node2D" parent="."]
@@ -92,6 +93,7 @@ steps = Array[Dictionary]([{
 }])
 solid = false
 behind_terrain = false
+nub = true
 start_hidden = true
 hold_triggers = Array[Rect2]([Rect2(48, 323, 24, 36)])
 fire_with = NodePath("../Btn1")
@@ -117,6 +119,7 @@ steps = Array[Dictionary]([{
 }])
 solid = false
 behind_terrain = false
+nub = true
 start_hidden = true
 hold_triggers = Array[Rect2]([Rect2(1224, 420, 24, 36)])
 fire_with = NodePath("../Btn2")
@@ -147,6 +150,7 @@ steps = Array[Dictionary]([{
 }])
 solid = false
 behind_terrain = false
+nub = true
 start_hidden = true
 hold_triggers = Array[Rect2]([Rect2(1224, 514, 24, 36)])
 fire_with = NodePath("../Btn3")

@@ -44,10 +44,11 @@ func _in_scope(s: Stage) -> bool:
 	return s.view_rect.has_area()
 
 
-## Visible BlockVisuals drawn as terrain (not the honest stone mover), in tree (paint) order.
+## Visible BlockVisuals drawn as terrain (not the honest stone mover or nub), in tree (paint) order.
 func _disguised(n: Node, out: Array[BlockVisual]) -> Array[BlockVisual]:
 	for c in n.get_children():
-		if c is BlockVisual and not (c as BlockVisual).stone and (c as BlockVisual).is_visible_in_tree():
+		if c is BlockVisual and not (c as BlockVisual).stone and not (c as BlockVisual).nub \
+				and (c as BlockVisual).is_visible_in_tree():
 			out.append(c)
 		_disguised(c, out)
 	return out

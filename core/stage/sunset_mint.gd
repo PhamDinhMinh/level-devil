@@ -144,12 +144,64 @@ static func draw_mover(ci: Object, r: Rect2) -> void:
 	ci.draw_rect(Rect2(r.position.x + 3, r.position.y, r.size.x - 6, r.size.y), INK)
 	ci.draw_rect(Rect2(r.position.x, r.position.y + 3, r.size.x, r.size.y - 6), INK)
 	var y := r.position.y + (r.size.y - 6.0) / 2.0
-	if r.size.x < 30.0:
-		# Batch 03 (L12 turn stubs, a nub 12–24 pt wide): one centred rivet (two would not fit).
-		ci.draw_rect(Rect2(r.position.x + floorf((r.size.x - 6.0) / 2.0), y, 6, 6), SURFACE)
-		return
 	ci.draw_rect(Rect2(r.position.x + 9, y, 6, 6), SURFACE)
 	ci.draw_rect(Rect2(r.end.x - 15, y, 6, 6), SURFACE)
+
+
+## Batch 03 (owner playtest 2026-12-17: "the touch-point icon looks ugly", then "no black lump: like the picture"):
+## the ONE look of every small nub that sticks out of the terrain: the L014 buttons, the L015 switch bumps and the
+## L012 turn stubs (MovingBlock.nub → BlockVisual.nub). It is a tiny piece of the terrain block it belongs to, in
+## the terrain's own material: teal BODY, a 3 pt mint SURFACE top with the 3 pt dark-teal EDGE line under it when
+## its top is open, a 3 pt EDGE underside when its bottom is open, and 3 pt pixel-cut corners on the side away
+## from its base, so it reads as a rounded little ledge / hump of that terrain. `base` is the side that touches
+## the terrain: (0, 1) on a floor, (0, −1) under a ceiling, (1, 0) on a right-hand face (sticks out left),
+## (−1, 0) on a left-hand face (sticks out right). No ink, no new colour. Pressed = it sinks into its terrain
+## (drawn behind it): only its rounded mint top stays out. Rects only (DrawRecorder-safe); no collision here.
+static func draw_nub(ci: Object, r: Rect2, base := Vector2i(0, 1)) -> void:
+	var top_open := base != Vector2i(0, -1)
+	var bottom_open := base != Vector2i(0, 1)
+	var rows := maxi(1, int(ceil(r.size.y / 3.0 - 0.01)))
+	for k in rows:
+		var y := r.position.y + k * 3.0
+		var h := minf(3.0, r.end.y - y)
+		if h <= 0.0:
+			break
+		var first := k == 0
+		var last := k == rows - 1
+		var col := BODY
+		if top_open and first:
+			col = SURFACE
+		elif top_open and k == 1 and rows > 2:
+			col = EDGE
+		elif bottom_open and last:
+			col = EDGE
+		# pixel-cut corners: the corners that touch neither the base nor its terrain
+		var x0 := r.position.x
+		var x1 := r.end.x
+		var cut_l := base.x != -1 and ((first and base.y != -1) or (last and base.y != 1))
+		var cut_r := base.x != 1 and ((first and base.y != -1) or (last and base.y != 1))
+		if cut_l:
+			x0 += 3.0
+		if cut_r:
+			x1 -= 3.0
+		if x1 - x0 > 0.0:
+			ci.draw_rect(Rect2(x0, y, x1 - x0, h), col)
+
+
+## Batch 03 (owner playtest 2026-12-17, "the black bar looks ugly", 015·5 and the 011·4 rungs): a one-way line in
+## the terrain colours instead of the dark tiled sprite. Only its collision band (`r`, the top 6 pt) is drawn: a
+## row of 18 pt dashes in 24 pt cells (3 pt gap at each end, 6 between), each a mint walkable top over the dark-teal
+## edge, so it reads as a thin floor you can pass through from below. Clipped to the line's own width.
+static func draw_oneway(ci: Object, r: Rect2) -> void:
+	var half := floorf(r.size.y / 2.0)
+	var x := r.position.x
+	while x < r.end.x - 0.5:
+		var x0 := x + 3.0
+		var x1 := minf(x + 21.0, r.end.x - 3.0)
+		if x1 - x0 > 0.5:
+			ci.draw_rect(Rect2(x0, r.position.y, x1 - x0, half), SURFACE)
+			ci.draw_rect(Rect2(x0, r.position.y + half, x1 - x0, r.size.y - half), EDGE)
+		x += 24.0
 
 
 ## Ridge tops [x, y] for one layer between x0 and x1 (3 pt snapped, 15 pt steps).

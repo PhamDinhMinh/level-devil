@@ -8,7 +8,7 @@
     "dir r",
     "to 1290",
     "wait 6",
-    "to 440",
+    "to 470",
     "dir 0",
     "wait 20",
     "dir l",
@@ -41,7 +41,7 @@
       "dir r",
       "to 1290",
       "wait 6",
-      "to 440",
+      "to 470",
       "dir 0",
       "wait 20",
       "dir l",
@@ -69,7 +69,7 @@
     },
     {
      "id": "R2",
-     "reference": "Nib in the left half past x 432 sends the door sliding right behind the pillar in 0.30 s (≈ 440 pt/s) to the right part",
+     "reference": "Nib in the left half past x 474 sends the door sliding right behind the pillar in 0.30 s (≈ 440 pt/s) to the right part",
      "nodes": [
       "Door"
      ],

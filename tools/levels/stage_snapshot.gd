@@ -133,11 +133,16 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 					spikes.append({"r": Rect2(r.position.x + i * 24.0, r.position.y - 12.0, 24, 12), "d": "u", "k": key})
 					spikes.append({"r": Rect2(r.position.x + i * 24.0, r.end.y, 24, 12), "d": "d", "k": key})
 			continue
+		if n is OneWayPlatform and (n as OneWayPlatform).flat:
+			var ow := n as OneWayPlatform
+			var o2 := _local(ow).origin
+			oneways.append({"x": o2.x, "y": o2.y, "w": ow.rect.size.x, "h": 12.0, "k": key})
+			continue
 		if n is BlockVisual:
 			var bv := n as BlockVisual
 			var o := _local(bv).origin
 			var r := Rect2(bv.rect.position + o, bv.rect.size)
-			if bv.stone:
+			if bv.stone or bv.nub:
 				blocks.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "n": key, "k": key})
 			else:
 				terrain.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "top": bv.top,

@@ -25,6 +25,12 @@ const CRACK_B := [Vector2(16, 3), Vector2(19, 8), Vector2(15, 13)]
 @export var bleed_bottom := 1200.0
 @export var stone := false
 @export var top := true              ## false: a piece of roof (never a walkable mint top of its own).
+## Batch 03: the one nub look (SunsetMint.draw_nub: a small rounded piece of the terrain material) of the buttons,
+## switch bumps and turn stubs; never linked to the terrain. nub_base = the side touching the terrain; (0, 0) =
+## auto: a wider than tall piece stands on a floor, a taller one sits on the nearer room side's face (worked out
+## from where the piece is now, so a button that jumps walls turns with it).
+@export var nub := false
+@export var nub_base := Vector2.ZERO
 var cracks := false
 
 ## Link to the stage terrain (set by link_stage; stage coordinates). Unlinked pieces keep the plain
@@ -41,6 +47,8 @@ var _at_rest := true
 
 func _ready() -> void:
 	z_index = 1
+	if nub:
+		set_notify_transform(true)
 
 
 ## Links every terrain-look BlockVisual under `stage` to its RectTerrain (called once from
@@ -108,12 +116,15 @@ static func relink_stage(stage: Node2D) -> void:
 
 static func _collect(n: Node, out: Array[BlockVisual]) -> void:
 	for c in n.get_children():
-		if c is BlockVisual and not (c as BlockVisual).stone:
+		if c is BlockVisual and not (c as BlockVisual).stone and not (c as BlockVisual).nub:
 			out.append(c)
 		_collect(c, out)
 
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSFORM_CHANGED and nub:
+		queue_redraw()
+		return
 	if what == NOTIFICATION_TRANSFORM_CHANGED and _linked and is_instance_valid(_stage):
 		var here := (_stage.global_transform.affine_inverse() * global_transform).origin
 		var r := here.is_equal_approx(_rest)
@@ -132,6 +143,9 @@ func _draw() -> void:
 
 ## Draws the block on `ci` (this node, or a DrawRecorder in the headless visual tests).
 func paint(ci: Object) -> void:
+	if nub:
+		SunsetMint.draw_nub(ci, rect, base_side())
+		return
 	if SunsetMint.active():
 		if stone:
 			SunsetMint.draw_mover(ci, rect)
@@ -154,6 +168,21 @@ func paint(ci: Object) -> void:
 		RectTerrain.draw_terrain(self, v2)
 	if cracks:
 		draw_cracks(self, rect, UiTheme.C.gp_bg)
+
+
+## nub: the side of the piece that touches its terrain (SunsetMint.draw_nub `base`).
+func base_side() -> Vector2i:
+	if nub_base != Vector2.ZERO:
+		return Vector2i(nub_base)
+	if rect.size.x >= rect.size.y:
+		return Vector2i(0, 1)
+	var p := get_parent()
+	while p != null and not p is Stage:
+		p = p.get_parent()
+	var cx := (global_transform * rect.get_center()).x
+	if p is Stage:
+		cx = ((p as Node2D).global_transform.affine_inverse() * global_transform * rect.get_center()).x
+	return Vector2i(-1, 0) if cx < Stage.ROOM.x / 2.0 else Vector2i(1, 0)
 
 
 ## The RectTerrain look of this piece (see the class comment). Everything is worked out and drawn in

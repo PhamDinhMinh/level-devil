@@ -16,7 +16,7 @@ mechanic = &"moving_exit"
 tags = PackedStringArray("wrap", "first_contact", "relocate", "hidden", "spikes")
 par_time_s = 12
 expected_deaths = Vector2i(2, 6)
-solution = PackedStringArray("dir r", "to 1290", "wait 6", "to 440", "dir 0", "wait 20", "dir l", "to 10", "wait 4", "to 708", "dir 0", "clear 300")
+solution = PackedStringArray("dir r", "to 1290", "wait 6", "to 470", "dir 0", "wait 20", "dir l", "to 10", "wait 4", "to 708", "dir 0", "clear 300")
 naive_dies = false
 
 [sub_resource type="Resource" id="Stage_2"]

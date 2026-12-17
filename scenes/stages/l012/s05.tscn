@@ -55,7 +55,9 @@ trap_id = &"l012_s05_cover"
 [node name="R3Stub" type="Node2D" parent="."]
 script = ExtResource("4")
 block_rect = Rect2(1236, 492, 12, 24)
-stone = true
+stone = false
+nub = true
+nub_base = Vector2(1, 0)
 crush = false
 behind_terrain = true
 fire_with = NodePath("../R3Turn")
@@ -92,7 +94,9 @@ trap_id = &"l012_s05_l2"
 [node name="L2Stub" type="Node2D" parent="."]
 script = ExtResource("4")
 block_rect = Rect2(48, 420, 12, 24)
-stone = true
+stone = false
+nub = true
+nub_base = Vector2(-1, 0)
 crush = false
 behind_terrain = true
 start_hidden = true
@@ -148,7 +152,7 @@ trap_id = &"l012_s05_r1"
 [node name="R1Stub" type="Node2D" parent="."]
 script = ExtResource("4")
 block_rect = Rect2(1236, 180, 12, 24)
-stone = true
+stone = false
 steps = Array[Dictionary]([{
 "to": Vector2(0, 0),
 "time": 0.01
@@ -172,6 +176,8 @@ steps = Array[Dictionary]([{
 "hide": true
 }])
 crush = false
+nub = true
+nub_base = Vector2(1, 0)
 behind_terrain = true
 start_hidden = true
 fire_with = NodePath("../L2Turn")
@@ -205,7 +211,9 @@ trap_id = &"l012_s05_r2"
 [node name="R2Stub" type="Node2D" parent="."]
 script = ExtResource("4")
 block_rect = Rect2(1236, 324, 12, 24)
-stone = true
+stone = false
+nub = true
+nub_base = Vector2(1, 0)
 crush = false
 behind_terrain = true
 start_hidden = true
@@ -254,7 +262,9 @@ trap_id = &"l012_s05_l1"
 [node name="L1Stub" type="Node2D" parent="."]
 script = ExtResource("4")
 block_rect = Rect2(48, 276, 12, 24)
-stone = true
+stone = false
+nub = true
+nub_base = Vector2(-1, 0)
 crush = false
 behind_terrain = true
 start_hidden = true
@@ -290,7 +300,7 @@ trap_id = &"l012_s05_l1turn"
 [node name="CeilStub" type="Node2D" parent="."]
 script = ExtResource("4")
 block_rect = Rect2(960, 48, 36, 18)
-stone = true
+stone = false
 steps = Array[Dictionary]([{
 "to": Vector2(0, 0),
 "time": 0.01
@@ -303,6 +313,8 @@ steps = Array[Dictionary]([{
 }])
 start_hidden = true
 crush = false
+nub = true
+nub_base = Vector2(0, -1)
 behind_terrain = true
 fire_with = NodePath("../R1")
 fire_signal = &"step_started"

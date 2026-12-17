@@ -23,7 +23,7 @@ solids = Array[Rect2]([Rect2(624, 0, 48, 720), Rect2(528, 336, 96, 48), Rect2(67
 [node name="Door" type="Node2D" parent="."]
 script = ExtResource("3")
 anchors = Array[Vector2]([Vector2(576, 336), Vector2(708, 336)])
-triggers = Array[Rect2]([Rect2(432, 0, 192, 720)])
+triggers = Array[Rect2]([Rect2(474, 0, 150, 720)])
 hop_arcs = [0]
 hop_times = [0.3]
 door_enter_airborne = true
