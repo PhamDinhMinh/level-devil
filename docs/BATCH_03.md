@@ -1051,6 +1051,20 @@ feedback is logged here as given (no change is made without the owner's go).
 | 015·4 | – | ok (owner; corrected 15:55) | – | – | none |
 | 015·5 | – | – | – | the black bar looks ugly (an earlier stage uses the same bar and it looks ugly there too) | restyle |
 
+### Owner re-check (QA app, 2026-12-17 evening)
+
+All fixes of the table above are applied (commits `05e0434`, `3187928`, `3172655`, `cd1a1ad`, `8d81fb1`). Re-check on
+the phone with the new QA builds:
+
+- 012·2: the stubs looked "one short, one long" (block 12 pt, wall 24 pt); the owner chose the reference ratio:
+  block stubs 18 pt, wall stub 21 pt (`36342df`). **OK (owner).**
+- 012·3: the left stub had been hidden (the playtest note "the turn point works but is not drawn" was read as
+  "must be invisible", the 012·4 note); the owner reported it missing and asked for the reference look: a small
+  wall block with a stub on its face (`6e97b3e`). The new 1 pt hold strip missed a turn on the stub's bottom
+  edge, so the pedestal no longer slid with the door (the end was easier, noticed by the owner); fixed
+  (`ed0b6b2`). **OK (owner, to re-test at home).**
+- The rest of the stages: re-test list in [HANDOFF_BATCH_03.md](HANDOFF_BATCH_03.md).
+
 ## Production timing (Phase 4.3, measured)
 
 | Step | Start | End | Wall time | Notes |

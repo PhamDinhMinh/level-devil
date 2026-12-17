@@ -1,8 +1,62 @@
-# Handoff · Batch 03 · 2026-12-17 14:10 (office Mac)
+# Handoff · Batch 03 · 2026-12-17 evening (office Mac)
 
 Short resume card. The full state is in [BATCH_03.md](BATCH_03.md) ("Design Gate status", "Phone pass 2026-12-17",
 D1–D18); rules in [SESSION_CONTINUITY_NOTES.md](SESSION_CONTINUITY_NOTES.md) and [CLAUDE.md](../CLAUDE.md). Earlier
 checkpoints are in the git history of this file.
+
+## State 2026-12-17 evening (office Mac, after the owner playtest fixes) — read this first
+
+- Owner playtest (QA app, 14:28 build) logged in [BATCH_03.md](BATCH_03.md) "Owner playtest"; all fixes applied:
+  L011 (`05e0434`), L012 (`3187928`), L013 (`3172655`), L014 (`cd1a1ad`), visuals (`8d81fb1`: one terrain-material
+  nub look for the L012 stubs / L014 buttons / 015·4 switches, one-way lines in terrain colours instead of the black
+  bar, 015·1 door fire x 474), L012 stub lengths to the reference ratio (`36342df`: blocks 18, 012·2 wall 21),
+  012·3 left piece as the reference draws it (`6e97b3e`: 39 × 48 wall block + 18 × 24 stub) and its pedestal slide
+  fixed (`ed0b6b2`).
+- Owner re-check on the phone this evening: **012·2 OK, 012·3 OK** ("có vẻ oke", will re-test at home). Everything
+  else is still to be re-tested (list below).
+- Tests: full `qa_scope.py batch` GREEN 463 (0 failed) with the engine changes; then `qa_scope.py level 12` GREEN
+  after each L012 change; `build_batch01.py 11-15 --check` and `1-10 --check` clean; `batch_report.py --check`
+  clean; feasibility probes L012: bypass 0, stuck 0.
+- QA app (`dev.internal.leveldevil2.qa`) on the phone is the latest build (`ed0b6b2`), QA save at 012·3. Main app
+  and its save untouched.
+- Branch pushed to `origin/feat/world-01-batch-03` (owner asked, 2026-12-17 evening). No merge to `main`. Design
+  Gate G14 still open. Level 016 not started.
+
+### Owner re-test list (at home, QA app; Claude seeds the stage with `qa_app.py seed L S` + launch)
+
+| # | Stage | What to check |
+|---|---|---|
+| 1 | 012·3 | (OK this evening) re-check the end: door and pedestal slide right together, pedestal thins to 36 |
+| 2 | 012·5 | stubs as long as 012·2's (18 pt); difficulty unchanged |
+| 3 | 012·1 | at the start L or R both fly up-right, as the reference |
+| 4 | 012·4 | the turn ledge stays invisible and still turns Nib |
+| 5 | 011·1, 011·2, 011·3 | saws show only a half disc; 011·3 saw big on entry |
+| 6 | 011·4 | saws slide / drop as the reference; rungs in the new terrain look (no black bar) |
+| 7 | 011·5 | Nib slips at the edge as the reference |
+| 8 | 013·1, 013·2 | harder (added A rows), reference logic kept |
+| 9 | 013·4 | flip block looks like the reference; the flip close to the ceiling now kills |
+| 10 | 013·5 | half-disc saws |
+| 11 | 014·1 | once moving, Nib keeps running with no button held |
+| 12 | 014·2, 014·5 | a drop into the lift pit before the lift comes up kills (logged as 014·3, fixed in 014·2 / 014·5) |
+| 13 | 014·3 | floor buttons in the new look, sink when pressed |
+| 14 | 014·4 | wall buttons in the new look; floor 2 leaves enough time (not easier than the reference) |
+| 15 | 015·1 | the door no longer leaves for the other side too early |
+| 16 | 015·4 | switches in the new look |
+| 17 | 015·5 | the bar in terrain colours (no black) |
+
+Not needed (unchanged since the owner played them): 013·3, 015·2, 015·3.
+
+Open owner questions: (a) 011·4 — add a low ceiling over the start (a low tunnel as in the reference)? (b) add a
+regression test that the 012·3 pedestal slides after the stub turn (the bots clear either way, so no test caught
+the `6e97b3e` regression)?
+
+On the home machine first: `git fetch && git switch feat/world-01-batch-03 && git pull --ff-only`;
+`godot --headless --path . --import` on a fresh clone; `python3 tools/qa_scope.py batch` (tests/output is
+git-ignored); `adb devices` for the phone. Rules learnt today: an owner image with "giống ảnh" is the target look;
+check the reference frames (`~/qaplay-runs/batch03/_analysis/lNN/sNa.png`) before drawing or restoring any object;
+tell the owner when a look change also moves a turn point or a trigger.
+
+---
 
 ## State 2026-12-17
 
