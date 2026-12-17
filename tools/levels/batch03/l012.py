@@ -247,6 +247,9 @@ CEIL_TEETH_LINE = 792.0  # D3: 012·1 A1 fires with Nib's right edge 24 pt under
 # (cap x56-69 ≈ 39 pt, 46 tall) with a rounded stub in the middle of its right face (cap x70-75 ≈ 18 pt, ≈ 8 cap tall)
 S3_WALL = r(0, 312, 39, 48)
 S3_STUB = r(39, 324, STUB_OUT, 24)
+# the pedestal-slide hold zone (A2): a 6 pt strip in front of the stub tip, the stub's height ± 1 pt, so a turn on
+# the stub's top or bottom edge counts too (a 1 pt tip strip missed a bottom-edge turn: the pedestal stayed put)
+S3_HOLD = r(39 + STUB_OUT, 323, 6, 26)
 S3_SPUR_X, S3_SPUR_DROP, S3_SPUR_LINE = 600.0, 240.0, 456.0   # 012·3 A1: hazard bottom 84 + 8 + 240 = y 332
 
 STAGES = [
@@ -456,7 +459,7 @@ STAGES = [
                   [{"to": v(0, 0), "time": 1.45, "size": v(48, 48)},
                    {"hold": 0, "wait": 6.9, "to": v(48, 0), "time": 1.47, "size": v(36, 48)}],
                   trigger_rect=r(1008, 300, 144, 84), zone_dir=-1,
-                  hold_triggers=[tip(S3_STUB, 1)]),
+                  hold_triggers=[S3_HOLD]),
             ("trap", "Door", {"script": "moving_exit", "anchors": [v(1080, 384), v(1128, 384)], "triggers": [],
                               "hop_arcs": [0.0], "hop_times": [1.47], "hop_open": [True],
                               "fire_with": Path("../StubTurn"), "chain_delay": 6.9, "door_enter_airborne": True}),
