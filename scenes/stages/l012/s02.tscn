@@ -21,7 +21,7 @@ open_sides = true
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 336, 144, 48), Rect2(0, 240, 96, 48), Rect2(0, 384, 48, 144), Rect2(48, 456, 24, 24), Rect2(1056, 168, 48, 48), Rect2(1056, 336, 48, 48)])
+solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 336, 144, 48), Rect2(0, 240, 96, 48), Rect2(0, 384, 48, 144), Rect2(1056, 168, 48, 48), Rect2(1056, 336, 48, 48)])
 
 [node name="Flight" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -33,6 +33,7 @@ flight_speed = 194
 flight_ground_start = true
 flight_press_step = 9
 show_cue = false
+flight_start_dir = 1
 flight_turn_gravity = 2350
 flight_turn_flap = -494
 flight_turn_max_fall = 600
@@ -54,8 +55,9 @@ trap_id = &"l012_s02_pillar"
 [node name="B2Stub" type="Node2D" parent="."]
 script = ExtResource("4")
 block_rect = Rect2(1044, 348, 12, 24)
-stone = false
+stone = true
 crush = false
+behind_terrain = true
 fire_with = NodePath("../B2Turn")
 steps = Array[Dictionary]([{
 "wait": 0.05,
@@ -67,17 +69,29 @@ trap_id = &"l012_s02_b2stub"
 
 [node name="B2Turn" type="Node2D" parent="."]
 script = ExtResource("5")
-rect = Rect2(1044, 330, 12, 66)
-margin = 27
+rect = Rect2(1044, 348, 12, 24)
+margin = 0
 side = 1
 attach_to = NodePath("../B2Stub")
+v_margin = 0.5
 trap_id = &"l012_s02_b2turn"
+
+[node name="WallStub" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(48, 456, 24, 24)
+stone = true
+crush = false
+behind_terrain = true
+steps = []
+trap_id = &"l012_s02_wallstub"
 
 [node name="WallTurn" type="Node2D" parent="."]
 script = ExtResource("5")
-rect = Rect2(48, 384, 24, 144)
-margin = 24
+rect = Rect2(48, 456, 24, 24)
+margin = 0
 side = -1
+attach_to = NodePath("../WallStub")
+v_margin = 0.5
 trap_id = &"l012_s02_wallturn"
 
 [node name="B3" type="Node2D" parent="."]
@@ -97,8 +111,9 @@ trap_id = &"l012_s02_b3"
 [node name="B3Stub" type="Node2D" parent="."]
 script = ExtResource("4")
 block_rect = Rect2(1044, 516, 12, 24)
-stone = false
+stone = true
 crush = false
+behind_terrain = true
 start_hidden = true
 fire_with = NodePath("../WallTurn")
 chain_delay = 0.01
@@ -117,17 +132,19 @@ trap_id = &"l012_s02_b3stub"
 
 [node name="B3Turn" type="Node2D" parent="."]
 script = ExtResource("5")
-rect = Rect2(1044, 504, 12, 48)
-margin = 27
+rect = Rect2(1044, 516, 12, 24)
+margin = 0
 side = 1
 attach_to = NodePath("../B3Stub")
+v_margin = 0.5
 trap_id = &"l012_s02_b3turn"
 
 [node name="B1Stub" type="Node2D" parent="."]
 script = ExtResource("4")
 block_rect = Rect2(1044, 180, 12, 24)
-stone = false
+stone = true
 crush = false
+behind_terrain = true
 start_hidden = true
 fire_with = NodePath("../B3")
 chain_delay = 0.01
@@ -142,15 +159,16 @@ steps = Array[Dictionary]([{
 "hide": true,
 "hold": 0
 }])
-hold_triggers = Array[Rect2]([Rect2(1005, 168, 39, 48)])
+hold_triggers = Array[Rect2]([Rect2(1043, 180, 1, 24)])
 trap_id = &"l012_s02_b1stub"
 
 [node name="B1Turn" type="Node2D" parent="."]
 script = ExtResource("5")
-rect = Rect2(1044, 168, 12, 48)
-margin = 27
+rect = Rect2(1044, 180, 12, 24)
+margin = 0
 side = 1
 attach_to = NodePath("../B1Stub")
+v_margin = 0.5
 trap_id = &"l012_s02_b1turn"
 
 [node name="LidTeeth" type="Node2D" parent="."]

@@ -82,6 +82,10 @@ var form_changes := 0           ## Number of form changes this life (tests, vali
 ##   release the run goes on in flight_dir (a release never stops it; a ground hold never turns the run).
 ##   Reference L12 012-1 / 012-9 (docs/research/batch03_unknowns_l11_l12.md). A long hold into a wall is
 ##   unmeasured (phone step N2): Nib just walks into it (no stop / turn rule).
+##   Before the run has started (flight_dir 0) L / R never walk Nib or turn him in this mode: only a press on
+##   the ground counts, and it starts the run (owner playtest 2026-12-17, 012·1: a held L at the respawn walked
+##   him left in the first, still airborne frame, so the run then started left from that facing). With a
+##   forced start direction Nib stands facing it.
 var flight := false
 var flap_velocity := -566.0
 var flight_gravity := 0.0
@@ -290,8 +294,11 @@ func _physics_process(delta: float) -> void:
 		# Horizontal: accelerate toward target, decelerate faster (spec accel 0.06 s / decel 0.04 s).
 		var run := (rule_run_speed if rule_run_speed > 0.0 else tuning.run_speed) * form_run
 		var target := axis * run
-		if flight and flight_ground_start and flight_dir == 0 and absf(axis) > 0.01 and is_on_floor():
-			_start_run()      # L12 012-1: the first ground L / R press starts the run (start direction)
+		if flight and flight_ground_start and flight_dir == 0:
+			if absf(axis) > 0.01 and is_on_floor():
+				_start_run()      # L12 012-1: the first ground L / R press starts the run (start direction)
+			else:
+				target = 0.0      # no walk before the run (an airborne press neither moves nor turns him)
 		if flight and flight_dir != 0:
 			# auto-run: constant speed; L / R steer it on the ground (and in the air with air steer)
 			if flight_press_step >= 0.0:
@@ -394,8 +401,10 @@ func _physics_process(delta: float) -> void:
 		last_land_frame = Engine.get_physics_frames()
 		landed.emit()
 	_was_on_floor = on_floor
-	if absf(axis) > 0.01:
+	if absf(axis) > 0.01 and not (flight and flight_ground_start and flight_dir == 0):
 		facing = 1 if axis > 0.0 else -1
+	if flight and flight_ground_start and flight_dir == 0 and flight_start != 0:
+		facing = signi(flight_start)
 	if flight and flight_dir != 0 and flight_press_step >= 0.0:
 		facing = _step_dir if _step_left > 0.0 else flight_dir
 	elif flight and flight_dir != 0 and not (flight_ground_start and absf(axis) > 0.01 and on_floor):
@@ -644,6 +653,15 @@ func set_flight(on: bool, vel := -566.0, gravity := 0.0, max_fall := 0.0, speed 
 	_step_left = 0.0
 	if not on:
 		flight_dir = 0
+	_face_start()
+
+
+## Ground-start flight with a forced start direction: before the run Nib stands facing it.
+func _face_start() -> void:
+	if flight and flight_ground_start and flight_dir == 0 and flight_start != 0:
+		facing = signi(flight_start)
+		if sprite:
+			sprite.flip_h = facing < 0
 
 
 ## D16 flight options (ControlRule): see the header of flight_press_step. Called after set_flight.
@@ -998,6 +1016,7 @@ func _clear_motion() -> void:
 	_press_axis = 0
 	_step_left = 0.0
 	_flap_cd = 0.0
+	_face_start()
 	flip_count = 0
 	_clear_side()
 	if grav_sign != 1:

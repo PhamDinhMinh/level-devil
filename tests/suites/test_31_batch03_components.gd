@@ -1546,6 +1546,75 @@ func test_flight_ground_start_uses_the_forced_start_direction() -> void:
 	await _free(s)
 
 
+## Owner playtest 2026-12-17 (012·1): a HELD L (thumb down before Nib lands at the spawn or the respawn, and kept
+## down) must give the D16 step left, then the run in the start direction, never a run to the left. The first
+## frame after a (re)spawn is airborne, so a pre-run walk there used to turn Nib left and start the run left.
+func test_flight_held_press_from_the_spawn_steps_then_runs_the_start_direction() -> void:
+	var c := _flight()
+	c.flight_ground_start = true
+	c.flight_press_step = 9.0
+	c.flight_start_dir = 1                # as every L12 stage that runs right
+	var wall := Rect2(0, 0, 24, 288)
+	hold_dir(-1)                          # held before the stage exists
+	var s := await _stage([c], [Rect2(0, 288, 1296, 96), wall] as Array[Rect2], Vector2(300, 288))
+	var p := s.player
+	var min_x := p.global_position.x
+	for i in 60:
+		await frames(1)
+		min_x = minf(min_x, p.global_position.x)
+	eq(p.flight_dir, 1, "held L from the spawn: the run starts right (the start direction)")
+	check(min_x > 300.0 - 9.0 - 13.0, "only the one step left (≈ 9 pt), no walk", min_x)
+	check(p.global_position.x > 330.0 and p.velocity.x > 0.0, "then he runs right while L is still held",
+		p.global_position.x)
+	eq(p.facing, 1, "facing the run")
+	# The same through a respawn, L held all along.
+	p.die(&"test")
+	await until(func() -> bool: return p.is_active(), 240)
+	min_x = 300.0
+	for i in 60:
+		await frames(1)
+		min_x = minf(min_x, p.global_position.x)
+	eq(p.flight_dir, 1, "held L through the respawn: the run starts right again")
+	check(min_x > 300.0 - 9.0 - 13.0, "respawn: one step, no walk left", min_x)
+	check(p.velocity.x > 0.0, "respawn: running right with L held")
+	hold_dir(0)
+	await _free(s)
+	# The real 012·1 (the playtest case): L held from before the stage loads, kept down 1.5 s.
+	hold_dir(-1)
+	var r1 := await add_stage("res://scenes/stages/l012/s01.tscn")
+	var p1 := r1.player
+	var x0 := p1.global_position.x
+	min_x = x0
+	for i in 40:
+		await frames(1)
+		min_x = minf(min_x, p1.global_position.x)
+	eq(p1.flight_dir, 1, "012·1, L held from the load: the run goes right")
+	check(min_x > x0 - 9.0 - 13.0, "012·1: one step left at most, no walk to the wall", min_x)
+	check(p1.global_position.x > x0, "012·1: right of the spawn with L still held", p1.global_position.x)
+	hold_dir(0)
+	r1.queue_free()
+	await frames(2)
+	# Forced start direction (012·3): Nib stands facing it before any input, every life.
+	var c2 := _flight()
+	c2.flight_ground_start = true
+	c2.flight_press_step = 0.0
+	c2.flight_start_dir = -1
+	var s2 := await _stage([c2], FLOOR, Vector2(600, 288))
+	var p2 := s2.player
+	await wait_grounded(p2)
+	await frames(10)
+	check(p2.facing == -1 and p2.sprite.flip_h, "flight_start_dir −1: he stands facing left before any input")
+	hold_dir(1)
+	await frames(20)
+	hold_dir(0)
+	eq(p2.flight_dir, -1, "a held R starts the run left (no step)")
+	check(p2.global_position.x < 600.0, "and he moves left", p2.global_position.x)
+	s2.restart()
+	await frames(3)
+	check(p2.facing == -1 and p2.sprite.flip_h, "restart: facing left again")
+	await _free(s2)
+
+
 func test_stub_snapped_in_hidden_turns_nobody_and_turns_again_when_snapped_out() -> void:
 	# 012-17 pattern: a stub retracts (snap + hide) and is re-armed later (snap + show) on a hold zone.
 	var stub := MovingBlock.new()

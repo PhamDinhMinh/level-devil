@@ -21,7 +21,7 @@ open_sides = true
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 288), Rect2(0, 384, 120, 48), Rect2(1200, 384, 96, 48), Rect2(384, 48, 48, 312), Rect2(384, 456, 48, 344), Rect2(528, 48, 48, 120), Rect2(528, 264, 48, 536), Rect2(816, 48, 48, 216), Rect2(816, 360, 48, 440), Rect2(960, 48, 48, 264), Rect2(960, 408, 48, 392), Rect2(1104, 48, 48, 264), Rect2(1104, 408, 48, 392)])
+solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 288), Rect2(0, 384, 120, 48), Rect2(384, 48, 48, 312), Rect2(384, 456, 48, 344), Rect2(528, 48, 48, 120), Rect2(528, 264, 48, 536), Rect2(816, 48, 48, 216), Rect2(816, 360, 48, 440), Rect2(960, 48, 48, 264), Rect2(960, 408, 48, 392), Rect2(1104, 48, 48, 264), Rect2(1104, 408, 48, 392)])
 
 [node name="Flight" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -33,6 +33,7 @@ flight_speed = 194
 flight_ground_start = true
 flight_press_step = 9
 show_cue = false
+flight_start_dir = 1
 flight_turn_gravity = 2350
 flight_turn_flap = -494
 flight_turn_max_fall = 600
@@ -114,11 +115,25 @@ hop_times = [0.34]
 door_enter_airborne = true
 trap_id = &"l012_s04_door"
 
+[node name="RightLedge" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1200, 384, 96, 48)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, 0),
+"time": 0.01,
+"hide": true
+}])
+fire_with = NodePath("../Door")
+chain_delay = 0.1
+trap_id = &"l012_s04_rightledge"
+
 [node name="RightTurn" type="Node2D" parent="."]
 script = ExtResource("7")
 rect = Rect2(1200, 384, 96, 48)
-margin = 2
+margin = 0
 side = 1
+v_margin = 0.5
 trap_id = &"l012_s04_rightturn"
 
 [node name="T1Up" type="Node2D" parent="."]
