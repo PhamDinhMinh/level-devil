@@ -1009,6 +1009,36 @@ switches the regime; the per-stage cap (6 or 7 cap px per frame).
 4. Export the 25 cards + an overview to `docs/screenshots/phase-4-2/design_gate/`.
 5. Owner answers D1–D10 and approves the gate here (date + "approved"). Only then: production and merge planning.
 
+## Owner playtest (hand-written, 2026-12-17)
+
+QA app `dev.internal.leveldevil2.qa` ("LD2 QA") built from `331f6be` at 14:28, installed with `install -r` (no
+uninstall), QA save seeded to Level 011·1 (levels 001–010 marked done; the previous QA save backed up to
+`~/qaplay-runs/qa_save_backup_*`). The main app and its save are untouched. The owner plays L011–L015 by hand;
+feedback is logged here as given (no change is made without the owner's go).
+
+| Stage | Deaths / time | Difficulty (owner) | Gameplay issue | Visual issue | Action |
+|---|---|---|---|---|---|
+| 011·1 | – | – | – | saw 2 shows its full disc; should show only half (sunk) | fix (14:45) |
+| 011·2 | – | – | – | same as 011·1 (saw 2 full disc) | fix |
+| 011·3 | – | – | saw 1 start size: check the reference measurements (big or small at the start) | saw 2 full disc | check notes + fix |
+| 011·4 | – | – | saws 1 and 2 do not move and do not drop / slide as in the reference | corridor frame looks wider than the reference; last saw full disc | fix |
+| 011·5 | – | – | Nib does not slip / slide as in the reference | the pocket ("ô") is too wide | fix |
+| 012·1 | – | – | at the start a left press sends Nib left; in the reference L or R both send him up-right (and he dies) | – | fix |
+| 012·2 | – | – | a bumper "turn point" fires when Nib is only near it; it must need real contact | the turn points (stubs) look ugly; use the clean look of the L001–010 buttons | fix |
+| 012·3 | – | – | at the start Nib must face outward; the turn point works but is not drawn | turn point drawn; must be invisible | fix |
+| 012·4 | – | quite good (owner) | turn point (the "go back" stub) works but must not be drawn | turn point drawn | fix |
+| 012·5 | – | ok, no change needed (owner, 14:55) | – | – | none |
+| 013·1 | – | easier than the reference (owner) | raise the difficulty (A rows), reference logic kept | – | fix (15:20) |
+| 013·2 | – | seems easier than the reference (owner) | raise the difficulty (A rows) | – | fix |
+| 013·3 | – | ok (owner) | – | – | none |
+| 013·4 | – | – | walking back to the right, one spot where a flip up close to the ceiling does not kill but should | the flip block "icon" (look) is ugly: make it look like the reference | fix |
+| 013·5 | – | – | – | saw shows its full disc (should be half, as 011 fix) | fix |
+| 014·1 | – | – | once Nib starts moving he must keep moving on his own in the next direction with no button held (owner did this in the reference video) | – | check video + fix |
+| 014·2 | – | – | same as 014·1 | – | check video + fix |
+| 014·3 | – | – | jumping down into the hole right where the lift rises survives even before any lift has come up (must die) | – | fix |
+| 014·4 | – | floor 2 too fast to react: make sure a human has enough time (not easier than the reference) | – | touch-point (button) look is ugly | fix |
+| 014·5 | – | ok (owner, 15:30) | – | – | none |
+
 ## Production timing (Phase 4.3, measured)
 
 | Step | Start | End | Wall time | Notes |
