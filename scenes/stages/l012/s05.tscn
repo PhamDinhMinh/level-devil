@@ -1,11 +1,12 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
 [ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
 [ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
 [ext_resource type="Script" path="res://traps/bumper.gd" id="5"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+[ext_resource type="Script" path="res://traps/sliding_hazard.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
 
 [node name="Stage05" type="Node2D"]
 script = ExtResource("1")
@@ -32,6 +33,9 @@ flight_speed = 194
 flight_ground_start = true
 flight_press_step = 9
 show_cue = false
+flight_turn_gravity = 2350
+flight_turn_flap = -494
+flight_turn_max_fall = 600
 trap_id = &"l012_s05_flight"
 
 [node name="Cover" type="Node2D" parent="."]
@@ -306,7 +310,22 @@ max_turns = 1
 attach_to = NodePath("../CeilStub")
 trap_id = &"l012_s05_ceilturn"
 
+[node name="BackTeeth" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(192, 48)
+count = 10
+ceiling = true
+start_hidden = true
+offset = Vector2(0, 132)
+rise_time = 0.06
+move_time = 0.3
+visual_hazard = true
+trigger_rect = Rect2(384, 48, 24, 672)
+zone_dir = -1
+armed_by = NodePath("../CeilTurn")
+trap_id = &"l012_s05_backteeth"
+
 [node name="Exit" type="Node2D" parent="."]
 position = Vector2(24, 144)
-script = ExtResource("6")
+script = ExtResource("7")
 enter_airborne = true

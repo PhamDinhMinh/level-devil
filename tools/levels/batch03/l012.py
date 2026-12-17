@@ -8,9 +8,9 @@
 # Flight (every stage): the measured first regime (§A4 "fresh"): gravity 2980 pt/s², a flap SETS vy = −566,
 # auto-run 194 pt/s started by the first jump press, unlimited flaps, no cooldown, no air steering. The
 # second regime (gravity 2350, flap −494, fall cap 7 cap px/frame = 600 pt/s) starts at the first bumper
-# turn in 012·2 (D16, owner-approved 2026-12-17: ControlRule.flight_turn_*); 012·1 and 012·3 have no
-# measured switch and stay on the first regime. 012·4 / 012·5 also switch in the reference: follow-up
-# (they stay on the harder first regime for now).
+# turn in 012·2, 012·4 and 012·5 (D16, owner-approved 2026-12-17: ControlRule.flight_turn_*; §A4: every S2,
+# S4 and S5 life is uncapped before its first bumper turn and capped after it); 012·1 and 012·3 have no
+# measured switch and stay on the first regime. 012·4 / 012·5 win back the easier regime with added rows (A3).
 # Fall cap: none measured (≥ 1490 pt/s seen) → flight_max_fall 1490.
 # Ground start (012-1 / 012-9, 7 observations): on the ground the first L / R press also starts the auto-run, in
 # the stage's run direction (not the pressed one; ControlRule.flight_ground_start). D16 (N2 phone check,
@@ -165,20 +165,26 @@ W3_LOW = _W3 + [32, 21, 20, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 21, 
 W3_HIGH = _W3 + [10, 10, 20, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21]
 W3_UNDER = [0, 28, 20, 21, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21]
 _W4 = [0, 1, 1, 1, 1, 19, 21, 43, 21, 10, 10, 10, 71, 10, 10, 10, 16, 25]
-W4 = _W4 + [21, 21, 32, 16, 21, 31, 10, 21, 52, 10, 10, 10, 10, 17, 54, 10, 13, 22]
+_W4T = _W4 + [21, 21]                                                       # to the right-ledge turn (2nd regime after it)
+W4 = _W4T + [32, 0, 18, 18, 22, 2, 20, 45, 5, 9, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,   # D16: re-planned on the
+             1, 43, 17, 3, 0, 0, 0, 1, 18, 2, 24]                                         # 2nd regime; A3: P1's new gap
 W4_OVER = _W4 + [21, 21, 24, 13, 21, 21, 21]
 W4_P7 = _W4 + [39, 21, 21, 21, 21, 20, 21, 21, 21, 20, 21]
-W4_P6 = _W4 + [21, 21, 32, 16, 29, 20, 21, 21, 20, 21, 21, 21, 21, 20, 21]
-_W5 = [0, 16, 21, 21, 21, 20, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21]   # to the R3 turn
-_W5B = _W5 + [10, 10, 20, 21, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21]   # + to the L2 turn
-_W5C = _W5B + [10, 15, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21]                 # + to the R2 turn
-_W5D = _W5C + [28, 21, 21, 10, 10, 15, 21, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21]   # + L1 turn, climb
-W5 = _W5D + [10, 10, 10, 17] + [13] * 31
-W5_L2LOW = _W5 + [15, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 20, 21, 21, 21]
-W5_R2HIGH = _W5C + [21, 21, 20, 21]
-W5_L1LOW = _W5C + [28, 21, 21, 10, 17, 21, 21, 20, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21]
-W5_R1HIGH = _W5B + [10, 15, 21, 21, 20, 21, 21, 21, 21, 10, 10, 10] + [21] * 10   # at R1's height after its slide
-W5_R1LURE = _W5D + [10, 10, 21, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 20, 21]
+W4_P6 = _W4T + [32, 0, 0, 11, 23]
+W4_P1OLD = _W4T + [32, 16, 21, 31, 10, 21, 52, 10, 10, 10, 10, 17, 54]      # A3: back at P1's old gap height
+_W5 = [0, 16, 21, 21, 21, 20, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21]   # to the R3 turn (2nd regime after it)
+_W5B = _W5 + [12, 0, 16, 24, 23, 24, 23, 23, 23, 24, 23, 23, 23, 23, 23]     # + to the L2 turn
+_W5C = _W5B + [16, 15, 23, 24, 23, 23, 23, 24, 23, 23, 23, 33, 23, 20]       # + to the R2 turn
+_W5D = _W5C + [9, 13, 19, 24, 24, 23, 23, 23, 24, 23, 23, 23, 24, 23]        # + to the L1 turn
+_W5E = _W5D + [16, 6, 11, 14] + [3, 7, 5, 7] * 7 + [3]                      # + climb, along the ceiling to its stub
+W5 = _W5E + [21, 23, 23, 23, 34, 23, 23, 24, 19, 3, 0, 0, 0, 0, 0, 17]        # A3: under the teeth, up to the door
+W5_CEIL = _W5E + [3, 7, 5, 7] * 8                                            # A3: hug the ceiling back
+W5_L2LOW = _W5 + [2, 2, 23, 23, 24, 23, 23, 23, 24, 25, 23, 23, 24, 23, 23, 22]
+W5_R2HIGH = _W5B + [5, 0, 0, 0, 0, 0, 0, 1, 20, 24, 23, 23, 23, 23, 24, 23, 23, 23, 34, 23, 23]
+W5_L1LOW = _W5C + [1, 0, 0, 22, 24, 23, 23, 23, 23, 24, 23, 23, 23, 24, 23, 23, 20, 1, 7]
+W5_R1HIGH = _W5B + [5, 0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 23, 23, 24, 23, 23, 23, 20, 2, 0, 0, 0, 19, 0, 0, 10, 3, 10, 3,
+                    10, 3, 10, 3, 23]                                          # at R1's height after its slide
+W5_R1LURE = _W5D + [15, 0, 0, 0, 22, 24, 23, 23, 23, 23, 24, 23, 23, 23, 24, 23, 23, 22]
 
 
 # ---- 012·4 pillar comb: 7 pillars from the ceiling to below the room, pitch 144, one 96 pt gap each -----------
@@ -200,6 +206,9 @@ def right_face(k):
     return P_X[k] + 48.0
 
 
+P1_LINE = line(480)   # 012·4 A3: on the way back, Nib's left edge 504 (just out of P3's gap) lifts P1's gap
+
+
 # ---- 012·5 bumper room ------------------------------------------------------------------------------------------
 L_LINE = line(213)                 # Nib's left edge 189 pt out from the left blocks (§B S5: x0 ≈ 136 cap)
 R1_LINE = line(965, h=288)         # his right edge 283 pt short of R1, in the upper half (§B S5: x1 ≈ 391 cap)
@@ -208,6 +217,7 @@ L2_TURN = r(60, 360, 30, 48)       # turn regions in front of the stubs (raised 
 L1_TURN = r(60, 216, 30, 48)
 R2_TURN = r(1206, 360, 30, 48)
 CEIL_TURN = r(933, 48, 90, 47)
+S5_TEETH_X, S5_TEETH_LINE = 192.0, 384.0   # 012·5 A3: teeth x 192–432, fire at Nib's left edge 408 (heading left)
 
 CEIL_TEETH_LINE = 792.0  # D3: 012·1 A1 fires with Nib's right edge 24 pt under the teeth (was x 612)
 S3_SPUR_X, S3_SPUR_DROP, S3_SPUR_LINE = 600.0, 240.0, 456.0   # 012·3 A1: hazard bottom 84 + 8 + 240 = y 332
@@ -475,17 +485,25 @@ STAGES = [
     # 012·4 Pillar Slalom — R1 a comb of 7 pillars, one 96 pt gap each (pillars never turn Nib, he slides
     # along a face); R2 at P6 the door leaves the right ledge and comes up on the start ledge (0.34 s); R3 the
     # right ledge's face turns him (contact; above or below it leaves the room); R4 0.1 s after that turn 7
-    # teeth come out of the pillars' right faces. A1 the same turn shifts P4's gap up 48 pt (the way back is
-    # not the way out); A2 two teeth come out of P7's left face beside its gap 0.1 s after the door goes.
+    # teeth come out of the pillars' right faces; after that turn the flight runs in the second regime (§A4).
+    # A1 the same turn shifts P4's gap up 48 pt (the way back is not the way out); A2 two teeth come out of
+    # P7's left face beside its gap 0.1 s after the door goes; A3 on the way back P1's gap rises 48 pt as he
+    # leaves P3 and two teeth come out of P1's right face where the gap was.
     {
         "spawn": v(24, 384), "kill_y": KILL_Y, "props": props(),
-        "solids": [CEIL, r(0, 48, 48, 288), r(0, 384, 120, 48), r(1200, 384, 96, 48)] + pillar_solids(skip=(3,)),
+        "solids": [CEIL, r(0, 48, 48, 288), r(0, 384, 120, 48), r(1200, 384, 96, 48)] + pillar_solids(skip=(0, 3)),
         "nodes": [
-            fly(),
+            fly(**REGIME2),
             block("P4Top", r(P_X[3], 48, 48, P_GAP[3][0] - 48), [{"to": v(0, -48), "time": 0.25}],
                   behind_terrain=True, fire_with=Path("../RightTurn"), chain_delay=0.1),
             block("P4Foot", r(P_X[3], P_GAP[3][1], 48, P_BOTTOM - P_GAP[3][1]), [{"to": v(0, -48), "time": 0.25}],
                   fire_with=Path("../RightTurn"), chain_delay=0.1),
+            block("P1Top", r(P_X[0], 48, 48, P_GAP[0][0] - 48), [{"to": v(0, -48), "time": 0.25}],
+                  behind_terrain=True, trigger_rect=P1_LINE, zone_dir=-1, armed_by=Path("../RightTurn")),
+            block("P1Foot", r(P_X[0], P_GAP[0][1], 48, P_BOTTOM - P_GAP[0][1]), [{"to": v(0, -48), "time": 0.25}],
+                  trigger_rect=P1_LINE, zone_dir=-1, armed_by=Path("../RightTurn")),
+            face_teeth("T1Mid", right_face(0), P_GAP[0][1] - 48, 2, 1, trigger_rect=NO_ZONE,
+                       fire_with=Path("../P1Foot"), chain_delay=0.25, reveal_on_fire=True),   # VTC: in the open gap at rest
             ("trap", "Door", {"script": "moving_exit", "anchors": [v(1248, 384), v(84, 384)],
                               "triggers": [line(936)], "zone_dir": 1, "hop_arcs": [-400.0], "hop_times": [0.34],
                               "door_enter_airborne": True}),
@@ -523,14 +541,17 @@ STAGES = [
                    "along a face", ["@terrain", "P4Top", "P4Foot", "Flight"], "RETAINED"),
             ("R2", "Reaching P6 the door leaves the right ledge and comes up on the start ledge (0.34 s)", ["Door"],
              "RETAINED"),
-            ("R3", "The right ledge's face turns him (contact); over or under it leaves the room",
-             ["RightTurn", "@stage.open_sides"], "RETAINED"),
+            ("R3", "The right ledge's face turns him (contact); over or under it leaves the room; after that turn "
+                   "the flight runs in the second regime (softer fall, 600 pt/s cap)",
+             ["RightTurn", "@stage.open_sides", "Flight"], "RETAINED"),
             ("R4", "0.1 s after that turn 7 teeth (48 pt) come out of the pillars' right faces (P1 ×2, P2, P3, P5, "
                    "P6 ×2)", ["T1Up", "T1Down", "T2Down", "T3Up", "T5Up", "T6Up", "T6Down"], "RETAINED"),
             ("A1", "The same turn shifts P4's gap up 48 pt: the way back is not the way out", ["P4Top", "P4Foot"],
              "ADDED"),
             ("A2", "Two teeth come out of P7's left face beside its gap 0.1 s after the door goes", ["P7Up", "P7Down"],
              "ADDED"),
+            ("A3", "On the way back, as he leaves P3, P1's gap rises 48 pt (0.25 s) and two teeth come out of P1's "
+                   "right face where the gap was: climb to the new gap", ["P1Top", "P1Foot", "T1Mid"], "ADDED"),
         ],
         "wrong": [
             ("fly on over the right ledge", taps(W4_OVER, end="wait 60"), ["Door"]),
@@ -538,10 +559,22 @@ STAGES = [
              ["Door", "P7Down"]),
             ("push P6's toothed face on the way back", taps(W4_P6, end="wait 30"),
              ["RightTurn", "T6Down"]),
+            ("fly back into P1's old gap: the teeth where it was", taps(W4_P1OLD, end="wait 30"),
+             ["RightTurn", "P1Foot", "T1Mid"]),
             ("one ground jump, no flap", ["jump 2", "wait 120"], []),
         ],
-        "why": "Same slalom, door wrap and teeth; the way back has a moved gap and P7 bites on the way out.",
+        "why": "Same slalom, door wrap and teeth, and the reference's softer flight after the turn; the way back "
+               "has two moved gaps (P4, P1 with teeth where it was) and P7 bites on the way out.",
         "decisions": [
+            "D16 (owner-approved 2026-12-17): from the right-ledge turn (the first bumper turn of the life) the "
+            "flight runs in the second regime (gravity 2350, flap −494, fall cap 600 pt/s), as in every S4 life "
+            "(§A4: falls capped at 6 cap px per frame after the turn, 369.3–374.9 s); bot taps re-planned on it",
+            "A3 restores the difficulty the softer regime takes away: P1's gap rises 48 pt (line at Nib's left edge "
+            "504, just out of P3) and two teeth fill the old gap's lower half on P1's right face 0.25 s later; the "
+            "new gap 216–312 has teeth on both lips (T1Up, T1Mid); a flyer at the old height dies (wrong route)",
+            "UNKNOWN (phone check): the S4 cap is 6 cap px per frame where S2 / S5 show 7; one value (600 pt/s, "
+            "7 cap) is used, as in 012·2. Whether a pillar contact (not a bumper) also switches the regime is "
+            "UNKNOWN: only the bumper turn switches here",
             "UNKNOWN (deferred, owner-approved 2026-12-17) 012-14: the wrap trigger is an x line 24 pt before P6 "
             "(touching P6 unproven); hardest reading kept",
             "D9 (owner-approved 2026-12-17): the wrap drawn as a dip and the fixed bot tap schedules are accepted "
@@ -558,13 +591,14 @@ STAGES = [
     # old height goes out); R4 L2's stub turns him, retracts, arms R1's; R5 heading right high, R1 slides up 48
     # and R2's stub arms, R1's stub retracts until the L1 turn; R6 R2 turns him, L1's stub arms; R7 L1 turns him, R1's stub stays armed; R8 3.4 s
     # later R1 runs out of the room and a ceiling stub appears; R9 rising under it turns him and the door's
-    # cover retracts (1.05 s); fly left onto the door shelf. A1 R2 drops 48 pt as he heads for it; A2 L1 jumps
-    # up 48 pt as he heads for it (like L2).
+    # cover retracts (1.05 s); fly left onto the door shelf. From the R3 turn the flight runs in the second
+    # regime (§A4). A1 R2 drops 48 pt as he heads for it; A2 L1 jumps up 48 pt as he heads for it (like L2);
+    # A3 on the way back to the door teeth drop 132 pt out of the ceiling over x 192–432.
     {
         "spawn": v(24, 576), "kill_y": KILL_Y, "props": props(),
         "solids": [CEIL, r(0, 144, 48, 48), r(0, 576, 48, 144), r(1248, 480, 48, 48)],
         "nodes": [
-            fly(),
+            fly(**REGIME2),
             block("Cover", r(48, 48, 48, 144), [{"to": v(0, -144), "time": 1.05, "hide": True}],
                   behind_terrain=True, fire_with=Path("../CeilTurn")),
             stub("R3Stub", r(1236, 492, 12, 24), -1, retract_on="R3Turn"),
@@ -605,6 +639,11 @@ STAGES = [
                   fire_signal=Sn("step_started"), fire_count=2, chain_delay=3.4, armed_by=Path("../L1Turn"),
                   hold_triggers=[CEIL_TURN]),
             bump("CeilTurn", r(960, 48, 36, 18), "CeilStub", v_margin=29.0, max_turns=1),
+            ("trap", "BackTeeth", {"script": "sliding_hazard", "spikes_pos": v(S5_TEETH_X, 48), "count": 10,
+                                   "ceiling": True, "start_hidden": True, "offset": v(0, 132),
+                                   "rise_time": 0.06, "move_time": 0.3, "visual_hazard": True,
+                                   "trigger_rect": line(S5_TEETH_LINE), "zone_dir": -1,
+                                   "armed_by": Path("../CeilTurn")}),
             ("exit", "Exit", {"position": v(24, 144), "enter_airborne": True}),
         ],
         "def": {
@@ -619,8 +658,9 @@ STAGES = [
         "map": [
             ("R1", "No floor; Nib starts on L3 (bottom left); the door is enclosed (shelf, cover, ceiling, edge)",
              ["@terrain", "@spawn", "@exit", "Cover", "Flight"], "RETAINED"),
-            ("R2", "R3's stub (armed at spawn) turns him and retracts; L2's stub arms",
-             ["R3Stub", "R3Turn", "L2Stub"], "RETAINED"),
+            ("R2", "R3's stub (armed at spawn) turns him and retracts; L2's stub arms; after that turn the flight "
+                   "runs in the second regime (softer fall, 600 pt/s cap)",
+             ["R3Stub", "R3Turn", "L2Stub", "Flight"], "RETAINED"),
             ("R3", "Heading left, L2 jumps up 48 pt (any height) as his left edge passes x 237: at the old height "
                    "he flies under it and out", ["L2", "L2Stub"], "RETAINED"),
             ("R4", "L2's stub turns him and retracts; R1's stub arms", ["L2Turn", "L2Stub", "R1Stub"], "RETAINED"),
@@ -635,6 +675,9 @@ STAGES = [
                    "(137 pt/s); fly left onto the door shelf", ["CeilTurn", "CeilStub", "Cover"], "RETAINED"),
             ("A1", "R2 drops 48 pt as he heads for it (its stub with it)", ["R2", "R2Stub"], "ADDED"),
             ("A2", "L1 jumps up 48 pt as he heads for it, like L2 (its stub with it)", ["L1", "L1Stub"], "ADDED"),
+            ("A3", "On the way back to the door, teeth drop 132 pt out of the ceiling over x 192–432 once Nib is "
+                   "under their right end: a ceiling flyer is cut; dive under them, then climb to the door",
+             ["BackTeeth"], "ADDED"),
         ],
         "wrong": [
             ("one ground jump, no flap", ["jump 2", "wait 120"], []),
@@ -644,10 +687,20 @@ STAGES = [
             ("fly on at R1's height after its slide (its stub is in: no turn, out of the room)",
              taps(W5_R1HIGH, "wait 60"), ["R1"]),
             ("follow R1's lure at the end", taps(W5_R1LURE, "wait 60"), ["L1Turn", "R1", "CeilStub"]),
+            ("hug the ceiling back to the door", taps(W5_CEIL, "wait 60"), ["CeilTurn", "BackTeeth"]),
         ],
-        "why": "The full measured chain, with two more blocks that move away from the height Nib aims at.",
+        "why": "The full measured chain and the reference's softer flight after the first turn, with two more "
+               "blocks that move away from the height Nib aims at and ceiling teeth on the way home.",
         "decisions": [
             "Door condition (§B S5, established): the cover opens on the ceiling-stub turn at the end of the chain",
+            "D16 (owner-approved 2026-12-17): from the R3 turn (the first bumper turn of the life) the flight runs "
+            "in the second regime (gravity 2350, flap −494, fall cap 600 pt/s), as in every S5 life (§A4: plateaus "
+            "7,7,7,7 at 475.6, 513.4, 525.1 s); bot taps re-planned on it",
+            "A3 restores the difficulty the softer regime takes away: hugging the ceiling (easy with the capped "
+            "fall) is cut on the way home by teeth dropping 132 pt over x 192–432 (fired at Nib's left edge 408, "
+            "heading left, armed by the ceiling-stub turn); he dives under them and climbs ≈ 120 pt to the door",
+            "UNKNOWN (phone check, not performable from the video): whether a non-bumper turn also switches the "
+            "regime, and whether the S5 cap is 6 or 7 cap px per frame; one value (600 pt/s) is used, as in 012·2",
             "ENGINE GAP (D9, owner-approved 2026-12-17): a turn from BELOW (ceiling stub) is not a bumper case → the ceiling stub's bumper reaches "
             "29 pt under it (v_margin, 10 cap) and turns Nib while he overlaps it horizontally: same place and "
             "moment as measured",

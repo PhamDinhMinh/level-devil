@@ -74,8 +74,8 @@ draft are listed at the end of the checklist (owner decision at the Design Gate)
 | 012·1 | Rising Ledge | D3 | 7.0 | 3–8 | 5.67 | – | 3 | 2 | 5 |
 | 012·2 | Pillar Drop | D4 | 21.0 | 3–7 | 19.05 | – | 6 | 1 | 7 |
 | 012·3 | Closing Spikes | D5 | 16.0 | 2–5 | 14.72 | – | 6 | 2 | 5 |
-| 012·4 | Pillar Slalom | D4 | 14.0 | 3–6 | 13.08 | – | 4 | 2 | 4 |
-| 012·5 | Bumper Chain | D5 | 34.0 | 4–9 | 32.22 | – | 9 | 2 | 6 |
+| 012·4 | Pillar Slalom | D4 | 14.0 | 3–6 | 12.60 | – | 4 | 3 | 5 |
+| 012·5 | Bumper Chain | D5 | 34.0 | 4–9 | 32.22 | – | 9 | 3 | 7 |
 | 013·1 | Ceiling Hop | D4 | 11.0 | 3–8 | 6.93 | 11 | 4 | 2 | 6 |
 | 013·2 | Sliding Sky | D5 | 14.0 | 4–9 | 5.95 | 11 | 4 | 2 | 3 |
 | 013·3 | Elevator Door | D4 | 14.0 | 3–8 | 7.93 | 16 | 5 | 2 | 6 |
@@ -204,25 +204,26 @@ Why harder: Same closing room, slide and slowdown; the way back dips under a cei
 
 #### 012·4 · Pillar Slalom
 
-Why harder: Same slalom, door wrap and teeth; the way back has a moved gap and P7 bites on the way out.
+Why harder: Same slalom, door wrap and teeth, and the reference's softer flight after the turn; the way back has two moved gaps (P4, P1 with teeth where it was) and P7 bites on the way out.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
 | R1 | A comb of 7 pillars (ceiling to floor), one 96 pt gap each; pillars never turn Nib: he slides along a face | @terrain, P4Top, P4Foot, Flight | RETAINED |
 | R2 | Reaching P6 the door leaves the right ledge and comes up on the start ledge (0.34 s) | Door | RETAINED |
-| R3 | The right ledge's face turns him (contact); over or under it leaves the room | RightTurn, @stage.open_sides | RETAINED |
+| R3 | The right ledge's face turns him (contact); over or under it leaves the room; after that turn the flight runs in the second regime (softer fall, 600 pt/s cap) | RightTurn, @stage.open_sides, Flight | RETAINED |
 | R4 | 0.1 s after that turn 7 teeth (48 pt) come out of the pillars' right faces (P1 ×2, P2, P3, P5, P6 ×2) | T1Up, T1Down, T2Down, T3Up, T5Up, T6Up, T6Down | RETAINED |
 | A1 | The same turn shifts P4's gap up 48 pt: the way back is not the way out | P4Top, P4Foot | ADDED |
 | A2 | Two teeth come out of P7's left face beside its gap 0.1 s after the door goes | P7Up, P7Down | ADDED |
+| A3 | On the way back, as he leaves P3, P1's gap rises 48 pt (0.25 s) and two teeth come out of P1's right face where the gap was: climb to the new gap | P1Top, P1Foot, T1Mid | ADDED |
 
 #### 012·5 · Bumper Chain
 
-Why harder: The full measured chain, with two more blocks that move away from the height Nib aims at.
+Why harder: The full measured chain and the reference's softer flight after the first turn, with two more blocks that move away from the height Nib aims at and ceiling teeth on the way home.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
 | R1 | No floor; Nib starts on L3 (bottom left); the door is enclosed (shelf, cover, ceiling, edge) | @terrain, @spawn, @exit, Cover, Flight | RETAINED |
-| R2 | R3's stub (armed at spawn) turns him and retracts; L2's stub arms | R3Stub, R3Turn, L2Stub | RETAINED |
+| R2 | R3's stub (armed at spawn) turns him and retracts; L2's stub arms; after that turn the flight runs in the second regime (softer fall, 600 pt/s cap) | R3Stub, R3Turn, L2Stub, Flight | RETAINED |
 | R3 | Heading left, L2 jumps up 48 pt (any height) as his left edge passes x 237: at the old height he flies under it and out | L2, L2Stub | RETAINED |
 | R4 | L2's stub turns him and retracts; R1's stub arms | L2Turn, L2Stub, R1Stub | RETAINED |
 | R5 | Heading right high, R1 slides up 48 pt (0.33 s) and R2's stub arms; R1's stub retracts two frames into the slide (a bare face: R1 turns nobody) | R1, R1Stub, R2Stub | RETAINED |
@@ -232,6 +233,7 @@ Why harder: The full measured chain, with two more blocks that move away from th
 | R9 | Rising under the ceiling stub turns him; it retracts and the door's cover retracts up (137 pt/s); fly left onto the door shelf | CeilTurn, CeilStub, Cover | RETAINED |
 | A1 | R2 drops 48 pt as he heads for it (its stub with it) | R2, R2Stub | ADDED |
 | A2 | L1 jumps up 48 pt as he heads for it, like L2 (its stub with it) | L1, L1Stub | ADDED |
+| A3 | On the way back to the door, teeth drop 132 pt out of the ceiling over x 192–432 once Nib is under their right end: a ceiling flyer is cut; dive under them, then climb to the door | BackTeeth | ADDED |
 
 #### 013·1 · Ceiling Hop
 
@@ -553,18 +555,19 @@ Solution: `grounded · jump 2 · wait 18 · jump 2 · wait 21 · jump 2 · wait 
 
 #### 012·4 · Pillar Slalom
 
-Solution: `grounded · jump 2 · wait 1 · jump 2 · wait 1 · jump 2 · wait 1 · jump 2 · wait 1 · jump 2 · wait 19 · jump 2 · wait 21 · jump 2 · wait 43 · jump 2 · wait 21 · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 71 · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 16 · jump 2 · wait 25 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 32 · jump 2 · wait 16 · jump 2 · wait 21 · jump 2 · wait 31 · jump 2 · wait 10 · jump 2 · wait 21 · jump 2 · wait 52 · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 17 · jump 2 · wait 54 · jump 2 · wait 10 · jump 2 · wait 13 · jump 2 · wait 22 · jump 2 · clear 120`
+Solution: `grounded · jump 2 · wait 1 · jump 2 · wait 1 · jump 2 · wait 1 · jump 2 · wait 1 · jump 2 · wait 19 · jump 2 · wait 21 · jump 2 · wait 43 · jump 2 · wait 21 · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 71 · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 16 · jump 2 · wait 25 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 32 · jump 2 · jump 2 · wait 18 · jump 2 · wait 18 · jump 2 · wait 22 · jump 2 · wait 2 · jump 2 · wait 20 · jump 2 · wait 45 · jump 2 · wait 5 · jump 2 · wait 9 · jump 2 · wait 1 · jump 2 · jump 2 · jump 2 · jump 2 · jump 2 · jump 2 · jump 2 · jump 2 · jump 2 · jump 2 · jump 2 · jump 2 · jump 2 · wait 1 · jump 2 · wait 43 · jump 2 · wait 17 · jump 2 · wait 3 · jump 2 · jump 2 · jump 2 · jump 2 · wait 1 · jump 2 · wait 18 · jump 2 · wait 2 · jump 2 · wait 24 · jump 2 · clear 120`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
 | fly on over the right ledge | Door |
 | push P7's left face after the door goes | Door, P7Down |
 | push P6's toothed face on the way back | RightTurn, T6Down |
+| fly back into P1's old gap: the teeth where it was | RightTurn, P1Foot, T1Mid |
 | one ground jump, no flap | – |
 
 #### 012·5 · Bumper Chain
 
-Solution: `grounded · jump 2 · wait 16 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 10 · jump 2 · wait 15 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 28 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 15 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 10 · jump 2 · wait 17 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · wait 13 · jump 2 · clear 120`
+Solution: `grounded · jump 2 · wait 16 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 12 · jump 2 · jump 2 · wait 16 · jump 2 · wait 24 · jump 2 · wait 23 · jump 2 · wait 24 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 24 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 16 · jump 2 · wait 15 · jump 2 · wait 23 · jump 2 · wait 24 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 24 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 33 · jump 2 · wait 23 · jump 2 · wait 20 · jump 2 · wait 9 · jump 2 · wait 13 · jump 2 · wait 19 · jump 2 · wait 24 · jump 2 · wait 24 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 24 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 24 · jump 2 · wait 23 · jump 2 · wait 16 · jump 2 · wait 6 · jump 2 · wait 11 · jump 2 · wait 14 · jump 2 · wait 3 · jump 2 · wait 7 · jump 2 · wait 5 · jump 2 · wait 7 · jump 2 · wait 3 · jump 2 · wait 7 · jump 2 · wait 5 · jump 2 · wait 7 · jump 2 · wait 3 · jump 2 · wait 7 · jump 2 · wait 5 · jump 2 · wait 7 · jump 2 · wait 3 · jump 2 · wait 7 · jump 2 · wait 5 · jump 2 · wait 7 · jump 2 · wait 3 · jump 2 · wait 7 · jump 2 · wait 5 · jump 2 · wait 7 · jump 2 · wait 3 · jump 2 · wait 7 · jump 2 · wait 5 · jump 2 · wait 7 · jump 2 · wait 3 · jump 2 · wait 7 · jump 2 · wait 5 · jump 2 · wait 7 · jump 2 · wait 3 · jump 2 · wait 21 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 34 · jump 2 · wait 23 · jump 2 · wait 23 · jump 2 · wait 24 · jump 2 · wait 19 · jump 2 · wait 3 · jump 2 · jump 2 · jump 2 · jump 2 · jump 2 · jump 2 · wait 17 · jump 2 · clear 120`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
@@ -574,6 +577,7 @@ Solution: `grounded · jump 2 · wait 16 · jump 2 · wait 21 · jump 2 · wait 
 | stay at L1's old height | R2Turn, L1 |
 | fly on at R1's height after its slide (its stub is in: no turn, out of the room) | R1 |
 | follow R1's lure at the end | L1Turn, R1, CeilStub |
+| hug the ceiling back to the door | CeilTurn, BackTeeth |
 
 #### 013·1 · Ceiling Hop
 
@@ -769,7 +773,7 @@ Solution: `hop · dir l · to 10 · wait 4 · to 936 · dir 0 · hop · hop · d
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-17T11:29:43 · Godot 4.7.2-stable (official) · 457 tests · 13051 checks · 0 failed · 1 skipped · 229.0 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-17T14:14:20 · Godot 4.7.2-stable (official) · 457 tests · 13078 checks · 0 failed · 1 skipped · 226.9 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 
@@ -984,6 +988,17 @@ the owner: D16 second flight regime applied in 012·2 only (012·4 / 012·5 keep
 estimates the L013 stages ≈ 2 tiers above their declared tier (warning only); 012·3 A1 `WalkTeeth` replaced by
 `CeilSpur` (no right walk any more under the reference flight rule); 014·3 door moved to x 1224 and Btn4 8 pt left to
 keep the saw race with the reference timing. The owner should play the reworked stages (bots are no proof).
+
+**D16 completed 2026-12-17 (owner-approved follow-up).** The second flight regime now also runs in 012·4 and 012·5
+from the first bumper turn of the life (right-ledge turn / R3 turn; same values as 012·2; evidence
+[batch03_l12_measured.md](research/batch03_l12_measured.md) §A4: every S2, S4 and S5 life is uncapped before its
+first bumper turn and capped after it). New rows win back what the softer regime gives away: 012·4 A3 (P1's gap rises
+48 pt as Nib leaves P3 on the way back, teeth where the gap was; wrong route "fly back into P1's old gap") and 012·5
+A3 (ceiling teeth drop 132 pt over x 192–432 on the way home; wrong route "hug the ceiling back"). Bot taps re-planned;
+re-planned tap windows at the A3 moves 10–15 f (012·4) and 14–19 f (012·5), above the D4 / D5 floors. Full regression
+GREEN (457 tests, 0 failed), then `qa_scope level 12` GREEN after the last fix (T1Mid `reveal_on_fire`: it sits in
+the open gap at rest, VTC); `1-10 --check` clean, L012 probe bypass 0. Still UNKNOWN: whether a non-bumper turn
+switches the regime; the per-stage cap (6 or 7 cap px per frame).
 
 ### Order to close the gate
 

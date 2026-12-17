@@ -878,7 +878,7 @@
    "id": "012·4",
    "title": "Pillar Slalom",
    "tier": "D4",
-   "line": "R1 a comb of 7 pillars (ceiling to floor), one 96 pt gap each; pillars never turn Nib: he slides along a face · R2 reaching P6 the door leaves the right ledge and comes up on the start ledge (0.34 s) · R3 the right ledge's face turns him (contact); over or under it leaves the room · R4 0.1 s after that turn 7 teeth (48 pt) come out of the pillars' right faces (P1 ×2, P2, P3, P5, P6 ×2) · A1 the same turn shifts P4's gap up 48 pt: the way back is not the way out · A2 two teeth come out of P7's left face beside its gap 0.1 s after the door goes",
+   "line": "R1 a comb of 7 pillars (ceiling to floor), one 96 pt gap each; pillars never turn Nib: he slides along a face · R2 reaching P6 the door leaves the right ledge and comes up on the start ledge (0.34 s) · R3 the right ledge's face turns him (contact); over or under it leaves the room; after that turn the flight runs in the second regime (softer fall, 600 pt/s cap) · R4 0.1 s after that turn 7 teeth (48 pt) come out of the pillars' right faces (P1 ×2, P2, P3, P5, P6 ×2) · A1 the same turn shifts P4's gap up 48 pt: the way back is not the way out · A2 two teeth come out of P7's left face beside its gap 0.1 s after the door goes · A3 on the way back, as he leaves P3, P1's gap rises 48 pt (0.25 s) and two teeth come out of P1's right face where the gap was: climb to the new gap",
    "stage": 4,
    "base": {
     "terrain": [
@@ -921,26 +921,6 @@
       "bot": false,
       "n": "Terrain",
       "k": "ted65c6c"
-     },
-     {
-      "x": 240.0,
-      "y": 48.0,
-      "w": 48.0,
-      "h": 216.0,
-      "top": true,
-      "bot": false,
-      "n": "Terrain",
-      "k": "teaa3de9"
-     },
-     {
-      "x": 240.0,
-      "y": 360.0,
-      "w": 48.0,
-      "h": 440.0,
-      "top": true,
-      "bot": false,
-      "n": "Terrain",
-      "k": "te20bd40"
      },
      {
       "x": 384.0,
@@ -1061,6 +1041,26 @@
       "bot": false,
       "n": "P4Foot",
       "k": "teeebd3b"
+     },
+     {
+      "x": 240.0,
+      "y": 48.0,
+      "w": 48.0,
+      "h": 216.0,
+      "top": true,
+      "bot": false,
+      "n": "P1Top",
+      "k": "te4ea9a1"
+     },
+     {
+      "x": 240.0,
+      "y": 360.0,
+      "w": 48.0,
+      "h": 440.0,
+      "top": true,
+      "bot": false,
+      "n": "P1Foot",
+      "k": "te46d045"
      }
     ],
     "spikes": [],
@@ -1096,49 +1096,7 @@
     },
     {
      "name": "Triggered view",
-     "cap": "2 · 5.65 s (frame 339): fired R2 Door, A2 P7Up, A2 P7Down",
-     "rm": [
-      "do16fbc0"
-     ],
-     "add": {
-      "spikes": [
-       {
-        "d": "l",
-        "k": "sp1ae314",
-        "n": 2,
-        "x": 1092.0,
-        "y": 408.0,
-        "nm": "P7Down"
-       },
-       {
-        "d": "l",
-        "k": "sp2532f6",
-        "n": 2,
-        "x": 1092.0,
-        "y": 264.0,
-        "nm": "P7Up"
-       }
-      ],
-      "doors": [
-       {
-        "fake": false,
-        "k": "dof81a78",
-        "open": false,
-        "x": 84.0,
-        "y": 384.0,
-        "n": "Door"
-       }
-      ]
-     },
-     "nib": {
-      "p": "fall",
-      "x": 1007.5,
-      "y": 406.0
-     }
-    },
-    {
-     "name": "Late view",
-     "cap": "3 · 6.98 s (frame 419): fired R3 RightTurn, R1/A1 P4Top, R1/A1 P4Foot, R4 T1Up, R4 T1Down, R4 T2Down, R4 T3Up, R4 T5Up, R4 T6Up, R4 T6Down",
+     "cap": "2 · 6.98 s (frame 419): fired R2 Door, A2 P7Up, A2 P7Down, R3 RightTurn, R1/A1 P4Top, R1/A1 P4Foot, R4 T1Up, R4 T1Down, R4 T2Down, R4 T3Up, R4 T5Up, R4 T6Up, R4 T6Down",
      "rm": [
       "do16fbc0",
       "tec0b482",
@@ -1256,13 +1214,180 @@
       "fl": true,
       "p": "jump",
       "x": 1110.5,
-      "y": 362.0
+      "y": 377.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 10.53 s (frame 632): fired A3 P1Top, A3 P1Foot, A3 T1Mid",
+     "rm": [
+      "do16fbc0",
+      "te46d045",
+      "te4ea9a1",
+      "tec0b482",
+      "teeebd3b"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 672.0,
+        "y": 0.0,
+        "w": 48.0,
+        "h": 408.0,
+        "top": true,
+        "bot": false,
+        "n": "P4Top",
+        "k": "te4e08a1"
+       },
+       {
+        "x": 672.0,
+        "y": 504.0,
+        "w": 48.0,
+        "h": 248.0,
+        "top": true,
+        "bot": false,
+        "n": "P4Foot",
+        "k": "ted23d64"
+       },
+       {
+        "x": 240.0,
+        "y": 0.0,
+        "w": 48.0,
+        "h": 216.0,
+        "top": true,
+        "bot": false,
+        "n": "P1Top",
+        "k": "te844958"
+       },
+       {
+        "x": 240.0,
+        "y": 312.0,
+        "w": 48.0,
+        "h": 440.0,
+        "top": true,
+        "bot": false,
+        "n": "P1Foot",
+        "k": "te8911a5"
+       }
+      ],
+      "spikes": [
+       {
+        "d": "l",
+        "k": "sp1ae314",
+        "n": 2,
+        "x": 1092.0,
+        "y": 408.0,
+        "nm": "P7Down"
+       },
+       {
+        "d": "l",
+        "k": "sp2532f6",
+        "n": 2,
+        "x": 1092.0,
+        "y": 264.0,
+        "nm": "P7Up"
+       },
+       {
+        "d": "r",
+        "k": "sp595dc7",
+        "n": 2,
+        "x": 288.0,
+        "y": 408.0,
+        "nm": "T1Down"
+       },
+       {
+        "d": "r",
+        "k": "sp048f54",
+        "n": 2,
+        "x": 288.0,
+        "y": 312.0,
+        "nm": "T1Mid"
+       },
+       {
+        "d": "r",
+        "k": "sp93e9a1",
+        "n": 2,
+        "x": 288.0,
+        "y": 168.0,
+        "nm": "T1Up"
+       },
+       {
+        "d": "r",
+        "k": "sp69a036",
+        "n": 2,
+        "x": 432.0,
+        "y": 504.0,
+        "nm": "T2Down"
+       },
+       {
+        "d": "r",
+        "k": "spdc3645",
+        "n": 2,
+        "x": 576.0,
+        "y": 72.0,
+        "nm": "T3Up"
+       },
+       {
+        "d": "r",
+        "k": "sp143da6",
+        "n": 2,
+        "x": 864.0,
+        "y": 168.0,
+        "nm": "T5Up"
+       },
+       {
+        "d": "r",
+        "k": "sp24ed08",
+        "n": 2,
+        "x": 1008.0,
+        "y": 456.0,
+        "nm": "T6Down"
+       },
+       {
+        "d": "r",
+        "k": "spafeb8f",
+        "n": 2,
+        "x": 1008.0,
+        "y": 216.0,
+        "nm": "T6Up"
+       }
+      ],
+      "doors": [
+       {
+        "fake": false,
+        "k": "dof81a78",
+        "open": false,
+        "x": 84.0,
+        "y": 384.0,
+        "n": "Door"
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "jump",
+      "x": 437.5,
+      "y": 439.0
      }
     }
    ],
    "dev": {
     "on": 1,
     "zones": [
+     {
+      "x": 480.0,
+      "y": 48.0,
+      "w": 24.0,
+      "h": 672.0,
+      "t": "A3 P1Top"
+     },
+     {
+      "x": 480.0,
+      "y": 48.0,
+      "w": 24.0,
+      "h": 672.0,
+      "t": "A3 P1Foot"
+     },
      {
       "x": 936.0,
       "y": 48.0,
@@ -1273,8 +1398,8 @@
     ],
     "sol": [
      {
-      "g": "M30.5 352 L43.5 354.5 L56.5 352 L69.5 337.5 L82 313 L95 301.5 L108 303.5 L121 319 L134 330 L147 302 L160 287.5 L173 286.5 L185.5 298 L198.5 323.5 L211.5 324 L224.5 299.5 L237.5 288 L250.5 290 L263.5 305.5 L276 334 L289 340 L302 340.5 L315 347 L328 367 L341 400 L354 424.5 L367 396.5 L379.5 382 L392.5 380.5 L405.5 392.5 L418.5 418 L431.5 418 L444.5 393.5 L457.5 382.5 L470 364.5 L483 340 L496 329 L509 311 L516 286.5 L516 275 L516 257.5 L522.5 233 L535.5 221.5 L548.5 223.5 L561 239 L574 244 L587 244 L600 248 L613 264.5 L626 294.5 L639 337.5 L651.5 393.5 L660 463 L669.5 532 L682.5 532 L695.5 532 L708.5 532 L721.5 532 L734.5 523 L747 496 L760 481.5 L773 471 L786 443 L799 428.5 L804 417.5 L804 389.5 L804 375 L804 363.5 L804 336 L817 321.5 L830 320 L842.5 332 L855.5 312.5 L868.5 291.5 L881.5 283.5 L894.5 288.5 L907.5 307 L920.5 339 L933.5 384 L946 353 L959 335 L972 330.5 L985 339 L998 361 L1011 377 L1024 349 L1036.5 334.5 L1049.5 333.5 L1062.5 345.5 L1075.5 370.5 L1088.5 371 L1101.5 346.5 L1114.5 335 L1127.5 337 L1140 352.5 L1153 381 L1166 388 L1179 394.5 L1184.5 414.5 L1172 383.5 L1159 365.5 L1146 361 L1133 369.5 L1120 361.5 L1107 337 L1094 329 L1081 340.5 L1068.5 365.5 L1055.5 403.5 L1042.5 390.5 L1029.5 369 L1016.5 361.5 L1003.5 366.5 L990.5 385 L978 388 L965 388 L952 388 L939 371.5 L926 347.5 L913 336.5 L900 319 L887 294.5 L874.5 283.5 L861.5 285.5 L848.5 300.5 L835.5 329 L822.5 313.5 L809.5 292.5 L796.5 284.5 L784 290 L771 308.5 L758 340 L745 385.5 L732 443.5 L719 484 L706 484 L693 484 L680.5 484 L667.5 484 L654.5 475.5 L641.5 448 L628.5 434 L615.5 423 L602.5 395.5 L590 381 L588 369.5 L588 342 L588 327.5 L588 316 L588 288 L588 273.5 L588 262.5 L585 234.5 L572 220 L559 219 L546 230.5 L533 224.5 L520 200 L507 188.5 L494.5 190.5 L481.5 206 L468.5 234.5 L455.5 276 L444 331 L441 399.5 L428 436 L415 436 L402 436 L389 436 L376 436 L363 419.5 L350.5 395.5 L337.5 384.5 L324.5 367 L311.5 342.5 L298.5 331.5 L285.5 333.5 L272.5 311.5 L260 290 L247 282 L234 287.5 L221 306 L208 338 L195 323.5 L182 302 L169 294 L156.5 299.5 L143.5 318 L130.5 350 L117.5 364 L104.5 364",
-      "t": "solution (bot, 13.08 s)",
+      "g": "M30.5 352 L43.5 354.5 L56.5 352 L69.5 337.5 L82 313 L95 301.5 L108 303.5 L121 319 L134 330 L147 302 L160 287.5 L173 286.5 L185.5 298 L198.5 323.5 L211.5 324 L224.5 299.5 L237.5 288 L250.5 290 L263.5 305.5 L276 334 L289 340 L302 340.5 L315 347 L328 367 L341 400 L354 424.5 L367 396.5 L379.5 382 L392.5 380.5 L405.5 392.5 L418.5 418 L431.5 418 L444.5 393.5 L457.5 382.5 L470 364.5 L483 340 L496 329 L509 311 L516 286.5 L516 275 L516 257.5 L522.5 233 L535.5 221.5 L548.5 223.5 L561 239 L574 244 L587 244 L600 248 L613 264.5 L626 294.5 L639 337.5 L651.5 393.5 L660 463 L669.5 532 L682.5 532 L695.5 532 L708.5 532 L721.5 532 L734.5 523 L747 496 L760 481.5 L773 471 L786 443 L799 428.5 L804 417.5 L804 389.5 L804 375 L804 363.5 L804 336 L817 321.5 L830 320 L842.5 332 L855.5 312.5 L868.5 291.5 L881.5 283.5 L894.5 288.5 L907.5 307 L920.5 339 L933.5 384 L946 353 L959 335 L972 330.5 L985 339 L998 361 L1011 377 L1024 349 L1036.5 334.5 L1049.5 333.5 L1062.5 345.5 L1075.5 370.5 L1088.5 371 L1101.5 346.5 L1114.5 335 L1127.5 337 L1140 352.5 L1153 381 L1166 388 L1179 394.5 L1184.5 414.5 L1172 384 L1159 361.5 L1146 349.5 L1133 348 L1120 356.5 L1107 350 L1094 328 L1081 334.5 L1068.5 351.5 L1055.5 379 L1042.5 381.5 L1029.5 359 L1016.5 347 L1003.5 345.5 L990.5 354 L978 373.5 L965 372 L952 344 L939 321.5 L926 309.5 L913 308 L900 317 L887 336 L874.5 308.5 L861.5 291 L848.5 284.5 L835.5 288 L822.5 302 L809.5 326.5 L796.5 341 L784 351.5 L771 372.5 L758 404 L745 443.5 L732 465.5 L719 440.5 L706 424.5 L693 434 L680.5 453.5 L667.5 438 L654.5 424.5 L641.5 394.5 L628.5 364 L615.5 334 L602.5 303.5 L590 273 L588 243.5 L575 218.5 L562 203.5 L549.5 199.5 L536.5 205.5 L523.5 222.5 L510.5 249.5 L497.5 286.5 L484.5 326.5 L471.5 366.5 L458.5 406.5 L446 446.5 L437.5 419 L424.5 401.5 L411.5 395 L399 398.5 L386 400 L373 376 L360 361.5 L347 331 L334 303 L321 283 L308.5 273.5 L295.5 274.5 L282.5 286 L269.5 269 L256.5 241 L243.5 234 L230.5 246 L217.5 268 L205 300.5 L192 340.5 L179 362.5 L166 337.5 L153 322.5 L140 318.5 L127 325 L114.5 341.5 L101.5 364",
+      "t": "solution (bot, 12.60 s)",
       "lx": 4.0,
       "ly": 274.0
      }
@@ -1293,19 +1418,24 @@
     ]
    },
    "notes": [
-    "Why harder: Same slalom, door wrap and teeth; the way back has a moved gap and P7 bites on the way out.",
+    "Why harder: Same slalom, door wrap and teeth, and the reference's softer flight after the turn; the way back has two moved gaps (P4, P1 with teeth where it was) and P7 bites on the way out.",
     "R1 RETAINED · A comb of 7 pillars (ceiling to floor), one 96 pt gap each; pillars never turn Nib: he slides along a face → @terrain, P4Top, P4Foot, Flight",
     "R2 RETAINED · Reaching P6 the door leaves the right ledge and comes up on the start ledge (0.34 s) → Door",
-    "R3 RETAINED · The right ledge's face turns him (contact); over or under it leaves the room → RightTurn, @stage.open_sides",
+    "R3 RETAINED · The right ledge's face turns him (contact); over or under it leaves the room; after that turn the flight runs in the second regime (softer fall, 600 pt/s cap) → RightTurn, @stage.open_sides, Flight",
     "R4 RETAINED · 0.1 s after that turn 7 teeth (48 pt) come out of the pillars' right faces (P1 ×2, P2, P3, P5, P6 ×2) → T1Up, T1Down, T2Down, T3Up, T5Up, T6Up, T6Down",
     "A1 ADDED · The same turn shifts P4's gap up 48 pt: the way back is not the way out → P4Top, P4Foot",
     "A2 ADDED · Two teeth come out of P7's left face beside its gap 0.1 s after the door goes → P7Up, P7Down",
-    "Fires on the solution run: R2 Door 5.25 s → A2 P7Up 5.35 s → A2 P7Down 5.35 s → R3 RightTurn 6.58 s → R1/A1 P4Top 6.68 s → R1/A1 P4Foot 6.68 s → R4 T1Up 6.68 s → R4 T1Down 6.68 s → R4 T2Down 6.68 s → R4 T3Up 6.68 s → R4 T5Up 6.68 s → R4 T6Up 6.68 s → R4 T6Down 6.68 s",
-    "Par 14 s · bot clear 13.08 s · deaths expected 3–6 · tier D4",
+    "A3 ADDED · On the way back, as he leaves P3, P1's gap rises 48 pt (0.25 s) and two teeth come out of P1's right face where the gap was: climb to the new gap → P1Top, P1Foot, T1Mid",
+    "Fires on the solution run: R2 Door 5.25 s → A2 P7Up 5.35 s → A2 P7Down 5.35 s → R3 RightTurn 6.58 s → R1/A1 P4Top 6.68 s → R1/A1 P4Foot 6.68 s → R4 T1Up 6.68 s → R4 T1Down 6.68 s → R4 T2Down 6.68 s → R4 T3Up 6.68 s → R4 T5Up 6.68 s → R4 T6Up 6.68 s → R4 T6Down 6.68 s → A3 P1Top 10.13 s → A3 P1Foot 10.13 s → A3 T1Mid 10.38 s",
+    "Par 14 s · bot clear 12.60 s · deaths expected 3–6 · tier D4",
     "Wrong (must die, suite 19): fly on over the right ledge",
     "Wrong (must die, suite 19): push P7's left face after the door goes",
     "Wrong (must die, suite 19): push P6's toothed face on the way back",
+    "Wrong (must die, suite 19): fly back into P1's old gap: the teeth where it was",
     "Wrong (must die, suite 19): one ground jump, no flap",
+    "Decision: D16 (owner-approved 2026-12-17): from the right-ledge turn (the first bumper turn of the life) the flight runs in the second regime (gravity 2350, flap −494, fall cap 600 pt/s), as in every S4 life (§A4: falls capped at 6 cap px per frame after the turn, 369.3–374.9 s); bot taps re-planned on it",
+    "Decision: A3 restores the difficulty the softer regime takes away: P1's gap rises 48 pt (line at Nib's left edge 504, just out of P3) and two teeth fill the old gap's lower half on P1's right face 0.25 s later; the new gap 216–312 has teeth on both lips (T1Up, T1Mid); a flyer at the old height dies (wrong route)",
+    "Decision: UNKNOWN (phone check): the S4 cap is 6 cap px per frame where S2 / S5 show 7; one value (600 pt/s, 7 cap) is used, as in 012·2. Whether a pillar contact (not a bumper) also switches the regime is UNKNOWN: only the bumper turn switches here",
     "Decision: UNKNOWN (deferred, owner-approved 2026-12-17) 012-14: the wrap trigger is an x line 24 pt before P6 (touching P6 unproven); hardest reading kept",
     "Decision: D9 (owner-approved 2026-12-17): the wrap drawn as a dip and the fixed bot tap schedules are accepted engine approximations",
     "Decision: Spawn by the wall (x 24): the door's landing spot (x 84) is ≥ 2 tiles away (validator EXIT_TOO_CLOSE)",
@@ -1319,7 +1449,7 @@
    "id": "012·5",
    "title": "Bumper Chain",
    "tier": "D5",
-   "line": "R1 no floor; Nib starts on L3 (bottom left); the door is enclosed (shelf, cover, ceiling, edge) · R2 r3's stub (armed at spawn) turns him and retracts; L2's stub arms · R3 heading left, L2 jumps up 48 pt (any height) as his left edge passes x 237: at the old height he flies under it and out · R4 l2's stub turns him and retracts; R1's stub arms · R5 heading right high, R1 slides up 48 pt (0.33 s) and R2's stub arms; R1's stub retracts two frames into the slide (a bare face: R1 turns nobody) · R6 r2's stub turns him and retracts; L1's stub arms · R7 l1's stub turns him and retracts; R1's stub comes back out with that turn (a lure) · R8 3.4 s after the L1 turn R1 runs out of the room (0.17 s) and a stub appears under the ceiling · R9 rising under the ceiling stub turns him; it retracts and the door's cover retracts up (137 pt/s); fly left onto the door shelf · A1 r2 drops 48 pt as he heads for it (its stub with it) · A2 l1 jumps up 48 pt as he heads for it, like L2 (its stub with it)",
+   "line": "R1 no floor; Nib starts on L3 (bottom left); the door is enclosed (shelf, cover, ceiling, edge) · R2 r3's stub (armed at spawn) turns him and retracts; L2's stub arms; after that turn the flight runs in the second regime (softer fall, 600 pt/s cap) · R3 heading left, L2 jumps up 48 pt (any height) as his left edge passes x 237: at the old height he flies under it and out · R4 l2's stub turns him and retracts; R1's stub arms · R5 heading right high, R1 slides up 48 pt (0.33 s) and R2's stub arms; R1's stub retracts two frames into the slide (a bare face: R1 turns nobody) · R6 r2's stub turns him and retracts; L1's stub arms · R7 l1's stub turns him and retracts; R1's stub comes back out with that turn (a lure) · R8 3.4 s after the L1 turn R1 runs out of the room (0.17 s) and a stub appears under the ceiling · R9 rising under the ceiling stub turns him; it retracts and the door's cover retracts up (137 pt/s); fly left onto the door shelf · A1 r2 drops 48 pt as he heads for it (its stub with it) · A2 l1 jumps up 48 pt as he heads for it, like L2 (its stub with it) · A3 on the way back to the door, teeth drop 132 pt out of the ceiling over x 192–432 once Nib is under their right end: a ceiling flyer is cut; dive under them, then climb to the door",
    "stage": 5,
    "base": {
     "terrain": [
@@ -1457,7 +1587,7 @@
     },
     {
      "name": "Triggered view",
-     "cap": "2 · 17.27 s (frame 1036): fired R2 R3Stub, R2 R3Turn, R2/R3/R4 L2Stub, R3 L2, R4 L2Turn, R4/R5/R7/R8 R1Stub, R5/R8 R1, R5/R6/A1 R2Stub, A1 R2",
+     "cap": "2 · 17.82 s (frame 1069): fired R2 R3Stub, R2 R3Turn, R2/R3/R4 L2Stub, R3 L2, R4 L2Turn, R4/R5/R7/R8 R1Stub, R5/R8 R1, R5/R6/A1 R2Stub, A1 R2, R6 R2Turn, R6/R7/A2 L1Stub",
      "rm": [
       "te7537f1",
       "te7abd69",
@@ -1497,26 +1627,27 @@
         "k": "te4e4b94"
        },
        {
-        "x": 1236.0,
-        "y": 372.0,
+        "x": 48.0,
+        "y": 276.0,
         "w": 12.0,
         "h": 24.0,
         "top": true,
         "bot": false,
-        "n": "R2Stub",
-        "k": "te391010"
+        "n": "L1Stub",
+        "k": "te2d327f"
        }
       ]
      },
      "nib": {
+      "fl": true,
       "p": "fall",
-      "x": 1168.5,
-      "y": 420.5
+      "x": 1120.0,
+      "y": 310.0
      }
     },
     {
      "name": "Late view",
-     "cap": "3 · 27.73 s (frame 1664): fired R6 R2Turn, R6/R7/A2 L1Stub, A2 L1, R7 L1Turn, R8/R9 CeilStub, R1/R9 Cover, R9 CeilTurn",
+     "cap": "3 · 30.35 s (frame 1821): fired A2 L1, R7 L1Turn, R8/R9 CeilStub, R1/R9 Cover, R9 CeilTurn, A3 BackTeeth",
      "rm": [
       "te693bf3",
       "te7537f1",
@@ -1527,16 +1658,6 @@
      ],
      "add": {
       "terrain": [
-       {
-        "x": 48.0,
-        "y": -6.9,
-        "w": 48.0,
-        "h": 144.0,
-        "top": true,
-        "bot": false,
-        "n": "Cover",
-        "k": "tec95d42"
-       },
        {
         "x": 0.0,
         "y": 360.0,
@@ -1567,13 +1688,23 @@
         "n": "L1",
         "k": "te0bf0e2"
        }
+      ],
+      "spikes": [
+       {
+        "d": "d",
+        "k": "spa3f3a2",
+        "n": 10,
+        "x": 192.0,
+        "y": 180.0,
+        "nm": "BackTeeth"
+       }
       ]
      },
      "nib": {
       "fl": true,
       "p": "fall",
-      "x": 845.5,
-      "y": 86.5
+      "x": 337.5,
+      "y": 313.5
      }
     }
    ],
@@ -1677,11 +1808,18 @@
       "w": 90.0,
       "h": 47.0,
       "t": "R8/R9 CeilStub"
+     },
+     {
+      "x": 384.0,
+      "y": 48.0,
+      "w": 24.0,
+      "h": 672.0,
+      "t": "A3 BackTeeth"
      }
     ],
     "sol": [
      {
-      "g": "M30.5 539 L43.5 515 L56.5 504.5 L69.5 507 L82 522.5 L95 491.5 L108 473.5 L121 469 L134 477.5 L147 499.5 L160 515.5 L173 488 L185.5 473 L198.5 472 L211.5 484 L224.5 509 L237.5 509.5 L250.5 485 L263.5 473.5 L276 475.5 L289 491 L302 519.5 L315 504 L328 483 L341 475 L354 480 L367 498.5 L379.5 512.5 L392.5 484.5 L405.5 470 L418.5 468.5 L431.5 480.5 L444.5 506 L457.5 506 L470 481.5 L483 470.5 L496 472.5 L509 487.5 L522 516 L535 500.5 L548 479.5 L561 471.5 L573.5 477 L586.5 495.5 L599.5 527.5 L612.5 496 L625.5 478.5 L638.5 473.5 L651.5 482.5 L664 504 L677 503 L690 478.5 L703 467 L716 469 L729 484.5 L742 513 L755 497.5 L767.5 476.5 L780.5 468.5 L793.5 473.5 L806.5 492 L819.5 524 L832.5 493 L845.5 475 L858 470.5 L871 479 L884 501 L897 517 L910 489 L923 474.5 L936 473.5 L949 485.5 L961.5 510.5 L974.5 511 L987.5 486.5 L1000.5 475 L1013.5 477 L1026.5 492.5 L1039.5 521 L1052 489.5 L1065 472 L1078 467 L1091 476 L1104 497.5 L1117 513.5 L1130 486 L1143 471.5 L1155.5 470 L1168.5 482 L1181.5 507 L1194.5 507.5 L1188 483 L1175 472 L1162 454 L1149 429.5 L1136.5 418 L1123.5 400.5 L1110.5 376 L1097.5 364.5 L1084.5 366.5 L1071.5 382 L1058.5 410.5 L1046 379 L1033 361.5 L1020 356.5 L1007 365.5 L994 387 L981 403.5 L968 375.5 L955 361 L942.5 359.5 L929.5 371.5 L916.5 396.5 L903.5 397 L890.5 372.5 L877.5 361.5 L864.5 363.5 L852 378.5 L839 407 L826 391.5 L813 370.5 L800 362.5 L787 368 L774 386.5 L761 418 L748.5 387 L735.5 369.5 L722.5 364.5 L709.5 373.5 L696.5 395 L683.5 394 L670.5 369.5 L658 358 L645 360 L632 375.5 L619 404 L606 388.5 L593 367.5 L580 359.5 L567 364.5 L554.5 383 L541.5 415 L528.5 384 L515.5 366 L502.5 361.5 L489.5 370 L476.5 392 L464 408 L451 380 L438 365.5 L425 364.5 L412 376 L399 401.5 L386 401.5 L373 377.5 L360.5 366 L347.5 368 L334.5 383.5 L321.5 411.5 L308.5 380.5 L295.5 363 L282.5 358 L270 367 L257 388.5 L244 404.5 L231 377 L218 362.5 L205 361 L192 373 L179 398 L166.5 398.5 L153.5 374 L140.5 363 L127.5 365 L114.5 380 L101.5 408.5 L108 393 L121 372 L134 364 L147 339.5 L160 318.5 L173 310.5 L185.5 315.5 L198.5 306 L211.5 281.5 L224.5 270.5 L237.5 272.5 L250.5 287.5 L263.5 316 L276 300.5 L289 279.5 L302 271.5 L315 277 L328 295.5 L341 327.5 L354 296 L367 278.5 L379.5 273.5 L392.5 282.5 L405.5 304 L418.5 303 L431.5 278.5 L444.5 267 L457.5 269 L470 284.5 L483 313 L496 297.5 L509 276.5 L522 268.5 L535 273.5 L548 292 L561 324 L573.5 293 L586.5 275 L599.5 270.5 L612.5 279 L625.5 301 L638.5 317 L651.5 289 L664 274.5 L677 273.5 L690 285.5 L703 310.5 L716 311 L729 286.5 L742 275 L755 277 L767.5 292.5 L780.5 321 L793.5 289.5 L806.5 272 L819.5 267 L832.5 276 L845.5 297.5 L858 314 L871 286 L884 271.5 L897 270 L910 282 L923 307 L936 307.5 L949 283 L961.5 272 L974.5 274 L987.5 289 L1000.5 317.5 L1013.5 359.5 L1026.5 414.5 L1039.5 383 L1052 365.5 L1065 360.5 L1078 369.5 L1091 391 L1104 407 L1117 379.5 L1130 365 L1143 363.5 L1155.5 375.5 L1168.5 400.5 L1181.5 401 L1194.5 376.5 L1188 365.5 L1175 347.5 L1162 323 L1149 311.5 L1136.5 294 L1123.5 269.5 L1110.5 258 L1097.5 260 L1084.5 261 L1071.5 233.5 L1058.5 219 L1046 217.5 L1033 229.5 L1020 254.5 L1007 255 L994 230.5 L981 219.5 L968 221.5 L955 236.5 L942.5 265 L929.5 249.5 L916.5 228.5 L903.5 220.5 L890.5 226 L877.5 244.5 L864.5 276 L852 245 L839 227 L826 222.5 L813 231 L800 253 L787 269 L774 241.5 L761 227 L748.5 225.5 L735.5 237.5 L722.5 262.5 L709.5 246.5 L696.5 225 L683.5 217.5 L670.5 222.5 L658 241 L645 273 L632 242 L619 224 L606 219.5 L593 228 L580 250 L567 266 L554.5 238 L541.5 223.5 L528.5 222.5 L515.5 234 L502.5 259.5 L489.5 259.5 L476.5 235 L464 224 L451 226 L438 241 L425 269.5 L412 254.5 L399 233 L386 225 L373 230.5 L360.5 249 L347.5 262.5 L334.5 235 L321.5 220.5 L308.5 219 L295.5 231 L282.5 256 L270 256.5 L257 232 L244 220.5 L231 222.5 L218 238 L205 266.5 L192 251 L179 230 L166.5 222 L153.5 227.5 L140.5 246 L127.5 277.5 L114.5 246.5 L101.5 228.5 L108 224 L121 193 L134 175 L147 170.5 L160 139.5 L173 121.5 L185.5 117 L198.5 85.5 L211.5 68 L224.5 66.5 L237.5 81.5 L250.5 92.5 L263.5 64.5 L276 69 L289 87.5 L302 84 L315 64 L328 72.5 L341 94 L354 76.5 L367 65 L379.5 76.5 L392.5 101.5 L405.5 70 L418.5 66.5 L431.5 81.5 L444.5 92.5 L457.5 64.5 L470 69 L483 87.5 L496 84 L509 64 L522 72.5 L535 94 L548 76.5 L561 65 L573.5 76.5 L586.5 101.5 L599.5 70 L612.5 66.5 L625.5 81.5 L638.5 92.5 L651.5 64.5 L664 69 L677 87.5 L690 84 L703 64 L716 72.5 L729 94 L742 76.5 L755 65 L767.5 76.5 L780.5 101.5 L793.5 70 L806.5 66.5 L819.5 81.5 L832.5 92.5 L845.5 64.5 L858 69 L871 87.5 L884 84 L897 64 L910 72.5 L923 94 L910 76.5 L897 65 L884 76.5 L871 101.5 L858 70 L845.5 66.5 L832.5 81.5 L819.5 92.5 L806.5 64.5 L793.5 69 L780.5 87.5 L767.5 84 L755 64 L742 72.5 L729 94 L716 76.5 L703 65 L690 76.5 L677 101.5 L664 70 L651.5 66.5 L638.5 81.5 L625.5 92.5 L612.5 64.5 L599.5 69 L586.5 87.5 L573.5 84 L561 64 L548 72.5 L535 94 L522 76.5 L509 65 L496 76.5 L483 101.5 L470 70 L457.5 66.5 L444.5 81.5 L431.5 92.5 L418.5 64.5 L405.5 69 L392.5 87.5 L379.5 84 L367 64 L354 72.5 L341 94 L328 76.5 L315 65 L302 76.5 L289 101.5 L276 70 L263.5 66.5 L250.5 81.5 L237.5 92.5 L224.5 64.5 L211.5 69 L198.5 87.5 L185.5 84 L173 64 L160 72.5 L147 94 L134 76.5 L121 65 L108 76.5 L95 101.5 L82 70 L69.5 66.5 L56.5 81.5 L43.5 109.5",
+      "g": "M30.5 539 L43.5 515 L56.5 504.5 L69.5 507 L82 522.5 L95 491.5 L108 473.5 L121 469 L134 477.5 L147 499.5 L160 515.5 L173 488 L185.5 473 L198.5 472 L211.5 484 L224.5 509 L237.5 509.5 L250.5 485 L263.5 473.5 L276 475.5 L289 491 L302 519.5 L315 504 L328 483 L341 475 L354 480 L367 498.5 L379.5 512.5 L392.5 484.5 L405.5 470 L418.5 468.5 L431.5 480.5 L444.5 506 L457.5 506 L470 481.5 L483 470.5 L496 472.5 L509 487.5 L522 516 L535 500.5 L548 479.5 L561 471.5 L573.5 477 L586.5 495.5 L599.5 527.5 L612.5 496 L625.5 478.5 L638.5 473.5 L651.5 482.5 L664 504 L677 503 L690 478.5 L703 467 L716 469 L729 484.5 L742 513 L755 497.5 L767.5 476.5 L780.5 468.5 L793.5 473.5 L806.5 492 L819.5 524 L832.5 493 L845.5 475 L858 470.5 L871 479 L884 501 L897 517 L910 489 L923 474.5 L936 473.5 L949 485.5 L961.5 510.5 L974.5 511 L987.5 486.5 L1000.5 475 L1013.5 477 L1026.5 492.5 L1039.5 521 L1052 489.5 L1065 472 L1078 467 L1091 476 L1104 497.5 L1117 513.5 L1130 486 L1143 471.5 L1155.5 470 L1168.5 482 L1181.5 507 L1194.5 507.5 L1188 482 L1175 467.5 L1162 463 L1149 433 L1136.5 410.5 L1123.5 398.5 L1110.5 396.5 L1097.5 405.5 L1084.5 378 L1071.5 360.5 L1058.5 354 L1046 357.5 L1033 371.5 L1020 396 L1007 397 L994 374.5 L981 362.5 L968 361 L955 369.5 L942.5 389 L929.5 402.5 L916.5 377.5 L903.5 362.5 L890.5 358.5 L877.5 364.5 L864.5 381.5 L852 408.5 L839 395 L826 375.5 L813 366 L800 367 L787 378.5 L774 400 L761 400 L748.5 377.5 L735.5 365.5 L722.5 364 L709.5 372.5 L696.5 392 L683.5 405.5 L670.5 380 L658 365.5 L645 361.5 L632 367.5 L619 384.5 L606 411.5 L593 383.5 L580 366.5 L567 359.5 L554.5 363 L541.5 377.5 L528.5 402 L515.5 403 L502.5 380.5 L489.5 368.5 L476.5 366.5 L464 375.5 L451 395 L438 408 L425 383 L412 368.5 L399 364 L386 370.5 L373 387 L360.5 414.5 L347.5 386.5 L334.5 369.5 L321.5 362.5 L308.5 366 L295.5 380 L282.5 404.5 L270 390.5 L257 371 L244 361.5 L231 362.5 L218 374 L205 395.5 L192 395.5 L179 373 L166.5 361 L153.5 359.5 L140.5 368 L127.5 387.5 L114.5 401 L101.5 375.5 L108 361 L121 357 L134 363 L147 344.5 L160 324.5 L173 315 L185.5 316 L198.5 305.5 L211.5 283 L224.5 271 L237.5 269.5 L250.5 278 L263.5 297.5 L276 311 L289 286 L302 271 L315 267 L328 273 L341 290 L354 317 L367 303.5 L379.5 283.5 L392.5 274.5 L405.5 275.5 L418.5 287 L431.5 308.5 L444.5 308.5 L457.5 286 L470 274 L483 272.5 L496 281 L509 300.5 L522 314 L535 288.5 L548 274 L561 270 L573.5 276 L586.5 292.5 L599.5 320 L612.5 292 L625.5 275 L638.5 268 L651.5 271.5 L664 286 L677 310.5 L690 311.5 L703 289 L716 276.5 L729 275 L742 284 L755 303.5 L767.5 316.5 L780.5 291.5 L793.5 277 L806.5 272.5 L819.5 279 L832.5 295.5 L845.5 323 L858 295 L871 278 L884 271 L897 274.5 L910 288.5 L923 313 L936 299 L949 279.5 L961.5 270 L974.5 271 L987.5 282.5 L1000.5 304 L1013.5 336.5 L1026.5 376.5 L1039.5 416.5 L1052 388.5 L1065 371.5 L1078 364.5 L1091 368 L1104 382 L1117 406.5 L1130 392.5 L1143 373 L1155.5 363.5 L1168.5 364.5 L1181.5 376 L1194.5 383.5 L1188 358.5 L1175 343.5 L1162 325 L1149 302.5 L1136.5 290.5 L1123.5 289 L1110.5 268.5 L1097.5 248.5 L1084.5 239 L1071.5 240 L1058.5 251.5 L1046 246 L1033 223.5 L1020 211.5 L1007 210 L994 218.5 L981 238 L968 267.5 L955 240 L942.5 223 L929.5 216 L916.5 219.5 L903.5 233.5 L890.5 258 L877.5 259 L864.5 236.5 L852 224.5 L839 223 L826 232 L813 251 L800 264.5 L787 239.5 L774 225 L761 220.5 L748.5 227 L735.5 243.5 L722.5 270.5 L709.5 243 L696.5 225.5 L683.5 219 L670.5 222.5 L658 236.5 L645 261 L632 247 L619 227 L606 217.5 L593 218.5 L580 230 L567 252 L554.5 267.5 L541.5 242.5 L528.5 227.5 L515.5 223.5 L502.5 229.5 L489.5 246.5 L476.5 273.5 L464 246 L451 228.5 L438 221.5 L425 225.5 L412 239.5 L399 264 L386 250 L373 230 L360.5 220.5 L347.5 221.5 L334.5 233 L321.5 255 L308.5 254.5 L295.5 232 L282.5 220 L270 218.5 L257 227.5 L244 246.5 L231 276.5 L218 248.5 L205 231.5 L192 224.5 L179 228 L166.5 242.5 L153.5 267 L140.5 253 L127.5 233 L114.5 223.5 L101.5 224.5 L121 199 L134 179 L147 154 L160 139.5 L173 135.5 L185.5 107.5 L198.5 90.5 L211.5 83.5 L224.5 87 L237.5 64 L250.5 66 L263.5 78 L276 72.5 L289 66 L302 66 L315 78 L328 72.5 L341 64 L354 70.5 L367 87.5 L379.5 64 L392.5 64 L405.5 70.5 L418.5 87.5 L431.5 64 L444.5 66 L457.5 78 L470 72.5 L483 66 L496 66 L509 78 L522 72.5 L535 64 L548 70.5 L561 87.5 L573.5 64 L586.5 64 L599.5 70.5 L612.5 87.5 L625.5 64 L638.5 66 L651.5 78 L664 72.5 L677 66 L690 66 L703 78 L716 72.5 L729 64 L742 70.5 L755 87.5 L767.5 64 L780.5 64 L793.5 70.5 L806.5 87.5 L819.5 64 L832.5 66 L845.5 78 L858 72.5 L871 66 L884 66 L897 78 L910 72.5 L923 64 L910 70.5 L897 87.5 L884 115 L871 152.5 L858 192.5 L845.5 197 L832.5 175 L819.5 162.5 L806.5 161 L793.5 170 L780.5 189 L767.5 202.5 L755 177.5 L742 163 L729 158.5 L716 165 L703 181.5 L690 208.5 L677 181 L664 163.5 L651.5 157 L638.5 160.5 L625.5 174.5 L612.5 199 L599.5 185 L586.5 165 L573.5 156 L561 157 L548 168.5 L535 190 L522 222.5 L509 262 L496 302 L483 290.5 L470 270.5 L457.5 261 L444.5 262 L431.5 273.5 L418.5 295.5 L405.5 295 L392.5 273 L379.5 260.5 L367 259 L354 268 L341 287 L328 300.5 L315 275.5 L302 261 L289 256.5 L276 263 L263.5 279.5 L250.5 306.5 L237.5 293.5 L224.5 273.5 L211.5 264 L198.5 265 L185.5 276.5 L173 271 L160 245.5 L147 215 L134 184.5 L121 155.5 L108 135.5 L95 126.5 L82 127.5 L69.5 139 L56.5 111 L43.5 94",
       "t": "solution (bot, 32.22 s)",
       "lx": 4.0,
       "ly": 466.0
@@ -1701,9 +1839,9 @@
     ]
    },
    "notes": [
-    "Why harder: The full measured chain, with two more blocks that move away from the height Nib aims at.",
+    "Why harder: The full measured chain and the reference's softer flight after the first turn, with two more blocks that move away from the height Nib aims at and ceiling teeth on the way home.",
     "R1 RETAINED · No floor; Nib starts on L3 (bottom left); the door is enclosed (shelf, cover, ceiling, edge) → @terrain, @spawn, @exit, Cover, Flight",
-    "R2 RETAINED · R3's stub (armed at spawn) turns him and retracts; L2's stub arms → R3Stub, R3Turn, L2Stub",
+    "R2 RETAINED · R3's stub (armed at spawn) turns him and retracts; L2's stub arms; after that turn the flight runs in the second regime (softer fall, 600 pt/s cap) → R3Stub, R3Turn, L2Stub, Flight",
     "R3 RETAINED · Heading left, L2 jumps up 48 pt (any height) as his left edge passes x 237: at the old height he flies under it and out → L2, L2Stub",
     "R4 RETAINED · L2's stub turns him and retracts; R1's stub arms → L2Turn, L2Stub, R1Stub",
     "R5 RETAINED · Heading right high, R1 slides up 48 pt (0.33 s) and R2's stub arms; R1's stub retracts two frames into the slide (a bare face: R1 turns nobody) → R1, R1Stub, R2Stub",
@@ -1713,7 +1851,8 @@
     "R9 RETAINED · Rising under the ceiling stub turns him; it retracts and the door's cover retracts up (137 pt/s); fly left onto the door shelf → CeilTurn, CeilStub, Cover",
     "A1 ADDED · R2 drops 48 pt as he heads for it (its stub with it) → R2, R2Stub",
     "A2 ADDED · L1 jumps up 48 pt as he heads for it, like L2 (its stub with it) → L1, L1Stub",
-    "Fires on the solution run: R2 R3Stub 6.08 s → R2 R3Turn 6.08 s → R2/R3/R4 L2Stub 6.08 s → R3 L2 11.00 s → R4 L2Turn 11.75 s → R4/R5/R7/R8 R1Stub 11.75 s → R5/R8 R1 16.18 s → R5/R6/A1 R2Stub 16.18 s → A1 R2 16.87 s → R6 R2Turn 17.42 s → R6/R7/A2 L1Stub 17.42 s → A2 L1 22.33 s → R7 L1Turn 23.08 s → R8/R9 CeilStub 26.48 s → R1/R9 Cover 27.33 s → R9 CeilTurn 27.33 s",
+    "A3 ADDED · On the way back to the door, teeth drop 132 pt out of the ceiling over x 192–432 once Nib is under their right end: a ceiling flyer is cut; dive under them, then climb to the door → BackTeeth",
+    "Fires on the solution run: R2 R3Stub 6.08 s → R2 R3Turn 6.08 s → R2/R3/R4 L2Stub 6.08 s → R3 L2 11.00 s → R4 L2Turn 11.75 s → R4/R5/R7/R8 R1Stub 11.75 s → R5/R8 R1 16.18 s → R5/R6/A1 R2Stub 16.18 s → A1 R2 16.87 s → R6 R2Turn 17.42 s → R6/R7/A2 L1Stub 17.42 s → A2 L1 22.33 s → R7 L1Turn 23.08 s → R8/R9 CeilStub 26.48 s → R1/R9 Cover 27.33 s → R9 CeilTurn 27.33 s → A3 BackTeeth 29.95 s",
     "Par 34 s · bot clear 32.22 s · deaths expected 4–9 · tier D5",
     "Wrong (must die, suite 19): one ground jump, no flap",
     "Wrong (must die, suite 19): stay at L2's old height",
@@ -1721,7 +1860,11 @@
     "Wrong (must die, suite 19): stay at L1's old height",
     "Wrong (must die, suite 19): fly on at R1's height after its slide (its stub is in: no turn, out of the room)",
     "Wrong (must die, suite 19): follow R1's lure at the end",
+    "Wrong (must die, suite 19): hug the ceiling back to the door",
     "Decision: Door condition (§B S5, established): the cover opens on the ceiling-stub turn at the end of the chain",
+    "Decision: D16 (owner-approved 2026-12-17): from the R3 turn (the first bumper turn of the life) the flight runs in the second regime (gravity 2350, flap −494, fall cap 600 pt/s), as in every S5 life (§A4: plateaus 7,7,7,7 at 475.6, 513.4, 525.1 s); bot taps re-planned on it",
+    "Decision: A3 restores the difficulty the softer regime takes away: hugging the ceiling (easy with the capped fall) is cut on the way home by teeth dropping 132 pt over x 192–432 (fired at Nib's left edge 408, heading left, armed by the ceiling-stub turn); he dives under them and climbs ≈ 120 pt to the door",
+    "Decision: UNKNOWN (phone check, not performable from the video): whether a non-bumper turn also switches the regime, and whether the S5 cap is 6 or 7 cap px per frame; one value (600 pt/s) is used, as in 012·2",
     "Decision: ENGINE GAP (D9, owner-approved 2026-12-17): a turn from BELOW (ceiling stub) is not a bumper case → the ceiling stub's bumper reaches 29 pt under it (v_margin, 10 cap) and turns Nib while he overlaps it horizontally: same place and moment as measured",
     "Decision: 012-15 (owner 2026-12-17: not performable): R1's slide-up is an x line here (Nib's right edge 283 pt short, upper half) and R1's run-out a 3.4 s timer from the L1 turn; the run speed is fixed, so x and time cannot be told apart in play: kept as is",
     "Decision: UNKNOWN (deferred, owner-approved 2026-12-17) 012-16: can the door open without the chain (ceiling stub reached otherwise)? Hardest reading kept: the ceiling stub only exists after the chain",

@@ -4,9 +4,9 @@
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
 [ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
 [ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
-[ext_resource type="Script" path="res://traps/moving_exit.gd" id="5"]
-[ext_resource type="Script" path="res://traps/bumper.gd" id="6"]
-[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="7"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="6"]
+[ext_resource type="Script" path="res://traps/bumper.gd" id="7"]
 
 [node name="Stage04" type="Node2D"]
 script = ExtResource("1")
@@ -21,7 +21,7 @@ open_sides = true
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 288), Rect2(0, 384, 120, 48), Rect2(1200, 384, 96, 48), Rect2(240, 48, 48, 216), Rect2(240, 360, 48, 440), Rect2(384, 48, 48, 312), Rect2(384, 456, 48, 344), Rect2(528, 48, 48, 120), Rect2(528, 264, 48, 536), Rect2(816, 48, 48, 216), Rect2(816, 360, 48, 440), Rect2(960, 48, 48, 264), Rect2(960, 408, 48, 392), Rect2(1104, 48, 48, 264), Rect2(1104, 408, 48, 392)])
+solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 288), Rect2(0, 384, 120, 48), Rect2(1200, 384, 96, 48), Rect2(384, 48, 48, 312), Rect2(384, 456, 48, 344), Rect2(528, 48, 48, 120), Rect2(528, 264, 48, 536), Rect2(816, 48, 48, 216), Rect2(816, 360, 48, 440), Rect2(960, 48, 48, 264), Rect2(960, 408, 48, 392), Rect2(1104, 48, 48, 264), Rect2(1104, 408, 48, 392)])
 
 [node name="Flight" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -33,6 +33,9 @@ flight_speed = 194
 flight_ground_start = true
 flight_press_step = 9
 show_cue = false
+flight_turn_gravity = 2350
+flight_turn_flap = -494
+flight_turn_max_fall = 600
 trap_id = &"l012_s04_flight"
 
 [node name="P4Top" type="Node2D" parent="."]
@@ -60,8 +63,49 @@ fire_with = NodePath("../RightTurn")
 chain_delay = 0.1
 trap_id = &"l012_s04_p4foot"
 
-[node name="Door" type="Node2D" parent="."]
+[node name="P1Top" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(240, 48, 48, 216)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"time": 0.25
+}])
+behind_terrain = true
+trigger_rect = Rect2(480, 48, 24, 672)
+zone_dir = -1
+armed_by = NodePath("../RightTurn")
+trap_id = &"l012_s04_p1top"
+
+[node name="P1Foot" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(240, 360, 48, 440)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"time": 0.25
+}])
+trigger_rect = Rect2(480, 48, 24, 672)
+zone_dir = -1
+armed_by = NodePath("../RightTurn")
+trap_id = &"l012_s04_p1foot"
+
+[node name="T1Mid" type="Node2D" parent="."]
 script = ExtResource("5")
+spikes_pos = Vector2(288, 312)
+count = 2
+wall_dir = 1
+visual_hazard = true
+up_time = -1
+pop_time = 0.05
+trigger_rect = Rect2(0, 0, 0, 0)
+fire_with = NodePath("../P1Foot")
+chain_delay = 0.25
+reveal_on_fire = true
+trap_id = &"l012_s04_t1mid"
+
+[node name="Door" type="Node2D" parent="."]
+script = ExtResource("6")
 anchors = Array[Vector2]([Vector2(1248, 384), Vector2(84, 384)])
 triggers = Array[Rect2]([Rect2(936, 48, 24, 672)])
 zone_dir = 1
@@ -71,14 +115,14 @@ door_enter_airborne = true
 trap_id = &"l012_s04_door"
 
 [node name="RightTurn" type="Node2D" parent="."]
-script = ExtResource("6")
+script = ExtResource("7")
 rect = Rect2(1200, 384, 96, 48)
 margin = 2
 side = 1
 trap_id = &"l012_s04_rightturn"
 
 [node name="T1Up" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("5")
 spikes_pos = Vector2(288, 168)
 count = 2
 wall_dir = 1
@@ -91,7 +135,7 @@ chain_delay = 0.1
 trap_id = &"l012_s04_t1up"
 
 [node name="T1Down" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("5")
 spikes_pos = Vector2(288, 408)
 count = 2
 wall_dir = 1
@@ -104,7 +148,7 @@ chain_delay = 0.1
 trap_id = &"l012_s04_t1down"
 
 [node name="T2Down" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("5")
 spikes_pos = Vector2(432, 504)
 count = 2
 wall_dir = 1
@@ -117,7 +161,7 @@ chain_delay = 0.1
 trap_id = &"l012_s04_t2down"
 
 [node name="T3Up" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("5")
 spikes_pos = Vector2(576, 72)
 count = 2
 wall_dir = 1
@@ -130,7 +174,7 @@ chain_delay = 0.1
 trap_id = &"l012_s04_t3up"
 
 [node name="T5Up" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("5")
 spikes_pos = Vector2(864, 168)
 count = 2
 wall_dir = 1
@@ -143,7 +187,7 @@ chain_delay = 0.1
 trap_id = &"l012_s04_t5up"
 
 [node name="T6Up" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("5")
 spikes_pos = Vector2(1008, 216)
 count = 2
 wall_dir = 1
@@ -156,7 +200,7 @@ chain_delay = 0.1
 trap_id = &"l012_s04_t6up"
 
 [node name="T6Down" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("5")
 spikes_pos = Vector2(1008, 456)
 count = 2
 wall_dir = 1
@@ -169,7 +213,7 @@ chain_delay = 0.1
 trap_id = &"l012_s04_t6down"
 
 [node name="P7Up" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("5")
 spikes_pos = Vector2(1092, 264)
 count = 2
 wall_dir = -1
@@ -182,7 +226,7 @@ chain_delay = 0.1
 trap_id = &"l012_s04_p7up"
 
 [node name="P7Down" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("5")
 spikes_pos = Vector2(1092, 408)
 count = 2
 wall_dir = -1
