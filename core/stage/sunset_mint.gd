@@ -144,6 +144,10 @@ static func draw_mover(ci: Object, r: Rect2) -> void:
 	ci.draw_rect(Rect2(r.position.x + 3, r.position.y, r.size.x - 6, r.size.y), INK)
 	ci.draw_rect(Rect2(r.position.x, r.position.y + 3, r.size.x, r.size.y - 6), INK)
 	var y := r.position.y + (r.size.y - 6.0) / 2.0
+	if r.size.x < 30.0:
+		# Batch 03 (L12 turn stubs, a nub 12–24 pt wide): one centred rivet (two would not fit).
+		ci.draw_rect(Rect2(r.position.x + floorf((r.size.x - 6.0) / 2.0), y, 6, 6), SURFACE)
+		return
 	ci.draw_rect(Rect2(r.position.x + 9, y, 6, 6), SURFACE)
 	ci.draw_rect(Rect2(r.end.x - 15, y, 6, 6), SURFACE)
 

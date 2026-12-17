@@ -33,6 +33,7 @@ flight_speed = 194
 flight_ground_start = true
 flight_press_step = 9
 show_cue = false
+flight_start_dir = 1
 trap_id = &"l012_s01_flight"
 
 [node name="Ledge" type="Node2D" parent="."]
