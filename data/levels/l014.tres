@@ -48,7 +48,7 @@ mechanic = &"control_rule"
 tags = PackedStringArray("controls", "speed", "saw", "chase", "spikes", "hidden", "backtrack", "timing")
 par_time_s = 30
 expected_deaths = Vector2i(6, 11)
-solution = PackedStringArray("grounded", "dir r", "to 640", "to 120", "grounded", "to 640", "to 836", "jump 8", "grounded", "wait 3", "jump 8", "grounded", "dir l", "jump 8", "grounded", "to 120", "grounded", "to 640", "to 1176", "clear 300")
+solution = PackedStringArray("grounded", "dir r", "to 640", "to 120", "grounded", "to 640", "to 836", "jump 8", "grounded", "wait 3", "jump 8", "grounded", "dir l", "jump 8", "grounded", "to 120", "grounded", "to 640", "to 1224", "clear 300")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_4"]

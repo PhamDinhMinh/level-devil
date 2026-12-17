@@ -20,7 +20,7 @@ main_floor_y = 672
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 1200, 48), Rect2(624, 120, 48, 48), Rect2(624, 672, 48, 48)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 1200, 72), Rect2(624, 120, 48, 48), Rect2(624, 672, 48, 48)])
 
 [node name="Phys" type="Node2D" parent="."]
 script = ExtResource("3")

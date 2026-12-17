@@ -128,9 +128,13 @@ script = ExtResource("4")
 block_rect = Rect2(192, 720, 144, 48)
 stone = false
 steps = Array[Dictionary]([{
+"to": Vector2(0, -672),
+"speed": 89
+}, {
 "to": Vector2(0, -816),
 "speed": 89,
-"hide": true
+"hide": true,
+"wait": 1.91
 }])
 fire_with = NodePath("../PillarA")
 chain_delay = 4.54

@@ -140,7 +140,7 @@ S1 = {
         "Hole: collapsing_floor with a 0.1 s wait (the reference erodes open in 0.13 s), fired 60 pt right of it",
         "Shelf 48 pt thick over a 96 pt floor corridor (ref 46 / 97): a floor jump grazes the shelf, as in the "
         "reference",
-        "Feasibility probe: stuck=2 are bot-script desyncs (the probe's run-on misses the timed hole), not a "
+        "D10 (owner-approved 2026-12-17, accepted as recorded): feasibility probe: stuck=2 are bot-script desyncs (the probe's run-on misses the timed hole), not a "
         "softlock: traced, both clear after a 2 s pause",
     ],
 }
@@ -255,12 +255,12 @@ S2 = {
     "decisions": [
         "Timer chain as measured: teeth → A +0.5 → B +1.0; A/B sink on the x 560 line; C +1.8 after the sink; "
         "saws when C's top passes y 251 (5.1 s of C's rise); D +1.45; E +2.0",
-        "Plate E as measured (L14-2, video 2/2 lives, docs/research/batch03_contradictions_review.md): rises at "
+        "Plate E as measured (L14-2, D7 ratified 2026-12-17, video 2/2 lives, docs/research/batch03_contradictions_review.md): rises at "
         "86 pt/s, never stops while visible, starts shrinking at top ≈ 291–297 (ours 294), rises on while shrinking "
         "and is gone at ≈ 217 after ≈ 0.85 s (ours 220, 0.85 s). The first draft stopped at 264 at 92 pt/s. "
         "Window E → door ledge (the bot's wait on E before the jump, frame by frame, 60 fps): first draft 164–273 = "
         "110 f; the measured E alone 180–298 = 119 f (≈ 9 f easier: E ends 44 pt higher); with A2 194–298 = 105 f. "
-        "A2 (FaceTeeth) puts the difficulty back without touching R10: the shrinking end of E stays the last chance",
+        "A2 (FaceTeeth; D5, owner-approved 2026-12-17) puts the difficulty back without touching R10: the shrinking end of E stays the last chance",
         "UNKNOWN (phone check §E4): plate D never solid (ours: solid = false)",
         "Softlock guard (ours, the 014·5 principle): after the sink C, D and E run on a timer and nothing comes "
         "back, so a Nib who floats back to the start ledge was stuck alive once E is gone. 2 s after E is gone "
@@ -281,15 +281,18 @@ S2 = {
 # down); R5 button 2 sets the walk to 500 pt/s and spikes pop 0.1 s later 216 pt ahead; R6 button 3 at the right
 # end of corridor 2: the spikes go down, a hole opens by the left wall 0.5 s later and saw 2 (Ø 88, fills the
 # corridor) appears at the right end 0.67 s later rolling left at 585 pt/s; R7 saw 2 rests at the hole, then
-# drops into corridor 3 and rolls right at 300 pt/s; button 3 there sets the walk to 91 pt/s; R8 the gap at the
+# drops into corridor 3 1.0 s after the corridor-3 button (floor 1.7 s) and rolls right at 300 pt/s at 3.0 s; that
+# button sets the walk to 91 pt/s; R8 the gap at the
 # right end of shelf 1 (kept; its use UNKNOWN).
 # A1 a second strip pops by button 3 when Nib lands past the first one, and stays up for the run back.
 # ================================================================================================
 S3_RUN1 = ["grounded", "dir r", "to 640", "to 120", "grounded"]
 S3_RUN2 = ["to 640", "to 836", "jump 8", "grounded", "wait 3", "jump 8", "grounded"]
 S3_BACK = ["dir l", "jump 8", "grounded", "to 120", "grounded"]
-S3_SOLUTION = S3_RUN1 + S3_RUN2 + S3_BACK + ["to 640", "to 1176", "clear 300"]
-S3_SAW2_HOLD = r(632, 492, 32, 36)
+S3_DOOR = 1224.0                   # D6: 48 pt right of the first draft's 1176 (keeps the reference race, see decisions)
+S3_SOLUTION = S3_RUN1 + S3_RUN2 + S3_BACK + ["to 640", "to %d" % S3_DOOR, "clear 300"]
+S3_SAW2_HOLD = r(624, 492, 32, 36)  # D6: button 4 8 pt left of the first draft (still under the post)
+S3_SAW2_LEAVE, S3_SAW2_FLOOR, S3_SAW2_ROLL = 1.0, 1.7, 3.0   # D6: after the corridor-3 button (ref +1.00 / +1.71 / +3.01 s)
 S3 = {
     "spawn": v(84, 144), "kill_y": KILL_Y, "props": props(main_floor_y=528.0),
     "solids": [r(0, 0, 48, 240), r(0, 240, 96, 480), r(1248, 0, 48, 720), r(48, 0, 1200, 96),
@@ -317,13 +320,14 @@ S3 = {
         block("Hole2", r(96, 384, 48, 48), [{"to": v(0, 0), "time": 0.15, "size": v(0, 48), "hide": True}],
               fire_with=Path("../Btn3"), chain_delay=0.5),
         saw("Saw2", v(1204, 340), 44.0, start_hidden=True,
-            steps=[{"to": v(140, 340), "speed": 585.0}, {"hold": 0}, {"wait": 2.2},
-                   {"to": v(140, 484), "time": 0.3}, {"to": v(1340, 484), "speed": 300.0}],
+            steps=[{"to": v(140, 340), "speed": 585.0}, {"hold": 0},
+                   {"wait": S3_SAW2_LEAVE, "to": v(140, 484), "time": S3_SAW2_FLOOR - S3_SAW2_LEAVE},
+                   {"wait": round(S3_SAW2_ROLL - S3_SAW2_FLOOR, 2), "to": v(1340, 484), "speed": 300.0}],
             hold_triggers=[S3_SAW2_HOLD], fire_with=Path("../Btn3"), chain_delay=0.67),
-        block("Btn4", r(632, 516, 32, 12), PRESS, solid=False,
+        block("Btn4", r(624, 516, 32, 12), PRESS, solid=False,
               trigger_rect=S3_SAW2_HOLD),
         rule("Slow2", apply_base=False, fire_run_speed=91.0, fire_with=Path("../Btn4")),
-        ("exit", "Exit", {"position": v(1176, 528)}),
+        ("exit", "Exit", {"position": v(S3_DOOR, 528)}),
     ],
     "def": {
         "difficulty": 5,
@@ -346,8 +350,9 @@ S3 = {
         ("R6", "Button 3 at the right end: the spikes go down, a hole opens by the left wall 0.5 s later, saw 2 "
                "(Ø 88) appears at the right end 0.67 s later and rolls left at 585 pt/s",
          ["Btn3", "Spikes2", "Hole2", "Saw2"], "RETAINED"),
-        ("R7", "Saw 2 rests at the hole, then drops into corridor 3 and rolls right at 300 pt/s; the corridor-3 "
-               "button sets the walk to 91 pt/s", ["Saw2", "Btn4", "Slow2"], "RETAINED"),
+        ("R7", "Saw 2 rests at the hole until the corridor-3 button (no timer); 1.0 s after the press it leaves the "
+               "hole, is on the floor at 1.7 s and rolls right at 300 pt/s at 3.0 s; that button sets the walk to "
+               "91 pt/s", ["Saw2", "Btn4", "Slow2"], "RETAINED"),
         ("R8", "A 48 pt gap at the right end of shelf 1 (by saw 1's entry)", ["@terrain"], "RETAINED"),
         ("A1", "A second strip pops before button 3 when Nib lands past the first one and stays up for the run "
                "back: two fast jumps each way", ["Strip2"], "ADDED"),
@@ -365,9 +370,14 @@ S3 = {
     "decisions": [
         "UNKNOWN (phone check §E1): buttons set fixed speeds (89 / 500 / 91) or toggle? Ours set (both fit the "
         "recording); the shelf-1 gap kept as terrain: reaching it means passing saw 1",
-        "UNKNOWN (phone check §E2): what drops saw 2 into corridor 3. Ours: 2.2 s after the corridor-3 button; "
-        "the reference waited 2.97 s (39.3 → 42.27) but its corridor is shorter: 2.2 s keeps the measured race "
-        "(saw ≈ 0.2–0.3 s behind Nib at the door); with 2.97 our saw would arrive ≈ 1 s late",
+        "L14-5 / D6 (phone check 2026-12-17, owner-approved 2026-12-17): saw 2 waits at the hole for the "
+        "corridor-3 button (41.7 s with no press: nothing came; also no timer before button 3, O1). After the press "
+        "it leaves the hole +1.00 s, is on the floor +1.71 s and rolls +3.01 s at ≈ 300 pt/s (the old '2.97 s' was "
+        "the roll). Ours copies it: hold on the button zone, +1.0 s / +1.7 s / +3.0 s (the first draft: 2.2 s, a "
+        "0.3 s drop, roll at +2.5 s). Race kept: with the reference times our corridor left the saw ≈ 160 pt (0.5 s) "
+        "behind Nib at the door (reference ≈ 29 pt, 0.1 s), so the door moves 48 pt right (1176 → 1224, against the "
+        "right wall as 014·2) and button 4 8 pt left (still under the post): the saw is ≈ 0.1 s behind again "
+        "(suite 19 'rest in corridor 3' and the solution check it)",
         "Button look: a 32 × 12 terrain hump that sinks 6 pt (no new art; gap 3), not solid",
         "Every life starts at the P-S2 walk: the base ControlRule (no change) resets the fired speeds",
     ],
@@ -384,6 +394,7 @@ S3 = {
 # too high and is cut; he must wait ≈ 0.2–0.6 s at button 2 and arrive under the teeth, still on the button.
 # ================================================================================================
 S4_PHYS = {"phys_run_speed": 594.0, "phys_max_fall": 54.0}
+S4_CEIL = 72.0                     # D17: ceiling bottom 48 pt over the spawn block top (120), as the reference
 S4_BTN = {"solid": False, "behind_terrain": False}
 S4_Z1 = r(1224, 232, 24, 24)      # button zones: Nib's body against the wall at the button
 S4_Z2 = r(48, 326, 24, 24)
@@ -406,7 +417,7 @@ S4_SOLUTION = ["dir r", "to 1230", "wait 70", "to 70", "dir 0", "wait 15", "to 1
                "clear 300"]
 S4 = {
     "spawn": v(648, 120), "kill_y": KILL_Y, "props": props(main_floor_y=672.0),
-    "solids": walls() + [r(48, 0, 1200, 48), r(624, 120, 48, 48), r(624, 672, 48, 48)],
+    "solids": walls() + [r(48, 0, 1200, S4_CEIL), r(624, 120, 48, 48), r(624, 672, 48, 48)],
     "nodes": [
         rule("Phys", **S4_PHYS),
         saw("Saw", v(648, 648), 183.0, regrow_from=2.0, regrow_time=1.1, behind_terrain=True,
@@ -461,8 +472,11 @@ S4 = {
     ],
     "why": "The same pulsing saw and wall-button run; the third button now has teeth above it, so the crossing is timed.",
     "decisions": [
-        "UNKNOWN (phone check §E3): a jump in S4 (none seen) and an auto-run (Nib ran on 0.26 s with no button). "
-        "Ours: the P-S2 jump from the spawn block, no auto-run (the 0.09 s P-S2 stop)",
+        "L14-6 (phone check 2026-12-17, 8/8 presses on the spawn block): a jump exists but the ceiling stops it at "
+        "once (feet ≈ 14 play above the block, head at the ceiling, standing again 2 frames later). D17 "
+        "(owner-approved 2026-12-17): the ceiling over the room is lowered to 48 pt headroom over the spawn block "
+        "(ceiling bottom 72, was 48 = 72 pt headroom): our P-S2 jump there is a ≈ 12 pt hop into the ceiling, no "
+        "advantage. UNKNOWN (§E3): an auto-run (Nib ran on 0.26 s with no button); ours none (the 0.09 s P-S2 stop)",
         "Buttons: 12 × 24 non-solid wall bumps in the terrain colour (gap 3); a touch = Nib's body against the wall "
         "at the button; each next button's zone only arms when its button shows (armed_by)",
         "Constant fall: phys_max_fall 54 with the P-S2 gravity (54 is reached in 1 frame), also down the walls",
@@ -479,7 +493,8 @@ S4 = {
 # TIMER chain (measured, docs/research/batch03_unknowns_l14_l15.md §1: every plate / lift crosses its reference
 # point at the same time ± 0.05 s in 6/6 lives, whatever Nib does; no pause, no loop): R5 plate P1 (top 528, ref
 # 531) comes out of pillar A and moves left at 132 pt/s into the left wall; R6 the stairs fall together at 5.1 s
-# (129 pt/s); R7 lift E1 rises (89 pt/s) and leaves through the ceiling opening (riding it out kills); R8 plate P2
+# (129 pt/s); R7 lift E1 rises (89 pt/s) and stops in the ceiling opening (a rider stays alive; once P2 is out of
+# reach it rises on through the opening and kills: softlock guard); R8 plate P2
 # out of the right wall at 3.74 s, left at 132 pt/s through pillar B into the left wall; R9 lift E2 (86 pt/s) stops
 # under the opening (top 96, ≈ 18.2 s) and stays; R10 plate P3 out of the left wall at 17.18 s, right at 132 pt/s,
 # over the door into the right wall; R11 the door is entered falling.
@@ -501,6 +516,10 @@ S5_E1_AT_P1 = 6.7                  # E1's top at P1's top (ref 6.9, see decision
 S5_E2_AT = (429.0, 14.35)           # E2's top at y 429 at 14.35 s (measured 14.3–14.4)
 S5_E2_TOP_T = S5_E2_AT[1] + (S5_E2_AT[0] - 96.0) / 86.0   # E2 reaches the top (96) at ≈ 18.22 s
 S5_E2_ON = 23.0                     # softlock guard: E2 rises on through the opening once P3 is out of reach
+S5_E1_STOP = 48.0                   # D11: E1 stops in the ceiling opening, its top on the ceiling line (ref ≈ 51)
+S5_E1_TOP_T = S5_E1_AT_P1 + (S5_P1_TOP - S5_E1_STOP) / 89.0   # E1 reaches the opening at ≈ 12.1 s
+S5_P2_GONE = 3.74 + (1392.0 - 340.0) / S5_P_SPEED            # P2's right end passes E1's right edge: ≈ 11.7 s
+S5_E1_ON = 14.0                     # softlock guard: E1 rises on through the opening (≈ 2.3 s after P2 is gone)
 
 
 def s5_timed(name, rect, steps, delay, **kw):
@@ -532,7 +551,9 @@ S5 = {
          for n, x, y, w in S5_STAIRS] + [
         s5_timed("P1", r(912, S5_P1_TOP, 144, 48), [{"to": v(-1056, 0), "speed": S5_P_SPEED, "hide": True}],
                  S5_P1_AT[1] - (912 - S5_P1_AT[0]) / S5_P_SPEED, start_hidden=True, behind_terrain=True),
-        s5_timed("E1", r(192, 720, 144, 48), [{"to": v(0, -816), "speed": 89.0, "hide": True}],
+        s5_timed("E1", r(192, 720, 144, 48), [{"to": v(0, S5_E1_STOP - 720), "speed": 89.0},
+                                              {"to": v(0, -816), "speed": 89.0, "hide": True,
+                                               "wait": round(S5_E1_ON - S5_E1_TOP_T, 2)}],
                  S5_E1_AT_P1 - (720 - S5_P1_TOP) / 89.0),
         s5_timed("P2", r(1248, 336, 144, 48), [{"to": v(-1392, 0), "speed": S5_P_SPEED, "hide": True}], 3.74,
                  behind_terrain=True),
@@ -566,12 +587,13 @@ S5 = {
         ("R5", "Plate P1 (top 528) comes out of pillar A and moves left at 132 pt/s into the left wall; its left "
                "end is under the B2–B3 gap at 3.79 s; B1 pins a rider until the stairs fall", ["P1"], "RETAINED"),
         ("R6", "The five stairs fall together at 5.1 s (129 pt/s)", ["B1", "B2", "B3", "B4", "B5"], "RETAINED"),
-        ("R7", "Lift E1 rises at 89 pt/s under the opening, lifts the rider off P1 at 6.7 s and leaves the room "
-               "through the opening", ["E1", "@stage.kill_top_y"], "RETAINED"),
+        ("R7", "Lift E1 rises at 89 pt/s under the opening, lifts the rider off P1 at 6.7 s and stops in the "
+               "opening (top 48, ≈ 12.1 s): a rider stays alive there. Once P2 is out of reach (14 s) it rises on "
+               "through the opening and out (ours, softlock guard)", ["E1", "@stage.kill_top_y"], "RETAINED"),
         ("R8", "Plate P2 comes out of the right wall at 3.74 s (top 336), left at 132 pt/s through pillar B into "
                "the left wall", ["P2"], "RETAINED"),
         ("R9", "Lift E2 rises at 86 pt/s (top 429 at 14.35 s), stops under the opening (top 96) at ≈ 18.2 s; "
-               "once P3 is out of reach (23 s) it rises on through the opening like E1 (ours, softlock guard)",
+               "once P3 is out of reach (23 s) it rises on through the opening (ours, softlock guard, as E1's)",
          ["E2", "@stage.kill_top_y"], "RETAINED"),
         ("R10", "Plate P3 comes out of the left wall at 17.18 s (top 144) and moves right at 132 pt/s over the "
                 "door into the right wall", ["P3"], "RETAINED"),
@@ -586,7 +608,7 @@ S5 = {
         ("drop off B3 before P1 comes", S5_STEPS + ["wait 20", "dir l", "to 540", "dir 0", "wait 120"], ["PillarA"]),
         ("step off B3 after P1 has passed", S5_STEPS + ["wait 280", "dir l", "to 540", "dir 0", "wait 120"], ["P1"]),
         ("wait on B3", S5_STEPS + ["wait 600"], ["PillarA", "B3"]),
-        ("ride E1 out", S5_STEPS + S5_TO_E1 + ["wait 520"], ["E1"]),
+        ("stay on E1 at the opening after P2 has gone (softlock guard)", S5_STEPS + S5_TO_E1 + ["wait 640"], ["E1"]),
         ("ride P2 into the left wall", S5_ON_P2 + ["wait 240"], ["P2"]),
         ("let P3 pass and stay on E2", S5_STEPS + S5_TO_E1 + S5_TO_E2 + ["wait 1000"], ["E2", "P3"]),
         ("drop off P3 onto the pillar's front", S5_SOLUTION[:-5] + ["wait 240", "dir r", "wait 14", "dir 0", "wait 70"],
@@ -606,8 +628,8 @@ S5 = {
         "131), E1 89, E2 86; P2 out of the right wall 3.74 s (ref 3.72–3.77), the stairs fall 5.1 s (ref 5.07–5.10), "
         "E2 top 429 at 14.35 s (ref 14.3–14.4), stops at top 96 at ≈ 18.2 s (ref 18.3–18.5), P3 out of the left "
         "wall 17.18 s (ref 17.17–17.19), left end at x 551 at 22.08 s (ref 554 at 22.06–22.11); no pause, no loop; "
-        "P1 / P2 into the left wall, E1 out through the opening, E2 stays at the top (until the softlock guard), P3 over the door into the "
-        "right wall (L14-10)",
+        "P1 / P2 into the left wall, E1 stops in the opening and E2 stays at the top (each until its softlock "
+        "guard), P3 over the door into the right wall (L14-10)",
         "Our layout back to the reference (L14-11): P1 runs at top 528 = B1's bottom (ref 531 / 529), so Nib boards "
         "it from B3 BEFORE the stairs fall and B1 pins him on the sliding P1 until they fall; P1's left end is under "
         "the B2–B3 drop column at 3.79 s (ref: 63 pt left of B3 at 3.79 s; our stair pitch is 120, ref 95). The "
@@ -621,12 +643,21 @@ S5 = {
         "P2 → E2 36 f = 0.6 s for the bot's fixed 0.5 s walk-off (ref ≈ 2 s; a free walk-off has ≈ 1 s), E2 → P3 "
         "44 f = 0.73 s (ref ≈ 0.9 s), P3 → door 14 f = 0.23 s (A1 teeth left, the pillar's end right; ref ≈ 1 s "
         "with no teeth); the stair jumps keep ≥ 6 f (suite 19)",
-        "UNKNOWN (phone check L14-9): riding E1 out the top kills (ours, kill_top_y)",
-        "Softlock guard (owner-approved 2026-12-16; UNKNOWN L14-15: in the reference nothing came again up to 26 s and "
-        "the stuck Nib restarted by hand): E2 waits at the top, then at 23 s rises on at its own 86 pt/s through the "
-        "opening and out (kill_top_y), the same death as riding E1 out. 23 s is ≈ 2 s after the last possible "
-        "boarding of P3 from E2 (P3's left end passes E2's edge + a jump's reach, x ≈ 415, at ≈ 21.05 s); no plate "
-        "time or speed changes, nothing comes back to save him. Wrong route 'let P3 pass and stay on E2' must die",
+        "L14-9 / D11 (owner statement 2026-12-17, owner-approved 2026-12-17): in the reference E1 STOPS at the "
+        "ceiling opening; a Nib who stays on it is alive and the stage can no longer be cleared (the old capture's "
+        "'E1 top at y 51 at 12.25 s' fits a stop on the ceiling line). Ours: E1 stops with its top on the ceiling "
+        "line (48) at ≈ 12.1 s. Softlock guard (the owner's softlock rule, as E2): P2's right end passes E1's right "
+        "edge at ≈ 11.7 s, after which E1 no longer leads to the door the reference way; at 14 s (≈ 2.3 s later) E1 "
+        "rises on at its own 89 pt/s through the opening and out (kill_top_y). In our layout a rider could otherwise "
+        "wait there and drop onto P3 (≈ 19.5 s), skipping P2 and E2: the guard closes that too. Exact stop height "
+        "and time in the reference: UNKNOWN (no frames). Wrong route 'stay on E1 at the opening after P2 has gone' "
+        "must die",
+        "Softlock guard E2 (owner-approved 2026-12-16; UNKNOWN (deferred, owner-approved 2026-12-17) L14-15: in the "
+        "reference nothing came again up to 26 s and the stuck Nib restarted by hand): E2 waits at the top, then at "
+        "23 s rises on at its own 86 pt/s through the opening and out (kill_top_y), the same guard as E1's. 23 s is "
+        "≈ 2 s after the last possible boarding of P3 from E2 (P3's left end passes E2's edge + a jump's reach, "
+        "x ≈ 415, at ≈ 21.05 s); no plate time or speed changes, nothing comes back to save him. Wrong route 'let "
+        "P3 pass and stay on E2' must die",
         "UNKNOWN (phone check §E6): the two restarts without a death screen (HUD restart?) — no design effect",
     ],
 }

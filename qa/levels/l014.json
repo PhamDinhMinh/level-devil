@@ -641,7 +641,7 @@
     "to 120",
     "grounded",
     "to 640",
-    "to 1176",
+    "to 1224",
     "clear 300"
    ],
    "naive_dies": true,
@@ -835,7 +835,7 @@
     },
     {
      "id": "R7",
-     "reference": "Saw 2 rests at the hole, then drops into corridor 3 and rolls right at 300 pt/s; the corridor-3 button sets the walk to 91 pt/s",
+     "reference": "Saw 2 rests at the hole until the corridor-3 button (no timer); 1.0 s after the press it leaves the hole, is on the floor at 1.7 s and rolls right at 300 pt/s at 3.0 s; that button sets the walk to 91 pt/s",
      "nodes": [
       "Saw2",
       "Btn4",
@@ -1149,7 +1149,7 @@
      ]
     },
     {
-     "label": "ride E1 out",
+     "label": "stay on E1 at the opening after P2 has gone (softlock guard)",
      "route": [
       "grounded",
       "dir l",
@@ -1170,7 +1170,7 @@
       "grounded",
       "wait 150",
       "grounded",
-      "wait 520"
+      "wait 640"
      ],
      "fires": [
       "E1"
@@ -1408,7 +1408,7 @@
     },
     {
      "id": "R7",
-     "reference": "Lift E1 rises at 89 pt/s under the opening, lifts the rider off P1 at 6.7 s and leaves the room through the opening",
+     "reference": "Lift E1 rises at 89 pt/s under the opening, lifts the rider off P1 at 6.7 s and stops in the opening (top 48, ≈ 12.1 s): a rider stays alive there. Once P2 is out of reach (14 s) it rises on through the opening and out (ours, softlock guard)",
      "nodes": [
       "E1",
       "@stage.kill_top_y"
@@ -1425,7 +1425,7 @@
     },
     {
      "id": "R9",
-     "reference": "Lift E2 rises at 86 pt/s (top 429 at 14.35 s), stops under the opening (top 96) at ≈ 18.2 s; once P3 is out of reach (23 s) it rises on through the opening like E1 (ours, softlock guard)",
+     "reference": "Lift E2 rises at 86 pt/s (top 429 at 14.35 s), stops under the opening (top 96) at ≈ 18.2 s; once P3 is out of reach (23 s) it rises on through the opening (ours, softlock guard, as E1's)",
      "nodes": [
       "E2",
       "@stage.kill_top_y"
