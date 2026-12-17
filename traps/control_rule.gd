@@ -85,6 +85,13 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var flight_air_steer := false
 @export_range(-1, 1) var flight_start_dir := 0
 @export var flight_ground_start := false
+## D16 (L12 phone check 2026-12-17), all off by default: flight_press_step ≥ 0 = a ground L / R press steps that
+## many pt, then the run goes on (no move while held); flight_turn_* > 0 = the second flight regime from the first
+## bumper turn of a life (Player.set_flight_extra).
+@export var flight_press_step := -1.0
+@export var flight_turn_gravity := 0.0
+@export var flight_turn_flap := 0.0
+@export var flight_turn_max_fall := 0.0
 @export var flap_max := 0
 @export var flap_cooldown := 0.0
 @export var fire_flight := -1
@@ -165,6 +172,7 @@ func _apply_base() -> void:
 func _set_flight(on: bool) -> void:
 	_player_ref.set_flight(on, flap_velocity, flight_gravity, flight_max_fall, flight_speed, flight_air_steer,
 		flap_max, flap_cooldown, flight_start_dir, flight_ground_start)
+	_player_ref.set_flight_extra(flight_press_step, flight_turn_gravity, flight_turn_flap, flight_turn_max_fall)
 
 
 func _set_gravity_flip(on: bool) -> void:

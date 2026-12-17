@@ -164,6 +164,9 @@ Trap chain. The same in each of the 3 long lives (214.4, 233.2, 253.3 s):
 - Other deaths: 178.3 and 182.0 s, falls from the pillar. 193.9 and 206.8 s, flew left above the ledge, out of the
   left edge, before the pillar was gone. 212.0 s, fall. 250.7 s, flew over the door, out of the left edge (y61-71;
   the door top is 102).
+- **Note (2026-12-17, C4 / D16, owner-approved):** the step-2 height range "y73-143" mixed B1 and B2 turns (B1's
+  turn at step 5 was counted with B2's). B2's stub turns only a flyer at B2's own height; the draft (012·2) now uses
+  that narrow band (feet y 330-396 play) and a flyer between B1 and B2 leaves the room.
 - **Correction:** the blocks do not visibly "punch out". Only the stub nub (4-6 px) changes. Nib turns 9-10 px
   before the stub tip. The bottom block **runs away** instead of punching.
 

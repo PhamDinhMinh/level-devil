@@ -7,13 +7,16 @@
 #
 # Flight (every stage): the measured first regime (§A4 "fresh"): gravity 2980 pt/s², a flap SETS vy = −566,
 # auto-run 194 pt/s started by the first jump press, unlimited flaps, no cooldown, no air steering. The
-# second regime (gravity 2350, flap −494, fall cap ≈ 560 after the first bumper turn) is NOT modelled: its
-# cause is UNKNOWN (§C1) and it is the easier one, so the draft stays on the harder first regime.
+# second regime (gravity 2350, flap −494, fall cap 7 cap px/frame = 600 pt/s) starts at the first bumper
+# turn in 012·2 (D16, owner-approved 2026-12-17: ControlRule.flight_turn_*); 012·1 and 012·3 have no
+# measured switch and stay on the first regime. 012·4 / 012·5 also switch in the reference: follow-up
+# (they stay on the harder first regime for now).
 # Fall cap: none measured (≥ 1490 pt/s seen) → flight_max_fall 1490.
 # Ground start (012-1 / 012-9, 7 observations): on the ground the first L / R press also starts the auto-run, in
-# the stage's run direction (not the pressed one); while L / R is held on the ground Nib moves that way, and the
-# release never stops the run (ControlRule.flight_ground_start). No wall-turn rule exists (the measured "wall
-# turns" were L releases). A long ground hold into a wall is unmeasured (phone step N2): Nib just walks into it.
+# the stage's run direction (not the pressed one; ControlRule.flight_ground_start). D16 (N2 phone check,
+# owner-approved 2026-12-17): a ground press in the other direction gives one 9 pt step that way, then the run
+# goes on even while it is held (ControlRule.flight_press_step; 012·3: no step). No wall-turn rule exists (the
+# measured "wall turns" were L releases).
 # Units: reference play px ≈ our pt 1:1. Bumper margins from §A5 are cap px × 2.857 (stub tip 9–10 cap ≈ 27 pt).
 # Stubs are terrain-look nubs (moving_block); a bumper rides each stub (attach_to): a hidden (retracted) stub
 # turns nobody (§A5). A stub armed later is gated by the trap that arms it (armed_by), so its hold zones
@@ -31,9 +34,11 @@ LEVEL = {
 }
 
 KILL_Y = 760.0
+PRESS_STEP = 9.0                  # D16: a ground L / R press steps 3 cap px (≈ 9 pt), then the run goes on (012·4 sample)
+REGIME2 = {"flight_turn_gravity": 2350.0, "flight_turn_flap": -494.0, "flight_turn_max_fall": 600.0}   # §A4, D16
 CEIL = r(0, 0, 1296, 48)          # the top bar (reference cap y 0–16) is a ceiling in every stage
 FLY = {"flap_velocity": -566.0, "flight_gravity": 2980.0, "flight_max_fall": 1490.0, "flight_speed": 194.0,
-       "flight_ground_start": True, "show_cue": False}
+       "flight_ground_start": True, "flight_press_step": PRESS_STEP, "show_cue": False}
 STUB_MARGIN = 27.0                # §A5: Nib turns 9–10 cap px (≈ 27 pt) before an armed stub's tip
 NO_ZONE = r(0, 0, 0, 0)
 
@@ -144,16 +149,18 @@ def line(x, w=24.0, y=48.0, h=672.0):
 W1 = [0, 10, 10, 20, 21, 20, 21, 21, 21, 20, 21, 21, 21, 21, 20]
 W1_HIGH = [0] + [10] * 35
 W1_LOW = [0, 25, 20, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 21]
-_W2 = [0, 34, 20, 20, 21, 21, 21, 21, 20, 21, 21, 21]                     # to the B2 turn
-_W2B = _W2 + [32, 19, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21]              # + under the ledge to the wall turn
-_W2C = _W2B + [21, 10, 10, 10, 10, 17, 21, 21, 21, 20, 21, 21, 21, 20]     # + climb to B1
-W2 = _W2C + [27, 20, 21, 20, 21, 21, 21, 21, 20, 21, 21]
+_W2 = [0, 34, 24, 21, 21, 21, 21, 21, 21, 20, 21, 21]                     # to the B2 turn (feet ≈ 347)
+_W2B = _W2 + [33, 23, 24, 23, 23, 23, 23, 24, 23, 23]                      # + 2nd regime, under the ledge to the wall
+_W2C = _W2B + [23, 17, 10, 10, 10, 15, 23, 23, 23, 23, 24, 23]             # + climb to B1
+W2 = _W2C + [23, 23, 29, 23, 24, 23, 23, 23, 23, 24, 23, 2]
+W2_ABOVE = [0, 34, 13, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 20]            # D16: above B2's height, no turn
 W2_HIGH = _W2 + [10, 10, 10, 10, 12] + [10] * 21
-W2_LOW = _W2B + [26, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21]
-W2_OVER = _W2C + [16, 21, 21, 21, 21, 20, 21, 21, 21, 20, 21, 21, 21, 21]
-W2_LID = _W2C + [27, 20, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 20, 21, 21, 21, 21]
+W2_LOW = _W2B + [31, 24, 23, 23, 23, 24, 23, 23, 23, 23, 24, 23, 23, 23]
+W2_OVER = _W2C + [23, 23, 10, 19, 23, 23, 23, 24, 23, 23, 23, 23, 24, 23, 23]
+W2_LID = _W2C + [23, 23, 28, 24, 23, 23, 23, 23, 24, 23, 23, 23]
 _W3 = [0, 18, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 21]               # to the stub turn
-W3 = _W3 + [21, 21, 21, 20, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 20, 21, 21]
+W3 = _W3 + [21, 21, 20, 21, 21, 26, 21, 21, 17, 16, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21]  # under the spur
+W3_SPUR = _W3 + [21, 21, 21, 20, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 20, 21, 21]  # old height
 W3_LOW = _W3 + [32, 21, 20, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 20, 21, 21, 21]
 W3_HIGH = _W3 + [10, 10, 20, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21]
 W3_UNDER = [0, 28, 20, 21, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21]
@@ -202,12 +209,15 @@ L1_TURN = r(60, 216, 30, 48)
 R2_TURN = r(1206, 360, 30, 48)
 CEIL_TURN = r(933, 48, 90, 47)
 
+CEIL_TEETH_LINE = 792.0  # D3: 012·1 A1 fires with Nib's right edge 24 pt under the teeth (was x 612)
+S3_SPUR_X, S3_SPUR_DROP, S3_SPUR_LINE = 600.0, 240.0, 456.0   # 012·3 A1: hazard bottom 84 + 8 + 240 = y 332
+
 STAGES = [
     # 012·1 Rising Ledge — R1 no floor: walking or jumping off the start ledge falls out; flapping is the
     # verb; R2 the door ledge and its door rise 144 pt in 0.17 s when Nib's left edge is 111 pt short of the
     # ledge face; R3 the right side is open: flying over the raised ledge exits the room (death); (the old
     # R4 wall turn is gone: no reference support, 012-9). A1 teeth drop out of the ceiling over the last third
-    # of the gap (a height band with the rising ledge); A2 two teeth pop on the raised ledge's front half
+    # of the gap once Nib is under them (a height band with the rising ledge; a ceiling flyer is cut); A2 two teeth pop on the raised ledge's front half
     # 0.2 s after it stops (land deep, by the door).
     {
         "spawn": v(108, 432), "kill_y": KILL_Y, "props": props(),
@@ -221,7 +231,7 @@ STAGES = [
             ("trap", "CeilTeeth", {"script": "sliding_hazard", "spikes_pos": v(768, 48), "count": 10,
                                    "ceiling": True, "start_hidden": True, "offset": v(0, 132),
                                    "rise_time": 0.06, "move_time": 0.3, "visual_hazard": True,
-                                   "trigger_rect": line(612)}),
+                                   "trigger_rect": line(CEIL_TEETH_LINE)}),
             pop_spikes("LandTeeth", 1056, 336, 2, reveal_on_fire=True, trigger_rect=NO_ZONE,
                        fire_with=Path("../Ledge"), chain_delay=0.37, pop_time=0.05),
         ],
@@ -241,8 +251,8 @@ STAGES = [
              ["Ledge", "Door"], "RETAINED"),
             ("R3", "Open right side: flying over the raised ledge leaves the room (death)", ["@stage.open_sides"],
              "RETAINED"),
-            ("A1", "Teeth drop 132 pt out of the ceiling over x 768–1008 as Nib passes x 600: fly the band "
-                   "between them and the risen ledge", ["CeilTeeth"], "ADDED"),
+            ("A1", "Teeth drop 132 pt out of the ceiling over x 768–1008 once Nib is under their left end: a "
+                   "ceiling flyer is cut; fly the band between them and the risen ledge", ["CeilTeeth"], "ADDED"),
             ("A2", "Two teeth pop on the risen ledge's front half 0.2 s after it stops: land by the door",
              ["LandTeeth"], "ADDED"),
         ],
@@ -251,28 +261,33 @@ STAGES = [
             ("tap L once and let go: the run goes on right off the ledge", ["dir l", "wait 3", "dir 0", "wait 120"],
              []),
             ("one ground jump, no flap", ["jump 2", "wait 120"], []),
-            ("fly at the ceiling over the teeth and the door", taps(W1_HIGH, "wait 60"), ["CeilTeeth"]),
+            ("fly along the ceiling: the teeth drop onto him", taps(W1_HIGH, "wait 60"), ["CeilTeeth"]),
             ("fly low at the ledge's old height", taps(W1_LOW, "wait 120"), ["Ledge"]),
         ],
         "why": "Same rising ledge and open edge, plus a height band (ceiling teeth) and a short landing (teeth).",
         "decisions": [
-            "UNKNOWN (phone check §C4): does a LOW approach (below the ledge top) raise the ledge too? Draft: the "
-            "trigger is a full-height x line (measured both times above it)",
-            "012-9 (CLEAR): the old R4 'a started run turns 57 pt before the left wall' is removed with its bumper: "
+            "012-8 (phone check 2026-12-17, 3 low lives): a LOW approach raises the ledge too, at the same distance "
+            "(x0 ≈ 400–403 cap, also fully below the ledge's bottom); the low flyer then passed under the risen ledge "
+            "and died at the right edge → the full-height x line is confirmed. Wrong route 'fly low at the ledge's "
+            "old height' ends the same way (under the risen ledge, out of the room or the bottom)",
+            "012-9 (CLEAR; 012-1 flight_ground_start and the R4 removal D7 ratified 2026-12-17): the old R4 'a started run turns 57 pt before the left wall' is removed with its bumper: "
             "the measured turns were L releases (012-1), no frame shows a wall turn",
-            "UNKNOWN (phone step N2): what a long L hold on the ground does at the left wall (walk into it, stop or "
-            "turn). Draft: Nib walks into the wall while L is held and runs right on the release (no turn rule)",
+            "D16 (N2, phone check 2026-12-17, owner-approved 2026-12-17): a held L on the ground gives one 3 cap px "
+            "(≈ 9 pt) step left, then the run goes right while L is still held (012·4 sample; no move while held) → "
+            "flight_press_step 9. A left wall at Nib's height in 012·1 itself was not tried",
             "Door: entered on overlap in flight, as the reference (enter_airborne)",
-            "OWNER DECISION (open, Design Gate): the teeth finish dropping (x 600 + 0.36 s) before a ceiling flyer "
-            "reaches them, so he passes ABOVE them (y < 180); with the door entered on overlap, stopping the flaps over the "
-            "risen ledge then drops him into the door: A1 does not cover the top band. Wrong route kept as 'over the door' "
-            "(he flies out of the room); a later trigger (teeth dropping onto a ceiling flyer) is the owner's call",
-            "Flight regime: first measured regime only (UNKNOWN second-regime cause §C1)",
+            "D3 (owner-approved 2026-12-17, option A): the first draft's teeth finished dropping (x 612 line + 0.36 s) "
+            "before a ceiling flyer reached them, so he passed ABOVE them and could drop into the door. Now A1 fires "
+            "when Nib's right edge reaches x 792 (his whole collider under the teeth' left end, at any height): the "
+            "teeth sweep down 132 pt in 0.36 s while he moves ≈ 70 pt on, still under them, so a ceiling flyer is cut "
+            "and a band flyer (head below y 192) is not. Nothing changes at frame 0 (VTC: hidden in the ceiling until "
+            "they move). Wrong route 'fly along the ceiling: the teeth drop onto him' dies by them",
+            "Flight regime: first measured regime only (no bumper turn in this stage; D16 second regime is 012·2)",
         ],
     },
     # 012·2 Pillar Drop — R1 Nib starts on a pillar; the door sits below, walled in by the pillar (our lid over
-    # it); R2 B2's stub (armed at spawn) turns a rightward run anywhere from B1's foot to B2's foot, then
-    # retracts; R3 the left-wall stub turns him (below the ledge), the pillar retracts up and B3's stub arms;
+    # it); R2 B2's stub (armed at spawn) turns a rightward flyer at B2's own height, then retracts (D16); after
+    # that turn the flight runs in the second regime (heavier fall, 600 pt/s cap, §A4); R3 the left-wall stub turns him (below the ledge), the pillar retracts up and B3's stub arms;
     # R4 B3 runs off to the right (≈ 260 pt/s) as he heads for it, B1's stub arms at the same moment (a low
     # flyer follows B3 out); R5 B1's stub turns him and retracts; R6 back over the pillar's old place to the
     # door (flying over it leaves the room). A1 teeth pop out of the lid's right face 0.3 s after the B1 turn:
@@ -282,11 +297,11 @@ STAGES = [
         "solids": [CEIL, r(0, 336, 144, 48), r(0, 240, 96, 48), r(0, 384, 48, 144), r(48, 456, 24, 24),
                    r(1056, 168, 48, 48), r(1056, 336, 48, 48)],
         "nodes": [
-            fly(),
+            fly(**REGIME2),
             block("Pillar", r(96, 144, 48, 192), [{"to": v(0, -288), "time": 0.96, "hide": True}], behind_terrain=True,
                   fire_with=Path("../WallTurn")),
             stub("B2Stub", r(1044, 348, 12, 24), -1, retract_on="B2Turn"),
-            bump("B2Turn", r(1044, 216, 12, 168), "B2Stub", side=1),
+            bump("B2Turn", r(1044, 330, 12, 66), "B2Stub", side=1),
             bump("WallTurn", r(48, 384, 24, 144), margin=24.0, side=-1),
             block("B3", r(1056, 504, 48, 48), [{"to": v(300, 0), "time": 1.15, "hide": True}],
                   trigger_rect=line(962), zone_dir=1, armed_by=Path("../WallTurn")),
@@ -312,8 +327,9 @@ STAGES = [
         "map": [
             ("R1", "Start on a pillar; the door is below, walled in by the pillar (and our lid) until it goes",
              ["@terrain", "@spawn", "Pillar", "Flight"], "RETAINED"),
-            ("R2", "B2's stub, armed at spawn, turns a rightward run (any height from B1's foot to B2's foot) and "
-                   "retracts", ["B2Stub", "B2Turn"], "RETAINED"),
+            ("R2", "B2's stub, armed at spawn, turns a rightward flyer at B2's own height and retracts; after the "
+                   "turn the fall is capped harder (second regime, 600 pt/s)", ["B2Stub", "B2Turn", "Flight"],
+             "RETAINED"),
             ("R3", "The left-wall stub (under the ledge) turns him; the pillar retracts up (300 pt/s) and B3's "
                    "stub arms", ["WallTurn", "Pillar", "B3Stub"], "RETAINED"),
             ("R4", "Heading right, B3 runs off the room (≈ 260 pt/s, 1.15 s) and B1's stub arms: a low flyer "
@@ -328,6 +344,8 @@ STAGES = [
             ("walk off the pillar", ["dir l", "to 40"], []),
             ("tap L on the pillar and let go: the run goes on right off it", ["dir l", "wait 3", "dir 0", "wait 120"],
              []),
+            ("fly in above B2 (between B1 and B2): the stub only turns at B2's height, out of the room",
+             taps(W2_ABOVE, "wait 60"), []),
             ("fly left over the pillar before it goes", taps(W2_HIGH, "wait 60"), ["B2Turn"]),
             ("stay low after the wall turn: follow B3 out", taps(W2_LOW, "wait 60"), ["B3", "B3Stub"]),
             ("fly over the lid and the door", taps(W2_OVER, "wait 60"), ["B1Turn"]),
@@ -335,28 +353,36 @@ STAGES = [
         ],
         "why": "The same three-stub loop; the door is a landing (not an overlap) under a lid whose face grows teeth.",
         "decisions": [
-            "Design: a terrain lid over the door (ours, harmless): the door is reached only from the right once "
-            "the pillar is gone (§B S2). It was added when our pre-flap walk was free; with the ground start "
-            "(012-1) a ground L / R press already starts the run, so the lid now only closes a held-L walk-in",
+            "Design: a terrain lid over the door (ours, harmless) — re-justified for D16: the old held-L walk-in "
+            "basis is gone (a ground press now steps 9 pt and the run goes on). The lid stays as the reference R1 "
+            "'door walled in by the pillar' made solid from above, so the door is a landing under it, reached "
+            "only from the right once the pillar is gone (§B S2); it also carries A1's teeth",
             "Design: a pillar that comes back down to leave a 96 pt slot (first idea for A1) cannot be flown "
             "(a flap always rises 54 pt) → A1 is the lid's tooth column instead",
-            "B2's turn band (B1's foot to B2's foot) follows the measured turn heights y 73–143 cap (§B S2 step 2)",
+            "D16 (owner-approved 2026-12-17): B2's stub turns only a flyer at B2's own height (feet 330–396); the "
+            "old band (B1's foot to B2's foot, from y 73–143 cap) mixed B1 and B2 turns (§B S2 step 2 note). A "
+            "flyer between B1 and B2 is not turned and leaves the room (wrong route)",
+            "012-5 / D16 (owner-approved 2026-12-17): after the B2 turn the flight switches to the second regime "
+            "(gravity 2350, flap −494, fall cap 7 cap px/frame = 600 pt/s, §A4); bot taps re-planned on it",
+            "012-7 resolved (owner 2026-12-17): the ground L / R press gives one 9 pt step, then the auto-run "
+            "continues (flight_press_step)",
             "UNKNOWN (phone check §C2): the turnaround's true shape (punch or margin); draft = 27 pt margin",
             "Door: entered on overlap in flight, as the reference (enter_airborne)",
             "Pillar: up 288 pt at 300 pt/s into the ceiling, then hidden (no collision box left outside the room)",
         ],
     },
     # 012·3 Closing Spikes — R1 spike rows above and below; Nib starts by the door on a block, flight starts
-    # to the left; R2 the block shrinks to a pedestal under the door once he takes off (1.45 s); R3 the
-    # left-wall stub turns him; R4 that turn starts the rows closing (18.6 pt/s each, linear); R5 6.9 s later
-    # the door and pedestal slide 48 pt right (1.47 s); R6 after the turn his run slows to ≈ 71 pt/s within
-    # ≈ 4 s (two steps); the rows are slab edges (terrain slabs grow with them). A1 walking toward the door before take-off pops a tooth between Nib and the door;
-    # A2 the pedestal thins to 36 pt as it slides.
+    # to the left (a ground L / R press runs left at once, no step: D16 phone check); R2 the block shrinks to
+    # a pedestal under the door on his first move (ground walk or take-off, 1.45 s); R3 the left-wall stub
+    # turns him; R4 that turn starts the rows closing (18.6 pt/s each, linear); R5 6.9 s later the door and
+    # pedestal slide 48 pt right (1.47 s); R6 after the turn his run slows to ≈ 71 pt/s within ≈ 4 s (two
+    # steps); the rows are slab edges (terrain slabs grow with them). A1 on the way back two teeth drop out of
+    # the ceiling over x 600–648 (head must pass below y 332); A2 the pedestal thins to 36 pt as it slides.
     {
         "spawn": v(1032, 384), "kill_y": KILL_Y, "props": props(),
         "solids": [r(0, 0, 1296, 84), r(0, 312, 48, 48), r(0, 639, 1296, 81)],
         "nodes": [
-            fly(flight_start_dir=-1),
+            fly(flight_start_dir=-1, flight_press_step=0.0),
             ("trap", "CeilRow", {"script": "sliding_hazard", "spikes_pos": v(0, 84), "count": 54, "ceiling": True,
                                  "offset": v(0, 264), "move_time": 14.19, "linear": True, "visual_hazard": True,
                                  "fire_with": Path("../StubTurn")}),
@@ -370,16 +396,18 @@ STAGES = [
             block("Block", r(1008, 384, 144, 48),
                   [{"to": v(0, 0), "time": 1.45, "size": v(48, 48)},
                    {"hold": 0, "wait": 6.9, "to": v(48, 0), "time": 1.47, "size": v(36, 48)}],
-                  trigger_rect=r(1008, 300, 144, 84), zone_require="airborne",
+                  trigger_rect=r(1008, 300, 144, 84), zone_dir=-1,
                   hold_triggers=[r(48, 312, 40, 48)]),
             ("trap", "Door", {"script": "moving_exit", "anchors": [v(1080, 384), v(1128, 384)], "triggers": [],
                               "hop_arcs": [0.0], "hop_times": [1.47], "hop_open": [True],
                               "fire_with": Path("../StubTurn"), "chain_delay": 6.9, "door_enter_airborne": True}),
             bump("StubTurn", r(0, 312, 48, 48), margin=13.0, side=-1),
-            rule("Slow1", 130.0, fire_with=Path("../StubTurn"), chain_delay=2.3),
-            rule("Slow2", 71.0, fire_with=Path("../StubTurn"), chain_delay=3.8),
-            pop_spikes("WalkTeeth", 1044, 384, 1, reveal_on_fire=True, pop_time=0.05,
-                       trigger_rect=r(1020, 348, 60, 36), zone_require="grounded", zone_dir=1),
+            rule("Slow1", 130.0, flight_press_step=0.0, fire_with=Path("../StubTurn"), chain_delay=2.3),
+            rule("Slow2", 71.0, flight_press_step=0.0, fire_with=Path("../StubTurn"), chain_delay=3.8),
+            ("trap", "CeilSpur", {"script": "sliding_hazard", "spikes_pos": v(S3_SPUR_X, 84), "count": 2,
+                                  "ceiling": True, "start_hidden": True, "offset": v(0, S3_SPUR_DROP),
+                                  "rise_time": 0.06, "move_time": 0.4, "visual_hazard": True,
+                                  "trigger_rect": line(S3_SPUR_LINE), "zone_dir": 1}),
         ],
         "def": {
             "difficulty": 5,
@@ -393,7 +421,8 @@ STAGES = [
         "map": [
             ("R1", "Spike rows above and below; Nib starts on a block by the door, the run starts to the left",
              ["CeilRow", "FloorRow", "Flight"], "RETAINED"),
-            ("R2", "The block shrinks to a pedestal under the door once Nib takes off (1.45 s, not while he stands)",
+            ("R2", "The block shrinks to a pedestal under the door on Nib's first move (a ground walk or the "
+                   "take-off; 1.45 s), not while he stands",
              ["Block"], "RETAINED"),
             ("R3", "The stub at the left edge turns him (open sides: under or over it leaves the room)",
              ["StubTurn", "@stage.open_sides"], "RETAINED"),
@@ -404,23 +433,38 @@ STAGES = [
              "RETAINED"),
             ("R6", "After the turn the run slows to ≈ 71 pt/s within ≈ 4 s (approximated in two steps)",
              ["Slow1", "Slow2"], "RETAINED"),
-            ("A1", "Walking toward the door before take-off pops a tooth between Nib and the door", ["WalkTeeth"],
-             "ADDED"),
+            ("A1", "On the way back two teeth drop 240 pt out of the ceiling over x 600–648 once Nib passes x 456: "
+                   "dip under them (head below y 332), then climb back to the door", ["CeilSpur"], "ADDED"),
             ("A2", "The pedestal thins from 48 to 36 pt as it slides: a shorter landing", ["Block"], "ADDED"),
         ],
         "wrong": [
-            ("walk right into the door", ["dir r", "to 1100"], ["WalkTeeth"]),
+            ("press R on the block: the run starts left (no step), the block shrinks, off its edge",
+             ["dir r", "wait 3", "dir 0", "wait 60"], ["Block"]),
+            ("come back at the take-off height: the ceiling spur", taps(W3_SPUR, "wait 60"),
+             ["StubTurn", "CeilSpur"]),
             ("fly under the stub", taps(W3_UNDER, "wait 60"), []),
             ("come back low", taps(W3_LOW, "wait 60"), ["StubTurn", "FloorRow"]),
             ("come back high", taps(W3_HIGH, "wait 60"), ["StubTurn", "CeilRow"]),
         ],
-        "why": "Same closing room, slide and slowdown; the early walk-in kills and the moved pedestal is thinner.",
+        "why": "Same closing room, slide and slowdown; the way back dips under a ceiling spur and the moved pedestal is "
+               "thinner.",
         "decisions": [
-            "UNKNOWN (phone check §C5): is the door enterable BEFORE the stub turn? Our run is forced left at take-"
-            "off and A1 kills an early walk; no other route reaches the door before the turn",
+            "UNKNOWN (deferred, owner-approved 2026-12-17) 012-11: is the door enterable BEFORE the stub turn? "
+            "Hardest reading kept: no route reaches the door before the turn (an R press runs left at once)",
+            "D16 (owner-approved 2026-12-17): a ground L / R press starts the run left with no step (phone check: a "
+            "held R moved Nib left from the first frame) → flight_press_step 0 here",
+            "D16 / C3 (phone check c04@22.85–22.92): the block starts shrinking on the first ground walk, not only "
+            "after take-off → its zone fires on any leftward move inside it (zone_dir −1); wrong route 'press R "
+            "on the block' fires it",
+            "D16: the old A1 WalkTeeth (a tooth for a rightward walk into the door) is removed: with the reference "
+            "controls no right walk exists, so it could never fire. Replaced by A1 CeilSpur (real challenge on "
+            "the way back): two ceiling teeth drop 240 pt (0.4 s, 0.06 s rise) when Nib passes x 456 heading "
+            "right, ≈ 1 s before he reaches them; a flyer at the take-off height (head ≈ 280–340) is cut, the "
+            "solution dips to feet 378–434 under them (window: feet ≥ 370), then climbs back to the door. Hidden "
+            "in the ceiling until it moves (VTC)",
             "UNKNOWN (phone check §C5): the slowdown's mechanism (measured 68 → 25 cap/s in 3–4 s): two steps "
             "(130 pt/s at +2.3 s, 71 pt/s at +3.8 s) fitted to the owner's 6.9 s / 9.4 s positions; flaps unchanged",
-            "012-13 (CLEAR, look only): the rows are slab edges (own2@305.5, 328.0) → two terrain-look slabs grow "
+            "012-13 (CLEAR, look only, D7 ratified 2026-12-17): the rows are slab edges (own2@305.5, 328.0) → two terrain-look slabs grow "
             "with them (same 264 pt in 14.19 s, linear; look only: solid = false, the teeth in front always kill "
             "first, so no collision is needed and the static checks see the room unchanged)",
             "Stub turn margin 13 pt (measured 0–9 cap from the tip)",
@@ -498,7 +542,10 @@ STAGES = [
         ],
         "why": "Same slalom, door wrap and teeth; the way back has a moved gap and P7 bites on the way out.",
         "decisions": [
-            "UNKNOWN (phone check §C6): the wrap trigger is an x line 24 pt before P6 (touching P6 unproven)",
+            "UNKNOWN (deferred, owner-approved 2026-12-17) 012-14: the wrap trigger is an x line 24 pt before P6 "
+            "(touching P6 unproven); hardest reading kept",
+            "D9 (owner-approved 2026-12-17): the wrap drawn as a dip and the fixed bot tap schedules are accepted "
+            "engine approximations",
             "Spawn by the wall (x 24): the door's landing spot (x 84) is ≥ 2 tiles away (validator EXIT_TOO_CLOSE)",
             "Visual: the door's wrap (out of the right edge, in from the left) is drawn as a dip below the room "
             "(moving_exit has no wrap path); same 0.34 s",
@@ -601,14 +648,15 @@ STAGES = [
         "why": "The full measured chain, with two more blocks that move away from the height Nib aims at.",
         "decisions": [
             "Door condition (§B S5, established): the cover opens on the ceiling-stub turn at the end of the chain",
-            "ENGINE GAP: a turn from BELOW (ceiling stub) is not a bumper case → the ceiling stub's bumper reaches "
+            "ENGINE GAP (D9, owner-approved 2026-12-17): a turn from BELOW (ceiling stub) is not a bumper case → the ceiling stub's bumper reaches "
             "29 pt under it (v_margin, 10 cap) and turns Nib while he overlaps it horizontally: same place and "
             "moment as measured",
-            "UNKNOWN (phone check §C7): R1's slide-up is an x line here (Nib's right edge 283 pt short, upper half) "
-            "and R1's run-out a 3.4 s timer from the L1 turn (both seen once: x line or time?)",
-            "UNKNOWN (phone check §C7): can the door open without the chain (ceiling stub reached otherwise)? Here "
-            "the ceiling stub only exists after the chain",
-            "012-17 (CLEAR): R1's stub retracts two frames into the slide-up (own2@513.445) and is re-armed with "
+            "012-15 (owner 2026-12-17: not performable): R1's slide-up is an x line here (Nib's right edge 283 pt "
+            "short, upper half) and R1's run-out a 3.4 s timer from the L1 turn; the run speed is fixed, so x and "
+            "time cannot be told apart in play: kept as is",
+            "UNKNOWN (deferred, owner-approved 2026-12-17) 012-16: can the door open without the chain (ceiling "
+            "stub reached otherwise)? Hardest reading kept: the ceiling stub only exists after the chain",
+            "012-17 (CLEAR, D7 ratified 2026-12-17): R1's stub retracts two frames into the slide-up (own2@513.445) and is re-armed with "
             "the L1 turn (520.277): R1 turns nobody in between, so a flyer at R1's height leaves the room",
             "Door: entered on overlap in flight, as the reference (enter_airborne)",
         ],

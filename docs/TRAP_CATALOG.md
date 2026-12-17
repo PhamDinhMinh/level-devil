@@ -110,6 +110,14 @@ suite 31):
 - `control_rule.flight_ground_start` (false) → `Player.set_flight(..., ground_start)`: in flight, the first L / R
   press on the ground starts the auto-run (in `flight_start_dir` or the facing), a ground hold walks, a release never
   stops the run, no wall turn (L12, 012-1 / 012-9).
+- Owner decisions 2026-12-17 (defaults off): `saw_blade.cross_chase` (false) + `cross_margin` (4): with `turn_once`,
+  the chase is also decided mid-patrol once an airborne Nib is `cross_margin` past the saw's leading edge; the saw
+  stops where it is and runs its steps (L11 S2, D13). Step key `"duck_stop"` (s): with `"duck"`, the move ends once
+  the saw has been ducked that long (the chaser stops where it sank under Nib; D13).
+  `control_rule.flight_press_step` (−1 = off; 0 = no step): with `flight_ground_start`, a ground L / R press gives one
+  step of that many pt in the pressed direction, then the run goes on in the stage direction even while held (D16).
+  `control_rule.flight_turn_gravity` / `flight_turn_flap` / `flight_turn_max_fall` (0 = off): from the first bumper
+  turnaround of a life the flight uses this second regime (L12 §A4, 012·2; D16).
 - `moving_block.gravity_accel` (0 = linear) / `gravity_speed`: a `follow_gravity` block speeds up toward its rest and
   a flip slows, stops and reverses it (L13 flip block, U13). `rest_fall` (empty = `rest_bottom`): the deeper rest after
   a fall from the dock.

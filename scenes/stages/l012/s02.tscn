@@ -31,7 +31,11 @@ flight_gravity = 2980
 flight_max_fall = 1490
 flight_speed = 194
 flight_ground_start = true
+flight_press_step = 9
 show_cue = false
+flight_turn_gravity = 2350
+flight_turn_flap = -494
+flight_turn_max_fall = 600
 trap_id = &"l012_s02_flight"
 
 [node name="Pillar" type="Node2D" parent="."]
@@ -63,7 +67,7 @@ trap_id = &"l012_s02_b2stub"
 
 [node name="B2Turn" type="Node2D" parent="."]
 script = ExtResource("5")
-rect = Rect2(1044, 216, 12, 168)
+rect = Rect2(1044, 330, 12, 66)
 margin = 27
 side = 1
 attach_to = NodePath("../B2Stub")

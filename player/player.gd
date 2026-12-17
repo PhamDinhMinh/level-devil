@@ -93,6 +93,23 @@ var flap_cooldown := 0.0
 var flight_dir := 0             ## Auto-run direction (0 = not started this life).
 var flight_start := 0           ## Direction the first flap starts the run in (0 = Nib's facing).
 var flight_ground_start := false   ## A ground L / R press starts the run; a ground hold is temporary.
+## Phase 4.3 D16 (reference L12 phone check 2026-12-17, docs/research/batch03_l12_phonecheck.md), set by
+## set_flight_extra (ControlRule); all off by default, so every existing flight stage is unchanged:
+##   flight_press_step ≥ 0: a ground L / R press gives one step of this many pt in the pressed direction (at
+##     flight_speed), then the auto-run goes on in flight_dir while the button is still held (no "move while
+##     held"; −1 = off: the flight_ground_start hold-walk above). With flight_ground_start the first ground
+##     press still starts the run in the start direction.
+##   flight_turn_gravity / flight_turn_flap / flight_turn_max_fall > 0: the second flight regime: from the first
+##     bumper turn of a life (turn_around) they replace flight_gravity / flap_velocity / flight_max_fall until
+##     the life ends (reference §A4: g ≈ 2350, flap ≈ −494, falls capped at 7 cap px per frame ≈ 600 pt/s).
+var flight_press_step := -1.0
+var flight_turn_gravity := 0.0
+var flight_turn_flap := 0.0
+var flight_turn_max_fall := 0.0
+var flight_regime2 := false        ## The second regime is on (after the first bumper turn of this life).
+var _press_axis := 0               ## flight_press_step: the ground L / R direction held last frame.
+var _step_left := 0.0              ## flight_press_step: pt of the step still to walk.
+var _step_dir := 0
 var turnarounds := 0            ## Bumper turnarounds this life.
 var flaps_used := 0             ## Flaps since the last landing.
 var flap_count := 0             ## Flaps this life (tests).
@@ -263,7 +280,9 @@ func _physics_process(delta: float) -> void:
 			_start_run()      # L12 012-1: the first ground L / R press starts the run (start direction)
 		if flight and flight_dir != 0:
 			# auto-run: constant speed; L / R steer it on the ground (and in the air with air steer)
-			if flight_ground_start and absf(axis) > 0.01 and is_on_floor():
+			if flight_press_step >= 0.0:
+				target = _flight_press_target(axis, delta)
+			elif flight_ground_start and absf(axis) > 0.01 and is_on_floor():
 				target = (1.0 if axis > 0.0 else -1.0) * flight_speed   # held: that way, run kept
 			else:
 				if absf(axis) > 0.01 and (is_on_floor() or flight_air_steer):
@@ -322,6 +341,11 @@ func _physics_process(delta: float) -> void:
 			g = flight_gravity
 		if flight_max_fall > 0.0:
 			fall_cap = flight_max_fall
+		if flight_regime2:
+			if flight_turn_gravity > 0.0:
+				g = flight_turn_gravity
+			if flight_turn_max_fall > 0.0:
+				fall_cap = flight_turn_max_fall
 	if gravity_flip:
 		if flip_gravity > 0.0:
 			g = flip_gravity
@@ -354,7 +378,9 @@ func _physics_process(delta: float) -> void:
 	_was_on_floor = on_floor
 	if absf(axis) > 0.01:
 		facing = 1 if axis > 0.0 else -1
-	if flight and flight_dir != 0 and not (flight_ground_start and absf(axis) > 0.01 and on_floor):
+	if flight and flight_dir != 0 and flight_press_step >= 0.0:
+		facing = _step_dir if _step_left > 0.0 else flight_dir
+	elif flight and flight_dir != 0 and not (flight_ground_start and absf(axis) > 0.01 and on_floor):
 		facing = flight_dir
 	if wrap_rect.has_area():
 		_wrap()
@@ -485,7 +511,7 @@ func _flight_step(delta: float, on_floor: bool, air_press: bool) -> void:
 		flaps_used = 0
 	if not air_press or _flap_cd > 0.0 or (flap_max > 0 and flaps_used >= flap_max):
 		return
-	velocity.y = flap_velocity
+	velocity.y = flight_turn_flap if flight_regime2 and flight_turn_flap != 0.0 else flap_velocity
 	_start_run()
 	_buffer = 0.0
 	_press_age = NO_PRESS
@@ -523,8 +549,35 @@ func set_flight(on: bool, vel := -566.0, gravity := 0.0, max_fall := 0.0, speed 
 	flap_cooldown = cooldown
 	flaps_used = 0
 	_flap_cd = 0.0
+	flight_regime2 = false
+	_press_axis = 0
+	_step_left = 0.0
 	if not on:
 		flight_dir = 0
+
+
+## D16 flight options (ControlRule): see the header of flight_press_step. Called after set_flight.
+func set_flight_extra(press_step := -1.0, turn_gravity := 0.0, turn_flap := 0.0, turn_max_fall := 0.0) -> void:
+	flight_press_step = press_step
+	flight_turn_gravity = turn_gravity
+	flight_turn_flap = turn_flap
+	flight_turn_max_fall = turn_max_fall
+	flight_regime2 = false
+
+
+## flight_press_step: the run's target speed this frame (a ground press steps, then the run goes on).
+func _flight_press_target(axis: float, delta: float) -> float:
+	var ax := 0 if absf(axis) <= 0.01 else (1 if axis > 0.0 else -1)
+	var floor_now := is_on_floor()
+	if ax != 0 and ax != _press_axis and floor_now:
+		_step_left = flight_press_step
+		_step_dir = ax
+	_press_axis = ax
+	if _step_left > 0.0 and floor_now:
+		_step_left -= flight_speed * delta
+		return _step_dir * flight_speed
+	_step_left = 0.0
+	return flight_dir * flight_speed
 
 
 ## Bumper: reverse the auto-run (and the facing). Returns false when there is no run to reverse.
@@ -534,6 +587,8 @@ func turn_around() -> bool:
 	flight_dir = -flight_dir
 	facing = flight_dir
 	velocity.x = flight_dir * flight_speed
+	if turnarounds == 0 and (flight_turn_gravity > 0.0 or flight_turn_flap != 0.0 or flight_turn_max_fall > 0.0):
+		flight_regime2 = true
 	turnarounds += 1
 	return true
 
@@ -849,6 +904,9 @@ func _clear_motion() -> void:
 	flap_count = 0
 	flight_dir = 0
 	turnarounds = 0
+	flight_regime2 = false
+	_press_axis = 0
+	_step_left = 0.0
 	_flap_cd = 0.0
 	flip_count = 0
 	if grav_sign != 1:
