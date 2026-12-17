@@ -122,6 +122,18 @@ chain_delay = 6.9
 door_enter_airborne = true
 trap_id = &"l012_s03_door"
 
+[node name="Stub" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(0, 312, 48, 48)
+stone = false
+nub = true
+nub_base = Vector2(-1, 0)
+crush = false
+behind_terrain = true
+steps = []
+solid = false
+trap_id = &"l012_s03_stub"
+
 [node name="StubTurn" type="Node2D" parent="."]
 script = ExtResource("7")
 rect = Rect2(0, 312, 48, 48)

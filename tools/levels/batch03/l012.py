@@ -243,6 +243,7 @@ B3_STUB = r(1056 - STUB_OUT, 516, STUB_OUT, 24)
 WALL_STUB = r(48, 456, WALL_STUB_OUT, 24)                                     # 012·2 left-wall stub (under the ledge)
 
 CEIL_TEETH_LINE = 792.0  # D3: 012·1 A1 fires with Nib's right edge 24 pt under the teeth (was x 612)
+S3_STUB = r(0, 312, 48, 48)        # 012·3 left stub (reference x0-57 y337-383 play, the only thing on the left)
 S3_SPUR_X, S3_SPUR_DROP, S3_SPUR_LINE = 600.0, 240.0, 456.0   # 012·3 A1: hazard bottom 84 + 8 + 240 = y 332
 
 STAGES = [
@@ -456,7 +457,8 @@ STAGES = [
             ("trap", "Door", {"script": "moving_exit", "anchors": [v(1080, 384), v(1128, 384)], "triggers": [],
                               "hop_arcs": [0.0], "hop_times": [1.47], "hop_open": [True],
                               "fire_with": Path("../StubTurn"), "chain_delay": 6.9, "door_enter_airborne": True}),
-            bump("StubTurn", r(0, 312, 48, 48), side=-1),        # owner 2026-12-17: not drawn, turns on contact
+            stub("Stub", S3_STUB, 1, solid=False),                # drawn (owner 2026-12-17 evening), look only
+            bump("StubTurn", S3_STUB, side=-1),                   # turns on contact
             rule("Slow1", 130.0, flight_press_step=0.0, fire_with=Path("../StubTurn"), chain_delay=2.3),
             rule("Slow2", 71.0, flight_press_step=0.0, fire_with=Path("../StubTurn"), chain_delay=3.8),
             ("trap", "CeilSpur", {"script": "sliding_hazard", "spikes_pos": v(S3_SPUR_X, 84), "count": 2,
@@ -523,9 +525,12 @@ STAGES = [
             "012-13 (CLEAR, look only, D7 ratified 2026-12-17): the rows are slab edges (own2@305.5, 328.0) → two terrain-look slabs grow "
             "with them (same 264 pt in 14.19 s, linear; look only: solid = false, the teeth in front always kill "
             "first, so no collision is needed and the static checks see the room unchanged)",
-            "Owner playtest 2026-12-17: the stub is not drawn (an invisible turn point at x 0–48, y 312–360, "
-            "owner's explicit request; no collision) and turns Nib on contact only (was 13 pt before it, measured "
-            "0–9 cap from the tip); the door-slide hold zone is the 8 pt strip at its face",
+            "Owner playtest 2026-12-17: the stub (x 0–48, y 312–360) turns Nib on contact only (was 13 pt before "
+            "it, measured 0–9 cap from the tip); the door-slide hold zone is the 8 pt strip at its face. It was "
+            "hidden after the first playtest note (read as 'must be invisible', the 012·4 note); the owner's re-check "
+            "the same evening reported it missing ('the switch is gone'), and the reference draws it (§B S3, x0-57 "
+            "y337-383 play): now drawn in the shared stub nub look (terrain material), look only (solid = false, "
+            "no collision, as before)",
             "Owner playtest 2026-12-17: Nib stands facing outward, i.e. left (away from the door and the room's "
             "right edge, into the open room where the run goes; flight_start_dir −1 also sets the facing)",
             "A terrain floor under the floor row (y 639): the row rises off a surface; the room is unchanged",
