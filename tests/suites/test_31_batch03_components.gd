@@ -1149,6 +1149,152 @@ func test_catalog_params_for_the_gravity_flip() -> void:
 	s.free()
 
 
+## ---- D12 (reference L13 replay, docs/research/batch03_l13_replay.md): flip grace, sideways gravity, lethal
+## block sides, a door that rises in a straight line -------------------------------------------------------
+
+func _grace_rule() -> ControlRule:
+	var c := _flip_rule()
+	c.flip_in_air = false
+	c.flip_grace_frames = 5
+	return c
+
+
+func test_flip_grace_allows_a_late_press_just_off_a_ledge_and_never_in_flight() -> void:
+	var ledge: Array[Rect2] = [Rect2(0, 288, 200, 96), Rect2(0, 0, 1296, 48)]
+	var s := await _stage([_grace_rule()], ledge)
+	var p := s.player
+	await wait_grounded(p)
+	eq(p.flip_grace_frames, 5, "the rule sets the grace")
+	hold_dir(1)
+	await until(func() -> bool: return not p.is_on_floor(), 120)
+	await frames(2)
+	await _tap()
+	check(p.is_flipped(), "a press 3–4 f after leaving the ledge flips (inside the 5 f grace)")
+	hold_dir(0)
+	await until(func() -> bool: return p.on_ceiling(), 90)
+	await _free(s)
+	var s2 := await _stage([_grace_rule()], ledge)
+	var died := _watch(s2)
+	var p2 := s2.player
+	await wait_grounded(p2)
+	hold_dir(1)
+	await until(func() -> bool: return not p2.is_on_floor(), 120)
+	hold_dir(0)
+	await frames(10)
+	await _tap()
+	check(not p2.is_flipped() and p2.flip_count == 0, "a press 11 f after leaving is refused (replay: 0.18 s refused)")
+	eq(await _death(died, 120), "fall", "and he falls out of the bottom")
+	await _free(s2)
+	var s3 := await _stage([_grace_rule()], CORRIDOR)
+	var p3 := s3.player
+	await wait_grounded(p3)
+	await _tap()
+	await frames(6)
+	await _tap()
+	eq(p3.flip_count, 1, "no second flip in flight")
+	await until(func() -> bool: return p3.on_ceiling(), 60)
+	await _tap()
+	eq(p3.flip_count, 2, "a press on the underside flips back")
+	await _free(s3)
+	var c := ControlRule.new()
+	eq(c.flip_grace_frames, -1, "default: the coyote rule, as before")
+	c.free()
+
+
+func test_side_gravity_under_a_block_turns_nib_sideways() -> void:
+	var b := MovingBlock.new()
+	b.name = "I4"
+	b.block_rect = Rect2(0, 96, 240, 48)
+	b.stone = false
+	b.side_gravity_dir = 1
+	var s := await _stage([_grace_rule(), b], FLOOR, Vector2(100, 288))
+	var p := s.player
+	await wait_grounded(p)
+	eq(b.side_turn_dir(p), 0, "standing on the floor: no side turn")
+	await _tap()
+	await until(func() -> bool: return p.on_ceiling(), 60)
+	eq(b.side_turn_dir(p), 1, "on the block's underside: the press turns right")
+	var y0 := p.global_position.y
+	await _tap()
+	eq(p.side_dir, 1, "Jump under the block turns gravity sideways")
+	await frames(10)
+	check(p.global_position.x > 130.0 and absf(p.velocity.x) > 300.0, "he falls right, speeding up",
+		[p.global_position, p.velocity])
+	near(p.global_position.y, y0, 0.5, "at a fixed height")
+	hold_dir(-1)
+	await frames(3)
+	check(p.velocity.x > 0.0, "L / R do nothing")
+	hold_dir(0)
+	await frames(30)
+	near(p.velocity.x, 746.0, 0.5, "capped at the flip cap")
+	s.restart()
+	await until(func() -> bool: return p.is_active(), 120)
+	eq(p.side_dir, 0, "a restart turns the side gravity off")
+	near(p.sprite.rotation, 0.0, 0.001, "and the sprite upright")
+	await _free(s)
+	var m := MovingBlock.new()
+	eq(m.side_gravity_dir, 0, "off by default")
+	m.free()
+
+
+func test_spiked_sides_make_every_face_of_the_block_lethal() -> void:
+	var b := MovingBlock.new()
+	b.name = "Toothed"
+	b.block_rect = Rect2(400, 240, 48, 48)
+	b.crush = false
+	b.spiked = true
+	b.spiked_sides = true
+	var s := await _stage([b])
+	var died := _watch(s)
+	eq(b.teeth_hazard.get_child_count(), 32, "2 teeth × 4 rows on each of the 4 faces")
+	await wait_grounded(s.player)
+	hold_dir(1)
+	eq(await _death(died, 180), "hazard", "walking into its side kills")
+	hold_dir(0)
+	await _free(s)
+	var plain := MovingBlock.new()
+	plain.name = "Plain"
+	plain.block_rect = Rect2(400, 240, 48, 48)
+	plain.spiked = true
+	var s2 := await _stage([plain])
+	eq(plain.teeth_hazard.get_child_count(), 16, "spiked_sides off: top and bottom only, as before")
+	await _free(s2)
+
+
+func test_moving_exit_hop_linear_rises_at_a_constant_speed() -> void:
+	var d := MovingExit.new()
+	d.name = "Door"
+	d.anchors = [Vector2(600, 288), Vector2(600, 88)] as Array[Vector2]
+	d.triggers = [] as Array[Rect2]
+	d.hop_arcs = [0.0] as Array[float]
+	d.hop_times = [1.0] as Array[float]
+	d.hop_open = [true] as Array[bool]
+	d.hop_linear = true
+	var s := await _stage([d])
+	d.fire(null)
+	await seconds(0.25)
+	near(d.door.position.y, 238.0, 6.0, "a quarter of the way after a quarter of the time")
+	await seconds(0.25)
+	near(d.door.position.y, 188.0, 6.0, "half way at half time")
+	check(d.door.enabled, "hop_open: it can be entered while it moves")
+	await _free(s)
+	var e := MovingExit.new()
+	check(not e.hop_linear, "off by default")
+	e.free()
+
+
+func test_catalog_params_for_d12_options() -> void:
+	var c := ControlRule.new()
+	eq(c.apply_params({"flip_grace_frames": 5}).size(), 0, "flip_grace_frames applies")
+	c.free()
+	var b := MovingBlock.new()
+	eq(b.apply_params({"spiked_sides": true, "side_gravity_dir": 1}).size(), 0, "spiked_sides / side_gravity_dir apply")
+	b.free()
+	var d := MovingExit.new()
+	eq(d.apply_params({"hop_linear": true}).size(), 0, "hop_linear applies")
+	d.free()
+
+
 ## ---- Per-stage physics (reference L14 §B) and the wrap room (reference L15 §B) -------------------
 
 func test_physics_rule_sets_stage_physics_and_a_button_changes_the_run() -> void:

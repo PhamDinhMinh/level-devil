@@ -76,6 +76,14 @@ extends TrapBase
 ## starts at (the reset rest). Empty (default) = rest_bottom for both, as before. The rests should lie on one line.
 @export var gravity_accel := 0.0
 @export var rest_fall := Rect2()
+## Batch 03 D12 (reference L13 S4 replay, U11): spiked_sides = teeth on the left and right faces too (Spikes art
+## turned to point outward, the reference block's jagged sides): the whole block kills (VTC: every lethal face
+## looks lethal). Needs spiked. Default false = top and bottom teeth only, as before.
+@export var spiked_sides := false
+## Batch 03 D12 (reference L13 S3, sideways gravity): side_gravity_dir ±1 = a Jump press by a gravity-flip Nib
+## who stands on this block's underside turns his gravity sideways, right
+## (+1) or left (−1), instead of flipping (Player.turn_sideways). Default 0 = off.
+@export var side_gravity_dir := 0
 ## Phase 4.3 (reference L14 S2 plate D): solid = false draws the block but never collides (a plate Nib falls through).
 @export var solid := true
 
@@ -131,6 +139,8 @@ func _build() -> void:
 		_vis.z_index = 0        # after add_child: BlockVisual._ready sets z 1
 	if spiked:
 		_build_teeth()
+	if side_gravity_dir != 0:
+		add_to_group(&"side_gravity")
 	if follow_gravity:
 		_attach_gravity.call_deferred()      # the Stage creates its player after its children are ready
 	if trigger_rect.size != Vector2.ZERO:
@@ -381,10 +391,49 @@ func _build_teeth() -> void:
 				t.position.y = 12.0 - t.end.y
 			t.position += Vector2(x0, y0)
 			rects.append(t)
+	if spiked_sides:
+		rects.append_array(_build_side_teeth(holder))
 	hz.rect = rects[0]
 	hz.extra = rects.slice(1)
 	holder.add_child(hz)
 	teeth_hazard = hz
+
+
+## spiked_sides: Spikes art turned to point left / right along the side faces (one tooth per 24 pt of height),
+## with the stepped hazard rects of the turned teeth. Returns the hazard rects (holder coordinates).
+func _build_side_teeth(holder: Node2D) -> Array[Rect2]:
+	var n := maxi(1, int(round(block_rect.size.y / 24.0)))
+	var y0 := block_rect.position.y + (block_rect.size.y - n * 24.0) / 2.0
+	var out: Array[Rect2] = []
+	for right in [false, true]:
+		var x0 := block_rect.end.x if right else block_rect.position.x - 12.0
+		for i in n:
+			var sp := Sprite2D.new()
+			sp.texture = Spikes.TEX
+			sp.centered = true
+			sp.rotation_degrees = 90.0 if right else -90.0
+			sp.scale = Vector2(3, 3)
+			sp.position = Vector2(x0 + 6.0, y0 + i * 24.0 + 12.0)
+			holder.add_child(sp)
+		for t in Spikes.tooth_rects(n, false):
+			# an up tooth (x along the row, tip at y 0) turned: tip at x 0 (left) or x 12 (right)
+			var q := Rect2(t.position.y, t.position.x, t.size.y, t.size.x)
+			if right:
+				q.position.x = 12.0 - q.end.x
+			q.position += Vector2(x0, y0)
+			out.append(q)
+	return out
+
+
+## side_gravity_dir: the side this press turns Nib's gravity to (0 = not standing on the underside).
+func side_turn_dir(p: Player) -> int:
+	if side_gravity_dir == 0 or not enabled or _hidden or p == null or not p.is_flipped():
+		return 0
+	var r := current_rect()
+	var f := p.feet_rect()
+	if absf(f.position.y - r.end.y) > 2.0 or f.end.x <= r.position.x + 1.0 or f.position.x >= r.end.x - 1.0:
+		return 0
+	return side_gravity_dir
 
 
 func _attach_gravity() -> void:

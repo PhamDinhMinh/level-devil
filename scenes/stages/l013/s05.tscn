@@ -27,7 +27,8 @@ script = ExtResource("3")
 gravity_flip = true
 flip_gravity = 3900
 flip_max_fall = 746
-flip_in_air = true
+flip_in_air = false
+flip_grace_frames = 5
 show_cue = false
 trap_id = &"l013_s05_flip"
 
@@ -36,6 +37,12 @@ script = ExtResource("4")
 center = Vector2(336, 528)
 radius = 24
 behind_terrain = true
+trigger_rect = Rect2(300, 480, 72, 48)
+zone_require = 5
+steps = Array[Dictionary]([{
+"radius": 42,
+"radius_time": 0.08
+}])
 trap_id = &"l013_s05_lowf1"
 
 [node name="LowC1" type="Node2D" parent="."]
@@ -50,6 +57,12 @@ script = ExtResource("4")
 center = Vector2(624, 528)
 radius = 24
 behind_terrain = true
+trigger_rect = Rect2(588, 480, 72, 48)
+zone_require = 5
+steps = Array[Dictionary]([{
+"radius": 42,
+"radius_time": 0.08
+}])
 trap_id = &"l013_s05_lowf2"
 
 [node name="LowC2" type="Node2D" parent="."]
@@ -64,6 +77,12 @@ script = ExtResource("4")
 center = Vector2(912, 528)
 radius = 24
 behind_terrain = true
+trigger_rect = Rect2(876, 480, 72, 48)
+zone_require = 5
+steps = Array[Dictionary]([{
+"radius": 42,
+"radius_time": 0.08
+}])
 trap_id = &"l013_s05_lowf3"
 
 [node name="LowC3" type="Node2D" parent="."]

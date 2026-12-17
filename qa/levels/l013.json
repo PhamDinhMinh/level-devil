@@ -7,80 +7,199 @@
    "solution": [
     "grounded",
     "dir r",
-    "to 200",
+    "to 110",
     "jump 2",
-    "grounded",
-    "dir 0",
-    "wait 8",
-    "jump 2",
-    "dir r",
-    "wait 28",
+    "wait 30",
     "dir 0",
     "grounded",
-    "wait 8",
-    "jump 2",
     "dir r",
-    "grounded",
-    "to 780",
+    "to 320",
+    "dir 0",
+    "wait 4",
     "jump 2",
     "grounded",
-    "to 1152",
+    "dir r",
+    "to 410",
+    "dir 0",
+    "wait 4",
+    "jump 2",
+    "grounded",
+    "dir r",
+    "to 480",
+    "jump 2",
+    "grounded",
+    "jump 2",
+    "wait 30",
+    "dir 0",
+    "grounded",
+    "wait 4",
+    "dir r",
+    "jump 2",
+    "wait 25",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "jump 2",
+    "grounded",
+    "wait 4",
+    "jump 2",
+    "grounded",
+    "dir l",
+    "to 1170",
     "clear 240"
    ],
    "naive_dies": true,
    "wrong": [
     {
-     "label": "walk off the start ledge",
+     "label": "flip up from the start ledge",
      "route": [
-      "dir r",
-      "to 300"
+      "grounded",
+      "wait 4",
+      "jump 2",
+      "wait 90"
      ],
      "fires": []
     },
     {
-     "label": "ride the second ceiling to its end",
+     "label": "walk off the start ledge",
+     "route": [
+      "dir r",
+      "to 300",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "late flip after walking off L1 (no air flip)",
      "route": [
       "grounded",
       "dir r",
-      "to 200",
+      "to 110",
       "jump 2",
-      "grounded",
-      "dir 0",
-      "wait 8",
-      "jump 2",
-      "dir r",
-      "wait 28",
+      "wait 30",
       "dir 0",
       "grounded",
-      "wait 8",
-      "jump 2",
       "dir r",
+      "to 320",
+      "dir 0",
+      "wait 4",
+      "jump 2",
       "grounded",
-      "to 900",
-      "wait 60"
+      "dir r",
+      "to 445",
+      "wait 10",
+      "jump 2",
+      "wait 90"
+     ],
+     "fires": []
+    },
+    {
+     "label": "land on C2's end",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 110",
+      "jump 2",
+      "wait 30",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 320",
+      "dir 0",
+      "wait 4",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "to 400",
+      "jump 2",
+      "wait 34",
+      "dir 0",
+      "wait 90"
      ],
      "fires": [
       "C2End"
      ]
     },
     {
-     "label": "walk off the first ceiling block",
+     "label": "stand on L2",
      "route": [
       "grounded",
       "dir r",
-      "to 200",
+      "to 110",
+      "jump 2",
+      "wait 30",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 320",
+      "dir 0",
+      "wait 4",
       "jump 2",
       "grounded",
-      "to 470",
+      "dir r",
+      "to 410",
+      "dir 0",
+      "wait 4",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "to 480",
+      "jump 2",
+      "grounded",
+      "dir 0",
+      "wait 90"
+     ],
+     "fires": [
+      "L2"
+     ]
+    },
+    {
+     "label": "stand on L3",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 110",
+      "jump 2",
+      "wait 30",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 320",
+      "dir 0",
+      "wait 4",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "to 410",
+      "dir 0",
+      "wait 4",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "to 480",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "wait 30",
+      "dir 0",
+      "grounded",
+      "wait 4",
+      "dir r",
+      "jump 2",
+      "wait 25",
+      "dir 0",
+      "grounded",
       "wait 60"
      ],
-     "fires": []
+     "fires": [
+      "L3"
+     ]
     }
    ],
    "map": [
     {
      "id": "R1",
-     "reference": "Jump flips gravity (no jump); no floor under the ledges: falling out of the bottom kills",
+     "reference": "Jump flips gravity (no jump; no flip in the air, only on a surface or just after leaving it); no floor under the ledges: falling out of the bottom kills",
      "nodes": [
       "Flip",
       "@terrain"
@@ -89,34 +208,42 @@
     },
     {
      "id": "R2",
-     "reference": "Walk off the start ledge and flip in the air: Nib falls up onto the first ceiling block",
-     "nodes": [
-      "Flip",
-      "@terrain"
-     ],
-     "status": "RETAINED"
-    },
-    {
-     "id": "R3",
-     "reference": "Gap in the ceiling: a flip under it leaves the room through the top",
+     "reference": "Open top over the start ledge and at the ceiling gaps: a flip there leaves the room",
      "nodes": [
       "@stage.kill_top_y"
      ],
      "status": "RETAINED"
     },
     {
-     "id": "A1",
-     "reference": "The second ceiling's last 96 pt retract as Nib walks under them: flip down before its end",
+     "id": "R3",
+     "reference": "Ledge L2 falls 0.08 s after Nib lands on it, at 480 pt/s: flip up at once",
      "nodes": [
-      "C2End"
+      "L2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "A stub under the last ceiling; the door on the last ledge, there from the start",
+     "nodes": [
+      "@terrain",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Ledge L3 falls too, 0.3 s after a landing",
+     "nodes": [
+      "L3"
      ],
      "status": "ADDED"
     },
     {
      "id": "A2",
-     "reference": "Teeth pop on the door ledge's front 0.25 s after a landing there: walk on to the door",
+     "reference": "C2's last 96 pt retract as Nib walks under them upside down: he falls up out of the room",
      "nodes": [
-      "LandTeeth"
+      "C2End"
      ],
      "status": "ADDED"
     }
@@ -127,45 +254,28 @@
    "solution": [
     "grounded",
     "dir r",
-    "to 100",
+    "to 80",
+    "jump 2",
+    "grounded",
+    "jump 2",
+    "grounded",
+    "jump 2",
+    "grounded",
+    "jump 2",
+    "grounded",
+    "jump 2",
+    "grounded",
+    "jump 2",
+    "grounded",
+    "jump 2",
+    "grounded",
+    "to 1212",
     "dir 0",
-    "wait 6",
-    "jump 2",
-    "grounded",
-    "dir r",
-    "to 228",
-    "jump 2",
-    "grounded",
-    "wait 8",
-    "jump 2",
-    "wait 26",
-    "dir 0",
-    "grounded",
     "wait 4",
-    "dir r",
-    "jump 2",
-    "wait 30",
-    "dir 0",
-    "grounded",
-    "wait 8",
-    "dir r",
-    "jump 2",
-    "wait 24",
-    "dir 0",
-    "grounded",
-    "wait 4",
-    "dir r",
     "jump 2",
     "grounded",
-    "dir 0",
-    "wait 8",
-    "jump 2",
-    "grounded",
-    "wait 8",
-    "dir r",
-    "jump 2",
-    "grounded",
-    "to 1056",
+    "dir l",
+    "to 1212",
     "clear 240"
    ],
    "naive_dies": false,
@@ -201,44 +311,65 @@
      "route": [
       "grounded",
       "dir r",
-      "to 100",
-      "dir 0",
+      "to 80",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "dir l",
       "wait 6",
-      "jump 2",
-      "grounded",
-      "dir r",
-      "to 228",
-      "jump 2",
-      "grounded",
-      "wait 8",
-      "jump 2",
-      "wait 26",
       "dir 0",
-      "grounded",
-      "wait 4",
-      "dir r",
-      "jump 2",
-      "wait 30",
-      "dir 0",
-      "grounded",
-      "wait 8",
-      "dir r",
-      "jump 2",
-      "wait 24",
-      "dir 0",
-      "grounded",
-      "wait 4",
-      "dir r",
-      "jump 2",
-      "grounded",
-      "dir 0",
-      "wait 8",
-      "jump 2",
-      "grounded",
       "wait 60"
      ],
      "fires": [
       "I4Teeth"
+     ]
+    },
+    {
+     "label": "too late for the sky over P5",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 80",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "dir l",
+      "wait 6",
+      "dir 0",
+      "wait 4",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "to 1040",
+      "dir 0",
+      "wait 300",
+      "jump 2",
+      "wait 90"
+     ],
+     "fires": [
+      "Sky"
      ]
     }
    ],
@@ -266,6 +397,15 @@
      "reference": "Rising under I2's left part shrinks it to a 48 pt piece at its right end in 0.23 s: miss it and leave through the top",
      "nodes": [
       "I2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "The door is on the floor between P5 and the right wall from the start: pass P5 on the sky's underside before the sky has gone, flip down beyond it",
+     "nodes": [
+      "@exit",
+      "Sky"
      ],
      "status": "RETAINED"
     },
@@ -298,29 +438,40 @@
     "jump 2",
     "grounded",
     "dir r",
-    "to 200",
+    "to 180",
+    "dir 0",
+    "wait 2",
     "jump 2",
-    "wait 28",
+    "wait 10",
+    "dir r",
+    "wait 16",
     "dir 0",
     "grounded",
-    "wait 4",
     "dir r",
     "jump 2",
-    "wait 36",
+    "wait 40",
     "dir 0",
     "grounded",
-    "wait 4",
     "dir r",
-    "to 528",
     "jump 2",
     "grounded",
-    "wait 1",
     "jump 2",
+    "wait 40",
+    "dir 0",
     "grounded",
-    "to 960",
+    "dir r",
     "jump 2",
+    "wait 10",
+    "dir 0",
     "grounded",
-    "to 1176",
+    "dir r",
+    "to 900",
+    "jump 2",
+    "wait 40",
+    "dir 0",
+    "grounded",
+    "wait 100",
+    "jump 2",
     "clear 240"
    ],
    "naive_dies": true,
@@ -334,7 +485,7 @@
      "fires": []
     },
     {
-     "label": "stand on platform 2",
+     "label": "stand on platform P2",
      "route": [
       "grounded",
       "dir r",
@@ -344,20 +495,21 @@
       "jump 2",
       "grounded",
       "dir r",
-      "to 200",
+      "to 180",
+      "dir 0",
+      "wait 2",
       "jump 2",
-      "wait 28",
+      "wait 10",
+      "dir r",
+      "wait 16",
       "dir 0",
       "grounded",
-      "wait 4",
       "dir r",
       "jump 2",
-      "wait 36",
+      "wait 40",
       "dir 0",
       "grounded",
-      "wait 4",
       "dir r",
-      "to 528",
       "jump 2",
       "grounded",
       "dir 0",
@@ -368,7 +520,7 @@
      ]
     },
     {
-     "label": "aim at island 3's first place",
+     "label": "rise straight under I3's old place",
      "route": [
       "grounded",
       "dir r",
@@ -378,37 +530,190 @@
       "jump 2",
       "grounded",
       "dir r",
-      "to 200",
+      "to 180",
+      "dir 0",
+      "wait 2",
       "jump 2",
-      "wait 28",
+      "wait 10",
+      "dir r",
+      "wait 16",
       "dir 0",
       "grounded",
-      "wait 4",
       "dir r",
       "jump 2",
-      "wait 36",
+      "wait 40",
       "dir 0",
       "grounded",
-      "wait 4",
       "dir r",
-      "to 528",
       "jump 2",
       "grounded",
-      "wait 1",
-      "jump 2",
-      "wait 14",
       "dir 0",
-      "wait 90"
+      "wait 2",
+      "jump 2",
+      "wait 120"
      ],
      "fires": [
       "I3"
+     ]
+    },
+    {
+     "label": "jump under I4 at once (door still low)",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 100",
+      "dir 0",
+      "wait 4",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "to 180",
+      "dir 0",
+      "wait 2",
+      "jump 2",
+      "wait 10",
+      "dir r",
+      "wait 16",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 2",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 2",
+      "wait 10",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 900",
+      "jump 2",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "wait 8",
+      "jump 2",
+      "wait 90"
+     ],
+     "fires": [
+      "I4",
+      "Door"
+     ]
+    },
+    {
+     "label": "ride I4 down to the end",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 100",
+      "dir 0",
+      "wait 4",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "to 180",
+      "dir 0",
+      "wait 2",
+      "jump 2",
+      "wait 10",
+      "dir r",
+      "wait 16",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 2",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 2",
+      "wait 10",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 900",
+      "jump 2",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "wait 480"
+     ],
+     "fires": [
+      "I4"
+     ]
+    },
+    {
+     "label": "jump under I4 too late (under the door)",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 100",
+      "dir 0",
+      "wait 4",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "to 180",
+      "dir 0",
+      "wait 2",
+      "jump 2",
+      "wait 10",
+      "dir r",
+      "wait 16",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 2",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 2",
+      "wait 10",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 900",
+      "jump 2",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "wait 125",
+      "jump 2",
+      "wait 240"
+     ],
+     "fires": [
+      "I4",
+      "Pedestal"
      ]
     }
    ],
    "map": [
     {
      "id": "R1",
-     "reference": "No floor, no ceiling: platforms and islands alternate, each reached by a flip",
+     "reference": "No floor, no ceiling: platforms and islands alternate, each reached by a flip; a flip under the open sky leaves the room",
      "nodes": [
       "Flip",
       "@terrain",
@@ -425,8 +730,36 @@
      "status": "RETAINED"
     },
     {
+     "id": "R3",
+     "reference": "The right side is open: leaving it kills",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "Reaching I4's underside makes I4 sink (121 pt/s) and the door rise on its pedestal (83 pt/s)",
+     "nodes": [
+      "I4",
+      "Pedestal",
+      "Door"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "Jump under I4 turns gravity sideways: Nib falls right at his height and enters the door in that fall once it has risen to him; too early he flies over it and out of the right side",
+     "nodes": [
+      "I4",
+      "Door",
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
      "id": "A1",
-     "reference": "Platform 2 falls 0.35 s after Nib lands on it: flip up at once",
+     "reference": "Platform P2 falls 0.35 s after Nib lands on it: flip up at once",
      "nodes": [
       "P2"
      ],
@@ -434,7 +767,7 @@
     },
     {
      "id": "A2",
-     "reference": "Island 3 slides 96 pt right as Nib rises toward it",
+     "reference": "Island I3 slides 96 pt right as Nib rises toward it",
      "nodes": [
       "I3"
      ],
@@ -446,98 +779,276 @@
    "id": "l013_s04",
    "solution": [
     "grounded",
-    "dir r",
-    "to 372",
+    "dir l",
+    "to 445",
     "jump 2",
+    "wait 40",
+    "dir 0",
     "grounded",
-    "to 560",
+    "dir l",
+    "wait 8",
+    "jump 2",
+    "wait 12",
+    "dir 0",
+    "grounded",
+    "dir l",
+    "to 66",
     "dir 0",
     "wait 4",
     "jump 2",
     "grounded",
+    "wait 4",
+    "jump 2",
+    "grounded",
     "dir r",
-    "to 756",
+    "to 200",
     "jump 2",
+    "wait 20",
+    "dir 0",
     "grounded",
-    "to 1000",
+    "dir r",
     "jump 2",
+    "wait 30",
+    "dir 0",
     "grounded",
-    "to 1176",
+    "dir r",
+    "to 752",
+    "jump 2",
+    "wait 42",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 1030",
+    "jump 2",
+    "wait 10",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 1164",
     "clear 240"
    ],
    "naive_dies": true,
    "wrong": [
     {
-     "label": "walk into the lane",
+     "label": "walk off the lower bar",
      "route": [
-      "dir r",
-      "to 420",
+      "dir l",
+      "to 380",
       "wait 60"
      ],
      "fires": []
     },
     {
-     "label": "flip up under the open sky",
+     "label": "walk on C1 into the docked block",
      "route": [
+      "grounded",
+      "dir l",
+      "to 445",
+      "jump 2",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "wait 90"
+     ],
+     "fires": [
+      "FlipBlock"
+     ]
+    },
+    {
+     "label": "stand under the dock",
+     "route": [
+      "grounded",
+      "dir l",
+      "to 445",
+      "jump 2",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "wait 8",
+      "jump 2",
+      "wait 12",
+      "dir 0",
       "grounded",
       "dir r",
       "to 200",
       "jump 2",
-      "wait 90"
+      "wait 20",
+      "dir 0",
+      "grounded",
+      "wait 120"
      ],
-     "fires": []
+     "fires": [
+      "FlipBlock"
+     ]
     },
     {
-     "label": "cross the lane late, under the dock",
+     "label": "go for the door before the nub",
      "route": [
       "grounded",
+      "dir l",
+      "to 445",
+      "jump 2",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "wait 8",
+      "jump 2",
+      "wait 12",
+      "dir 0",
+      "grounded",
       "dir r",
-      "to 360",
+      "to 200",
+      "jump 2",
+      "wait 20",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 2",
+      "wait 30",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 752",
+      "jump 2",
+      "wait 90"
+     ],
+     "fires": [
+      "FlipBlock"
+     ]
+    },
+    {
+     "label": "stop on the upper bar's end",
+     "route": [
+      "grounded",
+      "dir l",
+      "to 445",
+      "jump 2",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "wait 8",
+      "jump 2",
+      "wait 12",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 66",
       "dir 0",
       "wait 4",
       "jump 2",
       "grounded",
+      "wait 4",
+      "jump 2",
+      "grounded",
       "dir r",
+      "to 200",
+      "jump 2",
+      "wait 20",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 2",
+      "wait 30",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 790",
+      "dir 0",
       "wait 60"
      ],
      "fires": [
-      "FlipBlock"
+      "Nub",
+      "BarTeeth"
+     ]
+    },
+    {
+     "label": "flip up too early for the right piece",
+     "route": [
+      "grounded",
+      "dir l",
+      "to 445",
+      "jump 2",
+      "wait 40",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "wait 8",
+      "jump 2",
+      "wait 12",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 66",
+      "dir 0",
+      "wait 4",
+      "jump 2",
+      "grounded",
+      "wait 4",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "to 200",
+      "jump 2",
+      "wait 20",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 2",
+      "wait 30",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 700",
+      "jump 2",
+      "wait 90"
+     ],
+     "fires": [
+      "Nub"
      ]
     }
    ],
    "map": [
     {
      "id": "R1",
-     "reference": "Ceiling blocks with open gaps (a flip under a gap leaves the room), bars over an open bottom; spawn low on the lower bar",
+     "reference": "Only C1 at the start, open top elsewhere; ledges and bars over an open bottom; spawn in the tunnel between the bars; the door on the right ledge from the start",
      "nodes": [
       "Flip",
       "@terrain",
       "@stage.kill_top_y",
-      "@spawn"
+      "@spawn",
+      "@exit"
      ],
      "status": "RETAINED"
     },
     {
      "id": "R2",
-     "reference": "A spiked block in a vertical lane falls with the gravity like a body (accelerates to ≈ 900 pt/s, a flip slows and reverses it): out of the bottom after a flip down, up to its dock under a ceiling block after a flip up; in the room 0.5 s after the first flip up of a life, 1.0 s after a later one",
+     "reference": "A block in a lane under C1 falls with the gravity like a body (accelerates to ≈ 900 pt/s, a flip slows and reverses it): out of the bottom after a flip down, up to its dock after a flip up; in the room 0.5 s after the life's first flip up, 0.8 s after a later one; it kills on every face",
      "nodes": [
       "FlipBlock"
      ],
      "status": "RETAINED"
     },
     {
-     "id": "A1",
-     "reference": "A second lane and spiked block on the way to the door",
+     "id": "R3",
+     "reference": "The wall nub retracts when Nib comes within ≈ 29 pt and three ceiling pieces slide in (they last the life): the right piece is the only way to the door",
      "nodes": [
-      "FlipBlock2"
+      "Nub",
+      "PieceL",
+      "PieceC",
+      "PieceBump",
+      "PieceR"
      ],
-     "status": "ADDED"
+     "status": "RETAINED"
     },
     {
-     "id": "A2",
-     "reference": "The second block moves out of step with the first: linear 900 pt/s with one shallow rest, so it is in the room 0.5 s after every flip up (the first block, learned in lane 1, takes 1.0 s mid-life)",
+     "id": "A1",
+     "reference": "Teeth pop on the upper bar's right end 0.25 s after Nib walks onto it: flip up to the right piece before them",
      "nodes": [
-      "FlipBlock2"
+      "BarTeeth"
      ],
      "status": "ADDED"
     }
@@ -591,7 +1102,9 @@
       "to 400",
       "wait 30"
      ],
-     "fires": []
+     "fires": [
+      "LowF1"
+     ]
     },
     {
      "label": "wait in the shaft",
@@ -811,6 +1324,16 @@
      "reference": "The door is entered in the air (during the last flip down)",
      "nodes": [
       "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "A floor half saw grows and kills when Nib walks into it (owner statement 2026-12-17)",
+     "nodes": [
+      "LowF1",
+      "LowF2",
+      "LowF3"
      ],
      "status": "RETAINED"
     },

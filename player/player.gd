@@ -131,6 +131,17 @@ var flip_jump := false
 var grav_sign := 1              ## +1 normal (down), −1 flipped (up).
 var flip_count := 0             ## Flips this life (tests, triggers).
 var last_flip_frame := -1000
+## Batch 03 D12 (reference L13 replay, docs/research/batch03_l13_replay.md §A): flip_grace_frames ≥ 0 = with
+## flip_in_air off, a flip is allowed from a surface or at most this many physics frames after leaving one
+## (the reference honours 0.03–0.07 s, refuses 0.18 s). −1 (default) = the coyote rule, as before.
+var flip_grace_frames := -1
+## Batch 03 D12 (reference L13 S3): sideways gravity. side_dir ±1 = gravity points right / left: Nib falls that
+## way (flip gravity and cap, at a fixed height), L / R and Jump do nothing, the sprite is turned 90°. Set by
+## turn_sideways() when a Jump press finds a node of group "side_gravity" whose side_turn_dir(player) is ≠ 0
+## (MovingBlock.side_gravity_dir: a press while standing on its underside). 0 (default) = off; a death,
+## respawn or Restart turns it off.
+var side_dir := 0
+signal turned_sideways(dir: int)
 ## Phase 4.3 (restart during a hazard death): the hurtbox's overlap list is refreshed by the physics step,
 ## so for the frames right after an instant teleport (reset_to) it still holds what Nib touched before.
 ## While this counts down, a reported overlap kills only if the hazard really overlaps him now.
@@ -248,6 +259,9 @@ func on_ceiling() -> bool:
 func _physics_process(delta: float) -> void:
 	if state != State.ACTIVE:
 		return
+	if side_dir != 0:
+		_side_step(delta)
+		return
 	var axis := Input.get_axis("move_left", "move_right") if input_enabled else 0.0
 	if reverse_x:
 		axis = -axis
@@ -300,9 +314,13 @@ func _physics_process(delta: float) -> void:
 	var grounded_ok := _coyote > 0.0 if tuning.coyote_frames < 0 else _air_frames <= tuning.coyote_frames
 	var press_ok := _buffer > 0.0 if tuning.buffer_frames < 0 else _press_age <= tuning.buffer_frames
 	if gravity_flip and press_ok:
+		var flip_ok := grounded_ok if flip_grace_frames < 0 else _air_frames <= flip_grace_frames
 		if flip_jump and grounded_ok:
 			_do_jump(_jump_v() * jump_scale * form_jump * grav_sign, true)
-		elif grounded_ok or flip_in_air:
+		elif flip_ok and _side_turn_dir() != 0:
+			turn_sideways(_side_turn_dir())
+			return
+		elif flip_ok or flip_in_air:
 			_flip_gravity()
 	elif press_ok and grounded_ok:
 		_do_jump(_jump_v() * jump_scale * form_jump, true)
@@ -461,14 +479,86 @@ func _set_grav_sign(s: int) -> void:
 
 
 ## ControlRule gravity-flip entry point (traps/control_rule.gd). off = normal movement (and gravity down).
-func set_gravity_flip(on: bool, gravity := 0.0, max_fall := 0.0, in_air := true, jump := false) -> void:
+func set_gravity_flip(on: bool, gravity := 0.0, max_fall := 0.0, in_air := true, jump := false, grace_frames := -1) -> void:
 	gravity_flip = on
+	flip_grace_frames = grace_frames
 	flip_gravity = gravity
 	flip_max_fall = max_fall
 	flip_in_air = in_air
 	flip_jump = jump
 	if not on and grav_sign < 0:
 		_flip_back_in_place()
+
+
+## Sideways gravity (D12, reference L13 S3): the first group "side_gravity" node that turns this press
+## sideways (its side_turn_dir(self) ≠ 0), else 0.
+func _side_turn_dir() -> int:
+	if not is_inside_tree():
+		return 0
+	for n in get_tree().get_nodes_in_group(&"side_gravity"):
+		if n.has_method("side_turn_dir"):
+			var d: int = n.side_turn_dir(self)
+			if d != 0:
+				return d
+	return 0
+
+
+## Turns the gravity sideways (dir ±1): Nib keeps his height and falls that way from rest.
+func turn_sideways(dir: int) -> void:
+	if state != State.ACTIVE or dir == 0:
+		return
+	side_dir = 1 if dir > 0 else -1
+	velocity = Vector2.ZERO
+	x_lock_frames = 0
+	_buffer = 0.0
+	_coyote = 0.0
+	_press_age = NO_PRESS
+	_air_frames = NO_PRESS
+	_was_on_floor = false
+	flip_count += 1
+	last_flip_frame = Engine.get_physics_frames()
+	last_jump_frame = last_flip_frame
+	_orient_side_sprite()
+	Audio.play("jump")
+	turned_sideways.emit(side_dir)
+
+
+## The official sprite turned 90° with its feet toward the side gravity, centred on the collider.
+func _orient_side_sprite() -> void:
+	sprite.flip_v = false
+	sprite.rotation = -PI / 2.0 * side_dir
+	sprite.position = shape.position
+	sprite.offset = -Vector2(CELL) / 2.0
+
+
+func _clear_side() -> void:
+	if side_dir == 0:
+		return
+	side_dir = 0
+	sprite.rotation = 0.0
+	sprite.position = Vector2.ZERO
+	_orient_sprite()
+
+
+## One physics frame of sideways gravity: no input, the vertical speed held at 0, the side speed builds up
+## at the flip gravity to the flip cap. Kill lines, hazards and doors work as usual.
+func _side_step(delta: float) -> void:
+	var g := flip_gravity if flip_gravity > 0.0 else tuning.gravity
+	var cap := flip_max_fall if flip_max_fall > 0.0 else tuning.max_fall_speed
+	velocity.y = 0.0
+	velocity.x = clampf(velocity.x + g * delta * side_dir, -cap, cap)
+	move_and_slide()
+	velocity.y = 0.0
+	if global_position.y > kill_y:
+		die(&"fall")
+		return
+	if kill_x != Vector2.ZERO and (global_position.x < kill_x.x or global_position.x > kill_x.y):
+		die(&"fall")
+		return
+	if feet_rect().end.y < kill_top_y:
+		die(&"fall")
+		return
+	_check_hazards()
 
 
 func _flip_back_in_place() -> void:
@@ -851,6 +941,7 @@ func _clear_motion() -> void:
 	turnarounds = 0
 	_flap_cd = 0.0
 	flip_count = 0
+	_clear_side()
 	if grav_sign != 1:
 		_set_grav_sign(1)      # the caller has just put the feet at the spawn: no shift
 	reset_form()

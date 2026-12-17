@@ -93,6 +93,9 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var flip_max_fall := 0.0
 @export var flip_in_air := true
 @export var flip_jump := false
+## Batch 03 D12 (reference L13 replay §A): with flip_in_air off, a flip from a surface or at most this many
+## physics frames after leaving one (Player.flip_grace_frames). −1 (default) = the coyote rule, as before.
+@export var flip_grace_frames := -1
 @export var fire_gravity_flip := -1
 @export var phys_run_speed := 0.0
 @export var phys_gravity := 0.0
@@ -168,7 +171,7 @@ func _set_flight(on: bool) -> void:
 
 
 func _set_gravity_flip(on: bool) -> void:
-	_player_ref.set_gravity_flip(on, flip_gravity, flip_max_fall, flip_in_air, flip_jump)
+	_player_ref.set_gravity_flip(on, flip_gravity, flip_max_fall, flip_in_air, flip_jump, flip_grace_frames)
 
 
 func _publish() -> void:
