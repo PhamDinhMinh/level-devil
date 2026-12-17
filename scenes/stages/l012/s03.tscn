@@ -21,7 +21,7 @@ open_sides = true
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 1296, 84), Rect2(0, 639, 1296, 81)])
+solids = Array[Rect2]([Rect2(0, 0, 1296, 84), Rect2(0, 639, 1296, 81), Rect2(0, 312, 39, 48)])
 
 [node name="Flight" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -107,7 +107,7 @@ steps = Array[Dictionary]([{
 }])
 trigger_rect = Rect2(1008, 300, 144, 84)
 zone_dir = -1
-hold_triggers = Array[Rect2]([Rect2(40, 312, 8, 48)])
+hold_triggers = Array[Rect2]([Rect2(57, 324, 1, 24)])
 trap_id = &"l012_s03_block"
 
 [node name="Door" type="Node2D" parent="."]
@@ -124,21 +124,21 @@ trap_id = &"l012_s03_door"
 
 [node name="Stub" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(0, 312, 48, 48)
+block_rect = Rect2(39, 324, 18, 24)
 stone = false
 nub = true
 nub_base = Vector2(-1, 0)
 crush = false
 behind_terrain = true
 steps = []
-solid = false
 trap_id = &"l012_s03_stub"
 
 [node name="StubTurn" type="Node2D" parent="."]
 script = ExtResource("7")
-rect = Rect2(0, 312, 48, 48)
+rect = Rect2(39, 324, 18, 24)
 margin = 0
 side = -1
+attach_to = NodePath("../Stub")
 v_margin = 0.5
 trap_id = &"l012_s03_stubturn"
 

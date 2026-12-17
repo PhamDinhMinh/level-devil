@@ -872,7 +872,7 @@
     "jump 2",
     "wait 21",
     "jump 2",
-    "wait 26",
+    "wait 13",
     "jump 2",
     "wait 19",
     "jump 2",
@@ -1143,8 +1143,9 @@
     },
     {
      "id": "R3",
-     "reference": "The stub at the left edge turns him (open sides: under or over it leaves the room)",
+     "reference": "The stub on the small wall block at the left edge turns him (open sides: under or over it leaves the room)",
      "nodes": [
+      "Stub",
       "StubTurn",
       "@stage.open_sides"
      ],

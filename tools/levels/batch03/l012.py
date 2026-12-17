@@ -175,7 +175,7 @@ W2_LOW = _W2B + [28, 22, 23, 24, 23, 23, 23, 24, 23, 23, 23, 23, 24, 23]
 W2_OVER = _W2C + [17, 24, 23, 23, 23, 24, 23, 23, 23, 24, 23, 23, 23]
 W2_LID = _W2C + [30, 23, 24, 23, 23, 23, 23, 24, 23, 23, 23]
 _W3 = [0, 22, 20, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21]               # to the stub (contact)
-W3 = _W3 + [26, 19, 21, 21, 21, 20, 21, 21, 21, 21, 13, 22, 21, 20, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21]  # under the spur
+W3 = _W3 + [13, 19, 21, 21, 21, 20, 21, 21, 21, 21, 13, 22, 21, 20, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21]  # under the spur
 W3_SPUR = _W3 + [10, 22, 21, 20, 21, 21, 21, 21]                            # back at the take-off height
 W3_LOW = _W3 + [35, 18, 21, 21, 21]
 W3_HIGH = _W3 + [10, 10, 10, 10]
@@ -243,7 +243,10 @@ B3_STUB = r(1056 - STUB_OUT, 516, STUB_OUT, 24)
 WALL_STUB = r(48, 456, WALL_STUB_OUT, 24)                                     # 012·2 left-wall stub (under the ledge)
 
 CEIL_TEETH_LINE = 792.0  # D3: 012·1 A1 fires with Nib's right edge 24 pt under the teeth (was x 612)
-S3_STUB = r(0, 312, 48, 48)        # 012·3 left stub (reference x0-57 y337-383 play, the only thing on the left)
+# 012·3 left piece (reference §B S3 x0-57 y337-383 play; frames s3a/s3b): a small wall block at the left edge
+# (cap x56-69 ≈ 39 pt, 46 tall) with a rounded stub in the middle of its right face (cap x70-75 ≈ 18 pt, ≈ 8 cap tall)
+S3_WALL = r(0, 312, 39, 48)
+S3_STUB = r(39, 324, STUB_OUT, 24)
 S3_SPUR_X, S3_SPUR_DROP, S3_SPUR_LINE = 600.0, 240.0, 456.0   # 012·3 A1: hazard bottom 84 + 8 + 240 = y 332
 
 STAGES = [
@@ -436,7 +439,7 @@ STAGES = [
     # the ceiling over x 600–648 (head must pass below y 332); A2 the pedestal thins to 36 pt as it slides.
     {
         "spawn": v(1032, 384), "kill_y": KILL_Y, "props": props(),
-        "solids": [r(0, 0, 1296, 84), r(0, 639, 1296, 81)],
+        "solids": [r(0, 0, 1296, 84), r(0, 639, 1296, 81), S3_WALL],
         "nodes": [
             fly(flight_start_dir=-1, flight_press_step=0.0),
             ("trap", "CeilRow", {"script": "sliding_hazard", "spikes_pos": v(0, 84), "count": 54, "ceiling": True,
@@ -453,12 +456,12 @@ STAGES = [
                   [{"to": v(0, 0), "time": 1.45, "size": v(48, 48)},
                    {"hold": 0, "wait": 6.9, "to": v(48, 0), "time": 1.47, "size": v(36, 48)}],
                   trigger_rect=r(1008, 300, 144, 84), zone_dir=-1,
-                  hold_triggers=[r(40, 312, 8, 48)]),
+                  hold_triggers=[tip(S3_STUB, 1)]),
             ("trap", "Door", {"script": "moving_exit", "anchors": [v(1080, 384), v(1128, 384)], "triggers": [],
                               "hop_arcs": [0.0], "hop_times": [1.47], "hop_open": [True],
                               "fire_with": Path("../StubTurn"), "chain_delay": 6.9, "door_enter_airborne": True}),
-            stub("Stub", S3_STUB, 1, solid=False),                # drawn (owner 2026-12-17 evening), look only
-            bump("StubTurn", S3_STUB, side=-1),                   # turns on contact
+            stub("Stub", S3_STUB, 1),                             # the reference wall block + stub (owner re-check)
+            bump("StubTurn", S3_STUB, "Stub", side=-1),           # turns on contact with the stub, as 012·2
             rule("Slow1", 130.0, flight_press_step=0.0, fire_with=Path("../StubTurn"), chain_delay=2.3),
             rule("Slow2", 71.0, flight_press_step=0.0, fire_with=Path("../StubTurn"), chain_delay=3.8),
             ("trap", "CeilSpur", {"script": "sliding_hazard", "spikes_pos": v(S3_SPUR_X, 84), "count": 2,
@@ -482,8 +485,8 @@ STAGES = [
             ("R2", "The block shrinks to a pedestal under the door on Nib's first move (a ground walk or the "
                    "take-off; 1.45 s), not while he stands",
              ["Block"], "RETAINED"),
-            ("R3", "The stub at the left edge turns him (open sides: under or over it leaves the room)",
-             ["StubTurn", "@stage.open_sides"], "RETAINED"),
+            ("R3", "The stub on the small wall block at the left edge turns him (open sides: under or over it "
+                   "leaves the room)", ["Stub", "StubTurn", "@stage.open_sides"], "RETAINED"),
             ("R4", "That turn starts both rows closing at 18.6 pt/s each (full close ≈ 14 s); the rows are the edges "
                    "of terrain slabs that grow with them", ["CeilRow", "FloorRow", "CeilSlab", "FloorSlab"],
              "RETAINED"),
@@ -525,12 +528,14 @@ STAGES = [
             "012-13 (CLEAR, look only, D7 ratified 2026-12-17): the rows are slab edges (own2@305.5, 328.0) → two terrain-look slabs grow "
             "with them (same 264 pt in 14.19 s, linear; look only: solid = false, the teeth in front always kill "
             "first, so no collision is needed and the static checks see the room unchanged)",
-            "Owner playtest 2026-12-17: the stub (x 0–48, y 312–360) turns Nib on contact only (was 13 pt before "
+            "Owner playtest 2026-12-17: the stub (now x 39–57, y 324–348) turns Nib on contact only (was 13 pt before "
             "it, measured 0–9 cap from the tip); the door-slide hold zone is the 8 pt strip at its face. It was "
             "hidden after the first playtest note (read as 'must be invisible', the 012·4 note); the owner's re-check "
-            "the same evening reported it missing ('the switch is gone'), and the reference draws it (§B S3, x0-57 "
-            "y337-383 play): now drawn in the shared stub nub look (terrain material), look only (solid = false, "
-            "no collision, as before)",
+            "the same evening reported it missing ('the switch is gone') and asked to draw it as the reference: a "
+            "small wall block at the left edge (S3_WALL 39 × 48, terrain; cap x56-69) with a rounded stub in the "
+            "middle of its right face (S3_STUB 18 × 24, the shared stub nub look; cap x70-75), as 012·2's wall stub. "
+            "The turn is on contact with the stub only (as 012·2): 9 pt further right than the old 48 pt face, "
+            "24 pt tall (was the full 48); taps re-checked",
             "Owner playtest 2026-12-17: Nib stands facing outward, i.e. left (away from the door and the room's "
             "right edge, into the open room where the run goes; flight_start_dir −1 also sets the facing)",
             "A terrain floor under the floor row (y 639): the row rises off a surface; the room is unchanged",

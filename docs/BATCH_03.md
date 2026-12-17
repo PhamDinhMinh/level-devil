@@ -196,7 +196,7 @@ Why harder: Same closing room, slide and slowdown; the way back dips under a cei
 |---|---|---|---|
 | R1 | Spike rows above and below; Nib starts on a block by the door facing left, the run starts to the left | CeilRow, FloorRow, Flight | RETAINED |
 | R2 | The block shrinks to a pedestal under the door on Nib's first move (a ground walk or the take-off; 1.45 s), not while he stands | Block | RETAINED |
-| R3 | The stub at the left edge turns him (open sides: under or over it leaves the room) | StubTurn, @stage.open_sides | RETAINED |
+| R3 | The stub on the small wall block at the left edge turns him (open sides: under or over it leaves the room) | Stub, StubTurn, @stage.open_sides | RETAINED |
 | R4 | That turn starts both rows closing at 18.6 pt/s each (full close ≈ 14 s); the rows are the edges of terrain slabs that grow with them | CeilRow, FloorRow, CeilSlab, FloorSlab | RETAINED |
 | R5 | 6.9 s after the turn the door and its pedestal slide 48 pt right in 1.47 s | Door, Block | RETAINED |
 | R6 | After the turn the run slows to ≈ 71 pt/s within ≈ 4 s (approximated in two steps) | Slow1, Slow2 | RETAINED |
@@ -547,7 +547,7 @@ Solution: `grounded · jump 2 · wait 38 · jump 2 · wait 17 · jump 2 · wait 
 
 #### 012·3 · Closing Spikes
 
-Solution: `grounded · jump 2 · wait 22 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 26 · jump 2 · wait 19 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 13 · jump 2 · wait 22 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · clear 120`
+Solution: `grounded · jump 2 · wait 22 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 13 · jump 2 · wait 19 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 13 · jump 2 · wait 22 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · wait 20 · jump 2 · wait 21 · jump 2 · wait 21 · jump 2 · clear 120`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
