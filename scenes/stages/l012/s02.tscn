@@ -54,7 +54,7 @@ trap_id = &"l012_s02_pillar"
 
 [node name="B2Stub" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(1044, 348, 12, 24)
+block_rect = Rect2(1038, 348, 18, 24)
 stone = false
 nub = true
 nub_base = Vector2(1, 0)
@@ -63,7 +63,7 @@ behind_terrain = true
 fire_with = NodePath("../B2Turn")
 steps = Array[Dictionary]([{
 "wait": 0.05,
-"to": Vector2(12, 0),
+"to": Vector2(18, 0),
 "time": 0.05,
 "hide": true
 }])
@@ -71,7 +71,7 @@ trap_id = &"l012_s02_b2stub"
 
 [node name="B2Turn" type="Node2D" parent="."]
 script = ExtResource("5")
-rect = Rect2(1044, 348, 12, 24)
+rect = Rect2(1038, 348, 18, 24)
 margin = 0
 side = 1
 attach_to = NodePath("../B2Stub")
@@ -80,7 +80,7 @@ trap_id = &"l012_s02_b2turn"
 
 [node name="WallStub" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(48, 456, 24, 24)
+block_rect = Rect2(48, 456, 21, 24)
 stone = false
 nub = true
 nub_base = Vector2(-1, 0)
@@ -91,7 +91,7 @@ trap_id = &"l012_s02_wallstub"
 
 [node name="WallTurn" type="Node2D" parent="."]
 script = ExtResource("5")
-rect = Rect2(48, 456, 24, 24)
+rect = Rect2(48, 456, 21, 24)
 margin = 0
 side = -1
 attach_to = NodePath("../WallStub")
@@ -114,7 +114,7 @@ trap_id = &"l012_s02_b3"
 
 [node name="B3Stub" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(1044, 516, 12, 24)
+block_rect = Rect2(1038, 516, 18, 24)
 stone = false
 nub = true
 nub_base = Vector2(1, 0)
@@ -138,7 +138,7 @@ trap_id = &"l012_s02_b3stub"
 
 [node name="B3Turn" type="Node2D" parent="."]
 script = ExtResource("5")
-rect = Rect2(1044, 516, 12, 24)
+rect = Rect2(1038, 516, 18, 24)
 margin = 0
 side = 1
 attach_to = NodePath("../B3Stub")
@@ -147,7 +147,7 @@ trap_id = &"l012_s02_b3turn"
 
 [node name="B1Stub" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(1044, 180, 12, 24)
+block_rect = Rect2(1038, 180, 18, 24)
 stone = false
 nub = true
 nub_base = Vector2(1, 0)
@@ -162,17 +162,17 @@ steps = Array[Dictionary]([{
 "time": 0.01
 }, {
 "wait": 0.05,
-"to": Vector2(12, 0),
+"to": Vector2(18, 0),
 "time": 0.05,
 "hide": true,
 "hold": 0
 }])
-hold_triggers = Array[Rect2]([Rect2(1043, 180, 1, 24)])
+hold_triggers = Array[Rect2]([Rect2(1037, 180, 1, 24)])
 trap_id = &"l012_s02_b1stub"
 
 [node name="B1Turn" type="Node2D" parent="."]
 script = ExtResource("5")
-rect = Rect2(1044, 180, 12, 24)
+rect = Rect2(1038, 180, 18, 24)
 margin = 0
 side = 1
 attach_to = NodePath("../B1Stub")

@@ -113,7 +113,7 @@ def stub(name, rect, out, arm=None, moves=(), turn_zone=None, retract_on=None, *
         holds.append(zone)
         steps.append(dict(st, hold=len(holds) - 1))
         off = st["to"]
-    back = {"wait": 0.05, "to": v(off[0] - 12.0 * out, off[1]), "time": 0.05, "hide": True}
+    back = {"wait": 0.05, "to": v(off[0] - rect[2] * out, off[1]), "time": 0.05, "hide": True}
     if turn_zone is not None:
         holds.append(turn_zone)
         steps.append(dict(back, hold=len(holds) - 1))
@@ -167,8 +167,8 @@ W1_HIGH = [0] + [10] * 35
 W1_LOW = [0, 25, 20, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21, 21]
 _W2 = [0, 38, 17, 21, 21, 21, 21, 20, 21, 21, 21, 20]                     # to the B2 stub (contact, feet ≈ 350-405)
 _W2B = _W2 + [33, 22, 24, 23, 23, 23, 24, 23, 23, 23, 23, 24]              # + 2nd regime, under the ledge to the wall stub
-_W2C = _W2B + [11, 11, 11, 11, 11, 21, 24, 23, 23, 23, 24, 23, 23, 23]     # + climb to the B1 stub
-W2 = _W2C + [33, 23, 23, 23, 24, 23, 23, 23, 23, 24]                       # + down onto the ledge, run in
+_W2C = _W2B + [11, 11, 11, 11, 11, 21, 24, 23, 23, 23, 24, 23, 23, 21]     # + climb to the B1 stub (last flap off the turn frame)
+W2 = _W2C + [33, 23, 23, 23, 24, 23, 23, 23, 23, 28]                       # + down onto the ledge, run in
 W2_ABOVE = [0, 34, 19, 21, 21, 21, 21, 20, 21, 21, 21, 21, 20, 21, 21, 21]   # D16: above B2's height, no turn
 W2_HIGH = _W2 + [18, 11, 11, 11, 11, 11, 16] + [21] * 10
 W2_LOW = _W2B + [28, 22, 23, 24, 23, 23, 23, 24, 23, 23, 23, 23, 24, 23]
@@ -228,14 +228,19 @@ P1_LINE = line(480)   # 012·4 A3: on the way back, Nib's left edge 504 (just ou
 L_LINE = line(213)                 # Nib's left edge 189 pt out from the left blocks (§B S5: x0 ≈ 136 cap)
 R1_LINE = line(965, h=288)         # his right edge 283 pt short of R1, in the upper half (§B S5: x1 ≈ 391 cap)
 R2_LINE = line(1098)               # A1
-L2_TURN = tip(r(48, 372, 12, 24), 1)     # contact strips at the stubs' tips (raised / dropped places)
-L1_TURN = tip(r(48, 228, 12, 24), 1)
-R2_TURN = tip(r(1236, 372, 12, 24), -1)
+# Stub lengths (owner playtest 2026-12-17, 'one short, one long': ours were 12 on the blocks and 24 on the wall,
+# 1 : 2): the reference ratio, measured §A5 / §B S2 / §B S5: block stubs 4–6 cap px out (S5 R3 / L2: 6) ≈ 17 pt,
+# the 012·2 left-wall stub 7 cap px ≈ 20 pt, 6 : 7 → 18 and 21 pt on the 3 pt grid. Heights unchanged (24).
+STUB_OUT, WALL_STUB_OUT = 18.0, 21.0
+L2_TURN = tip(r(48, 372, STUB_OUT, 24), 1)     # contact strips at the stubs' tips (raised / dropped places)
+L1_TURN = tip(r(48, 228, STUB_OUT, 24), 1)
+R2_TURN = tip(r(1248 - STUB_OUT, 372, STUB_OUT, 24), -1)
 CEIL_TURN = r(960, 66, 36, 1)            # the contact strip under the ceiling stub's bottom
 S5_TEETH_X, S5_TEETH_LINE = 192.0, 384.0   # 012·5 A3: teeth x 192–432, fire at Nib's left edge 408 (heading left)
 
-B2_STUB, B1_STUB = r(1044, 348, 12, 24), r(1044, 180, 12, 24)     # 012·2 stubs on B2 / B1's left faces
-WALL_STUB = r(48, 456, 24, 24)                                      # 012·2 left-wall stub (under the ledge)
+B2_STUB, B1_STUB = r(1056 - STUB_OUT, 348, STUB_OUT, 24), r(1056 - STUB_OUT, 180, STUB_OUT, 24)   # on B2 / B1's left faces
+B3_STUB = r(1056 - STUB_OUT, 516, STUB_OUT, 24)
+WALL_STUB = r(48, 456, WALL_STUB_OUT, 24)                                     # 012·2 left-wall stub (under the ledge)
 
 CEIL_TEETH_LINE = 792.0  # D3: 012·1 A1 fires with Nib's right edge 24 pt under the teeth (was x 612)
 S3_SPUR_X, S3_SPUR_DROP, S3_SPUR_LINE = 600.0, 240.0, 456.0   # 012·3 A1: hazard bottom 84 + 8 + 240 = y 332
@@ -341,9 +346,9 @@ STAGES = [
             bump("WallTurn", WALL_STUB, "WallStub", side=-1),
             block("B3", r(1056, 504, 48, 48), [{"to": v(300, 0), "time": 1.15, "hide": True}],
                   trigger_rect=line(962), zone_dir=1, armed_by=Path("../WallTurn")),
-            stub("B3Stub", r(1044, 516, 12, 24), -1, arm="WallTurn",
+            stub("B3Stub", B3_STUB, -1, arm="WallTurn",
                  moves=[(line(962), {"to": v(300, 0), "time": 1.15, "hide": True})]),
-            bump("B3Turn", r(1044, 516, 12, 24), "B3Stub", side=1),
+            bump("B3Turn", B3_STUB, "B3Stub", side=1),
             stub("B1Stub", B1_STUB, -1, arm="B3", turn_zone=tip(B1_STUB, -1)),
             bump("B1Turn", B1_STUB, "B1Stub", side=1),
             face_teeth("LidTeeth", 96, 240, 2, 1, trigger_rect=NO_ZONE, fire_with=Path("../B1Turn"),
@@ -413,6 +418,10 @@ STAGES = [
             "drawn behind the terrain so a retract slides it into the face. The first draft's terrain-linked 12 × 24 "
             "nubs (a 9 pt mint top) looked ugly and the dark stone-mover look that replaced them was rejected ('a "
             "black lump'); visible = what they are (VTC)",
+            "Stub lengths (owner playtest 2026-12-17, 'one short, one long', owner chose the reference ratio): the "
+            "block stubs were 12 pt out and the left-wall stub 24 (1 : 2); the reference has 4–6 cap px on the "
+            "blocks (≈ 17 pt) and 7 on the wall (≈ 20 pt), 6 : 7. Now 18 (B1 / B2 / B3) and 21 (wall), heights "
+            "unchanged: B2 / B1 / B3 turn 6 pt earlier, the wall stub 3 pt later; taps checked",
             "Door: entered on overlap in flight, as the reference (enter_airborne)",
             "Pillar: up 288 pt at 300 pt/s into the ceiling, then hidden (no collision box left outside the room)",
         ],
@@ -648,39 +657,39 @@ STAGES = [
             fly(**REGIME2),
             block("Cover", r(48, 48, 48, 144), [{"to": v(0, -144), "time": 1.05, "hide": True}],
                   behind_terrain=True, fire_with=Path("../CeilTurn")),
-            stub("R3Stub", r(1236, 492, 12, 24), -1, retract_on="R3Turn"),
-            bump("R3Turn", r(1236, 492, 12, 24), "R3Stub", side=1),
+            stub("R3Stub", r(1248 - STUB_OUT, 492, STUB_OUT, 24), -1, retract_on="R3Turn"),
+            bump("R3Turn", r(1248 - STUB_OUT, 492, STUB_OUT, 24), "R3Stub", side=1),
             block("L2", r(0, 408, 48, 48), [{"to": v(0, -48), "time": 0.13}], trigger_rect=L_LINE, zone_dir=-1,
                   armed_by=Path("../R3Turn")),
-            stub("L2Stub", r(48, 420, 12, 24), 1, arm="R3Turn",
+            stub("L2Stub", r(48, 420, STUB_OUT, 24), 1, arm="R3Turn",
                  moves=[(L_LINE, {"to": v(0, -48), "time": 0.13})], turn_zone=L2_TURN),
-            bump("L2Turn", r(48, 420, 12, 24), "L2Stub", side=-1),
+            bump("L2Turn", r(48, 420, STUB_OUT, 24), "L2Stub", side=-1),
             block("R1", r(1248, 168, 48, 48),
                   [{"to": v(0, -48), "time": 0.33},
                    {"hold": 0, "wait": 3.4, "to": v(96, -48), "time": 0.17, "hide": True}],
                   trigger_rect=R1_LINE, zone_dir=1, armed_by=Path("../L2Turn"), hold_triggers=[L1_TURN]),
             # 012-17: R1's stub retracts 2 frames into the slide-up (bare face) and comes back on the L1 turn
-            block("R1Stub", r(1236, 180, 12, 24),
+            block("R1Stub", r(1248 - STUB_OUT, 180, STUB_OUT, 24),
                   [{"to": v(0, 0), "time": 0.01},
                    {"hold": 0, "to": v(0, -4.8), "time": 0.033},
-                   {"to": v(12, -48), "snap": True, "hide": True},
+                   {"to": v(STUB_OUT, -48), "snap": True, "hide": True},
                    {"hold": 1, "to": v(0, -48), "snap": True, "show": True},
                    {"wait": 3.4, "to": v(96, -48), "time": 0.17, "hide": True}],
                   crush=False, stone=False, nub=True, nub_base=v(1, 0), behind_terrain=True, start_hidden=True,
                   fire_with=Path("../L2Turn"),
                   chain_delay=0.01,
                   armed_by=Path("../L2Turn"), hold_triggers=[R1_LINE, L1_TURN]),
-            bump("R1Turn", r(1236, 180, 12, 24), "R1Stub", side=1),
+            bump("R1Turn", r(1248 - STUB_OUT, 180, STUB_OUT, 24), "R1Stub", side=1),
             block("R2", r(1248, 312, 48, 48), [{"to": v(0, 48), "time": 0.13}], trigger_rect=R2_LINE, zone_dir=1,
                   armed_by=Path("../R1")),
-            stub("R2Stub", r(1236, 324, 12, 24), -1, arm="R1",
+            stub("R2Stub", r(1248 - STUB_OUT, 324, STUB_OUT, 24), -1, arm="R1",
                  moves=[(R2_LINE, {"to": v(0, 48), "time": 0.13})], turn_zone=R2_TURN),
-            bump("R2Turn", r(1236, 324, 12, 24), "R2Stub", side=1),
+            bump("R2Turn", r(1248 - STUB_OUT, 324, STUB_OUT, 24), "R2Stub", side=1),
             block("L1", r(0, 264, 48, 48), [{"to": v(0, -48), "time": 0.13}], trigger_rect=L_LINE, zone_dir=-1,
                   armed_by=Path("../R2Turn")),
-            stub("L1Stub", r(48, 276, 12, 24), 1, arm="R2Turn",
+            stub("L1Stub", r(48, 276, STUB_OUT, 24), 1, arm="R2Turn",
                  moves=[(L_LINE, {"to": v(0, -48), "time": 0.13})], turn_zone=L1_TURN),
-            bump("L1Turn", r(48, 276, 12, 24), "L1Stub", side=-1),
+            bump("L1Turn", r(48, 276, STUB_OUT, 24), "L1Stub", side=-1),
             block("CeilStub", r(960, 48, 36, 18),
                   [{"to": v(0, 0), "time": 0.01},
                    {"hold": 0, "wait": 0.05, "to": v(0, -18), "time": 0.05, "hide": True}],
@@ -755,7 +764,8 @@ STAGES = [
             "stub turns Nib only on contact with the stub (any side, 0.5 pt; was 27 pt before the tip and the "
             "block's full height); the ceiling stub needs his head (or side) to touch it (was 29 pt under it). "
             "Retract zones are 1 pt strips at the tips. Stubs drawn in the shared nub look (terrain material, see 012·2). "
-            "Taps re-planned",
+            "Taps re-planned. Stub length (owner playtest 2026-12-17, reference ratio, see 012·2): 18 pt out (was "
+            "12; reference R3 / L2 6 cap px ≈ 17 pt), the ceiling stub unchanged (36 × 18, reference ≈ 31 × 17)",
             "012-15 (owner 2026-12-17: not performable): R1's slide-up is an x line here (Nib's right edge 283 pt "
             "short, upper half) and R1's run-out a 3.4 s timer from the L1 turn; the run speed is fixed, so x and "
             "time cannot be told apart in play: kept as is",
