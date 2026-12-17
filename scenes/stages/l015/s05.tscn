@@ -180,6 +180,19 @@ trigger_rect = Rect2(1216, 0, 8, 144)
 zone_dir = 1
 trap_id = &"l015_s05_edgeteeth"
 
+[node name="WrapTeeth" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(168, 129)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+reveal_on_fire = true
+pop_time = 0.017
+trigger_rect = Rect2(0, 96, 120, 48)
+zone_require = 4
+trap_id = &"l015_s05_wrapteeth"
+
 [node name="Exit" type="Node2D" parent="."]
 position = Vector2(304, 144)
 script = ExtResource("6")

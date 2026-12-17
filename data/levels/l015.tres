@@ -80,7 +80,7 @@ mechanic = &"saw_blade"
 tags = PackedStringArray("wrap", "saw", "chase", "hidden", "spikes", "timing", "finale")
 par_time_s = 30
 expected_deaths = Vector2i(6, 12)
-solution = PackedStringArray("hop", "dir l", "to 10", "wait 4", "to 936", "dir 0", "hop", "hop", "dir l", "to 630", "dir r", "to 1290", "wait 4", "to 360", "dir 0", "hop", "hop", "dir r", "to 648", "dir 0", "hop", "wait 20", "hop", "dir l", "to 540", "dir 0", "wait 145", "dir r", "to 1030", "dir 0", "hop", "hop", "dir l", "to 730", "dir r", "to 1200", "jump 30", "wait 30", "to 304", "dir 0", "clear 200")
+solution = PackedStringArray("hop", "dir l", "to 10", "wait 4", "to 936", "dir 0", "hop", "hop", "dir l", "to 630", "dir r", "to 1290", "wait 4", "to 360", "dir 0", "hop", "hop", "dir r", "to 648", "dir 0", "hop", "wait 20", "hop", "dir l", "to 540", "dir 0", "wait 145", "dir r", "to 1030", "dir 0", "hop", "hop", "dir l", "to 730", "dir r", "to 1200", "jump 30", "grounded", "to 138", "jump 30", "grounded", "to 304", "dir 0", "clear 200")
 naive_dies = false
 
 [resource]

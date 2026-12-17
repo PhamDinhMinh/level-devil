@@ -182,7 +182,8 @@ S2 = {
         "UNKNOWN (phone check §E3): does the row shift a second time after a second pass; ours once",
         "Shift +96 as measured (+94): the left 48 pt of the used gap stays open (the reference keeps ≈ 45); a fall "
         "in its right half dies",
-        "UNKNOWN (phone check §E3): do the roof teeth kill (never touched); ours kill",
+        "L15-4 (phone check 2026-12-17, 2/2 landings on the roof teeth died at once; they were already up when Nib "
+        "came in at the top): the roof teeth kill → ours kill (confirmed)",
         "Rise trigger: falling anywhere right of the row (x 648–1248) through the row's height (measured: 10/10 "
         "lives at play x 951–1051); ENGINE GAP 3: the shift waits for a zone in the bottom band under the unshifted row's gaps (x 0–576), the "
         "stand-in for 'left the bottom after the pass'",
@@ -256,12 +257,12 @@ S3 = {
     "why": "Same niche, plug, spiking blocks and rising bar; block 4's safe end bites too if Nib stops there.",
     "decisions": [
         "UNKNOWN (phone check §E4): does the bar rise under gaps 2–4 too; ours under gap 1 only (as seen)",
-        "Plug trigger as measured (L15-6, video 8/8 fires: an x line at any height, 7 of them falling out of the "
+        "Plug trigger as measured (L15-6, D7 ratified 2026-12-17, video 8/8 fires: an x line at any height, 7 of them falling out of the "
         "bottom edge under gap 2): a 24 pt line at block 1's right end over the full height (y 0–720), moving "
         "left in the air. The first draft only fired above the blocks (y 48–480)",
         "No dead end (A1): with block 4's teeth up the only free part (x 1248–1296) lies in the tunnel under the "
         "right wall, 33 pt between wall and tips for a 36 pt Nib, so a Nib who jumped off block 4 could never reach "
-        "the door again (stuck alive, wrap-falling forever). The A1 teeth sink back after 1 s and re-arm: a stop "
+        "the door again (stuck alive, wrap-falling forever; D5, owner-approved 2026-12-17). The A1 teeth sink back after 1 s and re-arm: a stop "
         "still dies at 0.3 s, coming back means the same landing again. No reference trap changes. Wrong route "
         "'jump off block 4, come back and stop' must die",
         "Ours: the door sits under the niche roof with a lip on its right (the reference door is open from above: a "
@@ -380,11 +381,11 @@ S4 = {
     "why": "Same trunks and bumps; the saw belt now rolls in after B as a front to race, C sits high on T4's branch "
            "and its landing bites; the T3 stub still sinks under a resting Nib.",
     "decisions": [
-        "Belt as measured (L15-7, video 3/3 lives: the first saw comes out at the left edge 0.22–0.24 s after B "
+        "Belt as measured (L15-7, D7 ratified 2026-12-17, video 3/3 lives: the first saw comes out at the left edge 0.22–0.24 s after B "
         "opens T2, the front rolls in at ≈ 122 pt/s, bottom closed behind it, open ahead): each saw starts hidden "
         "in the left wall's face (centre x 48, y 720) and starts rolling 0.22 s + k × 96 / 123 s after B. The "
         "first draft raised the whole belt at once on a column-3 bottom exit",
-        "C as measured (L15-8, video 1 life, matching the measured layout: C on T4's y 143–189 branch at x "
+        "C as measured (L15-8, D7 ratified 2026-12-17, video 1 life, matching the measured layout: C on T4's y 143–189 branch at x "
         "1011–1034): ours C's branch 960–1104 at y 144, BumpC at 996–1032. Route: after D fall through the T3 opening "
         "into column 4, out of the bottom ahead of the front (bot: ≈ 1.2 s ahead; ref ≈ 1.5 s), wrap onto the "
         "column-4 top branch, off its right end onto C's branch. The first draft put C on a low branch one jump "
@@ -393,14 +394,16 @@ S4 = {
         "attached to T4 / 1094): with our wider Nib a fall from the branch's left end cannot reach T4's opening "
         "(≈ 190 pt across in a 350 pt fall at the 600 cap), so the way to the opening is the 48 pt strip along "
         "T4's face, and the landing on C's branch is its right part (the strip right of the top branch, as the "
-        "owner landed). How the owner got from C into T4's opening is not seen",
-        "A2 (proposed in docs/research/batch03_contradictions_review.md, L15-8): teeth on C's branch right part "
+        "owner landed). How the owner got from C into T4's opening is not seen. D4 (owner-approved 2026-12-17): "
+        "accepted",
+        "A2 (proposed in docs/research/batch03_contradictions_review.md, L15-8; D5, owner-approved 2026-12-17): teeth on C's branch right part "
         "0.3 s after any landing on the branch; they sink after 1 s (the hidden_spikes default), because the "
         "right end is the only way on to T4's opening. Bot: C reached 0.3 s after the landing, waits ≥ 1 s",
         "Slit drop (bot, wait on the T4 stub frame by frame): clear for 12–40 f of each 0.78 s belt period; the "
         "solution waits 26",
         "Feasibility probe: bypass 0 (the first draft's 3 belt-phase run-ons are gone); stuck=1 after step 9 (a "
-        "2 s pause during the fall after A, before B: nothing runs on a timer yet) is a script desync, not a softlock",
+        "2 s pause during the fall after A, before B: nothing runs on a timer yet) is a script desync, not a softlock "
+        "(D10, owner-approved 2026-12-17: accepted as recorded)",
         "Race lost (as the reference): once the belt front has passed column 4, C can no longer be reached; Nib "
         "can stand on a branch, but every way on is a fall onto the belt (the whole bottom is closed). No guard "
         "added: it is the reference race, and the next move restarts",
@@ -408,8 +411,8 @@ S4 = {
         "Ours: right wall full height (the reference's right edge above the door ledge is not measured)",
         "UNKNOWN (phone check §E5): do the bumps kill; ours are plain switches (never kill)",
         "Switch look (VTC, cross-stage): the bumps are terrain-coloured humps like the 014·3 floor buttons and "
-        "014·4 wall buttons (one honest switch look, no new art; the first draft used the stone look). OWNER "
-        "DECISION: one switch art for both levels",
+        "014·4 wall buttons (one honest switch look, no new art; the first draft used the stone look). D4 "
+        "(owner-approved 2026-12-17): one switch art for both levels",
         "Bumps are soft (not solid): the reference bump (17 pt) sits under a 49 pt branch gap that a 40 pt Nib "
         "could not stand in on top of it; walking onto it flattens it (switch)",
         "Belt conveyor wrap_x 48 → 1200 (under the slit); the saws come out of the left wall's face, no rise",
@@ -423,8 +426,10 @@ S4 = {
 # 20 pt ahead (not from the right); R4 C2: entering through H3 pops a ball between H3 and H2; 0.6 s later a ball
 # rolls in through the left edge at 385 pt/s; R5 C1: entering through H2 raises ball A at the right; it rolls left
 # (320) and stops over H2 for 1.7 s, then right again; ball B enters at the left edge 2.5 s after A (315, right);
-# R6 C0: walking left on B1 past x 720 sends a giant saw (r 150, fills C0) in through the left edge at 430 pt/s.
-# A1 C0: walking right toward the right edge, teeth pop at the edge; they also send the giant saw.
+# R6 C0: walking left on B1 past x 720 sends a giant saw (r 150, fills C0) in through the left edge at 430 pt/s;
+# R7 C0: walking right toward the right edge sends the giant saw too (phone check L15-18; trigger UNKNOWN, ours the
+# edge line). A1 C0: teeth pop at the right edge on that line. A2 C0: coming in at the left edge (after the wrap),
+# landing near it pops teeth between Nib and the door: hop them.
 # ================================================================================================
 BANDS = [144.0, 240.0, 336.0, 432.0, 528.0]                         # B1..B5 tops (48 thick)
 HOLES = [(960.0, 1104.0), (576.0, 720.0), (288.0, 432.0), (864.0, 1008.0), (576.0, 720.0)]
@@ -450,7 +455,9 @@ S5_C3 = ["hop", "dir l", "to 10", "wait 4", "to 936", "dir 0", "hop", "hop"]    
 S5_C2 = S5_C3 + ["dir l", "to 630", "dir r", "to 1290", "wait 4", "to 360", "dir 0", "hop", "hop"]   # outrun, H3
 S5_C1 = S5_C2 + ["dir r", "to 648", "dir 0", "hop", "wait 20", "hop"]      # H2 (the ball rolls under), C1
 S5_C0 = S5_C1 + ["dir l", "to 540", "dir 0", "wait 145", "dir r", "to 1030", "dir 0", "hop", "hop"]  # wait A, H1
-S5_SOLUTION = S5_C0 + ["dir l", "to 730", "dir r", "to 1200", "jump 30", "wait 30", "to 304", "dir 0", "clear 200"]
+S5_SOLUTION = S5_C0 + ["dir l", "to 730", "dir r", "to 1200", "jump 30", "grounded", "to 138", "jump 30", "grounded",
+                       "to 304", "dir 0", "clear 200"]   # wrap in, hop the A2 teeth
+S5_WRAP_TEETH = 168.0              # A2: 2 teeth (x 168–216) between the left edge and the door (304)
 S5 = {
     "spawn": v(648, 576), "kill_y": NO_KILL, "props": props(),
     "solids": band_solids() + [r(576, 576, 144, 96)],
@@ -472,6 +479,7 @@ S5 = {
         saw("GiantSaw", v(-170, -8), 150.0, start_hidden=True, trigger_rect=r(696, 96, 48, 48), zone_dir=-1,
             fire_with=Path("../EdgeTeeth"), steps=[{"to": v(1480, -8), "speed": 430.0 * WALK_K, "hide": True}]),
         pop_spikes("EdgeTeeth", 1248, 144, 2, trigger_rect=r(1216, 0, 8, 144), zone_dir=1),
+        pop_spikes("WrapTeeth", S5_WRAP_TEETH, 144, 2, trigger_rect=r(0, 96, 120, 48), zone_require="landed"),
         ("exit", "Exit", {"position": v(304, 144)}),
     ],
     "def": {
@@ -496,8 +504,12 @@ S5 = {
                "again; ball B in through the left edge 2.5 s after A at 315", ["C1BallA", "C1BallB"], "RETAINED"),
         ("R6", "C0: walking left on B1 past x 720 sends a giant saw (r 150, fills C0) in through the left edge "
                "at 430 pt/s", ["GiantSaw"], "RETAINED"),
-        ("A1", "C0: walking right to the right edge pops teeth at the edge and also sends the giant saw",
-         ["EdgeTeeth", "GiantSaw"], "ADDED"),
+        ("R7", "C0: walking right toward the right edge also sends the giant saw in through the left edge (phone "
+               "check L15-18; its trigger is UNKNOWN, ours the edge line x 1216, full height)", ["GiantSaw"],
+         "RETAINED"),
+        ("A1", "C0: on the same edge line teeth pop at the right edge", ["EdgeTeeth"], "ADDED"),
+        ("A2", "C0: landing by the left edge (in from the right edge) pops teeth between Nib and the door: hop "
+               "them on the way in", ["WrapTeeth", "@exit"], "ADDED"),
     ],
     "wrong": [
         ("walk right in C4", ["hop", "dir r", "to 900", "wait 30"], ["C4Teeth"]),
@@ -509,15 +521,30 @@ S5 = {
                                               "wait 120"], ["EdgeTeeth", "GiantSaw"]),
         ("jump over the edge line and wrap", S5_C0 + ["dir r", "to 1160", "jump 30", "wait 40",
                                                      "to 304", "dir 0", "wait 120"], ["EdgeTeeth", "GiantSaw"]),
+        ("walk to the door after the wrap", S5_C0 + ["dir l", "to 730", "dir r", "to 1200", "jump 30", "grounded",
+                                                    "dir r", "wait 120"], ["GiantSaw", "WrapTeeth"]),
     ],
-    "why": "The full measured climb; the right-hand way to the door, untouched in the reference, now bites and "
-           "sends the saw too.",
+    "why": "The full measured climb, both giant-saw ways kept; the right-hand way to the door also bites at the edge, "
+           "and the wrap back in lands before teeth that must be hopped to reach the door.",
     "decisions": [
         "UNKNOWN (phone check §E1): do the half saw and the balls wrap; ours do not (they leave the room)",
         "UNKNOWN (phone check §E6): is the C2 left-edge ball the same as the popped one; ours one ball that pops, "
         "then re-enters at the left edge 0.6 s after the pop",
+        "UNKNOWN (deferred, owner-approved 2026-12-17) L15-13 / L15-16, the C2 ball trigger: not a fixed timer "
+        "(samples 0.63 / ≈ 1.0 / 1.12 / 2.07 s after the pop; 2/2 walking-right lives fit a line at play ≈ 611–629, "
+        "the standing-left life does not; standing on H3's bottom line fires nothing). Hardest reading kept: the "
+        "ball comes 0.6 s after the pop whatever Nib does (never later than any sample)",
         "UNKNOWN (phone check §E6): can Nib drop down through a dashed line; ours cannot (one-way up)",
-        "UNKNOWN (phone check §E6): C4 teeth from the right; ours fire only walking right (zone_dir +1)",
+        "UNKNOWN (deferred, owner-approved 2026-12-17) L15-15: C4 teeth from the right (3/3 arrivals from the right "
+        "jumped into H4); ours fire only walking right (zone_dir +1); a 4th walking-right sample matches (play ≈ 786)",
+        "D18 (owner-approved 2026-12-17; phone check L15-18, c09 23.165): the giant saw also came when Nib walked "
+        "right toward B1's right edge without crossing the R6 line (stood 1.1 s at play ≈ 920: nothing; saw's first "
+        "pixels with his right edge at play ≈ 1240) → the saw half of the old A1 is reference: R7. UNKNOWN (deferred, "
+        "owner-approved 2026-12-17): its trigger (an x line near the right edge, or ≈ 3.6 s after reaching C0); ours "
+        "the edge line (the hardest bound seen: it fired as Nib reached the edge). No teeth were seen at the edge: "
+        "EdgeTeeth stay A1. New A2 (WrapTeeth): coming back in at the left edge Nib lands by it (a landed zone x "
+        "0–120) and teeth pop at x 168–216, before the door (304): one more hop on the way in, after the saw race. "
+        "Wrong route 'walk to the door after the wrap' dies by them",
         "A1 closes a skip: going right from H1 and wrapping to the door never crossed the R6 line. Its line covers "
         "C0's full height (y 0–144): the first draft's 48 pt line was cleared by a jump from x ≈ 1160 that "
         "wrapped to the door with neither the teeth nor the giant saw (verified in Godot; wrong route 'jump over "

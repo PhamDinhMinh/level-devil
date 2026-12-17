@@ -836,7 +836,10 @@
     "dir r",
     "to 1200",
     "jump 30",
-    "wait 30",
+    "grounded",
+    "to 138",
+    "jump 30",
+    "grounded",
     "to 304",
     "dir 0",
     "clear 200"
@@ -1072,6 +1075,55 @@
       "EdgeTeeth",
       "GiantSaw"
      ]
+    },
+    {
+     "label": "walk to the door after the wrap",
+     "route": [
+      "hop",
+      "dir l",
+      "to 10",
+      "wait 4",
+      "to 936",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir l",
+      "to 630",
+      "dir r",
+      "to 1290",
+      "wait 4",
+      "to 360",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir r",
+      "to 648",
+      "dir 0",
+      "hop",
+      "wait 20",
+      "hop",
+      "dir l",
+      "to 540",
+      "dir 0",
+      "wait 145",
+      "dir r",
+      "to 1030",
+      "dir 0",
+      "hop",
+      "hop",
+      "dir l",
+      "to 730",
+      "dir r",
+      "to 1200",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "GiantSaw",
+      "WrapTeeth"
+     ]
     }
    ],
    "map": [
@@ -1135,11 +1187,27 @@
      "status": "RETAINED"
     },
     {
-     "id": "A1",
-     "reference": "C0: walking right to the right edge pops teeth at the edge and also sends the giant saw",
+     "id": "R7",
+     "reference": "C0: walking right toward the right edge also sends the giant saw in through the left edge (phone check L15-18; its trigger is UNKNOWN, ours the edge line x 1216, full height)",
      "nodes": [
-      "EdgeTeeth",
       "GiantSaw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "C0: on the same edge line teeth pop at the right edge",
+     "nodes": [
+      "EdgeTeeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "C0: landing by the left edge (in from the right edge) pops teeth between Nib and the door: hop them on the way in",
+     "nodes": [
+      "WrapTeeth",
+      "@exit"
      ],
      "status": "ADDED"
     }
