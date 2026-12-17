@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
 [ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="4"]
 [ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="6"]
 
 [node name="Stage03" type="Node2D"]
 script = ExtResource("1")
@@ -17,40 +17,75 @@ baseline_physics = true
 art_style = &"sunset_mint"
 main_floor_y = 576
 kill_top_y = -60
+open_sides = true
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(48, 528, 96, 48), Rect2(240, 576, 144, 48), Rect2(96, 48, 144, 48), Rect2(384, 48, 144, 48), Rect2(1056, 576, 192, 48), Rect2(1248, 0, 48, 720)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(48, 528, 96, 48), Rect2(240, 576, 144, 48), Rect2(96, 48, 144, 48), Rect2(384, 48, 144, 48), Rect2(816, 576, 144, 48)])
 
 [node name="Flip" type="Node2D" parent="."]
 script = ExtResource("3")
 gravity_flip = true
 flip_gravity = 3900
 flip_max_fall = 746
-flip_in_air = true
+flip_in_air = false
+flip_grace_frames = 5
 show_cue = false
 trap_id = &"l013_s03_flip"
 
 [node name="P2" type="Node2D" parent="."]
 script = ExtResource("4")
-segment_rect = Rect2(576, 576, 144, 48)
-trigger_rect = Rect2(576, 552, 144, 24)
+segment_rect = Rect2(528, 576, 144, 48)
+trigger_rect = Rect2(528, 552, 144, 24)
 shake_time = 0.35
 trap_id = &"l013_s03_p2"
 
 [node name="I3" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(768, 48, 144, 48)
+block_rect = Rect2(672, 48, 144, 48)
 stone = false
 steps = Array[Dictionary]([{
 "to": Vector2(96, 0),
 "time": 0.3
 }])
-trigger_rect = Rect2(720, 192, 48, 384)
+trigger_rect = Rect2(624, 192, 48, 384)
 zone_require = 2
 trap_id = &"l013_s03_i3"
 
-[node name="Exit" type="Node2D" parent="."]
-position = Vector2(1176, 576)
+[node name="I4" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(960, 48, 144, 48)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, 760),
+"speed": 121,
+"hide": true
+}])
+side_gravity_dir = 1
+trigger_rect = Rect2(960, 96, 144, 48)
+zone_require = 6
+trap_id = &"l013_s03_i4"
+
+[node name="Pedestal" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(1152, 528, 48, 48)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, -620),
+"speed": 83,
+"hide": true
+}])
+fire_with = NodePath("../I4")
+trap_id = &"l013_s03_pedestal"
+
+[node name="Door" type="Node2D" parent="."]
 script = ExtResource("6")
-enter_airborne = true
+anchors = Array[Vector2]([Vector2(1176, 528), Vector2(1176, -92)])
+triggers = []
+hop_arcs = [0]
+hop_times = [7.4699]
+hop_open = [true]
+hop_linear = true
+door_enter_airborne = true
+fire_with = NodePath("../I4")
+trap_id = &"l013_s03_door"

@@ -122,6 +122,20 @@ suite 31):
   a flip slows, stops and reverses it (L13 flip block, U13). `rest_fall` (empty = `rest_bottom`): the deeper rest after
   a fall from the dock.
 
+Batch 03 D12 engine options (2026-12-17, reference L13 replay [research/batch03_l13_replay.md](research/batch03_l13_replay.md);
+every default keeps older stages unchanged; tests in suite 31, "D12" block):
+- `control_rule.flip_grace_frames` (−1 = the coyote rule) → `Player.flip_grace_frames`: with `flip_in_air` off, a
+  gravity flip only from a surface or at most N physics frames after leaving one; presses in flight are ignored
+  (L13 §A: honoured 0.03–0.07 s, refused 0.18 s; L013 uses 5 f).
+- `moving_block.side_gravity_dir` (0 = off): a Jump press by a gravity-flip Nib standing on the block's underside
+  turns his gravity sideways (±1) instead of flipping (`Player.turn_sideways`, `side_dir`): he falls that way at the
+  flip gravity / cap at a fixed height, L / R and Jump do nothing, the sprite is turned 90°; a death, respawn or
+  Restart turns it off. Kill lines, hazards and airborne doors work as usual (013·3 I4).
+- `moving_block.spiked_sides` (false; needs `spiked`): teeth on the left and right faces too (Spikes art turned
+  outward, stepped hazard rects): the whole block kills and every lethal face looks lethal (VTC; 013·4, U11).
+- `moving_exit.hop_linear` (false): every hop moves the door in a straight line at constant speed (a door that
+  rises on a pedestal, 013·3).
+
 Spec helpers (`build_batch01.py`): `saw(name, center, radius, steps=[...], ...)` and
 `flight_rule(name, flap_velocity=..., ...)`, `bumper(name, rect, margin=..., ...)`; `fire_flight` takes `"keep"` / `"off"` /
 `"on"`. Pillars are plain terrain (they block, never turn). A rising ledge on an x line is a `moving_block` with a

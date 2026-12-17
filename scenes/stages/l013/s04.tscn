@@ -1,15 +1,16 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
 [ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
 [ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
 
 [node name="Stage04" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l013_s04"
-spawn_point = Vector2(96, 672)
+spawn_point = Vector2(640, 672)
 kill_y = 780
 view_rect = Rect2(8, 0, 1280, 720)
 baseline_physics = true
@@ -19,46 +20,106 @@ kill_top_y = -60
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 672, 336, 48), Rect2(432, 672, 336, 48), Rect2(816, 672, 432, 48), Rect2(336, 0, 336, 48), Rect2(720, 0, 336, 48)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(192, 0, 144, 48), Rect2(48, 528, 192, 48), Rect2(1056, 528, 192, 48), Rect2(432, 576, 384, 48), Rect2(432, 672, 384, 48)])
 
 [node name="Flip" type="Node2D" parent="."]
 script = ExtResource("3")
 gravity_flip = true
 flip_gravity = 3900
 flip_max_fall = 746
-flip_in_air = true
+flip_in_air = false
+flip_grace_frames = 5
 show_cue = false
 trap_id = &"l013_s04_flip"
 
 [node name="FlipBlock" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(384, 48, 48, 48)
+block_rect = Rect2(288, 48, 48, 48)
 stone = true
 behind_terrain = false
 crush = true
 spiked = true
+spiked_sides = true
 follow_gravity = true
 gravity_speed = 900
 gravity_accel = 3900
-rest_top = Rect2(384, 48, 48, 48)
-rest_bottom = Rect2(384, 1066, 48, 48)
-rest_fall = Rect2(384, 1516, 48, 48)
+rest_top = Rect2(288, 48, 48, 48)
+rest_bottom = Rect2(288, 1066, 48, 48)
+rest_fall = Rect2(288, 1336, 48, 48)
 trap_id = &"l013_s04_flipblock"
 
-[node name="FlipBlock2" type="Node2D" parent="."]
+[node name="Nub" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(768, 48, 48, 48)
-stone = true
-behind_terrain = false
-crush = true
-spiked = true
-follow_gravity = true
-gravity_speed = 900
-rest_top = Rect2(768, 48, 48, 48)
-rest_bottom = Rect2(768, 1170, 48, 48)
-trap_id = &"l013_s04_flipblock2"
+block_rect = Rect2(48, 250, 18, 24)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(-18, 0),
+"snap": true,
+"hide": true
+}])
+behind_terrain = true
+trigger_rect = Rect2(48, 221, 47, 82)
+trap_id = &"l013_s04_nub"
+
+[node name="PieceL" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(48, -48, 48, 48)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, 48),
+"time": 0.13
+}])
+fire_with = NodePath("../Nub")
+trap_id = &"l013_s04_piecel"
+
+[node name="PieceC" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(624, -48, 48, 48)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, 48),
+"time": 0.13
+}])
+fire_with = NodePath("../Nub")
+trap_id = &"l013_s04_piecec"
+
+[node name="PieceBump" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(630, -18, 36, 18)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, 66),
+"time": 0.13
+}])
+fire_with = NodePath("../Nub")
+trap_id = &"l013_s04_piecebump"
+
+[node name="PieceR" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(912, -48, 144, 48)
+stone = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, 48),
+"time": 0.13
+}])
+fire_with = NodePath("../Nub")
+trap_id = &"l013_s04_piecer"
+
+[node name="BarTeeth" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(720, 561)
+count = 4
+tall = true
+visual_hazard = true
+up_time = -1
+reveal_on_fire = true
+pop_time = 0.05
+trigger_rect = Rect2(720, 528, 96, 48)
+zone_require = 5
+trigger_delay = 0.25
+trap_id = &"l013_s04_barteeth"
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(1176, 672)
-script = ExtResource("5")
+position = Vector2(1164, 528)
+script = ExtResource("6")
 enter_airborne = true

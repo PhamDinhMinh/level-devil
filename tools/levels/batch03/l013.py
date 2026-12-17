@@ -1,18 +1,24 @@
 # Level 013 · Gravity Flip (D4–D5). Phase 4.3 Batch 03. DRAFT (pre Design Gate): not for production; every
-# stage waits for the owner's review, the phone checks and the engine work listed in "decisions".
-# Reference: reference L13, measured in docs/research/batch03_l13_measured.md (movement §B, stages §C).
+# stage waits for the owner's review of the reworked cards.
+# Reference: reference L13, measured in docs/research/batch03_l13_measured.md (movement §B, S5) and rebuilt for
+# S1–S4 from the 2026-12-17 landscape replay, docs/research/batch03_l13_replay.md (decision D12, approved by the
+# owner 2026-12-17: reference-first rebuild of S1–S4, then A rows; S5 floor half saws grow and kill).
 # Reference-room world coords (room 1296 × 720, view x 8–1288), P-S2 (baseline_physics), Sunset Mint.
 # Helpers injected by build_batch01.py: ground, walls, ref_props, spikes_up, spikes_down, v, r, Path, Sn, saw.
 #
-# Engine (Phase 4.3, done): the reference verb is a GRAVITY FLIP: every Jump press flips gravity (also in the
-# air, §B), Nib falls to the ceiling, walks upside down on any underside, the next press flips him back; no normal
-# jump. Measured: vertical accel ≈ 3 900 pt/s² (3 700–4 100) to a cap of 746 pt/s, the walk keeps its speed
-# through a flip, steering in the air works. Built as:
-#   gap 1  ControlRule gravity_flip / flip_gravity / flip_max_fall / flip_in_air (Player.set_gravity_flip);
-#          bot routes are written as flips ("jump 2" = one press);
-#   gap 2  Stage kill_top_y: an open TOP kills (§B: 11 deaths): Nib's body above it = death (cause fall);
-#   gap 3  moving_block follow_gravity / gravity_speed / rest_top / rest_bottom + spiked (013·4 flip block);
-#   gap 4  zone_require FLOOR / CEILING ("standing on a floor" / "on an underside"); GROUNDED = either.
+# Engine: the reference verb is a GRAVITY FLIP: a Jump press flips gravity, Nib falls to the ceiling, walks upside
+# down on any underside, the next press flips him back; no normal jump. Measured: vertical accel ≈ 3 900 pt/s²
+# (3 700–4 100) to a cap of 746 pt/s, the walk keeps its speed through a flip, steering in the air works.
+# Replay §A (D12): NO flip in the air: a press flips only from a surface or within a short grace after leaving it
+# (honoured 0.03–0.07 s, refused 0.18 s); presses in flight are ignored. Built as:
+#   gap 1  ControlRule gravity_flip / flip_gravity / flip_max_fall, flip_in_air false + flip_grace_frames 5
+#          (0.083 s, inside the measured 0.07–0.18 s window; Player.set_gravity_flip); bot routes are written as
+#          flips ("jump 2" = one press);
+#   gap 2  Stage kill_top_y: an open TOP kills: Nib's body above it = death (cause fall);
+#   gap 3  moving_block follow_gravity / gravity_speed / gravity_accel / rest_* + spiked (+ spiked_sides, D12);
+#   gap 4  zone_require FLOOR / CEILING ("standing on a floor" / "on an underside"); GROUNDED = either;
+#   D12    moving_block side_gravity_dir (013·3 sideways gravity under I4), moving_exit hop_linear (013·3 rising
+#          door), moving_block spiked_sides (013·4 lethal block sides).
 # Walk speed: the reference walks at 243 pt/s (§B); ours is the P-S2 run, 244 pt/s (never re-tuned per level,
 # LEVEL_PRODUCTION_GUIDE §0). Speeds that RACE the walk (the S2 sky, the S5 saw) are the measured ones
 # (x WALK_K = 244 / 243 ≈ 1), so every race is as tight as the reference.
@@ -27,13 +33,14 @@ LEVEL = {
 KILL_Y = 780.0
 WALK_K = 244.0 / 243.0          # our walk (P-S2 run 244) / the reference walk (§B 243): races keep the measured speed
 KILL_TOP = -60.0                  # gap 2: above this a flipped Nib has left the room
+GRACE_F = 5                       # D12: flip grace 5 f = 0.083 s (reference: honoured ≤ 0.07 s, refused 0.18 s)
 FLIP_RULE = {"script": "control_rule", "gravity_flip": True, "flip_gravity": 3900.0, "flip_max_fall": 746.0,
-             "flip_in_air": True, "show_cue": False}
+             "flip_in_air": False, "flip_grace_frames": GRACE_F, "show_cue": False}
 NO_ZONE = r(0, 0, 0, 0)
 
 
 def FLIP():
-    """Gap 1: the base gravity-flip rule (proposed ControlRule fields)."""
+    """Gap 1: the base gravity-flip rule (no air flip, a 5 f grace after leaving a surface)."""
     return ("trap", "Flip", dict(FLIP_RULE))
 
 
@@ -61,86 +68,106 @@ def pop_spikes(name, x, base, n, **kw):
     return ("trap", name, p)
 
 
-def half_saw(name, x, y):
+def half_saw(name, x, y, **kw):
     """A small half saw on a surface (centre on it, behind the terrain), as the reference corridors (§C S5)."""
-    return saw(name, v(x, y), 24.0, behind_terrain=True)
+    return saw(name, v(x, y), 24.0, behind_terrain=True, **kw)
 
 
 def col(x, w=48.0, y=48.0, h=672.0):
     return r(x, y, w, h)
 
 
+def drop(name, rect, delay, speed=480.0, **kw):
+    """A ledge that falls out of the room `delay` s after Nib stands on it (013·1 L2, replay: 480 pt/s linear)."""
+    x, y, w, h = rect
+    return block(name, rect, [{"to": v(0, 780.0 - y), "speed": speed, "hide": True}],
+                 trigger_rect=r(x, y - 48.0, w, 48.0), zone_require="floor", trigger_delay=delay, **kw)
+
+
 # ================================================================================================
-# 013·1 Ceiling Hop — R1 Jump flips gravity, no floor under the ledges (falling out kills); R2 walking off the
-# start ledge, the flip in the air carries Nib up to a ceiling block; R3 the ceiling has a gap: flipping under it
-# leaves the room (open top). Right half of the reference UNKNOWN (not captured) → our own door ledge.
-# A1 the last 96 pt of the second ceiling retract upward as Nib walks under them (he must flip down before);
-# A2 teeth pop on the door ledge's front half 0.25 s after he lands there.
+# 013·1 Ceiling Hop (replay c02@155.2–199.6) — R1 Jump flips gravity (no jump, no flip in the air, a 5 f grace);
+# no floor under the five ledges: falling out of the bottom kills; R2 the top over the start ledge is open (only
+# C1 right of it): a flip there leaves the room; four ceilings with gaps, a flip under a gap leaves the room;
+# R3 ledge L2 falls 0.08 s after Nib lands on it (480 pt/s): flip up at once; R4 a stub under the last ceiling,
+# the door on the last ledge (static, ≈ 1167).
+# A1 ledge L3 falls too, 0.3 s after a landing; A2 the last 96 pt of C2 retract as Nib walks under them.
 # ================================================================================================
+S1_TO_L1 = ["grounded", "dir r", "to 110", "jump 2", "wait 30", "dir 0", "grounded", "dir r", "to 320", "dir 0",
+            "wait 4", "jump 2", "grounded"]                       # start → C1 → L1
+S1_TO_C2 = S1_TO_L1 + ["dir r", "to 410", "dir 0", "wait 4", "jump 2", "grounded", "dir r", "to 480"]
+S1_TO_L3 = S1_TO_C2 + ["jump 2", "grounded", "jump 2", "wait 30", "dir 0", "grounded", "wait 4", "dir r", "jump 2",
+                       "wait 25", "dir 0", "grounded"]
+S1_SOLUTION = S1_TO_L3 + ["dir r", "jump 2", "grounded", "wait 4", "jump 2", "grounded", "dir l", "to 1170",
+                          "clear 240"]
 S1 = {
-    "spawn": v(96, 528), "kill_y": KILL_Y, "props": props(),
-    "solids": [r(0, 0, 48, 720), r(48, 528, 144, 48), r(240, 0, 192, 48), r(432, 528, 144, 48),
-               r(528, 0, 288, 48), r(912, 528, 288, 48), r(1200, 0, 96, 720)],
+    "spawn": v(72, 480), "kill_y": KILL_Y, "props": props(main_floor_y=480.0),
+    "solids": [r(0, 0, 48, 720), r(1248, 0, 48, 720), r(48, 480, 144, 48),
+               r(192, 0, 144, 48), r(384, 0, 144, 48), r(672, 0, 240, 48), r(960, 0, 288, 48),
+               r(1104, 48, 48, 48),
+               r(288, 480, 144, 48), r(1104, 480, 144, 48)],          # L2, L3 and C2's end are nodes
     "nodes": [
         FLIP(),
-        block("C2End", r(816, 0, 96, 48), [{"to": v(0, -96), "time": 0.12, "hide": True}],
-              trigger_rect=r(816, 48, 96, 48)),
-        pop_spikes("LandTeeth", 912, 528, 4, trigger_rect=r(912, 480, 288, 48), zone_require="grounded",
-                   trigger_delay=0.25),
-        ("exit", "Exit", {"position": v(1152, 528), "enter_airborne": True}),
+        drop("L2", r(576, 480, 144, 48), 0.08),
+        drop("L3", r(864, 480, 144, 48), 0.3),
+        block("C2End", r(528, 0, 96, 48), [{"to": v(0, -96), "time": 0.12, "hide": True}],
+              trigger_rect=r(528, 48, 96, 48), zone_require="ceiling"),
+        ("exit", "Exit", {"position": v(1170, 480)}),
     ],
     "def": {
         "difficulty": 4,
-        "goal": "Find the flip: off the ledge, up to the ceiling, down to the next ledge, and down again before the ceiling ends.",
+        "goal": "Find the flip: from the ledge to the ceilings and back; a ledge gives way under you, so flip at once.",
         "mechanic": "control_rule",
-        "tags": ["controls", "first_contact", "inversion", "ceiling", "hidden", "spikes"],
-        "par": 9.0, "deaths": (3, 7), "naive_dies": True,
-        "solution": ["grounded", "dir r", "to 200", "jump 2", "grounded", "dir 0", "wait 8", "jump 2", "dir r",
-                     "wait 28", "dir 0", "grounded", "wait 8", "jump 2", "dir r", "grounded", "to 780", "jump 2",
-                     "grounded", "to 1152", "clear 240"],
+        "tags": ["controls", "first_contact", "inversion", "ceiling", "drop", "hidden", "timing"],
+        "par": 11.0, "deaths": (3, 8), "naive_dies": True,
+        "solution": S1_SOLUTION,
     },
     "name": "Ceiling Hop",
     "map": [
-        ("R1", "Jump flips gravity (no jump); no floor under the ledges: falling out of the bottom kills",
-         ["Flip", "@terrain"], "RETAINED"),
-        ("R2", "Walk off the start ledge and flip in the air: Nib falls up onto the first ceiling block",
-         ["Flip", "@terrain"], "RETAINED"),
-        ("R3", "Gap in the ceiling: a flip under it leaves the room through the top", ["@stage.kill_top_y"],
+        ("R1", "Jump flips gravity (no jump; no flip in the air, only on a surface or just after leaving it); no "
+               "floor under the ledges: falling out of the bottom kills", ["Flip", "@terrain"], "RETAINED"),
+        ("R2", "Open top over the start ledge and at the ceiling gaps: a flip there leaves the room",
+         ["@stage.kill_top_y"], "RETAINED"),
+        ("R3", "Ledge L2 falls 0.08 s after Nib lands on it, at 480 pt/s: flip up at once", ["L2"], "RETAINED"),
+        ("R4", "A stub under the last ceiling; the door on the last ledge, there from the start", ["@terrain", "@exit"],
          "RETAINED"),
-        ("A1", "The second ceiling's last 96 pt retract as Nib walks under them: flip down before its end",
+        ("A1", "Ledge L3 falls too, 0.3 s after a landing", ["L3"], "ADDED"),
+        ("A2", "C2's last 96 pt retract as Nib walks under them upside down: he falls up out of the room",
          ["C2End"], "ADDED"),
-        ("A2", "Teeth pop on the door ledge's front 0.25 s after a landing there: walk on to the door",
-         ["LandTeeth"], "ADDED"),
     ],
     "wrong": [
-        ("walk off the start ledge", ["dir r", "to 300"], []),
-        ("ride the second ceiling to its end", ["grounded", "dir r", "to 200", "jump 2", "grounded", "dir 0",
-                                                 "wait 8", "jump 2", "dir r", "wait 28", "dir 0", "grounded",
-                                                 "wait 8", "jump 2", "dir r", "grounded", "to 900", "wait 60"],
-         ["C2End"]),
-        ("walk off the first ceiling block", ["grounded", "dir r", "to 200", "jump 2", "grounded", "to 470",
-                                              "wait 60"], []),
+        ("flip up from the start ledge", ["grounded", "wait 4", "jump 2", "wait 90"], []),
+        ("walk off the start ledge", ["dir r", "to 300", "wait 60"], []),
+        ("late flip after walking off L1 (no air flip)", S1_TO_L1 + ["dir r", "to 445", "wait 10", "jump 2",
+                                                                    "wait 90"], []),
+        ("land on C2's end", S1_TO_L1 + ["dir r", "to 400", "jump 2", "wait 34", "dir 0", "wait 90"], ["C2End"]),
+        ("stand on L2", S1_TO_C2 + ["jump 2", "grounded", "dir 0", "wait 90"], ["L2"]),
+        ("stand on L3", S1_TO_L3 + ["wait 60"], ["L3"]),
     ],
-    "why": "Same flip-off-the-ledge opening and open sky; the ceiling then ends under your feet and the landing bites.",
+    "why": "The reference room and its falling ledge; a second ledge gives way too and the second ceiling ends under your feet.",
     "decisions": [
-        "ENGINE GAP 1 (gravity flip) and 2 (open top): see the file header; the stage cannot be played before them",
-        "UNKNOWN (phone check §E1): the reference right half (traps, door) was not captured; ours is our own "
-        "continuation (door ledge 912–1200)",
-        "UNKNOWN (phone check §E2): repeated flips in the air; the route uses one flip per surface",
+        "D12 (owner 2026-12-17): rebuilt from the replay: 5 ledges (top 480 as the reference), 4 ceilings, open top "
+        "over the start, L2 drop, stub, door on the last ledge ≈ 1170 (ref ≈ 1167)",
+        "Flip grace 5 f (0.083 s): inside the measured window (honoured 0.07 s, refused 0.18 s); the exact grace is "
+        "UNKNOWN (deferred, owner-approved 2026-12-17)",
+        "L2 drop: trigger = standing on L2, 0.08 s (measured 0.07–0.10 s), then 480 pt/s linear out of the room",
+        "UNKNOWN (deferred, owner-approved 2026-12-17): whether L1 / L4 fall after a longer stand (the owner stood "
+        "0.8 s on L1); ours: they stay (A1 makes L3 fall)",
+        "A1 L3 0.3 s: the owner stood 0.24 s on L3 and it did not move, so 0.3 s keeps his route possible",
     ],
 }
 
 # ================================================================================================
-# 013·2 Sliding Sky — R1 floor with 5 pillars (48 × 96) and 4 hanging islands; flips hop the pillars via the
-# islands; R2 at the first flip under I1 the sky ceiling slides right (171 pt/s, linear) and leaves: the top is
-# open; R3 rising under I2's left part shrinks it to a 48 pt piece at its right end in 0.23 s (aimed at the old
-# island, Nib leaves through the top). Door UNKNOWN (never seen: the owner skipped) → ours on the floor between
-# P4 and P5 (no flip can carry Nib over P5 from I4: P5 stays a plain pillar by the right wall).
-# A1 I3 shrinks the same way when Nib rises under it; A2 teeth come down under I4 0.3 s after Nib stands on it.
+# 013·2 Sliding Sky (replay c02@202.0 → c03@22.5) — R1 floor with 5 pillars (48 × 96) and 4 hanging islands;
+# flips hop the pillars via the islands; R2 at the first flip under I1 the sky ceiling slides right (171 pt/s,
+# linear) to the right wall and is gone: the top is open; R3 rising under I2's left part shrinks it to a 48 pt
+# piece in 0.23 s (aimed at the old island, Nib leaves through the top); R4 the door is on the floor between P5
+# and the right wall from the start: P5 is passed by riding the sky's underside before it leaves, then a flip
+# down beyond P5. A1 I3 shrinks the same way when Nib rises under it; A2 teeth come down under I4 0.3 s after
+# Nib stands on it.
 # ================================================================================================
-S2_TO_I4 = "grounded|dir r|to 100|dir 0|wait 6|jump 2|grounded|dir r|to 228|jump 2|grounded|wait 8|jump 2|wait 26|dir 0|grounded|wait 4|dir r|jump 2|wait 30|dir 0|grounded|wait 8|dir r|jump 2|wait 24|dir 0|grounded|wait 4|dir r|jump 2|grounded|dir 0|wait 8|jump 2|grounded".split("|")   # the route up to standing on I4
-S2_SOLUTION = S2_TO_I4 + ["wait 8", "dir r", "jump 2", "grounded", "to 1056", "clear 240"]
-S2_ISL = [96.0, 336.0, 576.0, 816.0]
+S2_TO_I4 = ["grounded", "dir r", "to 80"] + ["jump 2", "grounded"] * 7     # I1, floor, I2, floor, I3, floor, I4
+S2_SOLUTION = S2_TO_I4 + ["to 1212", "dir 0", "wait 4", "jump 2", "grounded", "dir l", "to 1212", "clear 240"]
+#            off I4's right end upside down onto the sliding sky, over P5 on it, flip down onto the door
 S2_PIL = [168.0, 408.0, 648.0, 888.0, 1128.0]
 S2 = {
     "spawn": v(72, 480), "kill_y": KILL_Y, "props": props(),
@@ -158,11 +185,11 @@ S2 = {
                              "start_hidden": True, "offset": v(0, 0), "rise_time": 0.05,
                              "trigger_rect": r(816, 96, 144, 48), "zone_require": "ceiling",
                              "trigger_delay": 0.3}),
-        ("exit", "Exit", {"position": v(1056, 480), "enter_airborne": True}),
+        ("exit", "Exit", {"position": v(1212, 480), "enter_airborne": True}),
     ],
     "def": {
         "difficulty": 5,
-        "goal": "Hop the pillars by flipping to the islands while the sky slides away; aim for the right end of each island.",
+        "goal": "Hop the pillars by flipping to the islands, then ride the sliding sky over the last pillar before it is gone.",
         "mechanic": "moving_block",
         "tags": ["controls", "inversion", "ceiling", "relocate", "size", "bait", "timing", "spikes"],
         "par": 14.0, "deaths": (4, 9), "naive_dies": False,
@@ -176,6 +203,8 @@ S2 = {
                "is open", ["Sky", "@stage.kill_top_y"], "RETAINED"),
         ("R3", "Rising under I2's left part shrinks it to a 48 pt piece at its right end in 0.23 s: miss it and "
                "leave through the top", ["I2"], "RETAINED"),
+        ("R4", "The door is on the floor between P5 and the right wall from the start: pass P5 on the sky's "
+               "underside before the sky has gone, flip down beyond it", ["@exit", "Sky"], "RETAINED"),
         ("A1", "I3 shrinks the same way when Nib rises under it", ["I3"], "ADDED"),
         ("A2", "Teeth come down under I4 0.3 s after Nib stands on it: flip down at once", ["I4Teeth"], "ADDED"),
     ],
@@ -183,89 +212,114 @@ S2 = {
         ("flip under I2's left edge", ["grounded", "dir r", "to 100", "dir 0", "wait 6", "jump 2", "grounded",
                                        "dir r", "to 228", "jump 2", "grounded", "dir l", "to 350", "dir 0",
                                        "wait 8", "jump 2", "wait 90"], ["Sky", "I2"]),
-        ("stand on I4", S2_TO_I4 + ["wait 60"], ["I4Teeth"]),
+        ("stand on I4", S2_TO_I4 + ["dir l", "wait 6", "dir 0", "wait 60"], ["I4Teeth"]),
+        ("too late for the sky over P5", S2_TO_I4 + ["dir l", "wait 6", "dir 0", "wait 4", "jump 2", "grounded",
+                                                     "dir r", "to 1040", "dir 0", "wait 300", "jump 2", "wait 90"],
+         ["Sky"]),
     ],
-    "why": "Same sliding sky and shrinking island, a second island that shrinks too and teeth under the last one.",
+    "why": "The reference sky race over the last pillar, with a second island that shrinks and teeth under the last one.",
     "decisions": [
-        "ENGINE GAP 1, 2: see the header",
-        "UNKNOWN (phone check §E1): the door was never seen (the owner skipped S2) → ours on the floor between P4 "
-        "and P5; P5 kept as a plain pillar (no flip from I4 clears it)",
-        "UNKNOWN (phone check §E5): do I3 / I4 shrink, how far the sky slides; ours slides out of the room",
+        "D12 (owner 2026-12-17): door on the floor between P5 and the right wall (ref ≈ 1174–1217; ours 1197–1227), "
+        "present from the start; reached by riding the sky's underside over P5 (the owner's route)",
+        "I3 / I4 are static in the reference (replay U7): A1 (I3 shrink) and A2 (I4 teeth) are ADDED only",
         "naive_dies off: a Nib who only holds right stops at P1 (no jump in this level) and lives; every flip route "
         "is tested by the wrong routes",
-        "Sky speed 171 pt/s as measured (our walk 244 = the reference 243). Sky trigger: 0.2 s after Nib is "
-        "airborne under I1 (measured 0.17–0.43 s after leaving the floor)",
+        "Sky speed 171 pt/s as measured (our walk 244 = the reference 243), slides to the right wall and is gone "
+        "(U8 confirmed). Sky trigger: 0.2 s after Nib is airborne under I1 (measured 0.17–0.43 s)",
         "Proportions: pillars 48 × 96 (ref 46 × 94), islands 144 → 48 (ref 140 → 46), on the 48 pt module",
     ],
 }
 
 # ================================================================================================
-# 013·3 Stepping Islands — R1 start ledge, no floor and no ceiling: low platforms and high islands alternate,
-# each reached by a flip; R2 walking off without a flip falls out of the bottom; R3 a flip under the open sky
-# leaves the room. Right half UNKNOWN (no terrain change seen in the left half) → ours.
-# A1 platform 2 falls 0.35 s after Nib lands on it; A2 island 3 slides 96 pt right as Nib rises toward it.
+# 013·3 Elevator Door (replay c03@44.0–73.8) — R1 start ledge, no floor and no ceiling: low platforms and high
+# islands alternate, each reached by a flip; R2 walking off without a flip falls out of the bottom; a flip under
+# the open sky leaves the room; R3 the right side is open (leaving it kills); R4 on reaching the last island I4's
+# underside, I4 sinks (121 pt/s) and the door on its pedestal rises (83 pt/s); R5 Jump under I4 turns gravity
+# sideways: Nib falls right at a fixed height and enters the door in that fall once it has risen to his height
+# (too early: over the door and out of the right side). A1 platform P2 falls 0.35 s after Nib lands on it;
+# A2 island I3 slides 96 pt right as Nib rises toward it.
 # ================================================================================================
+S3_I4 = 960.0
+S3_TO_P2 = ["grounded", "dir r", "to 100", "dir 0", "wait 4", "jump 2", "grounded", "dir r", "to 180", "dir 0",
+            "wait 2", "jump 2", "wait 10", "dir r", "wait 16", "dir 0", "grounded", "dir r", "jump 2", "wait 40",
+            "dir 0", "grounded", "dir r", "jump 2", "grounded"]      # ledge → I1 → P1 → I2 → P2
+S3_TO_P3 = S3_TO_P2 + ["jump 2", "wait 40", "dir 0", "grounded", "dir r", "jump 2", "wait 10", "dir 0", "grounded"]
+S3_TO_I4 = S3_TO_P3 + ["dir r", "to 900", "jump 2", "wait 40", "dir 0", "grounded"]
+S3_SOLUTION = S3_TO_I4 + ["wait 100", "jump 2", "clear 240"]
 S3 = {
-    "spawn": v(72, 528), "kill_y": KILL_Y, "props": props(),
+    "spawn": v(72, 528), "kill_y": KILL_Y, "props": props(open_sides=True),
     "solids": [r(0, 0, 48, 720), r(48, 528, 96, 48), r(240, 576, 144, 48), r(96, 48, 144, 48),
-               r(384, 48, 144, 48), r(1056, 576, 192, 48), r(1248, 0, 48, 720)],   # I3 is a node
+               r(384, 48, 144, 48), r(816, 576, 144, 48)],              # P2, I3, I4 and the pedestal are nodes
     "nodes": [
         FLIP(),
-        ("trap", "P2", {"script": "collapsing_floor", "segment_rect": r(576, 576, 144, 48),
-                        "trigger_rect": r(576, 552, 144, 24), "shake_time": 0.35}),
-        block("I3", r(768, 48, 144, 48), [{"to": v(96, 0), "time": 0.3}],
-              trigger_rect=r(720, 192, 48, 384), zone_require="airborne"),
-        ("exit", "Exit", {"position": v(1176, 576), "enter_airborne": True}),
+        ("trap", "P2", {"script": "collapsing_floor", "segment_rect": r(528, 576, 144, 48),
+                        "trigger_rect": r(528, 552, 144, 24), "shake_time": 0.35}),
+        block("I3", r(672, 48, 144, 48), [{"to": v(96, 0), "time": 0.3}],
+              trigger_rect=r(624, 192, 48, 384), zone_require="airborne"),
+        block("I4", r(S3_I4, 48, 144, 48), [{"to": v(0, 760), "speed": 121.0, "hide": True}], side_gravity_dir=1,
+              trigger_rect=r(S3_I4, 96, 144, 48), zone_require="ceiling"),
+        block("Pedestal", r(1152, 528, 48, 48), [{"to": v(0, -620), "speed": 83.0, "hide": True}],
+              fire_with=Path("../I4")),
+        ("trap", "Door", {"script": "moving_exit", "anchors": [v(1176, 528), v(1176, -92)], "triggers": [],
+                          "hop_arcs": [0.0], "hop_times": [620.0 / 83.0], "hop_open": [True], "hop_linear": True,
+                          "door_enter_airborne": True, "fire_with": Path("../I4")}),
     ],
     "def": {
         "difficulty": 4,
-        "goal": "Flip from platform to island and back without a floor under you or a roof over you.",
+        "goal": "Flip from platform to island across the open room; ride the last island down and turn gravity sideways into the rising door.",
         "mechanic": "control_rule",
-        "tags": ["controls", "inversion", "ceiling", "relocate", "timing"],
-        "par": 12.0, "deaths": (3, 7), "naive_dies": True,
-        "solution": ["grounded", "dir r", "to 100", "dir 0", "wait 4", "jump 2", "grounded", "dir r", "to 200",
-                     "jump 2", "wait 28", "dir 0", "grounded", "wait 4", "dir r", "jump 2", "wait 36", "dir 0",
-                     "grounded", "wait 4", "dir r", "to 528", "jump 2", "grounded", "wait 1", "jump 2", "grounded",
-                     "to 960", "jump 2", "grounded", "to 1176", "clear 240"],
+        "tags": ["controls", "inversion", "ceiling", "relocate", "timing", "exit", "drop"],
+        "par": 14.0, "deaths": (3, 8), "naive_dies": True,
+        "solution": S3_SOLUTION,
     },
-    "name": "Stepping Islands",
+    "name": "Elevator Door",
+    "views": {"frames": [236, 290]},
     "map": [
-        ("R1", "No floor, no ceiling: platforms and islands alternate, each reached by a flip",
-         ["Flip", "@terrain", "@stage.kill_top_y"], "RETAINED"),
+        ("R1", "No floor, no ceiling: platforms and islands alternate, each reached by a flip; a flip under the "
+               "open sky leaves the room", ["Flip", "@terrain", "@stage.kill_top_y"], "RETAINED"),
         ("R2", "Walking off the start ledge without a flip falls out of the bottom", ["@terrain"], "RETAINED"),
-        ("A1", "Platform 2 falls 0.35 s after Nib lands on it: flip up at once", ["P2"], "ADDED"),
-        ("A2", "Island 3 slides 96 pt right as Nib rises toward it", ["I3"], "ADDED"),
+        ("R3", "The right side is open: leaving it kills", ["@stage.open_sides"], "RETAINED"),
+        ("R4", "Reaching I4's underside makes I4 sink (121 pt/s) and the door rise on its pedestal (83 pt/s)",
+         ["I4", "Pedestal", "Door"], "RETAINED"),
+        ("R5", "Jump under I4 turns gravity sideways: Nib falls right at his height and enters the door in that "
+               "fall once it has risen to him; too early he flies over it and out of the right side",
+         ["I4", "Door", "@stage.open_sides"], "RETAINED"),
+        ("A1", "Platform P2 falls 0.35 s after Nib lands on it: flip up at once", ["P2"], "ADDED"),
+        ("A2", "Island I3 slides 96 pt right as Nib rises toward it", ["I3"], "ADDED"),
     ],
     "wrong": [
         ("walk off the start ledge", ["dir r", "to 300"], []),
-        ("stand on platform 2", ["grounded", "dir r", "to 100", "dir 0", "wait 4", "jump 2", "grounded", "dir r",
-                                 "to 200", "jump 2", "wait 28", "dir 0", "grounded", "wait 4", "dir r", "jump 2",
-                                 "wait 36", "dir 0", "grounded", "wait 4", "dir r", "to 528", "jump 2", "grounded",
-                                 "dir 0", "wait 90"], ["P2"]),
-        ("aim at island 3's first place", ["grounded", "dir r", "to 100", "dir 0", "wait 4", "jump 2", "grounded",
-                                           "dir r", "to 200", "jump 2", "wait 28", "dir 0", "grounded", "wait 4",
-                                           "dir r", "jump 2", "wait 36", "dir 0", "grounded", "wait 4", "dir r",
-                                           "to 528", "jump 2", "grounded", "wait 1", "jump 2", "wait 14", "dir 0",
-                                           "wait 90"], ["I3"]),
+        ("stand on platform P2", S3_TO_P2 + ["dir 0", "wait 90"], ["P2"]),
+        ("rise straight under I3's old place", S3_TO_P2 + ["dir 0", "wait 2", "jump 2", "wait 120"], ["I3"]),
+        ("jump under I4 at once (door still low)", S3_TO_I4 + ["wait 8", "jump 2", "wait 90"], ["I4", "Door"]),
+        ("ride I4 down to the end", S3_TO_I4 + ["wait 480"], ["I4"]),
+        ("jump under I4 too late (under the door)", S3_TO_I4 + ["wait 125", "jump 2", "wait 240"],
+         ["I4", "Pedestal"]),
     ],
-    "why": "Same open room of flips; a platform gives way and an island moves.",
-    "views": {"frames": [236, 290]},
+    "why": "The reference elevator and sideways fall into the rising door, after a platform that gives way and an island that moves.",
     "decisions": [
-        "ENGINE GAP 1, 2: see the header",
-        "UNKNOWN (phone check §E1): the reference right half (traps, door) was not captured; ours from x 576",
+        "D12 (owner 2026-12-17): rebuilt from the replay: open right side, I4 elevator (121 pt/s) + rising door on "
+        "a pedestal (83 pt/s), sideways gravity on Jump under I4 (engine: moving_block side_gravity_dir, "
+        "moving_exit hop_linear)",
+        "UNKNOWN (deferred, owner-approved 2026-12-17): whether Jump turns gravity sideways elsewhere than under I4; "
+        "ours: only under I4 (any other press flips)",
+        "UNKNOWN: where I4 and the door stop. Ours: I4 sinks out of the bottom and the door rises out of the top, so a "
+        "Nib who waits is carried out of the room (natural death, softlock rule) and a late jump hits the pedestal, "
+        "which rises past him, and he falls out of the right side",
+        "Layout on the reference positions (P1 240, I2 384, P2 528, I3 672, P3 816, I4 960, pedestal 1152; ref 231, "
+        "377, 520, 666, 809, 951, 1146)",
     ],
 }
 
 # ================================================================================================
-# 013·4 Flip Block — R1 ceiling blocks with open gaps (a flip under a gap leaves the room), bars over an open
-# bottom, spawn low on the lower bar (the reference uses the full height); R2 a spiked block (teeth on top and
-# under it) in a vertical lane falls with the gravity like a body (U13, measured: accelerates to ≈ 900 pt/s, a
-# flip while it moves slows, stops and reverses it): down out of the room after a flip down, back up to its dock
-# under a ceiling block after a flip up. It rests at two depths: at a life start it enters the room 0.5 s after the
-# first flip up (measured 0.45–0.74 s), after a fall from the dock 1.0 s after a flip up (measured 0.97–1.30 s).
-# The lane is a hole in the bars: Nib crosses it in the air, right after a flip up, before the block arrives.
-# Door UNKNOWN (the owner skipped) → ours on the lower right bar. A1 a second lane and block on the way to the
-# door; A2 that block moves OUT OF STEP with the reference one (linear, one shallow rest: 0.5 s after any flip up).
+# 013·4 Flip Block (replay c03@76.8–180.3) — R1 only ceiling C1 at the start, open top elsewhere; left and right
+# ledges, two bars over an open bottom; spawn in the tunnel between the bars (x ≈ 640); door on the right ledge
+# from the start; R2 a block in a vertical lane under C1's right part falls with the gravity like a body
+# (accelerates to ≈ 900 pt/s, a flip slows and reverses it): out of the bottom after a flip down, up to its dock
+# under C1 after a flip up; it kills on every face (teeth top / bottom and jagged sides); R3 the wall nub retracts
+# when Nib comes within ≈ 29 pt and three ceiling pieces slide in (0–96, 624–672 with a bump, 912–1056): the
+# right piece is the only way to the door. A1 teeth pop on the upper bar's right end 0.25 s after Nib walks onto
+# it: flip up to the right piece before them (the flip point narrows to ≈ 12 f).
 # ================================================================================================
 S4_ACC = 3900.0                     # U13: the block's gravity = Nib's flip gravity (step growth 1.5–2 cap/frame²)
 S4_CAP = 900.0                      # U13: cap 10.5 cap/frame ≈ 315 cap/s ≈ 900 pt/s
@@ -277,73 +331,84 @@ def s4_depth(t):
     return 720.0 + S4_RAMP + S4_CAP * (t - S4_CAP / S4_ACC)
 
 
-S4_SOLUTION = ["grounded", "dir r", "to 372", "jump 2", "grounded", "to 560", "dir 0", "wait 4", "jump 2", "grounded",
-               "dir r", "to 756", "jump 2", "grounded", "to 1000", "jump 2", "grounded", "to 1176", "clear 240"]
-S4_DEEP = 720.0 + 0.5 * 900.0       # FlipBlock2 (linear, A2): rest top, in the room 0.5 s after any flip up
 S4_RESET = round(s4_depth(0.5))     # FlipBlock reset rest (1066): in the room 0.5 s after the first flip up
-S4_FALL = round(s4_depth(1.0))      # FlipBlock post-fall rest (1516): in the room 1.0 s after a flip up
+S4_FALL = round(s4_depth(0.8))      # FlipBlock post-fall rest: in the room 0.8 s after a flip up (replay 0.80 s)
+S4_TO_C1 = ["grounded", "dir l", "to 445", "jump 2", "wait 40", "dir 0", "grounded"]   # tunnel → off the lower
+#            bar's left end, flip at once, across the lane before the block comes → C1
+S4_TO_LEDGE = S4_TO_C1 + ["dir l", "wait 8", "jump 2", "wait 12", "dir 0", "grounded"]
+S4_NUB = ["dir l", "to 66", "dir 0", "wait 4", "jump 2", "grounded", "wait 4", "jump 2", "grounded"]
+S4_TO_BAR = S4_TO_LEDGE + S4_NUB + ["dir r", "to 200", "jump 2", "wait 20", "dir 0", "grounded", "dir r", "jump 2",
+                                    "wait 30", "dir 0", "grounded"]   # up to C1, down over the lane at once
+S4_SOLUTION = S4_TO_BAR + ["dir r", "to 752", "jump 2", "wait 42", "dir 0", "grounded", "dir r", "to 1030",
+                           "jump 2", "wait 10", "dir 0", "grounded", "dir r", "to 1164", "clear 240"]
 S4 = {
-    "spawn": v(96, 672), "kill_y": KILL_Y, "props": props(main_floor_y=672.0),
-    "solids": [r(0, 0, 48, 720), r(1248, 0, 48, 720), r(48, 672, 336, 48), r(432, 672, 336, 48),
-               r(816, 672, 432, 48), r(336, 0, 336, 48), r(720, 0, 336, 48)],
+    "spawn": v(640, 672), "kill_y": KILL_Y, "props": props(main_floor_y=672.0),
+    "solids": [r(0, 0, 48, 720), r(1248, 0, 48, 720), r(192, 0, 144, 48), r(48, 528, 192, 48),
+               r(1056, 528, 192, 48), r(432, 576, 384, 48), r(432, 672, 384, 48)],
     "nodes": [
         FLIP(),
-        block("FlipBlock", r(384, 48, 48, 48), behind_terrain=False, crush=True, spiked=True, stone=True,
-              follow_gravity=True, gravity_speed=S4_CAP, gravity_accel=S4_ACC, rest_top=r(384, 48, 48, 48),
-              rest_bottom=r(384, S4_RESET, 48, 48), rest_fall=r(384, S4_FALL, 48, 48)),
-        block("FlipBlock2", r(768, 48, 48, 48), behind_terrain=False, crush=True, spiked=True, stone=True,
-              follow_gravity=True, gravity_speed=900.0, rest_top=r(768, 48, 48, 48),
-              rest_bottom=r(768, S4_DEEP, 48, 48)),
-        ("exit", "Exit", {"position": v(1176, 672), "enter_airborne": True}),
+        block("FlipBlock", r(288, 48, 48, 48), behind_terrain=False, crush=True, spiked=True, spiked_sides=True,
+              stone=True, follow_gravity=True, gravity_speed=S4_CAP, gravity_accel=S4_ACC,
+              rest_top=r(288, 48, 48, 48), rest_bottom=r(288, S4_RESET, 48, 48), rest_fall=r(288, S4_FALL, 48, 48)),
+        block("Nub", r(48, 250, 18, 24), [{"to": v(-18, 0), "snap": True, "hide": True}], behind_terrain=True,
+              trigger_rect=r(48, 221, 47, 82)),
+        block("PieceL", r(48, -48, 48, 48), [{"to": v(0, 48), "time": 0.13}], fire_with=Path("../Nub")),
+        block("PieceC", r(624, -48, 48, 48), [{"to": v(0, 48), "time": 0.13}], fire_with=Path("../Nub")),
+        block("PieceBump", r(630, -18, 36, 18), [{"to": v(0, 66), "time": 0.13}], fire_with=Path("../Nub")),
+        block("PieceR", r(912, -48, 144, 48), [{"to": v(0, 48), "time": 0.13}], fire_with=Path("../Nub")),
+        pop_spikes("BarTeeth", 720, 576, 4, trigger_rect=r(720, 528, 96, 48), zone_require="floor",
+                   trigger_delay=0.25),
+        ("exit", "Exit", {"position": v(1164, 528), "enter_airborne": True}),
     ],
     "def": {
         "difficulty": 5,
-        "goal": "Every flip moves the spiked block too: cross its lane in the air, right after a flip up, before it comes.",
+        "goal": "Every flip moves the toothed block too; find what the wall nub does, then cross over the lane before the block comes.",
         "mechanic": "moving_block",
-        "tags": ["controls", "inversion", "ceiling", "crush", "timing", "spikes"],
-        "par": 12.0, "deaths": (5, 12), "naive_dies": True,
+        "tags": ["controls", "inversion", "ceiling", "crush", "timing", "spikes", "hidden", "switch"],
+        "par": 16.0, "deaths": (5, 12), "naive_dies": True,
         "solution": S4_SOLUTION,
     },
     "name": "Flip Block",
+    "views": {"frames": [110, 240]},
     "map": [
-        ("R1", "Ceiling blocks with open gaps (a flip under a gap leaves the room), bars over an open bottom; "
-               "spawn low on the lower bar", ["Flip", "@terrain", "@stage.kill_top_y", "@spawn"], "RETAINED"),
-        ("R2", "A spiked block in a vertical lane falls with the gravity like a body (accelerates to ≈ 900 pt/s, a "
-               "flip slows and reverses it): out of the bottom after a flip down, up to its dock under a ceiling "
-               "block after a flip up; in the room 0.5 s after the first flip up of a life, 1.0 s after a later one",
+        ("R1", "Only C1 at the start, open top elsewhere; ledges and bars over an open bottom; spawn in the tunnel "
+               "between the bars; the door on the right ledge from the start",
+         ["Flip", "@terrain", "@stage.kill_top_y", "@spawn", "@exit"], "RETAINED"),
+        ("R2", "A block in a lane under C1 falls with the gravity like a body (accelerates to ≈ 900 pt/s, a flip "
+               "slows and reverses it): out of the bottom after a flip down, up to its dock after a flip up; in the "
+               "room 0.5 s after the life's first flip up, 0.8 s after a later one; it kills on every face",
          ["FlipBlock"], "RETAINED"),
-        ("A1", "A second lane and spiked block on the way to the door", ["FlipBlock2"], "ADDED"),
-        ("A2", "The second block moves out of step with the first: linear 900 pt/s with one shallow rest, so it is "
-               "in the room 0.5 s after every flip up (the first block, learned in lane 1, takes 1.0 s mid-life)",
-         ["FlipBlock2"], "ADDED"),
+        ("R3", "The wall nub retracts when Nib comes within ≈ 29 pt and three ceiling pieces slide in (they last the "
+               "life): the right piece is the only way to the door", ["Nub", "PieceL", "PieceC", "PieceBump",
+                                                                       "PieceR"], "RETAINED"),
+        ("A1", "Teeth pop on the upper bar's right end 0.25 s after Nib walks onto it: flip up to the right piece "
+               "before them", ["BarTeeth"], "ADDED"),
     ],
     "wrong": [
-        ("walk into the lane", ["dir r", "to 420", "wait 60"], []),
-        ("flip up under the open sky", ["grounded", "dir r", "to 200", "jump 2", "wait 90"], []),
-        ("cross the lane late, under the dock", ["grounded", "dir r", "to 360", "dir 0", "wait 4", "jump 2",
-                                                 "grounded", "dir r", "wait 60"], ["FlipBlock"]),
+        ("walk off the lower bar", ["dir l", "to 380", "wait 60"], []),
+        ("walk on C1 into the docked block", S4_TO_C1 + ["dir r", "wait 90"], ["FlipBlock"]),
+        ("stand under the dock", S4_TO_LEDGE + ["dir r", "to 200", "jump 2", "wait 20", "dir 0", "grounded",
+                                                 "wait 120"], ["FlipBlock"]),
+        ("go for the door before the nub", S4_TO_LEDGE + ["dir r", "to 200", "jump 2", "wait 20", "dir 0",
+                                                          "grounded", "dir r", "jump 2", "wait 30", "dir 0",
+                                                          "grounded", "dir r", "to 752", "jump 2", "wait 90"],
+         ["FlipBlock"]),
+        ("stop on the upper bar's end", S4_TO_BAR + ["dir r", "to 790", "dir 0", "wait 60"], ["Nub", "BarTeeth"]),
+        ("flip up too early for the right piece", S4_TO_BAR + ["dir r", "to 700", "jump 2", "wait 90"], ["Nub"]),
     ],
-    "why": "Same gravity-bound spiked block and open sky, plus a second lane on the way to the door.",
-    "views": {"frames": [110, 240]},
+    "why": "The reference flip block (now deadly on every face), the nub that brings the ceilings, and teeth that shorten the last flip point.",
     "decisions": [
-        "ENGINE (gap 3 done): moving_block follow_gravity / gravity_speed / rest_top / rest_bottom + spiked teeth",
-        "U13 (video CLEAR, contradictions review): moving_block gravity_accel (falling-body motion, default 0 = "
-        "linear) + rest_fall (post-fall rest, default empty = rest_bottom). FlipBlock: accel 3 900 pt/s² (= Nib's "
-        "flip gravity; measured step growth 1.5–2 cap/frame²), cap 900; reset rest y 1066 (entry 0.5 s, the lower "
-        "end of the measured 0.45–0.74 s, as before), post-fall rest y 1516 (entry 1.0 s, the lower end of the "
-        "measured 0.97–1.30 s)",
-        "A2 (out of step, rules §1 'falling blocks out of step'): following U13 opens lane 1 mid-life 0.5 s longer "
-        "(equal to the reference); our route crosses lane 1 at the life's first flip (unchanged 0.5 s) and lane 2 "
-        "mid-life, where FlipBlock2 keeps the linear 0.5 s model, so the route's two crossings keep today's windows "
-        "(suite 19: 18 / 14 / 14 f, as before; Godot: lane 1 entry 0.517 s at a life start, 1.017 s after a fall, "
-        "lane 2 0.517 s). A two-step lane 1 (flip up left of the lane, down, up again) gets the 1.0 s, equal to "
-        "the reference",
-        "Pending (not changed): U11 block sides (NOT ENOUGH evidence, phone N3 in step 17); U16 spawn on the middle "
-        "bar (blocked by U10, the door, phone step 17); U14, U15",
-        "UNKNOWN (phone check §E1): door and right half (the owner skipped S4) → ours on the lower right bar",
-        "UNKNOWN (phone check §E4): does the block kill on its sides (ours: solid sides, teeth top and bottom), "
-        "its state at a life start (ours: falls to its bottom rest), the wall nub (not built)",
-        "Full-height room (spawn feet 672) as the reference (spawn feet ≈ 669): main_floor_y 672",
+        "D12 (owner 2026-12-17): rebuilt from the replay: spawn x 640 feet 672 in the tunnel (U16), door on the "
+        "right ledge from the start ≈ 1164 (U10), only C1 at the start, nub trigger + three ceiling pieces "
+        "(U14 / U15), the block kills on its sides (U11: engine moving_block spiked_sides, the reference block's "
+        "jagged sides drawn as side teeth: every lethal face looks lethal, VTC)",
+        "U13: FlipBlock keeps the falling-body model (accel 3 900, cap 900); reset rest: in the room 0.5 s after "
+        "the life's first flip up; post-fall rest: 0.8 s after a later flip up (replay 0.80 s, the old run "
+        "0.97–1.30 s: the tighter end)",
+        "Nub: proximity trigger, zone = the nub + 29 pt (≈ 10 cap), any state (4/4 incl. a falling pass); it goes "
+        "into the wall at once (one frame); pieces slide in from above the room in 0.13 s and reset at a death",
+        "UNKNOWN (deferred, owner-approved 2026-12-17): touching the nub (it always retracts first) and the centre "
+        "piece's contact behaviour; ours: plain terrain",
     ],
 }
 
@@ -365,13 +430,24 @@ S5_DIP = S5_LOW + S5_SHAFT[:-1] + ["jump 2", "wait 8", "jump 2", "grounded"]   #
 S5_UP = ["to 960", "jump 2", "to 815", "jump 2", "to 672", "jump 2", "to 527", "jump 2", "to 384", "jump 2"]
 S5_LOW_SAWS = [("F1", 336.0, 528.0), ("C1", 480.0, 384.0), ("F2", 624.0, 528.0), ("C2", 768.0, 384.0),
                ("F3", 912.0, 528.0), ("C3", 1056.0, 384.0)]
+S5_GROW = 42.0                      # D12: a floor half saw grows to r 42 (from 24) when Nib walks into it
+
+
+def s5_grow(x):
+    """Owner statement 2026-12-17: walking into a floor half saw makes it grow and kill. Zone: standing on the
+    floor within 12 pt of the disc (r 24); it grows to S5_GROW in 0.08 s."""
+    return {"trigger_rect": r(x - 36.0, 480.0, 72.0, 48.0), "zone_require": "floor",
+            "steps": [{"radius": S5_GROW, "radius_time": 0.08}]}
+
+
 S5 = {
     "spawn": v(96, 528), "kill_y": KILL_Y, "props": props(),
     "solids": [r(0, 0, 48, 720), r(1248, 0, 48, 720), r(48, 0, 1056, 96), r(48, 528, 1200, 192),
                r(48, 240, 96, 144), r(144, 336, 96, 48), r(240, 240, 864, 144),
                r(432, 96, 48, 48), r(720, 96, 48, 48), r(1008, 96, 48, 48),
                r(288, 192, 48, 48), r(864, 192, 48, 48)],
-    "nodes": [FLIP()] + [half_saw("Low" + n, x, y) for n, x, y in S5_LOW_SAWS] + [
+    "nodes": [FLIP()] + [half_saw("Low" + n, x, y, **(s5_grow(x) if n[0] == "F" else {}))
+                         for n, x, y in S5_LOW_SAWS] + [
         block("Roof", r(1104, 0, 144, 96), [{"to": v(0, -96), "time": 0.03, "hide": True}],
               trigger_rect=r(1104, 288, 144, 96), zone_require="airborne"),
         saw("ShaftSaw", v(1176, 528), 24.0, start_hidden=True, behind_terrain=True, steps=[{"rise": 0.07}],
@@ -408,12 +484,14 @@ S5 = {
         ("R4", "Passing x 264 heading left opens the floor right of the door into a pit; the saw ends its run in "
                "it (measured: it rolled into the pit 103–104 s)", ["Pit", "Chase"], "RETAINED"),
         ("R5", "The door is entered in the air (during the last flip down)", ["@exit"], "RETAINED"),
+        ("R6", "A floor half saw grows and kills when Nib walks into it (owner statement 2026-12-17)",
+         ["Low" + n for n, _, _ in S5_LOW_SAWS if n[0] == "F"], "RETAINED"),
         ("A1", "A half saw pops out of the shaft floor 0.3 s after Nib lands there: flip at once", ["ShaftSaw"],
          "ADDED"),
         ("A2", "The second upper floor block slides 48 pt right as Nib flips over it", ["B2"], "ADDED"),
     ],
     "wrong": [
-        ("walk into the first floor saw", ["dir r", "to 400", "wait 30"], []),
+        ("walk into the first floor saw", ["dir r", "to 400", "wait 30"], ["LowF1"]),
         ("wait in the shaft", S5_LOW + ["to 1176", "dir 0", "wait 90"], ["ShaftSaw"]),
         ("flip straight up the shaft", S5_LOW + ["to 1128", "dir 0", "jump 2", "wait 90"], ["Roof"]),
         ("stop in the upper corridor", S5_LOW + S5_SHAFT + ["grounded", "dir 0", "wait 120"], ["Chase"]),
@@ -427,8 +505,11 @@ S5 = {
     "decisions": [
         "ENGINE GAP 1, 2, 4 done. Saw trigger: zone_require FLOOR (standing on the upper corridor floor; a ceiling "
         "walker does not start it)",
-        "UNKNOWN (phone check §E3): do the small half saws kill (never touched)? Ours kill (saw_blade)",
-        "UNKNOWN (phone check §E3): saw start on landing or an x line (≈ 1026 pt); pit for a floor walker",
+        "Replay U17: the ceiling half saw kills. D12 (owner statement 2026-12-17): walking into the floor half saw "
+        "makes it grow and kill: each floor half saw grows to r 42 in 0.08 s when Nib stands within 12 pt of it",
+        "UNKNOWN (deferred, owner-approved 2026-12-17): saw start on landing or an x line (U18), the pit for a "
+        "floor walker (U19); ours keep the draft's hardest reading",
+        "D12: no flip in the air (5 f grace); every route flips from a surface",
         "BYPASS FIX (card review, Godot-verified): flipping down and back up at once under the 1008 ceiling block "
         "lands Nib on its underside; on the ceiling and the block undersides he reached the door with no floor "
         "landing in 912–1104 and the chase never started (cleared, 0 deaths). ChaseLine (a hidden, stepless block "

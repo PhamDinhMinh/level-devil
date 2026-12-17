@@ -27,7 +27,8 @@ script = ExtResource("3")
 gravity_flip = true
 flip_gravity = 3900
 flip_max_fall = 746
-flip_in_air = true
+flip_in_air = false
+flip_grace_frames = 5
 show_cue = false
 trap_id = &"l013_s02_flip"
 
@@ -86,6 +87,6 @@ trigger_delay = 0.3
 trap_id = &"l013_s02_i4teeth"
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(1056, 480)
+position = Vector2(1212, 480)
 script = ExtResource("6")
 enter_airborne = true

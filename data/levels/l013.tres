@@ -9,14 +9,14 @@ id = &"l013_s01"
 index = 1
 name_key = "stage.l013.s01"
 scene = "res://scenes/stages/l013/s01.tscn"
-spawn = Vector2(96, 528)
+spawn = Vector2(72, 480)
 difficulty = 4
-teaching_goal = "Find the flip: off the ledge, up to the ceiling, down to the next ledge, and down again before the ceiling ends."
+teaching_goal = "Find the flip: from the ledge to the ceilings and back; a ledge gives way under you, so flip at once."
 mechanic = &"control_rule"
-tags = PackedStringArray("controls", "first_contact", "inversion", "ceiling", "hidden", "spikes")
-par_time_s = 9
-expected_deaths = Vector2i(3, 7)
-solution = PackedStringArray("grounded", "dir r", "to 200", "jump 2", "grounded", "dir 0", "wait 8", "jump 2", "dir r", "wait 28", "dir 0", "grounded", "wait 8", "jump 2", "dir r", "grounded", "to 780", "jump 2", "grounded", "to 1152", "clear 240")
+tags = PackedStringArray("controls", "first_contact", "inversion", "ceiling", "drop", "hidden", "timing")
+par_time_s = 11
+expected_deaths = Vector2i(3, 8)
+solution = PackedStringArray("grounded", "dir r", "to 110", "jump 2", "wait 30", "dir 0", "grounded", "dir r", "to 320", "dir 0", "wait 4", "jump 2", "grounded", "dir r", "to 410", "dir 0", "wait 4", "jump 2", "grounded", "dir r", "to 480", "jump 2", "grounded", "jump 2", "wait 30", "dir 0", "grounded", "wait 4", "dir r", "jump 2", "wait 25", "dir 0", "grounded", "dir r", "jump 2", "grounded", "wait 4", "jump 2", "grounded", "dir l", "to 1170", "clear 240")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_2"]
@@ -27,12 +27,12 @@ name_key = "stage.l013.s02"
 scene = "res://scenes/stages/l013/s02.tscn"
 spawn = Vector2(72, 480)
 difficulty = 5
-teaching_goal = "Hop the pillars by flipping to the islands while the sky slides away; aim for the right end of each island."
+teaching_goal = "Hop the pillars by flipping to the islands, then ride the sliding sky over the last pillar before it is gone."
 mechanic = &"moving_block"
 tags = PackedStringArray("controls", "inversion", "ceiling", "relocate", "size", "bait", "timing", "spikes")
 par_time_s = 14
 expected_deaths = Vector2i(4, 9)
-solution = PackedStringArray("grounded", "dir r", "to 100", "dir 0", "wait 6", "jump 2", "grounded", "dir r", "to 228", "jump 2", "grounded", "wait 8", "jump 2", "wait 26", "dir 0", "grounded", "wait 4", "dir r", "jump 2", "wait 30", "dir 0", "grounded", "wait 8", "dir r", "jump 2", "wait 24", "dir 0", "grounded", "wait 4", "dir r", "jump 2", "grounded", "dir 0", "wait 8", "jump 2", "grounded", "wait 8", "dir r", "jump 2", "grounded", "to 1056", "clear 240")
+solution = PackedStringArray("grounded", "dir r", "to 80", "jump 2", "grounded", "jump 2", "grounded", "jump 2", "grounded", "jump 2", "grounded", "jump 2", "grounded", "jump 2", "grounded", "jump 2", "grounded", "to 1212", "dir 0", "wait 4", "jump 2", "grounded", "dir l", "to 1212", "clear 240")
 naive_dies = false
 
 [sub_resource type="Resource" id="Stage_3"]
@@ -43,12 +43,12 @@ name_key = "stage.l013.s03"
 scene = "res://scenes/stages/l013/s03.tscn"
 spawn = Vector2(72, 528)
 difficulty = 4
-teaching_goal = "Flip from platform to island and back without a floor under you or a roof over you."
+teaching_goal = "Flip from platform to island across the open room; ride the last island down and turn gravity sideways into the rising door."
 mechanic = &"control_rule"
-tags = PackedStringArray("controls", "inversion", "ceiling", "relocate", "timing")
-par_time_s = 12
-expected_deaths = Vector2i(3, 7)
-solution = PackedStringArray("grounded", "dir r", "to 100", "dir 0", "wait 4", "jump 2", "grounded", "dir r", "to 200", "jump 2", "wait 28", "dir 0", "grounded", "wait 4", "dir r", "jump 2", "wait 36", "dir 0", "grounded", "wait 4", "dir r", "to 528", "jump 2", "grounded", "wait 1", "jump 2", "grounded", "to 960", "jump 2", "grounded", "to 1176", "clear 240")
+tags = PackedStringArray("controls", "inversion", "ceiling", "relocate", "timing", "exit", "drop")
+par_time_s = 14
+expected_deaths = Vector2i(3, 8)
+solution = PackedStringArray("grounded", "dir r", "to 100", "dir 0", "wait 4", "jump 2", "grounded", "dir r", "to 180", "dir 0", "wait 2", "jump 2", "wait 10", "dir r", "wait 16", "dir 0", "grounded", "dir r", "jump 2", "wait 40", "dir 0", "grounded", "dir r", "jump 2", "grounded", "jump 2", "wait 40", "dir 0", "grounded", "dir r", "jump 2", "wait 10", "dir 0", "grounded", "dir r", "to 900", "jump 2", "wait 40", "dir 0", "grounded", "wait 100", "jump 2", "clear 240")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_4"]
@@ -57,14 +57,14 @@ id = &"l013_s04"
 index = 4
 name_key = "stage.l013.s04"
 scene = "res://scenes/stages/l013/s04.tscn"
-spawn = Vector2(96, 672)
+spawn = Vector2(640, 672)
 difficulty = 5
-teaching_goal = "Every flip moves the spiked block too: cross its lane in the air, right after a flip up, before it comes."
+teaching_goal = "Every flip moves the toothed block too; find what the wall nub does, then cross over the lane before the block comes."
 mechanic = &"moving_block"
-tags = PackedStringArray("controls", "inversion", "ceiling", "crush", "timing", "spikes")
-par_time_s = 12
+tags = PackedStringArray("controls", "inversion", "ceiling", "crush", "timing", "spikes", "hidden", "switch")
+par_time_s = 16
 expected_deaths = Vector2i(5, 12)
-solution = PackedStringArray("grounded", "dir r", "to 372", "jump 2", "grounded", "to 560", "dir 0", "wait 4", "jump 2", "grounded", "dir r", "to 756", "jump 2", "grounded", "to 1000", "jump 2", "grounded", "to 1176", "clear 240")
+solution = PackedStringArray("grounded", "dir l", "to 445", "jump 2", "wait 40", "dir 0", "grounded", "dir l", "wait 8", "jump 2", "wait 12", "dir 0", "grounded", "dir l", "to 66", "dir 0", "wait 4", "jump 2", "grounded", "wait 4", "jump 2", "grounded", "dir r", "to 200", "jump 2", "wait 20", "dir 0", "grounded", "dir r", "jump 2", "wait 30", "dir 0", "grounded", "dir r", "to 752", "jump 2", "wait 42", "dir 0", "grounded", "dir r", "to 1030", "jump 2", "wait 10", "dir 0", "grounded", "dir r", "to 1164", "clear 240")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_5"]

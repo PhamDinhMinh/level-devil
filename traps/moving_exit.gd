@@ -17,6 +17,9 @@ extends TrapBase
 @export var hop_open: Array[bool] = []
 ## Phase 4.3: the door is also entered on overlap in the air (ExitDoor.enter_airborne; default off).
 @export var door_enter_airborne := false
+## Batch 03 D12 (reference L13 S3, the door that rises on its pedestal at a constant speed): true = every hop
+## moves the door in a straight line at constant speed (no arc, no easing). Default false = the arcs above.
+@export var hop_linear := false
 
 var door: ExitDoor
 var hop_index := 0
@@ -83,6 +86,8 @@ func _hop() -> void:
 	var arc := hop_arcs[hop_index] if hop_index < hop_arcs.size() else arc_height
 	var dur := hop_times[hop_index] if hop_index < hop_times.size() and hop_times[hop_index] >= 0.0 else hop_time
 	var peak := (minf(from.y, to.y) - arc) if arc >= 0.0 else (maxf(from.y, to.y) - arc)
+	if hop_linear:
+		peak = (from.y + to.y) / 2.0     # a quadratic Bézier with the mid control point is the straight line
 	var t := _tween()
 	t.tween_method(func(k: float) -> void:
 		var x := lerpf(from.x, to.x, k)
