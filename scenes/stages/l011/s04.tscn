@@ -26,13 +26,11 @@ center = Vector2(192, 480)
 radius = 38
 behind_terrain = true
 trigger_rect = Rect2(227, 96, 4, 96)
-hold_triggers = Array[Rect2]([Rect2(192, 552, 96, 24)])
 steps = Array[Dictionary]([{
 "to": Vector2(288, 480),
 "time": 0.1
 }, {
-"hold": 0,
-"wait": 0.44,
+"wait": 1.34,
 "to": Vector2(288, 576),
 "speed": 1200
 }, {
@@ -51,16 +49,16 @@ center = Vector2(288, 230)
 radius = 38
 behind_terrain = true
 fire_with = NodePath("../SawA")
-hold_triggers = Array[Rect2]([Rect2(192, 552, 96, 24), Rect2(626, 528, 8, 48)])
+hold_triggers = Array[Rect2]([Rect2(626, 528, 8, 48)])
 steps = Array[Dictionary]([{
 "to": Vector2(192, 230),
 "time": 0.1
 }, {
-"hold": 0,
+"wait": 0.85,
 "to": Vector2(192, 576),
 "speed": 1200
 }, {
-"hold": 1,
+"hold": 0,
 "roll": 1,
 "speed": 600,
 "until_x": 768,

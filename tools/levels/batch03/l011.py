@@ -36,18 +36,21 @@ S1_FLOOR = 528.0
 S1_GROW = [{"wait": 0.5}, {"radius": 50.0, "time": 0.4}, {"wait": 0.1}, {"roll": 1, "speed": 410.0}]
 
 # ---- 011·2 Turn Decision: the measured S2 saw (half disc r 24, patrol 138 pt at 210 pt/s, 35 ms pause;
-# the chase is decided once, at the first left turn with Nib at or past its centre: Nib's centre ≥ the saw's
-# right edge + 4 → wait 1.0 s, rush at 637 pt/s (sinking to a 23 × 11 bump under an airborne Nib), park; giant
-# r 137 in 1.5 s, hold 0.3 s, roll left at 390 pt/s, shrink away in 0.5 s) ----------------------------------
+# the chase is decided once: an airborne jumper 4 pt past the saw's right edge (mid-patrol, phone check
+# 2026-12-17), or the first left turn with Nib at or past its centre (Nib's centre ≥ the right edge + 4 → chase,
+# else never this life) → wait 1.0 s, rush at 637 pt/s; sinking to a 23 × 11 bump under an airborne Nib, it stops
+# 0.2 s later where it is and grows there; giant r 137 in 1.5 s, hold 0.3 s, roll left 388 pt at 390 pt/s,
+# shrink away in 0.5 s) ------------------------------------------------------------------------------------------
 S2_FLOOR = 528.0
 S2_A, S2_B = 386.0, 524.0
-S2_PARK = 884.0                    # door left edge − 172 (measured: park centre 925, door 1097)
+S2_PARK = 884.0                    # rush end with no sink: door left edge − 172 (old samples: park centre 925)
+S2_DUCK_STOP = 0.2                 # sink → stop (phone check: 0.20, 0.24, 0.24, 0.25 s)
 S2_LANDED = r(S2_A + 24.0, 400, 572.0 - S2_A - 24.0, 128)   # A2: Nib lands past the patrol saw's left end …
 S2_ROLLER_T = 0.55                 # … and the roller fires 0.55 s later if the x 572 line has not fired it
 LANDED = 4                         # TriggerZone.Require.LANDED (timer_require is not in the generator's name map)
-S2_CHASE = [{"wait": 1.0}, {"to": v(S2_PARK, S2_FLOOR), "speed": 637.0, "duck": 11.5}, {"wait": 0.13},
-            {"radius": 137.0, "time": 1.5}, {"wait": 0.3},
-            {"roll": -1, "speed": 390.0, "fall": False, "until_x": S2_PARK - 388.0},
+S2_CHASE = [{"wait": 1.0}, {"to": v(S2_PARK, S2_FLOOR), "speed": 637.0, "duck": 11.5, "duck_stop": S2_DUCK_STOP},
+            {"wait": 0.13}, {"radius": 137.0, "time": 1.5}, {"wait": 0.3},
+            {"roll": -1, "speed": 390.0, "fall": False, "radius": 137.0, "radius_time": round(388.0 / 390.0, 3)},
             {"roll": -1, "speed": 390.0, "fall": False, "radius": 0.0, "radius_time": 0.5}]
 
 # ---- 011·3 Sunk Saw: the measured S3 saw (r 83 half disc in the platform; regrows from r 23 in 1.0 s after
@@ -61,7 +64,8 @@ S3_SAW = [{"radius": 23.0, "time": 0.48}, {"wait": 1.77}, {"radius": 174.0, "tim
 # ---- 011·4 S-Maze: our S-shaped maze (start ledge 144, top corridor 144–192, middle 336–384, bottom 528–576)
 S4_SHAFT_L, S4_SHAFT_R = 192.0, 288.0
 S4_UP_Y, S4_LO_Y = 230.0, 480.0      # the two shaft saws (r 38) before / after the wall swap
-S4_LAND = r(192, 552, 96, 24)       # the shaft bottom (Nib lands)
+S4_TOP_RUN = 0.95                  # D14: the top saw (now on the left wall) runs down 0.95 s after the swap starts
+S4_LOW_RUN = 1.44                  # D14: the lower saw (now on the right wall) comes down 1.44 s after it
 S4_CHASE_X = r(626, 528, 8, 48)     # bottom corridor x line (Nib centre ≈ 614, 106 before ladder 2)
 
 # ---- 011·5 Saw Riders: three straight saw lines over a bottomless room (measured y offsets from their
@@ -115,18 +119,22 @@ STAGES = [
         ],
         "why": "The reference race to the door is a straight run; ours puts a pop-up jump inside it.",
         "decisions": [
-            "UNKNOWN (phone check): does the saw also stop when jumped while it moves away (right)? Only the left-moving stop was measured → jump_over_dir −1",
+            "UNKNOWN (deferred, owner-approved 2026-12-17) 011-1a: does the saw also stop when jumped while it moves "
+            "away (right)? Not reachable by following it (phone check: Nib 246 vs saw 214 px/s; the try came 0.14 s "
+            "after its right turn). Only the left-moving stop was measured (+ 1 phone sample, same numbers) → jump_over_dir −1",
             "UNKNOWN (phone check): does the big saw always roll right? Measured right in every run → always right",
             "Bypass check (card review, 2026-12-16): a jump over the saw at its left turn, while it moves right (away), "
             "cannot pass it: Nib is only 1.12× faster, so he lands behind it and meets it at its right turn. Wrong route "
-            "'jump it at its left turn' dies (suite 19) → jump_over_dir −1 kept until the phone check",
+            "'jump it at its left turn' dies (suite 19) → jump_over_dir −1 kept (011-1a deferred)",
             "Patrol start: start_on_control (as 011·2): the patrol starts when Nib has control, the same moment in every life",
         ],
     },
-    # 011·2 Turn Decision — R1 a floor saw patrols 138 pt at 210 pt/s; R2 decided once, at the first left turn
-    # with Nib at or past its centre: Nib's centre past its right edge (+4) → it waits 1.0 s and rushes right at
-    # 637 pt/s (a bump under an airborne Nib), then parks 172 pt before the door; R3 it grows to a giant (r 137),
-    # rolls left at 390 pt/s and shrinks away; R4 after the giant, a pop-up rises 48 pt before the door when Nib
+    # 011·2 Turn Decision — R1 a floor saw patrols 138 pt at 210 pt/s; R2 decided once: a jumper airborne 4 pt
+    # past its right edge (mid-patrol), or the first left turn with Nib at or past its centre (past its right edge
+    # + 4 → chase, over it → never this life): it stops, waits 1.0 s and rushes right at 637 pt/s; R3 sinking to a
+    # bump under an airborne Nib it stops 0.2 s later and grows there into a giant (r 137), rolls left at 390 pt/s
+    # and shrinks away (with no sink it rushes to 172 pt before the door, 011-2c); R4 after the giant, a pop-up
+    # rises 48 pt before the door when Nib
     # comes back; A1 past the patrol saw a hidden saw pops up and rolls at Nib (a second jump on the run); A2 the
     # same roller also comes 0.55 s after Nib lands past the patrol saw, so no pause on the run.
     {
@@ -135,8 +143,8 @@ STAGES = [
         "nodes": [
             saw("Saw", v(406, S2_FLOOR), 24, behind_terrain=True, patrol_a=v(S2_A, S2_FLOOR),
                 patrol_b=v(S2_B, S2_FLOOR), patrol_dir=1, patrol_speed=210.0, patrol_pause=0.035,
-                turn_end=-1, turn_x=S2_A + 28.0, turn_side=1, turn_once=True, start_on_control=True,
-                steps=S2_CHASE),
+                turn_end=-1, turn_x=S2_A + 28.0, turn_side=1, turn_once=True, cross_chase=True, cross_margin=4.0,
+                start_on_control=True, steps=S2_CHASE),
             saw("Roller", v(860, S2_FLOOR), 24, start_hidden=True, behind_terrain=True,
                 trigger_rect=r(572, 400, 8, 128), timer_trigger_rect=S2_LANDED, timer_require=LANDED,
                 timer_delay=S2_ROLLER_T, steps=[{"rise": 0.07}, {"roll": -1, "speed": 220.0}]),
@@ -158,12 +166,13 @@ STAGES = [
         "map": [
             ("R1", "A floor half disc (r 24) patrols 138 pt at 210 pt/s (35 ms turns) from its spec point; restarts on death",
              ["Saw"], "RETAINED"),
-            ("R2", "Decided once, at the first left turn with Nib's centre at or past the saw's centre: past its right "
-                   "edge (+4) → it waits 1.0 s, then rushes right at 637 pt/s (sinking to a 23 × 11 bump while it "
-                   "passes under an airborne Nib, re-emerging at its park) and parks 172 pt before the door; Nib over "
-                   "it → it patrols on for the rest of the life", ["Saw"], "RETAINED"),
-            ("R3", "Parked, it grows to a giant (r 137) in 1.5 s, holds 0.3 s, rolls left at 390 pt/s and shrinks "
-                   "away in 0.5 s", ["Saw"], "RETAINED"),
+            ("R2", "Decided once: an airborne Nib 4 pt past the saw's right edge stops it where it is (mid-patrol), "
+                   "or at the first left turn with Nib's centre at or past the saw's centre, past its right edge (+4); "
+                   "then it waits 1.0 s and rushes right at 637 pt/s. Nib over it at that turn → it patrols on for "
+                   "the rest of the life", ["Saw"], "RETAINED"),
+            ("R3", "The rusher sinks to a 23 × 11 bump under an airborne Nib and stops 0.2 s later where it is; "
+                   "there it re-emerges and grows to a giant (r 137) in 1.5 s, holds 0.3 s, rolls left 388 pt at "
+                   "390 pt/s and shrinks away in 0.5 s", ["Saw"], "RETAINED"),
             ("R4", "After the giant, a saw pops up (70 ms) 48 pt before the door when Nib comes back; it stays",
              ["PopUp", "@exit"], "RETAINED"),
             ("A1", "Past the patrol saw, a hidden saw pops up 288 pt ahead and rolls at Nib (220 pt/s): a second "
@@ -179,22 +188,40 @@ STAGES = [
             ("walk into the roller", ["wait 14", "dir r", "to 352", "jump 30", "grounded", "dir r", "wait 300"],
              ["Roller"]),
             ("cross late, jump back, then walk to the door after the giant",
-             ["dir r", "to 340", "jump 30", "grounded", "to 520", "dir l", "to 440", "jump 30", "grounded", "to 230",
+             ["dir r", "to 340", "jump 30", "grounded", "to 520", "dir l", "to 470", "jump 30", "grounded", "to 230",
               "dir 0", "wait 88", "dir r", "jump 30", "grounded", "dir l", "to 230", "dir 0", "wait 150", "dir r",
               "to 640", "jump 30", "grounded", "dir r", "wait 200"], ["Saw", "Roller", "PopUp"]),
+            ("jump back over the rusher, hop the roller, wait at x 250: the giant grows where the rusher stopped",
+             ["dir r", "to 340", "jump 30", "grounded", "to 600", "dir 0", "wait 15", "dir l", "jump 30", "grounded",
+              "to 250", "dir 0", "wait 20", "dir r", "jump 30", "grounded", "dir l", "to 250", "dir 0", "wait 300"],
+             ["Saw", "Roller"]),
         ],
         "why": "The reference has one saw and a free run to the door (and, once crossed, a free pause); ours sends a "
                "second saw at Nib on that run and sends it at once when he pauses after the crossing.",
         "decisions": [
-            "Evidence (011-2a, contradictions review CLEAR, applied 2026-12-16): later left turns with Nib far past "
-            "did not chase (a9 2763 cx 781, a9 4120 cx 495, own1@214697 cx 781) → the chase is decided ONCE "
-            "(saw_blade turn_once): at the first left turn with Nib's centre at or past the saw's centre; turns with "
-            "Nib still left of it do not count. 'Decided once' vs 'only a narrow band ≈ 455–475' agree on every case "
-            "we build; phone step 3's 011-2a part (must) picks one. The pause it frees is taken back by A2",
-            "Evidence (011-2b, 3/3: a4 3783–3848, a5 4050–4121, a8 4005, applied 2026-12-16): the chaser sinks to a "
-            "23 × 11 bump while it passes under an airborne Nib and re-emerges at its park → rush step duck 11.5 "
-            "(sink / re-emerge 0.05 s: ours, not measured). The jump over the rusher is in the chase branch, where "
-            "the roller (A1 / A2) also comes; the main route never meets it",
+            "Evidence (011-2a, contradictions review CLEAR, applied 2026-12-16, D7 ratified 2026-12-17): later left turns with Nib far past "
+            "did not chase (a9 2763 cx 781, a9 4120 cx 495, own1@214697 cx 781; phone check B03Q life 16: 5 more) → "
+            "the chase is decided ONCE (saw_blade turn_once). UNKNOWN (deferred, owner-approved 2026-12-17) 011-2a: "
+            "'decided once' vs 'only a narrow band ≈ 455–475' (nobody stood at ≈ 470 at a later left turn); the draft "
+            "keeps 'decided once'. The pause it frees is taken back by A2",
+            "D13 (owner-approved 2026-12-17; phone check B03Q, 4 of 7 chases): the chase also starts MID-PATROL once an "
+            "airborne jumper is past the saw's right edge (Nib cx 17–29 px past it, saw moving left; life 6 right after "
+            "its right turn) → saw_blade cross_chase (margin 4 pt, the turn rule's +4): the saw stops where it is, "
+            "waits 1.0 s (measured 0.97–1.07) and rushes; at the left turn the old rule still decides (Nib over it → "
+            "never this life). Wrong route 'cross late, jump back …' now jumps back from x 470 (the saw stops at ≈ 408)",
+            "Evidence (011-2b, 3/3: a4 3783–3848, a5 4050–4121, a8 4005, applied 2026-12-16, D7 ratified 2026-12-17; + 5 phone samples "
+            "2026-12-17): the chaser sinks to a 23 × 11 bump while it passes under an airborne Nib → rush step duck "
+            "11.5 (sink / re-emerge 0.05 s: ours, not measured). The jump over the rusher is in the chase branch, "
+            "where the roller (A1 / A2) also comes; the main route never meets it. A1 / A2 re-checked with D13: the "
+            "crossing at the left turn is still free in the reference, so both stay ADDED",
+            "D13 (owner-approved 2026-12-17; 5/5 giants came after a sink, 0/2 without): the rusher stops 0.2 s after "
+            "the sink (measured 0.20–0.25 s, saw_blade duck_stop), where it is; the giant grows THERE (measured centres "
+            "726–1015, not a fixed x) and rolls 388 pt left before shrinking away (the measured distance from the old "
+            "park). New wrong route 'jump back over the rusher … wait at x 250' dies by the giant (the old "
+            "park-at-884 giant ended at x 301)",
+            "UNKNOWN (deferred, owner-approved 2026-12-17) 011-2c: does a giant come when Nib jumps back over the "
+            "chaser during its 1 s wait (no sink) and stays alive? The reference showed no giant only with Nib dead "
+            "(lives 3, 9). Hardest reading kept: with no sink the rusher runs to x 884 and grows there 0.13 s later",
             "A2 roller timer: landed zone x 410–572 (past the patrol saw's left end) + 0.55 s (contradictions review); "
             "a running Nib lands ≈ x 462 and reaches the x 572 line ≈ 0.45 s later, so the main route is unchanged",
             "Patrol start: start_on_control. The no-chase crossing window is measured by suite 19; a patrol that ran from the stage "
@@ -204,10 +231,10 @@ STAGES = [
             "of 011·4–5 keep the default (their timing starts from Nib's own trigger)",
             "Implementation: a patrolling second saw (first A1 draft) made the route depend on two free-running phases → "
             "replaced by a pop-up roller fired by Nib's x (phase-locked to him)",
-            "UNKNOWN (phone check): does the giant come without a jump back over the chaser? Ours: it grows 0.13 s after it parks",
-            "UNKNOWN (phone check): the post-giant pop-up was never passed; ours keeps the measured place (48 pt before the door) "
-            "and trigger (Nib x ≈ 874) and fires once the giant starts shrinking (step_started of its last step); it rises "
-            "0.37 s ahead of a walking Nib, so ours can be jumped (the chase branch is a longer second way to the door)",
+            "011-2d (phone check 2026-12-17): the post-giant pop-up was not passed by a jump from the trigger point "
+            "(0 / 4 tries overall; trigger confirmed at Nib x 917 / 927 play); ours keeps the measured place (48 pt "
+            "before the door) and trigger (Nib x ≈ 874) and fires once the giant starts shrinking (step_started of its "
+            "last step); it rises 0.37 s ahead of a walking Nib (the chase branch is a longer second way to the door)",
         ],
     },
     # 011·3 Sunk Saw — R1 a big saw (r 83) sunk in a long platform; R2 it regrows from r 23 in 1.0 s after a
@@ -265,8 +292,10 @@ STAGES = [
         "why": "The reference lets Nib jump straight to the door ledge; ours turns that jump into a death, so the "
                "spring in the shaft, a fall the reference only offers, becomes the way.",
         "decisions": [
-            "UNKNOWN (phone check): does touching the r 23 bump kill? Ours: yes (every saw kills on contact)",
-            "UNKNOWN (phone check): does the giant come at 2.25 s when Nib stands still after the shrink? Ours: timed, yes",
+            "011-3a (phone check 2026-12-17, B03Q life 2): walking into the r 23 bump kills (death c01@212.71) → "
+            "ours: every saw kills on contact (confirmed)",
+            "Phone check 2026-12-17: the timed giant came ≈ 2.2–2.4 s after the shrink trigger (220.4 → 222.6–222.8) → "
+            "ours timed at 2.25 s (kept)",
             "UNKNOWN (phone check): can the spring be reached from the corridor? Ours: the corridor joins the shaft "
             "(field notes: a U corridor), the stab kills first",
             "Feasibility probe: holding right from the bump to the door clears (run-on = the intended spring route; "
@@ -275,9 +304,9 @@ STAGES = [
             "it shows at r 83 exactly over the resting saw and hides again at r 83",
         ],
     },
-    # 011·4 S-Maze — R1 two wall saws in the start shaft swap walls in 0.1 s as Nib leaves the ledge; R2 when
-    # he lands at the bottom the upper one runs down to the corner (1200 pt/s) and the lower one comes down to
-    # the floor 0.54 s later and sinks; R3 a corridor x line sends the corner saw rolling (600 pt/s) to the foot of
+    # 011·4 S-Maze — R1 two wall saws in the start shaft swap walls in 0.1 s as Nib leaves the ledge; R2 on a
+    # timer from the swap the upper one runs down to the corner (1200 pt/s) at 0.95 s and the lower one comes down
+    # to the floor at 1.44 s and sinks; R3 a corridor x line sends the corner saw rolling (600 pt/s) to the foot of
     # ladder 2: it parks 0.8 s and climbs the column wall at 150 pt/s; R4 a peek saw in the right shaft comes out,
     # retracts as Nib nears and comes out again once he is below; R5 a pop-up in the room as he lands; A1 a saw
     # comes back out of the ladder-2 wall along the middle corridor floor (600 pt/s) and parks at the foot of
@@ -289,16 +318,15 @@ STAGES = [
                              r(192, 576, 1056, 144)],
         "nodes": [
             saw("SawA", v(S4_SHAFT_L, S4_LO_Y), 38, behind_terrain=True, trigger_rect=r(227, 96, 4, 96),
-                hold_triggers=[S4_LAND],
                 steps=[{"to": v(S4_SHAFT_R, S4_LO_Y), "time": 0.1},
-                       {"hold": 0, "wait": 0.44, "to": v(S4_SHAFT_R, 576), "speed": 1200.0},
+                       {"wait": round(S4_LOW_RUN - 0.1, 2), "to": v(S4_SHAFT_R, 576), "speed": 1200.0},
                        {"to": v(S4_SHAFT_R + 12, 576), "time": 0.1},
                        {"to": v(S4_SHAFT_R + 12, 640), "time": 0.33, "hide": True}]),
             saw("SawB", v(S4_SHAFT_R, S4_UP_Y), 38, behind_terrain=True, fire_with=Path("../SawA"),
-                hold_triggers=[S4_LAND, S4_CHASE_X],
+                hold_triggers=[S4_CHASE_X],
                 steps=[{"to": v(S4_SHAFT_L, S4_UP_Y), "time": 0.1},
-                       {"hold": 0, "to": v(S4_SHAFT_L, 576), "speed": 1200.0},
-                       {"hold": 1, "roll": 1, "speed": 600.0, "until_x": 768.0, "fall": False},
+                       {"wait": round(S4_TOP_RUN - 0.1, 2), "to": v(S4_SHAFT_L, 576), "speed": 1200.0},
+                       {"hold": 0, "roll": 1, "speed": 600.0, "until_x": 768.0, "fall": False},
                        {"wait": 0.8},
                        {"to": v(768, 336), "speed": 150.0},
                        {"to": v(816, 336), "time": 0.3, "hide": True}]),
@@ -330,8 +358,9 @@ STAGES = [
         "map": [
             ("R1", "Two wall saws (r 38) in the start shaft swap walls in 0.1 s as Nib leaves the ledge",
              ["SawA", "SawB"], "RETAINED"),
-            ("R2", "When Nib lands at the bottom the upper saw runs down the wall to the corner (1200 pt/s); the "
-                   "lower one comes down to the floor 0.54 s later and sinks", ["SawA", "SawB"], "RETAINED"),
+            ("R2", "On a timer from the swap (landed or not): 0.95 s after it the upper saw runs down the wall to "
+                   "the corner (1200 pt/s); 1.44 s after it the lower one comes down to the floor and sinks",
+             ["SawA", "SawB"], "RETAINED"),
             ("R3", "106 pt before ladder 2 the corner saw rolls (600 pt/s) to the ladder foot, parks 0.8 s and "
                    "climbs the column wall at 150 pt/s, then sinks into it",
              ["SawB", "R2a", "R2b", "R2c", "R2d"], "RETAINED"),
@@ -363,9 +392,16 @@ STAGES = [
                "corridor, so the whole maze is one run.",
         "decisions": [
             "UNKNOWN (phone check): saw hitbox vs sprite (death 1, ≈ 9 px gap). Ours: kill circle = radius − 2",
-            "UNKNOWN (phone check): does the corridor chaser climb because Nib climbs, or on a timer? Ours: a timer (0.8 s park)",
+            "011-4b (phone check 2026-12-17, B03Q life 5): the corridor chaser climbs on a TIMER (it climbed while Nib "
+            "stood on the second rung with no input and killed him; 0.87–0.91 s after parking, own1 0.87 s). D14 "
+            "(owner-approved 2026-12-17): ours parks 0.8 s, ≈ 0.07–0.1 s (2–3 f) tighter than the reference: allowed "
+            "(harder), kept as a written exception",
             "UNKNOWN (phone check): is the room pop-up triggered by the landing or by x? Ours: the landing",
-            "UNKNOWN (phone check): the wall saws run down when Nib 'lands and moves'; ours: when he reaches the floor",
+            "011-4d / N1 (phone check 2026-12-17, 5/5 lives incl. one that died in the air and never landed): the "
+            "shaft saws run on a TIMER from the wall swap, not on the landing: top saw 0.935–0.97 s, lower saw "
+            "1.436–1.438 s after the swap. D14 (owner-approved 2026-12-17): ours 0.95 s / 1.44 s from the swap's "
+            "start (the old draft ran them at the landing, 0.17 / 0.23 s earlier on a straight fall, and only if Nib "
+            "landed). Wrong routes 'hold right down the shaft' and 'stand at the shaft bottom' still die by them",
             "UNKNOWN (phone check): the peek saw's come-out time and its retract trigger (timer 0.2 s vs Nib's x); "
             "ours: 0.1 s out, retract at Nib x ≈ 783 over 0.47 s, out again in 0.07 s once he is below it",
             "Feasibility: between the swapped shaft saws (r 38, reference D ≈ 75) a straight fall fits a 6 pt band "
@@ -457,16 +493,19 @@ STAGES = [
         "why": "The reference wait in the opening is free and the door ledge can be walked; ours sends a second saw "
                "through the opening, so the wait for saw 3 has a hop in it, and only the ride on saw 3 reaches the door.",
         "decisions": [
-            "Evidence (011-5a, contradictions review CLEAR for the sides, applied 2026-12-16): two side overlaps "
+            "Evidence (011-5a, contradictions review CLEAR for the sides, applied 2026-12-16, D7 ratified 2026-12-17): two side overlaps "
             "without death (own1@150004–150070 ≈ 7 px for 3 frames, own1@127781–127815) → R5: saw_blade kill_band 0.5 "
             "on saws 1, 2, 3 and 2b (same look, same rule in the room): only |dx| ≤ r/2 kills (the band = the 60° "
             "cap's width; a 7 px side overlap is far outside it). Bottom contact was never seen: it still kills in the "
-            "band (UNKNOWN, optional phone 011-5a). Measured with the bot: the bounce step-off window (15 f) and the "
+            "band (UNKNOWN (deferred, owner-approved 2026-12-17) 011-5a underside: the phone check saw one more side "
+            "contact, dx ≈ 0.85 r, no death; never a true underside contact). Measured with the bot: the bounce step-off window (15 f) and the "
             "saw 2b hop window (17 f) are the same as with deadly sides; only walking off saw 3's front opened → A2",
             "Validator: EXIT_UNREACHABLE is info here (dynamic: bot-verified): the static estimate has no carry stops "
             "for a rideable saw; suite 19 plays the solution",
-            "UNKNOWN (phone check step 6, 011-5b): does saw 1 come again after it returns into the wall? Ours: one round "
-            "trip per life, except the softlock guard below",
+            "011-5b (phone check 2026-12-17, B03Q life 2): saw 1 makes one trip per life: Nib stood 21.7 s in the "
+            "bottom-left pocket and nothing came (saw 1 gone into the wall 158.8, nothing to 172.1) → ours one round "
+            "trip per life; the ledge guard below (again_rect) stays ours (softlock), the pocket stays a dead end as in "
+            "the reference",
             "UNKNOWN (phone check): is saw 3 triggered by Nib x ≈ 980 or chained from saw 2? Ours: the x line (3/3 measured)",
             "UNKNOWN: saw 1's start point inside the wall and the width of the rideable top were not measured; "
             "ours: centre just behind the left wall, a 60° cap (one radius wide)",
@@ -481,11 +520,15 @@ STAGES = [
             "(≥ 6 s after his landing, long after saw 3's last boarding point): a standing hop cannot clear it. No "
             "trigger, time or speed of the reference saws changed; wrong routes 'ride saw 1 all the way back' and "
             "'hop the second saw, then miss saw 3' must die",
-            "Open finding (not guarded, for the lead / owner): a fall off the ledge end steered left lands in the "
-            "bottom-left pocket (as the reference, phone step 6); nothing comes there (saw 3 needs Nib x ≈ 980) and a "
-            "saw sent through it would be a ride to the door that skips the room. The pit or Restart is the way out",
-            "Creative route (kept, report): riding saw 1 back and dropping onto saw 3 mid-room clears (≈ 9 f window per "
-            "step-off timing, bot); it faces R1–R4 and skips the opening (A1). Harder than the A1 hop window (17 f)",
+            "D1 (owner-approved 2026-12-17): a fall off the ledge end steered left lands in the bottom-left pocket "
+            "(as the reference, phone check 011-5b: nothing comes there in the reference either); no guard: a saw sent "
+            "through it would be a ride to the door that skips the room. The pit or Restart is the way out",
+            "D2 (owner-approved 2026-12-17): creative route kept: riding saw 1 back and dropping onto saw 3 mid-room "
+            "clears (≈ 9 f window per step-off timing, bot); it faces R1–R4 and skips the opening (A1). Harder than the "
+            "A1 hop window (17 f)",
+            "D15 (owner-approved 2026-12-17): saw 1 shows ≈ 1.0 s after the first R in the phone check (ours fires "
+            "0.35 s after the first move) and saw 3 ≈ 0.5 s after x 980 (ours at once): ours kept (earlier = harder) "
+            "until the old capture is re-read with the same method",
             "Implementation: a standing hop cannot clear a r 50 saw under the 96 pt opening; a running hop toward it can (≥ 16 f)",
         ],
     },

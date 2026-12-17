@@ -33,13 +33,16 @@ turn_end = -1
 turn_x = 414
 turn_side = 1
 turn_once = true
+cross_chase = true
+cross_margin = 4
 start_on_control = true
 steps = Array[Dictionary]([{
 "wait": 1
 }, {
 "to": Vector2(884, 528),
 "speed": 637,
-"duck": 11.5
+"duck": 11.5,
+"duck_stop": 0.2
 }, {
 "wait": 0.13
 }, {
@@ -51,7 +54,8 @@ steps = Array[Dictionary]([{
 "roll": -1,
 "speed": 390,
 "fall": false,
-"until_x": 496
+"radius": 137,
+"radius_time": 0.995
 }, {
 "roll": -1,
 "speed": 390,

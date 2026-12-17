@@ -5,7 +5,8 @@ extends Node
 ## --inputs prints the bot's real input changes as a QaPlay script (device replay of the route), ending
 ## with a wait up to the frame the run ended, so the replay holds its last inputs until the exit.
 ## Prints the player's feet position every N frames (--every, default 10) and the result; "flipped" marks a
-## reversed gravity (then the position is the top of the body); --dbg=1 adds the velocity and the floor normal. Without --solution the StageDef's own solution is used.
+## reversed gravity (then the position is the top of the body); --dbg=1 adds the velocity and the floor normal;
+## --saws=1 adds each visible saw blade's centre and radius. Without --solution the StageDef's own solution is used.
 
 var _embers := 0   ## Embers collected in the current life.
 
@@ -62,6 +63,11 @@ func _tick(s: Stage, every: int) -> void:
 			extra += " door=(%.1f, %.1f)" % [(d as PuppetDoor).feet().x, (d as PuppetDoor).feet().y]
 		if p.grav_sign < 0:
 			extra += " flipped"
+		if OS.get_cmdline_user_args().has("--saws=1"):
+			for sb in s.find_children("*", "SawBlade", true, false):
+				var b := sb as SawBlade
+				if b.disc.visible:
+					extra += " %s=(%.0f, %.0f r%.0f)" % [b.name, b.disc_center().x, b.disc_center().y, b.radius_now]
 		if OS.get_cmdline_user_args().has("--dbg=1"):
 			extra += " v=(%.0f, %.0f) up=(%.0f, %.0f) rot=%.2f" % [p.velocity.x, p.velocity.y, p.up_direction.x, p.up_direction.y, p.global_rotation]
 			if p.is_on_floor():

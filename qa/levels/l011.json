@@ -171,7 +171,7 @@
       "grounded",
       "to 520",
       "dir l",
-      "to 440",
+      "to 470",
       "jump 30",
       "grounded",
       "to 230",
@@ -196,6 +196,35 @@
       "Roller",
       "PopUp"
      ]
+    },
+    {
+     "label": "jump back over the rusher, hop the roller, wait at x 250: the giant grows where the rusher stopped",
+     "route": [
+      "dir r",
+      "to 340",
+      "jump 30",
+      "grounded",
+      "to 600",
+      "dir 0",
+      "wait 15",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "to 250",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 250",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Saw",
+      "Roller"
+     ]
     }
    ],
    "map": [
@@ -209,7 +238,7 @@
     },
     {
      "id": "R2",
-     "reference": "Decided once, at the first left turn with Nib's centre at or past the saw's centre: past its right edge (+4) → it waits 1.0 s, then rushes right at 637 pt/s (sinking to a 23 × 11 bump while it passes under an airborne Nib, re-emerging at its park) and parks 172 pt before the door; Nib over it → it patrols on for the rest of the life",
+     "reference": "Decided once: an airborne Nib 4 pt past the saw's right edge stops it where it is (mid-patrol), or at the first left turn with Nib's centre at or past the saw's centre, past its right edge (+4); then it waits 1.0 s and rushes right at 637 pt/s. Nib over it at that turn → it patrols on for the rest of the life",
      "nodes": [
       "Saw"
      ],
@@ -217,7 +246,7 @@
     },
     {
      "id": "R3",
-     "reference": "Parked, it grows to a giant (r 137) in 1.5 s, holds 0.3 s, rolls left at 390 pt/s and shrinks away in 0.5 s",
+     "reference": "The rusher sinks to a 23 × 11 bump under an airborne Nib and stops 0.2 s later where it is; there it re-emerges and grows to a giant (r 137) in 1.5 s, holds 0.3 s, rolls left 388 pt at 390 pt/s and shrinks away in 0.5 s",
      "nodes": [
       "Saw"
      ],
@@ -555,7 +584,7 @@
     },
     {
      "id": "R2",
-     "reference": "When Nib lands at the bottom the upper saw runs down the wall to the corner (1200 pt/s); the lower one comes down to the floor 0.54 s later and sinks",
+     "reference": "On a timer from the swap (landed or not): 0.95 s after it the upper saw runs down the wall to the corner (1200 pt/s); 1.44 s after it the lower one comes down to the floor and sinks",
      "nodes": [
       "SawA",
       "SawB"

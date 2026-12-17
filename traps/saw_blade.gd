@@ -41,6 +41,9 @@ extends TrapBase
 ##                    "duck_time" s (default 0.05) and stays so for the rest of the move; when the move ends it
 ##                    re-emerges to its radius in duck_time before the next step (L11 S2: the chaser sinks to a
 ##                    23 × 11 bump under an airborne Nib, then re-emerges at its park point)
+##   "duck_stop": float  (with "duck", default none) once ducked, the move goes on this many s more and then
+##                    ends where the saw is (it re-emerges there): the step stops short of its "to" / until_x
+##                    (L11 S2 phone check 2026-12-17: the chaser stops ≈ 0.2 s after it sank under Nib)
 ## Every step emits step_started(saw, i) when its action starts, so another trap can chain to one step
 ## (fire_with = this saw, fire_signal = "step_started", fire_count = i + 1).
 ## Triggers (besides trigger_rect + zone_require / zone_dir, fire_with + chain_delay (e.g. after a
@@ -55,6 +58,10 @@ extends TrapBase
 ##                    with Nib's centre at or past the disc centre (on turn_side), it fires if Nib is beyond
 ##                    turn_x, else it patrols on for the rest of the life. Turns with Nib short of the centre
 ##                    do not count (L11 S2 011-2a: later left turns with Nib far past did not chase).
+##   cross_chase      (default off; with turn_once) before the turn decision, an AIRBORNE Nib whose centre x
+##                    gets cross_margin past the disc's edge on turn_side (right edge for +1) takes the decision
+##                    at once: the saw stops where it is and fires (L11 S2 phone check 2026-12-17: the chase
+##                    also starts mid-patrol once a jumper is past the saw's right edge, not only at a turn).
 ##   timer_trigger_rect  (default none) a second trigger: Nib entering it (timer_require) starts a timer and
 ##                    the saw fires timer_delay s later unless it has fired already (e.g. "0.55 s after Nib
 ##                    lands past the saw" next to an x line; phase-locked to Nib).
@@ -106,6 +113,8 @@ const METAL := Color("#C9C2D1")
 @export_range(0.0, 1.0) var kill_band := 1.0
 @export var again_rect := Rect2()
 @export var again_delay := 0.0
+@export var cross_chase := false
+@export var cross_margin := 4.0
 
 var disc: SawDisc
 var pos := Vector2.ZERO              ## Centre now (trap-local).
@@ -143,6 +152,8 @@ var _duck_from := 0.0                ## Radius before the duck (re-emerges to it
 var _emerge := -1.0                  ## Re-emerging after a duck: time left (−1 = not).
 var _again_t := 0.0
 var again_count := 0                 ## Times it came again (this life).
+var _duck_t := 0.0                   ## Time since the running step ducked (duck_stop).
+var cross_fires := 0                 ## cross_chase decisions that fired (tests).
 
 
 func _build() -> void:
@@ -198,6 +209,7 @@ func _restore() -> void:
 	_await_control = start_on_control
 	_turn_decided = false
 	_duck = false
+	_duck_t = 0.0
 	_emerge = -1.0
 	_again_t = 0.0
 	again_count = 0
@@ -246,6 +258,13 @@ func _physics_process(delta: float) -> void:
 
 
 func _patrol(delta: float, p: Player) -> void:
+	if cross_chase and turn_once and not _turn_decided and p and not p.is_on_floor():
+		var edge := pos.x + radius_now * turn_side
+		if (to_local(p.global_position).x - edge) * turn_side >= cross_margin:
+			_turn_decided = true
+			cross_fires += 1
+			fire(p)
+			return
 	if _pause > 0.0:
 		_pause -= delta
 		return
@@ -289,6 +308,10 @@ func _run_step(delta: float) -> void:
 	var moved := _act_move(st, delta)
 	if st.has("duck"):
 		_duck_step(st)
+		if _duck and st.has("duck_stop"):
+			_duck_t += delta
+			if _duck_t >= float(st["duck_stop"]) - 0.0001:
+				moved = true                  # duck_stop: the move ends here, short of its target
 	var sized := true
 	if _rad_to >= 0.0:
 		_rad_t += delta
@@ -406,6 +429,7 @@ func _duck_step(st: Dictionary) -> void:
 	if absf(lp.x - pos.x) > radius_now or lp.y > pos.y - radius_now + 2.0:
 		return
 	_duck = true
+	_duck_t = 0.0
 	_duck_from = radius_now
 	_rad_from = radius_now
 	_rad_to = maxf(float(st["duck"]), 0.5)
