@@ -1,0 +1,63 @@
+# L12 (Flight) — phone check measured from `B03Q_c03` … `B03Q_c05`
+
+Written 2026-12-17 from a passive landscape recording of the owner playing reference Level 12 on the phone (no
+input injected; no adb or Godot used during the analysis). It answers the L12 items of
+[batch03_phone_checklist.md](batch03_phone_checklist.md) steps 7a (N2) and 7–13 and checks them against the draft
+`tools/levels/batch03/l012.py` (read only; nothing in the spec was changed). Background:
+[batch03_l12_measured.md](batch03_l12_measured.md), [batch03_unknowns_l11_l12.md](batch03_unknowns_l11_l12.md),
+[batch03_contradictions_review.md](batch03_contradictions_review.md). Anything the video does not show is **UNKNOWN**.
+
+| run | content (seconds of the run) |
+|---|---|
+| `B03Q_c03` | map 43–56 (death counter **515**); S1 57.0–125.6 (6 lives, **cleared by play**, door ≈ 125.60); devil + ad 127.5–143; S2 143.8–240 (8 lives so far) |
+| `B03Q_c04` | S2 life 8 to the door ≈ 3.10 (**cleared by play**); ad 4.8–17; S3 18.5–80.4 (7 lives, **cleared by play**, door ≈ 80.38; "Skip >>" shown, **not** used); ad 82.5–96; S4 98.9–134.4 (4 lives, 4 deaths); retry screen 134.4–240 |
+| `B03Q_c05` | retry screen 0–36.4; S4 life 5 36.7: the owner opened the pause menu (37.2) and **left to the map** (≈ 39.6; counter **537**); then L13 from ≈ 46 |
+
+**L12 was not finished: 012·4 was not cleared and 012·5 was not played in this recording.** The Skip button was never
+used. Deaths: S1 5, S2 7, S3 6, S4 4 = **22** retry screens; map counter 515 → 537 = **22** (they agree).
+
+## 0. Method and units
+
+- Units as in the measured notes: cap px (560 × 252); play `x = cap_x × 2.857 − 160`, `y = cap_y × 2.857`.
+  Times are `c03@s` / `c04@s` / `c05@s` (≈ 30 fps, ± 0.033 s). Nib height standing 14 cap, flying 10–11 cap.
+- Per-frame Nib box, held L / R / J (filled buttons), retry text and HUD from `trk.c`; brown runs on fixed rows
+  (S1 ledge rows y 125 / 175; S2 block column rows y 70–180, x 380–503; S3 rows) from `rows.c`; pixel dumps and
+  zoomed contact sheets. Scratch tools (not committed): session scratchpad `l12q/` (`trk.c`, `rows.c`, `life2.py`,
+  `traj.py`, `pix.py`). Outputs: `~/qaplay-runs/batch03/_analysis/B03Q/l12/` (`c03–c05.trk`, `s1rows.txt`,
+  `s2rows.txt`, `s3rows.txt`, `s_B03Q_*.png`). The decompressed `frames.bin` files were deleted; the `.gz` were not
+  touched. own2 turn heights were re-read from the existing `_analysis/l12/trk.txt`.
+
+## 1. Answers to the phone-check items
+
+| id | performed? | answer | evidence | effect on l012.py |
+|---|---|---|---|---|
+| N2 / 012-1 (012·1: hold L ≥ 1 s at the spawn before any flap) | **Not in 012·1** (no L or R press in S1). **Done in 012·4** at the spawn (left ledge, wall face 5 cap px left of Nib but its bottom y 116 is above Nib's head, so nothing blocks him at his height) | **Holding L does not keep Nib walking left.** He takes **one 3 cap px step left** (2 frames), then runs **right** (the stage direction) **while L is still held**, and walks off the ledge. In 012·3 (run direction left) a held **R** (8 frames) moved Nib **left** from the first frame, with no right step | c04@110.904 L down (Nib x0 75) → 110.937 x0 72 → 110.971 x0 75 going right; L held to 111.54 (0.67 s), Nib off the ledge, death 111.54 (sheet `s_B03Q_c04_110850_111550.png`). c04@22.85 R held to 23.09: x0 411 → 395 (left), death on the floor spikes ≈ 23.55 (sheet `s_B03Q_c04_22800_23500.png`). c03@151.53 R held 3 frames on the 012·2 pillar: ran right off it | **Contradicts the draft header** ("while L / R is held on the ground Nib moves that way"): in the reference the held direction is followed for 1–2 frames at most, then the run goes in the stage direction even while held. Proposal: `flight_ground_start` = a ground L / R press starts the run in the stage direction after ≤ 1 step (≈ 9 pt) in the pressed direction; holding changes nothing. This removes our "held-L walk-in" (012·2 lid decision text) and the "walk right into the door" route of 012·3 (see 012-11) |
+| 012-8 (012·1: fly at the door ledge below its top) | **Yes** (3 low lives; one reached the trigger) | **Yes, it rises at the same distance, even with Nib fully below the ledge.** Life 4 flew at the bottom (Nib y ≈ 193–213, under the ledge's **bottom** 184); the ledge and door started rising at Nib x0 ≈ 400–403, as for the high approaches (x0 402 in lives 5 and 6). The low flyer then passed **under** the risen ledge and died at the right room edge. The low lives that did not reach x0 ≈ 400 (lives 2, 3) fell out of the bottom with the ledge still down | Life 4: Nib x0 396 at c03@108.79 (y 203–209+, partly under the button mask), ledge leaves row y 175 at 108.89 and is at y 118–134 by 108.99 (sheet `s_B03Q_c03_108500_109300.png`); Nib under it at 109.73 (x 459–468, y 174–184), out of the right edge 110.30 (x1 503, y 119–130). High lives: rise at 117.15–117.18 (x0 402–405, y 123–141) and 124.70–124.74 (x0 402–405, y 86–97). Clear 125.57–125.60: Nib (462–471, 92–103) overlaps the risen door, no debris | Confirms the draft's full-height trigger `line(969)` (R2, x0 ≈ 401 cap = Nib's left edge 111 pt short); remove the UNKNOWN in the 012·1 decisions. The draft's wrong route "fly low at the ledge's old height" should end like the reference: under the risen ledge (re-check it still dies; ours dies by the open right side or the bottom) |
+| 012-5 (012·2: cause of the second flight regime) | **Partly as scripted**: stood on the pillar **7.7 s** (not 10), then an R walk-off (not a flap); no deliberate "stop 0.5 s before B2". But 8 lives give a clean split | **The switch follows the bumper turn, not time.** Every life that turned at B2 had falls capped at **7 cap px per frame** right after the turn (4/4: 189.3, 200.4, 214.5, 231.2), at **4.4–5.0 s** after spawn. Every life that never turned had uncapped falls (to 15–18 px per frame) at **5.2–8.3 s** after spawn (4/4). A pure timer would need T < 4.6 s and T > 8.3 s at once. The cap stays after a later turn going right (life 7 after the wall turn 218.9: falls 7,7,7) | Capped: c03@189.51 (dy 4,6,7,7,7,7,7,7,7,7 after the turn 189.31), 200.47, 215.3–217.7, 233.2. Uncapped: 152.10 walk-off fall at 8.3 s (…, 13, 13, 15, 16; sheet `s_B03Q_c03_151400_152700.png`), 175.64 (…, 15, 16, 18, 17; no turn), 182.91 (…, 14, 15), 207.64 (…, 10, 11). Before the turn in turned lives: 210.52 (to 15), 230.56 (to 10) | The draft's reason for not modelling the second regime ("cause UNKNOWN") is gone: the reference switches to gravity ≈ 2350, flap −494, fall cap ≈ 515–600 pt/s on the **first bumper turn** of a life (§A4 numbers). It is the easier regime, so modelling it makes 012·2–012·5 easier after the first turn (= the reference). Owner decision: model it (engine: a flight regime switch on the first bumper turn) or keep the harder first regime as a deliberate difficulty choice |
+| 012-7 (012·2: B2's turn shape, three heights) | **Yes, 6 approaches** (the owner flew at many heights; not the exact ½ Nib steps) | **B2's stub turns only a flyer at B2's own height, ± a few px.** Turned: Nib bottom = B2 top (y 107–118), level (y 122–133, 132–143) and **just under** B2 (top 2 px below B2's bottom, y 135–145). Not turned: Nib **above** with bottom 10–14 px over B2's top (y 77–108, in the B1–B2 gap: twice), and **below** with top 17–19 px under B2's bottom (once). Turn line x1 389–391 (9–11 px before the stub tip 400) at or above the stub; the under-approach turned at x1 401 (under the tip), in the frame his rising head reached y 135. Non-turned flyers flew on: one pressed B1's **bare** face (stub not yet armed), slid up it and went over B1 (no turn); all three died right of the blocks (bottom) | Turns c03@189.28, 214.49, 231.20 (x1 391) and 200.37 (x1 401, sheet `s_B03Q_c03_200200_200600.png`, pixel dump: stub x 404–405 y 121–130 in that frame, B2 x 406–422 y 118–133). No turn: 174.84 (x1 399–406, y 82–108; then pressed at B1's face x1 406, y 70–96, 174.94–175.28, over B1 at 175.38; sheet `s_B03Q_c03_174600_175500.png`), 182.28–182.44 (x1 398–409, y 77–107; `s_B03Q_c03_182000_182600.png`), 206.87–207.04 (x1 399–410, y 150–181; `s_B03Q_c03_206700_207200.png`). own2 B2 turns re-read: Nib y 107–118, 124–134, 129–146, 132–143, 109–119 (all at B2's height; the "y 73–143" of §B S2 step 2 mixed in the B1 turns at y 73–95) | **Contradicts the draft's B2 turn band.** `B2Turn` `r(1044, 216, 12, 168)` ("B1's foot to B2's foot", play y 216–384) turns a flyer in the B1–B2 gap; the reference lets him through (he dies on the right). Proposal: band = B2's height (play y ≈ 337–383) plus ≈ 0–28 pt above and ≈ 6–48 pt below (exact edges between the turned and passed samples are UNKNOWN); fix the decision text "follows the measured turn heights y 73–143". Harder than our draft. Re-run suite 19 (W2 turns at B2 must stay inside the new band) |
+| 012-11 (012·3: press R into the door at the spawn) | **Yes** (c04@22.85) | **He does not enter: R makes Nib run left** (the stage direction), away from the door 8 px to his right; he walks off the shrinking block and dies on the floor spikes. Whether the door can be **entered** before the stub turn stays UNKNOWN (no life overlapped it before the turn) | c04@22.85–23.09 R held, x0 411 → 395; block starts shrinking 22.92; death ≈ 23.55 at the bottom (sheet `s_B03Q_c04_22800_23500.png`). Clear: stub turns 45.64, 54.97, 70.86 (x0 87); door overlap 80.38 (Nib 435–443, 118–128) | The draft's wrong route "walk right into the door" (A1 `WalkTeeth`) has no reference counterpart: with the reference controls an R press never walks right in 012·3. If N2's proposal is taken, A1 becomes unreachable (no right walk exists): drop or re-base it; keep the UNKNOWN on an early door entry |
+| 012-14 (012·4: pass P6 through its gap without touching) | **No** | UNKNOWN. 012·4 was not cleared: 5 lives, the furthest reached x1 381 (P6 starts at x 389); then the owner left to the map | c04@133.29 farthest (x 373–381, y 196–207, falling); c05@37.2 pause menu, map at ≈ 39.6 | none (the UNKNOWN stays) |
+| 012-16 (012·5: reach the ceiling-stub spot before the chain) | **No** (012·5 not played) | UNKNOWN | no 012·5 frame in B03Q | none |
+| 012-15 (012·5: delay after the L2 and L1 turns) | **Not performable** (owner, 2026-12-17) | Not performable: the run speed is fixed, so x and time are equivalent. (No 012·5 footage in this recording either) | owner statement | The draft's choice (slide-up = x line, run-out = 3.4 s timer from the L1 turn) cannot be told apart in play by a player; it can stay as is |
+| 012-18 (death counter) | **Yes** | Map 515 → 537 = 22; 22 retry screens in the video (S1 5, S2 7, S3 6, S4 4). Counter and retry screens agree | map c03@43–56 (`s_B03Q_c03_53000_54000.png`), c05@42.2 | none (bookkeeping) |
+
+## 2. Other observations and contradictions
+
+| # | what | evidence | effect on l012.py |
+|---|---|---|---|
+| C1 | A **bare** block face (B1 before its stub is armed) does not turn Nib: he presses on it and slides up along it, like the 012·4 pillars | c03@174.94–175.38 | Matches the draft (B1 is a solid until `B1Stub` arms) |
+| C2 | 012·1 door entry on overlap in the air again (not standing) | c03@125.60 | Matches `door_enter_airborne` |
+| C3 | 012·3 start block starts shrinking on the **first ground move** (walk-off by an R press), not only at take-off | c04@22.92 (row y 140: 406–455 → 407–455), Nib still on it | Check that our shrink trigger also fires on a ground-start walk (not only on the first flap) |
+| C4 | 012·2: own2's "B2 turns at any height y 73–143" is a mix of B2 and B1 turns (see 012-7) | `_analysis/l12/trk.txt` @189.0, 201.9, 218.4, 237.2, 257.3 vs 245.9, 266.1 | Correct `batch03_l12_measured.md` §B S2 step 2 when it is next edited |
+
+## 3. Still UNKNOWN
+
+- 012-11: can the 012·3 door be entered before the stub turn? (No life overlapped it; an R press runs left.)
+- 012-14: does the 012·4 door wrap when Nib passes P6 through its gap without touching it? (012·4 not cleared.)
+- 012-16: can the 012·5 door open without the chain? (012·5 not played.)
+- 012-7 edges: the exact vertical reach of B2's stub between the turned and passed samples (above: Nib bottom
+  0 vs 10 cap px over B2's top; below: Nib top 2 vs 17 cap px under B2's bottom).
+- 012-5 detail: whether **any** turn (not only a bumper) switches the regime; whether the cap is 6 or 7 per stage.
+- N2 detail in 012·1 itself (a left wall at Nib's height): not tried; the 012·4 and 012·3 samples say the held
+  direction is dropped within 2 frames, with no wall involved.
+- To finish the phone pass: 012·4 (P6 gap, then clear) and 012·5 (step 12, then clear) still need a session.

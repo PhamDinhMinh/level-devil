@@ -747,7 +747,7 @@ Solution: `hop · dir l · to 10 · wait 4 · to 936 · dir 0 · hop · hop · d
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-16T23:38:59 · Godot 4.7.2-stable (official) · 452 tests · 12914 checks · 0 failed · 1 skipped · 302.6 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-17T09:01:10 · Godot 4.7.2-stable (official) · 452 tests · 12914 checks · 0 failed · 1 skipped · 226.6 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 
@@ -873,6 +873,94 @@ from the spec, saved by the owner and committed (`46178c8`). Last full regressio
 3. **Offline pass decisions** (2026-12-16 late): 011·5 unguarded bottom-left pocket (as the reference) and the kept
    creative route (ride saw 1 back, drop onto saw 3); 015·4 C branch 48 pt short of T4 and one switch art for 014/015;
    new A rows 014·2 FaceTeeth, 015·3 SafeTeeth sink + re-arm, 015·4 CTeeth.
+
+## Design Gate status (hand-written, 2026-12-17)
+
+Review of [templates/GATE_CHECKLISTS.md](templates/GATE_CHECKLISTS.md) § Design Gate against checkpoint `3d9d02c`.
+**Not passed.** Three items block it: the L013 UNKNOWN right halves and doors (G3), the owner decisions (G4) and
+the PNG export (G13). Everything else is met by the generated sections above.
+
+| # | Gate item | Status | Evidence / what is missing |
+|---|---|---|---|
+| G1 | Mapping table per stage | met | R/A mapping above, 25/25 stages |
+| G2 | 100 % researched reference traps RETAINED, in order | met for researched parts | `build_batch01.py 11-15 --check` clean; L013 S1–S4 right halves were never captured (see G3) |
+| G3 | No retained trap UNKNOWN (or written deferral) | met after the L013 rework (deferral approved 2026-12-17) | UNKNOWN lines in the specs: L011 16, L012 11, L013 13, L014 8, L015 13. Gate-critical: L013 S1–S4 right halves and the S2 / S4 doors are our own placeholders. Settled by the phone pass ([research/batch03_phone_checklist.md](research/batch03_phone_checklist.md), ★ steps 14–17) |
+| G4 | Every CHANGED item approved in writing | met (2026-12-17) | D1–D18 approved by the owner; implementation pending |
+| G5 | ADDED traps on every stage | met | A ≥ 1 on all 25 stages (overview) |
+| G6 | Windows ≤ reference, ≥ tier floor | met | Narrowest: 014·1 7 f (D4 floor 7 f); every D5 stage ≥ 8 f; flight / ride / wrap stages have no take-off window |
+| G7 | Tier ≥ reference tier | owner check | Declared tiers D3–D5; the owner confirms by play (a passing bot is no proof) |
+| G8 | Skip check | met, with D3 open | Probes: bypass 0 on 25 stages; 013·5 and 015·5 closed; 011·1 none; 012·1 ceiling flyer = D3 |
+| G9 | Solution written, feasible under P-S2 | met | Bots clear 25/25 (suite 19) |
+| G10 | "Why harder" per stage | met | `why` in every spec |
+| G11 | Phase 4.2.1 tooling | met | Wrong routes die (suite 19); probe "stuck" 014·1 = 2 and 015·4 = 1 are bot-script desyncs (D10) |
+| G12 | No hints, VTC | met | Suite 27 green on all produced stages; `pre_motion_tells` off |
+| G13 | Pencil boards drawn and exported to PNG | **open** | Board 70 `GvLBc` holds 25 cards (`46178c8`); PNGs not exported yet → `docs/screenshots/phase-4-2/design_gate/` (`011-1_…` … `015-5_…`, overview `00_overview_batch03.png`) |
+| G14 | Owner approval | **open** | After G3, G4, G13 |
+
+### Decisions for the owner (D1–D10)
+
+Recommendation in the last column; the owner's answer is written here with the date.
+
+| # | Stage | Question | Recommendation |
+|---|---|---|---|
+| D1 | 011·5 | Bottom-left pocket has no guard (the reference has none either) | Accept: a guard saw there could be ridden to the door (new bypass) |
+| D2 | 011·5 | Creative route "ride saw 1 back, drop onto saw 3": faces R1–R4, skips the A1 hop, ≈ 9 f window | Accept: every reference challenge is still faced and the window is tight |
+| D3 | 012·1 | A ceiling flyer passes over A1 (the teeth finish dropping at y ≈ 180) | Close it: trigger A1 later so it drops onto a ceiling flyer (no change at frame 0, VTC kept); confirm with a wrong route in suite 19. Alternative: extend A1 to the top band |
+| D4 | 015·4 | C's branch stops 48 pt short of T4 (our Nib is wider); one switch art for 014 and 015 | Accept both |
+| D5 | 014·2, 015·3, 015·4 | New A rows: 014·2 FaceTeeth, 015·3 SafeTeeth sink + re-arm, 015·4 CTeeth | Accept: each puts back the difficulty that a reference-first fix removed |
+| D6 | 014·3 | Saw-2 drop 2.2 s (ours) vs 2.97 s measured | Decide after phone step 19: if the reference drops on a timer, keep 2.2 s as a written exception (earlier = harder); if it waits for the button, follow the reference |
+| D7 | 011–015 | Ratify the video fixes applied in `95c7ac2`: 011-2a `turn_once` + A2 roller, 011-2b `duck`, 011-5a `kill_band 0.5` + A2 DoorPop, 012-1 `flight_ground_start` (012·1 R4 removed), 012-13 slabs, 012-17 stub retract, U13 accelerating block + A2 FlipBlock2, L14-2, L15-6, L15-7 / L15-8 | Approve: each follows the video (reference-first) and adds an A row where the reference was easier |
+| D8 | 013·1–013·4 | Right halves and the S2 / S4 doors are UNKNOWN placeholders | No deferral: replay in the phone pass (landscape, no Skip), then rework the specs |
+| D9 | 012·4, 012·5 | Engine approximations: 012·5 ceiling stub turns Nib from below (`v_margin`), 012·4 door wrap drawn as a dip, flight bots use fixed tap schedules, validator / probe do not model flight or rides (info only) | Accept as documented; revisit in a later engine pass |
+| D10 | 014·1, 015·4 | Probe "stuck" after a 2 s pause = timed bot script desync, not a softlock | Accept as recorded |
+
+### Phone pass 2026-12-17 (owner plays, passive capture `B03P` 09:08–09:25, `B03Q` 09:49–10:26)
+
+Evidence per level (frame times, answers, effect on the spec):
+[l13_replay](research/batch03_l13_replay.md), [l11_phonecheck](research/batch03_l11_phonecheck.md),
+[l12_phonecheck](research/batch03_l12_phonecheck.md), [l14_phonecheck](research/batch03_l14_phonecheck.md),
+[l15_phonecheck](research/batch03_l15_phonecheck.md). Played: L13 S1–S5 all cleared by play (S2 and S4 doors seen
+for the first time); L11 S1–S4 cleared (S5 left); L12 S1–S3 cleared (S4 left after 5 lives, S5 not reached);
+L14 S1–S3 cleared (S4 left, S5 not reached); L15 S1–S4 cleared (S5 6 deaths, not cleared). Skip never used.
+Owner statements (2026-12-17, by play, not on this video): 013·5 walking into the floor half saw makes it grow and
+kill; 014·5 a Nib who stays on E1 stops at the left ceiling opening, alive, and the stage can no longer be cleared;
+012·5 the run cannot be slowed (012-15 not performable: x and time are equivalent).
+
+New and updated decisions (gameplay changes; nothing applied before the owner answers):
+
+| # | Stage | Reference (new evidence) | Recommendation |
+|---|---|---|---|
+| D6 (upd.) | 014·3 | Saw 2 waits for the corridor-3 button (no timer, 40 s wait); after the press it leaves the hole +1.0 s, floor +1.7 s, rolls +3.0 s ("2.97 s" was the roll) | Copy the reference timing (ours shows it 1.2 s later and rolls 0.5 s earlier) |
+| D11 | 014·5 | E1 stops at the opening; a rider stays alive, stage unclearable | E1 stops like the reference; once the stage can no longer be cleared it rises on and kills (softlock rule, as E2). Rewrite the E2 guard reason (it cited "the same death as riding E1 out") |
+| D12 | 013·1–013·5 | Contradicts the draft in S1–S4: no air flip (only from a surface or 0.03–0.07 s after leaving it); S1 5 ledges / 4 ceilings, open top over the start, ledge 3 falls 0.08 s after landing; S2 door on the floor at the right wall, I3/I4 static; S3 open right side, I4 sinks, door block rises, Jump under I4 turns gravity sideways; S4 spawn x ≈ 640, door on the right ledge, wall nub is a trigger that slides in 3 ceiling pieces, the flip block kills on its sides; S5 floor half saw grows and kills | Rebuild L013 S1–S4 from the replay (reference-first), engine: air-flip grace window, falling ledge, sideways gravity, nub trigger, lethal block sides, growing half saw; then A rows per stage |
+| D13 | 011·2 | The chase stops once an airborne Nib passes the saw's right edge (not only at a left turn); the giant comes only after the chaser sank under Nib, where it stopped | Follow the reference |
+| D14 | 011·4 | Shaft saws run on a timer from the wall swap (+0.95 / +1.44 s), not on the landing; ladder saw climbs ≈ 0.9 s after parking | Follow the timer trigger with the reference times; keep the ladder saw at 0.8 s (tighter, allowed) |
+| D15 | 011·5 | Saw 1 shows ≈ 1.0 s after the first R (ours 0.35 s); saw 3 ≈ 0.5 s after x 980 (ours 0) | Keep ours (earlier = harder) until the old capture is re-read with the same method |
+| D16 | 012·1–012·3 | A held L / R gives one step, then the auto-run (no "move while held"); B2 turns only a flyer at B2's own height; after the B2 turn the fall is capped (second flight regime) | Fix the flight rule and narrow `B2Turn` (harder); re-justify 012·2 lid and 012·3 A1 `WalkTeeth`; model the fall cap as in the reference |
+| D17 | 014·4 | A spawn jump exists but hits the ceiling at once (≈ 48 pt headroom; ours 72) | Lower the spawn ceiling to 48 pt |
+| D18 | 015·5 | The giant saw also comes on the right-hand way (ours calls it untouched) | Re-map the saw half of A1 as an R row and add a new A row; fix the `why` text |
+
+Deferral requested for the UNKNOWN items the pass could not show (the draft keeps the hardest reading for each):
+011-1a, 011-2a, 011-2c, 011-5a underside; 012-11 (door before the turn), 012-14, 012-16 (012·4 / 012·5 not
+reached); 013·5 U18 / U19, 013·4 nub contact, 013·3 sideways gravity elsewhere, 013·1 longer stand on ledges 1 / 4,
+exact air-flip grace; 014·5 L14-15; 015·5 L15-15, the C2 ball trigger (samples 0.63–2.07 s; ours 0.6 s), the giant
+saw trigger on the right-hand way.
+
+Still PENDING on the phone before this pass (now answered or in the deferral list above): 011-4d (step 5b / N1), U11 (013·4, N3), U16 with U10 (013·4 spawn and
+door, step 17), L15-13 (015·5, step 24 / N4), and every other class-A step of the checklist.
+
+**Owner decision 2026-12-17 (≈ 10:50):** D1–D18 approved as recommended (D3 option A: A1 triggers later; D6 copy
+the reference timing; D15 keep ours until re-measured) and the deferral list above approved. Implementation follows
+in the specs; the Design Gate itself (G14) is approved only after the reworked cards are reviewed.
+
+### Order to close the gate
+
+1. Phone pass with the owner (passive capture, landscape), all 25 steps + N1–N4; ★ first if time is short.
+2. Analyse the video; update the specs only; `build_batch01.py 11-15`; `python3 tools/qa_scope.py batch`;
+   `batch_report.py 11-15 --doc docs/BATCH_03.md`; `pencil_export.py N` for the changed levels.
+3. Re-place only the changed cards on board 70; owner Cmd+S; commit the `.pen` alone.
+4. Export the 25 cards + an overview to `docs/screenshots/phase-4-2/design_gate/`.
+5. Owner answers D1–D10 and approves the gate here (date + "approved"). Only then: production and merge planning.
 
 ## Production timing (Phase 4.3, measured)
 
