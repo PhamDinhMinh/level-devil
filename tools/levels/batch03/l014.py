@@ -5,7 +5,8 @@
 # Helpers injected by build_batch01.py: ground, walls, ref_props, spikes_up, spikes_down, v, r, Path, Sn, saw.
 #
 # The reference verb is the ordinary run-and-jump; what changes is the PHYSICS, per stage (§B):
-#   014·1 P-S2 as measured (walk 246, gravity 2 350–2 700, jump ≈ 57–66 pt: our 244 / 2 596 / 60);
+#   014·1 P-S2 as measured (walk 246, gravity 2 350–2 700, jump ≈ 57–66 pt: our 244 / 2 596 / 60) + auto-run
+#         (after the first L / R press Nib keeps running that way with no button: ControlRule phys_auto_run);
 #   014·2 low gravity 400 pt/s², fall cap 150, jump rise ≈ 206 (v0 406);
 #   014·3 walk changes at floor buttons: 244 → 89 → 500 → 91 pt/s (jump as P-S2);
 #   014·4 walk 594, constant fall 54 pt/s (the reference never jumped: our P-S2 jump kept);
@@ -16,7 +17,8 @@
 #   gap 3  pressed-button look: a non-solid moving_block hump that sinks 6 pt (solid = false), no new art;
 #   gap 4  moving_block solid = false (014·2 fake plate D);
 #   gap 5  moving_block "size" step (014·2 plate E shrinks from both ends about its centre);
-#   also   saw_blade "radius" steps (014·4 growing / shrinking saw), Stage kill_top_y (014·5 lift out the top).
+#   also   saw_blade "radius" steps (014·4 growing / shrinking saw), Stage kill_top_y (014·5 lift out the top),
+#          ControlRule phys_auto_run (014·1, owner playtest 2026-12-17).
 # ENGINE GAP left (014·2): a solid = false moving_block still pushes / lifts Nib (manual _push); see 014·2.
 # Button presses use "snap" steps: a non-solid button that tweens down pushes (crushes) the Nib standing on it.
 # Conversion: play px ≈ our pt (§0). Our Nib collider is 24 pt wide (the reference Nib ≈ 14 play): gaps that must
@@ -30,6 +32,7 @@ LEVEL = {
 }
 
 KILL_Y = 780.0
+KILL_Y_OPEN = 756.0     # open bottom (014·2, 014·5): dead once the whole body (36 pt) is below the bottom edge (720)
 KILL_TOP = -60.0
 NO_ZONE = r(0, 0, 0, 0)
 PRESS = [{"to": v(0, 6), "snap": True}]      # a pressed button sinks 6 pt (snap: never pushes Nib)
@@ -66,7 +69,9 @@ def rule(name, **kw):
 
 
 # ================================================================================================
-# 014·1 Spike Corridor — R1 physics = P-S2 (measured walk 246, jump 57–66, gravity 2 350–2 700); R2 two floors:
+# 014·1 Spike Corridor — R1 physics = P-S2 (measured walk 246, jump 57–66, gravity 2 350–2 700) with auto-run (once
+# L or R is pressed Nib keeps running that way, no button held; a wall stops him, only the other button turns him);
+# R2 two floors:
 # floor and a shelf above it, the door at the shelf's left end; R3 floor spikes pop 117 pt ahead of Nib;
 # R4 a spring at the floor's right end throws Nib up through the gap right of the shelf; R5 shelf spikes pop
 # 112 pt ahead of a Nib walking left; R6 just past them the shelf erodes into a hole over the floor spikes;
@@ -81,6 +86,7 @@ S1 = {
     "spawn": v(96, 576), "kill_y": KILL_Y, "props": props(),
     "solids": walls() + [r(48, 0, 1200, 48), ground(48, 1200), r(48, 432, 528, 48), r(624, 432, 528, 48)],
     "nodes": [
+        rule("Phys", phys_auto_run=True, support_only=True),   # kills nothing: not a trap type in the estimate
         pop_spikes("FloorSpikes", 576, 576, 2, trigger_rect=r(447, 528, 12, 48)),
         pop_spikes("FloorSpikes2", 960, 576, 2, trigger_rect=r(624, 552, 240, 24), zone_require="landed"),
         ("trap", "Spring", {"script": "spring_trap", "pad_pos": v(1212, 576)}),
@@ -104,8 +110,10 @@ S1 = {
     },
     "name": "Spike Corridor",
     "map": [
-        ("R1", "Physics: the normal run and jump (measured walk 246, jump 57–66 pt, gravity 2 350–2 700 = P-S2)",
-         ["@stage.baseline_physics"], "RETAINED"),
+        ("R1", "Physics: the normal run and jump (measured walk 246, jump 57–66 pt, gravity 2 350–2 700 = P-S2), "
+               "with auto-run: after the first L / R press Nib keeps running that way with no button held (a wall "
+               "stops him, only the other button turns him; every life starts standing)",
+         ["@stage.baseline_physics", "Phys"], "RETAINED"),
         ("R2", "Two floors: the floor and a shelf over it, the door at the shelf's left end, a gap right of it",
          ["@terrain", "@exit"], "RETAINED"),
         ("R3", "Floor spikes (2 teeth) pop in 2 frames when Nib on the floor is 117 pt before them",
@@ -128,15 +136,30 @@ S1 = {
         ("walk the floor", ["dir r", "to 700"], ["FloorSpikes"]),
         ("walk on after the first strip", ["grounded", "dir r", "to 538", "jump 30", "grounded", "to 1100"],
          ["FloorSpikes2"]),
-        ("stand where the spring lands", S1_SOLUTION[:12] + ["dir 0", "grounded", "wait 40"], ["LandTeeth"]),
+        ("turn back where the spring lands", S1_SOLUTION[:12] + ["grounded", "dir r", "wait 6", "dir l", "wait 60"],
+         ["LandTeeth"]),
         ("walk the shelf", S1_SOLUTION[:12] + ["dir l", "to 600"], ["ShelfSpikes"]),
-        ("step into the hole", S1_SOLUTION[:16] + ["dir 0", "wait 20", "to 606", "dir 0", "wait 60"],
-         ["Hole", "FloorSpikes"]),
+        ("fall through the hole and turn back", S1_SOLUTION[:16] + ["wait 20", "dir r", "wait 60"],
+         ["Hole", "FloorSpikes2"]),
         ("walk into the door", S1_SOLUTION[:20] + ["to 110"], ["DoorSpikes"]),
     ],
     "why": "Same two floors and four pop-up surprises; a second floor strip and a biting landing spot add two jumps.",
     "decisions": [
-        "Physics: the measured S1 numbers equal P-S2 (walk 246 vs 244, jump ≈ 60): no ControlRule",
+        "Physics: the measured S1 numbers equal P-S2 (walk 246 vs 244, jump ≈ 60): only the auto-run rule below",
+        "Auto-run (owner playtest 2026-12-17, 'Nib keeps moving with no button'; checked in the video): in reference S1 "
+        "Nib ran on at the full walk with no button held in both recordings (B03Q_c05 86.6–88.1 s and 93.7–97.6 s, "
+        "L13b_c01 194.9–198.0, 205.4–209.3, 209.9–213.8, 216.5–220.0, 220.6–224.7 s: 1.5–4.1 s each at 85–86 "
+        "cap/s = 246 pt/s, on the floor, on the shelf and in the air); against a wall he stays there (c05 89.6–90.0 "
+        "s) and after the hole's edge stopped him he ran on the same way (81.6–81.8 s); only L / R turned him; each "
+        "life started standing until the first press. Ours: ControlRule phys_auto_run (Player.rule_auto_run; "
+        "support_only, so the difficulty estimate does not count the rule as a third trap type: D4 kept, windows "
+        "unchanged, narrowest 7 f = the D4 floor). "
+        "Wrong routes re-planned: no Nib can stand still, so 'stand where the spring lands' became 'turn back "
+        "where the spring lands' and the hole route falls through the hole and turns back into the second floor "
+        "strip (a Nib running on through the hole lands left of the floor spikes and loses the shelf, as in the "
+        "reference, where the floor spikes also sit right of the hole)",
+        "S2 has NO auto-run (video, B03Q_c05 116.7–168 s, L13b_c02 44.9–169 s): after a release Nib slows to a stop "
+        "in ≈ 8 frames (≈ 0.25 s, ≈ 10 cap ≈ 30 pt), the same stop as in S3 and S4; ours keeps the P-S2 stop",
         "Hole: collapsing_floor with a 0.1 s wait (the reference erodes open in 0.13 s), fired 60 pt right of it",
         "Shelf 48 pt thick over a 96 pt floor corridor (ref 46 / 97): a floor jump grazes the shelf, as in the "
         "reference",
@@ -155,6 +178,9 @@ S1 = {
 # the ceiling: it is NOT solid; R10 plate E rises 2.0 s after D at 86 pt/s and never stops while visible: from top
 # 294 it shrinks from both ends while rising on, gone at top 220 in 0.85 s: jump to the door ledge before it is gone.
 # Softlock guard (ours, as 014·5): 2 s after E is gone the start ledge sinks like the pillars (77 pt/s).
+# Every plate waits under the bottom edge hidden and not solid until it starts to rise (start_hidden), and the open
+# bottom kills once Nib's whole body is below the edge (kill_y 756): a drop into the pit never lands on a plate
+# that has not come up yet (owner playtest 2026-12-17).
 # A1 the door ledge's front module drops 0.2 s after a landing on it (walk on or jump into the door).
 # A2 teeth pop on the door ledge's left face 0.4 s after Nib in the air comes up beside it: a short jump that
 # scrapes up the face is cut (added with L14-2: the measured E ends higher, so the jump got ≈ 9 f easier).
@@ -171,19 +197,20 @@ S2_TO_C = ["wait 8", "dir r", "jump 30", "wait 22", "dir l", "to 330", "dir 0", 
 S2_SOLUTION = S2_TO_A + S2_TO_C + ["to 370", "dir 0", "wait 240", "dir r", "jump 30", "to 1030", "dir 0",
                                    "grounded", "wait 200", "dir r", "jump 30", "to 1180", "clear 240"]
 S2 = {
-    "spawn": v(84, 528), "kill_y": KILL_Y, "props": props(),
+    "spawn": v(84, 528), "kill_y": KILL_Y_OPEN, "props": props(),
     "solids": walls() + [r(48, 0, 1200, 48), r(576, 576, 96, 144), r(1200, 144, 48, 48)],
     "nodes": [
         rule("Phys", **S2_PHYS),
         pop_spikes("Teeth", 576, 576, 4, trigger_rect=r(448, 48, 24, 528), zone_require="airborne"),
         block("PillarA", r(384, S2_LOW + 12, 96, 144),
               [{"to": v(0, -144), "speed": 285.0}, {"hold": 0, "to": v(0, 0), "speed": 77.0, "hide": True}],
-              hold_triggers=[S2_SINK], fire_with=Path("../Teeth"), chain_delay=0.5),
+              hold_triggers=[S2_SINK], fire_with=Path("../Teeth"), chain_delay=0.5, start_hidden=True),
         block("PillarB", r(720, S2_LOW + 12, 96, 144),
               [{"to": v(0, -144), "speed": 285.0}, {"hold": 0, "to": v(0, 0), "speed": 77.0, "hide": True}],
-              hold_triggers=[S2_SINK], fire_with=Path("../Teeth"), chain_delay=1.5),
+              hold_triggers=[S2_SINK], fire_with=Path("../Teeth"), chain_delay=1.5, start_hidden=True),
         block("LiftC", r(240, S2_LOW, 144, 48), [{"to": v(0, 192 - S2_LOW), "speed": 92.0}],
-              fire_with=Path("../PillarA"), fire_signal=Sn("step_started"), fire_count=2, chain_delay=1.8),
+              fire_with=Path("../PillarA"), fire_signal=Sn("step_started"), fire_count=2, chain_delay=1.8,
+              start_hidden=True),
     ] + [saw("Saw%d" % (i + 1), v(x, 70), 22.0, start_hidden=True,
              steps=[{"to": v(x, 192 - 22), "speed": 151.0}],
              fire_with=Path("../LiftC"), chain_delay=S2_C_T) for i, x in enumerate([264.0, 312.0, 360.0])] + [
@@ -192,7 +219,7 @@ S2 = {
         block("PlateE", r(960, S2_LOW, 144, 48),
               [{"to": v(0, S2_E_SHRINK - S2_LOW), "speed": 86.0},
                {"to": v(0, S2_E_GONE - S2_LOW), "time": 0.85, "size": v(0, 48), "size_time": 0.85, "hide": True}],
-              fire_with=Path("../LiftC"), chain_delay=S2_C_T + 3.45),
+              fire_with=Path("../LiftC"), chain_delay=S2_C_T + 3.45, start_hidden=True),
         block("StartLedge", r(48, 528, 96, 48), [{"to": v(0, 240), "speed": 77.0, "hide": True}],
               fire_with=Path("../PlateE"), fire_signal=Sn("step_started"), fire_count=2,
               chain_delay=0.85 + S2_GUARD),
@@ -237,6 +264,8 @@ S2 = {
     ],
     "wrong": [
         ("walk off the start ledge", ["dir r", "to 300"], []),
+        ("drop into the pit where lift C waits, before it rises", ["grounded", "dir r", "to 250", "dir 0", "wait 300"],
+         []),
         ("float straight right", ["grounded", "dir r", "to 128", "jump 30", "to 700", "wait 200"], ["Teeth"]),
         ("jump to the bridge", S2_TO_A + ["wait 8", "dir r", "jump 30", "to 768", "dir 0", "wait 300"],
          ["PillarA", "PillarB"]),
@@ -268,6 +297,13 @@ S2 = {
         "the pillars' 77 pt/s out of the bottom edge (the open bottom kills, R2). No plate time or speed changes. "
         "Wrong route 'float back to the start ledge and wait' must die",
         "Jump: P-S2 has no variable jump (jump_cut 1), so the rise is always the measured 206",
+        "Pit bug (owner playtest 2026-12-17: a drop into the pit where the lift comes up survived before any lift "
+        "had risen): pillars A / B, lift C and plate E waited SOLID just under the bottom edge (tops 720 / 732) and "
+        "the kill line was feet 780, so a Nib who dropped over them stood on them out of sight, alive. Now they "
+        "are start_hidden (no body until their first step starts) and the open bottom kills at feet 756 (the "
+        "whole 36 pt body below the 720 edge; the reference shows TAP TO RETRY after a Nib leaves the bottom, "
+        "measured notes §0). No plate time, speed or place changes. Wrong route 'drop into the pit where lift C "
+        "waits, before it rises' must die",
         "Engine: moving_block solid = false never pushes, carries or crushes (fixed 2026-12-16): Nib falls through "
         "plate D as measured (the wrong route dies by the open bottom)",
     ],
@@ -396,11 +432,20 @@ S3 = {
 S4_PHYS = {"phys_run_speed": 594.0, "phys_max_fall": 54.0}
 S4_CEIL = 72.0                     # D17: ceiling bottom 48 pt over the spawn block top (120), as the reference
 S4_BTN = {"solid": False, "behind_terrain": False}
-S4_Z1 = r(1224, 232, 24, 24)      # button zones: Nib's body against the wall at the button
-S4_Z2 = r(48, 326, 24, 24)
-S4_Z3 = r(1224, 423, 24, 24)
-S4_Z4L = r(48, 517, 24, 24)
-S4_Z4 = r(1224, 517, 24, 24)
+# button zones: Nib's body against the wall at the button. Owner playtest 2026-12-17 ("too fast on floor 2"): a zone
+# reaches 3 pt above and 9 pt below its 24 pt bump, as the reference's touch does (L13b_c04: touches counted with
+# Nib's top 3 cap = 9 pt below the bump and his bottom 4–7 cap = 11–20 pt above it); the bumps are unchanged.
+S4_ZUP, S4_ZDN = 3.0, 9.0
+
+
+def s4_zone(x, bump_y):
+    return r(x, bump_y - S4_ZUP, 24, 24 + S4_ZUP + S4_ZDN)
+
+
+S4_Z1 = s4_zone(1224, 232)
+S4_Z2 = s4_zone(48, 326)
+S4_Z3 = s4_zone(1224, 423)
+S4_Z4 = s4_zone(1224, 517)
 SHOW = {"to": v(0, 0), "snap": True, "show": True}
 
 
@@ -479,6 +524,13 @@ S4 = {
         "advantage. UNKNOWN (§E3): an auto-run (Nib ran on 0.26 s with no button); ours none (the 0.09 s P-S2 stop)",
         "Buttons: 12 × 24 non-solid wall bumps in the terrain colour (gap 3); a touch = Nib's body against the wall "
         "at the button; each next button's zone only arms when its button shows (armed_by)",
+        "Touch zones (owner playtest 2026-12-17, 'too fast on floor 2, no time to run'): the zones were the 24 pt "
+        "bumps, tighter than the reference's touch (L13b_c04: button 2 counted with Nib's top 3 cap = 9 pt below "
+        "the bump, life 1, 96.9 s; button 1 with his bottom 4–7 cap = 11–20 pt above it, lives 2 / 3). Window "
+        "from touching button 1 to the latest take-off that still touches button 2 (60 fps): ours was 52 f "
+        "(0.87 s), the reference ≈ 66 f (1.1 s: top 57 → 78 cap at 19 cap/s, ± 1 cap); ours now 68 f with zones 3 "
+        "pt above and 9 pt below each bump (S4_ZUP / S4_ZDN; the bumps, speeds and heights are unchanged). A1 at "
+        "button 2: take-off window 9–54 f after arriving (46 f, was 9–42 = 34 f), ≥ the D5 floor 6 f",
         "Constant fall: phys_max_fall 54 with the P-S2 gravity (54 is reached in 1 frame), also down the walls",
         "Saw radii as measured (183, 149, 100, 51 = 64, 52, 35, 18 cap); door on the pole top (feet 672, room "
         "bottom, main_floor_y 672 as 013·4)",
@@ -541,7 +593,7 @@ S5_TO_P3 = ["wait 441", "dir r", "to 360", "dir 0", "grounded", "dir r", "wait 1
 S5_SOLUTION = S5_STEPS + S5_TO_E1 + S5_TO_E2 + S5_TO_P3 + ["wait 268", "dir r", "wait 14", "dir 0", "clear 300"]
 S5_ON_P2 = S5_STEPS + S5_TO_E1 + S5_TO_E2[:5]
 S5 = {
-    "spawn": v(960, 240), "kill_y": KILL_Y, "props": props(kill_top_y=KILL_TOP),
+    "spawn": v(960, 240), "kill_y": KILL_Y_OPEN, "props": props(kill_top_y=KILL_TOP),
     "solids": walls() + [r(48, 0, 96, 48), r(384, 0, 864, 48), r(1104, 240, 96, 480)],
     "nodes": [
         rule("Phys", **S5_PHYS),
@@ -554,13 +606,13 @@ S5 = {
         s5_timed("E1", r(192, 720, 144, 48), [{"to": v(0, S5_E1_STOP - 720), "speed": 89.0},
                                               {"to": v(0, -816), "speed": 89.0, "hide": True,
                                                "wait": round(S5_E1_ON - S5_E1_TOP_T, 2)}],
-                 S5_E1_AT_P1 - (720 - S5_P1_TOP) / 89.0),
+                 S5_E1_AT_P1 - (720 - S5_P1_TOP) / 89.0, start_hidden=True),
         s5_timed("P2", r(1248, 336, 144, 48), [{"to": v(-1392, 0), "speed": S5_P_SPEED, "hide": True}], 3.74,
                  behind_terrain=True),
         s5_timed("E2", r(192, 720, 144, 48), [{"to": v(0, 96 - 720), "speed": 86.0},
                                               {"to": v(0, -816), "speed": 86.0, "hide": True,
                                                "wait": round(S5_E2_ON - S5_E2_TOP_T, 2)}],
-                 S5_E2_AT[1] - (720 - S5_E2_AT[0]) / 86.0),
+                 S5_E2_AT[1] - (720 - S5_E2_AT[0]) / 86.0, start_hidden=True),
         s5_timed("P3", r(-96, 144, 144, 48), [{"to": v(1392, 0), "speed": S5_P_SPEED, "hide": True}], 17.18,
                  behind_terrain=True),
         pop_spikes("DoorTeeth", 1104, 240, 2, trigger_rect=r(900, 96, 24, 48)),
@@ -659,6 +711,9 @@ S5 = {
         "x ≈ 415, at ≈ 21.05 s); no plate time or speed changes, nothing comes back to save him. Wrong route 'let "
         "P3 pass and stay on E2' must die",
         "UNKNOWN (phone check §E6): the two restarts without a death screen (HUD restart?) — no design effect",
+        "Open bottom (owner playtest 2026-12-17, the 014·2 pit bug): E1 / E2 wait under the bottom edge hidden and not "
+        "solid until they start to rise (start_hidden), and the bottom kills at feet 756 (the whole body below the "
+        "edge): a Nib who drops back into the lift column cannot stand on a lift that has not come up yet",
     ],
 }
 

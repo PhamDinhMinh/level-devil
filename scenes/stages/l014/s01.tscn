@@ -1,11 +1,12 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
-[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="3"]
-[ext_resource type="Script" path="res://traps/spring_trap.gd" id="4"]
-[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="5"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/spring_trap.gd" id="5"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
 
 [node name="Stage01" type="Node2D"]
 script = ExtResource("1")
@@ -21,8 +22,15 @@ main_floor_y = 576
 script = ExtResource("2")
 solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 1200, 48), Rect2(48, 576, 1200, 144), Rect2(48, 432, 528, 48), Rect2(624, 432, 528, 48)])
 
-[node name="FloorSpikes" type="Node2D" parent="."]
+[node name="Phys" type="Node2D" parent="."]
 script = ExtResource("3")
+show_cue = false
+phys_auto_run = true
+support_only = true
+trap_id = &"l014_s01_phys"
+
+[node name="FloorSpikes" type="Node2D" parent="."]
+script = ExtResource("4")
 spikes_pos = Vector2(576, 561)
 count = 2
 tall = true
@@ -34,7 +42,7 @@ trigger_rect = Rect2(447, 528, 12, 48)
 trap_id = &"l014_s01_floorspikes"
 
 [node name="FloorSpikes2" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 spikes_pos = Vector2(960, 561)
 count = 2
 tall = true
@@ -47,12 +55,12 @@ zone_require = 4
 trap_id = &"l014_s01_floorspikes2"
 
 [node name="Spring" type="Node2D" parent="."]
-script = ExtResource("4")
+script = ExtResource("5")
 pad_pos = Vector2(1212, 576)
 trap_id = &"l014_s01_spring"
 
 [node name="LandTeeth" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 spikes_pos = Vector2(1056, 417)
 count = 4
 tall = true
@@ -66,7 +74,7 @@ trigger_delay = 0.25
 trap_id = &"l014_s01_landteeth"
 
 [node name="ShelfSpikes" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 spikes_pos = Vector2(720, 417)
 count = 2
 tall = true
@@ -80,7 +88,7 @@ zone_dir = -1
 trap_id = &"l014_s01_shelfspikes"
 
 [node name="Hole" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 segment_rect = Rect2(576, 432, 48, 48)
 trigger_rect = Rect2(636, 396, 48, 36)
 shake_time = 0.1
@@ -89,7 +97,7 @@ zone_dir = -1
 trap_id = &"l014_s01_hole"
 
 [node name="DoorSpikes" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 spikes_pos = Vector2(144, 417)
 count = 2
 tall = true
@@ -103,5 +111,5 @@ trap_id = &"l014_s01_doorspikes"
 
 [node name="Exit" type="Node2D" parent="."]
 position = Vector2(108, 432)
-script = ExtResource("6")
+script = ExtResource("7")
 enter_airborne = true

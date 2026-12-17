@@ -13,7 +13,7 @@
 script = ExtResource("1")
 stage_id = &"l014_s02"
 spawn_point = Vector2(84, 528)
-kill_y = 780
+kill_y = 756
 view_rect = Rect2(8, 0, 1280, 720)
 baseline_physics = true
 art_style = &"sunset_mint"
@@ -60,6 +60,7 @@ steps = Array[Dictionary]([{
 hold_triggers = Array[Rect2]([Rect2(560, 0, 40, 720)])
 fire_with = NodePath("../Teeth")
 chain_delay = 0.5
+start_hidden = true
 trap_id = &"l014_s02_pillara"
 
 [node name="PillarB" type="Node2D" parent="."]
@@ -78,6 +79,7 @@ steps = Array[Dictionary]([{
 hold_triggers = Array[Rect2]([Rect2(560, 0, 40, 720)])
 fire_with = NodePath("../Teeth")
 chain_delay = 1.5
+start_hidden = true
 trap_id = &"l014_s02_pillarb"
 
 [node name="LiftC" type="Node2D" parent="."]
@@ -92,6 +94,7 @@ fire_with = NodePath("../PillarA")
 fire_signal = &"step_started"
 fire_count = 2
 chain_delay = 1.8
+start_hidden = true
 trap_id = &"l014_s02_liftc"
 
 [node name="Saw1" type="Node2D" parent="."]
@@ -162,6 +165,7 @@ steps = Array[Dictionary]([{
 }])
 fire_with = NodePath("../LiftC")
 chain_delay = 8.55
+start_hidden = true
 trap_id = &"l014_s02_platee"
 
 [node name="StartLedge" type="Node2D" parent="."]

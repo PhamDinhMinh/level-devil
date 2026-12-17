@@ -56,7 +56,7 @@
      ]
     },
     {
-     "label": "stand where the spring lands",
+     "label": "turn back where the spring lands",
      "route": [
       "grounded",
       "dir r",
@@ -70,9 +70,11 @@
       "jump 30",
       "aim 1212",
       "aim 1100",
-      "dir 0",
       "grounded",
-      "wait 40"
+      "dir r",
+      "wait 6",
+      "dir l",
+      "wait 60"
      ],
      "fires": [
       "LandTeeth"
@@ -101,7 +103,7 @@
      ]
     },
     {
-     "label": "step into the hole",
+     "label": "fall through the hole and turn back",
      "route": [
       "grounded",
       "dir r",
@@ -119,15 +121,13 @@
       "to 800",
       "jump 30",
       "grounded",
-      "dir 0",
       "wait 20",
-      "to 606",
-      "dir 0",
+      "dir r",
       "wait 60"
      ],
      "fires": [
       "Hole",
-      "FloorSpikes"
+      "FloorSpikes2"
      ]
     },
     {
@@ -163,9 +163,10 @@
    "map": [
     {
      "id": "R1",
-     "reference": "Physics: the normal run and jump (measured walk 246, jump 57–66 pt, gravity 2 350–2 700 = P-S2)",
+     "reference": "Physics: the normal run and jump (measured walk 246, jump 57–66 pt, gravity 2 350–2 700 = P-S2), with auto-run: after the first L / R press Nib keeps running that way with no button held (a wall stops him, only the other button turns him; every life starts standing)",
      "nodes": [
-      "@stage.baseline_physics"
+      "@stage.baseline_physics",
+      "Phys"
      ],
      "status": "RETAINED"
     },
@@ -283,6 +284,17 @@
      "route": [
       "dir r",
       "to 300"
+     ],
+     "fires": []
+    },
+    {
+     "label": "drop into the pit where lift C waits, before it rises",
+     "route": [
+      "grounded",
+      "dir r",
+      "to 250",
+      "dir 0",
+      "wait 300"
      ],
      "fires": []
     },

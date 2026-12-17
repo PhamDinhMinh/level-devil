@@ -56,7 +56,7 @@ steps = Array[Dictionary]([{
 "radius_time": 0.15,
 "hide": true
 }])
-hold_triggers = Array[Rect2]([Rect2(48, 326, 24, 24), Rect2(1224, 423, 24, 24), Rect2(1224, 517, 24, 24)])
+hold_triggers = Array[Rect2]([Rect2(48, 323, 24, 36), Rect2(1224, 420, 24, 36), Rect2(1224, 514, 24, 36)])
 fire_with = NodePath("../Btn1")
 armed_by = NodePath("../Btn1")
 chain_delay = 0.02
@@ -71,7 +71,7 @@ steps = Array[Dictionary]([{
 "snap": true,
 "hide": true
 }])
-trigger_rect = Rect2(1224, 232, 24, 24)
+trigger_rect = Rect2(1224, 229, 24, 36)
 solid = false
 behind_terrain = false
 trap_id = &"l014_s04_btn1"
@@ -93,7 +93,7 @@ steps = Array[Dictionary]([{
 solid = false
 behind_terrain = false
 start_hidden = true
-hold_triggers = Array[Rect2]([Rect2(48, 326, 24, 24)])
+hold_triggers = Array[Rect2]([Rect2(48, 323, 24, 36)])
 fire_with = NodePath("../Btn1")
 fire_signal = &"triggered"
 fire_count = 1
@@ -118,7 +118,7 @@ steps = Array[Dictionary]([{
 solid = false
 behind_terrain = false
 start_hidden = true
-hold_triggers = Array[Rect2]([Rect2(1224, 423, 24, 24)])
+hold_triggers = Array[Rect2]([Rect2(1224, 420, 24, 36)])
 fire_with = NodePath("../Btn2")
 fire_signal = &"step_started"
 fire_count = 2
@@ -148,7 +148,7 @@ steps = Array[Dictionary]([{
 solid = false
 behind_terrain = false
 start_hidden = true
-hold_triggers = Array[Rect2]([Rect2(1224, 517, 24, 24)])
+hold_triggers = Array[Rect2]([Rect2(1224, 514, 24, 36)])
 fire_with = NodePath("../Btn3")
 fire_signal = &"step_started"
 fire_count = 2

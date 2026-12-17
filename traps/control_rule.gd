@@ -48,6 +48,9 @@ extends TrapBase
 ##                      physics: absolute values that replace the P-S2 ones for this stage (0 = keep;
 ##                      jump velocity < 0 = up). fire_run_speed > 0 sets the run speed on fire (a floor button,
 ##                      L14 S3); fire_gravity / fire_max_fall likewise (0 = keep).
+##   phys_auto_run      Phase 4.3 (reference L14 S1, docs/research/batch03_l14_measured.md §B): once L or R has been
+##                      pressed in a life, Nib keeps running that way with no button held (Player.rule_auto_run).
+##                      Off by default.
 ## Every life starts from the base rule: reset() re-applies it.
 
 enum FireReverse { KEEP, SET_NORMAL, SET_REVERSED, TOGGLE }
@@ -108,6 +111,7 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var phys_gravity := 0.0
 @export var phys_max_fall := 0.0
 @export var phys_jump_velocity := 0.0
+@export var phys_auto_run := false
 @export var fire_run_speed := 0.0
 @export var fire_gravity := 0.0
 @export var fire_max_fall := 0.0
@@ -169,6 +173,8 @@ func _apply_base() -> void:
 	if gravity_flip or _player_ref.gravity_flip:
 		_set_gravity_flip(gravity_flip)
 	_player_ref.set_physics_rule(phys_run_speed, phys_gravity, phys_max_fall, phys_jump_velocity)
+	if phys_auto_run or _player_ref.rule_auto_run:
+		_player_ref.set_auto_run(phys_auto_run)
 	_publish()
 
 
@@ -199,7 +205,7 @@ func dynamic_reach() -> bool:
 
 
 func _changes_physics() -> bool:
-	return phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
+	return phys_auto_run or phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
 		or fire_run_speed > 0.0 or fire_gravity > 0.0 or fire_max_fall > 0.0
 
 

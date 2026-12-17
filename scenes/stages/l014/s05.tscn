@@ -11,7 +11,7 @@
 script = ExtResource("1")
 stage_id = &"l014_s05"
 spawn_point = Vector2(960, 240)
-kill_y = 780
+kill_y = 756
 view_rect = Rect2(8, 0, 1280, 720)
 baseline_physics = true
 art_style = &"sunset_mint"
@@ -138,6 +138,7 @@ steps = Array[Dictionary]([{
 }])
 fire_with = NodePath("../PillarA")
 chain_delay = 4.54
+start_hidden = true
 trap_id = &"l014_s05_e1"
 
 [node name="P2" type="Node2D" parent="."]
@@ -169,6 +170,7 @@ steps = Array[Dictionary]([{
 }])
 fire_with = NodePath("../PillarA")
 chain_delay = 10.97
+start_hidden = true
 trap_id = &"l014_s05_e2"
 
 [node name="P3" type="Node2D" parent="."]

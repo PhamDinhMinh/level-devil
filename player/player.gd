@@ -132,6 +132,11 @@ var rule_run_speed := 0.0
 var rule_gravity := 0.0
 var rule_max_fall := 0.0
 var rule_jump_velocity := 0.0
+## Phase 4.3 (ControlRule phys_auto_run; reference L14 S1, docs/research/batch03_l14_measured.md §B): once L or R
+## has been pressed in a life, Nib keeps running that way at the full run speed with no button held, in the air too;
+## a wall stops him but does not turn him; only the other button turns him. A life starts standing. Off by default.
+var rule_auto_run := false
+var _auto_dir := 0
 ## Phase 4.3 Stage.kill_top_y (open top): Nib dies (cause fall) once his whole body is above this y. -INF = off.
 var kill_top_y := -INF
 ## Batch 03 gravity-flip mode (ControlRule.gravity_flip; reference L13, docs/research/batch03_l13_measured.md §B).
@@ -286,6 +291,11 @@ func _physics_process(delta: float) -> void:
 	var axis := Input.get_axis("move_left", "move_right") if input_enabled else 0.0
 	if reverse_x:
 		axis = -axis
+	if rule_auto_run and input_enabled:
+		if absf(axis) > 0.01:
+			_auto_dir = 1 if axis > 0.0 else -1
+		elif _auto_dir != 0:
+			axis = float(_auto_dir)
 	if x_lock_frames > 0:
 		# W01-002: a ControlRule flip impulse owns velocity.x for a few frames (push_x).
 		x_lock_frames -= 1
@@ -436,6 +446,12 @@ func set_physics_rule(run_speed := 0.0, gravity := 0.0, max_fall := 0.0, jump_ve
 	rule_gravity = gravity
 	rule_max_fall = max_fall
 	rule_jump_velocity = jump_velocity
+
+
+## ControlRule phys_auto_run (see rule_auto_run). Switching it clears the kept direction.
+func set_auto_run(on: bool) -> void:
+	rule_auto_run = on
+	_auto_dir = 0
 
 
 ## Room wrap: the feet point (x) and the body (y) past an edge come in at the other edge, speed kept.
@@ -1011,6 +1027,7 @@ func _clear_motion() -> void:
 	flaps_used = 0
 	flap_count = 0
 	flight_dir = 0
+	_auto_dir = 0
 	turnarounds = 0
 	flight_regime2 = false
 	_press_axis = 0

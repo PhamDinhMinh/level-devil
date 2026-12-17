@@ -1374,6 +1374,35 @@ func test_physics_rule_sets_stage_physics_and_a_button_changes_the_run() -> void
 	await _free(s2)
 
 
+## Reference L14 S1 auto-run (owner playtest 2026-12-17): after the first L / R press Nib runs on with no button.
+func test_physics_rule_auto_run_keeps_the_last_direction_with_no_button() -> void:
+	var c := ControlRule.new()
+	c.name = "Phys"
+	c.show_cue = false
+	check(not c.phys_auto_run, "off by default")
+	c.phys_auto_run = true
+	var s := await _stage([c])
+	var p := s.player
+	await wait_grounded(p)
+	await frames(20)
+	near(p.velocity.x, 0.0, 0.01, "a life starts standing")
+	hold_dir(1)
+	await frames(3)
+	hold_dir(0)
+	await frames(30)
+	near(p.velocity.x, p.tuning.run_speed, 0.5, "runs on right at the full speed with no button")
+	hold_dir(-1)
+	await frames(3)
+	hold_dir(0)
+	await frames(30)
+	near(p.velocity.x, -p.tuning.run_speed, 0.5, "only the other button turns him")
+	s.restart()
+	await until(func() -> bool: return p.is_active(), 120)
+	await frames(20)
+	near(p.velocity.x, 0.0, 0.01, "a new life starts standing again")
+	await _free(s)
+
+
 func test_non_solid_block_is_drawn_but_never_holds_nib() -> void:
 	var b := MovingBlock.new()
 	b.name = "PlateD"
