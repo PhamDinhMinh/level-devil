@@ -1,8 +1,30 @@
-# Handoff · Batch 03 · end of day (2026-12-17 00:05)
+# Handoff · Batch 03 · 2026-12-17 14:10 (office Mac)
 
-Short resume card. The full state is in [BATCH_03.md](BATCH_03.md) (R/A mapping, solutions, evidence, Handoff
-section); the rules are in [SESSION_CONTINUITY_NOTES.md](SESSION_CONTINUITY_NOTES.md) and [CLAUDE.md](../CLAUDE.md).
-Earlier checkpoints are in the git history of this file.
+Short resume card. The full state is in [BATCH_03.md](BATCH_03.md) ("Design Gate status", "Phone pass 2026-12-17",
+D1–D18); rules in [SESSION_CONTINUITY_NOTES.md](SESSION_CONTINUITY_NOTES.md) and [CLAUDE.md](../CLAUDE.md). Earlier
+checkpoints are in the git history of this file.
+
+## State 2026-12-17
+
+- Phone pass done (owner played, passive capture `B03P`, `B03Q` in `~/qaplay-runs/batch03`): L13 replayed in
+  landscape (all 5 cleared by play, S2 / S4 doors seen), phone checks L11 / L12 / L14 / L15. Evidence:
+  `docs/research/batch03_l13_replay.md`, `batch03_l1{1,2,4,5}_phonecheck.md`.
+- Owner approved D1–D18 and the deferral list (2026-12-17 ≈ 10:50). Applied: L011 / L012 / L014 / L015 specs, L013
+  rebuilt from the replay (engine: flip grace, sideways gravity, spiked block sides, falling ledges, nub trigger,
+  growing half saw, cross chase, flight press step / second regime). Merged branch GREEN 457 tests, 0 failed.
+- Board 70: all 25 cards re-placed, saved by the owner (`33bb128`); PNGs in `docs/screenshots/phase-4-2/design_gate/`.
+- **Design Gate G1–G13 met; G14 (owner approval of the reworked cards) open.** Commits are local; push only when the
+  owner says so. No merge to `main`. Level 016 not started.
+- Follow-ups for the owner: D16 second flight regime only in 012·2 (012·4 / 012·5 harder first regime); L013 tier
+  estimates ≈ 2 above declared (warning); owner playtest of the reworked stages.
+- Gotchas found today: this office Mac's old Pencil could not read file format 2.21 and showed an empty document; a
+  Cmd+S then wrote an empty `.pen` (restored from git). Update Pencil before opening the file on another machine.
+  `tests/output/` is git-ignored: on a new machine rerun `qa_scope.py batch` and the probes before
+  `batch_report.py --check`.
+
+---
+
+Previous card (2026-12-17 00:05, home):
 
 ## Branch
 

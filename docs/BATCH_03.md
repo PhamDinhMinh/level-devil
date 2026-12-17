@@ -917,7 +917,7 @@ the PNG export (G13). Everything else is met by the generated sections above.
 | G10 | "Why harder" per stage | met | `why` in every spec |
 | G11 | Phase 4.2.1 tooling | met | Wrong routes die (suite 19); probe "stuck" 014·1 = 2 and 015·4 = 1 are bot-script desyncs (D10) |
 | G12 | No hints, VTC | met | Suite 27 green on all produced stages; `pre_motion_tells` off |
-| G13 | Pencil boards drawn and exported to PNG | **open** | Board 70 `GvLBc` holds 25 cards (`46178c8`); PNGs not exported yet → `docs/screenshots/phase-4-2/design_gate/` (`011-1_…` … `015-5_…`, overview `00_overview_batch03.png`) |
+| G13 | Pencil boards drawn and exported to PNG | met (2026-12-17) | Board 70 `GvLBc`: all 25 cards re-placed from the spec after D1–D18, saved by the owner (`33bb128`); PNGs `docs/screenshots/phase-4-2/design_gate/011-1_…` … `015-5_…` + `00_overview_batch03.png` |
 | G14 | Owner approval | **open** | After G3, G4, G13 |
 
 ### Decisions for the owner (D1–D10)
@@ -975,6 +975,15 @@ door, step 17), L15-13 (015·5, step 24 / N4), and every other class-A step of t
 **Owner decision 2026-12-17 (≈ 10:50):** D1–D18 approved as recommended (D3 option A: A1 triggers later; D6 copy
 the reference timing; D15 keep ours until re-measured) and the deferral list above approved. Implementation follows
 in the specs; the Design Gate itself (G14) is approved only after the reworked cards are reviewed.
+
+**Implementation 2026-12-17 (11:00–14:05).** D1–D18 applied in the specs (L011 `0b45e80`, L012 `c530148`, L014
+`b44086f`, L015 `00cc8d7`, L013 rebuild `a26072e` merged in `b4a025a`); full regression on the merged branch GREEN
+(457 tests, 0 failed); `1-10 --check` clean; probes bypass 0 (013·3 pause-stuck after 'to 900' = timed-script desync:
+a Nib who waits is carried out of the room by I4, the "waiting" wrong route dies, softlock rule kept). Follow-ups for
+the owner: D16 second flight regime applied in 012·2 only (012·4 / 012·5 keep the harder first regime); suite 19
+estimates the L013 stages ≈ 2 tiers above their declared tier (warning only); 012·3 A1 `WalkTeeth` replaced by
+`CeilSpur` (no right walk any more under the reference flight rule); 014·3 door moved to x 1224 and Btn4 8 pt left to
+keep the saw race with the reference timing. The owner should play the reworked stages (bots are no proof).
 
 ### Order to close the gate
 
