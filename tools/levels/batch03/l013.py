@@ -90,13 +90,16 @@ def drop(name, rect, delay, speed=480.0, **kw):
 # C1 right of it): a flip there leaves the room; four ceilings with gaps, a flip under a gap leaves the room;
 # R3 ledge L2 falls 0.08 s after Nib lands on it (480 pt/s): flip up at once; R4 a stub under the last ceiling,
 # the door on the last ledge (static, ≈ 1167).
-# A1 ledge L3 falls too, 0.3 s after a landing; A2 the last 96 pt of C2 retract as Nib walks under them.
+# A1 ledge L3 falls too, 0.3 s after a landing; A2 the last 96 pt of C2 retract as Nib walks under them;
+# A3 (owner playtest 2026-12-17: "easier than the reference") teeth come down under C3 0.25 s after Nib lands on
+# it upside down: from the falling L2 to C3, L3 and the stub there is no place to rest.
 # ================================================================================================
 S1_TO_L1 = ["grounded", "dir r", "to 110", "jump 2", "wait 30", "dir 0", "grounded", "dir r", "to 320", "dir 0",
             "wait 4", "jump 2", "grounded"]                       # start → C1 → L1
 S1_TO_C2 = S1_TO_L1 + ["dir r", "to 410", "dir 0", "wait 4", "jump 2", "grounded", "dir r", "to 480"]
 S1_TO_L3 = S1_TO_C2 + ["jump 2", "grounded", "jump 2", "wait 30", "dir 0", "grounded", "wait 4", "dir r", "jump 2",
                        "wait 25", "dir 0", "grounded"]
+S1_TO_C3 = S1_TO_C2 + ["jump 2", "grounded", "jump 2", "wait 30", "dir 0", "grounded"]
 S1_SOLUTION = S1_TO_L3 + ["dir r", "jump 2", "grounded", "wait 4", "jump 2", "grounded", "dir l", "to 1170",
                           "clear 240"]
 S1 = {
@@ -111,14 +114,18 @@ S1 = {
         drop("L3", r(864, 480, 144, 48), 0.3),
         block("C2End", r(528, 0, 96, 48), [{"to": v(0, -96), "time": 0.12, "hide": True}],
               trigger_rect=r(528, 48, 96, 48), zone_require="ceiling"),
+        ("trap", "C3Teeth", {"script": "sliding_hazard", "spikes_pos": v(672, 48), "count": 10, "ceiling": True,
+                             "start_hidden": True, "offset": v(0, 0), "rise_time": 0.05,
+                             "trigger_rect": r(672, 48, 240, 48), "zone_require": "ceiling",
+                             "trigger_delay": 0.25}),
         ("exit", "Exit", {"position": v(1170, 480)}),
     ],
     "def": {
-        "difficulty": 4,
+        "difficulty": 5,
         "goal": "Find the flip: from the ledge to the ceilings and back; a ledge gives way under you, so flip at once.",
         "mechanic": "control_rule",
         "tags": ["controls", "first_contact", "inversion", "ceiling", "drop", "hidden", "timing"],
-        "par": 11.0, "deaths": (3, 8), "naive_dies": True,
+        "par": 11.0, "deaths": (4, 9), "naive_dies": True,
         "solution": S1_SOLUTION,
     },
     "name": "Ceiling Hop",
@@ -133,6 +140,8 @@ S1 = {
         ("A1", "Ledge L3 falls too, 0.3 s after a landing", ["L3"], "ADDED"),
         ("A2", "C2's last 96 pt retract as Nib walks under them upside down: he falls up out of the room",
          ["C2End"], "ADDED"),
+        ("A3", "Teeth come down under C3 0.25 s after Nib lands on it upside down: flip down to L3 at once",
+         ["C3Teeth"], "ADDED"),
     ],
     "wrong": [
         ("flip up from the start ledge", ["grounded", "wait 4", "jump 2", "wait 90"], []),
@@ -142,6 +151,7 @@ S1 = {
         ("land on C2's end", S1_TO_L1 + ["dir r", "to 400", "jump 2", "wait 34", "dir 0", "wait 90"], ["C2End"]),
         ("stand on L2", S1_TO_C2 + ["jump 2", "grounded", "dir 0", "wait 90"], ["L2"]),
         ("stand on L3", S1_TO_L3 + ["wait 60"], ["L3"]),
+        ("rest on C3", S1_TO_C3 + ["wait 60"], ["L2", "C3Teeth"]),
     ],
     "why": "The reference room and its falling ledge; a second ledge gives way too and the second ceiling ends under your feet.",
     "decisions": [
@@ -153,6 +163,13 @@ S1 = {
         "UNKNOWN (deferred, owner-approved 2026-12-17): whether L1 / L4 fall after a longer stand (the owner stood "
         "0.8 s on L1); ours: they stay (A1 makes L3 fall)",
         "A1 L3 0.3 s: the owner stood 0.24 s on L3 and it did not move, so 0.3 s keeps his route possible",
+        "Owner playtest 2026-12-17 (\"easier than the reference\"): re-measured against the replay, ours already "
+        "matches it (ceilings 192–336 / 384–624 / 672–912 / 960–1248 vs ref 186–329 / 377–614 / 666–903 / 951–1240, "
+        "ledges, stub, door 1170 vs 1167, ledge top 480, L2 0.08 s / 480 pt/s vs 0.07–0.10 s / 480, flip 3 900 / 746, "
+        "grace 5 f inside 0.07–0.18 s): nothing to tighten, so A3 is added. In the reference the owner flipped down "
+        "from C3 1.2 s after leaving L2 (c02@194.19 → 195.39, ≈ 0.6 s after landing); ours gives 0.25 s (15 f) on "
+        "C3, then L3 0.3 s and the stub. Tier D4 → D5 (suite 19 estimate D6; narrowest window 11 f ≥ the D5 "
+        "floor 6 f)",
     ],
 }
 
@@ -169,13 +186,19 @@ S2_TO_I4 = ["grounded", "dir r", "to 80"] + ["jump 2", "grounded"] * 7     # I1,
 S2_SOLUTION = S2_TO_I4 + ["to 1212", "dir 0", "wait 4", "jump 2", "grounded", "dir l", "to 1212", "clear 240"]
 #            off I4's right end upside down onto the sliding sky, over P5 on it, flip down onto the door
 S2_PIL = [168.0, 408.0, 648.0, 888.0, 1128.0]
+# Owner playtest 2026-12-17 ("easier than the reference"): the sky's left edge must reach P5's right edge as late
+# after its start as in the reference: ref 163 → P5 end 1140 = 977 pt (5.71 s at 171 pt/s); ours P5 ends at 1176, so
+# the sky starts at 1176 − 977 ≈ 198 (it started at 144: 1032 pt, 0.30 s more). It then reaches the right wall
+# 6.1 s after it starts, as measured (U8; from 144 it took 6.4 s).
+S2_SKY_X = 198.0
 S2 = {
     "spawn": v(72, 480), "kill_y": KILL_Y, "props": props(),
     "solids": [r(0, 0, 48, 720), r(1248, 0, 48, 720), r(48, 480, 1200, 240),
                r(96, 48, 144, 48), r(816, 48, 144, 48)] + [r(x, 384, 48, 96) for x in S2_PIL],
     "nodes": [
         FLIP(),
-        block("Sky", r(144, 0, 1104, 48), [{"to": v(1104, 0), "speed": 171.0 * WALK_K, "hide": True}],
+        block("Sky", r(S2_SKY_X, 0, 1248 - S2_SKY_X, 48), [{"to": v(1248 - S2_SKY_X, 0), "speed": 171.0 * WALK_K,
+                                                           "hide": True}],
               trigger_rect=r(96, 96, 144, 288), zone_require="airborne", trigger_delay=0.2, behind_terrain=True),
         block("I2", r(336, 48, 144, 48), [{"to": v(48, 0), "time": 0.23, "size": v(48, 48)}],
               trigger_rect=r(312, 192, 72, 192), zone_require="airborne"),
@@ -337,8 +360,9 @@ S4_TO_C1 = ["grounded", "dir l", "to 445", "jump 2", "wait 40", "dir 0", "ground
 #            bar's left end, flip at once, across the lane before the block comes → C1
 S4_TO_LEDGE = S4_TO_C1 + ["dir l", "wait 8", "jump 2", "wait 12", "dir 0", "grounded"]
 S4_NUB = ["dir l", "to 66", "dir 0", "wait 4", "jump 2", "grounded", "wait 4", "jump 2", "grounded"]
-S4_TO_BAR = S4_TO_LEDGE + S4_NUB + ["dir r", "to 200", "jump 2", "wait 20", "dir 0", "grounded", "dir r", "jump 2",
-                                    "wait 30", "dir 0", "grounded"]   # up to C1, down over the lane at once
+S4_C1_BAR = ["dir r", "to 200", "jump 2", "wait 20", "dir 0", "grounded", "dir r", "jump 2", "wait 30", "dir 0",
+             "grounded"]                                   # up to C1, down over the lane at once
+S4_TO_BAR = S4_TO_LEDGE + S4_NUB + S4_C1_BAR
 S4_SOLUTION = S4_TO_BAR + ["dir r", "to 752", "jump 2", "wait 42", "dir 0", "grounded", "dir r", "to 1030",
                            "jump 2", "wait 10", "dir 0", "grounded", "dir r", "to 1164", "clear 240"]
 S4 = {
@@ -348,14 +372,18 @@ S4 = {
     "nodes": [
         FLIP(),
         block("FlipBlock", r(288, 48, 48, 48), behind_terrain=False, crush=True, spiked=True, spiked_sides=True,
-              stone=True, follow_gravity=True, gravity_speed=S4_CAP, gravity_accel=S4_ACC,
+              spiked_silhouette=True, stone=True, follow_gravity=True, gravity_speed=S4_CAP, gravity_accel=S4_ACC,
               rest_top=r(288, 48, 48, 48), rest_bottom=r(288, S4_RESET, 48, 48), rest_fall=r(288, S4_FALL, 48, 48)),
         block("Nub", r(48, 250, 18, 24), [{"to": v(-18, 0), "snap": True, "hide": True}], behind_terrain=True,
               trigger_rect=r(48, 221, 47, 82)),
-        block("PieceL", r(48, -48, 48, 48), [{"to": v(0, 48), "time": 0.13}], fire_with=Path("../Nub")),
-        block("PieceC", r(624, -48, 48, 48), [{"to": v(0, 48), "time": 0.13}], fire_with=Path("../Nub")),
-        block("PieceBump", r(630, -18, 36, 18), [{"to": v(0, 66), "time": 0.13}], fire_with=Path("../Nub")),
-        block("PieceR", r(912, -48, 144, 48), [{"to": v(0, 48), "time": 0.13}], fire_with=Path("../Nub")),
+        block("PieceL", r(48, -48, 48, 48), [{"to": v(0, 48), "time": 0.13}], start_hidden=True,
+              fire_with=Path("../Nub")),
+        block("PieceC", r(624, -48, 48, 48), [{"to": v(0, 48), "time": 0.13}], start_hidden=True,
+              fire_with=Path("../Nub")),
+        block("PieceBump", r(630, -18, 36, 18), [{"to": v(0, 66), "time": 0.13}], start_hidden=True,
+              fire_with=Path("../Nub")),
+        block("PieceR", r(912, -48, 144, 48), [{"to": v(0, 48), "time": 0.13}], start_hidden=True,
+              fire_with=Path("../Nub")),
         pop_spikes("BarTeeth", 720, 576, 4, trigger_rect=r(720, 528, 96, 48), zone_require="floor",
                    trigger_delay=0.25),
         ("exit", "Exit", {"position": v(1164, 528), "enter_airborne": True}),
@@ -395,6 +423,10 @@ S4 = {
          ["FlipBlock"]),
         ("stop on the upper bar's end", S4_TO_BAR + ["dir r", "to 790", "dir 0", "wait 60"], ["Nub", "BarTeeth"]),
         ("flip up too early for the right piece", S4_TO_BAR + ["dir r", "to 700", "jump 2", "wait 90"], ["Nub"]),
+        ("flip up under the centre piece's place before the nub", S4_TO_LEDGE + S4_C1_BAR + ["dir r", "to 640",
+                                                                                            "dir 0", "wait 2",
+                                                                                            "jump 2", "wait 90"],
+         ["FlipBlock"]),
     ],
     "why": "The reference flip block (now deadly on every face), the nub that brings the ceilings, and teeth that shorten the last flip point.",
     "decisions": [
@@ -407,6 +439,20 @@ S4 = {
         "0.97–1.30 s: the tighter end)",
         "Nub: proximity trigger, zone = the nub + 29 pt (≈ 10 cap), any state (4/4 incl. a falling pass); it goes "
         "into the wall at once (one frame); pieces slide in from above the room in 0.13 s and reset at a death",
+        "Owner playtest 2026-12-17 (bug: walking right on the upper bar, one flip up near the top did not kill): "
+        "the three ceiling pieces waited above the room (y −48–0) SOLID before the nub, so a flip up under the "
+        "centre piece's place (Nib x 600–682, probe from the upper bar every 6–12 pt) stood him on an invisible "
+        "ceiling at the top edge (feet y 0); the right piece's place did the same (912–1056). Reference: at the life "
+        "start only C1 is there, everything else is open top (replay S4 room table, c03@78.0). Fix: the pieces are "
+        "start_hidden (no collision, not drawn) until the nub fires them; probe after the fix: every flip up from "
+        "the upper bar before the nub leaves the room; after the nub, ≈ 606–660 lands on the centre piece as before. "
+        "Wrong route 'flip up under the centre piece's place before the nub'",
+        "Owner playtest 2026-12-17 (the block's look was ugly, 'like the reference is fine'): the reference block is "
+        "one dark silhouette in the terrain / spike colour, a 48 pt body with three stepped teeth on top and three "
+        "under it, straight sides (frames c03@170–172). Ours: moving_block spiked_silhouette: body and 16 pt teeth "
+        "(12 pt tall, as before) drawn as one silhouette in the spike ink (our hazard colour, so every face reads as "
+        "lethal, VTC), no stone face or side teeth; its sides kill on contact (4 pt strip: the 3 pt collider / "
+        "hurtbox gap + 1, U11) instead of 12 pt side teeth. Top / bottom teeth hazard keeps its 12 pt height",
         "UNKNOWN (deferred, owner-approved 2026-12-17): touching the nub (it always retracts first) and the centre "
         "piece's contact behaviour; ours: plain terrain",
     ],
@@ -450,10 +496,10 @@ S5 = {
                          for n, x, y in S5_LOW_SAWS] + [
         block("Roof", r(1104, 0, 144, 96), [{"to": v(0, -96), "time": 0.03, "hide": True}],
               trigger_rect=r(1104, 288, 144, 96), zone_require="airborne"),
-        saw("ShaftSaw", v(1176, 528), 24.0, start_hidden=True, behind_terrain=True, steps=[{"rise": 0.07}],
+        saw("ShaftSaw", v(1176, 528), 24.0, start_hidden=True, behind_terrain=True, steps=[{"rise": 0.07, "z": 0}],
             trigger_rect=r(1104, 480, 144, 48), zone_require="grounded", trigger_delay=0.3),
         saw("Chase", v(1368, 168), 72.0, start_hidden=True,
-            steps=[{"to": v(192, 168), "speed": 280.0 * WALK_K}, {"to": v(192, 312), "time": 0.3}],
+            steps=[{"to": v(192, 168), "speed": 280.0 * WALK_K}, {"to": v(192, 312), "time": 0.3, "z": 0}],
             trigger_rect=r(912, 192, 192, 48), zone_require="floor", fire_with=Path("../ChaseLine")),
         block("ChaseLine", r(1008, 144, 28, 96), start_hidden=True, trigger_rect=r(1008, 144, 28, 96)),
         block("Pit", r(144, 240, 96, 96), [{"to": v(0, 0), "time": 0.27, "hide": True}],
@@ -525,6 +571,11 @@ S5 = {
         "Saw speed 281 pt/s = the measured 280 (our walk 244 = the reference 243: the same 1.15 x race). "
         "Ø 144 in a 144 corridor, roof 144, pit 96 in 0.27 s",
         "Door: enter_airborne (the owner entered it while flipping down)",
+        "Owner playtest 2026-12-17 (a saw showed its whole disc): the shaft pop-up (A1) rose behind the floor and "
+        "then came in front of it, a full disc on the shaft floor; it now rises with z 0 and stays a half disc behind "
+        "the floor, as the corridor half saws (the 011 pop-up fix). The chasing saw's last step (into the pit) is z 0 "
+        "too, so it sinks into the pit instead of being drawn over the terrain around it (measured: it rolled into "
+        "the pit). Kill circles unchanged: the hidden halves are inside terrain, out of Nib's reach",
     ],
 }
 

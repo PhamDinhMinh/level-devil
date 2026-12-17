@@ -80,6 +80,14 @@ extends TrapBase
 ## turned to point outward, the reference block's jagged sides): the whole block kills (VTC: every lethal face
 ## looks lethal). Needs spiked. Default false = top and bottom teeth only, as before.
 @export var spiked_sides := false
+## Batch 03 (013·4 owner playtest 2026-12-17, "the block looks ugly, make it like the reference"): spiked_silhouette
+## = the reference L13 block look: body and teeth are ONE silhouette in the spike ink (SunsetMint.INK, the colour
+## of every Spikes tooth), stepped teeth of 16 pt (12 pt tall, 3 on a 48 pt block) on the top and under the
+## bottom, plain straight sides, no stone face, no rivets. With spiked_sides the side faces kill on contact (a
+## 4 pt strip outside each face: the 3 pt collider / hurtbox gap + 1, so touching the face kills, as U11) instead
+## of side teeth; the whole object is drawn in the hazard ink, so every lethal face looks lethal (VTC). Needs
+## spiked. Default false = the Spikes-art teeth on the stone block, as before.
+@export var spiked_silhouette := false
 ## Batch 03 D12 (reference L13 S3, sideways gravity): side_gravity_dir ±1 = a Jump press by a gravity-flip Nib
 ## who stands on this block's underside turns his gravity sideways, right
 ## (+1) or left (−1), instead of flipping (Player.turn_sideways). Default 0 = off.
@@ -367,6 +375,9 @@ func _set_offset(v: Vector2) -> void:
 ## Teeth: Spikes art (24 pt per tooth, 12 pt tall) along the top (pointing up) and under the bottom (pointing
 ## down), with the stepped hazard rects of interactables/spikes.gd. They ride on the body.
 func _build_teeth() -> void:
+	if spiked_silhouette:
+		_build_silhouette()
+		return
 	var n := maxi(1, int(round(block_rect.size.x / 24.0)))
 	var x0 := block_rect.position.x + (block_rect.size.x - n * 24.0) / 2.0
 	var holder := Node2D.new()
@@ -393,6 +404,61 @@ func _build_teeth() -> void:
 			rects.append(t)
 	if spiked_sides:
 		rects.append_array(_build_side_teeth(holder))
+	hz.rect = rects[0]
+	hz.extra = rects.slice(1)
+	holder.add_child(hz)
+	teeth_hazard = hz
+
+
+const SIL_TOOTH := 16.0                  ## spiked_silhouette: one tooth's width (pt).
+const SIL_ROWS := [4.0, 8.0, 12.0, 16.0]  ## Its stepped rows (tip first), 3 pt each: 12 pt tall, as Spikes.
+const SIL_SIDE := 4.0                    ## spiked_sides strip outside each face (collider / hurtbox gap 3 + 1).
+
+
+## Stepped rects of n silhouette teeth pointing up, local (top-left of the row = origin, tips at y 0); the tip
+## row loses Spikes.TIP_INSET as a Spikes tooth.
+static func silhouette_tooth_rects(n: int) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for i in n:
+		for r in SIL_ROWS.size():
+			var w: float = SIL_ROWS[r]
+			var top := Spikes.TIP_INSET if r == 0 else 0.0
+			out.append(Rect2(i * SIL_TOOTH + (SIL_TOOTH - w) / 2.0, r * 3.0 + top, w, 3.0 - top))
+	return out
+
+
+## spiked_silhouette: the body (the BlockVisual is hidden) and the teeth drawn as one ink silhouette that rides
+## on the body; hazard = the stepped teeth (+ the side strips with spiked_sides).
+func _build_silhouette() -> void:
+	_vis.visible = false
+	var n := maxi(1, int(round(block_rect.size.x / SIL_TOOTH)))
+	var x0 := block_rect.position.x + (block_rect.size.x - n * SIL_TOOTH) / 2.0
+	var shapes: Array[Rect2] = [block_rect]
+	var rects: Array[Rect2] = []
+	for down in [false, true]:
+		var y0 := block_rect.end.y if down else block_rect.position.y - 12.0
+		for i in n:
+			for r in SIL_ROWS.size():
+				var w: float = SIL_ROWS[r]
+				var y: float = y0 + (12.0 - (r + 1) * 3.0 if down else r * 3.0)
+				shapes.append(Rect2(x0 + i * SIL_TOOTH + (SIL_TOOTH - w) / 2.0, y, w, 3.0))
+		for t in silhouette_tooth_rects(n):
+			if down:
+				t.position.y = 12.0 - t.end.y
+			t.position += Vector2(x0, y0)
+			rects.append(t)
+	if spiked_sides:
+		rects.append(Rect2(block_rect.position.x - SIL_SIDE, block_rect.position.y, SIL_SIDE, block_rect.size.y))
+		rects.append(Rect2(block_rect.end.x, block_rect.position.y, SIL_SIDE, block_rect.size.y))
+	var holder := Node2D.new()
+	holder.name = "Teeth"
+	holder.z_index = 1
+	holder.draw.connect(func() -> void:
+		for q in shapes:
+			holder.draw_rect(q, SunsetMint.INK))
+	body.add_child(holder)
+	var hz := Hazard.new()
+	hz.name = "TeethHazard"
 	hz.rect = rects[0]
 	hz.extra = rects.slice(1)
 	holder.add_child(hz)

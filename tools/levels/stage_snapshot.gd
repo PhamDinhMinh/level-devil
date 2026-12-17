@@ -119,6 +119,20 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			continue
 		var owner_trap := _trap_of(n)
 		var key := String(owner_trap.name) if owner_trap else _top_name(n)
+		if n is MovingBlock and (n as MovingBlock).spiked and (n as MovingBlock).spiked_silhouette:
+			# The ink silhouette (013·4) has no BlockVisual or Spikes sprites: record it as a block ("sil") with its
+			# top and bottom teeth as rows (24 pt card teeth over the body width).
+			var mb := n as MovingBlock
+			if mb.body.is_visible_in_tree():
+				var r := mb.current_rect()
+				r.position = _stage.global_transform.affine_inverse() * r.position
+				blocks.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "n": key, "k": key,
+					"sil": true})
+				var nt := maxi(1, int(round(r.size.x / 24.0)))
+				for i in nt:
+					spikes.append({"r": Rect2(r.position.x + i * 24.0, r.position.y - 12.0, 24, 12), "d": "u", "k": key})
+					spikes.append({"r": Rect2(r.position.x + i * 24.0, r.end.y, 24, 12), "d": "d", "k": key})
+			continue
 		if n is BlockVisual:
 			var bv := n as BlockVisual
 			var o := _local(bv).origin

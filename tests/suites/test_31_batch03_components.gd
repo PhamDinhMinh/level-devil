@@ -1261,6 +1261,32 @@ func test_spiked_sides_make_every_face_of_the_block_lethal() -> void:
 	await _free(s2)
 
 
+func test_spiked_silhouette_draws_one_ink_block_whose_sides_kill_on_contact() -> void:
+	var b := MovingBlock.new()
+	b.name = "Silhouette"
+	b.block_rect = Rect2(400, 240, 48, 48)
+	b.crush = false
+	b.spiked = true
+	b.spiked_sides = true
+	b.spiked_silhouette = true
+	var s := await _stage([b])
+	var died := _watch(s)
+	eq(b.teeth_hazard.get_child_count(), 26, "3 teeth × 4 rows on the top and the bottom + 2 side strips")
+	check(not b._vis.visible, "no stone face: the silhouette draws the body")
+	var tip := MovingBlock.silhouette_tooth_rects(3)
+	eq(tip.size(), 12, "3 teeth × 4 stepped rows")
+	near(tip[3].size.x, 16.0, 0.01, "a tooth's base row is 16 pt wide")
+	await wait_grounded(s.player)
+	hold_dir(1)
+	eq(await _death(died, 180), "hazard", "walking into its plain side kills (contact)")
+	hold_dir(0)
+	await _free(s)
+	var c := MovingBlock.new()
+	check(not c.spiked_silhouette, "off by default")
+	eq(c.apply_params({"spiked_silhouette": true}).size(), 0, "spiked_silhouette applies")
+	c.free()
+
+
 func test_moving_exit_hop_linear_rises_at_a_constant_speed() -> void:
 	var d := MovingExit.new()
 	d.name = "Door"

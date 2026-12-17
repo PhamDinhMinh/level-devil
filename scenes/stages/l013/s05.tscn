@@ -112,7 +112,8 @@ radius = 24
 start_hidden = true
 behind_terrain = true
 steps = Array[Dictionary]([{
-"rise": 0.07
+"rise": 0.07,
+"z": 0
 }])
 trigger_rect = Rect2(1104, 480, 144, 48)
 zone_require = 1
@@ -129,7 +130,8 @@ steps = Array[Dictionary]([{
 "speed": 281.1523
 }, {
 "to": Vector2(192, 312),
-"time": 0.3
+"time": 0.3,
+"z": 0
 }])
 trigger_rect = Rect2(912, 192, 192, 48)
 zone_require = 5
