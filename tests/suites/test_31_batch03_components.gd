@@ -1786,3 +1786,71 @@ func test_l015_s03_jump_off_block_4_and_back_still_clears() -> void:
 	var r := await SolutionBot.new(get_tree(), s).run(route)
 	check(r.ok, "off block 4 and back: the door is still reachable", r)
 	await _free(s)
+
+
+## ---- Owner playtest 011 (2026-12-17): entry size, half-disc pop-ups, edge footing ------------------------
+
+func test_saw_regrow_first_off_starts_big_and_regrows_only_after_a_reset() -> void:
+	var w := _saw("RegrowEntry", Vector2(640, 100), 83)
+	w.regrow_from = 23
+	w.regrow_time = 1.0
+	w.regrow_first = false
+	var s := await _stage([w])
+	near(w.radius_now, 83, 0.01, "first life of the visit: full radius on entry")
+	for k in 2:
+		s.reset_stage()
+		await frames(1)
+		check(w.radius_now < 30.0, "after reset %d it starts small" % k, w.radius_now)
+		await seconds(1.1)
+		near(w.radius_now, 83, 0.01, "and regrows to its radius")
+	await _free(s)
+
+
+func test_saw_popup_rise_with_z0_stays_a_half_disc_behind_the_terrain() -> void:
+	var w := _saw("PopHalf", Vector2(1000, 288), 25)
+	w.start_hidden = true
+	w.behind_terrain = true
+	w.steps = _steps([{"rise": 0.07, "z": 0}])
+	var s := await _stage([w])
+	s.player.input_enabled = false
+	w.fire(null)
+	var d := w.disc
+	var n := await until(func() -> bool: return d.visible and is_equal_approx(d.position.y, 288.0), 30)
+	check(n >= 0, "risen to its place", d.position.y)
+	await frames(2)
+	eq(d.z_index, 0, "z 0: still behind the terrain once out (only the half above the surface shows)")
+	check(d.hazard.active, "deadly")
+	await _free(s)
+
+
+func _ledge_stage(solids: Array[Rect2], spawn: Vector2, footing: float) -> Stage:
+	var s := Stage.new()
+	s.spawn_point = spawn
+	s.kill_y = 600.0
+	s.baseline_physics = true
+	s.edge_footing = footing
+	var t := RectTerrain.new()
+	t.solids = solids
+	t.world_size = Vector2(1296, 720)
+	s.add_child(t)
+	world.add_child(s)
+	await frames(3)
+	return s
+
+
+func test_stage_edge_footing_slides_nib_off_a_ledge_edge() -> void:
+	var right: Array[Rect2] = [Rect2(0, 288, 400, 96)]
+	var left: Array[Rect2] = [Rect2(400, 288, 896, 96)]
+	# [solids, Nib's centre x, edge_footing, stays]: the ledge edge is x 400; the P-S2 collider is 24 wide
+	var cases := [[right, 409.0, 0.0, true], [right, 406.0, 7.0, true], [right, 409.0, 7.0, false],
+			[left, 391.0, 7.0, false], [left, 394.0, 7.0, true]]
+	for c in cases:
+		var s := await _ledge_stage(c[0], Vector2(c[1], 288), c[2])
+		await seconds(0.6)
+		var p := s.player
+		var stood: bool = p.is_active() and p.is_on_floor() and absf(p.global_position.y - 288.0) < 1.0
+		eq(stood, c[3], "footing %.0f, centre %.0f pt from the edge: %s" % [c[2], absf(c[1] - 400.0),
+				"stands" if c[3] else "slips off"])
+		if stood:
+			near(p.global_position.x, c[1], 0.01, "a Nib who stands is not moved")
+		await _free(s)

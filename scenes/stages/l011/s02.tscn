@@ -76,7 +76,8 @@ timer_trigger_rect = Rect2(410, 400, 162, 128)
 timer_require = 4
 timer_delay = 0.55
 steps = Array[Dictionary]([{
-"rise": 0.07
+"rise": 0.07,
+"z": 0
 }, {
 "roll": -1,
 "speed": 220
@@ -96,7 +97,8 @@ hold_triggers = Array[Rect2]([Rect2(886, 400, 8, 128)])
 steps = Array[Dictionary]([{
 "hold": 0
 }, {
-"rise": 0.07
+"rise": 0.07,
+"z": 0
 }])
 trap_id = &"l011_s02_popup"
 

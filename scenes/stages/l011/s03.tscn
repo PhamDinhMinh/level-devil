@@ -27,6 +27,7 @@ radius = 83
 behind_terrain = true
 regrow_from = 23
 regrow_time = 1
+regrow_first = false
 trigger_rect = Rect2(490, 240, 8, 96)
 steps = Array[Dictionary]([{
 "radius": 23,
@@ -77,7 +78,8 @@ behind_terrain = true
 trigger_rect = Rect2(1056, 200, 48, 136)
 zone_require = 2
 steps = Array[Dictionary]([{
-"rise": 0.07
+"rise": 0.07,
+"z": 0
 }])
 trap_id = &"l011_s03_popup"
 
