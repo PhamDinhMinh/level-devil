@@ -6,7 +6,7 @@
    "id": "012·1",
    "title": "Rising Ledge",
    "tier": "D3",
-   "line": "R1 no floor: the gap is far wider than a jump; walking or jumping off the start ledge falls out · R2 the door ledge and its door rise 144 pt in 0.17 s when Nib's left edge is 111 pt short of it · R3 open right side: flying over the raised ledge leaves the room (death) · A1 teeth drop 132 pt out of the ceiling over x 768–1008 as Nib passes x 600: fly the band between them and the risen ledge · A2 two teeth pop on the risen ledge's front half 0.2 s after it stops: land by the door",
+   "line": "R1 no floor: the gap is far wider than a jump; walking or jumping off the start ledge falls out · R2 the door ledge and its door rise 144 pt in 0.17 s when Nib's left edge is 111 pt short of it · R3 open right side: flying over the raised ledge leaves the room (death) · A1 teeth drop 132 pt out of the ceiling over x 768–1008 once Nib is under their left end: a ceiling flyer is cut; fly the band between them and the risen ledge · A2 two teeth pop on the risen ledge's front half 0.2 s after it stops: land by the door",
    "stage": 1,
    "base": {
     "terrain": [
@@ -84,7 +84,7 @@
     },
     {
      "name": "Triggered view",
-     "cap": "2 · 3.00 s (frame 180): fired A1 CeilTeeth",
+     "cap": "2 · 3.92 s (frame 235): fired A1 CeilTeeth",
      "rm": [],
      "add": {
       "spikes": [
@@ -99,9 +99,9 @@
       ]
      },
      "nib": {
-      "p": "fall",
-      "x": 683.5,
-      "y": 284.0
+      "p": "jump",
+      "x": 861.5,
+      "y": 279.5
      }
     },
     {
@@ -171,7 +171,7 @@
       "t": "R2 Ledge"
      },
      {
-      "x": 612.0,
+      "x": 792.0,
       "y": 48.0,
       "w": 24.0,
       "h": 672.0,
@@ -193,21 +193,21 @@
     "R1 RETAINED · No floor: the gap is far wider than a jump; walking or jumping off the start ledge falls out → @terrain, Flight",
     "R2 RETAINED · The door ledge and its door rise 144 pt in 0.17 s when Nib's left edge is 111 pt short of it → Ledge, Door",
     "R3 RETAINED · Open right side: flying over the raised ledge leaves the room (death) → @stage.open_sides",
-    "A1 ADDED · Teeth drop 132 pt out of the ceiling over x 768–1008 as Nib passes x 600: fly the band between them and the risen ledge → CeilTeeth",
+    "A1 ADDED · Teeth drop 132 pt out of the ceiling over x 768–1008 once Nib is under their left end: a ceiling flyer is cut; fly the band between them and the risen ledge → CeilTeeth",
     "A2 ADDED · Two teeth pop on the risen ledge's front half 0.2 s after it stops: land by the door → LandTeeth",
-    "Fires on the solution run: A1 CeilTeeth 2.60 s → R2 Door 4.43 s → R2 Ledge 4.43 s → A2 LandTeeth 4.80 s",
+    "Fires on the solution run: A1 CeilTeeth 3.52 s → R2 Door 4.43 s → R2 Ledge 4.43 s → A2 LandTeeth 4.80 s",
     "Par 7 s · bot clear 5.67 s · deaths expected 3–8 · tier D3",
     "Wrong (must die, suite 19): walk off the start ledge",
     "Wrong (must die, suite 19): tap L once and let go: the run goes on right off the ledge",
     "Wrong (must die, suite 19): one ground jump, no flap",
-    "Wrong (must die, suite 19): fly at the ceiling over the teeth and the door",
+    "Wrong (must die, suite 19): fly along the ceiling: the teeth drop onto him",
     "Wrong (must die, suite 19): fly low at the ledge's old height",
-    "Decision: UNKNOWN (phone check §C4): does a LOW approach (below the ledge top) raise the ledge too? Draft: the trigger is a full-height x line (measured both times above it)",
-    "Decision: 012-9 (CLEAR): the old R4 'a started run turns 57 pt before the left wall' is removed with its bumper: the measured turns were L releases (012-1), no frame shows a wall turn",
-    "Decision: UNKNOWN (phone step N2): what a long L hold on the ground does at the left wall (walk into it, stop or turn). Draft: Nib walks into the wall while L is held and runs right on the release (no turn rule)",
+    "Decision: 012-8 (phone check 2026-12-17, 3 low lives): a LOW approach raises the ledge too, at the same distance (x0 ≈ 400–403 cap, also fully below the ledge's bottom); the low flyer then passed under the risen ledge and died at the right edge → the full-height x line is confirmed. Wrong route 'fly low at the ledge's old height' ends the same way (under the risen ledge, out of the room or the bottom)",
+    "Decision: 012-9 (CLEAR; 012-1 flight_ground_start and the R4 removal D7 ratified 2026-12-17): the old R4 'a started run turns 57 pt before the left wall' is removed with its bumper: the measured turns were L releases (012-1), no frame shows a wall turn",
+    "Decision: D16 (N2, phone check 2026-12-17, owner-approved 2026-12-17): a held L on the ground gives one 3 cap px (≈ 9 pt) step left, then the run goes right while L is still held (012·4 sample; no move while held) → flight_press_step 9. A left wall at Nib's height in 012·1 itself was not tried",
     "Decision: Door: entered on overlap in flight, as the reference (enter_airborne)",
-    "Decision: OWNER DECISION (open, Design Gate): the teeth finish dropping (x 600 + 0.36 s) before a ceiling flyer reaches them, so he passes ABOVE them (y < 180); with the door entered on overlap, stopping the flaps over the risen ledge then drops him into the door: A1 does not cover the top band. Wrong route kept as 'over the door' (he flies out of the room); a later trigger (teeth dropping onto a ceiling flyer) is the owner's call",
-    "Decision: Flight regime: first measured regime only (UNKNOWN second-regime cause §C1)",
+    "Decision: D3 (owner-approved 2026-12-17, option A): the first draft's teeth finished dropping (x 612 line + 0.36 s) before a ceiling flyer reached them, so he passed ABOVE them and could drop into the door. Now A1 fires when Nib's right edge reaches x 792 (his whole collider under the teeth' left end, at any height): the teeth sweep down 132 pt in 0.36 s while he moves ≈ 70 pt on, still under them, so a ceiling flyer is cut and a band flyer (head below y 192) is not. Nothing changes at frame 0 (VTC: hidden in the ceiling until they move). Wrong route 'fly along the ceiling: the teeth drop onto him' dies by them",
+    "Decision: Flight regime: first measured regime only (no bumper turn in this stage; D16 second regime is 012·2)",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l012.py: edit the spec (or its \"views\"), never this card."
    ]
   },
@@ -215,7 +215,7 @@
    "id": "012·2",
    "title": "Pillar Drop",
    "tier": "D4",
-   "line": "R1 start on a pillar; the door is below, walled in by the pillar (and our lid) until it goes · R2 b2's stub, armed at spawn, turns a rightward run (any height from B1's foot to B2's foot) and retracts · R3 the left-wall stub (under the ledge) turns him; the pillar retracts up (300 pt/s) and B3's stub arms · R4 heading right, B3 runs off the room (≈ 260 pt/s, 1.15 s) and B1's stub arms: a low flyer follows B3 out · R5 b1's stub turns him (at B1's height) and retracts · R6 back over the pillar's old place down to the door; flying over the door leaves the room · A1 teeth pop out of the lid's right face 0.3 s after the B1 turn: land on the open ledge before the lid, then run in",
+   "line": "R1 start on a pillar; the door is below, walled in by the pillar (and our lid) until it goes · R2 b2's stub, armed at spawn, turns a rightward flyer at B2's own height and retracts; after the turn the fall is capped harder (second regime, 600 pt/s) · R3 the left-wall stub (under the ledge) turns him; the pillar retracts up (300 pt/s) and B3's stub arms · R4 heading right, B3 runs off the room (≈ 260 pt/s, 1.15 s) and B1's stub arms: a low flyer follows B3 out · R5 b1's stub turns him (at B1's height) and retracts · R6 back over the pillar's old place down to the door; flying over the door leaves the room · A1 teeth pop out of the lid's right face 0.3 s after the B1 turn: land on the open ledge before the lid, then run in",
    "stage": 2,
    "base": {
     "terrain": [
@@ -385,7 +385,7 @@
      "nib": {
       "p": "jump",
       "x": 184.5,
-      "y": 437.5
+      "y": 421.5
      }
     },
     {
@@ -432,9 +432,9 @@
      },
      "nib": {
       "fl": true,
-      "p": "jump",
+      "p": "fall",
       "x": 870.0,
-      "y": 279.0
+      "y": 232.5
      }
     }
    ],
@@ -465,7 +465,7 @@
     ],
     "sol": [
      {
-      "g": "M126.5 107 L139.5 83 L152.5 72.5 L165.5 75 L178 90.5 L191 119.5 L204 162 L217 217.5 L230 286 L243 308.5 L256 284 L269 272.5 L281.5 274.5 L294.5 290 L307.5 318.5 L320.5 287 L333.5 269.5 L346.5 264.5 L359.5 273.5 L372 295 L385 294 L398 269.5 L411 258 L424 260 L437 275.5 L450 304 L463 288.5 L475.5 267.5 L488.5 259.5 L501.5 264.5 L514.5 283 L527.5 315 L540.5 284 L553.5 266 L566 261.5 L579 270 L592 292 L605 308 L618 280 L631 265.5 L644 264.5 L657 276 L669.5 301.5 L682.5 302 L695.5 277.5 L708.5 266 L721.5 268 L734.5 283.5 L747.5 312 L760 280.5 L773 263 L786 258 L799 267 L812 288.5 L825 304.5 L838 277 L851 262.5 L863.5 261 L876.5 273 L889.5 298 L902.5 298.5 L915.5 274 L928.5 263 L941.5 265 L954 280 L967 308.5 L980 293 L993 272 L1006 264 L993 269.5 L980 288 L967 319.5 L954 364.5 L941.5 423 L928.5 466.5 L915.5 438.5 L902.5 424 L889.5 422.5 L876.5 434.5 L863.5 460 L851 428.5 L838 411 L825 406.5 L812 415 L799 436.5 L786 453 L773 425 L760 410.5 L747.5 409 L734.5 421 L721.5 446.5 L708.5 446.5 L695.5 422 L682.5 411 L669.5 413 L657 428 L644 456.5 L631 441 L618 420 L605 412 L592 417.5 L579 436 L566 449.5 L553.5 422 L540.5 407 L527.5 406 L514.5 418 L501.5 443 L488.5 443.5 L475.5 419 L463 407.5 L450 409.5 L437 425 L424 453.5 L411 438 L398 417 L385 409 L372 414 L359.5 432.5 L346.5 464.5 L333.5 433.5 L320.5 415.5 L307.5 411 L294.5 419.5 L281.5 441.5 L269 457.5 L256 429.5 L243 415 L230 414 L217 426 L204 451 L191 434.5 L178 413.5 L165.5 405.5 L152.5 411 L139.5 429.5 L126.5 461.5 L113.5 430 L113.5 412.5 L126.5 407.5 L139.5 416.5 L152.5 438 L165.5 454 L178 426.5 L191 412 L204 400.5 L217 373 L230 358.5 L243 347 L256 319 L269 304.5 L281.5 293.5 L294.5 265.5 L307.5 251 L320.5 240 L333.5 212 L346.5 197.5 L359.5 196 L372 208 L385 202 L398 177.5 L411 166 L424 168 L437 183.5 L450 212 L463 196.5 L475.5 175.5 L488.5 167.5 L501.5 172.5 L514.5 191 L527.5 223 L540.5 192 L553.5 174 L566 169.5 L579 178 L592 200 L605 216 L618 188 L631 173.5 L644 172.5 L657 184 L669.5 209.5 L682.5 193 L695.5 172 L708.5 164 L721.5 169.5 L734.5 188 L747.5 219.5 L760 188.5 L773 171 L786 166 L799 175 L812 196.5 L825 212.5 L838 185 L851 170.5 L863.5 169 L876.5 181 L889.5 206 L902.5 206.5 L915.5 182 L928.5 171 L941.5 173 L954 188 L967 216.5 L980 185.5 L993 167.5 L1006 163 L993 171.5 L980 193.5 L967 228.5 L954 277 L941.5 266.5 L928.5 245.5 L915.5 237.5 L902.5 242.5 L889.5 261 L876.5 275 L863.5 247 L851 232.5 L838 231 L825 243 L812 268 L799 268.5 L786 244 L773 233 L760 235 L747.5 250 L734.5 278.5 L721.5 247.5 L708.5 229.5 L695.5 225 L682.5 233.5 L669.5 255.5 L657 271.5 L644 243.5 L631 229 L618 228 L605 240 L592 265 L579 265.5 L566 241 L553.5 229.5 L540.5 231.5 L527.5 247 L514.5 275.5 L501.5 260 L488.5 239 L475.5 231 L463 236 L450 254.5 L437 286.5 L424 255.5 L411 237.5 L398 233 L385 241.5 L372 263.5 L359.5 262 L346.5 237.5 L333.5 226.5 L320.5 228.5 L307.5 243.5 L294.5 272 L281.5 256.5 L269 235.5 L256 227.5 L243 233 L230 251.5 L217 283 L204 252 L191 234.5 L178 229.5 L165.5 238.5 L152.5 260 L139.5 295 L126.5 316 L113.5 316 L100.5 316 L87.5 316 L75 316 L62 316",
+      "g": "M126.5 107 L139.5 83 L152.5 72.5 L165.5 75 L178 90.5 L191 119.5 L204 162 L217 217.5 L230 286 L243 308.5 L256 284 L269 272.5 L281.5 274.5 L294.5 290 L307.5 318.5 L320.5 360 L333.5 329 L346.5 311 L359.5 306.5 L372 315 L385 337 L398 353 L411 325 L424 310.5 L437 309.5 L450 321 L463 346.5 L475.5 346.5 L488.5 322.5 L501.5 311 L514.5 313 L527.5 328.5 L540.5 356.5 L553.5 341.5 L566 320 L579 312.5 L592 317.5 L605 336 L618 368 L631 337 L644 319 L657 314.5 L669.5 323 L682.5 345 L695.5 361 L708.5 333 L721.5 318.5 L734.5 317 L747.5 329 L760 354.5 L773 354.5 L786 330 L799 319 L812 321 L825 336 L838 364.5 L851 333.5 L863.5 315.5 L876.5 311 L889.5 319.5 L902.5 341.5 L915.5 357.5 L928.5 330 L941.5 315.5 L954 314 L967 326 L980 351 L993 351.5 L1006 327 L993 314.5 L980 312 L967 320.5 L954 339 L941.5 368 L928.5 406.5 L915.5 446.5 L902.5 435 L889.5 415 L876.5 405.5 L863.5 406.5 L851 418 L838 440 L825 439.5 L812 417 L799 405 L786 403.5 L773 412.5 L760 431.5 L747.5 461.5 L734.5 433.5 L721.5 416.5 L708.5 409.5 L695.5 413 L682.5 427.5 L669.5 452 L657 438 L644 418 L631 408.5 L618 409.5 L605 421 L592 443 L579 442.5 L566 420 L553.5 408 L540.5 406.5 L527.5 415 L514.5 434.5 L501.5 448 L488.5 423 L475.5 408 L463 404 L450 410 L437 427 L424 454 L411 426.5 L398 409 L385 402 L372 406 L359.5 420 L346.5 444.5 L333.5 445.5 L320.5 423 L307.5 411 L294.5 409.5 L281.5 418 L269 437.5 L256 451 L243 425.5 L230 411 L217 407 L204 413 L191 430 L178 457 L165.5 429 L152.5 412 L139.5 405 L126.5 408.5 L113.5 423 L113.5 447.5 L126.5 433.5 L139.5 413.5 L152.5 404 L165.5 405 L178 416.5 L191 388.5 L204 371.5 L217 364.5 L230 337 L243 319.5 L256 313 L269 285 L281.5 268 L294.5 261 L307.5 233.5 L320.5 216 L333.5 209.5 L346.5 213 L359.5 193.5 L372 174 L385 164.5 L398 165.5 L411 177 L424 198.5 L437 198.5 L450 176 L463 164 L475.5 162.5 L488.5 171 L501.5 190.5 L514.5 204 L527.5 178.5 L540.5 164 L553.5 160 L566 166 L579 183 L592 210 L605 182 L618 165 L631 158 L644 161.5 L657 176 L669.5 200.5 L682.5 186.5 L695.5 166.5 L708.5 157 L721.5 158 L734.5 169.5 L747.5 191.5 L760 206.5 L773 181.5 L786 167 L799 162.5 L812 169 L825 185.5 L838 213 L851 185 L863.5 168 L876.5 161 L889.5 164.5 L902.5 178.5 L915.5 203 L928.5 189 L941.5 169.5 L954 160 L967 161 L980 172.5 L993 194 L1006 194 L993 171.5 L980 159.5 L967 158 L954 166.5 L941.5 186 L928.5 215.5 L915.5 254.5 L902.5 242.5 L889.5 223 L876.5 213.5 L863.5 214.5 L851 226 L838 247.5 L825 247.5 L812 225 L799 213 L786 211.5 L773 220 L760 239.5 L747.5 269 L734.5 241.5 L721.5 224 L708.5 217.5 L695.5 221 L682.5 235 L669.5 259.5 L657 245.5 L644 225.5 L631 216.5 L618 217.5 L605 228.5 L592 250.5 L579 250.5 L566 228 L553.5 216 L540.5 214 L527.5 223 L514.5 242.5 L501.5 256 L488.5 230.5 L475.5 216 L463 212 L450 218 L437 234.5 L424 262 L411 234 L398 217 L385 210 L372 213.5 L359.5 227.5 L346.5 252 L333.5 253 L320.5 230.5 L307.5 218.5 L294.5 217 L281.5 226 L269 245 L256 258.5 L243 231 L230 206 L217 191 L204 187 L191 193 L178 210 L165.5 237 L152.5 274 L139.5 314 L126.5 316 L113.5 316 L100.5 316 L87.5 316 L75 316 L62 316",
       "t": "solution (bot, 19.05 s)",
       "lx": 100.0,
       "ly": 64
@@ -487,7 +487,7 @@
    "notes": [
     "Why harder: The same three-stub loop; the door is a landing (not an overlap) under a lid whose face grows teeth.",
     "R1 RETAINED · Start on a pillar; the door is below, walled in by the pillar (and our lid) until it goes → @terrain, @spawn, Pillar, Flight",
-    "R2 RETAINED · B2's stub, armed at spawn, turns a rightward run (any height from B1's foot to B2's foot) and retracts → B2Stub, B2Turn",
+    "R2 RETAINED · B2's stub, armed at spawn, turns a rightward flyer at B2's own height and retracts; after the turn the fall is capped harder (second regime, 600 pt/s) → B2Stub, B2Turn, Flight",
     "R3 RETAINED · The left-wall stub (under the ledge) turns him; the pillar retracts up (300 pt/s) and B3's stub arms → WallTurn, Pillar, B3Stub",
     "R4 RETAINED · Heading right, B3 runs off the room (≈ 260 pt/s, 1.15 s) and B1's stub arms: a low flyer follows B3 out → B3, B3Stub, B3Turn, B1Stub",
     "R5 RETAINED · B1's stub turns him (at B1's height) and retracts → B1Turn, B1Stub",
@@ -497,13 +497,16 @@
     "Par 21 s · bot clear 19.05 s · deaths expected 3–7 · tier D4",
     "Wrong (must die, suite 19): walk off the pillar",
     "Wrong (must die, suite 19): tap L on the pillar and let go: the run goes on right off it",
+    "Wrong (must die, suite 19): fly in above B2 (between B1 and B2): the stub only turns at B2's height, out of the room",
     "Wrong (must die, suite 19): fly left over the pillar before it goes",
     "Wrong (must die, suite 19): stay low after the wall turn: follow B3 out",
     "Wrong (must die, suite 19): fly over the lid and the door",
     "Wrong (must die, suite 19): come in high: the lid's teeth",
-    "Decision: Design: a terrain lid over the door (ours, harmless): the door is reached only from the right once the pillar is gone (§B S2). It was added when our pre-flap walk was free; with the ground start (012-1) a ground L / R press already starts the run, so the lid now only closes a held-L walk-in",
+    "Decision: Design: a terrain lid over the door (ours, harmless) — re-justified for D16: the old held-L walk-in basis is gone (a ground press now steps 9 pt and the run goes on). The lid stays as the reference R1 'door walled in by the pillar' made solid from above, so the door is a landing under it, reached only from the right once the pillar is gone (§B S2); it also carries A1's teeth",
     "Decision: Design: a pillar that comes back down to leave a 96 pt slot (first idea for A1) cannot be flown (a flap always rises 54 pt) → A1 is the lid's tooth column instead",
-    "Decision: B2's turn band (B1's foot to B2's foot) follows the measured turn heights y 73–143 cap (§B S2 step 2)",
+    "Decision: D16 (owner-approved 2026-12-17): B2's stub turns only a flyer at B2's own height (feet 330–396); the old band (B1's foot to B2's foot, from y 73–143 cap) mixed B1 and B2 turns (§B S2 step 2 note). A flyer between B1 and B2 is not turned and leaves the room (wrong route)",
+    "Decision: 012-5 / D16 (owner-approved 2026-12-17): after the B2 turn the flight switches to the second regime (gravity 2350, flap −494, fall cap 7 cap px/frame = 600 pt/s, §A4); bot taps re-planned on it",
+    "Decision: 012-7 resolved (owner 2026-12-17): the ground L / R press gives one 9 pt step, then the auto-run continues (flight_press_step)",
     "Decision: UNKNOWN (phone check §C2): the turnaround's true shape (punch or margin); draft = 27 pt margin",
     "Decision: Door: entered on overlap in flight, as the reference (enter_airborne)",
     "Decision: Pillar: up 288 pt at 300 pt/s into the ceiling, then hidden (no collision box left outside the room)",
@@ -514,7 +517,7 @@
    "id": "012·3",
    "title": "Closing Spikes",
    "tier": "D5",
-   "line": "R1 spike rows above and below; Nib starts on a block by the door, the run starts to the left · R2 the block shrinks to a pedestal under the door once Nib takes off (1.45 s, not while he stands) · R3 the stub at the left edge turns him (open sides: under or over it leaves the room) · R4 that turn starts both rows closing at 18.6 pt/s each (full close ≈ 14 s); the rows are the edges of terrain slabs that grow with them · R5 6.9 s after the turn the door and its pedestal slide 48 pt right in 1.47 s · R6 after the turn the run slows to ≈ 71 pt/s within ≈ 4 s (approximated in two steps) · A1 walking toward the door before take-off pops a tooth between Nib and the door · A2 the pedestal thins from 48 to 36 pt as it slides: a shorter landing",
+   "line": "R1 spike rows above and below; Nib starts on a block by the door, the run starts to the left · R2 the block shrinks to a pedestal under the door on Nib's first move (a ground walk or the take-off; 1.45 s), not while he stands · R3 the stub at the left edge turns him (open sides: under or over it leaves the room) · R4 that turn starts both rows closing at 18.6 pt/s each (full close ≈ 14 s); the rows are the edges of terrain slabs that grow with them · R5 6.9 s after the turn the door and its pedestal slide 48 pt right in 1.47 s · R6 after the turn the run slows to ≈ 71 pt/s within ≈ 4 s (approximated in two steps) · A1 on the way back two teeth drop 240 pt out of the ceiling over x 600–648 once Nib passes x 456: dip under them (head below y 332), then climb back to the door · A2 the pedestal thins from 48 to 36 pt as it slides: a shorter landing",
    "stage": 3,
    "base": {
     "terrain": [
@@ -629,7 +632,7 @@
     },
     {
      "name": "Triggered view",
-     "cap": "2 · 7.68 s (frame 461): fired R2/R5/A2 Block, R1/R4 CeilRow, R1/R4 FloorRow, R4 CeilSlab, R4 FloorSlab, R3 StubTurn, R6 Slow1",
+     "cap": "2 · 7.33 s (frame 440): fired R2/R5/A2 Block, R1/R4 CeilRow, R1/R4 FloorRow, R4 CeilSlab, R4 FloorSlab, R3 StubTurn, A1 CeilSpur, R6 Slow1",
      "rm": [
       "spc910e3",
       "spf0e8cc",
@@ -643,21 +646,21 @@
         "x": 0.0,
         "y": 0.0,
         "w": 1296.0,
-        "h": 134.2,
+        "h": 127.7,
         "top": true,
         "bot": false,
         "n": "CeilSlab",
-        "k": "te311c0b"
+        "k": "te989f26"
        },
        {
         "x": 0.0,
-        "y": 588.8,
+        "y": 595.3,
         "w": 1296.0,
-        "h": 131.2,
+        "h": 124.7,
         "top": true,
         "bot": false,
         "n": "FloorSlab",
-        "k": "te981588"
+        "k": "te2e91d9"
        },
        {
         "x": 1056.0,
@@ -673,26 +676,34 @@
       "spikes": [
        {
         "d": "d",
-        "k": "spc500b5",
+        "k": "spf539da",
         "n": 54,
         "x": 0.0,
-        "y": 134.0,
+        "y": 128.0,
         "nm": "CeilRow"
        },
        {
+        "d": "d",
+        "k": "sp038ccb",
+        "n": 2,
+        "x": 600.0,
+        "y": 319.0,
+        "nm": "CeilSpur"
+       },
+       {
         "d": "u",
-        "k": "sp8f2efc",
+        "k": "sp6e8c0f",
         "n": 54,
         "x": 0.0,
-        "y": 574.0,
+        "y": 580.0,
         "nm": "FloorRow"
        }
       ]
      },
      "nib": {
       "p": "jump",
-      "x": 571.0,
-      "y": 336.5
+      "x": 525.5,
+      "y": 412.5
      }
     },
     {
@@ -749,6 +760,14 @@
         "nm": "CeilRow"
        },
        {
+        "d": "d",
+        "k": "sp230d9b",
+        "n": 2,
+        "x": 600.0,
+        "y": 324.0,
+        "nm": "CeilSpur"
+       },
+       {
         "d": "u",
         "k": "sp64f639",
         "n": 54,
@@ -771,7 +790,7 @@
      "nib": {
       "p": "jump",
       "x": 963.5,
-      "y": 320.5
+      "y": 314.0
      }
     }
    ],
@@ -793,16 +812,16 @@
       "t": "R2/R5/A2 Block"
      },
      {
-      "x": 1020.0,
-      "y": 348.0,
-      "w": 60.0,
-      "h": 36.0,
-      "t": "A1 WalkTeeth"
+      "x": 456.0,
+      "y": 48.0,
+      "w": 24.0,
+      "h": 672.0,
+      "t": "A1 CeilSpur"
      }
     ],
     "sol": [
      {
-      "g": "M1025.5 347 L1012.5 323 L999.5 312.5 L986.5 315 L974 330.5 L961 326 L948 302 L935 290.5 L922 292.5 L909 308 L896 336 L883 321 L870.5 299.5 L857.5 292 L844.5 297 L831.5 315.5 L818.5 347.5 L805.5 316.5 L792.5 298.5 L780 294 L767 302.5 L754 324.5 L741 323 L728 298.5 L715 287.5 L702 289.5 L689 304.5 L676.5 333 L663.5 317.5 L650.5 296.5 L637.5 288.5 L624.5 294 L611.5 312.5 L598.5 344 L586 313 L573 295 L560 290.5 L547 299 L534 321 L521 337 L508 309.5 L495 295 L482.5 293.5 L469.5 305.5 L456.5 330.5 L443.5 331 L430.5 306.5 L417.5 295 L404.5 297 L392 312.5 L379 341 L366 310 L353 292 L340 287.5 L327 296 L314 318 L301 334 L288.5 306 L275.5 291.5 L262.5 290 L249.5 302 L236.5 327.5 L223.5 327.5 L210.5 303 L198 292 L185 294 L172 309 L159 337.5 L146 322.5 L133 301 L120 293 L107 298.5 L94.5 317 L81.5 349 L75 317.5 L88 300 L101 295 L113.5 304 L126.5 325.5 L139.5 342 L152.5 314 L165.5 299.5 L178.5 298 L191.5 310 L204 335 L217 335.5 L230 311 L243 300 L256 302 L269 317 L282 345.5 L295 330 L307.5 309 L320.5 301 L333.5 306.5 L346.5 325 L359.5 338.5 L372.5 311 L385.5 296 L398 295 L411 307 L424 332 L437 332.5 L450 308 L463 296.5 L476 298.5 L489 314 L501.5 342.5 L514.5 327 L525.5 306 L534 298 L543 303 L551.5 321.5 L560 353.5 L569 322.5 L577.5 304.5 L586 300 L595 308.5 L603.5 330.5 L612 329 L621 304.5 L629.5 293.5 L638 295.5 L647 310.5 L655.5 339 L664 323.5 L673 302.5 L681.5 294.5 L690 300 L699 318.5 L707.5 350.5 L716 319 L721 301.5 L730.5 305.5 L735 327 L740 343 L744.5 315.5 L749 301 L758.5 311.5 L763.5 336.5 L773 312.5 L777.5 301.5 L787 318.5 L792 347 L796.5 316 L801.5 298 L811 302 L815.5 324 L820 340 L825 312 L829.5 297.5 L839 308 L844 333.5 L853.5 309.5 L858 298 L867.5 315.5 L872.5 344 L877 328.5 L882 307 L886.5 299.5 L896 323 L900.5 355 L905.5 324 L910 306 L919.5 310 L924.5 332 L934 306 L938.5 295 L948 312 L953 340.5 L957.5 325 L962 304 L967 296 L971.5 301.5 L976.5 320 L981 351.5 L986 320.5 L990.5 302.5 L1000 306.5 L1005 328.5 L1009.5 344.5 L1014.5 317 L1019 302.5 L1028.5 313 L1033 338 L1038 322 L1042.5 300.5 L1047.5 293 L1057 316.5 L1061.5 348.5 L1066.5 317.5 L1071 299.5 L1080.5 303.5 L1085.5 325.5 L1090 341.5 L1095 313.5 L1099.5 299 L1109 309.5 L1113.5 335",
+      "g": "M1025.5 347 L1012.5 323 L999.5 312.5 L986.5 315 L974 330.5 L961 326 L948 302 L935 290.5 L922 292.5 L909 308 L896 336 L883 321 L870.5 299.5 L857.5 292 L844.5 297 L831.5 315.5 L818.5 347.5 L805.5 316.5 L792.5 298.5 L780 294 L767 302.5 L754 324.5 L741 323 L728 298.5 L715 287.5 L702 289.5 L689 304.5 L676.5 333 L663.5 317.5 L650.5 296.5 L637.5 288.5 L624.5 294 L611.5 312.5 L598.5 344 L586 313 L573 295 L560 290.5 L547 299 L534 321 L521 337 L508 309.5 L495 295 L482.5 293.5 L469.5 305.5 L456.5 330.5 L443.5 331 L430.5 306.5 L417.5 295 L404.5 297 L392 312.5 L379 341 L366 310 L353 292 L340 287.5 L327 296 L314 318 L301 334 L288.5 306 L275.5 291.5 L262.5 290 L249.5 302 L236.5 327.5 L223.5 327.5 L210.5 303 L198 292 L185 294 L172 309 L159 337.5 L146 322.5 L133 301 L120 293 L107 298.5 L94.5 317 L81.5 349 L75 317.5 L88 300 L101 295 L113.5 304 L126.5 325.5 L139.5 342 L152.5 314 L165.5 299.5 L178.5 298 L191.5 310 L204 335 L217 335.5 L230 311 L243 300 L256 302 L269 317 L282 345.5 L295 314.5 L307.5 296.5 L320.5 292 L333.5 300.5 L346.5 322.5 L359.5 338.5 L372.5 311 L385.5 296 L398 295 L411 307 L424 332 L437 332.5 L450 308 L463 296.5 L476 298.5 L489 314 L501.5 342.5 L514.5 384 L525.5 392.5 L534 368 L543 357 L551.5 359 L560 374 L569 402.5 L577.5 387.5 L586 366 L595 358 L603.5 363.5 L612 382 L621 414 L629.5 383 L638 365 L647 360.5 L655.5 369 L664 375 L673 347 L681.5 332.5 L699 343.5 L707.5 324 L716 302.5 L721 294.5 L725.5 300 L730.5 318.5 L735 350.5 L740 319 L744.5 301.5 L754 305.5 L758.5 327 L763.5 343.5 L768 315.5 L773 301 L782.5 311.5 L787 336.5 L792 320.5 L796.5 299.5 L801.5 291.5 L811 315.5 L815.5 347 L820 316 L825 298 L834.5 302 L839 324 L844 340 L848.5 312 L853.5 297.5 L863 308.5 L867.5 333.5 L877 309.5 L882 298 L891 315.5 L896 344 L900.5 328.5 L905.5 307.5 L910 299.5 L915 304.5 L919.5 323 L924.5 337 L929 309 L934 294.5 L943.5 305 L948 330 L957.5 306 L962 295 L971.5 312 L976.5 340.5 L981 325 L986 304 L990.5 296 L995.5 301.5 L1000 320 L1005 352 L1009.5 320.5 L1014.5 303 L1024 307 L1028.5 328.5 L1033 344.5 L1038 317 L1042.5 302.5 L1052 313 L1057 338 L1061.5 322 L1066.5 301 L1071 293 L1076 298 L1080.5 316.5 L1085.5 348.5 L1090 317.5 L1095 299.5 L1104 303.5 L1109 325.5 L1113.5 341.5",
       "t": "solution (bot, 14.72 s)",
       "lx": 1012.0,
       "ly": 274.0
@@ -827,24 +846,28 @@
     ]
    },
    "notes": [
-    "Why harder: Same closing room, slide and slowdown; the early walk-in kills and the moved pedestal is thinner.",
+    "Why harder: Same closing room, slide and slowdown; the way back dips under a ceiling spur and the moved pedestal is thinner.",
     "R1 RETAINED · Spike rows above and below; Nib starts on a block by the door, the run starts to the left → CeilRow, FloorRow, Flight",
-    "R2 RETAINED · The block shrinks to a pedestal under the door once Nib takes off (1.45 s, not while he stands) → Block",
+    "R2 RETAINED · The block shrinks to a pedestal under the door on Nib's first move (a ground walk or the take-off; 1.45 s), not while he stands → Block",
     "R3 RETAINED · The stub at the left edge turns him (open sides: under or over it leaves the room) → StubTurn, @stage.open_sides",
     "R4 RETAINED · That turn starts both rows closing at 18.6 pt/s each (full close ≈ 14 s); the rows are the edges of terrain slabs that grow with them → CeilRow, FloorRow, CeilSlab, FloorSlab",
     "R5 RETAINED · 6.9 s after the turn the door and its pedestal slide 48 pt right in 1.47 s → Door, Block",
     "R6 RETAINED · After the turn the run slows to ≈ 71 pt/s within ≈ 4 s (approximated in two steps) → Slow1, Slow2",
-    "A1 ADDED · Walking toward the door before take-off pops a tooth between Nib and the door → WalkTeeth",
+    "A1 ADDED · On the way back two teeth drop 240 pt out of the ceiling over x 600–648 once Nib passes x 456: dip under them (head below y 332), then climb back to the door → CeilSpur",
     "A2 ADDED · The pedestal thins from 48 to 36 pt as it slides: a shorter landing → Block",
-    "Fires on the solution run: R2/R5/A2 Block 0.05 s → R1/R4 CeilRow 4.98 s → R1/R4 FloorRow 4.98 s → R4 CeilSlab 4.98 s → R4 FloorSlab 4.98 s → R3 StubTurn 4.98 s → R6 Slow1 7.28 s → R6 Slow2 8.78 s → R5 Door 11.88 s",
+    "Fires on the solution run: R2/R5/A2 Block 0.05 s → R1/R4 CeilRow 4.98 s → R1/R4 FloorRow 4.98 s → R4 CeilSlab 4.98 s → R4 FloorSlab 4.98 s → R3 StubTurn 4.98 s → A1 CeilSpur 6.93 s → R6 Slow1 7.28 s → R6 Slow2 8.78 s → R5 Door 11.88 s",
     "Par 16 s · bot clear 14.72 s · deaths expected 2–5 · tier D5",
-    "Wrong (must die, suite 19): walk right into the door",
+    "Wrong (must die, suite 19): press R on the block: the run starts left (no step), the block shrinks, off its edge",
+    "Wrong (must die, suite 19): come back at the take-off height: the ceiling spur",
     "Wrong (must die, suite 19): fly under the stub",
     "Wrong (must die, suite 19): come back low",
     "Wrong (must die, suite 19): come back high",
-    "Decision: UNKNOWN (phone check §C5): is the door enterable BEFORE the stub turn? Our run is forced left at take-off and A1 kills an early walk; no other route reaches the door before the turn",
+    "Decision: UNKNOWN (deferred, owner-approved 2026-12-17) 012-11: is the door enterable BEFORE the stub turn? Hardest reading kept: no route reaches the door before the turn (an R press runs left at once)",
+    "Decision: D16 (owner-approved 2026-12-17): a ground L / R press starts the run left with no step (phone check: a held R moved Nib left from the first frame) → flight_press_step 0 here",
+    "Decision: D16 / C3 (phone check c04@22.85–22.92): the block starts shrinking on the first ground walk, not only after take-off → its zone fires on any leftward move inside it (zone_dir −1); wrong route 'press R on the block' fires it",
+    "Decision: D16: the old A1 WalkTeeth (a tooth for a rightward walk into the door) is removed: with the reference controls no right walk exists, so it could never fire. Replaced by A1 CeilSpur (real challenge on the way back): two ceiling teeth drop 240 pt (0.4 s, 0.06 s rise) when Nib passes x 456 heading right, ≈ 1 s before he reaches them; a flyer at the take-off height (head ≈ 280–340) is cut, the solution dips to feet 378–434 under them (window: feet ≥ 370), then climbs back to the door. Hidden in the ceiling until it moves (VTC)",
     "Decision: UNKNOWN (phone check §C5): the slowdown's mechanism (measured 68 → 25 cap/s in 3–4 s): two steps (130 pt/s at +2.3 s, 71 pt/s at +3.8 s) fitted to the owner's 6.9 s / 9.4 s positions; flaps unchanged",
-    "Decision: 012-13 (CLEAR, look only): the rows are slab edges (own2@305.5, 328.0) → two terrain-look slabs grow with them (same 264 pt in 14.19 s, linear; look only: solid = false, the teeth in front always kill first, so no collision is needed and the static checks see the room unchanged)",
+    "Decision: 012-13 (CLEAR, look only, D7 ratified 2026-12-17): the rows are slab edges (own2@305.5, 328.0) → two terrain-look slabs grow with them (same 264 pt in 14.19 s, linear; look only: solid = false, the teeth in front always kill first, so no collision is needed and the static checks see the room unchanged)",
     "Decision: Stub turn margin 13 pt (measured 0–9 cap from the tip)",
     "Decision: A terrain floor under the floor row (y 639): the row rises off a surface; the room is unchanged",
     "Decision: Door: entered on overlap in flight, as the reference (enter_airborne)",
@@ -1283,7 +1306,8 @@
     "Wrong (must die, suite 19): push P7's left face after the door goes",
     "Wrong (must die, suite 19): push P6's toothed face on the way back",
     "Wrong (must die, suite 19): one ground jump, no flap",
-    "Decision: UNKNOWN (phone check §C6): the wrap trigger is an x line 24 pt before P6 (touching P6 unproven)",
+    "Decision: UNKNOWN (deferred, owner-approved 2026-12-17) 012-14: the wrap trigger is an x line 24 pt before P6 (touching P6 unproven); hardest reading kept",
+    "Decision: D9 (owner-approved 2026-12-17): the wrap drawn as a dip and the fixed bot tap schedules are accepted engine approximations",
     "Decision: Spawn by the wall (x 24): the door's landing spot (x 84) is ≥ 2 tiles away (validator EXIT_TOO_CLOSE)",
     "Decision: Visual: the door's wrap (out of the right edge, in from the left) is drawn as a dip below the room (moving_exit has no wrap path); same 0.34 s",
     "Decision: Start ledge 120 pt wide, door 84: landing window ≈ 0.3 s like the reference's ledge",
@@ -1698,10 +1722,10 @@
     "Wrong (must die, suite 19): fly on at R1's height after its slide (its stub is in: no turn, out of the room)",
     "Wrong (must die, suite 19): follow R1's lure at the end",
     "Decision: Door condition (§B S5, established): the cover opens on the ceiling-stub turn at the end of the chain",
-    "Decision: ENGINE GAP: a turn from BELOW (ceiling stub) is not a bumper case → the ceiling stub's bumper reaches 29 pt under it (v_margin, 10 cap) and turns Nib while he overlaps it horizontally: same place and moment as measured",
-    "Decision: UNKNOWN (phone check §C7): R1's slide-up is an x line here (Nib's right edge 283 pt short, upper half) and R1's run-out a 3.4 s timer from the L1 turn (both seen once: x line or time?)",
-    "Decision: UNKNOWN (phone check §C7): can the door open without the chain (ceiling stub reached otherwise)? Here the ceiling stub only exists after the chain",
-    "Decision: 012-17 (CLEAR): R1's stub retracts two frames into the slide-up (own2@513.445) and is re-armed with the L1 turn (520.277): R1 turns nobody in between, so a flyer at R1's height leaves the room",
+    "Decision: ENGINE GAP (D9, owner-approved 2026-12-17): a turn from BELOW (ceiling stub) is not a bumper case → the ceiling stub's bumper reaches 29 pt under it (v_margin, 10 cap) and turns Nib while he overlaps it horizontally: same place and moment as measured",
+    "Decision: 012-15 (owner 2026-12-17: not performable): R1's slide-up is an x line here (Nib's right edge 283 pt short, upper half) and R1's run-out a 3.4 s timer from the L1 turn; the run speed is fixed, so x and time cannot be told apart in play: kept as is",
+    "Decision: UNKNOWN (deferred, owner-approved 2026-12-17) 012-16: can the door open without the chain (ceiling stub reached otherwise)? Hardest reading kept: the ceiling stub only exists after the chain",
+    "Decision: 012-17 (CLEAR, D7 ratified 2026-12-17): R1's stub retracts two frames into the slide-up (own2@513.445) and is re-armed with the L1 turn (520.277): R1 turns nobody in between, so a flyer at R1's height leaves the room",
     "Decision: Door: entered on overlap in flight, as the reference (enter_airborne)",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l012.py: edit the spec (or its \"views\"), never this card."
    ]
