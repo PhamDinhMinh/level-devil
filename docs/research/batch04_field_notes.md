@@ -28,3 +28,13 @@ or Back). One entry per event: time, level · stage, what happened, who cleared,
 | 14:40 | 17 · 4→5 | TikTok interstitial X, AD-FREE offer X | – | snaps/l17s5_layout.png |
 | 14:41–14:48 | 17 · 5 | ball stepping stones over spikes, hop chain on apex syncs; 5 deaths; "Skip >>" shown, never used | Claude | l17s5_a1…a8 |
 | 14:49 | 17 → map | Paper.io playable ad: its >> skip, end card X; outro (devil eyes); Part 2 map: door 1 done, arrow on door 2 (= L18), counter 621 | – | snaps/l17_after*.png, l17_map.png |
+| 14:52–14:56 | 18 · 1 | Part 2 door 2; pillar feet are pushable blocks that sink into the spike pits; sinking floor at pit 2; 3 deaths | Claude | l18s1_a1…a4 |
+| 14:57–15:01 | 18 · 2 | pushable bump, stopper + push-back with a slot, chaser block; 2 deaths | Claude | l18s2_a1…a5 |
+| 15:02–15:10 | 18 · 3 | low-friction pushable pieces, climb, bar that shrinks off its stub; 2 deaths, not cleared | – | l18s3_a1…a12 |
+| 15:10–15:14 | 18 · 3→4 | **Incident**: Paper.io playable ad and AD-FREE offer after a12; two runs reported "player not ready"; once the offer was closed with its X the game was on S4 without an S3 clear. Suspected cause: qaplay's caption-less retry tap (800, 450) landing on an ad drawn inside the game's activity. No Skip / rewarded ad used knowingly. The tap was disabled at once, later re-enabled only with the game's own control outlines visible | – | snaps/l18_ad*.png, l18s3_now*.png |
+| 15:14–15:33 | 18 · 4 | pushable nubs, spike floor + islands on the drop, runaway door to the right ledge, ledge retracts, islands sink; 7 deaths; "Skip >>" shown, never used | Claude | l18s4_a1…a14 |
+| 15:33 | 18 · 4→5 | TikTok Block Blast ad: its >> skip (twice, it moved), end card, then its X | – | – |
+| 15:35–15:59 | 18 · 5 | runaway block down a zig-zag, saw wall through walls, low corridor, teleport stamp back to the start; 7 deaths (+ deaths from the saw wall between runs) | Claude | l18s5_a1…a14 |
+| 15:59–16:04 | 18 → map | AppLovin playable ad with no close control for 7+ min; Back ×6 ignored; relaunching the activity only reloaded the ad. **The game was force-stopped and relaunched from the launcher** (no data reset); it opened on the Part 1 map with L18 saved as complete. Part 2 map counter 650 | – | – |
+| 16:05–16:15 | 18 replay | L18 replayed from the Part 2 map for a genuine S3 clear: S1 and S2 with the known scripts (0 deaths); S3 3 deaths, then **cleared** (stub landing clear of the bar, onto the bar, door ledge); TikTok X after S2 | Claude | l18r_s1, l18r_s2, l18s3_a13…a16 |
+| 16:15–16:17 | 18 replay → map | Block Blast ad (>> ×2, X), AD-FREE offer X; pause → exit to the map (S4–S5 already cleared in the first pass); counter 653, arrow on door 3 (= L19) | – | snaps/l18r_*.png |

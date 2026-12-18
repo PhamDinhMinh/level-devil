@@ -116,6 +116,18 @@ def retry_screen_without_caption(raw, w, hud=(183, 24, 140, 58), offer=(692, 521
     return True
 
 
+def game_controls_drawn(raw, w, spots=((300, 618), (530, 618), (1290, 684)), rows=6):
+    """The game's own on-screen controls (left / right / jump outlines, orange 254,184,84) are drawn
+    at these exact spots, 6 px thick. An ad drawn over or inside the game's activity hides them."""
+    for x, y in spots:
+        for dy in range(rows):
+            o = 16 + ((y + dy) * w + x) * 4
+            r, g, b = raw[o], raw[o + 1], raw[o + 2]
+            if not (r > 240 and 165 < g < 205 and 60 < b < 110):
+                return False
+    return True
+
+
 def wait_ready(box, timeout=12.0, dark=60, settle=0.4, retry_tap=None):
     """Polls full screenshots until near-black pixels (the player) show inside box (x,y,w,h) in two
     consecutive shots at the same place: the respawn / transition is over. Returns seconds waited."""
@@ -141,7 +153,14 @@ def wait_ready(box, timeout=12.0, dark=60, settle=0.4, retry_tap=None):
         if retry_tap and not here and time.time() - tapped > 2.0 and time.time() - t > 1.0:
             # Only ever tap the game itself: an ad activity on top must never receive a tap
             # (2026-12-11: blind taps over a full-screen ad were followed by a stage skip).
-            if game_in_front() and (retry_text_visible(raw, w) or retry_screen_without_caption(raw, w)):
+            # Caption-less death screens (reference Part 2) sometimes restart by themselves (≈ 2.6 s)
+            # and sometimes wait for a tap (L18 S4 a3). A flat HUD box alone is also what an ad drawn
+            # inside the game's activity looks like (2026-12-18, L18 S3: such a tap is the suspected
+            # cause of the stage being passed without a clear), so the caption-less tap also needs the
+            # game's own control outlines at their exact spots, which no ad shows.
+            caption_less = (retry_screen_without_caption(raw, w) and game_controls_drawn(raw, w)
+                            and time.time() - t > 3.5)
+            if game_in_front() and (retry_text_visible(raw, w) or caption_less):
                 adb("shell", "input tap %d %d" % tuple(retry_tap))   # "TAP TO RETRY" after a death
             tapped = time.time()
         time.sleep(0.15)
