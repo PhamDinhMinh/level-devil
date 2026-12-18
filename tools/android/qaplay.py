@@ -9,6 +9,9 @@ timing accuracy, outcome and failure cause, so timing can be tuned from evidence
   python3 -I tools/android/qaplay.py run  NAME  @script.txt                     [opts]
   python3 -I tools/android/qaplay.py run  NAME  "tdown 0 540 654|wait 0.3|ttap 1292 654|wait 0.3|tup 0"
                                               real multi-touch (pointer ids, screen px); see QaPlay.java
+  closed-loop steps (on the phone, from live frames): sync X0 X1 Y RMIN RMAX [TIMEOUT] waits for a pixel with
+  RMIN <= red <= RMAX on row Y; free X0 X1 Y1[,Y2..] RMIN RMAX [TIMEOUT] waits until none of the rows has one
+  (a lane clear of falling hazards); later steps are timed from the matching frame (see QaPlay.java)
   python3 -I tools/android/qaplay.py sheet NAME [--from MS] [--to MS] [--step MS] [--cols N]
                                               [--crop X,Y,W,H] [--zoom N]
   python3 -I tools/android/qaplay.py track NAME [--crop X,Y,W,H] [--every MS]
@@ -89,6 +92,30 @@ def retry_text_visible(raw, w, box=(680, 105, 240, 35)):
     return hits > 20
 
 
+def retry_screen_without_caption(raw, w, hud=(183, 24, 140, 58), offer=(692, 521, 218, 79)):
+    """Themes with no 'TAP TO RETRY' caption (reference Part 2, green): after a death the HUD pause /
+    restart buttons are gone, so the HUD box is one flat colour. Never true while the in-game
+    'AD-FREE!' offer is up: its yellow purchase button (offer box) must never get a tap."""
+    cols = set()
+    x0, y0, bw, bh = hud
+    for y in range(y0, y0 + bh, 3):
+        o = 16 + (y * w + x0) * 4
+        row = raw[o:o + bw * 4]
+        for x in range(0, bw, 3):
+            cols.add(bytes(row[x * 4:x * 4 + 3]))
+    if len(cols) > 2:
+        return False
+    x0, y0, bw, bh = offer
+    for y in range(y0, y0 + bh, 3):
+        o = 16 + (y * w + x0) * 4
+        row = raw[o:o + bw * 4]
+        for x in range(0, bw, 3):
+            r, g, b = row[x * 4], row[x * 4 + 1], row[x * 4 + 2]
+            if r > 230 and g > 230 and b < 140:
+                return False
+    return True
+
+
 def wait_ready(box, timeout=12.0, dark=60, settle=0.4, retry_tap=None):
     """Polls full screenshots until near-black pixels (the player) show inside box (x,y,w,h) in two
     consecutive shots at the same place: the respawn / transition is over. Returns seconds waited."""
@@ -114,7 +141,7 @@ def wait_ready(box, timeout=12.0, dark=60, settle=0.4, retry_tap=None):
         if retry_tap and not here and time.time() - tapped > 2.0 and time.time() - t > 1.0:
             # Only ever tap the game itself: an ad activity on top must never receive a tap
             # (2026-12-11: blind taps over a full-screen ad were followed by a stage skip).
-            if game_in_front() and retry_text_visible(raw, w):
+            if game_in_front() and (retry_text_visible(raw, w) or retry_screen_without_caption(raw, w)):
                 adb("shell", "input tap %d %d" % tuple(retry_tap))   # "TAP TO RETRY" after a death
             tapped = time.time()
         time.sleep(0.15)

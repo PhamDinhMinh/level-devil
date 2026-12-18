@@ -54,6 +54,9 @@ import java.util.TreeSet;
  *         captured frame shows a pixel with RMIN <= red <= RMAX on screen row Y between X0 and X1 (full-screen
  *         px), then time every later step from that frame's timestamp, like a player reacting to what he
  *         sees. Logs "SYNC <frame_ns> <x>" or "SYNC TIMEOUT" (then continues on the clock).
+ *         free X0 X1 Y1[,Y2..] RMIN RMAX [TIMEOUT]   the reverse: wait until a captured frame shows NO pixel with
+ *         RMIN <= red <= RMAX on any of the rows Y1, Y2.. between X0 and X1 (a lane clear of falling hazards),
+ *         then time later steps from that frame. Logs "FREE <frame_ns>" or "FREE TIMEOUT".
  * Keys: right left up down space enter esc a d w s z x
  */
 public final class QaPlay {
@@ -70,7 +73,7 @@ public final class QaPlay {
 
     static final class Step { final double t; final String key; final boolean down;
         int touch = 0, id; float x, y;   // touch: 1 down, 2 move, 3 up
-        int[] sync; double timeout;      // sync step: x0 x1 y rmin rmax
+        int[] sync; double timeout;      // sync / free step: x0 x1 rmin rmax mode(0 sync, 1 free) y1 [y2..]
         Step(double t, String key, boolean down) { this.t = t; this.key = key; this.down = down; }
         static Step touch(double t, int kind, int id, float x, float y) {
             Step s = new Step(t, null, kind != 3); s.touch = kind; s.id = id; s.x = x; s.y = y; return s; } }
@@ -148,8 +151,9 @@ public final class QaPlay {
             if (s.sync != null) {
                 waitUntil(t0 + (long) (s.t * 1e9));
                 long hit = cap.waitFor(s.sync, (long) (s.timeout * 1e9));
-                if (hit > 0) { t0 = hit - (long) (s.t * 1e9); log.println("SYNC " + hit + " " + cap.syncX + " plan_ms " + Math.round(s.t * 1000)); }
-                else log.println("SYNC TIMEOUT plan_ms " + Math.round(s.t * 1000));
+                String tag = s.sync[4] == 1 ? "FREE" : "SYNC";
+                if (hit > 0) { t0 = hit - (long) (s.t * 1e9); log.println(tag + " " + hit + " " + cap.syncX + " plan_ms " + Math.round(s.t * 1000)); }
+                else log.println(tag + " TIMEOUT plan_ms " + Math.round(s.t * 1000));
                 continue;
             }
             waitUntil(t0 + (long) (s.t * 1e9));
@@ -204,8 +208,15 @@ public final class QaPlay {
                     }
                     case "wait": t += Double.parseDouble(p[1]); break;
                     case "sync": { Step st = new Step(t, null, false);
-                        st.sync = new int[]{Integer.parseInt(p[1]), Integer.parseInt(p[2]), Integer.parseInt(p[3]),
-                                Integer.parseInt(p[4]), Integer.parseInt(p[5])};
+                        st.sync = new int[]{Integer.parseInt(p[1]), Integer.parseInt(p[2]),
+                                Integer.parseInt(p[4]), Integer.parseInt(p[5]), 0, Integer.parseInt(p[3])};
+                        st.timeout = p.length > 6 ? Double.parseDouble(p[6]) : 10.0; steps.add(st); break; }
+                    case "free": { Step st = new Step(t, null, false);
+                        String[] ys = p[3].split(",");
+                        st.sync = new int[5 + ys.length];
+                        st.sync[0] = Integer.parseInt(p[1]); st.sync[1] = Integer.parseInt(p[2]);
+                        st.sync[2] = Integer.parseInt(p[4]); st.sync[3] = Integer.parseInt(p[5]); st.sync[4] = 1;
+                        for (int k = 0; k < ys.length; k++) st.sync[5 + k] = Integer.parseInt(ys[k]);
                         st.timeout = p.length > 6 ? Double.parseDouble(p[6]) : 10.0; steps.add(st); break; }
                     case "clear": for (String k : down) steps.add(new Step(t, k, false)); down.clear();
                         for (Integer id : tdown.keySet()) steps.add(Step.touch(t, 3, id, 0, 0)); tdown.clear(); break;
@@ -300,13 +311,18 @@ public final class QaPlay {
                 long ts = img.getTimestamp();
                 int[] c = want;
                 if (c != null && syncTs == 0) {
-                    int yy = Math.min(ch - 1, (int) ((long) c[2] * ch / h));
-                    for (int xx = (int) ((long) c[0] * cw / w); xx <= Math.min(cw - 1, (int) ((long) c[1] * cw / w)); xx++) {
-                        int red = b.get(yy * stride + xx * 4) & 0xff;
-                        if (red >= c[3] && red <= c[4]) { syncX = (int) ((long) xx * w / cw); syncTs = ts; break; }
+                    boolean any = false;
+                    int x0 = (int) ((long) c[0] * cw / w), x1 = Math.min(cw - 1, (int) ((long) c[1] * cw / w));
+                    for (int k = 5; k < c.length && !any; k++) {
+                        int yy = Math.min(ch - 1, (int) ((long) c[k] * ch / h));
+                        for (int xx = x0; xx <= x1; xx++) {
+                            int red = b.get(yy * stride + xx * 4) & 0xff;
+                            if (red >= c[2] && red <= c[3]) { syncX = (int) ((long) xx * w / cw); any = true; break; }
+                        }
                     }
+                    if (any == (c[4] == 0)) syncTs = ts;   // sync: a match appeared; free: no match on any row
                 }
-                if (seen++ % every != 0 && c == null) return;
+                if (seen++ % every != 0 && !(c != null && syncTs == ts)) return;   // keep the frame a sync / free matched
                 for (int i = 7; i >= 0; i--) os.write((int) (ts >>> (8 * i)) & 0xff);
                 for (int y = 0; y < ch; y++) { b.position(y * stride); b.get(row, 0, cw * 4); os.write(row); }
                 frames++;
