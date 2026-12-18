@@ -85,3 +85,31 @@ Batch 03 deferred UNKNOWNs ([BATCH_03.md](BATCH_03.md) D-table).
 - **Next**: the owner reviews the report and decides D1–D7. Then the Design Gate: specs `tools/levels/batch04/`,
   Pencil board, engine plans (`BallBody`, `PushBlock`, `RotatingBody`), reference probes for the UNKNOWNs a spec needs.
   No gameplay before the Design Gate.
+
+### Pending owner decisions (report §9; the owner reviews them at home)
+
+| # | Decision | Claude's proposal |
+|---|---|---|
+| D1 | Mapping: our 016 = reference Part 1 boss door (L16); our 017–020 = Part 2 map doors 1–4 (no number on screen) | accept the map order |
+| D2 | Approve the Research Gate with the 69 UNKNOWNs open (report §8; probed on the reference only when a spec needs one) | approve |
+| D3 | Engine work first: `BallBody` (L), `PushBlock` (M + M), `RotatingBody` (L), `SawBlade` `ride` (M), small extensions | build first, one per checkpoint, behind feasibility probes |
+| D4 | L16 S3 bomb looks exactly like the pickups (VTC) | keep the reference look as a recorded VTC exception, or one shared "unknown dot" look |
+| D5 | Killing screen edges with no wall drawn (L20 S2, S3), bottomless pits (L20 S4, S5) | keep (reference-first) |
+| D6 | Tiers: L16 and L20 at D5, L17–L19 at D4–D5 | confirm after the first playable build |
+| D7 | The 25 additive A-IDs (report §7) as the Design Gate input | approve the list; tune in the specs |
+
+Nothing of Phase 4.4 after the Research Gate has started: no engine component, no spec, no Pencil board, no merge.
+
+### Resume on another machine (home)
+
+1. `git fetch && git checkout feat/world-01-batch-04 && git pull` (latest commit: see `git log -1`).
+2. Captures (only needed to re-measure; every number is already in `docs/research/batch04_l16…l20_measured.md`):
+   copy `batch04_research_2026-12-18.tar` and its `.sha256` from the office Mac `~/qaplay-runs/transfer/` by USB disk
+   or local network (never a cloud or GitHub), check with `shasum -a 256 -c batch04_research_2026-12-18.tar.sha256`,
+   then `mkdir -p ~/qaplay-runs && tar -xf batch04_research_2026-12-18.tar -C ~/qaplay-runs` (gives
+   `~/qaplay-runs/batch04/`). Tools: `tools/research/README.md` ("Batch 04 additions").
+3. Read this file §9, then [BATCH_04_RESEARCH_REPORT.md](BATCH_04_RESEARCH_REPORT.md) §1, §9, then
+   [SESSION_CONTINUITY_NOTES.md](SESSION_CONTINUITY_NOTES.md).
+4. Wait for the owner's D1–D7. Then the Design Gate (specs `tools/levels/batch04/l016.py … l020.py`, Pencil board,
+   engine plans). Phone work (reference probes) needs the OPPO on adb; the reference save is on the Part 2 map with
+   doors 1–4 done.

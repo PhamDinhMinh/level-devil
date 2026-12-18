@@ -7,6 +7,11 @@ batch state and the resume order are in the **Handoff** section of the current b
 
 Reply to the owner in **Vietnamese**.
 
+**Now (2026-12-18 evening):** Phase 4.4 Research Gate submitted, waiting for the owner's decisions D1–D7
+([HANDOFF_BATCH_04.md](HANDOFF_BATCH_04.md) §9, [BATCH_04_RESEARCH_REPORT.md](BATCH_04_RESEARCH_REPORT.md) §9) and the
+69 open UNKNOWNs (report §8). Captures travel as `~/qaplay-runs/transfer/batch04_research_2026-12-18.tar` + `.sha256`
+(USB / local network only). No engine work, Design Gate or merge before the owner decides.
+
 ## 1. Mandatory rules
 
 ### Storage and security (owner, 2026-12-15; also in `CLAUDE.md`)

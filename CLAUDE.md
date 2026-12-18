@@ -48,4 +48,5 @@ A report is a `.md` file written directly in the local repository, never an Arti
   D1–D7). All 25 reference stages cleared: L16–L19 by Claude (bot, owner's instruction), L20 by the owner (passive
   recording). No gameplay before the owner approves the Research Gate and the Design Gate. Phase 6 store debt:
   W01-027 … W01-030. Read `docs/HANDOFF_BATCH_04.md` first, then `docs/SESSION_CONTINUITY_NOTES.md`,
-  `docs/BATCH_04.md`. Reply to the owner in Vietnamese.
+  `docs/BATCH_04.md`. 69 UNKNOWNs open (report §8). Captures: `~/qaplay-runs/transfer/batch04_research_2026-12-18.tar`
+  (+ `.sha256`), moved by hand only. Reply to the owner in Vietnamese.

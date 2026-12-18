@@ -33,3 +33,19 @@ python3 -I ~/…/tools/research/extract.py L13c_c01 && python3 -I ~/…/tools/re
 Units used in the measured notes: cap px = capture px (scale 0.35); play px ≈ our pt:
 `play_x = cap_x × 2.857 − 160`, `play_y = cap_y × 2.857` (see `docs/research/batch03_l13_measured.md` §0).
 Disk: 240 s ≈ 3.8 GB raw / 60–370 MB gz. Do not run Godot while a capture is recording (Godot restarts adb).
+
+## Batch 04 additions (2026-12-18)
+
+| Tool | Use |
+|---|---|
+| `slice.py SRC DST FROM_MS TO_MS [K]` | **stream** a recorder chunk's `frames.bin.gz` and write a small run `DST` with only the frames in the window (every K-th). Never gunzip a whole chunk (≈ 3.5 GB raw); then use `qaplay.py sheet`, `blobs.py`, `colseg.py` on the slice and delete it. |
+| `scan.py SRC STEP_MS` | one streaming pass: an overview run `SRC_ov` (one frame per STEP) and a per-step text summary (dark-pixel count, top colours) to find stages, deaths and ads. |
+| `blobs.py RUN --from --to --crop x,y,w,h [--rgb r,g,b]` | per-frame boxes of near-black (Nib) or one colour (traps on dark themes). |
+| `colseg.py RUN X Y0 Y1` | per-frame terrain segments on one screen column (`RGB=r,g,b` env for the terrain colour). |
+| `coltop.py RUN X1,X2 Y0 Y1` | per-frame bottom y of objects on given columns. |
+| `px.py PNG x,y …` | read pixel colours from a PNG (snap or sheet). |
+| `batch04_l20/` | ad-hoc measurement scripts written for the L20 stage analyses (plank angles, square angle, row edges, terrain fits); kept for reference, not maintained. |
+
+Owner-play session (Batch 04 L20): `python3 -I tools/research/recorder.py l20_owner 240 15` (background), owner plays,
+`touch $QAPLAY_DIR/l20_owner.STOP`, then `scan.py` each chunk at 1000 ms, `qaplay.py sheet l20_owner_c01_ov --step 1000`
+to map the stages, then one `slice.py` window per stage (parallel analyses are fine).

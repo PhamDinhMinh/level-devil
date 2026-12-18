@@ -37,3 +37,14 @@ The temporary raw slices made for the L20 analysis (`l20x*`) were deleted after 
 | `l20_owner_c02` | 17:10:48 | 240 s (6336 frames) | 209.0 MB | S3 end, Paper.io ad, S4, S5, map, door 5 by mistake, S1 start | yes |
 | `l20_owner_c03` | 17:14:50 | ≈ 28.6 s (256 frames; capture slowed), chunk stopped 17:19:42 | 4.2 MB | S1 end (door), home screen | yes |
 | `snaps/` | – | – | (21.2 MB PNG) | layout and ad screenshots | – |
+
+## Transfer bundle (2026-12-18, office Mac)
+
+| File (in `~/qaplay-runs/transfer/`) | Size | SHA-256 | Content |
+|---|---|---|---|
+| `batch04_research_2026-12-18.tar` | 1 417 978 880 B (1.32 GiB) | `3e4a9b89e8cd6911b6845ee6dd78c81e25644d5bb2d500f810beaf2390891b37` | the whole `batch04/` folder (1 496 entries): every QaPlay run, the owner's L20 recording `l20_owner_c01…c03` (+ 1 s overview runs), `attempts.jsonl`, snaps, route files, status files |
+| `batch04_research_2026-12-18.tar.sha256` | 98 B | – | `shasum -a 256 -c` file |
+
+Move by USB disk or local network only (never GitHub, a cloud drive or a chat upload). Unpack with
+`tar -xf batch04_research_2026-12-18.tar -C ~/qaplay-runs`. The source folder `~/qaplay-runs/batch04/` stays on the
+office Mac (nothing deleted).
