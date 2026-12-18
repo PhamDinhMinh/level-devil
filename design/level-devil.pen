@@ -92445,7 +92445,7 @@
               "fontFamily": "$font-body",
               "fontSize": 8,
               "fontWeight": "normal",
-              "content": "(function(){\nR21={};\nR21.C={body:\"#1FB39C\",surf:\"#C8FFEA\",edge:\"#13897C\",lt:\"#3FC6AF\",dk:\"#17A08C\",ink:\"#2B2233\",acc:\"#FFD45A\",dev:\"#D6246E\",sol:\"#1E5FD0\"};\nR21.DX=152;\nR21.SKY=\"J02Eso\";R21.OV=\"gyOHe\";R21.DOOR=\"hqiW8\";R21.DOOR_OPEN=\"U53EE\";\nR21.P={idle:\"X26Xpd\",run:\"Gd7Xo\",jump:\"Q2Z8bx\",fall:\"V4xlD\",surp:\"KUCLj\",land:\"BUQYh\"};\nR21.h=function(a,b){var h=(Math.imul(a,374761393)+Math.imul(b,668265263))|0;h=Math.imul(h^(h>>>13),1274126177);return (h^(h>>>16))>>>0;};\nR21.rect=function(nm,x,y,w,h,f,o,cr){var r={type:\"rectangle\",name:nm,x:x,y:y,width:w,height:h,fill:f};if(o!==undefined)r.opacity=o;if(cr)r.cornerRadius=cr;return r;};\nR21.terr=function(A,r){var C=R21.C,DX=R21.DX,o=r.o,ch=[];\n var R=function(nm,a,b,w,h,f){ch.push(R21.rect(nm,a-r.x-DX,b-r.y,w,h,f));};\n R(\"body\",r.x+DX,r.y,r.w,r.h,C.body);\n var top=r.top!==false,y0=top?r.y+24:r.y,ymax=Math.min(r.y+r.h-(r.bot?6:0),760);\n for(var j=0;24+64*j<ymax;j++){var yy=24+64*j;if(yy+26<y0)continue;\n  for(var i=Math.floor(r.x/44)-1;44*i<r.x+r.w;i++){var hv=R21.h(i,j);if(hv%100>=47)continue;var dk=((hv>>>8)%3)===0;var w=dk?12:6,hh=dk?3:6;var dx=44*i+((hv>>>12)%26),dy=yy+((hv>>>18)%20);\n   if(dx<r.x+3||dx+w>r.x+r.w-3||dy<y0||dy+hh>ymax)continue;R(dk?\"px dark\":\"px light\",dx+DX,dy,w,hh,dk?C.dk:C.lt);}}\n if(top){R(\"surface\",r.x+DX,r.y,r.w,9,C.surf);R(\"edge\",r.x+DX,r.y+9,r.w,3,C.edge);\n  for(var k=Math.ceil(r.x/32);32*k+6<=r.x+r.w;k++){if(R21.h(k,7)%3)continue;R(\"surface notch\",32*k+DX,r.y+9,6,6,C.surf);}}\n if(r.bot)R(\"bottom edge\",r.x+DX,r.y+r.h-3,r.w,3,C.edge);\n var g={type:\"frame\",name:(r.n||\"Terrain\")+\" (SM terrain)\",x:r.x+DX,y:r.y,width:r.w,height:r.h,layout:\"none\",clip:true,children:ch};if(o!==undefined)g.opacity=o;A.push(g);\n};\nR21.spk=function(A,s){if(s.d===\"r\"||s.d===\"l\"){var gv=s.d===\"r\"?\"M0 0h1v8h-1z M1 1h1v6h-1z M2 2h1v4h-1z M3 3h2v2h-2z\":\"M4 0h1v8h-1z M3 1h1v6h-1z M2 2h1v4h-1z M0 3h2v2h-2z\";for(var k=0;k<(s.n||2);k++){var q={type:\"path\",name:(s.nm||\"Wall spikes\")+\" (official 15 pt)\",x:s.x+R21.DX,y:s.y+24*k,width:15,height:24,viewBox:[0,0,5,8],geometry:gv,fill:R21.C.ink};if(s.o!==undefined)q.opacity=s.o;A.push(q);}return;}var g=s.d===\"d\"?\"M0 0h8v1h-8z M1 1h6v1h-6z M2 2h4v1h-4z M3 3h2v2h-2z\":\"M3 0h2v2h-2z M2 2h4v1h-4z M1 3h6v1h-6z M0 4h8v1h-8z\";\n for(var i=0;i<(s.n||2);i++){var p={type:\"path\",name:(s.nm||\"Spikes\")+\" (official 15 pt)\",x:s.x+R21.DX+24*i,y:s.y,width:24,height:15,viewBox:[0,0,8,5],geometry:g,fill:R21.C.ink};if(s.o!==undefined)p.opacity=s.o;A.push(p);}};\nR21.blk=function(A,b){var DX=R21.DX;A.push(R21.rect(b.n||\"Moving block\",b.x+DX,b.y,b.w,b.h,R21.C.ink,b.o,3));\n if(b.w>=36&&b.h>=18){A.push(R21.rect(\"Rivet\",b.x+DX+9,b.y+9,6,6,R21.C.surf,b.o));A.push(R21.rect(\"Rivet\",b.x+DX+b.w-15,b.y+9,6,6,R21.C.surf,b.o));}};\nR21.emb=function(A,e){var n={type:\"ellipse\",name:\"Ember\",x:e.x+R21.DX-7,y:e.y-7,width:14,height:14,fill:\"#FFD45A\",stroke:\"#2B2233\",strokeWidth:2};if(e.o!==undefined)n.opacity=e.o;A.push(n);};\nR21.door=function(A,d){var n={type:\"ref\",ref:d.open?R21.DOOR_OPEN:R21.DOOR,name:d.fake?\"Door (fake exit, same art)\":\"Door (official)\",x:d.x+R21.DX-15,y:d.y-48,width:30,height:48};if(d.o!==undefined)n.opacity=d.o;A.push(n);};\nR21.nib=function(A,p){var sx=p.sx||1,sy=p.sy||1,w=30*sx,h=39*sy,id=R21.P[p.p||\"idle\"];var n={type:\"ref\",ref:id,name:\"Nib (\"+(p.p||\"idle\")+(sx!==1||sy!==1?\", body x\"+sx+\" × \"+sy:\"\")+\")\",x:p.x+R21.DX-w/2,y:p.y-h,width:w,height:h};if(sx!==1||sy!==1){var d={};Get(id).children.forEach(function(c){d[c.id]={width:w,height:h};});n.descendants=d;}if(p.fl)n.flipX=true;if(p.gf){n.flipY=true;n.y=p.y;n.name+=\" (gravity flipped)\";}if(p.o!==undefined)n.opacity=p.o;A.push(n);};\nR21.lbl=function(A,l){A.push({type:\"frame\",name:\"DEV label\",x:l.x+R21.DX,y:l.y,padding:[3,7],fill:l.c||R21.C.dev,cornerRadius:4,children:[{type:\"text\",name:\"t\",content:l.t,fontFamily:\"$font-body\",fontSize:l.s||16,fontWeight:\"700\",fill:\"#FFFFFF\"}]});};\nR21.zone=function(A,z){A.push({type:\"rectangle\",name:\"DEV zone \"+(z.t||\"\"),x:z.x+R21.DX,y:z.y,width:z.w,height:z.h,fill:(z.c||R21.C.dev)+\"22\",stroke:z.c||R21.C.dev,strokeWidth:2});if(z.t)R21.lbl(A,{x:z.x+(z.lx||4),y:z.y+(z.ly===undefined?4:z.ly),t:z.t,c:z.c});};\nR21.bb=function(g){var m=g.match(/-?\\d+(\\.\\d+)?/g).map(Number);var xs=[],ys=[];for(var i=0;i+1<m.length;i+=2){xs.push(m[i]);ys.push(m[i+1]);}var x=Math.min.apply(null,xs),y=Math.min.apply(null,ys);return [x,y,Math.max(2,Math.max.apply(null,xs)-x),Math.max(2,Math.max.apply(null,ys)-y)];};\nR21.line=function(A,g,c,w,nm){var b=R21.bb(g);A.push({type:\"path\",name:nm||\"DEV line\",x:b[0]+R21.DX,y:b[1],width:b[2],height:b[3],viewBox:b,geometry:g,stroke:c,strokeWidth:w||4,strokeLinecap:\"round\",strokeLinejoin:\"round\"});};\nR21.arr=function(A,a){var c=a.c||R21.C.dev;R21.line(A,\"M\"+a.x1+\" \"+a.y1+\" L\"+a.x2+\" \"+a.y2,c,4,\"DEV arrow\");\n var an=Math.atan2(a.y2-a.y1,a.x2-a.x1),L=16;var ax=a.x2-L*Math.cos(an+0.5),ay=a.y2-L*Math.sin(an+0.5),bx=a.x2-L*Math.cos(an-0.5),by=a.y2-L*Math.sin(an-0.5);\n var g=\"M\"+a.x2+\" \"+a.y2+\" L\"+ax+\" \"+ay+\" L\"+bx+\" \"+by+\" Z\";var b=R21.bb(g);A.push({type:\"path\",name:\"DEV arrow head\",x:b[0]+R21.DX,y:b[1],width:b[2],height:b[3],viewBox:b,geometry:g,fill:c});\n if(a.t)R21.lbl(A,{x:(a.lx!==undefined?a.lx:Math.min(a.x1,a.x2)),y:(a.ly!==undefined?a.ly:Math.min(a.y1,a.y2)-30),t:a.t,c:c});};\nR21.dim=function(A,d){var c=\"#2B2233\";R21.line(A,\"M\"+d.x1+\" \"+d.y+\" L\"+d.x2+\" \"+d.y,c,2,\"DEV dim\");R21.line(A,\"M\"+d.x1+\" \"+(d.y-8)+\" L\"+d.x1+\" \"+(d.y+8),c,2,\"DEV dim tick\");R21.line(A,\"M\"+d.x2+\" \"+(d.y-8)+\" L\"+d.x2+\" \"+(d.y+8),c,2,\"DEV dim tick\");\n R21.lbl(A,{x:(d.x1+d.x2)/2-24,y:d.y+(d.up?-30:8),t:d.t,c:c,s:14});};\nR21.spr=function(A,p){var up=\"M0 0h8v1h-8z M2 1h4v1h-4z M1 2h1v1h-1z M6 2h1v1h-1z M2 3h4v1h-4z M1 4h1v1h-1z M6 4h1v1h-1z M0 5h8v1h-8z\",dn=\"M0 2h8v1h-8z M1 3h6v1h-6z M0 4h8v2h-8z\";var n={type:\"path\",name:(p.n||\"Spring\")+\" (official 24x18)\",x:p.x+R21.DX,y:p.y-18,width:24,height:18,viewBox:[0,0,8,6],geometry:p.pressed?dn:up,fill:R21.C.ink};if(p.o!==undefined)n.opacity=p.o;A.push(n);};\nR21.tile=function(A,t){var DX=R21.DX,w=t.w||48,h=t.h||12;A.push(R21.rect((t.n||\"Teleport tile\")+\" edge\",t.x+DX,t.y,w,h,R21.C.ink,t.o));A.push(R21.rect((t.n||\"Teleport tile\")+\" core\",t.x+DX+2,t.y+2,w-4,h-4,\"#4FA3FF\",t.o));};\nR21.saw=function(A,s){var r=s.r,n=Math.max(8,Math.round(r*2*Math.PI/14)),g=\"\";for(var i=0;i<2*n;i++){var a=Math.PI*i/n,rr=i%2?r-Math.min(7,r*0.25):r;g+=(i?\" L\":\"M\")+(r+rr*Math.cos(a)).toFixed(1)+\" \"+(r+rr*Math.sin(a)).toFixed(1);}g+=\" Z\";var p={type:\"path\",name:(s.k||\"Saw\")+\" (saw disc r \"+r+(s.b?\", behind terrain\":\"\")+\")\",x:s.x+R21.DX-r,y:s.y-r,width:2*r,height:2*r,viewBox:[0,0,2*r,2*r],geometry:g,fill:\"#C9C2D1\",stroke:R21.C.ink,strokeWidth:3};if(s.o!==undefined)p.opacity=s.o;A.push(p);var h=Math.max(3,r*0.22);A.push({type:\"ellipse\",name:\"Saw hub\",x:s.x+R21.DX-h,y:s.y-h,width:2*h,height:2*h,fill:R21.C.ink});};\nR21.OW=\"Iiynx\";R21.ow=function(A,o){var C=R21.C,nm=(o.k||\"One-way line\");for(var x=o.x;x<o.x+o.w-0.5;x+=24){var x0=x+3,x1=Math.min(x+21,o.x+o.w-3);if(x1-x0>0.5){A.push(R21.rect(nm+\" (one-way dash)\",x0+R21.DX,o.y,x1-x0,3,C.surf));A.push(R21.rect(nm+\" (one-way dash edge)\",x0+R21.DX,o.y+3,x1-x0,3,C.edge));}}};\nR21.DOME=\"g1STX\";R21.DOME_C=\"x358vc\";\nR21.domeKids=function(flip){var C=R21.C;var T=[[6,0,18,3],[3,3,24,12],[0,15,30,3]];var fl=function(q){return flip?[q[0],18-q[1]-q[3],q[2],q[3]]:q;};var ch=[],nm=[\"cap\",\"body\",\"foot\"];T.forEach(function(q,k){q=fl(q);ch.push(R21.rect(\"dome \"+nm[k],q[0],q[1],q[2],q[3],C.body));});[[6,0,18,3],[3,3,3,3],[24,3,3,3],[0,15,3,3],[27,15,3,3]].forEach(function(q){q=fl(q);ch.push(R21.rect(flip?\"dome edge\":\"dome surface\",q[0],q[1],q[2],q[3],flip?C.edge:C.surf));});return ch;};\nR21.dome=function(A,d){var w=d.w||30,h=d.h||18,nm=(d.n||\"Size dome\")+(d.flip?\" (ceiling)\":\" (floor)\");var n={type:\"ref\",ref:d.flip?R21.DOME_C:R21.DOME,name:nm,x:d.x+R21.DX+(w-30)/2,y:d.flip?d.y:d.y+h-18};if(d.o!==undefined)n.opacity=d.o;A.push(n);};\nR21.merge=function(sp,st){var b=sp.base,o={};[\"terrain\",\"spikes\",\"blocks\",\"embers\",\"doors\",\"springs\",\"tiles\",\"domes\",\"saws\",\"oneways\"].forEach(function(k){var arr=(b[k]||[]).filter(function(e){return (st.rm||[]).indexOf(e.k)<0;}).map(function(e){var m=(st.mv||{})[e.k];return m?Object.assign({},e,m):e;});o[k]=arr.concat((st.add||{})[k]||[]);});\n o.nib=st.nib||b.nib;return o;};\nR21.pips=function(stage){if(!R21.pipIds){R21.pipIds=[];Get(R21.OV,function(n){if(/^Stage \\d/.test(n.name||\"\"))R21.pipIds.push(n.id);});}\n var d={};R21.pipIds.forEach(function(id,i){d[id]=i<stage-1?{fill:\"#2B2233\",width:24}:(i===stage-1?{fill:\"#FFD45A\",width:36}:{fill:\"#2B223333\",width:24});});return d;};\nR21.room=function(sp,st,dev){var A=[];A.push({type:\"ref\",ref:R21.SKY,name:\"Room sky\",x:0,y:0});var m=R21.merge(sp,st);\n if(dev){var gh=sp.dev.ghost||{};(gh.terrain||[]).forEach(function(r){R21.terr(A,Object.assign({o:0.35},r));});(gh.spikes||[]).forEach(function(s){R21.spk(A,Object.assign({o:0.4},s));});(gh.blocks||[]).forEach(function(s){R21.blk(A,Object.assign({o:0.35},s));});(gh.embers||[]).forEach(function(s){R21.emb(A,Object.assign({o:0.4},s));});(gh.doors||[]).forEach(function(s){R21.door(A,Object.assign({o:0.4},s));});(gh.nib||[]).forEach(function(s){R21.nib(A,Object.assign({o:0.45},s));});}\n m.saws.filter(function(s){return s.b;}).forEach(function(s){R21.saw(A,s);});m.terrain.forEach(function(r){R21.terr(A,r);});m.oneways.forEach(function(o){R21.ow(A,o);});m.blocks.forEach(function(b){R21.blk(A,b);});m.springs.forEach(function(p){R21.spr(A,p);});m.tiles.forEach(function(t){R21.tile(A,t);});m.domes.forEach(function(d){R21.dome(A,d);});m.saws.filter(function(s){return !s.b;}).forEach(function(s){R21.saw(A,s);});m.spikes.forEach(function(s){R21.spk(A,s);});m.embers.forEach(function(e){R21.emb(A,e);});m.doors.forEach(function(d){R21.door(A,d);});\n [].concat(m.nib||[]).forEach(function(n){R21.nib(A,n);});\n A.push({type:\"ref\",ref:R21.OV,name:\"Room overlay\",x:0,y:0,descendants:R21.pips(sp.stage)}); (st.press||[]).forEach(function(p){var b={L:[219,\"#C8FFEA38\"],R:[453,\"#C8FFEA38\"],J:[1206,\"#FFD45A38\"]}[p];A.push({type:\"rectangle\",name:\"Button pressed (real pressed state)\",x:b[0],y:618,width:174,height:72,cornerRadius:9,fill:b[1]});});\n if(dev){var D=sp.dev;(D.zones||[]).forEach(function(z){R21.zone(A,z);});(D.sol||[]).forEach(function(s){R21.line(A,s.g,R21.C.sol,4,\"DEV solution\");if(s.t)R21.lbl(A,{x:s.lx,y:s.ly,t:s.t,c:R21.C.sol});});(D.arrows||[]).forEach(function(a){R21.arr(A,a);});(D.dims||[]).forEach(function(d){R21.dim(A,d);});(D.labels||[]).forEach(function(l){R21.lbl(A,l);});\n  R21.lbl(A,{x:20,y:96,t:\"DEV OVERLAY · not player-facing\",c:\"#2B2233\",s:18});}\n return {type:\"frame\",name:(dev?\"DEV OVERLAY · \":\"Player view · \")+st.name,width:1600,height:720,layout:\"none\",clip:true,fill:\"#FFC9A0\",children:A};};\nR21.notes=function(sp,w){var ch=[{type:\"text\",name:\"DEV notes title\",content:\"DEV NOTES · not player-facing\",fontFamily:\"$font-body\",fontSize:22,fontWeight:\"700\",fill:\"#D6246E\"}];(sp.notes||[]).forEach(function(t){var u=/UNKNOWN|NOT APPROVED/.test(t);ch.push({type:\"text\",name:u?\"Note (UNKNOWN / not approved)\":\"Note\",content:t,textGrowth:\"fixed-width\",width:\"fill_container\",lineHeight:1.35,fontFamily:\"$font-body\",fontSize:19,fontWeight:u?\"700\":\"normal\",fill:u?\"#D6246E\":\"#2B2233\"});});\n return {type:\"frame\",name:\"DEV notes\",layout:\"vertical\",gap:10,width:w,padding:24,fill:\"#FBEAF1\",cornerRadius:12,children:ch};};\nR21.cell=function(sp,st,dev){return {type:\"frame\",name:\"Cell\",layout:\"vertical\",gap:12,children:[{type:\"text\",name:\"Caption\",content:st.cap||st.name,textGrowth:\"fixed-width\",width:1600,fontFamily:\"$font-body\",fontSize:24,fontWeight:\"700\",fill:dev?\"#D6246E\":\"#2B2233\"},R21.room(sp,st,dev)]};};\nR21.card=function(dest,sp){var ch=[{type:\"text\",name:\"Stage title\",content:sp.id+\" · \"+sp.title+\"   ·   \"+sp.tier,fontFamily:\"$font-display\",fontSize:52,fill:\"#2B2233\"},{type:\"text\",name:\"Stage line\",content:sp.line,textGrowth:\"fixed-width\",width:3240,lineHeight:1.35,fontFamily:\"$font-body\",fontSize:24,fill:\"#2B2233BB\"}];\n var cells=sp.states.map(function(s){return [s,false];});cells.push([sp.states[sp.dev.on||0],true]);\n for(var i=0;i<cells.length;i+=2){var rc=[R21.cell(sp,cells[i][0],cells[i][1])];if(cells[i+1])rc.push(R21.cell(sp,cells[i+1][0],cells[i+1][1]));else rc.push(R21.notes(sp,1600));ch.push({type:\"frame\",name:\"Row\",layout:\"horizontal\",gap:40,children:rc});}\n if(cells.length%2===0)ch.push(R21.notes(sp,3240));\n return Insert(dest,{type:\"frame\",name:sp.id+\" · \"+sp.title,layout:\"vertical\",gap:32,padding:48,fill:\"#FFFFFF\",cornerRadius:16,children:ch});};\n})()"
+              "content": "(function(){\nR21={};\nR21.C={body:\"#1FB39C\",surf:\"#C8FFEA\",edge:\"#13897C\",lt:\"#3FC6AF\",dk:\"#17A08C\",ink:\"#2B2233\",acc:\"#FFD45A\",dev:\"#D6246E\",sol:\"#1E5FD0\"};\nR21.DX=152;\nR21.SKY=\"J02Eso\";R21.OV=\"gyOHe\";R21.DOOR=\"hqiW8\";R21.DOOR_OPEN=\"U53EE\";\nR21.P={idle:\"X26Xpd\",run:\"Gd7Xo\",jump:\"Q2Z8bx\",fall:\"V4xlD\",surp:\"KUCLj\",land:\"BUQYh\"};\nR21.h=function(a,b){var h=(Math.imul(a,374761393)+Math.imul(b,668265263))|0;h=Math.imul(h^(h>>>13),1274126177);return (h^(h>>>16))>>>0;};\nR21.rect=function(nm,x,y,w,h,f,o,cr){var r={type:\"rectangle\",name:nm,x:x,y:y,width:w,height:h,fill:f};if(o!==undefined)r.opacity=o;if(cr)r.cornerRadius=cr;return r;};\nR21.terr=function(A,r){var C=R21.C,DX=R21.DX,o=r.o,ch=[];\n var R=function(nm,a,b,w,h,f){ch.push(R21.rect(nm,a-r.x-DX,b-r.y,w,h,f));};\n R(\"body\",r.x+DX,r.y,r.w,r.h,C.body);\n var top=r.top!==false,y0=top?r.y+24:r.y,ymax=Math.min(r.y+r.h-(r.bot?6:0),760);\n for(var j=0;24+64*j<ymax;j++){var yy=24+64*j;if(yy+26<y0)continue;\n  for(var i=Math.floor(r.x/44)-1;44*i<r.x+r.w;i++){var hv=R21.h(i,j);if(hv%100>=47)continue;var dk=((hv>>>8)%3)===0;var w=dk?12:6,hh=dk?3:6;var dx=44*i+((hv>>>12)%26),dy=yy+((hv>>>18)%20);\n   if(dx<r.x+3||dx+w>r.x+r.w-3||dy<y0||dy+hh>ymax)continue;R(dk?\"px dark\":\"px light\",dx+DX,dy,w,hh,dk?C.dk:C.lt);}}\n if(top){R(\"surface\",r.x+DX,r.y,r.w,9,C.surf);R(\"edge\",r.x+DX,r.y+9,r.w,3,C.edge);\n  for(var k=Math.ceil(r.x/32);32*k+6<=r.x+r.w;k++){if(R21.h(k,7)%3)continue;R(\"surface notch\",32*k+DX,r.y+9,6,6,C.surf);}}\n if(r.bot)R(\"bottom edge\",r.x+DX,r.y+r.h-3,r.w,3,C.edge);\n var g={type:\"frame\",name:(r.n||\"Terrain\")+\" (SM terrain)\",x:r.x+DX,y:r.y,width:r.w,height:r.h,layout:\"none\",clip:true,children:ch};if(o!==undefined)g.opacity=o;A.push(g);\n};\nR21.spk=function(A,s){if(s.d===\"r\"||s.d===\"l\"){var gv=s.d===\"r\"?\"M0 0h1v8h-1z M1 1h1v6h-1z M2 2h1v4h-1z M3 3h2v2h-2z\":\"M4 0h1v8h-1z M3 1h1v6h-1z M2 2h1v4h-1z M0 3h2v2h-2z\";for(var k=0;k<(s.n||2);k++){var q={type:\"path\",name:(s.nm||\"Wall spikes\")+\" (official 15 pt)\",x:s.x+R21.DX,y:s.y+24*k,width:15,height:24,viewBox:[0,0,5,8],geometry:gv,fill:R21.C.ink};if(s.o!==undefined)q.opacity=s.o;A.push(q);}return;}var g=s.d===\"d\"?\"M0 0h8v1h-8z M1 1h6v1h-6z M2 2h4v1h-4z M3 3h2v2h-2z\":\"M3 0h2v2h-2z M2 2h4v1h-4z M1 3h6v1h-6z M0 4h8v1h-8z\";\n for(var i=0;i<(s.n||2);i++){var p={type:\"path\",name:(s.nm||\"Spikes\")+\" (official 15 pt)\",x:s.x+R21.DX+24*i,y:s.y,width:24,height:15,viewBox:[0,0,8,5],geometry:g,fill:R21.C.ink};if(s.o!==undefined)p.opacity=s.o;A.push(p);}};\nR21.blk=function(A,b){var DX=R21.DX;A.push(R21.rect(b.n||\"Moving block\",b.x+DX,b.y,b.w,b.h,R21.C.ink,b.o,3));\n if(b.w>=36&&b.h>=18){A.push(R21.rect(\"Rivet\",b.x+DX+9,b.y+9,6,6,R21.C.surf,b.o));A.push(R21.rect(\"Rivet\",b.x+DX+b.w-15,b.y+9,6,6,R21.C.surf,b.o));}};\nR21.emb=function(A,e){var n={type:\"ellipse\",name:\"Ember\",x:e.x+R21.DX-7,y:e.y-7,width:14,height:14,fill:\"#FFD45A\",stroke:\"#2B2233\",strokeWidth:2};if(e.o!==undefined)n.opacity=e.o;A.push(n);};\nR21.door=function(A,d){var n={type:\"ref\",ref:d.open?R21.DOOR_OPEN:R21.DOOR,name:d.fake?\"Door (fake exit, same art)\":\"Door (official)\",x:d.x+R21.DX-15,y:d.y-48,width:30,height:48};if(d.o!==undefined)n.opacity=d.o;A.push(n);};\nR21.nib=function(A,p){var sx=p.sx||1,sy=p.sy||1,w=30*sx,h=39*sy,id=R21.P[p.p||\"idle\"];var n={type:\"ref\",ref:id,name:\"Nib (\"+(p.p||\"idle\")+(sx!==1||sy!==1?\", body x\"+sx+\" × \"+sy:\"\")+\")\",x:p.x+R21.DX-w/2,y:p.y-h,width:w,height:h};if(sx!==1||sy!==1){var d={};Get(id).children.forEach(function(c){d[c.id]={width:w,height:h};});n.descendants=d;}if(p.fl)n.flipX=true;if(p.gf){n.flipY=true;n.y=p.y;n.name+=\" (gravity flipped)\";}if(p.o!==undefined)n.opacity=p.o;A.push(n);};\nR21.lbl=function(A,l){A.push({type:\"frame\",name:\"DEV label\",x:l.x+R21.DX,y:l.y,padding:[3,7],fill:l.c||R21.C.dev,cornerRadius:4,children:[{type:\"text\",name:\"t\",content:l.t,fontFamily:\"$font-body\",fontSize:l.s||16,fontWeight:\"700\",fill:\"#FFFFFF\"}]});};\nR21.zone=function(A,z){A.push({type:\"rectangle\",name:\"DEV zone \"+(z.t||\"\"),x:z.x+R21.DX,y:z.y,width:z.w,height:z.h,fill:(z.c||R21.C.dev)+\"22\",stroke:z.c||R21.C.dev,strokeWidth:2});if(z.t)R21.lbl(A,{x:z.x+(z.lx||4),y:z.y+(z.ly===undefined?4:z.ly),t:z.t,c:z.c});};\nR21.bb=function(g){var m=g.match(/-?\\d+(\\.\\d+)?/g).map(Number);var xs=[],ys=[];for(var i=0;i+1<m.length;i+=2){xs.push(m[i]);ys.push(m[i+1]);}var x=Math.min.apply(null,xs),y=Math.min.apply(null,ys);return [x,y,Math.max(2,Math.max.apply(null,xs)-x),Math.max(2,Math.max.apply(null,ys)-y)];};\nR21.line=function(A,g,c,w,nm){var b=R21.bb(g);A.push({type:\"path\",name:nm||\"DEV line\",x:b[0]+R21.DX,y:b[1],width:b[2],height:b[3],viewBox:b,geometry:g,stroke:c,strokeWidth:w||4,strokeLinecap:\"round\",strokeLinejoin:\"round\"});};\nR21.arr=function(A,a){var c=a.c||R21.C.dev;R21.line(A,\"M\"+a.x1+\" \"+a.y1+\" L\"+a.x2+\" \"+a.y2,c,4,\"DEV arrow\");\n var an=Math.atan2(a.y2-a.y1,a.x2-a.x1),L=16;var ax=a.x2-L*Math.cos(an+0.5),ay=a.y2-L*Math.sin(an+0.5),bx=a.x2-L*Math.cos(an-0.5),by=a.y2-L*Math.sin(an-0.5);\n var g=\"M\"+a.x2+\" \"+a.y2+\" L\"+ax+\" \"+ay+\" L\"+bx+\" \"+by+\" Z\";var b=R21.bb(g);A.push({type:\"path\",name:\"DEV arrow head\",x:b[0]+R21.DX,y:b[1],width:b[2],height:b[3],viewBox:b,geometry:g,fill:c});\n if(a.t)R21.lbl(A,{x:(a.lx!==undefined?a.lx:Math.min(a.x1,a.x2)),y:(a.ly!==undefined?a.ly:Math.min(a.y1,a.y2)-30),t:a.t,c:c});};\nR21.dim=function(A,d){var c=\"#2B2233\";R21.line(A,\"M\"+d.x1+\" \"+d.y+\" L\"+d.x2+\" \"+d.y,c,2,\"DEV dim\");R21.line(A,\"M\"+d.x1+\" \"+(d.y-8)+\" L\"+d.x1+\" \"+(d.y+8),c,2,\"DEV dim tick\");R21.line(A,\"M\"+d.x2+\" \"+(d.y-8)+\" L\"+d.x2+\" \"+(d.y+8),c,2,\"DEV dim tick\");\n R21.lbl(A,{x:(d.x1+d.x2)/2-24,y:d.y+(d.up?-30:8),t:d.t,c:c,s:14});};\nR21.spr=function(A,p){var up=\"M0 0h8v1h-8z M2 1h4v1h-4z M1 2h1v1h-1z M6 2h1v1h-1z M2 3h4v1h-4z M1 4h1v1h-1z M6 4h1v1h-1z M0 5h8v1h-8z\",dn=\"M0 2h8v1h-8z M1 3h6v1h-6z M0 4h8v2h-8z\";var n={type:\"path\",name:(p.n||\"Spring\")+\" (official 24x18)\",x:p.x+R21.DX,y:p.y-18,width:24,height:18,viewBox:[0,0,8,6],geometry:p.pressed?dn:up,fill:R21.C.ink};if(p.o!==undefined)n.opacity=p.o;A.push(n);};\nR21.tile=function(A,t){var DX=R21.DX,w=t.w||48,h=t.h||12;A.push(R21.rect((t.n||\"Teleport tile\")+\" edge\",t.x+DX,t.y,w,h,R21.C.ink,t.o));A.push(R21.rect((t.n||\"Teleport tile\")+\" core\",t.x+DX+2,t.y+2,w-4,h-4,\"#4FA3FF\",t.o));};\nR21.saw=function(A,s){var r=s.r,n=Math.max(8,Math.round(r*2*Math.PI/14)),g=\"\";for(var i=0;i<2*n;i++){var a=Math.PI*i/n,rr=i%2?r-Math.min(7,r*0.25):r;g+=(i?\" L\":\"M\")+(r+rr*Math.cos(a)).toFixed(1)+\" \"+(r+rr*Math.sin(a)).toFixed(1);}g+=\" Z\";var p={type:\"path\",name:(s.k||\"Saw\")+\" (saw disc r \"+r+(s.b?\", behind terrain\":\"\")+\")\",x:s.x+R21.DX-r,y:s.y-r,width:2*r,height:2*r,viewBox:[0,0,2*r,2*r],geometry:g,fill:\"#C9C2D1\",stroke:R21.C.ink,strokeWidth:3};if(s.o!==undefined)p.opacity=s.o;A.push(p);var h=Math.max(3,r*0.22);A.push({type:\"ellipse\",name:\"Saw hub\",x:s.x+R21.DX-h,y:s.y-h,width:2*h,height:2*h,fill:R21.C.ink});};\nR21.OW=\"Iiynx\";R21.ow=function(A,o){var C=R21.C,nm=(o.k||\"One-way line\");for(var x=o.x;x<o.x+o.w-0.5;x+=24){var x0=x+3,x1=Math.min(x+21,o.x+o.w-3);if(x1-x0>0.5){A.push(R21.rect(nm+\" (one-way dash)\",x0+R21.DX,o.y,x1-x0,3,C.surf));A.push(R21.rect(nm+\" (one-way dash edge)\",x0+R21.DX,o.y+3,x1-x0,3,C.edge));}}};\nR21.DOME=\"g1STX\";R21.DOME_C=\"x358vc\";\nR21.domeKids=function(flip){var C=R21.C;var T=[[6,0,18,3],[3,3,24,12],[0,15,30,3]];var fl=function(q){return flip?[q[0],18-q[1]-q[3],q[2],q[3]]:q;};var ch=[],nm=[\"cap\",\"body\",\"foot\"];T.forEach(function(q,k){q=fl(q);ch.push(R21.rect(\"dome \"+nm[k],q[0],q[1],q[2],q[3],C.body));});[[6,0,18,3],[3,3,3,3],[24,3,3,3],[0,15,3,3],[27,15,3,3]].forEach(function(q){q=fl(q);ch.push(R21.rect(flip?\"dome edge\":\"dome surface\",q[0],q[1],q[2],q[3],flip?C.edge:C.surf));});return ch;};\nR21.dome=function(A,d){var w=d.w||30,h=d.h||18,nm=(d.n||\"Size dome\")+(d.flip?\" (ceiling)\":\" (floor)\");var n={type:\"ref\",ref:d.flip?R21.DOME_C:R21.DOME,name:nm,x:d.x+R21.DX+(w-30)/2,y:d.flip?d.y:d.y+h-18};if(d.o!==undefined)n.opacity=d.o;A.push(n);};\nR21.merge=function(sp,st){var b=sp.base,o={};[\"terrain\",\"spikes\",\"blocks\",\"embers\",\"doors\",\"springs\",\"tiles\",\"domes\",\"saws\",\"oneways\"].forEach(function(k){var arr=(b[k]||[]).filter(function(e){return (st.rm||[]).indexOf(e.k)<0;}).map(function(e){var m=(st.mv||{})[e.k];return m?Object.assign({},e,m):e;});o[k]=arr.concat((st.add||{})[k]||[]);});\n o.nib=st.nib||b.nib;return o;};\nR21.pips=function(stage){if(!R21.pipIds){R21.pipIds=[];Get(R21.OV,function(n){if(/^Stage \\d/.test(n.name||\"\"))R21.pipIds.push(n.id);});}\n var d={};R21.pipIds.forEach(function(id,i){d[id]=i<stage-1?{fill:\"#2B2233\",width:24}:(i===stage-1?{fill:\"#FFD45A\",width:36}:{fill:\"#2B223333\",width:24});});return d;};\nR21.HUD_SOLID=\"#FFDCC1\";R21.hud=function(sp){var d=R21.pips(sp.stage);if(sp.hud_solid){if(!R21.chipId)Get(R21.OV,function(n){if(/^HUD Stage progress/.test(n.name||\"\"))R21.chipId=n.id;});d[R21.chipId]={fill:R21.HUD_SOLID};}return d;};\nR21.room=function(sp,st,dev){var A=[];A.push({type:\"ref\",ref:R21.SKY,name:\"Room sky\",x:0,y:0});var m=R21.merge(sp,st);\n if(dev){var gh=sp.dev.ghost||{};(gh.terrain||[]).forEach(function(r){R21.terr(A,Object.assign({o:0.35},r));});(gh.spikes||[]).forEach(function(s){R21.spk(A,Object.assign({o:0.4},s));});(gh.blocks||[]).forEach(function(s){R21.blk(A,Object.assign({o:0.35},s));});(gh.embers||[]).forEach(function(s){R21.emb(A,Object.assign({o:0.4},s));});(gh.doors||[]).forEach(function(s){R21.door(A,Object.assign({o:0.4},s));});(gh.nib||[]).forEach(function(s){R21.nib(A,Object.assign({o:0.45},s));});}\n m.saws.filter(function(s){return s.b;}).forEach(function(s){R21.saw(A,s);});m.terrain.forEach(function(r){R21.terr(A,r);});m.oneways.forEach(function(o){R21.ow(A,o);});m.blocks.forEach(function(b){R21.blk(A,b);});m.springs.forEach(function(p){R21.spr(A,p);});m.tiles.forEach(function(t){R21.tile(A,t);});m.domes.forEach(function(d){R21.dome(A,d);});m.saws.filter(function(s){return !s.b;}).forEach(function(s){R21.saw(A,s);});m.spikes.forEach(function(s){R21.spk(A,s);});m.embers.forEach(function(e){R21.emb(A,e);});m.doors.forEach(function(d){R21.door(A,d);});\n [].concat(m.nib||[]).forEach(function(n){R21.nib(A,n);});\n A.push({type:\"ref\",ref:R21.OV,name:\"Room overlay\",x:0,y:0,descendants:R21.hud(sp)}); (st.press||[]).forEach(function(p){var b={L:[219,\"#C8FFEA38\"],R:[453,\"#C8FFEA38\"],J:[1206,\"#FFD45A38\"]}[p];A.push({type:\"rectangle\",name:\"Button pressed (real pressed state)\",x:b[0],y:618,width:174,height:72,cornerRadius:9,fill:b[1]});});\n if(dev){var D=sp.dev;(D.zones||[]).forEach(function(z){R21.zone(A,z);});(D.sol||[]).forEach(function(s){R21.line(A,s.g,R21.C.sol,4,\"DEV solution\");if(s.t)R21.lbl(A,{x:s.lx,y:s.ly,t:s.t,c:R21.C.sol});});(D.arrows||[]).forEach(function(a){R21.arr(A,a);});(D.dims||[]).forEach(function(d){R21.dim(A,d);});(D.labels||[]).forEach(function(l){R21.lbl(A,l);});\n  R21.lbl(A,{x:20,y:96,t:\"DEV OVERLAY · not player-facing\",c:\"#2B2233\",s:18});}\n return {type:\"frame\",name:(dev?\"DEV OVERLAY · \":\"Player view · \")+st.name,width:1600,height:720,layout:\"none\",clip:true,fill:\"#FFC9A0\",children:A};};\nR21.notes=function(sp,w){var ch=[{type:\"text\",name:\"DEV notes title\",content:\"DEV NOTES · not player-facing\",fontFamily:\"$font-body\",fontSize:22,fontWeight:\"700\",fill:\"#D6246E\"}];(sp.notes||[]).forEach(function(t){var u=/UNKNOWN|NOT APPROVED/.test(t);ch.push({type:\"text\",name:u?\"Note (UNKNOWN / not approved)\":\"Note\",content:t,textGrowth:\"fixed-width\",width:\"fill_container\",lineHeight:1.35,fontFamily:\"$font-body\",fontSize:19,fontWeight:u?\"700\":\"normal\",fill:u?\"#D6246E\":\"#2B2233\"});});\n return {type:\"frame\",name:\"DEV notes\",layout:\"vertical\",gap:10,width:w,padding:24,fill:\"#FBEAF1\",cornerRadius:12,children:ch};};\nR21.cell=function(sp,st,dev){return {type:\"frame\",name:\"Cell\",layout:\"vertical\",gap:12,children:[{type:\"text\",name:\"Caption\",content:st.cap||st.name,textGrowth:\"fixed-width\",width:1600,fontFamily:\"$font-body\",fontSize:24,fontWeight:\"700\",fill:dev?\"#D6246E\":\"#2B2233\"},R21.room(sp,st,dev)]};};\nR21.card=function(dest,sp){var ch=[{type:\"text\",name:\"Stage title\",content:sp.id+\" · \"+sp.title+\"   ·   \"+sp.tier,fontFamily:\"$font-display\",fontSize:52,fill:\"#2B2233\"},{type:\"text\",name:\"Stage line\",content:sp.line,textGrowth:\"fixed-width\",width:3240,lineHeight:1.35,fontFamily:\"$font-body\",fontSize:24,fill:\"#2B2233BB\"}];\n var cells=sp.states.map(function(s){return [s,false];});cells.push([sp.states[sp.dev.on||0],true]);\n for(var i=0;i<cells.length;i+=2){var rc=[R21.cell(sp,cells[i][0],cells[i][1])];if(cells[i+1])rc.push(R21.cell(sp,cells[i+1][0],cells[i+1][1]));else rc.push(R21.notes(sp,1600));ch.push({type:\"frame\",name:\"Row\",layout:\"horizontal\",gap:40,children:rc});}\n if(cells.length%2===0)ch.push(R21.notes(sp,3240));\n return Insert(dest,{type:\"frame\",name:sp.id+\" · \"+sp.title,layout:\"vertical\",gap:32,padding:48,fill:\"#FFFFFF\",cornerRadius:16,children:ch});};\n})()"
             }
           ]
         },
@@ -633909,7 +633909,7 @@
                 },
                 {
                   "type": "frame",
-                  "id": "t3yqtM",
+                  "id": "S84TV",
                   "name": "013·4 · Flip Block",
                   "fill": "#FFFFFF",
                   "cornerRadius": 16,
@@ -633919,7 +633919,7 @@
                   "children": [
                     {
                       "type": "text",
-                      "id": "jgvI8",
+                      "id": "E4Idn",
                       "name": "Stage title",
                       "fill": "#2B2233",
                       "fontFamily": "$font-display",
@@ -633929,7 +633929,7 @@
                     },
                     {
                       "type": "text",
-                      "id": "mGUhT",
+                      "id": "Rs9TI",
                       "name": "Stage line",
                       "width": 3240,
                       "fill": "#2B2233BB",
@@ -633942,20 +633942,20 @@
                     },
                     {
                       "type": "frame",
-                      "id": "PQ5Qm",
+                      "id": "aa2xI",
                       "name": "Row",
                       "gap": 40,
                       "children": [
                         {
                           "type": "frame",
-                          "id": "mKb7t",
+                          "id": "L7a2J",
                           "name": "Cell",
                           "layout": "vertical",
                           "gap": 12,
                           "children": [
                             {
                               "type": "text",
-                              "id": "B2oHs",
+                              "id": "FLmWo",
                               "name": "Caption",
                               "width": 1600,
                               "fill": "#2B2233",
@@ -633967,7 +633967,7 @@
                             },
                             {
                               "type": "frame",
-                              "id": "o8Tl5",
+                              "id": "BWmKR",
                               "name": "Player view · Player view",
                               "width": 1600,
                               "height": 720,
@@ -633976,7 +633976,7 @@
                               "clip": true,
                               "children": [
                                 {
-                                  "id": "V3NXpx",
+                                  "id": "cyYQd",
                                   "type": "ref",
                                   "ref": "J02Eso",
                                   "name": "Room sky",
@@ -633985,7 +633985,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "ExMa2",
+                                  "id": "cokMK",
                                   "x": 152,
                                   "y": 0,
                                   "name": "Terrain (SM terrain)",
@@ -633996,7 +633996,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "AvSio",
+                                      "id": "tNAwM",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -634006,7 +634006,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "Q4KeU5",
+                                      "id": "uXvcr",
                                       "x": 8,
                                       "y": 162,
                                       "name": "px light",
@@ -634016,7 +634016,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "B7JP0",
+                                      "id": "q3G33",
                                       "x": 18,
                                       "y": 491,
                                       "name": "px dark",
@@ -634026,7 +634026,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "LzlBN",
+                                      "id": "JWLuY",
                                       "x": 22,
                                       "y": 549,
                                       "name": "px dark",
@@ -634036,7 +634036,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "z3yBU",
+                                      "id": "e5pgr",
                                       "x": 10,
                                       "y": 669,
                                       "name": "px light",
@@ -634048,7 +634048,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "O7UIi",
+                                  "id": "QoCnD",
                                   "x": 1400,
                                   "y": 0,
                                   "name": "Terrain (SM terrain)",
@@ -634059,7 +634059,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "KXHVI",
+                                      "id": "hKzqC",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -634069,7 +634069,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "l2wDP",
+                                      "id": "MoVXR",
                                       "x": 35,
                                       "y": 41,
                                       "name": "px light",
@@ -634079,7 +634079,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "KmijS",
+                                      "id": "zw28q",
                                       "x": 6,
                                       "y": 282,
                                       "name": "px dark",
@@ -634089,7 +634089,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "p2eg20",
+                                      "id": "wcdew",
                                       "x": 6,
                                       "y": 349,
                                       "name": "px dark",
@@ -634099,7 +634099,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "UFabw",
+                                      "id": "ME3qj",
                                       "x": 32,
                                       "y": 353,
                                       "name": "px light",
@@ -634111,7 +634111,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "zcIZe",
+                                  "id": "LGNn5",
                                   "x": 344,
                                   "y": 0,
                                   "name": "Terrain (SM terrain)",
@@ -634122,7 +634122,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "IN1f2",
+                                      "id": "ELd7x",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -634132,7 +634132,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "AqUVx",
+                                      "id": "Bcj8K",
                                       "x": 0,
                                       "y": 45,
                                       "name": "bottom edge",
@@ -634144,7 +634144,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "O0TC9",
+                                  "id": "NsVwP",
                                   "x": 200,
                                   "y": 528,
                                   "name": "Terrain (SM terrain)",
@@ -634155,7 +634155,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "iuXqr",
+                                      "id": "MrPx1",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -634165,7 +634165,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "GZAiO",
+                                      "id": "e0aZ93",
                                       "x": 128,
                                       "y": 24,
                                       "name": "px light",
@@ -634175,7 +634175,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "w89M0",
+                                      "id": "ChE6F",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -634185,7 +634185,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "Xytzq",
+                                      "id": "Z4quEE",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -634195,7 +634195,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "g8G6S",
+                                      "id": "saFqy",
                                       "x": 80,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634205,7 +634205,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "THlOd",
+                                      "id": "whhHs",
                                       "x": 112,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634215,7 +634215,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "v4nV6",
+                                      "id": "AJzjf",
                                       "x": 144,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634227,7 +634227,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "O5msF",
+                                  "id": "BNJCn",
                                   "x": 1208,
                                   "y": 528,
                                   "name": "Terrain (SM terrain)",
@@ -634238,7 +634238,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "GbHTo",
+                                      "id": "FfTSv",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -634248,7 +634248,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "dHRHa",
+                                      "id": "r6XULj",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -634258,7 +634258,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "AkCzQ",
+                                      "id": "jiJqi",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -634268,7 +634268,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "kiujZ",
+                                      "id": "OiAi7",
                                       "x": 0,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634278,7 +634278,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "Rx7bl",
+                                      "id": "a9Sr4",
                                       "x": 128,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634290,7 +634290,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "dQyTg",
+                                  "id": "tF3Cy",
                                   "x": 584,
                                   "y": 576,
                                   "name": "Terrain (SM terrain)",
@@ -634301,7 +634301,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "JDmci",
+                                      "id": "M6TrsL",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -634311,7 +634311,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "uNTdi",
+                                      "id": "suejK",
                                       "x": 98,
                                       "y": 42,
                                       "name": "px light",
@@ -634321,7 +634321,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "kOALR",
+                                      "id": "WTuJx",
                                       "x": 186,
                                       "y": 32,
                                       "name": "px light",
@@ -634331,7 +634331,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "Iv9FM",
+                                      "id": "d2Epg",
                                       "x": 250,
                                       "y": 32,
                                       "name": "px light",
@@ -634341,7 +634341,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "sDsaz",
+                                      "id": "Y7rhQa",
                                       "x": 296,
                                       "y": 39,
                                       "name": "px light",
@@ -634351,7 +634351,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "cKt7R",
+                                      "id": "Dkiig",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -634361,7 +634361,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "rRBOM",
+                                      "id": "v5MAe",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -634371,7 +634371,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "SUyVY",
+                                      "id": "ZmlNB",
                                       "x": 16,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634381,7 +634381,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "Ha1tL",
+                                      "id": "Y4BrW",
                                       "x": 112,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634391,7 +634391,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "oxa1e",
+                                      "id": "hOUqL",
                                       "x": 144,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634401,7 +634401,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "yvoJ3",
+                                      "id": "yPQ1O",
                                       "x": 240,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634411,7 +634411,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "wJipI",
+                                      "id": "sV9nH",
                                       "x": 304,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634421,7 +634421,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "lM27H",
+                                      "id": "xTwV6",
                                       "x": 368,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634433,7 +634433,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "S3eIp",
+                                  "id": "xh3L0",
                                   "x": 584,
                                   "y": 672,
                                   "name": "Terrain (SM terrain)",
@@ -634444,7 +634444,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "eWZao",
+                                      "id": "FhWgf",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -634454,7 +634454,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "hxoXR",
+                                      "id": "zEgZN",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -634464,7 +634464,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "ZdWBE",
+                                      "id": "Z16Hj",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -634474,7 +634474,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "U3lqY1",
+                                      "id": "EfJgp",
                                       "x": 16,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634484,7 +634484,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "qcK2D",
+                                      "id": "XzgII",
                                       "x": 112,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634494,7 +634494,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "o4dl4",
+                                      "id": "SWcSA",
                                       "x": 144,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634504,7 +634504,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "aXhAc",
+                                      "id": "c2jJf",
                                       "x": 240,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634514,7 +634514,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "t71pF",
+                                      "id": "bQiGA",
                                       "x": 304,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634524,7 +634524,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "zPi4e",
+                                      "id": "YyWII",
                                       "x": 368,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634536,7 +634536,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "ewEy5",
+                                  "id": "DEWGk",
                                   "x": 200,
                                   "y": 250,
                                   "name": "Nub (SM terrain)",
@@ -634547,7 +634547,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "kwd1u",
+                                      "id": "i8W1mY",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -634557,7 +634557,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "uaG21",
+                                      "id": "BK4eS",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -634567,7 +634567,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "M9fNW",
+                                      "id": "bxMNj",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -634579,7 +634579,7 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "p6tYFl",
+                                  "id": "CBCpl",
                                   "x": 440,
                                   "y": 1066,
                                   "name": "FlipBlock",
@@ -634590,7 +634590,7 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "T5mfVY",
+                                  "id": "ErSGA",
                                   "x": 449,
                                   "y": 1075,
                                   "name": "Rivet",
@@ -634600,7 +634600,7 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "Su4lv",
+                                  "id": "cr5yJ",
                                   "x": 473,
                                   "y": 1075,
                                   "name": "Rivet",
@@ -634610,7 +634610,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "MAuZL",
+                                  "id": "seTxs",
                                   "x": 440,
                                   "y": 1114,
                                   "name": "FlipBlock (official 15 pt)",
@@ -634627,7 +634627,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "a9CXj",
+                                  "id": "Wo3nK",
                                   "x": 464,
                                   "y": 1114,
                                   "name": "FlipBlock (official 15 pt)",
@@ -634644,7 +634644,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "MB1lL",
+                                  "id": "xru80",
                                   "x": 440,
                                   "y": 1054,
                                   "name": "FlipBlock (official 15 pt)",
@@ -634661,7 +634661,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "B39K3",
+                                  "id": "PYfdG",
                                   "x": 464,
                                   "y": 1054,
                                   "name": "FlipBlock (official 15 pt)",
@@ -634677,7 +634677,7 @@
                                   ]
                                 },
                                 {
-                                  "id": "JuQKt",
+                                  "id": "ST6dG",
                                   "type": "ref",
                                   "ref": "hqiW8",
                                   "name": "Door (official)",
@@ -634687,7 +634687,7 @@
                                   "height": 48
                                 },
                                 {
-                                  "id": "qKzWJ",
+                                  "id": "t9xmb",
                                   "type": "ref",
                                   "ref": "X26Xpd",
                                   "name": "Nib (idle)",
@@ -634697,13 +634697,16 @@
                                   "height": 39
                                 },
                                 {
-                                  "id": "NM4b2",
+                                  "id": "aORev",
                                   "type": "ref",
                                   "ref": "gyOHe",
                                   "name": "Room overlay",
                                   "x": 0,
                                   "y": 0,
                                   "descendants": {
+                                    "tjoGx": {
+                                      "fill": "#FFDCC1"
+                                    },
                                     "gWzLx": {
                                       "fill": "#2B2233",
                                       "width": 24
@@ -634732,14 +634735,14 @@
                         },
                         {
                           "type": "frame",
-                          "id": "th7O7",
+                          "id": "gkUV8",
                           "name": "Cell",
                           "layout": "vertical",
                           "gap": 12,
                           "children": [
                             {
                               "type": "text",
-                              "id": "ZzYlm",
+                              "id": "YTLyW",
                               "name": "Caption",
                               "width": 1600,
                               "fill": "#2B2233",
@@ -634751,7 +634754,7 @@
                             },
                             {
                               "type": "frame",
-                              "id": "LRx61",
+                              "id": "Iffru",
                               "name": "Player view · Triggered view",
                               "width": 1600,
                               "height": 720,
@@ -634760,7 +634763,7 @@
                               "clip": true,
                               "children": [
                                 {
-                                  "id": "gEE3H",
+                                  "id": "MOlnc",
                                   "type": "ref",
                                   "ref": "J02Eso",
                                   "name": "Room sky",
@@ -634769,7 +634772,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "n43FpR",
+                                  "id": "QaeNz",
                                   "x": 152,
                                   "y": 0,
                                   "name": "Terrain (SM terrain)",
@@ -634780,7 +634783,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "uQsYG",
+                                      "id": "v1yAi",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -634790,7 +634793,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "X45cDh",
+                                      "id": "RiNbV",
                                       "x": 8,
                                       "y": 162,
                                       "name": "px light",
@@ -634800,7 +634803,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "DymkY",
+                                      "id": "MThxq",
                                       "x": 18,
                                       "y": 491,
                                       "name": "px dark",
@@ -634810,7 +634813,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "BKOyS",
+                                      "id": "SW4EA",
                                       "x": 22,
                                       "y": 549,
                                       "name": "px dark",
@@ -634820,7 +634823,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "nVdF1",
+                                      "id": "UddMe",
                                       "x": 10,
                                       "y": 669,
                                       "name": "px light",
@@ -634832,7 +634835,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "P8NOOh",
+                                  "id": "aoVa9",
                                   "x": 1400,
                                   "y": 0,
                                   "name": "Terrain (SM terrain)",
@@ -634843,7 +634846,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "TEbu8",
+                                      "id": "moe7b",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -634853,7 +634856,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "OOl74",
+                                      "id": "IrMiI",
                                       "x": 35,
                                       "y": 41,
                                       "name": "px light",
@@ -634863,7 +634866,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "VfSSn",
+                                      "id": "okVVc",
                                       "x": 6,
                                       "y": 282,
                                       "name": "px dark",
@@ -634873,7 +634876,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "n1jr4",
+                                      "id": "XS1Yo",
                                       "x": 6,
                                       "y": 349,
                                       "name": "px dark",
@@ -634883,7 +634886,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "JGwcH",
+                                      "id": "GjR4d",
                                       "x": 32,
                                       "y": 353,
                                       "name": "px light",
@@ -634895,7 +634898,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "LDTdX",
+                                  "id": "HNYts",
                                   "x": 344,
                                   "y": 0,
                                   "name": "Terrain (SM terrain)",
@@ -634906,7 +634909,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "kkRZ1",
+                                      "id": "khETy",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -634916,7 +634919,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "hJcL1",
+                                      "id": "AJGqO",
                                       "x": 0,
                                       "y": 45,
                                       "name": "bottom edge",
@@ -634928,7 +634931,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "wS1aA",
+                                  "id": "qiqkd",
                                   "x": 200,
                                   "y": 528,
                                   "name": "Terrain (SM terrain)",
@@ -634939,7 +634942,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "XaZ6b",
+                                      "id": "RSuvE",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -634949,7 +634952,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "Y1dI18",
+                                      "id": "zrdgK",
                                       "x": 128,
                                       "y": 24,
                                       "name": "px light",
@@ -634959,7 +634962,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "QxePX",
+                                      "id": "A3ntu6",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -634969,7 +634972,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "Hhj4W",
+                                      "id": "MYkQc",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -634979,7 +634982,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "LFqYT",
+                                      "id": "u5p6K2",
                                       "x": 80,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634989,7 +634992,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "AIPyE",
+                                      "id": "YMYll",
                                       "x": 112,
                                       "y": 9,
                                       "name": "surface notch",
@@ -634999,7 +635002,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "OdwBi",
+                                      "id": "X56SKJ",
                                       "x": 144,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635011,7 +635014,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "bIT54",
+                                  "id": "wLfbL",
                                   "x": 1208,
                                   "y": 528,
                                   "name": "Terrain (SM terrain)",
@@ -635022,7 +635025,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "ZRyK8",
+                                      "id": "vFve3",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -635032,7 +635035,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "JlrIp",
+                                      "id": "X5ELdI",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -635042,7 +635045,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "OTtCr",
+                                      "id": "aCLDa",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -635052,7 +635055,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "g3YYPA",
+                                      "id": "Qa7Qx",
                                       "x": 0,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635062,7 +635065,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "pgEY5",
+                                      "id": "Ym2t0",
                                       "x": 128,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635074,7 +635077,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "yZq0u",
+                                  "id": "AMK8h",
                                   "x": 584,
                                   "y": 576,
                                   "name": "Terrain (SM terrain)",
@@ -635085,7 +635088,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "ssG9J",
+                                      "id": "FOrqo",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -635095,7 +635098,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "N6FjQ5",
+                                      "id": "XtqSI",
                                       "x": 98,
                                       "y": 42,
                                       "name": "px light",
@@ -635105,7 +635108,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "Lkqzw",
+                                      "id": "zHU0R",
                                       "x": 186,
                                       "y": 32,
                                       "name": "px light",
@@ -635115,7 +635118,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "a96gC",
+                                      "id": "YhrOy",
                                       "x": 250,
                                       "y": 32,
                                       "name": "px light",
@@ -635125,7 +635128,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "M2G5K",
+                                      "id": "qXWFn",
                                       "x": 296,
                                       "y": 39,
                                       "name": "px light",
@@ -635135,7 +635138,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "a3Npt",
+                                      "id": "smkJq",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -635145,7 +635148,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "axYtg",
+                                      "id": "BeoBh",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -635155,7 +635158,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "fqis6",
+                                      "id": "m7RrIe",
                                       "x": 16,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635165,7 +635168,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "r5bzFt",
+                                      "id": "jpJ1I",
                                       "x": 112,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635175,7 +635178,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "NhmuS",
+                                      "id": "VEJDl",
                                       "x": 144,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635185,7 +635188,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "JkXEo",
+                                      "id": "e1Ftp",
                                       "x": 240,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635195,7 +635198,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "jCj0P",
+                                      "id": "BfB6b",
                                       "x": 304,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635205,7 +635208,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "sGUbA",
+                                      "id": "EqNSA",
                                       "x": 368,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635217,7 +635220,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "Q9YLd",
+                                  "id": "MqGSn",
                                   "x": 584,
                                   "y": 672,
                                   "name": "Terrain (SM terrain)",
@@ -635228,7 +635231,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "iOsX3",
+                                      "id": "rbuiS",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -635238,7 +635241,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "JeeeV",
+                                      "id": "n0aArH",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -635248,7 +635251,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "XAEPe",
+                                      "id": "b0MlnO",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -635258,7 +635261,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "HxuCk",
+                                      "id": "fxRdL",
                                       "x": 16,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635268,7 +635271,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "O0M1T",
+                                      "id": "OPk6P",
                                       "x": 112,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635278,7 +635281,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "eORPr",
+                                      "id": "N0EXG",
                                       "x": 144,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635288,7 +635291,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "wsqD5",
+                                      "id": "soKDj",
                                       "x": 240,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635298,7 +635301,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "f7Jmy",
+                                      "id": "sGSao",
                                       "x": 304,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635308,7 +635311,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "fk7Ag",
+                                      "id": "uxiCT",
                                       "x": 368,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635320,7 +635323,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "bqote",
+                                  "id": "CVrmp",
                                   "x": 200,
                                   "y": 250,
                                   "name": "Nub (SM terrain)",
@@ -635331,7 +635334,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "OM95Q",
+                                      "id": "TIvwC",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -635341,7 +635344,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "FFNdg",
+                                      "id": "ffbLy",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -635351,7 +635354,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "mHbH1",
+                                      "id": "ZhRmL",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -635363,7 +635366,7 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "AWRq6",
+                                  "id": "RZWPu",
                                   "x": 440,
                                   "y": 277.4,
                                   "name": "FlipBlock",
@@ -635374,7 +635377,7 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "yCAeh",
+                                  "id": "o9M1cS",
                                   "x": 449,
                                   "y": 286.4,
                                   "name": "Rivet",
@@ -635384,7 +635387,7 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "NJ350",
+                                  "id": "m6Nu55",
                                   "x": 473,
                                   "y": 286.4,
                                   "name": "Rivet",
@@ -635394,7 +635397,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "wvZ55",
+                                  "id": "Malc9",
                                   "x": 440,
                                   "y": 325.4,
                                   "name": "FlipBlock (official 15 pt)",
@@ -635411,7 +635414,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "vI25p",
+                                  "id": "rBNla",
                                   "x": 464,
                                   "y": 325.4,
                                   "name": "FlipBlock (official 15 pt)",
@@ -635428,7 +635431,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "l8nwje",
+                                  "id": "Ugot6",
                                   "x": 440,
                                   "y": 265.4,
                                   "name": "FlipBlock (official 15 pt)",
@@ -635445,7 +635448,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "XimSa",
+                                  "id": "SX5Zu",
                                   "x": 464,
                                   "y": 265.4,
                                   "name": "FlipBlock (official 15 pt)",
@@ -635461,7 +635464,7 @@
                                   ]
                                 },
                                 {
-                                  "id": "I0HrVY",
+                                  "id": "Gxs3e",
                                   "type": "ref",
                                   "ref": "hqiW8",
                                   "name": "Door (official)",
@@ -635471,7 +635474,7 @@
                                   "height": 48
                                 },
                                 {
-                                  "id": "eo3c5",
+                                  "id": "wv8zs",
                                   "type": "ref",
                                   "ref": "Gd7Xo",
                                   "name": "Nib (run) (gravity flipped)",
@@ -635483,13 +635486,16 @@
                                   "flipY": true
                                 },
                                 {
-                                  "id": "a5xq0",
+                                  "id": "IqrlT",
                                   "type": "ref",
                                   "ref": "gyOHe",
                                   "name": "Room overlay",
                                   "x": 0,
                                   "y": 0,
                                   "descendants": {
+                                    "tjoGx": {
+                                      "fill": "#FFDCC1"
+                                    },
                                     "gWzLx": {
                                       "fill": "#2B2233",
                                       "width": 24
@@ -635520,20 +635526,20 @@
                     },
                     {
                       "type": "frame",
-                      "id": "d2wXEE",
+                      "id": "yS4cO",
                       "name": "Row",
                       "gap": 40,
                       "children": [
                         {
                           "type": "frame",
-                          "id": "j7oRP",
+                          "id": "s1y1Iz",
                           "name": "Cell",
                           "layout": "vertical",
                           "gap": 12,
                           "children": [
                             {
                               "type": "text",
-                              "id": "sFagY",
+                              "id": "Q60a7",
                               "name": "Caption",
                               "width": 1600,
                               "fill": "#2B2233",
@@ -635545,7 +635551,7 @@
                             },
                             {
                               "type": "frame",
-                              "id": "v3M3FX",
+                              "id": "VstE9",
                               "name": "Player view · Late view",
                               "width": 1600,
                               "height": 720,
@@ -635554,7 +635560,7 @@
                               "clip": true,
                               "children": [
                                 {
-                                  "id": "aGvmv",
+                                  "id": "AKXTF",
                                   "type": "ref",
                                   "ref": "J02Eso",
                                   "name": "Room sky",
@@ -635563,7 +635569,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "WTthG",
+                                  "id": "QFmjl",
                                   "x": 152,
                                   "y": 0,
                                   "name": "Terrain (SM terrain)",
@@ -635574,7 +635580,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "I95YBg",
+                                      "id": "H5Pa3Q",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -635584,7 +635590,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "J5d6u",
+                                      "id": "gfDMr",
                                       "x": 8,
                                       "y": 162,
                                       "name": "px light",
@@ -635594,7 +635600,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "QP6Dz",
+                                      "id": "sllBM",
                                       "x": 18,
                                       "y": 491,
                                       "name": "px dark",
@@ -635604,7 +635610,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "BLtvN",
+                                      "id": "qfmkb",
                                       "x": 22,
                                       "y": 549,
                                       "name": "px dark",
@@ -635614,7 +635620,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "w2TOZT",
+                                      "id": "P8VUvr",
                                       "x": 10,
                                       "y": 669,
                                       "name": "px light",
@@ -635626,7 +635632,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "h9TRP",
+                                  "id": "eu7Xx",
                                   "x": 1400,
                                   "y": 0,
                                   "name": "Terrain (SM terrain)",
@@ -635637,7 +635643,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "qvHaR",
+                                      "id": "xS7Li",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -635647,7 +635653,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "QKTvq",
+                                      "id": "a0WKHF",
                                       "x": 35,
                                       "y": 41,
                                       "name": "px light",
@@ -635657,7 +635663,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "u2cPrA",
+                                      "id": "qXdHp",
                                       "x": 6,
                                       "y": 282,
                                       "name": "px dark",
@@ -635667,7 +635673,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "g5BU3b",
+                                      "id": "hJ3Xp",
                                       "x": 6,
                                       "y": 349,
                                       "name": "px dark",
@@ -635677,7 +635683,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "Z73CAU",
+                                      "id": "mCiP2",
                                       "x": 32,
                                       "y": 353,
                                       "name": "px light",
@@ -635689,7 +635695,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "ltCe6",
+                                  "id": "LGPuy",
                                   "x": 344,
                                   "y": 0,
                                   "name": "Terrain (SM terrain)",
@@ -635700,7 +635706,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "DhuRl",
+                                      "id": "nImVb",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -635710,7 +635716,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "QinBb",
+                                      "id": "TUJtn",
                                       "x": 0,
                                       "y": 45,
                                       "name": "bottom edge",
@@ -635722,7 +635728,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "qO9Be",
+                                  "id": "fXrJR",
                                   "x": 200,
                                   "y": 528,
                                   "name": "Terrain (SM terrain)",
@@ -635733,7 +635739,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "t63urZ",
+                                      "id": "e8OmLe",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -635743,7 +635749,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "L3m6e",
+                                      "id": "T1CvxN",
                                       "x": 128,
                                       "y": 24,
                                       "name": "px light",
@@ -635753,7 +635759,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "bXeX9",
+                                      "id": "NayO3",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -635763,7 +635769,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "fJDCY",
+                                      "id": "kY9as",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -635773,7 +635779,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "cCpUH",
+                                      "id": "p3est4",
                                       "x": 80,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635783,7 +635789,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "NNskv",
+                                      "id": "xuQ2t",
                                       "x": 112,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635793,7 +635799,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "w1WoD",
+                                      "id": "QGwsk",
                                       "x": 144,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635805,7 +635811,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "ihYJB",
+                                  "id": "JKQOJ",
                                   "x": 1208,
                                   "y": 528,
                                   "name": "Terrain (SM terrain)",
@@ -635816,7 +635822,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "KadUd",
+                                      "id": "n7vRR",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -635826,7 +635832,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "WdrYw",
+                                      "id": "splWC",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -635836,7 +635842,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "Wwpcv",
+                                      "id": "YKuIh",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -635846,7 +635852,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "x1R0Q",
+                                      "id": "fGgxi",
                                       "x": 0,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635856,7 +635862,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "CoFCX",
+                                      "id": "c7xkC1",
                                       "x": 128,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635868,7 +635874,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "c2C1s",
+                                  "id": "hGrOl",
                                   "x": 584,
                                   "y": 576,
                                   "name": "Terrain (SM terrain)",
@@ -635879,7 +635885,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "t94kb",
+                                      "id": "VIDUM",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -635889,7 +635895,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "zXi7N",
+                                      "id": "M0XNIy",
                                       "x": 98,
                                       "y": 42,
                                       "name": "px light",
@@ -635899,7 +635905,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "rDrvr",
+                                      "id": "comUM",
                                       "x": 186,
                                       "y": 32,
                                       "name": "px light",
@@ -635909,7 +635915,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "wAwGg",
+                                      "id": "n9xE2p",
                                       "x": 250,
                                       "y": 32,
                                       "name": "px light",
@@ -635919,7 +635925,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "BfXJJ",
+                                      "id": "P9m7yF",
                                       "x": 296,
                                       "y": 39,
                                       "name": "px light",
@@ -635929,7 +635935,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "MwKU7",
+                                      "id": "P4zZ4",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -635939,7 +635945,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "RM41I",
+                                      "id": "V0dIMP",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -635949,7 +635955,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "z0s4Us",
+                                      "id": "rNUnt",
                                       "x": 16,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635959,7 +635965,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "bWEui",
+                                      "id": "UCl8P",
                                       "x": 112,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635969,7 +635975,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "p7ufdE",
+                                      "id": "d3xNQp",
                                       "x": 144,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635979,7 +635985,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "qhoD8",
+                                      "id": "nCuUr",
                                       "x": 240,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635989,7 +635995,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "we70n",
+                                      "id": "cfeVJ",
                                       "x": 304,
                                       "y": 9,
                                       "name": "surface notch",
@@ -635999,7 +636005,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "egtzi",
+                                      "id": "l3YEu",
                                       "x": 368,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636011,7 +636017,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "knWqm",
+                                  "id": "SOMLN",
                                   "x": 584,
                                   "y": 672,
                                   "name": "Terrain (SM terrain)",
@@ -636022,7 +636028,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "aHIqJ",
+                                      "id": "ERxz4",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -636032,7 +636038,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "QQnQI",
+                                      "id": "dxdoa",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -636042,7 +636048,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "D2uXu",
+                                      "id": "OdNZR",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -636052,7 +636058,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "j3PLR",
+                                      "id": "zcYBe",
                                       "x": 16,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636062,7 +636068,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "tJLCh",
+                                      "id": "bfax5",
                                       "x": 112,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636072,7 +636078,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "mb2d5",
+                                      "id": "KSgKG",
                                       "x": 144,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636082,7 +636088,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "h4BJOO",
+                                      "id": "WOtVB",
                                       "x": 240,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636092,7 +636098,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "iNwzr",
+                                      "id": "l0KTNh",
                                       "x": 304,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636102,7 +636108,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "vO3Mg",
+                                      "id": "u6LyO3",
                                       "x": 368,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636114,7 +636120,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "n01j7C",
+                                  "id": "qljZ4",
                                   "x": 200,
                                   "y": 0,
                                   "name": "PieceL (SM terrain)",
@@ -636125,7 +636131,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "fNmzM",
+                                      "id": "B8m3EG",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -636135,7 +636141,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "GZijW",
+                                      "id": "LGkjX",
                                       "x": 11,
                                       "y": 29,
                                       "name": "px light",
@@ -636145,7 +636151,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "P7raZd",
+                                      "id": "YQiyv",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -636155,7 +636161,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "sNH1e",
+                                      "id": "PldUx",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -636167,7 +636173,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "MeL7t",
+                                  "id": "UXzm9",
                                   "x": 776,
                                   "y": 0,
                                   "name": "PieceC (SM terrain)",
@@ -636178,7 +636184,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "v36Fc",
+                                      "id": "oMOe3",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -636188,7 +636194,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "QvUvh",
+                                      "id": "LTXth",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -636198,7 +636204,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "p9Zs1",
+                                      "id": "aH7TY",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -636210,7 +636216,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "W4uyT",
+                                  "id": "pzBOJ",
                                   "x": 782,
                                   "y": 48,
                                   "name": "PieceBump (SM terrain)",
@@ -636221,7 +636227,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "c5gBR",
+                                      "id": "ID5NP",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -636231,7 +636237,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "z3ALc",
+                                      "id": "U4HnV",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -636241,7 +636247,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "p04YSk",
+                                      "id": "zsw24",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -636253,7 +636259,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "o48go",
+                                  "id": "c5wuQ",
                                   "x": 1064,
                                   "y": 0,
                                   "name": "PieceR (SM terrain)",
@@ -636264,7 +636270,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "B5yYFx",
+                                      "id": "TaNJ1",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -636274,7 +636280,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "hV1mf",
+                                      "id": "kizPE",
                                       "x": 66,
                                       "y": 39,
                                       "name": "px light",
@@ -636284,7 +636290,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "TrhOS",
+                                      "id": "L0Nbk",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -636294,7 +636300,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "h5L11o",
+                                      "id": "BJkQ2",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -636304,7 +636310,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "NToIV",
+                                      "id": "a5DYy",
                                       "x": 16,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636314,7 +636320,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "VbnVK",
+                                      "id": "v536z",
                                       "x": 112,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636326,7 +636332,7 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "MLb00",
+                                  "id": "lwAec",
                                   "x": 440,
                                   "y": 493.9,
                                   "name": "FlipBlock",
@@ -636337,7 +636343,7 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "wwtUt",
+                                  "id": "pM1MD",
                                   "x": 449,
                                   "y": 502.9,
                                   "name": "Rivet",
@@ -636347,7 +636353,7 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "zq4SJ",
+                                  "id": "SdUQu",
                                   "x": 473,
                                   "y": 502.9,
                                   "name": "Rivet",
@@ -636357,7 +636363,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "qVtS8",
+                                  "id": "Ya2w2",
                                   "x": 440,
                                   "y": 541.9,
                                   "name": "FlipBlock (official 15 pt)",
@@ -636374,7 +636380,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "ZYUsu",
+                                  "id": "L0CqH",
                                   "x": 464,
                                   "y": 541.9,
                                   "name": "FlipBlock (official 15 pt)",
@@ -636391,7 +636397,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "CwDJX",
+                                  "id": "G1U6Ed",
                                   "x": 440,
                                   "y": 481.9,
                                   "name": "FlipBlock (official 15 pt)",
@@ -636408,7 +636414,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "I3rbF",
+                                  "id": "M8swHD",
                                   "x": 464,
                                   "y": 481.9,
                                   "name": "FlipBlock (official 15 pt)",
@@ -636424,7 +636430,7 @@
                                   ]
                                 },
                                 {
-                                  "id": "z2jd5Y",
+                                  "id": "T2fzdo",
                                   "type": "ref",
                                   "ref": "hqiW8",
                                   "name": "Door (official)",
@@ -636434,7 +636440,7 @@
                                   "height": 48
                                 },
                                 {
-                                  "id": "tjFkl",
+                                  "id": "FhQgT",
                                   "type": "ref",
                                   "ref": "V4xlD",
                                   "name": "Nib (fall)",
@@ -636445,13 +636451,16 @@
                                   "flipX": true
                                 },
                                 {
-                                  "id": "AagVy",
+                                  "id": "IKlFY",
                                   "type": "ref",
                                   "ref": "gyOHe",
                                   "name": "Room overlay",
                                   "x": 0,
                                   "y": 0,
                                   "descendants": {
+                                    "tjoGx": {
+                                      "fill": "#FFDCC1"
+                                    },
                                     "gWzLx": {
                                       "fill": "#2B2233",
                                       "width": 24
@@ -636480,14 +636489,14 @@
                         },
                         {
                           "type": "frame",
-                          "id": "p9Brz7",
+                          "id": "MGx7g",
                           "name": "Cell",
                           "layout": "vertical",
                           "gap": 12,
                           "children": [
                             {
                               "type": "text",
-                              "id": "HLwnX",
+                              "id": "n62BB",
                               "name": "Caption",
                               "width": 1600,
                               "fill": "#D6246E",
@@ -636499,7 +636508,7 @@
                             },
                             {
                               "type": "frame",
-                              "id": "rGjbG",
+                              "id": "BE89O",
                               "name": "DEV OVERLAY · Triggered view",
                               "width": 1600,
                               "height": 720,
@@ -636508,7 +636517,7 @@
                               "clip": true,
                               "children": [
                                 {
-                                  "id": "b80Wd",
+                                  "id": "CpzGo",
                                   "type": "ref",
                                   "ref": "J02Eso",
                                   "name": "Room sky",
@@ -636517,7 +636526,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "H9Uc8a",
+                                  "id": "dgtWC",
                                   "x": 152,
                                   "y": 0,
                                   "name": "Terrain (SM terrain)",
@@ -636528,7 +636537,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "gYjC7",
+                                      "id": "kLGdh",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -636538,7 +636547,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "cqvkE",
+                                      "id": "bFW94",
                                       "x": 8,
                                       "y": 162,
                                       "name": "px light",
@@ -636548,7 +636557,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "J8at8r",
+                                      "id": "TYYYt",
                                       "x": 18,
                                       "y": 491,
                                       "name": "px dark",
@@ -636558,7 +636567,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "XrARP",
+                                      "id": "Fq8Te",
                                       "x": 22,
                                       "y": 549,
                                       "name": "px dark",
@@ -636568,7 +636577,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "WBSQ1",
+                                      "id": "UA9iv",
                                       "x": 10,
                                       "y": 669,
                                       "name": "px light",
@@ -636580,7 +636589,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "CLxqg",
+                                  "id": "E5Gr8",
                                   "x": 1400,
                                   "y": 0,
                                   "name": "Terrain (SM terrain)",
@@ -636591,7 +636600,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "T25WJ",
+                                      "id": "uNrwf",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -636601,7 +636610,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "kGJuW",
+                                      "id": "XUefJ",
                                       "x": 35,
                                       "y": 41,
                                       "name": "px light",
@@ -636611,7 +636620,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "dyBNf",
+                                      "id": "X63atd",
                                       "x": 6,
                                       "y": 282,
                                       "name": "px dark",
@@ -636621,7 +636630,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "z2dLn",
+                                      "id": "YpttW",
                                       "x": 6,
                                       "y": 349,
                                       "name": "px dark",
@@ -636631,7 +636640,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "h468n",
+                                      "id": "f2kdfc",
                                       "x": 32,
                                       "y": 353,
                                       "name": "px light",
@@ -636643,7 +636652,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "Lbq2b",
+                                  "id": "nai0z",
                                   "x": 344,
                                   "y": 0,
                                   "name": "Terrain (SM terrain)",
@@ -636654,7 +636663,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "nRKzA",
+                                      "id": "NG9JY",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -636664,7 +636673,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "lv88a",
+                                      "id": "RinXk",
                                       "x": 0,
                                       "y": 45,
                                       "name": "bottom edge",
@@ -636676,7 +636685,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "RNO8E",
+                                  "id": "uJgoz",
                                   "x": 200,
                                   "y": 528,
                                   "name": "Terrain (SM terrain)",
@@ -636687,7 +636696,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "Y3vAxa",
+                                      "id": "BRqFv",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -636697,7 +636706,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "HcS9m",
+                                      "id": "EuY6u",
                                       "x": 128,
                                       "y": 24,
                                       "name": "px light",
@@ -636707,7 +636716,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "JCMIs",
+                                      "id": "XimHq",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -636717,7 +636726,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "csKA4",
+                                      "id": "vN01r",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -636727,7 +636736,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "pKwSE",
+                                      "id": "GUPqK",
                                       "x": 80,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636737,7 +636746,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "NUOS3",
+                                      "id": "MaIDZ",
                                       "x": 112,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636747,7 +636756,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "GZ9IH",
+                                      "id": "Z4gW6",
                                       "x": 144,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636759,7 +636768,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "aUik6",
+                                  "id": "KbXCN",
                                   "x": 1208,
                                   "y": 528,
                                   "name": "Terrain (SM terrain)",
@@ -636770,7 +636779,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "y4kEx",
+                                      "id": "K69VmL",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -636780,7 +636789,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "vvMTG",
+                                      "id": "X9gcA",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -636790,7 +636799,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "Q2mHiZ",
+                                      "id": "BB11m",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -636800,7 +636809,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "H8Q89M",
+                                      "id": "zpmUv",
                                       "x": 0,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636810,7 +636819,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "P701wj",
+                                      "id": "c9kOgc",
                                       "x": 128,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636822,7 +636831,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "ExkSb",
+                                  "id": "C7Z2HW",
                                   "x": 584,
                                   "y": 576,
                                   "name": "Terrain (SM terrain)",
@@ -636833,7 +636842,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "IsFI6",
+                                      "id": "G7ZQg8",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -636843,7 +636852,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "ekTDV",
+                                      "id": "AJfDH",
                                       "x": 98,
                                       "y": 42,
                                       "name": "px light",
@@ -636853,7 +636862,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "Vqj9Q",
+                                      "id": "iWLlP",
                                       "x": 186,
                                       "y": 32,
                                       "name": "px light",
@@ -636863,7 +636872,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "jCmng",
+                                      "id": "KeTRq",
                                       "x": 250,
                                       "y": 32,
                                       "name": "px light",
@@ -636873,7 +636882,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "a8MMd3",
+                                      "id": "VRI2a",
                                       "x": 296,
                                       "y": 39,
                                       "name": "px light",
@@ -636883,7 +636892,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "pJiZK",
+                                      "id": "TKQ36",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -636893,7 +636902,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "A6ymT8",
+                                      "id": "YxJXh",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -636903,7 +636912,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "OZdKM",
+                                      "id": "YzADF",
                                       "x": 16,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636913,7 +636922,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "nNiKm",
+                                      "id": "n8RvBy",
                                       "x": 112,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636923,7 +636932,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "AsB9s",
+                                      "id": "Yn6lQ",
                                       "x": 144,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636933,7 +636942,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "gDwbR",
+                                      "id": "mxIJL",
                                       "x": 240,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636943,7 +636952,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "j6ece",
+                                      "id": "A5Oc5F",
                                       "x": 304,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636953,7 +636962,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "iID7g",
+                                      "id": "AzPXY",
                                       "x": 368,
                                       "y": 9,
                                       "name": "surface notch",
@@ -636965,7 +636974,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "NMXA4",
+                                  "id": "wWAPD",
                                   "x": 584,
                                   "y": 672,
                                   "name": "Terrain (SM terrain)",
@@ -636976,7 +636985,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "df7ji",
+                                      "id": "TlJAv",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -636986,7 +636995,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "q9plN",
+                                      "id": "WWvkG",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -636996,7 +637005,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "xuV1G",
+                                      "id": "vYgRY",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -637006,7 +637015,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "wfL2D",
+                                      "id": "HedpP",
                                       "x": 16,
                                       "y": 9,
                                       "name": "surface notch",
@@ -637016,7 +637025,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "haqp7",
+                                      "id": "YBBTi",
                                       "x": 112,
                                       "y": 9,
                                       "name": "surface notch",
@@ -637026,7 +637035,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "OghPy",
+                                      "id": "HnbQi",
                                       "x": 144,
                                       "y": 9,
                                       "name": "surface notch",
@@ -637036,7 +637045,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "iRZhT",
+                                      "id": "OX7HF",
                                       "x": 240,
                                       "y": 9,
                                       "name": "surface notch",
@@ -637046,7 +637055,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "tKXrM",
+                                      "id": "cZHZv",
                                       "x": 304,
                                       "y": 9,
                                       "name": "surface notch",
@@ -637056,7 +637065,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "IVP0k",
+                                      "id": "uS3tb",
                                       "x": 368,
                                       "y": 9,
                                       "name": "surface notch",
@@ -637068,7 +637077,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "D65Jp",
+                                  "id": "EwpYX",
                                   "x": 200,
                                   "y": 250,
                                   "name": "Nub (SM terrain)",
@@ -637079,7 +637088,7 @@
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "id": "rmsn6",
+                                      "id": "z0XsHp",
                                       "x": 0,
                                       "y": 0,
                                       "name": "body",
@@ -637089,7 +637098,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "gFMam",
+                                      "id": "f9JuP",
                                       "x": 0,
                                       "y": 0,
                                       "name": "surface",
@@ -637099,7 +637108,7 @@
                                     },
                                     {
                                       "type": "rectangle",
-                                      "id": "lEDkK",
+                                      "id": "xd3dg",
                                       "x": 0,
                                       "y": 9,
                                       "name": "edge",
@@ -637111,7 +637120,7 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "gZ7hg",
+                                  "id": "hjq0o",
                                   "x": 440,
                                   "y": 277.4,
                                   "name": "FlipBlock",
@@ -637122,7 +637131,7 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "O07ve",
+                                  "id": "q0Sm3",
                                   "x": 449,
                                   "y": 286.4,
                                   "name": "Rivet",
@@ -637132,7 +637141,7 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "PGE8v",
+                                  "id": "m2bnC",
                                   "x": 473,
                                   "y": 286.4,
                                   "name": "Rivet",
@@ -637142,7 +637151,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "gohfc",
+                                  "id": "oCzCR",
                                   "x": 440,
                                   "y": 325.4,
                                   "name": "FlipBlock (official 15 pt)",
@@ -637159,7 +637168,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "u20Mdq",
+                                  "id": "i8YdAS",
                                   "x": 464,
                                   "y": 325.4,
                                   "name": "FlipBlock (official 15 pt)",
@@ -637176,7 +637185,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "bIQu6",
+                                  "id": "y0Jy3",
                                   "x": 440,
                                   "y": 265.4,
                                   "name": "FlipBlock (official 15 pt)",
@@ -637193,7 +637202,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "IDXMH",
+                                  "id": "u7WHG",
                                   "x": 464,
                                   "y": 265.4,
                                   "name": "FlipBlock (official 15 pt)",
@@ -637209,7 +637218,7 @@
                                   ]
                                 },
                                 {
-                                  "id": "oSCI2",
+                                  "id": "Ab5Xj",
                                   "type": "ref",
                                   "ref": "hqiW8",
                                   "name": "Door (official)",
@@ -637219,7 +637228,7 @@
                                   "height": 48
                                 },
                                 {
-                                  "id": "vHFpV",
+                                  "id": "dHbf7",
                                   "type": "ref",
                                   "ref": "Gd7Xo",
                                   "name": "Nib (run) (gravity flipped)",
@@ -637231,13 +637240,16 @@
                                   "flipY": true
                                 },
                                 {
-                                  "id": "xDcip",
+                                  "id": "I5It63",
                                   "type": "ref",
                                   "ref": "gyOHe",
                                   "name": "Room overlay",
                                   "x": 0,
                                   "y": 0,
                                   "descendants": {
+                                    "tjoGx": {
+                                      "fill": "#FFDCC1"
+                                    },
                                     "gWzLx": {
                                       "fill": "#2B2233",
                                       "width": 24
@@ -637262,7 +637274,7 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "DShy5",
+                                  "id": "nojwP",
                                   "x": 200,
                                   "y": 221,
                                   "name": "DEV zone R3 Nub",
@@ -637274,7 +637286,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "O1Ui9",
+                                  "id": "bTYt2",
                                   "x": 204,
                                   "y": 225,
                                   "name": "DEV label",
@@ -637287,7 +637299,7 @@
                                   "children": [
                                     {
                                       "type": "text",
-                                      "id": "YoYDU",
+                                      "id": "H1gcI",
                                       "name": "t",
                                       "fill": "#FFFFFF",
                                       "fontFamily": "$font-body",
@@ -637299,7 +637311,7 @@
                                 },
                                 {
                                   "type": "rectangle",
-                                  "id": "WgtFB",
+                                  "id": "QP5hT",
                                   "x": 872,
                                   "y": 528,
                                   "name": "DEV zone A1 BarTeeth",
@@ -637311,7 +637323,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "ebhfv",
+                                  "id": "hlsL7",
                                   "x": 876,
                                   "y": 532,
                                   "name": "DEV label",
@@ -637324,7 +637336,7 @@
                                   "children": [
                                     {
                                       "type": "text",
-                                      "id": "SlWBd",
+                                      "id": "YJwPX",
                                       "name": "t",
                                       "fill": "#FFFFFF",
                                       "fontFamily": "$font-body",
@@ -637336,7 +637348,7 @@
                                 },
                                 {
                                   "type": "path",
-                                  "id": "MRxJf",
+                                  "id": "DU53p",
                                   "x": 212,
                                   "y": 28,
                                   "name": "DEV solution",
@@ -637356,7 +637368,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "F5EXM",
+                                  "id": "j1O9OM",
                                   "x": 772,
                                   "y": 562,
                                   "name": "DEV label",
@@ -637369,7 +637381,7 @@
                                   "children": [
                                     {
                                       "type": "text",
-                                      "id": "YmXuA",
+                                      "id": "umAU7",
                                       "name": "t",
                                       "fill": "#FFFFFF",
                                       "fontFamily": "$font-body",
@@ -637381,7 +637393,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "cSuXq",
+                                  "id": "R7SygF",
                                   "x": 440,
                                   "y": 1032,
                                   "name": "DEV label",
@@ -637394,7 +637406,7 @@
                                   "children": [
                                     {
                                       "type": "text",
-                                      "id": "iN0sc",
+                                      "id": "gOLbH",
                                       "name": "t",
                                       "fill": "#FFFFFF",
                                       "fontFamily": "$font-body",
@@ -637406,7 +637418,7 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "FInP8",
+                                  "id": "X0U1sv",
                                   "x": 172,
                                   "y": 96,
                                   "name": "DEV label",
@@ -637419,7 +637431,7 @@
                                   "children": [
                                     {
                                       "type": "text",
-                                      "id": "c8T67W",
+                                      "id": "X8lEjq",
                                       "name": "t",
                                       "fill": "#FFFFFF",
                                       "fontFamily": "$font-body",
@@ -637437,7 +637449,7 @@
                     },
                     {
                       "type": "frame",
-                      "id": "WOrRB",
+                      "id": "vBsmg",
                       "name": "DEV notes",
                       "width": 3240,
                       "fill": "#FBEAF1",
@@ -637448,7 +637460,7 @@
                       "children": [
                         {
                           "type": "text",
-                          "id": "c6MWff",
+                          "id": "X2j7x",
                           "name": "DEV notes title",
                           "fill": "#D6246E",
                           "fontFamily": "$font-body",
@@ -637458,7 +637470,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "LELlG",
+                          "id": "T2tF5g",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637471,7 +637483,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "D8IGP",
+                          "id": "XiEV0",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637484,7 +637496,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "OIB77",
+                          "id": "rE25C",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637497,7 +637509,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "enREa",
+                          "id": "tlhtT",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637510,7 +637522,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "Z1vDzn",
+                          "id": "ThbbM",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637523,7 +637535,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "RDQlu",
+                          "id": "oSgDf",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637536,7 +637548,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "RDBO3",
+                          "id": "UiA9y",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637549,7 +637561,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "X5YQg",
+                          "id": "EOfbK",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637562,7 +637574,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "TffH3",
+                          "id": "A1tV0",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637575,7 +637587,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "xcOGB",
+                          "id": "gnhbV",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637588,7 +637600,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "SObG6",
+                          "id": "BUmuA",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637601,7 +637613,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "NKJvc",
+                          "id": "Ki2pF",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637614,7 +637626,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "vgMMq",
+                          "id": "mufyp",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637627,7 +637639,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "K1ojS",
+                          "id": "S7WaT3",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637640,7 +637652,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "s7cbM",
+                          "id": "kKsJS",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637653,7 +637665,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "y8cls",
+                          "id": "ADJjk",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637666,7 +637678,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "NpZ0a",
+                          "id": "c5dX0",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637679,7 +637691,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "G7UWX6",
+                          "id": "s72BZW",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637692,7 +637704,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "Vshsr",
+                          "id": "GWtyW",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637705,7 +637717,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "Bnf2X",
+                          "id": "eyDnj",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
@@ -637718,7 +637730,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "mIPOK",
+                          "id": "w4oKcM",
                           "name": "Note (UNKNOWN / not approved)",
                           "width": "fill_container",
                           "fill": "#D6246E",
@@ -637731,7 +637743,7 @@
                         },
                         {
                           "type": "text",
-                          "id": "LnHeP",
+                          "id": "uzlb5",
                           "name": "Note",
                           "width": "fill_container",
                           "fill": "#2B2233",
