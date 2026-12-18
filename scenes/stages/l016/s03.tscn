@@ -1,0 +1,183 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/pickup.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/spring_trap.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="6"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="7"]
+[ext_resource type="Script" path="res://traps/hidden_platform.gd" id="8"]
+[ext_resource type="Script" path="res://traps/teleporter.gd" id="9"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="10"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l016_s03"
+spawn_point = Vector2(76, 528)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 528
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 1200, 48), Rect2(48, 528, 288, 192), Rect2(960, 528, 288, 192), Rect2(432, 240, 192, 48), Rect2(672, 240, 192, 48)])
+
+[node name="Dot1" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(119, 502)
+radius = 8
+trap_id = &"l016_s03_dot1"
+
+[node name="Dot2" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(216, 502)
+radius = 8
+trap_id = &"l016_s03_dot2"
+
+[node name="Dot3" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(310, 502)
+radius = 8
+kind = 1
+disguise = true
+trap_id = &"l016_s03_dot3"
+
+[node name="Dot4" type="Node2D" parent="."]
+script = ExtResource("3")
+pos = Vector2(528, 214)
+radius = 8
+kind = 1
+disguise = true
+trap_id = &"l016_s03_dot4"
+
+[node name="HeliBlock" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(348, 585, 24, 24)
+stone = false
+behind_terrain = false
+trigger_rect = Rect2(308, 300, 8, 228)
+steps = Array[Dictionary]([{
+"to": Vector2(0, -336),
+"speed": 100
+}])
+trap_id = &"l016_s03_heliblock"
+
+[node name="Heli" type="Node2D" parent="."]
+script = ExtResource("5")
+pad_pos = Vector2(360, 585)
+launch = -869
+ride = NodePath("../HeliBlock")
+stand_slop = 5
+steps = Array[Dictionary]([{
+"wait": 2.75
+}, {
+"launch": -769
+}])
+trap_id = &"l016_s03_heli"
+
+[node name="HeliSpikes" type="Node2D" parent="."]
+position = Vector2(336, 48)
+script = ExtResource("6")
+count = 2
+direction = 1
+visual_hazard = true
+
+[node name="Trapdoor" type="Node2D" parent="."]
+script = ExtResource("7")
+segment_rect = Rect2(624, 240, 48, 48)
+trigger_rect = Rect2(604, 140, 8, 100)
+shake_time = 0
+trap_id = &"l016_s03_trapdoor"
+
+[node name="Stair1" type="Node2D" parent="."]
+script = ExtResource("8")
+platform_rect = Rect2(720, 192, 48, 48)
+reveal = 0
+dot_look = true
+dot_radius = 8
+trap_id = &"l016_s03_stair1"
+
+[node name="Stair2a" type="Node2D" parent="."]
+script = ExtResource("8")
+platform_rect = Rect2(768, 192, 48, 48)
+reveal = 0
+dot_look = true
+dot_radius = 8
+trap_id = &"l016_s03_stair2a"
+
+[node name="Stair2" type="Node2D" parent="."]
+script = ExtResource("8")
+platform_rect = Rect2(768, 144, 48, 48)
+reveal = 0
+dot_look = true
+dot_radius = 8
+trap_id = &"l016_s03_stair2"
+
+[node name="Stair3b" type="Node2D" parent="."]
+script = ExtResource("8")
+platform_rect = Rect2(816, 192, 48, 48)
+reveal = 0
+dot_look = true
+dot_radius = 8
+trap_id = &"l016_s03_stair3b"
+
+[node name="Stair3a" type="Node2D" parent="."]
+script = ExtResource("8")
+platform_rect = Rect2(816, 144, 48, 48)
+reveal = 0
+dot_look = true
+dot_radius = 8
+trap_id = &"l016_s03_stair3a"
+
+[node name="Stair3" type="Node2D" parent="."]
+script = ExtResource("8")
+platform_rect = Rect2(816, 96, 48, 48)
+reveal = 0
+dot_look = true
+dot_radius = 8
+trap_id = &"l016_s03_stair3"
+
+[node name="Stamp" type="Node2D" parent="."]
+script = ExtResource("9")
+tile_rect = Rect2(866, 0, 48, 48)
+exit_feet = Vector2(455, 343)
+travel_time = 0.7
+uses_to_fire = 0
+start_hidden = true
+block_look = true
+approach_rect = Rect2(820, 48, 40, 48)
+steps = Array[Dictionary]([{
+"on": "approach",
+"show": true
+}, {
+"to": Vector2(0, 48),
+"time": 0.15
+}])
+trap_id = &"l016_s03_stamp"
+
+[node name="Mover" type="Node2D" parent="."]
+script = ExtResource("9")
+tile_rect = Rect2(297, 629, 40, 40)
+exit_points = Array[Vector2]([Vector2(599, 380), Vector2(744, 380), Vector2(896, 380)])
+travel_time = 0.7
+start_hidden = true
+block_look = true
+fire_with = NodePath("../Stamp")
+fire_signal = &"used"
+chain_delay = 0.25
+uses_to_fire = 99
+steps = Array[Dictionary]([{
+"show": true
+}, {
+"to": Vector2(663, 0),
+"time": 4.1962,
+"hide": true
+}])
+trap_id = &"l016_s03_mover"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1176, 528)
+script = ExtResource("10")

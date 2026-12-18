@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/ball_body.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l017_s02"
+spawn_point = Vector2(121, 528)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 528
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 528, 1200, 192)])
+
+[node name="Giant" type="Node2D" parent="."]
+script = ExtResource("3")
+mode = 4
+center = Vector2(650, -606)
+radius = 596
+floor_y = 528
+apex_y = 286
+period = 2.14
+gravity = 575
+trigger_rect = Rect2(388, 0, 8, 528)
+trap_id = &"l017_s02_giant"
+
+[node name="Pop" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(948, 513)
+count = 1
+tall = true
+up_time = -1
+trigger_rect = Rect2(908, 400, 8, 128)
+armed_by = NodePath("../Giant")
+trap_id = &"l017_s02_pop"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1176, 528)
+script = ExtResource("5")

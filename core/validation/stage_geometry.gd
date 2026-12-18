@@ -9,6 +9,7 @@ const WORLD := Rect2(0, 0, 840, 384)
 var stage: Stage
 var solids: Array[Rect2] = []         ## Block the player (terrain, trap floors, springs).
 var floor_only: Array[Rect2] = []     ## One-way platforms (stand on, pass through from below).
+var leaving: Array[Rect2] = []        ## Subset of solids: start places of blocks whose steps end hidden (they go away).
 var springs: Array[Rect2] = []        ## Spring tops (subset of solids) → spring launch.
 var spring_launch := {}               ## Spring rect → its own launch speed (SpringTrap `launch`).
 var hazards: Array[Rect2] = []        ## Always-live hazards (static Spikes).
@@ -50,8 +51,12 @@ func _walk(n: Node, origin: Vector2) -> void:
 			traps.append(t)
 			if t is ControlRule:
 				jump_scale_max = maxf(jump_scale_max, maxf((t as ControlRule).jump_scale, (t as ControlRule).fire_jump_scale))
+			var mb := t as MovingBlock
+			var goes: bool = mb != null and not mb.steps.is_empty() and bool(mb.steps[-1].get("hide", false))
 			for r in t.solid_rects():
 				solids.append(Rect2(r.position + o, r.size))
+				if goes:
+					leaving.append(solids[-1])
 			for r in t.after_rects():
 				solids.append(Rect2(r.position + o, r.size))
 			for r in t.spring_rects():
@@ -80,7 +85,8 @@ func _walk(n: Node, origin: Vector2) -> void:
 				var me := t as MovingExit
 				var last := me.anchors.size() - 1
 				# 010·3: a last hop that stays open (hop_open) can be caught as it starts.
-				if last >= 1 and last - 1 < me.hop_open.size() and me.hop_open[last - 1]:
+				# 017·1: not when that hop starts outside the room (a door that slides in).
+				if last >= 1 and last - 1 < me.hop_open.size() and me.hop_open[last - 1] and me.anchors[last - 1].x >= 0.0:
 					last -= 1
 				exits.append(me.anchors[last] + me.position + o)
 				continue          # its ExitDoor child is created in _build (not present here)
@@ -106,10 +112,11 @@ func supported(p: Vector2) -> bool:
 
 
 ## Player collider at feet p overlaps a solid (blocked spawn / stuck exit).
-func blocked(p: Vector2, size := Vector2(18, 33)) -> bool:
+## for_good: ignore blocks that go away in play (a door walled in until its block leaves, reference L16 S4).
+func blocked(p: Vector2, size := Vector2(18, 33), for_good := false) -> bool:
 	var box := Rect2(p.x - size.x / 2.0 + 1, p.y - size.y + 1, size.x - 2, size.y - 2.5)
 	for r in solids:
-		if box.intersects(r):
+		if box.intersects(r) and not (for_good and r in leaving):
 			return true
 	return false
 

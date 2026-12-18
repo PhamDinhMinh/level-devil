@@ -221,6 +221,10 @@ func test_spike_rows_sit_flush_like_static_rows() -> void:
 				# Phase 4.2 (009·5): a wall column hides in, and comes out flush with, a wall face
 				var hp: Vector2 = c.spikes_pos
 				check(_beside(rs, hp, c.count * 24.0, (c as HiddenSpikes).wall_dir), "%s %s sits flush on a wall" % [tag, c.name])
+			elif c is HiddenSpikes and (c as HiddenSpikes).ceiling:
+				# Phase 4.4 (016·1, 016·4): a ceiling row hides in, and hangs flush under, an underside
+				var up: Vector2 = c.spikes_pos
+				check(_under(rs, up.x, up.x + c.count * 24.0, up.y), "%s %s hangs flush under a ceiling" % [tag, c.name])
 			elif c is SlidingHazard or c is HiddenSpikes:
 				var p: Vector2 = c.spikes_pos
 				var h := 15.0 if c.tall else 12.0

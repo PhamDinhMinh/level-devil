@@ -18,6 +18,9 @@ extends TrapBase
 ##   start_on_fire      PISTON / BOUNCE: at rest until fired, then the clock starts at `phase` (L17 S4: the door's launch).
 ##   exit_path          a MovingExit whose door this ball carries once fired (its feet = the ball's bottom); with
 ##                      solid = false the ball itself is neither seen nor felt: a door that bounces like a ball.
+##   enter_from         FOLLOW + start_hidden: where the ball appears when it fires; it then goes to its height at
+##                      rise_speed (it comes in from above the room). Vector2.INF (default) = it appears at `center`.
+##   behind_terrain     drawn behind the terrain (a ball that comes through a ceiling).
 ## floor_y / apex_y are heights of the ball's BOTTOM (the surface it lands on, the bottom at the top of a bounce).
 ## landed_on_floor is emitted at every floor hit (a chain: fire_signal = "landed_on_floor", fire_count = n).
 
@@ -26,7 +29,6 @@ signal landed_on_floor(ball: BallBody, count: int)
 enum Mode { STILL, FOLLOW, PISTON, BOUNCE, DROP }
 
 const TOUCH := 1.0              ## Overlap (pt) that counts as contact.
-const TOSS_MAX := 400.0         ## Upward speed (pt/s) above which a rider has jumped.
 
 @export var mode: Mode = Mode.STILL
 @export var center := Vector2(400, 200)
@@ -53,6 +55,8 @@ const TOSS_MAX := 400.0         ## Upward speed (pt/s) above which a rider has j
 @export var still_time := 0.5
 @export var rest_time := 0.5
 @export var rise_speed := 200.0
+@export var enter_from := Vector2.INF
+@export var behind_terrain := false
 
 var body: AnimatableBody2D
 var shape: CollisionShape2D
@@ -99,7 +103,7 @@ func _build() -> void:
 	art = BallArt.new()
 	art.name = "Art"
 	art.r = radius
-	art.z_index = 1
+	art.z_index = 0 if behind_terrain else 1
 	art.visible = solid
 	body.add_child(art)
 	if not solid:
@@ -139,6 +143,10 @@ func _on_trigger(_player: Player) -> void:
 	_cue("trap")
 	if _hidden:
 		_set_hidden(false)
+	if mode == Mode.FOLLOW and enter_from.is_finite():
+		pos = enter_from
+		body.position = pos
+		_phase_now = 3
 	if mode == Mode.DROP:
 		_phase_now = 1
 	elif mode != Mode.FOLLOW:
@@ -277,17 +285,18 @@ func _follow(delta: float, p: Player) -> void:
 
 
 ## A ball that turns from falling to rising would toss its rider a few pt up, so he could not jump there. He stays on
-## it unless he jumps (a jump is much faster than the toss) or leaves its top.
+## it unless he jumps or leaves its top.
 func _keep_rider(p: Player) -> void:
-	if is_ridden_by(p):
+	if _on_top(p):
 		_rider = true
 	elif _rider:
 		var c := to_global(pos)
 		var gap := c.y - sqrt(maxf(0.0, radius * radius - pow(p.global_position.x - c.x, 2.0))) - p.global_position.y
-		if p.velocity.y < -TOSS_MAX or absf(p.global_position.x - c.x) > radius or absf(gap) > 10.0:
+		if Engine.get_physics_frames() - p.last_jump_frame <= 2 or absf(p.global_position.x - c.x) > radius or absf(gap) > 10.0 + absf(velocity.y) / 60.0:
 			_rider = false
-		elif p.velocity.y < 0.0:
-			p.velocity.y = 0.0
+		else:
+			p.hold_footing()
+			p.velocity.y = 0.0      # neither tossed up at the bounce nor sinking into a ball that rises faster than he falls
 
 
 ## Contact after a move of d. Above the centre Nib rides (the engine carries him; here he is only lifted out of an
@@ -324,6 +333,10 @@ func _player() -> Player:
 
 
 func is_ridden_by(p: Player) -> bool:
+	return _rider or _on_top(p)
+
+
+func _on_top(p: Player) -> bool:
 	var f := p.feet_rect()
 	var c := to_global(pos)
 	return p.is_on_floor() and absf(p.global_position.x - c.x) <= radius and f.end.y <= c.y and f.end.y >= c.y - radius - 5.0

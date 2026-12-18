@@ -42,6 +42,7 @@ var _press_age := NO_PRESS    ## Physics frames since the last unused jump press
 var _jumping := false
 var _cut_done := false
 var _was_on_floor := true
+var _held_frame := -10         ## Physics frame of the last hold_footing().
 var _land_timer := 0.0
 var _anim_lock := ""          ## Forced animation (surprise / victory) until it ends.
 var _anim_lock_t := 0.0
@@ -282,6 +283,19 @@ func on_ceiling() -> bool:
 	return grav_sign < 0 and is_on_floor()
 
 
+## Phase 4.4 (reference L17 S5): a carrier that moves up faster than the floor snap follows (a ball under Nib) says that
+## he still stands on it, so a jump press counts. Called by the carrier every frame, before Nib's own frame.
+func hold_footing() -> void:
+	_held_frame = Engine.get_physics_frames()
+	_coyote = tuning.coyote_time
+	_air_frames = 0
+
+
+## Standing on a floor, or held by a carrier this frame or the last one (the stand / run pose, no landing on each frame).
+func has_footing() -> bool:
+	return is_on_floor() or Engine.get_physics_frames() - _held_frame <= 1
+
+
 func _physics_process(delta: float) -> void:
 	if state != State.ACTIVE:
 		return
@@ -398,7 +412,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0.0
 	if is_on_ceiling() and velocity.y * grav_sign < 0.0:
 		velocity.y = 0.0
-	on_floor = is_on_floor()
+	on_floor = has_footing()
 	if not on_floor:
 		if _was_on_floor:
 			_fall_peak_y = global_position.y
@@ -776,7 +790,7 @@ func _update_anim(delta: float) -> void:
 		_anim_lock = ""
 	_land_timer -= delta
 	var a := "idle"
-	if not is_on_floor():
+	if not has_footing():
 		a = "jump" if velocity.y * grav_sign < 0.0 else "fall"
 	elif _land_timer > 0.0:
 		a = "land"

@@ -1,0 +1,255 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="3"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="4"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="6"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l016_s05"
+spawn_point = Vector2(121, 384)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 384
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 384, 1296, 336)])
+
+[node name="Bump1" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(299, 372, 26, 12)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(299, 200, 26, 184)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 8),
+"time": 0.1
+}])
+switch_rect = Rect2(1006, 200, 8, 184)
+switch_require = 0
+switch_steps = Array[Dictionary]([{
+"wait": 0.25,
+"to": Vector2(0, 12),
+"time": 0.15,
+"hide": true
+}])
+trap_id = &"l016_s05_bump1"
+
+[node name="Bump2" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(442, 372, 26, 12)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(442, 200, 26, 184)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 8),
+"time": 0.1
+}])
+switch_rect = Rect2(1006, 200, 8, 184)
+switch_require = 0
+switch_steps = Array[Dictionary]([{
+"wait": 0.25,
+"to": Vector2(0, 12),
+"time": 0.15,
+"hide": true
+}])
+trap_id = &"l016_s05_bump2"
+
+[node name="Bump3" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(588, 372, 26, 12)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(588, 200, 26, 184)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 8),
+"time": 0.1
+}])
+switch_rect = Rect2(1006, 200, 8, 184)
+switch_require = 0
+switch_steps = Array[Dictionary]([{
+"wait": 0.25,
+"to": Vector2(0, 12),
+"time": 0.15,
+"hide": true
+}])
+trap_id = &"l016_s05_bump3"
+
+[node name="Bump4" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(731, 372, 26, 12)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(731, 200, 26, 184)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 8),
+"time": 0.1
+}])
+switch_rect = Rect2(1006, 200, 8, 184)
+switch_require = 0
+switch_steps = Array[Dictionary]([{
+"wait": 0.25,
+"to": Vector2(0, 12),
+"time": 0.15,
+"hide": true
+}])
+trap_id = &"l016_s05_bump4"
+
+[node name="Bump5" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(877, 372, 26, 12)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(877, 200, 26, 184)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 8),
+"time": 0.1
+}])
+switch_rect = Rect2(1006, 200, 8, 184)
+switch_require = 0
+switch_steps = Array[Dictionary]([{
+"wait": 0.25,
+"to": Vector2(0, 12),
+"time": 0.15,
+"hide": true
+}])
+trap_id = &"l016_s05_bump5"
+
+[node name="Bump6" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(1019, 372, 26, 12)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(1019, 200, 26, 184)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 8),
+"time": 0.1
+}])
+switch_rect = Rect2(1006, 200, 8, 184)
+switch_require = 0
+switch_steps = Array[Dictionary]([{
+"wait": 0.25,
+"to": Vector2(0, 12),
+"time": 0.15,
+"hide": true
+}])
+trap_id = &"l016_s05_bump6"
+
+[node name="Tire1" type="Node2D" parent="."]
+script = ExtResource("4")
+apply_base = false
+show_cue = false
+fire_run_speed = 180
+fire_with = NodePath("../Bump1")
+trap_id = &"l016_s05_tire1"
+
+[node name="Tire2" type="Node2D" parent="."]
+script = ExtResource("4")
+apply_base = false
+show_cue = false
+fire_run_speed = 115
+fire_with = NodePath("../Bump2")
+trap_id = &"l016_s05_tire2"
+
+[node name="Tire3" type="Node2D" parent="."]
+script = ExtResource("4")
+apply_base = false
+show_cue = false
+fire_run_speed = 90
+fire_with = NodePath("../Bump3")
+trap_id = &"l016_s05_tire3"
+
+[node name="Tire4" type="Node2D" parent="."]
+script = ExtResource("4")
+apply_base = false
+show_cue = false
+fire_run_speed = 62
+fire_with = NodePath("../Bump4")
+trap_id = &"l016_s05_tire4"
+
+[node name="Tire5" type="Node2D" parent="."]
+script = ExtResource("4")
+apply_base = false
+show_cue = false
+fire_run_speed = 61
+fire_with = NodePath("../Bump5")
+trap_id = &"l016_s05_tire5"
+
+[node name="Tire6" type="Node2D" parent="."]
+script = ExtResource("4")
+apply_base = false
+show_cue = false
+fire_run_speed = 47
+fire_with = NodePath("../Bump6")
+trap_id = &"l016_s05_tire6"
+
+[node name="Roller" type="Node2D" parent="."]
+script = ExtResource("5")
+center = Vector2(1330, 384)
+radius = 20
+start_hidden = true
+behind_terrain = true
+fire_with = NodePath("../Bump4")
+steps = Array[Dictionary]([{
+"to": Vector2(-40, 384),
+"speed": 230,
+"hide": true
+}])
+trap_id = &"l016_s05_roller"
+
+[node name="Exit" type="Node2D" parent="."]
+script = ExtResource("6")
+anchors = Array[Vector2]([Vector2(1176, 384), Vector2(72, 384), Vector2(218, 384)])
+triggers = Array[Rect2]([Rect2(1006, 200, 8, 184), Rect2(285, 200, 8, 184)])
+zones_in_turn = true
+hop_times = [0.58, 1.12]
+hop_wrap = [true, false]
+hop_linear = true
+hop_open = [false, true]
+trap_id = &"l016_s05_exit"
+
+[node name="Devil" type="Node2D" parent="."]
+script = ExtResource("5")
+center = Vector2(1495, 120)
+radius = 300
+start_hidden = true
+behind_terrain = true
+cog = true
+fire_with = NodePath("../Exit")
+chain_delay = 8
+steps = Array[Dictionary]([{
+"to": Vector2(-320, 120),
+"speed": 116
+}])
+trap_id = &"l016_s05_devil"

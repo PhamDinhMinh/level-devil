@@ -76,8 +76,20 @@ link); keep only `.gz` on the Mac and decompress one chunk at a time (Mac disk �
 - 2026-12-18: owner: Claude drives the bot and plays the reference itself (no Skip Stage), works on without asking
   after each stage; video stays local; no gameplay before the gates; no merge to `main`.
 - 2026-12-18: owner played reference L20 (offered after Claude's S1 incident); Claude recorded passively.
-- 2026-12-18: Research Gate report submitted ([BATCH_04_RESEARCH_REPORT.md](BATCH_04_RESEARCH_REPORT.md)); decisions
-  D1–D7 (§9) wait for the owner.
+- 2026-12-18: Research Gate report submitted ([BATCH_04_RESEARCH_REPORT.md](BATCH_04_RESEARCH_REPORT.md)), decisions
+  D1–D7 (§9).
+- 2026-12-18: **owner's decisions on D1–D7**:
+  - D1: Level 016 = the Part 1 boss door, 017–020 = Part 2 doors 1–4.
+  - D2: Research Gate approved **conditionally**: classify the 69 UNKNOWNs, verify the important ones from the existing
+    video, defer the rest with the reason written down ([research/batch04_unknown_triage.md](research/batch04_unknown_triage.md)).
+    An UNKNOWN the video cannot settle is recorded and does not stop other work.
+  - D3: build the three new engine components.
+  - D4: the bomb keeps the look of the pickups, as in the reference.
+  - D5: killing screen edges stay where the reference has them.
+  - D6: provisional tiers L016 and L020 = D5, L017–L019 = D4–D5; final after the Manual QA.
+  - D7: the list of added traps is approved as design input (the number may change if quality needs it).
+- 2026-12-18: the owner allows the whole Design Gate work for L016–L020 without a stop per level. Gate G14 is **not**
+  self-approved; no merge to `main`; Level 021 is not started.
 
 ## Handoff (hand-written)
 

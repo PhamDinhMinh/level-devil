@@ -1,0 +1,130 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/ball_body.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l017_s03"
+spawn_point = Vector2(167, 576)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 1200, 48), Rect2(48, 576, 383, 144), Rect2(479, 576, 387, 144), Rect2(914, 576, 334, 144)])
+
+[node name="Piston1" type="Node2D" parent="."]
+script = ExtResource("3")
+mode = 2
+center = Vector2(361, 300)
+radius = 47
+floor_y = 576
+apex_y = 169
+period = 3.005
+phase = 0.0865
+trap_id = &"l017_s03_piston1"
+
+[node name="Piston2" type="Node2D" parent="."]
+script = ExtResource("3")
+mode = 2
+center = Vector2(552, 300)
+radius = 47
+floor_y = 576
+apex_y = 169
+period = 3.005
+phase = 0.0865
+trap_id = &"l017_s03_piston2"
+
+[node name="Piston3" type="Node2D" parent="."]
+script = ExtResource("3")
+mode = 2
+center = Vector2(744, 300)
+radius = 47
+floor_y = 576
+apex_y = 169
+period = 3.005
+phase = 0.0865
+trap_id = &"l017_s03_piston3"
+
+[node name="Piston4" type="Node2D" parent="."]
+script = ExtResource("3")
+mode = 2
+center = Vector2(935, 300)
+radius = 47
+floor_y = 576
+apex_y = 169
+period = 3.005
+phase = 0.0865
+trap_id = &"l017_s03_piston4"
+
+[node name="Piston5" type="Node2D" parent="."]
+script = ExtResource("3")
+mode = 2
+center = Vector2(455, 300)
+radius = 47
+floor_y = 576
+apex_y = 169
+period = 3.005
+phase = 0.5865
+trap_id = &"l017_s03_piston5"
+
+[node name="Piston6" type="Node2D" parent="."]
+script = ExtResource("3")
+mode = 2
+center = Vector2(648, 300)
+radius = 47
+floor_y = 576
+apex_y = 169
+period = 3.005
+phase = 0.5865
+trap_id = &"l017_s03_piston6"
+
+[node name="Piston7" type="Node2D" parent="."]
+script = ExtResource("3")
+mode = 2
+center = Vector2(841, 300)
+radius = 47
+floor_y = 576
+apex_y = 169
+period = 3.005
+phase = 0.5865
+trap_id = &"l017_s03_piston7"
+
+[node name="TileB1" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(431, 576, 48, 144)
+stone = false
+behind_terrain = true
+trigger_rect = Rect2(401, 48, 8, 528)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 0),
+"size": Vector2(4, 144),
+"time": 0.13,
+"hide": true
+}])
+trap_id = &"l017_s03_tileb1"
+
+[node name="Pit" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(866, 576, 48, 144)
+stone = false
+behind_terrain = true
+trigger_rect = Rect2(842, 48, 8, 528)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 0),
+"size": Vector2(4, 144),
+"time": 0.13,
+"hide": true
+}])
+trap_id = &"l017_s03_pit"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1128, 576)
+script = ExtResource("5")

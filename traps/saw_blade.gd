@@ -78,6 +78,8 @@ extends TrapBase
 ##                    the disc is drawn and kills where the body carries it (L20 S5: pegs that slide along the bar).
 ##   boost_with       a trap whose boost_signal sets the speed of the running and later "to" / "roll" moves to
 ##   boost_speed      boost_speed pt/s for the rest of the life (L18 S5: the saw wall speeds up after the teleport).
+##   patrol_on_fire   the saw rests at `center` until it fires; then its patrol and its regrow start (it has no steps)
+##                    (L16 S4: both saws start a fixed time after Nib's first input).
 ##   vanish_with      a trap whose vanish_signal (its vanish_count-th emission this life) makes the saw sink away in
 ##                    vanish_time s, whatever it is doing (L16 S1: saw A sinks at the moment saw B starts to roll).
 ##   cog              drawn as a cog in the terrain colour (L20 S5: every lethal peg has this one look).
@@ -131,6 +133,7 @@ const METAL := Color("#C9C2D1")
 @export var boost_with: NodePath
 @export var boost_signal := &"triggered"
 @export var boost_speed := 0.0
+@export var patrol_on_fire := false
 @export var vanish_with: NodePath
 @export var vanish_signal := &"step_started"
 @export var vanish_count := 1
@@ -262,7 +265,7 @@ func _restore() -> void:
 	_pause = 0.0
 	_vx = 0.0
 	_vy = 0.0
-	patrolling = has_patrol()
+	patrolling = has_patrol() and not patrol_on_fire
 	step_index = -1
 	removed = false
 	_phase = 0
@@ -318,7 +321,7 @@ func _physics_process(delta: float) -> void:
 		_run_step(delta)
 	elif again_rect.size != Vector2.ZERO and state == State.AFTER:
 		_check_again(delta, p)
-	if _regrow:
+	if _regrow and not (patrol_on_fire and state == State.BEFORE):
 		_regrow_t += delta
 		radius_now = lerpf(regrow_from, radius, clampf(_regrow_t / maxf(regrow_time, 0.001), 0.0, 1.0))
 		_regrow = _regrow_t < regrow_time
@@ -592,14 +595,18 @@ func fire(player: Player = null) -> void:
 	var was := state
 	super(player)
 	if was == State.BEFORE and state != State.BEFORE:
-		patrolling = false           # it stops on the trigger frame, then its steps run
+		patrolling = patrol_on_fire and trigger_delay <= 0.0     # it stops on the trigger frame, then its steps run
 		_vx = 0.0
 
 
 func _on_trigger(_player: Player) -> void:
 	if not tells():
 		_cue("trap")
-	patrolling = false
+	patrolling = patrol_on_fire
+	if patrol_on_fire:
+		if not disc.live:
+			disc.set_live(true)
+		return
 	if steps.is_empty():
 		_set_state(State.AFTER)
 		return

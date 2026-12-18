@@ -1,0 +1,529 @@
+{
+ "level": 17,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l017_s01",
+   "solution": [
+    "dir l",
+    "to 216",
+    "dir r",
+    "to 1080",
+    "dir l",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "wait in the left corner",
+     "route": [
+      "dir l",
+      "wait 700"
+     ],
+     "fires": [
+      "Btn1",
+      "Bar",
+      "Follower"
+     ]
+    },
+    {
+     "label": "rest on button 2",
+     "route": [
+      "dir l",
+      "to 216",
+      "dir r",
+      "to 1080",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Btn2",
+      "Second"
+     ]
+    },
+    {
+     "label": "stop on the way to the door",
+     "route": [
+      "dir l",
+      "to 216",
+      "dir r",
+      "to 1080",
+      "dir l",
+      "to 700",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Btn2",
+      "Follower"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R17-1-1: a ball tracks Nib's x on a bar under the ceiling; once the bar is gone it drops on a Nib who stands still",
+     "nodes": [
+      "Follower"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R17-1-2: button 1 thins the bar out over 6 s; button 2 comes out of the right wall and slides 94 pt left",
+     "nodes": [
+      "Btn1",
+      "Bar",
+      "Btn2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R17-1-3: button 2 sends the door in from the left wall at 270 pt/s",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A17-1-1: button 2 also brings a second ball down from above; it follows Nib 0.5 s late",
+     "nodes": [
+      "Second"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l017_s02",
+   "solution": [
+    "dir r",
+    "to 384",
+    "dir 0",
+    "wait 84",
+    "dir r",
+    "to 912",
+    "jump 30",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk straight to the door",
+     "route": [
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "Giant"
+     ]
+    },
+    {
+     "label": "run right after the fall, do not jump",
+     "route": [
+      "dir r",
+      "to 384",
+      "dir 0",
+      "wait 84",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Giant",
+      "Pop"
+     ]
+    },
+    {
+     "label": "start too late",
+     "route": [
+      "dir r",
+      "to 384",
+      "dir 0",
+      "wait 130",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "Giant"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R17-2-1: a giant ball falls from above the room when Nib is a quarter of the way across, lands 1.37 s later and bounces there for ever, every 2.14 s",
+     "nodes": [
+      "Giant"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A17-2-1: a spike pops out of the floor just past the ball, 40 pt ahead of Nib",
+     "nodes": [
+      "Pop"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l017_s03",
+   "solution": [
+    "wait 38",
+    "dir r",
+    "to 400",
+    "jump 30",
+    "to 640",
+    "dir 0",
+    "wait 18",
+    "dir r",
+    "to 814",
+    "jump 30",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk straight through",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "walk onto the first tile",
+     "route": [
+      "wait 38",
+      "dir r",
+      "wait 140"
+     ],
+     "fires": [
+      "TileB1"
+     ]
+    },
+    {
+     "label": "walk onto the last tile",
+     "route": [
+      "wait 38",
+      "dir r",
+      "to 400",
+      "jump 30",
+      "to 640",
+      "dir 0",
+      "wait 18",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "TileB1",
+      "Pit"
+     ]
+    },
+    {
+     "label": "run through without the stop",
+     "route": [
+      "wait 15",
+      "dir r",
+      "to 400",
+      "jump 30",
+      "to 814",
+      "jump 30",
+      "wait 120"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R17-3-1: seven balls fall and bounce on a 3.005 s clock, in two groups half a period apart; each one is low enough to hit Nib for about 0.15 s",
+     "nodes": [
+      "Piston1",
+      "Piston2",
+      "Piston3",
+      "Piston4",
+      "Piston5",
+      "Piston6",
+      "Piston7"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R17-3-2: a floor tile slides open right after the last column when Nib is 24 pt before it",
+     "nodes": [
+      "Pit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A17-3-1: a second tile does the same under column 2, inside the row",
+     "nodes": [
+      "TileB1"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l017_s04",
+   "solution": [
+    "wait 56",
+    "dir r",
+    "to 560",
+    "jump 30",
+    "to 755",
+    "jump 30",
+    "to 940",
+    "jump 30",
+    "to 1185",
+    "dir 0",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "run from the start",
+     "route": [
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "PopAhead"
+     ]
+    },
+    {
+     "label": "jump the first spike and run on",
+     "route": [
+      "wait 56",
+      "dir r",
+      "to 560",
+      "jump 30",
+      "wait 120"
+     ],
+     "fires": [
+      "DoorBall",
+      "PopA"
+     ]
+    },
+    {
+     "label": "run on to where the door stood",
+     "route": [
+      "wait 56",
+      "dir r",
+      "to 560",
+      "jump 30",
+      "to 755",
+      "jump 30",
+      "wait 120"
+     ],
+     "fires": [
+      "DoorBall",
+      "PopDoor"
+     ]
+    },
+    {
+     "label": "leave the alcove under a ball",
+     "route": [
+      "wait 18",
+      "dir r",
+      "to 560",
+      "jump 30",
+      "wait 60"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R17-4-1: three balls bounce across the room at 107 pt/s and off its walls, through each other; only the alcove at the spawn is too low for them",
+     "nodes": [
+      "Ball1",
+      "Ball2",
+      "Ball3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R17-4-2: two spikes pop as Nib gets a quarter of the way: one behind him, one ahead",
+     "nodes": [
+      "PopBack",
+      "PopAhead"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R17-4-3: half way the door jumps up and bounces round the room like the balls; it can be caught at any landing",
+     "nodes": [
+      "DoorBall",
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R17-4-4: a spike stood under the door",
+     "nodes": [
+      "PopDoor"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A17-4-1: the door's launch also pops a third spike on the way",
+     "nodes": [
+      "PopA"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l017_s05",
+   "solution": [
+    "dir r",
+    "to 316",
+    "dir 0",
+    "wait 20",
+    "dir r",
+    "jump 20",
+    "dir 0",
+    "grounded",
+    "wait 80",
+    "dir r",
+    "jump 27",
+    "dir 0",
+    "wait 65",
+    "dir r",
+    "jump 27",
+    "dir 0",
+    "wait 65",
+    "dir r",
+    "jump 27",
+    "dir 0",
+    "wait 65",
+    "dir r",
+    "jump 27",
+    "dir 0",
+    "wait 65",
+    "dir r",
+    "jump 30",
+    "clear 160"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk off the ledge",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "jump off the ledge at once",
+     "route": [
+      "dir r",
+      "to 316",
+      "jump 30",
+      "wait 100"
+     ],
+     "fires": []
+    },
+    {
+     "label": "a short last hop",
+     "route": [
+      "dir r",
+      "to 316",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "jump 20",
+      "dir 0",
+      "grounded",
+      "wait 80",
+      "dir r",
+      "jump 27",
+      "dir 0",
+      "wait 65",
+      "dir r",
+      "jump 27",
+      "dir 0",
+      "wait 65",
+      "dir r",
+      "jump 27",
+      "dir 0",
+      "wait 65",
+      "dir r",
+      "jump 27",
+      "dir 0",
+      "wait 65",
+      "dir r",
+      "jump 18",
+      "dir 0",
+      "wait 90"
+     ],
+     "fires": [
+      "Lip"
+     ]
+    },
+    {
+     "label": "stay on the first ball and walk off",
+     "route": [
+      "dir r",
+      "to 316",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "jump 20",
+      "dir 0",
+      "grounded",
+      "wait 80",
+      "dir r",
+      "wait 100"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R17-5-1: five balls bounce over the gap on a 3.07 s clock, neighbours in opposite phase; their tops and sides are solid and carry Nib",
+     "nodes": [
+      "A1",
+      "B1",
+      "A2",
+      "B2",
+      "A3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "The gap has a floor of spikes; the open sides of the room kill",
+     "nodes": [
+      "Floor",
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A17-5-1: the front 48 pt of the far ledge fall away under the last hop",
+     "nodes": [
+      "Lip"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

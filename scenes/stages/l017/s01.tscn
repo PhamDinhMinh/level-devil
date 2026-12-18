@@ -1,0 +1,127 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="3"]
+[ext_resource type="Script" path="res://traps/ball_body.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="5"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l017_s01"
+spawn_point = Vector2(1080, 528)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 528
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 1200, 96), Rect2(48, 528, 1200, 192)])
+
+[node name="Bar" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(97, 311, 1102, 98)
+stone = false
+behind_terrain = false
+fire_with = NodePath("../Btn1")
+steps = Array[Dictionary]([{
+"to": Vector2(0, 0),
+"size": Vector2(1102, 4),
+"time": 6,
+"hide": true
+}])
+trap_id = &"l017_s01_bar"
+
+[node name="Follower" type="Node2D" parent="."]
+script = ExtResource("4")
+mode = 1
+center = Vector2(218, 188)
+radius = 47
+floor_y = 528
+range_x = Vector2(48, 1248)
+follow_speed = 230
+bob_height = 72
+bob_period = 2
+still_time = 0.35
+fire_with = NodePath("../Btn1")
+chain_delay = 6
+trap_id = &"l017_s01_follower"
+
+[node name="Btn1" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(205, 516, 24, 12)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(205, 498, 24, 30)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 12),
+"time": 0.08,
+"hide": true
+}])
+trap_id = &"l017_s01_btn1"
+
+[node name="Btn2" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(1162, 516, 24, 12)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+nub = true
+nub_base = Vector2(0, 1)
+start_hidden = true
+fire_with = NodePath("../Btn1")
+hold_triggers = Array[Rect2]([Rect2(1068, 498, 24, 30)])
+hold_require = 5
+hold_in_turn = true
+steps = Array[Dictionary]([{
+"to": Vector2(0, 0),
+"time": 0.02
+}, {
+"to": Vector2(-94, 0),
+"speed": 100
+}, {
+"hold": 0,
+"to": Vector2(-94, 12),
+"time": 0.08,
+"hide": true
+}])
+trap_id = &"l017_s01_btn2"
+
+[node name="Exit" type="Node2D" parent="."]
+script = ExtResource("5")
+anchors = Array[Vector2]([Vector2(-40, 528), Vector2(408, 528)])
+triggers = []
+hop_linear = true
+hop_time = 1.6593
+hop_open = [true]
+fire_with = NodePath("../Btn2")
+fire_signal = &"step_started"
+fire_count = 3
+trap_id = &"l017_s01_exit"
+
+[node name="Second" type="Node2D" parent="."]
+script = ExtResource("4")
+mode = 1
+center = Vector2(1100, 200)
+radius = 47
+floor_y = 528
+range_x = Vector2(48, 1248)
+follow_speed = 230
+follow_lag = 0.5
+bob_height = 48
+still_time = 0.35
+start_hidden = true
+enter_from = Vector2(1100, -50)
+rise_speed = 300
+behind_terrain = true
+fire_with = NodePath("../Btn2")
+fire_signal = &"step_started"
+fire_count = 3
+trap_id = &"l017_s01_second"

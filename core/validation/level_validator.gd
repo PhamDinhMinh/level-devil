@@ -207,7 +207,7 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 			_add(n, sid, "EXIT_OUT_OF_BOUNDS", ERROR, "exit %s outside the world" % e)
 		elif not g.supported(e):
 			_add(n, sid, "EXIT_NO_GROUND", ERROR, "exit %s is not standing on a surface" % e)
-		elif g.blocked(e):
+		elif g.blocked(e, Vector2(18, 33), true):
 			_add(n, sid, "EXIT_BLOCKED", ERROR, "exit %s is inside a solid" % e)
 		elif not g.reachable(sp, e, tn):
 			# Phase 4.3: flight and rides on movers without carry stops are outside the static model; a stage

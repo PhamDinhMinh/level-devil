@@ -229,6 +229,48 @@ func test_ball_follows_nib_and_drops_only_when_fired_and_he_stands_still() -> vo
 	await _free(s)
 
 
+func test_ball_follower_comes_in_from_above_when_fired() -> void:
+	var a := _ball("A", BallBody.Mode.FOLLOW, Vector2(500, 100))
+	a.start_hidden = true
+	a.enter_from = Vector2(500, -60)
+	a.rise_speed = 320.0
+	a.follow_speed = 300.0
+	a.still_time = 9.0
+	var s := await _stage([a])
+	await frames(10)
+	check(not a.body.visible, "nothing is seen before it fires")
+	a.fire(null)
+	await frames(15)
+	check(a.body.visible and a.pos.y > -40.0 and a.pos.y < 60.0, "it comes down from above", a.pos)
+	await seconds(2.5)
+	near(a.pos.y, 100.0, 1.0, "to its height")
+	near(a.pos.x, 63.0, 2.0, "and follows Nib")
+	s.restart()
+	await frames(3)
+	check(not a.body.visible, "hidden again after a restart")
+	await _free(s)
+
+
+func test_jump_press_counts_on_a_fast_rising_ball() -> void:
+	var b := _ball("Lift", BallBody.Mode.PISTON, Vector2(400, 200))
+	b.floor_y = 560.0
+	b.apex_y = 160.0
+	b.period = 3.0
+	b.phase = 0.6
+	var s := await _stage([b], [Rect2(0, 600, 1296, 96)] as Array[Rect2], Vector2(63, 600))
+	await wait_grounded(s.player)
+	s.player.global_position = b.pos - Vector2(0, b.radius + 2.0)
+	await until(func() -> bool: return b.hits > 0, 200)
+	await frames(20)                       # 0.33 s after the bounce: up at about 400 pt/s
+	check(b.velocity.y < -300.0, "the ball rises fast", b.velocity.y)
+	var n := s.player.last_jump_frame
+	press("jump")
+	await frames(3)
+	release("jump")
+	check(s.player.last_jump_frame > n, "the jump press counts")
+	await _free(s)
+
+
 func test_ball_reset_contract() -> void:
 	var a := _ball("A", BallBody.Mode.DROP, Vector2(600, -120), 100.0)
 	var s := await _stage([a])
@@ -728,6 +770,121 @@ func test_ceiling_teeth_sweep_kill_jumpers_and_go_for_good() -> void:
 
 
 ## ---- Level 001–015 untouched ---------------------------------------------------------------------
+
+func test_saw_patrols_and_grows_only_once_fired() -> void:
+	var saw := SawBlade.new()
+	saw.name = "Saw"
+	saw.center = Vector2(900, 288)
+	saw.radius = 40.0
+	saw.regrow_from = 20.0
+	saw.regrow_time = 1.0
+	saw.patrol_a = Vector2(600, 288)
+	saw.patrol_b = Vector2(1000, 288)
+	saw.patrol_dir = -1
+	saw.patrol_speed = 200.0
+	saw.patrol_on_fire = true
+	var s := await _stage([saw])
+	await frames(40)
+	near(saw.disc.position.x, 900.0, 0.5, "it rests at its centre before it fires")
+	near(saw.radius_now, 20.0, 0.1, "and does not grow yet")
+	saw.fire(null)
+	await frames(30)
+	near(saw.disc.position.x, 800.0, 8.0, "fired, it patrols at its speed")
+	check(saw.radius_now > 26.0 and saw.radius_now < 34.0, "and grows while it patrols", saw.radius_now)
+	await frames(90)
+	near(saw.radius_now, 40.0, 0.1, "until its full radius")
+	s.restart()
+	await frames(20)
+	near(saw.disc.position.x, 900.0, 0.5, "a restart puts it back at rest")
+	near(saw.radius_now, 20.0, 0.1, "at its first radius")
+	await _free(s)
+
+
+func test_hold_in_turn_ignores_an_entry_before_its_step() -> void:
+	for in_turn: bool in [false, true]:
+		var b := MovingBlock.new()
+		b.name = "Button"
+		b.block_rect = Rect2(600, 200, 48, 12)
+		b.hold_triggers = [Rect2(40, 240, 60, 48)] as Array[Rect2]     # Nib stands in it from the start
+		b.hold_in_turn = in_turn
+		b.steps = _steps([{"to": Vector2(0, -10), "time": 0.5}, {"hold": 0, "to": Vector2(0, 40), "time": 0.05}])
+		var s := await _stage([b])
+		s.player.global_position.x = 70.0
+		await frames(5)
+		b.fire(null)
+		press("move_right")
+		await seconds(0.45)                                        # he has left the zone before the hold step waits
+		await seconds(0.3)
+		release_all()
+		if in_turn:
+			near(b.offset.y, -10.0, 0.6, "in turn: the early entry does not count, the block waits")
+			press("move_left")
+			await until(func() -> bool: return b.offset.y > 39.0, 120)
+			release_all()
+			near(b.offset.y, 40.0, 0.6, "in turn: coming back works")
+		else:
+			near(b.offset.y, 40.0, 0.6, "default: an entry at any time of the life counts")
+		await _free(s)
+
+
+func test_stamp_exit_points_go_one_further_at_each_use() -> void:
+	var t := Teleporter.new()
+	t.name = "Stamp"
+	t.tile_rect = Rect2(200, 240, 48, 48)
+	t.exit_points = [Vector2(120, 288), Vector2(500, 288), Vector2(900, 288)] as Array[Vector2]
+	t.uses_to_fire = 99
+	t.travel_time = 0.2
+	var s := await _stage([t])
+	eq(t.warp_pairs().size(), 3, "the validator sees every exit")
+	for want: float in [120.0, 500.0, 900.0]:
+		s.player.global_position = Vector2(150, 288)
+		await frames(2)
+		var n := t.use_count
+		press("move_right")
+		await until(func() -> bool: return t.use_count > n, 60)
+		release_all()
+		await until(func() -> bool: return s.player.input_enabled and not s.player.has_running_sequence() and absf(s.player.global_position.x - want) < 30.0, 90)
+		near(s.player.global_position.x, want, 30.0, "use %d comes out at x %d" % [n + 1, int(want)])
+	await _free(s)
+
+
+func test_pad_on_a_rising_block_needs_its_slop() -> void:
+	for slop: float in [2.0, 5.0]:
+		var b := MovingBlock.new()
+		b.name = "Lift"
+		b.block_rect = Rect2(188, 264, 24, 24)
+		b.steps = _steps([{"to": Vector2(0, -120), "speed": 100.0}])
+		var pad := SpringTrap.new()
+		pad.name = "Pad"
+		pad.pad_pos = Vector2(200, 264)
+		pad.launch = -700.0
+		pad.ride = NodePath("../Lift")
+		pad.stand_slop = slop
+		var s := await _stage([b, pad])
+		var launched := [0]
+		pad.triggered.connect(func(_t: TrapBase) -> void: launched[0] += 1)
+		b.fire(null)
+		await frames(10)
+		s.player.global_position = Vector2(200, 180)
+		await frames(60)
+		if slop > 2.0:
+			check(launched[0] > 0 or s.player.velocity.y < -100.0, "slop 5: the rising pad launches Nib", s.player.global_position)
+		eq(pad.stand_slop, slop, "stand_slop is exported")
+		await _free(s)
+
+
+func test_door_behind_a_block_that_leaves_is_not_blocked_for_good() -> void:
+	for leaves: bool in [true, false]:
+		var b := MovingBlock.new()
+		b.name = "Lid"
+		b.block_rect = Rect2(700, 192, 48, 96)
+		b.steps = _steps([{"to": Vector2(0, -96), "time": 0.1, "hide": leaves}] if leaves else [{"to": Vector2(0, 0), "time": 0.1}])
+		var s := await _stage([b])
+		var g := StageGeometry.from_stage(s)
+		check(g.blocked(Vector2(724, 288)), "it blocks the door's place at the start")
+		eq(g.blocked(Vector2(724, 288), Vector2(18, 33), true), not leaves, "for good only if it never leaves (leaves = %s)" % leaves)
+		await _free(s)
+
 
 func test_catalog_entries_and_neutral_defaults() -> void:
 	for id: StringName in [&"ball_body", &"push_block", &"rotating_body"]:

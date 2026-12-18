@@ -39,6 +39,9 @@ extends TrapBase
 @export var steps: Array[Dictionary] = []
 @export var hold_triggers: Array[Rect2] = []
 @export var hold_require: TriggerZone.Require = TriggerZone.Require.ANY   ## e.g. GROUNDED = a rider.
+## Phase 4.4 (reference L16 S4: a button that only works once it has come out): true = a hold zone entered before its
+## step waits for it does not count. Default false = it counts from the start of the life, as before.
+@export var hold_in_turn := false
 @export var start_hidden := false
 @export var crush := true
 @export var loop := false
@@ -230,6 +233,8 @@ func _on_trigger(_player: Player) -> void:
 
 
 func _on_hold(_p: Player, i: int) -> void:
+	if hold_in_turn and _waiting_hold != i:
+		return
 	_hold_hit[i] = true
 	if _waiting_hold == i:
 		_waiting_hold = -1
@@ -299,6 +304,8 @@ func _run(i: int) -> void:
 	var h: int = int(st.get("hold", -1))
 	if h >= 0 and h < _hold_hit.size() and not _hold_hit[h]:
 		_waiting_hold = h
+		if hold_in_turn:
+			_hold_zones[h].rearm()      # an entry before this step did not count
 		return
 	_continue(i)
 

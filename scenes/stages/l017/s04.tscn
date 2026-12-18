@@ -1,0 +1,120 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/ball_body.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="5"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l017_s04"
+spawn_point = Vector2(72, 528)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 528
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 48, 480), Rect2(48, 528, 1200, 192)])
+
+[node name="Ball1" type="Node2D" parent="."]
+script = ExtResource("3")
+mode = 3
+center = Vector2(168, 211)
+radius = 47
+floor_y = 528
+apex_y = 258
+period = 2.52
+phase = 0.5
+vx = 107
+range_x = Vector2(48, 1248)
+trap_id = &"l017_s04_ball1"
+
+[node name="Ball2" type="Node2D" parent="."]
+script = ExtResource("3")
+mode = 3
+center = Vector2(619, 211)
+radius = 47
+floor_y = 528
+apex_y = 258
+period = 2.52
+phase = 0.5
+vx = 107
+range_x = Vector2(48, 1248)
+trap_id = &"l017_s04_ball2"
+
+[node name="Ball3" type="Node2D" parent="."]
+script = ExtResource("3")
+mode = 3
+center = Vector2(1099, 211)
+radius = 47
+floor_y = 528
+apex_y = 258
+period = 2.52
+phase = 0.5
+vx = 107
+range_x = Vector2(48, 1248)
+trap_id = &"l017_s04_ball3"
+
+[node name="PopBack" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(204, 513)
+count = 1
+tall = true
+up_time = -1
+trigger_rect = Rect2(394, 0, 8, 528)
+trap_id = &"l017_s04_popback"
+
+[node name="PopAhead" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(588, 513)
+count = 1
+tall = true
+up_time = -1
+trigger_rect = Rect2(394, 0, 8, 528)
+trap_id = &"l017_s04_popahead"
+
+[node name="Exit" type="Node2D" parent="."]
+script = ExtResource("5")
+anchors = Array[Vector2]([Vector2(984, 528)])
+triggers = []
+door_enter_airborne = true
+trap_id = &"l017_s04_exit"
+
+[node name="DoorBall" type="Node2D" parent="."]
+script = ExtResource("3")
+mode = 3
+center = Vector2(984, 504)
+radius = 24
+floor_y = 528
+apex_y = 254
+period = 2.52
+phase = 0
+vx = 107
+range_x = Vector2(48, 1248)
+start_on_fire = true
+solid = false
+exit_path = NodePath("../Exit")
+trigger_rect = Rect2(674, 0, 8, 528)
+trap_id = &"l017_s04_doorball"
+
+[node name="PopA" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(788, 513)
+count = 1
+tall = true
+up_time = -1
+fire_with = NodePath("../DoorBall")
+trap_id = &"l017_s04_popa"
+
+[node name="PopDoor" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(972, 513)
+count = 1
+tall = true
+up_time = -1
+fire_with = NodePath("../DoorBall")
+trap_id = &"l017_s04_popdoor"

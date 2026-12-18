@@ -1,0 +1,1073 @@
+{
+ "level": 16,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l016_s01",
+   "solution": [
+    "to 866",
+    "dir 0",
+    "wait 46",
+    "dir l",
+    "to 166",
+    "dir 0",
+    "wait 210",
+    "dir r",
+    "to 1000",
+    "wait 70",
+    "to 1138",
+    "dir l",
+    "to 172",
+    "jump 30",
+    "to 76",
+    "clear 60"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "walk straight to the door",
+     "route": [
+      "dir r",
+      "wait 400"
+     ],
+     "fires": [
+      "SawA",
+      "SawB"
+     ]
+    },
+    {
+     "label": "wait in the corridor",
+     "route": [
+      "to 866",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "SawB"
+     ]
+    },
+    {
+     "label": "stop after the teleport",
+     "route": [
+      "to 866",
+      "dir 0",
+      "wait 46",
+      "dir l",
+      "to 166",
+      "dir 0",
+      "wait 210",
+      "dir r",
+      "to 1000",
+      "wait 70",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Stamp",
+      "SawA2"
+     ]
+    },
+    {
+     "label": "walk to the door's new place",
+     "route": [
+      "to 866",
+      "dir 0",
+      "wait 46",
+      "dir l",
+      "to 166",
+      "dir 0",
+      "wait 210",
+      "dir r",
+      "to 1000",
+      "wait 70",
+      "to 1138",
+      "dir l",
+      "wait 400"
+     ],
+     "fires": [
+      "Exit",
+      "Pit"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R16-1-1: saw A grows out of the left wall once Nib is a third of the way in, rolls after him at 270 pt/s, parks at x 745 and sinks the moment saw B rolls",
+     "nodes": [
+      "SawA"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R16-1-2: saw B pops up by the door, stands 0.8 s, rolls left at 214 pt/s down the whole corridor and parks by the left pocket",
+     "nodes": [
+      "SawB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R16-1-3: a half saw grows out of the left wall when B parks; both vanish 0.85 s later",
+     "nodes": [
+      "WallSaw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R16-1-4: ceiling teeth run along the corridor behind Nib at 450 pt/s; gone after the teleport",
+     "nodes": [
+      "Teeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R16-1-5: a block of concentric squares rises in front of the right pocket; touching it puts Nib back at the left pocket",
+     "nodes": [
+      "Stamp"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R16-1-6: the door jumps to the left pocket when Nib gets to it",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R16-1-7: as Nib comes back the door slides 48 pt left and a pit opens where it stood",
+     "nodes": [
+      "Exit",
+      "Pit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A16-1-1: 1.2 s after the teleport saw A comes again, parks, and sinks when the door jumps",
+     "nodes": [
+      "SawA2"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l016_s02",
+   "solution": [
+    "dir r",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "wait 220",
+    "to 566",
+    "jump 30",
+    "grounded",
+    "to 757",
+    "dir 0",
+    "wait 125",
+    "to 840",
+    "dir 0",
+    "wait 80",
+    "to 858",
+    "jump 30",
+    "grounded",
+    "to 1114",
+    "jump 30",
+    "clear 120"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk on at the start",
+     "route": [
+      "dir r",
+      "wait 60"
+     ],
+     "fires": [
+      "Drop"
+     ]
+    },
+    {
+     "label": "jump the hole and walk on",
+     "route": [
+      "dir r",
+      "jump 30",
+      "grounded",
+      "wait 120"
+     ],
+     "fires": [
+      "Pusher"
+     ]
+    },
+    {
+     "label": "walk into the gap",
+     "route": [
+      "dir r",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "wait 220",
+      "to 566",
+      "jump 30",
+      "grounded",
+      "wait 120"
+     ],
+     "fires": [
+      "Gap"
+     ]
+    },
+    {
+     "label": "wait on the lip",
+     "route": [
+      "dir r",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "wait 220",
+      "to 566",
+      "jump 30",
+      "grounded",
+      "to 840",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Gap",
+      "Lip"
+     ]
+    },
+    {
+     "label": "jump as soon as you reach the lip",
+     "route": [
+      "dir r",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "wait 220",
+      "to 566",
+      "jump 30",
+      "grounded",
+      "to 846",
+      "jump 30",
+      "wait 90"
+     ],
+     "fires": [
+      "Gap",
+      "Pillar"
+     ]
+    },
+    {
+     "label": "walk into the door",
+     "route": [
+      "dir r",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "wait 220",
+      "to 566",
+      "jump 30",
+      "grounded",
+      "to 757",
+      "dir 0",
+      "wait 125",
+      "to 840",
+      "dir 0",
+      "wait 80",
+      "to 858",
+      "jump 30",
+      "grounded",
+      "wait 120"
+     ],
+     "fires": [
+      "DoorColumn"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R16-2-1: the slab piece in front of the spawn falls away at Nib's first move; it comes back during the big shove",
+     "nodes": [
+      "FirstMove",
+      "Drop",
+      "DropBack"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R16-2-2: a block rises where Nib lands and shoves him back into that shaft; a second jump on landing clears it",
+     "nodes": [
+      "Pusher"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R16-2-3: a 96 pt block carries Nib back to the start at 430 pt/s while a gap opens and closes behind him; once per life",
+     "nodes": [
+      "Shove",
+      "MidGap"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R16-2-4: a 96 pt gap opens ahead; 0.4 s later its left lip drops and comes back 1.6 s after that",
+     "nodes": [
+      "Gap",
+      "Lip"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R16-2-5: 0.4 s after Nib reaches the lip a 96 pt pillar rises on the far side, then sinks",
+     "nodes": [
+      "Pillar"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R16-2-6: the end of the slab slides away with the door and leaves a 48 pt gap",
+     "nodes": [
+      "DoorColumn",
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A16-2-1: on the walk back after the shove a second low pusher rises ahead of Nib",
+     "nodes": [
+      "Pusher2"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l016_s03",
+   "solution": [
+    "to 262",
+    "jump 19",
+    "dir 0",
+    "launched",
+    "wait 110",
+    "launched",
+    "dir r",
+    "to 440",
+    "dir 0",
+    "grounded",
+    "to 468",
+    "jump 30",
+    "grounded",
+    "to 608",
+    "jump 30",
+    "grounded",
+    "wait 20",
+    "jump 30",
+    "grounded",
+    "wait 8",
+    "jump 30",
+    "grounded",
+    "wait 8",
+    "jump 30",
+    "grounded",
+    "wait 8",
+    "dir r",
+    "wait 25",
+    "dir 0",
+    "wait 98",
+    "dir r",
+    "wait 14",
+    "dir 0",
+    "wait 40",
+    "dir r",
+    "wait 100",
+    "clear 160"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk into the third dot",
+     "route": [
+      "dir r",
+      "wait 90"
+     ],
+     "fires": []
+    },
+    {
+     "label": "ride the pad to the top",
+     "route": [
+      "to 262",
+      "jump 19",
+      "dir 0",
+      "launched",
+      "wait 240"
+     ],
+     "fires": [
+      "HeliBlock",
+      "Heli"
+     ]
+    },
+    {
+     "label": "walk into the fourth dot",
+     "route": [
+      "to 262",
+      "jump 19",
+      "dir 0",
+      "launched",
+      "wait 110",
+      "launched",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "wait 60"
+     ],
+     "fires": [
+      "Heli"
+     ]
+    },
+    {
+     "label": "walk over the trapdoor",
+     "route": [
+      "to 262",
+      "jump 19",
+      "dir 0",
+      "launched",
+      "wait 110",
+      "launched",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "grounded",
+      "to 468",
+      "jump 30",
+      "grounded",
+      "wait 70"
+     ],
+     "fires": [
+      "Trapdoor"
+     ]
+    },
+    {
+     "label": "fall without steering after the stamp",
+     "route": [
+      "to 262",
+      "jump 19",
+      "dir 0",
+      "launched",
+      "wait 110",
+      "launched",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "grounded",
+      "to 468",
+      "jump 30",
+      "grounded",
+      "to 608",
+      "jump 30",
+      "grounded",
+      "wait 20",
+      "jump 30",
+      "grounded",
+      "wait 8",
+      "jump 30",
+      "grounded",
+      "wait 8",
+      "jump 30",
+      "grounded",
+      "wait 8",
+      "dir r",
+      "wait 25",
+      "dir 0",
+      "wait 170"
+     ],
+     "fires": [
+      "Stamp",
+      "Mover"
+     ]
+    },
+    {
+     "label": "hold right after the stamp",
+     "route": [
+      "to 262",
+      "jump 19",
+      "dir 0",
+      "launched",
+      "wait 110",
+      "launched",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "grounded",
+      "to 468",
+      "jump 30",
+      "grounded",
+      "to 608",
+      "jump 30",
+      "grounded",
+      "wait 20",
+      "jump 30",
+      "grounded",
+      "wait 8",
+      "jump 30",
+      "grounded",
+      "wait 8",
+      "jump 30",
+      "grounded",
+      "wait 8",
+      "dir r",
+      "wait 130"
+     ],
+     "fires": [
+      "Stamp",
+      "Mover"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R16-3-1: the first two dots are pickups and change nothing",
+     "nodes": [
+      "Dot1",
+      "Dot2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R16-3-2: the third dot looks the same and is a bomb",
+     "nodes": [
+      "Dot3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R16-3-3: the heli pad rises at 100 pt/s, bounces Nib all the way and stays at the top; a bounce while it nears the top reaches the ceiling spikes",
+     "nodes": [
+      "HeliBlock",
+      "Heli"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R16-3-4: a trapdoor opens in the platform as Nib reaches it",
+     "nodes": [
+      "Trapdoor"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R16-3-5: six more dots are solid, invisible stair cells",
+     "nodes": [
+      "Stair1",
+      "Stair2",
+      "Stair2a",
+      "Stair3",
+      "Stair3a",
+      "Stair3b"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R16-3-6: on the top step a stamp comes out of the ceiling and fills the only way on; touching it puts Nib under the platform",
+     "nodes": [
+      "Stamp"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R16-3-7: a second stamp then crosses the chasm at 158 pt/s; each touch puts Nib out one place further on, and the third one reaches the right ledge",
+     "nodes": [
+      "Mover"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A16-3-1: a fourth dot of the same look on the platform is a bomb too, just before the trapdoor",
+     "nodes": [
+      "Dot4"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l016_s04",
+   "solution": [
+    "jump 2",
+    "grounded",
+    "dir r",
+    "to 543",
+    "jump 2",
+    "grounded",
+    "dir l",
+    "to 430",
+    "dir r",
+    "to 1100",
+    "wait 12",
+    "dir 0",
+    "jump 2",
+    "grounded",
+    "dir l",
+    "jump 2",
+    "grounded",
+    "to 620",
+    "dir 0",
+    "jump 2",
+    "grounded",
+    "dir l",
+    "to 550",
+    "jump 2",
+    "to 311",
+    "dir 0",
+    "grounded",
+    "wait 4",
+    "jump 2",
+    "wait 8",
+    "dir r",
+    "to 481",
+    "dir 0",
+    "grounded",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "dir l",
+    "to 615",
+    "dir 0",
+    "jump 2",
+    "grounded",
+    "wait 4",
+    "dir r",
+    "jump 2",
+    "grounded",
+    "to 1100",
+    "wait 12",
+    "dir 0",
+    "jump 2",
+    "grounded",
+    "wait 18",
+    "jump 2",
+    "grounded",
+    "wait 4",
+    "jump 2",
+    "grounded",
+    "dir r",
+    "to 1222",
+    "dir 0",
+    "jump 2",
+    "clear 160"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "wait on top",
+     "route": [
+      "dir r",
+      "wait 1",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Saw1"
+     ]
+    },
+    {
+     "label": "run right and jump the saw",
+     "route": [
+      "dir r",
+      "wait 160"
+     ],
+     "fires": [
+      "Saw1"
+     ]
+    },
+    {
+     "label": "wait under the slab",
+     "route": [
+      "jump 2",
+      "grounded",
+      "wait 120"
+     ],
+     "fires": [
+      "Saw2"
+     ]
+    },
+    {
+     "label": "walk left from button 3",
+     "route": [
+      "jump 2",
+      "grounded",
+      "dir r",
+      "to 543",
+      "jump 2",
+      "grounded",
+      "dir l",
+      "to 430",
+      "dir r",
+      "to 1100",
+      "wait 12",
+      "dir 0",
+      "jump 2",
+      "grounded",
+      "dir l",
+      "wait 90"
+     ],
+     "fires": [
+      "Btn3",
+      "Spikes3"
+     ]
+    },
+    {
+     "label": "flip right from button 4 at once",
+     "route": [
+      "jump 2",
+      "grounded",
+      "dir r",
+      "to 543",
+      "jump 2",
+      "grounded",
+      "dir l",
+      "to 430",
+      "dir r",
+      "to 1100",
+      "wait 12",
+      "dir 0",
+      "jump 2",
+      "grounded",
+      "dir l",
+      "jump 2",
+      "grounded",
+      "to 620",
+      "dir 0",
+      "jump 2",
+      "grounded",
+      "dir l",
+      "to 550",
+      "jump 2",
+      "to 311",
+      "dir 0",
+      "grounded",
+      "wait 4",
+      "jump 2",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "Btn4",
+      "Spikes5a"
+     ]
+    },
+    {
+     "label": "run for the door behind the top saw",
+     "route": [
+      "jump 2",
+      "grounded",
+      "dir r",
+      "to 543",
+      "jump 2",
+      "grounded",
+      "dir l",
+      "to 430",
+      "dir r",
+      "to 1100",
+      "wait 12",
+      "dir 0",
+      "jump 2",
+      "grounded",
+      "dir l",
+      "jump 2",
+      "grounded",
+      "to 620",
+      "dir 0",
+      "jump 2",
+      "grounded",
+      "dir l",
+      "to 550",
+      "jump 2",
+      "to 311",
+      "dir 0",
+      "grounded",
+      "wait 4",
+      "jump 2",
+      "wait 8",
+      "dir r",
+      "to 481",
+      "dir 0",
+      "grounded",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir l",
+      "to 615",
+      "dir 0",
+      "jump 2",
+      "grounded",
+      "wait 4",
+      "dir r",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "to 1222",
+      "dir 0",
+      "jump 2",
+      "wait 120"
+     ],
+     "fires": [
+      "Btn5",
+      "Lid5"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R16-4-1: a jump flips gravity; Nib leaves through the top, comes in from the bottom and stands on the other side of the slab about 1 s later",
+     "nodes": [
+      "Flip",
+      "@stage.wrap_room"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R16-4-2: 0.55 s after the first input a half saw rolls out of the right block along the top at 230 pt/s and bounces end to end for good",
+     "nodes": [
+      "FirstInput",
+      "Saw1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R16-4-3: 1.1 s after the first input a second one does the same under the slab, from the left",
+     "nodes": [
+      "Saw2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R16-4-4: both saws grow for 17 s, until each one reaches through the slab",
+     "nodes": [
+      "Saw1",
+      "Saw2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R16-4-5: button 1, under the slab: the notch goes, the door niche opens behind the column and button 2 comes out on top",
+     "nodes": [
+      "Btn1",
+      "Notch",
+      "Lid1",
+      "Btn2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R16-4-6: button 2 raises the niche ceiling and brings button 3 under the far end",
+     "nodes": [
+      "Lid2",
+      "Btn3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R16-4-7: button 3 raises it again and brings button 4 on top, with spikes right of it",
+     "nodes": [
+      "Lid3",
+      "Btn4",
+      "Spikes4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R16-4-8: button 4 raises it again and brings button 5 under the slab, between two spike rows",
+     "nodes": [
+      "Lid4",
+      "Btn5",
+      "Spikes5a",
+      "Spikes5b"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "R16-4-9: button 5 opens the niche to the sky: only a fall through the wrap reaches the door",
+     "nodes": [
+      "Lid5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A16-4-1: two spikes come out with button 3, just left of it: no walking on and off it under the slab",
+     "nodes": [
+      "Spikes3"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l016_s05",
+   "solution": [
+    "dir r",
+    "to 834",
+    "jump 30",
+    "to 994",
+    "dir l",
+    "clear 1400"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk on without hopping the saw",
+     "route": [
+      "dir r",
+      "wait 400"
+     ],
+     "fires": [
+      "Bump4",
+      "Roller"
+     ]
+    },
+    {
+     "label": "walk on after the door",
+     "route": [
+      "dir r",
+      "to 834",
+      "jump 30",
+      "wait 600"
+     ],
+     "fires": [
+      "Exit"
+     ]
+    },
+    {
+     "label": "stand and watch the door go",
+     "route": [
+      "dir r",
+      "to 834",
+      "jump 30",
+      "to 994",
+      "wait 1",
+      "dir 0",
+      "wait 700"
+     ],
+     "fires": [
+      "Exit",
+      "Devil"
+     ]
+    },
+    {
+     "label": "press the sixth bump before turning back",
+     "route": [
+      "dir r",
+      "to 834",
+      "jump 30",
+      "to 1030",
+      "dir l",
+      "wait 1100"
+     ],
+     "fires": [
+      "Bump6",
+      "Devil"
+     ]
+    },
+    {
+     "label": "walk off the left edge",
+     "route": [
+      "dir l",
+      "wait 60"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R16-5-1: each of six bumps slows Nib for good (244 → 180 → 115 → 90 → 62 → 61 → 47 pt/s); a jump does not avoid them",
+     "nodes": [
+      "Bump1",
+      "Bump2",
+      "Bump3",
+      "Bump4",
+      "Bump5",
+      "Bump6",
+      "Tire1",
+      "Tire2",
+      "Tire3",
+      "Tire4",
+      "Tire5",
+      "Tire6"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R16-5-2: 180 pt before the door it runs off the right edge, comes in at the left one and stops left of the spawn; the bumps vanish",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R16-5-3: the devil, one giant turning toothed disc, then sweeps the room from the right at 116 pt/s",
+     "nodes": [
+      "Devil"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R16-5-4: when Nib is back near the start the door comes to meet him at 130 pt/s",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A16-5-1 (changed): the fourth bump also sends a half saw along the floor from the right; a tired Nib must hop it",
+     "nodes": [
+      "Roller"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

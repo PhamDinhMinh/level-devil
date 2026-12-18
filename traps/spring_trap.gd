@@ -41,6 +41,9 @@ const EDGE_SLOP := 1.5
 @export var ride: NodePath                        ## A MovingBlock the pad sits on (moves with it).
 @export var look: Look = Look.SPRING
 @export var scoop := false
+## Phase 4.4 (reference L16 S3: a pad that bounces Nib while it rises): how far his feet may be from the pad's top and
+## still count as on it. A rising pad is up to two frames ahead of him. Default 2 = as before.
+@export var stand_slop := 2.0
 
 var SIZE := SPRING_SIZE
 
@@ -149,7 +152,7 @@ func is_standing_on(p: Player) -> bool:
 	# + EDGE_SLOP: the physics margin lets feet rest up to ≈ 1 pt past the edge (a pad sliding away
 	# carried a rider on its corner without launching him, 007·3).
 	var half := SIZE.x / 2.0 + p.tuning.collider_size.x * p.body_scale.x / 2.0 + EDGE_SLOP
-	return p.is_on_floor() and absf(feet.y - top_y()) <= 2.0 and absf(feet.x - pad.position.x) < half
+	return p.is_on_floor() and absf(feet.y - top_y()) <= stand_slop and absf(feet.x - pad.position.x) < half
 
 
 ## scoop: the moving pad meets the side of a Nib standing on the floor the pad stands on.

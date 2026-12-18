@@ -164,6 +164,18 @@ func test_spec_wrong_routes_die() -> void:
 
 ## Timing window: each scripted take-off (a `to X` right before a hop/jump) is moved ±36 pt in
 ## 3 pt steps; the contiguous range around the scripted X that still clears is the window.
+## Nib's run speed at take-off i: a stage may have slowed him by then (016·5: 62 pt/s after four bumps), and the same
+## distance then lasts longer. Never above the tuning speed, so no other stage's window changes.
+func _takeoff_speed(sd: StageDef, i: int, run_speed: float) -> float:
+	var pair := await _fresh(sd)
+	var s: Stage = pair[0]
+	if not s.traps().any(func(t: TrapBase) -> bool: return t is ControlRule and (t as ControlRule).fire_run_speed > 0.0):
+		return run_speed
+	await (pair[1] as SolutionBot).run(sd.solution.slice(0, i + 1))
+	var v := s.player.rule_run_speed
+	return minf(run_speed, v) if v > 0.0 else run_speed
+
+
 func test_timing_windows_and_difficulty_estimate() -> void:
 	if "--mode=realtime" in OS.get_cmdline_user_args():   # tools/run_tests.sh --realtime passes --mode=realtime
 		# Deterministic only in fixed step; in real time it would take ~45 min of game time.
@@ -196,7 +208,7 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 						hi = d
 					d += WINDOW_STEP
 			var width_pt := lo + hi + WINDOW_STEP
-			var frames_w := int(floor(width_pt / run_speed * FPS))
+			var frames_w := int(floor(width_pt / await _takeoff_speed(sd, i, run_speed) * FPS))
 			narrowest = mini(narrowest, frames_w)
 			metric("%s_takeoff%d_window_f" % [sd.id, i], frames_w)
 		if narrowest == 9999:

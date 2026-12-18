@@ -1,0 +1,150 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/teleporter.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="6"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="7"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l016_s01"
+spawn_point = Vector2(121, 384)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 384
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 48, 192), Rect2(96, 0, 48, 240), Rect2(144, 0, 48, 288), Rect2(1104, 0, 48, 288), Rect2(1152, 0, 48, 240), Rect2(1200, 0, 48, 192), Rect2(192, 0, 912, 336), Rect2(48, 384, 48, 336), Rect2(144, 384, 1104, 336)])
+
+[node name="SawA" type="Node2D" parent="."]
+script = ExtResource("3")
+center = Vector2(48, 384)
+radius = 23
+start_hidden = true
+behind_terrain = true
+trigger_rect = Rect2(343, 336, 8, 48)
+vanish_with = NodePath("../SawB")
+vanish_count = 2
+steps = Array[Dictionary]([{
+"to": Vector2(50, 384),
+"time": 0.13
+}, {
+"to": Vector2(745, 384),
+"speed": 270
+}])
+trap_id = &"l016_s01_sawa"
+
+[node name="SawB" type="Node2D" parent="."]
+script = ExtResource("3")
+center = Vector2(1128, 384)
+radius = 23
+start_hidden = true
+behind_terrain = true
+trigger_rect = Rect2(867, 336, 8, 48)
+steps = Array[Dictionary]([{
+"rise": 0.07,
+"z": 0
+}, {
+"wait": 0.73,
+"to": Vector2(264, 384),
+"speed": 214
+}, {
+"wait": 0.95,
+"hide": true
+}])
+trap_id = &"l016_s01_sawb"
+
+[node name="WallSaw" type="Node2D" parent="."]
+script = ExtResource("3")
+center = Vector2(48, 360)
+radius = 22
+start_hidden = true
+behind_terrain = true
+fire_with = NodePath("../SawB")
+fire_signal = &"step_started"
+fire_count = 2
+chain_delay = 4.14
+steps = Array[Dictionary]([{
+"to": Vector2(50, 360),
+"time": 0.1
+}, {
+"wait": 0.75,
+"hide": true
+}])
+trap_id = &"l016_s01_wallsaw"
+
+[node name="Teeth" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(240, 336)
+count = 36
+ceiling = true
+up_time = -1
+sweep_speed = 450
+armed_by = NodePath("../WallSaw")
+trigger_rect = Rect2(747, 336, 8, 48)
+retract_with = NodePath("../Stamp")
+retract_signal = &"used"
+trap_id = &"l016_s01_teeth"
+
+[node name="Stamp" type="Node2D" parent="."]
+script = ExtResource("5")
+tile_rect = Rect2(1058, 384, 46, 48)
+exit_feet = Vector2(181, 384)
+travel_time = 0.93
+uses_to_fire = 0
+one_shot = true
+start_hidden = true
+block_look = true
+armed_by = NodePath("../WallSaw")
+approach_rect = Rect2(967, 336, 8, 48)
+steps = Array[Dictionary]([{
+"on": "approach",
+"show": true
+}, {
+"to": Vector2(0, -48),
+"time": 0.13
+}])
+trap_id = &"l016_s01_stamp"
+
+[node name="SawA2" type="Node2D" parent="."]
+script = ExtResource("3")
+center = Vector2(48, 384)
+radius = 23
+start_hidden = true
+behind_terrain = true
+fire_with = NodePath("../Stamp")
+fire_signal = &"used"
+chain_delay = 2.13
+vanish_with = NodePath("../Exit")
+vanish_signal = &"triggered"
+steps = Array[Dictionary]([{
+"to": Vector2(50, 384),
+"time": 0.13
+}, {
+"to": Vector2(745, 384),
+"speed": 270
+}])
+trap_id = &"l016_s01_sawa2"
+
+[node name="Exit" type="Node2D" parent="."]
+script = ExtResource("6")
+anchors = Array[Vector2]([Vector2(1176, 384), Vector2(120, 384), Vector2(72, 384)])
+triggers = Array[Rect2]([Rect2(1144, 336, 8, 48), Rect2(220, 336, 8, 48)])
+hop_times = [0.13, 0.2]
+hop_arcs = [-120, 0]
+zones_in_turn = true
+trap_id = &"l016_s01_exit"
+
+[node name="Pit" type="Node2D" parent="."]
+script = ExtResource("7")
+segment_rect = Rect2(96, 384, 48, 336)
+trigger_rect = Rect2(220, 336, 8, 48)
+shake_time = 0
+armed_by = NodePath("../Exit")
+trap_id = &"l016_s01_pit"

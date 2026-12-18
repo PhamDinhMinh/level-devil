@@ -30,6 +30,9 @@ const ROOM_FLOOR_Y := 720.0
 ## Phase 4.4 (reference L16 S1 / S3, L18 S5): drawn as a solid block of concentric squares instead of the flat slab.
 ## One look for every teleport block; it is not solid, touching it is a use like any tile.
 @export var block_look := false
+## Phase 4.4 (reference L16 S3: the moving stamp puts Nib out at fixed places, one further on at each touch): the exit
+## of use 1, 2, … of a life; the last one is kept. Empty (default) = exit_feet.
+@export var exit_points: Array[Vector2] = []
 
 signal used(trap: Teleporter, count: int)
 
@@ -84,7 +87,8 @@ func current_tile() -> Rect2:
 
 ## Exit point now (stage-local feet).
 func current_exit() -> Vector2:
-	return position + exit_feet + (offset if exit_follows else Vector2.ZERO)
+	var e := exit_feet if exit_points.is_empty() else exit_points[clampi(use_count - 1, 0, exit_points.size() - 1)]
+	return position + e + (offset if exit_follows else Vector2.ZERO)
 
 
 func _physics_process(delta: float) -> void:
@@ -218,9 +222,12 @@ func warp_pairs() -> Array:
 	for st in steps:
 		if st.has("to"):
 			offs.append(st["to"])
+	var exits: Array[Vector2] = exit_points.duplicate()
+	if exits.is_empty():
+		exits.append(exit_feet)
 	for o in offs:
-		out.append([Rect2(position + tile_rect.position + o, tile_rect.size),
-			position + exit_feet + (o if exit_follows else Vector2.ZERO)])
+		for e in exits:
+			out.append([Rect2(position + tile_rect.position + o, tile_rect.size), position + e + (o if exit_follows else Vector2.ZERO)])
 	return out
 
 
