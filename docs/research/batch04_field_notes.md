@@ -1,8 +1,16 @@
 # Batch 04 field notes (reference L16–L20)
 
-Live log of the owner's reference sessions (owner plays, Claude records passively). One entry per event: time,
-level · stage, what happened, who cleared, capture run and offset. Measured values go to
+Live log of the reference sessions. From 2026-12-18 **Claude plays** the reference game itself on the OPPO (owner's
+instruction of 2026-12-18: QaPlay key scripts, retry and adapt on death, no Skip Stage, ads closed only by their own X
+or Back). One entry per event: time, level · stage, what happened, who cleared, capture run and offset. Measured values go to
 `batch04_lNN_measured.md`; this file is the raw log. UNKNOWN when not seen; no guessing.
 
 | Time | Level · stage | Event | Cleared by | Run · offset |
 |---|---|---|---|---|
+| 12:28–12:41 | 16 · 1 | 12 runs, 4 deaths (+1 teleport); saw chase, door guard saw, teeth wave, teleport block, door jump + pit | Claude | l16s1_a1…a7c |
+| 12:42–12:48 | 16 · 2 | 9 runs, 4 deaths; drop piece, pushers, shove, gap + pillar, door column split | Claude | l16s2_a1…a5b |
+| 12:48 | 16 · 2→3 | TikTok interstitial opened the Play Store; Back ×2 did not leave it; relaunching the app resumed the same task (no reset) | – | – |
+| 12:50–13:18 | 16 · 3 | ceiling teleport square blocks step 3; 12 deaths, Skip button shown (never used) | – | l16s3_a1…a15c |
+| 13:26 | 16 · 3 | safe landing on the left ledge after the exit (dead end) reveals a second, moving teleport square in the chasm | – | l16s3_a16 |
+| 13:29–13:31 | 16 · 3 | teleport chain: ceiling square → moving square ×3 → right ledge → door | Claude | l16s3_a17, a18 |
+| 13:31 | 16 · 3→4 | TikTok interstitial closed with its own X; "AD-FREE!" purchase offer closed with its X (nothing bought) | – | snaps/l16s4_start*.png |

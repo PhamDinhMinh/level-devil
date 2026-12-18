@@ -32,6 +32,8 @@ Options for run:
   --ready X,Y,W,H wait until the player stands still inside this box (respawn finished) before starting
   --retry-tap X,Y  while waiting, tap here when no player is visible ("tap to retry" screens)
   --restart X,Y  tap the game's restart button first (fresh start while the player is still alive)
+  --dark N       --ready / track: a pixel is "player" when R, G and B are all below N (default 60;
+                 dark themes such as reference Level 16, background (46, 20, 8), need 20)
 
 Files: QAPLAY_DIR (default: the session scratchpad if set, else ~/qaplay-runs)/<NAME>/
   log.txt (device log: T0, every key with its lateness in µs), meta.json, sheet.png
@@ -399,6 +401,7 @@ def cmd_run(args):
     ready = opt(args, "--ready", None, lambda v: [int(x) for x in v.split(",")])
     retry = opt(args, "--retry-tap", None, lambda v: [int(x) for x in v.split(",")])
     restart = opt(args, "--restart", None, lambda v: [int(x) for x in v.split(",")])
+    dark = opt(args, "--dark", 60, int)     # player threshold for --ready; dark stage themes need ~20
     name, spec = args[0], args[1]
     script = open(spec[1:]).read() if spec.startswith("@") else "\n".join(s.strip() for s in spec.split("|"))
     d = os.path.join(ROOT, name)
@@ -409,7 +412,7 @@ def cmd_run(args):
     if restart:  # the game's own restart button: a fresh stage start when the player is still alive
         adb("shell", "input tap %d %d" % (restart[0], restart[1]))
         time.sleep(0.8)
-    waited = wait_ready(ready, retry_tap=retry) if ready else None
+    waited = wait_ready(ready, dark=dark, retry_tap=retry) if ready else None
     qp = "%s/qp_%s" % (DEV, name)   # one folder per run: a new run may start while the last one is still pulled
     adb("shell", "rm -rf %s && mkdir -p %s" % (qp, qp))
     adb("push", "-q", os.path.join(d, "script.txt"), qp + "/script.txt")
@@ -466,7 +469,8 @@ def main():
     elif c == "track":
         every = opt(args, "--every", 0, float)
         crop = opt(args, "--crop", None, lambda v: [int(x) for x in v.split(",")])
-        for ms, held, x, y, n in track(args[0], crop, every_ms=every):
+        dark = opt(args, "--dark", 60, int)
+        for ms, held, x, y, n in track(args[0], crop, dark=dark, every_ms=every):
             print("%6d %-3s %s" % (ms, held, "gone" if x is None else "x=%d y=%d px=%d" % (x, y, n)))
     elif c == "profile":
         every = opt(args, "--every", 0, float)
