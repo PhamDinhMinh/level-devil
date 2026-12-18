@@ -44,6 +44,6 @@ A report is a `.md` file written directly in the local repository, never an Arti
 - Phase 4.3 Batch 03 (Level 011–015) on `feat/world-01-batch-03`: DRAFT, **Design Gate not passed**, no merge to
   `main`, no Level 016. 2026-12-18: owner decisions applied (011·4 low tunnel, 012·3 pedestal tests), device replay
   25/25, difficulty probe (`docs/BATCH_03_DIFFICULTY.md`: 16 BALANCED, 9 manual review incl. 011·2), 013·4 HUD chip
-  fix, Pencil board 70 synced (owner Cmd+S, then a separate `.pen` commit); the owner still has to play the manual-QA
-  items in the top card of `docs/HANDOFF_BATCH_03.md` (read it first, then `docs/SESSION_CONTINUITY_NOTES.md`,
-  `docs/BATCH_03.md`). Reply to the owner in Vietnamese.
+  fix, Pencil board 70 synced and saved; owner manual QA 9 / 9 OK (no gameplay change). Open: owner approval of
+  Design Gate G14 and the "5 looks like S" font decision (top card of `docs/HANDOFF_BATCH_03.md`; read it first, then
+  `docs/SESSION_CONTINUITY_NOTES.md`, `docs/BATCH_03.md`). Reply to the owner in Vietnamese.

@@ -1,10 +1,24 @@
-# Handoff · Batch 03 · 2026-12-18 afternoon (home Mac)
+# Handoff · Batch 03 · 2026-12-18 midday (home Mac, after manual QA)
 
 Short resume card. The full state is in [BATCH_03.md](BATCH_03.md) ("Design Gate status", "Phone pass 2026-12-17",
 D1–D18); rules in [SESSION_CONTINUITY_NOTES.md](SESSION_CONTINUITY_NOTES.md) and [CLAUDE.md](../CLAUDE.md). Earlier
 checkpoints are in the git history of this file.
 
-## State 2026-12-18 afternoon (home Mac) — read this first
+## State 2026-12-18 midday (home Mac, manual QA done) — read this first
+
+- **Manual QA 9 / 9 OK (owner, QA app, 11:09–11:30)**: 011·2 (kept, no blind re-test), 011·5, 012·5, 013·1, 013·2
+  (not too easy), 013·4 (look + behaviour + opaque HUD chip), 014·1, 014·4, 015·1. No gameplay change asked. Log:
+  [BATCH_03.md](BATCH_03.md) "Manual QA". QA app = build of `b8d2e9f` (game code unchanged since), installed with
+  `install -r`; main app and its save untouched.
+- Pencil: board 70 committed after the owner's saves (`2f563df`, `8bd4054`); 013·4 card draws the opaque chip.
+- **Open to close the batch** (BATCH_03.md "What is left to close Batch 03"): (1) owner approves Design Gate G14;
+  (2) owner decides on "the 5 looks like an S" (pixel font Silkscreen, global UI, not a Batch 03 level item);
+  (3) then the final full regression + release check and merge planning (never merge without the owner).
+- No merge to `main`; Level 016 not started.
+
+---
+
+## State 2026-12-18 afternoon (home Mac) (superseded above)
 
 - **Difficulty probe** (owner asked: does the batch have real room for a human, not just "the bot clears"?):
   [BATCH_03_DIFFICULTY.md](BATCH_03_DIFFICULTY.md). New report-only `tools/levels/tolerance_probe.gd` (presses 2 / 5 f

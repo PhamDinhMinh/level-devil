@@ -1128,15 +1128,32 @@ Death causes and feedback are the owner's words. Nothing is changed until the ow
 
 | # | Stage | Focus | Attempts | Deaths | Clear time | Death causes | Owner feedback | Decision |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 011·2 | too strict? (probe: 6 f saw phase, a stop before the saw rarely ends in a clear) | | | | | | |
-| 2 | 011·5 | edge-slip feel vs the reference | | | | | | |
-| 3 | 012·5 | difficulty after the stub change | | | | | | |
-| 4 | 013·1 | difficulty / surprise vs the reference | | | | | | |
-| 5 | 013·2 | too easy? difficulty / surprise vs the reference | | | | | | |
-| 6 | 013·4 | too easy? flip block look and behaviour | | | | | | |
-| 7 | 014·1 | auto-run feel | | | | | | |
-| 8 | 014·4 | floor-2 reaction time | | | | | | |
-| 9 | 015·1 | door timing | | | | | | |
+| 1 | 011·2 | too strict? (probe: 6 f saw phase, a stop before the saw rarely ends in a clear) | 6 | 5 | 30.6 s active (11:09–11:14) | not itemised | cleared; "I already know the answer, so fewer deaths than a new player": not a blind read | **OK as is (owner: "không, để vậy oke rồi")**: no blind re-test, no change |
+| 2 | 011·5 | edge-slip feel vs the reference | – | – | – (the QA save shows no clear: the phone was back at the 011·5 spawn at 11:17) | – | "11·5 oke rồi" | **OK (owner)**: no change |
+| 3 | 012·5 | difficulty after the stub change | – | – | – (no clear written to the QA save, 11:17–11:18) | – | "12·5 oke rồi" | **OK (owner)**: no change |
+| 4 | 013·1 | difficulty / surprise vs the reference | 6 | 5 | 38.4 s active (11:18–11:19; spec: deaths 4–9, par 11 s) | not itemised | "13·1, ·2 oke đấy, không cần sửa gì" | **OK (owner)**: no change |
+| 5 | 013·2 | too easy? difficulty / surprise vs the reference | 5 | 4 | 31.1 s active (11:20; spec: deaths 4–9, par 14 s) | not itemised | same: OK, not too easy | **OK (owner)**: no change |
+| 6 | 013·4 | too easy? flip block look and behaviour (+ the new opaque HUD chip) | – | – | – (no clear written to the QA save, 11:20–11:22) | – | "13·4 oke đấy" | **OK (owner)**: look, behaviour and difficulty kept |
+| 7 | 014·1 | auto-run feel | – | – | – (no clear written to the QA save, 11:22–11:24) | – | "14·1 tự chạy rồi, oke rồi" | **OK (owner)**: auto-run kept |
+| 8 | 014·4 | floor-2 reaction time | – | – | – (no clear written to the QA save) | – | asked whether the reference flies or the jump works; answered from the spec (R1 slow constant fall 54 pt/s, not flight; the jump exists but the low ceiling stops it at once, phone check L14-6 8/8, D17): "nếu vậy oke rồi" | **OK (owner)**: no change |
+| 9 | 015·1 | door timing | – | – | – (no clear written to the QA save) | – | "15·1 oke"; aside: "the 5 looks like an S" (the pixel font Silkscreen, used by every PixelLabel: map card numbers, HUD / pause labels; global UI, not this stage) | **OK (owner)**: no gameplay change; the font point goes to the owner (below) |
+
+**Manual QA result (2026-12-18, 11:09–11:30):** 9 / 9 OK by the owner, no gameplay change asked. 011·2 kept as it
+is (owner: no blind re-test needed); 013·2 and 013·4 not too easy. The QA save only records deaths and time when a
+level's progress is written (011·2: 5 deaths, 30.6 s; 013·1: 5, 38.4 s; 013·2: 4, 31.1 s, all inside the spec's
+expected deaths); the other stages were judged without a recorded clear. The owner played knowing the routes, so the
+numbers are not a first-time read.
+
+### What is left to close Batch 03 (2026-12-18)
+
+| # | Item | Kind | Who |
+|---|---|---|---|
+| 1 | Design Gate G14: approve Batch 03 here (date + "approved") | gate | owner |
+| 2 | "5 looks like S": the pixel font Silkscreen draws 5 and S almost alike. Global UI (every PixelLabel, also L001–010 screens; no gameplay). Options: keep; draw digits with PixelifySans (the HUD's other pixel font); or a custom 5 glyph. Not part of the Batch 03 levels | UI decision | owner |
+| 3 | After G14: full `qa_scope.py batch` + `1-10 --check` on the final commit, release export check (`qa_app.py check-release`), then merge planning (no merge without the owner) | close-out | Claude |
+| 4 | Deferred, owner-approved earlier, kept open: UNKNOWNs listed in the D-table (e.g. 013·4 nub contact, 014·4 auto-run), probe "stuck" 013·3 / 015·4 = timed-script desync (D10) | record only | – |
+
+Nothing in the game needs fixing from the manual QA. Level 016 is not started.
 
 ## Production timing (Phase 4.3, measured)
 
