@@ -47,12 +47,11 @@ static func font(role: String, code: String = "en") -> Font:
 	if pixel:
 		match role:
 			"display":
-				var px: FontFile = load("res://art/fonts/PixelifySans.ttf")
+				# Pixelify Sans at wght 700 with a flat-topped 5 (its own 5 read as "S": map "15", "PLAY 015";
+				# owner 2026-12-18). Same glyphs and metrics otherwise: tools/fonts/make_pixelify_ld.py.
+				var px: FontFile = load("res://art/fonts/PixelifySansLD-Bold.ttf")
 				px.fallbacks = [noto]
-				var v := FontVariation.new()
-				v.base_font = px
-				v.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 700}
-				f = v
+				f = px
 			"pixel":
 				var sk: FontFile = load("res://art/fonts/Silkscreen-Regular.ttf")
 				sk.fallbacks = [noto]
