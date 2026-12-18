@@ -366,7 +366,10 @@ S4_TO_BAR = S4_TO_LEDGE + S4_NUB + S4_C1_BAR
 S4_SOLUTION = S4_TO_BAR + ["dir r", "to 752", "jump 2", "wait 42", "dir 0", "grounded", "dir r", "to 1030",
                            "jump 2", "wait 10", "dir 0", "grounded", "dir r", "to 1164", "clear 240"]
 S4 = {
-    "spawn": v(640, 672), "kill_y": KILL_Y, "props": props(main_floor_y=672.0),
+    # hud_solid_progress (owner 2026-12-18, look only): the centre piece + bump (x 624–672, down to y 66) slide in
+    # under the HUD stage-progress chip (x ≈ 556–740, y ≈ 34–56) as in the reference, and showed through its 35 %
+    # fill; the chip is drawn opaque here, the pieces are unchanged.
+    "spawn": v(640, 672), "kill_y": KILL_Y, "props": props(main_floor_y=672.0, hud_solid_progress=True),
     "solids": [r(0, 0, 48, 720), r(1248, 0, 48, 720), r(192, 0, 144, 48), r(48, 528, 192, 48),
                r(1056, 528, 192, 48), r(432, 576, 384, 48), r(432, 672, 384, 48)],
     "nodes": [
@@ -453,6 +456,9 @@ S4 = {
         "(12 pt tall, as before) drawn as one silhouette in the spike ink (our hazard colour, so every face reads as "
         "lethal, VTC), no stone face or side teeth; its sides kill on contact (4 pt strip: the 3 pt collider / "
         "hurtbox gap + 1, U11) instead of 12 pt side teeth. Top / bottom teeth hazard keeps its 12 pt height",
+        "Owner 2026-12-18 (look only): the centre piece's bump reaches y 66 under the HUD stage-progress chip and showed "
+        "through its 35 % fill (the reference draws its stage squares over the same piece) → Stage.hud_solid_progress: the "
+        "chip is filled opaque (HUD_FILL over the sky, the colour it has on an open sky); pieces, collision and play unchanged",
         "UNKNOWN (deferred, owner-approved 2026-12-17): touching the nub (it always retracts first) and the centre "
         "piece's contact behaviour; ours: plain terrain",
     ],

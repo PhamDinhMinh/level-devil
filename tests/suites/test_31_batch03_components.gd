@@ -2093,3 +2093,35 @@ func test_l012_s03_a_turn_anywhere_on_the_stub_starts_the_pedestal_with_the_door
 		p.process_mode = Node.PROCESS_MODE_INHERIT
 		s.queue_free()
 		await frames(2)
+
+
+## ---- 013·4 HUD chip over the sliding ceiling pieces (owner 2026-12-18, look only) -----------------------------
+## Stage.hud_solid_progress: the Sunset Mint stage-progress chip is filled opaque with the colour it shows on an open
+## sky, so the centre piece + bump that slide in under it (as in the reference) no longer show through. Only 013·4 sets
+## it; every other stage keeps the 35 % fill; the stage itself is untouched.
+func test_l013_s04_hud_progress_chip_is_opaque_and_only_there() -> void:
+	complete_levels_before(13)
+	var solid := SunsetMint.SKY.blend(SunsetMint.HUD_FILL)
+	for idx in [2, 3]:                    # 013·3 (default) and 013·4 (opaque), the real runner
+		Game.pending_level = 13
+		Game.pending_stage = idx + 1      # 1-based (0 = resume from the save)
+		var r: LevelRunner = (load("res://scenes/level/level_runner.tscn") as PackedScene).instantiate()
+		world.add_child(r)
+		await until(func() -> bool: return r.stage != null and r.hud.sunset, 120)
+		await frames(3)
+		var sb := r.hud.progress_box.get_theme_stylebox("panel") as StyleBoxFlat
+		check(sb != null, "013·%d: the chip has a flat Sunset style" % (idx + 1))
+		if idx == 3:
+			check(r.stage.hud_solid_progress, "013·4 asks for the opaque chip")
+			check(sb.bg_color.is_equal_approx(solid) and is_equal_approx(sb.bg_color.a, 1.0),
+				"013·4: the chip is opaque, the open-sky colour", sb.bg_color)
+		else:
+			check(sb.bg_color.is_equal_approx(SunsetMint.HUD_FILL), "013·3: the chip keeps the 35 % fill", sb.bg_color)
+		r.queue_free()
+		await frames(3)
+	# The option is look only: no stage but 013·4 sets it (the generated scenes).
+	for lv in range(1, 16):
+		var ld: LevelDef = WorldRegistry.level_def(lv)
+		for sd: StageDef in ld.stages:
+			var txt := FileAccess.get_file_as_string(sd.scene)
+			eq("hud_solid_progress = true" in txt, sd.scene.ends_with("l013/s04.tscn"), "%s: hud_solid_progress" % sd.scene)

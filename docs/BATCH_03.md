@@ -780,7 +780,7 @@ Solution: `hop · dir l · to 10 · wait 4 · to 936 · dir 0 · hop · hop · d
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-18T09:07:22 · Godot 4.7.2-stable (official) · 465 tests · 13204 checks · 0 failed · 1 skipped · 265.2 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-18T10:42:05 · Godot 4.7.2-stable (official) · 466 tests · 13284 checks · 0 failed · 1 skipped · 238.1 s · scope batch
 
 Device replay (state-based, `qa_app.py play`): 25/25 stages cleared first try, 0 time stretch, avg FPS 56.7–59.8 (device_play_11-15.json)
 
@@ -817,12 +817,12 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 | 012·3 | 2 | 2 / 0 / 0 | 2 / 0 / 0 | – |
 | 012·4 | 2 | 2 / 0 / 0 | 2 / 0 / 0 | – |
 | 012·5 | 2 | 2 / 0 / 0 | 2 / 0 / 0 | – |
-| 013·1 | 13 | 8 / 5 / 0 | 12 / 1 / 0 | – |
-| 013·2 | 11 | 3 / 8 / 0 | 5 / 6 / 0 | – |
+| 013·1 | 13 | 7 / 6 / 0 | 12 / 1 / 0 | – |
+| 013·2 | 11 | 2 / 9 / 0 | 5 / 6 / 0 | – |
 | 013·3 | 12 | 9 / 2 / 1 | 12 / 0 / 0 | pause-stuck after step 35 'to 900' |
 | 013·4 | 14 | 9 / 5 / 0 | 14 / 0 / 0 | – |
 | 013·5 | 6 | 5 / 1 / 0 | 4 / 2 / 0 | – |
-| 014·1 | 11 | 6 / 3 / 2 | 8 / 3 / 0 | pause-stuck after step 17 'to 656', 20 'to 222' |
+| 014·1 | 11 | 3 / 8 / 0 | 8 / 3 / 0 | – |
 | 014·2 | 7 | 4 / 3 / 0 | 7 / 0 / 0 | – |
 | 014·3 | 9 | 5 / 4 / 0 | 9 / 0 / 0 | – |
 | 014·4 | 4 | 1 / 3 / 0 | 2 / 2 / 0 | – |
@@ -1101,8 +1101,22 @@ the items marked **owner** still need the owner's hands.
 | 15 | 015·4 | switches in the new look | Claude: terrain-material bumps on the branches | owner: optional look |
 | 16 | 015·5 | the bar in terrain colours (no black) | Claude: one-way lines as light terrain dashes, no black bar | owner: optional look |
 
-Found by Claude (look, not changed, for the owner): in 013·4 the ceiling piece that slides in at x ≈ 624 reaches
+Found by Claude (look): in 013·4 the ceiling piece that slides in at x ≈ 624 reaches
 y 66 and touches the HUD stage bar (the HUD covers the top ≈ 60 pt); gameplay unaffected.
+**Fixed (owner request, 2026-12-18 afternoon, look only):** 013·4 sets `Stage.hud_solid_progress`, so the HUD fills its
+stage-progress chip with the same colour opaque (the translucent fill over the sky, pre-blended); the piece passes
+behind the chip instead of showing through it. Geometry, collision, timing and every other stage unchanged (suite 31
+`test_l013_s04_hud_progress_chip_is_opaque_and_only_there`). The Pencil card keeps the shared translucent chip.
+
+### Difficulty probe (2026-12-18 afternoon)
+
+Owner asked for a check of the real difficulty beyond "the bot clears": presses 2–5 f early / late, reactions
+100–300 ms slow, first-time routes, stops in safe-looking spots, windows, recovery and surprise. Report with the
+numbers and a class per stage: [BATCH_03_DIFFICULTY.md](BATCH_03_DIFFICULTY.md). Result: 16 BALANCED, 9 NEEDS MANUAL
+REVIEW (the owner's 8-stage list + **011·2**: the crossing needs a 6 f phase of the 1.38 s saw cycle, and a player who
+first stops before the saw rarely finishes), none TOO EASY / TOO STRICT on data. Leaning easy, to watch: 013·2,
+013·4. Nothing was changed in the game. The feasibility probes re-run for L012–L015 on the current specs: bypass 0;
+stuck 013·3 = 1, 015·4 = 1 (D10, as before); 014·1 now 0 (was 2 before the 17 Dec fixes).
 
 ## Production timing (Phase 4.3, measured)
 

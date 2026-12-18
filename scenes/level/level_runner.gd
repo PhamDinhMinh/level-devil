@@ -139,6 +139,7 @@ func load_stage(i: int) -> void:
 ## control line and, in Sunset Mint, the minimal HUD (pause, 5 pips, restart) inside the play area.
 ## Legacy stages keep the Phase 4.1 HUD.
 func _apply_stage_view(st: Stage) -> void:
+	hud.set_progress_solid(st.hud_solid_progress)
 	hud.set_ref_view(st.view_rect, SunsetMint.active())
 	if not st.view_rect.has_area() and hud.sunset:
 		hud.set_sunset(false)

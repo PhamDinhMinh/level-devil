@@ -30,6 +30,8 @@ var sunset := false
 var play_rect := Rect2()
 var play_k := 1.0
 var _progress_sb: StyleBox
+## Stage.hud_solid_progress: the Sunset Mint progress chip gets an opaque fill (see set_progress_solid).
+var progress_solid := false
 ## R3: the stage's fixed reference view (Stage.view_rect). While set, every layout refits the play
 ## area, the touch buttons' top line and (in Sunset Mint) the HUD boxes to the current screen size,
 ## so a resize never leaves them at stale positions.
@@ -219,7 +221,7 @@ func set_sunset(on: bool, area := Rect2(), k := 1.0) -> void:
 		ic.queue_redraw()
 	if sunset:
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = SunsetMint.HUD_FILL
+		sb.bg_color = SunsetMint.SKY.blend(SunsetMint.HUD_FILL) if progress_solid else SunsetMint.HUD_FILL
 		sb.set_corner_radius_all(int(round(8.0 * k)))
 		sb.content_margin_left = 10.0 * k; sb.content_margin_right = 10.0 * k
 		sb.content_margin_top = 7.0 * k; sb.content_margin_bottom = 7.0 * k
@@ -234,6 +236,16 @@ func set_sunset(on: bool, area := Rect2(), k := 1.0) -> void:
 	touch.set_sunset(sunset, area, k)
 	_apply_visibility()
 	_layout()
+
+
+## Stage.hud_solid_progress: true = the Sunset Mint progress chip is filled with HUD_FILL over the sky, opaque (the
+## colour it shows on an open sky), so terrain behind it does not show through. Look only.
+func set_progress_solid(on: bool) -> void:
+	if on == progress_solid:
+		return
+	progress_solid = on
+	if sunset:
+		set_sunset(true, play_rect, play_k)
 
 
 ## R3: follow a stage's fixed reference view (empty rect = legacy layout).

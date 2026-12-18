@@ -198,6 +198,14 @@ pauses 2 s after each standing step and tries a run-on toward the exit: stuck (s
 (a wall), bypass (a run-on clears while the skipped steps still held a jump / wait / aim). Each finding gets a decision
 at the Design Gate. Jump windows are measured by suite 19 (timing windows); the ceiling rule is `CEILING_REACH`.
 
+**Input-tolerance probe (report only, Phase 4.3).** `godot --headless --path . res://tools/levels/tolerance_probe.tscn --fixed-fps 60 -- --level=11 --out=$PWD/tests/output/tolerance/l011.json`
+replays the solution with one action at a time 2 / 5 f late or early, or 6 / 12 / 18 f late (a reaction 100 / 200 /
+300 ms slow), and for tap rhythms one press shifted ±2 / ±5 f with the rest on time. `--try=FILE --stages=N` plays
+hand-written variants (a later saw cycle, another take-off spot, a stop) to see whether a late player can adapt.
+A late-2 failure often only means the bot's press sits at the edge of a wide window: sweep the take-off spot with
+`--try` before calling a stage strict. Never grade difficulty on these numbers alone; the owner's hands decide
+(Batch 03 report: [BATCH_03_DIFFICULTY.md](BATCH_03_DIFFICULTY.md)).
+
 **Batch doc.** One `docs/BATCH_NN.md` from [templates/BATCH_NN.md](templates/BATCH_NN.md):
 `python3 tools/levels/batch_report.py 11-15 --doc docs/BATCH_03.md` fills the generated sections (overview, R/A mapping,
 routes, evidence, feasibility) from the spec and `tests/output`; `--check` fails when the doc is stale. Research notes,

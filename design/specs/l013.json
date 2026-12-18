@@ -5,8 +5,8 @@
   {
    "id": "013·1",
    "title": "Ceiling Hop",
-   "tier": "D4",
-   "line": "R1 jump flips gravity (no jump; no flip in the air, only on a surface or just after leaving it); no floor under the ledges: falling out of the bottom kills · R2 open top over the start ledge and at the ceiling gaps: a flip there leaves the room · R3 ledge L2 falls 0.08 s after Nib lands on it, at 480 pt/s: flip up at once · R4 a stub under the last ceiling; the door on the last ledge, there from the start · A1 ledge L3 falls too, 0.3 s after a landing · A2 c2's last 96 pt retract as Nib walks under them upside down: he falls up out of the room",
+   "tier": "D5",
+   "line": "R1 jump flips gravity (no jump; no flip in the air, only on a surface or just after leaving it); no floor under the ledges: falling out of the bottom kills · R2 open top over the start ledge and at the ceiling gaps: a flip there leaves the room · R3 ledge L2 falls 0.08 s after Nib lands on it, at 480 pt/s: flip up at once · R4 a stub under the last ceiling; the door on the last ledge, there from the start · A1 ledge L3 falls too, 0.3 s after a landing · A2 c2's last 96 pt retract as Nib walks under them upside down: he falls up out of the room · A3 teeth come down under C3 0.25 s after Nib lands on it upside down: flip down to L3 at once",
    "stage": 1,
    "base": {
     "terrain": [
@@ -174,29 +174,26 @@
     },
     {
      "name": "Triggered view",
-     "cap": "2 · 4.18 s (frame 251): fired R3 L2",
+     "cap": "2 · 4.83 s (frame 290): fired R3 L2, A3 C3Teeth",
      "rm": [
       "teb1b6c6"
      ],
      "add": {
-      "terrain": [
+      "spikes": [
        {
-        "x": 576.0,
-        "y": 632.0,
-        "w": 144.0,
-        "h": 48.0,
-        "top": true,
-        "bot": false,
-        "n": "L2",
-        "k": "te285b1a"
+        "d": "d",
+        "k": "sp8538aa",
+        "n": 10,
+        "x": 672.0,
+        "y": 48.0,
+        "nm": "C3Teeth"
        }
       ]
      },
      "nib": {
-      "gf": true,
-      "p": "jump",
-      "x": 737.5,
-      "y": 229.0
+      "p": "fall",
+      "x": 860.5,
+      "y": 249.0
      }
     },
     {
@@ -217,6 +214,16 @@
         "bot": false,
         "n": "L3",
         "k": "te2d2a63"
+       }
+      ],
+      "spikes": [
+       {
+        "d": "d",
+        "k": "sp8538aa",
+        "n": 10,
+        "x": 672.0,
+        "y": 48.0,
+        "nm": "C3Teeth"
        }
       ]
      },
@@ -251,6 +258,13 @@
       "w": 96.0,
       "h": 48.0,
       "t": "A2 C2End"
+     },
+     {
+      "x": 672.0,
+      "y": 48.0,
+      "w": 240.0,
+      "h": 48.0,
+      "t": "A3 C3Teeth"
      }
     ],
     "sol": [
@@ -271,19 +285,22 @@
     "R4 RETAINED · A stub under the last ceiling; the door on the last ledge, there from the start → @terrain, @exit",
     "A1 ADDED · Ledge L3 falls too, 0.3 s after a landing → L3",
     "A2 ADDED · C2's last 96 pt retract as Nib walks under them upside down: he falls up out of the room → C2End",
-    "Fires on the solution run: R3 L2 3.78 s → A1 L3 5.15 s",
-    "Par 11 s · bot clear 6.93 s · deaths expected 3–8 · tier D4",
+    "A3 ADDED · Teeth come down under C3 0.25 s after Nib lands on it upside down: flip down to L3 at once → C3Teeth",
+    "Fires on the solution run: R3 L2 3.78 s → A3 C3Teeth 4.43 s → A1 L3 5.15 s",
+    "Par 11 s · bot clear 6.93 s · deaths expected 4–9 · tier D5",
     "Wrong (must die, suite 19): flip up from the start ledge",
     "Wrong (must die, suite 19): walk off the start ledge",
     "Wrong (must die, suite 19): late flip after walking off L1 (no air flip)",
     "Wrong (must die, suite 19): land on C2's end",
     "Wrong (must die, suite 19): stand on L2",
     "Wrong (must die, suite 19): stand on L3",
+    "Wrong (must die, suite 19): rest on C3",
     "Decision: D12 (owner 2026-12-17): rebuilt from the replay: 5 ledges (top 480 as the reference), 4 ceilings, open top over the start, L2 drop, stub, door on the last ledge ≈ 1170 (ref ≈ 1167)",
     "Decision: Flip grace 5 f (0.083 s): inside the measured window (honoured 0.07 s, refused 0.18 s); the exact grace is UNKNOWN (deferred, owner-approved 2026-12-17)",
     "Decision: L2 drop: trigger = standing on L2, 0.08 s (measured 0.07–0.10 s), then 480 pt/s linear out of the room",
     "Decision: UNKNOWN (deferred, owner-approved 2026-12-17): whether L1 / L4 fall after a longer stand (the owner stood 0.8 s on L1); ours: they stay (A1 makes L3 fall)",
     "Decision: A1 L3 0.3 s: the owner stood 0.24 s on L3 and it did not move, so 0.3 s keeps his route possible",
+    "Decision: Owner playtest 2026-12-17 (\"easier than the reference\"): re-measured against the replay, ours already matches it (ceilings 192–336 / 384–624 / 672–912 / 960–1248 vs ref 186–329 / 377–614 / 666–903 / 951–1240, ledges, stub, door 1170 vs 1167, ledge top 480, L2 0.08 s / 480 pt/s vs 0.07–0.10 s / 480, flip 3 900 / 746, grace 5 f inside 0.07–0.18 s): nothing to tighten, so A3 is added. In the reference the owner flipped down from C3 1.2 s after leaving L2 (c02@194.19 → 195.39, ≈ 0.6 s after landing); ours gives 0.25 s (15 f) on C3, then L3 0.3 s and the stub. Tier D4 → D5 (suite 19 estimate D6; narrowest window 11 f ≥ the D5 floor 6 f)",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l013.py: edit the spec (or its \"views\"), never this card."
    ]
   },
@@ -396,14 +413,14 @@
       "k": "tefdc49c"
      },
      {
-      "x": 144.0,
+      "x": 198.0,
       "y": 0.0,
-      "w": 1104.0,
+      "w": 1050.0,
       "h": 48.0,
       "top": true,
       "bot": false,
       "n": "Sky",
-      "k": "tef4c8e5"
+      "k": "te3606d5"
      },
      {
       "x": 336.0,
@@ -461,20 +478,20 @@
      "name": "Triggered view",
      "cap": "2 · 1.38 s (frame 83): fired R2/R4 Sky, R3 I2",
      "rm": [
-      "tef3f5fd",
-      "tef4c8e5"
+      "te3606d5",
+      "tef3f5fd"
      ],
      "add": {
       "terrain": [
        {
-        "x": 298.5,
+        "x": 352.5,
         "y": 0.0,
-        "w": 1104.0,
+        "w": 1050.0,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "Sky",
-        "k": "te1b0bef"
+        "k": "te77101d"
        },
        {
         "x": 432.0,
@@ -500,20 +517,20 @@
      "cap": "3 · 4.53 s (frame 272): fired A1 I3, A2 I4Teeth",
      "rm": [
       "te2e0490",
-      "tef3f5fd",
-      "tef4c8e5"
+      "te3606d5",
+      "tef3f5fd"
      ],
      "add": {
       "terrain": [
        {
-        "x": 839.4,
+        "x": 893.4,
         "y": 0.0,
-        "w": 1104.0,
+        "w": 1050.0,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "Sky",
-        "k": "teef02e5"
+        "k": "teacd65b"
        },
        {
         "x": 432.0,
@@ -970,46 +987,6 @@
       "bot": false,
       "n": "Nub",
       "k": "te9c656f"
-     },
-     {
-      "x": 48.0,
-      "y": -48.0,
-      "w": 48.0,
-      "h": 48.0,
-      "top": true,
-      "bot": false,
-      "n": "PieceL",
-      "k": "te955d46"
-     },
-     {
-      "x": 624.0,
-      "y": -48.0,
-      "w": 48.0,
-      "h": 48.0,
-      "top": true,
-      "bot": false,
-      "n": "PieceC",
-      "k": "te753443"
-     },
-     {
-      "x": 630.0,
-      "y": -18.0,
-      "w": 36.0,
-      "h": 18.0,
-      "top": true,
-      "bot": false,
-      "n": "PieceBump",
-      "k": "te56f518"
-     },
-     {
-      "x": 912.0,
-      "y": -48.0,
-      "w": 144.0,
-      "h": 48.0,
-      "top": true,
-      "bot": false,
-      "n": "PieceR",
-      "k": "tee191b0"
      }
     ],
     "spikes": [
@@ -1019,22 +996,6 @@
       "n": 2,
       "x": 288.0,
       "y": 1114.0,
-      "nm": "FlipBlock"
-     },
-     {
-      "d": "l",
-      "k": "sp2d0af1",
-      "n": 2,
-      "x": 276.0,
-      "y": 1066.0,
-      "nm": "FlipBlock"
-     },
-     {
-      "d": "r",
-      "k": "sp2e9c01",
-      "n": 2,
-      "x": 336.0,
-      "y": 1066.0,
       "nm": "FlipBlock"
      },
      {
@@ -1049,8 +1010,9 @@
     "blocks": [
      {
       "h": 48.0,
-      "k": "bl831977",
+      "k": "bl883546",
       "n": "FlipBlock",
+      "sil": true,
       "w": 48.0,
       "x": 288.0,
       "y": 1066.0
@@ -1089,52 +1051,35 @@
      "name": "Triggered view",
      "cap": "2 · 1.83 s (frame 110): fired R2 FlipBlock",
      "rm": [
-      "bl831977",
+      "bl883546",
       "sp0863be",
-      "sp2d0af1",
-      "sp2e9c01",
       "sp45f2c6"
      ],
      "add": {
       "spikes": [
        {
         "d": "d",
-        "k": "sp444cda",
+        "k": "spe0c56a",
         "n": 2,
         "x": 288.0,
-        "y": 325.0,
-        "nm": "FlipBlock"
-       },
-       {
-        "d": "l",
-        "k": "spca63fb",
-        "n": 2,
-        "x": 276.0,
-        "y": 277.0,
-        "nm": "FlipBlock"
-       },
-       {
-        "d": "r",
-        "k": "sp8b75de",
-        "n": 2,
-        "x": 336.0,
-        "y": 277.0,
+        "y": 325.4,
         "nm": "FlipBlock"
        },
        {
         "d": "u",
-        "k": "sp009327",
+        "k": "sp2bc6cf",
         "n": 2,
         "x": 288.0,
-        "y": 265.0,
+        "y": 265.4,
         "nm": "FlipBlock"
        }
       ],
       "blocks": [
        {
         "h": 48.0,
-        "k": "bl22736c",
+        "k": "bld7008e",
         "n": "FlipBlock",
+        "sil": true,
         "w": 48.0,
         "x": 288.0,
         "y": 277.4
@@ -1153,16 +1098,10 @@
      "name": "Late view",
      "cap": "3 · 4.00 s (frame 240): fired R3 PieceL, R3 PieceC, R3 PieceBump, R3 PieceR, R3 Nub",
      "rm": [
-      "bl831977",
+      "bl883546",
       "sp0863be",
-      "sp2d0af1",
-      "sp2e9c01",
       "sp45f2c6",
-      "te56f518",
-      "te753443",
-      "te955d46",
-      "te9c656f",
-      "tee191b0"
+      "te9c656f"
      ],
      "add": {
       "terrain": [
@@ -1210,42 +1149,27 @@
       "spikes": [
        {
         "d": "d",
-        "k": "speb037a",
+        "k": "sp10e1a5",
         "n": 2,
         "x": 288.0,
-        "y": 542.0,
-        "nm": "FlipBlock"
-       },
-       {
-        "d": "l",
-        "k": "sp40a243",
-        "n": 2,
-        "x": 276.0,
-        "y": 494.0,
-        "nm": "FlipBlock"
-       },
-       {
-        "d": "r",
-        "k": "sp441880",
-        "n": 2,
-        "x": 336.0,
-        "y": 494.0,
+        "y": 541.9,
         "nm": "FlipBlock"
        },
        {
         "d": "u",
-        "k": "sp593544",
+        "k": "spdede8b",
         "n": 2,
         "x": 288.0,
-        "y": 482.0,
+        "y": 481.9,
         "nm": "FlipBlock"
        }
       ],
       "blocks": [
        {
         "h": 48.0,
-        "k": "bl61f7a4",
+        "k": "blec2846",
         "n": "FlipBlock",
+        "sil": true,
         "w": 48.0,
         "x": 288.0,
         "y": 493.9
@@ -1308,9 +1232,13 @@
     "Wrong (must die, suite 19): go for the door before the nub",
     "Wrong (must die, suite 19): stop on the upper bar's end",
     "Wrong (must die, suite 19): flip up too early for the right piece",
+    "Wrong (must die, suite 19): flip up under the centre piece's place before the nub",
     "Decision: D12 (owner 2026-12-17): rebuilt from the replay: spawn x 640 feet 672 in the tunnel (U16), door on the right ledge from the start ≈ 1164 (U10), only C1 at the start, nub trigger + three ceiling pieces (U14 / U15), the block kills on its sides (U11: engine moving_block spiked_sides, the reference block's jagged sides drawn as side teeth: every lethal face looks lethal, VTC)",
     "Decision: U13: FlipBlock keeps the falling-body model (accel 3 900, cap 900); reset rest: in the room 0.5 s after the life's first flip up; post-fall rest: 0.8 s after a later flip up (replay 0.80 s, the old run 0.97–1.30 s: the tighter end)",
     "Decision: Nub: proximity trigger, zone = the nub + 29 pt (≈ 10 cap), any state (4/4 incl. a falling pass); it goes into the wall at once (one frame); pieces slide in from above the room in 0.13 s and reset at a death",
+    "Decision: Owner playtest 2026-12-17 (bug: walking right on the upper bar, one flip up near the top did not kill): the three ceiling pieces waited above the room (y −48–0) SOLID before the nub, so a flip up under the centre piece's place (Nib x 600–682, probe from the upper bar every 6–12 pt) stood him on an invisible ceiling at the top edge (feet y 0); the right piece's place did the same (912–1056). Reference: at the life start only C1 is there, everything else is open top (replay S4 room table, c03@78.0). Fix: the pieces are start_hidden (no collision, not drawn) until the nub fires them; probe after the fix: every flip up from the upper bar before the nub leaves the room; after the nub, ≈ 606–660 lands on the centre piece as before. Wrong route 'flip up under the centre piece's place before the nub'",
+    "Decision: Owner playtest 2026-12-17 (the block's look was ugly, 'like the reference is fine'): the reference block is one dark silhouette in the terrain / spike colour, a 48 pt body with three stepped teeth on top and three under it, straight sides (frames c03@170–172). Ours: moving_block spiked_silhouette: body and 16 pt teeth (12 pt tall, as before) drawn as one silhouette in the spike ink (our hazard colour, so every face reads as lethal, VTC), no stone face or side teeth; its sides kill on contact (4 pt strip: the 3 pt collider / hurtbox gap + 1, U11) instead of 12 pt side teeth. Top / bottom teeth hazard keeps its 12 pt height",
+    "Decision: Owner 2026-12-18 (look only): the centre piece's bump reaches y 66 under the HUD stage-progress chip and showed through its 35 % fill (the reference draws its stage squares over the same piece) → Stage.hud_solid_progress: the chip is filled opaque (HUD_FILL over the sky, the colour it has on an open sky); pieces, collision and play unchanged",
     "Decision: UNKNOWN (deferred, owner-approved 2026-12-17): touching the nub (it always retracts first) and the centre piece's contact behaviour; ours: plain terrain",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l013.py: edit the spec (or its \"views\"), never this card."
    ]
@@ -1563,8 +1491,8 @@
      "add": {
       "saws": [
        {
-        "b": false,
-        "k": "sa779ad6",
+        "b": true,
+        "k": "sa2e9710",
         "r": 24.0,
         "x": 1176.0,
         "y": 528.0,
@@ -1611,8 +1539,8 @@
       ],
       "saws": [
        {
-        "b": false,
-        "k": "sa779ad6",
+        "b": true,
+        "k": "sa2e9710",
         "r": 24.0,
         "x": 1176.0,
         "y": 528.0,
@@ -1739,6 +1667,7 @@
     "Decision: BYPASS FIX (card review, Godot-verified): flipping down and back up at once under the 1008 ceiling block lands Nib on its underside; on the ceiling and the block undersides he reached the door with no floor landing in 912–1104 and the chase never started (cleared, 0 deaths). ChaseLine (a hidden, stepless block used as a trigger) fires the saw too (fire_with): column x 1008–1036 under the block (y 144–240), any state; a Nib's body (24 wide) enters it when his centre passes x 1048, where our route's lander starts the saw, so the dip gains no time. A ceiling walker cannot reach it without dropping (the block fills y 96–144), so 'a ceiling crossing does not start it' (U18 evidence) holds. A floor lander right of x 1048 is unchanged; one who comes down left of it starts the saw at most a few frames before his landing. Regression: wrong route 'dip under the first ceiling block ...'. The whole ceiling route (dip under each ceiling block, flip down to the door) now starts the saw on the same frame as our route and clears (564 f vs 569 f): a legitimate alternative, it races the saw like the reference owner (who walked the ceiling) and fires Pit and B2",
     "Decision: Saw speed 281 pt/s = the measured 280 (our walk 244 = the reference 243: the same 1.15 x race). Ø 144 in a 144 corridor, roof 144, pit 96 in 0.27 s",
     "Decision: Door: enter_airborne (the owner entered it while flipping down)",
+    "Decision: Owner playtest 2026-12-17 (a saw showed its whole disc): the shaft pop-up (A1) rose behind the floor and then came in front of it, a full disc on the shaft floor; it now rises with z 0 and stays a half disc behind the floor, as the corridor half saws (the 011 pop-up fix). The chasing saw's last step (into the pit) is z 0 too, so it sinks into the pit instead of being drawn over the terrain around it (measured: it rolled into the pit). Kill circles unchanged: the hidden halves are inside terrain, out of Nib's reach",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l013.py: edit the spec (or its \"views\"), never this card."
    ]
   }

@@ -1,8 +1,34 @@
-# Handoff · Batch 03 · 2026-12-18 morning (home Mac)
+# Handoff · Batch 03 · 2026-12-18 afternoon (home Mac)
 
 Short resume card. The full state is in [BATCH_03.md](BATCH_03.md) ("Design Gate status", "Phone pass 2026-12-17",
 D1–D18); rules in [SESSION_CONTINUITY_NOTES.md](SESSION_CONTINUITY_NOTES.md) and [CLAUDE.md](../CLAUDE.md). Earlier
 checkpoints are in the git history of this file.
+
+## State 2026-12-18 afternoon (home Mac) — read this first
+
+- **Difficulty probe** (owner asked: does the batch have real room for a human, not just "the bot clears"?):
+  [BATCH_03_DIFFICULTY.md](BATCH_03_DIFFICULTY.md). New report-only `tools/levels/tolerance_probe.gd` (presses 2 / 5 f
+  late or early, reactions 100–300 ms slow, flight flaps ±2 / ±5 f, `--try` variants) + the feasibility probes re-run
+  for L011–L015 + suite 19 windows / wrong routes. Result: 16 BALANCED, 9 NEEDS MANUAL REVIEW (the owner list below +
+  **011·2**: crossing needs a 6 f phase of the 1.38 s saw cycle; stopping before the saw first rarely ends in a clear),
+  0 TOO EASY / TOO STRICT on data. Watch 013·2 / 013·4 for "too easy once known". Nothing in the game was changed.
+- **013·4 HUD fix** (look only): `Stage.hud_solid_progress` makes the HUD stage-progress chip opaque in that stage, so
+  the sliding ceiling piece passes behind it; geometry / timing unchanged; suite 31 test added. Engine files touched:
+  `core/stage/stage.gd`, `ui/hud/hud.gd`, `scenes/level/level_runner.gd`.
+- **Pencil board 70 synced to the specs**: 22 of 25 cards were older than the 17 Dec fixes (only 013·3, 015·2, 015·3
+  were current); all 22 re-placed from regenerated `design/specs/l011–l015.*` (011·4 now shows the low tunnel), and
+  the renderer draws one-way lines as terrain dashes (as the game) instead of the old black bar. Card text checked
+  against the spec JSON for all 25 (hash match). Design Gate PNGs re-exported (22 files). Known gap: Pencil cards
+  keep the shared translucent HUD chip (013·4's late view shows the piece through it). **The `.pen` needs the
+  owner's Cmd+S, then its own commit.**
+- Tests: full `qa_scope.py batch` **GREEN 466** (465 pass, 1 skip, 0 failed); `build_batch01 1-15 --check` clean; `batch_report --check` clean.
+- **Owner manual QA (QA app only, Claude seeds each stage; main app and save untouched)**, in this order:
+  011·5 edge-slip feel · 012·5 difficulty after the stub change · 013·1, 013·2 difficulty / surprise vs the reference ·
+  013·4 flip block look and behaviour · 014·1 auto-run feel · 014·4 floor-2 reaction time · 015·1 door timing.
+  Optional (new from the probe): 011·2 played as a first-timer (stop before the saw, then cross).
+- Design Gate G14 open; no merge to `main`; Level 016 not started.
+
+---
 
 ## State 2026-12-18 morning (home Mac) — read this first
 

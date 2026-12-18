@@ -59,6 +59,11 @@ const BASELINE_TUNING := preload("res://player/player_tuning_ps2.tres")
 ## are left alone. 0 (default) = off: the P-S2 collider and its footing are unchanged everywhere else.
 @export var edge_footing := 0.0
 @export var edge_slip_speed := 120.0
+## Phase 4.3 (013·4, owner 2026-12-18): a stage whose terrain reaches under the HUD's stage-progress chip (the
+## sliding ceiling pieces of reference L13 S4) shows that terrain through the chip's 35 % white fill. true = the
+## Sunset Mint HUD fills the chip with the same colour opaque (HUD_FILL over the sky, what it shows on an open sky),
+## so the chip reads as UI in front of the terrain. Look only: geometry, collision and play are unchanged.
+@export var hud_solid_progress := false
 
 ## R3 reference room (27 × 15 modules); with view_rect = REF_VIEW the camera shows its central 1280 pt.
 const ROOM := Vector2(1296, 720)

@@ -17,6 +17,7 @@ baseline_physics = true
 art_style = &"sunset_mint"
 main_floor_y = 672
 kill_top_y = -60
+hud_solid_progress = true
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")

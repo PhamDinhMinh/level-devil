@@ -6,7 +6,7 @@
    "id": "014·1",
    "title": "Spike Corridor",
    "tier": "D4",
-   "line": "R1 physics: the normal run and jump (measured walk 246, jump 57–66 pt, gravity 2 350–2 700 = P-S2) · R2 two floors: the floor and a shelf over it, the door at the shelf's left end, a gap right of it · R3 floor spikes (2 teeth) pop in 2 frames when Nib on the floor is 117 pt before them · R4 a spring at the floor's right end throws Nib up through the gap to shelf height · R5 shelf spikes pop when Nib walking left on the shelf is 112 pt before them · R6 just past the shelf spikes the shelf erodes into a 48 pt hole over the floor spikes (≤ 0.13 s) · R7 spikes pop right in front of the door when Nib walking left is 80 pt before them · R8 the door is entered in the air (the jump over the door spikes) · A1 a second floor strip pops before the spring when Nib lands past the first strip · A2 the shelf's right end, where the spring throw lands, grows teeth 0.25 s after the landing",
+   "line": "R1 physics: the normal run and jump (measured walk 246, jump 57–66 pt, gravity 2 350–2 700 = P-S2), with auto-run: after the first L / R press Nib keeps running that way with no button held (a wall stops him, only the other button turns him; every life starts standing) · R2 two floors: the floor and a shelf over it, the door at the shelf's left end, a gap right of it · R3 floor spikes (2 teeth) pop in 2 frames when Nib on the floor is 117 pt before them · R4 a spring at the floor's right end throws Nib up through the gap to shelf height · R5 shelf spikes pop when Nib walking left on the shelf is 112 pt before them · R6 just past the shelf spikes the shelf erodes into a 48 pt hole over the floor spikes (≤ 0.13 s) · R7 spikes pop right in front of the door when Nib walking left is 80 pt before them · R8 the door is entered in the air (the jump over the door spikes) · A1 a second floor strip pops before the spring when Nib lands past the first strip · A2 the shelf's right end, where the spring throw lands, grows teeth 0.25 s after the landing",
    "stage": 1,
    "base": {
     "terrain": [
@@ -155,7 +155,7 @@
      "nib": {
       "fl": true,
       "p": "run",
-      "x": 1009.0,
+      "x": 1008.0,
       "y": 432.0
      }
     },
@@ -212,7 +212,7 @@
      "nib": {
       "fl": true,
       "p": "jump",
-      "x": 179.5,
+      "x": 178.5,
       "y": 377.5
      }
     }
@@ -265,7 +265,7 @@
     ],
     "sol": [
      {
-      "g": "M108 556 L124.5 556 L140.5 556 L157 556 L173.5 556 L189.5 556 L206 556 L222 556 L238.5 556 L254.5 556 L271 556 L287 556 L303.5 556 L319.5 556 L336 556 L352 556 L368.5 556 L384.5 556 L401 556 L417.5 556 L433.5 556 L450 556 L466 556 L482.5 556 L498.5 556 L515 556 L531 556 L547.5 547 L563.5 518.5 L580 501.5 L596 496 L612.5 503.5 L628.5 522 L645 552.5 L661.5 556 L677.5 556 L694 556 L710 556 L726.5 556 L742.5 556 L759 556 L775 556 L791.5 556 L807.5 556 L824 556 L840 556 L856.5 556 L872.5 556 L889 556 L905.5 556 L921.5 556 L938 531.5 L954 508.5 L970.5 497 L986.5 498 L1003 511 L1019 535.5 L1035.5 556 L1051.5 556 L1068 556 L1084 556 L1100.5 556 L1116.5 556 L1133 556 L1149.5 531.5 L1165.5 508.5 L1182 497 L1198 497.5 L1214.5 509.5 L1230.5 532.5 L1236 492.5 L1228 442.5 L1212.5 404 L1215.5 377 L1208 361 L1214 357 L1208 384 L1214 414.5 L1215.5 454 L1208 494 L1214 534 L1200 492.5 L1183.5 442.5 L1167 404 L1151 377 L1134.5 361 L1118.5 357 L1102 364.5 L1098.5 384 L1097 412 L1074 412 L1058 412 L1041.5 412 L1025.5 412 L1009 412 L993 412 L976.5 412 L960.5 412 L944 412 L928 412 L911.5 412 L895 412 L879 412 L862.5 412 L846.5 412 L830 412 L814 412 L797.5 412 L781.5 387.5 L765 364.5 L749 353 L732.5 353.5 L716.5 365.5 L700 388.5 L684 412 L667.5 412 L651 412 L635 380.5 L618.5 360.5 L602.5 352 L586 355.5 L570 370 L553.5 396.5 L537.5 412 L521 412 L505 412 L488.5 412 L472.5 412 L456 412 L440 412 L423.5 412 L407 412 L391 412 L374.5 412 L358.5 412 L342 412 L326 412 L309.5 412 L293.5 412 L277 412 L261 412 L244.5 412 L228.5 412 L212 403 L196 374.5 L179.5 357.5 L163 352 L147 358 L130.5 375.5",
+      "g": "M108 556 L124.5 556 L140.5 556 L157 556 L173.5 556 L189.5 556 L206 556 L222 556 L238.5 556 L254.5 556 L271 556 L287 556 L303.5 556 L319.5 556 L336 556 L352 556 L368.5 556 L384.5 556 L401 556 L417.5 556 L433.5 556 L450 556 L466 556 L482.5 556 L498.5 556 L515 556 L531 556 L547.5 547 L563.5 518.5 L580 501.5 L596 496 L612.5 503.5 L628.5 522 L645 552.5 L661.5 556 L677.5 556 L694 556 L710 556 L726.5 556 L742.5 556 L759 556 L775 556 L791.5 556 L807.5 556 L824 556 L840 556 L856.5 556 L872.5 556 L889 556 L905.5 556 L921.5 556 L938 531.5 L954 508.5 L970.5 497 L986.5 498 L1003 511 L1019 535.5 L1035.5 556 L1051.5 556 L1068 556 L1084 556 L1100.5 556 L1116.5 556 L1133 556 L1149.5 531.5 L1165.5 508.5 L1182 497 L1198 497.5 L1214.5 509.5 L1230.5 532.5 L1236 492.5 L1228 442.5 L1211.5 404 L1219.5 377 L1211.5 361 L1219.5 364.5 L1211.5 384 L1211.5 414.5 L1219.5 454 L1211.5 494 L1211.5 534 L1203.5 492.5 L1187 442.5 L1171 404 L1154.5 377 L1138.5 361 L1122 357 L1106 364.5 L1097.5 384 L1097.5 412 L1073.5 412 L1057 412 L1040.5 412 L1024.5 412 L1008 412 L992 412 L975.5 412 L959.5 412 L943 412 L927 412 L910.5 412 L894.5 412 L878 412 L862 412 L845.5 412 L829.5 412 L813 412 L796.5 412 L780.5 387.5 L764 364.5 L748 353 L731.5 353.5 L715.5 365.5 L699 388.5 L683 412 L666.5 412 L650.5 412 L634 380.5 L618 360.5 L601.5 352 L585.5 355.5 L569 370 L552.5 396.5 L536.5 412 L520 412 L504 412 L487.5 412 L471.5 412 L455 412 L439 412 L422.5 412 L406.5 412 L390 412 L374 412 L357.5 412 L341.5 412 L325 412 L308.5 412 L292.5 412 L276 412 L260 412 L243.5 412 L227.5 412 L211 403 L195 374.5 L178.5 357.5 L162.5 352 L146 358 L130 375.5",
       "t": "solution (bot, 10.42 s)",
       "lx": 76.0,
       "ly": 466.0
@@ -281,7 +281,7 @@
    },
    "notes": [
     "Why harder: Same two floors and four pop-up surprises; a second floor strip and a biting landing spot add two jumps.",
-    "R1 RETAINED · Physics: the normal run and jump (measured walk 246, jump 57–66 pt, gravity 2 350–2 700 = P-S2) → @stage.baseline_physics",
+    "R1 RETAINED · Physics: the normal run and jump (measured walk 246, jump 57–66 pt, gravity 2 350–2 700 = P-S2), with auto-run: after the first L / R press Nib keeps running that way with no button held (a wall stops him, only the other button turns him; every life starts standing) → @stage.baseline_physics, Phys",
     "R2 RETAINED · Two floors: the floor and a shelf over it, the door at the shelf's left end, a gap right of it → @terrain, @exit",
     "R3 RETAINED · Floor spikes (2 teeth) pop in 2 frames when Nib on the floor is 117 pt before them → FloorSpikes",
     "R4 RETAINED · A spring at the floor's right end throws Nib up through the gap to shelf height → Spring",
@@ -295,11 +295,13 @@
     "Par 12 s · bot clear 10.42 s · deaths expected 3–6 · tier D4",
     "Wrong (must die, suite 19): walk the floor",
     "Wrong (must die, suite 19): walk on after the first strip",
-    "Wrong (must die, suite 19): stand where the spring lands",
+    "Wrong (must die, suite 19): turn back where the spring lands",
     "Wrong (must die, suite 19): walk the shelf",
-    "Wrong (must die, suite 19): step into the hole",
+    "Wrong (must die, suite 19): fall through the hole and turn back",
     "Wrong (must die, suite 19): walk into the door",
-    "Decision: Physics: the measured S1 numbers equal P-S2 (walk 246 vs 244, jump ≈ 60): no ControlRule",
+    "Decision: Physics: the measured S1 numbers equal P-S2 (walk 246 vs 244, jump ≈ 60): only the auto-run rule below",
+    "Decision: Auto-run (owner playtest 2026-12-17, 'Nib keeps moving with no button'; checked in the video): in reference S1 Nib ran on at the full walk with no button held in both recordings (B03Q_c05 86.6–88.1 s and 93.7–97.6 s, L13b_c01 194.9–198.0, 205.4–209.3, 209.9–213.8, 216.5–220.0, 220.6–224.7 s: 1.5–4.1 s each at 85–86 cap/s = 246 pt/s, on the floor, on the shelf and in the air); against a wall he stays there (c05 89.6–90.0 s) and after the hole's edge stopped him he ran on the same way (81.6–81.8 s); only L / R turned him; each life started standing until the first press. Ours: ControlRule phys_auto_run (Player.rule_auto_run; support_only, so the difficulty estimate does not count the rule as a third trap type: D4 kept, windows unchanged, narrowest 7 f = the D4 floor). Wrong routes re-planned: no Nib can stand still, so 'stand where the spring lands' became 'turn back where the spring lands' and the hole route falls through the hole and turns back into the second floor strip (a Nib running on through the hole lands left of the floor spikes and loses the shelf, as in the reference, where the floor spikes also sit right of the hole)",
+    "Decision: S2 has NO auto-run (video, B03Q_c05 116.7–168 s, L13b_c02 44.9–169 s): after a release Nib slows to a stop in ≈ 8 frames (≈ 0.25 s, ≈ 10 cap ≈ 30 pt), the same stop as in S3 and S4; ours keeps the P-S2 stop",
     "Decision: Hole: collapsing_floor with a 0.1 s wait (the reference erodes open in 0.13 s), fired 60 pt right of it",
     "Decision: Shelf 48 pt thick over a 96 pt floor corridor (ref 46 / 97): a floor jump grazes the shelf, as in the reference",
     "Decision: D10 (owner-approved 2026-12-17, accepted as recorded): feasibility probe: stuck=2 are bot-script desyncs (the probe's run-on misses the timed hole), not a softlock: traced, both clear after a 2 s pause",
@@ -631,19 +633,9 @@
       "t": "R2 StartLedge"
      },
      {
-      "x": 240.0,
-      "y": 686.0,
-      "t": "R7 LiftC"
-     },
-     {
       "x": 816.0,
       "y": 686.0,
       "t": "R9 PlateD"
-     },
-     {
-      "x": 960.0,
-      "y": 686.0,
-      "t": "R10 PlateE"
      }
     ]
    },
@@ -664,6 +656,7 @@
     "Fires on the solution run: R3 Teeth 1.48 s → R4/R6 PillarA 1.98 s → R5/R6 PillarB 2.98 s → R7 LiftC 5.48 s → R8 Saw1 10.60 s → R8 Saw2 10.60 s → R8 Saw3 10.60 s → R9 PlateD 12.05 s → R10 PlateE 14.03 s → A2 FaceTeeth 18.37 s → A1 LedgeFront 18.88 s",
     "Par 22 s · bot clear 19.70 s · deaths expected 5–10 · tier D5",
     "Wrong (must die, suite 19): walk off the start ledge",
+    "Wrong (must die, suite 19): drop into the pit where lift C waits, before it rises",
     "Wrong (must die, suite 19): float straight right",
     "Wrong (must die, suite 19): jump to the bridge",
     "Wrong (must die, suite 19): ride C to the top",
@@ -677,6 +670,7 @@
     "Decision: UNKNOWN (phone check §E4): plate D never solid (ours: solid = false)",
     "Decision: Softlock guard (ours, the 014·5 principle): after the sink C, D and E run on a timer and nothing comes back, so a Nib who floats back to the start ledge was stuck alive once E is gone. 2 s after E is gone (no route to the door is left: D is air, C carries the saws, A and B have sunk) the start ledge sinks at the pillars' 77 pt/s out of the bottom edge (the open bottom kills, R2). No plate time or speed changes. Wrong route 'float back to the start ledge and wait' must die",
     "Decision: Jump: P-S2 has no variable jump (jump_cut 1), so the rise is always the measured 206",
+    "Decision: Pit bug (owner playtest 2026-12-17: a drop into the pit where the lift comes up survived before any lift had risen): pillars A / B, lift C and plate E waited SOLID just under the bottom edge (tops 720 / 732) and the kill line was feet 780, so a Nib who dropped over them stood on them out of sight, alive. Now they are start_hidden (no body until their first step starts) and the open bottom kills at feet 756 (the whole 36 pt body below the 720 edge; the reference shows TAP TO RETRY after a Nib leaves the bottom, measured notes §0). No plate time, speed or place changes. Wrong route 'drop into the pit where lift C waits, before it rises' must die",
     "Decision: Engine: moving_block solid = false never pushes, carries or crushes (fixed 2026-12-16): Nib falls through plate D as measured (the wrong route dies by the open bottom)",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l014.py: edit the spec (or its \"views\"), never this card."
    ]
@@ -810,16 +804,6 @@
       "k": "te2cf8da"
      },
      {
-      "x": 632.0,
-      "y": 228.0,
-      "w": 32.0,
-      "h": 12.0,
-      "top": true,
-      "bot": false,
-      "n": "Btn1",
-      "k": "te97a8e0"
-     },
-     {
       "x": 96.0,
       "y": 240.0,
       "w": 48.0,
@@ -830,26 +814,6 @@
       "k": "te6b1bc6"
      },
      {
-      "x": 632.0,
-      "y": 372.0,
-      "w": 32.0,
-      "h": 12.0,
-      "top": true,
-      "bot": false,
-      "n": "Btn2",
-      "k": "te1026aa"
-     },
-     {
-      "x": 1208.0,
-      "y": 372.0,
-      "w": 32.0,
-      "h": 12.0,
-      "top": true,
-      "bot": false,
-      "n": "Btn3",
-      "k": "te61eae7"
-     },
-     {
       "x": 96.0,
       "y": 384.0,
       "w": 48.0,
@@ -858,20 +822,43 @@
       "bot": false,
       "n": "Hole2",
       "k": "te0857b6"
-     },
-     {
-      "x": 624.0,
-      "y": 516.0,
-      "w": 32.0,
-      "h": 12.0,
-      "top": true,
-      "bot": false,
-      "n": "Btn4",
-      "k": "tef64284"
      }
     ],
     "spikes": [],
-    "blocks": [],
+    "blocks": [
+     {
+      "h": 12.0,
+      "k": "blc8c27a",
+      "n": "Btn1",
+      "w": 32.0,
+      "x": 632.0,
+      "y": 228.0
+     },
+     {
+      "h": 12.0,
+      "k": "bl066301",
+      "n": "Btn2",
+      "w": 32.0,
+      "x": 632.0,
+      "y": 372.0
+     },
+     {
+      "h": 12.0,
+      "k": "blcf6b24",
+      "n": "Btn3",
+      "w": 32.0,
+      "x": 1208.0,
+      "y": 372.0
+     },
+     {
+      "h": 12.0,
+      "k": "bl2a8513",
+      "n": "Btn4",
+      "w": 32.0,
+      "x": 624.0,
+      "y": 516.0
+     }
+    ],
     "embers": [],
     "doors": [
      {
@@ -905,33 +892,11 @@
      "name": "Triggered view",
      "cap": "2 · 14.67 s (frame 880): fired R2 Slow1, R2 Btn1, R3 Saw1, R4 Hole1, R5 Fast, R5 Btn2, R5/R6 Spikes2",
      "rm": [
-      "te1026aa",
-      "te6b1bc6",
-      "te97a8e0"
+      "bl066301",
+      "blc8c27a",
+      "te6b1bc6"
      ],
      "add": {
-      "terrain": [
-       {
-        "x": 632.0,
-        "y": 234.0,
-        "w": 32.0,
-        "h": 12.0,
-        "top": true,
-        "bot": false,
-        "n": "Btn1",
-        "k": "te04c08c"
-       },
-       {
-        "x": 632.0,
-        "y": 378.0,
-        "w": 32.0,
-        "h": 12.0,
-        "top": true,
-        "bot": false,
-        "n": "Btn2",
-        "k": "te1e5723"
-       }
-      ],
       "spikes": [
        {
         "d": "u",
@@ -940,6 +905,24 @@
         "x": 864.0,
         "y": 369.0,
         "nm": "Spikes2"
+       }
+      ],
+      "blocks": [
+       {
+        "h": 12.0,
+        "k": "bl6981e2",
+        "n": "Btn1",
+        "w": 32.0,
+        "x": 632.0,
+        "y": 234.0
+       },
+       {
+        "h": 12.0,
+        "k": "bl9bd43e",
+        "n": "Btn2",
+        "w": 32.0,
+        "x": 632.0,
+        "y": 378.0
        }
       ],
       "saws": [
@@ -963,56 +946,14 @@
      "name": "Late view",
      "cap": "3 · 19.67 s (frame 1180): fired A1 Strip2, R6 Btn3, R6 Hole2, R6/R7 Saw2, R7 Slow2, R7 Btn4",
      "rm": [
+      "bl066301",
+      "bl2a8513",
+      "blc8c27a",
+      "blcf6b24",
       "te0857b6",
-      "te1026aa",
-      "te61eae7",
-      "te6b1bc6",
-      "te97a8e0",
-      "tef64284"
+      "te6b1bc6"
      ],
      "add": {
-      "terrain": [
-       {
-        "x": 632.0,
-        "y": 234.0,
-        "w": 32.0,
-        "h": 12.0,
-        "top": true,
-        "bot": false,
-        "n": "Btn1",
-        "k": "te04c08c"
-       },
-       {
-        "x": 632.0,
-        "y": 378.0,
-        "w": 32.0,
-        "h": 12.0,
-        "top": true,
-        "bot": false,
-        "n": "Btn2",
-        "k": "te1e5723"
-       },
-       {
-        "x": 1208.0,
-        "y": 378.0,
-        "w": 32.0,
-        "h": 12.0,
-        "top": true,
-        "bot": false,
-        "n": "Btn3",
-        "k": "te94b0e0"
-       },
-       {
-        "x": 624.0,
-        "y": 522.0,
-        "w": 32.0,
-        "h": 12.0,
-        "top": true,
-        "bot": false,
-        "n": "Btn4",
-        "k": "tec0bdae"
-       }
-      ],
       "spikes": [
        {
         "d": "u",
@@ -1021,6 +962,40 @@
         "x": 1152.0,
         "y": 369.0,
         "nm": "Strip2"
+       }
+      ],
+      "blocks": [
+       {
+        "h": 12.0,
+        "k": "bl6981e2",
+        "n": "Btn1",
+        "w": 32.0,
+        "x": 632.0,
+        "y": 234.0
+       },
+       {
+        "h": 12.0,
+        "k": "bl9bd43e",
+        "n": "Btn2",
+        "w": 32.0,
+        "x": 632.0,
+        "y": 378.0
+       },
+       {
+        "h": 12.0,
+        "k": "bl4f6322",
+        "n": "Btn3",
+        "w": 32.0,
+        "x": 1208.0,
+        "y": 378.0
+       },
+       {
+        "h": 12.0,
+        "k": "blf72788",
+        "n": "Btn4",
+        "w": 32.0,
+        "x": 624.0,
+        "y": 522.0
        }
       ],
       "saws": [
@@ -1133,7 +1108,7 @@
     "Wrong (must die, suite 19): rest in corridor 3",
     "Decision: UNKNOWN (phone check §E1): buttons set fixed speeds (89 / 500 / 91) or toggle? Ours set (both fit the recording); the shelf-1 gap kept as terrain: reaching it means passing saw 1",
     "Decision: L14-5 / D6 (phone check 2026-12-17, owner-approved 2026-12-17): saw 2 waits at the hole for the corridor-3 button (41.7 s with no press: nothing came; also no timer before button 3, O1). After the press it leaves the hole +1.00 s, is on the floor +1.71 s and rolls +3.01 s at ≈ 300 pt/s (the old '2.97 s' was the roll). Ours copies it: hold on the button zone, +1.0 s / +1.7 s / +3.0 s (the first draft: 2.2 s, a 0.3 s drop, roll at +2.5 s). Race kept: with the reference times our corridor left the saw ≈ 160 pt (0.5 s) behind Nib at the door (reference ≈ 29 pt, 0.1 s), so the door moves 48 pt right (1176 → 1224, against the right wall as 014·2) and button 4 8 pt left (still under the post): the saw is ≈ 0.1 s behind again (suite 19 'rest in corridor 3' and the solution check it)",
-    "Decision: Button look: a 32 × 12 terrain hump that sinks 6 pt (no new art; gap 3), not solid",
+    "Decision: Button look (owner playtest 2026-12-17, 'the touch point looks ugly', then 'like the picture, no black lump'): the shared nub look (moving_block nub, SunsetMint.draw_nub: a rounded 32 × 12 piece of the terrain material, 3 pt mint top with pixel-cut corners, 3 pt dark-teal edge line, teal body) instead of the first draft's terrain-linked hump; a press sinks it 6 pt behind the floor (only its mint top and edge stay out: the pressed state); not solid; same rects, zones and steps",
     "Decision: Every life starts at the P-S2 walk: the base ControlRule (no change) resets the fired speeds",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l014.py: edit the spec (or its \"views\"), never this card."
    ]
@@ -1195,20 +1170,19 @@
       "bot": false,
       "n": "Terrain",
       "k": "te10e9d1"
-     },
-     {
-      "x": 1236.0,
-      "y": 232.0,
-      "w": 12.0,
-      "h": 24.0,
-      "top": true,
-      "bot": false,
-      "n": "Btn1",
-      "k": "te0750a2"
      }
     ],
     "spikes": [],
-    "blocks": [],
+    "blocks": [
+     {
+      "h": 24.0,
+      "k": "bl476fb3",
+      "n": "Btn1",
+      "w": 12.0,
+      "x": 1236.0,
+      "y": 232.0
+     }
+    ],
     "embers": [],
     "doors": [
      {
@@ -1251,22 +1225,10 @@
      "name": "Triggered view",
      "cap": "2 · 4.52 s (frame 271): fired R4 Btn1, R3/R4/R6 Saw, R4 Btn2, A1 WallTeeth, R4 Btn3",
      "rm": [
-      "sadd083b",
-      "te0750a2"
+      "bl476fb3",
+      "sadd083b"
      ],
      "add": {
-      "terrain": [
-       {
-        "x": 1236.0,
-        "y": 423.0,
-        "w": 12.0,
-        "h": 24.0,
-        "top": true,
-        "bot": false,
-        "n": "Btn3",
-        "k": "te2d3059"
-       }
-      ],
       "spikes": [
        {
         "d": "l",
@@ -1275,6 +1237,16 @@
         "x": 1236.0,
         "y": 375.0,
         "nm": "WallTeeth"
+       }
+      ],
+      "blocks": [
+       {
+        "h": 24.0,
+        "k": "bl6fa915",
+        "n": "Btn3",
+        "w": 12.0,
+        "x": 1236.0,
+        "y": 423.0
        }
       ],
       "saws": [
@@ -1296,11 +1268,11 @@
     },
     {
      "name": "Late view",
-     "cap": "3 · 7.85 s (frame 471): fired R5 Btn4, R6/R7 Door",
+     "cap": "3 · 7.80 s (frame 468): fired R5 Btn4, R6/R7 Door",
      "rm": [
+      "bl476fb3",
       "doa41bd8",
-      "sadd083b",
-      "te0750a2"
+      "sadd083b"
      ],
      "add": {
       "spikes": [
@@ -1327,7 +1299,7 @@
      "nib": {
       "p": "fall",
       "x": 1236.0,
-      "y": 539.5
+      "y": 537.0
      }
     }
    ],
@@ -1336,51 +1308,51 @@
     "zones": [
      {
       "x": 48.0,
-      "y": 326.0,
+      "y": 323.0,
       "w": 24.0,
-      "h": 24.0,
+      "h": 36.0,
       "t": "R3/R4/R6 Saw"
      },
      {
       "x": 1224.0,
-      "y": 423.0,
+      "y": 420.0,
       "w": 24.0,
-      "h": 24.0,
+      "h": 36.0,
       "t": "R3/R4/R6 Saw"
      },
      {
       "x": 1224.0,
-      "y": 517.0,
+      "y": 514.0,
       "w": 24.0,
-      "h": 24.0,
+      "h": 36.0,
       "t": "R3/R4/R6 Saw"
      },
      {
       "x": 1224.0,
-      "y": 232.0,
+      "y": 229.0,
       "w": 24.0,
-      "h": 24.0,
+      "h": 36.0,
       "t": "R4 Btn1"
      },
      {
       "x": 48.0,
-      "y": 326.0,
+      "y": 323.0,
       "w": 24.0,
-      "h": 24.0,
+      "h": 36.0,
       "t": "R4 Btn2"
      },
      {
       "x": 1224.0,
-      "y": 423.0,
+      "y": 420.0,
       "w": 24.0,
-      "h": 24.0,
+      "h": 36.0,
       "t": "R4 Btn3"
      },
      {
       "x": 1224.0,
-      "y": 517.0,
+      "y": 514.0,
       "w": 24.0,
-      "h": 24.0,
+      "h": 36.0,
       "t": "R5 Btn4"
      }
     ],
@@ -1410,13 +1382,14 @@
     "R6 RETAINED · Touching button 4 retracts the saw and puts the door on the pole at once → Saw, Door",
     "R7 RETAINED · The door is entered in the air (Nib sinks onto it) → Door",
     "A1 ADDED · Teeth pop on the right wall just above button 3 when button 2 is touched: cross too early and they cut → WallTeeth",
-    "Fires on the solution run: R4 Btn1 2.18 s → R3/R4/R6 Saw 2.20 s → R4 Btn2 2.20 s → A1 WallTeeth 4.12 s → R4 Btn3 4.13 s → R5 Btn4 6.35 s → R6/R7 Door 7.45 s",
+    "Fires on the solution run: R4 Btn1 2.12 s → R3/R4/R6 Saw 2.13 s → R4 Btn2 2.13 s → A1 WallTeeth 4.12 s → R4 Btn3 4.13 s → R5 Btn4 6.35 s → R6/R7 Door 7.40 s",
     "Par 12 s · bot clear 9.73 s · deaths expected 1–4 · tier D5",
     "Wrong (must die, suite 19): sink by the first button",
     "Wrong (must die, suite 19): go to button 4's first place",
     "Wrong (must die, suite 19): cross to button 3 at once",
     "Decision: L14-6 (phone check 2026-12-17, 8/8 presses on the spawn block): a jump exists but the ceiling stops it at once (feet ≈ 14 play above the block, head at the ceiling, standing again 2 frames later). D17 (owner-approved 2026-12-17): the ceiling over the room is lowered to 48 pt headroom over the spawn block (ceiling bottom 72, was 48 = 72 pt headroom): our P-S2 jump there is a ≈ 12 pt hop into the ceiling, no advantage. UNKNOWN (§E3): an auto-run (Nib ran on 0.26 s with no button); ours none (the 0.09 s P-S2 stop)",
-    "Decision: Buttons: 12 × 24 non-solid wall bumps in the terrain colour (gap 3); a touch = Nib's body against the wall at the button; each next button's zone only arms when its button shows (armed_by)",
+    "Decision: Buttons: 12 × 24 non-solid wall bumps (gap 3) with the shared nub look (owner playtest 2026-12-17, 'the touch point looks ugly', then 'like the picture, no black lump': moving_block nub, SunsetMint.draw_nub, a rounded little ledge of the wall's own material, mint top, dark-teal edge line and underside, teal body, pixel-cut outer corners; button 4 turns with it when it jumps walls; the first draft drew a terrain-linked bump); a touch = Nib's body against the wall at the button; each next button's zone only arms when its button shows (armed_by)",
+    "Decision: Touch zones (owner playtest 2026-12-17, 'too fast on floor 2, no time to run'): the zones were the 24 pt bumps, tighter than the reference's touch (L13b_c04: button 2 counted with Nib's top 3 cap = 9 pt below the bump, life 1, 96.9 s; button 1 with his bottom 4–7 cap = 11–20 pt above it, lives 2 / 3). Window from touching button 1 to the latest take-off that still touches button 2 (60 fps): ours was 52 f (0.87 s), the reference ≈ 66 f (1.1 s: top 57 → 78 cap at 19 cap/s, ± 1 cap); ours now 68 f with zones 3 pt above and 9 pt below each bump (S4_ZUP / S4_ZDN; the bumps, speeds and heights are unchanged). A1 at button 2: take-off window 9–54 f after arriving (46 f, was 9–42 = 34 f), ≥ the D5 floor 6 f",
     "Decision: Constant fall: phys_max_fall 54 with the P-S2 gravity (54 is reached in 1 frame), also down the walls",
     "Decision: Saw radii as measured (183, 149, 100, 51 = 64, 52, 35, 18 cap); door on the pole top (feet 672, room bottom, main_floor_y 672 as 013·4)",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l014.py: edit the spec (or its \"views\"), never this card."
@@ -1732,19 +1705,9 @@
       "t": "R6 B1"
      },
      {
-      "x": 192.0,
-      "y": 686.0,
-      "t": "R7 E1"
-     },
-     {
       "x": 1248.0,
       "y": 302.0,
       "t": "R8 P2"
-     },
-     {
-      "x": 192.0,
-      "y": 686.0,
-      "t": "R9 E2"
      },
      {
       "x": -96.0,
@@ -1789,6 +1752,7 @@
     "Decision: L14-9 / D11 (owner statement 2026-12-17, owner-approved 2026-12-17): in the reference E1 STOPS at the ceiling opening; a Nib who stays on it is alive and the stage can no longer be cleared (the old capture's 'E1 top at y 51 at 12.25 s' fits a stop on the ceiling line). Ours: E1 stops with its top on the ceiling line (48) at ≈ 12.1 s. Softlock guard (the owner's softlock rule, as E2): P2's right end passes E1's right edge at ≈ 11.7 s, after which E1 no longer leads to the door the reference way; at 14 s (≈ 2.3 s later) E1 rises on at its own 89 pt/s through the opening and out (kill_top_y). In our layout a rider could otherwise wait there and drop onto P3 (≈ 19.5 s), skipping P2 and E2: the guard closes that too. Exact stop height and time in the reference: UNKNOWN (no frames). Wrong route 'stay on E1 at the opening after P2 has gone' must die",
     "Decision: Softlock guard E2 (owner-approved 2026-12-16; UNKNOWN (deferred, owner-approved 2026-12-17) L14-15: in the reference nothing came again up to 26 s and the stuck Nib restarted by hand): E2 waits at the top, then at 23 s rises on at its own 86 pt/s through the opening and out (kill_top_y), the same guard as E1's. 23 s is ≈ 2 s after the last possible boarding of P3 from E2 (P3's left end passes E2's edge + a jump's reach, x ≈ 415, at ≈ 21.05 s); no plate time or speed changes, nothing comes back to save him. Wrong route 'let P3 pass and stay on E2' must die",
     "Decision: UNKNOWN (phone check §E6): the two restarts without a death screen (HUD restart?) — no design effect",
+    "Decision: Open bottom (owner playtest 2026-12-17, the 014·2 pit bug): E1 / E2 wait under the bottom edge hidden and not solid until they start to rise (start_hidden), and the bottom kills at feet 756 (the whole body below the edge): a Nib who drops back into the lift column cannot stand on a lift that has not come up yet",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l014.py: edit the spec (or its \"views\"), never this card."
    ]
   }
