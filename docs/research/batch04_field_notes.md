@@ -38,3 +38,14 @@ or Back). One entry per event: time, level · stage, what happened, who cleared,
 | 15:59–16:04 | 18 → map | AppLovin playable ad with no close control for 7+ min; Back ×6 ignored; relaunching the activity only reloaded the ad. **The game was force-stopped and relaunched from the launcher** (no data reset); it opened on the Part 1 map with L18 saved as complete. Part 2 map counter 650 | – | – |
 | 16:05–16:15 | 18 replay | L18 replayed from the Part 2 map for a genuine S3 clear: S1 and S2 with the known scripts (0 deaths); S3 3 deaths, then **cleared** (stub landing clear of the bar, onto the bar, door ledge); TikTok X after S2 | Claude | l18r_s1, l18r_s2, l18s3_a13…a16 |
 | 16:15–16:17 | 18 replay → map | Block Blast ad (>> ×2, X), AD-FREE offer X; pause → exit to the map (S4–S5 already cleared in the first pass); counter 653, arrow on door 3 (= L19) | – | snaps/l18r_*.png |
+| before 16:25 | 18 → 19 | Part 2 map, door 3 tapped (= L19); landscape checked; new inverted-green theme (terrain dark, air light) | – | snaps/l19_map0.png, l19s1_layout.png |
+| 16:25–16:27 | 19 · 1 | pit fillers: upper filler lifts Nib and slides away, mid-wall block fills the lower pit, lower filler sinks under a slow Nib; 0 deaths | Claude | l19s1_a1, a2 |
+| 16:27 | 19 · 1→2 | TikTok interstitial closed with its "Close" | – | snaps/l19_ad1.png |
+| 16:27–16:37 | 19 · 2 | floor pieces rise into ceiling shafts (stopper on piece 2), piece 4 opens its own shaft, floor slides back; 4 deaths; "Skip >>" shown, never used | Claude | l19s2_a1…a12 |
+| 16:37 | 19 · 2→3 | TikTok interstitial "Close", AD-FREE offer closed with its X | – | snaps/l19_ad2.png |
+| 16:37–16:44 | 19 · 3 | one-shot columns at the gaps (bait jump), pusher at gap 2, falling edge at gap 1; 7 deaths (4 from auto-restarts with a key held) | Claude | l19s3_a1…a8 |
+| 16:44 | 19 · 3→4 | Mintegral TikTok ad closed with its X | – | snaps/l19_ad3.png |
+| 16:45–16:50 | 19 · 4 | five shafts: buttons 1, 3, 5 raise the door, 2 trapdoor, 4 saw, shaft-5 elevator does not stop; 3 deaths | Claude | l19s4_a1…a6 |
+| 16:50 | 19 · 4→5 | TikTok end card X, AD-FREE offer X | – | snaps/l19_ad4.png |
+| 16:50–16:58 | 19 · 5 | slow elevator with wall teeth and a saw lane, sinking block, saw from below, timed niches; 3 deaths | Claude | l19s5_a1…a6 |
+| 16:59 | 19 → map | TikTok video ad X; devil-eyes outro; Part 2 map: door 3 done, arrow on door 4 (= L20), counter 670 | – | snaps/l19_after*.png, l19_map.png |
