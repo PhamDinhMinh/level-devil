@@ -7,6 +7,8 @@ extends Node
 ##   - snapshots: the visible pieces at frame 0, at every trap burst (+BURST_SETTLE frames), at the
 ##     clear, and at any --frames; each piece read from the node tree (terrain solids, BlockVisual
 ##     rects, spike / spring / door sprites, domes, teleport tiles, embers, Nib and his body scale);
+##     Phase 4.4: a turned piece (RotatingBody) also carries its four corners ("q"), a ball or a cog peg is a saw entry
+##     with "ball" / "cog"; pieces behind the terrain come before it, so the card's terrain covers them as in the game;
 ##   - fires: [frame, trap] for every TrapBase.triggered;
 ##   - route: Nib's feet every --every frames (the DEV solution line);
 ##   - zones: every trap's trigger rects (the DEV zones).
@@ -110,6 +112,9 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 	var embers: Array = []
 	var saws: Array = []
 	var oneways: Array = []
+	var behind: Array = []               # BlockVisuals drawn behind the terrain (z 0)
+	var rest: Array = []                 # [entry, rect, piece] of the axis-aligned terrain pieces, for _edges
+	var covers: Array = []               # [inverse transform, rect] of the pieces drawn in front of a door
 	var stack: Array[Node] = [_stage]
 	while not stack.is_empty():
 		var n: Node = stack.pop_back()
@@ -142,11 +147,25 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			var bv := n as BlockVisual
 			var o := _local(bv).origin
 			var r := Rect2(bv.rect.position + o, bv.rect.size)
+			var xf := _local(bv)
+			if bv.z_index > 0 and not bv.nub:
+				covers.append([xf.affine_inverse(), bv.rect])
+			if absf(xf.get_rotation()) > 0.005:
+				var q := []
+				var box := Rect2(xf * bv.rect.position, Vector2.ZERO)
+				for c: Vector2 in [bv.rect.position, Vector2(bv.rect.end.x, bv.rect.position.y), bv.rect.end, Vector2(bv.rect.position.x, bv.rect.end.y)]:
+					var w: Vector2 = xf * c
+					box = box.expand(w)
+					q.append([snappedf(w.x, 0.1), snappedf(w.y, 0.1)])
+				terrain.append({"x": box.position.x, "y": box.position.y, "w": box.size.x, "h": box.size.y, "top": true, "bot": false,
+					"n": key, "k": key, "q": q})
+				continue
 			if bv.stone or bv.nub:
 				blocks.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "n": key, "k": key})
 			else:
-				terrain.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "top": bv.top,
-					"bot": false, "n": key, "k": key})
+				var e := {"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "top": bv.top, "bot": false, "n": key, "k": key}
+				(terrain if bv.z_index > 0 else behind).append(e)
+				rest.append([e, r, bv])
 				solid_rects.append(r)
 		elif n is Sprite2D and (n as Sprite2D).texture:
 			var sp := n as Sprite2D
@@ -179,11 +198,19 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			if sd.live:
 				var o := _local(sd).origin
 				saws.append({"x": snappedf(o.x, 0.5), "y": snappedf(o.y, 0.5), "r": snappedf(sd.r, 0.5), "k": key,
-					"b": sd.z_index <= 0})   # behind the terrain (half discs in a floor or wall)
+					"b": sd.z_index <= 0, "cog": sd.art.cog})   # behind the terrain (half discs in a floor or wall)
+		elif n is BallBody.BallArt:
+			var ba := n as BallBody.BallArt
+			var bo := _local(ba).origin
+			saws.append({"x": snappedf(bo.x, 0.5), "y": snappedf(bo.y, 0.5), "r": snappedf(ba.r, 0.5), "k": key,
+				"b": ba.z_index <= 0, "cog": false, "ball": true})
 		elif n is Pickup:
 			var pk := n as Pickup
 			var o := _local(pk).origin
 			embers.append({"x": pk.pos.x + o.x, "y": pk.pos.y + o.y, "k": key})
+	_edges(t, terrain.slice(0, t.solids.size()), rest)
+	terrain = behind + terrain
+	doors = doors.filter(func(d: Dictionary) -> bool: return not _covered(Rect2(d.x - 15.0, d.y - 48.0, 30, 48), covers))
 	# drop sprites sunk in terrain (hidden rows), then join teeth into rows
 	var rows: Array = []
 	for s in spikes:
@@ -252,6 +279,36 @@ func _hangs(r: Rect2, solids: Array[Rect2]) -> bool:
 func _inside(r: Rect2, solids: Array[Rect2]) -> bool:
 	for s in solids:
 		if s.grow(0.5).encloses(r):
+			return true
+	return false
+
+
+## Gives every terrain entry the parts of its top ("ts") and underside ("bs") the game draws (RectTerrain.exposed,
+## BlockVisual): edges inside the joined mass are hidden; a piece that left its rest place shows all of its own.
+func _edges(t: RectTerrain, solids: Array, pieces: Array) -> void:
+	var all: Array[Rect2] = []
+	var entries: Array = []
+	for e: Dictionary in solids:
+		all.append(RectTerrain.bleed_rect(Rect2(e.x, e.y, e.w, e.h), t.world_size, t.bleed))
+		entries.append(e)
+	for p: Array in pieces:
+		if (p[2] as BlockVisual).is_at_rest():
+			all.append(RectTerrain.bleed_rect(p[1], t.world_size, t.bleed))
+			entries.append(p[0])
+		else:
+			p[0]["ts"] = [[p[0].x, p[0].x + p[0].w]] if p[0].top else []
+			p[0]["bs"] = [[p[0].x, p[0].x + p[0].w]]
+	for i in all.size():
+		var e: Dictionary = entries[i]
+		e["ts"] = RectTerrain.exposed(all, i, true).map(func(v: Vector2) -> Array: return [v.x, v.y]) if e.y > 0.5 else []
+		e["bs"] = RectTerrain.exposed(all, i, false).map(func(v: Vector2) -> Array: return [v.x, v.y]) if e.y + e.h < t.world_size.y - 0.5 else []
+
+
+## The whole rect lies under one piece drawn in front of it (020·1: the door inside the wall's foot).
+func _covered(r: Rect2, covers: Array) -> bool:
+	for c in covers:
+		var box: Rect2 = (c[1] as Rect2).grow(0.5)
+		if [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)].all(func(q: Vector2) -> bool: return box.has_point(c[0] * q)):
 			return true
 	return false
 

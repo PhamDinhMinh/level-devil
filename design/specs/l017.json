@@ -1,0 +1,1710 @@
+{
+ "level": 17,
+ "generated_by": "tools/levels/pencil_export.py",
+ "cards": [
+  {
+   "id": "017·1",
+   "title": "The Follower",
+   "tier": "D4",
+   "line": "R1 a ball tracks Nib's x on a bar under the ceiling; once the bar is gone it drops on a Nib who stands still · R2 button 1 thins the bar out over 6 s; button 2 comes out of the right wall and slides 94 pt left · R3 button 2 sends the door in from the left wall at 270 pt/s · A1 button 2 also brings a second ball down from above; it follows Nib 0.5 s late",
+   "stage": 1,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te57e378",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted643a1",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 0.0,
+      "w": 1200.0,
+      "h": 96.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te1e6d8a",
+      "ts": [],
+      "bs": [
+       [
+        48.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 48.0,
+      "y": 528.0,
+      "w": 1200.0,
+      "h": 192.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te572151",
+      "ts": [
+       [
+        48.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 97.0,
+      "y": 311.0,
+      "w": 1102.0,
+      "h": 98.0,
+      "top": true,
+      "bot": false,
+      "n": "Bar",
+      "k": "tef2125d",
+      "ts": [
+       [
+        97.0,
+        1199.0
+       ]
+      ],
+      "bs": [
+       [
+        97.0,
+        1199.0
+       ]
+      ]
+     }
+    ],
+    "spikes": [],
+    "blocks": [
+     {
+      "h": 12.0,
+      "k": "bl79fd65",
+      "n": "Btn1",
+      "w": 24.0,
+      "x": 205.0,
+      "y": 516.0
+     }
+    ],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "dob7d330",
+      "open": false,
+      "x": -40.0,
+      "y": 528.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "sad509aa",
+      "r": 47.0,
+      "x": 222.0,
+      "y": 188.0,
+      "n": "Follower"
+     }
+    ],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 1080.0,
+      "y": 528.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 7.43 s (frame 446): fired R2 Bar, R2 Btn2, R2 Btn1, R3 Exit, A1 Second",
+     "rm": [
+      "bl79fd65",
+      "dob7d330",
+      "sad509aa",
+      "tef2125d"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 97.0,
+        "y": 311.0,
+        "w": 1102.0,
+        "h": 35.9,
+        "top": true,
+        "bot": false,
+        "n": "Bar",
+        "k": "tebfbdd6",
+        "ts": [
+         [
+          97.0,
+          1199.0
+         ]
+        ],
+        "bs": [
+         [
+          97.0,
+          1199.0
+         ]
+        ]
+       }
+      ],
+      "doors": [
+       {
+        "fake": false,
+        "k": "doae360f",
+        "open": false,
+        "x": 68.0,
+        "y": 528.0,
+        "n": "Exit"
+       }
+      ],
+      "saws": [
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa1b1aeb",
+        "r": 47.0,
+        "x": 1005.5,
+        "y": 229.5,
+        "n": "Follower"
+       },
+       {
+        "b": true,
+        "ball": true,
+        "cog": false,
+        "k": "sa5c5492",
+        "r": 47.0,
+        "x": 1100.0,
+        "y": 70.0,
+        "n": "Second"
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "run",
+      "x": 998.5,
+      "y": 528.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 9.87 s (frame 592): fired R1 Follower",
+     "rm": [
+      "bl79fd65",
+      "dob7d330",
+      "sad509aa",
+      "tef2125d"
+     ],
+     "add": {
+      "doors": [
+       {
+        "fake": false,
+        "k": "do1e97da",
+        "open": true,
+        "x": 408.0,
+        "y": 528.0,
+        "n": "Exit"
+       }
+      ],
+      "saws": [
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa97bcd5",
+        "r": 47.0,
+        "x": 457.5,
+        "y": 190.5,
+        "n": "Follower"
+       },
+       {
+        "b": true,
+        "ball": true,
+        "cog": false,
+        "k": "sad002b0",
+        "r": 47.0,
+        "x": 693.5,
+        "y": 245.0,
+        "n": "Second"
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "idle",
+      "x": 408.0,
+      "y": 528.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 205.0,
+      "y": 498.0,
+      "w": 24.0,
+      "h": 30.0,
+      "t": "R2 Btn1"
+     },
+     {
+      "x": 1068.0,
+      "y": 498.0,
+      "w": 24.0,
+      "h": 30.0,
+      "t": "R2 Btn2"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M1063.5 508 L1047.5 508 L1031 508 L1015 508 L998.5 508 L982.5 508 L966 508 L950 508 L933.5 508 L917.5 508 L901 508 L885 508 L868.5 508 L852.5 508 L836 508 L819.5 508 L803.5 508 L787 508 L771 508 L754.5 508 L738.5 508 L722 508 L706 508 L689.5 508 L673.5 508 L657 508 L641 508 L624.5 508 L608.5 508 L592 508 L575.5 508 L559.5 508 L543 508 L527 508 L510.5 508 L494.5 508 L478 508 L462 508 L445.5 508 L429.5 508 L413 508 L397 508 L380.5 508 L364.5 508 L348 508 L331.5 508 L315.5 508 L299 508 L283 508 L266.5 508 L250.5 508 L234 508 L218 508 L242.5 508 L258.5 508 L275 508 L291 508 L307.5 508 L323.5 508 L340 508 L356 508 L372.5 508 L388.5 508 L405 508 L421 508 L437.5 508 L453.5 508 L470 508 L486.5 508 L502.5 508 L519 508 L535 508 L551.5 508 L567.5 508 L584 508 L600 508 L616.5 508 L632.5 508 L649 508 L665 508 L681.5 508 L697.5 508 L714 508 L730.5 508 L746.5 508 L763 508 L779 508 L795.5 508 L811.5 508 L828 508 L844 508 L860.5 508 L876.5 508 L893 508 L909 508 L925.5 508 L941.5 508 L958 508 L974.5 508 L990.5 508 L1007 508 L1023 508 L1039.5 508 L1055.5 508 L1072 508 L1055.5 508 L1039.5 508 L1023 508 L1007 508 L990.5 508 L974.5 508 L958 508 L941.5 508 L925.5 508 L909 508 L893 508 L876.5 508 L860.5 508 L844 508 L828 508 L811.5 508 L795.5 508 L779 508 L763 508 L746.5 508 L730.5 508 L714 508 L697.5 508 L681.5 508 L665 508 L649 508 L632.5 508 L616.5 508 L600 508 L584 508 L567.5 508 L551.5 508 L535 508 L519 508 L502.5 508 L486.5 508 L470 508 L453.5 508 L437.5 508 L421 508",
+      "t": "solution (bot, 10.12 s)",
+      "lx": 1060.0,
+      "ly": 418.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 222.0,
+      "y": 154.0,
+      "t": "R1 Follower"
+     },
+     {
+      "x": -55.0,
+      "y": 446.0,
+      "t": "R3 Exit"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: The reference has one follower; the second one, half a second late, waits where Nib has just been.",
+    "R1 RETAINED · R17-1-1: a ball tracks Nib's x on a bar under the ceiling; once the bar is gone it drops on a Nib who stands still → Follower",
+    "R2 RETAINED · R17-1-2: button 1 thins the bar out over 6 s; button 2 comes out of the right wall and slides 94 pt left → Btn1, Bar, Btn2",
+    "R3 RETAINED · R17-1-3: button 2 sends the door in from the left wall at 270 pt/s → Exit",
+    "A1 ADDED · A17-1-1: button 2 also brings a second ball down from above; it follows Nib 0.5 s late → Second",
+    "Fires on the solution run: R2 Bar 3.47 s → R2 Btn2 3.47 s → R2 Btn1 3.47 s → R3 Exit 7.03 s → A1 Second 7.03 s → R1 Follower 9.47 s",
+    "Par 16 s · bot clear 10.12 s · deaths expected 3–8 · tier D4",
+    "Wrong (must die, suite 19): wait in the left corner",
+    "Wrong (must die, suite 19): rest on button 2",
+    "Wrong (must die, suite 19): stop on the way to the door",
+    "Decision: UNKNOWN: whether a falling ball can be dodged sideways → yes, it falls straight down",
+    "Decision: UNKNOWN: button 2 before the bar is gone → it works as soon as it stands in its place",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l017.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "017·2",
+   "title": "Wrecking Ball",
+   "tier": "D4",
+   "line": "R1 a giant ball falls from above the room when Nib is a quarter of the way across, lands 1.37 s later and bounces there for ever, every 2.14 s · A1 a spike pops out of the floor just past the ball, 40 pt ahead of Nib",
+   "stage": 2,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te57e378",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted643a1",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 528.0,
+      "w": 1200.0,
+      "h": 192.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te572151",
+      "ts": [
+       [
+        48.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do01832d",
+      "open": false,
+      "x": 1176.0,
+      "y": 528.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "sa7bceed",
+      "r": 596.0,
+      "x": 650.0,
+      "y": -606.0,
+      "n": "Giant"
+     }
+    ],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 121.0,
+      "y": 528.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 2.08 s (frame 125): fired R1 Giant",
+     "rm": [
+      "sa7bceed"
+     ],
+     "add": {
+      "saws": [
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa4ce286",
+        "r": 596.0,
+        "x": 650.0,
+        "y": -304.0,
+        "n": "Giant"
+       }
+      ]
+     },
+     "nib": {
+      "p": "idle",
+      "x": 394.5,
+      "y": 528.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 4.97 s (frame 298): fired A1 Pop",
+     "rm": [
+      "sa7bceed"
+     ],
+     "add": {
+      "spikes": [
+       {
+        "d": "u",
+        "k": "sp721ea8",
+        "n": 1,
+        "x": 948.0,
+        "y": 513.0,
+        "nm": "Pop"
+       }
+      ],
+      "saws": [
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "saaac281",
+        "r": 596.0,
+        "x": 650.0,
+        "y": -213.0,
+        "n": "Giant"
+       }
+      ]
+     },
+     "nib": {
+      "p": "fall",
+      "x": 1000.5,
+      "y": 486.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 388.0,
+      "y": 0.0,
+      "w": 8.0,
+      "h": 528.0,
+      "t": "R1 Giant"
+     },
+     {
+      "x": 908.0,
+      "y": 400.0,
+      "w": 8.0,
+      "h": 128.0,
+      "t": "A1 Pop"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M137.5 508 L153.5 508 L170 508 L186 508 L202.5 508 L218.5 508 L235 508 L251 508 L267.5 508 L283.5 508 L300 508 L316 508 L332.5 508 L348.5 508 L365 508 L381.5 508 L393 508 L406.5 508 L423 508 L439 508 L455.5 508 L471.5 508 L488 508 L504 508 L520.5 508 L536.5 508 L553 508 L569 508 L585.5 508 L602 508 L618 508 L634.5 508 L650.5 508 L667 508 L683 508 L699.5 508 L715.5 508 L732 508 L748 508 L764.5 508 L780.5 508 L797 508 L813 508 L829.5 508 L846 508 L862 508 L878.5 508 L894.5 508 L911 508 L927 491 L943.5 465 L959.5 451 L976 448.5 L992 457.5 L1008.5 478 L1024.5 508 L1041 508 L1057 508 L1073.5 508 L1090 508 L1106 508 L1122.5 508 L1138.5 508 L1155 508",
+      "t": "solution (bot, 5.95 s)",
+      "lx": 101.0,
+      "ly": 418.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: The reference run under the ball ends on an empty floor; ours ends with one spike to jump.",
+    "R1 RETAINED · R17-2-1: a giant ball falls from above the room when Nib is a quarter of the way across, lands 1.37 s later and bounces there for ever, every 2.14 s → Giant",
+    "A1 ADDED · A17-2-1: a spike pops out of the floor just past the ball, 40 pt ahead of Nib → Pop",
+    "Fires on the solution run: R1 Giant 1.07 s → A1 Pop 4.57 s",
+    "Par 10 s · bot clear 5.95 s · deaths expected 3–8 · tier D4",
+    "Wrong (must die, suite 19): walk straight to the door",
+    "Wrong (must die, suite 19): run right after the fall, do not jump",
+    "Wrong (must die, suite 19): start too late",
+    "Decision: The spike stands at x 948, not 900: at 900 the jump over it meets the falling side of the ball (probe)",
+    "Decision: The ball falls with 575 pt/s² from just above the room, so it lands 1.37 s after the trigger as measured",
+    "Decision: UNKNOWN: whether the ball ever stops → it bounces for ever; its side pushes, only its underside kills",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l017.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "017·3",
+   "title": "Pistons",
+   "tier": "D5",
+   "line": "R1 seven balls fall and bounce on a 3.005 s clock, in two groups half a period apart; each one is low enough to hit Nib for about 0.15 s · R2 a floor tile slides open right after the last column when Nib is 24 pt before it · A1 a second tile does the same under column 2, inside the row",
+   "stage": 3,
+   "base": {
+    "terrain": [
+     {
+      "x": 431.0,
+      "y": 576.0,
+      "w": 48.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "TileB1",
+      "k": "te1a0b94",
+      "ts": [
+       [
+        431.0,
+        479.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 866.0,
+      "y": 576.0,
+      "w": 48.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Pit",
+      "k": "teb3a3d1",
+      "ts": [
+       [
+        866.0,
+        914.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te57e378",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted643a1",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 0.0,
+      "w": 1200.0,
+      "h": 48.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te6697eb",
+      "ts": [],
+      "bs": [
+       [
+        48.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 48.0,
+      "y": 576.0,
+      "w": 383.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te13edb9",
+      "ts": [
+       [
+        48.0,
+        431.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 479.0,
+      "y": 576.0,
+      "w": 387.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te3fa0b1",
+      "ts": [
+       [
+        479.0,
+        866.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 914.0,
+      "y": 576.0,
+      "w": 334.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teb58fc5",
+      "ts": [
+       [
+        914.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do87de60",
+      "open": false,
+      "x": 1128.0,
+      "y": 576.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "sa0c0723",
+      "r": 47.0,
+      "x": 361.0,
+      "y": 393.0,
+      "n": "Piston1"
+     },
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "sa954417",
+      "r": 47.0,
+      "x": 552.0,
+      "y": 393.0,
+      "n": "Piston2"
+     },
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "sa1b8000",
+      "r": 47.0,
+      "x": 744.0,
+      "y": 393.0,
+      "n": "Piston3"
+     },
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "sa1f7359",
+      "r": 47.0,
+      "x": 935.0,
+      "y": 393.0,
+      "n": "Piston4"
+     },
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "sa395243",
+      "r": 47.0,
+      "x": 455.0,
+      "y": 136.0,
+      "n": "Piston5"
+     },
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "sa520b58",
+      "r": 47.0,
+      "x": 648.0,
+      "y": 136.0,
+      "n": "Piston6"
+     },
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "sa0df2a8",
+      "r": 47.0,
+      "x": 841.0,
+      "y": 136.0,
+      "n": "Piston7"
+     }
+    ],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 167.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 1.97 s (frame 118): fired A1 TileB1",
+     "rm": [
+      "sa0c0723",
+      "sa0df2a8",
+      "sa1b8000",
+      "sa1f7359",
+      "sa395243",
+      "sa520b58",
+      "sa954417",
+      "te1a0b94"
+     ],
+     "add": {
+      "saws": [
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa70b11a",
+        "r": 47.0,
+        "x": 361.0,
+        "y": 221.0,
+        "n": "Piston1"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa48b0ab",
+        "r": 47.0,
+        "x": 552.0,
+        "y": 221.0,
+        "n": "Piston2"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa49f582",
+        "r": 47.0,
+        "x": 744.0,
+        "y": 221.0,
+        "n": "Piston3"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sacf330d",
+        "r": 47.0,
+        "x": 935.0,
+        "y": 221.0,
+        "n": "Piston4"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sac95bc3",
+        "r": 47.0,
+        "x": 455.0,
+        "y": 226.5,
+        "n": "Piston5"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa55bff9",
+        "r": 47.0,
+        "x": 648.0,
+        "y": 226.5,
+        "n": "Piston6"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa1c4888",
+        "r": 47.0,
+        "x": 841.0,
+        "y": 226.5,
+        "n": "Piston7"
+       }
+      ]
+     },
+     "nib": {
+      "p": "fall",
+      "x": 492.5,
+      "y": 539.5
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 4.03 s (frame 242): fired R2 Pit",
+     "rm": [
+      "sa0c0723",
+      "sa0df2a8",
+      "sa1b8000",
+      "sa1f7359",
+      "sa395243",
+      "sa520b58",
+      "sa954417",
+      "te1a0b94",
+      "teb3a3d1"
+     ],
+     "add": {
+      "saws": [
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa04bf41",
+        "r": 47.0,
+        "x": 361.0,
+        "y": 129.0,
+        "n": "Piston1"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa55d12d",
+        "r": 47.0,
+        "x": 552.0,
+        "y": 129.0,
+        "n": "Piston2"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa25d4af",
+        "r": 47.0,
+        "x": 744.0,
+        "y": 129.0,
+        "n": "Piston3"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa453292",
+        "r": 47.0,
+        "x": 935.0,
+        "y": 129.0,
+        "n": "Piston4"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "saef6e94",
+        "r": 47.0,
+        "x": 455.0,
+        "y": 429.0,
+        "n": "Piston5"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sac66a68",
+        "r": 47.0,
+        "x": 648.0,
+        "y": 429.0,
+        "n": "Piston6"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa69458a",
+        "r": 47.0,
+        "x": 841.0,
+        "y": 429.0,
+        "n": "Piston7"
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 932.5,
+      "y": 576.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 401.0,
+      "y": 48.0,
+      "w": 8.0,
+      "h": 528.0,
+      "t": "A1 TileB1"
+     },
+     {
+      "x": 842.0,
+      "y": 48.0,
+      "w": 8.0,
+      "h": 528.0,
+      "t": "R2 Pit"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M167 556 L191.5 556 L207.5 556 L224 556 L240 556 L256.5 556 L272.5 556 L289 556 L305.5 556 L321.5 556 L338 556 L354 556 L370.5 556 L386.5 556 L403 556 L419 531.5 L435.5 508.5 L451.5 497 L468 497.5 L484 509.5 L500.5 532.5 L516.5 556 L533 556 L549.5 556 L565.5 556 L582 556 L598 556 L614.5 556 L630.5 556 L646 556 L664 556 L680.5 556 L696.5 556 L713 556 L729 556 L745.5 556 L761.5 556 L778 556 L794 556 L810.5 556 L826.5 539 L843 513 L859 499 L875.5 496.5 L892 505.5 L908 526 L924.5 556 L940.5 556 L957 556 L973 556 L989.5 556 L1005.5 556 L1022 556 L1038 556 L1054.5 556 L1070.5 556 L1087 556 L1103 556",
+      "t": "solution (bot, 5.10 s)",
+      "lx": 147.0,
+      "ly": 466.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 361.0,
+      "y": 359.0,
+      "t": "R1 Piston1"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: The reference crossing has one pit, after the balls; ours adds one between them, so a jump has to fit the clock.",
+    "R1 RETAINED · R17-3-1: seven balls fall and bounce on a 3.005 s clock, in two groups half a period apart; each one is low enough to hit Nib for about 0.15 s → Piston1, Piston2, Piston3, Piston4, Piston5, Piston6, Piston7",
+    "R2 RETAINED · R17-3-2: a floor tile slides open right after the last column when Nib is 24 pt before it → Pit",
+    "A1 ADDED · A17-3-1: a second tile does the same under column 2, inside the row → TileB1",
+    "Fires on the solution run: A1 TileB1 1.57 s → R2 Pit 3.63 s",
+    "Par 12 s · bot clear 5.10 s · deaths expected 4–10 · tier D5",
+    "Wrong (must die, suite 19): walk straight through",
+    "Wrong (must die, suite 19): walk onto the first tile",
+    "Wrong (must die, suite 19): walk onto the last tile",
+    "Wrong (must die, suite 19): run through without the stop",
+    "Decision: The clock starts when Nib gets control, so it is the same in every life (reference: from the stage start)",
+    "Decision: UNKNOWN: whether the pit closes again → it stays open",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l017.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "017·4",
+   "title": "Three Bouncers",
+   "tier": "D5",
+   "line": "R1 three balls bounce across the room at 107 pt/s and off its walls, through each other; only the alcove at the spawn is too low for them · R2 two spikes pop as Nib gets a quarter of the way: one behind him, one ahead · R3 half way the door jumps up and bounces round the room like the balls; it can be caught at any landing · R4 a spike stood under the door · A1 the door's launch also pops a third spike on the way",
+   "stage": 4,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te57e378",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted643a1",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 480.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "tecec3e5",
+      "ts": [],
+      "bs": [
+       [
+        48.0,
+        96.0
+       ]
+      ]
+     },
+     {
+      "x": 48.0,
+      "y": 528.0,
+      "w": 1200.0,
+      "h": 192.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te572151",
+      "ts": [
+       [
+        48.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do18b5ee",
+      "open": false,
+      "x": 984.0,
+      "y": 528.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "sad42924",
+      "r": 47.0,
+      "x": 170.0,
+      "y": 211.0,
+      "n": "Ball1"
+     },
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "saa2ab27",
+      "r": 47.0,
+      "x": 621.0,
+      "y": 211.0,
+      "n": "Ball2"
+     },
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "sab7ec5b",
+      "r": 47.0,
+      "x": 1101.0,
+      "y": 211.0,
+      "n": "Ball3"
+     }
+    ],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 72.0,
+      "y": 528.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 2.63 s (frame 158): fired R2 PopBack, R2 PopAhead",
+     "rm": [
+      "saa2ab27",
+      "sab7ec5b",
+      "sad42924"
+     ],
+     "add": {
+      "spikes": [
+       {
+        "d": "u",
+        "k": "sp237cd8",
+        "n": 1,
+        "x": 588.0,
+        "y": 513.0,
+        "nm": "PopAhead"
+       },
+       {
+        "d": "u",
+        "k": "spdc20a1",
+        "n": 1,
+        "x": 204.0,
+        "y": 513.0,
+        "nm": "PopBack"
+       }
+      ],
+      "saws": [
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa044832",
+        "r": 47.0,
+        "x": 451.5,
+        "y": 214.0,
+        "n": "Ball1"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa3ee036",
+        "r": 47.0,
+        "x": 902.5,
+        "y": 214.0,
+        "n": "Ball2"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa67d661",
+        "r": 47.0,
+        "x": 1021.0,
+        "y": 214.0,
+        "n": "Ball3"
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 487.0,
+      "y": 528.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 3.78 s (frame 227): fired A1 PopA, R4 PopDoor, R3 DoorBall",
+     "rm": [
+      "do18b5ee",
+      "saa2ab27",
+      "sab7ec5b",
+      "sad42924"
+     ],
+     "add": {
+      "spikes": [
+       {
+        "d": "u",
+        "k": "sp413a60",
+        "n": 1,
+        "x": 788.0,
+        "y": 513.0,
+        "nm": "PopA"
+       },
+       {
+        "d": "u",
+        "k": "sp237cd8",
+        "n": 1,
+        "x": 588.0,
+        "y": 513.0,
+        "nm": "PopAhead"
+       },
+       {
+        "d": "u",
+        "k": "spdc20a1",
+        "n": 1,
+        "x": 204.0,
+        "y": 513.0,
+        "nm": "PopBack"
+       },
+       {
+        "d": "u",
+        "k": "sp7001cd",
+        "n": 1,
+        "x": 972.0,
+        "y": 513.0,
+        "nm": "PopDoor"
+       }
+      ],
+      "doors": [
+       {
+        "fake": false,
+        "k": "do845294",
+        "open": false,
+        "x": 1027.0,
+        "y": 382.0,
+        "n": "Exit"
+       }
+      ],
+      "saws": [
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa8ff821",
+        "r": 47.0,
+        "x": 574.5,
+        "y": 472.5,
+        "n": "Ball1"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sae45289",
+        "r": 47.0,
+        "x": 1025.5,
+        "y": 472.5,
+        "n": "Ball2"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa25b154",
+        "r": 47.0,
+        "x": 898.0,
+        "y": 472.5,
+        "n": "Ball3"
+       }
+      ]
+     },
+     "nib": {
+      "p": "jump",
+      "x": 767.5,
+      "y": 511.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 394.0,
+      "y": 0.0,
+      "w": 8.0,
+      "h": 528.0,
+      "t": "R2 PopBack"
+     },
+     {
+      "x": 394.0,
+      "y": 0.0,
+      "w": 8.0,
+      "h": 528.0,
+      "t": "R2 PopAhead"
+     },
+     {
+      "x": 674.0,
+      "y": 0.0,
+      "w": 8.0,
+      "h": 528.0,
+      "t": "R3 DoorBall"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M72 508 L88.5 508 L104.5 508 L121 508 L137 508 L153.5 508 L169.5 508 L186 508 L202 508 L218.5 508 L234.5 508 L251 508 L267 508 L283.5 508 L299.5 508 L316 508 L332.5 508 L348.5 508 L365 508 L381 508 L397.5 508 L413.5 508 L430 508 L446 508 L462.5 508 L478.5 508 L495 508 L511 508 L527.5 508 L543.5 508 L560 508 L576.5 491 L592.5 465 L609 451 L625 448.5 L641.5 457.5 L657.5 478 L674 508 L690 508 L706.5 508 L722.5 508 L739 508 L755 508 L771.5 483.5 L787.5 460.5 L804 449 L820.5 449.5 L836.5 461.5 L853 484.5 L869 508 L885.5 508 L901.5 508 L918 508 L934 508 L950.5 499 L966.5 470.5 L983 453.5 L999 448 L1015.5 454 L1031.5 471.5 L1048 500.5 L1064.5 508 L1080.5 508 L1097 508 L1113 508 L1129.5 508 L1145.5 508 L1162 508 L1178 508 L1192 508",
+      "t": "solution (bot, 6.15 s)",
+      "lx": 52.0,
+      "ly": 418.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 170.0,
+      "y": 177.0,
+      "t": "R1 Ball1"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: The reference dash has two spikes to jump; ours has three, in the same dash, between the same balls.",
+    "R1 RETAINED · R17-4-1: three balls bounce across the room at 107 pt/s and off its walls, through each other; only the alcove at the spawn is too low for them → Ball1, Ball2, Ball3",
+    "R2 RETAINED · R17-4-2: two spikes pop as Nib gets a quarter of the way: one behind him, one ahead → PopBack, PopAhead",
+    "R3 RETAINED · R17-4-3: half way the door jumps up and bounces round the room like the balls; it can be caught at any landing → DoorBall, Exit",
+    "R4 RETAINED · R17-4-4: a spike stood under the door → PopDoor",
+    "A1 ADDED · A17-4-1: the door's launch also pops a third spike on the way → PopA",
+    "Fires on the solution run: R2 PopBack 2.23 s → R2 PopAhead 2.23 s → A1 PopA 3.38 s → R4 PopDoor 3.38 s → R3 DoorBall 3.38 s",
+    "Par 18 s · bot clear 6.15 s · deaths expected 5–12 · tier D5",
+    "Wrong (must die, suite 19): run from the start",
+    "Wrong (must die, suite 19): jump the first spike and run on",
+    "Wrong (must die, suite 19): run on to where the door stood",
+    "Wrong (must die, suite 19): leave the alcove under a ball",
+    "Decision: The balls start at the top at x 168, 619 and 1099 in every life and pass through each other (video re-check, batch04_unknown_triage.md rows 21, 22; this replaces the first notes)",
+    "Decision: UNKNOWN: catching the door at a later landing → allowed",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l017.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "017·5",
+   "title": "Stepping Balls",
+   "tier": "D5",
+   "line": "R1 five balls bounce over the gap on a 3.07 s clock, neighbours in opposite phase; their tops and sides are solid and carry Nib · R2 the gap has a floor of spikes; the open sides of the room kill · A1 the front 48 pt of the far ledge fall away under the last hop",
+   "stage": 5,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 240.0,
+      "w": 336.0,
+      "h": 480.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tec417ca",
+      "ts": [
+       [
+        -1200.0,
+        336.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 336.0,
+      "y": 622.0,
+      "w": 624.0,
+      "h": 98.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tec88ca1",
+      "ts": [
+       [
+        336.0,
+        960.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1008.0,
+      "y": 240.0,
+      "w": 288.0,
+      "h": 480.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te40914c",
+      "ts": [
+       [
+        1008.0,
+        2496.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 960.0,
+      "y": 240.0,
+      "w": 48.0,
+      "h": 382.0,
+      "top": true,
+      "bot": false,
+      "n": "Lip",
+      "k": "te633c42",
+      "ts": [
+       [
+        960.0,
+        1008.0
+       ]
+      ],
+      "bs": [
+       [
+        960.0,
+        1008.0
+       ]
+      ]
+     }
+    ],
+    "spikes": [
+     {
+      "d": "u",
+      "k": "sp78f47a",
+      "n": 26,
+      "x": 336.0,
+      "y": 607.0,
+      "nm": "Floor"
+     }
+    ],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "dobd0fd8",
+      "open": false,
+      "x": 1080.0,
+      "y": 240.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "saa3c995",
+      "r": 47.0,
+      "x": 421.0,
+      "y": 148.0,
+      "n": "A1"
+     },
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "sa15a90c",
+      "r": 47.0,
+      "x": 541.0,
+      "y": 547.0,
+      "n": "B1"
+     },
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "saf8fca8",
+      "r": 47.0,
+      "x": 661.0,
+      "y": 148.0,
+      "n": "A2"
+     },
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "sa59b84c",
+      "r": 47.0,
+      "x": 781.0,
+      "y": 547.0,
+      "n": "B2"
+     },
+     {
+      "b": false,
+      "ball": true,
+      "cog": false,
+      "k": "sab82842",
+      "r": 47.0,
+      "x": 901.0,
+      "y": 148.0,
+      "n": "A3"
+     }
+    ],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 167.0,
+      "y": 240.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 5.00 s (frame 300): no new trap",
+     "rm": [
+      "sa15a90c",
+      "sa59b84c",
+      "saa3c995",
+      "sab82842",
+      "saf8fca8"
+     ],
+     "add": {
+      "saws": [
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa310e7c",
+        "r": 47.0,
+        "x": 421.0,
+        "y": 366.5,
+        "n": "A1"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa9fc0df",
+        "r": 47.0,
+        "x": 541.0,
+        "y": 177.5,
+        "n": "B1"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa13792c",
+        "r": 47.0,
+        "x": 661.0,
+        "y": 366.5,
+        "n": "A2"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa11b061",
+        "r": 47.0,
+        "x": 781.0,
+        "y": 177.5,
+        "n": "B2"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "saac0625",
+        "r": 47.0,
+        "x": 901.0,
+        "y": 366.5,
+        "n": "A3"
+       }
+      ]
+     },
+     "nib": {
+      "p": "fall",
+      "x": 637.5,
+      "y": 86.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 9.70 s (frame 582): fired A1 Lip",
+     "rm": [
+      "sa15a90c",
+      "sa59b84c",
+      "saa3c995",
+      "sab82842",
+      "saf8fca8",
+      "te633c42"
+     ],
+     "add": {
+      "saws": [
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa4103c9",
+        "r": 47.0,
+        "x": 421.0,
+        "y": 192.5,
+        "n": "A1"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sac0b01c",
+        "r": 47.0,
+        "x": 541.0,
+        "y": 331.0,
+        "n": "B1"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sa7c79a7",
+        "r": 47.0,
+        "x": 661.0,
+        "y": 192.5,
+        "n": "A2"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "sae3a382",
+        "r": 47.0,
+        "x": 781.0,
+        "y": 331.0,
+        "n": "B2"
+       },
+       {
+        "b": false,
+        "ball": true,
+        "cog": false,
+        "k": "saffbbf2",
+        "r": 47.0,
+        "x": 901.0,
+        "y": 192.5,
+        "n": "A3"
+       }
+      ]
+     },
+     "nib": {
+      "p": "fall",
+      "x": 1018.5,
+      "y": 142.5
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 925.0,
+      "y": 0.0,
+      "w": 8.0,
+      "h": 230.0,
+      "t": "A1 Lip"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M183.5 220 L199.5 220 L216 220 L232 220 L248.5 220 L264.5 220 L281 220 L297 220 L313.5 220 L325 220 L338.5 203 L355 177 L371 163 L387.5 160.5 L404 169.5 L415.5 190 L417 222 L417 261.5 L417 301.5 L417 341.5 L417 381.5 L417 353.5 L417 325 L417 298.5 L417 273.5 L417 250 L417 228 L417 207.5 L417 188.5 L417 171 L417 155.5 L417 141 L417 128 L417 117 L417 107 L417 92.5 L417 82 L437 49.5 L453.5 30 L469.5 21.5 L486 25 L502.5 39.5 L518.5 66 L532.5 103.5 L535.5 143.5 L535.5 183.5 L535.5 212.5 L535.5 189 L535.5 171.5 L535.5 155.5 L535.5 141.5 L535.5 128.5 L535.5 117 L535.5 99.5 L535.5 87.5 L540 81 L556 49.5 L572.5 29.5 L588.5 21.5 L605 24.5 L621 39.5 L637.5 66 L651.5 103 L654.5 143 L654.5 183 L654.5 213 L654.5 189.5 L654.5 172 L654.5 156 L654.5 141.5 L654.5 129 L654.5 117.5 L654.5 107.5 L654.5 93 L654.5 82 L675 49.5 L691 29.5 L707.5 21.5 L723.5 24.5 L740 39.5 L756 65.5 L770 103 L773.5 143 L773.5 183 L773.5 213.5 L773.5 190 L773.5 172.5 L773.5 156.5 L773.5 142 L773.5 129 L773.5 117.5 L773.5 99.5 L773.5 87.5 L777.5 81 L793.5 49.5 L810 29.5 L826.5 21 L842.5 24.5 L859 39 L875 65.5 L889 102.5 L892 142.5 L892 182.5 L892 214 L892 190.5 L892 173 L892 157 L892 142.5 L892 129.5 L892 118 L892 108 L892 93 L892 82 L912.5 49.5 L929 29.5 L945 21 L961.5 24.5 L977.5 39 L994 65 L1010 102.5 L1026.5 142.5 L1042.5 182.5 L1059 220",
+      "t": "solution (bot, 10.22 s)",
+      "lx": 147.0,
+      "ly": 130.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 421.0,
+      "y": 114.0,
+      "t": "R1 A1"
+     },
+     {
+      "x": 336.0,
+      "y": 573.0,
+      "t": "R2 Floor"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: In the reference the last hop may land anywhere on the far ledge; ours must be a full one.",
+    "R1 RETAINED · R17-5-1: five balls bounce over the gap on a 3.07 s clock, neighbours in opposite phase; their tops and sides are solid and carry Nib → A1, B1, A2, B2, A3",
+    "R2 RETAINED · The gap has a floor of spikes; the open sides of the room kill → Floor, @stage.open_sides",
+    "A1 ADDED · A17-5-1: the front 48 pt of the far ledge fall away under the last hop → Lip",
+    "Fires on the solution run: A1 Lip 9.30 s",
+    "Par 20 s · bot clear 10.22 s · deaths expected 5–12 · tier D5",
+    "Wrong (must die, suite 19): walk off the ledge",
+    "Wrong (must die, suite 19): jump off the ledge at once",
+    "Wrong (must die, suite 19): a short last hop",
+    "Wrong (must die, suite 19): stay on the first ball and walk off",
+    "Decision: A jump press counts all the way up on a rising ball (Player.hold_footing): the engine's floor snap loses a ball that rises faster than it, and the press would be lost",
+    "Decision: UNKNOWN: the screen edges → they kill, as in 016·5; a ball that rises into Nib lifts him, it does not kill",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l017.py: edit the spec (or its \"views\"), never this card."
+   ]
+  }
+ ]
+}

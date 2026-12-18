@@ -43,10 +43,9 @@ A report is a `.md` file written directly in the local repository, never an Arti
 
 - Phase 4.3 Batch 03 (Level 011–015) **closed 2026-12-18**: owner approved G14 and the closeout, `main` `db75614`,
   tag `phase-4.3-complete` ([PHASE_4_3_CLOSEOUT_REPORT.md](docs/PHASE_4_3_CLOSEOUT_REPORT.md)). Level 001–015 frozen.
-- Phase 4.4 Batch 04 (Level 016–020, completes World 01) on `feat/world-01-batch-04`: **Research Gate report submitted
-  2026-12-18, waiting for the owner** ([BATCH_04_RESEARCH_REPORT.md](docs/BATCH_04_RESEARCH_REPORT.md), decisions
-  D1–D7). All 25 reference stages cleared: L16–L19 by Claude (bot, owner's instruction), L20 by the owner (passive
-  recording). No gameplay before the owner approves the Research Gate and the Design Gate. Phase 6 store debt:
-  W01-027 … W01-030. Read `docs/HANDOFF_BATCH_04.md` first, then `docs/SESSION_CONTINUITY_NOTES.md`,
-  `docs/BATCH_04.md`. 69 UNKNOWNs open (report §8). Captures: `~/qaplay-runs/transfer/batch04_research_2026-12-18.tar`
+- Phase 4.4 Batch 04 (Level 016–020, completes World 01) on `feat/world-01-batch-04`: **Design Gate ready 2026-12-18,
+  G14 waits for the owner** ([BATCH_04_DESIGN_GATE_REPORT.md](docs/BATCH_04_DESIGN_GATE_REPORT.md); D1–D7 decided). 25 / 25
+  stages are playable drafts, board 71 drawn (`.pen` needs the owner's Cmd+S). Not merged to `main`; Level 021 not
+  started; no OPPO pass yet. Phase 6 store debt: W01-027 … W01-030. Read `docs/HANDOFF_BATCH_04.md` first, then
+  `docs/SESSION_CONTINUITY_NOTES.md`, `docs/BATCH_04.md`. Captures: `~/qaplay-runs/transfer/batch04_research_2026-12-18.tar`
   (+ `.sha256`), moved by hand only. Reply to the owner in Vietnamese.

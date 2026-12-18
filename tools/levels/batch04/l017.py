@@ -153,6 +153,7 @@ STAGES = [
             "naive_dies": True, "solution": S2_WAIT + ["wait 84", "dir r", "to 912", "jump 30", "clear 200"],
         },
         "name": "Wrecking Ball",
+        "views": {"frames": [125, 298]},
         "map": [
             ("R1", "R17-2-1: a giant ball falls from above the room when Nib is a quarter of the way across, lands 1.37 s "
                    "later and bounces there for ever, every 2.14 s", ["Giant"], "RETAINED"),
@@ -272,6 +273,7 @@ STAGES = [
             "naive_dies": True, "solution": S5_A1 + S5_RIDE + ["dir r", "jump 30", "clear 160"],
         },
         "name": "Stepping Balls",
+        "views": {"frames": [300, 582]},
         "map": [
             ("R1", "R17-5-1: five balls bounce over the gap on a 3.07 s clock, neighbours in opposite phase; their tops and "
                    "sides are solid and carry Nib", ["A1", "B1", "A2", "B2", "A3"], "RETAINED"),

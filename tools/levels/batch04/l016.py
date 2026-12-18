@@ -211,6 +211,7 @@ STAGES = [
             "solution": S1_TO_STAMP + ["to 1138", "dir l", "to 172", "jump 30", "to 76", "clear 60"],
         },
         "name": "Two Pockets",
+        "views": {"frames": [215, 1375]},
         "map": [
             ("R1", "R16-1-1: saw A grows out of the left wall once Nib is a third of the way in, rolls after him at "
                    "270 pt/s, parks at x 745 and sinks the moment saw B rolls", ["SawA"], "RETAINED"),

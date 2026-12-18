@@ -1,0 +1,80 @@
+# Batch 04 (Level 016–020): difficulty probe (2026-12-18)
+
+Report only, before any play by hand. **A bot that knows the solution shows that a stage can be cleared, not how hard it
+is.** The numbers show where a stage has little room for error, so that the owner knows where to look first. Tools,
+method and limits are those of [BATCH_03_DIFFICULTY.md](BATCH_03_DIFFICULTY.md). Final tiers wait for the Manual QA (D6).
+
+## Numbers per stage
+
+- **Window**: narrowest take-off window in frames (suite 19); "–" = no measured take-off.
+- **Late press / slow reaction**: solution actions that still clear when one action comes late.
+- **Stops that kill**: standing still for 2 s after a step.
+- **Hold-run**: holding the direction after a step.
+
+| Stage | Tier | Window (f) | Late press 2 f · 5 f | Slow reaction 100 · 200 · 300 ms | Stops that kill | Hold-run: died / blocked | Wrong routes (none clears) | Bot clear (s) |
+|---|---|---|---|---|---|---|---|---|
+| 016·1 | D5 | 14 | 12/12 · 12/12 | 12/12 · 11/12 · 11/12 | 2 / 6 | 4 / 2 | 4 | 23.55 |
+| 016·2 | D5 | 6 | 12/13 · 12/13 | 11/13 · 10/13 · 8/13 | 2 / 10 | 9 / 1 | 6 | 11.6 |
+| 016·3 | D5 | 7 | 18/18 · 10/18 | 10/18 · 9/18 · 7/18 | 3 / 10 | 7 / 3 | 6 | 13.0 |
+| 016·4 | D5 | 6 | 39/41 · 37/41 | 35/41 · 31/41 · 30/41 | 18 / 22 | 21 / 1 | 6 | 26.2 |
+| 016·5 | D5 | 11 | 5/5 · 5/5 | 5/5 · 4/5 · 4/5 | 1 / 2 | 2 / 0 | 5 | 25.28 |
+| 017·1 | D4 | – | 5/5 · 5/5 | 5/5 · 5/5 · 5/5 | 0 / 1 | 0 / 1 | 3 | 10.12 |
+| 017·2 | D4 | 8 | 6/6 · 5/6 | 5/6 · 3/6 · 3/6 | 1 / 3 | 3 / 0 | 3 | 5.95 |
+| 017·3 | D5 | 14 | 8/8 · 8/8 | 8/8 · 7/8 · 4/8 | 1 / 2 | 2 / 0 | 4 | 5.1 |
+| 017·4 | D5 | 12 | 9/9 · 6/9 | 5/9 · 5/9 · 3/9 | 2 / 2 | 2 / 0 | 4 | 6.15 |
+| 017·5 | D5 | – | 20/20 · 20/20 | 19/20 · 17/20 · 9/20 | 3 / 3 | 3 / 0 | 4 | 10.2 |
+| 018·1 | D4 | – | 9/9 · 9/9 | 8/9 · 5/9 · 5/9 | 2 / 4 | 4 / 0 | 3 | 5.37 |
+| 018·2 | D5 | 14 | 12/12 · 12/12 | 12/12 · 10/12 · 8/12 | 2 / 7 | 7 / 0 | 4 | 7.97 |
+| 018·3 | D5 | 8 | 36/36 · 33/36 | 31/36 · 28/36 · 26/36 | 7 / 20 | 13 / 5 | 3 | 11.83 |
+| 018·4 | D5 | 15 | 25/25 · 25/25 | 25/25 · 19/25 · 18/25 | 4 / 16 | 16 / 0 | 3 | 10.2 |
+| 018·5 | D5 | – | 23/23 · 23/23 | 23/23 · 22/23 · 21/23 | 0 / 7 | 1 / 6 | 2 | 17.35 |
+| 019·1 | D4 | – | 6/6 · 6/6 | 6/6 · 6/6 · 6/6 | 1 / 3 | 3 / 0 | 3 | 11.15 |
+| 019·2 | D5 | 11 | 15/15 · 15/15 | 14/15 · 13/15 · 11/15 | 2 / 6 | 6 / 0 | 3 | 9.8 |
+| 019·3 | D5 | 11 | 37/37 · 37/37 | 37/37 · 21/37 · 17/37 | 9 / 19 | 19 / 0 | 4 | 9.87 |
+| 019·4 | D5 | 16 | 14/14 · 14/14 | 14/14 · 10/14 · 10/14 | 1 / 3 | 3 / 0 | 5 | 15.85 |
+| 019·5 | D5 | – | 12/12 · 12/12 | 11/12 · 11/12 · 11/12 | 1 / 3 | 2 / 1 | 5 | 25.57 |
+| 020·1 | D5 | – | 6/6 · 6/6 | 6/6 · 5/6 · 5/6 | 2 / 3 | 2 / 1 | 4 | 4.0 |
+| 020·2 | D5 | 14 | 7/7 · 7/7 | 7/7 · 7/7 · 6/7 | 2 / 4 | 4 / 0 | 4 | 5.03 |
+| 020·3 | D5 | 8 | 8/8 · 7/8 | 7/8 · 7/8 · 6/8 | 2 / 6 | 6 / 0 | 5 | 23.23 |
+| 020·4 | D5 | – | 10/10 · 10/10 | 10/10 · 10/10 · 10/10 | 0 / 4 | 3 / 1 | 2 | 9.37 |
+| 020·5 | D5 | 11 | 22/22 · 19/22 | 18/22 · 9/22 · 7/22 | 7 / 10 | 10 / 0 | 5 | 20.05 |
+
+## Reading
+
+TOO EASY or TOO STRICT is not given on bot data alone; a lean is stated instead. Every stage still needs a play by hand.
+
+| Stage | Lean | Why |
+|---|---|---|
+| 016·2 | strict | 6 f take-off window, exactly the D5 floor |
+| 016·3 | **strict** | 10 of 18 actions survive a press 5 f late; 7 f window; 4 steps where a pause spoils the cycle |
+| 016·4 | strict | 6 f window; 41 actions; 18 of 22 stops kill; 26 s per try |
+| 017·4 | strict | 6 of 9 actions survive a press 5 f late; 3 of 9 a reaction 300 ms late |
+| 020·5 | **strict** | 9 of 22 actions survive a reaction 200 ms late; 7 of 10 stops kill; 20 s per try |
+| 017·1 | easy (D4) | 5 of 5 actions survive 300 ms; no stop kills |
+| 019·1 | easy (D4) | 6 of 6 actions survive 300 ms; the trap is in the reading |
+| 020·4 | **easy for a D5** | 10 of 10 actions survive 300 ms; no stop kills; once the flips are known only the niche cycle is left |
+| 018·5 | reading, not execution | 21 of 23 actions survive 300 ms; the pressure is the saw wall behind |
+| 019·5 | reading, not execution | 11 of 12 actions survive 300 ms; 26 s per try |
+| others | balanced on data | windows 8–16 f, most actions survive 5 f late |
+
+Against Batch 03: no window under its tier floor (D4 7 f, D5 6 f). The two 6 f windows are the narrowest of World 01's
+last two batches (Batch 03: 7 f).
+
+## Bypass and softlock
+
+| Finding | Result |
+|---|---|
+| 018·3: the last jump is not needed (2 findings) | Nib can walk off the bar and drop to the door ledge. He has met R1–R3 and A1 by then, so it is accepted |
+| 016·2 step 18, 018·3 steps 16 and 38 | Nib waits 2 s, then clears with an adapted route (7 / 7, 6 / 6 and 4 / 7 variants): the bot script loses its timing, no softlock |
+| 018·2 step 14, 020·3, 020·5 | Same, cleared by hand earlier the same day |
+| 016·3 (4 steps) | The pad or the stamp goes on without Nib. He can drop into the chasm at once: a dead end, not a softlock |
+| Every other stage | No stuck step, no bypass |
+
+## Re-run
+
+```
+for L in 16 17 18 19 20; do
+  godot --headless --path . res://tools/levels/tolerance_probe.tscn --fixed-fps 60 -- --level=$L --out=$PWD/tests/output/tolerance/l0$L.json
+  godot --headless --path . res://tools/levels/feasibility_probe.tscn --fixed-fps 60 -- --level=$L --out=$PWD/tests/output/feas/l0$L.json
+done
+```

@@ -1,0 +1,3438 @@
+{
+ "level": 18,
+ "generated_by": "tools/levels/pencil_export.py",
+ "cards": [
+  {
+   "id": "018·1",
+   "title": "Two Plugs",
+   "tier": "D4",
+   "line": "R1 the foot of pillar 1 slides with Nib, falls into the first pit and settles against its far side: 48 pt stay open · R2 pillar 2 and the second pit do the same · R3 the floor before pit 2 sinks onto teeth 0.1 s after Nib stops on it · A1 the floor before pit 1 sinks too, a little later",
+   "stage": 1,
+   "base": {
+    "terrain": [
+     {
+      "x": 336.0,
+      "y": 336.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Sink1",
+      "k": "te136ec8",
+      "ts": [
+       [
+        336.0,
+        432.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 768.0,
+      "y": 336.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Sink2",
+      "k": "te6d726b",
+      "ts": [
+       [
+        816.0,
+        864.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te57e378",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted643a1",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 192.0,
+      "y": 240.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teb6e478",
+      "ts": [
+       [
+        192.0,
+        288.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 720.0,
+      "y": 240.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tefbacd8",
+      "ts": [
+       [
+        720.0,
+        816.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 336.0,
+      "w": 288.0,
+      "h": 384.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te3da2f0",
+      "ts": [
+       [
+        48.0,
+        192.0
+       ],
+       [
+        288.0,
+        336.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 336.0,
+      "y": 384.0,
+      "w": 96.0,
+      "h": 336.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tec52534",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 432.0,
+      "y": 384.0,
+      "w": 144.0,
+      "h": 336.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teff6753",
+      "ts": [
+       [
+        432.0,
+        576.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 576.0,
+      "y": 336.0,
+      "w": 192.0,
+      "h": 384.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tebd258a",
+      "ts": [
+       [
+        576.0,
+        720.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 768.0,
+      "y": 384.0,
+      "w": 96.0,
+      "h": 336.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te7720f8",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 864.0,
+      "y": 384.0,
+      "w": 144.0,
+      "h": 336.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te65d377",
+      "ts": [
+       [
+        864.0,
+        1008.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1008.0,
+      "y": 336.0,
+      "w": 240.0,
+      "h": 384.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te2c8b75",
+      "ts": [
+       [
+        1008.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 192.0,
+      "y": 288.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Foot1",
+      "k": "teb9d765",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 720.0,
+      "y": 288.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Foot2",
+      "k": "teed4330",
+      "ts": [],
+      "bs": []
+     }
+    ],
+    "spikes": [
+     {
+      "d": "u",
+      "k": "sp7544f0",
+      "n": 6,
+      "x": 432.0,
+      "y": 369.0,
+      "nm": "Pit1"
+     },
+     {
+      "d": "u",
+      "k": "spbffd5a",
+      "n": 6,
+      "x": 864.0,
+      "y": 369.0,
+      "nm": "Pit2"
+     }
+    ],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do30848c",
+      "open": false,
+      "x": 1176.0,
+      "y": 336.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 96.0,
+      "y": 336.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 2.30 s (frame 138): fired R1 Foot1, A1 Sink1, A1 Sink1Teeth",
+     "rm": [
+      "sp7544f0",
+      "te136ec8",
+      "te3da2f0",
+      "teb6e478",
+      "teb9d765",
+      "tec52534"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 336.0,
+        "y": 361.1,
+        "w": 96.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Sink1",
+        "k": "tea313cf",
+        "ts": [
+         [
+          336.0,
+          432.0
+         ]
+        ],
+        "bs": [
+         [
+          336.0,
+          432.0
+         ]
+        ]
+       },
+       {
+        "x": 192.0,
+        "y": 240.0,
+        "w": 96.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te9adca0",
+        "ts": [
+         [
+          192.0,
+          288.0
+         ]
+        ],
+        "bs": [
+         [
+          192.0,
+          288.0
+         ]
+        ]
+       },
+       {
+        "x": 48.0,
+        "y": 336.0,
+        "w": 288.0,
+        "h": 384.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te174981",
+        "ts": [
+         [
+          48.0,
+          336.0
+         ]
+        ],
+        "bs": []
+       },
+       {
+        "x": 336.0,
+        "y": 384.0,
+        "w": 96.0,
+        "h": 336.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te1d9620",
+        "ts": [
+         [
+          336.0,
+          432.0
+         ]
+        ],
+        "bs": []
+       },
+       {
+        "x": 480.0,
+        "y": 336.0,
+        "w": 96.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Foot1",
+        "k": "teef3e33",
+        "ts": [
+         [
+          480.0,
+          576.0
+         ]
+        ],
+        "bs": [
+         [
+          480.0,
+          576.0
+         ]
+        ]
+       }
+      ],
+      "spikes": [
+       {
+        "d": "u",
+        "k": "spf7eb57",
+        "n": 2,
+        "x": 432.0,
+        "y": 369.0,
+        "nm": "Pit1"
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 561.5,
+      "y": 336.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 3.90 s (frame 234): fired R2 Foot2, R3 Sink2, R3 Sink2Teeth",
+     "rm": [
+      "sp7544f0",
+      "spbffd5a",
+      "te136ec8",
+      "te3da2f0",
+      "te6d726b",
+      "te7720f8",
+      "teb6e478",
+      "teb9d765",
+      "tebd258a",
+      "tec52534",
+      "teed4330",
+      "tefbacd8"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 336.0,
+        "y": 376.0,
+        "w": 96.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Sink1",
+        "k": "te927b23",
+        "ts": [
+         [
+          336.0,
+          432.0
+         ]
+        ],
+        "bs": [
+         [
+          336.0,
+          432.0
+         ]
+        ]
+       },
+       {
+        "x": 768.0,
+        "y": 348.2,
+        "w": 96.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Sink2",
+        "k": "te801422",
+        "ts": [
+         [
+          768.0,
+          864.0
+         ]
+        ],
+        "bs": [
+         [
+          768.0,
+          864.0
+         ]
+        ]
+       },
+       {
+        "x": 192.0,
+        "y": 240.0,
+        "w": 96.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te9adca0",
+        "ts": [
+         [
+          192.0,
+          288.0
+         ]
+        ],
+        "bs": [
+         [
+          192.0,
+          288.0
+         ]
+        ]
+       },
+       {
+        "x": 720.0,
+        "y": 240.0,
+        "w": 96.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te4fe7d4",
+        "ts": [
+         [
+          720.0,
+          816.0
+         ]
+        ],
+        "bs": [
+         [
+          720.0,
+          816.0
+         ]
+        ]
+       },
+       {
+        "x": 48.0,
+        "y": 336.0,
+        "w": 288.0,
+        "h": 384.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te174981",
+        "ts": [
+         [
+          48.0,
+          336.0
+         ]
+        ],
+        "bs": []
+       },
+       {
+        "x": 336.0,
+        "y": 384.0,
+        "w": 96.0,
+        "h": 336.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te1d9620",
+        "ts": [
+         [
+          336.0,
+          432.0
+         ]
+        ],
+        "bs": []
+       },
+       {
+        "x": 576.0,
+        "y": 336.0,
+        "w": 192.0,
+        "h": 384.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "tec186e8",
+        "ts": [
+         [
+          576.0,
+          768.0
+         ]
+        ],
+        "bs": []
+       },
+       {
+        "x": 768.0,
+        "y": 384.0,
+        "w": 96.0,
+        "h": 336.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te187ced",
+        "ts": [
+         [
+          768.0,
+          864.0
+         ]
+        ],
+        "bs": []
+       },
+       {
+        "x": 480.0,
+        "y": 336.0,
+        "w": 96.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Foot1",
+        "k": "teef3e33",
+        "ts": [
+         [
+          480.0,
+          576.0
+         ]
+        ],
+        "bs": [
+         [
+          480.0,
+          576.0
+         ]
+        ]
+       },
+       {
+        "x": 912.0,
+        "y": 336.0,
+        "w": 96.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Foot2",
+        "k": "tebfa163",
+        "ts": [
+         [
+          912.0,
+          1008.0
+         ]
+        ],
+        "bs": [
+         [
+          912.0,
+          1008.0
+         ]
+        ]
+       }
+      ],
+      "spikes": [
+       {
+        "d": "u",
+        "k": "spf7eb57",
+        "n": 2,
+        "x": 432.0,
+        "y": 369.0,
+        "nm": "Pit1"
+       },
+       {
+        "d": "u",
+        "k": "sp648389",
+        "n": 2,
+        "x": 864.0,
+        "y": 369.0,
+        "nm": "Pit2"
+       },
+       {
+        "d": "u",
+        "k": "spd2db3f",
+        "n": 4,
+        "x": 336.0,
+        "y": 369.0,
+        "nm": "Sink1Teeth"
+       }
+      ]
+     },
+     "nib": {
+      "p": "jump",
+      "x": 882.0,
+      "y": 300.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 336.0,
+      "y": 280.0,
+      "w": 96.0,
+      "h": 56.0,
+      "t": "A1 Sink1"
+     },
+     {
+      "x": 768.0,
+      "y": 280.0,
+      "w": 96.0,
+      "h": 56.0,
+      "t": "R3 Sink2"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M112.5 316 L128.5 316 L145 316 L161 316 L177.5 316 L192 316 L208.5 316 L224.5 316 L241 316 L257.5 316 L273.5 316 L290 316 L306 316 L322.5 316 L338.5 316 L355 316 L371 316 L387.5 316 L403.5 316 L419 316 L439.5 287.5 L456 270.5 L472 265 L488.5 271 L504.5 288.5 L521 316 L537 316 L553.5 316 L569.5 316 L586 316 L602 316 L618.5 316 L634.5 316 L651 316 L667 316 L683.5 316 L700 316 L716 316 L732.5 316 L748.5 316 L765 316 L781 316 L797.5 316 L813.5 316 L830 316 L846 316 L857.5 314 L874 288.5 L890 274.5 L906.5 271.5 L922.5 280.5 L939 301 L955 316 L971.5 316 L988 316 L1004 316 L1020.5 316 L1036.5 316 L1053 316 L1069 316 L1085.5 316 L1101.5 316 L1118 316 L1134 316 L1150.5 316",
+      "t": "solution (bot, 5.37 s)",
+      "lx": 76.0,
+      "ly": 226.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 192.0,
+      "y": 254.0,
+      "t": "R1 Foot1"
+     },
+     {
+      "x": 720.0,
+      "y": 254.0,
+      "t": "R2 Foot2"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: The reference lets Nib wait before the first pit; ours makes both stops short ones.",
+    "R1 RETAINED · R18-1-1: the foot of pillar 1 slides with Nib, falls into the first pit and settles against its far side: 48 pt stay open → Foot1, Pit1",
+    "R2 RETAINED · R18-1-2: pillar 2 and the second pit do the same → Foot2, Pit2",
+    "R3 RETAINED · R18-1-3: the floor before pit 2 sinks onto teeth 0.1 s after Nib stops on it → Sink2, Sink2Teeth",
+    "A1 ADDED · A18-1-1: the floor before pit 1 sinks too, a little later → Sink1, Sink1Teeth",
+    "Fires on the solution run: R1 Foot1 0.33 s → A1 Sink1 1.35 s → A1 Sink1Teeth 1.90 s → R2 Foot2 2.88 s → R3 Sink2 3.50 s → R3 Sink2Teeth 3.80 s",
+    "Par 10 s · bot clear 5.37 s · deaths expected 3–8 · tier D4",
+    "Wrong (must die, suite 19): keep pushing",
+    "Wrong (must die, suite 19): rest before the first hop",
+    "Wrong (must die, suite 19): rest before the second hop",
+    "Decision: The sinking floor goes down at 43 pt/s onto teeth (video re-check, batch04_unknown_triage.md row 26)",
+    "Decision: UNKNOWN: pushing a foot to the left → not possible here (push_dir 1)",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l018.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "018·2",
+   "title": "Push Back",
+   "tier": "D5",
+   "line": "R1 pushed the first time, the bump meets a stopper that shoves it and Nib back, while a slot opens behind him for about a second · R2 on top of the bump Nib rides the shove safely · R3 on the second push a block rises behind Nib and runs right at 300 pt/s · A1 as Nib lands on the overhanging bump, a 36 pt stopper rises on the edge of the door pillar",
+   "stage": 2,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te57e378",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted643a1",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 336.0,
+      "w": 336.0,
+      "h": 240.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te357d1a",
+      "ts": [
+       [
+        48.0,
+        360.0
+       ]
+      ],
+      "bs": [
+       [
+        48.0,
+        384.0
+       ]
+      ]
+     },
+     {
+      "x": 432.0,
+      "y": 336.0,
+      "w": 528.0,
+      "h": 240.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tecbb858",
+      "ts": [
+       [
+        504.0,
+        960.0
+       ]
+      ],
+      "bs": [
+       [
+        432.0,
+        960.0
+       ]
+      ]
+     },
+     {
+      "x": 1104.0,
+      "y": 288.0,
+      "w": 144.0,
+      "h": 288.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te3d077c",
+      "ts": [
+       [
+        1104.0,
+        1248.0
+       ]
+      ],
+      "bs": [
+       [
+        1104.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 360.0,
+      "y": 288.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Bump",
+      "k": "tec7884a",
+      "ts": [
+       [
+        360.0,
+        504.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 384.0,
+      "y": 336.0,
+      "w": 48.0,
+      "h": 240.0,
+      "top": true,
+      "bot": false,
+      "n": "Slot",
+      "k": "te4f6cf1",
+      "ts": [],
+      "bs": [
+       [
+        384.0,
+        432.0
+       ]
+      ]
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "dod3f2ad",
+      "open": false,
+      "x": 1200.0,
+      "y": 288.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 96.0,
+      "y": 336.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 1.95 s (frame 117): fired R1/R2 Bump, R1 Stopper",
+     "rm": [
+      "te357d1a",
+      "te4f6cf1",
+      "tec7884a",
+      "tecbb858"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 635.0,
+        "y": 288.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Stopper",
+        "k": "teca84ee",
+        "ts": [
+         [
+          635.0,
+          683.0
+         ]
+        ],
+        "bs": [
+         [
+          635.0,
+          683.0
+         ]
+        ]
+       },
+       {
+        "x": 48.0,
+        "y": 336.0,
+        "w": 336.0,
+        "h": 240.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te77702e",
+        "ts": [
+         [
+          48.0,
+          384.0
+         ]
+        ],
+        "bs": [
+         [
+          48.0,
+          384.0
+         ]
+        ]
+       },
+       {
+        "x": 432.0,
+        "y": 336.0,
+        "w": 528.0,
+        "h": 240.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te798b0b",
+        "ts": [
+         [
+          432.0,
+          960.0
+         ]
+        ],
+        "bs": [
+         [
+          432.0,
+          960.0
+         ]
+        ]
+       },
+       {
+        "x": 470.0,
+        "y": 288.0,
+        "w": 144.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Bump",
+        "k": "te08d039",
+        "ts": [
+         [
+          470.0,
+          614.0
+         ]
+        ],
+        "bs": [
+         [
+          470.0,
+          614.0
+         ]
+        ]
+       },
+       {
+        "x": 384.0,
+        "y": 336.0,
+        "w": 48.0,
+        "h": 240.0,
+        "top": true,
+        "bot": false,
+        "n": "Slot",
+        "k": "tefdc7aa",
+        "ts": [
+         [
+          384.0,
+          432.0
+         ]
+        ],
+        "bs": [
+         [
+          384.0,
+          432.0
+         ]
+        ]
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 551.0,
+      "y": 288.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 6.98 s (frame 419): fired R1 Slot, R3 Chaser, A1 PillarStop",
+     "rm": [
+      "te357d1a",
+      "te4f6cf1",
+      "tec7884a",
+      "tecbb858"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 968.3,
+        "y": 378.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Chaser",
+        "k": "te67914e",
+        "ts": [
+         [
+          968.333312988281,
+          1016.33331298828
+         ]
+        ],
+        "bs": [
+         [
+          968.333312988281,
+          1016.33331298828
+         ]
+        ]
+       },
+       {
+        "x": 1104.0,
+        "y": 252.0,
+        "w": 48.0,
+        "h": 36.0,
+        "top": true,
+        "bot": false,
+        "n": "PillarStop",
+        "k": "ted2aab1",
+        "ts": [
+         [
+          1104.0,
+          1152.0
+         ]
+        ],
+        "bs": [
+         [
+          1104.0,
+          1152.0
+         ]
+        ]
+       },
+       {
+        "x": 48.0,
+        "y": 336.0,
+        "w": 336.0,
+        "h": 240.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te77702e",
+        "ts": [
+         [
+          48.0,
+          384.0
+         ]
+        ],
+        "bs": [
+         [
+          48.0,
+          384.0
+         ]
+        ]
+       },
+       {
+        "x": 432.0,
+        "y": 336.0,
+        "w": 528.0,
+        "h": 240.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te798b0b",
+        "ts": [
+         [
+          432.0,
+          960.0
+         ]
+        ],
+        "bs": [
+         [
+          432.0,
+          960.0
+         ]
+        ]
+       },
+       {
+        "x": 924.3,
+        "y": 288.0,
+        "w": 144.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Bump",
+        "k": "te3a3d1c",
+        "ts": [
+         [
+          924.272827148438,
+          1068.27282714844
+         ]
+        ],
+        "bs": [
+         [
+          924.272827148438,
+          1068.27282714844
+         ]
+        ]
+       },
+       {
+        "x": 384.0,
+        "y": 336.0,
+        "w": 48.0,
+        "h": 240.0,
+        "top": true,
+        "bot": false,
+        "n": "Slot",
+        "k": "tefdc7aa",
+        "ts": [
+         [
+          384.0,
+          432.0
+         ]
+        ],
+        "bs": [
+         [
+          384.0,
+          432.0
+         ]
+        ]
+       }
+      ]
+     },
+     "nib": {
+      "p": "jump",
+      "x": 1046.5,
+      "y": 250.5
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 470.0,
+      "y": 240.0,
+      "w": 8.0,
+      "h": 96.0,
+      "t": "R1 Stopper"
+     },
+     {
+      "x": 812.0,
+      "y": 200.0,
+      "w": 8.0,
+      "h": 136.0,
+      "t": "R3 Chaser"
+     },
+     {
+      "x": 890.0,
+      "y": 200.0,
+      "w": 200.0,
+      "h": 90.0,
+      "t": "A1 PillarStop"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M112.5 316 L128.5 316 L145 316 L161 316 L177.5 316 L193.5 316 L210 316 L226 316 L242.5 316 L258.5 316 L275 316 L291 316 L307.5 316 L323.5 316 L340 316 L356 316 L372.5 316 L388.5 316 L405 316 L421 316 L433 299 L446 273 L460.5 259 L477 256.5 L493 265.5 L509.5 268 L525.5 268 L542 268 L528 268 L508 268 L483.5 268 L467.5 268 L451 268 L435 268 L418.5 268 L402 271 L386 285.5 L377 311.5 L393 316 L409.5 316 L425.5 316 L442 316 L458.5 316 L474.5 316 L491 316 L507 316 L523.5 316 L539.5 316 L556 316 L572 316 L588.5 316 L604.5 316 L621 316 L637 316 L653.5 316 L669.5 316 L686 316 L702.5 316 L718.5 316 L735 316 L751 316 L767.5 316 L783.5 316 L800 316 L816 316 L832.5 316 L848.5 316 L865 316 L881 316 L892 284.5 L904.5 264.5 L920.5 256 L937 259.5 L953 268 L969.5 268 L985.5 268 L1002 268 L1018 268 L1034.5 251 L1050.5 225 L1067 211 L1083.5 208.5 L1099.5 217.5 L1116 232 L1132 232 L1148.5 232 L1164.5 232 L1181 237.5 L1197 255",
+      "t": "solution (bot, 7.97 s)",
+      "lx": 76.0,
+      "ly": 226.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 360.0,
+      "y": 254.0,
+      "t": "R1 Bump"
+     },
+     {
+      "x": 360.0,
+      "y": 254.0,
+      "t": "R2 Bump"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: The reference ends with a plain hop onto the pillar; ours must clear a stopper from a sliding bump.",
+    "R1 RETAINED · R18-2-1: pushed the first time, the bump meets a stopper that shoves it and Nib back, while a slot opens behind him for about a second → Bump, Stopper, Slot",
+    "R2 RETAINED · R18-2-2: on top of the bump Nib rides the shove safely → Bump",
+    "R3 RETAINED · R18-2-3: on the second push a block rises behind Nib and runs right at 300 pt/s → Chaser",
+    "A1 ADDED · A18-2-1: as Nib lands on the overhanging bump, a 36 pt stopper rises on the edge of the door pillar → PillarStop",
+    "Fires on the solution run: R1/R2 Bump 1.02 s → R1 Stopper 1.55 s → R1 Slot 2.00 s → R3 Chaser 5.97 s → A1 PillarStop 6.58 s",
+    "Par 16 s · bot clear 7.97 s · deaths expected 4–10 · tier D5",
+    "Wrong (must die, suite 19): keep pushing",
+    "Wrong (must die, suite 19): push the bump over the edge",
+    "Wrong (must die, suite 19): jump from the bump too early",
+    "Wrong (must die, suite 19): leave the bump where it is",
+    "Decision: The pillar's stopper is 36 pt high, as the pushers of 016·2: 48 pt would leave a 2 frame window",
+    "Decision: UNKNOWN: the chaser at the chasm → it falls in",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l018.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "018·3",
+   "title": "Loose Stairs",
+   "tier": "D5",
+   "line": "R1 loose pieces slide on when pushed and stop against the next piece · R2 0.15 s after Nib reaches the top platform every loose piece shrinks from both ends, 15 pt/s each · R3 so does the bar over the last gap; it rests on a stub and falls once it no longer reaches it · A1 the stub gives way 0.9 s after Nib lands on it",
+   "stage": 3,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te57e378",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted643a1",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1008.0,
+      "y": 576.0,
+      "w": 240.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te9ace2e",
+      "ts": [
+       [
+        1176.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 768.0,
+      "y": 480.0,
+      "w": 96.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tee02a9d",
+      "ts": [
+       [
+        768.0,
+        864.0
+       ]
+      ],
+      "bs": [
+       [
+        768.0,
+        864.0
+       ]
+      ]
+     },
+     {
+      "x": 912.0,
+      "y": 432.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tee05c7c",
+      "ts": [
+       [
+        912.0,
+        936.0
+       ]
+      ],
+      "bs": [
+       [
+        912.0,
+        1056.0
+       ]
+      ]
+     },
+     {
+      "x": 1200.0,
+      "y": 336.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teec3f44",
+      "ts": [
+       [
+        1200.0,
+        1248.0
+       ]
+      ],
+      "bs": [
+       [
+        1200.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 1008.0,
+      "y": 288.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tee15eb7",
+      "ts": [
+       [
+        1128.0,
+        1152.0
+       ]
+      ],
+      "bs": [
+       [
+        1008.0,
+        1152.0
+       ]
+      ]
+     },
+     {
+      "x": 624.0,
+      "y": 192.0,
+      "w": 240.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te950e49",
+      "ts": [
+       [
+        624.0,
+        648.0
+       ],
+       [
+        840.0,
+        864.0
+       ]
+      ],
+      "bs": [
+       [
+        624.0,
+        864.0
+       ]
+      ]
+     },
+     {
+      "x": 48.0,
+      "y": 528.0,
+      "w": 144.0,
+      "h": 192.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te8cc71b",
+      "ts": [
+       [
+        48.0,
+        192.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 984.0,
+      "y": 528.0,
+      "w": 192.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Step",
+      "k": "ted5d544",
+      "ts": [
+       [
+        984.0,
+        1176.0
+       ]
+      ],
+      "bs": [
+       [
+        984.0,
+        1008.0
+       ]
+      ]
+     },
+     {
+      "x": 936.0,
+      "y": 384.0,
+      "w": 192.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Tier",
+      "k": "ted51a81",
+      "ts": [
+       [
+        936.0,
+        1128.0
+       ]
+      ],
+      "bs": [
+       [
+        1056.0,
+        1128.0
+       ]
+      ]
+     },
+     {
+      "x": 936.0,
+      "y": 240.0,
+      "w": 192.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Slab",
+      "k": "te2e6253",
+      "ts": [
+       [
+        936.0,
+        1128.0
+       ]
+      ],
+      "bs": [
+       [
+        936.0,
+        1008.0
+       ]
+      ]
+     },
+     {
+      "x": 648.0,
+      "y": 144.0,
+      "w": 192.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Crown",
+      "k": "te95c457",
+      "ts": [
+       [
+        648.0,
+        840.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 232.0,
+      "y": 384.0,
+      "w": 182.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Bar",
+      "k": "te00b367",
+      "ts": [
+       [
+        232.0,
+        414.0
+       ]
+      ],
+      "bs": [
+       [
+        232.0,
+        372.0
+       ]
+      ]
+     },
+     {
+      "x": 372.0,
+      "y": 432.0,
+      "w": 60.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Stub",
+      "k": "tea332df",
+      "ts": [
+       [
+        414.0,
+        432.0
+       ]
+      ],
+      "bs": [
+       [
+        372.0,
+        432.0
+       ]
+      ]
+     },
+     {
+      "x": -200.0,
+      "y": 0.0,
+      "w": 24.0,
+      "h": 24.0,
+      "top": true,
+      "bot": false,
+      "n": "Top",
+      "k": "te012f77",
+      "ts": [],
+      "bs": []
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "doa3fbfd",
+      "open": false,
+      "x": 120.0,
+      "y": 528.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 1216.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 6.60 s (frame 396): fired R1/R2 Step, R1/R2 Tier, R1/R2 Slab",
+     "rm": [
+      "te2e6253",
+      "te9ace2e",
+      "ted51a81",
+      "ted5d544",
+      "tee05c7c",
+      "tee15eb7"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 1008.0,
+        "y": 576.0,
+        "w": 240.0,
+        "h": 144.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te6ca309",
+        "ts": [
+         [
+          1008.0,
+          1248.0
+         ]
+        ],
+        "bs": []
+       },
+       {
+        "x": 912.0,
+        "y": 432.0,
+        "w": 144.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "teecdb11",
+        "ts": [
+         [
+          912.0,
+          1056.0
+         ]
+        ],
+        "bs": [
+         [
+          912.0,
+          1056.0
+         ]
+        ]
+       },
+       {
+        "x": 1008.0,
+        "y": 288.0,
+        "w": 144.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te2bb695",
+        "ts": [
+         [
+          1008.0,
+          1152.0
+         ]
+        ],
+        "bs": [
+         [
+          1008.0,
+          1152.0
+         ]
+        ]
+       },
+       {
+        "x": 864.0,
+        "y": 528.0,
+        "w": 192.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Step",
+        "k": "tee72cba",
+        "ts": [
+         [
+          864.009460449219,
+          1056.00946044922
+         ]
+        ],
+        "bs": [
+         [
+          864.009460449219,
+          1056.00946044922
+         ]
+        ]
+       },
+       {
+        "x": 1008.0,
+        "y": 384.0,
+        "w": 192.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Tier",
+        "k": "te99e7fe",
+        "ts": [
+         [
+          1007.99523925781,
+          1199.99523925781
+         ]
+        ],
+        "bs": [
+         [
+          1007.99523925781,
+          1199.99523925781
+         ]
+        ]
+       },
+       {
+        "x": 842.5,
+        "y": 240.0,
+        "w": 192.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Slab",
+        "k": "te434101",
+        "ts": [
+         [
+          842.469604492188,
+          1034.46960449219
+         ]
+        ],
+        "bs": [
+         [
+          842.469604492188,
+          1034.46960449219
+         ]
+        ]
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "run",
+      "x": 1046.5,
+      "y": 288.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 11.23 s (frame 674): fired R1/R2 Crown, R2 Top, A1 Stub, R2/R3 Bar",
+     "rm": [
+      "te00b367",
+      "te2e6253",
+      "te950e49",
+      "te95c457",
+      "te9ace2e",
+      "tea332df",
+      "ted51a81",
+      "ted5d544",
+      "tee05c7c",
+      "tee15eb7"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 1008.0,
+        "y": 576.0,
+        "w": 240.0,
+        "h": 144.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te6ca309",
+        "ts": [
+         [
+          1008.0,
+          1248.0
+         ]
+        ],
+        "bs": []
+       },
+       {
+        "x": 912.0,
+        "y": 432.0,
+        "w": 144.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "teecdb11",
+        "ts": [
+         [
+          912.0,
+          1056.0
+         ]
+        ],
+        "bs": [
+         [
+          912.0,
+          1056.0
+         ]
+        ]
+       },
+       {
+        "x": 1008.0,
+        "y": 288.0,
+        "w": 144.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te2bb695",
+        "ts": [
+         [
+          1008.0,
+          1152.0
+         ]
+        ],
+        "bs": [
+         [
+          1008.0,
+          1152.0
+         ]
+        ]
+       },
+       {
+        "x": 624.0,
+        "y": 192.0,
+        "w": 240.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te62046a",
+        "ts": [
+         [
+          624.0,
+          864.0
+         ]
+        ],
+        "bs": [
+         [
+          624.0,
+          864.0
+         ]
+        ]
+       },
+       {
+        "x": 907.0,
+        "y": 528.0,
+        "w": 106.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Step",
+        "k": "te9d7958",
+        "ts": [
+         [
+          907.009460449219,
+          1013.00946044922
+         ]
+        ],
+        "bs": [
+         [
+          907.009460449219,
+          1013.00946044922
+         ]
+        ]
+       },
+       {
+        "x": 1051.0,
+        "y": 384.0,
+        "w": 106.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Tier",
+        "k": "teca13c7",
+        "ts": [
+         [
+          1050.99523925781,
+          1156.99523925781
+         ]
+        ],
+        "bs": [
+         [
+          1050.99523925781,
+          1156.99523925781
+         ]
+        ]
+       },
+       {
+        "x": 808.5,
+        "y": 240.0,
+        "w": 106.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Slab",
+        "k": "teaed95b",
+        "ts": [
+         [
+          808.486328125,
+          914.486328125
+         ]
+        ],
+        "bs": [
+         [
+          808.486328125,
+          914.486328125
+         ]
+        ]
+       },
+       {
+        "x": 584.6,
+        "y": 144.0,
+        "w": 106.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Crown",
+        "k": "tedcfd25",
+        "ts": [
+         [
+          584.576110839844,
+          690.576110839844
+         ]
+        ],
+        "bs": [
+         [
+          584.576110839844,
+          690.576110839844
+         ]
+        ]
+       },
+       {
+        "x": 279.5,
+        "y": 452.0,
+        "w": 104.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Bar",
+        "k": "teb8a9bc",
+        "ts": [
+         [
+          279.549987792969,
+          383.549987792969
+         ]
+        ],
+        "bs": [
+         [
+          279.549987792969,
+          383.549987792969
+         ]
+        ]
+       },
+       {
+        "x": 372.0,
+        "y": 672.0,
+        "w": 60.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Stub",
+        "k": "te4ead45",
+        "ts": [
+         [
+          372.0,
+          432.0
+         ]
+        ],
+        "bs": [
+         [
+          372.0,
+          432.0
+         ]
+        ]
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "fall",
+      "x": 186.0,
+      "y": 368.5
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 372.0,
+      "y": 400.0,
+      "w": 72.0,
+      "h": 32.0,
+      "t": "A1 Stub"
+     },
+     {
+      "x": 624.0,
+      "y": 60.0,
+      "w": 240.0,
+      "h": 132.0,
+      "t": "R2 Top"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M1199.5 556 L1184 556 L1167.5 556 L1151.5 556 L1135 556 L1119.5 556 L1108 556 L1092 539 L1076 513 L1059.5 499 L1043.5 497 L1027 507 L1011 508 L994.5 508 L978.5 508 L962 508 L946 508 L929.5 508 L913 508 L897 508 L885 508 L876 491 L876 465 L868 451 L851.5 448.5 L835.5 457.5 L819 460 L803 460 L786.5 460 L802 460 L818 460 L834.5 460 L851 460 L867 443 L883.5 417 L899.5 403 L916 400.5 L924 409.5 L936 412 L952.5 412 L968.5 412 L985 412 L996 412 L996 395 L996 369 L1004 355 L1020.5 353 L1036.5 363 L1053 364 L1069 364 L1085.5 364 L1101.5 364 L1118 364 L1134 364 L1150.5 364 L1166.5 364 L1183 364 L1188 339.5 L1188 316.5 L1200 305 L1216.5 305.5 L1232.5 316 L1224 299 L1207.5 273 L1191.5 259 L1175 256.5 L1158.5 265.5 L1142.5 268 L1128 268 L1111.5 268 L1095.5 268 L1079 268 L1062.5 268 L1046.5 268 L1034.5 268 L1020 268 L1003.5 243.5 L987 220.5 L971 209 L954.5 209.5 L938.5 220 L922 220 L906 220 L889.5 220 L876 220 L876 203 L876 177 L868 163 L852 160.5 L840 172 L823.5 172 L807.5 172 L795 147.5 L780 124.5 L763.5 113 L747.5 113.5 L731 124 L708 124 L687 124 L668 124 L650.5 115 L634 86.5 L618 69.5 L601.5 64 L585.5 70 L569 87.5 L553 116.5 L536.5 125.5 L520.5 137 L504 160 L488 194.5 L471.5 234.5 L455 274.5 L439 314.5 L423.5 354.5 L417.5 394.5 L417.5 412 L417.5 374.5 L405.5 357.5 L389.5 352 L373 358 L356.5 364 L340.5 364 L324 364 L308 364 L291.5 364 L275.5 347 L259 321 L243 307 L226.5 304.5 L210.5 313.5 L194 334 L178 366 L161.5 405.5 L145.5 445.5 L129 485.5",
+      "t": "solution (bot, 11.83 s)",
+      "lx": 1196.0,
+      "ly": 466.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 984.0,
+      "y": 494.0,
+      "t": "R1 Step"
+     },
+     {
+      "x": 232.0,
+      "y": 350.0,
+      "t": "R3 Bar"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: The reference gives time on the stub; ours lets it fall, so the last two hops are one move.",
+    "R1 RETAINED · R18-3-1: loose pieces slide on when pushed and stop against the next piece → Step, Tier, Slab, Crown",
+    "R2 RETAINED · R18-3-2: 0.15 s after Nib reaches the top platform every loose piece shrinks from both ends, 15 pt/s each → Top, Step, Tier, Slab, Crown, Bar",
+    "R3 RETAINED · R18-3-3: so does the bar over the last gap; it rests on a stub and falls once it no longer reaches it → Bar",
+    "A1 ADDED · A18-3-1 (changed): the stub gives way 0.9 s after Nib lands on it → Stub",
+    "Fires on the solution run: R1/R2 Step 0.10 s → R1/R2 Tier 3.27 s → R1/R2 Slab 6.20 s → R1/R2 Crown 8.20 s → R2 Top 8.22 s → A1 Stub 10.03 s → R2/R3 Bar 10.83 s",
+    "Par 24 s · bot clear 11.83 s · deaths expected 6–14 · tier D5",
+    "Wrong (must die, suite 19): fall from the top straight at the door",
+    "Wrong (must die, suite 19): rest on the stub",
+    "Wrong (must die, suite 19): run off the stub",
+    "Decision: A18-3-1 was one more loose piece between the step and the block. It left no room to jump there (the tier hangs 48 pt over the step), so the added trap moved to the stub",
+    "Decision: The pieces shrink, they do not creep back (video re-check, batch04_unknown_triage.md row 30)",
+    "Decision: The bar is 182 pt long and the stub 60 pt (reference 192 and 48): with our 24 pt Nib a fall from the top could land on the bar and walk to the door without the stub",
+    "Decision: A Nib who stays at the top until all is gone can drop into the void at once: a dead end, not a softlock",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l018.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "018·4",
+   "title": "Islands",
+   "tier": "D5",
+   "line": "R1 the nubs slide with Nib and fall through the gaps to the floor · R2 when Nib drops below the platforms the whole floor turns to spikes and each stub widens into an island · R3 the door runs off to the right ledge when Nib comes near the left one · R4 1.5 s later the left ledge slides into its wall · R5 the islands sink at 13 pt/s from 4 s after the drop · A1 as Nib lands on island 3 the front of the right ledge slides away: the last step is a jump",
+   "stage": 4,
+   "base": {
+    "terrain": [
+     {
+      "x": 192.0,
+      "y": 528.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "LedgeL",
+      "k": "tee39759",
+      "ts": [
+       [
+        192.0,
+        336.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1056.0,
+      "y": 528.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "LedgeR",
+      "k": "ted80bce",
+      "ts": [
+       [
+        1056.0,
+        1104.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 192.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tea9c55c",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1200.0,
+      "y": 0.0,
+      "w": 96.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te92c9e1",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 240.0,
+      "y": 240.0,
+      "w": 192.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tefef97c",
+      "ts": [
+       [
+        240.0,
+        340.0
+       ],
+       [
+        380.0,
+        432.0
+       ]
+      ],
+      "bs": [
+       [
+        240.0,
+        432.0
+       ]
+      ]
+     },
+     {
+      "x": 480.0,
+      "y": 240.0,
+      "w": 192.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tead05fa",
+      "ts": [
+       [
+        480.0,
+        580.0
+       ],
+       [
+        620.0,
+        672.0
+       ]
+      ],
+      "bs": [
+       [
+        480.0,
+        672.0
+       ]
+      ]
+     },
+     {
+      "x": 720.0,
+      "y": 240.0,
+      "w": 192.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te7dbe6f",
+      "ts": [
+       [
+        720.0,
+        820.0
+       ],
+       [
+        860.0,
+        912.0
+       ]
+      ],
+      "bs": [
+       [
+        720.0,
+        912.0
+       ]
+      ]
+     },
+     {
+      "x": 960.0,
+      "y": 240.0,
+      "w": 240.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tebb7422",
+      "ts": [
+       [
+        960.0,
+        1200.0
+       ]
+      ],
+      "bs": [
+       [
+        960.0,
+        1200.0
+       ]
+      ]
+     },
+     {
+      "x": 192.0,
+      "y": 576.0,
+      "w": 1008.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te9b6563",
+      "ts": [
+       [
+        336.0,
+        1056.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1104.0,
+      "y": 528.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted3001f",
+      "ts": [
+       [
+        1104.0,
+        1200.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 340.0,
+      "y": 192.0,
+      "w": 40.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Nub1",
+      "k": "te05c4b4",
+      "ts": [
+       [
+        340.0,
+        380.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 580.0,
+      "y": 192.0,
+      "w": 40.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Nub2",
+      "k": "te455435",
+      "ts": [
+       [
+        580.0,
+        620.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 820.0,
+      "y": 192.0,
+      "w": 40.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Nub3",
+      "k": "te1c236d",
+      "ts": [
+       [
+        820.0,
+        860.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "dod129d2",
+      "open": false,
+      "x": 265.0,
+      "y": 528.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 276.0,
+      "y": 240.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 3.88 s (frame 233): fired R1/R2/R5 Nub1, R1/R2/R5 Nub2, R1/R2/R5 Nub3",
+     "rm": [
+      "te05c4b4",
+      "te1c236d",
+      "te455435",
+      "te7dbe6f",
+      "tead05fa",
+      "tefef97c"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 240.0,
+        "y": 240.0,
+        "w": 192.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "tebd2693",
+        "ts": [
+         [
+          240.0,
+          432.0
+         ]
+        ],
+        "bs": [
+         [
+          240.0,
+          432.0
+         ]
+        ]
+       },
+       {
+        "x": 480.0,
+        "y": 240.0,
+        "w": 192.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te9833b5",
+        "ts": [
+         [
+          480.0,
+          672.0
+         ]
+        ],
+        "bs": [
+         [
+          480.0,
+          672.0
+         ]
+        ]
+       },
+       {
+        "x": 720.0,
+        "y": 240.0,
+        "w": 192.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te54a978",
+        "ts": [
+         [
+          720.0,
+          912.0
+         ]
+        ],
+        "bs": [
+         [
+          720.0,
+          912.0
+         ]
+        ]
+       },
+       {
+        "x": 432.0,
+        "y": 528.0,
+        "w": 40.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Nub1",
+        "k": "te34befa",
+        "ts": [
+         [
+          432.0,
+          472.0
+         ]
+        ],
+        "bs": [
+         [
+          432.0,
+          472.0
+         ]
+        ]
+       },
+       {
+        "x": 672.0,
+        "y": 528.0,
+        "w": 40.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Nub2",
+        "k": "te477351",
+        "ts": [
+         [
+          672.0,
+          712.0
+         ]
+        ],
+        "bs": [
+         [
+          672.0,
+          712.0
+         ]
+        ]
+       },
+       {
+        "x": 912.0,
+        "y": 192.0,
+        "w": 40.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Nub3",
+        "k": "te01cf96",
+        "ts": [
+         [
+          911.96240234375,
+          951.96240234375
+         ]
+        ],
+        "bs": [
+         [
+          911.96240234375,
+          951.96240234375
+         ]
+        ]
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 901.0,
+      "y": 240.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 8.88 s (frame 533): fired R2 Drop, R3 Exit, R4 LedgeL, A1 LedgeR",
+     "rm": [
+      "dod129d2",
+      "te05c4b4",
+      "te1c236d",
+      "te455435",
+      "te7dbe6f",
+      "te9b6563",
+      "tead05fa",
+      "ted80bce",
+      "tee39759",
+      "tefef97c"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 54.0,
+        "y": 528.0,
+        "w": 144.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "LedgeL",
+        "k": "te39f98c",
+        "ts": [
+         [
+          54.0,
+          198.0
+         ]
+        ],
+        "bs": [
+         [
+          54.0,
+          198.0
+         ]
+        ]
+       },
+       {
+        "x": 1066.7,
+        "y": 528.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "LedgeR",
+        "k": "te83e55a",
+        "ts": [
+         [
+          1066.66662597656,
+          1114.66662597656
+         ]
+        ],
+        "bs": [
+         [
+          1066.66662597656,
+          1114.66662597656
+         ]
+        ]
+       },
+       {
+        "x": 240.0,
+        "y": 240.0,
+        "w": 192.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "tebd2693",
+        "ts": [
+         [
+          240.0,
+          432.0
+         ]
+        ],
+        "bs": [
+         [
+          240.0,
+          432.0
+         ]
+        ]
+       },
+       {
+        "x": 480.0,
+        "y": 240.0,
+        "w": 192.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te9833b5",
+        "ts": [
+         [
+          480.0,
+          672.0
+         ]
+        ],
+        "bs": [
+         [
+          480.0,
+          672.0
+         ]
+        ]
+       },
+       {
+        "x": 720.0,
+        "y": 240.0,
+        "w": 192.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te54a978",
+        "ts": [
+         [
+          720.0,
+          912.0
+         ]
+        ],
+        "bs": [
+         [
+          720.0,
+          912.0
+         ]
+        ]
+       },
+       {
+        "x": 192.0,
+        "y": 576.0,
+        "w": 1008.0,
+        "h": 144.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "tedbbe06",
+        "ts": [
+         [
+          192.0,
+          1104.0
+         ]
+        ],
+        "bs": []
+       },
+       {
+        "x": 356.0,
+        "y": 528.0,
+        "w": 192.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Nub1",
+        "k": "te66e20b",
+        "ts": [
+         [
+          356.0,
+          548.0
+         ]
+        ],
+        "bs": [
+         [
+          356.0,
+          548.0
+         ]
+        ]
+       },
+       {
+        "x": 596.0,
+        "y": 528.0,
+        "w": 192.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Nub2",
+        "k": "te3bdd8e",
+        "ts": [
+         [
+          596.0,
+          788.0
+         ]
+        ],
+        "bs": [
+         [
+          596.0,
+          788.0
+         ]
+        ]
+       },
+       {
+        "x": 836.0,
+        "y": 528.0,
+        "w": 192.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Nub3",
+        "k": "tee0219d",
+        "ts": [
+         [
+          836.0,
+          1028.0
+         ]
+        ],
+        "bs": [
+         [
+          836.0,
+          1028.0
+         ]
+        ]
+       }
+      ],
+      "spikes": [
+       {
+        "d": "u",
+        "k": "sp72e833",
+        "n": 7,
+        "x": 192.0,
+        "y": 561.0,
+        "nm": "Drop"
+       },
+       {
+        "d": "u",
+        "k": "sp666ce2",
+        "n": 3,
+        "x": 528.0,
+        "y": 561.0,
+        "nm": "Drop"
+       },
+       {
+        "d": "u",
+        "k": "sped5238",
+        "n": 3,
+        "x": 768.0,
+        "y": 561.0,
+        "nm": "Drop"
+       },
+       {
+        "d": "u",
+        "k": "sp11aa17",
+        "n": 3,
+        "x": 1008.0,
+        "y": 561.0,
+        "nm": "Drop"
+       }
+      ],
+      "doors": [
+       {
+        "fake": false,
+        "k": "do5e45ca",
+        "open": false,
+        "x": 1152.0,
+        "y": 528.0,
+        "n": "Exit"
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 895.0,
+      "y": 528.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 192.0,
+      "y": 330.0,
+      "w": 1008.0,
+      "h": 10.0,
+      "t": "R2 Drop"
+     },
+     {
+      "x": 192.0,
+      "y": 330.0,
+      "w": 234.0,
+      "h": 246.0,
+      "t": "R3 Exit"
+     },
+     {
+      "x": 850.0,
+      "y": 440.0,
+      "w": 200.0,
+      "h": 110.0,
+      "t": "A1 LedgeR"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M292.5 220 L308.5 220 L325 220 L340 220 L356.5 220 L372.5 220 L389 220 L405.5 220 L421 220 L440.5 188.5 L456.5 168.5 L473 160 L489 163.5 L505.5 178 L521.5 204.5 L538 220 L554 220 L570.5 220 L586.5 220 L603 220 L619 220 L635.5 220 L652 220 L671.5 203 L688 177 L704 163 L720.5 160.5 L737 169.5 L753 190 L769.5 220 L785.5 220 L802 220 L816 220 L832.5 220 L848.5 220 L865 220 L881 220 L897.5 220 L883.5 220 L867.5 220 L851 220 L835 220 L818.5 220 L802.5 220 L786 220 L770 220 L753.5 220 L737.5 220 L721 220 L705 220.5 L693 229 L691.5 249 L691.5 281 L691.5 320.5 L691.5 360.5 L691.5 400.5 L691.5 440.5 L691.5 480.5 L687.5 508 L671.5 508 L655 508 L639 508 L622.5 508 L606.5 491 L590 465 L573.5 451 L557.5 448.5 L541 457.5 L525 478 L508.5 508 L492.5 508 L476 508 L460 508 L443.5 508 L468 508 L484.5 508 L500.5 508 L517 508 L533 508 L549.5 491 L565.5 465 L582 451 L598 448.5 L614.5 457.5 L630.5 478 L647 508 L663 508 L679.5 508 L695.5 508 L712 508 L728.5 508 L744.5 508 L761 508 L777 508 L793.5 483.5 L809.5 460.5 L826 449 L842 449.5 L858.5 461.5 L874.5 484.5 L891 508 L907 508 L923.5 508 L939.5 508 L956 508 L972.5 508 L988.5 508 L1005 508 L1021 508 L1037.5 483.5 L1053.5 460.5 L1070 449 L1086 449.5 L1102.5 461.5 L1118.5 484.5 L1135 508",
+      "t": "solution (bot, 10.20 s)",
+      "lx": 256.0,
+      "ly": 130.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 340.0,
+      "y": 158.0,
+      "t": "R1 Nub1"
+     },
+     {
+      "x": 192.0,
+      "y": 494.0,
+      "t": "R4 LedgeL"
+     },
+     {
+      "x": 340.0,
+      "y": 158.0,
+      "t": "R5 Nub1"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: In the reference the last island nearly touches the ledge; ours pulls that edge back under a sinking island.",
+    "R1 RETAINED · R18-4-1: the nubs slide with Nib and fall through the gaps to the floor → Nub1, Nub2, Nub3",
+    "R2 RETAINED · R18-4-2: when Nib drops below the platforms the whole floor turns to spikes and each stub widens into an island → Drop, Nub1, Nub2, Nub3",
+    "R3 RETAINED · R18-4-3: the door runs off to the right ledge when Nib comes near the left one → Exit",
+    "R4 RETAINED · R18-4-4: 1.5 s later the left ledge slides into its wall → LedgeL",
+    "R5 RETAINED · R18-4-5: the islands sink at 13 pt/s from 4 s after the drop → Nub1, Nub2, Nub3",
+    "A1 ADDED · A18-4-1: as Nib lands on island 3 the front of the right ledge slides away: the last step is a jump → LedgeR",
+    "Fires on the solution run: R1/R2/R5 Nub1 0.20 s → R1/R2/R5 Nub2 1.83 s → R1/R2/R5 Nub3 3.48 s → R2 Drop 5.60 s → R3 Exit 6.98 s → R4 LedgeL 8.48 s → A1 LedgeR 8.85 s",
+    "Par 20 s · bot clear 10.20 s · deaths expected 6–14 · tier D5",
+    "Wrong (must die, suite 19): drop without stubs",
+    "Wrong (must die, suite 19): wait on an island",
+    "Wrong (must die, suite 19): walk the last step",
+    "Decision: The spikes also cover the floor under the left ledge: without them a Nib on it survived its retreat",
+    "Decision: The nubs slide on 21 pt after Nib lets go (reference about 11 px): without it a release 2 frames late was a fall",
+    "Decision: The door does not run back (video re-check, batch04_unknown_triage.md row 32)",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l018.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "018·5",
+   "title": "Zigzag",
+   "tier": "D5",
+   "line": "R1 a block runs ahead of Nib and drops from shelf to shelf · R2 a wall of saws comes from the left through everything at 28 pt/s; at Nib's first move after the stamp it grows and speeds up to 83 pt/s · R3 no room to jump in the corridor: the pit can only be crossed on the block · R4 a stamp rises in front of the door and puts Nib back at the start, once · A1 after the stamp a small saw patrols the dead end of shelf 3: a late turn there kills",
+   "stage": 5,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te57e378",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted643a1",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1008.0,
+      "y": 0.0,
+      "w": 240.0,
+      "h": 48.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te55d698",
+      "ts": [],
+      "bs": [
+       [
+        1056.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 1008.0,
+      "y": 96.0,
+      "w": 240.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te86d9a8",
+      "ts": [
+       [
+        1056.0,
+        1248.0
+       ]
+      ],
+      "bs": [
+       [
+        1008.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 768.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 432.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te9cf9e6",
+      "ts": [],
+      "bs": [
+       [
+        768.0,
+        816.0
+       ]
+      ]
+     },
+     {
+      "x": 816.0,
+      "y": 192.0,
+      "w": 288.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te295eaa",
+      "ts": [
+       [
+        816.0,
+        1104.0
+       ]
+      ],
+      "bs": [
+       [
+        816.0,
+        1104.0
+       ]
+      ]
+     },
+     {
+      "x": 1008.0,
+      "y": 288.0,
+      "w": 240.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te287639",
+      "ts": [
+       [
+        1008.0,
+        1248.0
+       ]
+      ],
+      "bs": [
+       [
+        1008.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 816.0,
+      "y": 384.0,
+      "w": 288.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teb75dde",
+      "ts": [
+       [
+        816.0,
+        1104.0
+       ]
+      ],
+      "bs": [
+       [
+        816.0,
+        1104.0
+       ]
+      ]
+     },
+     {
+      "x": 864.0,
+      "y": 480.0,
+      "w": 384.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tee9dda3",
+      "ts": [
+       [
+        864.0,
+        1248.0
+       ]
+      ],
+      "bs": [
+       [
+        864.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 48.0,
+      "y": 576.0,
+      "w": 856.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te733602",
+      "ts": [
+       [
+        48.0,
+        904.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 904.0,
+      "y": 624.0,
+      "w": 64.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted50c3f",
+      "ts": [
+       [
+        904.0,
+        968.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 968.0,
+      "y": 576.0,
+      "w": 280.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teb809fe",
+      "ts": [
+       [
+        968.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1008.0,
+      "y": 48.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Runner",
+      "k": "te07fba8",
+      "ts": [],
+      "bs": []
+     }
+    ],
+    "spikes": [
+     {
+      "d": "u",
+      "k": "sp4d87b1",
+      "n": 2,
+      "x": 912.0,
+      "y": 609.0,
+      "nm": "Pit"
+     }
+    ],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "dofbc0b7",
+      "open": false,
+      "x": 1176.0,
+      "y": 576.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 1165.0,
+      "y": 96.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 8.67 s (frame 520): fired R2 Wall1, R2 Wall2, R2 Wall3, R2 Wall4, R2 Wall5, R2 FirstInput, R1/R3 Runner, R4 Stamp",
+     "rm": [
+      "sp4d87b1",
+      "te07fba8",
+      "te55d698",
+      "te86d9a8"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 1008.0,
+        "y": 0.0,
+        "w": 240.0,
+        "h": 48.0,
+        "top": false,
+        "bot": true,
+        "n": "Terrain",
+        "k": "te212cd4",
+        "ts": [],
+        "bs": [
+         [
+          1008.0,
+          1248.0
+         ]
+        ]
+       },
+       {
+        "x": 1008.0,
+        "y": 96.0,
+        "w": 240.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "tefaff23",
+        "ts": [
+         [
+          1008.0,
+          1248.0
+         ]
+        ],
+        "bs": [
+         [
+          1008.0,
+          1248.0
+         ]
+        ]
+       },
+       {
+        "x": 904.0,
+        "y": 576.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Runner",
+        "k": "te5dcca5",
+        "ts": [
+         [
+          904.0,
+          952.0
+         ]
+        ],
+        "bs": [
+         [
+          904.0,
+          952.0
+         ]
+        ]
+       }
+      ],
+      "spikes": [
+       {
+        "d": "u",
+        "k": "sp71acef",
+        "n": 1,
+        "x": 936.0,
+        "y": 609.0,
+        "nm": "Pit"
+       }
+      ],
+      "tiles": [
+       {
+        "h": 48.0,
+        "k": "ti1b0575",
+        "n": "Stamp",
+        "w": 40.0,
+        "x": 1108.0,
+        "y": 566.6
+       }
+      ],
+      "saws": [
+       {
+        "b": false,
+        "cog": false,
+        "k": "sa8d8b7e",
+        "r": 75.0,
+        "x": 77.0,
+        "y": 72.0,
+        "n": "Wall1"
+       },
+       {
+        "b": false,
+        "cog": false,
+        "k": "sabd5ba7",
+        "r": 75.0,
+        "x": 77.0,
+        "y": 216.0,
+        "n": "Wall2"
+       },
+       {
+        "b": false,
+        "cog": false,
+        "k": "sa08b233",
+        "r": 75.0,
+        "x": 77.0,
+        "y": 360.0,
+        "n": "Wall3"
+       },
+       {
+        "b": false,
+        "cog": false,
+        "k": "sa5b5fec",
+        "r": 75.0,
+        "x": 77.0,
+        "y": 504.0,
+        "n": "Wall4"
+       },
+       {
+        "b": false,
+        "cog": false,
+        "k": "sa812194",
+        "r": 75.0,
+        "x": 77.0,
+        "y": 648.0,
+        "n": "Wall5"
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 1091.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 9.65 s (frame 579): fired A1 ShelfSaw, R2 Again",
+     "rm": [
+      "sp4d87b1",
+      "te07fba8",
+      "te55d698",
+      "te86d9a8"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 1008.0,
+        "y": 0.0,
+        "w": 240.0,
+        "h": 48.0,
+        "top": false,
+        "bot": true,
+        "n": "Terrain",
+        "k": "te212cd4",
+        "ts": [],
+        "bs": [
+         [
+          1008.0,
+          1248.0
+         ]
+        ]
+       },
+       {
+        "x": 1008.0,
+        "y": 96.0,
+        "w": 240.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "tefaff23",
+        "ts": [
+         [
+          1008.0,
+          1248.0
+         ]
+        ],
+        "bs": [
+         [
+          1008.0,
+          1248.0
+         ]
+        ]
+       },
+       {
+        "x": 904.0,
+        "y": 576.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Runner",
+        "k": "te5dcca5",
+        "ts": [
+         [
+          904.0,
+          952.0
+         ]
+        ],
+        "bs": [
+         [
+          904.0,
+          952.0
+         ]
+        ]
+       }
+      ],
+      "spikes": [
+       {
+        "d": "u",
+        "k": "sp71acef",
+        "n": 1,
+        "x": 936.0,
+        "y": 609.0,
+        "nm": "Pit"
+       }
+      ],
+      "saws": [
+       {
+        "b": false,
+        "cog": false,
+        "k": "saf0189f",
+        "r": 90.5,
+        "x": 125.0,
+        "y": 72.0,
+        "n": "Wall1"
+       },
+       {
+        "b": false,
+        "cog": false,
+        "k": "saf6ca78",
+        "r": 90.5,
+        "x": 125.0,
+        "y": 216.0,
+        "n": "Wall2"
+       },
+       {
+        "b": false,
+        "cog": false,
+        "k": "sace8380",
+        "r": 90.5,
+        "x": 125.0,
+        "y": 360.0,
+        "n": "Wall3"
+       },
+       {
+        "b": false,
+        "cog": false,
+        "k": "sa17d24d",
+        "r": 90.5,
+        "x": 125.0,
+        "y": 504.0,
+        "n": "Wall4"
+       },
+       {
+        "b": false,
+        "cog": false,
+        "k": "sa029c31",
+        "r": 90.5,
+        "x": 125.0,
+        "y": 648.0,
+        "n": "Wall5"
+       },
+       {
+        "b": true,
+        "cog": false,
+        "k": "saebe746",
+        "r": 18.0,
+        "x": 868.5,
+        "y": 384.0,
+        "n": "ShelfSaw"
+       }
+      ]
+     },
+     "nib": {
+      "p": "idle",
+      "x": 1236.0,
+      "y": 96.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 1108.0,
+      "y": 576.0,
+      "w": 40.0,
+      "h": 48.0,
+      "t": "R4 Stamp"
+     },
+     {
+      "x": 998.0,
+      "y": 528.0,
+      "w": 8.0,
+      "h": 48.0,
+      "t": "R4 Stamp"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M1148.5 76 L1132.5 76 L1116 76 L1100 76 L1083.5 76 L1067.5 76 L1051 76 L1035 76 L1020.5 76 L1004 76 L987.5 77.5 L971.5 89 L955 112 L939 125.5 L931 137 L947 160 L956 172 L972.5 172 L988.5 172 L1005 172 L1021 172 L1037.5 172 L1053.5 172 L1070 172 L1086 172 L1108 172 L1124.5 173.5 L1140.5 185 L1157 208 L1173 221.5 L1164 233 L1164 256 L1156 268 L1139.5 268 L1123.5 268 L1107 268 L1091 268 L1074.5 268 L1058.5 268 L1042 268 L1026 268 L1004 268 L987.5 269.5 L971.5 281 L955 304 L939 317.5 L931 329 L947 352 L956 364 L972.5 364 L988.5 364 L1005 364 L1021 364 L1037.5 364 L1053.5 364 L1070 364 L1086 364 L1108 364 L1124.5 365.5 L1140.5 377 L1157 400 L1173 413.5 L1189.5 425 L1205.5 448 L1222 460 L1205.5 460 L1189.5 460 L1173 460 L1157 460 L1140.5 460 L1124.5 460 L1108 460 L1092 460 L1075.5 460 L1059 460 L1043 460 L1026.5 460 L1010.5 460 L994 460 L978 460 L961.5 460 L945.5 460 L929 460 L913 460 L896.5 460 L880.5 460 L864 460 L848 460.5 L831.5 469 L815.5 489 L799 508.5 L791 517 L804 537 L808 556 L824.5 556 L840.5 556 L857 556 L873 556 L889.5 556 L912 556 L928.5 556 L944.5 556 L961 556 L977 556 L993.5 556 L1010 556 L1026 556 L1042.5 556 L1058.5 556 L1075 556 L1091 556 M1165 76 L1181.5 76 L1197.5 76 L1214 76 L1230 76 L1219.5 76 L1203.5 76 L1187 76 L1171 76 L1154.5 76 L1138.5 76 L1122 76 L1106 76 L1089.5 76 L1073.5 76 L1057 76 L1041 76 L1024.5 76 L1008.5 76 L992 76.5 L975.5 85 L959.5 105 L943 137 L927 172 L943 172 L959.5 172 L975.5 172 L992 172 L1008.5 172 L1024.5 172 L1041 172 L1057 172 L1073.5 172 L1089.5 172 L1106 172 L1122 172.5 L1138.5 181 L1154.5 201 L1171 233 L1154.5 268 L1138.5 268 L1122 268 L1106 268 L1089.5 268 L1073.5 268 L1057 268 L1041 268 L1024.5 268 L1008.5 268 L992 268.5 L975.5 277 L959.5 297 L943 329 L927 364 L943 364 L959.5 364 L975.5 364 L992 364 L1008.5 364 L1024.5 364 L1041 364 L1057 364 L1073.5 364 L1089.5 364 L1106 364 L1122 364.5 L1138.5 373 L1154.5 393 L1171 425 L1154.5 460 L1138.5 460 L1122 460 L1106 460 L1089.5 460 L1073.5 460 L1057 460 L1041 460 L1024.5 460 L1008.5 460 L992 460 L975.5 460 L959.5 460 L943 460 L927 460 L910.5 460 L894.5 460 L878 460 L862 460 L845.5 460.5 L829.5 469 L813 489 L797 521 L797 556 L813 556 L829.5 556 L845.5 556 L862 556 L878 556 L894.5 556 L910.5 556 L927 556 L943 556 L959.5 556 L975.5 556 L992 556 L1008.5 556 L1024.5 556 L1041 556 L1057 556 L1073.5 556 L1089.5 556 L1106 556 L1122 556 L1138.5 556 L1154.5 556",
+      "t": "solution (bot, 17.35 s)",
+      "lx": 1145.0,
+      "ly": 64
+     }
+    ],
+    "labels": [
+     {
+      "x": 1008.0,
+      "y": 64,
+      "t": "R1 Runner"
+     },
+     {
+      "x": 912.0,
+      "y": 575.0,
+      "t": "R3 Pit"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: The second descent of the reference is a race down a known path; ours puts a saw where a late turn ends.",
+    "R1 RETAINED · R18-5-1: a block runs ahead of Nib and drops from shelf to shelf → Runner",
+    "R2 RETAINED · R18-5-2: a wall of saws comes from the left through everything at 28 pt/s; at Nib's first move after the stamp it grows and speeds up to 83 pt/s → FirstInput, Again, Wall1, Wall2, Wall3, Wall4, Wall5",
+    "R3 RETAINED · R18-5-3: no room to jump in the corridor: the pit can only be crossed on the block → Pit, Runner",
+    "R4 RETAINED · R18-5-4: a stamp rises in front of the door and puts Nib back at the start, once → Stamp",
+    "A1 ADDED · A18-5-1 (changed): after the stamp a small saw patrols the dead end of shelf 3: a late turn there kills → ShelfSaw",
+    "Fires on the solution run: R2 Wall1 0.00 s → R2 Wall2 0.00 s → R2 Wall3 0.00 s → R2 Wall4 0.00 s → R2 Wall5 0.00 s → R2 FirstInput 0.00 s → R1/R3 Runner 0.23 s → R4 Stamp 8.27 s → A1 ShelfSaw 9.25 s → R2 Again 9.27 s",
+    "Par 30 s · bot clear 17.35 s · deaths expected 6–14 · tier D5",
+    "Wrong (must die, suite 19): stand still after the first step",
+    "Wrong (must die, suite 19): turn late on shelf 3 the second time",
+    "Decision: A18-5-1 was a saw across shelf 3. The reference leaves 6 px in front of the saw wall, so a wait there would be unfair; at the dead end it costs no time to a Nib who turns in time",
+    "Decision: A wall closes the left ends of shelves 1 to 3 (x 768–816): without it the second descent could jump off shelf 1 to the floor and skip the zigzag (found by a probe)",
+    "Decision: The saw wall's clock starts with the first input and it speeds up at Nib's first move after the teleport (video re-check, batch04_unknown_triage.md rows 35, 36)",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l018.py: edit the spec (or its \"views\"), never this card."
+   ]
+  }
+ ]
+}

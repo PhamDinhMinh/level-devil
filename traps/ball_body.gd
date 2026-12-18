@@ -94,6 +94,7 @@ func _build() -> void:
 	body.collision_layer = 1 << 0
 	body.collision_mask = 0
 	body.sync_to_physics = false       # moved here; the engine carries a rider
+	body.position = _start()           # before it enters the tree: from (0, 0) a giant ball would push Nib as the stage loads
 	add_child(body)
 	shape = CollisionShape2D.new()
 	var c := CircleShape2D.new()
@@ -126,11 +127,13 @@ func _restore() -> void:
 	hits = 0
 	velocity = Vector2.ZERO
 	_await_control = start_on_control
-	pos = center
-	if mode == Mode.PISTON or mode == Mode.BOUNCE:
-		pos.y = _clock_y(phase)
+	pos = _start()
 	body.position = pos
 	_set_hidden(start_hidden)
+
+
+func _start() -> Vector2:
+	return Vector2(center.x, _clock_y(phase)) if mode == Mode.PISTON or mode == Mode.BOUNCE else center
 
 
 func _set_hidden(h: bool) -> void:

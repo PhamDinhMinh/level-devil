@@ -7,10 +7,9 @@ batch state and the resume order are in the **Handoff** section of the current b
 
 Reply to the owner in **Vietnamese**.
 
-**Now (2026-12-18 evening):** Phase 4.4 Research Gate submitted, waiting for the owner's decisions D1–D7
-([HANDOFF_BATCH_04.md](HANDOFF_BATCH_04.md) §9, [BATCH_04_RESEARCH_REPORT.md](BATCH_04_RESEARCH_REPORT.md) §9) and the
-69 open UNKNOWNs (report §8). Captures travel as `~/qaplay-runs/transfer/batch04_research_2026-12-18.tar` + `.sha256`
-(USB / local network only). No engine work, Design Gate or merge before the owner decides.
+**Now (2026-12-18 night):** Phase 4.4 Design Gate ready: Level 016–020 playable drafts, board 71, report
+([BATCH_04_DESIGN_GATE_REPORT.md](BATCH_04_DESIGN_GATE_REPORT.md)). G14 waits for the owner, then Manual QA on the OPPO.
+No merge to `main`, no Level 021 before the owner decides. State and resume steps: [HANDOFF_BATCH_04.md](HANDOFF_BATCH_04.md) §9.
 
 ## 1. Mandatory rules
 
@@ -139,6 +138,9 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
 - `aim X` steers until the next launch or landing; take-offs after it must be ahead of the landing.
 - `launched` also matches a bounce that is still rising: put a `wait` before it.
 - A jump started < ≈ 20 pt from a spike strip clips its edge.
+- `stay X N` (Batch 04) keeps Nib near X for N frames on a moving or turning floor.
+- The bot starts a stage from wherever Nib is: a wrong start position does not fail it (017·2). Suite 27 checks the
+  start at the first load.
 - Hop distances (legacy physics): hop 6/10/14/18/24 ≈ 78/91/102/113/122 pt.
 - Added spikes must sit on the landing module, or a running Nib can't outrun them.
 
@@ -178,6 +180,9 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
   title, cards at 1–5). Re-place a changed card from `design/specs/lNNN.pencil.js` one per `execute` (Delete old →
   `R21.card` → `Move` to the old index); recipe in [HANDOFF_BATCH_03.md](HANDOFF_BATCH_03.md). A random "node id
   already exists" error: just re-run. Ask the owner for one Cmd+S after all cards are placed.
+- Batch 04 board 71 `OVLc8` (level frames 16 `A3pbWp`, 17 `mHViA`, 18 `E1yx4B`, 19 `rJCY6`, 20 `GimY6`; index 0 is the title).
+  Pencil can read the generated card data itself: `ReadAsset("specs/lNNN.pencil.js")`; functions do not survive between
+  `execute` calls, strings do. Export at scale 1.
 - Softlock / bypass principle (owner, 2026-12-16): a stuck-alive state ends by a natural death only once the level
   can no longer be cleared (no invisible kill zones, no timing change to rescue, no difficulty cut), with a wrong
   route as regression; a creative route is fine if it still faces every required challenge.

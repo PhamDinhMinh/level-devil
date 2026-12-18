@@ -88,6 +88,7 @@ STAGES = [
                  goal="The wall comes down over the whole room. The only way out is where it stood.",
                  tags=["crush", "timing", "fake_exit", "backtrack", "hidden", "patience"]),
         "name": "The Lid",
+        "views": {"frames": [150, 231]},
         "map": [
             ("R1", "R20-1-1: the whole left wall falls over the room at 24.5 °/s once Nib is 388 pt across", ["Lid"], "RETAINED"),
             ("R2", "R20-1-2: the door on the right is fake", ["FakeDoor"], "RETAINED"),
@@ -163,6 +164,7 @@ STAGES = [
                  goal="Stay on top of a square that will not stay still until there is somewhere to jump to.",
                  tags=["carry", "timing", "patience", "precision_jump", "spikes", "hidden"]),
         "name": "The Square",
+        "views": {"frames": [420, 1342]},
         "map": [
             ("R1", "R20-3-1: the plank tilts up to 33° once Nib steps on it", ["Plank"], "RETAINED"),
             ("R2", "R20-3-2: 1.5 s later it slides out of the room: no way back", ["Plank"], "RETAINED"),
@@ -207,6 +209,7 @@ STAGES = [
                  goal="Close one hole to reach the next. The floor decides which way is down.",
                  tags=["push", "drop", "timing", "backtrack", "exit", "patience"]),
         "name": "The Plug",
+        "views": {"frames": [290, 441]},
         "map": [
             ("R1", "R20-4-1: the right floor flips when Nib reaches its far end", ["PanelR"], "RETAINED"),
             ("R2", "R20-4-2: the pillar can only be pushed left; over the gap it stops, then drops and plugs it", ["Pillar"],

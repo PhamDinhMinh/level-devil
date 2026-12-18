@@ -40,6 +40,11 @@ func _produced() -> Array:
 	return out
 
 
+## A loop over every stage may need more than the default per-test frame limit (100 stages from Phase 4.4 on).
+func _allow_time() -> void:
+	runner.timeout_frames = maxi(runner.timeout_frames, _produced().size() * 300)
+
+
 func _in_scope(s: Stage) -> bool:
 	return s.view_rect.has_area()
 
@@ -126,6 +131,7 @@ func _trap_name(n: Node) -> String:
 
 
 func test_disguised_pieces_match_the_terrain_at_rest() -> void:
+	_allow_time()
 	var report := []
 	var covered := 0
 	var other := []
@@ -195,6 +201,7 @@ func _under(rs: Array[Rect2], x0: float, x1: float, y: float) -> bool:
 ## tooth size as every other row of its stage (all up rows are 15 pt in the R3 stages). A falling
 ## cluster's visible top (its stub piece, else its teeth) hangs flush from the roof.
 func test_spike_rows_sit_flush_like_static_rows() -> void:
+	_allow_time()
 	for e: Array in _produced():
 		var s := await add_stage(e[1])
 		var tag: String = e[0]
@@ -281,6 +288,7 @@ func test_pieces_leave_and_rejoin_the_terrain_look() -> void:
 ## produced stage, let them act, reset the stage the way a death does, and paint again: the picture
 ## must equal the merged-terrain picture. Also: no trap piece redraws every frame (no _process).
 func test_reset_restores_the_rest_look_and_no_per_frame_redraw() -> void:
+	_allow_time()
 	for e: Array in _produced():
 		var tag: String = e[0]
 		var s := await add_stage(e[1])
@@ -310,6 +318,7 @@ func test_reset_restores_the_rest_look_and_no_per_frame_redraw() -> void:
 ## every produced stage, look half-way through its wait, and the stage must still be pixel-identical
 ## to plain terrain; the drop itself still comes after the full shake_time (timing unchanged).
 func test_collapsing_floor_shows_nothing_before_it_drops() -> void:
+	_allow_time()
 	var checked := 0
 	for e: Array in _produced():
 		var tag: String = e[0]
@@ -384,11 +393,24 @@ func _sounds() -> int:
 	return n
 
 
+## The first load puts Nib on the spawn point, as every respawn does: no trap piece may touch him while it is built
+## (Phase 4.4: the giant ball of 017·2 entered the tree at (0, 0) and pushed him 60 pt aside).
+func test_nib_starts_on_the_spawn_point_at_the_first_load() -> void:
+	_allow_time()
+	for e: Array in _produced():
+		var s := await add_stage(e[1])
+		await frames(4)
+		near(s.player.position.x, s.spawn_point.x, 0.5, "%s: Nib starts on the spawn point" % e[0])
+		s.queue_free()
+		await frames(2)
+
+
 ## Every produced stage, every trap with a wait (trigger_delay and/or pre_motion_time): fired alone
 ## (the other traps disabled), half-way through each wait it must look, sound and act exactly as at
 ## rest — no wobble, blink, colour or alpha change, cracks, cue or physical change. New levels are
 ## covered as soon as their LevelDef exists (all 200 levels).
 func test_hidden_traps_show_and_play_nothing_while_they_wait() -> void:
+	_allow_time()
 	var checked := 0
 	for e: Array in _produced():
 		var tag: String = e[0]

@@ -19,9 +19,9 @@
 
 | Gate | Status | Evidence |
 |---|---|---|
-| Research | **report submitted 2026-12-18, waiting for the owner**: 25/25 stages cleared (L16–L19 Claude, L20 owner), measured notes, inventory, engine gaps, additive proposal, UNKNOWN, decisions D1–D7 | [BATCH_04_RESEARCH_REPORT.md](BATCH_04_RESEARCH_REPORT.md), `research/batch04_l16…l20_measured.md`, field notes, captures |
-| Design | not started (after the Research Gate) | mapping tables, Pencil board, exports |
-| Implementation | not started (after the Design Gate) | commits, suite 27 |
+| Research | **approved conditionally by the owner (D2), 2026-12-18**; 69 UNKNOWNs triaged | [BATCH_04_RESEARCH_REPORT.md](BATCH_04_RESEARCH_REPORT.md), [research/batch04_unknown_triage.md](research/batch04_unknown_triage.md) |
+| Design | **ready for the owner, G14 open** (2026-12-18) | [BATCH_04_DESIGN_GATE_REPORT.md](BATCH_04_DESIGN_GATE_REPORT.md), board 71, 25 PNGs |
+| Implementation | engine and 25 playable drafts exist (allowed by the owner before G14) | commits `66ed66c`…, suites 18, 19, 21, 27, 32 |
 | Gameplay Review | – | OPPO session, perf, comparison |
 | Closeout | – | report, push |
 
@@ -71,45 +71,22 @@ Batch 03 deferred UNKNOWNs ([BATCH_03.md](BATCH_03.md) D-table).
 
 ## 9. State (update at each checkpoint)
 
-**2026-12-18 (home Mac), Research Gate submitted.** Branch `feat/world-01-batch-04`; nothing merged to `main`.
+**2026-12-18 (night), Design Gate ready for the owner.** Branch `feat/world-01-batch-04`; nothing merged to `main`;
+G14 not approved; Level 021 not started.
 
-- Reference L16–L20 played: L16–L19 by Claude (bot on the OPPO, owner's instruction), L20 by the owner with a
-  passive recording. All 25 stages cleared genuinely; no Skip Stage, rewarded ad or purchase. Incidents (L18 S3,
-  L20 S1) handled by real replays: report §10.
-- Docs: `research/batch04_l16…l20_measured.md`, field notes, captures inventory, attempt log,
-  [BATCH_04_RESEARCH_REPORT.md](BATCH_04_RESEARCH_REPORT.md).
-- Captures in `~/qaplay-runs/batch04/` (≈ 1.3 GB, gz only; not in git). Mac disk ≈ 14 GB free. Batch 03 data
-  untouched.
-- Reference save: the Part 2 map shows doors 1–4 done, ▼ on door 5 (L21); map counter 692 before the owner's S1
-  replay.
-- **Next**: the owner reviews the report and decides D1–D7. Then the Design Gate: specs `tools/levels/batch04/`,
-  Pencil board, engine plans (`BallBody`, `PushBlock`, `RotatingBody`), reference probes for the UNKNOWNs a spec needs.
-  No gameplay before the Design Gate.
+- Done: D1–D7 recorded, UNKNOWN triage, `BallBody` / `PushBlock` / `RotatingBody` and small options, Level 016–020
+  (25 stages) with map, wrong routes and solutions, board 71 (`OVLc8`), 25 PNGs + overview, difficulty probes, full
+  regression. Numbers: [BATCH_04_DESIGN_GATE_REPORT.md](BATCH_04_DESIGN_GATE_REPORT.md) §1.
+- **Waits for the owner**: (1) Cmd+S in Pencil, then the `.pen` is committed on its own; (2) report §2: C1–C10, the
+  changed added traps, the seven stages to judge by hand; (3) G14.
+- **Not done**: OPPO replay, performance and touch feel (adb never saw the phone on 2026-12-18).
 
-### Pending owner decisions (report §9; the owner reviews them at home)
+### Resume
 
-| # | Decision | Claude's proposal |
-|---|---|---|
-| D1 | Mapping: our 016 = reference Part 1 boss door (L16); our 017–020 = Part 2 map doors 1–4 (no number on screen) | accept the map order |
-| D2 | Approve the Research Gate with the 69 UNKNOWNs open (report §8; probed on the reference only when a spec needs one) | approve |
-| D3 | Engine work first: `BallBody` (L), `PushBlock` (M + M), `RotatingBody` (L), `SawBlade` `ride` (M), small extensions | build first, one per checkpoint, behind feasibility probes |
-| D4 | L16 S3 bomb looks exactly like the pickups (VTC) | keep the reference look as a recorded VTC exception, or one shared "unknown dot" look |
-| D5 | Killing screen edges with no wall drawn (L20 S2, S3), bottomless pits (L20 S4, S5) | keep (reference-first) |
-| D6 | Tiers: L16 and L20 at D5, L17–L19 at D4–D5 | confirm after the first playable build |
-| D7 | The 25 additive A-IDs (report §7) as the Design Gate input | approve the list; tune in the specs |
-
-Nothing of Phase 4.4 after the Research Gate has started: no engine component, no spec, no Pencil board, no merge.
-
-### Resume on another machine (home)
-
-1. `git fetch && git checkout feat/world-01-batch-04 && git pull` (latest commit: see `git log -1`).
-2. Captures (only needed to re-measure; every number is already in `docs/research/batch04_l16…l20_measured.md`):
-   copy `batch04_research_2026-12-18.tar` and its `.sha256` from the office Mac `~/qaplay-runs/transfer/` by USB disk
-   or local network (never a cloud or GitHub), check with `shasum -a 256 -c batch04_research_2026-12-18.tar.sha256`,
-   then `mkdir -p ~/qaplay-runs && tar -xf batch04_research_2026-12-18.tar -C ~/qaplay-runs` (gives
-   `~/qaplay-runs/batch04/`). Tools: `tools/research/README.md` ("Batch 04 additions").
-3. Read this file §9, then [BATCH_04_RESEARCH_REPORT.md](BATCH_04_RESEARCH_REPORT.md) §1, §9, then
-   [SESSION_CONTINUITY_NOTES.md](SESSION_CONTINUITY_NOTES.md).
-4. Wait for the owner's D1–D7. Then the Design Gate (specs `tools/levels/batch04/l016.py … l020.py`, Pencil board,
-   engine plans). Phone work (reference probes) needs the OPPO on adb; the reference save is on the Part 2 map with
-   doors 1–4 done.
+1. `git fetch && git checkout feat/world-01-batch-04 && git pull`.
+2. Read the Design Gate report §2, then [SESSION_CONTINUITY_NOTES.md](SESSION_CONTINUITY_NOTES.md).
+3. Change a stage: edit `tools/levels/batch04/l0NN.py`, `build_batch01.py N`, `run_tests.sh -- --level=0NN`,
+   `pencil_export.py N`, re-place its card on board 71 (recipe in the continuity notes), export the PNG again.
+4. After G14: Manual QA on the OPPO, final tiers (D6), closeout as in Batch 03.
+5. Captures are only needed to re-measure: `~/qaplay-runs/batch04/` (or the transfer bundle + `.sha256`, by USB or local
+   network only).

@@ -28,6 +28,7 @@ Overrides (spec stage key "views", kept in the spec so a re-export never loses t
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -103,8 +104,9 @@ def room(s):
     if not nib.get("gf"):
         nib.pop("gf", None)
     return {
-        "terrain": [{"x": t["x"], "y": t["y"], "w": t["w"], "h": t["h"], "top": t["top"], "bot": t["bot"],
-                     "n": t.get("n", "Terrain"), "k": t["k"]} for t in s["terrain"] if t["y"] < 720],
+        "terrain": [dict({"x": t["x"], "y": t["y"], "w": t["w"], "h": t["h"], "top": t["top"], "bot": t["bot"],
+                          "n": t.get("n", "Terrain"), "k": t["k"]}, **{a: t[a] for a in ("q", "ts", "bs") if a in t})
+                    for t in s["terrain"] if t["y"] < 720],
         "blocks": s["blocks"], "spikes": [dict(x, nm=x["k"]) for x in s["spikes"]],
         "springs": s["springs"], "doors": s["doors"],
         "domes": [{"x": d["x"], "y": d["y"], "w": d["w"], "h": d["h"], "flip": d["flip"], "n": d["n"], "k": d["k"]}
@@ -155,10 +157,20 @@ def route_path(route):
     return " ".join(out)
 
 
+def plain(ref):
+    """A map text without its research id ("R16-1-1: "), for the stage line."""
+    ref = re.sub(r"^[RA]\d+-\d+-\d+( \([a-z]+\))?: ", "", ref)
+    return ref[0].lower() + ref[1:]
+
+
 def build_sp(level, idx, st, snap, spec):
     views = st.get("views", {})
     ids = ids_of(st)
     picked = pick_views(snap, views)
+    if level <= 15:   # the approved cards keep their own edge rule
+        for s in picked:
+            for t in s["terrain"]:
+                t.pop("ts", None), t.pop("bs", None)
     fires = snap["fires"]
     caps = []
     prev = -1
@@ -210,7 +222,7 @@ def build_sp(level, idx, st, snap, spec):
                     "ly": max(64, snap["spawn"][1] - 110)})
     sd = st["def"]
     # the stage line: the R/A summary (as on the approved boards), else the teaching goal
-    line = " · ".join("%s %s" % (m[0], m[1][0].lower() + m[1][1:]) for m in st.get("map", [])) or sd["goal"]
+    line = " · ".join("%s %s" % (m[0], plain(m[1])) for m in st.get("map", [])) or sd["goal"]
     notes = []
     if st.get("why"):
         notes.append("Why harder: " + st["why"])
@@ -244,10 +256,30 @@ def build_sp(level, idx, st, snap, spec):
     return sp
 
 
+# Phase 4.4: pieces the R2.1 renderer does not know (turned terrain, balls, cog pegs), drawn with the game's colours
+# (RotatingBody / BallBody.BallArt / SawDisc.cog). Runs after the eval of R21, so the shared node stays unchanged.
+R21_EXT = (
+    "(function(){var T=R21.terr,S=R21.saw,C=R21.C,DX=R21.DX;"
+    "R21.terr=function(A,r){if(!r.q){T(A,r);if(!r.ts)return;var f=A[A.length-1],h=f.children.filter(function(c){return !/^(surface|edge|surface notch|bottom edge)$/.test(c.name);});"
+    "var R=function(nm,a,b,w,hh,c){h.push(R21.rect(nm,+(a-r.x).toFixed(1),b,+w.toFixed(1),hh,c));};"
+    "r.bs.forEach(function(g){R('bottom edge',g[0],r.h-3,g[1]-g[0],3,C.edge);});"
+    "r.ts.forEach(function(g){R('surface',g[0],0,g[1]-g[0],9,C.surf);R('edge',g[0],9,g[1]-g[0],3,C.edge);"
+    "for(var k=Math.ceil(g[0]/32);32*k+6<=g[1];k++){if(R21.h(k,7)%3)continue;R('surface notch',32*k,9,6,6,C.surf);}});f.children=h;return;}var P=function(q,nm,f){var g='M'+q.map(function(p){return p[0]+' '+p[1];}).join(' L')+' Z',"
+    "b=R21.bb(g);A.push({type:'path',name:(r.n||'Terrain')+nm,x:b[0]+DX,y:b[1],width:b[2],height:b[3],viewBox:b,geometry:g,fill:f});};"
+    "var q=r.q,k=function(a,b,d){var l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [+(a[0]+(b[0]-a[0])*d/l).toFixed(1),+(a[1]+(b[1]-a[1])*d/l).toFixed(1)];};"
+    "P(q,' (turned terrain)',C.body);P([k(q[0],q[3],9),k(q[1],q[2],9),k(q[1],q[2],12),k(q[0],q[3],12)],' edge',C.edge);"
+    "P([q[0],q[1],k(q[1],q[2],9),k(q[0],q[3],9)],' surface',C.surf);};"
+    "R21.saw=function(A,s){if(s.ball){var e=function(nm,r,f){A.push({type:'ellipse',name:s.k+nm,x:s.x+DX-r,y:s.y-r,width:2*r,height:2*r,fill:f});};"
+    "e(' (ball)',s.r,C.edge);e(' body',s.r-3,C.body);var a=-Math.PI*0.8,b=-Math.PI*0.2,r=s.r-3,g='';"
+    "for(var i=0;i<=16;i++){var t=a+(b-a)*i/16;g+=(i?' L':'M')+(s.x+r*Math.cos(t)).toFixed(1)+' '+(s.y+r*Math.sin(t)).toFixed(1);}"
+    "R21.line(A,g,C.surf,6,s.k+' light');return;}"
+    "var n=A.length;S(A,s);if(s.cog){A[n].fill=C.body;A[n].stroke=C.edge;A[n].name=s.k+' (cog peg r '+s.r+')';A[n+1].fill=C.edge;}};})();")
+
+
 def snippet(level, sps):
     body = json.dumps(sps, separators=(",", ":"), ensure_ascii=False)
-    return ("eval(Get(\"%s\").content);var SPS=%s;var DEST=typeof DEST_ID!==\"undefined\"?DEST_ID:\"__DEST__\";"
-            "SPS.forEach(function(sp){Print(sp.id,R21.card(DEST,sp));});\n" % (R21_NODE, body))
+    return ("eval(Get(\"%s\").content);%svar SPS=%s;var DEST=typeof DEST_ID!==\"undefined\"?DEST_ID:\"__DEST__\";"
+            "SPS.forEach(function(sp){Print(sp.id,R21.card(DEST,sp));});\n" % (R21_NODE, R21_EXT if level > 15 else "", body))
 
 
 def main(argv):
