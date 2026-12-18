@@ -89,6 +89,10 @@ All **25 stages** of batch 1 have been played and cleared (every reference level
 
 As of 2026-12-13 all **25/25** stages have a documented clear and analysis. Evidence credit goes to Claude for L6–L8, L9 S1 and L10 S1 (17), and the user for L9 S2–S5 and L10 S2–S5 (8). L6 S3 was cleared on replay after an unexplained advance. L9 S5 and L10 S1 rely on recorded replays. [Research Gate report](BATCH_02_RESEARCH_REPORT.md) §§1, 4–7 covers the audit, analysis, proposals and seven pending decisions. M2 awaits approval.
 
+### 0.7 Batch 4 status (reference L16–L20)
+
+As of 2026-12-18 all **25/25** stages have a genuine clear (Nib enters the door) and measured notes. Claude played and cleared L16–L19 (20 stages) by driving the bot itself (owner's instruction); the owner played L20 (5 stages) while Claude recorded passively. No Skip Stage, rewarded ad or purchase. Reference L16 is the last door of Part 1; L17–L20 are doors 1–4 of the Part 2 map. Notes: `research/batch04_l16…l20_measured.md`; [Research Gate report](BATCH_04_RESEARCH_REPORT.md) (inventory, engine gaps, additive proposal, UNKNOWN, decisions).
+
 ## 1. Method
 
 | Item | How |
