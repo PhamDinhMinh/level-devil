@@ -136,6 +136,10 @@ Engine. Level 001–005 is no longer redesigned or made harder. Backlog review a
 | W01-024 | 006·3, 006·5, 007·1–007·5, 008·3, 009·4 | Feasibility probe "pause-stuck": after a 2 s pause the scripted rest no longer clears (script desync or softlock, not confirmed) | P3 | Check by hand before Phase 4.5; no gameplay change until confirmed | Open (owner, 2026-12-16) |
 | W01-025 | 008·3 Compartments | Validator `CEILING_REACH` (info): the static estimate ignores the hatch that opens the way up | P3 | None: recorded false positive | Closed 2026-12-16 (owner: false positive, no change) |
 | W01-026 | Test runner / engine (technical) | Flaky `14_navigation.test_settings_open_close_100_cycles_no_growth` (object samples −32 … +33 against a ±20 limit); exit leak warnings (2 RIDs, 5 ObjectDB); "Unicode parsing error" printed in `00_project` compile | P3 | Technical backlog; no refactor round now (owner, 2026-12-16) | Open |
+| W01-027 | Release export (Phase 6, store) | Bot / validator code ships in the release (`core/validation/*`: SolutionBot, level validator, difficulty estimator, QaSpec; `perf_trace` autoplay): only locked (`OS.is_debug_build()`), not removed | **P1 before store** | Phase 6, before the first store build | Open (owner, 2026-12-18) |
+| W01-028 | Release export (Phase 6, store) | Design metadata and internal data ship in level data (`goal`, `mechanic`, `tags`, … in `data/levels/*.res`), never shown | **P1 before store** | Phase 6, before the first store build | Open (owner, 2026-12-18) |
+| W01-029 | Release export (Phase 6, store) | Check the real APK / AAB contents after each store export (file list, strings), not only `check-release` | **P1 before store** | Phase 6, every store build | Open (owner, 2026-12-18) |
+| W01-030 | Fonts (Phase 6, store) | Pixelify Sans LD (modified Pixelify Sans, OFL 1.1): keep the copyright and licence notices with the app (OFL text shipped / in the credits), check the renamed family and the font's name table | **P1 before store** | Phase 6, before the first store build | Open (owner, 2026-12-18) |
 
 ## Items
 
@@ -312,3 +316,24 @@ Engine. Level 001–005 is no longer redesigned or made harder. Backlog review a
 - **Acceptance criteria.**
   - [ ] The settings cycle test is stable over 10 full runs.
   - [ ] The Unicode line is explained or gone.
+
+### W01-027 … W01-030 · Release export clean-up before the store · P1 (Phase 6)
+
+Owner, 2026-12-18 (Batch 03 closeout, [PHASE_4_3_CLOSEOUT_REPORT.md](PHASE_4_3_CLOSEOUT_REPORT.md) §5): mandatory
+before any store release; not done now because level production does not need it.
+
+- **W01-027 · bot and validator code.** Today the release carries `core/validation/*.gdc` (SolutionBot, level
+  validator, difficulty estimator, QaSpec) and the `perf_trace` autoplay code, locked behind
+  `OS.is_debug_build()`. Remove them from the production export entirely (export filter + no `class_name`
+  references from shipped scripts), not just lock them.
+- **W01-028 · design metadata.** `data/levels/*.res` carries design text (`goal`, `mechanic`, `tags`, …) that the
+  game never shows. Strip it (or split it into dev-only data) for the production export; keep what the game reads.
+- **W01-029 · real export contents.** After each store export (APK and AAB), list the files and search the strings
+  (solutions, QA hooks, debug data, test tools); `qa_app.py check-release` alone is not enough.
+- **W01-030 · font licence.** `art/fonts/PixelifySansLD-Bold.ttf` is a modified Pixelify Sans (SIL OFL 1.1, no
+  Reserved Font Name, family renamed "Pixelify Sans LD"): ship the OFL text and copyright notices (credits /
+  licences screen), keep the name table consistent, re-check before release.
+- **Acceptance criteria.**
+  - [ ] A store export has no `core/validation/`, no autoplay code, no solutions, no QA data, no design metadata.
+  - [ ] The export's file list and strings are checked and recorded for APK and AAB.
+  - [ ] The OFL notices for every shipped font (Pixelify Sans LD included) are in the app and the repo.

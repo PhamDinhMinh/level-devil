@@ -41,8 +41,10 @@ A report is a `.md` file written directly in the local repository, never an Arti
 
 ## Current state (update at each checkpoint)
 
-- Phase 4.3 Batch 03 (Level 011–015) on `feat/world-01-batch-03`: **Design Gate G14 approved by the owner
-  2026-12-18**, closeout done (`docs/PHASE_4_3_CLOSEOUT_REPORT.md`: GREEN 466, release clean, OPPO 75/75), UI font
-  Pixelify Sans LD (flat-topped 5). Waiting for the owner to approve the font images and the closeout; no merge to
-  `main`, no tag `phase-4.3-complete`, no Level 016 before that. Read the top card of `docs/HANDOFF_BATCH_03.md`,
-  then `docs/SESSION_CONTINUITY_NOTES.md`. Reply to the owner in Vietnamese.
+- Phase 4.3 Batch 03 (Level 011–015) **closed 2026-12-18**: owner approved G14 and the closeout, `main` `db75614`,
+  tag `phase-4.3-complete` ([PHASE_4_3_CLOSEOUT_REPORT.md](docs/PHASE_4_3_CLOSEOUT_REPORT.md)). Level 001–015 frozen.
+- Phase 4.4 Batch 04 (Level 016–020, completes World 01) on `feat/world-01-batch-04`: **Research Gate open**,
+  environment ready; the owner plays reference L16–L20, Claude records passively and analyses each level as the owner
+  moves on. No gameplay before the Research Gate and the Design Gate. Phase 6 store debt: W01-027 … W01-030. Read
+  `docs/HANDOFF_BATCH_04.md` first, then `docs/SESSION_CONTINUITY_NOTES.md`, `docs/BATCH_04.md`. Reply to the owner
+  in Vietnamese.
