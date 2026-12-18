@@ -75,6 +75,7 @@ var _await_control := false
 var _trail: Array[float] = []   ## FOLLOW: Nib's x of the last follow_lag s.
 var _hidden := false
 var _rider := false             ## Nib stood on it last frame.
+var _missed := 0                ## Frames in a row its top came up into a falling Nib and the engine saw no landing.
 
 
 ## Flat disc in the terrain colours: body, a mint cap on the upper arc, a dark-teal edge (no texture, no tell).
@@ -124,6 +125,7 @@ func _restore() -> void:
 	_phase_now = 0
 	_trail.clear()
 	_rider = false
+	_missed = 0
 	hits = 0
 	velocity = Vector2.ZERO
 	_await_control = start_on_control
@@ -310,6 +312,7 @@ func _touch(p: Player, d: Vector2) -> void:
 	var near_pt := Vector2(clampf(c.x, f.position.x, f.end.x), clampf(c.y, f.position.y, f.end.y))
 	var gap := near_pt.distance_to(c)
 	if gap >= radius - TOUCH:
+		_missed = 0
 		return
 	if f.get_center().y > c.y and d.y > 0.0:
 		crushed_count += 1
@@ -317,7 +320,16 @@ func _touch(p: Player, d: Vector2) -> void:
 		return
 	var push := Vector2.ZERO
 	if f.end.y <= c.y:
-		push.y = -(radius - gap)
+		var off := near_pt.x - c.x
+		if absf(off) < radius * 0.7:       # the part of the top he can stand on: straight up onto it
+			push.y = c.y - sqrt(radius * radius - off * off) - f.end.y
+			_missed = 0 if p.has_footing() or p.velocity.y < 0.0 else _missed + 1
+			if _missed >= 2:               # a top that outruns the floor snap: he has landed, the engine missed it
+				_rider = true
+				p.hold_footing()
+				p.velocity.y = 0.0
+		else:                              # its flank: off it the short way
+			push = (near_pt - c).normalized() * (radius - gap)
 	else:
 		push.x = (radius - gap) * (1.0 if f.get_center().x >= c.x else -1.0)
 	p.add_collision_exception_with(body)

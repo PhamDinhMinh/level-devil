@@ -248,15 +248,32 @@ func test_threaded_load_tokens_bounded() -> void:
 	eq(ResourceLoader.load_threaded_get_status(paths[0]), ResourceLoader.THREAD_LOAD_INVALID_RESOURCE, "released request is gone")
 
 
+## Object count once the audio thread has dropped the finished playbacks (the same three times in a row, 40 ms apart).
+func _settled_objects() -> float:
+	var last := -1.0
+	var same := 0
+	for i in 50:
+		OS.delay_msec(40)
+		await frames(1)
+		var n := Performance.get_monitor(Performance.OBJECT_COUNT)
+		same = same + 1 if n == last else 0
+		last = n
+		if same >= 2:
+			break
+	return last
+
+
 ## Phase 4.0 §14 "SettingsScreen reuse": Settings is built fresh on every open (cheap, always
 ## matches the live locale) and freed on close. 100 open / tab / close cycles on the map must not
 ## grow objects, nodes or Locale signal connections, and never stack a second instance.
+## Each tap sound leaves one playback object until the audio thread drops it, in wall time, while a fixed-fps run is
+## many times faster than real time: up to ~36 of them pile up and go at once. So every sample waits for that first. (The first Settings ever opened adds ~25 for good.)
 func test_settings_open_close_100_cycles_no_growth() -> void:
 	await _go(&"adventure_map", {"world": 1})
 	var m := _screen() as AdventureMap
 	await frames(5)
 	var conn0 := Locale.locale_changed.get_connections().size()
-	var obj0 := Performance.get_monitor(Performance.OBJECT_COUNT)
+	var obj0 := await _settled_objects()
 	var node0 := Performance.get_monitor(Performance.OBJECT_NODE_COUNT)
 	var samples: Array = []
 	var stacked := 0
@@ -271,15 +288,16 @@ func test_settings_open_close_100_cycles_no_growth() -> void:
 		m.handle_back()
 		await frames(2)
 		if i % 20 == 19:
-			samples.append(Performance.get_monitor(Performance.OBJECT_COUNT))
+			samples.append(await _settled_objects())
 	await frames(3)
+	var grown := await _settled_objects() - obj0
 	metric("settings_cycle_object_samples", samples)
 	eq(stacked, 0, "exactly one Settings open per tap")
 	eq(m.modal_count(), 0, "no Settings left open")
 	eq(Locale.locale_changed.get_connections().size(), conn0, "Locale connections released")
 	check(Performance.get_monitor(Performance.OBJECT_NODE_COUNT) - node0 <= 5, "no node growth", Performance.get_monitor(Performance.OBJECT_NODE_COUNT) - node0)
-	check(samples[-1] - samples[0] <= 20, "object count flat across cycles", samples)
-	check(Performance.get_monitor(Performance.OBJECT_COUNT) - obj0 <= 40, "no object growth over 100 cycles", Performance.get_monitor(Performance.OBJECT_COUNT) - obj0)
+	check(samples[-1] - samples[0] <= 4, "object count flat across cycles", samples)
+	check(grown <= 40, "no object growth over 100 cycles", grown)
 
 
 ## Phase 4.0 §14: background loads must not grow with the stage count. 1,000 distinct stage

@@ -241,13 +241,13 @@ trap_id = &"l016_s05_exit"
 
 [node name="Devil" type="Node2D" parent="."]
 script = ExtResource("5")
-center = Vector2(1495, 120)
+center = Vector2(1640, 120)
 radius = 300
 start_hidden = true
 behind_terrain = true
 cog = true
 fire_with = NodePath("../Exit")
-chain_delay = 8
+chain_delay = 6.15
 steps = Array[Dictionary]([{
 "to": Vector2(-320, 120),
 "speed": 116

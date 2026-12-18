@@ -355,6 +355,7 @@
      "name": "Late view",
      "cap": "3 · 7.00 s (frame 420): fired R3/R4 Mid, A1 Landing",
      "rm": [
+      "do4b6320",
       "te66b2fa",
       "tecbb721",
       "tee2a941"
@@ -380,28 +381,6 @@
          [
           1104.0,
           1248.0
-         ]
-        ]
-       },
-       {
-        "x": 816.0,
-        "y": 390.2,
-        "w": 144.0,
-        "h": 192.0,
-        "top": true,
-        "bot": false,
-        "n": "Mid",
-        "k": "te8eb474",
-        "ts": [
-         [
-          816.0,
-          960.0
-         ]
-        ],
-        "bs": [
-         [
-          816.0,
-          960.0
          ]
         ]
        },
@@ -432,11 +411,21 @@
         "y": 605.0,
         "nm": "ShaftPit"
        }
+      ],
+      "doors": [
+       {
+        "fake": false,
+        "k": "do5f086d",
+        "open": true,
+        "x": 1032.0,
+        "y": 528.0,
+        "n": "Exit"
+       }
       ]
      },
      "nib": {
       "p": "idle",
-      "x": 492.5,
+      "x": 1032.0,
       "y": 528.0
      }
     }
@@ -475,8 +464,8 @@
     ],
     "sol": [
      {
-      "g": "M1061.5 220 L1045.5 220 L1029 220 L1013 220 L996.5 220 L980.5 220 L964 220 L948 220 L931.5 220 L915.5 220 L899 220 L883 220 L866.5 220 L850.5 220 L834 220 L817.5 220 L801.5 220 L785 220 L769 220 L752.5 220 L736.5 220 L720 220 L704 207 L687.5 194.5 L671.5 181.5 L655 172 L639 172 L622.5 172 L606.5 172 L590 172 L573.5 172 L557.5 172.5 L541 181 L525 201.5 L508.5 220 L492.5 220 L476 220 L460 220 L443.5 220 L427.5 220 L411 220 L395 220 L378.5 220 L362.5 220 L346 220 L329.5 220 L313.5 220 L297 220 L281 220 L268 221.5 L251.5 233 L235.5 256 L219 290.5 L219 330.5 L235.5 370.5 L251.5 410.5 L268 450.5 L284 490.5 L300.5 508 L316.5 508 L333 508 L349 508 L365.5 508 L382 508 L398 508 L414.5 508 L430.5 508 L447 508 L463 508 L479.5 508 L491 508 L504.5 508 L521 508 L537 508 L553.5 508 L569.5 508 L586 508 L602.5 508 L618.5 508 L635 508 L651 508 L667.5 508 L683.5 508 L700 508 L716 508 L732.5 508 L748.5 508 L765 508 L781 508 L797.5 508 L813.5 508 L830 508 L846.5 508 L862.5 508 L879 508 L895 508 L911.5 508 L927.5 508 L944 508 L960 508 L976.5 508 L992.5 508 L1009 508",
-      "t": "solution (bot, 11.15 s)",
+      "g": "M1061.5 220 L1045.5 220 L1029 220 L1013 220 L996.5 220 L980.5 220 L964 220 L948 220 L931.5 220 L915.5 220 L899 220 L883 220 L866.5 220 L850.5 220 L834 220 L817.5 220 L801.5 220 L785 220 L769 220 L752.5 220 L736.5 220 L720 220 L704 207 L687.5 194.5 L671.5 181.5 L655 172 L639 172 L622.5 172 L606.5 172 L590 172 L573.5 172 L557.5 172.5 L541 181 L525 201.5 L508.5 220 L492.5 220 L476 220 L460 220 L443.5 220 L427.5 220 L411 220 L395 220 L378.5 220 L362.5 220 L346 220 L329.5 220 L313.5 220 L297 220 L281 220 L268 221.5 L251.5 233 L260 256 L276 290.5 L276 330.5 L276 370.5 L276 410.5 L276 450.5 L292 490.5 L308.5 508 L324.5 508 L341 508 L357.5 508 L373.5 508 L390 508 L406 508 L422.5 508 L438.5 508 L455 508 L471 508 L487.5 508 L503.5 508 L520 508 L536 508 L552.5 508 L568.5 508 L585 508 L601.5 508 L617.5 508 L634 508 L650 508 L666.5 508 L682.5 508 L699 508 L715 508 L731.5 508 L747.5 508 L764 508 L780 508 L796.5 508 L812.5 508 L829 508 L845.5 508 L861.5 508 L878 508 L894 508 L910.5 508 L926.5 508 L943 508 L959 508 L975.5 508 L991.5 508 L1008 508",
+      "t": "solution (bot, 7.17 s)",
       "lx": 1058.0,
       "ly": 130.0
      }
@@ -484,18 +473,19 @@
     "labels": []
    },
    "notes": [
-    "Why harder: The reference lets Nib wait anywhere; ours takes the first waiting place away.",
+    "Why harder: The reference lets Nib watch the wall come down from the foot of the shaft; ours sends him on towards it.",
     "R1 RETAINED · R19-1-1: the upper pit fills from below within 1.1 s of the start → FirstInput, Filler, UpperPit",
     "R2 RETAINED · R19-1-2: as Nib reaches it the filler rises 48 pt with him, then slides right and leaves the pit open → Filler",
     "R3 RETAINED · R19-1-3: a piece of the wall between the corridors comes down through the lower one and fills its pit → Mid, LowerPit",
     "R4 RETAINED · R19-1-4: that filler sinks under Nib; only a full run gets across → Mid",
     "A1 ADDED · A19-1-1: the floor under the left shaft sinks 0.8 s after Nib lands on it → Landing, ShaftPit",
     "Fires on the solution run: R1/R2 Filler 0.00 s → R1 FirstInput 0.00 s → R3/R4 Mid 3.52 s → A1 Landing 3.90 s",
-    "Par 12 s · bot clear 11.15 s · deaths expected 3–8 · tier D4",
+    "Par 12 s · bot clear 7.17 s · deaths expected 3–8 · tier D4",
     "Wrong (must die, suite 19): wait where the shaft ends",
-    "Wrong (must die, suite 19): run on without waiting",
+    "Wrong (must die, suite 19): turn back for the corridor above",
+    "Wrong (must die, suite 19): watch the wall come down from the landing",
     "Wrong (must die, suite 19): stop on the second filler",
-    "Decision: The middle piece starts 2.6 s after Nib drops into the shaft (reference ≈ 0.1 s): at the reference time a Nib who runs straight on meets a filled pit and needs no wait at all (found by a probe)",
+    "Decision: The middle piece keeps the reference's clock: it starts as Nib drops past the edge of the shaft and comes down at 149 pt/s (measured again on l19s1_a1, 2026-12-18). As in the reference, a Nib who runs on finds the pit filled in time; the draft's 2.6 s delay is gone",
     "Decision: UNKNOWN: the sliding filler → it pushes Nib along the corridor and does not kill",
     "Decision: UNKNOWN: the lower filler → it sinks on a timer, 0.68 s after Nib's first touch (a full run needs 0.59 s)",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l019.py: edit the spec (or its \"views\"), never this card."

@@ -6,14 +6,9 @@
    "id": "l019_s01",
    "solution": [
     "dir l",
-    "to 330",
-    "wait 30",
+    "to 250",
     "dir r",
-    "to 480",
-    "dir 0",
-    "wait 240",
-    "dir r",
-    "clear 300"
+    "clear 400"
    ],
    "naive_dies": true,
    "wrong": [
@@ -31,29 +26,37 @@
      ]
     },
     {
-     "label": "run on without waiting",
+     "label": "turn back for the corridor above",
      "route": [
       "dir l",
-      "to 330",
-      "wait 30",
+      "to 300",
       "dir r",
       "wait 220"
      ],
      "fires": [
-      "Filler",
-      "Mid"
+      "Filler"
+     ]
+    },
+    {
+     "label": "watch the wall come down from the landing",
+     "route": [
+      "dir l",
+      "to 250",
+      "dir 0",
+      "grounded",
+      "wait 60",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Landing"
      ]
     },
     {
      "label": "stop on the second filler",
      "route": [
       "dir l",
-      "to 330",
-      "wait 30",
-      "dir r",
-      "to 480",
-      "dir 0",
-      "wait 240",
+      "to 250",
       "dir r",
       "to 880",
       "dir 0",

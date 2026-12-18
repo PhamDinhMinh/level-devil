@@ -35,8 +35,8 @@ def d(**kw):
 
 # ---- 019·1 Filler: two corridors, two pits whose fillers rise, slide and sink --------------------------------------
 S1_U, S1_L, S1_PIT = 240.0, 528.0, 620.0
-S1_WAIT = 2.6
-S1_SOLUTION = ["dir l", "to 330", "wait 30", "dir r", "to 480", "dir 0", "wait 240", "dir r", "clear 300"]
+S1_MID = 149.0     # reference: 149 px/s, and it starts as Nib's feet pass below the edge of the shaft (l19s1_a1, 3.50 s)
+S1_SOLUTION = ["dir l", "to 250", "dir r", "clear 400"]
 
 # ---- 019·2 Going Up: floor pieces that rise into shafts ------------------------------------------------------------
 S2_F, S2_C, S2_H = 480.0, 336.0, 240.0
@@ -117,14 +117,14 @@ STAGES = [
                   steps=[{"to": v(0, -92), "time": 1.1}, {"hold": 0, "to": v(0, -140), "time": 0.25},
                          {"to": v(528, -140), "wait": 0.7, "speed": 650.0}]),
             block("Mid", r(816, S1_U, 144, 192), trigger_rect=r(192, 290, 96, 20), hold_triggers=[r(816, 490, 144, 38)],
-                  hold_in_turn=True, steps=[{"to": v(0, 288), "wait": S1_WAIT, "speed": 170.0},
+                  hold_in_turn=True, steps=[{"to": v(0, 288), "speed": S1_MID},
                                             {"hold": 0, "to": v(0, 400), "wait": 0.68, "speed": 500.0, "hide": True}]),
             block("Landing", r(192, S1_L, 96, 92), trigger_rect=r(192, 490, 96, 38), zone_require="landed", trigger_delay=0.8,
                   steps=[{"to": v(0, 100), "speed": 300.0, "hide": True}]),
             ("exit", "Exit", {"position": v(1032, S1_L)}),
         ],
         "def": d(difficulty=4, mechanic="moving_block", solution=S1_SOLUTION, par=12.0, deaths=(3, 8),
-                 goal="Ride the filler, find a place to wait, then run over the second one before it sinks.",
+                 goal="Ride the filler, do not stand still where you land, then run over the second one before it sinks.",
                  tags=["carry", "size", "timing", "patience", "spikes", "drop"]),
         "name": "Filler",
         "views": {"frames": [165, 420]},
@@ -139,12 +139,14 @@ STAGES = [
         ],
         "wrong": [
             ("wait where the shaft ends", ["dir l", "to 250", "dir 0", "wait 200"], ["Filler", "Landing"]),
-            ("run on without waiting", ["dir l", "to 330", "wait 30", "dir r", "wait 220"], ["Filler", "Mid"]),
+            ("turn back for the corridor above", ["dir l", "to 300", "dir r", "wait 220"], ["Filler"]),
+            ("watch the wall come down from the landing", ["dir l", "to 250", "dir 0", "grounded", "wait 60", "dir r", "wait 200"], ["Landing"]),
             ("stop on the second filler", S1_SOLUTION[:-1] + ["to 880", "dir 0", "wait 150"], ["Mid"]),
         ],
-        "why": "The reference lets Nib wait anywhere; ours takes the first waiting place away.",
-        "decisions": ["The middle piece starts 2.6 s after Nib drops into the shaft (reference ≈ 0.1 s): at the reference time a Nib "
-                      "who runs straight on meets a filled pit and needs no wait at all (found by a probe)",
+        "why": "The reference lets Nib watch the wall come down from the foot of the shaft; ours sends him on towards it.",
+        "decisions": ["The middle piece keeps the reference's clock: it starts as Nib drops past the edge of the shaft and comes "
+                      "down at 149 pt/s (measured again on l19s1_a1, 2026-12-18). As in the reference, a Nib who runs on "
+                      "finds the pit filled in time; the draft's 2.6 s delay is gone",
                       "UNKNOWN: the sliding filler → it pushes Nib along the corridor and does not kill",
                       "UNKNOWN: the lower filler → it sinks on a timer, 0.68 s after Nib's first touch (a full run needs 0.59 s)"],
     },

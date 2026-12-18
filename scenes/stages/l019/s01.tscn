@@ -80,8 +80,7 @@ hold_triggers = Array[Rect2]([Rect2(816, 490, 144, 38)])
 hold_in_turn = true
 steps = Array[Dictionary]([{
 "to": Vector2(0, 288),
-"wait": 2.6,
-"speed": 170
+"speed": 149
 }, {
 "hold": 0,
 "to": Vector2(0, 400),

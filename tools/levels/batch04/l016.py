@@ -152,7 +152,10 @@ def s4_saw(name, x, y, d, delay):
 S5_F = 384.0
 S5_BUMPS = [(299, 180.0), (442, 115.0), (588, 90.0), (731, 62.0), (877, 61.0), (1019, 47.0)]   # x, walk speed after it
 S5_DEVIL_R = 300.0
-S5_DEVIL_T = 8.0       # s after the door runs (reference 6.8, where a perfect walk of ours loses by 5 frames)
+# The devil comes in from outside the room, as in the reference. Measured again on l16s5_a9 (2026-12-18): its centre is at
+# our x 1495 7.40 s after the door runs (6.8 s in the first notes was the first sight of its edge), 115 px/s.
+S5_DEVIL_X = 1640.0
+S5_DEVIL_T = round(7.40 - (S5_DEVIL_X - 1495.0) / 116.0, 2)
 S5_HOP = ["dir r", "to 834", "jump 30"]
 
 
@@ -485,7 +488,7 @@ STAGES = [
                 "anchors": [v(1176, S5_F), v(72, S5_F), v(218, S5_F)],
                 "triggers": [right_at(994, 200, 184), left_at(305, 200, 184)], "zones_in_turn": True,
                 "hop_times": [0.58, 1.12], "hop_wrap": [True, False], "hop_linear": True, "hop_open": [False, True]}),
-            saw("Devil", v(1495, 120), S5_DEVIL_R, start_hidden=True, behind_terrain=True, cog=True,
+            saw("Devil", v(S5_DEVIL_X, 120), S5_DEVIL_R, start_hidden=True, behind_terrain=True, cog=True,
                 fire_with=Path("../Exit"), chain_delay=S5_DEVIL_T, steps=[{"to": v(-320, 120), "speed": 116.0}]),
         ],
         "def": {
@@ -519,7 +522,8 @@ STAGES = [
         "decisions": [
             "A16-5-1 was a second hop of the door in front of the devil. The video re-check leaves a few tenths of a second "
             "there, so it would need an exact walk; the added trap moved to the walk out, where nothing chases Nib",
-            "The devil comes 8.0 s after the door runs, not 6.8: with our walk a perfect route lost by 5 frames",
+            "The devil keeps the reference's clock: its centre passes x 1495 7.4 s after the door runs (measured again "
+            "2026-12-18; the draft had 8.0 s there, and let it appear inside the room)",
             "The door comes back when Nib's x is about 305, whatever the devil does (batch04_unknown_triage.md row 15)",
             "Both ends of the floor kill, as in the reference (owner decision D5)",
         ],

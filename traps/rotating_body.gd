@@ -196,7 +196,19 @@ func _end(st: Dictionary) -> void:
 	if st.get("snap", false):
 		angle = 0.0
 		_place()
+	if not st.get("solid", true) and not st.get("hide", false):
+		_settle()
+		_meet(body.global_transform)     # it became solid around a Nib who is falling through: out, or crushed
 	_start(step_index + 1)
+
+
+## The turn without collision, and the jump back of a snap, are no motion a Nib who lands now may inherit (as platform
+## velocity they threw him out of the room): the server takes the body at its place, with no speed.
+func _settle() -> void:
+	var rid := body.get_rid()
+	PhysicsServer2D.body_set_mode(rid, PhysicsServer2D.BODY_MODE_STATIC)
+	PhysicsServer2D.body_set_mode(rid, PhysicsServer2D.BODY_MODE_KINEMATIC)
+	PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM, body.global_transform)
 
 
 ## The box's corners now (global), clockwise from its top-left at rest.
@@ -262,6 +274,12 @@ func _meet(before: Transform2D) -> void:
 	var slack := DEEP
 	if p.is_on_floor() and push.y < 0.0:
 		slack += (body.global_transform * (before.affine_inverse() * p.global_position) - p.global_position).length()
+	if push != Vector2.ZERO and push.normalized().y <= -cos(p.floor_max_angle) and not p.is_on_floor() \
+			and p.velocity.y >= 0.0 and Engine.get_physics_frames() - p.last_jump_frame > 2:
+		# a top that comes up faster than the floor snap follows: he has landed and stands on it, so he does not fall
+		# on through its corner and a jump press counts
+		p.hold_footing()
+		p.velocity.y = 0.0
 	if push.length() <= slack:
 		return
 	if _try_push(p, push):

@@ -11,12 +11,12 @@ name_key = "stage.l019.s01"
 scene = "res://scenes/stages/l019/s01.tscn"
 spawn = Vector2(1078, 240)
 difficulty = 4
-teaching_goal = "Ride the filler, find a place to wait, then run over the second one before it sinks."
+teaching_goal = "Ride the filler, do not stand still where you land, then run over the second one before it sinks."
 mechanic = &"moving_block"
 tags = PackedStringArray("carry", "size", "timing", "patience", "spikes", "drop")
 par_time_s = 12
 expected_deaths = Vector2i(3, 8)
-solution = PackedStringArray("dir l", "to 330", "wait 30", "dir r", "to 480", "dir 0", "wait 240", "dir r", "clear 300")
+solution = PackedStringArray("dir l", "to 250", "dir r", "clear 400")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_2"]
