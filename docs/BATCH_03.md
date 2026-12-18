@@ -72,10 +72,10 @@ draft are listed at the end of the checklist (owner decision at the Design Gate)
 | 011·4 | S-Maze | D5 | 14.0 | 3–7 | 13.23 | 8 | 5 | 1 | 6 |
 | 011·5 | Saw Riders | D5 | 14.0 | 4–9 | 12.53 | – | 6 | 2 | 7 |
 | 012·1 | Rising Ledge | D3 | 7.0 | 3–8 | 5.67 | – | 3 | 2 | 6 |
-| 012·2 | Pillar Drop | D4 | 21.0 | 3–7 | 19.82 | – | 6 | 1 | 7 |
-| 012·3 | Closing Spikes | D5 | 16.0 | 2–5 | 15.02 | – | 6 | 2 | 5 |
+| 012·2 | Pillar Drop | D4 | 21.0 | 3–7 | 19.77 | – | 6 | 1 | 7 |
+| 012·3 | Closing Spikes | D5 | 16.0 | 2–5 | 14.83 | – | 6 | 2 | 5 |
 | 012·4 | Pillar Slalom | D4 | 14.0 | 3–6 | 12.60 | – | 4 | 3 | 5 |
-| 012·5 | Bumper Chain | D5 | 34.0 | 4–9 | 33.60 | – | 9 | 3 | 7 |
+| 012·5 | Bumper Chain | D5 | 34.0 | 4–9 | 33.55 | – | 9 | 3 | 7 |
 | 013·1 | Ceiling Hop | D5 | 11.0 | 4–9 | 6.93 | 11 | 4 | 3 | 7 |
 | 013·2 | Sliding Sky | D5 | 14.0 | 4–9 | 5.95 | 11 | 4 | 2 | 3 |
 | 013·3 | Elevator Door | D4 | 14.0 | 3–8 | 7.93 | 16 | 5 | 2 | 6 |
@@ -780,7 +780,7 @@ Solution: `hop · dir l · to 10 · wait 4 · to 936 · dir 0 · hop · hop · d
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-17T16:32:13 · Godot 4.7.2-stable (official) · 463 tests · 13137 checks · 0 failed · 1 skipped · 231.8 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-18T09:07:22 · Godot 4.7.2-stable (official) · 465 tests · 13204 checks · 0 failed · 1 skipped · 265.2 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 

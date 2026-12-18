@@ -1978,3 +1978,118 @@ func test_stage_edge_footing_slides_nib_off_a_ledge_edge() -> void:
 		if stood:
 			near(p.global_position.x, c[1], 0.01, "a Nib who stands is not moved")
 		await _free(s)
+
+
+## ---- 012·3 pedestal regression (owner decision 2026-12-18) -------------------------------------------------
+## The door (fire_with StubTurn, chain 6.9 s) and the pedestal (Block: hold zone S3_HOLD in front of the stub,
+## then wait 6.9 s) are started by two different triggers, so they only slide together if the hold zone is
+## entered on the frame of the stub turn. 6e97b3e shrank that zone to a 1 pt tip strip: a turn on the stub's
+## bottom edge missed it, the door slid off a pedestal that stayed put, and every bot still cleared. These
+## tests watch the slide itself.
+
+const L12S3 := "res://scenes/stages/l012/s03.tscn"
+const L12S3_STUB := Rect2(39, 324, 18, 24)        # l012.py S3_STUB
+const L12S3_SLIDE := 6.9 + 1.47                   # turn → slide end (R5)
+
+
+## Samples the pedestal (Block) and the door every physics frame: [frame, block rect, door x].
+func _l12s3_sampler(s: Stage, out: Array) -> Callable:
+	var block := s.get_node("Block") as MovingBlock
+	var door := s.get_node("Door") as MovingExit
+	var f := [0]
+	var cb := func() -> void:
+		f[0] += 1
+		if is_instance_valid(block) and is_instance_valid(door):
+			out.append([f[0], block.current_rect(), door.door.global_position.x])
+	get_tree().physics_frame.connect(cb)
+	return cb
+
+
+## Checks one slide in the samples: both start on the same frame (± 1), end 48 pt right, the pedestal 36 wide
+## under the door, and the door stays over the pedestal's centre all the way.
+func _l12s3_check_slide(samples: Array, label: String) -> void:
+	var block_start := -1
+	var door_start := -1
+	var max_off := 0.0
+	var b0: Rect2 = samples[0][1]
+	for smp in samples:
+		var br: Rect2 = smp[1]
+		var dx: float = smp[2]
+		if door_start < 0 and dx > 1080.5:
+			door_start = smp[0]
+		if block_start < 0 and br.get_center().x > 1080.5:
+			block_start = smp[0]
+		if door_start >= 0 or block_start >= 0:
+			max_off = maxf(max_off, absf(dx - br.get_center().x))
+	check(door_start >= 0, "%s: the door slides" % label)
+	check(block_start >= 0, "%s: the pedestal slides" % label, b0)
+	check(absi(block_start - door_start) <= 1, "%s: door and pedestal start together" % label,
+		"door f%d, pedestal f%d" % [door_start, block_start])
+	var last: Array = samples[samples.size() - 1]
+	var br_end: Rect2 = last[1]
+	near(float(last[2]), 1128.0, 0.5, "%s: the door ends at its second anchor" % label)
+	near(br_end.get_center().x, 1128.0, 0.5, "%s: the pedestal ends 48 pt right, under the door" % label)
+	near(br_end.size.x, 36.0, 0.5, "%s: the pedestal thins to 36 (A2)" % label)
+	check(max_off <= 3.0, "%s: the door stays over the pedestal while they slide" % label, max_off)
+
+
+func test_l012_s03_pedestal_slides_with_the_door_on_the_solution_route() -> void:
+	var s := await add_stage(L12S3)
+	var sd: StageDef = WorldRegistry.level_def(12).stages[2]
+	var samples := []
+	var cb := _l12s3_sampler(s, samples)
+	var turn := s.get_node("StubTurn") as Bumper
+	var r := await SolutionBot.new(get_tree(), s).run(sd.solution)
+	get_tree().physics_frame.disconnect(cb)
+	check(r.ok, "012·3 solution clears with no death", r)
+	check(turn.turns >= 1, "the stub turned Nib", turn.turns)
+	_l12s3_check_slide(samples, "012·3 solution")
+	s.queue_free()
+	await frames(2)
+
+
+func test_l012_s03_a_turn_anywhere_on_the_stub_starts_the_pedestal_with_the_door() -> void:
+	# Nib's collider (24 × 36, feet at y) touching the stub's top edge, its middle and its bottom edge (3 pt overlap),
+	# and grazing a corner (≈ 0.6 pt on the contact frame, 5 pt / frame) while he falls or rises fast:
+	# [feet y, vertical speed, label]. The solution
+	# route itself turns on a bottom-edge graze (collider top ≈ 348.0 at the turn).
+	var cases := [[L12S3_STUB.position.y + 3.0, 0.0, "top edge"], [L12S3_STUB.get_center().y + 18.0, 0.0, "middle"],
+			[L12S3_STUB.end.y - 3.0 + 36.0, 0.0, "bottom edge"],
+			[L12S3_STUB.end.y - 0.6 - 5.0 + 36.0, 300.0, "bottom graze, falling"],
+			[L12S3_STUB.position.y + 0.6 + 5.0, -300.0, "top graze, rising"]]
+	# (The solution route's own slip under the tip, the 6e97b3e case, is covered by the solution test above.)
+	for c in cases:
+		var s := await add_stage(L12S3)
+		var p := s.player
+		var block := s.get_node("Block") as MovingBlock
+		var turn := s.get_node("StubTurn") as Bumper
+		await wait_grounded(p)
+		await _tap()
+		await until(func() -> bool: return p.flight_dir == -1, 60)
+		eq(p.flight_dir, -1, "%s: the run starts left" % c[2])
+		# Flap on until the pedestal has shrunk (1.45 s) and waits for its hold zone, as on a real flight to
+		# the stub (≈ 4 s): a turn before that would only start the slide after the shrink.
+		for i in 12:
+			if block._waiting_hold == 0:
+				break
+			await _tap()
+			await frames(18)
+		eq(block._waiting_hold, 0, "%s: the pedestal has shrunk and waits for the stub" % c[2])
+		var samples := []
+		var cb := _l12s3_sampler(s, samples)
+		p.global_position = Vector2(L12S3_STUB.end.x + 12.0 + 1.5, float(c[0]))
+		p.velocity.y = float(c[1])
+		var n := await until(func() -> bool: return turn.turns > 0, 20)
+		check(n >= 0, "%s: the stub turns Nib" % c[2], p.feet_rect())
+		var turn_frame: int = samples.size()
+		await until(func() -> bool: return block._hold_hit[0], 4)
+		check(block._hold_hit[0], "%s: the pedestal's hold zone is entered with the turn" % c[2],
+			"%d frames after the turn" % (samples.size() - turn_frame))
+		# Freeze Nib where he is (no death, no reset) and watch the slide to its end.
+		p.process_mode = Node.PROCESS_MODE_DISABLED
+		await seconds(L12S3_SLIDE + 0.3)
+		get_tree().physics_frame.disconnect(cb)
+		_l12s3_check_slide(samples, "012·3 %s" % c[2])
+		p.process_mode = Node.PROCESS_MODE_INHERIT
+		s.queue_free()
+		await frames(2)

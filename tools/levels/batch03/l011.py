@@ -72,6 +72,10 @@ S4_TOP_RUN = 0.95                  # D14: the top saw (now on the left wall) run
 S4_LOW_RUN = 1.44                  # D14: the lower saw (now on the right wall) comes down 1.44 s after it
 S4_CHASE_X = r(626, 528, 8, 48)     # bottom corridor x line (Nib centre ≈ 614, 106 before ladder 2)
 S4_WALKOFF = r(S4_SHAFT_L, 150, S4_SHAFT_R - S4_SHAFT_L, 42)   # the shaft just under the ledge top: Nib has left the ledge
+# The start is a low tunnel, as the reference draws it (B03Q c02 frames: the start pocket is one corridor high,
+# ≈ 48, and its roof runs over the ledge and the shaft mouth to the shaft's right wall): roof bottom y 96, 48 over
+# the ledge (Nib 36 tall, a jump ≈ 60 high bumps it). Owner decision 2026-12-18.
+S4_CEIL = r(48, 0, S4_SHAFT_R - 48, 96)
 
 # ---- 011·5 Saw Riders: three straight saw lines over a bottomless room (measured y offsets from their
 # surfaces, speeds and triggers) -----------------------------------------------------------------------------
@@ -331,7 +335,7 @@ STAGES = [
     # ladder 1: no stopping between the ladders.
     {
         "spawn": v(120, 144), "kill_y": KILL_Y, "props": ref_props(576.0),
-        "solids": walls() + [r(48, 144, 144, 576), r(288, 0, 48, 528), r(336, 0, 912, 144), r(384, 192, 432, 144),
+        "solids": walls() + [r(48, 144, 144, 576), S4_CEIL, r(288, 0, 48, 528), r(336, 0, 912, 144), r(384, 192, 432, 144),
                              r(336, 384, 384, 144), r(768, 336, 48, 240), r(864, 144, 384, 288),
                              r(192, 576, 1056, 144)],
         "nodes": [
@@ -412,6 +416,10 @@ STAGES = [
         "why": "The reference lets Nib rest between the ladders; ours sends the chaser back out along the middle "
                "corridor, so the whole maze is one run.",
         "decisions": [
+            "Owner decision 2026-12-18 (open question after the playtest): the start is a low tunnel as in the "
+            "reference (start pocket one corridor high, its roof over the ledge and the shaft mouth): roof S4_CEIL "
+            "x 48–288, bottom y 96, 48 pt over the ledge. Plain terrain (VTC: nothing moves, nothing hints); the "
+            "route (walk off, fall) is unchanged; a jump off the ledge bumps the roof as in the reference",
             "UNKNOWN (phone check): saw hitbox vs sprite (death 1, ≈ 9 px gap). Ours: kill circle = radius − 2",
             "011-4b (phone check 2026-12-17, B03Q life 5): the corridor chaser climbs on a TIMER (it climbed while Nib "
             "stood on the second rung with no input and killed him; 0.87–0.91 s after parking, own1 0.87 s). D14 "

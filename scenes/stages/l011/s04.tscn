@@ -18,7 +18,7 @@ main_floor_y = 576
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 144, 144, 576), Rect2(288, 0, 48, 528), Rect2(336, 0, 912, 144), Rect2(384, 192, 432, 144), Rect2(336, 384, 384, 144), Rect2(768, 336, 48, 240), Rect2(864, 144, 384, 288), Rect2(192, 576, 1056, 144)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 144, 144, 576), Rect2(48, 0, 240, 96), Rect2(288, 0, 48, 528), Rect2(336, 0, 912, 144), Rect2(384, 192, 432, 144), Rect2(336, 384, 384, 144), Rect2(768, 336, 48, 240), Rect2(864, 144, 384, 288), Rect2(192, 576, 1056, 144)])
 
 [node name="SawA" type="Node2D" parent="."]
 script = ExtResource("3")
