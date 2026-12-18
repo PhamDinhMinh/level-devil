@@ -692,7 +692,7 @@ Solution: `dir r · to 160 · dir 0 · wait 252 · jump 30 · grounded · wait 2
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/report.json` · 2026-12-18T23:12:01 · Godot 4.7.2-stable (official) · 513 tests · 15776 checks · 0 failed · 1 skipped · 608.9 s · scope batch
+Test run: `tests/output/report.json` · 2026-12-18T23:35:20 · Godot 4.7.2-stable (official) · 514 tests · 15780 checks · 0 failed · 1 skipped · 620.8 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 

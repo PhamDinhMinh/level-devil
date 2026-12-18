@@ -17,7 +17,8 @@ For the owner. Branch `feat/world-01-batch-04`. **Gate G14 is open: nothing here
 
 | Check | Result |
 |---|---|
-| Full regression, one run, all levels and suites | 505 pass, 0 fail, 1 skip |
+| Full regression, one run, all levels and suites (commit `fdbe55f`) | 513 pass, 0 fail, 1 skip |
+| Random and wrong play on the 25 stages, 80 episodes each (≈ 1.9 million frames, 4 301 restarts) | no violation (run before the visual fixes of §4; the full regression repeats it with 4 episodes per stage) |
 | Level 001–020 specs against generated files (`build_batch01.py 1-20 --check`) | clean |
 | Bot solutions | 25 / 25 clear |
 | Written wrong routes | none clears |
@@ -33,15 +34,15 @@ The gate asks that no window is longer than the reference and that every CHANGED
 
 | # | Stage | Reference | Ours | Why | Proposal |
 |---|---|---|---|---|---|
-| C1 | 016·5 | The devil comes 6.8 s after the door runs | 8.0 s | With our walk a perfect route lost by 5 frames | Accept |
-| C2 | 019·1 | The middle piece moves ≈ 0.1 s after Nib drops into the shaft | 2.6 s | At the reference time a Nib who runs straight on needs no wait at all: the later time is harder | Accept |
-| C3 | 019·2 | Piece 3 rises at 170 pt/s | 150 pt/s | Our Nib is 24 pt wide (reference 14) and would hit the ceiling edge | Accept |
-| C4 | 018·4 | Nubs slide on about 11 px | 21 pt | Without it a release 2 frames late was a fall | Accept |
-| C5 | 018·3 | Bar 192, stub 48 | Bar 182, stub 60 | A fall from the top could land on the bar and skip the stub | Accept |
+| C1 | 016·5 | The devil comes in from outside the room; its centre is at x 1495 7.4 s after the door runs | **The same** since 2026-12-18 | Measured again: "6.8 s" was the first sight of its edge, and our devil popped up inside the room. Harder than the draft: a stop of 18 f is allowed, 24 f dies | Accept, then judge by hand. One value to relax: `S5_DEVIL_T` |
+| C2 | 019·1 | The middle piece falls at 149 px/s as Nib drops into the shaft | **The same** since 2026-12-18 | Back to the reference; running on clears, turning back or resting on the landing dies | Closed |
+| C3 | 019·2 | Piece 3 rises at 170 pt/s | 150 pt/s | Our wider Nib: at 170 the stage also clears, but a hesitation on the piece may last only 4 f instead of 10 f | Accept; 170 is possible if you want it harder |
+| C4 | 018·4 | Nubs slide on about 11 px | 21 pt | At 11 pt the third nub must be released within 4 pt (1 f) of the planned place, with ours within 16 pt | Accept |
+| C5 | 018·3 | Bar 192, stub 48 | Bar 182, stub 60 | A fall from the top could land on the bar and skip the stub. The shortcut at the end (walking off the bar) skips no challenge | Accept |
 | C6 | 018·5 | Left ends of shelves 1–3 are open | Closed by a wall | The second descent could jump to the floor and skip the zigzag | Accept |
-| C7 | 016·2 | Pushers 48 high, pillar 0.4 s after the lip | 36 high, 0.3 s | Our jump is 60 (reference 63); the shorter time keeps the trap working | Accept |
+| C7 | 016·2 | Pushers 48 high, pillar 0.4 s after the lip | 36 high, 0.3 s | Pillar: at 0.4 s a Nib who never stops jumps past it, so 0.3 s keeps the trap. Pushers: 48 measures the same as 36 | Accept 0.3 s; pushers can go back to 48 |
 | C8 | 020·4 | Small nubs stand at the places that flip the floor | Left out | They would show three hidden trigger points (VTC) | Accept |
-| C9 | 020·5 | The door floats | It stands on a small ledge | A jump that is a little long still lands | Accept, or remove the ledge for a harder end |
+| C9 | 020·5 | The door floats | It stands on a small ledge | A jump that is a little long still lands; without the ledge the known route ends in a fall, and no other route was searched | Accept, or remove the ledge for a harder end |
 | C10 | 020·1 | Nothing happens at the fake door | It crumbles | Same rule as every fake door of this game | Accept |
 
 ### 2.2 Added traps that changed after D7
@@ -55,6 +56,16 @@ The gate asks that no window is longer than the reference and that every CHANGED
 | A19-2-1 | A piece with a stopper after piece 3 | The strip behind piece 4 also lifts | Nib always landed on the first version |
 | A20-1-1 | The floor sinks only under a Nib who stands still ≥ 0.4 s, back after 1.5 s | It sinks 0.4 s after the first step and stays down 2.6 s | Closes the shortcut of holding left |
 
+Windows of these traps, measured: [BATCH_04_DIFFICULTY.md](BATCH_04_DIFFICULTY.md).
+
+Proposals, **not applied** (they change difficulty, so they need your word):
+
+| # | Stage | Proposal | Why |
+|---|---|---|---|
+| P1 | 016·5 | Keep the reference clock; relax it only if your own play says so | Closest to the reference, but the tightest chase of the batch |
+| P2 | 018·3 | Let the stub give way after ≈ 0.4–0.5 s instead of 0.9 s | The shrinking bar is gone first, so the added trap is hardly ever met |
+| P3 | 020·4 | Rate it D4, or make the closing niche faster | One decision; no measured action is tight |
+
 019·4 also differs from the UNKNOWN triage: the door needs all three real buttons, in any order. "Shaft 5 alone is
 enough" would let Nib skip shafts 1 and 3.
 
@@ -62,8 +73,8 @@ enough" would let Nib skip shafts 1 and 3.
 
 | Stage | Question |
 |---|---|
-| 016·3 | Strictest timing on data: 10 of 18 actions survive a press 5 frames late. Too strict? |
-| 016·5 | Is the tired walk back, with the devil behind, tense or only slow? |
+| 016·3 | Not too strict on a closer look; is the price of a retry fair? |
+| 016·5 | New timing (C1): is the tired walk back, with the devil behind, tense, too tight or only slow? |
 | 018·5 | The saw wall is close by design: fair on the second descent? |
 | 019·2 | Does the player understand the rising floor without a hint? |
 | 020·3 | Waiting on the rocking square: readable, and is Nib's footing fine? |
@@ -86,7 +97,7 @@ enough" would let Nib skip shafts 1 and 3.
 | G10 | "Why harder" per stage | met | Specs, cards |
 | G11 | Production tooling | met | Wrong routes die (suite 19); cards in a new frame |
 | G12 | No hints, VTC | met | Suite 27 |
-| G13 | Board drawn and exported | met, **needs Cmd+S** | Board 71; the `.pen` is committed after the owner saves |
+| G13 | Board drawn and exported | met, **needs a new Cmd+S** | All 25 cards drawn again on 2026-12-18 (night); the `.pen` is committed after the owner saves |
 | G14 | Owner's approval | **open** | |
 
 ## 4. Found and fixed while drawing the board
@@ -97,13 +108,44 @@ enough" would let Nib skip shafts 1 and 3.
 - **Suite 27 on the full set.** One test passed the per-test frame limit once there were 100 stages. Its limit now
   grows with the number of stages.
 
+### Found and fixed in the deep check (2026-12-18, night)
+
+| Where | Defect | Fix |
+|---|---|---|
+| 020·4, `RotatingBody` | A panel that closed on Nib could throw him out of the room (speeds up to 28 000 pt/s) | The closing step passes no speed on |
+| 020·3, `RotatingBody` | Nib falling onto a rising corner of the square was never counted as landed and slid into it | Footing is given on contact |
+| `RotatingBody` | A floor rising by 60 pt/s or more while turning swallowed jump presses | Same fix |
+| `BallBody` | A landing off the ball's centre left Nib inside a fast ball | He is pushed onto the round top |
+| 016·4 | At rest the door showed through the closed niche, and saw 2 stuck 6 pt out of the wall | Both hidden, as in the reference |
+| 017·5 | At rest a slit under the far ledge showed which piece would fall | The piece reaches the bottom |
+| 016·1, 016·2, 018·5, 020·5 | Saws, a floor piece and the riding peg appeared at full size in one frame | They come out of the wall, from below the room, or grow in 0.15 s |
+| Cards | Nib facing left or upside down was drawn 30–39 pt off; the six stair dots of 016·3 were missing; a stamp was a plain square | Exporter corrected, 25 cards and PNGs made again |
+
+Suite 33 (new) keeps these: random play with restarts, turned boxes at every angle, the closing panel, two boxes, balls
+from every side, push blocks, and "nothing hidden shows at rest". The fixtures for the closing panel, the landing and
+the rest view were run on the old code and fail there.
+
+### Memory and CPU on the Mac
+
+Headless, so no drawing: these numbers show leaks and logic cost, not the phone's frame rate.
+
+| Measure | Result |
+|---|---|
+| All 100 stages loaded 6 times, 3 restarts each | 1 833 objects, 21 nodes, 0 orphans after every pass; 40.10 → 40.13 MB |
+| 300 restarts each in 016·4, 017·4, 018·5, 020·3, 020·5 | No growth in objects, nodes or memory |
+| Highest memory of a loaded stage | 42.6 MB; 678 nodes at most |
+| Slowest stage load after the first pass | 3.9 ms |
+| Logic time per frame | Median 0.10 ms; new stages up to 0.24 ms; 012·3 (old, frozen) 1.17 ms |
+
 ## 5. Open issues
 
-- OPPO: not connected, no device replay, no performance numbers.
+- OPPO: not connected, no device replay, no performance numbers. QA APK and plan: [BATCH_04_OPPO_CHECKLIST.md](BATCH_04_OPPO_CHECKLIST.md).
 - A piece that has moved into other terrain shows its thin lower edge inside it (for example 019·1 after the filler
   rises). This is the approved rule for a triggered piece and is never visible before the trigger.
-- `test_settings_open_close_100_cycles_no_growth` sometimes fails by a small margin and passes when run again. It looks
-  like threshold noise; this is not proven.
+- `test_settings_open_close_100_cycles_no_growth`: **cause found, closed**. Each tap sound leaves one playback object that
+  the audio thread frees in real time; a headless run is much faster, so up to ≈ 36 pile up and drop at once. Not a
+  leak. The test now waits until the count is steady; its flatness limit went from 20 **down** to 4.
+- `CollapsingFloor` (old trap) goes home one physics step after a restart. Harmless, left alone.
 - UNKNOWNs that only the reference app can settle stay open in the triage.
 
 ## 6. After approval

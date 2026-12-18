@@ -183,6 +183,13 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
 - Batch 04 board 71 `OVLc8` (level frames 16 `A3pbWp`, 17 `mHViA`, 18 `E1yx4B`, 19 `rJCY6`, 20 `GimY6`; index 0 is the title).
   Pencil can read the generated card data itself: `ReadAsset("specs/lNNN.pencil.js")`; functions do not survive between
   `execute` calls, strings do. Export at scale 1.
+- Pencil mirrors a node about its top left corner: a `flipX` / `flipY` copy must be shifted by its own width / height
+  (the Batch 04 exporter does it; the approved cards of Batch 01–03 keep the old offset of Nib).
+- `--suite=` takes full suite names and `--level=` three digits (`016`): a short form runs **0 tests and exits 0**. Read
+  the PASS line, not the exit code.
+- A piece that shows up needs a place to come from: `start_hidden` without `rise`, a radius step or a start outside the
+  view appears in one frame. `regrow_from` runs while a saw is hidden, so it does not grow a saw that fires later
+  (except with `patrol_on_fire`): start it at radius 2 and use a `radius` step.
 - Softlock / bypass principle (owner, 2026-12-16): a stuck-alive state ends by a natural death only once the level
   can no longer be cleared (no invisible kill zones, no timing change to rescue, no difficulty cut), with a wrong
   route as regression; a creative route is fine if it still faces every required challenge.

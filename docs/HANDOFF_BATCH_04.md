@@ -71,15 +71,16 @@ Batch 03 deferred UNKNOWNs ([BATCH_03.md](BATCH_03.md) D-table).
 
 ## 9. State (update at each checkpoint)
 
-**2026-12-18 (night), Design Gate ready for the owner.** Branch `feat/world-01-batch-04`; nothing merged to `main`;
-G14 not approved; Level 021 not started.
+**2026-12-18 (late night), Design Gate ready, offline deep check done.** Branch `feat/world-01-batch-04`; nothing
+merged to `main`; G14 not approved; Level 021 not started.
 
-- Done: D1–D7 recorded, UNKNOWN triage, `BallBody` / `PushBlock` / `RotatingBody` and small options, Level 016–020
-  (25 stages) with map, wrong routes and solutions, board 71 (`OVLc8`), 25 PNGs + overview, difficulty probes, full
-  regression. Numbers: [BATCH_04_DESIGN_GATE_REPORT.md](BATCH_04_DESIGN_GATE_REPORT.md) §1.
+- Done since the Design Gate: engine fixes in `RotatingBody` and `BallBody`, suite 33, 016·5 and 019·1 on the reference
+  clock, visual fixes at rest, all 25 cards and PNGs made again, full regression 513 pass / 0 fail / 1 skip on `fdbe55f`.
+  Details: [BATCH_04_DESIGN_GATE_REPORT.md](BATCH_04_DESIGN_GATE_REPORT.md) §4.
+- QA APK built from `fdbe55f` in `build/` (local only); plan: [BATCH_04_OPPO_CHECKLIST.md](BATCH_04_OPPO_CHECKLIST.md).
 - **Waits for the owner**: (1) Cmd+S in Pencil, then the `.pen` is committed on its own; (2) report §2: C1–C10, the
-  changed added traps, the seven stages to judge by hand; (3) G14.
-- **Not done**: OPPO replay, performance and touch feel (adb never saw the phone on 2026-12-18).
+  changed added traps, proposals P1–P3; (3) G14.
+- **Not done**: OPPO replay, performance and touch feel.
 
 ### Resume
 

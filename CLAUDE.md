@@ -45,7 +45,8 @@ A report is a `.md` file written directly in the local repository, never an Arti
   tag `phase-4.3-complete` ([PHASE_4_3_CLOSEOUT_REPORT.md](docs/PHASE_4_3_CLOSEOUT_REPORT.md)). Level 001–015 frozen.
 - Phase 4.4 Batch 04 (Level 016–020, completes World 01) on `feat/world-01-batch-04`: **Design Gate ready 2026-12-18,
   G14 waits for the owner** ([BATCH_04_DESIGN_GATE_REPORT.md](docs/BATCH_04_DESIGN_GATE_REPORT.md); D1–D7 decided). 25 / 25
-  stages are playable drafts, board 71 drawn (`.pen` needs the owner's Cmd+S). Not merged to `main`; Level 021 not
-  started; no OPPO pass yet. Phase 6 store debt: W01-027 … W01-030. Read `docs/HANDOFF_BATCH_04.md` first, then
-  `docs/SESSION_CONTINUITY_NOTES.md`, `docs/BATCH_04.md`. Captures: `~/qaplay-runs/transfer/batch04_research_2026-12-18.tar`
-  (+ `.sha256`), moved by hand only. Reply to the owner in Vietnamese.
+  stages are playable drafts; offline deep check done (engine and visual fixes, suite 33, 513 pass / 0 fail). Board 71
+  drawn again (`.pen` needs the owner's Cmd+S). Not merged to `main`; Level 021 not started; no OPPO pass yet: QA APK and
+  plan in [BATCH_04_OPPO_CHECKLIST.md](docs/BATCH_04_OPPO_CHECKLIST.md). Phase 6 store debt: W01-027 … W01-030. Read
+  `docs/HANDOFF_BATCH_04.md` first, then `docs/SESSION_CONTINUITY_NOTES.md`, `docs/BATCH_04.md`. Captures:
+  `~/qaplay-runs/transfer/batch04_research_2026-12-18.tar` (+ `.sha256`), moved by hand only. Reply to the owner in Vietnamese.
