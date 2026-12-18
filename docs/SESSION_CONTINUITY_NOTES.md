@@ -93,6 +93,8 @@ Reply to the owner in **Vietnamese**.
 | Pencil cards from the spec | `python3 tools/levels/pencil_export.py L [stages] [--no-run]` → `design/specs/lNNN.pencil.js`; run it in Pencil with `DEST_ID` set |
 | Feasibility probes | `godot --headless --path . res://tools/levels/feasibility_probe.tscn --fixed-fps 60 -- --level=L --out=$PWD/tests/output/feas/lNNN.json` |
 | Batch doc | `python3 tools/levels/batch_report.py 6-10 --doc docs/BATCH_02.md [--check]` |
+| Input-tolerance probe (Phase 4.3, report only) | `godot --headless --path . res://tools/levels/tolerance_probe.tscn --fixed-fps 60 -- --level=L [--stages=a-b] [--out=…] [--try=FILE]` ([BATCH_03_DIFFICULTY.md](BATCH_03_DIFFICULTY.md)) |
+| UI display font (Phase 4.3) | `art/fonts/PixelifySansLD-Bold.ttf` from `tools/fonts/make_pixelify_ld.py` (needs fontTools in a scratch venv; Pixelify Sans 700 with a flat-topped 5) |
 
 Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS.md) and
 [ANDROID_BUILD_GUIDE.md](ANDROID_BUILD_GUIDE.md).
@@ -114,6 +116,13 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
   that were dirty at that run and are byte-identical still count as verified.
 - `pencil_export.py` splits big cards: run one stage per Pencil `execute` (≈ 6–10 KB each); `Export` takes
   `(ids, "png", dir, {scale})` with no `await`.
+
+- Phase 4.3: a late-2 f failure in the tolerance probe often only means the bot's press sits at a window edge;
+  sweep the spot with `--try` before calling a stage strict. Flight (L012) routes are open loop for the bot.
+- Phase 4.3: the QA save writes a level's deaths / `run_ms` only when its progress is saved, so a stage judged
+  without a clear has no numbers; read the save after each stage of a manual QA.
+- Phase 4.3: Pixelify Sans draws 5 almost like S; the UI uses the derived Pixelify Sans LD (flat-topped 5). Silkscreen
+  (PixelLabel) already has a square 5. Pencil boards keep the stock fonts (design reference only).
 
 **Solution bot**
 - `to X` leaves the direction held (add `dir 0`) and walks back if Nib is already past X.

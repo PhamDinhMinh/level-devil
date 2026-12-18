@@ -780,9 +780,9 @@ Solution: `hop · dir l · to 10 · wait 4 · to 936 · dir 0 · hop · hop · d
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-18T10:42:05 · Godot 4.7.2-stable (official) · 466 tests · 13284 checks · 0 failed · 1 skipped · 238.1 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-18T11:38:41 · Godot 4.7.2-stable (official) · 466 tests · 13284 checks · 0 failed · 1 skipped · 245.8 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 25/25 stages cleared first try, 0 time stretch, avg FPS 56.7–59.8 (device_play_11-15.json)
+Device replay (state-based, `qa_app.py play`): 25/25 stages cleared first try, 0 time stretch, avg FPS 57.6–59.7 (device_play_1-15.json)
 
 Validator: 0 errors · 0 warnings · 10 info (report-only)
 
@@ -929,7 +929,7 @@ the PNG export (G13). Everything else is met by the generated sections above.
 | G11 | Phase 4.2.1 tooling | met | Wrong routes die (suite 19); probe "stuck" 014·1 = 2 and 015·4 = 1 are bot-script desyncs (D10) |
 | G12 | No hints, VTC | met | Suite 27 green on all produced stages; `pre_motion_tells` off |
 | G13 | Pencil boards drawn and exported to PNG | met (2026-12-17) | Board 70 `GvLBc`: all 25 cards re-placed from the spec after D1–D18, saved by the owner (`33bb128`); PNGs `docs/screenshots/phase-4-2/design_gate/011-1_…` … `015-5_…` + `00_overview_batch03.png` |
-| G14 | Owner approval | **open** | After G3, G4, G13 |
+| G14 | Owner approval | **approved (owner, 2026-12-18)** | "Tôi chính thức duyệt Design Gate G14 cho Batch 03, Level 011–015. Giữ nguyên toàn bộ gameplay đã nghiệm thu." After the home re-test, the difficulty probe and the 9-stage manual QA |
 
 ### Decisions for the owner (D1–D10)
 
@@ -1148,9 +1148,9 @@ numbers are not a first-time read.
 
 | # | Item | Kind | Who |
 |---|---|---|---|
-| 1 | Design Gate G14: approve Batch 03 here (date + "approved") | gate | owner |
-| 2 | "5 looks like S": the pixel font Silkscreen draws 5 and S almost alike. Global UI (every PixelLabel, also L001–010 screens; no gameplay). Options: keep; draw digits with PixelifySans (the HUD's other pixel font); or a custom 5 glyph. Not part of the Batch 03 levels | UI decision | owner |
-| 3 | After G14: full `qa_scope.py batch` + `1-10 --check` on the final commit, release export check (`qa_app.py check-release`), then merge planning (no merge without the owner) | close-out | Claude |
+| 1 | Design Gate G14: approve Batch 03 here (date + "approved") | gate | **done: approved 2026-12-18** |
+| 2 | **done in the closeout, waiting for the owner's look** ([PHASE_4_3_CLOSEOUT_REPORT.md](PHASE_4_3_CLOSEOUT_REPORT.md) §3: the S-like 5 is Pixelify Sans's, redrawn in Pixelify Sans LD) "5 looks like S": the pixel font Silkscreen draws 5 and S almost alike. Global UI (every PixelLabel, also L001–010 screens; no gameplay). Options: keep; draw digits with PixelifySans (the HUD's other pixel font); or a custom 5 glyph. Not part of the Batch 03 levels | UI decision | owner |
+| 3 | After G14: full `qa_scope.py batch` + `1-10 --check` on the final commit, release export check (`qa_app.py check-release`), then merge planning (no merge without the owner) | close-out | **done 2026-12-18**: GREEN 466, checks clean, release clean, OPPO 75 / 75; report [PHASE_4_3_CLOSEOUT_REPORT.md](PHASE_4_3_CLOSEOUT_REPORT.md) |
 | 4 | Deferred, owner-approved earlier, kept open: UNKNOWNs listed in the D-table (e.g. 013·4 nub contact, 014·4 auto-run), probe "stuck" 013·3 / 015·4 = timed-script desync (D10) | record only | – |
 
 Nothing in the game needs fixing from the manual QA. Level 016 is not started.

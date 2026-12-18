@@ -1,10 +1,26 @@
-# Handoff · Batch 03 · 2026-12-18 midday (home Mac, after manual QA)
+# Handoff · Batch 03 · 2026-12-18 (home Mac, closeout done, waiting for the owner)
 
 Short resume card. The full state is in [BATCH_03.md](BATCH_03.md) ("Design Gate status", "Phone pass 2026-12-17",
 D1–D18); rules in [SESSION_CONTINUITY_NOTES.md](SESSION_CONTINUITY_NOTES.md) and [CLAUDE.md](../CLAUDE.md). Earlier
 checkpoints are in the git history of this file.
 
-## State 2026-12-18 midday (home Mac, manual QA done) — read this first
+## State 2026-12-18 closeout (home Mac) — read this first
+
+- **Design Gate G14 approved by the owner (2026-12-18).** Gameplay frozen as accepted.
+- **Closeout done**, report [PHASE_4_3_CLOSEOUT_REPORT.md](PHASE_4_3_CLOSEOUT_REPORT.md): full `qa_scope.py batch`
+  GREEN 466; `build_batch01 1-15 --check` / `1-10 --check` clean; L001–010 scenes / data identical to `main`; release
+  export clean of solutions / QA data (`check-release`); OPPO device replay 001–015 75 / 75, 0 deaths, 59.2 fps avg,
+  PSS 177–187 MB flat.
+- **Font "5 looks like S"**: the S-like 5 is Pixelify Sans's (display role), not Silkscreen's; fixed with
+  `art/fonts/PixelifySansLD-Bold.ttf` (only the 5 redrawn, same widths / metrics; `tools/fonts/make_pixelify_ld.py`).
+  The owner's literal request (digits in Pixelify, letters in Silkscreen) was not applied because it would spread the
+  problem. Before / after: `docs/screenshots/phase-4-3/font-5/`. QA app on the phone has the new font.
+- **Waiting for the owner**: approve the font images and the closeout report. Then (only then): fast-forward merge to
+  `main`, tag `phase-4.3-complete`, Batch 04 (Level 016–020). Plan in the report §8.
+
+---
+
+## State 2026-12-18 midday (home Mac, manual QA done) (superseded above)
 
 - **Manual QA 9 / 9 OK (owner, QA app, 11:09–11:30)**: 011·2 (kept, no blind re-test), 011·5, 012·5, 013·1, 013·2
   (not too easy), 013·4 (look + behaviour + opaque HUD chip), 014·1, 014·4, 015·1. No gameplay change asked. Log:
