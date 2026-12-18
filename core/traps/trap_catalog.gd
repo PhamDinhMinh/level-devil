@@ -58,6 +58,13 @@ const TRAPS := {
 		"tags": ["saw", "chase", "relocate", "size", "hidden", "carry", "reactive"]},
 	&"bumper": {"script": "res://traps/bumper.gd", "library": 0, "min_tier": 2,
 		"tags": ["bumper", "controls", "chain", "harmless"]},
+	# Batch 4 engine components (Phase 4.4, reference L17, L18, L20).
+	&"ball_body": {"script": "res://traps/ball_body.gd", "library": 0, "min_tier": 3,
+		"tags": ["ball", "crush", "carry", "timed", "chase"]},
+	&"push_block": {"script": "res://traps/push_block.gd", "library": 0, "min_tier": 3,
+		"tags": ["pushable", "crush", "relocate", "chain"]},
+	&"rotating_body": {"script": "res://traps/rotating_body.gd", "library": 0, "min_tier": 4,
+		"tags": ["rotation", "crush", "carry", "sequence"]},
 }
 
 ## Engine features that implement library entries without their own script.

@@ -23,6 +23,7 @@ const CRACK_B := [Vector2(16, 3), Vector2(19, 8), Vector2(15, 13)]
 
 @export var rect := Rect2()
 @export var bleed_bottom := 1200.0
+@export var bleed_moving := true     ## false: no bleed past the room once it has left its rest place (RotatingBody).
 @export var stone := false
 @export var top := true              ## false: a piece of roof (never a walkable mint top of its own).
 ## Batch 03: the one nub look (SunsetMint.draw_nub: a small rounded piece of the terrain material) of the buttons,
@@ -190,7 +191,7 @@ func base_side() -> Vector2i:
 func _paint_as_terrain(target: Object) -> void:
 	var ci := Shift.new(target, -_rest)
 	var r := Rect2(rect.position + _rest, rect.size)       # rest rect, stage coords
-	var vr := RectTerrain.bleed_rect(r, _world, _bleed)
+	var vr := RectTerrain.bleed_rect(r, _world, _bleed) if _at_rest or bleed_moving else r
 	var all: Array[Rect2] = [vr]
 	all.append_array(_ctx)
 	SunsetMint.draw_body(ci, vr, RectTerrain.body_min_y(r))
@@ -198,7 +199,7 @@ func _paint_as_terrain(target: Object) -> void:
 	if r.position.y > 0.5 and (top or _at_rest):
 		for seg in (RectTerrain.exposed(all, 0, true) if _at_rest else whole):
 			SunsetMint.draw_top(ci, seg.x, seg.y, r.position.y)
-	if r.end.y < _world.y - 0.5:
+	if vr.end.y < _world.y - 0.5 or not (_at_rest or bleed_moving):
 		for seg in (RectTerrain.exposed(all, 0, false) if _at_rest else whole):
 			SunsetMint.draw_bottom_edge(ci, seg.x, seg.y, r.end.y)
 	if not _at_rest:

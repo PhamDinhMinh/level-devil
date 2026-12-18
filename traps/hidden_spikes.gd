@@ -19,9 +19,22 @@ extends TrapBase
 ## -1 = on a right wall, teeth point left. spikes_pos is the top-left of the raised 12 × count·24
 ## column; lowered, it hides inside the wall.
 @export_range(-1, 1) var wall_dir := 0
+## Phase 4.4 (reference L16 S1), all off by default:
+##   ceiling       a 12 pt row hanging under a ceiling (spikes_pos = its top-left, on the ceiling's underside).
+##   sweep_speed   > 0: the teeth come out one after the other along the row at this speed (pt/s), from the left
+##                 (sweep_dir +1) or the right (−1); each kills from the moment it is out. After sweep_fill s (0 = off)
+##                 the rest comes out at once.
+##   retract_with  a trap whose retract_signal takes the row away for the rest of the life (it does not re-arm).
+@export var ceiling := false
+@export var sweep_speed := 0.0
+@export_range(-1, 1) var sweep_dir := 1
+@export var sweep_fill := 0.0
+@export var retract_with: NodePath
+@export var retract_signal := &"triggered"
 
 var holder: Node2D
 var hazard: Hazard
+var _teeth: Array[Hazard] = []       ## sweep_speed > 0: one hazard per tooth (the row's own hazard stays off).
 
 
 func _build() -> void:
@@ -32,7 +45,7 @@ func _build() -> void:
 	add_child(holder)
 	for i in count:
 		var s := Sprite2D.new()
-		s.texture = Spikes.TEX_TALL if tall and wall_dir == 0 else preload("res://art/sprites/props/spike.png")
+		s.texture = Spikes.TEX_TALL if tall and wall_dir == 0 and not ceiling else preload("res://art/sprites/props/spike.png")
 		s.scale = Vector2(3, 3)
 		if wall_dir != 0:
 			s.centered = true
@@ -40,8 +53,15 @@ func _build() -> void:
 			s.position = spikes_pos + Vector2(6, i * 24 + 12)
 		else:
 			s.centered = false
+			s.flip_v = ceiling
 			s.position = spikes_pos + Vector2(i * 24, 0)
 		holder.add_child(s)
+		if sweep_speed > 0.0:
+			var hz := Hazard.new()
+			hz.rect = Rect2(spikes_pos + Vector2(i * 24 + 3, 0 if ceiling else 4), Vector2(18, 8))
+			hz.active = false
+			add_child(hz)
+			_teeth.append(hz)
 	hazard = Hazard.new()
 	if wall_dir != 0:
 		hazard.rect = Rect2(spikes_pos + Vector2(2, 3), Vector2(8, count * 24 - 6))
@@ -52,15 +72,64 @@ func _build() -> void:
 		hazard.rect = rs[0]
 		hazard.extra = rs.slice(1)
 	else:
-		hazard.rect = Rect2(spikes_pos + Vector2(3, 4), Vector2(count * 24 - 6, 8))
+		hazard.rect = Rect2(spikes_pos + Vector2(3, 0 if ceiling else 4), Vector2(count * 24 - 6, 8))
 	hazard.active = false
 	add_child(hazard)
 	if trigger_rect.size != Vector2.ZERO:
 		var z := _add_zone(trigger_rect)
 		z.one_shot = true
+	if not retract_with.is_empty():
+		_connect_retract.call_deferred()
+
+
+func _connect_retract() -> void:
+	var src := get_node_or_null(retract_with)
+	if src == null or not src.has_signal(retract_signal):
+		return
+	var argc := 0
+	for d in src.get_signal_list():
+		if d.name == retract_signal:
+			argc = (d.args as Array).size()
+	src.connect(retract_signal, _take_away.unbind(argc))
+
+
+## retract_with: the row goes back into its surface and stays there for this life.
+func _take_away() -> void:
+	if state == State.BEFORE:
+		return
+	_gen += 1
+	for t in _tweens:
+		if t and t.is_valid():
+			t.kill()
+	hazard.active = false
+	for h in _teeth:
+		h.active = false
+	for i in holder.get_child_count():
+		_tooth_out(i, false)
+	_set_state(State.AFTER)
+	_tween().tween_property(holder, "position", _lowered(), retract_time)
+
+
+func _tooth_out(i: int, on: bool) -> void:
+	if sweep_speed > 0.0:
+		(holder.get_child(i) as Node2D).visible = on
+		_teeth[i].active = on
+
+
+func _sweep() -> void:
+	holder.position = Vector2.ZERO
+	var n := holder.get_child_count()
+	for k in n:
+		var i := k if sweep_dir >= 0 else n - 1 - k
+		var at := k * 24.0 / sweep_speed
+		if sweep_fill > 0.0:
+			at = minf(at, sweep_fill)
+		_after(at, func() -> void: _tooth_out(i, true))
 
 
 func _restore() -> void:
+	for i in _teeth.size():
+		_tooth_out(i, false)
 	holder.visible = not reveal_on_fire
 	holder.position = _lowered()
 	hazard.active = false
@@ -71,6 +140,9 @@ func _on_trigger(player: Player) -> void:
 	if player:
 		player.play_surprise()
 	holder.visible = true
+	if sweep_speed > 0.0:
+		_sweep()
+		return
 	var t := _tween()
 	t.tween_property(holder, "position", Vector2.ZERO, pop_time)
 	_after(pop_time * 0.5, func() -> void: hazard.active = true)
@@ -96,11 +168,11 @@ func _depth() -> float:
 
 ## Where the row hides: under the floor, or inside the wall for a wall column.
 func _lowered() -> Vector2:
-	return Vector2(-wall_dir * _depth(), 0.0) if wall_dir != 0 else Vector2(0.0, _depth())
+	return Vector2(-wall_dir * _depth(), 0.0) if wall_dir != 0 else Vector2(0.0, -_depth() if ceiling else _depth())
 
 
 func is_raised() -> bool:
-	return hazard.active
+	return hazard.active or _teeth.any(func(h: Hazard) -> bool: return h.active)
 
 
 func _draw() -> void:

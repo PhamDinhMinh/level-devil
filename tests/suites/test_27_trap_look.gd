@@ -489,7 +489,12 @@ func _kind_fixtures() -> Array:
 	sh.spikes_pos = Vector2(1100, 273)
 	sh.offset = Vector2(-48, 0)
 	sh.twitch_time = 0.3
-	return [[cf, 0.3], [fb, 0.3], [nf, 0.31], [hv, 0.3], [hm, 0.3], [dp, 0.3], [mb, 0.3], [sh, 0.3]]
+	var rb := RotatingBody.new()
+	rb.name = "RB"
+	rb.rect = Rect2(30, 20, 96, 24)
+	rb.pivot = Vector2(78, 32)
+	rb.steps = [{"omega": 60.0, "wait": 0.3}] as Array[Dictionary]
+	return [[cf, 0.3], [fb, 0.3], [nf, 0.31], [hv, 0.3], [hm, 0.3], [dp, 0.3], [mb, 0.3], [sh, 0.3], [rb, 0.3]]
 
 
 func test_every_trap_kind_waits_without_tells_and_keeps_its_timing() -> void:

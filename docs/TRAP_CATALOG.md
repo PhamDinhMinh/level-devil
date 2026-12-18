@@ -151,6 +151,32 @@ Engine features that implement library entries without a script of their own:
 
 Library coverage: entries **01, 03, 04, 05, 06, 09, 11, 14, 15, 23, 24, 25**. That is 12 of 32, plus 2 research-driven variants (`shifting_gap`, `nervous_floor`) and the 4 batch 1 foundation pieces above.
 
+### Batch 4 engine components (Phase 4.4)
+
+Reference L16–L20 ([research/](research/), report §6). Tests: suite 32 (`tests/suites/test_32_batch04_components.gd`)
+and the trap-look suite 27. Every option is off by default, so Level 001–015 scenes and behaviour are unchanged.
+
+| def_id | What it is | Main parameters | Notes |
+|---|---|---|---|
+| `ball_body` | Solid disc in the terrain material; Nib stands on it and is carried; it kills (`crush`) when it comes down on him | `mode` STILL / FOLLOW (tracks Nib's x, once fired drops on a still Nib, goes back up) / PISTON (gravity clock: `floor_y`, `apex_y`, `period`, `phase`) / BOUNCE (PISTON + `vx`, `range_x` walls, `peer_group` collisions) / DROP (waits above, falls, then bounces in place) | `start_on_control` keeps the phase the same in every life; `landed_on_floor` signal; `exit_path` + `solid = false` = a door that bounces like a ball (L17 S4) |
+| `push_block` | Terrain piece that Nib pushes (MovingBlock is the other way round) | `push_dir`, `push_speed`, `slide_decel` (low friction), `jump_kick`, `floats`, `fall_slide`, `creep_back` + `creep_delay`, `vanish_after`, `flee` + `flee_gap`, `slot_x` + `slot_offset` | Falls into a pit exactly its width (moves in 0.5 pt steps); kills only a Nib it lands on from above, never by pushing; signals `settled`, `slotted` |
+| `rotating_body` | One terrain box that turns about any `pivot` and may move; carries and crushes; passes through static terrain | `steps` with `omega` / `angle` / `to` / `time` / `speed` / `wait` / `hold` / `solid` / `hide` / `snap`, `loop`, `hold_triggers` | Catches Nib under it = `crush`; with ≤ 16 pt of free room it shoves him aside. `carried(point)` gives a rest point's place now. No cue before the first motion (VTC) |
+
+Options added to existing components:
+
+| Component | Option | Reference |
+|---|---|---|
+| `saw_blade` | `ride` (sits on a `rotating_body`), `boost_with` / `boost_speed`, `vanish_with` / `vanish_count`, `cog` look | L20 S5, L18 S5, L16 S1 |
+| `hidden_spikes` | `ceiling`, `sweep_speed` / `sweep_dir` / `sweep_fill`, `retract_with` | L16 S1 |
+| `moving_exit` | `hop_wrap` + `wrap_x` (leaves at one side, comes in at the other), `zones_in_turn` | L16 S1, S5, L18 S4 |
+| `teleporter` | `block_look` (concentric squares) | L16 S1, S3, L18 S5 |
+| `hidden_platform` | `dot_look` (drawn with the same code as a pickup) | L16 S3 |
+| `control_rule` | `fire_run_scale` (× the current run speed) | L16 S5 |
+| `BlockVisual` | `bleed_moving` (a turned piece does not bleed past the room) | L20 S1 |
+
+Not needed after a check of the code: saws that grow while they patrol (`regrow_from` / `regrow_time`) and held saw
+steps (`hold`) already exist.
+
 ### Batch 1 use (Pencil design, waiting for the Design Gate)
 
 | Trap | Stages (level · stage) |

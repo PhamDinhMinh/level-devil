@@ -73,6 +73,14 @@ extends TrapBase
 ## Comes again (softlock guard, default off): again_rect set, once the steps have ended (AFTER) and Nib's
 ## feet have been inside again_rect for again_delay s, the saw runs its steps again from `center` (a hidden
 ## saw stays hidden until its first step acts), as often as that holds. Never before its first run.
+## Phase 4.4 (reference L18 S5, L20 S5), all off by default:
+##   ride             a RotatingBody this saw sits on: every position above is then a place on that body AT REST and
+##                    the disc is drawn and kills where the body carries it (L20 S5: pegs that slide along the bar).
+##   boost_with       a trap whose boost_signal sets the speed of the running and later "to" / "roll" moves to
+##   boost_speed      boost_speed pt/s for the rest of the life (L18 S5: the saw wall speeds up after the teleport).
+##   vanish_with      a trap whose vanish_signal (its vanish_count-th emission this life) makes the saw sink away in
+##                    vanish_time s, whatever it is doing (L16 S1: saw A sinks at the moment saw B starts to roll).
+##   cog              drawn as a cog in the terrain colour (L20 S5: every lethal peg has this one look).
 ## Rideable top (rideable): a one-way cap, the chord of a ride_arc° arc on top of the disc (60° = one
 ## radius wide); Nib stands on it and is carried (engine platform velocity).
 
@@ -119,6 +127,15 @@ const METAL := Color("#C9C2D1")
 @export var again_delay := 0.0
 @export var cross_chase := false
 @export var cross_margin := 4.0
+@export var ride: NodePath
+@export var boost_with: NodePath
+@export var boost_signal := &"triggered"
+@export var boost_speed := 0.0
+@export var vanish_with: NodePath
+@export var vanish_signal := &"step_started"
+@export var vanish_count := 1
+@export var vanish_time := 0.06
+@export var cog := false
 
 var disc: SawDisc
 var pos := Vector2.ZERO              ## Centre now (trap-local).
@@ -158,6 +175,9 @@ var _again_t := 0.0
 var again_count := 0                 ## Times it came again (this life).
 var _duck_t := 0.0                   ## Time since the running step ducked (duck_stop).
 var cross_fires := 0                 ## cross_chase decisions that fired (tests).
+var boosted := false
+var _vanish_hits := 0
+var _ride: RotatingBody
 
 
 func _build() -> void:
@@ -168,7 +188,11 @@ func _build() -> void:
 	disc.rideable = rideable
 	disc.arc = ride_arc
 	disc.band = kill_band
+	disc.art.cog = cog
 	add_child(disc)
+	if not ride.is_empty():
+		process_physics_priority = 2      # after its body has moved
+	_connect_phase44.call_deferred()
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
 	if timer_trigger_rect.size != Vector2.ZERO:
@@ -187,7 +211,52 @@ func _build() -> void:
 		z.player_entered.connect(func(_p: Player) -> void: _hold_hit[i] = true)
 
 
+## The body this saw rides and the trap that speeds it up (siblings may not be ready in _build).
+func _connect_phase44() -> void:
+	_ride = get_node_or_null(ride) as RotatingBody if not ride.is_empty() else null
+	_follow(boost_with, boost_signal, _boost)
+	_follow(vanish_with, vanish_signal, _vanish)
+
+
+## Connects `to` (no arguments) to a signal of another trap, whatever arguments that signal has.
+func _follow(path: NodePath, sig: StringName, to: Callable) -> void:
+	var src := get_node_or_null(path) if not path.is_empty() else null
+	if src == null or not src.has_signal(sig):
+		return
+	var argc := 0
+	for d in src.get_signal_list():
+		if d.name == sig:
+			argc = (d.args as Array).size()
+	src.connect(sig, to.unbind(argc) if argc > 0 else to)
+
+
+func _vanish() -> void:
+	_vanish_hits += 1
+	if _vanish_hits != vanish_count or removed:
+		return
+	patrolling = false
+	step_index = -1
+	_regrow = false
+	var t := _tween()
+	t.tween_property(self, "radius_now", 0.0, vanish_time)
+	t.tween_callback(func() -> void:
+		_remove()
+		_set_state(State.AFTER))
+
+
+func _boost() -> void:
+	boosted = true
+	if step_index >= 0 and _phase == 2 and steps[step_index].has("to"):
+		_move_speed = boost_speed
+
+
+func _place(p: Vector2) -> Vector2:
+	return to_local(_ride.to_global(_ride.carried(p))) if _ride else p
+
+
 func _restore() -> void:
+	boosted = false
+	_vanish_hits = 0
 	pos = center
 	_dir = 1 if patrol_dir >= 0 else -1
 	_pause = 0.0
@@ -254,7 +323,7 @@ func _physics_process(delta: float) -> void:
 		radius_now = lerpf(regrow_from, radius, clampf(_regrow_t / maxf(regrow_time, 0.001), 0.0, 1.0))
 		_regrow = _regrow_t < regrow_time
 	disc.set_radius(radius_now)
-	disc.position = pos + Vector2(0, 2.0 * radius_now * (1.0 - _rise_k))
+	disc.position = _place(pos + Vector2(0, 2.0 * radius_now * (1.0 - _rise_k)))
 	_vx = (disc.position.x - before.x) / delta if delta > 0.0 else 0.0
 	if disc.visible and spin != 0.0 and absf(_vx) > 1.0:
 		disc.art.rotation += spin * delta * signf(_vx)
@@ -373,6 +442,8 @@ func _begin_act(st: Dictionary) -> void:
 		else:
 			var tm := float(st.get("time", 0.3))
 			_move_speed = INF if tm <= 0.0 else maxf(pos.distance_to(to) / tm, 0.001)
+		if boosted:
+			_move_speed = boost_speed
 	if st.has("radius"):
 		_rad_from = radius_now
 		_rad_to = maxf(float(st["radius"]), 0.0)
@@ -396,7 +467,7 @@ func _act_move(st: Dictionary, delta: float) -> bool:
 		return pos.is_equal_approx(to)
 	if st.has("roll"):
 		var dir := _roll_dir
-		var sp := float(st.get("speed", 200.0))
+		var sp := boost_speed if boosted else float(st.get("speed", 200.0))
 		pos.x += dir * sp * delta
 		if st.has("wrap_x"):
 			var w: Array = st["wrap_x"]

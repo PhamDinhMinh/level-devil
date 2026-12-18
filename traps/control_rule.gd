@@ -113,6 +113,7 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var phys_jump_velocity := 0.0
 @export var phys_auto_run := false
 @export var fire_run_speed := 0.0
+@export var fire_run_scale := 0.0     ## Phase 4.4 (reference L16 S5): × the run speed Nib has now, on fire (0 = off).
 @export var fire_gravity := 0.0
 @export var fire_max_fall := 0.0
 
@@ -206,7 +207,7 @@ func dynamic_reach() -> bool:
 
 func _changes_physics() -> bool:
 	return phys_auto_run or phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
-		or fire_run_speed > 0.0 or fire_gravity > 0.0 or fire_max_fall > 0.0
+		or fire_run_speed > 0.0 or fire_run_scale > 0.0 or fire_gravity > 0.0 or fire_max_fall > 0.0
 
 
 func toggle() -> void:
@@ -271,6 +272,10 @@ func _on_trigger(_player: Player) -> void:
 		_set_flight(fire_flight == 1)
 	if fire_gravity_flip >= 0:
 		_set_gravity_flip(fire_gravity_flip == 1)
+	if fire_run_scale > 0.0:
+		var pl := _player_ref
+		var now := pl.rule_run_speed if pl.rule_run_speed > 0.0 else pl.tuning.run_speed
+		pl.set_physics_rule(now * fire_run_scale, pl.rule_gravity, pl.rule_max_fall, pl.rule_jump_velocity)
 	if fire_run_speed > 0.0 or fire_gravity > 0.0 or fire_max_fall > 0.0:
 		var pr := _player_ref
 		pr.set_physics_rule(fire_run_speed if fire_run_speed > 0.0 else pr.rule_run_speed,

@@ -27,6 +27,9 @@ const ROOM_FLOOR_Y := 720.0
 @export var uses_to_fire := 1
 @export var one_shot := false
 @export var start_hidden := false
+## Phase 4.4 (reference L16 S1 / S3, L18 S5): drawn as a solid block of concentric squares instead of the flat slab.
+## One look for every teleport block; it is not solid, touching it is a use like any tile.
+@export var block_look := false
 
 signal used(trap: Teleporter, count: int)
 
@@ -46,6 +49,7 @@ func _build() -> void:
 	tile = _TileVisual.new()
 	tile.name = "Tile"
 	(tile as _TileVisual).rect = tile_rect
+	(tile as _TileVisual).block = block_look
 	add_child(tile)
 	if approach_rect.size != Vector2.ZERO:
 		var z := TriggerZone.new()
@@ -231,7 +235,13 @@ func trigger_rects() -> Array[Rect2]:
 ## tile looks the same; drifting and one-shot tiles are not marked).
 class _TileVisual extends Node2D:
 	var rect := Rect2()
+	var block := false
 
 	func _draw() -> void:
 		draw_rect(rect, UiTheme.C.gp_hazard)
+		if block:
+			var step := minf(rect.size.x, rect.size.y) / 8.0
+			for i in 3:
+				draw_rect(rect.grow(-step * (i + 0.5)), UiTheme.C.blue if i % 2 == 0 else UiTheme.C.gp_hazard)
+			return
 		draw_rect(rect.grow(-1.5), UiTheme.C.blue)

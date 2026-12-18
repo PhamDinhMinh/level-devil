@@ -20,6 +20,13 @@ extends TrapBase
 ## Batch 03 D12 (reference L13 S3, the door that rises on its pedestal at a constant speed): true = every hop
 ## moves the door in a straight line at constant speed (no arc, no easing). Default false = the arcs above.
 @export var hop_linear := false
+## Phase 4.4 (reference L16 S5, L18 S4): per hop, true = the door runs the other way round: out of the room at one side
+## and in at the other, at constant speed over hop_time. wrap_x = the x (feet) where it leaves and comes in. Nib does not wrap.
+@export var hop_wrap: Array[bool] = []
+@export var wrap_x := Vector2(-40, 1336)
+## Phase 4.4 (reference L16 S1: Nib crosses the second line long before the door's first hop): true = only the zone of
+## the next hop is armed, so a line crossed before its turn is not used up. Default false = as before.
+@export var zones_in_turn := false
 
 var door: ExitDoor
 var hop_index := 0
@@ -50,6 +57,19 @@ func _restore() -> void:
 	door.position = anchors[0]
 	door.enabled = true
 	door.visible = true
+	_arm_turn()
+
+
+func _arm_turn() -> void:
+	if not zones_in_turn:
+		return
+	for i in triggers.size():
+		(get_node("Trigger%d" % (i + 1)) as TriggerZone).armed = enabled and i == hop_index
+
+
+func _sync_zones() -> void:
+	super()
+	_arm_turn()
 
 
 func max_hops() -> int:
@@ -88,8 +108,16 @@ func _hop() -> void:
 	var peak := (minf(from.y, to.y) - arc) if arc >= 0.0 else (maxf(from.y, to.y) - arc)
 	if hop_linear:
 		peak = (from.y + to.y) / 2.0     # a quadratic Bézier with the mid control point is the straight line
+	var wrap := hop_wrap.size() > hop_index and hop_wrap[hop_index]
+	var out_x := wrap_x.y if to.x < from.x else wrap_x.x      # away from the target
+	var in_x := wrap_x.x if to.x < from.x else wrap_x.y
 	var t := _tween()
 	t.tween_method(func(k: float) -> void:
+		if wrap:
+			var a := absf(out_x - from.x)
+			var d := k * (a + absf(to.x - in_x))
+			door.position = Vector2(move_toward(from.x, out_x, d), from.y) if d < a else Vector2(move_toward(in_x, to.x, d - a), to.y)
+			return
 		var x := lerpf(from.x, to.x, k)
 		var y := (1.0 - k) * (1.0 - k) * from.y + 2.0 * (1.0 - k) * k * peak + k * k * to.y
 		door.position = Vector2(x, y), 0.0, 1.0, maxf(0.01, dur))
@@ -97,6 +125,7 @@ func _hop() -> void:
 		hop_index += 1
 		hopping = false
 		door.enabled = true
+		_arm_turn()
 		if hop_index >= max_hops():
 			_set_state(State.AFTER))
 

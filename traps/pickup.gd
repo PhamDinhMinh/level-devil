@@ -98,12 +98,17 @@ func _sync_look() -> void:
 	_dot.queue_redraw()
 
 
+## The ember look, shared with HiddenPlatform.dot_look (they must not be told apart).
+static func paint_ember(ci: CanvasItem, at: Vector2, r: float, c: Color) -> void:
+	ci.draw_circle(at, r, c)
+	# Ink edge: the ember alone is only 1.6 : 1 on the sky (board 46).
+	ci.draw_arc(at, r - 1.0, 0.0, TAU, 20, UiTheme.C.gp_pickup_edge, 2.0)
+
+
 func _draw_dot() -> void:
 	var shown_hazard := current_kind == Kind.HAZARD and not disguise
 	var c := hazard_color if shown_hazard else color
-	_dot.draw_circle(Vector2.ZERO, radius, c)
-	# Ink edge: the ember alone is only 1.6 : 1 on the sky (board 46).
-	_dot.draw_arc(Vector2.ZERO, radius - 1.0, 0.0, TAU, 20, UiTheme.C.gp_pickup_edge, 2.0)
+	paint_ember(_dot, Vector2.ZERO, radius, c)
 	if shown_hazard:
 		# Flat "danger" mark: a dark cross, readable at a glance and without colour.
 		var k := radius * 0.5

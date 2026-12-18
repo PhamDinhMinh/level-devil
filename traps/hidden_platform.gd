@@ -31,6 +31,11 @@ enum Action { NONE, VANISH, MOVE }
 @export var flash_time := 0.0
 @export var blink_count := 2
 @export var blink_time := 0.1
+## Phase 4.4 (reference L16 S3): the cell is drawn as a pickup ember at its centre, always, also once Nib stands on
+## it: the same look as a real pickup (the trap is which is which). The solid cell itself stays invisible.
+@export var dot_look := false
+@export var dot_radius := 7.0
+@export var dot_color := Color("#F2A516")
 
 var body: AnimatableBody2D
 var shape: CollisionShape2D
@@ -61,6 +66,13 @@ func _build() -> void:
 	_vis.rect = platform_rect
 	_vis.bleed_bottom = 0.0
 	body.add_child(_vis)
+	if dot_look:
+		var dot := Node2D.new()
+		dot.name = "Dot"
+		dot.z_index = 1
+		dot.position = platform_rect.get_center()
+		dot.draw.connect(func() -> void: Pickup.paint_ember(dot, Vector2.ZERO, dot_radius, dot_color))
+		body.add_child(dot)
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
 

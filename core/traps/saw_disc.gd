@@ -58,9 +58,13 @@ class DiscHazard extends Hazard:
 ## Flat saw look: ink teeth, a metal ring, an ink hub (Phase 3 brand: flat colours, no shading).
 class DiscArt extends Node2D:
 	var r := 24.0
+	var cog := false              ## Phase 4.4: a cog peg in the terrain colour (square teeth, no metal ring).
 
 	func _draw() -> void:
 		var ink: Color = UiTheme.C.gp_hazard
+		if cog and r >= 3.0:
+			_draw_cog()
+			return
 		if r < 3.0:
 			draw_circle(Vector2.ZERO, maxf(r, 0.5), ink)
 			return
@@ -73,6 +77,18 @@ class DiscArt extends Node2D:
 		draw_colored_polygon(pts, ink)
 		draw_circle(Vector2.ZERO, maxf(r - tooth - 2.0, 2.0), SawBlade.METAL)
 		draw_circle(Vector2.ZERO, maxf(r * 0.2, 2.0), ink)
+
+	func _draw_cog() -> void:
+		var tooth := clampf(r * 0.25, 2.0, 12.0)
+		var n := maxi(6, int(round(TAU * r / 22.0)))
+		var pts := PackedVector2Array()
+		for i in n:
+			for k: Array in [[0.0, r - tooth], [0.22, r], [0.5, r], [0.72, r - tooth]]:
+				var a: float = TAU * (i + k[0]) / n
+				pts.append(Vector2(cos(a), sin(a)) * k[1])
+		draw_colored_polygon(pts, SunsetMint.EDGE)
+		draw_circle(Vector2.ZERO, maxf(r - tooth - 2.0, 1.0), SunsetMint.BODY)
+		draw_circle(Vector2.ZERO, maxf(r * 0.2, 1.5), SunsetMint.EDGE)
 
 
 static func cap_width(radius: float, arc_deg: float) -> float:
