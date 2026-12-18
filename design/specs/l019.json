@@ -353,9 +353,9 @@
     },
     {
      "name": "Late view",
-     "cap": "3 · 7.00 s (frame 420): fired R3/R4 Mid, A1 Landing",
+     "cap": "3 · 5.33 s (frame 320): fired R3/R4 Mid, A1 Landing",
      "rm": [
-      "do4b6320",
+      "spf61cba",
       "te66b2fa",
       "tecbb721",
       "tee2a941"
@@ -381,6 +381,28 @@
          [
           1104.0,
           1248.0
+         ]
+        ]
+       },
+       {
+        "x": 816.0,
+        "y": 510.7,
+        "w": 144.0,
+        "h": 192.0,
+        "top": true,
+        "bot": false,
+        "n": "Mid",
+        "k": "teae08e7",
+        "ts": [
+         [
+          816.0,
+          960.0
+         ]
+        ],
+        "bs": [
+         [
+          816.0,
+          960.0
          ]
         ]
        },
@@ -411,21 +433,11 @@
         "y": 605.0,
         "nm": "ShaftPit"
        }
-      ],
-      "doors": [
-       {
-        "fake": false,
-        "k": "do5f086d",
-        "open": true,
-        "x": 1032.0,
-        "y": 528.0,
-        "n": "Exit"
-       }
       ]
      },
      "nib": {
-      "p": "idle",
-      "x": 1032.0,
+      "p": "run",
+      "x": 650.0,
       "y": 528.0
      }
     }

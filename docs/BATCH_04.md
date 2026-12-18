@@ -73,16 +73,16 @@ link); keep only `.gz` on the Mac and decompress one chunk at a time (Mac disk �
 | 018·3 | Loose Stairs | D5 | 24.0 | 6–14 | 11.83 | 8 | 3 | 1 | 3 |
 | 018·4 | Islands | D5 | 20.0 | 6–14 | 10.20 | 15 | 5 | 1 | 3 |
 | 018·5 | Zigzag | D5 | 30.0 | 6–14 | 17.35 | – | 4 | 1 | 2 |
-| 019·1 | Filler | D4 | 12.0 | 3–8 | 11.15 | – | 4 | 1 | 3 |
+| 019·1 | Filler | D4 | 12.0 | 3–8 | 7.17 | – | 4 | 1 | 4 |
 | 019·2 | Going Up | D5 | 14.0 | 5–12 | 9.80 | 11 | 5 | 1 | 3 |
 | 019·3 | Bait | D5 | 22.0 | 6–14 | 9.87 | 11 | 5 | 1 | 4 |
 | 019·4 | Five Shafts | D5 | 26.0 | 5–12 | 15.85 | 16 | 5 | 1 | 5 |
 | 019·5 | The Slow Lift | D5 | 32.0 | 6–14 | 25.57 | – | 6 | 1 | 5 |
 | 020·1 | The Lid | D5 | 12.0 | 4–10 | 4.00 | – | 4 | 1 | 4 |
 | 020·2 | Three Planks | D5 | 8.0 | 5–12 | 5.03 | 14 | 5 | 1 | 4 |
-| 020·3 | The Square | D5 | 30.0 | 7–16 | 23.23 | 8 | 8 | 1 | 5 |
+| 020·3 | The Square | D5 | 30.0 | 7–16 | 23.23 | 9 | 8 | 1 | 5 |
 | 020·4 | The Plug | D5 | 20.0 | 5–12 | 9.37 | – | 5 | 1 | 2 |
-| 020·5 | The Bar | D5 | 32.0 | 8–18 | 20.05 | 11 | 10 | 1 | 5 |
+| 020·5 | The Bar | D5 | 32.0 | 8–18 | 19.93 | 8 | 10 | 1 | 5 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
@@ -273,7 +273,7 @@ Why harder: The second descent of the reference is a race down a known path; our
 
 #### 019·1 · Filler
 
-Why harder: The reference lets Nib wait anywhere; ours takes the first waiting place away.
+Why harder: The reference lets Nib watch the wall come down from the foot of the shaft; ours sends him on towards it.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
@@ -579,12 +579,13 @@ Solution: `dir l · to 930 · dir r · to 1170 · dir l · to 930 · dir r · to
 
 #### 019·1 · Filler
 
-Solution: `dir l · to 330 · wait 30 · dir r · to 480 · dir 0 · wait 240 · dir r · clear 300`
+Solution: `dir l · to 250 · dir r · clear 400`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
 | wait where the shaft ends | Filler, Landing |
-| run on without waiting | Filler, Mid |
+| turn back for the corridor above | Filler |
+| watch the wall come down from the landing | Landing |
 | stop on the second filler | Mid |
 
 #### 019·2 · Going Up
@@ -691,7 +692,7 @@ Solution: `dir r · to 160 · dir 0 · wait 252 · jump 30 · grounded · wait 2
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/batch04_full.json` · 2026-12-18T21:15:18 · Godot 4.7.2-stable (official) · 506 tests · 15327 checks · 0 failed · 1 skipped · 458.3 s · scope batch
+Test run: `tests/output/report.json` · 2026-12-18T23:12:01 · Godot 4.7.2-stable (official) · 513 tests · 15776 checks · 0 failed · 1 skipped · 608.9 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 

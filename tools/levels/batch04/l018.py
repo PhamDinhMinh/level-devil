@@ -288,7 +288,7 @@ STAGES = [
                 "one_shot": True, "start_hidden": True, "block_look": True, "approach_rect": r(998, 528, 8, 48),
                 "steps": [{"on": "approach", "wait": 0.35, "show": True}, {"to": v(0, -48), "time": 0.17}]}),
             trap("Again", "first_input", {"armed_by": Path("../ShelfSaw")}),
-            saw("ShelfSaw", v(834, 384), 18, start_hidden=True, behind_terrain=True, patrol_on_fire=True, patrol_a=v(834, 384),
+            saw("ShelfSaw", v(834, 384), 18, start_hidden=True, regrow_from=2.0, regrow_time=0.15, behind_terrain=True, patrol_on_fire=True, patrol_a=v(834, 384),
                 patrol_b=v(886, 384), patrol_dir=1, patrol_speed=90.0, fire_with=Path("../Stamp"), fire_signal=Sn("used"), chain_delay=0.55),
             ("exit", "Exit", {"position": v(1176, 576)}),
         ],

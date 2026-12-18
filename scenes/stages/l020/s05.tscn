@@ -117,7 +117,7 @@ trap_id = &"l020_s05_pegtl"
 [node name="Rider" type="Node2D" parent="."]
 script = ExtResource("4")
 center = Vector2(-20, 540)
-radius = 24
+radius = 2
 cog = true
 start_hidden = true
 ride = NodePath("../Bar")
@@ -125,7 +125,6 @@ fire_with = NodePath("../Bar")
 fire_signal = &"step_started"
 fire_count = 2
 chain_delay = 2
-regrow_from = 2
 steps = Array[Dictionary]([{
 "radius": 24,
 "time": 0.15

@@ -273,7 +273,13 @@ R21_EXT = (
     "e(' (ball)',s.r,C.edge);e(' body',s.r-3,C.body);var a=-Math.PI*0.8,b=-Math.PI*0.2,r=s.r-3,g='';"
     "for(var i=0;i<=16;i++){var t=a+(b-a)*i/16;g+=(i?' L':'M')+(s.x+r*Math.cos(t)).toFixed(1)+' '+(s.y+r*Math.sin(t)).toFixed(1);}"
     "R21.line(A,g,C.surf,6,s.k+' light');return;}"
-    "var n=A.length;S(A,s);if(s.cog){A[n].fill=C.body;A[n].stroke=C.edge;A[n].name=s.k+' (cog peg r '+s.r+')';A[n+1].fill=C.edge;}};})();")
+    "var n=A.length;S(A,s);if(s.cog){A[n].fill=C.body;A[n].stroke=C.edge;A[n].name=s.k+' (cog peg r '+s.r+')';A[n+1].fill=C.edge;}};"
+    # Pencil mirrors a node about its top left corner: without the shift a Nib facing left stands 30 pt too far left and a
+    # flipped one 39 pt too high
+    "var N=R21.nib;R21.nib=function(A,p){N(A,p);var n=A[A.length-1];if(n.flipX)n.x+=n.width;if(n.flipY)n.y+=n.height;};"
+    # the concentric squares of a Teleporter with block_look
+    "var TL=R21.tile;R21.tile=function(A,t){if(!t.sq){TL(A,t);return;}var d=Math.min(t.w,t.h)/8,q=function(g,c){A.push(R21.rect((t.n||'Stamp')+' square',"
+    "t.x+DX+g,t.y+g,t.w-2*g,t.h-2*g,c,t.o));};q(0,C.ink);q(d*0.5,'#4FA3FF');q(d*1.5,C.ink);q(d*2.5,'#4FA3FF');};})();")
 
 
 def snippet(level, sps):

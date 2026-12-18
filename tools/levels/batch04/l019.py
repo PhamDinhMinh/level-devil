@@ -127,7 +127,7 @@ STAGES = [
                  goal="Ride the filler, do not stand still where you land, then run over the second one before it sinks.",
                  tags=["carry", "size", "timing", "patience", "spikes", "drop"]),
         "name": "Filler",
-        "views": {"frames": [165, 420]},
+        "views": {"frames": [165, 320]},
         "map": [
             ("R1", "R19-1-1: the upper pit fills from below within 1.1 s of the start", ["FirstInput", "Filler", "UpperPit"], "RETAINED"),
             ("R2", "R19-1-2: as Nib reaches it the filler rises 48 pt with him, then slides right and leaves the pit open",

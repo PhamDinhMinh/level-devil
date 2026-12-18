@@ -86,7 +86,7 @@ trap_id = &"l017_s05_a3"
 
 [node name="Lip" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(960, 240, 48, 382)
+block_rect = Rect2(960, 240, 48, 480)
 stone = false
 behind_terrain = false
 trigger_rect = Rect2(925, 0, 8, 230)

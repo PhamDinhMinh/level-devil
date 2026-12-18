@@ -261,7 +261,7 @@ STAGES = [
             spikes_up("Floor", 336, 622, 26),
             stepper("A1", 421, 0.5), stepper("B1", 541, 0.0), stepper("A2", 661, 0.5), stepper("B2", 781, 0.0),
             stepper("A3", 901, 0.5),
-            block("Lip", r(960, S5_L, 48, 382), behind_terrain=False, trigger_rect=r(925, 0, 8, 230), zone_require="airborne",
+            block("Lip", r(960, S5_L, 48, 480), behind_terrain=False, trigger_rect=r(925, 0, 8, 230), zone_require="airborne",
                   zone_dir=1, steps=[{"to": v(0, 600), "time": 0.35, "hide": True, "transient": True}]),
             ("exit", "Exit", {"position": v(1080, S5_L)}),
         ],

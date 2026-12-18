@@ -192,7 +192,7 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			if tp.tile and tp.tile.is_visible_in_tree():
 				var o := _local(tp.tile).origin
 				tiles.append({"x": tp.tile_rect.position.x + o.x, "y": tp.tile_rect.position.y + o.y,
-					"w": tp.tile_rect.size.x, "h": tp.tile_rect.size.y, "n": key, "k": key})
+					"w": tp.tile_rect.size.x, "h": tp.tile_rect.size.y, "n": key, "k": key}.merged({"sq": true} if tp.block_look else {}))
 		elif n is SawDisc:
 			var sd := n as SawDisc
 			if sd.live:
@@ -206,8 +206,13 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 				"b": ba.z_index <= 0, "cog": false, "ball": true})
 		elif n is Pickup:
 			var pk := n as Pickup
+			if not pk._dot.visible:
+				continue            # already picked up
 			var o := _local(pk).origin
 			embers.append({"x": pk.pos.x + o.x, "y": pk.pos.y + o.y, "k": key})
+		elif n is HiddenPlatform and (n as HiddenPlatform).dot_look and (n as HiddenPlatform).body.is_visible_in_tree():
+			var c := (n as HiddenPlatform).platform_rect.get_center() + _local((n as HiddenPlatform).body).origin
+			embers.append({"x": c.x, "y": c.y, "k": key})      # a solid cell that looks like a pickup (016·3)
 	_edges(t, terrain.slice(0, t.solids.size()), rest)
 	terrain = behind + terrain
 	doors = doors.filter(func(d: Dictionary) -> bool: return not _covered(Rect2(d.x - 15.0, d.y - 48.0, 30, 48), covers))

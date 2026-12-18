@@ -38,7 +38,7 @@ S1_TELE_T = 0.93                   # burst → Nib reappears (measured)
 
 def chaser(name, **kw):
     """Saw A: a half disc grows out of the left wall in 0.13 s, rolls right at 270 pt/s and parks at x 745."""
-    return saw(name, v(48, S1_F), 23, start_hidden=True, behind_terrain=True, **kw)
+    return saw(name, v(25, S1_F), 23, start_hidden=True, behind_terrain=True, **kw)
 
 
 S2_TO_GAP = ["dir r", "jump 30", "grounded", "jump 30", "grounded", "wait 220", "to 566", "jump 30", "grounded"]
@@ -130,9 +130,10 @@ S4_LID = [336.0, 240.0, 192.0, 146.0, 97.0, 48.0]     # the niche ceiling after 
 
 
 def s4_lid(i):
-    """The piece of the block that button i takes out of the niche (it slides up into the block above)."""
+    """The piece of the block that button i takes out of the niche (it slides up into the block above). Lid 1 is drawn in
+    front of the door: the reference shows no door before button 1."""
     y, h = S4_LID[i], S4_LID[i - 1] - S4_LID[i]
-    return block("Lid%d" % i, r(1200, y, 48, h), **s4_after(i), steps=[{"to": v(0, -h), "time": 0.15, "hide": True}])
+    return block("Lid%d" % i, r(1200, y, 48, h), behind_terrain=i != 1, **s4_after(i), steps=[{"to": v(0, -h), "time": 0.15, "hide": True}])
 
 
 def s4_spikes(name, x, n, top, after):
@@ -182,9 +183,9 @@ STAGES = [
             saw("SawB", v(1128, S1_F), 23, start_hidden=True, behind_terrain=True, trigger_rect=S1_LINE_B,
                 steps=[{"rise": 0.07, "z": 0}, {"wait": 0.73, "to": v(264, S1_F), "speed": 214.0},
                        {"wait": 0.95, "hide": True}]),
-            saw("WallSaw", v(48, 360), 22, start_hidden=True, behind_terrain=True, fire_with=Path("../SawB"),
+            saw("WallSaw", v(26, 360), 22, start_hidden=True, behind_terrain=True, fire_with=Path("../SawB"),
                 fire_signal=Sn("step_started"), fire_count=2, chain_delay=4.04 + 0.1,
-                steps=[{"to": v(50, 360), "time": 0.1}, {"wait": 0.75, "hide": True}]),
+                steps=[{"to": v(50, 360), "time": 0.13}, {"wait": 0.75, "hide": True}]),
             trap("Teeth", "hidden_spikes", {
                 "spikes_pos": v(240, 336), "count": 36, "ceiling": True, "up_time": -1.0, "sweep_speed": 450.0,
                 "armed_by": Path("../WallSaw"), "trigger_rect": right_at(735, 336, 48),
@@ -260,7 +261,7 @@ STAGES = [
             block("Drop", slab(144, 48), fire_with=Path("../FirstMove"),
                   steps=[{"to": v(0, S2_GONE), "time": 0.4, "hide": True}]),
             block("DropBack", slab(144, 48), start_hidden=True, fire_with=Path("../Shove"), chain_delay=0.3,
-                  steps=[{"to": v(0, 240), "snap": True, "show": True}, {"to": v(0, 0), "time": 0.3}]),
+                  steps=[{"to": v(0, 428), "snap": True, "show": True}, {"to": v(0, 0), "time": 0.3}]),
             block("Pusher", r(288, S2_T, 48, S2_LOW), start_hidden=True, trigger_rect=r(192, 190, 60, 98),
                   zone_require="grounded", steps=pusher_steps(-108)),
             block("Shove", r(672, S2_T, 48, 96), start_hidden=True, trigger_rect=right_at(592, 190, 98), steps=[
@@ -411,7 +412,7 @@ STAGES = [
                                           "flip_in_air": False, "flip_grace_frames": 5, "show_cue": False}),
             trap("FirstInput", "first_input", {}),
             s4_saw("Saw1", 1200, S4_T, -1, 0.55),
-            s4_saw("Saw2", 24, S4_B, 1, 1.1),
+            s4_saw("Saw2", 14, S4_B, 1, 1.06),     # inside the wall at rest: at x 24 six points of it stuck out
             block("Notch", r(1200, S4_B, 48, 48), **s4_after(1), steps=[{"to": v(0, -48), "time": 0.15, "hide": True}]),
             *[s4_lid(i) for i in range(1, 6)],
             s4_btn(1, 297, False),
@@ -499,6 +500,7 @@ STAGES = [
             "par": 28.0, "deaths": (5, 12), "naive_dies": True,
             "solution": S5_HOP + ["to 994", "dir l", "clear 1400"],
         },
+        "views": {"frames": [283, 1090]},
         "name": "The Long Way Back",
         "map": [
             ("R1", "R16-5-1: each of six bumps slows Nib for good (244 → 180 → 115 → 90 → 62 → 61 → 47 pt/s); a jump does "

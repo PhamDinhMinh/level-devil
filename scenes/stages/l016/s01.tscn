@@ -24,7 +24,7 @@ solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 
 
 [node name="SawA" type="Node2D" parent="."]
 script = ExtResource("3")
-center = Vector2(48, 384)
+center = Vector2(25, 384)
 radius = 23
 start_hidden = true
 behind_terrain = true
@@ -62,7 +62,7 @@ trap_id = &"l016_s01_sawb"
 
 [node name="WallSaw" type="Node2D" parent="."]
 script = ExtResource("3")
-center = Vector2(48, 360)
+center = Vector2(26, 360)
 radius = 22
 start_hidden = true
 behind_terrain = true
@@ -72,7 +72,7 @@ fire_count = 2
 chain_delay = 4.14
 steps = Array[Dictionary]([{
 "to": Vector2(50, 360),
-"time": 0.1
+"time": 0.13
 }, {
 "wait": 0.75,
 "hide": true
@@ -114,7 +114,7 @@ trap_id = &"l016_s01_stamp"
 
 [node name="SawA2" type="Node2D" parent="."]
 script = ExtResource("3")
-center = Vector2(48, 384)
+center = Vector2(25, 384)
 radius = 23
 start_hidden = true
 behind_terrain = true

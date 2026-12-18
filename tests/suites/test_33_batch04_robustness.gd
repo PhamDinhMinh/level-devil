@@ -439,3 +439,39 @@ func test_push_block_under_random_hands() -> void:
 			s.free()
 			await frames(1)
 	check(bad.is_empty(), "the block and Nib stay apart, and a restart puts both back", "%d: %s" % [bad.size(), bad.slice(0, 5)])
+
+
+## VTC at rest: a blade that waits in a wall shows no point of itself, and a door that a piece covers is drawn behind it
+## (016·4 showed six points of saw 2 and the door through the closed niche). Blades in plain sight are a choice (020·5).
+func test_nothing_hidden_shows_at_rest() -> void:
+	for lv in range(16, 21):
+		if not runner.filter.level_ok(lv):
+			continue
+		for sd: StageDef in WorldRegistry.level_def(lv).stages:
+			var s: Stage = (load(sd.scene) as PackedScene).instantiate()
+			world.add_child(s)
+			await frames(4)
+			var solid: Array[Rect2] = []
+			for t: RectTerrain in s.find_children("*", "RectTerrain", true, false):
+				for r in t.solids:
+					solid.append(t.global_transform * r)
+			var pieces: Array = s.find_children("*", "BlockVisual", true, false).filter(
+					func(n: BlockVisual) -> bool: return n.is_visible_in_tree())
+			for b: BlockVisual in pieces:
+				solid.append(b.global_transform * b.rect)
+			for w: SawBlade in s.find_children("*", "SawBlade", true, false):
+				if not w.behind_terrain or not w.disc.visible:
+					continue
+				var out := 0
+				for a in 72:
+					var q := w.disc_center() + Vector2.from_angle(a * TAU / 72.0) * (w.radius_now - 0.5)
+					if Rect2(0, 0, 1296, 720).has_point(q) and not solid.any(func(r: Rect2) -> bool: return r.has_point(q)):
+						out += 1
+				eq(out, 0, "%s %s: no part of a waiting blade shows" % [sd.scene.get_file(), w.name])
+			for d: ExitDoor in s.find_children("*", "ExitDoor", true, false):
+				var box := Rect2(d.global_position + Vector2(-15, -48), Vector2(30, 48))
+				for b: BlockVisual in pieces:
+					if d.is_visible_in_tree() and (b.global_transform * b.rect).encloses(box):
+						check(b.z_index > d.z_index, "%s: the covered door is drawn behind the piece" % sd.scene.get_file())
+			s.queue_free()
+			await frames(2)

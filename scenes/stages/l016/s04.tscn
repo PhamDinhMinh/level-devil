@@ -56,7 +56,7 @@ trap_id = &"l016_s04_saw1"
 
 [node name="Saw2" type="Node2D" parent="."]
 script = ExtResource("5")
-center = Vector2(24, 384)
+center = Vector2(14, 384)
 radius = 52
 regrow_from = 30
 regrow_time = 17
@@ -67,7 +67,7 @@ patrol_b = Vector2(1272, 384)
 patrol_dir = 1
 patrol_speed = 230
 fire_with = NodePath("../FirstInput")
-chain_delay = 1.1
+chain_delay = 1.06
 trap_id = &"l016_s04_saw2"
 
 [node name="Notch" type="Node2D" parent="."]
@@ -89,7 +89,7 @@ trap_id = &"l016_s04_notch"
 script = ExtResource("6")
 block_rect = Rect2(1200, 240, 48, 96)
 stone = false
-behind_terrain = true
+behind_terrain = false
 fire_with = NodePath("../Btn1")
 fire_signal = &"step_started"
 fire_count = 1

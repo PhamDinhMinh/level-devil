@@ -46,7 +46,7 @@ start_hidden = true
 fire_with = NodePath("../Shove")
 chain_delay = 0.3
 steps = Array[Dictionary]([{
-"to": Vector2(0, 240),
+"to": Vector2(0, 428),
 "snap": true,
 "show": true
 }, {
