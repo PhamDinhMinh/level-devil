@@ -782,7 +782,7 @@ Solution: `hop · dir l · to 10 · wait 4 · to 936 · dir 0 · hop · hop · d
 <!-- generated:begin evidence -->
 Test run: `tests/output/scope_batch.json` · 2026-12-18T09:07:22 · Godot 4.7.2-stable (official) · 465 tests · 13204 checks · 0 failed · 1 skipped · 265.2 s · scope batch
 
-Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
+Device replay (state-based, `qa_app.py play`): 25/25 stages cleared first try, 0 time stretch, avg FPS 56.7–59.8 (device_play_11-15.json)
 
 Validator: 0 errors · 0 warnings · 10 info (report-only)
 
@@ -1064,6 +1064,45 @@ the phone with the new QA builds:
   edge, so the pedestal no longer slid with the door (the end was easier, noticed by the owner); fixed
   (`ed0b6b2`). **OK (owner, to re-test at home).**
 - The rest of the stages: re-test list in [HANDOFF_BATCH_03.md](HANDOFF_BATCH_03.md).
+
+### Home re-test (QA app, 2026-12-18)
+
+Owner decisions at the start of the session: (a) 011·4 gets the reference's low tunnel over the start (roof x 48–288,
+bottom y 96); (b) 012·3 gets a pedestal regression test (suite 31: the solution route and turns on the stub's top
+edge, middle, bottom edge and fast grazes; door and pedestal start together, end 48 pt right, pedestal 36 wide).
+Both in one commit, full scope batch GREEN 465. QA app rebuilt from that commit; main app and its save untouched.
+
+Re-test order (HANDOFF list; consecutive stages are played straight through, Claude seeds only at the gaps).
+Not replayed (accepted, nothing changed since): 012·2, 012·3 (the new test covers its end), 013·3, 015·2, 015·3.
+
+The owner was busy and asked Claude to play (2026-12-18 ≈ 09:45). What Claude did, in the QA app only (perf save; the
+QA save and the main app untouched): `qa_app.py play 11-15`, the frame-synchronised SolutionBot on the phone,
+**25 / 25 stages cleared with 0 deaths** (`tests/output/device_play_11-15.json`, avg 57–60 fps), with screenshots every
+≈ 0.65 s (session scratchpad, not kept) checked against each visual item; gameplay items checked against the wrong
+routes of suite 19 and the suite 31 tests (full scope batch GREEN 465, same session). A bot is no proof of feel:
+the items marked **owner** still need the owner's hands.
+
+| # | Stage | What to check | Result | Action |
+|---|---|---|---|---|
+| 1 | 011·1, 011·2, 011·3 | saws show only a half disc; 011·3 saw big on entry | Claude (phone screenshots): half discs on all three; 011·3 starts at r 83, its bump is a half disc | owner: optional look |
+| 2 | 011·4 | saws slide / drop as the reference; rungs in the terrain look; **new: low tunnel over the start** | Claude: tunnel drawn as the reference (roof over ledge + shaft mouth); saws swap walls on the walk-off; rungs light terrain lines, no black bar | owner: optional look |
+| 3 | 011·5 | Nib slips at the edge as the reference | Claude: suite 31 edge-footing test + suite 19 routes pass; bot clears | **owner: feel** |
+| 4 | 012·1 | at the start L or R both fly up-right | Claude: suite 19 "tap L once" / "hold L from the spawn" and the suite 31 held-L test pass (run goes right) | owner: optional |
+| 5 | 012·4 | the turn ledge stays invisible and still turns Nib | Claude: no stub drawn at the right ledge; the bot turns there and clears | owner: optional look |
+| 6 | 012·5 | stubs as long as 012·2's (18 pt); difficulty unchanged | Claude: block stubs short terrain nubs (18 pt); bot clears unchanged | **owner: difficulty** |
+| 7 | 013·1, 013·2 | harder (added A rows), reference logic kept | Claude: bots clear, A-row wrong routes die | **owner: difficulty** |
+| 8 | 013·4 | flip block looks like the reference; the flip close to the ceiling kills | Claude: one dark silhouette, 3 teeth top / bottom, straight sides (as the c03@170–172 note); suite 19 route "flip up under the centre piece's place before the nub" dies | **owner: look** |
+| 9 | 013·5 | half-disc saws | Claude: half discs in the corridor | owner: optional look |
+| 10 | 014·1 | once moving, Nib keeps running with no button held | Claude: suite 31 auto-run test passes; bot clears | **owner: feel** |
+| 11 | 014·2, 014·5 | a drop into the lift pit before the lift comes up kills | Claude: suite 19 "drop into the pit where lift C waits, before it rises" dies | owner: optional |
+| 12 | 014·3 | floor buttons in the new look, sink when pressed | Claude: small terrain-material nubs on the floors, no dark lumps | owner: optional look |
+| 13 | 014·4 | wall buttons in the new look; floor 2 leaves enough time | Claude: wall buttons terrain nubs; the dark shape on the right wall is the A1 WallTeeth (hazard ink, by design) | **owner: reaction time** |
+| 14 | 015·1 | the door no longer leaves for the other side too early | Claude: door fires at x 474 (spec); bot clears | **owner: timing feel** |
+| 15 | 015·4 | switches in the new look | Claude: terrain-material bumps on the branches | owner: optional look |
+| 16 | 015·5 | the bar in terrain colours (no black) | Claude: one-way lines as light terrain dashes, no black bar | owner: optional look |
+
+Found by Claude (look, not changed, for the owner): in 013·4 the ceiling piece that slides in at x ≈ 624 reaches
+y 66 and touches the HUD stage bar (the HUD covers the top ≈ 60 pt); gameplay unaffected.
 
 ## Production timing (Phase 4.3, measured)
 

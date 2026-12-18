@@ -1,8 +1,26 @@
-# Handoff · Batch 03 · 2026-12-17 evening (office Mac)
+# Handoff · Batch 03 · 2026-12-18 morning (home Mac)
 
 Short resume card. The full state is in [BATCH_03.md](BATCH_03.md) ("Design Gate status", "Phone pass 2026-12-17",
 D1–D18); rules in [SESSION_CONTINUITY_NOTES.md](SESSION_CONTINUITY_NOTES.md) and [CLAUDE.md](../CLAUDE.md). Earlier
 checkpoints are in the git history of this file.
+
+## State 2026-12-18 morning (home Mac) — read this first
+
+- Owner decisions applied (commit `levels(batch-03): owner decisions 2026-12-18`): **011·4 low tunnel** over the start
+  (roof x 48–288, bottom y 96, as the reference) and **012·3 pedestal regression tests** in suite 31 (solution route +
+  turns on the stub's edges; fails on the old 1 pt hold strip). Full `qa_scope.py batch` GREEN 465, 0 failed;
+  `build_batch01 1-15 --check` clean; probes L011 unchanged.
+- QA app rebuilt and installed (`install -r`) from that commit; QA save seeded to 011·1. Main app and its save untouched.
+- The owner was busy and asked Claude to play: device replay `qa_app.py play 11-15` **25 / 25 cleared, 0 deaths**
+  (`tests/output/device_play_11-15.json`), screenshots checked for every visual item, gameplay items checked against
+  the suite 19 / 31 routes. Results per stage: [BATCH_03.md](BATCH_03.md) "Home re-test (QA app, 2026-12-18)".
+- **Still needs the owner's hands** (feel / difficulty, a bot cannot judge): 011·5 slip, 012·5 difficulty, 013·1 /
+  013·2 harder, 013·4 block look, 014·1 auto-run feel, 014·4 floor-2 reaction time, 015·1 door timing. The rest is
+  optional to look at.
+- Pending: re-place the 011·4 card on Pencil board 70 (`design/specs/l011.pencil.js` is regenerated; needs Pencil open
+  + owner Cmd+S, then a separate `.pen` commit). Design Gate G14 open; no merge to `main`; Level 016 not started.
+
+---
 
 ## State 2026-12-17 evening (office Mac, after the owner playtest fixes) — read this first
 

@@ -42,6 +42,6 @@ A report is a `.md` file written directly in the local repository, never an Arti
 ## Current state (update at each checkpoint)
 
 - Phase 4.3 Batch 03 (Level 011–015) on `feat/world-01-batch-03`: DRAFT, **Design Gate not passed**, no merge to
-  `main`, no Level 016. Owner playtest fixes applied and pushed (2026-12-17 evening); the owner re-tests at home
-  from the list in `docs/HANDOFF_BATCH_03.md` (read its top card first, then `docs/SESSION_CONTINUITY_NOTES.md`,
-  `docs/BATCH_03.md`). Reply to the owner in Vietnamese.
+  `main`, no Level 016. 2026-12-18: owner decisions applied (011·4 low tunnel, 012·3 pedestal tests), device replay
+  25/25; the owner still has to play the feel / difficulty items listed in the top card of `docs/HANDOFF_BATCH_03.md`
+  (read it first, then `docs/SESSION_CONTINUITY_NOTES.md`, `docs/BATCH_03.md`). Reply to the owner in Vietnamese.
