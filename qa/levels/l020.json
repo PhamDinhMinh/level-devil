@@ -1,0 +1,726 @@
+{
+ "level": 20,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l020_s01",
+   "solution": [
+    "dir r",
+    "to 400",
+    "dir l",
+    "to 160",
+    "dir 0",
+    "wait 105",
+    "dir l",
+    "clear 120"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "go for the door on the right",
+     "route": [
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "Lid"
+     ]
+    },
+    {
+     "label": "stay in the middle",
+     "route": [
+      "dir r",
+      "to 400",
+      "dir 0",
+      "wait 260"
+     ],
+     "fires": [
+      "Lid"
+     ]
+    },
+    {
+     "label": "walk after the wall's foot",
+     "route": [
+      "dir r",
+      "to 400",
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "Lid",
+      "Step"
+     ]
+    },
+    {
+     "label": "wait right in front of the door",
+     "route": [
+      "dir r",
+      "to 400",
+      "dir l",
+      "to 130",
+      "wait 2",
+      "to 104",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Lid",
+      "Step"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R20-1-1: the whole left wall falls over the room at 24.5 °/s once Nib is 388 pt across",
+     "nodes": [
+      "Lid"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R20-1-2: the door on the right is fake",
+     "nodes": [
+      "FakeDoor"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R20-1-3: the real door stands inside the wall's foot, free from 2.6 s after the start until the lid closes",
+     "nodes": [
+      "@exit",
+      "Lid"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R20-1-4: the closing wall crushes Nib, at the right side first, at the door last",
+     "nodes": [
+      "Lid"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A20-1-1: the floor in front of the real door sinks 48 pt 0.4 s after Nib steps on it: only a straight walk gets across",
+     "nodes": [
+      "Step"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l020_s02",
+   "solution": [
+    "dir r",
+    "to 440",
+    "jump 30",
+    "to 746",
+    "jump 30",
+    "grounded",
+    "to 1105",
+    "jump 30",
+    "clear 120"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk out on the left",
+     "route": [
+      "dir l",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "rest on the first plank",
+     "route": [
+      "dir r",
+      "to 250",
+      "dir 0",
+      "wait 500"
+     ],
+     "fires": [
+      "Plank1"
+     ]
+    },
+    {
+     "label": "never jump",
+     "route": [
+      "dir r",
+      "wait 400"
+     ],
+     "fires": [
+      "Plank1"
+     ]
+    },
+    {
+     "label": "jump off the last plank too late",
+     "route": [
+      "dir r",
+      "to 440",
+      "jump 30",
+      "to 746",
+      "jump 30",
+      "grounded",
+      "to 1000",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "to 1130",
+      "jump 30",
+      "wait 100"
+     ],
+     "fires": [
+      "Plank3"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R20-2-1: no wall on the left: walking out of the room kills",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R20-2-2: plank 1 turns left at 10.4 °/s and never stops",
+     "nodes": [
+      "Plank1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R20-2-3: plank 2 turns right at 11.9 °/s and never stops",
+     "nodes": [
+      "Plank2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R20-2-4: plank 3 lifts first, then flips the other way as soon as Nib is past its middle",
+     "nodes": [
+      "Plank3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R20-2-5: the gaps that open between the planks lead out of the room",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A20-2-1: as Nib jumps off plank 3 the first 32 pt of the ledge slide away",
+     "nodes": [
+      "Lip"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l020_s03",
+   "solution": [
+    "dir r",
+    "to 420",
+    "jump 30",
+    "grounded",
+    "stay 648 1040",
+    "dir r",
+    "to 780",
+    "jump 30",
+    "grounded",
+    "to 1002",
+    "jump 30",
+    "clear 120"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk out on the left",
+     "route": [
+      "dir l",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "run on over the square",
+     "route": [
+      "dir r",
+      "to 420",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Plank",
+      "Square"
+     ]
+    },
+    {
+     "label": "stand still on the square",
+     "route": [
+      "dir r",
+      "to 420",
+      "jump 30",
+      "grounded",
+      "to 660",
+      "dir 0",
+      "wait 900"
+     ],
+     "fires": [
+      "Plank",
+      "Square"
+     ]
+    },
+    {
+     "label": "jump before the stub is long enough",
+     "route": [
+      "dir r",
+      "to 420",
+      "jump 30",
+      "grounded",
+      "stay 648 500",
+      "dir r",
+      "to 780",
+      "jump 30",
+      "wait 150"
+     ],
+     "fires": [
+      "Plank",
+      "Square"
+     ]
+    },
+    {
+     "label": "walk along the stub",
+     "route": [
+      "dir r",
+      "to 420",
+      "jump 30",
+      "grounded",
+      "stay 648 1040",
+      "dir r",
+      "to 780",
+      "jump 30",
+      "grounded",
+      "wait 120"
+     ],
+     "fires": [
+      "Plank",
+      "Square",
+      "StubSpikes"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R20-3-1: the plank tilts up to 33° once Nib steps on it",
+     "nodes": [
+      "Plank"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R20-3-2: 1.5 s later it slides out of the room: no way back",
+     "nodes": [
+      "Plank"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R20-3-3: the square starts to turn when Nib crosses its middle",
+     "nodes": [
+      "Square"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R20-3-4: it rocks, every swing faster and wider",
+     "nodes": [
+      "Square"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R20-3-5: after 11 s it spins for good at 54.5 °/s",
+     "nodes": [
+      "Square"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R20-3-6: a stub grows out of the right ledge at 16 pt/s from the first swing back",
+     "nodes": [
+      "Stub"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R20-3-7: no wall on the left",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R20-3-8: nothing below",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A20-3-1: two spikes pop out of the stub as Nib lands on it",
+     "nodes": [
+      "StubSpikes"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l020_s04",
+   "solution": [
+    "dir l",
+    "wait 130",
+    "dir l",
+    "to 100",
+    "grounded",
+    "dir r",
+    "to 232",
+    "dir 0",
+    "wait 5",
+    "dir l",
+    "to 90",
+    "dir r",
+    "to 640",
+    "clear 200"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "go to the right end",
+     "route": [
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "PanelR"
+     ]
+    },
+    {
+     "label": "run on in the lower corridor",
+     "route": [
+      "dir l",
+      "wait 130",
+      "dir l",
+      "to 100",
+      "grounded",
+      "dir r",
+      "wait 240"
+     ],
+     "fires": [
+      "PanelL",
+      "Hatch",
+      "PanelB"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R20-4-1: the right floor flips when Nib reaches its far end",
+     "nodes": [
+      "PanelR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R20-4-2: the pillar can only be pushed left; over the gap it stops, then drops and plugs it",
+     "nodes": [
+      "Pillar"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R20-4-3: the left floor flips at its far end: the way down",
+     "nodes": [
+      "PanelL"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R20-4-4: in the lower corridor the floor under the plug slides away and the plug falls into the hole",
+     "nodes": [
+      "Hatch",
+      "Pillar"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R20-4-5: the lower floor flips too if Nib is on it while the plug falls",
+     "nodes": [
+      "PanelB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A20-4-1: once the plug sits, the door's niche closes and opens on a 3.2 s cycle",
+     "nodes": [
+      "Niche"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l020_s05",
+   "solution": [
+    "dir r",
+    "to 160",
+    "dir 0",
+    "wait 252",
+    "jump 30",
+    "grounded",
+    "wait 250",
+    "dir l",
+    "jump 30",
+    "grounded",
+    "dir r",
+    "to 900",
+    "dir 0",
+    "wait 80",
+    "dir r",
+    "to 890",
+    "dir 0",
+    "wait 50",
+    "dir l",
+    "to 800",
+    "jump 30",
+    "grounded",
+    "dir 0",
+    "wait 60",
+    "dir l",
+    "to 585",
+    "dir 0",
+    "wait 300",
+    "dir l",
+    "to 190",
+    "jump 30",
+    "clear 90"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "stand still on the bar",
+     "route": [
+      "dir r",
+      "to 160",
+      "dir 0",
+      "wait 330"
+     ],
+     "fires": [
+      "Bar",
+      "Rider"
+     ]
+    },
+    {
+     "label": "jump in place early",
+     "route": [
+      "dir r",
+      "to 160",
+      "dir 0",
+      "wait 90",
+      "jump 30",
+      "wait 10",
+      "jump 30",
+      "dir l",
+      "wait 120"
+     ],
+     "fires": [
+      "Bar"
+     ]
+    },
+    {
+     "label": "run off the right end",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Bar"
+     ]
+    },
+    {
+     "label": "do not jump the top right peg",
+     "route": [
+      "dir r",
+      "to 160",
+      "dir 0",
+      "wait 252",
+      "jump 30",
+      "grounded",
+      "wait 330"
+     ],
+     "fires": [
+      "Bar",
+      "Rider"
+     ]
+    },
+    {
+     "label": "walk into the top middle peg",
+     "route": [
+      "dir r",
+      "to 160",
+      "dir 0",
+      "wait 252",
+      "jump 30",
+      "grounded",
+      "wait 250",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 900",
+      "dir 0",
+      "wait 80",
+      "dir r",
+      "to 890",
+      "dir 0",
+      "wait 50",
+      "dir l",
+      "wait 60"
+     ],
+     "fires": [
+      "Bar",
+      "PegTop"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R20-5-1: the bar tips 29° and slides right at 237 pt/s with Nib on it",
+     "nodes": [
+      "Bar"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R20-5-2: a jump keeps none of the bar's speed",
+     "nodes": [
+      "@stage.air_keeps_platform_speed"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R20-5-3: cog pegs kill",
+     "nodes": [
+      "PegTR",
+      "PegMid",
+      "PegBL",
+      "PegBR",
+      "PegTop",
+      "PegTL"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R20-5-4: at the right the bar stops, swings up, holds 1.4 s",
+     "nodes": [
+      "Bar"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R20-5-5: below there is nothing",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R20-5-6: it lowers to the top row and slides left at 80 pt/s",
+     "nodes": [
+      "Bar"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R20-5-7: the bar carries Nib into the top right peg",
+     "nodes": [
+      "PegTR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R20-5-8: the top middle peg comes along the bar towards Nib, waits, then runs on to the left",
+     "nodes": [
+      "PegTop"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "R20-5-9: the top left peg grows to a big saw and is gone",
+     "nodes": [
+      "PegTL"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R10",
+     "reference": "R20-5-10: the door is reached only from the end of the bar's way",
+     "nodes": [
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A20-5-1: 2 s into the slide a peg comes up at the bar's left end and runs along it at Nib",
+     "nodes": [
+      "Rider"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l020_s01"
+index = 1
+name_key = "stage.l020.s01"
+scene = "res://scenes/stages/l020/s01.tscn"
+spawn = Vector2(264, 480)
+difficulty = 5
+teaching_goal = "The wall comes down over the whole room. The only way out is where it stood."
+mechanic = &"rotating_body"
+tags = PackedStringArray("crush", "timing", "fake_exit", "backtrack", "hidden", "patience")
+par_time_s = 12
+expected_deaths = Vector2i(4, 10)
+solution = PackedStringArray("dir r", "to 400", "dir l", "to 160", "dir 0", "wait 105", "dir l", "clear 120")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l020_s02"
+index = 2
+name_key = "stage.l020.s02"
+scene = "res://scenes/stages/l020/s02.tscn"
+spawn = Vector2(70, 480)
+difficulty = 5
+teaching_goal = "The floor is three planks. Keep running, and jump while there is still something to jump from."
+mechanic = &"rotating_body"
+tags = PackedStringArray("keep_moving", "precision_jump", "timing", "drop", "hidden")
+par_time_s = 8
+expected_deaths = Vector2i(5, 12)
+solution = PackedStringArray("dir r", "to 440", "jump 30", "to 746", "jump 30", "grounded", "to 1105", "jump 30", "clear 120")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l020_s03"
+index = 3
+name_key = "stage.l020.s03"
+scene = "res://scenes/stages/l020/s03.tscn"
+spawn = Vector2(120, 385)
+difficulty = 5
+teaching_goal = "Stay on top of a square that will not stay still until there is somewhere to jump to."
+mechanic = &"rotating_body"
+tags = PackedStringArray("carry", "timing", "patience", "precision_jump", "spikes", "hidden")
+par_time_s = 30
+expected_deaths = Vector2i(7, 16)
+solution = PackedStringArray("dir r", "to 420", "jump 30", "grounded", "stay 648 1040", "dir r", "to 780", "jump 30", "grounded", "to 1002", "jump 30", "clear 120")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l020_s04"
+index = 4
+name_key = "stage.l020.s04"
+scene = "res://scenes/stages/l020/s04.tscn"
+spawn = Vector2(1078, 240)
+difficulty = 5
+teaching_goal = "Close one hole to reach the next. The floor decides which way is down."
+mechanic = &"rotating_body"
+tags = PackedStringArray("push", "drop", "timing", "backtrack", "exit", "patience")
+par_time_s = 20
+expected_deaths = Vector2i(5, 12)
+solution = PackedStringArray("dir l", "wait 130", "dir l", "to 100", "grounded", "dir r", "to 232", "dir 0", "wait 5", "dir l", "to 90", "dir r", "to 640", "clear 200")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l020_s05"
+index = 5
+name_key = "stage.l020.s05"
+scene = "res://scenes/stages/l020/s05.tscn"
+spawn = Vector2(121, 540)
+difficulty = 5
+teaching_goal = "One bar, no floor. It takes you all the way round the room, past everything that can kill you."
+mechanic = &"rotating_body"
+tags = PackedStringArray("carry", "keep_moving", "precision_jump", "timing", "saw", "finale")
+par_time_s = 32
+expected_deaths = Vector2i(8, 18)
+solution = PackedStringArray("dir r", "to 160", "dir 0", "wait 252", "jump 30", "grounded", "wait 250", "dir l", "jump 30", "grounded", "dir r", "to 900", "dir 0", "wait 80", "dir r", "to 890", "dir 0", "wait 50", "dir l", "to 800", "jump 30", "grounded", "dir 0", "wait 60", "dir l", "to 585", "dir 0", "wait 300", "dir l", "to 190", "jump 30", "clear 90")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 20
+world = 1
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l020"
+teaching_goal = "Walls that fall over, floors that turn, a bar that carries you round the room: nothing stays level."
+tags = PackedStringArray("timing", "carry", "crush", "finale")

@@ -1,0 +1,155 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="4"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l019_s02"
+spawn_point = Vector2(168, 480)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+kill_top_y = 30
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 240, 336), Rect2(336, 0, 96, 336), Rect2(528, 0, 144, 336), Rect2(816, 0, 48, 336), Rect2(1106, 0, 142, 336), Rect2(48, 480, 240, 240), Rect2(336, 480, 96, 240), Rect2(528, 480, 144, 240), Rect2(816, 480, 48, 240), Rect2(1106, 480, 142, 240)])
+
+[node name="Piece1" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(288, 480, 48, 240)
+stone = false
+behind_terrain = false
+trigger_rect = Rect2(300, 0, 8, 480)
+steps = Array[Dictionary]([{
+"to": Vector2(0, -760),
+"speed": 170,
+"hide": true,
+"transient": true
+}])
+trap_id = &"l019_s02_piece1"
+
+[node name="Piece2" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(432, 480, 96, 240)
+stone = false
+behind_terrain = false
+trigger_rect = Rect2(443, 0, 8, 480)
+steps = Array[Dictionary]([{
+"to": Vector2(0, -760),
+"speed": 170,
+"hide": true,
+"transient": true
+}])
+trap_id = &"l019_s02_piece2"
+
+[node name="Stopper" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(528, 480, 48, 144)
+stone = false
+behind_terrain = true
+start_hidden = true
+fire_with = NodePath("../Piece2")
+steps = Array[Dictionary]([{
+"to": Vector2(0, -144),
+"speed": 500
+}, {
+"to": Vector2(0, 0),
+"wait": 0.8,
+"speed": 500,
+"hide": true
+}])
+trap_id = &"l019_s02_stopper"
+
+[node name="Piece3" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(672, 480, 144, 240)
+stone = false
+behind_terrain = false
+trigger_rect = Rect2(690, 0, 8, 480)
+steps = Array[Dictionary]([{
+"to": Vector2(0, -760),
+"speed": 150,
+"hide": true,
+"transient": true
+}])
+trap_id = &"l019_s02_piece3"
+
+[node name="Piece4" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(914, 480, 192, 240)
+stone = false
+behind_terrain = false
+trigger_rect = Rect2(945, 0, 8, 480)
+steps = Array[Dictionary]([{
+"to": Vector2(0, -760),
+"speed": 230,
+"hide": true,
+"transient": true
+}])
+trap_id = &"l019_s02_piece4"
+
+[node name="Roof4" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(914, 0, 192, 336)
+stone = false
+behind_terrain = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, -400),
+"speed": 400,
+"hide": true
+}])
+fire_with = NodePath("../Piece4")
+trap_id = &"l019_s02_roof4"
+
+[node name="Strip" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(864, 480, 50, 240)
+stone = false
+behind_terrain = false
+armed_by = NodePath("../Piece4")
+trigger_rect = Rect2(872, 460, 34, 20)
+zone_require = 1
+steps = Array[Dictionary]([{
+"to": Vector2(0, -760),
+"speed": 230,
+"hide": true,
+"transient": true
+}])
+trap_id = &"l019_s02_strip"
+
+[node name="RoofStrip" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(864, 0, 50, 336)
+stone = false
+behind_terrain = false
+fire_with = NodePath("../Strip")
+steps = Array[Dictionary]([{
+"to": Vector2(0, -400),
+"speed": 400,
+"hide": true
+}])
+trap_id = &"l019_s02_roofstrip"
+
+[node name="Refill" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(1106, 480, 242, 240)
+stone = false
+behind_terrain = true
+start_hidden = true
+chain_delay = 1.4
+steps = Array[Dictionary]([{
+"to": Vector2(-242, 0),
+"speed": 165
+}])
+fire_with = NodePath("../Piece4")
+trap_id = &"l019_s02_refill"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1128, 480)
+script = ExtResource("4")

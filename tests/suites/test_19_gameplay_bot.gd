@@ -64,6 +64,7 @@ func test_solution_scripts_parse() -> void:
 	eq(SolutionBot.check_syntax(PackedStringArray(["to x", "fly 3", "dir up"])).size(), 3, "bad commands rejected")
 	eq(SolutionBot.check_syntax(PackedStringArray(["aim 420", "launched"])).size(), 0, "aim X is a command (steer onto a seen spring)")
 	eq(SolutionBot.check_syntax(PackedStringArray(["aim"])).size(), 1, "aim needs a number")
+	eq(SolutionBot.check_syntax(PackedStringArray(["stay 648 600", "stay 648"])).size(), 1, "stay needs a place and a time")
 
 
 func test_intended_solution_clears_every_stage() -> void:

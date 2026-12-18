@@ -13,6 +13,10 @@ extends TrapBase
 ##   "to": Vector2      in the same step, move to this offset from rest, in "time" s, or at "speed" pt/s
 ##   "wait": float      pause before the step
 ##   "hold": int        wait until hold zone N (hold_triggers[N], hold_require) has been entered
+##   "within": float    with "hold": only an entry in the first "within" s after the step's turn comes counts (Nib already
+##                      inside counts too); without one the sequence ends there (L20 S4: the lower panel flips only
+##                      under a Nib who is on it while the plug falls)
+##   "until": int       the step ends as soon as hold zone N is entered (L20 S2: the plank turns back at its middle)
 ##   "solid": false     no collision during this step (a panel Nib falls through while it flips)
 ##   "hide": true       gone at the end of the step
 ##   "snap": true       the angle is set back to 0 at the end (after a 180° flip of a centre-pivot panel: the box lies
@@ -46,6 +50,7 @@ var _dur := 0.0
 var _from_a := 0.0
 var _from_o := Vector2.ZERO
 var _hold_hit: Array[bool] = []
+var _hold_zones: Array[TriggerZone] = []
 
 
 func _build() -> void:
@@ -77,6 +82,7 @@ func _build() -> void:
 		z.rect = hold_triggers[i]
 		z.require = hold_require
 		add_child(z)
+		_hold_zones.append(z)
 		z.player_entered.connect(func(_p: Player) -> void: _hold_hit[i] = true)
 
 
@@ -120,6 +126,11 @@ func _start(i: int) -> void:
 	step_index = i
 	_phase = 0
 	_t = 0.0
+	if steps[i].has("within"):
+		var h := int(steps[i].get("hold", -1))
+		if h >= 0 and h < _hold_zones.size():
+			_hold_hit[h] = false
+			_hold_zones[h].rearm()      # an entry before this step did not count
 
 
 func _physics_process(delta: float) -> void:
@@ -129,8 +140,13 @@ func _physics_process(delta: float) -> void:
 	if _phase == 0:
 		var h := int(st.get("hold", -1))
 		if h >= 0 and h < _hold_hit.size() and not _hold_hit[h]:
+			_t += delta
+			if st.has("within") and _t >= float(st["within"]):
+				step_index = -1
+				_set_state(State.AFTER)
 			return
 		_phase = 1
+		_t = 0.0
 	if _phase == 1:
 		_t += delta
 		if _t < float(st.get("wait", 0.0)) - 0.0001:
@@ -144,10 +160,12 @@ func _physics_process(delta: float) -> void:
 		angle = lerpf(_from_a, float(st["angle"]), k)
 	if st.has("to"):
 		offset = _from_o.lerp(st["to"], k)
+	var before := body.global_transform
 	_place()
 	if not shape.disabled:
-		_meet()
-	if _dur != INF and _t >= _dur - 0.0001:
+		_meet(before)
+	var until := int(st.get("until", -1))
+	if (_dur != INF and _t >= _dur - 0.0001) or (until >= 0 and until < _hold_hit.size() and _hold_hit[until]):
 		_end(st)
 
 
@@ -234,12 +252,17 @@ func side_push(f: Rect2) -> float:
 
 ## Nib caught by the box after this frame's move: pushed out the short way; when a floor or ceiling stops that, shoved
 ## sideways if a small shove frees him; crushed when neither can.
-func _meet() -> void:
+## A standing Nib is moved by the engine after this, so what the box itself moved under his feet is no overlap: pushing
+## him for it would walk him down a sliding slope.
+func _meet(before: Transform2D) -> void:
 	var p := stage_player()
 	if p == null or not p.is_active():
 		return
 	var push := overlap_push(p.feet_rect())
-	if push.length() <= DEEP:
+	var slack := DEEP
+	if p.is_on_floor() and push.y < 0.0:
+		slack += (body.global_transform * (before.affine_inverse() * p.global_position) - p.global_position).length()
+	if push.length() <= slack:
 		return
 	if _try_push(p, push):
 		return

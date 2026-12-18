@@ -53,6 +53,7 @@ func _walk(n: Node, origin: Vector2) -> void:
 				jump_scale_max = maxf(jump_scale_max, maxf((t as ControlRule).jump_scale, (t as ControlRule).fire_jump_scale))
 			var mb := t as MovingBlock
 			var goes: bool = mb != null and not mb.steps.is_empty() and bool(mb.steps[-1].get("hide", false))
+			goes = goes or t is RotatingBody       # 020·1: a wall that turns away from the door
 			for r in t.solid_rects():
 				solids.append(Rect2(r.position + o, r.size))
 				if goes:
@@ -89,6 +90,8 @@ func _walk(n: Node, origin: Vector2) -> void:
 				if last >= 1 and last - 1 < me.hop_open.size() and me.hop_open[last - 1] and me.anchors[last - 1].x >= 0.0:
 					last -= 1
 				exits.append(me.anchors[last] + me.position + o)
+				if me.pedestal != Vector2.ZERO:      # 019·4: the door brings its own floor
+					solids.append(Rect2(exits[-1] - Vector2(me.pedestal.x / 2.0, 0.0), me.pedestal))
 				continue          # its ExitDoor child is created in _build (not present here)
 			if t is PuppetDoor:
 				# 010·5: the door copies Nib's input and is steered to him; it is an exit that is not

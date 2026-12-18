@@ -618,6 +618,49 @@ func test_rotation_flip_drops_nib_and_lies_flat_again() -> void:
 	await _free(s)
 
 
+func test_rotation_until_a_zone_and_a_hold_that_expires() -> void:
+	var b := _rot("U", Rect2(200, 288, 300, 48), Vector2(350, 312), [{"omega": -20.0, "until": 0}, {"omega": 40.0, "time": 0.2}])
+	b.hold_triggers = [Rect2(700, 200, 20, 88)] as Array[Rect2]
+	var f := _rot("W", Rect2(900, 288, 200, 48), Vector2(1000, 312), [{"hold": 0, "within": 0.3, "angle": 90.0, "time": 0.1}])
+	f.hold_triggers = [Rect2(760, 200, 60, 88)] as Array[Rect2]
+	var s := await _stage([b, f], [Rect2(0, 288, 200, 48), Rect2(500, 288, 400, 48)] as Array[Rect2], Vector2(600, 288))
+	await until(func() -> bool: return s.player.is_active())
+	b.fire(null)
+	await seconds(0.5)
+	near(b.angle, -10.0, 0.5, "it turns on while the zone is empty")
+	s.player.global_position = Vector2(710, 288)
+	await seconds(0.1)
+	check(b.step_index != 0, "entering the zone ends the step")
+	s.player.global_position = Vector2(790, 288)      # in W's zone before its step
+	await frames(3)
+	s.player.global_position = Vector2(600, 288)
+	await frames(3)
+	f.fire(null)
+	await seconds(0.5)
+	check(f.state == TrapBase.State.AFTER and f.angle == 0.0, "within: an old entry does not count and the wait runs out")
+	s.reset_stage()
+	await frames(3)
+	s.player.global_position = Vector2(790, 288)
+	await frames(3)
+	f.fire(null)
+	await seconds(0.3)
+	near(f.angle, 90.0, 0.1, "within: Nib already in the zone counts")
+	await _free(s)
+
+
+func test_rotation_slides_under_nib_without_walking_him_down_the_slope() -> void:
+	var b := _rot("S", Rect2(100, 288, 334, 23), Vector2(267, 299.5), [{"angle": 29.0, "time": 0.5}, {"to": Vector2(600, 0), "speed": 237.0}])
+	var s := await _stage([b], [Rect2(0, 600, 1296, 48)] as Array[Rect2], Vector2(267, 288))
+	await wait_grounded(s.player)
+	b.fire(null)
+	await seconds(0.7)
+	var at := s.player.global_position.x - b.offset.x
+	await seconds(1.5)
+	near(s.player.global_position.x - b.offset.x, at, 4.0, "Nib keeps his place on the sliding slope")
+	check(s.player.is_on_floor(), "and stands on it")
+	await _free(s)
+
+
 func test_rotation_at_rest_looks_like_terrain_and_resets() -> void:
 	var b := _rot("W", Rect2(0, 0, 183, 720), Vector2(18, 266), [{"omega": 24.5}])
 	var s := await _stage([b], FLOOR, Vector2(400, 288))
@@ -946,6 +989,53 @@ func test_door_behind_a_block_that_leaves_is_not_blocked_for_good() -> void:
 		check(g.blocked(Vector2(724, 288)), "it blocks the door's place at the start")
 		eq(g.blocked(Vector2(724, 288), Vector2(18, 33), true), not leaves, "for good only if it never leaves (leaves = %s)" % leaves)
 		await _free(s)
+
+
+func test_door_takes_its_buttons_in_any_order_and_teeth_go_at_the_last_hop() -> void:
+	var e := MovingExit.new()
+	e.name = "Exit"
+	e.anchors = [Vector2(900, 288), Vector2(900, 240), Vector2(900, 192), Vector2(900, 144)] as Array[Vector2]
+	e.triggers = [Rect2(200, 240, 24, 48), Rect2(300, 240, 24, 48), Rect2(400, 240, 24, 48)] as Array[Rect2]
+	e.zones_any_order = true
+	e.hop_linear = true
+	e.hop_time = 0.2
+	e.pedestal = Vector2(48, 300)
+	var h := HiddenSpikes.new()
+	h.name = "Teeth"
+	h.wall_dir = 1
+	h.reach = 18.0
+	h.count = 1
+	h.spikes_pos = Vector2(48, 100)
+	h.up_at_start = true
+	h.retract_with = NodePath("../Exit")
+	h.retract_signal = &"hop_started"
+	h.retract_count = 3
+	var s := await _stage([e, h])
+	check(h.hazard.active and h.holder.position == Vector2.ZERO, "up_at_start: the teeth are out")
+	near(h.hazard.rect.size.x, 14.0, 0.01, "reach: the kill rect is as long as the tooth")
+	var p := s.player
+	await until(func() -> bool: return p.is_active())
+	p.global_position = Vector2(312, 288)
+	await seconds(0.4)
+	near(e.door.position.y, 240.0, 0.1, "the second button alone is worth one stop")
+	var q := PhysicsPointQueryParameters2D.new()
+	q.position = s.to_global(Vector2(900, 250))
+	q.collision_mask = 1
+	check(not s.get_world_2d().direct_space_state.intersect_point(q).is_empty(), "the pedestal is solid and follows the door")
+	p.global_position = Vector2(412, 288)
+	await frames(4)
+	p.global_position = Vector2(212, 288)
+	await frames(2)
+	check(h.hazard.active, "the teeth stay for the first two stops")
+	await seconds(0.6)
+	near(e.door.position.y, 144.0, 0.1, "a button pressed while the door moves is not lost")
+	check(not h.hazard.active, "the last stop takes the teeth away")
+	p.global_position = Vector2(640, 288)
+	await frames(2)
+	s.reset_stage()
+	await frames(3)
+	check(h.hazard.active and e.door.position == e.anchors[0] and e.hop_index == 0, "a reset puts both back")
+	await _free(s)
 
 
 func test_catalog_entries_and_neutral_defaults() -> void:

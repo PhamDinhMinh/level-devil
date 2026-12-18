@@ -1,0 +1,111 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/first_input.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l019_s01"
+spawn_point = Vector2(1078, 240)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 528
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 1200, 96), Rect2(48, 96, 144, 624), Rect2(288, 240, 288, 192), Rect2(576, 330, 144, 102), Rect2(720, 240, 96, 192), Rect2(960, 240, 288, 192), Rect2(1104, 432, 144, 96), Rect2(192, 620, 96, 100), Rect2(288, 528, 528, 192), Rect2(816, 620, 144, 100), Rect2(960, 528, 288, 192)])
+
+[node name="UpperPit" type="Node2D" parent="."]
+position = Vector2(576, 315)
+script = ExtResource("3")
+count = 6
+tall = true
+visual_hazard = true
+
+[node name="ShaftPit" type="Node2D" parent="."]
+position = Vector2(192, 605)
+script = ExtResource("3")
+count = 4
+tall = true
+visual_hazard = true
+
+[node name="LowerPit" type="Node2D" parent="."]
+position = Vector2(816, 605)
+script = ExtResource("3")
+count = 6
+tall = true
+visual_hazard = true
+
+[node name="FirstInput" type="Node2D" parent="."]
+script = ExtResource("4")
+trap_id = &"l019_s01_firstinput"
+
+[node name="Filler" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(576, 332, 144, 90)
+stone = false
+behind_terrain = true
+start_hidden = true
+crush = false
+fire_with = NodePath("../FirstInput")
+hold_triggers = Array[Rect2]([Rect2(576, 180, 144, 60)])
+hold_in_turn = true
+steps = Array[Dictionary]([{
+"to": Vector2(0, -92),
+"time": 1.1
+}, {
+"hold": 0,
+"to": Vector2(0, -140),
+"time": 0.25
+}, {
+"to": Vector2(528, -140),
+"wait": 0.7,
+"speed": 650
+}])
+trap_id = &"l019_s01_filler"
+
+[node name="Mid" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(816, 240, 144, 192)
+stone = false
+behind_terrain = true
+trigger_rect = Rect2(192, 290, 96, 20)
+hold_triggers = Array[Rect2]([Rect2(816, 490, 144, 38)])
+hold_in_turn = true
+steps = Array[Dictionary]([{
+"to": Vector2(0, 288),
+"wait": 2.6,
+"speed": 170
+}, {
+"hold": 0,
+"to": Vector2(0, 400),
+"wait": 0.68,
+"speed": 500,
+"hide": true
+}])
+trap_id = &"l019_s01_mid"
+
+[node name="Landing" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(192, 528, 96, 92)
+stone = false
+behind_terrain = true
+trigger_rect = Rect2(192, 490, 96, 38)
+zone_require = 4
+trigger_delay = 0.8
+steps = Array[Dictionary]([{
+"to": Vector2(0, 100),
+"speed": 300,
+"hide": true
+}])
+trap_id = &"l019_s01_landing"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1032, 528)
+script = ExtResource("6")

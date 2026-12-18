@@ -1,0 +1,140 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/rotating_body.gd" id="3"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l020_s05"
+spawn_point = Vector2(121, 540)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 540
+open_sides = true
+air_keeps_platform_speed = false
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 240, 96, 24)])
+
+[node name="Bar" type="Node2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(-46, 540, 334, 23)
+pivot = Vector2(121, 551.5)
+steps = Array[Dictionary]([{
+"angle": 29,
+"time": 0.5
+}, {
+"to": Vector2(1015, 0),
+"speed": 237
+}, {
+"angle": -29,
+"to": Vector2(1059, -281),
+"time": 1.5,
+"wait": 0.4
+}, {
+"angle": 0,
+"to": Vector2(978, -288),
+"time": 0.8,
+"wait": 1.4
+}, {
+"to": Vector2(191, -288),
+"speed": 80
+}])
+trigger_rect = Rect2(150, 400, 8, 140)
+trap_id = &"l020_s05_bar"
+
+[node name="PegTR" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(983, 264)
+radius = 24
+cog = true
+trap_id = &"l020_s05_pegtr"
+
+[node name="PegMid" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(648, 455)
+radius = 24
+cog = true
+trap_id = &"l020_s05_pegmid"
+
+[node name="PegBL" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(360, 598)
+radius = 24
+cog = true
+trap_id = &"l020_s05_pegbl"
+
+[node name="PegBR" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(936, 598)
+radius = 24
+cog = true
+trap_id = &"l020_s05_pegbr"
+
+[node name="PegTop" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(648, 264)
+radius = 24
+cog = true
+fire_with = NodePath("../Bar")
+fire_signal = &"step_started"
+fire_count = 5
+chain_delay = 2.29
+steps = Array[Dictionary]([{
+"to": Vector2(744, 264),
+"speed": 80
+}, {
+"to": Vector2(363, 264),
+"wait": 2.5,
+"speed": 127
+}])
+trap_id = &"l020_s05_pegtop"
+
+[node name="PegTL" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(312, 264)
+radius = 24
+cog = true
+fire_with = NodePath("../Bar")
+fire_signal = &"step_started"
+fire_count = 5
+chain_delay = 4.27
+steps = Array[Dictionary]([{
+"radius": 98,
+"time": 1.6
+}, {
+"radius": 0,
+"time": 0.05
+}])
+trap_id = &"l020_s05_pegtl"
+
+[node name="Rider" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(-20, 540)
+radius = 24
+cog = true
+start_hidden = true
+ride = NodePath("../Bar")
+fire_with = NodePath("../Bar")
+fire_signal = &"step_started"
+fire_count = 2
+chain_delay = 2
+regrow_from = 2
+steps = Array[Dictionary]([{
+"radius": 24,
+"time": 0.15
+}, {
+"to": Vector2(224, 540),
+"speed": 80
+}])
+trap_id = &"l020_s05_rider"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(72, 240)
+script = ExtResource("5")

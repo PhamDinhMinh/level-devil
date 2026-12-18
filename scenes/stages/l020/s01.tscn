@@ -1,0 +1,62 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="3"]
+[ext_resource type="Script" path="res://traps/rotating_body.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/fake_exit.gd" id="6"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l020_s01"
+spawn_point = Vector2(264, 480)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 8, 720), Rect2(1105, 0, 191, 720), Rect2(8, 480, 64, 240), Rect2(120, 480, 985, 240)])
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(48, 480)
+script = ExtResource("3")
+
+[node name="Lid" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(8, -830, 183, 1550)
+pivot = Vector2(26, 266)
+steps = Array[Dictionary]([{
+"omega": 24.5
+}])
+trigger_rect = Rect2(388, 0, 8, 480)
+trap_id = &"l020_s01_lid"
+
+[node name="Step" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(72, 480, 48, 240)
+stone = false
+behind_terrain = false
+trigger_rect = Rect2(80, 460, 32, 20)
+zone_require = 1
+trigger_delay = 0.4
+crush = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, 48),
+"time": 0.15,
+"transient": true
+}, {
+"to": Vector2(0, 0),
+"wait": 2.6,
+"time": 0.3
+}])
+trap_id = &"l020_s01_step"
+
+[node name="FakeDoor" type="Node2D" parent="."]
+script = ExtResource("6")
+door_pos = Vector2(1032, 480)
+trigger_rect = Rect2(1017, 432, 30, 48)
+trap_id = &"l020_s01_fakedoor"

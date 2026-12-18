@@ -27,10 +27,18 @@ extends TrapBase
 ## Phase 4.4 (reference L16 S1: Nib crosses the second line long before the door's first hop): true = only the zone of
 ## the next hop is armed, so a line crossed before its turn is not used up. Default false = as before.
 @export var zones_in_turn := false
+## Phase 4.4 (reference L19 S4: a door that rises one stop per button), both off by default:
+##   zones_any_order  every zone makes the next hop once, whichever comes first (a zone entered mid-hop waits its turn).
+##   pedestal         > (0, 0): a terrain column (width, height) under the door that moves with it.
+@export var zones_any_order := false
+@export var pedestal := Vector2.ZERO
+
+signal hop_started(exit: MovingExit, index: int)
 
 var door: ExitDoor
 var hop_index := 0
 var hopping := false
+var _waiting_hops := 0
 
 
 func _build() -> void:
@@ -39,6 +47,8 @@ func _build() -> void:
 	door.name = "Door"
 	door.enter_airborne = door_enter_airborne
 	add_child(door)
+	if pedestal != Vector2.ZERO:
+		_build_pedestal()
 	for i in triggers.size():
 		var z := TriggerZone.new()
 		z.name = "Trigger%d" % (i + 1)
@@ -54,6 +64,7 @@ func _build() -> void:
 func _restore() -> void:
 	hop_index = 0
 	hopping = false
+	_waiting_hops = 0
 	door.position = anchors[0]
 	door.enabled = true
 	door.visible = true
@@ -72,12 +83,37 @@ func _sync_zones() -> void:
 	_arm_turn()
 
 
+func _build_pedestal() -> void:
+	var r := Rect2(Vector2(-pedestal.x / 2.0, 0.0), pedestal)
+	door.position = anchors[0]
+	var b := AnimatableBody2D.new()
+	b.name = "Pedestal"
+	b.collision_layer = 1 << 0
+	b.collision_mask = 0
+	b.sync_to_physics = false
+	var cs := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = r.size
+	cs.shape = shape
+	cs.position = r.get_center()
+	b.add_child(cs)
+	var vis := BlockVisual.new()
+	vis.rect = r
+	vis.bleed_bottom = 0.0
+	b.add_child(vis)
+	door.add_child(b)
+	vis.z_index = 0        # after add_child: BlockVisual._ready sets z 1
+
+
 func max_hops() -> int:
 	return anchors.size() - 1
 
 
 func _on_zone(i: int, player: Player) -> void:
-	if not enabled or hopping or i != hop_index or hop_index >= max_hops():
+	if zones_any_order and hopping:
+		_waiting_hops += 1
+		return
+	if not enabled or hopping or (i != hop_index and not zones_any_order) or hop_index >= max_hops():
 		return
 	if state == State.BEFORE:
 		trigger_count += 1
@@ -101,6 +137,7 @@ func _hop() -> void:
 	hopping = true
 	door.enabled = hop_index < hop_open.size() and hop_open[hop_index]
 	_cue("trap")
+	hop_started.emit(self, hop_index)
 	var from: Vector2 = anchors[hop_index]
 	var to: Vector2 = anchors[hop_index + 1]
 	var arc := hop_arcs[hop_index] if hop_index < hop_arcs.size() else arc_height
@@ -127,7 +164,10 @@ func _hop() -> void:
 		door.enabled = true
 		_arm_turn()
 		if hop_index >= max_hops():
-			_set_state(State.AFTER))
+			_set_state(State.AFTER)
+		elif _waiting_hops > 0:
+			_waiting_hops -= 1
+			_hop())
 
 
 func _draw() -> void:

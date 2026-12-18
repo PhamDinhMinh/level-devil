@@ -44,8 +44,9 @@ func test_coming_soon_guard_first_empty_level() -> void:
 	var g := guard_level()
 	complete_levels_before(g)
 	var st := WorldRegistry.status(g)
-	eq(st, {"exists": true, "released": true, "has_content": false, "unlocked": true, "completed": false, "playable": false},
-		"Level %03d status: unlocked, released world, no content" % g)
+	# World 01 is complete from Level 020 on, so the first empty level may be in a world that is not released yet.
+	eq(st, {"exists": true, "released": WorldRegistry.is_released(g), "has_content": false, "unlocked": true, "completed": false, "playable": false},
+		"Level %03d status: unlocked, no content" % g)
 	eq(WorldRegistry.level_def(g), null, "no LevelDef for the guard level")
 	var shown := [0]
 	Game.pending_level = g

@@ -15,6 +15,8 @@ extends RefCounted
 ##   aim X         in the air, steer toward X (hold toward it, let go within AIM_SLOP pt) until the
 ##                 next spring launch or a landing, max 120 frames: a player steering onto a spring
 ##                 they can see (007·5 shifting row), so a script survives a different take-off
+##   stay X N      keep near X for N frames: walk back to it whenever more than AIM_SLOP pt off (a player holding
+##                 his place on a piece that turns under him, 020·3); then the direction is let go
 ##   clear [M]     wait until the stage reports cleared (max M frames, default 300)
 ##
 ## `to` and `dir` describe where Nib should move. Under a ControlRule that reverses X (L005) the
@@ -63,6 +65,9 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 			"to", "wait", "jump", "aim":
 				if c.args.size() != 1 or not String(c.args[0]).is_valid_float():
 					errors.append("'%s' needs one number" % c.op)
+			"stay":
+				if c.args.size() != 2 or not String(c.args[0]).is_valid_float() or not String(c.args[1]).is_valid_int():
+					errors.append("'stay' needs a place and a frame count")
 			"dir", "press":
 				if c.args.size() != 1 or not c.args[0] in ["r", "l", "0"]:
 					errors.append("'%s' needs r, l or 0" % c.op)
@@ -210,6 +215,17 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 					_dir = 0 if absf(dx) <= AIM_SLOP else (1 if dx > 0.0 else -1)
 					await _frame()
 				ok = done or cleared
+			"stay":
+				var sx := float(c.args[0])
+				_raw = false
+				for k in int(c.args[1]):
+					if cleared or not _alive():
+						break
+					var off := sx - p.global_position.x
+					_dir = 0 if absf(off) <= AIM_SLOP else (1 if off > 0.0 else -1)
+					await _frame()
+				_dir = 0
+				ok = _alive() or cleared
 			"clear":
 				ok = await _wait_until(func() -> bool: return cleared, int(c.args[0]) if c.args.size() > 0 else 300)
 		if cleared:

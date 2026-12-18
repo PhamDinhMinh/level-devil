@@ -1,0 +1,170 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/first_input.gd" id="3"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l019_s05"
+spawn_point = Vector2(168, 576)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 336, 528), Rect2(48, 576, 336, 144), Rect2(528, 96, 146, 624), Rect2(674, 96, 46, 46), Rect2(674, 240, 46, 480), Rect2(864, 0, 384, 191), Rect2(913, 191, 335, 97), Rect2(864, 288, 384, 240), Rect2(864, 576, 384, 144)])
+
+[node name="FirstInput" type="Node2D" parent="."]
+script = ExtResource("3")
+trap_id = &"l019_s05_firstinput"
+
+[node name="Roller" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(48, 576)
+radius = 40
+start_hidden = true
+behind_terrain = true
+regrow_from = 4
+fire_with = NodePath("../FirstInput")
+steps = Array[Dictionary]([{
+"radius": 40,
+"time": 0.3
+}, {
+"to": Vector2(440, 576),
+"speed": 200
+}, {
+"radius": 0,
+"time": 0.1
+}])
+trap_id = &"l019_s05_roller"
+
+[node name="Lift" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(384, 576, 144, 480)
+stone = false
+behind_terrain = true
+trigger_rect = Rect2(384, 528, 8, 48)
+steps = Array[Dictionary]([{
+"to": Vector2(0, -480),
+"speed": 43,
+"transient": true
+}])
+trap_id = &"l019_s05_lift"
+
+[node name="WallSaw" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(413, -40)
+radius = 29
+start_hidden = true
+fire_with = NodePath("../Lift")
+chain_delay = 4.5
+steps = Array[Dictionary]([{
+"to": Vector2(413, 300),
+"speed": 200
+}, {
+"radius": 0,
+"time": 0.1
+}])
+trap_id = &"l019_s05_wallsaw"
+
+[node name="TeethL" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(384, 174)
+count = 3
+wall_dir = 1
+reach = 15
+up_time = -1
+fire_with = NodePath("../Lift")
+chain_delay = 6.65
+trap_id = &"l019_s05_teethl"
+
+[node name="TeethR" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(513, 174)
+count = 3
+wall_dir = -1
+reach = 15
+up_time = -1
+fire_with = NodePath("../Lift")
+chain_delay = 6.65
+trap_id = &"l019_s05_teethr"
+
+[node name="Sink" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(720, 96, 144, 144)
+stone = false
+behind_terrain = false
+trigger_rect = Rect2(740, 40, 8, 56)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 480),
+"speed": 44,
+"transient": true
+}, {
+"to": Vector2(0, 640),
+"speed": 44,
+"hide": true,
+"transient": true
+}])
+trap_id = &"l019_s05_sink"
+
+[node name="RiserSaw" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(792, 800)
+radius = 66
+start_hidden = true
+chain_delay = 4
+steps = Array[Dictionary]([{
+"to": Vector2(792, -80),
+"speed": 230,
+"hide": true
+}])
+fire_with = NodePath("../Sink")
+trap_id = &"l019_s05_risersaw"
+
+[node name="NicheL" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(674, 142, 46, 98)
+stone = false
+behind_terrain = true
+crush = false
+chain_delay = 3.1
+steps = Array[Dictionary]([{
+"to": Vector2(-46, 0),
+"time": 0.12
+}, {
+"to": Vector2(0, 0),
+"wait": 1.8,
+"time": 0.15
+}])
+fire_with = NodePath("../Sink")
+trap_id = &"l019_s05_nichel"
+
+[node name="NicheR" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(864, 191, 49, 97)
+stone = false
+behind_terrain = true
+crush = false
+chain_delay = 4.75
+steps = Array[Dictionary]([{
+"to": Vector2(49, 0),
+"time": 0.12
+}, {
+"to": Vector2(0, 0),
+"wait": 2.75,
+"time": 0.2
+}])
+fire_with = NodePath("../Sink")
+trap_id = &"l019_s05_nicher"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1178, 576)
+script = ExtResource("7")

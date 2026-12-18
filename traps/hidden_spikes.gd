@@ -31,9 +31,16 @@ extends TrapBase
 @export var sweep_fill := 0.0
 @export var retract_with: NodePath
 @export var retract_signal := &"triggered"
+##   retract_count the emission of retract_signal that takes the row away (default the first).
+##   up_at_start   the row is out from the start of every life (teeth that a button takes away, L19 S4).
+##   reach         length of the teeth of a wall column (default 12 pt).
+@export var retract_count := 1
+@export var up_at_start := false
+@export var reach := 12.0
 
 var holder: Node2D
 var hazard: Hazard
+var _retract_hits := 0
 var _teeth: Array[Hazard] = []       ## sweep_speed > 0: one hazard per tooth (the row's own hazard stays off).
 
 
@@ -50,7 +57,8 @@ func _build() -> void:
 		if wall_dir != 0:
 			s.centered = true
 			s.rotation_degrees = 90.0 if wall_dir > 0 else -90.0
-			s.position = spikes_pos + Vector2(6, i * 24 + 12)
+			s.scale.y = 3.0 * reach / 12.0
+			s.position = spikes_pos + Vector2(reach / 2.0, i * 24 + 12)
 		else:
 			s.centered = false
 			s.flip_v = ceiling
@@ -64,7 +72,7 @@ func _build() -> void:
 			_teeth.append(hz)
 	hazard = Hazard.new()
 	if wall_dir != 0:
-		hazard.rect = Rect2(spikes_pos + Vector2(2, 3), Vector2(8, count * 24 - 6))
+		hazard.rect = Rect2(spikes_pos + Vector2(2, 3), Vector2(reach - 4.0, count * 24 - 6))
 	elif visual_hazard:
 		var rs := Spikes.tooth_rects(count, tall)
 		for i in rs.size():
@@ -95,7 +103,8 @@ func _connect_retract() -> void:
 
 ## retract_with: the row goes back into its surface and stays there for this life.
 func _take_away() -> void:
-	if state == State.BEFORE:
+	_retract_hits += 1
+	if (state == State.BEFORE and not up_at_start) or _retract_hits != maxi(1, retract_count):
 		return
 	_gen += 1
 	for t in _tweens:
@@ -130,9 +139,10 @@ func _sweep() -> void:
 func _restore() -> void:
 	for i in _teeth.size():
 		_tooth_out(i, false)
+	_retract_hits = 0
 	holder.visible = not reveal_on_fire
-	holder.position = _lowered()
-	hazard.active = false
+	holder.position = Vector2.ZERO if up_at_start else _lowered()
+	hazard.active = up_at_start
 
 
 func _on_trigger(player: Player) -> void:
@@ -163,7 +173,9 @@ func _retract() -> void:
 
 
 func _depth() -> float:
-	return 15.0 if tall and wall_dir == 0 else 12.0
+	if wall_dir != 0:
+		return reach
+	return 15.0 if tall else 12.0
 
 
 ## Where the row hides: under the floor, or inside the wall for a wall column.

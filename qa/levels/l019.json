@@ -1,0 +1,872 @@
+{
+ "level": 19,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l019_s01",
+   "solution": [
+    "dir l",
+    "to 330",
+    "wait 30",
+    "dir r",
+    "to 480",
+    "dir 0",
+    "wait 240",
+    "dir r",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "wait where the shaft ends",
+     "route": [
+      "dir l",
+      "to 250",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Filler",
+      "Landing"
+     ]
+    },
+    {
+     "label": "run on without waiting",
+     "route": [
+      "dir l",
+      "to 330",
+      "wait 30",
+      "dir r",
+      "wait 220"
+     ],
+     "fires": [
+      "Filler",
+      "Mid"
+     ]
+    },
+    {
+     "label": "stop on the second filler",
+     "route": [
+      "dir l",
+      "to 330",
+      "wait 30",
+      "dir r",
+      "to 480",
+      "dir 0",
+      "wait 240",
+      "dir r",
+      "to 880",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "Mid"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R19-1-1: the upper pit fills from below within 1.1 s of the start",
+     "nodes": [
+      "FirstInput",
+      "Filler",
+      "UpperPit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R19-1-2: as Nib reaches it the filler rises 48 pt with him, then slides right and leaves the pit open",
+     "nodes": [
+      "Filler"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R19-1-3: a piece of the wall between the corridors comes down through the lower one and fills its pit",
+     "nodes": [
+      "Mid",
+      "LowerPit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R19-1-4: that filler sinks under Nib; only a full run gets across",
+     "nodes": [
+      "Mid"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A19-1-1: the floor under the left shaft sinks 0.8 s after Nib lands on it",
+     "nodes": [
+      "Landing",
+      "ShaftPit"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l019_s02",
+   "solution": [
+    "dir r",
+    "to 262",
+    "jump 30",
+    "grounded",
+    "to 438",
+    "dir l",
+    "to 380",
+    "dir 0",
+    "wait 84",
+    "dir r",
+    "to 426",
+    "jump 30",
+    "to 940",
+    "dir l",
+    "to 850",
+    "dir 0",
+    "wait 170",
+    "dir r",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "keep running",
+     "route": [
+      "dir r",
+      "wait 400"
+     ],
+     "fires": [
+      "Piece1",
+      "Piece2",
+      "Stopper"
+     ]
+    },
+    {
+     "label": "run onto piece 4",
+     "route": [
+      "dir r",
+      "to 262",
+      "jump 30",
+      "grounded",
+      "to 438",
+      "dir l",
+      "to 380",
+      "dir 0",
+      "wait 84",
+      "dir r",
+      "to 426",
+      "jump 30",
+      "wait 300"
+     ],
+     "fires": [
+      "Piece2",
+      "Piece3",
+      "Piece4"
+     ]
+    },
+    {
+     "label": "step back only a little from piece 4",
+     "route": [
+      "dir r",
+      "to 262",
+      "jump 30",
+      "grounded",
+      "to 438",
+      "dir l",
+      "to 380",
+      "dir 0",
+      "wait 84",
+      "dir r",
+      "to 426",
+      "jump 30",
+      "to 940",
+      "dir l",
+      "to 906",
+      "dir 0",
+      "wait 260"
+     ],
+     "fires": [
+      "Piece4",
+      "Strip"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R19-2-1: piece 1 rises out of the screen once Nib is over it and leaves a hole",
+     "nodes": [
+      "Piece1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R19-2-2: piece 2 rises with a faster stopper beside it that keeps Nib on it",
+     "nodes": [
+      "Piece2",
+      "Stopper"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R19-2-3: piece 3 rises without a stopper and can be run across",
+     "nodes": [
+      "Piece3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R19-2-4: piece 4 opens its own shaft in the ceiling; the wall on the door's side holds Nib back",
+     "nodes": [
+      "Piece4",
+      "Roof4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R19-2-5: then a block slides in from under the door and refills the floor",
+     "nodes": [
+      "Refill"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A19-2-1 (changed): once piece 4 has gone off, the strip behind it also lifts whoever stands on it",
+     "nodes": [
+      "Strip",
+      "RoofStrip"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l019_s03",
+   "solution": [
+    "dir l",
+    "to 1024",
+    "jump 8",
+    "dir r",
+    "grounded",
+    "dir 0",
+    "wait 45",
+    "dir r",
+    "to 1060",
+    "dir l",
+    "to 1020",
+    "jump 30",
+    "grounded",
+    "dir l",
+    "to 784",
+    "jump 8",
+    "dir r",
+    "grounded",
+    "dir 0",
+    "wait 45",
+    "dir r",
+    "to 820",
+    "dir l",
+    "to 784",
+    "jump 8",
+    "dir r",
+    "grounded",
+    "dir 0",
+    "wait 45",
+    "dir r",
+    "to 820",
+    "dir l",
+    "to 780",
+    "jump 30",
+    "grounded",
+    "dir l",
+    "to 544",
+    "jump 8",
+    "dir r",
+    "grounded",
+    "dir 0",
+    "dir l",
+    "to 540",
+    "jump 30",
+    "grounded",
+    "to 300",
+    "jump 30",
+    "clear 160"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "jump straight",
+     "route": [
+      "dir l",
+      "to 1020",
+      "jump 30",
+      "wait 120"
+     ],
+     "fires": [
+      "Col4"
+     ]
+    },
+    {
+     "label": "bait gap 3 only once",
+     "route": [
+      "dir l",
+      "to 1024",
+      "jump 8",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 45",
+      "dir r",
+      "to 1060",
+      "dir l",
+      "to 1020",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 784",
+      "jump 8",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 45",
+      "dir r",
+      "to 820",
+      "dir l",
+      "to 780",
+      "jump 30",
+      "wait 120"
+     ],
+     "fires": [
+      "Col4",
+      "Col3"
+     ]
+    },
+    {
+     "label": "rest after the bait at gap 2",
+     "route": [
+      "dir l",
+      "to 1024",
+      "jump 8",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 45",
+      "dir r",
+      "to 1060",
+      "dir l",
+      "to 1020",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 784",
+      "jump 8",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 45",
+      "dir r",
+      "to 820",
+      "dir l",
+      "to 784",
+      "jump 8",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 45",
+      "dir r",
+      "to 820",
+      "dir l",
+      "to 780",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 544",
+      "jump 8",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Col2",
+      "Pusher"
+     ]
+    },
+    {
+     "label": "bait gap 1 as well",
+     "route": [
+      "dir l",
+      "to 1024",
+      "jump 8",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 45",
+      "dir r",
+      "to 1060",
+      "dir l",
+      "to 1020",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 784",
+      "jump 8",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 45",
+      "dir r",
+      "to 820",
+      "dir l",
+      "to 784",
+      "jump 8",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 45",
+      "dir r",
+      "to 820",
+      "dir l",
+      "to 780",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 544",
+      "jump 8",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "dir l",
+      "to 540",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 304",
+      "jump 8",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "Edge"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R19-3-1: a column rises at the far edge when Nib is in the air over gap 4",
+     "nodes": [
+      "Col4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R19-3-2: only once: jump, steer back, then jump for real",
+     "nodes": [
+      "Col4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R19-3-3: the same at gap 3",
+     "nodes": [
+      "Col3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R19-3-4: the bait at gap 2 also sends a pusher along the platform behind Nib",
+     "nodes": [
+      "Col2",
+      "Pusher"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R19-3-5: no column at gap 1: the edge behind Nib drops as he jumps",
+     "nodes": [
+      "Edge"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A19-3-1: the column at gap 3 rises a second time, for the second jump",
+     "nodes": [
+      "Col3"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l019_s04",
+   "solution": [
+    "dir r",
+    "to 264",
+    "dir 0",
+    "wait 240",
+    "dir r",
+    "to 418",
+    "jump 30",
+    "to 648",
+    "dir 0",
+    "wait 235",
+    "dir r",
+    "to 800",
+    "jump 30",
+    "to 1032",
+    "dir 0",
+    "wait 100",
+    "dir r",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "drop into shaft 2",
+     "route": [
+      "dir r",
+      "to 264",
+      "dir 0",
+      "wait 240",
+      "dir r",
+      "to 456",
+      "dir 0",
+      "wait 160"
+     ],
+     "fires": [
+      "Btn1",
+      "Lift1",
+      "Trapdoor"
+     ]
+    },
+    {
+     "label": "rest on lift 3",
+     "route": [
+      "dir r",
+      "to 264",
+      "dir 0",
+      "wait 240",
+      "dir r",
+      "to 418",
+      "jump 30",
+      "to 648",
+      "dir 0",
+      "wait 330"
+     ],
+     "fires": [
+      "Btn3",
+      "Lift3",
+      "DropSaw"
+     ]
+    },
+    {
+     "label": "drop into shaft 4",
+     "route": [
+      "dir r",
+      "to 264",
+      "dir 0",
+      "wait 240",
+      "dir r",
+      "to 418",
+      "jump 30",
+      "to 648",
+      "dir 0",
+      "wait 235",
+      "dir r",
+      "to 840",
+      "dir 0",
+      "wait 330"
+     ],
+     "fires": [
+      "Btn4",
+      "ShaftSaw"
+     ]
+    },
+    {
+     "label": "ride lift 5 to the top",
+     "route": [
+      "dir r",
+      "to 264",
+      "dir 0",
+      "wait 240",
+      "dir r",
+      "to 418",
+      "jump 30",
+      "to 648",
+      "dir 0",
+      "wait 235",
+      "dir r",
+      "to 800",
+      "jump 30",
+      "to 1032",
+      "dir 0",
+      "wait 100",
+      "wait 300"
+     ],
+     "fires": [
+      "Btn5",
+      "Lift5",
+      "Roof5"
+     ]
+    },
+    {
+     "label": "jump over every shaft",
+     "route": [
+      "dir r",
+      "to 226",
+      "jump 30",
+      "to 418",
+      "jump 30",
+      "to 610",
+      "jump 30",
+      "to 802",
+      "jump 30",
+      "to 994",
+      "jump 30",
+      "wait 160"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R19-4-1: buttons 1 and 3 raise the door 48 pt each, then their floor lifts Nib back up",
+     "nodes": [
+      "Btn1",
+      "Lift1",
+      "Btn3",
+      "Lift3",
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R19-4-2: the floor of shaft 2 falls away while Nib falls",
+     "nodes": [
+      "Trapdoor",
+      "Btn2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R19-4-3: in shaft 4 nothing happens, then a saw comes down",
+     "nodes": [
+      "Btn4",
+      "ShaftSaw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R19-4-4: the big button brings the door to the corridor and takes the teeth away",
+     "nodes": [
+      "Btn5",
+      "Exit",
+      "TeethL",
+      "TeethR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R19-4-5: the last lift does not stop: the ceiling opens and it carries Nib out",
+     "nodes": [
+      "Lift5",
+      "Roof5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A19-4-1: 0.6 s after lift 3 arrives a saw drops through the corridor there and goes back up",
+     "nodes": [
+      "DropSaw"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l019_s05",
+   "solution": [
+    "dir r",
+    "to 470",
+    "dir 0",
+    "wait 662",
+    "dir r",
+    "to 800",
+    "dir 0",
+    "wait 270",
+    "dir r",
+    "jump 30",
+    "wait 30",
+    "dir 0",
+    "wait 130",
+    "dir l",
+    "to 850",
+    "dir r",
+    "clear 360"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "dawdle in the corridor",
+     "route": [
+      "dir r",
+      "wait 10",
+      "dir 0",
+      "wait 160"
+     ],
+     "fires": [
+      "FirstInput",
+      "Roller"
+     ]
+    },
+    {
+     "label": "ride against the left wall",
+     "route": [
+      "dir r",
+      "to 396",
+      "dir 0",
+      "wait 500"
+     ],
+     "fires": [
+      "Lift",
+      "WallSaw"
+     ]
+    },
+    {
+     "label": "ride against the right wall",
+     "route": [
+      "dir r",
+      "wait 560"
+     ],
+     "fires": [
+      "Lift",
+      "TeethR"
+     ]
+    },
+    {
+     "label": "ride the block all the way",
+     "route": [
+      "dir r",
+      "to 470",
+      "dir 0",
+      "wait 662",
+      "dir r",
+      "to 800",
+      "dir 0",
+      "wait 500"
+     ],
+     "fires": [
+      "Sink",
+      "RiserSaw"
+     ]
+    },
+    {
+     "label": "hide in the left niche",
+     "route": [
+      "dir r",
+      "to 470",
+      "dir 0",
+      "wait 662",
+      "dir r",
+      "to 745",
+      "dir 0",
+      "wait 185",
+      "dir l",
+      "jump 30",
+      "wait 260"
+     ],
+     "fires": [
+      "Sink",
+      "NicheL",
+      "RiserSaw"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R19-5-1: the floor under the left shaft rises slowly (43 pt/s) to the top corridor",
+     "nodes": [
+      "Lift"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R19-5-2: 4.5 s later a saw comes down the left wall and is gone at the lift",
+     "nodes": [
+      "WallSaw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R19-5-3: teeth pop out of both shaft walls as the lift gets near; mid-shaft is safe",
+     "nodes": [
+      "TeethL",
+      "TeethR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R19-5-4: the block in the right shaft sinks (44 pt/s) once Nib steps on it",
+     "nodes": [
+      "Sink"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R19-5-5: a saw comes up the shaft, right through the block",
+     "nodes": [
+      "RiserSaw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R19-5-6: a niche opens on the left and closes too early, one on the right opens in time",
+     "nodes": [
+      "NicheL",
+      "NicheR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A19-5-1: at Nib's first input a half saw grows out of the left wall and rolls along the low corridor",
+     "nodes": [
+      "FirstInput",
+      "Roller"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

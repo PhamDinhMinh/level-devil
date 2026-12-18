@@ -1,0 +1,98 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/rotating_body.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l020_s03"
+spawn_point = Vector2(120, 385)
+kill_y = 640
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 385
+open_sides = true
+air_keeps_platform_speed = false
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 385, 142, 335), Rect2(1153, 385, 143, 335)])
+
+[node name="Plank" type="Node2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(142, 385, 337, 20)
+pivot = Vector2(142, 385)
+steps = Array[Dictionary]([{
+"angle": -33,
+"time": 1.5
+}, {
+"to": Vector2(-700, 0),
+"speed": 148,
+"wait": 1.5,
+"hide": true
+}])
+trigger_rect = Rect2(156, 200, 8, 185)
+trap_id = &"l020_s03_plank"
+
+[node name="Square" type="Node2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(479, 240, 337, 331)
+pivot = Vector2(647.5, 405.5)
+steps = Array[Dictionary]([{
+"omega": -20.7,
+"time": 2.95
+}, {
+"omega": 24.5,
+"time": 1.5
+}, {
+"omega": -29.9,
+"time": 1.5
+}, {
+"omega": 35.1,
+"time": 1.5
+}, {
+"omega": -40.2,
+"time": 1.5
+}, {
+"omega": 44,
+"time": 2
+}, {
+"omega": -54.5
+}])
+trigger_rect = Rect2(648, 60, 8, 180)
+trap_id = &"l020_s03_square"
+
+[node name="StubSpikes" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(1030, 370)
+count = 2
+tall = true
+up_time = -1
+reveal_on_fire = true
+trigger_rect = Rect2(880, 361, 120, 24)
+zone_require = 5
+trap_id = &"l020_s03_stubspikes"
+
+[node name="Stub" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(1153, 385, 240, 20)
+stone = false
+behind_terrain = true
+start_hidden = true
+fire_with = NodePath("../Square")
+fire_signal = &"step_started"
+fire_count = 2
+steps = Array[Dictionary]([{
+"to": Vector2(-240, 0),
+"speed": 16
+}])
+trap_id = &"l020_s03_stub"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1176, 385)
+script = ExtResource("6")

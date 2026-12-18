@@ -1,0 +1,120 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="3"]
+[ext_resource type="Script" path="res://traps/rotating_body.gd" id="4"]
+[ext_resource type="Script" path="res://traps/push_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="6"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l020_s04"
+spawn_point = Vector2(1078, 240)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 240
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(382, 240, 243, 45), Rect2(673, 240, 235, 242), Rect2(713, 482, 195, 46), Rect2(673, 528, 235, 43), Rect2(48, 528, 240, 43)])
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(694, 528)
+script = ExtResource("3")
+
+[node name="PanelR" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(908, 240, 340, 45)
+pivot = Vector2(1078, 262.5)
+steps = Array[Dictionary]([{
+"angle": 180,
+"time": 0.45,
+"solid": false,
+"snap": true
+}])
+trigger_rect = Rect2(1203, 0, 8, 240)
+trap_id = &"l020_s04_panelr"
+
+[node name="PanelL" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(48, 240, 334, 45)
+pivot = Vector2(215, 262.5)
+steps = Array[Dictionary]([{
+"angle": 180,
+"time": 0.5,
+"solid": false,
+"snap": true
+}])
+trigger_rect = Rect2(92, 0, 8, 240)
+trap_id = &"l020_s04_panell"
+
+[node name="Pillar" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(768, -47, 48, 287)
+push_dir = -1
+floats = true
+slot_x = 625
+slot_wait = 0.3
+slot_offset = Vector2(0, 287)
+slot_time = 0.33
+size_with = NodePath("../Hatch")
+size_delay = 0.5
+sink_speed = 576
+sink_depth = 288
+trap_id = &"l020_s04_pillar"
+
+[node name="Hatch" type="Node2D" parent="."]
+script = ExtResource("6")
+block_rect = Rect2(625, 528, 48, 43)
+stone = false
+behind_terrain = true
+trigger_rect = Rect2(240, 300, 8, 228)
+steps = Array[Dictionary]([{
+"to": Vector2(48, 0),
+"speed": 105,
+"hide": true
+}])
+trap_id = &"l020_s04_hatch"
+
+[node name="PanelB" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(288, 528, 337, 43)
+pivot = Vector2(456.5, 549.5)
+steps = Array[Dictionary]([{
+"hold": 0,
+"within": 0.5,
+"angle": -180,
+"time": 0.47,
+"solid": false,
+"snap": true
+}])
+fire_with = NodePath("../Hatch")
+chain_delay = 0.5
+hold_triggers = Array[Rect2]([Rect2(288, 498, 337, 30)])
+trap_id = &"l020_s04_panelb"
+
+[node name="Niche" type="Node2D" parent="."]
+script = ExtResource("6")
+block_rect = Rect2(673, 436, 40, 46)
+stone = false
+behind_terrain = true
+crush = false
+loop = true
+fire_with = NodePath("../Hatch")
+chain_delay = 1.05
+steps = Array[Dictionary]([{
+"to": Vector2(0, 46),
+"time": 0.3,
+"transient": true
+}, {
+"to": Vector2(0, 0),
+"wait": 1,
+"time": 0.3
+}, {
+"to": Vector2(0, 0),
+"time": 1.6
+}])
+trap_id = &"l020_s04_niche"

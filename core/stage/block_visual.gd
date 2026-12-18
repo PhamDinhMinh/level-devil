@@ -213,18 +213,25 @@ func _paint_as_terrain(target: Object) -> void:
 			continue
 		var y := t.position.y
 		if y > 0.5 and vr.position.y < y - 0.5 and vr.end.y >= y - 0.5:
-			_cover(ci, Rect2(x0, y, x1 - x0, SunsetMint.SURFACE_H + SunsetMint.NOTCH).intersection(tv), t)
+			_cover(ci, Rect2(x0, y, x1 - x0, SunsetMint.SURFACE_H + SunsetMint.NOTCH).intersection(tv), t, vr, r)
 		var yb := t.end.y
 		if yb < _world.y - 0.5 and vr.position.y <= yb + 0.5 and vr.end.y > yb + 0.5:
-			_cover(ci, Rect2(x0, yb - SunsetMint.EDGE_H, x1 - x0, SunsetMint.EDGE_H).intersection(tv), t)
+			_cover(ci, Rect2(x0, yb - SunsetMint.EDGE_H, x1 - x0, SunsetMint.EDGE_H).intersection(tv), t, vr, r)
 
 
-func _cover(ci: Object, band: Rect2, t: Rect2) -> void:
+## Repaints `band` (an edge of terrain `t`) as plain body. Dots follow the body that is on top there: this piece's
+## own rule inside it (020·1: a tall wall over a floor), the terrain's rule beside it.
+func _cover(ci: Object, band: Rect2, t: Rect2, vr: Rect2, r: Rect2) -> void:
 	if not band.has_area():
 		return
 	ci.draw_rect(band, SunsetMint.BODY)
-	for d in SunsetMint.dot_rects(band, RectTerrain.body_min_y(t)):
-		ci.draw_rect(d[0], d[1])
+	var y0 := clampf(vr.position.y, band.position.y, band.end.y)
+	var y1 := clampf(vr.end.y, band.position.y, band.end.y)
+	for part: Array in [[band.position.y, y0, t], [y0, y1, r], [y1, band.end.y, t]]:
+		var area := Rect2(band.position.x, part[0], band.size.x, part[1] - part[0])
+		if area.has_area():
+			for d in SunsetMint.dot_rects(area, RectTerrain.body_min_y(part[2])):
+				ci.draw_rect(d[0], d[1])
 
 
 ## Forwards draw_rect to a CanvasItem (or DrawRecorder) moved by `o`.

@@ -175,8 +175,8 @@ func _on_top(rs: Array[Rect2], x0: float, x1: float, y: float) -> bool:
 
 
 ## A wall column (12 pt wide, h tall at p) against a wall face: left wall (dir 1) or right wall (dir -1).
-func _beside(rs: Array[Rect2], p: Vector2, h: float, dir: int) -> bool:
-	var face := p.x if dir > 0 else p.x + 12.0
+func _beside(rs: Array[Rect2], p: Vector2, h: float, dir: int, reach := 12.0) -> bool:
+	var face := p.x if dir > 0 else p.x + reach
 	for r in rs:
 		var edge := r.end.x if dir > 0 else r.position.x
 		if absf(edge - face) < 0.5 and r.position.y <= p.y + 0.5 and r.end.y >= p.y + h - 0.5:
@@ -220,7 +220,7 @@ func test_spike_rows_sit_flush_like_static_rows() -> void:
 			elif c is HiddenSpikes and (c as HiddenSpikes).wall_dir != 0:
 				# Phase 4.2 (009·5): a wall column hides in, and comes out flush with, a wall face
 				var hp: Vector2 = c.spikes_pos
-				check(_beside(rs, hp, c.count * 24.0, (c as HiddenSpikes).wall_dir), "%s %s sits flush on a wall" % [tag, c.name])
+				check(_beside(rs, hp, c.count * 24.0, (c as HiddenSpikes).wall_dir, (c as HiddenSpikes).reach), "%s %s sits flush on a wall" % [tag, c.name])
 			elif c is HiddenSpikes and (c as HiddenSpikes).ceiling:
 				# Phase 4.4 (016·1, 016·4): a ceiling row hides in, and hangs flush under, an underside
 				var up: Vector2 = c.spikes_pos

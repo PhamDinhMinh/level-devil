@@ -1,0 +1,79 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/rotating_body.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l020_s02"
+spawn_point = Vector2(70, 480)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 480, 149, 46), Rect2(1187, 480, 109, 46), Rect2(1272, 0, 24, 480)])
+
+[node name="Plank1" type="Node2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(149, 480, 335, 46)
+pivot = Vector2(316.5, 503)
+steps = Array[Dictionary]([{
+"omega": -10.4
+}])
+trigger_rect = Rect2(160, 0, 8, 480)
+trap_id = &"l020_s02_plank1"
+
+[node name="Plank2" type="Node2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(484, 480, 336, 46)
+pivot = Vector2(652, 503)
+steps = Array[Dictionary]([{
+"omega": 11.9
+}])
+trigger_rect = Rect2(515, 0, 8, 480)
+trap_id = &"l020_s02_plank2"
+
+[node name="Plank3" type="Node2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(820, 480, 335, 46)
+pivot = Vector2(987.5, 503)
+steps = Array[Dictionary]([{
+"omega": -20,
+"until": 0
+}, {
+"omega": 49
+}])
+trigger_rect = Rect2(836, 0, 8, 480)
+hold_triggers = Array[Rect2]([Rect2(988, 0, 8, 480)])
+trap_id = &"l020_s02_plank3"
+
+[node name="Lip" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1155, 480, 32, 46)
+stone = false
+behind_terrain = true
+armed_by = NodePath("../Plank3")
+trigger_rect = Rect2(1010, 200, 140, 280)
+zone_require = 2
+steps = Array[Dictionary]([{
+"to": Vector2(32, 0),
+"time": 0.25,
+"transient": true
+}, {
+"to": Vector2(0, 0),
+"wait": 1,
+"time": 0.25
+}])
+trap_id = &"l020_s02_lip"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1229, 480)
+script = ExtResource("5")
