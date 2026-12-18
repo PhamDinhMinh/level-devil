@@ -135,3 +135,74 @@ UNKNOWN (S3):
 - Whether the moving square kills or teleports when Nib touches it from the side (only touched from above).
 - Whether the heli ever comes back down (it stayed up ≥ 6.5 s with Nib on the left ledge, a16).
 - What the triangle's lower cells are (only the tops were stood on).
+
+---
+
+## S4 (one slab across the room; jump = gravity flip with vertical wrap; two circling saws; five buttons; door niche)
+
+Layout (screen px): slab x 200–1304, y 336–384, from the left wall to a block x 1304–1400 (y 48–384) with a notch
+x 1352–1400, y 384–432 under it. Air above and below the slab; the room wraps vertically (out of the top = in at the
+bottom). No door visible at the start. Spawn on top at x 220–234. A bump hangs under the slab at x 449–480.
+
+| R-ID | Trap | Trigger | Behaviour, measured | Source |
+|---|---|---|---|---|
+| R16-4-1 | **Jump = gravity flip** | jump key | Nib's gravity reverses (≈ 2280 px/s² the other way). From the top of the slab he falls up, leaves the top of the screen ≈ 0.5 s after the press, comes in from the bottom and stands upside down under the slab ≈ 1.0–1.05 s after the press; the same the other way. Left / right steer in the air (≈ 245 px/s, ≈ 17 px drift after release); one flip moves at most ≈ 220–250 px sideways | jt, a3–a11 |
+| R16-4-2 | **Saw 1** (top) | ≈ 0.6 s after the first input (time, not position: it starts with Nib standing still) | Comes out of the block at x ≈ 1300 and rolls left on top of the slab ≈ 224–235 px/s, bounces at each end and keeps going for the whole stage. Rolls through the block column into the door niche and back | a1, jt, a3, a6, a7 |
+| R16-4-3 | **Saw 2** (under) | ≈ 1.3 s after the first input | Comes out of the left wall under the slab and rolls right ≈ 228 px/s, bounces at each end, keeps going | a1, jt, a3, a7 |
+| R16-4-4 | **Growing saws** | time | Both saws grow from ≈ 60 to ≈ 95 px wide by ≈ 12 s; then a saw on one side of the 48 px slab also kills on the other side (a10: the under saw killed Nib on top at x ≈ 1180, 18.4 s) | a7, a10 |
+| R16-4-5 | **Button 1** (the bump under the slab) | Nib passes under it upside down (x 449–480) | Sinks; at once the notch under the block disappears, a **door niche** opens in the block (x 1352–1400, y 240–336, door 1357–1394) behind a solid column (x 1304–1352), and **button 2** rises on top of the slab (x 597–620) | a3, a4 |
+| R16-4-6 | **Button 2** | Nib walks over it on top | Sinks; the niche ceiling rises 240 → 191; **button 3** rises under the slab at x 1266–1294 | a5 |
+| R16-4-7 | **Button 3** | Nib lands on it under the slab | Niche ceiling 191 → 146; **button 4** rises on top at x 451–474 with three spikes right of it (x 491–531) | a6 |
+| R16-4-8 | **Button 4** | Nib lands on it (from a flip, left of the spikes) | Niche ceiling 146 → 97; **button 5** rises under the slab at x 737–766 between spikes x 680–729 and 777–823 | a7 |
+| R16-4-9 | **Button 5** | Nib lands on it from a straight flip | The niche opens to the top of the screen: falling through the vertical wrap at x ≈ 1360–1400 drops Nib into the niche onto the door | a10, a11 |
+
+Deaths: a1 (saw 1), a2 (saw 1, jumped too early: the jump is a flip), jt (saw 2 under the slab), a3 (saw 1 back on
+top), a4 (saw), a5 (saw), a7 (saw 1 at button 4), a8 (spikes right of button 4), a9 (spikes left of button 5),
+a10 (under saw through the slab): 10. a6 was not a death (restart).
+
+**Solution (Claude, a11, cleared 2026-12-18, script `~/qaplay-runs/batch04/l16s4_route.txt`):**
+1. Flip at once (lands under at x ≈ 217), run right under the slab ahead of saw 2: button 1 at ≈ 2.0 s.
+2. At x ≈ 695 (3.0 s) flip back on top after saw 1 has passed; step left over button 2 (4.35 s); run right to the
+   column (7.5 s).
+3. Flip straight down onto button 3 (8.66 s). Walk left under the slab to x ≈ 700, flip holding left and land on
+   button 4 (12.24 s) left of its spikes.
+4. Flip off button 4 (right pressed 0.12 s after the flip, else the spikes) and land under the slab at x ≈ 633;
+   flip back on top holding right (x ≈ 880, 14.5 s); walk left to x ≈ 740; flip straight down onto button 5 (16.4 s).
+5. Flip to the top holding right (17.5 s, x ≈ 960) and flip straight back under (behind the under saw, which is
+   rolling left); walk to the right wall under the slab (19.3 s); flip down: Nib falls out of the bottom, comes in at
+   the top and lands in the open niche on the door (20.4 s).
+
+Wrong routes seen: jumping the saw (the jump is a flip), walking into the column (solid), stepping right from
+button 4 (spikes), one flip from button 4 to button 5 (too far: lands on the spikes), running on top late in the
+stage (the grown under saw reaches through the slab).
+
+UNKNOWN (S4): whether the column ever opens (never seen); whether the saws keep growing after ≈ 18 s; whether
+buttons can be pressed from the other side of the slab; the saws' exact start rule (first input or first frame).
+
+---
+
+## S5 (flat floor, six buttons that tire Nib, a door that runs to the start, the devil)
+
+Layout: floor y 384 across the whole screen (x 160–1440, no side walls: walking off either edge kills). Six bumps on
+the floor at x 451–477, 594–620, 740–766, 883–909, 1029–1051, 1171–1197; door x 1306–1351. Spawn x 266–280.
+
+| R-ID | Trap | Trigger | Behaviour, measured | Source |
+|---|---|---|---|---|
+| R16-5-1 | **Tiring buttons** | Nib passes over a bump (on foot or in the air: a jump does not avoid it) | The bump sinks (17 → 6 px) and Nib's walking speed drops for good: 245 → ≈ 180 → ≈ 115 → ≈ 90 → ≈ 60 → ≈ 61 (after 5) → ≈ 47 px/s (after 6). Walking back over a pressed bump, resting or waiting does not restore it. Unpressed bumps and pressed ones pulse (38–48 / 8–17 px) | a1, a2, a4, a6 |
+| R16-5-2 | **Door runs away** | Nib's right edge ≈ 1150–1165 (≈ 150 px from the door) | The door slides right ≈ 470 px/s, leaves the right edge and comes in at the left edge (the door wraps, Nib does not), stopping at x ≈ 206–243, left of the spawn. The bumps vanish | a1b, a3, a7 |
+| R16-5-3 | **Devil** | ≈ 6.8 s after the door ran | A huge jagged dark shape comes in from the right and sweeps left, front at Nib height ≈ 125 px/s (slanted: the top leads by ≈ 100 px); it reaches the door's new place ≈ 17.7 s after the door ran | a1b, a3, a7, a9 |
+| R16-5-4 | **Door comes back to meet Nib** | Nib at x ≈ 470 walking left with the devil close behind (a9, 23.5 s) | The door slides right ≈ 130 px/s from x 206 to ≈ 370 and Nib walks into it. Exact trigger (Nib's x or the devil) UNKNOWN | a9 |
+| — | Outro | after the door | A flat room with a picture door (landscape) at the right; walking in, Nib falls back in from the top, the devil's eyes appear and a purple "Part 2!" portal opens at the left; the portal leads to the map. The map shows the 15 doors + the large devil door (= L16), a picture node, a flag node "0/5", the counter 602, and a purple arrow node to **Part 2 ("LEVEL DEVIL-er")** | exit, part2, snaps |
+
+Deaths: a1b (walked off the right edge / devil), a3 (devil), a5 (walked off the left edge), a7 (devil, 6 buttons),
+a8 (tool: sync fired early, walked off the left edge): 5.
+
+**Solution (Claude, a9, cleared 2026-12-18):** walk right over five bumps (~61 px/s), stop the moment the door starts
+to slide (`sync 1362 1390 360 0 70` on the door frame, Nib's right edge ≈ 1150), turn back before bump 6 (x 1171),
+walk left without stopping (≈ 16 s); the door comes back to meet Nib at ≈ 23.5 s, door at 24.9 s.
+
+Wrong routes seen: walking on past the door's trigger (6th bump: too slow to get back), stopping on the way back
+(the devil), jumping the bumps (still counted), walking off either edge.
+
+UNKNOWN (S5): what exactly makes the door come back (Nib's x or the devil's distance); whether the slowdown is per
+bump or per distance (both fit: every measured drop is at a bump).

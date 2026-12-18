@@ -14,3 +14,7 @@ or Back). One entry per event: time, level · stage, what happened, who cleared,
 | 13:26 | 16 · 3 | safe landing on the left ledge after the exit (dead end) reveals a second, moving teleport square in the chasm | – | l16s3_a16 |
 | 13:29–13:31 | 16 · 3 | teleport chain: ceiling square → moving square ×3 → right ledge → door | Claude | l16s3_a17, a18 |
 | 13:31 | 16 · 3→4 | TikTok interstitial closed with its own X; "AD-FREE!" purchase offer closed with its X (nothing bought) | – | snaps/l16s4_start*.png |
+| 13:33–13:51 | 16 · 4 | gravity-flip slab, circling growing saws, five buttons open a door niche; 10 deaths | Claude | l16s4_a1…a11 |
+| 13:51 | 16 · 4→5 | Block Blast playable ad: its own >> skip (moved once), end card, then its X | – | snaps/l16s5_start*.png |
+| 13:54–14:04 | 16 · 5 | tiring buttons, runaway door, devil; 5 deaths | Claude | l16s5_a1…a9 |
+| 14:07 | 16 → map | Mintegral TikTok interstitial closed with its X; AD-FREE offer closed; outro (picture door, Part 2 portal); map: L16 = the large devil door; Part 2 map "LEVEL DEVIL-er" opened | – | l16s5_exit, l16_part2, snaps/map_* |
