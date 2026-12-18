@@ -14,7 +14,13 @@ extends TrapBase
 ##   vanish_after > 0: it is gone this many s after it was first touched.
 ##   flee        it runs ahead of a Nib who walks toward it on its level and is nearer than flee_gap, at his speed.
 ##   slot_x      ≥ 0: when its left edge reaches slot_x it locks there, waits slot_wait s, then moves by slot_offset
-##               in slot_time s (a pillar that drops into a gap and plugs it). No push after that.
+##               in slot_time s (a pillar that drops into a gap and plugs it). No push after that, unless
+##               slot_release: then it is free again and its slot is spent for this life (L18 S2: the push-back). A Nib
+##               beside it is shoved along, a Nib on it rides.
+##   size_with   a trap whose size_signal (size_count-th emission, + size_delay s) makes the block change its width from
+##               both ends at size_rate pt/s per end: < 0 shrinks it until it is gone (L18 S3), > 0 widens it to size_to
+##               and it can no longer be pushed (L18 S4: stubs become islands). A block in the air waits until it lands.
+##   sink_speed  > 0: sink_delay s after the width change starts it sinks at this speed by sink_depth, then it stays.
 ## The first push (or flight) fires the trap, so others can chain to it; `settled` and `slotted` are chain signals too.
 
 signal settled(block: PushBlock)
@@ -44,6 +50,16 @@ const STEP := 0.5               ## A slide is cut into steps this long, so it dr
 @export var slot_wait := 0.3
 @export var slot_offset := Vector2.ZERO
 @export var slot_time := 0.33
+@export var slot_release := false
+@export var size_with: NodePath
+@export var size_signal := &"triggered"
+@export var size_count := 1
+@export var size_delay := 0.0
+@export var size_rate := 0.0
+@export var size_to := 0.0
+@export var sink_delay := 0.0
+@export var sink_speed := 0.0
+@export var sink_depth := 48.0
 @export var despawn_y := 900.0
 @export var behind_terrain := false
 
@@ -56,6 +72,13 @@ var falling := false
 var locked := false             ## In its slot.
 var gone := false
 var crushed_count := 0
+var width := 0.0                ## Width now (a width change keeps the centre).
+var resizing := false
+var _size_seen := 0
+var _size_wait := -1.0
+var _sink_t := 0.0
+var _sink_from := NAN           ## The offset it began to sink from.
+var _slot_spent := false
 var _vis: BlockVisual
 var _idle := 0.0
 var _life := 0.0
@@ -87,6 +110,36 @@ func _build() -> void:
 		_vis.z_index = 0
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
+	if not size_with.is_empty():
+		_follow_size.call_deferred()
+
+
+func _follow_size() -> void:
+	var src := get_node_or_null(size_with)
+	if src == null:
+		push_warning("%s: size_with %s not found" % [name, size_with])
+		return
+	src.connect(size_signal, _on_size_signal.unbind(_signal_args(src, size_signal)))
+
+
+static func _signal_args(src: Object, sig: StringName) -> int:
+	for d in src.get_signal_list():
+		if d.name == sig:
+			return (d.args as Array).size()
+	return 0
+
+
+func _on_size_signal() -> void:
+	_size_seen += 1
+	if _size_seen == size_count and not gone:
+		_size_wait = size_delay
+
+
+func _set_width(w: float) -> void:
+	width = w
+	(shape.shape as RectangleShape2D).size = Vector2(maxf(w, 1.0), block_rect.size.y)
+	_vis.rect = Rect2(block_rect.get_center().x - w / 2.0, block_rect.position.y, w, block_rect.size.y)
+	_vis.queue_redraw()
 
 
 func _restore() -> void:
@@ -99,6 +152,13 @@ func _restore() -> void:
 	_idle = 0.0
 	_life = 0.0
 	_was_riding = false
+	resizing = false
+	_size_seen = 0
+	_size_wait = -1.0
+	_sink_t = 0.0
+	_sink_from = NAN
+	_slot_spent = false
+	_set_width(block_rect.size.x)
 	_set_pushing(stage_player(), false)
 	body.position = Vector2.ZERO
 	body.visible = true
@@ -106,7 +166,8 @@ func _restore() -> void:
 
 
 func current_rect() -> Rect2:
-	return Rect2(global_position + block_rect.position + offset, block_rect.size)
+	return Rect2(global_position + block_rect.position + offset + Vector2((block_rect.size.x - width) / 2.0, 0),
+		Vector2(width, block_rect.size.y))
 
 
 func _physics_process(delta: float) -> void:
@@ -119,6 +180,14 @@ func _physics_process(delta: float) -> void:
 		_life += delta
 		if vanish_after > 0.0 and _life >= vanish_after:
 			_remove()
+			return
+	if _size_wait >= 0.0 and not resizing:
+		_size_wait -= delta
+		if _size_wait < 0.0:
+			resizing = true
+	if resizing and not falling:
+		_resize(delta)
+		if gone:
 			return
 	if locked or falling or p == null:
 		_set_pushing(stage_player(), false)
@@ -155,6 +224,24 @@ func _physics_process(delta: float) -> void:
 			_shift(clampf(-offset.x, -creep_back * delta, creep_back * delta))
 	if not locked and not falling and _unsupported():
 		_drop()
+
+
+func _resize(delta: float) -> void:
+	if size_rate < 0.0:
+		_set_width(width + size_rate * 2.0 * delta)
+		if width < 4.0:
+			_remove()
+		return
+	locked = true
+	if width < size_to:
+		_set_width(minf(size_to, width + size_rate * 2.0 * delta))
+	if sink_speed > 0.0:
+		_sink_t += delta
+		if _sink_t > sink_delay:
+			if is_nan(_sink_from):
+				_sink_from = offset.y
+			offset.y = minf(offset.y + sink_speed * delta, _sink_from + sink_depth)
+			body.position = offset
 
 
 func _unsupported() -> bool:
@@ -248,7 +335,7 @@ func _is_riding(p: Player) -> bool:
 func _free(motion: Vector2) -> float:
 	var q := PhysicsShapeQueryParameters2D.new()
 	var s := RectangleShape2D.new()
-	s.size = block_rect.size - Vector2(SKIN, SKIN) * 2.0
+	s.size = current_rect().size - Vector2(SKIN, SKIN) * 2.0
 	q.shape = s
 	q.transform = Transform2D(0.0, current_rect().get_center())
 	q.motion = motion
@@ -271,7 +358,7 @@ func _shift(dx: float) -> void:
 		var before := block_rect.position.x + offset.x
 		offset.x += _dir * step
 		var after := before + _dir * step
-		if slot_x >= 0.0 and minf(before, after) <= slot_x and maxf(before, after) >= slot_x:
+		if slot_x >= 0.0 and not _slot_spent and minf(before, after) <= slot_x and maxf(before, after) >= slot_x:
 			offset.x = slot_x - block_rect.position.x
 			body.position = offset
 			_lock()
@@ -289,12 +376,37 @@ func _lock() -> void:
 	var t := _tween()
 	t.tween_interval(slot_wait)
 	t.tween_method(func(v: Vector2) -> void:
+		_shove_beside(v.x - offset.x)
 		offset = v
 		body.position = v, offset, offset + slot_offset, maxf(0.01, slot_time)).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	t.tween_callback(func() -> void:
 		if g == _gen:
+			if slot_release:
+				locked = false
+				_slot_spent = true
 			slotted.emit(self)
 			_set_state(State.AFTER))
+
+
+## The slot move takes a Nib beside it along (dx > 0 = right).
+func _shove_beside(dx: float) -> void:
+	var p := stage_player()
+	if p == null or not p.is_active() or dx == 0.0 or not _level_with(p):
+		return
+	var dir := 1 if dx > 0.0 else -1
+	var r := current_rect()
+	var f := p.feet_rect()
+	if (f.get_center().x - r.get_center().x) * dir < 0.0:
+		return
+	var over := (r.end.x + dx - f.position.x) if dir > 0 else (f.end.x - r.position.x - dx)
+	if over <= 0.0:
+		return
+	p.add_collision_exception_with(body)
+	var col := p.move_and_collide(Vector2(dir * over, 0))
+	p.remove_collision_exception_with(body)
+	if col and over - absf(col.get_travel().x) > 4.0:
+		crushed_count += 1
+		p.die(&"crush")
 
 
 func _fall(delta: float, p: Player) -> void:

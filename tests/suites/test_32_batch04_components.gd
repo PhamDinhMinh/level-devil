@@ -439,6 +439,63 @@ func test_push_slot_locks_waits_and_plugs() -> void:
 	await _free(s)
 
 
+func test_push_slot_release_shoves_nib_back_then_frees_the_block() -> void:
+	var b := _block("B", Rect2(300, 240, 48, 48))
+	b.slot_x = 400.0
+	b.slot_wait = 0.1
+	b.slot_offset = Vector2(-60, 0)
+	b.slot_time = 0.15
+	b.slot_release = true
+	var s := await _stage([b], FLOOR, Vector2(200, 288))
+	var died := _watch(s)
+	await wait_grounded(s.player)
+	hold_dir(1)
+	await until(func() -> bool: return b.locked, 200)
+	release_all()
+	var x0 := s.player.global_position.x
+	await until(func() -> bool: return not b.locked, 60)
+	near(b.current_rect().position.x, 340.0, 0.6, "it is moved back")
+	check(s.player.global_position.x < x0 - 40.0, "and takes Nib along", s.player.global_position.x - x0)
+	eq(died, [], "without hurting him")
+	hold_dir(1)
+	await until(func() -> bool: return b.current_rect().position.x > 450.0, 200)
+	release_all()
+	check(b.current_rect().position.x > 450.0, "then it can be pushed on, past its slot")
+	await _free(s)
+
+
+func test_push_block_shrinks_widens_and_sinks_on_a_signal() -> void:
+	var src := _cradle("Src", Rect2(1200, 40, 24, 24))
+	var a := _block("Shrinks", Rect2(300, 240, 100, 48))
+	a.size_with = NodePath("../Src")
+	a.size_rate = -50.0
+	var b := _block("Widens", Rect2(700, 240, 40, 48))
+	b.size_with = NodePath("../Src")
+	b.size_rate = 200.0
+	b.size_to = 160.0
+	b.sink_delay = 0.6
+	b.sink_speed = 40.0
+	b.sink_depth = 30.0
+	var s := await _stage([src, a, b])
+	await frames(20)
+	near(a.width, 100.0, 0.01, "nothing changes before the signal")
+	src.fire(null)
+	await frames(31)
+	near(a.width, 50.0, 4.0, "it shrinks from both ends")
+	near(a.current_rect().get_center().x, 350.0, 0.1, "about its centre")
+	near(b.width, 160.0, 0.1, "the other one widens to its size")
+	near(b.offset.y, 0.0, 0.1, "and has not sunk yet")
+	await seconds(1.6)
+	check(a.gone, "the shrinking one is gone")
+	near(b.offset.y, 30.0, 0.1, "the wide one has sunk by its depth")
+	s.restart()
+	await frames(4)
+	near(a.width, 100.0, 0.01, "a restart restores the width")
+	check(not a.gone and not b.locked, "and both are free again")
+	near(b.width, 40.0, 0.01, "narrow again")
+	await _free(s)
+
+
 func test_push_never_tunnels_and_resets() -> void:
 	var b := _block("B", Rect2(200, 240, 48, 48))
 	b.push_speed = 2400.0
@@ -606,17 +663,22 @@ func test_saw_rides_a_rotating_body_and_boosts_on_a_signal() -> void:
 	v.center = Vector2(200, 60)
 	v.boost_with = NodePath("../C")
 	v.boost_speed = 120.0
+	v.boost_radius = 36.0
+	v.boost_time = 0.4
 	v.steps = _steps([{"to": Vector2(1200, 60), "speed": 30.0}])
 	var s2 := await _stage([c, v])
 	v.fire(null)
 	await seconds(1.0)
 	near(v.pos.x, 230.0, 2.0, "30 pt/s first")
+	near(v.radius_now, v.radius, 0.1, "at its own radius before the signal")
 	c.fire(null)
 	await seconds(1.0)
 	near(v.pos.x, 350.0, 4.0, "120 pt/s after the signal")
+	near(v.radius_now, 36.0, 0.1, "boost_radius: the same signal grows the disc")
 	s2.reset_stage()
 	await frames(3)
 	check(not v.boosted and v.pos == v.center, "a reset takes the boost back")
+	near(v.radius_now, v.radius, 0.1, "and the disc is small again")
 	v.vanish_with = NodePath("../C")
 	v._follow(v.vanish_with, v.vanish_signal, v._vanish)
 	v.fire(null)

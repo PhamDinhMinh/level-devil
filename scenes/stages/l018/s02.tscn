@@ -1,0 +1,114 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/push_block.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l018_s02"
+spawn_point = Vector2(96, 336)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 336
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 336, 336, 240), Rect2(432, 336, 528, 240), Rect2(1104, 288, 144, 288)])
+
+[node name="Bump" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(360, 288, 144, 48)
+push_dir = 1
+slide_decel = 900
+slot_x = 470
+slot_wait = 0.45
+slot_offset = Vector2(-43, 0)
+slot_time = 0.16
+slot_release = true
+trap_id = &"l018_s02_bump"
+
+[node name="Stopper" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(720, 336, 48, 48)
+stone = false
+behind_terrain = true
+start_hidden = true
+trigger_rect = Rect2(470, 240, 8, 96)
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"time": 0.1
+}, {
+"to": Vector2(-149, -48),
+"speed": 300
+}, {
+"to": Vector2(-149, 0),
+"wait": 0.3,
+"time": 0.15,
+"hide": true
+}])
+trap_id = &"l018_s02_stopper"
+
+[node name="Slot" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(384, 336, 48, 240)
+stone = false
+behind_terrain = false
+fire_with = NodePath("../Stopper")
+chain_delay = 0.45
+steps = Array[Dictionary]([{
+"to": Vector2(0, 600),
+"time": 0.15,
+"transient": true
+}, {
+"to": Vector2(0, 0),
+"wait": 0.85,
+"time": 0.2
+}])
+trap_id = &"l018_s02_slot"
+
+[node name="Chaser" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(720, 336, 48, 48)
+stone = false
+behind_terrain = true
+start_hidden = true
+armed_by = NodePath("../Slot")
+trigger_rect = Rect2(812, 200, 8, 136)
+zone_dir = 1
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"time": 0.13
+}, {
+"to": Vector2(240, -48),
+"speed": 300
+}, {
+"to": Vector2(300, 600),
+"time": 0.6,
+"hide": true,
+"transient": true
+}])
+trap_id = &"l018_s02_chaser"
+
+[node name="PillarStop" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1104, 288, 48, 36)
+stone = false
+behind_terrain = true
+start_hidden = true
+armed_by = NodePath("../Slot")
+trigger_rect = Rect2(890, 200, 200, 90)
+zone_require = 4
+steps = Array[Dictionary]([{
+"to": Vector2(0, -36),
+"time": 0.13
+}])
+trap_id = &"l018_s02_pillarstop"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1200, 288)
+script = ExtResource("5")

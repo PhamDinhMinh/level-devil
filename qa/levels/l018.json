@@ -1,0 +1,826 @@
+{
+ "level": 18,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l018_s01",
+   "solution": [
+    "dir r",
+    "to 412",
+    "dir 0",
+    "wait 24",
+    "dir r",
+    "jump 30",
+    "grounded",
+    "to 843",
+    "dir 0",
+    "wait 18",
+    "dir r",
+    "jump 30",
+    "clear 120"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "keep pushing",
+     "route": [
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "Foot1"
+     ]
+    },
+    {
+     "label": "rest before the first hop",
+     "route": [
+      "dir r",
+      "to 424",
+      "dir 0",
+      "wait 160"
+     ],
+     "fires": [
+      "Foot1",
+      "Sink1"
+     ]
+    },
+    {
+     "label": "rest before the second hop",
+     "route": [
+      "dir r",
+      "to 412",
+      "dir 0",
+      "wait 24",
+      "dir r",
+      "jump 30",
+      "grounded",
+      "to 850",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Foot2",
+      "Sink2"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R18-1-1: the foot of pillar 1 slides with Nib, falls into the first pit and settles against its far side: 48 pt stay open",
+     "nodes": [
+      "Foot1",
+      "Pit1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R18-1-2: pillar 2 and the second pit do the same",
+     "nodes": [
+      "Foot2",
+      "Pit2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R18-1-3: the floor before pit 2 sinks onto teeth 0.1 s after Nib stops on it",
+     "nodes": [
+      "Sink2",
+      "Sink2Teeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A18-1-1: the floor before pit 1 sinks too, a little later",
+     "nodes": [
+      "Sink1",
+      "Sink1Teeth"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l018_s02",
+   "solution": [
+    "dir r",
+    "to 424",
+    "jump 30",
+    "grounded",
+    "dir 0",
+    "wait 50",
+    "dir l",
+    "to 390",
+    "dir 0",
+    "wait 60",
+    "dir r",
+    "to 875",
+    "jump 30",
+    "grounded",
+    "to 1022",
+    "jump 30",
+    "clear 120"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "keep pushing",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Stopper",
+      "Slot"
+     ]
+    },
+    {
+     "label": "push the bump over the edge",
+     "route": [
+      "dir r",
+      "to 424",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "wait 50",
+      "dir l",
+      "to 390",
+      "dir 0",
+      "wait 60",
+      "dir r",
+      "wait 260"
+     ],
+     "fires": [
+      "Chaser"
+     ]
+    },
+    {
+     "label": "jump from the bump too early",
+     "route": [
+      "dir r",
+      "to 424",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "wait 50",
+      "dir l",
+      "to 390",
+      "dir 0",
+      "wait 60",
+      "dir r",
+      "to 875",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "wait 90"
+     ],
+     "fires": [
+      "PillarStop"
+     ]
+    },
+    {
+     "label": "leave the bump where it is",
+     "route": [
+      "dir r",
+      "to 330",
+      "jump 30",
+      "grounded",
+      "to 930",
+      "jump 30",
+      "wait 100"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R18-2-1: pushed the first time, the bump meets a stopper that shoves it and Nib back, while a slot opens behind him for about a second",
+     "nodes": [
+      "Bump",
+      "Stopper",
+      "Slot"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R18-2-2: on top of the bump Nib rides the shove safely",
+     "nodes": [
+      "Bump"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R18-2-3: on the second push a block rises behind Nib and runs right at 300 pt/s",
+     "nodes": [
+      "Chaser"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A18-2-1: as Nib lands on the overhanging bump, a 36 pt stopper rises on the edge of the door pillar",
+     "nodes": [
+      "PillarStop"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l018_s03",
+   "solution": [
+    "dir l",
+    "to 1125",
+    "dir 0",
+    "wait 30",
+    "dir l",
+    "jump 20",
+    "grounded",
+    "to 896",
+    "dir 0",
+    "wait 12",
+    "dir l",
+    "jump 30",
+    "grounded",
+    "dir 0",
+    "wait 10",
+    "dir r",
+    "to 852",
+    "jump 30",
+    "grounded",
+    "to 985",
+    "dir 0",
+    "wait 40",
+    "dir r",
+    "jump 30",
+    "grounded",
+    "to 1180",
+    "jump 30",
+    "grounded",
+    "dir 0",
+    "wait 10",
+    "dir l",
+    "jump 30",
+    "grounded",
+    "to 1040",
+    "dir 0",
+    "wait 30",
+    "dir l",
+    "jump 30",
+    "grounded",
+    "wait 14",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "to 660",
+    "jump 30",
+    "to 430",
+    "dir 0",
+    "grounded",
+    "wait 8",
+    "jump 7",
+    "dir l",
+    "grounded",
+    "to 290",
+    "jump 30",
+    "clear 160"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "fall from the top straight at the door",
+     "route": [
+      "dir l",
+      "to 1125",
+      "dir 0",
+      "wait 30",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "to 896",
+      "dir 0",
+      "wait 12",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "wait 10",
+      "dir r",
+      "to 852",
+      "jump 30",
+      "grounded",
+      "to 985",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "jump 30",
+      "grounded",
+      "to 1180",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "wait 10",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "to 1040",
+      "dir 0",
+      "wait 30",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "wait 14",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "to 660",
+      "jump 30",
+      "wait 120"
+     ],
+     "fires": [
+      "Top"
+     ]
+    },
+    {
+     "label": "rest on the stub",
+     "route": [
+      "dir l",
+      "to 1125",
+      "dir 0",
+      "wait 30",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "to 896",
+      "dir 0",
+      "wait 12",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "wait 10",
+      "dir r",
+      "to 852",
+      "jump 30",
+      "grounded",
+      "to 985",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "jump 30",
+      "grounded",
+      "to 1180",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "wait 10",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "to 1040",
+      "dir 0",
+      "wait 30",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "wait 14",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "to 660",
+      "jump 30",
+      "to 430",
+      "dir 0",
+      "grounded",
+      "wait 160"
+     ],
+     "fires": [
+      "Stub"
+     ]
+    },
+    {
+     "label": "run off the stub",
+     "route": [
+      "dir l",
+      "to 1125",
+      "dir 0",
+      "wait 30",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "to 896",
+      "dir 0",
+      "wait 12",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "wait 10",
+      "dir r",
+      "to 852",
+      "jump 30",
+      "grounded",
+      "to 985",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "jump 30",
+      "grounded",
+      "to 1180",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "wait 10",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "to 1040",
+      "dir 0",
+      "wait 30",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "wait 14",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "to 660",
+      "jump 30",
+      "to 430",
+      "dir 0",
+      "grounded",
+      "wait 2",
+      "dir l",
+      "wait 90"
+     ],
+     "fires": [
+      "Top"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R18-3-1: loose pieces slide on when pushed and stop against the next piece",
+     "nodes": [
+      "Step",
+      "Tier",
+      "Slab",
+      "Crown"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R18-3-2: 0.15 s after Nib reaches the top platform every loose piece shrinks from both ends, 15 pt/s each",
+     "nodes": [
+      "Top",
+      "Step",
+      "Tier",
+      "Slab",
+      "Crown",
+      "Bar"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R18-3-3: so does the bar over the last gap; it rests on a stub and falls once it no longer reaches it",
+     "nodes": [
+      "Bar"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A18-3-1 (changed): the stub gives way 0.9 s after Nib lands on it",
+     "nodes": [
+      "Stub"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l018_s04",
+   "solution": [
+    "dir r",
+    "to 414",
+    "dir 0",
+    "wait 40",
+    "dir r",
+    "jump 30",
+    "grounded",
+    "to 654",
+    "dir 0",
+    "wait 40",
+    "dir r",
+    "jump 30",
+    "grounded",
+    "to 894",
+    "dir 0",
+    "wait 40",
+    "dir l",
+    "to 702",
+    "dir 0",
+    "grounded",
+    "dir l",
+    "to 620",
+    "jump 30",
+    "grounded",
+    "to 432",
+    "dir r",
+    "wait 1",
+    "to 535",
+    "jump 30",
+    "grounded",
+    "to 775",
+    "jump 30",
+    "grounded",
+    "to 1020",
+    "jump 30",
+    "clear 120"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "drop without stubs",
+     "route": [
+      "dir l",
+      "wait 220"
+     ],
+     "fires": [
+      "Drop",
+      "Exit",
+      "LedgeL"
+     ]
+    },
+    {
+     "label": "wait on an island",
+     "route": [
+      "dir r",
+      "to 414",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "jump 30",
+      "grounded",
+      "to 654",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "jump 30",
+      "grounded",
+      "to 894",
+      "dir 0",
+      "wait 40",
+      "dir l",
+      "to 702",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "dir 0",
+      "wait 420"
+     ],
+     "fires": [
+      "Drop"
+     ]
+    },
+    {
+     "label": "walk the last step",
+     "route": [
+      "dir r",
+      "to 414",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "jump 30",
+      "grounded",
+      "to 654",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "jump 30",
+      "grounded",
+      "to 894",
+      "dir 0",
+      "wait 40",
+      "dir l",
+      "to 702",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 620",
+      "jump 30",
+      "grounded",
+      "to 432",
+      "dir r",
+      "wait 1",
+      "to 535",
+      "jump 30",
+      "grounded",
+      "to 775",
+      "jump 30",
+      "grounded",
+      "wait 120"
+     ],
+     "fires": [
+      "Drop",
+      "LedgeR"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R18-4-1: the nubs slide with Nib and fall through the gaps to the floor",
+     "nodes": [
+      "Nub1",
+      "Nub2",
+      "Nub3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R18-4-2: when Nib drops below the platforms the whole floor turns to spikes and each stub widens into an island",
+     "nodes": [
+      "Drop",
+      "Nub1",
+      "Nub2",
+      "Nub3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R18-4-3: the door runs off to the right ledge when Nib comes near the left one",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R18-4-4: 1.5 s later the left ledge slides into its wall",
+     "nodes": [
+      "LedgeL"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R18-4-5: the islands sink at 13 pt/s from 4 s after the drop",
+     "nodes": [
+      "Nub1",
+      "Nub2",
+      "Nub3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A18-4-1: as Nib lands on island 3 the front of the right ledge slides away: the last step is a jump",
+     "nodes": [
+      "LedgeR"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l018_s05",
+   "solution": [
+    "dir l",
+    "to 930",
+    "dir r",
+    "to 1170",
+    "dir l",
+    "to 930",
+    "dir r",
+    "to 1230",
+    "dir l",
+    "to 790",
+    "dir r",
+    "to 1090",
+    "wait 60",
+    "dir l",
+    "to 930",
+    "dir r",
+    "to 1170",
+    "dir l",
+    "to 930",
+    "dir r",
+    "to 1170",
+    "dir l",
+    "to 790",
+    "dir r",
+    "clear 260"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "stand still after the first step",
+     "route": [
+      "dir l",
+      "wait 2",
+      "dir 0",
+      "wait 2600"
+     ],
+     "fires": [
+      "FirstInput"
+     ]
+    },
+    {
+     "label": "turn late on shelf 3 the second time",
+     "route": [
+      "dir l",
+      "to 930",
+      "dir r",
+      "to 1170",
+      "dir l",
+      "to 930",
+      "dir r",
+      "to 1230",
+      "dir l",
+      "to 790",
+      "dir r",
+      "to 1090",
+      "wait 60",
+      "dir l",
+      "to 930",
+      "dir r",
+      "to 1170",
+      "dir l",
+      "to 890",
+      "dir r",
+      "wait 100"
+     ],
+     "fires": [
+      "Stamp",
+      "ShelfSaw"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R18-5-1: a block runs ahead of Nib and drops from shelf to shelf",
+     "nodes": [
+      "Runner"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R18-5-2: a wall of saws comes from the left through everything at 28 pt/s; at Nib's first move after the stamp it grows and speeds up to 83 pt/s",
+     "nodes": [
+      "FirstInput",
+      "Again",
+      "Wall1",
+      "Wall2",
+      "Wall3",
+      "Wall4",
+      "Wall5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R18-5-3: no room to jump in the corridor: the pit can only be crossed on the block",
+     "nodes": [
+      "Pit",
+      "Runner"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R18-5-4: a stamp rises in front of the door and puts Nib back at the start, once",
+     "nodes": [
+      "Stamp"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A18-5-1 (changed): after the stamp a small saw patrols the dead end of shelf 3: a late turn there kills",
+     "nodes": [
+      "ShelfSaw"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

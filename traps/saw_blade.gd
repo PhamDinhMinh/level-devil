@@ -78,6 +78,7 @@ extends TrapBase
 ##                    the disc is drawn and kills where the body carries it (L20 S5: pegs that slide along the bar).
 ##   boost_with       a trap whose boost_signal sets the speed of the running and later "to" / "roll" moves to
 ##   boost_speed      boost_speed pt/s for the rest of the life (L18 S5: the saw wall speeds up after the teleport).
+##   boost_radius     > 0: the same signal also grows the disc to this radius in boost_time s (L18 S5).
 ##   patrol_on_fire   the saw rests at `center` until it fires; then its patrol and its regrow start (it has no steps)
 ##                    (L16 S4: both saws start a fixed time after Nib's first input).
 ##   vanish_with      a trap whose vanish_signal (its vanish_count-th emission this life) makes the saw sink away in
@@ -133,6 +134,8 @@ const METAL := Color("#C9C2D1")
 @export var boost_with: NodePath
 @export var boost_signal := &"triggered"
 @export var boost_speed := 0.0
+@export var boost_radius := 0.0
+@export var boost_time := 0.4
 @export var patrol_on_fire := false
 @export var vanish_with: NodePath
 @export var vanish_signal := &"step_started"
@@ -251,6 +254,9 @@ func _boost() -> void:
 	boosted = true
 	if step_index >= 0 and _phase == 2 and steps[step_index].has("to"):
 		_move_speed = boost_speed
+	if boost_radius > 0.0:
+		var t := _tween()
+		t.tween_property(self, "radius_now", boost_radius, boost_time)
 
 
 func _place(p: Vector2) -> Vector2:

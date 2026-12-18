@@ -1,0 +1,115 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/push_block.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l018_s03"
+spawn_point = Vector2(1216, 576)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(1008, 576, 240, 144), Rect2(768, 480, 96, 96), Rect2(912, 432, 144, 48), Rect2(1200, 336, 48, 96), Rect2(1008, 288, 144, 48), Rect2(624, 192, 240, 48), Rect2(48, 528, 144, 192)])
+
+[node name="Step" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(984, 528, 192, 48)
+floats = true
+slide_decel = 420
+jump_kick = 90
+size_with = NodePath("../Top")
+size_signal = &"triggered"
+size_delay = 0.15
+size_rate = -15
+push_dir = -1
+trap_id = &"l018_s03_step"
+
+[node name="Tier" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(936, 384, 192, 48)
+floats = true
+slide_decel = 420
+jump_kick = 90
+size_with = NodePath("../Top")
+size_signal = &"triggered"
+size_delay = 0.15
+size_rate = -15
+trap_id = &"l018_s03_tier"
+
+[node name="Slab" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(936, 240, 192, 48)
+floats = true
+slide_decel = 420
+jump_kick = 90
+size_with = NodePath("../Top")
+size_signal = &"triggered"
+size_delay = 0.15
+size_rate = -15
+trap_id = &"l018_s03_slab"
+
+[node name="Crown" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(648, 144, 192, 48)
+floats = true
+slide_decel = 420
+jump_kick = 90
+size_with = NodePath("../Top")
+size_signal = &"triggered"
+size_delay = 0.15
+size_rate = -15
+trap_id = &"l018_s03_crown"
+
+[node name="Bar" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(232, 384, 182, 48)
+floats = false
+slide_decel = 420
+jump_kick = 90
+size_with = NodePath("../Top")
+size_signal = &"triggered"
+size_delay = 0.15
+size_rate = -15
+trap_id = &"l018_s03_bar"
+
+[node name="Stub" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(372, 432, 60, 48)
+stone = false
+behind_terrain = false
+trigger_rect = Rect2(372, 400, 72, 32)
+zone_require = 4
+trigger_delay = 0.9
+steps = Array[Dictionary]([{
+"to": Vector2(0, 400),
+"time": 0.5,
+"hide": true,
+"transient": true
+}])
+trap_id = &"l018_s03_stub"
+
+[node name="Top" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(-200, 0, 24, 24)
+solid = false
+stone = false
+trigger_rect = Rect2(624, 60, 240, 132)
+zone_require = 1
+steps = Array[Dictionary]([{
+"to": Vector2(0, 0),
+"time": 0.1
+}])
+trap_id = &"l018_s03_top"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(120, 528)
+script = ExtResource("5")
