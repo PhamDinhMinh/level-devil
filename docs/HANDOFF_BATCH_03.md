@@ -18,14 +18,15 @@ checkpoints are in the git history of this file.
 - **Pencil board 70 synced to the specs**: 22 of 25 cards were older than the 17 Dec fixes (only 013·3, 015·2, 015·3
   were current); all 22 re-placed from regenerated `design/specs/l011–l015.*` (011·4 now shows the low tunnel), and
   the renderer draws one-way lines as terrain dashes (as the game) instead of the old black bar. Card text checked
-  against the spec JSON for all 25 (hash match). Design Gate PNGs re-exported (22 files). Known gap: Pencil cards
-  keep the shared translucent HUD chip (013·4's late view shows the piece through it). **The `.pen` needs the
-  owner's Cmd+S, then its own commit.**
+  against the spec JSON for all 25 (hash match). Design Gate PNGs re-exported (22 files).
 - Tests: full `qa_scope.py batch` **GREEN 466** (465 pass, 1 skip, 0 failed); `build_batch01 1-15 --check` clean; `batch_report --check` clean.
-- **Owner manual QA (QA app only, Claude seeds each stage; main app and save untouched)**, in this order:
-  011·5 edge-slip feel · 012·5 difficulty after the stub change · 013·1, 013·2 difficulty / surprise vs the reference ·
-  013·4 flip block look and behaviour · 014·1 auto-run feel · 014·4 floor-2 reaction time · 015·1 door timing.
-  Optional (new from the probe): 011·2 played as a first-timer (stop before the saw, then cross).
+- **Owner manual QA, 9 stages (owner, 2026-12-18: 011·2 added)**, QA app only, Claude seeds each stage, main app
+  and save untouched, no solution or hint before the owner plays; log table in [BATCH_03.md](BATCH_03.md) "Manual QA":
+  011·2 too strict? · 011·5 edge-slip feel · 012·5 difficulty after the stub change · 013·1, 013·2 difficulty /
+  surprise (013·2 too easy?) · 013·4 flip block look and behaviour (too easy?) · 014·1 auto-run feel · 014·4 floor-2
+  reaction time · 015·1 door timing.
+- 013·4 Pencil card now draws the opaque HUD chip as the game (`pencil_export.py` exports `hud_solid`; renderer
+  `R21.hud`); Design Gate PNG re-exported. Board 70 `.pen` committed `2f563df` (owner saved); the 013·4 card change needs one more owner Cmd+S, then a `.pen` commit.
 - Design Gate G14 open; no merge to `main`; Level 016 not started.
 
 ---

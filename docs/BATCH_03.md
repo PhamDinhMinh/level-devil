@@ -1106,7 +1106,7 @@ y 66 and touches the HUD stage bar (the HUD covers the top ≈ 60 pt); gameplay 
 **Fixed (owner request, 2026-12-18 afternoon, look only):** 013·4 sets `Stage.hud_solid_progress`, so the HUD fills its
 stage-progress chip with the same colour opaque (the translucent fill over the sky, pre-blended); the piece passes
 behind the chip instead of showing through it. Geometry, collision, timing and every other stage unchanged (suite 31
-`test_l013_s04_hud_progress_chip_is_opaque_and_only_there`). The Pencil card keeps the shared translucent chip.
+`test_l013_s04_hud_progress_chip_is_opaque_and_only_there`). The Pencil card draws the same opaque chip (spec flag `hud_solid`).
 
 ### Difficulty probe (2026-12-18 afternoon)
 
@@ -1117,6 +1117,26 @@ REVIEW (the owner's 8-stage list + **011·2**: the crossing needs a 6 f phase of
 first stops before the saw rarely finishes), none TOO EASY / TOO STRICT on data. Leaning easy, to watch: 013·2,
 013·4. Nothing was changed in the game. The feasibility probes re-run for L012–L015 on the current specs: bypass 0;
 stuck 013·3 = 1, 015·4 = 1 (D10, as before); 014·1 now 0 (was 2 before the 17 Dec fixes).
+
+### Manual QA (owner plays, QA app, 2026-12-18)
+
+Nine stages, in this order (owner list + 011·2 from the difficulty probe). The owner plays blind: no solution and no
+hint is given before the stage is played. Claude seeds each stage in the QA app only (`qa_app.py seed L S` +
+launch; the main app and its save are untouched), sends no ADB input while the owner plays, and reads deaths and
+active time from the QA save after each stage (`deaths` / `run_ms` of the level entry; attempts = deaths + 1).
+Death causes and feedback are the owner's words. Nothing is changed until the owner decides.
+
+| # | Stage | Focus | Attempts | Deaths | Clear time | Death causes | Owner feedback | Decision |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 011·2 | too strict? (probe: 6 f saw phase, a stop before the saw rarely ends in a clear) | | | | | | |
+| 2 | 011·5 | edge-slip feel vs the reference | | | | | | |
+| 3 | 012·5 | difficulty after the stub change | | | | | | |
+| 4 | 013·1 | difficulty / surprise vs the reference | | | | | | |
+| 5 | 013·2 | too easy? difficulty / surprise vs the reference | | | | | | |
+| 6 | 013·4 | too easy? flip block look and behaviour | | | | | | |
+| 7 | 014·1 | auto-run feel | | | | | | |
+| 8 | 014·4 | floor-2 reaction time | | | | | | |
+| 9 | 015·1 | door timing | | | | | | |
 
 ## Production timing (Phase 4.3, measured)
 
