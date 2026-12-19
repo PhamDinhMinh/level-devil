@@ -219,3 +219,13 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
   can no longer be cleared (no invisible kill zones, no timing change to rescue, no difficulty cut), with a wrong
   route as regression; a creative route is fine if it still faces every required challenge.
 - Design Gate PNGs go to `docs/screenshots/phase-4-2/design_gate/` (`design/exports` is git-ignored).
+
+**Batch 05 design session (2026-12-20)**
+- Pencil `execute`: the page node has id `page` (`Get('page').children` = the top-level boards); `Get(visitor)` over the
+  whole document is too slow (interrupted). `Insert(null, {...})` was tried for a new top-level board and timed out; after
+  that every call timed out ("pen.dev did not answer"), even a one-line read. Do not close Pencil without the owner.
+- Without Pencil, `python3 -I tools/levels/render_cards.py N` draws the same cards locally (`design/review/batchNN/`).
+- `tolerance_probe` takes `--stages=1-5` (a range); `--stages=1,2` crashes after a long run.
+- Agent worktrees (`isolation: worktree`) were created at an old commit (`37161c1`); each agent had to
+  `git reset --hard` its clean branch to the batch tip first. Tell agents to check their base.
+- `build_batch01.py N` prints mapping ERROR lines but still writes the files: read its output, not just the exit.

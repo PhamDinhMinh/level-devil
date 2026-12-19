@@ -57,3 +57,5 @@ and took ≈ 14 min with three pulls running at once.
 2. When all 25 are cleared: reference trap inventory (R-IDs), engine gaps, additive proposal per stage, UNKNOWN
    triage, decisions for the owner, as in [BATCH_04_RESEARCH_REPORT.md](BATCH_04_RESEARCH_REPORT.md).
 3. Research Gate by the owner. No Batch 05 gameplay before that (and before Batch 04's G14).
+
+2026-12-20: on the owner's request the Level 021 Design Gate draft was built from the L21 research (not approved): [BATCH_05_DESIGN_GATE_REPORT.md](BATCH_05_DESIGN_GATE_REPORT.md).

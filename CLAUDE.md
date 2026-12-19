@@ -43,9 +43,10 @@ A report is a `.md` file written directly in the local repository, never an Arti
 
 - Phase 4.3 Batch 03 (Level 011–015) **closed 2026-12-18**: owner approved G14 and the closeout, `main` `db75614`,
   tag `phase-4.3-complete` ([PHASE_4_3_CLOSEOUT_REPORT.md](docs/PHASE_4_3_CLOSEOUT_REPORT.md)). Level 001–015 frozen.
-- Batch 05 (Level 021–025) **research only** on `feat/world-02-batch-05` (from Batch 04 `2253caa`): reference L21 S1
-  cleared, S2 in progress, 23 stages not yet researched ([HANDOFF_BATCH_05.md](docs/HANDOFF_BATCH_05.md)). No Batch 05
-  gameplay before G14 of Batch 04 and the Batch 05 Research Gate.
+- Batch 05 (Level 021–025) on `feat/world-02-batch-05` (from Batch 04 `2253caa`): reference **L21 researched 5 / 5**
+  (L22–L25 not yet); **Level 021 Design Gate draft** (owner's request 2026-12-19: spec, 5 / 5 stages, `PuppetBlocks`,
+  full regression 540 / 0), Pencil board 72 not drawn (app not answering), World 02 unreleased, nothing approved
+  ([BATCH_05_DESIGN_GATE_REPORT.md](docs/BATCH_05_DESIGN_GATE_REPORT.md), [HANDOFF_BATCH_05.md](docs/HANDOFF_BATCH_05.md)).
 - Phase 4.4 Batch 04 (Level 016–020, completes World 01) on `feat/world-01-batch-04`: Design Gate ready, **G14 waits for
   the owner**. 2026-12-19: owner's P1–P3 applied; owner's Manual QA round 2 (20 / 25 stages played, six items) fixed
   with regression tests, board 71 fully re-placed and saved, full regression 519 / 0, OPPO 25 / 25 + 75 / 75 with 0

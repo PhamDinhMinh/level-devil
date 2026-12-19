@@ -1,0 +1,134 @@
+# Batch 05 Design Gate report: Level 021 (draft, 2026-12-20)
+
+For the owner. Branch `feat/world-02-batch-05`. **Nothing here is approved.** Batch 04 G14 and the Batch 05 Research
+Gate are still open; nothing is merged to `main`; World 02 stays unreleased (the game shows Coming Soon for Level 021,
+so it can only be played through the QA tools until the owner releases it). Level 022–025 are not researched yet.
+Generated tables (mapping, routes, evidence): [BATCH_05.md](BATCH_05.md). Research:
+[research/batch05_l21_measured.md](research/batch05_l21_measured.md).
+
+The owner asked (2026-12-19, late) to finish the analysis and then do the whole design while the phone was away;
+"level 20 21" was read as **Level 021** (Level 020 already has its design and is waiting at G14).
+
+## 1. Summary
+
+- All five stages of Level 021 "The Room Moves" are specified in `tools/levels/batch05/l021.py`, generated, and cleared
+  by the bot. Every researched reference trap (R) is kept in its order; each stage has two added traps (A).
+- Engine: one new component, `PuppetBlocks` (the controls drive a group of blocks), plus small options on existing
+  pieces. Every option is off by default; Level 001–020 are unchanged (`build_batch01.py 1-20 --check` clean).
+- Cards: generated from the spec (`design/specs/l021.json`, `l021.pencil.js`) and rendered locally:
+  `design/review/batch05/l021/021-1_…png` to `021-5_…png`. **The Pencil board is not drawn yet** (§5).
+
+| Stage | Name | Reference idea | Added (A) | Bot clear | Par | Deaths expected |
+|---|---|---|---|---|---|---|
+| 021·1 | The Stairs Nobody Drew | invisible stairs up a toothed shaft; a spiked block rises after Nib; teeth before the door | the block follows Nib along the corridor to the teeth; the last-but-one step gives way 0.45 s after landing | 9.5 s | 16 s | 5–12 |
+| 021·2 | Dug Out | the solid room digs tunnels as Nib moves; saws run along them; a closing tunnel | the parked saw climbs the connector after Nib; a saw comes out of the wall behind Nib in the loop | 11.5 s | 20 s | 5–12 |
+| 021·3 | The Cog Maze | a shifting 48 pt maze over a wall of cogs that rises from the first input; seals speed the cogs up; the near door shaft closes | the near door shaft is a seal too (cogs ×2 for the last run); the pocket's outer column blinks shut for 1 s | 14.0 s | 16 s | 10–20 |
+| 021·4 | Stamp Chain | a chain of teleport stamps; a deadly stamp into a spiked room; the door slides toward a spiked end; a growing gear | stamp A dodges once; a gear rolls through the bottom corridor 0.8 s after Nib arrives | 19.3 s | 24 s | 4–10 |
+| 021·5 | Strings Attached | the buttons move the blocks, not Nib; a pusher pops in at the 6th lift; drop into the door | the door steps one cell right when Nib arrives over it; a block drops into the lane for 1.5 s | 7.9 s | 12 s | 3–8 |
+
+| Check | Result |
+|---|---|
+| Full regression, all levels and suites, `qa_scope.py batch` (2026-12-20) | 540 tests, 0 fail, 1 skip; `build_batch01.py --check` clean |
+| Level 021 content suites (18 validation, 19 bot, 27 look, 34 components) | 0 fail |
+| Level 001–020 specs against generated files | clean |
+| Bot solutions | 5 / 5 clear |
+| Written wrong routes | 29, none clears (each dies and fires its traps) |
+| Feasibility probe (pause after each step, run on) | stuck 0, bypass 0 on all five stages |
+| Validator | no error or warning on Level 021 (021·5: info "dynamic: bot-verified") |
+| Input tolerance (one press 2 f late / early) | 021·1, ·2, ·4, ·5: no strict press; **021·3: 4 presses** fail at ±2 f (may be the bot's press at a window edge: to check by hand) |
+
+## 2. What the owner decides
+
+### 2.1 Re-timing against our faster Nib
+
+Our Nib walks ≈ 245 pt/s; the reference Nib measured ≈ 110–150 px/s in L21. A copy of the reference clocks would make
+every chase trivial, so the clocks were set against our physics. **Never slower than the reference** where the
+reference value is a speed:
+
+| Stage | Reference | Ours | Margin of the bot's clean route |
+|---|---|---|---|
+| 021·1 | block surfaces ≈ 4.5 s after the trigger | 3.7 s | ≈ 0.6 s |
+| 021·2 | saw chases at ≈ Nib's speed | 240 pt/s (Nib 245) | no waiting place in any tunnel |
+| 021·3 | cogs 30 px/s, ×2 after a seal | 41 pt/s, 82 after a seal | 0.93 s (a 1 s stop dies) |
+| 021·4 | door slides ≈ 22.6 s to the teeth (15 px/s) | 22.0 s for the whole slide (19.6 pt/s) | ≈ 2.4 s (a 2 s stop clears, ≈ 2.7 s loses the door) |
+| 021·5 | one cell per press, no buffer | the same (0.2 s step, 0.1 s lockout) | – |
+
+### 2.2 UNKNOWN items resolved by a design choice
+
+Each is written in its stage's `decisions` and on its card. The main ones:
+
+- 021·1: the pop-up teeth stay up (Nib jumps them); they come up when Nib walks past x 584 in the corridor.
+- 021·2: the connector is always open from its foot (the bump beside it stays); the saws do not park there for long.
+- 021·3: the seal speed-up does not stack; decoy holes cannot be used; the blink happens once per life.
+- 021·4: the D stamps share one use count (the first use of either loops back); stamp E is real but cannot be reached;
+  a door that slides into the teeth is lost for that life (no new engine behaviour).
+- 021·5: Left / Right before the pusher exists slide the block from under Nib (death); Nib's own controls are off;
+  presses during the death screen do nothing (the reference quirk is not kept); a push past the last column crushes.
+
+### 2.3 Places that differ from the reference layout
+
+- 021·3: the door pocket sits right of the centre: the validator's HUD rule (`EXIT_UNDER_HUD`) forbids a door under
+  the stage pips. Both routes still need the same walk (816 pt).
+- 021·4: the third proposed trap (pop-up teeth before the door) was dropped: corridor B is 48 pt tall, so they could
+  not be jumped.
+- 021·5: the proposed "fake seventh step" was dropped: it adds no real challenge.
+
+### 2.4 Stages to judge by hand first
+
+1. **021·3** (tightest: 0.93 s, the longest maze to learn, and 4 presses the tolerance probe marks strict at ±2 f).
+2. **021·4** (a long chain; a human who pauses after every teleport is close to the 2.4 s margin).
+3. **021·5** (a new control rule: check that the touch buttons feel like one press = one cell).
+
+## 3. Design Gate checklist
+
+| # | Item | Status | Evidence |
+|---|---|---|---|
+| G1 | Mapping table per stage | met | BATCH_05.md, 5 / 5 |
+| G2 | 100 % of the researched traps RETAINED, in order | met | builder mapping check (`build_batch01.py 21`) |
+| G3 | No retained trap UNKNOWN, or a written choice | met | `decisions` per stage, §2.2 |
+| G4 | CHANGED items approved | **owner** | §2.1, §2.3 |
+| G5 | Added traps on every stage | met | 10 A (2 per stage) |
+| G6 | Windows ≥ tier floor | met | narrowest take-off window 8 f (021·1), 6 f (021·2), D5 floor 6 f; BATCH_05.md |
+| G7 | Tier ≥ reference | **owner**, after play | all five stages D5 (provisional) |
+| G8 | Skip check | met | feasibility probe: bypass 0 |
+| G9 | Solution feasible under P-S2 | met | suite 19; full regression 540 / 0 |
+| G10 | "Why harder" per stage | met | specs, cards |
+| G11 | Production tooling | met | wrong routes die (suite 19) |
+| G12 | No hints, VTC | met | suite 27 |
+| G13 | Board drawn and exported | **open** | local cards rendered; Pencil board 72 to draw (§5) |
+| G14 | Owner's approval | **open** | |
+
+## 4. Engine changes (all default off)
+
+| File | Change | For |
+|---|---|---|
+| `traps/puppet_blocks.gd` (new) | `PuppetBlocks`: Jump lifts the group one cell, Left / Right slide it one cell; no buffer; a block joins after the n-th lift with a pop-in | 021·5 |
+| `player/player.gd`, `traps/control_rule.gd` | `move_mode` (NORMAL / DISABLED / REMAP) beside `jump_mode`: under REMAP a Left / Right press calls `pulse_move` on the remap targets | 021·5 |
+| `traps/moving_block.gd` | `carry_x` (a block that lifts but never carries sideways), `pop_in`, `slide_to`; `extra_triggers` (more zones, any fires) | 021·5, 021·3 |
+| `core/traps/trap_base.gd` | `cancel_with`: the trap is disarmed for the life when that one triggers first (two shafts, the first approached closes) | 021·3 |
+| `traps/saw_blade.gd` | `boost_with_any`: several sources can speed the saw up (no stacking) | 021·3 |
+| `traps/teleporter.gd` | `use_group`: stamps of one group share one use count for their exits | 021·4 |
+| `core/validation/stage_geometry.gd` | a block that goes away in play no longer covers a floor or caps a jump in the reach estimate (older levels lose three report-only INFO lines; no error or warning changes) | 021·2 |
+| `core/validation/level_validator.gd` | a `cancel_with` that points to nothing is `DEP_MISSING` | 021·3 |
+| `core/traps/trap_catalog.gd` | entry `puppet_blocks` (min tier 4) | 021·5 |
+| `tools/levels/build_batch01.py` | `LEVEL["world"]` (default 1) | Level 021 = World 02 |
+| `tests/suites/test_19_gameplay_bot.gd` | the runner test skips levels of an unreleased world | Level 021 |
+
+New tests: `tests/suites/test_34_batch05_s3.gd`, `…_s4.gd`, `…_s5.gd` (component contracts, resets, the stages' own
+timing and wiring, random input on 021·5).
+
+## 5. Open issues
+
+1. **Pencil board 72 not drawn.** The Pencil app stopped answering the local tool (even a one-line read timed out,
+   2026-12-20 ≈ 00:10). A first "create board 72" call timed out too: it may or may not have been applied, so the
+   open document may hold an empty board 72 at x 26984. Claude did not close or restart Pencil (unsaved work of the
+   owner may be open). To do: check the document, then place the five cards from `design/specs/l021.pencil.js`, export,
+   and the owner saves (Cmd+S) before the `.pen` commit.
+2. **No device check yet.** Level 021 has not run on the OPPO (the phone was away). World 02 is unreleased, so the QA
+   app needs the level unlocked through the QA tools.
+3. **Tuned on the bot only.** The margins in §2.1 are the bot's; the owner's play decides the final timing.
+4. **Level 022–025** are not researched (the recording stopped after L21).
+
+## 6. After approval
+
+Device replay (`qa_app.py play 21`), the owner's Manual QA, then the same steps for Level 022–025 after their research.
