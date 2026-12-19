@@ -270,9 +270,7 @@ R21_EXT = (
     "P(q,' (turned terrain)',C.body);P([k(q[0],q[3],9),k(q[1],q[2],9),k(q[1],q[2],12),k(q[0],q[3],12)],' edge',C.edge);"
     "P([q[0],q[1],k(q[1],q[2],9),k(q[0],q[3],9)],' surface',C.surf);};"
     "R21.saw=function(A,s){if(s.ball){var e=function(nm,r,f){A.push({type:'ellipse',name:s.k+nm,x:s.x+DX-r,y:s.y-r,width:2*r,height:2*r,fill:f});};"
-    "e(' (ball)',s.r,C.edge);e(' body',s.r-3,C.body);var a=-Math.PI*0.8,b=-Math.PI*0.2,r=s.r-3,g='';"
-    "for(var i=0;i<=16;i++){var t=a+(b-a)*i/16;g+=(i?' L':'M')+(s.x+r*Math.cos(t)).toFixed(1)+' '+(s.y+r*Math.sin(t)).toFixed(1);}"
-    "R21.line(A,g,C.surf,6,s.k+' light');return;}"
+    "e(' (ball)',s.r,C.edge);e(' body',s.r-3,C.body);return;}"   # no light cap (owner's Manual QA 2026-12-19, as BallArt)
     "var n=A.length;S(A,s);if(s.cog){A[n].fill=C.body;A[n].stroke=C.edge;A[n].name=s.k+' (cog peg r '+s.r+')';A[n+1].fill=C.edge;}};"
     # Pencil mirrors a node about its top left corner: without the shift a Nib facing left stands 30 pt too far left and a
     # flipped one 39 pt too high

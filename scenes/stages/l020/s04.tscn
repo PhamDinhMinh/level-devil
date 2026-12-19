@@ -84,8 +84,6 @@ script = ExtResource("4")
 rect = Rect2(288, 528, 337, 43)
 pivot = Vector2(456.5, 549.5)
 steps = Array[Dictionary]([{
-"hold": 0,
-"within": 0.5,
 "angle": -180,
 "time": 0.47,
 "solid": false,
@@ -93,7 +91,6 @@ steps = Array[Dictionary]([{
 }])
 fire_with = NodePath("../Hatch")
 chain_delay = 0.5
-hold_triggers = Array[Rect2]([Rect2(288, 498, 337, 30)])
 trap_id = &"l020_s04_panelb"
 
 [node name="Niche" type="Node2D" parent="."]

@@ -172,9 +172,15 @@ func _retract() -> void:
 			z.rearm())
 
 
+## A lowered wall column hides this much deeper than its teeth are long: a turned sprite rounds a pixel past the wall
+## face (019·5, owner's Manual QA 2026-12-19: three 1 px tips showed where the teeth wait). Picture only: the teeth
+## still bite on their timer (pop_time), so no window changes.
+const WALL_HIDE_MARGIN := 2.0
+
+
 func _depth() -> float:
 	if wall_dir != 0:
-		return reach
+		return reach + WALL_HIDE_MARGIN
 	return 15.0 if tall else 12.0
 
 

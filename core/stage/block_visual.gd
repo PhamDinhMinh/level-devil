@@ -44,6 +44,16 @@ var _terrain: Array[Rect2] = []      ## Terrain solids (raw) whose edges a piece
 var _world := Vector2.ZERO
 var _bleed := 1200.0
 var _at_rest := true
+## A behind-terrain piece (z 0) whose rest rect plugs a hole of the terrain (it overlaps no terrain solid): at rest it
+## is drawn level with the terrain (z 1), so its covers hide the hole's edges (019·5 niches, owner's Manual QA
+## 2026-12-19: the edges above and below each closed niche showed where it would open). Once it leaves its rest
+## place it goes back behind the terrain. A piece hidden inside a wall is not a plug and never changes.
+var _plug := false
+var _base_z := 1
+## Peers (other terrain-look pieces) with their rest rects: they join this piece's mass only while they are at rest
+## (018·2, owner's Manual QA 2026-12-19: once the bump was pushed off, the slot tile under it still drew no top of
+## its own, and the gap in the floor line showed where the slot is).
+var _peers: Array = []          ## [BlockVisual, Rect2 bled rest rect]
 
 
 func _ready() -> void:
@@ -82,12 +92,21 @@ static func link_stage(stage: Node2D) -> void:
 		v._ctx = []
 		for r in raw:
 			v._ctx.append(RectTerrain.bleed_rect(r, v._world, v._bleed))
+		v._peers = []
 		for j in pieces.size():
 			# Peers count only when they are seen at rest (a start-hidden pillar is not there yet).
 			if j != i and pieces[j].is_visible_in_tree():
-				v._ctx.append(RectTerrain.bleed_rect(rest[j], v._world, v._bleed))
+				v._peers.append([pieces[j], RectTerrain.bleed_rect(rest[j], v._world, v._bleed)])
 		v._linked = true
 		v._at_rest = true
+		v._base_z = v.z_index if not v._plug else v._base_z
+		var r_rest := rest[i]
+		v._plug = v._base_z < 1
+		for r in raw:
+			if r.intersection(r_rest).get_area() > 0.25:
+				v._plug = false
+				break
+		v._apply_z()
 		v.set_notify_transform(true)
 		v.queue_redraw()
 
@@ -131,7 +150,16 @@ func _notification(what: int) -> void:
 		var r := here.is_equal_approx(_rest)
 		if r != _at_rest:
 			_at_rest = r
+			_apply_z()
 			queue_redraw()
+			for pr: Array in _peers:
+				if is_instance_valid(pr[0]):
+					(pr[0] as BlockVisual).queue_redraw()
+
+
+func _apply_z() -> void:
+	if _plug:
+		z_index = 1 if _at_rest else _base_z
 
 
 func is_at_rest() -> bool:
@@ -191,9 +219,20 @@ func base_side() -> Vector2i:
 func _paint_as_terrain(target: Object) -> void:
 	var ci := Shift.new(target, -_rest)
 	var r := Rect2(rect.position + _rest, rect.size)       # rest rect, stage coords
-	var vr := RectTerrain.bleed_rect(r, _world, _bleed) if _at_rest or bleed_moving else r
+	var vr := RectTerrain.bleed_rect(r, _world, _bleed) if _at_rest else r
+	if not _at_rest and bleed_moving and is_instance_valid(_stage):
+		# A moved piece bleeds only past the room edges it still touches where it is now: the tail of a pillar that hung
+		# from above the room stayed up there as a false column after it dropped into its slot (020·4, owner's Manual
+		# QA 2026-12-19: Nib walked "through" it). Worked out where the piece is, drawn in rest coords.
+		var d := (_stage.global_transform.affine_inverse() * global_transform).origin - _rest
+		var cur := RectTerrain.bleed_rect(Rect2(r.position + d, r.size), _world, _bleed)
+		vr = Rect2(cur.position - d, cur.size)
 	var all: Array[Rect2] = [vr]
 	all.append_array(_ctx)
+	for pr: Array in _peers:
+		var pv: BlockVisual = pr[0]
+		if is_instance_valid(pv) and pv._at_rest and pv.is_visible_in_tree():
+			all.append(pr[1])
 	SunsetMint.draw_body(ci, vr, RectTerrain.body_min_y(r))
 	var whole: Array[Vector2] = [Vector2(vr.position.x, vr.end.x)]
 	if r.position.y > 0.5 and (top or _at_rest):

@@ -68,7 +68,7 @@ link); keep only `.gz` on the Mac and decompress one chunk at a time (Mac disk �
 | 017·3 | Pistons | D5 | 12.0 | 4–10 | 5.10 | 14 | 2 | 1 | 4 |
 | 017·4 | Three Bouncers | D5 | 18.0 | 5–12 | 6.15 | 12 | 4 | 1 | 4 |
 | 017·5 | Stepping Balls | D5 | 20.0 | 5–12 | 10.20 | – | 2 | 1 | 4 |
-| 018·1 | Two Plugs | D4 | 10.0 | 3–8 | 5.37 | – | 3 | 1 | 3 |
+| 018·1 | Two Plugs | D5 | 10.0 | 3–8 | 5.37 | – | 3 | 3 | 5 |
 | 018·2 | Push Back | D5 | 16.0 | 4–10 | 7.97 | 14 | 3 | 1 | 4 |
 | 018·3 | Loose Stairs | D5 | 24.0 | 6–14 | 11.77 | 8 | 3 | 1 | 3 |
 | 018·4 | Islands | D5 | 20.0 | 6–14 | 10.20 | 15 | 5 | 1 | 3 |
@@ -211,11 +211,11 @@ Why harder: In the reference the last hop may land anywhere on the far ledge; ou
 |---|---|---|---|
 | R1 | R17-5-1: five balls bounce over the gap on a 3.07 s clock, neighbours in opposite phase; their tops and sides are solid and carry Nib | A1, B1, A2, B2, A3 | RETAINED |
 | R2 | The gap has a floor of spikes; the open sides of the room kill | Floor, @stage.open_sides | RETAINED |
-| A1 | A17-5-1: the front 48 pt of the far ledge fall away under the last hop | Lip | ADDED |
+| A1 | A17-5-1: the front 48 pt of the far ledge fall away as soon as Nib lands on them | Lip | ADDED |
 
 #### 018·1 · Two Plugs
 
-Why harder: The reference lets Nib wait before the first pit; ours makes both stops short ones.
+Why harder: The reference lets Nib wait before the first pit and walk to the door; ours makes both stops short ones, crushes a half push under pillar 2 and opens the floor before the door.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
@@ -223,6 +223,8 @@ Why harder: The reference lets Nib wait before the first pit; ours makes both st
 | R2 | R18-1-2: pillar 2 and the second pit do the same | Foot2, Pit2 | RETAINED |
 | R3 | R18-1-3: the floor before pit 2 sinks onto teeth 0.1 s after Nib stops on it | Sink2, Sink2Teeth | RETAINED |
 | A1 | A18-1-1: the floor before pit 1 sinks too, a little later | Sink1, Sink1Teeth | ADDED |
+| A2 | A18-1-2: the top of pillar 2 comes down 0.55 s after its foot is first pushed; a Nib who lets go under it is crushed | Top2 | ADDED |
+| A3 | A18-1-3: the last floor tile before the door slides open when Nib's right edge is 40 pt before it | DoorPit | ADDED |
 
 #### 018·2 · Push Back
 
@@ -387,7 +389,7 @@ Why harder: The reference ends with a free walk; ours ends at a door whose niche
 | R2 | R20-4-2: the pillar can only be pushed left; over the gap it stops, then drops and plugs it | Pillar | RETAINED |
 | R3 | R20-4-3: the left floor flips at its far end: the way down | PanelL | RETAINED |
 | R4 | R20-4-4: in the lower corridor the floor under the plug slides away and the plug falls into the hole | Hatch, Pillar | RETAINED |
-| R5 | R20-4-5: the lower floor flips too if Nib is on it while the plug falls | PanelB | RETAINED |
+| R5 | R20-4-5: the lower floor flips too as the plug falls | PanelB | RETAINED |
 | A1 | A20-4-1: once the plug sits, the door's niche slams shut in 0.1 s on a 2.2 s cycle (open 0.8 s) and crushes a Nib under it | Niche | ADDED |
 
 #### 020·5 · The Bar
@@ -529,13 +531,15 @@ Solution: `dir r · to 316 · dir 0 · wait 20 · dir r · jump 20 · dir 0 · g
 
 #### 018·1 · Two Plugs
 
-Solution: `dir r · to 412 · dir 0 · wait 24 · dir r · jump 30 · grounded · to 843 · dir 0 · wait 18 · dir r · jump 30 · clear 120`
+Solution: `dir r · to 412 · dir 0 · wait 24 · dir r · jump 30 · grounded · to 843 · dir 0 · wait 18 · dir r · jump 30 · grounded · to 1010 · jump 30 · clear 120`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
 | keep pushing | Foot1 |
 | rest before the first hop | Foot1, Sink1 |
 | rest before the second hop | Foot2, Sink2 |
+| let go of the second foot early | Foot2, Top2 |
+| walk to the door | DoorPit |
 
 #### 018·2 · Push Back
 
@@ -695,7 +699,7 @@ Solution: `dir r · to 160 · dir 0 · wait 252 · jump 30 · grounded · wait 2
 <!-- generated:begin evidence -->
 Test run: `tests/output/scope_batch.json` · 2026-12-19T13:39:47 · Godot 4.7.2-stable (official) · 515 tests · 15809 checks · 0 failed · 1 skipped · 501.9 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 25/25 stages cleared first try, 0 time stretch, avg FPS 58.4–59.7 (device_play_1-20.json, device_play_16_s5-5.json)
+Device replay (state-based, `qa_app.py play`): 25/25 stages cleared first try, 0 time stretch, avg FPS 57.7–59.7 (device_play_1-20.json, device_play_16_s5-5.json, device_play_17_s2-2.json, device_play_18_s2-2.json, device_play_20_s4-4.json)
 
 Validator: 0 errors · 0 warnings · 7 info (report-only)
 

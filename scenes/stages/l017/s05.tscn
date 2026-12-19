@@ -89,9 +89,8 @@ script = ExtResource("5")
 block_rect = Rect2(960, 240, 48, 480)
 stone = false
 behind_terrain = false
-trigger_rect = Rect2(925, 0, 8, 230)
-zone_require = 2
-zone_dir = 1
+trigger_rect = Rect2(960, 208, 48, 32)
+zone_require = 4
 steps = Array[Dictionary]([{
 "to": Vector2(0, 600),
 "time": 0.35,

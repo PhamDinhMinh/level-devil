@@ -55,8 +55,9 @@ def sink(name, x, w, foot, delay, zone):
     ]
 
 
-S1_SOLUTION = ["dir r", "to 412", "dir 0", "wait 24", "dir r", "jump 30", "grounded", "to 843", "dir 0", "wait 18", "dir r",
-               "jump 30", "clear 120"]
+S1_TWO = ["dir r", "to 412", "dir 0", "wait 24", "dir r", "jump 30", "grounded", "to 843", "dir 0", "wait 18", "dir r",
+          "jump 30", "grounded"]
+S1_SOLUTION = S1_TWO + ["to 1010", "jump 30", "clear 120"]
 
 # ---- 018·2 Push Back: slab y 336, a bump, a chasm 960–1104, a pillar y 288 ----------------------------------------
 S2_F, S2_H, S2_LOW = 336.0, 240.0, 36.0
@@ -114,18 +115,24 @@ def d(**kw):
 STAGES = [
     {
         "spawn": v(96, S1_F), "kill_y": KILL_Y, "props": ref_props(S1_F),
-        "solids": walls() + [r(192, 240, 96, 48), r(720, 240, 96, 48), ground(48, 288, S1_F), r(336, 384, 96, 336),
+        "solids": walls() + [r(192, 240, 96, 48), ground(48, 288, S1_F), r(336, 384, 96, 336),
                              r(432, 384, 144, 336), ground(576, 192, S1_F), r(768, 384, 96, 336), r(864, 384, 144, 336),
-                             ground(1008, 240, S1_F)],
+                             ground(1008, 72, S1_F), ground(1128, 120, S1_F)],
         "nodes": [
             push("Foot1", r(192, 288, 96, 48), push_dir=1, fall_slide=RUN, slide_decel=2700.0),
             push("Foot2", r(720, 288, 96, 48), push_dir=1, fall_slide=RUN, slide_decel=2700.0),
             spikes_up("Pit1", 432, 384, 6), spikes_up("Pit2", 864, 384, 6),
             *sink("Sink1", 336, 96, "Foot1", 0.35, r(336, 280, 96, 56)),
             *sink("Sink2", 768, 96, "Foot2", 0.1, r(768, 280, 96, 56)),
+            # A18-1-2: the top of pillar 2 looks like the top of pillar 1, but it comes down 0.55 s after the first push
+            block("Top2", r(720, 240, 96, 48), behind_terrain=False, fire_with=Path("../Foot2"), chain_delay=0.55,
+                  steps=[{"to": v(0, 48), "time": 0.12}]),
+            # A18-1-3: the last floor tile before the door slides open when Nib's right edge is 40 pt before it
+            block("DoorPit", r(1080, S1_F, 48, 384), trigger_rect=r(1040, 48, 8, 288),
+                  steps=[{"to": v(0, 0), "size": v(4, 384), "time": 0.13, "hide": True}]),
             ("exit", "Exit", {"position": v(1176, S1_F)}),
         ],
-        "def": d(difficulty=4, mechanic="push_block", solution=S1_SOLUTION, par=10.0, deaths=(3, 8),
+        "def": d(difficulty=5, mechanic="push_block", solution=S1_SOLUTION, par=10.0, deaths=(3, 8),
                  goal="Push the foot of each pillar into its pit, let go in time, and never rest before the hop.",
                  tags=["push", "spikes", "drop", "timing"]),
         "name": "Two Plugs",
@@ -136,15 +143,25 @@ STAGES = [
             ("R3", "R18-1-3: the floor before pit 2 sinks onto teeth 0.1 s after Nib stops on it", ["Sink2", "Sink2Teeth"],
              "RETAINED"),
             ("A1", "A18-1-1: the floor before pit 1 sinks too, a little later", ["Sink1", "Sink1Teeth"], "ADDED"),
+            ("A2", "A18-1-2: the top of pillar 2 comes down 0.55 s after its foot is first pushed; a Nib who lets go under it "
+                   "is crushed", ["Top2"], "ADDED"),
+            ("A3", "A18-1-3: the last floor tile before the door slides open when Nib's right edge is 40 pt before it",
+             ["DoorPit"], "ADDED"),
         ],
         "wrong": [
             ("keep pushing", ["dir r", "wait 120"], ["Foot1"]),
             ("rest before the first hop", ["dir r", "to 424", "dir 0", "wait 160"], ["Foot1", "Sink1"]),
             ("rest before the second hop", S1_SOLUTION[:7] + ["to 850", "dir 0", "wait 120"], ["Foot2", "Sink2"]),
+            ("let go of the second foot early", S1_SOLUTION[:7] + ["to 760", "dir 0", "wait 60"], ["Foot2", "Top2"]),
+            ("walk to the door", S1_TWO + ["dir r", "wait 120"], ["DoorPit"]),
         ],
-        "why": "The reference lets Nib wait before the first pit; ours makes both stops short ones.",
+        "why": "The reference lets Nib wait before the first pit and walk to the door; ours makes both stops short ones, "
+               "crushes a half push under pillar 2 and opens the floor before the door.",
         "decisions": ["The sinking floor goes down at 43 pt/s onto teeth (video re-check, batch04_unknown_triage.md row 26)",
-                      "UNKNOWN: pushing a foot to the left → not possible here (push_dir 1)"],
+                      "UNKNOWN: pushing a foot to the left → not possible here (push_dir 1)",
+                      "Owner's Manual QA (2026-12-19): too easy, no trap felt. Two added beats: the top of pillar 2 (looks like "
+                      "pillar 1's fixed top) falls on a Nib who lets go under it, and the door's floor opens, so the last "
+                      "lesson is a jump, not a stop. Tier D4 → D5"],
     },
     {
         "spawn": v(96, S2_F), "kill_y": KILL_Y, "props": ref_props(S2_F),

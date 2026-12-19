@@ -200,8 +200,8 @@ STAGES = [
             trap("Pillar", "push_block", {"block_rect": r(768, -47, 48, 287), "push_dir": -1, "floats": True, "slot_x": 625.0, "slot_wait": 0.3,
                  "slot_offset": v(0, 287), "slot_time": 0.33, "size_with": Path("../Hatch"), "size_delay": 0.5, "sink_speed": 576.0, "sink_depth": 288.0}),
             block("Hatch", r(625, S4_L, 48, 43), behind_terrain=True, trigger_rect=r(240, 300, 8, 228), steps=[{"to": v(48, 0), "speed": 105.0, "hide": True}]),
-            turn("PanelB", r(288, S4_L, 337, 43), [{"hold": 0, "within": 0.5, "angle": -180.0, "time": 0.47, "solid": False, "snap": True}],
-                 fire_with=Path("../Hatch"), chain_delay=0.5, hold_triggers=[r(288, S4_L - 30, 337, 30)]),
+            turn("PanelB", r(288, S4_L, 337, 43), [{"angle": -180.0, "time": 0.47, "solid": False, "snap": True}],
+                 fire_with=Path("../Hatch"), chain_delay=0.5),
             block("Niche", r(673, 436, 88, 46), crush=True, loop=True, fire_with=Path("../Hatch"), chain_delay=1.05,
                   steps=[{"to": v(0, 46), "time": 0.1, "transient": True}, {"to": v(0, 0), "wait": 1.0, "time": 0.3}, {"to": v(0, 0), "time": 0.8}]),
         ],
@@ -218,7 +218,7 @@ STAGES = [
             ("R3", "R20-4-3: the left floor flips at its far end: the way down", ["PanelL"], "RETAINED"),
             ("R4", "R20-4-4: in the lower corridor the floor under the plug slides away and the plug falls into the hole",
              ["Hatch", "Pillar"], "RETAINED"),
-            ("R5", "R20-4-5: the lower floor flips too if Nib is on it while the plug falls", ["PanelB"], "RETAINED"),
+            ("R5", "R20-4-5: the lower floor flips too as the plug falls", ["PanelB"], "RETAINED"),
             ("A1", "A20-4-1: once the plug sits, the door's niche slams shut in 0.1 s on a 2.2 s cycle (open 0.8 s) and crushes a Nib under it", ["Niche"], "ADDED"),
         ],
         "wrong": [
@@ -229,7 +229,12 @@ STAGES = [
         "why": "The reference ends with a free walk; ours ends at a door whose niche slams shut on a Nib who walks in late.",
         "decisions": ["The reference nubs at the flip places are left out: they would show the trigger points of three traps",
                       "Owner P3 (2026-12-19): D5 kept, the niche closes faster instead. Was: closes in 0.3 s on a 3.2 s cycle, 40 pt deep, only pushes (no stop or arrival ever died). Now: 88 pt deep with the door at its far end, closes in 0.1 s, open 0.8 s of 2.2 s, crushes. Walking in during the last ≈ 20 f of the open phase dies; a Nib who reaches a closed niche is stopped and walks in when it opens. Safe entry ≈ 33 f per cycle. It is seen cycling from the whole lower corridor: a wait, not a guess",
-                      "UNKNOWN: the lower flip → only under a Nib who is on it in the 0.5 s the plug falls"],
+                      "UNKNOWN: the lower flip → it always flips 0.5 s after the hatch opens; a Nib on it falls. Was: only "
+                      "under a Nib on it in those 0.5 s, so a player who stopped in time never saw it turn (owner's Manual QA "
+                      "2026-12-19: \"no rotation down there\")",
+                      "Owner's Manual QA (2026-12-19): Nib seemed to walk through the pillar once it had dropped into its slot. "
+                      "Collision was right; the drawn tail of the pillar (it hangs from above the room) stayed up as a false "
+                      "column. Fixed in BlockVisual for every moved terrain piece (bleed from where it is now)"],
     },
     {
         "spawn": v(121, 540), "kill_y": KILL_Y, "props": dict(ref_props(540.0), open_sides=True, air_keeps_platform_speed=False),

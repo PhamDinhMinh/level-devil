@@ -110,8 +110,7 @@ The 45 deaths of Level 016 do not measure 016·5: from the second try it could n
 
 ## 6. Open after this run
 
-- Play by hand on the OPPO (checklist §3), owner. Ten stages to judge first: §7.
-- Pencil board 71: cards 018·3 and 020·4 and their PNGs (§2).
+- Play by hand on the OPPO (checklist §3), owner. Ten stages to judge first: §7; re-check list after the second round: §8.6.
 - G14, the final tiers (D6), the closeout; then the merge on the owner's word.
 
 ## 7. The ten stages to judge first by hand
@@ -132,3 +131,55 @@ No routes or answers are given here on purpose.
 | 10 | 020·5 The Bar | As the end of World 01: is one clear worth the retries? |
 
 Spare, if there is time: 019·1 Filler (reference timing, D4?).
+
+## 8. Owner's Manual QA, round 2 (2026-12-19 afternoon): six items and the batch review
+
+The owner played 20 of the 25 stages (the QA save shows Level 020 at 4 / 5; the save cannot tell which five are
+unplayed, so none is marked as played here). Deaths in the save: L16 45 · L17 18 · L18 14 · L19 37 · L20 19.
+Backup of the save: `~/qaplay-runs/batch04_manual_qa/owner_qa_save_2026-12-19.json` (local only).
+
+### 8.1 The six items
+
+| # | Owner saw | Cause found (measured, not guessed) | Fix | Regression |
+|---|---|---|---|---|
+| 1 | "016·5": the top rim of a ball has another colour and says "you can stand here" | 016·5 has no ball; the only balls of the batch are Level 017 (017·5 is the stepping-ball stage). `BallArt` drew a light cap arc on every ball | Cap removed from `traps/ball_body.gd` (every ball: edge + body only); the Pencil renderer draws the same | Cards 017·1–5 redrawn |
+| 2 | "017·2": pushing an object shows where the pit is | 017·2 has no push and no pit (clean at rest on the phone). The described bug is **018·2**: once the bump was pushed into the slot, the floor line over the slot was missing, because a terrain piece kept treating a moved neighbour as if it were still at rest | `core/stage/block_visual.gd`: neighbours ("peers") join the terrain outline only while they are at rest and visible, and every neighbour is redrawn when a piece leaves or comes back to rest | suite 33 `test_slot_of_018_2_keeps_the_floor_line_once_the_bump_is_gone` (fails on the old code) |
+| 3 | 017·5: a piece moves before Nib touches it | The lip had an airborne zone 35 pt before it (`r(925,0,8,230)`): it fell while Nib was still in the air | Lip now fires only when Nib **lands** on it (`trigger_rect` on its top, `zone_require="landed"`); A1 text changed. Solution still clears (613 f) | suite 33 `test_lip_of_017_5_moves_only_when_touched`: Nib stands next to it, jumps beside it, walks back: it must not move; it fails on the old spec (moved at frame 556) |
+| 4 | 018·1 too easy | Only two short stops, no beat after pillar 2 | Reference traps kept (R1–R3, A1). **Added** A2: the top of pillar 2 (looks like pillar 1's fixed top) comes down 0.55 s after its foot is first pushed, so a Nib who lets go under it is crushed; A3: the last floor tile before the door slides open when Nib's right edge is 40 pt before it. Tier D4 → D5 | Measured: door-pit take-off works from x 1005 to ≈ 1068 (≈ 15 frames, no pixel jump); foot 2 must be pushed past x 830 (790 / 810 / 820 crush). New wrong routes "let go of the second foot early", "walk to the door" die (suite 19); bot clear 322 f |
+| 5 | 019·5 shows a trap | Phone screenshot at rest (before: `~/qaplay-runs/batch04_oppo_2026-12-19/rest/19-5.png`): (a) the outlines of the two niche holes (NicheL x 674–720, y 142–240; NicheR 864–913, 191–288) were visible, because the plug pieces were drawn under the terrain (z 0); (b) a 1 px dark column of wall-teeth tips showed at the wall face (TeethL) | (a) `block_visual.gd`: a piece that plugs a hole in the terrain (its rest rect overlaps no solid) is drawn over the terrain while at rest, under it when moving; (b) `traps/hidden_spikes.gd`: wall teeth wait 2 pt deeper (`WALL_HIDE_MARGIN`); picture only, the bite still comes on its timer | suite 33 `test_closed_niches_and_waiting_wall_teeth_do_not_show` (Level 001–020; fails on the old code: z 0 for 008·1 Lid, 012·2 Pillar, 012·4 P4Top, teeth flush in 009·5, 012·2) |
+| 6 | 020·4: once the first column is pushed Nib walks "through" it, and the panels below do not turn | Reproduced headless: the moved Pillar was **drawn** from y 0 to 363 but **collided** only at 76–363: the at-rest bleed (the piece's picture stretched to the room top) stayed when it moved, so a false column was drawn where nothing is. The panels: PanelB flipped only if Nib was still standing on it (hold condition), so a Nib who had stepped off saw no turn | Engine: a moving piece is drawn bled **from where it is now** (`_paint_as_terrain`), so picture = collision. Spec: PanelB always flips with the Hatch (0.5 s later) | suite 33 `test_moved_terrain_piece_is_drawn_where_it_collides` (Level 016–020, every 6th frame of each solution: picture ⊆ collision + 6 pt; fails on the old code at 020·4 Pillar and 019·2 Piece1, 17 pt too long); bot clear 669 f |
+
+### 8.2 Batch review for the same classes
+
+- **Picture ≠ collision** (item 6): checked by the new test on every stage of Level 016–020 on the solution runs;
+  only 020·4 Pillar and 019·2 Piece1 were off, both fixed by the engine change.
+- **Hidden piece shows at rest** (items 2, 5): the niche / wall-teeth test covers Level 001–020.
+- **Moves before contact** (item 3): every air / proximity trigger of the batch listed:
+  016·2 Pusher2, Gap (reference R16-2-2: they fire as Nib passes, intended); 018·2 Chaser (`zone_dir`, reference);
+  019·3 Col2–4 and Edge (reference R19-3-1…5: the column rises when Nib is in the air over the gap, that *is* the
+  trap); **020·2 Lip** (added A20-2-1: the first 32 pt of the ledge slide away as Nib jumps off plank 3, i.e. while he
+  is in the air). 020·2 Lip is the same pattern as the old 017·5 lip, but here it is the whole point of the beat
+  (a reachable landing that is gone when you arrive); it is kept and listed for the owner (§8.6).
+- **Restart state** (016·5 earlier today): covered by the suite 33 control-rule test.
+
+### 8.3 Level 001–015 (frozen)
+
+Gameplay unchanged (`build_batch01.py 1-20 --check` clean, frozen solution and wrong-route tests green). The two
+engine picture fixes change only how some pieces look **at rest**, now as they should:
+008·1 Lid, 012·2 Pillar, 012·4 P4Top (plugs drawn over the terrain, no hole outline) and the wall teeth of 009·5,
+012·2 and Level 014 (2 pt deeper inside the wall). Owner's word needed only to keep the old pictures.
+
+### 8.4 Spec, data, Pencil
+
+- Specs `l017.py`, `l018.py`, `l020.py` changed; scenes / `.tres` / QA JSON regenerated, `build_batch01.py 1-20
+  --check` clean; `docs/BATCH_04.md` generated sections regenerated.
+- Pencil board 71: **all 25 cards re-placed** from the regenerated `design/specs/l016–l020.pencil.js` (also 018·3 and
+  020·4 from this morning), 25 Design Gate PNGs re-exported at scale 1 from Pencil; `.pen` written to disk by Pencil
+  and checked (valid JSON, the 25 new card ids present).
+
+### 8.5 Tests
+
+- suite 33 (Batch 04 robustness) 13 / 13 on the new code; the new tests fail on the old code (checked by reverting).
+- suite 30: `test_hidden_wall_spikes_wait_inside_the_wall` now expects the 2 pt margin.
+- Full `qa_scope.py batch`: see §8.7.
+

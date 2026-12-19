@@ -83,9 +83,10 @@ class BallArt extends Node2D:
 	var r := 48.0
 
 	func _draw() -> void:
+		# One body colour inside the terrain edge, as the reference's plain balls. No light cap on top (owner's
+		# Manual QA 2026-12-19): the walkable-surface colour told the player at a glance that a ball can be stood on.
 		draw_circle(Vector2.ZERO, r, SunsetMint.EDGE)
 		draw_circle(Vector2.ZERO, r - 3.0, SunsetMint.BODY)
-		draw_arc(Vector2.ZERO, r - 3.0, -PI * 0.8, -PI * 0.2, 32, SunsetMint.SURFACE, 6.0)
 
 
 func _build() -> void:

@@ -261,8 +261,8 @@ STAGES = [
             spikes_up("Floor", 336, 622, 26),
             stepper("A1", 421, 0.5), stepper("B1", 541, 0.0), stepper("A2", 661, 0.5), stepper("B2", 781, 0.0),
             stepper("A3", 901, 0.5),
-            block("Lip", r(960, S5_L, 48, 480), behind_terrain=False, trigger_rect=r(925, 0, 8, 230), zone_require="airborne",
-                  zone_dir=1, steps=[{"to": v(0, 600), "time": 0.35, "hide": True, "transient": True}]),
+            block("Lip", r(960, S5_L, 48, 480), behind_terrain=False, trigger_rect=r(960, S5_L - 32, 48, 32), zone_require="landed",
+                  steps=[{"to": v(0, 600), "time": 0.35, "hide": True, "transient": True}]),
             ("exit", "Exit", {"position": v(1080, S5_L)}),
         ],
         "def": {
@@ -278,7 +278,7 @@ STAGES = [
             ("R1", "R17-5-1: five balls bounce over the gap on a 3.07 s clock, neighbours in opposite phase; their tops and "
                    "sides are solid and carry Nib", ["A1", "B1", "A2", "B2", "A3"], "RETAINED"),
             ("R2", "The gap has a floor of spikes; the open sides of the room kill", ["Floor", "@stage.open_sides"], "RETAINED"),
-            ("A1", "A17-5-1: the front 48 pt of the far ledge fall away under the last hop", ["Lip"], "ADDED"),
+            ("A1", "A17-5-1: the front 48 pt of the far ledge fall away as soon as Nib lands on them", ["Lip"], "ADDED"),
         ],
         "wrong": [
             ("walk off the ledge", ["dir r", "wait 200"], []),
@@ -290,6 +290,8 @@ STAGES = [
         "decisions": [
             "A jump press counts all the way up on a rising ball (Player.hold_footing): the engine's floor snap loses a ball "
             "that rises faster than it, and the press would be lost",
+            "Owner's Manual QA (2026-12-19): the lip moved before Nib touched it (it fired on a Nib in the air passing "
+            "x 925). It now fires only on a landing on its own top, so a full hop that lands past it never sees it move",
             "UNKNOWN: the screen edges → they kill, as in 016·5; a ball that rises into Nib lifts him, it does not kill",
         ],
     },

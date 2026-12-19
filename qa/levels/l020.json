@@ -513,7 +513,7 @@
     },
     {
      "id": "R5",
-     "reference": "R20-4-5: the lower floor flips too if Nib is on it while the plug falls",
+     "reference": "R20-4-5: the lower floor flips too as the plug falls",
      "nodes": [
       "PanelB"
      ],

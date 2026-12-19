@@ -230,6 +230,170 @@ func test_restart_resets_nib_controls_after_every_control_rule_fired() -> void:
 	metric("rules", rules)
 
 
+## Owner's Manual QA (2026-12-19). Each test plays the moment the owner saw, not only the bot's clear.
+
+## 020·4: the pillar that hangs from above the room drops into its slot; its drawn tail stayed up as a false column, so
+## Nib seemed to walk through it. Every moved terrain piece of Level 016–020, at every 6th frame of its solution, is
+## drawn inside its collision box (room edges it still touches excepted).
+func test_moved_terrain_piece_is_drawn_where_it_collides() -> void:
+	runner.timeout_frames = maxi(runner.timeout_frames, 60 * 60 * 30)
+	var room := Rect2(0, 0, 1296, 720)
+	var looked := 0
+	for lv in range(16, 21):
+		if not runner.filter.level_ok(lv):
+			continue
+		for sd: StageDef in WorldRegistry.level_def(lv).stages:
+			var s: Stage = (load(sd.scene) as PackedScene).instantiate()
+			world.add_child(s)
+			await frames(2)
+			s.restart()
+			await frames(2)
+			var bot := CutBot.new(get_tree(), s)
+			var cleared := [false]
+			s.cleared.connect(func(_s: Stage) -> void: cleared[0] = true)
+			bot.run(QaSpec.solution(sd))
+			var bad := ""
+			for k in 2400:
+				if cleared[0] or bad != "":
+					break
+				await frames(1)
+				if k % 6 != 0:
+					continue
+				for v: BlockVisual in s.find_children("*", "BlockVisual", true, false):
+					if not v.is_visible_in_tree() or v.is_at_rest() or v.nub or v.stone or v.rotation != 0.0 \
+							or v.get_parent() is Node2D and (v.get_parent() as Node2D).global_rotation != 0.0:
+						continue
+					var rec := DrawRecorder.new()
+					v.paint(rec)
+					if rec.ops.is_empty():
+						continue
+					var box: Rect2 = rec.ops[0][0]
+					for op: Array in rec.ops:
+						box = box.merge(op[0])
+					var drawn := (v.global_transform * box).intersection(room)
+					var hit := (v.global_transform * v.rect).intersection(room).grow(6.0)
+					looked += 1
+					if drawn.has_area() and not hit.encloses(drawn):
+						bad = "frame %d %s: drawn %s, collides %s" % [k, s.get_path_to(v), drawn, hit.grow(-6.0)]
+						break
+			bot.stop()
+			release_all()
+			check(bad == "", "%s: moved pieces are drawn where they collide" % sd.id, bad)
+			s.queue_free()
+			await frames(2)
+	metric("pieces looked at", looked)
+
+
+## 018·2: the bump sits on a hidden slot tile. Once the bump was pushed off, the tile still drew no top of its own and
+## the gap in the floor line showed where the slot is. After the push, the tile at rest draws the floor's mint top.
+func test_slot_of_018_2_keeps_the_floor_line_once_the_bump_is_gone() -> void:
+	if not runner.filter.level_ok(18):
+		return
+	var sd: StageDef = WorldRegistry.level_def(18).stages[1]
+	var s: Stage = (load(sd.scene) as PackedScene).instantiate()
+	world.add_child(s)
+	await frames(2)
+	s.restart()
+	await frames(2)
+	var slot_vis: BlockVisual = s.get_node("Slot").find_children("*", "BlockVisual", true, false)[0]
+	var bump_vis: BlockVisual = s.get_node("Bump").find_children("*", "BlockVisual", true, false)[0]
+	var top := (slot_vis.global_transform * slot_vis.rect).position.y
+	hold_dir(1)
+	for k in 200:
+		await frames(1)
+		if not bump_vis.is_at_rest() and (bump_vis.global_transform * bump_vis.rect).position.x > 432.0:
+			break
+	hold_dir(0)
+	release_all()
+	await frames(1)
+	check(slot_vis.is_at_rest(), "018·2: the slot tile is still at rest")
+	check(not bump_vis.is_at_rest(), "018·2: the bump has been pushed off")
+	var rec := DrawRecorder.new()
+	slot_vis.paint(rec)
+	var mint := rec.ops.filter(func(op: Array) -> bool:
+		var g: Rect2 = slot_vis.global_transform * (op[0] as Rect2)
+		return (op[1] as Color).is_equal_approx(SunsetMint.SURFACE) and absf(g.position.y - top) < 1.0 and g.size.x >= 47.0)
+	check(not mint.is_empty(), "018·2: the slot tile draws its own mint top once the bump is gone", rec.ops.size())
+	s.queue_free()
+	await frames(2)
+
+
+## 017·5: the far ledge's lip moved before Nib touched it (it fired on a Nib in the air). The clear lands past it and
+## never touches it, so the lip must not move at all.
+func test_lip_of_017_5_moves_only_when_touched() -> void:
+	if not runner.filter.level_ok(17):
+		return
+	var sd: StageDef = WorldRegistry.level_def(17).stages[4]
+	var s: Stage = (load(sd.scene) as PackedScene).instantiate()
+	world.add_child(s)
+	await frames(2)
+	s.restart()
+	await frames(2)
+	var lip: TrapBase = s.get_node("Lip")
+	var cleared := [false]
+	s.cleared.connect(func(_s: Stage) -> void: cleared[0] = true)
+	var bot := CutBot.new(get_tree(), s)
+	bot.run(QaSpec.solution(sd))
+	var moved := -1
+	for k in 1200:
+		if cleared[0]:
+			break
+		await frames(1)
+		if moved < 0 and lip.state != TrapBase.State.BEFORE:
+			moved = k
+	bot.stop()
+	release_all()
+	check(cleared[0], "017·5 clears with the full last hop")
+	eq(moved, -1, "017·5: the lip never moves under a hop that lands past it")
+	s.queue_free()
+	await frames(2)
+
+
+## 019·5: at rest the closed niches showed the hole's top and underside edges, and three 1 px tips of the wall teeth
+## showed. Every stage of Level 001–020 at rest: a terrain-look piece that plugs a hole of the terrain is drawn level
+## with it (so its covers hide the hole's edges), and every waiting wall tooth stays at least 1 pt inside its wall.
+func test_closed_niches_and_waiting_wall_teeth_do_not_show() -> void:
+	var plugs := 0
+	var teeth := 0
+	for lv in range(1, 21):
+		if not runner.filter.level_ok(lv):
+			continue
+		for sd: StageDef in WorldRegistry.level_def(lv).stages:
+			var s: Stage = (load(sd.scene) as PackedScene).instantiate()
+			world.add_child(s)
+			await frames(3)
+			var solid: Array[Rect2] = []
+			for t: RectTerrain in s.find_children("*", "RectTerrain", true, false):
+				for r in t.solids:
+					solid.append(t.global_transform * r)
+			for v: BlockVisual in s.find_children("*", "BlockVisual", true, false):
+				if v.nub or v.stone or not v.is_visible_in_tree() or not v.is_at_rest():
+					continue
+				var g := v.global_transform * v.rect
+				if solid.any(func(r: Rect2) -> bool: return r.intersection(g).get_area() > 0.25):
+					continue
+				var edge := solid.any(func(r: Rect2) -> bool:
+					return r.position.x < g.end.x and r.end.x > g.position.x and \
+						((r.position.y > g.position.y + 0.5 and r.position.y <= g.end.y + 0.5) or \
+						(r.end.y >= g.position.y - 0.5 and r.end.y < g.end.y - 0.5)))
+				if edge:
+					plugs += 1
+					check(v.z_index >= 1, "%s %s: a closed niche is drawn level with the terrain" % [sd.id, s.get_path_to(v)], v.z_index)
+			for h: HiddenSpikes in s.find_children("*", "HiddenSpikes", true, false):
+				if h.wall_dir == 0 or h.is_raised():
+					continue
+				for sp: Sprite2D in h.find_children("*", "Sprite2D", true, false):
+					var g := sp.global_transform * sp.get_rect()
+					var face := (h.global_transform * h.spikes_pos).x
+					var out := g.end.x - face if h.wall_dir > 0 else face - g.position.x
+					teeth += 1
+					check(out <= -1.0, "%s %s: a waiting wall tooth stays 1 pt inside the wall" % [sd.id, h.name], out)
+			s.queue_free()
+			await frames(2)
+	metric("plugs", plugs)
+	metric("wall teeth", teeth)
+
+
 ## ---- Fixtures: the turning box, the ball and the block by themselves -----------------------------------------------
 
 func _room(traps: Array, spawn := Vector2(63, 600), solids: Array[Rect2] = FLOOR) -> Stage:

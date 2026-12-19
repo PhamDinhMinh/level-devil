@@ -401,28 +401,6 @@
    "base": {
     "terrain": [
      {
-      "x": 1155.0,
-      "y": 480.0,
-      "w": 32.0,
-      "h": 46.0,
-      "top": true,
-      "bot": false,
-      "n": "Lip",
-      "k": "tef43982",
-      "ts": [
-       [
-        1155.0,
-        1187.0
-       ]
-      ],
-      "bs": [
-       [
-        1155.0,
-        1187.0
-       ]
-      ]
-     },
-     {
       "x": 0.0,
       "y": 480.0,
       "w": 149.0,
@@ -541,6 +519,28 @@
        [
         820.0,
         1155.0
+       ]
+      ]
+     },
+     {
+      "x": 1155.0,
+      "y": 480.0,
+      "w": 32.0,
+      "h": 46.0,
+      "top": true,
+      "bot": false,
+      "n": "Lip",
+      "k": "tef43982",
+      "ts": [
+       [
+        1155.0,
+        1187.0
+       ]
+      ],
+      "bs": [
+       [
+        1155.0,
+        1187.0
        ]
       ]
      }
@@ -1198,32 +1198,10 @@
    "id": "020·4",
    "title": "The Plug",
    "tier": "D5",
-   "line": "R1 the right floor flips when Nib reaches its far end · R2 the pillar can only be pushed left; over the gap it stops, then drops and plugs it · R3 the left floor flips at its far end: the way down · R4 in the lower corridor the floor under the plug slides away and the plug falls into the hole · R5 the lower floor flips too if Nib is on it while the plug falls · A1 once the plug sits, the door's niche slams shut in 0.1 s on a 2.2 s cycle (open 0.8 s) and crushes a Nib under it",
+   "line": "R1 the right floor flips when Nib reaches its far end · R2 the pillar can only be pushed left; over the gap it stops, then drops and plugs it · R3 the left floor flips at its far end: the way down · R4 in the lower corridor the floor under the plug slides away and the plug falls into the hole · R5 the lower floor flips too as the plug falls · A1 once the plug sits, the door's niche slams shut in 0.1 s on a 2.2 s cycle (open 0.8 s) and crushes a Nib under it",
    "stage": 4,
    "base": {
     "terrain": [
-     {
-      "x": 625.0,
-      "y": 528.0,
-      "w": 48.0,
-      "h": 43.0,
-      "top": true,
-      "bot": false,
-      "n": "Hatch",
-      "k": "te1a20e9",
-      "ts": [
-       [
-        625.0,
-        673.0
-       ]
-      ],
-      "bs": [
-       [
-        625.0,
-        673.0
-       ]
-      ]
-     },
      {
       "x": 673.0,
       "y": 436.0,
@@ -1424,6 +1402,28 @@
       "k": "te06a6cf",
       "ts": [],
       "bs": []
+     },
+     {
+      "x": 625.0,
+      "y": 528.0,
+      "w": 48.0,
+      "h": 43.0,
+      "top": true,
+      "bot": false,
+      "n": "Hatch",
+      "k": "te1a20e9",
+      "ts": [
+       [
+        625.0,
+        673.0
+       ]
+      ],
+      "bs": [
+       [
+        625.0,
+        673.0
+       ]
+      ]
      },
      {
       "x": 288.0,
@@ -1679,13 +1679,6 @@
       "w": 8.0,
       "h": 228.0,
       "t": "R4 Hatch"
-     },
-     {
-      "x": 288.0,
-      "y": 498.0,
-      "w": 337.0,
-      "h": 30.0,
-      "t": "R5 PanelB"
      }
     ],
     "sol": [
@@ -1703,6 +1696,11 @@
       "t": "R2 Pillar"
      },
      {
+      "x": 288.0,
+      "y": 494.0,
+      "t": "R5 PanelB"
+     },
+     {
       "x": 673.0,
       "y": 402.0,
       "t": "A1 Niche"
@@ -1715,7 +1713,7 @@
     "R2 RETAINED · R20-4-2: the pillar can only be pushed left; over the gap it stops, then drops and plugs it → Pillar",
     "R3 RETAINED · R20-4-3: the left floor flips at its far end: the way down → PanelL",
     "R4 RETAINED · R20-4-4: in the lower corridor the floor under the plug slides away and the plug falls into the hole → Hatch, Pillar",
-    "R5 RETAINED · R20-4-5: the lower floor flips too if Nib is on it while the plug falls → PanelB",
+    "R5 RETAINED · R20-4-5: the lower floor flips too as the plug falls → PanelB",
     "A1 ADDED · A20-4-1: once the plug sits, the door's niche slams shut in 0.1 s on a 2.2 s cycle (open 0.8 s) and crushes a Nib under it → Niche",
     "Fires on the solution run: R2/R4 Pillar 1.00 s → R3 PanelL 4.60 s → R4 Hatch 5.92 s → R5 PanelB 6.42 s → A1 Niche 6.95 s",
     "Par 20 s · bot clear 11.15 s · deaths expected 5–12 · tier D5",
@@ -1724,7 +1722,8 @@
     "Wrong (must die, suite 19): run straight into the door",
     "Decision: The reference nubs at the flip places are left out: they would show the trigger points of three traps",
     "Decision: Owner P3 (2026-12-19): D5 kept, the niche closes faster instead. Was: closes in 0.3 s on a 3.2 s cycle, 40 pt deep, only pushes (no stop or arrival ever died). Now: 88 pt deep with the door at its far end, closes in 0.1 s, open 0.8 s of 2.2 s, crushes. Walking in during the last ≈ 20 f of the open phase dies; a Nib who reaches a closed niche is stopped and walks in when it opens. Safe entry ≈ 33 f per cycle. It is seen cycling from the whole lower corridor: a wait, not a guess",
-    "Decision: UNKNOWN: the lower flip → only under a Nib who is on it in the 0.5 s the plug falls",
+    "Decision: UNKNOWN: the lower flip → it always flips 0.5 s after the hatch opens; a Nib on it falls. Was: only under a Nib on it in those 0.5 s, so a player who stopped in time never saw it turn (owner's Manual QA 2026-12-19: \"no rotation down there\")",
+    "Decision: Owner's Manual QA (2026-12-19): Nib seemed to walk through the pillar once it had dropped into its slot. Collision was right; the drawn tail of the pillar (it hangs from above the room) stayed up as a false column. Fixed in BlockVisual for every moved terrain piece (bleed from where it is now)",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l020.py: edit the spec (or its \"views\"), never this card."
    ]
   },

@@ -833,7 +833,7 @@ func test_hidden_wall_spikes_wait_inside_the_wall() -> void:
 	h.up_time = -1.0
 	var solids: Array[Rect2] = [Rect2(0, 288, 1296, 96), Rect2(0, 0, 48, 288)]
 	var s := await _stage([h], solids, Vector2(200, 288))
-	eq(h.holder.position, Vector2(-12, 0), "lowered inside the left wall")
+	eq(h.holder.position, Vector2(-12 - HiddenSpikes.WALL_HIDE_MARGIN, 0), "lowered inside the left wall (tips 2 pt clear of the face)")
 	check(not h.hazard.active, "harmless while hidden")
 	h.fire(null)
 	await seconds(0.2)
@@ -841,7 +841,7 @@ func test_hidden_wall_spikes_wait_inside_the_wall() -> void:
 	check(h.hazard.active and h.hazard.rect.size.y > h.hazard.rect.size.x, "a vertical hazard column")
 	s.reset_stage()
 	await frames(2)
-	eq(h.holder.position, Vector2(-12, 0), "back inside after reset")
+	eq(h.holder.position, Vector2(-12 - HiddenSpikes.WALL_HIDE_MARGIN, 0), "back inside after reset")
 
 
 func test_collapse_wave_rises_with_another_trap_then_drops() -> void:
