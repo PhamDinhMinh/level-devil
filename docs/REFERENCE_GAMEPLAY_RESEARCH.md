@@ -93,6 +93,13 @@ As of 2026-12-13 all **25/25** stages have a documented clear and analysis. Evid
 
 As of 2026-12-18 all **25/25** stages have a genuine clear (Nib enters the door) and measured notes. Claude played and cleared L16–L19 (20 stages) by driving the bot itself (owner's instruction); the owner played L20 (5 stages) while Claude recorded passively. No Skip Stage, rewarded ad or purchase. Reference L16 is the last door of Part 1; L17–L20 are doors 1–4 of the Part 2 map. Notes: `research/batch04_l16…l20_measured.md`; [Research Gate report](BATCH_04_RESEARCH_REPORT.md) (inventory, engine gaps, additive proposal, UNKNOWN, decisions).
 
+### 0.8 Batch 5 status (reference L21–L25)
+
+As of 2026-12-19 (evening) **1/25** stages cleared: L21 S1 (Claude, 17 attempts, 6 deaths). L21 S2 is in progress
+(10 attempts, not cleared); L21 S3–S5 and L22–L25 are **not yet researched**. Reference app v1.6.0 (was 1.5.1).
+Reference L21 is door 5 of the Part 2 map. Notes: `research/batch05_l21_measured.md`; status and next steps:
+[BATCH_05_RESEARCH_REPORT.md](BATCH_05_RESEARCH_REPORT.md). No Skip, rewarded ad or purchase.
+
 ## 1. Method
 
 | Item | How |

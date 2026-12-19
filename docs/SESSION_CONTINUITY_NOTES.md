@@ -205,6 +205,9 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
 - The OPPO locks itself (swipe lock, no PIN) when idle; a QA play then hangs on launch. `adb shell wm dismiss-keyguard`
   before a run; `svc power stayon true` while running (set back to `false` at the end of a session).
 - zsh does not split `$var` on spaces: in loops use `p=(${=a})`.
+- Reference research on the OPPO (Batch 05): reference restart (293, 48); death screens have no caption, a tap at
+  (800, 200) restarts; a "Skip >>" button appears after some deaths (never use). Keep QaPlay captures small
+  (`--every 3 --scale 0.25`) or the raw pull takes minutes; prefer `qaplay.py track` text over sheet images.
 - Pencil mirrors a node about its top left corner: a `flipX` / `flipY` copy must be shifted by its own width / height
   (the Batch 04 exporter does it; the approved cards of Batch 01–03 keep the old offset of Nib).
 - `--suite=` takes full suite names and `--level=` three digits (`016`): a short form runs **0 tests and exits 0**. Read
