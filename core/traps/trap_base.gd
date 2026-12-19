@@ -26,6 +26,12 @@ extends Node2D
 ##                   Stage instance). Never saved; visual only; never shown before the first fire.
 ##                   Subclasses give the shapes (memory_shapes) or override _apply_memory.
 
+## Batch 05 (reference L21 S3, docs/research/batch05_l21_measured.md R21-3-10), off by default:
+##   cancel_with     another trap; when that one triggers first, this trap is disarmed for the rest of the life
+##                   (its zones and chains no longer fire it; a reset arms it again). Two traps that name each
+##                   other give "the first of the two wins": the door shaft Nib comes to first closes, the far one
+##                   stays open.
+
 signal triggered(trap: TrapBase)
 signal state_changed(trap: TrapBase, new_state: State)
 signal was_reset(trap: TrapBase)
@@ -44,6 +50,7 @@ enum State { BEFORE, TRIGGERED, AFTER }
 @export var armed_by: NodePath
 @export var rearm_with: NodePath
 @export var rearm_signal := &"triggered"   ## Signal of rearm_with that re-arms (SpringTrap: "bounced").
+@export var cancel_with: NodePath          ## Batch 05: disarmed for the life once that trap triggers first.
 @export var zone_require: TriggerZone.Require = TriggerZone.Require.ANY
 @export_range(-1, 1) var zone_dir := 0
 @export var zone_max_speed := -1.0     ## R3: copied onto zones (TriggerZone.max_speed).
@@ -57,6 +64,7 @@ var _gen := 0
 var _tweens: Array[Tween] = []
 var _chain_armed := true       ## false while waiting for armed_by.
 var _chain_hits := 0           ## Emissions of fire_with's fire_signal since the last reset.
+var cancelled := false         ## cancel_with fired first this life: disarmed until the next reset.
 var remembered := false        ## Fired at least once in this stage visit (memory_mark only).
 var _memory: MemoryMark
 var memory_z := 1              ## Draw order of the mark (0 = behind blocks, 1 = over terrain).
@@ -91,6 +99,17 @@ func _connect_chain() -> void:
 			gate.triggered.connect(_on_gate_source)
 		_chain_armed = false
 		_sync_zones()
+	var rival := get_node_or_null(cancel_with) as TrapBase if not cancel_with.is_empty() else null
+	if rival and not rival.triggered.is_connected(_on_cancel_source):
+		rival.triggered.connect(_on_cancel_source)
+
+
+## cancel_with: the other trap fired while this one still waits (BEFORE): disarmed for the life.
+func _on_cancel_source(_t: TrapBase) -> void:
+	if state != State.BEFORE:
+		return
+	cancelled = true
+	_sync_zones()
 
 
 func _on_chain_source(_t = null, _n = null) -> void:   # _n: signals with two args (Teleporter.used)
@@ -130,7 +149,7 @@ func _on_gate_source(_t: TrapBase) -> void:
 
 func _sync_zones() -> void:
 	for z in _zones():
-		z.armed = enabled and _chain_armed and state == State.BEFORE
+		z.armed = enabled and _chain_armed and not cancelled and state == State.BEFORE
 
 
 ## Subclasses create child nodes here (called once).
@@ -149,7 +168,7 @@ func _on_trigger(_player: Player) -> void:
 
 
 func fire(player: Player = null) -> void:
-	if not enabled or not _chain_armed or state != State.BEFORE:
+	if not enabled or not _chain_armed or cancelled or state != State.BEFORE:
 		return
 	trigger_count += 1
 	if memory_mark and GameplayPolicy.memory_marks:   # HINT-01: marks are off by policy
@@ -216,6 +235,7 @@ func _cue(default_cue: String) -> void:
 
 func reset() -> void:
 	_chain_hits = 0
+	cancelled = false
 	_gen += 1
 	for t in _tweens:
 		if t and t.is_valid():

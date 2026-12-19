@@ -10,6 +10,7 @@ signal entered_door
 signal jumped
 signal landed
 signal jump_remapped        ## Jump pressed while a ControlRule remaps it (no jump happens).
+signal move_remapped(dir: int)   ## Batch 05: Left (−1) / Right (+1) pressed while a ControlRule remaps them (no walk).
 signal controls_changed     ## A ControlRule changed reverse_x / jump_mode / jump_scale.
 signal flapped              ## Flight mode: a jump press in the air gave a flap.
 signal gravity_flipped(sign: int)   ## Gravity-flip mode: a jump press flipped gravity (sign −1 = up).
@@ -58,6 +59,10 @@ var reverse_x := false
 var x_lock_frames := 0        ## W01-002: frames left in which held input cannot change velocity.x.
 var jump_mode: JumpMode = JumpMode.NORMAL
 var jump_scale := 1.0
+## Batch 05 (reference L21 S5, docs/research/batch05_l21_measured.md R21-5-1): what Left / Right do, set only by a
+## ControlRule (move_mode). NORMAL = walk (default, every older stage); DISABLED = Nib never walks; REMAP = Nib never
+## walks and each PRESS (not a hold) of Left / Right emits move_remapped(dir) (−1 / +1, after reverse_x) instead.
+var move_mode: JumpMode = JumpMode.NORMAL
 ## Phase 4.2 Body Rule (traps/body_dome.gd): per-stage body form. Defaults are neutral, so the
 ## global PlayerTuning (P-S2) is unchanged; a death, respawn or Restart puts the form back to normal.
 var body_scale := Vector2.ONE   ## Collider, hurtbox and sprite scale around the feet.
@@ -305,6 +310,12 @@ func _physics_process(delta: float) -> void:
 	var axis := Input.get_axis("move_left", "move_right") if input_enabled else 0.0
 	if reverse_x:
 		axis = -axis
+	if move_mode != JumpMode.NORMAL:
+		if move_mode == JumpMode.REMAP and input_enabled:
+			var d := _move_press_dir()
+			if d != 0:
+				move_remapped.emit(d)
+		axis = 0.0            # Batch 05: Left / Right never walk Nib under this rule
 	if rule_auto_run and input_enabled:
 		if absf(axis) > 0.01:
 			_auto_dir = 1 if axis > 0.0 else -1
@@ -738,6 +749,24 @@ func set_controls(rev: bool, mode: JumpMode, scale: float) -> void:
 	reverse_x = rev
 	jump_mode = mode
 	jump_scale = scale
+	controls_changed.emit()
+
+
+## Batch 05: the direction of a Left / Right press made this physics frame (0 = none, or both at once).
+func _move_press_dir() -> int:
+	var d := 0
+	if Input.is_action_just_pressed("move_right"):
+		d += 1
+	if Input.is_action_just_pressed("move_left"):
+		d -= 1
+	return -d if reverse_x else d
+
+
+## ControlRule entry point for move_mode (Batch 05). Emits controls_changed only when it changed.
+func set_move_mode(mode: JumpMode) -> void:
+	if mode == move_mode:
+		return
+	move_mode = mode
 	controls_changed.emit()
 
 

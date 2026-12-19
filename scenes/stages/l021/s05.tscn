@@ -1,13 +1,16 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="3"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
+[ext_resource type="Script" path="res://traps/puppet_blocks.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="6"]
 
 [node name="Stage05" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l021_s05"
-spawn_point = Vector2(168, 576)
+spawn_point = Vector2(600, 432)
 kill_y = 780
 view_rect = Rect2(8, 0, 1280, 720)
 baseline_physics = true
@@ -16,8 +19,93 @@ main_floor_y = 576
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 912, 144), Rect2(1056, 576, 192, 144)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 336, 720), Rect2(912, 0, 336, 720), Rect2(384, 0, 528, 96)])
 
-[node name="Exit" type="Node2D" parent="."]
-position = Vector2(1128, 576)
+[node name="Rule" type="Node2D" parent="."]
 script = ExtResource("3")
+jump_mode = 2
+move_mode = 2
+remap_targets = Array[NodePath]([NodePath("../Blocks")])
+show_cue = false
+trap_id = &"l021_s05_rule"
+
+[node name="Blocks" type="Node2D" parent="."]
+script = ExtResource("4")
+blocks = Array[NodePath]([NodePath("../NibBlock")])
+join_block = NodePath("../Pusher")
+join_after = 6
+bounds = Rect2(336, 48, 624, 672)
+step_time = 0.2
+lockout = 0.1
+trap_id = &"l021_s05_blocks"
+
+[node name="NibBlock" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(576, 432, 48, 48)
+stone = false
+behind_terrain = true
+carry_x = false
+trap_id = &"l021_s05_nibblock"
+
+[node name="Pusher" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(528, 96, 48, 48)
+stone = false
+behind_terrain = true
+carry_x = false
+start_hidden = true
+trap_id = &"l021_s05_pusher"
+
+[node name="WallNub" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(384, 396, 12, 24)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+nub = true
+nub_base = Vector2(-1, 0)
+fire_with = NodePath("../Blocks")
+fire_signal = &"lifted"
+steps = Array[Dictionary]([{
+"to": Vector2(-12, 0),
+"time": 0.1
+}])
+trap_id = &"l021_s05_wallnub"
+
+[node name="CeilNub" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(588, 96, 24, 12)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+nub = true
+nub_base = Vector2(0, -1)
+trap_id = &"l021_s05_ceilnub"
+
+[node name="LaneBlock" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(768, 48, 48, 48)
+stone = false
+behind_terrain = true
+trigger_rect = Rect2(672, 104, 48, 40)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 48),
+"time": 0.15
+}, {
+"wait": 1.5,
+"to": Vector2(0, 0),
+"time": 0.2
+}])
+trap_id = &"l021_s05_laneblock"
+
+[node name="Door" type="Node2D" parent="."]
+script = ExtResource("6")
+anchors = Array[Vector2]([Vector2(840, 528), Vector2(888, 528)])
+triggers = Array[Rect2]([Rect2(816, 104, 48, 40)])
+hop_arcs = [0]
+hop_time = 0.3
+pedestal = Vector2(48, 48)
+door_enter_airborne = true
+trap_id = &"l021_s05_door"

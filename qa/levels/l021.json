@@ -469,8 +469,7 @@
      "reference": "R21-2-1: walking right digs the tunnel on and a shaft up to a waiting saw",
      "nodes": [
       "Dig1",
-      "Dig2",
-      "Dig3"
+      "Dig2"
      ],
      "status": "RETAINED"
     },
@@ -531,6 +530,7 @@
       "Loop3",
       "Loop4",
       "Loop5",
+      "Loop6",
       "Third336",
       "Third288",
       "Third240",
@@ -569,90 +569,1271 @@
   {
    "id": "l021_s03",
    "solution": [
-    "dir r",
-    "to 652",
+    "dir l",
+    "to 462",
+    "dir 0",
+    "wait 4",
     "jump 30",
-    "clear 300"
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir l",
+    "to 272",
+    "dir 0",
+    "wait 84",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir l",
+    "to 80",
+    "dir 0",
+    "wait 54",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir r",
+    "to 832",
+    "dir 0",
+    "wait 2",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir l",
+    "clear 200"
    ],
    "naive_dies": true,
    "wrong": [
     {
-     "label": "walk on",
+     "label": "wait on row E",
      "route": [
+      "dir l",
+      "to 462",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "wait 600"
+     ],
+     "fires": [
+      "FirstInput"
+     ]
+    },
+    {
+     "label": "into the middle box",
+     "route": [
+      "dir l",
+      "to 556",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
       "dir r",
+      "wait 400"
+     ],
+     "fires": [
+      "BoxSeal"
+     ]
+    },
+    {
+     "label": "up the outer shaft",
+     "route": [
+      "dir l",
+      "to 462",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 172",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "wait 400"
+     ],
+     "fires": [
+      "BlinkL",
+      "OuterL"
+     ]
+    },
+    {
+     "label": "row D to row C and the middle shaft",
+     "route": [
+      "dir l",
+      "to 462",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 272",
+      "dir 0",
+      "wait 84",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 452",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 788",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "wait 400"
+     ],
+     "fires": [
+      "SwapL",
+      "CheckC"
+     ]
+    },
+    {
+     "label": "the near door shaft",
+     "route": [
+      "dir l",
+      "to 462",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 272",
+      "dir 0",
+      "wait 84",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 80",
+      "dir 0",
+      "wait 54",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 596",
+      "dir 0",
+      "wait 2",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 832",
+      "dir 0",
+      "wait 2",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
       "wait 200"
      ],
-     "fires": []
+     "fires": [
+      "DoorL"
+     ]
+    },
+    {
+     "label": "one 1 s hesitation",
+     "route": [
+      "dir l",
+      "to 462",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "wait 60",
+      "dir l",
+      "to 272",
+      "dir 0",
+      "wait 84",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 80",
+      "dir 0",
+      "wait 54",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 832",
+      "dir 0",
+      "wait 2",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "FirstInput",
+      "DoorL"
+     ]
     }
    ],
    "map": [
     {
      "id": "R1",
-     "reference": "R21-3: placeholder until the stage is written",
+     "reference": "R21-3-1: an invisible floor under the maze and an invisible step at every 48 pt of every shaft",
      "nodes": [
-      "@terrain"
+      "Floor",
+      "St48_11",
+      "St48_16",
+      "St96_11",
+      "St96_16",
+      "St144_0",
+      "St144_4",
+      "St144_6",
+      "St144_18",
+      "St144_20",
+      "St144_24",
+      "St192_0",
+      "St192_4",
+      "St192_6",
+      "St192_18",
+      "St192_20",
+      "St192_24",
+      "St240_2",
+      "St240_4",
+      "St240_6",
+      "St240_18",
+      "St240_20",
+      "St240_22",
+      "St288_2",
+      "St288_4",
+      "St288_8",
+      "St288_16",
+      "St288_20",
+      "St288_22",
+      "St336_2",
+      "St336_4",
+      "St336_8",
+      "St336_16",
+      "St336_20",
+      "St336_22",
+      "St384_2",
+      "St384_4",
+      "St384_12",
+      "St384_20",
+      "St384_22",
+      "St432_2",
+      "St432_4",
+      "St432_12",
+      "St432_20",
+      "St432_22",
+      "St480_0",
+      "St480_4",
+      "St480_8",
+      "St480_10",
+      "St480_14",
+      "St480_16",
+      "St480_20",
+      "St480_24",
+      "St528_0",
+      "St528_4",
+      "St528_8",
+      "St528_10",
+      "St528_14",
+      "St528_16",
+      "St528_20",
+      "St528_24",
+      "St144_2",
+      "St144_15",
+      "St144_22"
      ],
      "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R21-3-2: a wall of large cogs rises straight up through the maze from Nib's first input",
+     "nodes": [
+      "FirstInput",
+      "Cog1",
+      "Cog2",
+      "Cog3",
+      "Cog4",
+      "Cog5",
+      "Cog6",
+      "Cog7",
+      "Cog8"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R21-3-3: walking under the middle box's shaft up shuts the box: the shaft up and both shafts down turn to terrain",
+     "nodes": [
+      "BoxSeal",
+      "BoxSealL",
+      "BoxSealR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R21-3-4: the box seal, the outer-shaft seal and the checkered column double the cogs' speed for the life",
+     "nodes": [
+      "Cog1",
+      "Cog2",
+      "Cog3",
+      "Cog4",
+      "Cog5",
+      "Cog6",
+      "Cog7",
+      "Cog8",
+      "BoxSeal",
+      "OuterL",
+      "CheckC"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R21-3-5: entering a side shaft at row E shuts both cells above row E for 1.5 s",
+     "nodes": [
+      "BlinkL",
+      "BlinkR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R21-3-6: climbing an outer shaft shuts both their top cells under Nib's head and opens decoy holes above the pockets",
+     "nodes": [
+      "OuterL",
+      "OuterR",
+      "DecoyL",
+      "DecoyR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R21-3-7: reaching row D shuts both row-C shafts to the corridor and opens a middle shaft under the door (a lure)",
+     "nodes": [
+      "SwapL",
+      "SwapR",
+      "Mid"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R21-3-8: a jump into the middle shaft turns its column checkered and shuts Nib in",
+     "nodes": [
+      "CheckC",
+      "CheckTop",
+      "CheckDoor",
+      "CheckLow"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "R21-3-9: arriving in a side pocket caps the shaft above it: the way on is the pocket's outer column",
+     "nodes": [
+      "CapL",
+      "CapR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R10",
+     "reference": "R21-3-10: the door shaft Nib comes to first closes; the far one stays open",
+     "nodes": [
+      "DoorL",
+      "DoorR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A21-3-1: the near door shaft is a seal too: when it closes the cogs double their speed for the last run",
+     "nodes": [
+      "DoorL",
+      "DoorR",
+      "Cog1",
+      "Cog2",
+      "Cog3",
+      "Cog4",
+      "Cog5",
+      "Cog6",
+      "Cog7",
+      "Cog8"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A21-3-2: the pocket's outer column blinks shut for 1.0 s when Nib comes under it, with the cogs much closer",
+     "nodes": [
+      "PBlinkL",
+      "PBlinkR"
+     ],
+     "status": "ADDED"
     }
    ]
   },
   {
    "id": "l021_s04",
    "solution": [
+    "dir l",
+    "to 392",
+    "dir 0",
+    "wait 10",
     "dir r",
-    "to 796",
+    "to 448",
+    "dir 0",
+    "wait 6",
     "jump 30",
-    "clear 300"
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir r",
+    "to 950",
+    "dir 0",
+    "wait 45",
+    "grounded",
+    "dir r",
+    "to 256",
+    "dir 0",
+    "wait 4",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir l",
+    "to 206",
+    "dir 0",
+    "wait 45",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir r",
+    "to 950",
+    "dir 0",
+    "wait 45",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir r",
+    "to 950",
+    "dir 0",
+    "wait 45",
+    "grounded",
+    "dir r",
+    "to 930",
+    "dir 0",
+    "wait 4",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir r",
+    "to 1074",
+    "dir 0",
+    "wait 4",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "wait 45",
+    "grounded",
+    "dir r",
+    "clear 600"
    ],
-   "naive_dies": true,
+   "naive_dies": false,
    "wrong": [
     {
-     "label": "walk on",
+     "label": "walk left into stamp B",
      "route": [
-      "dir r",
+      "dir l",
       "wait 200"
      ],
-     "fires": []
+     "fires": [
+      "Connector",
+      "StampB",
+      "RoomLeft"
+     ]
+    },
+    {
+     "label": "stand still in the spiked room",
+     "route": [
+      "dir l",
+      "to 392",
+      "dir 0",
+      "wait 10",
+      "dir l",
+      "to 350",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "StampB",
+      "Hover",
+      "RoomFloor"
+     ]
+    },
+    {
+     "label": "go left from the bottom corridor, up into E",
+     "route": [
+      "dir l",
+      "to 392",
+      "dir 0",
+      "wait 10",
+      "dir r",
+      "to 448",
+      "dir 0",
+      "wait 6",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 950",
+      "dir 0",
+      "wait 45",
+      "grounded",
+      "dir r",
+      "to 256",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 206",
+      "dir 0",
+      "wait 45",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 950",
+      "dir 0",
+      "wait 45",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 950",
+      "dir 0",
+      "wait 45",
+      "grounded",
+      "dir l",
+      "to 744",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "GearE"
+     ]
+    },
+    {
+     "label": "stop 1.3 s where the last D stamp puts Nib",
+     "route": [
+      "dir l",
+      "to 392",
+      "dir 0",
+      "wait 10",
+      "dir r",
+      "to 448",
+      "dir 0",
+      "wait 6",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 950",
+      "dir 0",
+      "wait 45",
+      "grounded",
+      "dir r",
+      "to 256",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 206",
+      "dir 0",
+      "wait 45",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 950",
+      "dir 0",
+      "wait 45",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 950",
+      "dir 0",
+      "wait 45",
+      "grounded",
+      "wait 80",
+      "dir r",
+      "to 930",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 1074",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "wait 45",
+      "grounded",
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "GearBottom"
+     ]
+    },
+    {
+     "label": "stop 3 s in D: the door slides into the teeth first",
+     "route": [
+      "dir l",
+      "to 392",
+      "dir 0",
+      "wait 10",
+      "dir r",
+      "to 448",
+      "dir 0",
+      "wait 6",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 950",
+      "dir 0",
+      "wait 45",
+      "grounded",
+      "dir r",
+      "to 256",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 206",
+      "dir 0",
+      "wait 45",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 950",
+      "dir 0",
+      "wait 45",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "wait 180",
+      "dir r",
+      "to 950",
+      "dir 0",
+      "wait 45",
+      "grounded",
+      "dir r",
+      "to 930",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 1074",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "wait 45",
+      "grounded",
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "Door"
+     ]
     }
    ],
    "map": [
     {
      "id": "R1",
-     "reference": "R21-4: placeholder until the stage is written",
+     "reference": "R21-4-1: walking left in the start pocket, short of stamp B, slides the A–B connector open; two invisible 48 pt steps climb it to corridor A",
      "nodes": [
-      "@terrain"
+      "Connector",
+      "Conn192",
+      "Conn144"
      ],
      "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R21-4-2: stamp B puts Nib in the closed spiked room; teeth grow on its four walls and the hover floor gives way",
+     "nodes": [
+      "StampB",
+      "Hover",
+      "RoomFloor",
+      "RoomCeiling",
+      "RoomLeft",
+      "RoomRight"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R21-4-3: every stamp dissolves Nib and reforms him 0.65 s later at its exit (not solid, touch = use)",
+     "nodes": [
+      "StampB",
+      "StampA",
+      "StampC",
+      "StampDL",
+      "StampDR",
+      "StampE",
+      "StampF"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R21-4-4: walking right along corridor A starts the door sliding at constant speed toward the spiked end",
+     "nodes": [
+      "Door"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R21-4-5: stamp A → the C shape's lower arm; two invisible steps up its vertical",
+     "nodes": [
+      "StampA",
+      "C432",
+      "C384"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R21-4-6: stamp C → the shaft bottom under D; three invisible steps up into D",
+     "nodes": [
+      "StampC",
+      "Shaft432",
+      "Shaft384",
+      "Shaft336"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R21-4-7: the first use of either D stamp loops back to the shaft bottom, the second use of either goes to the bottom corridor",
+     "nodes": [
+      "StampDL",
+      "StampDR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R21-4-8: an invisible wall in corridor E stops Nib short of stamp E; three invisible steps up to E",
+     "nodes": [
+      "EWall",
+      "StampE",
+      "Left528",
+      "Left480",
+      "Left432"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "R21-4-9: walking left in E grows a spiked gear behind Nib at the junction (60 pt/s to r 88)",
+     "nodes": [
+      "GearE"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R10",
+     "reference": "R21-4-10: from the bottom corridor right, up the right vertical and the far-right shaft (invisible steps), stamp F → B's right part, behind the door",
+     "nodes": [
+      "Right528",
+      "Right480",
+      "Far432",
+      "Far384",
+      "StampF"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R11",
+     "reference": "R21-4-11: static teeth on the floor and ceiling of B's right end; the door slides into them",
+     "nodes": [
+      "EndFloor",
+      "EndCeiling",
+      "Door"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A21-4-1: stamp A dodges once: as Nib comes near it slides 96 pt on along corridor A",
+     "nodes": [
+      "StampA"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A21-4-2: a second gear grows at the bottom corridor's left end 0.5 s after Nib reforms there and rolls right under the right vertical",
+     "nodes": [
+      "GearBottom"
+     ],
+     "status": "ADDED"
     }
    ]
   },
   {
    "id": "l021_s05",
    "solution": [
-    "dir r",
-    "to 940",
-    "jump 30",
-    "clear 300"
+    "jump 4",
+    "wait 22",
+    "jump 4",
+    "wait 22",
+    "jump 4",
+    "wait 22",
+    "jump 4",
+    "wait 22",
+    "jump 4",
+    "wait 22",
+    "jump 4",
+    "wait 22",
+    "press r",
+    "wait 2",
+    "press 0",
+    "wait 22",
+    "press r",
+    "wait 2",
+    "press 0",
+    "wait 22",
+    "press r",
+    "wait 2",
+    "press 0",
+    "wait 22",
+    "wait 100",
+    "press r",
+    "wait 2",
+    "press 0",
+    "wait 22",
+    "press r",
+    "wait 2",
+    "press 0",
+    "wait 22",
+    "press r",
+    "wait 2",
+    "press 0",
+    "wait 22",
+    "press l",
+    "wait 2",
+    "press 0",
+    "clear 120"
    ],
    "naive_dies": true,
    "wrong": [
     {
-     "label": "walk on",
+     "label": "slide before the pusher is there",
      "route": [
-      "dir r",
-      "wait 200"
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "wait 120"
      ],
-     "fires": []
+     "fires": [
+      "Blocks"
+     ]
+    },
+    {
+     "label": "a seventh lift",
+     "route": [
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "wait 60"
+     ],
+     "fires": [
+      "Blocks",
+      "Pusher",
+      "WallNub"
+     ]
+    },
+    {
+     "label": "drop at once after the lifts",
+     "route": [
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "press l",
+      "wait 2",
+      "press 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Blocks",
+      "Pusher"
+     ]
+    },
+    {
+     "label": "keep pushing into the lane",
+     "route": [
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "wait 60"
+     ],
+     "fires": [
+      "Pusher",
+      "LaneBlock"
+     ]
+    },
+    {
+     "label": "drop where the door was",
+     "route": [
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "wait 100",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "press l",
+      "wait 2",
+      "press 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Door"
+     ]
+    },
+    {
+     "label": "one push too many",
+     "route": [
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "jump 4",
+      "wait 22",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "wait 100",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "press r",
+      "wait 2",
+      "press 0",
+      "wait 22",
+      "wait 60"
+     ],
+     "fires": [
+      "Door"
+     ]
     }
    ],
    "map": [
     {
      "id": "R1",
-     "reference": "R21-5: placeholder until the stage is written",
+     "reference": "R21-5-1: the controls move the blocks, not Nib: Jump lifts Nib's block one cell, Left / Right slide the group one cell, one press = one cell; Nib never walks or jumps",
      "nodes": [
+      "Rule",
+      "Blocks",
+      "NibBlock"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R21-5-2: a press during a step (or within 0.1 s after it) is dropped: no input buffer",
+     "nodes": [
+      "Blocks"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R21-5-3: on the 6th lift a second block pops in from its centre beside Nib (col 3, flush with the ceiling) and moves with the group from then on",
+     "nodes": [
+      "Pusher"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R21-5-4: a 7th lift presses Nib into the ceiling (crush); the pusher slides up into it",
+     "nodes": [
+      "NibBlock",
       "@terrain"
      ],
      "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R21-5-5: Right: the pusher shoves Nib along with his block; Left: the blocks slide from under him (no sideways carry)",
+     "nodes": [
+      "Pusher",
+      "NibBlock"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R21-5-6: no floor: a Nib dropped anywhere but over the door falls out of the room",
+     "nodes": [
+      "@stage.kill_y"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R21-5-7: the door on its floating block is entered from above in mid-fall",
+     "nodes": [
+      "Door"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R21-5-8: the left-wall nub at Nib's row slides into the wall on the first Jump of each life; the ceiling nub over his column stays",
+     "nodes": [
+      "WallNub",
+      "CeilNub"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A21-5-1: when Nib is pushed over the door, the door slides one cell right on its block: one more push, then the drop",
+     "nodes": [
+      "Door"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A21-5-2: when Nib is pushed into col 6, a ceiling block drops into the lane at col 8 for 1.5 s: a push into it crushes him against it, so the pushes stop for a beat at col 7",
+     "nodes": [
+      "LaneBlock"
+     ],
+     "status": "ADDED"
     }
    ]
   }

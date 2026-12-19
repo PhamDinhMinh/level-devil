@@ -84,6 +84,9 @@ extends TrapBase
 ##   vanish_with      a trap whose vanish_signal (its vanish_count-th emission this life) makes the saw sink away in
 ##                    vanish_time s, whatever it is doing (L16 S1: saw A sinks at the moment saw B starts to roll).
 ##   cog              drawn as a cog in the terrain colour (L20 S5: every lethal peg has this one look).
+## Batch 05 (reference L21 S3: the cog wall speeds up when any of several sealing traps fires), off by default:
+##   boost_with_any   more boost sources beside boost_with: the boost_signal of any of them boosts the saw (the
+##                    boost does not stack: a second source sets the same boost_speed again). Empty = boost_with only.
 ## Rideable top (rideable): a one-way cap, the chord of a ride_arc° arc on top of the disc (60° = one
 ## radius wide); Nib stands on it and is carried (engine platform velocity).
 
@@ -132,6 +135,7 @@ const METAL := Color("#C9C2D1")
 @export var cross_margin := 4.0
 @export var ride: NodePath
 @export var boost_with: NodePath
+@export var boost_with_any: Array[NodePath] = []
 @export var boost_signal := &"triggered"
 @export var boost_speed := 0.0
 @export var boost_radius := 0.0
@@ -221,6 +225,8 @@ func _build() -> void:
 func _connect_phase44() -> void:
 	_ride = get_node_or_null(ride) as RotatingBody if not ride.is_empty() else null
 	_follow(boost_with, boost_signal, _boost)
+	for path in boost_with_any:
+		_follow(path, boost_signal, _boost)
 	_follow(vanish_with, vanish_signal, _vanish)
 
 

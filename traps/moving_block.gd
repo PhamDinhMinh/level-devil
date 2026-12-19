@@ -105,12 +105,22 @@ extends TrapBase
 ## Look only: collision, zones and steps are unchanged.
 @export var nub := false
 @export var nub_base := Vector2.ZERO
+## Batch 05 (reference L21 S5, docs/research/batch05_l21_measured.md R21-5-5: the block lifts Nib but slides away from
+## under him): carry_x = false = the block never carries its rider sideways. Its body is then a plain StaticBody2D (no
+## platform velocity): the block lifts / lowers a rider itself (a lift into a ceiling crushes him when `crush`), and a
+## sideways move leaves him where he stands (he falls once it has slid from under him). Push is unchanged. Default true
+## = the engine carry (AnimatableBody2D platform velocity), as before.
+@export var carry_x := true
+## Batch 05 (reference L21 S3: both blinking cells shut when Nib enters either shaft): extra_triggers = more trigger
+## zones beside trigger_rect, with the same zone_require / zone_dir; whichever Nib enters first fires the block (one
+## trap, so no fire_with loop is needed for "either side"). Default empty = trigger_rect only, as before.
+@export var extra_triggers: Array[Rect2] = []
 
 signal switched(block: MovingBlock)
 signal step_started(block: MovingBlock, index: int)
 
 var _cue_pending := false    ## VTC: the trigger's sound waits for the first motion.
-var body: AnimatableBody2D
+var body: StaticBody2D               ## An AnimatableBody2D, or a StaticBody2D with carry_x off.
 var shape: CollisionShape2D
 var offset := Vector2.ZERO:         ## Current offset from BEFORE (tweened; applied at once).
 	set = _set_offset
@@ -133,15 +143,20 @@ var size_now := Vector2.ZERO:       ## Current size (tweened by "size" steps).
 var gravity_vel := Vector2.ZERO     ## gravity_accel mode: the block's velocity now (pt/s).
 var _g_dest := Vector2.ZERO         ## gravity_accel mode: the offset of the rest it moves to.
 var _g_active := false              ## gravity_accel mode: moving (stepped in _physics_process).
+var _grow_center := false           ## Batch 05 pop_in(): the size tween keeps the block's centre, not its top edge.
 
 
 func _build() -> void:
 	def_id = &"moving_block"
-	body = AnimatableBody2D.new()
+	if carry_x:
+		var ab := AnimatableBody2D.new()
+		ab.sync_to_physics = false   # moved by the offset setter; the engine still carries riders
+		body = ab
+	else:
+		body = StaticBody2D.new()    # Batch 05: no platform velocity, so no sideways carry (see carry_x)
 	body.name = "Block"
 	body.collision_layer = 1 << 0
 	body.collision_mask = 0
-	body.sync_to_physics = false     # moved by the offset setter; the engine still carries riders
 	add_child(body)
 	shape = CollisionShape2D.new()
 	var s := RectangleShape2D.new()
@@ -166,6 +181,8 @@ func _build() -> void:
 		_attach_gravity.call_deferred()      # the Stage creates its player after its children are ready
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
+	for i in extra_triggers.size():
+		_add_zone(extra_triggers[i], "Trigger%d" % (i + 2))
 	if switch_rect.size != Vector2.ZERO:
 		var sz := TriggerZone.new()
 		sz.name = "Switch"
@@ -195,6 +212,7 @@ func _restore() -> void:
 	_seq_steps = steps
 	_seq_loop = loop
 	is_switched = false
+	_grow_center = false
 	size_now = block_rect.size
 	stood = 0.0
 	gravity_vel = Vector2.ZERO
@@ -367,10 +385,40 @@ func _set_size(v: Vector2) -> void:
 	if shape == null:
 		return
 	(shape.shape as RectangleShape2D).size = v
-	var top_mid := Vector2(block_rect.get_center().x, block_rect.position.y)
-	shape.position = top_mid + Vector2(0, v.y / 2.0)
-	_vis.rect = Rect2(top_mid - Vector2(v.x / 2.0, 0), v)
+	var r := _sized(v)
+	shape.position = r.get_center()
+	_vis.rect = r
 	_vis.queue_redraw()
+
+
+## The block's rect (BEFORE place, no offset) at size v: top edge and horizontal centre kept, or (pop_in) the centre.
+func _sized(v: Vector2) -> Rect2:
+	if _grow_center:
+		return Rect2(block_rect.get_center() - v / 2.0, v)
+	var top_mid := Vector2(block_rect.get_center().x, block_rect.position.y)
+	return Rect2(top_mid - Vector2(v.x / 2.0, 0), v)
+
+
+## Batch 05 (reference L21 S5 R21-5-3, the second block that pops in beside Nib): a hidden block appears at its
+## BEFORE place plus its current offset and grows from its centre to its full size in `time` s. It is solid from the
+## first frame (its growing box). Reset hides it again (start_hidden) and puts the size back.
+func pop_in(time: float) -> void:
+	if not _hidden:
+		return
+	_grow_center = true
+	size_now = Vector2(2, 2)
+	_set_hidden(false)
+	_tween().tween_property(self, "size_now", block_rect.size, maxf(0.01, time))
+
+
+## Batch 05 (traps/puppet_blocks.gd): one move to the offset `to` in `time` s (linear), outside the step sequence. The
+## first one fires the block (TRIGGERED), so it pushes, carries and crushes like a sequence step.
+func slide_to(to: Vector2, time: float) -> void:
+	if state == State.BEFORE:
+		trigger_count += 1
+		_set_state(State.TRIGGERED)
+		triggered.emit(self)
+	_tween().tween_property(self, "offset", to, maxf(0.01, time))
 
 
 func _set_offset(v: Vector2) -> void:
@@ -381,6 +429,10 @@ func _set_offset(v: Vector2) -> void:
 	if body == null:
 		return
 	body.position = v
+	if not carry_x and body.is_inside_tree():
+		# carry_x off: the static body takes its place in the physics server at once (a node's transform reaches the
+		# server only at the next transform flush), so a reset or a step never leaves a stale box under a respawned Nib
+		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, body.global_transform)
 	if p == null or _hidden or not solid:
 		return                      # a non-solid block never pushes, carries or crushes
 	if riding:
@@ -584,8 +636,8 @@ func _player() -> Player:
 ## Rect of the block now (stage-local; the trap node sits at the stage origin in our scenes).
 func current_rect() -> Rect2:
 	var sz := size_now if size_now != Vector2.ZERO else block_rect.size
-	var top_mid := Vector2(block_rect.get_center().x, block_rect.position.y)
-	return Rect2(global_position + top_mid - Vector2(sz.x / 2.0, 0) + offset, sz)
+	var r := _sized(sz)
+	return Rect2(global_position + r.position + offset, sz)
 
 
 func _is_riding(p: Player) -> bool:
@@ -596,7 +648,11 @@ func _is_riding(p: Player) -> bool:
 
 ## The physics engine already carries a rider (platform velocity of the moved body), including
 ## stopping at walls; here we only detect a rider lifted into a ceiling.
+## carry_x off (Batch 05): no engine carry; the block moves the rider up / down itself, never sideways.
 func _carry(p: Player, d: Vector2) -> void:
+	if not carry_x:
+		_carry_y(p, d.y)
+		return
 	if d.y >= 0.0:
 		return
 	p.add_collision_exception_with(body)
@@ -608,6 +664,22 @@ func _carry(p: Player, d: Vector2) -> void:
 			p.die(&"crush")
 		else:
 			p.global_position += col.get_travel()
+
+
+## carry_x off: the rider follows the block's vertical move; a lift into a ceiling crushes him (crush), or he stops.
+func _carry_y(p: Player, dy: float) -> void:
+	if dy == 0.0:
+		return
+	p.add_collision_exception_with(body)
+	var col := p.move_and_collide(Vector2(0.0, dy), true)
+	p.remove_collision_exception_with(body)
+	if col == null:
+		p.global_position.y += dy
+	elif dy < 0.0 and crush:
+		crushed_count += 1
+		p.die(&"crush")
+	else:
+		p.global_position += col.get_travel()
 
 
 func _push(p: Player, d: Vector2) -> void:
@@ -657,10 +729,11 @@ func solid_rects() -> Array[Rect2]:
 ## R3: a step with "transient": true is a stop the block only passes (a pillar that rises, pushes and
 ## sinks): not a solid left after the trap, so the static reachability does not stand on it or
 ## treat the floor under it as covered. It still counts as a carry stop (a ride's waypoints).
+## Batch 05: a block with cancel_with leaves no after rect (the static estimate cannot know which of the pair fires).
 func after_rects() -> Array[Rect2]:
 	var out: Array[Rect2] = []
-	if not solid:
-		return out
+	if not solid or not cancel_with.is_empty():
+		return out     # Batch 05 (021·3): with cancel_with the block may never fire in a life (one of two door shafts)
 	var off := Vector2.ZERO
 	var sz := block_rect.size
 	for st in steps:
@@ -707,7 +780,7 @@ func carry_stops() -> Array[Rect2]:
 
 func trigger_rects() -> Array[Rect2]:
 	var out := super()
-	for r in hold_triggers:
+	for r in hold_triggers + extra_triggers:
 		out.append(Rect2(r.position + position, r.size))
 	return out
 

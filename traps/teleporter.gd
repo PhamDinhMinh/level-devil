@@ -33,12 +33,17 @@ const ROOM_FLOOR_Y := 720.0
 ## Phase 4.4 (reference L16 S3: the moving stamp puts Nib out at fixed places, one further on at each touch): the exit
 ## of use 1, 2, … of a life; the last one is kept. Empty (default) = exit_feet.
 @export var exit_points: Array[Vector2] = []
+## Batch 05 (reference L21 S4: the first use of either D stamp loops back, the second use of either goes on): tiles
+## of one stage with the same use_group share one use count, and exit_points is indexed by that shared count (the
+## n-th use of any tile of the group takes exit n). Each tile keeps its own exits. Empty (default) = own count.
+@export var use_group: StringName = &""
 
 signal used(trap: Teleporter, count: int)
 
 var tile: Node2D
 var offset := Vector2.ZERO
 var use_count := 0
+var group_uses := 0        ## use_group: uses of any tile of the group this life (own use_count otherwise).
 var is_hidden := false
 var travelling := false
 var _step := -1
@@ -67,6 +72,7 @@ func _restore() -> void:
 	offset = Vector2.ZERO
 	tile.position = Vector2.ZERO
 	use_count = 0
+	group_uses = 0
 	travelling = false
 	_step = -1
 	_waiting = ""
@@ -87,7 +93,8 @@ func current_tile() -> Rect2:
 
 ## Exit point now (stage-local feet).
 func current_exit() -> Vector2:
-	var e := exit_feet if exit_points.is_empty() else exit_points[clampi(use_count - 1, 0, exit_points.size() - 1)]
+	var n := group_uses if use_group != &"" else use_count
+	var e := exit_feet if exit_points.is_empty() else exit_points[clampi(n - 1, 0, exit_points.size() - 1)]
 	return position + e + (offset if exit_follows else Vector2.ZERO)
 
 
@@ -108,6 +115,9 @@ func _physics_process(delta: float) -> void:
 func _use(p: Player) -> void:
 	travelling = true
 	use_count += 1
+	if use_group != &"":
+		for t in group_members():
+			t.group_uses += 1
 	_cue("trap")
 	p.teleport_out()
 	var g := _gen
@@ -204,6 +214,18 @@ func _continue(i: int) -> void:
 		if st.get("show", false):
 			_set_hidden(false)
 		_run(i + 1))
+
+
+## use_group: every Teleporter of the same stage parent with this tile's use_group (this tile included).
+func group_members() -> Array[Teleporter]:
+	var out: Array[Teleporter] = []
+	if use_group == &"" or get_parent() == null:
+		out.append(self)
+		return out
+	for c in get_parent().get_children():
+		if c is Teleporter and (c as Teleporter).use_group == use_group:
+			out.append(c as Teleporter)
+	return out
 
 
 ## A tile hurts when one of its exits drops Nib out of the room (a bait or hunter tile); a tile

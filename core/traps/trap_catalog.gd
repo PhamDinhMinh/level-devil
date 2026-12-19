@@ -65,6 +65,9 @@ const TRAPS := {
 		"tags": ["pushable", "crush", "relocate", "chain"]},
 	&"rotating_body": {"script": "res://traps/rotating_body.gd", "library": 0, "min_tier": 4,
 		"tags": ["rotation", "crush", "carry", "sequence"]},
+	# Batch 5 engine components (Phase 4.5, reference L21).
+	&"puppet_blocks": {"script": "res://traps/puppet_blocks.gd", "library": 0, "min_tier": 4,
+		"tags": ["controls", "puppet", "block", "crush"]},
 }
 
 ## Engine features that implement library entries without their own script.

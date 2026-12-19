@@ -6,6 +6,10 @@ extends TrapBase
 ##   jump_mode          NORMAL · DISABLED (jump does nothing) · REMAP (jump fires remap_targets
 ##                      instead: each target's pulse() if it has one, else fire())
 ##   jump_scale         jump strength multiplier for this stage (1 = normal)
+##   move_mode          Batch 05 (reference L21 S5, docs/research/batch05_l21_measured.md R21-5-1): what Left / Right do,
+##                      like jump_mode: NORMAL (walk, default) · DISABLED (Nib never walks) · REMAP (Nib never walks;
+##                      each PRESS of Left / Right calls pulse_move(dir) on every remap_target that has it, dir −1 / +1).
+##                      With jump_mode REMAP too, the buttons drive something else (traps/puppet_blocks.gd).
 ##   toggle_on_landing  every landing swaps reverse_x
 ##   toggle_triggers    one-shot lines: crossing each swaps reverse_x once per life
 ##   toggle_require     TriggerZone requirement of the toggle lines (R3: GROUNDED, so a flip never
@@ -64,6 +68,7 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var reverse_x := false
 @export var jump_mode: Player.JumpMode = Player.JumpMode.NORMAL
 @export var jump_scale := 1.0
+@export var move_mode: Player.JumpMode = Player.JumpMode.NORMAL
 @export var toggle_on_landing := false
 @export var toggle_triggers: Array[Rect2] = []
 @export var toggle_require: TriggerZone.Require = TriggerZone.Require.ANY
@@ -119,6 +124,7 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 
 var toggle_count := 0
 var remap_count := 0
+var move_remap_count := 0    ## Batch 05: Left / Right presses routed to remap_targets (tests).
 var cue: ControlCue
 var _player_ref: Player
 var _stage_ref: Stage
@@ -150,6 +156,8 @@ func _attach() -> void:
 		p.landed.connect(_on_landed)
 	if not p.jump_remapped.is_connected(_on_remapped):
 		p.jump_remapped.connect(_on_remapped)
+	if move_mode != Player.JumpMode.NORMAL and not p.move_remapped.is_connected(_on_move_remapped):
+		p.move_remapped.connect(_on_move_remapped)
 	if not p.controls_changed.is_connected(_publish):
 		p.controls_changed.connect(_publish)
 	if show_cue and apply_base and cue == null:
@@ -169,6 +177,8 @@ func _apply_base() -> void:
 	if not apply_base:
 		return
 	_player_ref.set_controls(reverse_x, jump_mode, jump_scale)
+	if move_mode != Player.JumpMode.NORMAL or _player_ref.move_mode != Player.JumpMode.NORMAL:
+		_player_ref.set_move_mode(move_mode)
 	if flight or _player_ref.flight:
 		_set_flight(flight)
 	if gravity_flip or _player_ref.gravity_flip:
@@ -202,7 +212,7 @@ func _publish() -> void:
 ## Flight or gravity flip (base rule on, or switched on by a fire): the static reachability estimate has no
 ## flap or flip model.
 func dynamic_reach() -> bool:
-	return flight or fire_flight == 1 or gravity_flip or fire_gravity_flip == 1 or _changes_physics()
+	return move_mode != Player.JumpMode.NORMAL or flight or fire_flight == 1 or gravity_flip or fire_gravity_flip == 1 or _changes_physics()
 
 
 func _changes_physics() -> bool:
@@ -255,6 +265,17 @@ func _on_remapped() -> void:
 			t.pulse()
 		elif t is TrapBase:
 			(t as TrapBase).fire(null)
+
+
+## Batch 05: a Left / Right press under move_mode REMAP goes to every target's pulse_move(dir).
+func _on_move_remapped(dir: int) -> void:
+	if not enabled:
+		return
+	move_remap_count += 1
+	for np in remap_targets:
+		var t := get_node_or_null(np)
+		if t and t.has_method("pulse_move"):
+			t.pulse_move(dir)
 
 
 func _on_trigger(_player: Player) -> void:

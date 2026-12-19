@@ -326,7 +326,7 @@ func _validate_traps(n: int, sid: String, sd: StageDef, st: Stage, g: StageGeome
 			_add(n, sid, "TRAP_PARAM", ERROR, "%s has fewer triggers than hops" % label)
 		if t is FakeExit and not (t.get_node_or_null((t as FakeExit).spikes_path) is HiddenSpikes) and not (t as FakeExit).spikes_path.is_empty():
 			_add(n, sid, "DEP_MISSING", ERROR, "%s spikes_path does not resolve to HiddenSpikes" % label)
-		for pair in [["fire_with", t.fire_with], ["armed_by", t.armed_by]]:
+		for pair in [["fire_with", t.fire_with], ["armed_by", t.armed_by], ["cancel_with", t.cancel_with]]:
 			var path: NodePath = pair[1]
 			if not path.is_empty() and not (t.get_node_or_null(path) is TrapBase):
 				_add(n, sid, "DEP_MISSING", ERROR, "%s %s does not resolve to a trap" % [label, pair[0]])
