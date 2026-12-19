@@ -417,8 +417,11 @@
     "dir l",
     "to 90",
     "dir r",
-    "to 640",
-    "clear 200"
+    "to 600",
+    "dir 0",
+    "wait 40",
+    "dir r",
+    "clear 300"
    ],
    "naive_dies": false,
    "wrong": [
@@ -447,6 +450,30 @@
       "PanelL",
       "Hatch",
       "PanelB"
+     ]
+    },
+    {
+     "label": "run straight into the door",
+     "route": [
+      "dir l",
+      "wait 130",
+      "dir l",
+      "to 100",
+      "grounded",
+      "dir r",
+      "to 232",
+      "dir 0",
+      "wait 5",
+      "dir l",
+      "to 90",
+      "dir r",
+      "to 600",
+      "dir 0",
+      "dir r",
+      "clear 200"
+     ],
+     "fires": [
+      "Niche"
      ]
     }
    ],
@@ -494,7 +521,7 @@
     },
     {
      "id": "A1",
-     "reference": "A20-4-1: once the plug sits, the door's niche closes and opens on a 3.2 s cycle",
+     "reference": "A20-4-1: once the plug sits, the door's niche slams shut in 0.1 s on a 2.2 s cycle (open 0.8 s) and crushes a Nib under it",
      "nodes": [
       "Niche"
      ],

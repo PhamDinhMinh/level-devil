@@ -1240,7 +1240,7 @@
    "id": "018·3",
    "title": "Loose Stairs",
    "tier": "D5",
-   "line": "R1 loose pieces slide on when pushed and stop against the next piece · R2 0.15 s after Nib reaches the top platform every loose piece shrinks from both ends, 15 pt/s each · R3 so does the bar over the last gap; it rests on a stub and falls once it no longer reaches it · A1 the stub gives way 0.9 s after Nib lands on it",
+   "line": "R1 loose pieces slide on when pushed and stop against the next piece · R2 0.15 s after Nib reaches the top platform every loose piece shrinks from both ends, 15 pt/s each · R3 so does the bar over the last gap; it rests on a stub and falls once it no longer reaches it · A1 the stub gives way 0.5 s after Nib lands on it, and the bar that rests on it falls with it",
    "stage": 3,
    "base": {
     "terrain": [
@@ -1738,7 +1738,7 @@
     },
     {
      "name": "Late view",
-     "cap": "3 · 11.23 s (frame 674): fired R1/R2 Crown, R2 Top, A1 Stub, R2/R3 Bar",
+     "cap": "3 · 10.43 s (frame 626): fired R1/R2 Crown, R2 Top, A1 Stub",
      "rm": [
       "te00b367",
       "te2e6253",
@@ -1837,127 +1837,127 @@
         ]
        },
        {
-        "x": 907.0,
+        "x": 895.0,
         "y": 528.0,
-        "w": 106.0,
+        "w": 130.0,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "Step",
-        "k": "te9d7958",
+        "k": "te4cc3c2",
         "ts": [
          [
-          907.009460449219,
-          1013.00946044922
+          895.009460449219,
+          1025.00946044922
          ]
         ],
         "bs": [
          [
-          907.009460449219,
-          1013.00946044922
+          895.009460449219,
+          1025.00946044922
          ]
         ]
        },
        {
-        "x": 1051.0,
+        "x": 1039.0,
         "y": 384.0,
-        "w": 106.0,
+        "w": 130.0,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "Tier",
-        "k": "teca13c7",
+        "k": "te4a24f2",
         "ts": [
          [
-          1050.99523925781,
-          1156.99523925781
+          1038.99523925781,
+          1168.99523925781
          ]
         ],
         "bs": [
          [
-          1050.99523925781,
-          1156.99523925781
+          1038.99523925781,
+          1168.99523925781
          ]
         ]
        },
        {
-        "x": 808.5,
+        "x": 796.5,
         "y": 240.0,
-        "w": 106.0,
+        "w": 130.0,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "Slab",
-        "k": "teaed95b",
+        "k": "te53bf15",
         "ts": [
          [
-          808.486328125,
-          914.486328125
+          796.486328125,
+          926.486328125
          ]
         ],
         "bs": [
          [
-          808.486328125,
-          914.486328125
+          796.486328125,
+          926.486328125
          ]
         ]
        },
        {
-        "x": 584.6,
+        "x": 572.6,
         "y": 144.0,
-        "w": 106.0,
+        "w": 130.0,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "Crown",
-        "k": "tedcfd25",
+        "k": "te8fe370",
         "ts": [
          [
-          584.576110839844,
-          690.576110839844
+          572.576110839844,
+          702.576110839844
          ]
         ],
         "bs": [
          [
-          584.576110839844,
-          690.576110839844
+          572.576110839844,
+          702.576110839844
          ]
         ]
        },
        {
-        "x": 279.5,
-        "y": 452.0,
-        "w": 104.0,
+        "x": 263.0,
+        "y": 384.0,
+        "w": 120.0,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "Bar",
-        "k": "teb8a9bc",
+        "k": "te19b404",
         "ts": [
          [
-          279.549987792969,
-          383.549987792969
+          263.0,
+          383.0
          ]
         ],
         "bs": [
          [
-          279.549987792969,
-          383.549987792969
+          263.0,
+          372.0
          ]
         ]
        },
        {
         "x": 372.0,
-        "y": 672.0,
+        "y": 432.0,
         "w": 60.0,
         "h": 48.0,
         "top": true,
         "bot": false,
         "n": "Stub",
-        "k": "te4ead45",
+        "k": "te515283",
         "ts": [
          [
-          372.0,
+          383.0,
           432.0
          ]
         ],
@@ -1973,8 +1973,8 @@
      "nib": {
       "fl": true,
       "p": "fall",
-      "x": 186.0,
-      "y": 368.5
+      "x": 381.0,
+      "y": 373.5
      }
     }
    ],
@@ -1998,8 +1998,8 @@
     ],
     "sol": [
      {
-      "g": "M1199.5 556 L1184 556 L1167.5 556 L1151.5 556 L1135 556 L1119.5 556 L1108 556 L1092 539 L1076 513 L1059.5 499 L1043.5 497 L1027 507 L1011 508 L994.5 508 L978.5 508 L962 508 L946 508 L929.5 508 L913 508 L897 508 L885 508 L876 491 L876 465 L868 451 L851.5 448.5 L835.5 457.5 L819 460 L803 460 L786.5 460 L802 460 L818 460 L834.5 460 L851 460 L867 443 L883.5 417 L899.5 403 L916 400.5 L924 409.5 L936 412 L952.5 412 L968.5 412 L985 412 L996 412 L996 395 L996 369 L1004 355 L1020.5 353 L1036.5 363 L1053 364 L1069 364 L1085.5 364 L1101.5 364 L1118 364 L1134 364 L1150.5 364 L1166.5 364 L1183 364 L1188 339.5 L1188 316.5 L1200 305 L1216.5 305.5 L1232.5 316 L1224 299 L1207.5 273 L1191.5 259 L1175 256.5 L1158.5 265.5 L1142.5 268 L1128 268 L1111.5 268 L1095.5 268 L1079 268 L1062.5 268 L1046.5 268 L1034.5 268 L1020 268 L1003.5 243.5 L987 220.5 L971 209 L954.5 209.5 L938.5 220 L922 220 L906 220 L889.5 220 L876 220 L876 203 L876 177 L868 163 L852 160.5 L840 172 L823.5 172 L807.5 172 L795 147.5 L780 124.5 L763.5 113 L747.5 113.5 L731 124 L708 124 L687 124 L668 124 L650.5 115 L634 86.5 L618 69.5 L601.5 64 L585.5 70 L569 87.5 L553 116.5 L536.5 125.5 L520.5 137 L504 160 L488 194.5 L471.5 234.5 L455 274.5 L439 314.5 L423.5 354.5 L417.5 394.5 L417.5 412 L417.5 374.5 L405.5 357.5 L389.5 352 L373 358 L356.5 364 L340.5 364 L324 364 L308 364 L291.5 364 L275.5 347 L259 321 L243 307 L226.5 304.5 L210.5 313.5 L194 334 L178 366 L161.5 405.5 L145.5 445.5 L129 485.5",
-      "t": "solution (bot, 11.83 s)",
+      "g": "M1199.5 556 L1184 556 L1167.5 556 L1151.5 556 L1135 556 L1119.5 556 L1108 556 L1092 539 L1076 513 L1059.5 499 L1043.5 497 L1027 507 L1011 508 L994.5 508 L978.5 508 L962 508 L946 508 L929.5 508 L913 508 L897 508 L885 508 L876 491 L876 465 L868 451 L851.5 448.5 L835.5 457.5 L819 460 L803 460 L786.5 460 L802 460 L818 460 L834.5 460 L851 460 L867 443 L883.5 417 L899.5 403 L916 400.5 L924 409.5 L936 412 L952.5 412 L968.5 412 L985 412 L996 412 L996 395 L996 369 L1004 355 L1020.5 353 L1036.5 363 L1053 364 L1069 364 L1085.5 364 L1101.5 364 L1118 364 L1134 364 L1150.5 364 L1166.5 364 L1183 364 L1188 339.5 L1188 316.5 L1200 305 L1216.5 305.5 L1232.5 316 L1224 299 L1207.5 273 L1191.5 259 L1175 256.5 L1158.5 265.5 L1142.5 268 L1128 268 L1111.5 268 L1095.5 268 L1079 268 L1062.5 268 L1046.5 268 L1034.5 268 L1020 268 L1003.5 243.5 L987 220.5 L971 209 L954.5 209.5 L938.5 220 L922 220 L906 220 L889.5 220 L876 220 L876 203 L876 177 L868 163 L852 160.5 L840 172 L823.5 172 L807.5 172 L795 147.5 L780 124.5 L763.5 113 L747.5 113.5 L731 124 L708 124 L687 124 L668 124 L650.5 115 L634 86.5 L618 69.5 L601.5 64 L585.5 70 L569 87.5 L553 116.5 L536.5 125.5 L520.5 137 L504 160 L488 194.5 L471.5 234.5 L455 274.5 L439 314.5 L423.5 354.5 L417.5 394.5 L417.5 412 L417.5 374.5 L405.5 357.5 L389.5 352 L373 358 L356.5 355 L340.5 326.5 L324 309.5 L308 304 L291.5 310 L275.5 327.5 L259 356.5 L243 395.5 L226.5 435.5 L210.5 475.5 L194 508 L178 508 L161.5 508 L145.5 508",
+      "t": "solution (bot, 11.77 s)",
       "lx": 1196.0,
       "ly": 466.0
      }
@@ -2018,13 +2018,13 @@
     ]
    },
    "notes": [
-    "Why harder: The reference gives time on the stub; ours lets it fall, so the last two hops are one move.",
+    "Why harder: The reference gives time on the stub; ours lets it fall after 0.5 s and takes the bar with it, so the last two hops are one move.",
     "R1 RETAINED · R18-3-1: loose pieces slide on when pushed and stop against the next piece → Step, Tier, Slab, Crown",
     "R2 RETAINED · R18-3-2: 0.15 s after Nib reaches the top platform every loose piece shrinks from both ends, 15 pt/s each → Top, Step, Tier, Slab, Crown, Bar",
     "R3 RETAINED · R18-3-3: so does the bar over the last gap; it rests on a stub and falls once it no longer reaches it → Bar",
-    "A1 ADDED · A18-3-1 (changed): the stub gives way 0.9 s after Nib lands on it → Stub",
-    "Fires on the solution run: R1/R2 Step 0.10 s → R1/R2 Tier 3.27 s → R1/R2 Slab 6.20 s → R1/R2 Crown 8.20 s → R2 Top 8.22 s → A1 Stub 10.03 s → R2/R3 Bar 10.83 s",
-    "Par 24 s · bot clear 11.83 s · deaths expected 6–14 · tier D5",
+    "A1 ADDED · A18-3-1 (changed): the stub gives way 0.5 s after Nib lands on it, and the bar that rests on it falls with it → Stub",
+    "Fires on the solution run: R1/R2 Step 0.10 s → R1/R2 Tier 3.27 s → R1/R2 Slab 6.20 s → R1/R2 Crown 8.20 s → R2 Top 8.22 s → A1 Stub 10.03 s → R2/R3 Bar 10.52 s",
+    "Par 24 s · bot clear 11.77 s · deaths expected 6–14 · tier D5",
     "Wrong (must die, suite 19): fall from the top straight at the door",
     "Wrong (must die, suite 19): rest on the stub",
     "Wrong (must die, suite 19): run off the stub",
@@ -2032,6 +2032,7 @@
     "Decision: The pieces shrink, they do not creep back (video re-check, batch04_unknown_triage.md row 30)",
     "Decision: The bar is 182 pt long and the stub 60 pt (reference 192 and 48): with our 24 pt Nib a fall from the top could land on the bar and walk to the door without the stub",
     "Decision: A Nib who stays at the top until all is gone can drop into the void at once: a dead end, not a softlock",
+    "Decision: Owner P2 (2026-12-19): the stub gives way after 0.5 s, was 0.9 s. At 0.9 s the bar had shrunk off the stub first (≈ 40 f), so the added trap was hardly met. Now the stub goes at 30 f and the bar falls with it: a hop onto the bar and straight on clears after a rest of 0-13 f on the stub; walking along the bar first leaves 0-7 f. 0.45 s was tried and left 0-11 f",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l018.py: edit the spec (or its \"views\"), never this card."
    ]
   },

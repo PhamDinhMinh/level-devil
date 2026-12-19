@@ -1,7 +1,7 @@
 # Batch 04 on the OPPO: QA checklist (Level 016–020)
 
-For the owner and for the next session with the phone. Prepared offline on 2026-12-18; **nothing here has run on a phone
-yet**. Automated part first, then the play by hand. Design questions: [BATCH_04_DESIGN_GATE_REPORT.md](BATCH_04_DESIGN_GATE_REPORT.md) §2.
+For the owner and for the next session with the phone. Prepared offline on 2026-12-18. **§2 ran on 2026-12-19: all pass**, see
+[BATCH_04_OPPO_QA_REPORT.md](BATCH_04_OPPO_QA_REPORT.md); §3 waits for the owner. Automated part first, then the play by hand. Design questions: [BATCH_04_DESIGN_GATE_REPORT.md](BATCH_04_DESIGN_GATE_REPORT.md) §2.
 
 ## 1. Build
 
@@ -9,9 +9,9 @@ yet**. Automated part first, then the play by hand. Design questions: [BATCH_04_
 |---|---|
 | File | `build/level-devil-2-qa.apk` (local only, git-ignored) |
 | Package | `dev.internal.leveldevil2.qa`, debug build, installs beside the main app and does not touch its save |
-| Built from | commit `fdbe55f`, 2026-12-18 |
+| Built from | 2026-12-19 12:33, the tree of the OPPO QA report commit (P2 018·3, P3 020·4 included) |
 | Size | 43 879 610 bytes |
-| SHA-256 | `35ff0544676b043adeb1c6f4bfbb3e4ead1fc8ee03ef3dc57454919baaead7df` |
+| SHA-256 | `303eade98858cd55519b18d492e147b2ea822e108c140f26fc621ebd43d6acd8` |
 
 A later gameplay or engine commit needs a new build: `python3 -I tools/android/qa_app.py build`.
 This APK holds QA data on purpose. It must never be shipped.
@@ -47,7 +47,7 @@ Priority **A** needs the owner's judgement; **B** is a normal play.
 | 017·5 Stepping Balls | B | Footing on a moving ball: does every jump press count? | |
 | 018·1 Two Plugs | B | Letting go of the pillar in time | |
 | 018·2 Push Back | B | Feel of pushing a block on touch | |
-| 018·3 Loose Stairs | **A** | Does the stub that gives way (A1) add anything? See proposal P2 | |
+| 018·3 Loose Stairs | **A** | Changed by P2 (2026-12-19): is the end fair now? | |
 | 018·4 Islands | B | Stopping the third nub on the gap | |
 | 018·5 Zigzag | **A** | Is the fast saw wall fair on the second descent? | |
 | 019·1 Filler | **A** | **New timing**: the wall falls at once, as in the reference. Right for a D4? | |
@@ -58,7 +58,7 @@ Priority **A** needs the owner's judgement; **B** is a normal play.
 | 020·1 The Lid | B | Does the real door show in time? | |
 | 020·2 Three Planks | B | Walking up and down turning planks; no slide, no lost jump | |
 | 020·3 The Square | **A** | Footing on the turning square, at the corners too (engine fix of 2026-12-18) | |
-| 020·4 The Plug | **A** | Too easy for a D5? See proposal P3 | |
+| 020·4 The Plug | **A** | Changed by P3 (2026-12-19): a D5 now? Is the door fair? | |
 | 020·5 The Bar | **A** | Longest rule set; is one clear worth the retries as the end of World 01? | |
 
 ## 4. Only the phone can answer

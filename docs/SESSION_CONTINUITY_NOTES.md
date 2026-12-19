@@ -7,7 +7,8 @@ batch state and the resume order are in the **Handoff** section of the current b
 
 Reply to the owner in **Vietnamese**.
 
-**Now (2026-12-18 night):** Phase 4.4 Design Gate ready: Level 016–020 playable drafts, board 71, report
+**Now (2026-12-19):** automated OPPO pass done, owner plays next ([BATCH_04_OPPO_QA_REPORT.md](BATCH_04_OPPO_QA_REPORT.md)).
+**Before (2026-12-18 night):** Phase 4.4 Design Gate ready: Level 016–020 playable drafts, board 71, report
 ([BATCH_04_DESIGN_GATE_REPORT.md](BATCH_04_DESIGN_GATE_REPORT.md)). G14 waits for the owner, then Manual QA on the OPPO.
 No merge to `main`, no Level 021 before the owner decides. State and resume steps: [HANDOFF_BATCH_04.md](HANDOFF_BATCH_04.md) §9.
 
@@ -166,6 +167,13 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
 - Reference game ads: an "AD-FREE" offer can follow any ad, so it does not mean a skip. A clear by play shows the
   door entry before the ad; a skip shows the rewarded ad, then the same stage with the "Skip >>" screen.
 - Two Godot runs at once break each other's save tests: run one at a time.
+- (2026-12-19) The QA app on the phone may carry another machine's debug key: `qa_app.py install` then fails with
+  INSTALL_FAILED_UPDATE_INCOMPATIBLE and the reinstall drops the QA save (QA data only). The main app on the OPPO is
+  not debuggable: `run-as` cannot read its save; check `dumpsys package` install times instead.
+- (2026-12-19) QaPlay "Killed" / a stack trace at `QaPlay.compile` means the phone's jar is older than `QaPlay.java`:
+  run `tools/android/qaplay/build.sh` (the push follows on size).
+- (2026-12-19) Per-stage frame times (p50/p95/p99/max) are in the `PERF_R3` logcat lines of `qa_app.py play`; keep an
+  `adb logcat -v raw -s godot:I` running beside it (it also replays old buffer lines: ignore stages outside the run).
 
 **Pencil (`design/level-devil.pen`)**
 - No autosave: ask the owner for Cmd+S before committing the `.pen`. The file must be open in Pencil for the

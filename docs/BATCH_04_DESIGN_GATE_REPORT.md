@@ -13,7 +13,7 @@ For the owner. Branch `feat/world-01-batch-04`. **Gate G14 is open: nothing here
   `docs/screenshots/phase-4-2/design_gate/016-1_…` to `020-5_…`, overview `00_overview_batch04.png`.
 - Difficulty data: [BATCH_04_DIFFICULTY.md](BATCH_04_DIFFICULTY.md). The bot knows the solution, so it proves that a stage
   can be cleared, not how hard it is.
-- **Not done**: no play on the OPPO (adb never saw the phone), so feel, frame rate and touch are untested.
+- OPPO (2026-12-19): automated pass done, all pass ([BATCH_04_OPPO_QA_REPORT.md](BATCH_04_OPPO_QA_REPORT.md)); the play by hand is next.
 
 | Check | Result |
 |---|---|
@@ -51,20 +51,21 @@ The gate asks that no window is longer than the reference and that every CHANGED
 |---|---|---|---|
 | A16-5-1 | A second door hop in front of the devil | A half saw along the floor at the fourth bump | The video leaves only a few tenths of a second there |
 | A17-2-1 | Spike at x 900 | Spike at x 948 | At 900 the jump meets the falling ball |
-| A18-3-1 | One more loose piece | The stub gives way after 0.9 s | The piece left no room to jump |
+| A18-3-1 | One more loose piece | The stub gives way after **0.5 s** (was 0.9 s, owner P2 2026-12-19) and the bar falls with it | The piece left no room to jump; at 0.9 s the trap was hardly met |
 | A18-5-1 | A saw across shelf 3 | A small saw in the dead end of shelf 3 | The reference leaves 6 px before the saw wall |
 | A19-2-1 | A piece with a stopper after piece 3 | The strip behind piece 4 also lifts | Nib always landed on the first version |
+| A20-4-1 | The niche closes in 0.3 s on a 3.2 s cycle, 40 pt deep, and only pushes | It slams in **0.1 s**, open 0.8 s of 2.2 s, 88 pt deep with the door at its far end, and crushes (owner P3 2026-12-19) | Kept at D5: before, no stop or arrival ever died |
 | A20-1-1 | The floor sinks only under a Nib who stands still ≥ 0.4 s, back after 1.5 s | It sinks 0.4 s after the first step and stays down 2.6 s | Closes the shortcut of holding left |
 
 Windows of these traps, measured: [BATCH_04_DIFFICULTY.md](BATCH_04_DIFFICULTY.md).
 
-Proposals, **not applied** (they change difficulty, so they need your word):
+Proposals and the owner's answers (2026-12-19):
 
-| # | Stage | Proposal | Why |
-|---|---|---|---|
-| P1 | 016·5 | Keep the reference clock; relax it only if your own play says so | Closest to the reference, but the tightest chase of the batch |
-| P2 | 018·3 | Let the stub give way after ≈ 0.4–0.5 s instead of 0.9 s | The shrinking bar is gone first, so the added trap is hardly ever met |
-| P3 | 020·4 | Rate it D4, or make the closing niche faster | One decision; no measured action is tight |
+| # | Stage | Proposal | Owner | Done |
+|---|---|---|---|---|
+| P1 | 016·5 | Keep the reference clock; relax it only if your own play says so | Keep; adjust only if the Manual QA finds it too tight | Nothing changed |
+| P2 | 018·3 | Let the stub give way after ≈ 0.4–0.5 s instead of 0.9 s | Try it; the player must really meet the added trap | **0.5 s**. The bar rests on the stub, so it falls with it: a hop onto the bar and straight on clears after a rest of 0–13 f on the stub (0.45 s left 0–11 f; walking along the bar first leaves 0–7 f). The bot's route changed to the hop |
+| P3 | 020·4 | Rate it D4, or make the closing niche faster | Faster niche first, keep D5, with a fair window | **Applied**: closing alone changed nothing (a 40 pt niche is crossed in 4 f, it only pushed). Now 88 pt deep, slams in 0.1 s, open 0.8 s of 2.2 s, crushes. Walking in during the last ≈ 20 f of the open phase dies, so running straight in from the corridor dies; a Nib stopped by the closed niche walks in safely when it opens (≈ 33 f per cycle). New wrong route "run straight into the door" |
 
 019·4 also differs from the UNKNOWN triage: the door needs all three real buttons, in any order. "Shaft 5 alone is
 enough" would let Nib skip shafts 1 and 3.
@@ -139,7 +140,8 @@ Headless, so no drawing: these numbers show leaks and logic cost, not the phone'
 
 ## 5. Open issues
 
-- OPPO: not connected, no device replay, no performance numbers. QA APK and plan: [BATCH_04_OPPO_CHECKLIST.md](BATCH_04_OPPO_CHECKLIST.md).
+- OPPO: automated pass done 2026-12-19 ([BATCH_04_OPPO_QA_REPORT.md](BATCH_04_OPPO_QA_REPORT.md)); Manual QA waits for the owner.
+- Pencil board 71: cards 018·3 and 020·4 and their PNGs still show the 2026-12-18 version (P2, P3 not drawn yet).
 - A piece that has moved into other terrain shows its thin lower edge inside it (for example 019·1 after the filler
   rises). This is the approved rule for a triggered piece and is never visible before the trigger.
 - `test_settings_open_close_100_cycles_no_growth`: **cause found, closed**. Each tap sound leaves one playback object that

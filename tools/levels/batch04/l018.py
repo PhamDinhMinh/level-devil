@@ -200,13 +200,13 @@ STAGES = [
             loose("Crown", r(648, 144, 192, 48)),
             loose("Bar", r(232, 384, 182, 48), floats=False),
             block("Stub", r(372, 432, 60, 48), behind_terrain=False, trigger_rect=r(372, 400, 72, 32), zone_require="landed",
-                  trigger_delay=0.9, steps=[{"to": v(0, 400), "time": 0.5, "hide": True, "transient": True}]),
+                  trigger_delay=0.5, steps=[{"to": v(0, 400), "time": 0.5, "hide": True, "transient": True}]),
             trap("Top", "moving_block", {"block_rect": r(-200, 0, 24, 24), "solid": False, "stone": False,
                  "trigger_rect": r(624, 60, 240, 132), "zone_require": "grounded", "steps": [{"to": v(0, 0), "time": 0.1}]}),
             ("exit", "Exit", {"position": v(120, 528)}),
         ],
         "def": d(mechanic="push_block", par=24.0, deaths=(6, 14), naive_dies=False,   # a held run left stops at the block
-                 solution=S3_STUB + ["wait 8", "jump 7", "dir l", "grounded", "to 290", "jump 30", "clear 160"],
+                 solution=S3_STUB + ["wait 8", "jump 7", "dir l", "grounded", "jump 30", "clear 160"],
                  goal="Push the loose pieces into a staircase, then hurry: reaching the top makes them all shrink away.",
                  tags=["push", "precision_jump", "drop", "timing", "backtrack", "size"]),
         "name": "Loose Stairs",
@@ -217,20 +217,24 @@ STAGES = [
              ["Top", "Step", "Tier", "Slab", "Crown", "Bar"], "RETAINED"),
             ("R3", "R18-3-3: so does the bar over the last gap; it rests on a stub and falls once it no longer reaches it",
              ["Bar"], "RETAINED"),
-            ("A1", "A18-3-1 (changed): the stub gives way 0.9 s after Nib lands on it", ["Stub"], "ADDED"),
+            ("A1", "A18-3-1 (changed): the stub gives way 0.5 s after Nib lands on it, and the bar that rests on it falls with it", ["Stub"], "ADDED"),
         ],
         "wrong": [
             ("fall from the top straight at the door", S3_TOP + ["to 660", "jump 30", "wait 120"], ["Top"]),
             ("rest on the stub", S3_STUB + ["wait 160"], ["Stub"]),
             ("run off the stub", S3_STUB + ["wait 2", "dir l", "wait 90"], ["Top"]),
         ],
-        "why": "The reference gives time on the stub; ours lets it fall, so the last two hops are one move.",
+        "why": "The reference gives time on the stub; ours lets it fall after 0.5 s and takes the bar with it, so the last two hops are one move.",
         "decisions": ["A18-3-1 was one more loose piece between the step and the block. It left no room to jump there (the tier "
                       "hangs 48 pt over the step), so the added trap moved to the stub",
                       "The pieces shrink, they do not creep back (video re-check, batch04_unknown_triage.md row 30)",
                       "The bar is 182 pt long and the stub 60 pt (reference 192 and 48): with our 24 pt Nib a fall from the top "
                       "could land on the bar and walk to the door without the stub",
-                      "A Nib who stays at the top until all is gone can drop into the void at once: a dead end, not a softlock"],
+                      "A Nib who stays at the top until all is gone can drop into the void at once: a dead end, not a softlock",
+                      "Owner P2 (2026-12-19): the stub gives way after 0.5 s, was 0.9 s. At 0.9 s the bar had shrunk off the stub "
+                      "first (≈ 40 f), so the added trap was hardly met. Now the stub goes at 30 f and the bar falls with it: a "
+                      "hop onto the bar and straight on clears after a rest of 0-13 f on the stub; walking along the bar first "
+                      "leaves 0-7 f. 0.45 s was tried and left 0-11 f"],
     },
     {
         "spawn": v(276, S4_T), "kill_y": KILL_Y, "props": ref_props(S4_T),

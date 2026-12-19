@@ -48,7 +48,7 @@ mechanic = &"push_block"
 tags = PackedStringArray("push", "precision_jump", "drop", "timing", "backtrack", "size")
 par_time_s = 24
 expected_deaths = Vector2i(6, 14)
-solution = PackedStringArray("dir l", "to 1125", "dir 0", "wait 30", "dir l", "jump 20", "grounded", "to 896", "dir 0", "wait 12", "dir l", "jump 30", "grounded", "dir 0", "wait 10", "dir r", "to 852", "jump 30", "grounded", "to 985", "dir 0", "wait 40", "dir r", "jump 30", "grounded", "to 1180", "jump 30", "grounded", "dir 0", "wait 10", "dir l", "jump 30", "grounded", "to 1040", "dir 0", "wait 30", "dir l", "jump 30", "grounded", "wait 14", "jump 30", "grounded", "jump 30", "grounded", "to 660", "jump 30", "to 430", "dir 0", "grounded", "wait 8", "jump 7", "dir l", "grounded", "to 290", "jump 30", "clear 160")
+solution = PackedStringArray("dir l", "to 1125", "dir 0", "wait 30", "dir l", "jump 20", "grounded", "to 896", "dir 0", "wait 12", "dir l", "jump 30", "grounded", "dir 0", "wait 10", "dir r", "to 852", "jump 30", "grounded", "to 985", "dir 0", "wait 40", "dir r", "jump 30", "grounded", "to 1180", "jump 30", "grounded", "dir 0", "wait 10", "dir l", "jump 30", "grounded", "to 1040", "dir 0", "wait 30", "dir l", "jump 30", "grounded", "wait 14", "jump 30", "grounded", "jump 30", "grounded", "to 660", "jump 30", "to 430", "dir 0", "grounded", "wait 8", "jump 7", "dir l", "grounded", "jump 30", "clear 160")
 naive_dies = false
 
 [sub_resource type="Resource" id="Stage_4"]

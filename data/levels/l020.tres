@@ -64,7 +64,7 @@ mechanic = &"rotating_body"
 tags = PackedStringArray("push", "drop", "timing", "backtrack", "exit", "patience")
 par_time_s = 20
 expected_deaths = Vector2i(5, 12)
-solution = PackedStringArray("dir l", "wait 130", "dir l", "to 100", "grounded", "dir r", "to 232", "dir 0", "wait 5", "dir l", "to 90", "dir r", "to 640", "clear 200")
+solution = PackedStringArray("dir l", "wait 130", "dir l", "to 100", "grounded", "dir r", "to 232", "dir 0", "wait 5", "dir l", "to 90", "dir r", "to 600", "dir 0", "wait 40", "dir r", "clear 300")
 naive_dies = false
 
 [sub_resource type="Resource" id="Stage_5"]

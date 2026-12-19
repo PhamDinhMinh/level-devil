@@ -288,7 +288,6 @@
     "jump 7",
     "dir l",
     "grounded",
-    "to 290",
     "jump 30",
     "clear 160"
    ],
@@ -503,7 +502,7 @@
     },
     {
      "id": "A1",
-     "reference": "A18-3-1 (changed): the stub gives way 0.9 s after Nib lands on it",
+     "reference": "A18-3-1 (changed): the stub gives way 0.5 s after Nib lands on it, and the bar that rests on it falls with it",
      "nodes": [
       "Stub"
      ],

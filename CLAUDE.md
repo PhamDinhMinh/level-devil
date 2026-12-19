@@ -43,10 +43,10 @@ A report is a `.md` file written directly in the local repository, never an Arti
 
 - Phase 4.3 Batch 03 (Level 011–015) **closed 2026-12-18**: owner approved G14 and the closeout, `main` `db75614`,
   tag `phase-4.3-complete` ([PHASE_4_3_CLOSEOUT_REPORT.md](docs/PHASE_4_3_CLOSEOUT_REPORT.md)). Level 001–015 frozen.
-- Phase 4.4 Batch 04 (Level 016–020, completes World 01) on `feat/world-01-batch-04`: **Design Gate ready 2026-12-18,
-  G14 waits for the owner** ([BATCH_04_DESIGN_GATE_REPORT.md](docs/BATCH_04_DESIGN_GATE_REPORT.md); D1–D7 decided). 25 / 25
-  stages are playable drafts; offline deep check done (engine and visual fixes, suite 33, 513 pass / 0 fail). Board 71
-  drawn again (`.pen` needs the owner's Cmd+S). Not merged to `main`; Level 021 not started; no OPPO pass yet: QA APK and
-  plan in [BATCH_04_OPPO_CHECKLIST.md](docs/BATCH_04_OPPO_CHECKLIST.md). Phase 6 store debt: W01-027 … W01-030. Read
-  `docs/HANDOFF_BATCH_04.md` first, then `docs/SESSION_CONTINUITY_NOTES.md`, `docs/BATCH_04.md`. Captures:
-  `~/qaplay-runs/transfer/batch04_research_2026-12-18.tar` (+ `.sha256`), moved by hand only. Reply to the owner in Vietnamese.
+- Phase 4.4 Batch 04 (Level 016–020, completes World 01) on `feat/world-01-batch-04`: Design Gate ready, **G14 waits for
+  the owner**. 2026-12-19: owner's P1–P3 applied (018·3 stub 0.5 s, 020·4 crushing niche, 016·5 unchanged); full
+  regression 514 / 0; **automated OPPO pass done**: 25 / 25 and 100 / 100 with 0 deaths, ≥ 56.9 fps, PSS flat
+  ([BATCH_04_OPPO_QA_REPORT.md](docs/BATCH_04_OPPO_QA_REPORT.md)). Next: owner's Manual QA (10 stages, report §6), then
+  G14. Board 71 cards 018·3 / 020·4 and their PNGs still to redraw in Pencil. Not merged to `main`; Level 021 not
+  started. Phase 6 store debt: W01-027 … W01-030. Read `docs/HANDOFF_BATCH_04.md` first, then
+  `docs/SESSION_CONTINUITY_NOTES.md`, `docs/BATCH_04.md`. Captures: `~/qaplay-runs/` (local only). Reply to the owner in Vietnamese.

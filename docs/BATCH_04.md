@@ -70,7 +70,7 @@ link); keep only `.gz` on the Mac and decompress one chunk at a time (Mac disk �
 | 017·5 | Stepping Balls | D5 | 20.0 | 5–12 | 10.20 | – | 2 | 1 | 4 |
 | 018·1 | Two Plugs | D4 | 10.0 | 3–8 | 5.37 | – | 3 | 1 | 3 |
 | 018·2 | Push Back | D5 | 16.0 | 4–10 | 7.97 | 14 | 3 | 1 | 4 |
-| 018·3 | Loose Stairs | D5 | 24.0 | 6–14 | 11.83 | 8 | 3 | 1 | 3 |
+| 018·3 | Loose Stairs | D5 | 24.0 | 6–14 | 11.77 | 8 | 3 | 1 | 3 |
 | 018·4 | Islands | D5 | 20.0 | 6–14 | 10.20 | 15 | 5 | 1 | 3 |
 | 018·5 | Zigzag | D5 | 30.0 | 6–14 | 17.35 | – | 4 | 1 | 2 |
 | 019·1 | Filler | D4 | 12.0 | 3–8 | 7.17 | – | 4 | 1 | 4 |
@@ -81,7 +81,7 @@ link); keep only `.gz` on the Mac and decompress one chunk at a time (Mac disk �
 | 020·1 | The Lid | D5 | 12.0 | 4–10 | 4.00 | – | 4 | 1 | 4 |
 | 020·2 | Three Planks | D5 | 8.0 | 5–12 | 5.03 | 14 | 5 | 1 | 4 |
 | 020·3 | The Square | D5 | 30.0 | 7–16 | 23.23 | 9 | 8 | 1 | 5 |
-| 020·4 | The Plug | D5 | 20.0 | 5–12 | 9.37 | – | 5 | 1 | 2 |
+| 020·4 | The Plug | D5 | 20.0 | 5–12 | 11.15 | – | 5 | 1 | 3 |
 | 020·5 | The Bar | D5 | 32.0 | 8–18 | 19.93 | 8 | 10 | 1 | 5 |
 <!-- generated:end overview -->
 
@@ -237,14 +237,14 @@ Why harder: The reference ends with a plain hop onto the pillar; ours must clear
 
 #### 018·3 · Loose Stairs
 
-Why harder: The reference gives time on the stub; ours lets it fall, so the last two hops are one move.
+Why harder: The reference gives time on the stub; ours lets it fall after 0.5 s and takes the bar with it, so the last two hops are one move.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
 | R1 | R18-3-1: loose pieces slide on when pushed and stop against the next piece | Step, Tier, Slab, Crown | RETAINED |
 | R2 | R18-3-2: 0.15 s after Nib reaches the top platform every loose piece shrinks from both ends, 15 pt/s each | Top, Step, Tier, Slab, Crown, Bar | RETAINED |
 | R3 | R18-3-3: so does the bar over the last gap; it rests on a stub and falls once it no longer reaches it | Bar | RETAINED |
-| A1 | A18-3-1 (changed): the stub gives way 0.9 s after Nib lands on it | Stub | ADDED |
+| A1 | A18-3-1 (changed): the stub gives way 0.5 s after Nib lands on it, and the bar that rests on it falls with it | Stub | ADDED |
 
 #### 018·4 · Islands
 
@@ -379,7 +379,7 @@ Why harder: After the long ride the reference lets Nib walk home; ours puts one 
 
 #### 020·4 · The Plug
 
-Why harder: The reference ends with a free walk; ours ends at a door that keeps closing.
+Why harder: The reference ends with a free walk; ours ends at a door whose niche slams shut on a Nib who walks in late.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
@@ -388,7 +388,7 @@ Why harder: The reference ends with a free walk; ours ends at a door that keeps 
 | R3 | R20-4-3: the left floor flips at its far end: the way down | PanelL | RETAINED |
 | R4 | R20-4-4: in the lower corridor the floor under the plug slides away and the plug falls into the hole | Hatch, Pillar | RETAINED |
 | R5 | R20-4-5: the lower floor flips too if Nib is on it while the plug falls | PanelB | RETAINED |
-| A1 | A20-4-1: once the plug sits, the door's niche closes and opens on a 3.2 s cycle | Niche | ADDED |
+| A1 | A20-4-1: once the plug sits, the door's niche slams shut in 0.1 s on a 2.2 s cycle (open 0.8 s) and crushes a Nib under it | Niche | ADDED |
 
 #### 020·5 · The Bar
 
@@ -550,7 +550,7 @@ Solution: `dir r · to 424 · jump 30 · grounded · dir 0 · wait 50 · dir l �
 
 #### 018·3 · Loose Stairs
 
-Solution: `dir l · to 1125 · dir 0 · wait 30 · dir l · jump 20 · grounded · to 896 · dir 0 · wait 12 · dir l · jump 30 · grounded · dir 0 · wait 10 · dir r · to 852 · jump 30 · grounded · to 985 · dir 0 · wait 40 · dir r · jump 30 · grounded · to 1180 · jump 30 · grounded · dir 0 · wait 10 · dir l · jump 30 · grounded · to 1040 · dir 0 · wait 30 · dir l · jump 30 · grounded · wait 14 · jump 30 · grounded · jump 30 · grounded · to 660 · jump 30 · to 430 · dir 0 · grounded · wait 8 · jump 7 · dir l · grounded · to 290 · jump 30 · clear 160`
+Solution: `dir l · to 1125 · dir 0 · wait 30 · dir l · jump 20 · grounded · to 896 · dir 0 · wait 12 · dir l · jump 30 · grounded · dir 0 · wait 10 · dir r · to 852 · jump 30 · grounded · to 985 · dir 0 · wait 40 · dir r · jump 30 · grounded · to 1180 · jump 30 · grounded · dir 0 · wait 10 · dir l · jump 30 · grounded · to 1040 · dir 0 · wait 30 · dir l · jump 30 · grounded · wait 14 · jump 30 · grounded · jump 30 · grounded · to 660 · jump 30 · to 430 · dir 0 · grounded · wait 8 · jump 7 · dir l · grounded · jump 30 · clear 160`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
@@ -669,12 +669,13 @@ Solution: `dir r · to 420 · jump 30 · grounded · stay 648 1040 · dir r · t
 
 #### 020·4 · The Plug
 
-Solution: `dir l · wait 130 · dir l · to 100 · grounded · dir r · to 232 · dir 0 · wait 5 · dir l · to 90 · dir r · to 640 · clear 200`
+Solution: `dir l · wait 130 · dir l · to 100 · grounded · dir r · to 232 · dir 0 · wait 5 · dir l · to 90 · dir r · to 600 · dir 0 · wait 40 · dir r · clear 300`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
 | go to the right end | PanelR |
 | run on in the lower corridor | PanelL, Hatch, PanelB |
+| run straight into the door | Niche |
 
 #### 020·5 · The Bar
 
@@ -692,9 +693,9 @@ Solution: `dir r · to 160 · dir 0 · wait 252 · jump 30 · grounded · wait 2
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/report.json` · 2026-12-18T23:35:20 · Godot 4.7.2-stable (official) · 514 tests · 15780 checks · 0 failed · 1 skipped · 620.8 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-19T12:23:24 · Godot 4.7.2-stable (official) · 514 tests · 15784 checks · 0 failed · 1 skipped · 503.9 s · scope batch
 
-Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
+Device replay (state-based, `qa_app.py play`): 25/25 stages cleared first try, 0 time stretch, avg FPS 58.4–59.7 (device_play_1-20.json)
 
 Validator: 0 errors · 0 warnings · 7 info (report-only)
 

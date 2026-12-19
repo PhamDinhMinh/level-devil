@@ -88,7 +88,7 @@ stone = false
 behind_terrain = false
 trigger_rect = Rect2(372, 400, 72, 32)
 zone_require = 4
-trigger_delay = 0.9
+trigger_delay = 0.5
 steps = Array[Dictionary]([{
 "to": Vector2(0, 400),
 "time": 0.5,

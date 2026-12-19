@@ -1198,7 +1198,7 @@
    "id": "020·4",
    "title": "The Plug",
    "tier": "D5",
-   "line": "R1 the right floor flips when Nib reaches its far end · R2 the pillar can only be pushed left; over the gap it stops, then drops and plugs it · R3 the left floor flips at its far end: the way down · R4 in the lower corridor the floor under the plug slides away and the plug falls into the hole · R5 the lower floor flips too if Nib is on it while the plug falls · A1 once the plug sits, the door's niche closes and opens on a 3.2 s cycle",
+   "line": "R1 the right floor flips when Nib reaches its far end · R2 the pillar can only be pushed left; over the gap it stops, then drops and plugs it · R3 the left floor flips at its far end: the way down · R4 in the lower corridor the floor under the plug slides away and the plug falls into the hole · R5 the lower floor flips too if Nib is on it while the plug falls · A1 once the plug sits, the door's niche slams shut in 0.1 s on a 2.2 s cycle (open 0.8 s) and crushes a Nib under it",
    "stage": 4,
    "base": {
     "terrain": [
@@ -1227,17 +1227,17 @@
      {
       "x": 673.0,
       "y": 436.0,
-      "w": 40.0,
+      "w": 88.0,
       "h": 46.0,
       "top": true,
       "bot": false,
       "n": "Niche",
-      "k": "te0a0327",
+      "k": "te1bb2c9",
       "ts": [],
       "bs": [
        [
         673.0,
-        713.0
+        761.0
        ]
       ]
      },
@@ -1295,7 +1295,7 @@
       "top": true,
       "bot": false,
       "n": "Terrain",
-      "k": "te0d9bfb",
+      "k": "tec45a42",
       "ts": [
        [
         673.0,
@@ -1309,19 +1309,19 @@
       "bs": [
        [
         673.0,
-        713.0
+        761.0
        ]
       ]
      },
      {
-      "x": 713.0,
+      "x": 761.0,
       "y": 482.0,
-      "w": 195.0,
+      "w": 147.0,
       "h": 46.0,
       "top": true,
       "bot": false,
       "n": "Terrain",
-      "k": "te5b4c7b",
+      "k": "te13d67c",
       "ts": [],
       "bs": []
      },
@@ -1333,11 +1333,11 @@
       "top": true,
       "bot": false,
       "n": "Terrain",
-      "k": "te6db011",
+      "k": "tedeadd2",
       "ts": [
        [
         673.0,
-        713.0
+        761.0
        ]
       ],
       "bs": [
@@ -1454,9 +1454,9 @@
     "doors": [
      {
       "fake": false,
-      "k": "do5ed23f",
+      "k": "dofb60cc",
       "open": false,
-      "x": 694.0,
+      "x": 740.0,
       "y": 528.0,
       "n": "Exit"
      }
@@ -1484,8 +1484,8 @@
      "cap": "2 · 4.83 s (frame 290): fired R2/R4 Pillar, R3 PanelL",
      "rm": [
       "te06a6cf",
-      "te0d9bfb",
-      "teb75bab"
+      "teb75bab",
+      "tec45a42"
      ],
      "add": {
       "terrain": [
@@ -1497,7 +1497,7 @@
         "top": true,
         "bot": false,
         "n": "Terrain",
-        "k": "tee1cbdb",
+        "k": "te212c2d",
         "ts": [
          [
           673.0,
@@ -1507,7 +1507,7 @@
         "bs": [
          [
           673.0,
-          713.0
+          761.0
          ]
         ]
        },
@@ -1575,31 +1575,31 @@
      "cap": "3 · 7.35 s (frame 441): fired R4 Hatch, R5 PanelB, A1 Niche",
      "rm": [
       "te06a6cf",
-      "te0a0327",
-      "te0d9bfb",
-      "te1a20e9"
+      "te1a20e9",
+      "te1bb2c9",
+      "tec45a42"
      ],
      "add": {
       "terrain": [
        {
         "x": 673.0,
         "y": 482.0,
-        "w": 40.0,
+        "w": 88.0,
         "h": 46.0,
         "top": true,
         "bot": false,
         "n": "Niche",
-        "k": "tead1118",
+        "k": "te43bf13",
         "ts": [
          [
           673.0,
-          713.0
+          761.0
          ]
         ],
         "bs": [
          [
           673.0,
-          713.0
+          761.0
          ]
         ]
        },
@@ -1611,7 +1611,7 @@
         "top": true,
         "bot": false,
         "n": "Terrain",
-        "k": "tee1cbdb",
+        "k": "te212c2d",
         "ts": [
          [
           673.0,
@@ -1621,7 +1621,7 @@
         "bs": [
          [
           673.0,
-          713.0
+          761.0
          ]
         ]
        },
@@ -1690,8 +1690,8 @@
     ],
     "sol": [
      {
-      "g": "M1061.5 220 L1045.5 220 L1029 220 L1013 220 L996.5 220 L980.5 220 L964 220 L948 220 L931.5 220 L915.5 220 L899 220 L883 220 L866.5 220 L850.5 220 L834 220 L817.5 220 L801.5 220 L785 220 L769 220 L752.5 220 L736.5 220 L720 220 L704 220 L687.5 220 L677 220 L660.5 220 L644.5 220 L628 220 L612 220 L595.5 220 L579.5 220 L563 220 L546.5 220 L530.5 220 L514 220 L498 220 L481.5 220 L465.5 220 L449 220 L433 220 L416.5 220 L400.5 220 L384 220 L368 220 L351.5 220 L335.5 220 L319 220 L302.5 220 L286.5 220 L270 220 L254 220 L237.5 220 L221.5 220 L205 220 L189 220 L172.5 220 L156.5 220 L140 220 L124 220 L107.5 220 L91.5 225.5 L75 243 L60 272 L60 310.5 L60 350.5 L60 390.5 L60 430.5 L60 470.5 L60 508 L76.5 508 L92.5 508 L109 508 L125 508 L141.5 508 L157.5 508 L174 508 L190 508 L206.5 508 L222.5 508 L238.5 508 L227.5 508 L211.5 508 L195 508 L179 508 L162.5 508 L146.5 508 L130 508 L114 508 L97.5 508 L114 508 L130 508 L146.5 508 L162.5 508 L179 508 L195 508 L211.5 508 L227.5 508 L244 508 L260 508 L276.5 508 L293 508 L309 508 L325.5 508 L341.5 508 L358 508 L374 508 L390.5 508 L406.5 508 L423 508 L439 508 L455.5 508 L471.5 508 L488 508 L504 508 L520.5 508 L537 508 L553 508 L569.5 508 L585.5 508 L602 508 L618 508 L634.5 508 L650.5 508 L667 508",
-      "t": "solution (bot, 9.37 s)",
+      "g": "M1061.5 220 L1045.5 220 L1029 220 L1013 220 L996.5 220 L980.5 220 L964 220 L948 220 L931.5 220 L915.5 220 L899 220 L883 220 L866.5 220 L850.5 220 L834 220 L817.5 220 L801.5 220 L785 220 L769 220 L752.5 220 L736.5 220 L720 220 L704 220 L687.5 220 L677 220 L660.5 220 L644.5 220 L628 220 L612 220 L595.5 220 L579.5 220 L563 220 L546.5 220 L530.5 220 L514 220 L498 220 L481.5 220 L465.5 220 L449 220 L433 220 L416.5 220 L400.5 220 L384 220 L368 220 L351.5 220 L335.5 220 L319 220 L302.5 220 L286.5 220 L270 220 L254 220 L237.5 220 L221.5 220 L205 220 L189 220 L172.5 220 L156.5 220 L140 220 L124 220 L107.5 220 L91.5 225.5 L75 243 L60 272 L60 310.5 L60 350.5 L60 390.5 L60 430.5 L60 470.5 L60 508 L76.5 508 L92.5 508 L109 508 L125 508 L141.5 508 L157.5 508 L174 508 L190 508 L206.5 508 L222.5 508 L238.5 508 L227.5 508 L211.5 508 L195 508 L179 508 L162.5 508 L146.5 508 L130 508 L114 508 L97.5 508 L114 508 L130 508 L146.5 508 L162.5 508 L179 508 L195 508 L211.5 508 L227.5 508 L244 508 L260 508 L276.5 508 L293 508 L309 508 L325.5 508 L341.5 508 L358 508 L374 508 L390.5 508 L406.5 508 L423 508 L439 508 L455.5 508 L471.5 508 L488 508 L504 508 L520.5 508 L537 508 L553 508 L569.5 508 L585.5 508 L602 508 L627 508 L643.5 508 L659.5 508 L685.5 508 L701.5 508 L718 508",
+      "t": "solution (bot, 11.15 s)",
       "lx": 1058.0,
       "ly": 130.0
      }
@@ -1710,19 +1710,20 @@
     ]
    },
    "notes": [
-    "Why harder: The reference ends with a free walk; ours ends at a door that keeps closing.",
+    "Why harder: The reference ends with a free walk; ours ends at a door whose niche slams shut on a Nib who walks in late.",
     "R1 RETAINED · R20-4-1: the right floor flips when Nib reaches its far end → PanelR",
     "R2 RETAINED · R20-4-2: the pillar can only be pushed left; over the gap it stops, then drops and plugs it → Pillar",
     "R3 RETAINED · R20-4-3: the left floor flips at its far end: the way down → PanelL",
     "R4 RETAINED · R20-4-4: in the lower corridor the floor under the plug slides away and the plug falls into the hole → Hatch, Pillar",
     "R5 RETAINED · R20-4-5: the lower floor flips too if Nib is on it while the plug falls → PanelB",
-    "A1 ADDED · A20-4-1: once the plug sits, the door's niche closes and opens on a 3.2 s cycle → Niche",
+    "A1 ADDED · A20-4-1: once the plug sits, the door's niche slams shut in 0.1 s on a 2.2 s cycle (open 0.8 s) and crushes a Nib under it → Niche",
     "Fires on the solution run: R2/R4 Pillar 1.00 s → R3 PanelL 4.60 s → R4 Hatch 5.92 s → R5 PanelB 6.42 s → A1 Niche 6.95 s",
-    "Par 20 s · bot clear 9.37 s · deaths expected 5–12 · tier D5",
+    "Par 20 s · bot clear 11.15 s · deaths expected 5–12 · tier D5",
     "Wrong (must die, suite 19): go to the right end",
     "Wrong (must die, suite 19): run on in the lower corridor",
+    "Wrong (must die, suite 19): run straight into the door",
     "Decision: The reference nubs at the flip places are left out: they would show the trigger points of three traps",
-    "Decision: The closing niche pushes, it never kills: it is a wait, not a guess",
+    "Decision: Owner P3 (2026-12-19): D5 kept, the niche closes faster instead. Was: closes in 0.3 s on a 3.2 s cycle, 40 pt deep, only pushes (no stop or arrival ever died). Now: 88 pt deep with the door at its far end, closes in 0.1 s, open 0.8 s of 2.2 s, crushes. Walking in during the last ≈ 20 f of the open phase dies; a Nib who reaches a closed niche is stopped and walks in when it opens. Safe entry ≈ 33 f per cycle. It is seen cycling from the whole lower corridor: a wait, not a guess",
     "Decision: UNKNOWN: the lower flip → only under a Nib who is on it in the 0.5 s the plug falls",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l020.py: edit the spec (or its \"views\"), never this card."
    ]

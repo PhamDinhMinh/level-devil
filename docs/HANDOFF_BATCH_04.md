@@ -22,7 +22,7 @@
 | Research | **approved conditionally by the owner (D2), 2026-12-18**; 69 UNKNOWNs triaged | [BATCH_04_RESEARCH_REPORT.md](BATCH_04_RESEARCH_REPORT.md), [research/batch04_unknown_triage.md](research/batch04_unknown_triage.md) |
 | Design | **ready for the owner, G14 open** (2026-12-18) | [BATCH_04_DESIGN_GATE_REPORT.md](BATCH_04_DESIGN_GATE_REPORT.md), board 71, 25 PNGs |
 | Implementation | engine and 25 playable drafts exist (allowed by the owner before G14) | commits `66ed66c`…, suites 18, 19, 21, 27, 32 |
-| Gameplay Review | – | OPPO session, perf, comparison |
+| Gameplay Review | automated OPPO pass done 2026-12-19 (all pass); play by hand waits for the owner | [BATCH_04_OPPO_QA_REPORT.md](BATCH_04_OPPO_QA_REPORT.md) |
 | Closeout | – | report, push |
 
 Checklists: [GATE_CHECKLISTS.md](templates/GATE_CHECKLISTS.md).
@@ -70,6 +70,14 @@ W01-024, W01-026 and the Phase 6 store items W01-027 … W01-030 ([WORLD_01_POLI
 Batch 03 deferred UNKNOWNs ([BATCH_03.md](BATCH_03.md) D-table).
 
 ## 9. State (update at each checkpoint)
+
+**2026-12-19, automated OPPO pass done, Manual QA next.** Owner's answers to P1–P3: 016·5 unchanged; 018·3 stub
+0.5 s (the bar falls with it); 020·4 niche 88 pt deep, closes in 0.1 s, crushes (D5 kept). Full regression 514 / 0.
+OPPO: 25 / 25 and 100 / 100 (Level 001–020) with 0 deaths, 59.3 fps on average, lowest 56.9 (011·1), PSS flat,
+restarts identical, clean pause on Home. **Pencil board 71 cards and PNGs of 018·3 and 020·4 are not redrawn yet** (no
+Pencil tool in that session). Next: the owner plays (10 stages in the report §6), then G14. Still: no merge to `main`, no
+Level 021.
+
 
 **2026-12-18 (late night), Design Gate ready, offline deep check done.** Branch `feat/world-01-batch-04`; nothing
 merged to `main`; G14 not approved; Level 021 not started.
