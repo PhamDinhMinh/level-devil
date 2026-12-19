@@ -1,7 +1,8 @@
 # Batch 05 Research Gate report: reference L21–L25 → our Level 021–025 (IN PROGRESS)
 
-Status 2026-12-19 evening: **research started, not complete. 1 of 25 stages cleared (L21 S1); L21 S2 in progress
-(not cleared); L21 S3–S5 and L22–L25 not yet researched.** Nothing here is a spec, and no Batch 05 gameplay has been
+Status 2026-12-19 (late evening): **Level 21 researched, 5 / 5 stages cleared** (S1 by Claude's bot; S2–S5 by the
+owner, recorded passively and analysed in parallel). **L22–L25 (20 stages) not yet researched**: the owner needs the
+phone; the method is fixed (owner plays, Claude records passively and analyses). Nothing here is a spec, and no Batch 05 gameplay has been
 implemented (owner's rule).
 
 ## 1. Dependency on Batch 04
@@ -23,17 +24,22 @@ closed-loop `sync` on Nib's pixels), every attempt recorded and logged; no Skip,
 "Skip >>" button that appears after a few deaths is never touched. Notes per level:
 [research/batch05_l21_measured.md](research/batch05_l21_measured.md).
 
-Cost measured this session: L21 S1 took 17 attempts (≈ 1 h of play and analysis); L21 S2 10 attempts without a clear.
-At that rate the 25 stages need several sessions. The owner's play with passive recording (Batch 04 L20 method:
-`tools/research/recorder.py`, 240 s chunks) was much faster per stage and is recommended for the hard stages.
+Cost measured: Claude's bot needed ≈ 1 h for L21 S1 and failed S2 after 10 attempts. With the owner playing and
+Claude recording passively (`tools/research/recorder.py`, 240 s chunks), L21 S2–S5 took ≈ 8 min of play; the
+analysis ran as three parallel agents (one per stage, ≈ 8–13 min each) while the next chunk was still being pulled.
+This is the method for L22–L25. Pull speed over Wi-Fi is the bottleneck: a busy 240 s chunk is up to ≈ 420 MB gzip
+and took ≈ 14 min with three pulls running at once.
 
 ## 4. Levels and stages so far
 
 | Stage | Status | Summary (details in the measured notes) |
 |---|---|---|
 | L21 S1 | **cleared** (a17), 6 deaths | Invisible ledge and invisible 48-px stairs up a toothed shaft; a spiked block rises through the terrain after Nib once he reaches the left column's top step, surfaces in the top corridor and stops; teeth pop up before the door |
-| L21 S2 | **not cleared**, 7 deaths | The room is solid; walking digs tunnels (right: tunnel + shaft); reaching the shaft's 2nd step opens two branches; a saw drops down the shaft and chases along the lower branch; a second saw comes from the left end; the drawn connector to the upper branch behaves as solid (UNKNOWN) |
-| L21 S3–S5, L22–L25 | not yet researched | – |
+| L21 S2 | **cleared (owner)**, bot 7 deaths + owner 2 | The room is solid; walking digs tunnels; reaching the shaft's 2nd step opens two branches; a saw drops down the shaft and runs along the lower branch; a second saw from the left end; climb the connector once the saws park; a closing tunnel crushes on the loop's lower branch |
+| L21 S3 | **cleared (owner)**, 10 deaths in 11 attempts | Maze on a 48-px grid with invisible steps; ≈ 8 cogs rise as a wall from the first input (≈ 30 px/s, through terrain); sealing traps double their speed; the near door shaft closes; < 1 s margin on the clear |
+| L21 S4 | **cleared (owner)**, 2 deaths | Chain of four teleport stamps; the door slides toward a spiked dead end (≈ 15 px/s timer); a deadly stamp into a closed room that grows teeth; a growing spiked gear behind on the wrong route |
+| L21 S5 | **cleared (owner)**, 2 deaths | The buttons drive the blocks, not Nib (jump lifts Nib's block one cell, left / right slide it); a second block pops in after the 6th lift; no floor; drop into the door from above |
+| L22–L25 | not yet researched | – |
 
 ## 5. Mechanics seen so far → engine (first read, to be confirmed)
 
