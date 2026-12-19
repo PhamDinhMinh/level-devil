@@ -1,0 +1,660 @@
+{
+ "level": 21,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l021_s01",
+   "solution": [
+    "dir r",
+    "to 470",
+    "jump 30",
+    "grounded",
+    "to 878",
+    "dir 0",
+    "wait 6",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir l",
+    "to 800",
+    "dir 0",
+    "jump 30",
+    "grounded",
+    "dir l",
+    "jump 30",
+    "grounded",
+    "dir 0",
+    "jump 30",
+    "grounded",
+    "dir r",
+    "to 872",
+    "dir 0",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir l",
+    "to 452",
+    "jump 30",
+    "grounded",
+    "clear 240"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "walk along the floor",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "walk left from the shaft's first step",
+     "route": [
+      "dir r",
+      "to 470",
+      "jump 30",
+      "grounded",
+      "to 878",
+      "dir 0",
+      "wait 6",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "jump straight up twice from the block",
+     "route": [
+      "dir r",
+      "to 470",
+      "jump 30",
+      "grounded",
+      "to 878",
+      "dir 0",
+      "wait 6",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 806",
+      "dir 0",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "rest on the left column",
+     "route": [
+      "dir r",
+      "to 470",
+      "jump 30",
+      "grounded",
+      "to 878",
+      "dir 0",
+      "wait 6",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 800",
+      "dir 0",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "jump 30",
+      "grounded",
+      "wait 400"
+     ],
+     "fires": [
+      "Chaser"
+     ]
+    },
+    {
+     "label": "rest on the 192 step",
+     "route": [
+      "dir r",
+      "to 470",
+      "jump 30",
+      "grounded",
+      "to 878",
+      "dir 0",
+      "wait 6",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 800",
+      "dir 0",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 872",
+      "dir 0",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "wait 120"
+     ],
+     "fires": [
+      "Step192"
+     ]
+    },
+    {
+     "label": "wait for the teeth to go",
+     "route": [
+      "dir r",
+      "to 470",
+      "jump 30",
+      "grounded",
+      "to 878",
+      "dir 0",
+      "wait 6",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 800",
+      "dir 0",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "jump 30",
+      "grounded",
+      "dir 0",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 872",
+      "dir 0",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 440",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Chaser",
+      "DoorTeeth"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R21-1-1: a jump from the start block lands on an invisible ledge under the lower room's ceiling",
+     "nodes": [
+      "Floor",
+      "Ledge"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R21-1-2: invisible 48 pt stairs zig-zag up the shaft",
+     "nodes": [
+      "Step480",
+      "Step432",
+      "Step384",
+      "Step336",
+      "Step288",
+      "Step240",
+      "Step144"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R21-1-3: teeth on the shaft's blocks kill a straight jump and a step taken at the wrong height",
+     "nodes": [
+      "TeethLow",
+      "TeethMid",
+      "TeethTop"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R21-1-4: when Nib reaches the left column's top step a spiked block rises through the terrain after him",
+     "nodes": [
+      "Chaser"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R21-1-5: teeth pop up on the corridor floor before the door once the block has surfaced",
+     "nodes": [
+      "DoorTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A21-1-1: the surfaced block slides on along the corridor toward the door and stops at the teeth",
+     "nodes": [
+      "Chaser"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A21-1-2: the step at 192 gives way 0.45 s after Nib lands on it: no pause on the last climb",
+     "nodes": [
+      "Step192"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l021_s02",
+   "solution": [
+    "dir r",
+    "to 832",
+    "dir 0",
+    "wait 8",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir l",
+    "to 466",
+    "dir 0",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir r",
+    "to 734",
+    "dir 0",
+    "wait 4",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir l",
+    "to 514",
+    "dir 0",
+    "jump 30",
+    "grounded",
+    "jump 30",
+    "grounded",
+    "dir r",
+    "clear 300"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "walk left from the start",
+     "route": [
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "DigLeft1",
+      "FloorSaw"
+     ]
+    },
+    {
+     "label": "wait in the shaft",
+     "route": [
+      "dir r",
+      "to 832",
+      "dir 0",
+      "wait 8",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "wait 300"
+     ],
+     "fires": [
+      "Branch1",
+      "ShaftSaw"
+     ]
+    },
+    {
+     "label": "run to the lower branch's left end",
+     "route": [
+      "dir r",
+      "to 832",
+      "dir 0",
+      "wait 8",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 330",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "LeftSaw"
+     ]
+    },
+    {
+     "label": "rest on top of the connector",
+     "route": [
+      "dir r",
+      "to 832",
+      "dir 0",
+      "wait 8",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 466",
+      "dir 0",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "wait 400"
+     ],
+     "fires": [
+      "ShaftSaw"
+     ]
+    },
+    {
+     "label": "take the loop's lower horizontal",
+     "route": [
+      "dir r",
+      "to 832",
+      "dir 0",
+      "wait 8",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 466",
+      "dir 0",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 734",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "wait 150"
+     ],
+     "fires": [
+      "Crush"
+     ]
+    },
+    {
+     "label": "wait under the left vertical",
+     "route": [
+      "dir r",
+      "to 832",
+      "dir 0",
+      "wait 8",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 466",
+      "dir 0",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir r",
+      "to 734",
+      "dir 0",
+      "wait 4",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "jump 30",
+      "grounded",
+      "dir l",
+      "to 514",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "LoopSaw"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R21-2-1: walking right digs the tunnel on and a shaft up to a waiting saw",
+     "nodes": [
+      "Dig1",
+      "Dig2",
+      "Dig3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R21-2-2: invisible 48 pt steps up the shaft; an invisible lid stops a third jump",
+     "nodes": [
+      "Shaft528",
+      "Shaft480",
+      "Shaft432",
+      "ShaftLid"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R21-2-3: on the second step two branches and a connector open on the left",
+     "nodes": [
+      "Branch1",
+      "Branch2",
+      "Branch3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R21-2-4: 1.7 s later the saw drops down the shaft and runs along the lower branch after Nib",
+     "nodes": [
+      "ShaftSaw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R21-2-5: a saw comes in from the left wall at the left end of a tunnel (the start tunnel and the lower branch)",
+     "nodes": [
+      "DigLeft1",
+      "FloorSaw",
+      "LeftSaw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R21-2-6 / R21-2-7: the connector climbs on two invisible steps from its foot only; beside it the jump bumps",
+     "nodes": [
+      "Conn432",
+      "Conn384"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R21-2-8: at the upper branch's end a third shaft opens with a loop above it",
+     "nodes": [
+      "Loop1",
+      "Loop2",
+      "Loop3",
+      "Loop4",
+      "Loop5",
+      "Third336",
+      "Third288",
+      "Third240",
+      "Third192",
+      "Left144",
+      "Left96"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R21-2-9: the loop's lower horizontal closes on a Nib walking in it (0.8 s)",
+     "nodes": [
+      "Crush"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A21-2-1: the parked saw does not stay parked: 0.5 s later it climbs the connector and runs along the upper branch",
+     "nodes": [
+      "ShaftSaw"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A21-2-2: a saw comes out of the wall behind Nib in the loop's upper horizontal and runs to its left end",
+     "nodes": [
+      "LoopSaw"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l021_s03",
+   "solution": [
+    "dir r",
+    "to 652",
+    "jump 30",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk on",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R21-3: placeholder until the stage is written",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    }
+   ]
+  },
+  {
+   "id": "l021_s04",
+   "solution": [
+    "dir r",
+    "to 796",
+    "jump 30",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk on",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R21-4: placeholder until the stage is written",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    }
+   ]
+  },
+  {
+   "id": "l021_s05",
+   "solution": [
+    "dir r",
+    "to 940",
+    "jump 30",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk on",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R21-5: placeholder until the stage is written",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    }
+   ]
+  }
+ ]
+}

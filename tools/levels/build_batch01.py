@@ -252,7 +252,7 @@ def build_level(level, spec):
         "[resource]",
         'script = ExtResource("1_level")',
         "number = %d" % level,
-        "world = 1",
+        "world = %d" % lv.get("world", 1),
         "has_chest = %s" % gd(lv.get("chest", False)),
         "stages = Array[ExtResource(\"2_stage\")]([%s])" % ", ".join('SubResource("%s")' % x for x in ids),
         "schema_version = 2",

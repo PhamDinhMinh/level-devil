@@ -152,7 +152,9 @@ func surfaces() -> Array[Surface]:
 		var r: Rect2 = pair[0]
 		var pieces: Array = [[r.position.x, r.end.x]]
 		for o in solids:   # covered from above by another solid touching this top
-			if o != r and o.position.y < r.position.y - 0.5 and o.end.y >= r.position.y - 0.5:
+			# Batch 05 (021·2): a block that goes away in play (a tunnel that digs itself open) covers the top only
+			# until it leaves, so the floor under it is a surface of the route
+			if o != r and not (o in leaving) and o.position.y < r.position.y - 0.5 and o.end.y >= r.position.y - 0.5:
 				pieces = _cut(pieces, o.position.x, o.end.x)
 		for h in hazards:  # static spikes standing on this top
 			if absf(h.end.y - r.position.y) <= 1.0:
@@ -191,6 +193,8 @@ func headroom(a: Surface) -> float:
 	while x <= a.x1 + 0.1:
 		var room := INF
 		for o in solids:
+			if o in leaving:
+				continue       # Batch 05 (021·2): a block that goes away is no ceiling for the route
 			if o.end.y <= a.y - 1.0 and x + 8.0 > o.position.x and x - 8.0 < o.end.x:
 				room = minf(room, a.y - o.end.y)
 		best = maxf(best, room)

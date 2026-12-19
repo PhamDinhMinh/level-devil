@@ -245,6 +245,10 @@ func test_level_runner_chains_saves_and_resumes() -> void:
 	for d in _levels():
 		if d.stages.any(func(sd: StageDef) -> bool: return sd.solution.is_empty()):
 			continue
+		# Batch 05: a level of a world that is not released yet (Level 021+, World 02, Design Gate draft) shows
+		# Coming Soon in the runner by design; its stages are played directly by the other tests of this suite.
+		if not WorldRegistry.is_released(d.number):
+			continue
 		SaveService.reset_progress()
 		for k in range(1, d.number):
 			SaveService.complete_stage(k, 5, 5, 1000)    # unlock up to this level

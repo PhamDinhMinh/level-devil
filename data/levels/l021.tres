@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l021_s01"
+index = 1
+name_key = "stage.l021.s01"
+scene = "res://scenes/stages/l021/s01.tscn"
+spawn = Vector2(456, 576)
+difficulty = 5
+teaching_goal = "Find the stairs nobody drew, and do not stop once the block below starts to rise."
+mechanic = &"hidden_platform"
+tags = PackedStringArray("vertical", "keep_moving", "reading", "disguise", "spikes", "timing")
+par_time_s = 16
+expected_deaths = Vector2i(5, 12)
+solution = PackedStringArray("dir r", "to 470", "jump 30", "grounded", "to 878", "dir 0", "wait 6", "jump 30", "grounded", "jump 30", "grounded", "dir l", "to 800", "dir 0", "jump 30", "grounded", "dir l", "jump 30", "grounded", "dir 0", "jump 30", "grounded", "dir r", "to 872", "dir 0", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "dir l", "to 452", "jump 30", "grounded", "clear 240")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l021_s02"
+index = 2
+name_key = "stage.l021.s02"
+scene = "res://scenes/stages/l021/s02.tscn"
+spawn = Vector2(648, 576)
+difficulty = 5
+teaching_goal = "The room is solid until you move; every tunnel you open lets a saw in behind you."
+mechanic = &"moving_block"
+tags = PackedStringArray("keep_moving", "reading", "saw", "vertical", "chain")
+par_time_s = 20
+expected_deaths = Vector2i(5, 12)
+solution = PackedStringArray("dir r", "to 832", "dir 0", "wait 8", "jump 30", "grounded", "jump 30", "grounded", "dir l", "to 466", "dir 0", "jump 30", "grounded", "jump 30", "grounded", "dir r", "to 734", "dir 0", "wait 4", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "dir l", "to 514", "dir 0", "jump 30", "grounded", "jump 30", "grounded", "dir r", "clear 300")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l021_s03"
+index = 3
+name_key = "stage.l021.s03"
+scene = "res://scenes/stages/l021/s03.tscn"
+spawn = Vector2(168, 576)
+difficulty = 1
+teaching_goal = "Placeholder (Batch 05 work in progress)."
+mechanic = &"hidden_platform"
+tags = PackedStringArray("breather")
+par_time_s = 5
+expected_deaths = Vector2i(0, 1)
+solution = PackedStringArray("dir r", "to 652", "jump 30", "clear 300")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l021_s04"
+index = 4
+name_key = "stage.l021.s04"
+scene = "res://scenes/stages/l021/s04.tscn"
+spawn = Vector2(168, 576)
+difficulty = 1
+teaching_goal = "Placeholder (Batch 05 work in progress)."
+mechanic = &"hidden_platform"
+tags = PackedStringArray("breather")
+par_time_s = 5
+expected_deaths = Vector2i(0, 1)
+solution = PackedStringArray("dir r", "to 796", "jump 30", "clear 300")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l021_s05"
+index = 5
+name_key = "stage.l021.s05"
+scene = "res://scenes/stages/l021/s05.tscn"
+spawn = Vector2(168, 576)
+difficulty = 1
+teaching_goal = "Placeholder (Batch 05 work in progress)."
+mechanic = &"hidden_platform"
+tags = PackedStringArray("breather")
+par_time_s = 5
+expected_deaths = Vector2i(0, 1)
+solution = PackedStringArray("dir r", "to 940", "jump 30", "clear 300")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 21
+world = 2
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l021"
+teaching_goal = "Rooms that change as you move: invisible steps, tunnels that open and close, and a door that runs."
+tags = PackedStringArray("vertical", "keep_moving", "reading", "combination")
