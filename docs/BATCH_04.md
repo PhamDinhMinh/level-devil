@@ -68,7 +68,7 @@ link); keep only `.gz` on the Mac and decompress one chunk at a time (Mac disk �
 | 017·3 | Pistons | D5 | 12.0 | 4–10 | 5.10 | 14 | 2 | 1 | 4 |
 | 017·4 | Three Bouncers | D5 | 18.0 | 5–12 | 6.15 | 12 | 4 | 1 | 4 |
 | 017·5 | Stepping Balls | D5 | 20.0 | 5–12 | 10.20 | – | 2 | 1 | 4 |
-| 018·1 | Two Plugs | D5 | 10.0 | 3–8 | 5.37 | – | 3 | 3 | 5 |
+| 018·1 | Two Plugs | D5 | 10.0 | 3–8 | 5.37 | 10 | 3 | 3 | 5 |
 | 018·2 | Push Back | D5 | 16.0 | 4–10 | 7.97 | 14 | 3 | 1 | 4 |
 | 018·3 | Loose Stairs | D5 | 24.0 | 6–14 | 11.77 | 8 | 3 | 1 | 3 |
 | 018·4 | Islands | D5 | 20.0 | 6–14 | 10.20 | 15 | 5 | 1 | 3 |
@@ -697,9 +697,9 @@ Solution: `dir r · to 160 · dir 0 · wait 252 · jump 30 · grounded · wait 2
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-19T13:39:47 · Godot 4.7.2-stable (official) · 515 tests · 15809 checks · 0 failed · 1 skipped · 501.9 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-19T14:49:30 · Godot 4.7.2-stable (official) · 519 tests · 15950 checks · 0 failed · 1 skipped · 521.7 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 25/25 stages cleared first try, 0 time stretch, avg FPS 57.7–59.7 (device_play_1-20.json, device_play_16_s5-5.json, device_play_17_s2-2.json, device_play_18_s2-2.json, device_play_20_s4-4.json)
+Device replay (state-based, `qa_app.py play`): 25/25 stages cleared first try, 0 time stretch, avg FPS 58.1–59.7 (device_play_16-20.json)
 
 Validator: 0 errors · 0 warnings · 7 info (report-only)
 
