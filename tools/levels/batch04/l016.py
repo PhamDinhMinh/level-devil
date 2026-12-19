@@ -481,6 +481,9 @@ STAGES = [
         "spawn": v(121, S5_F), "kill_y": KILL_Y, "props": dict(ref_props(S5_F), open_sides=True),
         "solids": [r(0, S5_F, 1296, 336)],
         "nodes": [
+            # the base rule: every Restart gives Nib the full walk back (the six Tire rules only fire; without it a
+            # death kept the slow walk, owner's OPPO play 2026-12-19)
+            trap("Phys", "control_rule", {"show_cue": False}),
             *[s5_bump(i) for i in range(6)],
             *[s5_tire(i) for i in range(6)],
             saw("Roller", v(1330, S5_F), 20, start_hidden=True, behind_terrain=True, fire_with=Path("../Bump4"),
@@ -504,7 +507,7 @@ STAGES = [
         "name": "The Long Way Back",
         "map": [
             ("R1", "R16-5-1: each of six bumps slows Nib for good (244 → 180 → 115 → 90 → 62 → 61 → 47 pt/s); a jump does "
-                   "not avoid them", ["Bump%d" % i for i in range(1, 7)] + ["Tire%d" % i for i in range(1, 7)], "RETAINED"),
+                   "not avoid them", ["Bump%d" % i for i in range(1, 7)] + ["Tire%d" % i for i in range(1, 7)] + ["Phys"], "RETAINED"),
             ("R2", "R16-5-2: 180 pt before the door it runs off the right edge, comes in at the left one and stops left of "
                    "the spawn; the bumps vanish", ["Exit"], "RETAINED"),
             ("R3", "R16-5-3: the devil, one giant turning toothed disc, then sweeps the room from the right at 116 pt/s",

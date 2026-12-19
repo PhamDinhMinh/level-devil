@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
-[ext_resource type="Script" path="res://traps/moving_block.gd" id="3"]
-[ext_resource type="Script" path="res://traps/control_rule.gd" id="4"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
 [ext_resource type="Script" path="res://traps/saw_blade.gd" id="5"]
 [ext_resource type="Script" path="res://traps/moving_exit.gd" id="6"]
 
@@ -22,8 +22,13 @@ open_sides = true
 script = ExtResource("2")
 solids = Array[Rect2]([Rect2(0, 384, 1296, 336)])
 
-[node name="Bump1" type="Node2D" parent="."]
+[node name="Phys" type="Node2D" parent="."]
 script = ExtResource("3")
+show_cue = false
+trap_id = &"l016_s05_phys"
+
+[node name="Bump1" type="Node2D" parent="."]
+script = ExtResource("4")
 block_rect = Rect2(299, 372, 26, 12)
 stone = false
 behind_terrain = true
@@ -47,7 +52,7 @@ switch_steps = Array[Dictionary]([{
 trap_id = &"l016_s05_bump1"
 
 [node name="Bump2" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 block_rect = Rect2(442, 372, 26, 12)
 stone = false
 behind_terrain = true
@@ -71,7 +76,7 @@ switch_steps = Array[Dictionary]([{
 trap_id = &"l016_s05_bump2"
 
 [node name="Bump3" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 block_rect = Rect2(588, 372, 26, 12)
 stone = false
 behind_terrain = true
@@ -95,7 +100,7 @@ switch_steps = Array[Dictionary]([{
 trap_id = &"l016_s05_bump3"
 
 [node name="Bump4" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 block_rect = Rect2(731, 372, 26, 12)
 stone = false
 behind_terrain = true
@@ -119,7 +124,7 @@ switch_steps = Array[Dictionary]([{
 trap_id = &"l016_s05_bump4"
 
 [node name="Bump5" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 block_rect = Rect2(877, 372, 26, 12)
 stone = false
 behind_terrain = true
@@ -143,7 +148,7 @@ switch_steps = Array[Dictionary]([{
 trap_id = &"l016_s05_bump5"
 
 [node name="Bump6" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 block_rect = Rect2(1019, 372, 26, 12)
 stone = false
 behind_terrain = true
@@ -167,7 +172,7 @@ switch_steps = Array[Dictionary]([{
 trap_id = &"l016_s05_bump6"
 
 [node name="Tire1" type="Node2D" parent="."]
-script = ExtResource("4")
+script = ExtResource("3")
 apply_base = false
 show_cue = false
 fire_run_speed = 180
@@ -175,7 +180,7 @@ fire_with = NodePath("../Bump1")
 trap_id = &"l016_s05_tire1"
 
 [node name="Tire2" type="Node2D" parent="."]
-script = ExtResource("4")
+script = ExtResource("3")
 apply_base = false
 show_cue = false
 fire_run_speed = 115
@@ -183,7 +188,7 @@ fire_with = NodePath("../Bump2")
 trap_id = &"l016_s05_tire2"
 
 [node name="Tire3" type="Node2D" parent="."]
-script = ExtResource("4")
+script = ExtResource("3")
 apply_base = false
 show_cue = false
 fire_run_speed = 90
@@ -191,7 +196,7 @@ fire_with = NodePath("../Bump3")
 trap_id = &"l016_s05_tire3"
 
 [node name="Tire4" type="Node2D" parent="."]
-script = ExtResource("4")
+script = ExtResource("3")
 apply_base = false
 show_cue = false
 fire_run_speed = 62
@@ -199,7 +204,7 @@ fire_with = NodePath("../Bump4")
 trap_id = &"l016_s05_tire4"
 
 [node name="Tire5" type="Node2D" parent="."]
-script = ExtResource("4")
+script = ExtResource("3")
 apply_base = false
 show_cue = false
 fire_run_speed = 61
@@ -207,7 +212,7 @@ fire_with = NodePath("../Bump5")
 trap_id = &"l016_s05_tire5"
 
 [node name="Tire6" type="Node2D" parent="."]
-script = ExtResource("4")
+script = ExtResource("3")
 apply_base = false
 show_cue = false
 fire_run_speed = 47

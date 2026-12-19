@@ -75,7 +75,8 @@ Batch 03 deferred UNKNOWNs ([BATCH_03.md](BATCH_03.md) D-table).
 0.5 s (the bar falls with it); 020·4 niche 88 pt deep, closes in 0.1 s, crushes (D5 kept). Full regression 514 / 0.
 OPPO: 25 / 25 and 100 / 100 (Level 001–020) with 0 deaths, 59.3 fps on average, lowest 56.9 (011·1), PSS flat,
 restarts identical, clean pause on Home. **Pencil board 71 cards and PNGs of 018·3 and 020·4 are not redrawn yet** (no
-Pencil tool in that session). Next: the owner plays (10 stages in the report §6), then G14. Still: no merge to `main`, no
+Pencil tool in that session). Owner's play found a restart bug in 016·5 (slow walk kept after a death), fixed the same day with a base rule and a new
+suite 33 check; regression 515 / 0. Next: the owner plays on (10 stages in the report §7), then G14. Still: no merge to `main`, no
 Level 021.
 
 

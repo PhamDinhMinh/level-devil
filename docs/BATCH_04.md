@@ -155,7 +155,7 @@ Why harder: The reference finale with its six bumps and its devil; the saw gives
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
-| R1 | R16-5-1: each of six bumps slows Nib for good (244 → 180 → 115 → 90 → 62 → 61 → 47 pt/s); a jump does not avoid them | Bump1, Bump2, Bump3, Bump4, Bump5, Bump6, Tire1, Tire2, Tire3, Tire4, Tire5, Tire6 | RETAINED |
+| R1 | R16-5-1: each of six bumps slows Nib for good (244 → 180 → 115 → 90 → 62 → 61 → 47 pt/s); a jump does not avoid them | Bump1, Bump2, Bump3, Bump4, Bump5, Bump6, Tire1, Tire2, Tire3, Tire4, Tire5, Tire6, Phys | RETAINED |
 | R2 | R16-5-2: 180 pt before the door it runs off the right edge, comes in at the left one and stops left of the spawn; the bumps vanish | Exit | RETAINED |
 | R3 | R16-5-3: the devil, one giant turning toothed disc, then sweeps the room from the right at 116 pt/s | Devil | RETAINED |
 | R4 | R16-5-4: when Nib is back near the start the door comes to meet him at 130 pt/s | Exit | RETAINED |
@@ -693,9 +693,9 @@ Solution: `dir r · to 160 · dir 0 · wait 252 · jump 30 · grounded · wait 2
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-19T12:23:24 · Godot 4.7.2-stable (official) · 514 tests · 15784 checks · 0 failed · 1 skipped · 503.9 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-19T13:39:47 · Godot 4.7.2-stable (official) · 515 tests · 15809 checks · 0 failed · 1 skipped · 501.9 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 25/25 stages cleared first try, 0 time stretch, avg FPS 58.4–59.7 (device_play_1-20.json)
+Device replay (state-based, `qa_app.py play`): 25/25 stages cleared first try, 0 time stretch, avg FPS 58.4–59.7 (device_play_1-20.json, device_play_16_s5-5.json)
 
 Validator: 0 errors · 0 warnings · 7 info (report-only)
 

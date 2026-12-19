@@ -85,7 +85,14 @@ func _signature(s: Stage) -> Dictionary:
 	for t in s.traps():
 		out["%s.state" % s.get_path_to(t)] = [t.state, t.live_tween_count()]
 	out["nib"] = [s.player.global_position.snapped(Vector2(0.01, 0.01)), s.player.velocity]
+	out["nib.controls"] = _controls(s.player)
 	return out
+
+
+## Nib's control state that ControlRules change (2026-12-19: 016·5 kept the bumps' slow walk after a death).
+func _controls(p: Player) -> Array:
+	return [p.rule_run_speed, p.rule_gravity, p.rule_max_fall, p.rule_jump_velocity, p.rule_auto_run, p.reverse_x,
+		p.jump_mode, p.jump_scale, p.flight, p.gravity_flip]
 
 
 func _diff(a: Dictionary, b: Dictionary) -> String:
@@ -186,6 +193,41 @@ func test_random_play_never_leaves_nib_inside_a_solid_and_every_restart_is_clean
 	metric("frames", total)
 	metric("restarts", restarts)
 	metric("deaths", deaths)
+
+
+## Every ControlRule of every stage fired, then Restart: Nib's speed, gravity, jump and direction rules are back
+## as at the first load. Found by the owner on the OPPO (2026-12-19): 016·5 has only fired rules (no base rule), so
+## after a death Nib kept the slow walk of the bumps and the stage could no longer be cleared.
+func test_restart_resets_nib_controls_after_every_control_rule_fired() -> void:
+	var stages := 0
+	var rules := 0
+	for lv in range(1, 21):
+		if not runner.filter.level_ok(lv):
+			continue
+		for sd: StageDef in WorldRegistry.level_def(lv).stages:
+			var s: Stage = (load(sd.scene) as PackedScene).instantiate()
+			world.add_child(s)
+			await frames(2)
+			s.restart()
+			await frames(2)
+			var home := _controls(s.player)
+			var fired := 0
+			for t in s.traps():
+				if t is ControlRule:
+					t.fire(s.player)
+					fired += 1
+			if fired > 0:
+				await frames(int(ceil(60.0 * 2.0)))     # trigger delays
+				s.restart()
+				await frames(2)
+				check(_controls(s.player) == home, "%s: Restart after its %d control rules fired" % [sd.id, fired],
+					"%s, at first %s" % [_controls(s.player), home])
+				stages += 1
+				rules += fired
+			s.queue_free()
+			await frames(2)
+	metric("stages", stages)
+	metric("rules", rules)
 
 
 ## ---- Fixtures: the turning box, the ball and the block by themselves -----------------------------------------------

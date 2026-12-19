@@ -172,6 +172,8 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
   not debuggable: `run-as` cannot read its save; check `dumpsys package` install times instead.
 - (2026-12-19) QaPlay "Killed" / a stack trace at `QaPlay.compile` means the phone's jar is older than `QaPlay.java`:
   run `tools/android/qaplay/build.sh` (the push follows on size).
+- (2026-12-19) A stage whose ControlRules all have `apply_base: False` needs one base rule (`control_rule` with defaults),
+  or a Restart keeps what the fired rules changed (016·5). Suite 33 now fires every rule and checks the Restart.
 - (2026-12-19) Per-stage frame times (p50/p95/p99/max) are in the `PERF_R3` logcat lines of `qa_app.py play`; keep an
   `adb logcat -v raw -s godot:I` running beside it (it also replays old buffer lines: ignore stages outside the run).
 

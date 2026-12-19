@@ -99,13 +99,22 @@ mostly at the stage's start.
 
 Nothing differs between the phone and the headless run except what only the phone can show (vsync, load spikes).
 
-## 5. Open after this run
+## 5. Found by the owner's play (2026-12-19)
 
-- Play by hand on the OPPO (checklist §3), owner. Ten stages to judge first: §6.
+| Stage | Owner saw | Cause | Fix |
+|---|---|---|---|
+| 016·5 | After the first death the walk is slower; the stage could not be cleared (45 deaths in Level 016, stuck at S5) | The six bump rules only fire; the stage had no base rule, so a Restart kept the slowed run speed (down to 47 pt/s from the start) | Base rule `Phys` added to the spec, as in 014·3. First life unchanged (bot 1 517 f). New check in suite 33: every ControlRule of the 100 stages fired, then Restart must give Nib his first controls back; it failed only on 016·5 before the fix (22 stages with rules). Full regression 515 / 0. QA APK rebuilt and installed with the owner's QA save kept |
+| 016·2 | No death after the big shove | By design: the shove (R16-2-3) carries Nib back to the start, once per life; it costs ground, not a life | Owner to say whether the added low pusher on the walk back (A16-2-1) is felt at all |
+
+The 45 deaths of Level 016 do not measure 016·5: from the second try it could not be cleared.
+
+## 6. Open after this run
+
+- Play by hand on the OPPO (checklist §3), owner. Ten stages to judge first: §7.
 - Pencil board 71: cards 018·3 and 020·4 and their PNGs (§2).
 - G14, the final tiers (D6), the closeout; then the merge on the owner's word.
 
-## 6. The ten stages to judge first by hand
+## 7. The ten stages to judge first by hand
 
 No routes or answers are given here on purpose.
 
