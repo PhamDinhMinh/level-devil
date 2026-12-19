@@ -193,6 +193,18 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
 - Batch 04 board 71 `OVLc8` (level frames 16 `A3pbWp`, 17 `mHViA`, 18 `E1yx4B`, 19 `rJCY6`, 20 `GimY6`; index 0 is the title).
   Pencil can read the generated card data itself: `ReadAsset("specs/lNNN.pencil.js")`; functions do not survive between
   `execute` calls, strings do. Export at scale 1.
+- **Pencil without the in-session MCP tools (2026-12-19):** the local Pencil MCP server can be driven over stdio:
+  `/Applications/Pen.app/Contents/Resources/app.asar.unpacked/out/mcp-server-darwin-arm64 --app desktop --agent
+  claudeCodeCLI` (JSON-RPC: `initialize`, `notifications/initialized`, `tools/call`). Pass the local file URI
+  `file:///…/design/level-devil.pen`. In `execute`: `Delete(id)`, `Move(id, parent, index)`, `Get(id).children`,
+  `ReadAsset`, and `Export([ids], "png", "exports", {scale:1})` writes `design/exports/<id>.png` (an absolute
+  path outside the project timed out). `save {uri}` writes the `.pen` (it may time out yet be done: check the file's
+  mtime and that it parses). `read_skill` and `comments` go to pen.dev: do not use. One card per `execute`; a failed
+  call is rolled back. Re-place script used: build the input from `design/specs/lNNN.pencil.js` (everything before
+  `SPS.forEach`), delete the child named `"<id> ·"`, `R21.card(DEST, sp)`, `Move` to the old index.
+- The OPPO locks itself (swipe lock, no PIN) when idle; a QA play then hangs on launch. `adb shell wm dismiss-keyguard`
+  before a run; `svc power stayon true` while running (set back to `false` at the end of a session).
+- zsh does not split `$var` on spaces: in loops use `p=(${=a})`.
 - Pencil mirrors a node about its top left corner: a `flipX` / `flipY` copy must be shifted by its own width / height
   (the Batch 04 exporter does it; the approved cards of Batch 01–03 keep the old offset of Nib).
 - `--suite=` takes full suite names and `--level=` three digits (`016`): a short form runs **0 tests and exits 0**. Read

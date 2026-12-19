@@ -183,3 +183,39 @@ engine picture fixes change only how some pieces look **at rest**, now as they s
 - suite 30: `test_hidden_wall_spikes_wait_inside_the_wall` now expects the 2 pt margin.
 - Full `qa_scope.py batch`: see §8.7.
 
+### 8.6 For the owner when back: what to re-check (QA app; nothing here reveals a route)
+
+| # | Stage | Why |
+|---|---|---|
+| 1 | 017·1–017·5 (balls) | New ball look, no light rim: does any ball still say "stand here"? |
+| 2 | 017·5 Stepping Balls | The piece you saw move early: it must now move only once Nib is on it |
+| 3 | 018·1 Two Plugs | Redesigned harder (D5): surprising, fair, not pixel-precise? |
+| 4 | 018·2 Push Back | The floor over the slot after the push (this is the "pit shows" item, reported as 017·2) |
+| 5 | 019·5 The Slow Lift | Nothing hidden should show at rest any more |
+| 6 | 020·4 The Plug | The pushed column and the panels below |
+| 7 | 020·2 Three Planks | Same family as item 2 (a ledge that moves while Nib is in the air, on purpose): keep or change? |
+| 8 | The five stages not played yet | The save cannot tell which; Level 020 shows 4 / 5 |
+
+Before / after pictures of 019·5 at rest on the OPPO (crops of the phone screen, scale ×2):
+[niches before](screenshots/phase-4-4/manual_qa_r2/019-5_niches_before.png) ·
+[niches after](screenshots/phase-4-4/manual_qa_r2/019-5_niches_after.png) ·
+[wall teeth before](screenshots/phase-4-4/manual_qa_r2/019-5_wallteeth_before.png) ·
+[wall teeth after](screenshots/phase-4-4/manual_qa_r2/019-5_wallteeth_after.png).
+Full captures stay local in `~/qaplay-runs/batch04_fix_2026-12-19/` (bot plays of 017·5, 018·1, 018·2, 019·5, 020·4
+and the rest shots of 019·5).
+
+### 8.7 Results after the fixes
+
+- Full `qa_scope.py batch`: **519 tests, 0 failed** (GREEN). `build_batch01.py 1-20 --check` clean.
+- QA APK rebuilt from `fe494f6` and installed with `install -r`; the owner's QA save checked after the install
+  (L16 45 / 5, L17 18 / 5, L18 14 / 5, L19 37 / 5, L20 19 / 4: unchanged).
+- OPPO bot, Level 016–020: **25 / 25 cleared first try, 0 deaths**, 59.4 fps on average, lowest 58.1 (018·1);
+  PSS 134–143 MB, flat; battery 30.6–31.6 °C. The phone had locked itself during the first capture (no PIN, swipe
+  lock): unlocked with `wm dismiss-keyguard`, `svc power stayon true` set for the runs.
+- Single-stage bot plays with passive capture: 017·5 (56.7 fps), 018·1, 018·2, 019·5 (59.0 fps), 020·4: all cleared,
+  0 deaths.
+- OPPO bot, Level 001–015 (frozen): **75 / 75 cleared first try, 0 deaths**, 59.2 fps on average, lowest 56.8
+  (011·1, as before); PSS 132–142 MB; battery ≤ 32.4 °C.
+- Feasibility probes: 017·5 bypass 0 / stuck 0; 018·1 bypass 0, one script-desync "stuck" (checked by hand, not a
+  softlock, [BATCH_04_DIFFICULTY.md](BATCH_04_DIFFICULTY.md) note ²); 020·4 bypass 0 / stuck 0 (1 informational
+  "blocked"). Tolerance 018·1: late 2 f / 5 f 11 / 11, slow reaction 100 / 200 / 300 ms 10 / 6 / 5 of 11.

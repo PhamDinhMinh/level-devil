@@ -23,7 +23,7 @@ method and limits are those of [BATCH_03_DIFFICULTY.md](BATCH_03_DIFFICULTY.md).
 | 017·3 | D5 | 14 | 8/8 · 8/8 | 8/8 · 7/8 · 4/8 | 1 / 2 | 2 / 0 | 4 | 5.1 |
 | 017·4 | D5 | 12 | 9/9 · 6/9 | 5/9 · 5/9 · 3/9 | 2 / 2 | 2 / 0 | 4 | 6.15 |
 | 017·5 | D5 | – | 20/20 · 20/20 | 19/20 · 17/20 · 9/20 | 3 / 3 | 3 / 0 | 4 | 10.2 |
-| 018·1 | D4 | – | 9/9 · 9/9 | 8/9 · 5/9 · 5/9 | 2 / 4 | 4 / 0 | 3 | 5.37 |
+| 018·1 | D5 ² | ≈ 15 | 11/11 · 11/11 | 10/11 · 6/11 · 5/11 | 2 / 6 | 6 / 0 | 5 | 5.37 |
 | 018·2 | D5 | 14 | 12/12 · 12/12 | 12/12 · 10/12 · 8/12 | 2 / 7 | 7 / 0 | 4 | 7.97 |
 | 018·3 | D5 | 8 | 34/35 · 32/35 | 29/35 · 26/35 · 23/35 | 7 / 20 ¹ | 13 / 5 ¹ | 3 | 11.77 |
 | 018·4 | D5 | 15 | 25/25 · 25/25 | 25/25 · 19/25 · 18/25 | 4 / 16 | 16 / 0 | 3 | 10.2 |
@@ -104,3 +104,9 @@ for L in 16 17 18 19 20; do
   godot --headless --path . res://tools/levels/feasibility_probe.tscn --fixed-fps 60 -- --level=$L --out=$PWD/tests/output/feas/l0$L.json
 done
 ```
+
+² 018·1 re-measured 2026-12-19 after the owner's Manual QA (redesign: falling top of pillar 2, opening floor before the
+door; D4 → D5). Window = the door-pit take-off (x 1005 to ≈ 1068). Pillar 2's foot must be pushed past x 830
+(790 / 810 / 820 crush). Feasibility: bypass 0; one "stuck" (2 s stop just before the door pit, then the script's
+jump without the direction) is a script desync, not a softlock: the same stop followed by a running jump clears,
+waiting there forever does not kill, and walking on into the pit dies.

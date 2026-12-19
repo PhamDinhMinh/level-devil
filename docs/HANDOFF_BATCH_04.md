@@ -71,6 +71,15 @@ Batch 03 deferred UNKNOWNs ([BATCH_03.md](BATCH_03.md) D-table).
 
 ## 9. State (update at each checkpoint)
 
+**2026-12-19 (afternoon), owner's Manual QA round 2 applied.** The owner played 20 / 25 stages and reported six items;
+all six handled with regression tests that fail on the old code, plus a batch review for the same classes
+([BATCH_04_OPPO_QA_REPORT.md](BATCH_04_OPPO_QA_REPORT.md) §8). Engine (`block_visual.gd`, `hidden_spikes.gd`,
+`ball_body.gd`) changes pictures only, including the at-rest pictures of frozen 008·1, 009·5, 012·2, 012·4 and the Level
+014 wall teeth (gameplay unchanged). Specs: 017·5 lip on landing, 018·1 redesigned (D5), 020·4 PanelB always flips.
+Board 71: all 25 cards re-placed and saved through the local Pencil MCP server (`save` writes the file; no Cmd+S
+needed), 25 PNGs re-exported. Full regression 519 / 0; OPPO 25 / 25 and 75 / 75 (Level 001–015), 0 deaths, ≥ 56.8 fps.
+**Owner re-check list: report §8.6.** Still: G14 open, no merge to `main`.
+
 **2026-12-19, automated OPPO pass done, Manual QA next.** Owner's answers to P1–P3: 016·5 unchanged; 018·3 stub
 0.5 s (the bar falls with it); 020·4 niche 88 pt deep, closes in 0.1 s, crushes (D5 kept). Full regression 514 / 0.
 OPPO: 25 / 25 and 100 / 100 (Level 001–020) with 0 deaths, 59.3 fps on average, lowest 56.9 (011·1), PSS flat,
