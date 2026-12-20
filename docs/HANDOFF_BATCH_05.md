@@ -5,8 +5,9 @@
 - Branch `feat/world-02-batch-05`, from `feat/world-01-batch-04` at `2253caa` (dependency: report §1). Not merged to
   `main`. Batch 04 G14 and the Batch 05 Research Gate are still open.
 - **Research:** reference L21 done, 5 / 5 stages ([research/batch05_l21_measured.md](research/batch05_l21_measured.md),
-  43 R-IDs): S1 cleared by Claude; S2–S5 played by the owner and recorded passively (`b05_owner_c01–c02`). L22–L25
-  not researched: the phone was not available after L21. Chunks `b05_owner_c03…c06` recorded the owner playing our
+  43 R-IDs): S1 cleared by Claude; S2–S5 played by the owner and recorded passively (`b05_owner_c01–c02`). **Reference L22
+  ("Bombs") done 2026-12-20, 5 / 5 stages** ([batch05_l22_measured.md](research/batch05_l22_measured.md), 41 R-IDs; owner's play, `b05_l22_c01–c03`,
+  39 attempts, 33 trap deaths). L23–L25 not researched. Chunks `b05_owner_c03…c06` recorded the owner playing our
   own game (Green Kingdom, Level 010): not research material, not analysed.
 - **Design (owner's request 2026-12-19 late, read as Level 021):** Level 021 "The Room Moves" is a Design Gate
   **draft**: spec `tools/levels/batch05/l021.py`, 5 / 5 stages generated and cleared by the bot, engine options and
@@ -22,19 +23,20 @@
 
 1. Owner: Batch 04 G14; the Batch 05 Research Gate (L21 part); a look at the Level 021 draft (report §2).
    Owner's hand play 2026-12-20 (report §6): traps fine; **movement differs from the reference** (F2, measured:
-   reference L21 walks ≈ 128 px/s and climbs by straight 48-px cell hops; ours is P-S2). Open: options A / B / C in
-   report §6, decided after L22–L25 are measured. No gameplay change before that.
+   reference L21 walks ≈ 137 px/s and climbs by straight 48-px cell hops; ours is P-S2). Open: options A / B / C in
+   report §6. L22 is measured and moves like Part 1 (≈ 242 px/s, ballistic jump), so option B (a World 02 baseline) no
+   longer fits; A or C is the owner's choice. No gameplay change before that.
 2. Pencil: a changed card is re-placed in frame `TCX58` (Delete the old card, `R21.card`, Move to its index).
 3. Device: replay done 2026-12-20 (OPPO, 5 / 5, 0 deaths, fps 58.6–59.8, report §5). Owner's Manual QA:
    `ANDROID_SERIAL=192.168.1.2:5555 python3 -I tools/android/qa_app.py open 21 [S]` (QA app, World 02 override
    `WorldRegistry.allow_unreleased`, autoplay only; the owner's QA save is untouched).
-4. Research L22–L25 when the phone is free (owner plays, Claude records passively, as for L21). In every stage,
+4. Research L23–L25 when the phone is free (owner plays, Claude records passively, as for L21). In every stage,
    measure Nib: one held walk, one jump on open ground, one jump under a cell (for F2).
 
 ## Resume the research
 
 1. `adb connect 192.168.1.2:5555`; `adb shell wm dismiss-keyguard` (swipe lock, no PIN); open the reference app, Part 2
-   map (arrow bottom right; answer "NO" to the "New levels" pop-up), door 6 (L22).
+   map (arrow bottom right; answer "NO" to the "New levels" pop-up), door 7 (L23).
 2. Passive recording: `QAPLAY_DIR=~/qaplay-runs/batch05 ANDROID_SERIAL=192.168.1.2:5555 python3 -I
    tools/research/recorder.py b05_owner 240 45` (stop file `~/qaplay-runs/batch05/b05_owner.STOP`). No Godot run
    while recording (it restarts adb). Stop the recorder as soon as the owner leaves the reference game.

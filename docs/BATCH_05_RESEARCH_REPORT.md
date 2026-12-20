@@ -1,8 +1,8 @@
 # Batch 05 Research Gate report: reference L21–L25 → our Level 021–025 (IN PROGRESS)
 
 Status 2026-12-19 (late evening): **Level 21 researched, 5 / 5 stages cleared** (S1 by Claude's bot; S2–S5 by the
-owner, recorded passively and analysed in parallel). **L22–L25 (20 stages) not yet researched**: the owner needs the
-phone; the method is fixed (owner plays, Claude records passively and analyses). Nothing here is a spec, and no Batch 05 gameplay has been
+owner, recorded passively and analysed in parallel). **Level 22 researched 2026-12-20, 5 / 5** (owner, same method).
+**L23–L25 (15 stages) not yet researched**; the method is fixed (owner plays, Claude records passively and analyses). Nothing here is a spec, and no Batch 05 gameplay has been
 implemented (owner's rule).
 
 ## 1. Dependency on Batch 04
@@ -39,7 +39,12 @@ and took ≈ 14 min with three pulls running at once.
 | L21 S3 | **cleared (owner)**, 10 deaths in 11 attempts | Maze on a 48-px grid with invisible steps; ≈ 8 cogs rise as a wall from the first input (≈ 30 px/s, through terrain); sealing traps double their speed; the near door shaft closes; < 1 s margin on the clear |
 | L21 S4 | **cleared (owner)**, 2 deaths | Chain of four teleport stamps; the door slides toward a spiked dead end (≈ 15 px/s timer); a deadly stamp into a closed room that grows teeth; a growing spiked gear behind on the wrong route |
 | L21 S5 | **cleared (owner)**, 2 deaths | The buttons drive the blocks, not Nib (jump lifts Nib's block one cell, left / right slide it); a second block pops in after the 6th lift; no floor; drop into the door from above |
-| L22–L25 | not yet researched | – |
+| L22 S1 | **cleared (owner)**, 10 deaths | 11 bombs fall at once, no gap; the rising shelter splits over Nib; safe strip beside the deadly left edge |
+| L22 S2 | **cleared (owner)**, 7 deaths + 1 restart | Look-alike bombs: one explodes, the other is the only step up; a sliding one, two in one column, a lone one at the door |
+| L22 S3 | **cleared (owner)**, 5 deaths | Four rows with a gap: row 2's gap moves, row 3's does not; the last bomb turns into a rocket |
+| L22 S4 | **cleared (owner)**, 6 deaths | Floor button 1 reverses and slows the controls, button 2 makes them normal and fast; a gapless diagonal wave |
+| L22 S5 | **cleared (owner)**, 5 deaths | Five corridors, a homing bomb in each; the ceiling's remnant shelters Nib but shrinks, slides or moves ([batch05_l22_measured.md](research/batch05_l22_measured.md)) |
+| L23–L25 | not yet researched | – |
 
 ## 5. Mechanics seen so far → engine (first read, to be confirmed)
 
@@ -53,7 +58,7 @@ and took ≈ 14 min with three pulls running at once.
 
 ## 6. Next steps
 
-1. Finish L21 S2 (route between the branches), then S3–S5; then L22–L25. One measured-notes file per level.
+1. L21 and L22 are done; next L23–L25. One measured-notes file per level.
 2. When all 25 are cleared: reference trap inventory (R-IDs), engine gaps, additive proposal per stage, UNKNOWN
    triage, decisions for the owner, as in [BATCH_04_RESEARCH_REPORT.md](BATCH_04_RESEARCH_REPORT.md).
 3. Research Gate by the owner. No Batch 05 gameplay before that (and before Batch 04's G14).

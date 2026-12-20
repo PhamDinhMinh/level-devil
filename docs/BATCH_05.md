@@ -17,7 +17,8 @@ method: [BATCH_05_RESEARCH_REPORT.md](BATCH_05_RESEARCH_REPORT.md).
 | Level | Played (who cleared) | Deaths | Video | Measured notes | Spec | Engine | Tests |
 |---|---|---|---|---|---|---|---|
 | 021 | S1 Claude (bot); S2–S5 **owner**, recorded passively | S1 6, S2 2 (+7 bot), S3 10, S4 2, S5 2 | `l21s1_*`, `b05_owner_c01–c02` | [batch05_l21_measured.md](research/batch05_l21_measured.md) | **draft, 5 / 5** | `PuppetBlocks` + small options | suites 18, 19, 27, 34 |
-| 022–025 | not researched (the phone was not available after L21) | – | – | – | – | – | – |
+| 022 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 10, S2 7 (+1 restart), S3 5, S4 6, S5 5 | `b05_l22_c01–c03` | [batch05_l22_measured.md](research/batch05_l22_measured.md) | – | – | – |
+| 023–025 | not researched | – | – | – | – | – | – |
 
 Captures stay in `~/qaplay-runs/batch05/` (local only, never in git or a cloud drive). Chunks `b05_owner_c03…c06`
 recorded the owner playing **our own game** after L21: not research material.

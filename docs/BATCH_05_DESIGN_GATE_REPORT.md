@@ -2,7 +2,8 @@
 
 For the owner. Branch `feat/world-02-batch-05`. **Nothing here is approved.** Batch 04 G14 and the Batch 05 Research
 Gate are still open; nothing is merged to `main`; World 02 stays unreleased (the game shows Coming Soon for Level 021,
-so it can only be played through the QA tools until the owner releases it). Level 022–025 are not researched yet.
+so it can only be played through the QA tools until the owner releases it). Reference L22 is researched
+(2026-12-20, no design yet); L23–L25 are not.
 Generated tables (mapping, routes, evidence): [BATCH_05.md](BATCH_05.md). Research:
 [research/batch05_l21_measured.md](research/batch05_l21_measured.md).
 
@@ -129,7 +130,8 @@ timing and wiring, random input on 021·5).
    perf save; the owner's QA save is untouched).
 3. **Tuned on the bot only.** The margins in §2.1 are the bot's; the owner's hand play (§6) found the traps fine and
    the movement different from the reference (F2, open).
-4. **Level 022–025** are not researched (the recording stopped after L21).
+4. **Level 022**: reference measured 5 / 5 ([batch05_l22_measured.md](research/batch05_l22_measured.md)), no design yet. **Level 023–025** are not
+   researched.
 
 ## 6. Owner's hand play (2026-12-20, OPPO, QA app)
 
@@ -138,21 +140,22 @@ The owner played Level 021 on the OPPO (`qa_app.py open 21`; no ADB input while 
 | # | Owner's words | Class | Finding | Status |
 |---|---|---|---|---|
 | F1 | "bẫy thì oke" (the traps are fine) | Traps | No trap change asked | Noted |
-| F2 | "kiểm tra cách di chuyển ở bên bản gốc đi, từ hình ảnh khi đi ngang lên, cảm giác hơi khác" (check the reference's movement: walking across and going up feel a bit different) | Control feel / reference fidelity | **Confirmed by measurement** ([batch05_l21_measured.md](research/batch05_l21_measured.md), "Nib movement in L21"). Reference L21: walk **≈ 128 px/s** (L20: 245), no run pose; a jump is a **straight 48-px rise in ≈ 0.17–0.2 s** that stops dead on the next cell, no arc, no sideways carry; falls as in Part 1. Ours (P-S2): walk 244, a ballistic jump that rises past the step to ≈ 55–60 pt and drops back onto it at ≈ 0.28 s | **Open: owner decides** (below) |
+| F2 | "kiểm tra cách di chuyển ở bên bản gốc đi, từ hình ảnh khi đi ngang lên, cảm giác hơi khác" (check the reference's movement: walking across and going up feel a bit different) | Control feel / reference fidelity | **Confirmed by measurement** ([batch05_l21_measured.md](research/batch05_l21_measured.md), "Nib movement in L21"). Reference L21: walk **≈ 137 px/s** in all 5 stages (L20: 245), no run pose; a jump is a **straight 48-px rise in ≈ 0.17–0.2 s** that stops dead on the next cell, no arc, no sideways carry; falls as in Part 1. Ours (P-S2): walk 244, a ballistic jump that rises past the step to ≈ 55–60 pt and drops back onto it at ≈ 0.28 s | **Open: owner decides** (below) |
 
 F2 is not a bug: §2.1 already re-timed the traps for "our Nib walks ≈ 2× faster", which made the stages fair but
 kept the Part 1 feel. What to do with it is a physics decision (P-S2 is fixed for all levels), so nothing is changed
 yet. Options:
 
-- **A. Level 021 movement rule** (a stage `ControlRule`, like L16 S5's speed change): walk 128 pt/s and a
+- **A. Level 021 movement rule** (a stage `ControlRule`, like L16 S5's speed change): walk ≈ 137 pt/s and a
   "cell hop" jump (straight 48-pt rise in ≈ 0.18 s; a 4-pt bump where no cell is above). The invisible steps become
   the hop's landing cells. The §2.1 re-timing goes back to the reference's own timings (most get simpler).
 - **B. A World 02 physics baseline**, if L22–L25 show the same movement (then A is that baseline, not a per-level
-  rule). Needs the L22–L25 measurements first.
+  rule). **Ruled out by L22** (2026-12-20): all five L22 stages walk ≈ 242 px/s and jump ballistically, like Part 1; the
+  only exception is S4's two floor buttons, a trap.
 - **C. Keep P-S2** for one feel across the game; Level 021 stays as it is.
 
-Recommendation: measure Nib in every L22–L25 stage during the coming recording, then choose between A and B; C
-only if the owner prefers one feel for the whole game.
+Recommendation (updated 2026-12-20): **A**, because in the reference the cell movement belongs to L21 alone as far as
+measured (L21 and L22; L23–L25 open); C only if the owner prefers one feel for the whole game.
 
 ## 7. After approval
 
