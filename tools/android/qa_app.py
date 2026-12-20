@@ -14,6 +14,7 @@ replay, solution-bot route or other automated run on a device (rule set 2026-12-
                                                            SolutionBot plays Levels A..B (from stage S of A
                                                            to stage T of B) inside the QA app, in step with
                                                            the game; report tests/output/device_play_*.json
+  python3 -I tools/android/qa_app.py open L [S]            open Level L at stage S for a hand play (no bot, perf save)
   python3 -I tools/android/qa_app.py check-release APK     fail if an APK carries QA data (qa/, solutions)
 
 - build: temporarily rewrites the git-ignored export_presets.cfg (package id, app name, output),
@@ -181,6 +182,14 @@ def main() -> int:
         return 0
     if cmd == "play" and len(a) >= 2:
         return play(a[1], a[2] if len(a) > 2 else "", float(os.environ.get("QA_PLAY_TIMEOUT", "900")))
+    if cmd == "open" and len(a) >= 2:
+        # Batch 05: open Level L (stage S) in the QA app for a hand play (no bot; perf save; draft worlds allowed)
+        flag = "open %d %d" % (int(a[1]), int(a[2]) if len(a) > 2 else 1)
+        adb("shell", "am", "force-stop", QA_PKG)
+        adb("shell", "run-as %s sh -c 'mkdir -p files && cat > files/perf_autoplay'" % QA_PKG, data=flag.encode())
+        adb("shell", "monkey", "-p", QA_PKG, "-c", "android.intent.category.LAUNCHER", "1")
+        print("QA app: %s (hand play)" % flag)
+        return 0
     if cmd == "check-release" and len(a) >= 2:
         return check_release(a[1])
     if cmd == "uninstall":

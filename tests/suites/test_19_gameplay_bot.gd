@@ -240,6 +240,22 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 			check(absi(est.tier - sd.difficulty) <= 1, "%s: declared D%d within 1 tier of estimate D%d" % [sd.id, sd.difficulty, est.tier], est.why)
 
 
+## Batch 05: a level of an unreleased world is not playable in the game; only the QA replay's override opens it.
+func test_unreleased_world_needs_the_qa_override() -> void:
+	var n := 21
+	if WorldRegistry.level_def(n) == null or WorldRegistry.is_released(n) and not WorldRegistry.allow_unreleased:
+		return
+	SaveService.reset_progress()
+	for k in range(1, n):
+		SaveService.complete_stage(k, 5, 5, 1000)
+	check(not WorldRegistry.is_playable(n), "l021 (World 02, unreleased) is not playable in the game")
+	WorldRegistry.allow_unreleased = true
+	check(WorldRegistry.is_playable(n), "the QA replay override makes l021 playable")
+	WorldRegistry.allow_unreleased = false
+	check(not WorldRegistry.is_playable(n), "the override is off again")
+	SaveService.reset_progress()
+
+
 func test_level_runner_chains_saves_and_resumes() -> void:
 	_budget(2)
 	for d in _levels():

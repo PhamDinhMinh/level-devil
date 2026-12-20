@@ -49,7 +49,7 @@ func _init() -> void:
 	autoplay_mode = mode if autoplay else "perf"
 	if mode == "r3" and FileAccess.file_exists(AUTOPLAY_FLAG):
 		r3_levels = parse_r3_levels(FileAccess.get_file_as_string(AUTOPLAY_FLAG))
-	if mode == "play" and FileAccess.file_exists(AUTOPLAY_FLAG):
+	if (mode == "play" or mode == "open") and FileAccess.file_exists(AUTOPLAY_FLAG):
 		play_range = parse_play(FileAccess.get_file_as_string(AUTOPLAY_FLAG))
 		r3_levels = range(int(play_range.a), int(play_range.b) + 1)
 	mark("perf_trace_init")
@@ -98,6 +98,8 @@ static func autoplay_request(debug: bool, flag_path: String, args: PackedStringA
 			return "r3"
 		if want.begins_with("play"):
 			return "play"
+		if want.begins_with("open"):
+			return "open"   # Batch 05: open a level for a hand play in the QA app (no bot), "open L [S]"
 		return want if want in ["complete", "vis"] else "perf"
 	if "--perf-r3" in args:
 		return "r3"
@@ -209,6 +211,9 @@ func run_autoplay() -> void:
 	if autoplay_mode == "vis":
 		await _autoplay_vis()
 		return
+	if autoplay_mode == "open":
+		_autoplay_open()
+		return
 	mark("autoplay_play_level")
 	Game.play_level(1, 1)
 	# Wait for the stage, let it run, then clear it to measure one transition.
@@ -254,6 +259,8 @@ func _autoplay_r3() -> void:
 		var pdef := WorldRegistry.level_def(prev)
 		SaveService.complete_stage(prev, pdef.stage_count(), pdef.stage_count())
 	var play := autoplay_mode == "play"
+	if play:
+		WorldRegistry.allow_unreleased = true   # Batch 05: the QA replay may play a draft world (Level 021)
 	for lv in r3_levels:
 		var def := WorldRegistry.level_def(lv)
 		var first: int = play_range.first if play and lv == r3_levels[0] else 1
@@ -361,6 +368,24 @@ const VIS_FIRE := {
 	"001·4": [["Pillar"], 0.62], "002·4": [["Block"], 0.5], "002·5": [["D1"], 0.3],
 	"003·4": [["K1", "K2"], 0.3], "003·5": [["Wall"], 0.75], "004·3": [["Slab"], 0.1],
 }
+
+
+## Batch 05 ("open L [S]", tools/android/qa_app.py open): the QA app opens Level L at stage S for the owner's hand play,
+## on the perf save (the QA save is not touched), with a draft world allowed (Level 021, World 02 unreleased). No bot,
+## no report. The flag is one-shot: the next launch of the QA app is a normal one.
+func _autoplay_open() -> void:
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(AUTOPLAY_FLAG))
+	WorldRegistry.allow_unreleased = true
+	var lv := int(play_range.a)
+	for prev in range(1, lv):
+		var pdef := WorldRegistry.level_def(prev)
+		if pdef:
+			SaveService.complete_stage(prev, pdef.stage_count(), pdef.stage_count())
+	var def := WorldRegistry.level_def(lv)
+	var first := int(play_range.first)
+	if def and first > 1:
+		SaveService.complete_stage(lv, first - 1, def.stage_count())
+	Nav.play_level(lv, first)
 
 
 func _autoplay_vis() -> void:

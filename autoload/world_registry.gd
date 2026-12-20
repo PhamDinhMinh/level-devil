@@ -9,6 +9,9 @@ const LEVELS_DIR := "res://data/levels"
 var worlds: Array[WorldDef] = []
 var _level_cache := {}
 var _map := {}             ## MapData.load_all() result, parsed on first use.
+## Batch 05: true only in the QA app's device replay (PerfTrace "play" autoplay): a level of a world that is not
+## released yet (a Design Gate draft such as Level 021) can then be played by the SolutionBot. Never set by the game.
+var allow_unreleased := false
 
 
 func _init() -> void:
@@ -83,7 +86,7 @@ func has_content(n: int) -> bool:
 
 func is_released(n: int) -> bool:
 	var w := world_of_level(n)
-	return w != null and w.released
+	return w != null and (w.released or allow_unreleased)
 
 
 func status(n: int) -> Dictionary:

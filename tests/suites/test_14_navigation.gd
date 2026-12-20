@@ -126,6 +126,15 @@ func test_release_cannot_read_autoplay_or_jump_stages() -> void:
 	eq(PerfTrace.parse_play("play 9 2-3"), {"a": 9, "b": 9, "first": 2, "last": 3}, "play 9 2-3 → 009·2–009·3")
 	eq(PerfTrace.parse_play("play 9 4"), {"a": 9, "b": 9, "first": 4, "last": 4}, "play 9 4 → 009·4 only")
 	eq(PerfTrace.parse_play("play x"), {"a": 1, "b": 1, "first": 1, "last": 5}, "play junk → 001")
+	# Batch 05: "open L S" (qa_app.py open) = a hand play of a level, debug builds only like play
+	var fp := "user://__open_test.flag"
+	var f := FileAccess.open(fp, FileAccess.WRITE)
+	f.store_string("open 21 3")
+	f.close()
+	eq(PerfTrace.autoplay_request(true, fp, PackedStringArray()), "open", "debug: open flag → open")
+	eq(PerfTrace.autoplay_request(false, fp, PackedStringArray()), "", "release: the open flag is ignored")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(fp))
+	eq(PerfTrace.parse_play("open 21 3"), {"a": 21, "b": 21, "first": 3, "last": 3}, "open 21 3 → 021·3")
 	Game.force_release = true
 	Game.play_level(1, 4)
 	eq(Game.pending_stage, 0, "release: a stage jump becomes resume")
