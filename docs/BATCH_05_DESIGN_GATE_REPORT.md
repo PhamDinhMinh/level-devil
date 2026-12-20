@@ -122,11 +122,14 @@ timing and wiring, random input on 021·5).
 
 1. **Pencil.** The app stopped answering for a while on 2026-12-20; board 72 was drawn once it answered again
    (only a small first call worked: build a board in small steps). Board 72 is in the committed `.pen`.
-2. **No device check yet.** Level 021 has not run on the OPPO (the phone was away). World 02 is unreleased, so the QA
-   app needs the level unlocked through the QA tools.
+2. **Device replay done (2026-12-20).** OPPO, QA app, `qa_app.py play 21`: **5 / 5 stages cleared, 0 deaths**;
+   average fps 021·1 58.6, ·2 59.6, ·3 59.8, ·4 59.7, ·5 59.2; battery 23.7 °C (`tests/output/device_play_21.json`,
+   local). World 02 stays unreleased: the QA app's autoplay sets `WorldRegistry.allow_unreleased` (QA hook, never
+   set by the game). For the owner's hand play: `qa_app.py open 21 [S]` opens the stage in the QA app (separate
+   perf save; the owner's QA save is untouched).
 3. **Tuned on the bot only.** The margins in §2.1 are the bot's; the owner's play decides the final timing.
 4. **Level 022–025** are not researched (the recording stopped after L21).
 
 ## 6. After approval
 
-Device replay (`qa_app.py play 21`), the owner's Manual QA, then the same steps for Level 022–025 after their research.
+The owner's Manual QA (`qa_app.py open 21 [S]`), then the same steps for Level 022–025 after their research.

@@ -200,9 +200,9 @@ Solution: `jump 4 · wait 22 · jump 4 · wait 22 · jump 4 · wait 22 · jump 4
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-20T00:24:08 · Godot 4.7.2-stable (official) · 540 tests · 16887 checks · 0 failed · 1 skipped · 563.6 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-20T16:43:32 · Godot 4.7.2-stable (official) · 541 tests · 16893 checks · 0 failed · 1 skipped · 544.3 s · scope batch
 
-Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
+Device replay (state-based, `qa_app.py play`): 5/5 stages cleared first try, 0 time stretch, avg FPS 58.6–59.8 (device_play_21.json)
 
 Validator: 0 errors · 0 warnings · 1 info (report-only)
 

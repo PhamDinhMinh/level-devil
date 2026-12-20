@@ -15,14 +15,16 @@
 - Cards: `design/specs/l021.*`; Pencil board 72 (`IoiJx`, level frame `TCX58`) drawn, exported
   (`docs/screenshots/phase-4-5/design_gate/`) and committed; local renders `design/review/batch05/l021/`.
 - Captures and attempt log: `~/qaplay-runs/batch05/` (local only, not in git). The recorder has stopped. The OPPO's
-  `svc power stayon` was set to `true` for the recording: set it back to `false` when the phone is connected again.
+  `svc power stayon` is `true` (recording, device replay): set it back to `false` at the end of the phone session.
   A part of chunk c06 may still sit on the phone in `/data/local/tmp/qp_b05_owner_c06`: do not delete without the owner.
 
 ## Next
 
 1. Owner: Batch 04 G14; the Batch 05 Research Gate (L21 part); a look at the Level 021 draft (report §2).
 2. Pencil: a changed card is re-placed in frame `TCX58` (Delete the old card, `R21.card`, Move to its index).
-3. Device: unlock Level 021 in the QA app and replay (`qa_app.py play 21`), then the owner's Manual QA.
+3. Device: replay done 2026-12-20 (OPPO, 5 / 5, 0 deaths, fps 58.6–59.8, report §5). Owner's Manual QA:
+   `ANDROID_SERIAL=192.168.1.2:5555 python3 -I tools/android/qa_app.py open 21 [S]` (QA app, World 02 override
+   `WorldRegistry.allow_unreleased`, autoplay only; the owner's QA save is untouched).
 4. Research L22–L25 when the phone is free (owner plays, Claude records passively, as for L21).
 
 ## Resume the research
