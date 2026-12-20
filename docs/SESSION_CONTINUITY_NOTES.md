@@ -223,7 +223,8 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
 **Batch 05 design session (2026-12-20)**
 - Pencil `execute`: the page node has id `page` (`Get('page').children` = the top-level boards); `Get(visitor)` over the
   whole document is too slow (interrupted). `Insert(null, {...})` was tried for a new top-level board and timed out; after
-  that every call timed out ("pen.dev did not answer"), even a one-line read. Do not close Pencil without the owner.
+  that every call timed out ("pen.dev did not answer") for a while. Later a small `Insert('page', {frame + title})` worked;
+  then the pitch and the level frame, then one card per call. Board 72 = `IoiJx`, level frame `TCX58`.
 - Without Pencil, `python3 -I tools/levels/render_cards.py N` draws the same cards locally (`design/review/batchNN/`).
 - `tolerance_probe` takes `--stages=1-5` (a range); `--stages=1,2` crashes after a long run.
 - Agent worktrees (`isolation: worktree`) were created at an old commit (`37161c1`); each agent had to

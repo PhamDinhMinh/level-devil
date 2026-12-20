@@ -12,9 +12,8 @@
   **draft**: spec `tools/levels/batch05/l021.py`, 5 / 5 stages generated and cleared by the bot, engine options and
   `PuppetBlocks`, suites 34 (s3, s4, s5). Report: [BATCH_05_DESIGN_GATE_REPORT.md](BATCH_05_DESIGN_GATE_REPORT.md);
   tables: [BATCH_05.md](BATCH_05.md). World 02 stays unreleased (Coming Soon in the runner).
-- Cards: `design/specs/l021.*` and local renders `design/review/batch05/l021/*.png`. **Pencil board 72 is not drawn**:
-  the Pencil app stopped answering the local tool; a first "create board 72" call timed out and may have left an
-  empty board 72 at x 26984 in the open document. Check it before drawing.
+- Cards: `design/specs/l021.*`; Pencil board 72 (`IoiJx`, level frame `TCX58`) drawn, exported
+  (`docs/screenshots/phase-4-5/design_gate/`) and committed; local renders `design/review/batch05/l021/`.
 - Captures and attempt log: `~/qaplay-runs/batch05/` (local only, not in git). The recorder has stopped. The OPPO's
   `svc power stayon` was set to `true` for the recording: set it back to `false` when the phone is connected again.
   A part of chunk c06 may still sit on the phone in `/data/local/tmp/qp_b05_owner_c06`: do not delete without the owner.
@@ -22,9 +21,7 @@
 ## Next
 
 1. Owner: Batch 04 G14; the Batch 05 Research Gate (L21 part); a look at the Level 021 draft (report §2).
-2. Pencil: check the document for an empty board 72, then place the five cards (one per `execute`:
-   `var DEST_ID="<level frame>";` + `design/specs/l021.pencil.js` filtered to one stage), export, owner Cmd+S, commit
-   the `.pen` on its own.
+2. Pencil: a changed card is re-placed in frame `TCX58` (Delete the old card, `R21.card`, Move to its index).
 3. Device: unlock Level 021 in the QA app and replay (`qa_app.py play 21`), then the owner's Manual QA.
 4. Research L22–L25 when the phone is free (owner plays, Claude records passively, as for L21).
 

@@ -15,8 +15,9 @@ The owner asked (2026-12-19, late) to finish the analysis and then do the whole 
   by the bot. Every researched reference trap (R) is kept in its order; each stage has two added traps (A).
 - Engine: one new component, `PuppetBlocks` (the controls drive a group of blocks), plus small options on existing
   pieces. Every option is off by default; Level 001–020 are unchanged (`build_batch01.py 1-20 --check` clean).
-- Cards: generated from the spec (`design/specs/l021.json`, `l021.pencil.js`) and rendered locally:
-  `design/review/batch05/l021/021-1_…png` to `021-5_…png`. **The Pencil board is not drawn yet** (§5).
+- Cards: generated from the spec (`design/specs/l021.json`, `l021.pencil.js`). Pencil board **72** (frame `IoiJx`,
+  level frame `TCX58`) holds the five cards; PNGs `docs/screenshots/phase-4-5/design_gate/021-1_…` to `021-5_…`
+  (local renders without Pencil: `design/review/batch05/l021/`).
 
 | Stage | Name | Reference idea | Added (A) | Bot clear | Par | Deaths expected |
 |---|---|---|---|---|---|---|
@@ -95,7 +96,7 @@ Each is written in its stage's `decisions` and on its card. The main ones:
 | G10 | "Why harder" per stage | met | specs, cards |
 | G11 | Production tooling | met | wrong routes die (suite 19) |
 | G12 | No hints, VTC | met | suite 27 |
-| G13 | Board drawn and exported | **open** | local cards rendered; Pencil board 72 to draw (§5) |
+| G13 | Board drawn and exported | met | board 72, PNGs in `docs/screenshots/phase-4-5/design_gate/` |
 | G14 | Owner's approval | **open** | |
 
 ## 4. Engine changes (all default off)
@@ -119,11 +120,8 @@ timing and wiring, random input on 021·5).
 
 ## 5. Open issues
 
-1. **Pencil board 72 not drawn.** The Pencil app stopped answering the local tool (even a one-line read timed out,
-   2026-12-20 ≈ 00:10). A first "create board 72" call timed out too: it may or may not have been applied, so the
-   open document may hold an empty board 72 at x 26984. Claude did not close or restart Pencil (unsaved work of the
-   owner may be open). To do: check the document, then place the five cards from `design/specs/l021.pencil.js`, export,
-   and the owner saves (Cmd+S) before the `.pen` commit.
+1. **Pencil.** The app stopped answering for a while on 2026-12-20; board 72 was drawn once it answered again
+   (only a small first call worked: build a board in small steps). Board 72 is in the committed `.pen`.
 2. **No device check yet.** Level 021 has not run on the OPPO (the phone was away). World 02 is unreleased, so the QA
    app needs the level unlocked through the QA tools.
 3. **Tuned on the bot only.** The margins in §2.1 are the bot's; the owner's play decides the final timing.
