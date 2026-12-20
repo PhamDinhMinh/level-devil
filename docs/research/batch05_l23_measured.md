@@ -614,4 +614,3 @@ shaken off; the danger is waiting, or a spring landing on it. Going round or ove
   cage with three stops (240 → 191 → 142 → off screen, 150 px/s); one pure-pursuit missile (89 px/s, no turn limit, passes springs, explodes on the door block); a door without walls in mid-air.
 - The first two cage steps change nothing useful for the player (the door stays closed at the sides): they are progress feedback.
 - The stage's fake-outs are light: B2 and B3 come up where the floor looked empty, the last one on the spawn. The owner cleared it at the first try, so it may be easier than S4 (compare the attempts).
-

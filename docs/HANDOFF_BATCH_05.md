@@ -9,7 +9,9 @@
   ("Bombs") done 2026-12-20, 5 / 5 stages** ([batch05_l22_measured.md](research/batch05_l22_measured.md), 41 R-IDs; owner's play, `b05_l22_c01–c03`,
   39 attempts, 33 trap deaths). **Reference L23 (cannons) done 2026-12-20, 5 / 5 stages**
   ([batch05_l23_measured.md](research/batch05_l23_measured.md), 44 R-IDs; `b05_l23_c01–c02`, 26 attempts, 21 trap deaths; Part 1
-  movement). L24 and L25: recorded the same evening in the same chunk series `b05_l23_c03…`, analysis to follow. Chunks `b05_owner_c03…c06` recorded the owner playing our
+  movement). **Reference L24 (auto-bounce) done 2026-12-20, 5 / 5 stages** ([batch05_l24_measured.md](research/batch05_l24_measured.md), 45 R-IDs;
+  chunks `b05_l23_c03–c05`, 41 attempts, 36 deaths): in S1–S4 Nib jumps by himself and the Jump button does nothing; in S5 it
+  works again. L25 (`b05_l23_c06–c07`) and L26 (`c08…`): recorded the same evening, analysis to follow. Chunks `b05_owner_c03…c06` recorded the owner playing our
   own game (Green Kingdom, Level 010): not research material, not analysed.
 - **Design (owner's request 2026-12-19 late, read as Level 021):** Level 021 "The Room Moves" is a Design Gate
   **draft**: spec `tools/levels/batch05/l021.py`, 5 / 5 stages generated and cleared by the bot, engine options and
