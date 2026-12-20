@@ -43,8 +43,8 @@ A report is a `.md` file written directly in the local repository, never an Arti
 
 - Phase 4.3 Batch 03 (Level 011–015) **closed 2026-12-18**: owner approved G14 and the closeout, `main` `db75614`,
   tag `phase-4.3-complete` ([PHASE_4_3_CLOSEOUT_REPORT.md](docs/PHASE_4_3_CLOSEOUT_REPORT.md)). Level 001–015 frozen.
-- Batch 05 (Level 021–025) on `feat/world-02-batch-05` (from Batch 04 `2253caa`): reference **L21 and L22 researched 5 / 5**
-  (L23–L25 next); **Level 021 Design Gate draft** with the owner's option A (2026-12-20: reference L21's cell movement in
+- Batch 05 (Level 021–025) on `feat/world-02-batch-05` (from Batch 04 `2253caa`): reference **L21, L22 and L23 researched
+  5 / 5** (L24, L25 next); **Level 021 Design Gate draft** with the owner's option A (2026-12-20: reference L21's cell movement in
   021·1–4 only, `ControlRule.cell_hop`; P-S2 elsewhere): full regression 548 tests / 0 fail, OPPO replay 5 / 5 with 0
   deaths; owner's hand play accepted ("L21 ổn rồi"; G14 still open), Pencil board 72 to refresh, World 02 unreleased,
   nothing approved

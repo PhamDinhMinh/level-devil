@@ -7,7 +7,9 @@
 - **Research:** reference L21 done, 5 / 5 stages ([research/batch05_l21_measured.md](research/batch05_l21_measured.md),
   43 R-IDs): S1 cleared by Claude; S2–S5 played by the owner and recorded passively (`b05_owner_c01–c02`). **Reference L22
   ("Bombs") done 2026-12-20, 5 / 5 stages** ([batch05_l22_measured.md](research/batch05_l22_measured.md), 41 R-IDs; owner's play, `b05_l22_c01–c03`,
-  39 attempts, 33 trap deaths). L23–L25 not researched. Chunks `b05_owner_c03…c06` recorded the owner playing our
+  39 attempts, 33 trap deaths). **Reference L23 (cannons) done 2026-12-20, 5 / 5 stages**
+  ([batch05_l23_measured.md](research/batch05_l23_measured.md), 44 R-IDs; `b05_l23_c01–c02`, 26 attempts, 21 trap deaths; Part 1
+  movement). L24 and L25: recorded the same evening in the same chunk series `b05_l23_c03…`, analysis to follow. Chunks `b05_owner_c03…c06` recorded the owner playing our
   own game (Green Kingdom, Level 010): not research material, not analysed.
 - **Design (owner's request 2026-12-19 late, read as Level 021):** Level 021 "The Room Moves" is a Design Gate
   **draft**: spec `tools/levels/batch05/l021.py`, 5 / 5 stages generated and cleared by the bot, engine options and
@@ -49,7 +51,7 @@
 ## Resume the research
 
 1. `adb connect 192.168.1.2:5555`; `adb shell wm dismiss-keyguard` (swipe lock, no PIN); open the reference app, Part 2
-   map (arrow bottom right; answer "NO" to the "New levels" pop-up), door 7 (L23).
+   map (arrow bottom right; answer "NO" to the "New levels" pop-up), the door with the arrow.
 2. Passive recording: `QAPLAY_DIR=~/qaplay-runs/batch05 ANDROID_SERIAL=192.168.1.2:5555 python3 -I
    tools/research/recorder.py b05_owner 240 45` (stop file `~/qaplay-runs/batch05/b05_owner.STOP`). No Godot run
    while recording (it restarts adb). Stop the recorder as soon as the owner leaves the reference game.
