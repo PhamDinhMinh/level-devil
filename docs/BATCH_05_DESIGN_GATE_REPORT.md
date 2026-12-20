@@ -140,7 +140,7 @@ The owner played Level 021 on the OPPO (`qa_app.py open 21`; no ADB input while 
 | # | Owner's words | Class | Finding | Status |
 |---|---|---|---|---|
 | F1 | "bẫy thì oke" (the traps are fine) | Traps | No trap change asked | Noted |
-| F2 | "kiểm tra cách di chuyển ở bên bản gốc đi, từ hình ảnh khi đi ngang lên, cảm giác hơi khác" (check the reference's movement: walking across and going up feel a bit different) | Control feel / reference fidelity | **Confirmed by measurement** ([batch05_l21_measured.md](research/batch05_l21_measured.md), "Nib movement in L21"). Reference L21: walk **≈ 137 px/s** in all 5 stages (L20: 245), no run pose; a jump is a **straight 48-px rise in ≈ 0.17–0.2 s** that stops dead on the next cell, no arc, no sideways carry; falls as in Part 1. Ours (P-S2): walk 244, a ballistic jump that rises past the step to ≈ 55–60 pt and drops back onto it at ≈ 0.28 s | **Open: owner decides** (below) |
+| F2 | "kiểm tra cách di chuyển ở bên bản gốc đi, từ hình ảnh khi đi ngang lên, cảm giác hơi khác" (check the reference's movement: walking across and going up feel a bit different) | Control feel / reference fidelity | **Confirmed by measurement** ([batch05_l21_measured.md](research/batch05_l21_measured.md), "Nib movement in L21"). Reference L21: walk **≈ 137 px/s** in all 5 stages (L20: 245), no run pose; a jump is a **straight 48-px rise in ≈ 0.17–0.2 s** that stops dead on the next cell, no arc, no sideways carry; falls as in Part 1. Ours (P-S2): walk 244, a ballistic jump that rises past the step to ≈ 55–60 pt and drops back onto it at ≈ 0.28 s | **Decided: A** (2026-12-20, below); not implemented yet |
 
 F2 is not a bug: §2.1 already re-timed the traps for "our Nib walks ≈ 2× faster", which made the stages fair but
 kept the Part 1 feel. What to do with it is a physics decision (P-S2 is fixed for all levels), so nothing is changed
@@ -156,6 +156,11 @@ yet. Options:
 
 Recommendation (updated 2026-12-20): **A**, because in the reference the cell movement belongs to L21 alone as far as
 measured (L21 and L22; L23–L25 open); C only if the owner prefers one feel for the whole game.
+
+**Owner's decision (2026-12-20): only L21 is different, as far as known today** ("chỉ mình L21 khác tính tới thời điểm
+hiện tại"). Read as option **A**: the cell movement is a rule of Level 021 only, P-S2 stays for every other level; look at
+it again if L23–L25 show the same movement. Not implemented yet: it changes the movement and the trap timings of all
+five Level 021 stages, so bot, regression, cards and device replay have to be redone.
 
 ## 7. After approval
 

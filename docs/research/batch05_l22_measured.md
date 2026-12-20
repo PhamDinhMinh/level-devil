@@ -24,8 +24,11 @@ Nib; the drawn blast is ≈ 90–135 px wide, gone after ≈ 0.4–0.6 s, with s
 shape is **UNKNOWN**: S3 killed at 54 px from the centre and spared at 69; S4 killed at 48 and spared at 58. S3's 54
 (killed) and S4's 58 (spared) bound one common reach at ≈ 54–58 px, if the stages share one rule.
 
-For the owner, when Level 022 is designed: S2's cage (R22-2-3) is a soft-lock that looks like a defect of the reference
-(proposal: push Nib out); S5's last corridor leaves ≈ 0.3 s and a death there replays all five corridors.
+**Owner's decisions for Level 022 (2026-12-20):**
+- **S2's cage (R22-2-3) stays as in the reference**: a Nib caught inside the safe bomb is not pushed out; the player
+  restarts and learns to avoid the corner. (The reference sometimes lets Nib out, reason UNKNOWN.)
+- **S5 keeps its difficulty**: the ≈ 0.3 s margin in the last corridor and the restart from the first corridor are not
+  eased. The aim is to be **harder than the reference**.
 
 ## Method and units
 
