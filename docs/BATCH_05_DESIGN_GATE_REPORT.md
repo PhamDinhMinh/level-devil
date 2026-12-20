@@ -2,8 +2,8 @@
 
 For the owner. Branch `feat/world-02-batch-05`. **Nothing here is approved.** Batch 04 G14 and the Batch 05 Research
 Gate are still open; nothing is merged to `main`; World 02 stays unreleased (the game shows Coming Soon for Level 021,
-so it can only be played through the QA tools until the owner releases it). Reference L22, L23 and L24
-are researched (2026-12-20, no design yet); L25 is not.
+so it can only be played through the QA tools until the owner releases it). Reference L22–L25 are
+researched (2026-12-20, no design yet).
 Generated tables (mapping, routes, evidence): [BATCH_05.md](BATCH_05.md). Research:
 [research/batch05_l21_measured.md](research/batch05_l21_measured.md).
 
@@ -133,8 +133,8 @@ timing and wiring, random input on 021·5).
    set by the game). For the owner's hand play: `qa_app.py open 21 [S]` opens the stage in the QA app (separate
    perf save; the owner's QA save is untouched).
 3. **Tuned on the bot only.** The margins in §2.1 are the bot's. The owner then played the new movement and found Level 021 fine (§6, F3).
-4. **Level 022**: reference measured 5 / 5 ([batch05_l22_measured.md](research/batch05_l22_measured.md)), no design yet. **Level 023–025** are not
-   researched.
+4. **Level 022**: reference measured 5 / 5 ([batch05_l22_measured.md](research/batch05_l22_measured.md)), no design yet. **Level 023–025**: reference measured 5 / 5
+   each (`research/batch05_l23…l25_measured.md`), no design yet.
 
 ## 6. Owner's hand play (2026-12-20, OPPO, QA app)
 
@@ -158,11 +158,11 @@ Part 1 feel. It was a physics decision (P-S2 is fixed for all levels). The optio
 - **C. Keep P-S2** for one feel across the game; Level 021 stays as it is.
 
 Recommendation (updated 2026-12-20): **A**, because in the reference the cell movement belongs to L21 alone as far as
-measured (L21–L24; L25 open); C only if the owner prefers one feel for the whole game.
+measured (L21–L25); C only if the owner prefers one feel for the whole game.
 
 **Owner's decision (2026-12-20): only L21 is different, as far as known today** ("chỉ mình L21 khác tính tới thời điểm
 hiện tại"). Read as option **A**: the cell movement is a rule of Level 021 only, P-S2 stays for every other level; look at
-it again if L23–L25 show the same movement. Implemented the same day (§2.1, §4). F1 ("the traps are fine") was said
+it again if L23–L25 show the same movement (they do not: measured 2026-12-20, L21 is the only one). Implemented the same day (§2.1, §4). F1 ("the traps are fine") was said
 about the old movement; the owner accepted the re-timed stages the same day (F3).
 
 ## 7. After approval

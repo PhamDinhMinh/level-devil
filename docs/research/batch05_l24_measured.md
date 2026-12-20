@@ -6,7 +6,7 @@ Captures: `~/qaplay-runs/batch05/b05_l23_c03–c05` on the home Mac only (not in
 recorder ran on from L23; their content is L24.** "c03", "c04", "c05" below mean these chunks. These notes are meant to be
 enough without the video. Scripts named in the stage sections sat in a session scratch folder and may be gone.
 
-## Level summary: "Auto-bounce" (our label; reference Part 2, door 8)
+## Level summary: "Jumping" (the map's sign; reference Part 2, door 8)
 
 One idea, five rules: **the jump is out of the player's hands.** In S1–S4 Nib jumps by himself (the Jump button did nothing wherever it was pressed) and the
 stage changes how high or how often; in S5 the button works, but there is only one huge jump.

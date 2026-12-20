@@ -5,7 +5,7 @@ five, Claude recorded passively). The lead checked key events of every stage on 
 Captures: `~/qaplay-runs/batch05/b05_l23_cNN` on the home Mac only (not in git). **These notes are meant to be enough without
 the video.** Scripts named in the stage sections sat in a session scratch folder and may be gone.
 
-## Level summary: "Cannons" (our label; reference Part 2, door 7)
+## Level summary: "Bullets" (the map's sign; reference Part 2, door 7)
 
 One idea, five rules: a cannon fires flat bullets, and what sets it off changes in every stage.
 
