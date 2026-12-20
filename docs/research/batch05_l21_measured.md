@@ -12,15 +12,34 @@ before L21: 694.
 
 - Coordinates are **screen px** of the 1600 × 720 landscape screen (the game's play area is x ≈ 440–1160 in L21 S1;
   the side bands are frame). Times are run ms of the named run (± 1 capture frame, 100–150 ms at `--every 3`).
-- Nib in L21: ≈ 14 × 40 px, walk **≈ 150 px/s** (screen px; slower-looking than the Batch 04 figure of 245 play px/s
-  because the L21 room is drawn smaller: the room is 720 px wide on screen). Jump: a press of 0.18–0.25 s rises
-  ≈ 48 px onto the next step; a full cycle press → landing on a step 48 px higher ≈ 0.4–0.6 s.
+- Nib in L21: ≈ 14 × 40 px (same size as in L16–L20). Movement: see "Nib movement in L21" below (re-measured
+  2026-12-20: walk ≈ 128 px/s, jump = a straight 48-px rise; the earlier note "slower-looking because the room is
+  drawn smaller" was wrong: Nib's size and the screen scale are the same as in L20).
 - Death: burst, the HUD disappears, **no caption**; a tap restarts (or it restarts by itself). After a few deaths a
   **"Skip >>" button** shows at the top right: never used. The reference restart button is at screen (293, 48)
   (our game's is elsewhere).
 - Colours L21: air (200, 218, 145) light green, terrain (47, 130, 115) teal, side bands (158, 175, 115).
 
 ---
+
+## Nib movement in L21 (re-measured 2026-12-20, after the owner's hand play of our Level 021)
+
+The owner played our Level 021 on the OPPO: traps fine, but walking and climbing "feel different". Measured again
+from the captures with one method for L21 and L20 (scripts in the session scratchpad: dark-pixel component tracking,
+HUD band excluded; screen px of the 1600 × 720 landscape screen, ± 3 px at the 0.35 capture scale).
+
+| | Reference L20 (Part 1) | Reference L21 (Part 2) | Ours (P-S2, all stages incl. Level 021) |
+|---|---|---|---|
+| Nib size | 14 × 40 (26 wide in the run pose) | 14 × 40, **no run pose** (stays 14 wide while walking) | collider 24 × 36 pt |
+| Walk, key held | **≈ 245 px/s** (l20s1_a1: 479 → 1213 in 3.0 s) | **126–132 px/s** (l21s1_a10/13/15/16/17, l21s2_a7–a10: 9 held walks of 0.6–5 s) | 244 pt/s |
+| Jump | ballistic arc (earlier batches: ≈ 58–63 px head rise, ≈ 0.43–0.47 s, running jump ≈ 105 px) | **straight rise of one 48-px cell**: 0 → 6 → 17 → 26 → 37 → 46 → 48 px at 33 ms steps, done in **0.165–0.205 s**, then stands; no overshoot, no fall-back, **dx 0** (62 jumps in the owner's c01/c02, all 48.5 ± 3 px; scripted l21s1_a10/a17 the same) | ballistic: 16 → 30 → 41 → 48 → 53 → 55 → 55 → 51 → lands on +48 at ≈ 283 ms (apex 60 pt) |
+| Jump with no cell above | — | a 4-px bump (≈ 0.15–0.2 s) | full 60-pt jump |
+| Fall | as ours (P-S2 was fitted to it) | ≈ 600 px/s after ≈ 0.2 s (c02 165.9 s: 574 px in 1.04 s, 20 px per 33 ms) | 2596 pt/s², cap 600 |
+
+Reading: L21's Nib walks at about **half** the Part 1 speed and climbs in cell-sized straight hops instead of jumping;
+falling is the same. Not one horizontal jump (a jump that carries Nib sideways) was seen in L21. Whether this is the
+whole of Part 2 or only L21 is **UNKNOWN**: measure it in L22–L25 (every stage: one held walk, one jump on open
+ground, one jump under a cell).
 
 ## S1 (invisible stairs up a toothed shaft; a spiked block that rises after Nib)
 

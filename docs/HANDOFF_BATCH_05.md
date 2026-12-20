@@ -21,11 +21,15 @@
 ## Next
 
 1. Owner: Batch 04 G14; the Batch 05 Research Gate (L21 part); a look at the Level 021 draft (report §2).
+   Owner's hand play 2026-12-20 (report §6): traps fine; **movement differs from the reference** (F2, measured:
+   reference L21 walks ≈ 128 px/s and climbs by straight 48-px cell hops; ours is P-S2). Open: options A / B / C in
+   report §6, decided after L22–L25 are measured. No gameplay change before that.
 2. Pencil: a changed card is re-placed in frame `TCX58` (Delete the old card, `R21.card`, Move to its index).
 3. Device: replay done 2026-12-20 (OPPO, 5 / 5, 0 deaths, fps 58.6–59.8, report §5). Owner's Manual QA:
    `ANDROID_SERIAL=192.168.1.2:5555 python3 -I tools/android/qa_app.py open 21 [S]` (QA app, World 02 override
    `WorldRegistry.allow_unreleased`, autoplay only; the owner's QA save is untouched).
-4. Research L22–L25 when the phone is free (owner plays, Claude records passively, as for L21).
+4. Research L22–L25 when the phone is free (owner plays, Claude records passively, as for L21). In every stage,
+   measure Nib: one held walk, one jump on open ground, one jump under a cell (for F2).
 
 ## Resume the research
 

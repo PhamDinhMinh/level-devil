@@ -127,9 +127,33 @@ timing and wiring, random input on 021·5).
    local). World 02 stays unreleased: the QA app's autoplay sets `WorldRegistry.allow_unreleased` (QA hook, never
    set by the game). For the owner's hand play: `qa_app.py open 21 [S]` opens the stage in the QA app (separate
    perf save; the owner's QA save is untouched).
-3. **Tuned on the bot only.** The margins in §2.1 are the bot's; the owner's play decides the final timing.
+3. **Tuned on the bot only.** The margins in §2.1 are the bot's; the owner's hand play (§6) found the traps fine and
+   the movement different from the reference (F2, open).
 4. **Level 022–025** are not researched (the recording stopped after L21).
 
-## 6. After approval
+## 6. Owner's hand play (2026-12-20, OPPO, QA app)
+
+The owner played Level 021 on the OPPO (`qa_app.py open 21`; no ADB input while playing).
+
+| # | Owner's words | Class | Finding | Status |
+|---|---|---|---|---|
+| F1 | "bẫy thì oke" (the traps are fine) | Traps | No trap change asked | Noted |
+| F2 | "kiểm tra cách di chuyển ở bên bản gốc đi, từ hình ảnh khi đi ngang lên, cảm giác hơi khác" (check the reference's movement: walking across and going up feel a bit different) | Control feel / reference fidelity | **Confirmed by measurement** ([batch05_l21_measured.md](research/batch05_l21_measured.md), "Nib movement in L21"). Reference L21: walk **≈ 128 px/s** (L20: 245), no run pose; a jump is a **straight 48-px rise in ≈ 0.17–0.2 s** that stops dead on the next cell, no arc, no sideways carry; falls as in Part 1. Ours (P-S2): walk 244, a ballistic jump that rises past the step to ≈ 55–60 pt and drops back onto it at ≈ 0.28 s | **Open: owner decides** (below) |
+
+F2 is not a bug: §2.1 already re-timed the traps for "our Nib walks ≈ 2× faster", which made the stages fair but
+kept the Part 1 feel. What to do with it is a physics decision (P-S2 is fixed for all levels), so nothing is changed
+yet. Options:
+
+- **A. Level 021 movement rule** (a stage `ControlRule`, like L16 S5's speed change): walk 128 pt/s and a
+  "cell hop" jump (straight 48-pt rise in ≈ 0.18 s; a 4-pt bump where no cell is above). The invisible steps become
+  the hop's landing cells. The §2.1 re-timing goes back to the reference's own timings (most get simpler).
+- **B. A World 02 physics baseline**, if L22–L25 show the same movement (then A is that baseline, not a per-level
+  rule). Needs the L22–L25 measurements first.
+- **C. Keep P-S2** for one feel across the game; Level 021 stays as it is.
+
+Recommendation: measure Nib in every L22–L25 stage during the coming recording, then choose between A and B; C
+only if the owner prefers one feel for the whole game.
+
+## 7. After approval
 
 The owner's Manual QA (`qa_app.py open 21 [S]`), then the same steps for Level 022–025 after their research.
