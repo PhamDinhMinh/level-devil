@@ -34,6 +34,19 @@ def step(name, x, y, w=48, **kw):
     return trap(name, "hidden_platform", p)
 
 
+HOP = ["jump 4", "grounded", "wait 8"]      # one cell up (≈ 0.18 s) and a short beat: ≈ 0.33 s per cell
+
+
+def hops(n):
+    return HOP * n
+
+
+def cell_rule():
+    """Reference L21's own movement (owner's decision 2026-12-20, option A): Nib walks 137 pt/s and Jump climbs exactly
+    one 48 pt cell straight up, or bumps. 021·5 has no such rule: there the buttons drive the blocks."""
+    return trap("Rule", "control_rule", {"cell_hop": True, "phys_run_speed": 137.0, "show_cue": False})
+
+
 def d(**kw):
     return dict({"difficulty": 5, "naive_dies": True}, **kw)
 
@@ -49,13 +62,12 @@ def side_fill(x0, x1):
 S1_FLOOR, S1_LEDGE, S1_TOP = 576.0, 528.0, 144.0
 S1_COL_R, S1_COL_L = 844, 728          # the right / left climbing columns of the shaft
 S1_RISE = 140.0                        # reference: ≈ 140 px/s, surfaces ≈ 4.5 s after the trigger
-S1_CLIMB = ["dir r", "to 470", "jump 30", "grounded", "to 878", "dir 0", "wait 6",
-            "jump 30", "grounded", "jump 30", "grounded",                          # 480, 432 (right column)
-            "dir l", "to 800", "dir 0", "jump 30", "grounded",                     # walk onto the block, up to 384
-            "dir l", "jump 30", "grounded", "dir 0",                               # left into the left column (336)
-            "jump 30", "grounded"]                                                 # 288: the block starts rising
-S1_TOP_RUN = ["dir r", "to 872", "dir 0", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded"]
-S1_SOLUTION = S1_CLIMB + S1_TOP_RUN + ["dir l", "to 452", "jump 30", "grounded", "clear 240"]
+S1_LOW = ["dir r", "to 470", "dir 0", "wait 4"] + hops(1) + ["dir r", "to 874", "dir 0", "wait 6"] + hops(1)     # 480
+S1_BLOCK = S1_LOW + hops(1) + ["dir l", "to 804", "dir 0", "wait 4"] + hops(1)    # 432, onto the block, up to 384
+S1_CLIMB = S1_BLOCK + ["dir l", "to 756", "dir 0", "wait 4"] + hops(2)            # 336, 288: the block starts rising
+S1_TOP_RUN = ["dir r", "to 868", "dir 0", "wait 4"] + hops(3)                      # 240, 192, 144
+S1_TEETH = ["dir l", "to 446", "dir 0"]                                           # stop short of the teeth
+S1_SOLUTION = S1_CLIMB + S1_TOP_RUN + S1_TEETH + ["wait 40", "dir l", "clear 240"]
 
 STAGE1 = {
     "spawn": v(456, S1_FLOOR), "kill_y": KILL_Y, "props": ref_props(S1_FLOOR),
@@ -68,60 +80,64 @@ STAGE1 = {
         r(432, S1_FLOOR, 48, 48),                 # the start block (the only floor drawn in the lower room)
     ],
     "nodes": [
+        cell_rule(),
         trap("Floor", "hidden_platform", {"platform_rect": r(288, S1_FLOOR, 720, 24), "reveal": NEVER, "blink_count": 0}),
         step("Ledge", 448, S1_LEDGE, 560),
         ("spikes", "TeethLow", {"position": v(832, 432), "count": 2, "direction": "r", "visual_hazard": True}),
         ("spikes", "TeethMid", {"position": v(800, 288), "count": 2, "direction": "l", "visual_hazard": True}),
         ("spikes", "TeethTop", {"position": v(832, S1_TOP), "count": 2, "direction": "r", "visual_hazard": True}),
-        step("Step480", 844, 480, 68), step("Step432", 844, 432, 68), step("Step384", 776, 384, 48),
-        step("Step336", S1_COL_L, 336, 48), step("Step288", S1_COL_L, 288, 84),
+        step("Step480", 844, 480, 68), step("Step432", 844, 432, 68), step("Step384", S1_COL_L, 384, 104),
+        step("Step336", S1_COL_L, 336, 84), step("Step288", S1_COL_L, 288, 84),
         step("Step240", S1_COL_R, 240, 68),
         step("Step192", S1_COL_R, 192, 68, trigger_rect=r(S1_COL_R, 152, 68, 40), zone_require="grounded",
              action=VANISH, wobble_time=0.45),
         step("Step144", S1_COL_R - 12, S1_TOP, 80),
         block("Chaser", r(712, 560, 192, 64), behind_terrain=False, spiked=True, spiked_sides=True, spiked_silhouette=True,
               crush=False, trigger_rect=r(S1_COL_L, 248, 48, 40), zone_require="grounded",
-              steps=[{"wait": 0.8, "to": v(0, -492), "speed": S1_RISE},
-                     {"wait": 0.35, "to": v(-280, -492), "speed": 160.0}]),
+              steps=[{"wait": 1.0, "to": v(0, -492), "speed": S1_RISE},
+                     {"wait": 0.35, "to": v(-340, -492), "speed": 140.0}]),
         trap("DoorTeeth", "hidden_spikes", {"spikes_pos": v(368, S1_TOP - 15), "count": 2, "tall": True, "visual_hazard": True,
-                                            "up_time": -1.0, "trigger_rect": r(560, 96, 24, 48), "armed_by": Path("../Chaser")}),
+                                            "up_time": 1.5, "trigger_rect": r(560, 96, 24, 48), "armed_by": Path("../Chaser")}),
         ("exit", "Exit", {"position": v(318, S1_TOP)}),
     ],
-    "def": d(mechanic="hidden_platform", naive_dies=False, solution=S1_SOLUTION, par=16.0, deaths=(5, 12),
+    "def": d(mechanic="hidden_platform", naive_dies=False, solution=S1_SOLUTION, par=20.0, deaths=(5, 12),
              goal="Find the stairs nobody drew, and do not stop once the block below starts to rise.",
              tags=["vertical", "keep_moving", "reading", "disguise", "spikes", "timing"]),
     "name": "The Stairs Nobody Drew",
     "map": [
         ("R1", "R21-1-1: a jump from the start block lands on an invisible ledge under the lower room's ceiling",
          ["Floor", "Ledge"], "RETAINED"),
-        ("R2", "R21-1-2: invisible 48 pt stairs zig-zag up the shaft", ["Step480", "Step432", "Step384", "Step336", "Step288",
-                                                                        "Step240", "Step144"], "RETAINED"),
+        ("R2", "R21-1-2: invisible 48 pt stairs zig-zag up the shaft", ["Rule", "Step480", "Step432", "Step384", "Step336",
+                                                                        "Step288", "Step240", "Step144"], "RETAINED"),
         ("R3", "R21-1-3: teeth on the shaft's blocks kill a straight jump and a step taken at the wrong height",
          ["TeethLow", "TeethMid", "TeethTop"], "RETAINED"),
         ("R4", "R21-1-4: when Nib reaches the left column's top step a spiked block rises through the terrain after him",
          ["Chaser"], "RETAINED"),
         ("R5", "R21-1-5: teeth pop up on the corridor floor before the door once the block has surfaced", ["DoorTeeth"],
          "RETAINED"),
-        ("A1", "A21-1-1: the surfaced block slides on along the corridor toward the door and stops at the teeth",
+        ("A1", "A21-1-1: the surfaced block slides on along the corridor after Nib, past the teeth",
          ["Chaser"], "ADDED"),
         ("A2", "A21-1-2: the step at 192 gives way 0.45 s after Nib lands on it: no pause on the last climb", ["Step192"],
          "ADDED"),
     ],
     "wrong": [
         ("walk along the floor", ["dir r", "wait 200"], []),
-        ("walk left from the shaft's first step", S1_CLIMB[:9] + ["dir l", "wait 60"], []),
-        ("jump straight up twice from the block", S1_CLIMB[:11] + ["dir l", "to 806", "dir 0", "jump 30", "grounded", "jump 30",
-                                                                    "wait 60"], []),
+        ("walk left from the shaft's first step", S1_LOW + ["dir l", "wait 60"], []),
+        ("climb again from the block's step", S1_BLOCK + ["jump 4", "wait 60"], []),
         ("rest on the left column", S1_CLIMB + ["wait 400"], ["Chaser"]),
-        ("rest on the 192 step", S1_CLIMB + S1_TOP_RUN[:7] + ["wait 120"], ["Step192"]),
-        ("wait for the teeth to go", S1_CLIMB + S1_TOP_RUN + ["dir l", "to 440", "dir 0", "wait 200"], ["Chaser", "DoorTeeth"]),
+        ("rest on the 192 step", S1_CLIMB + S1_TOP_RUN[:4] + hops(2) + ["wait 400"], ["Step192", "Chaser"]),
+        ("run straight on into the teeth", S1_CLIMB + S1_TOP_RUN + ["dir l", "wait 400"], ["Chaser", "DoorTeeth"]),
+        ("wait too long at the teeth", S1_CLIMB + S1_TOP_RUN + S1_TEETH + ["wait 200"], ["Chaser", "DoorTeeth"]),
     ],
-    "why": "The reference's block stops where it surfaces; ours follows Nib along the corridor, so the jump over the "
-           "teeth has to come at once, and the last climb has no step to rest on.",
-    "decisions": ["UNKNOWN: the pop-up teeth → they stay up for the life: Nib jumps them to reach the door",
+    "why": "The reference's block stops where it surfaces; ours follows Nib along the corridor as fast as he walks, so "
+           "the stop at the teeth must be short, and the last climb has no step to rest on.",
+    "decisions": ["Movement: reference L21's own (owner, 2026-12-20): walk 137 pt/s, Jump = one 48 pt cell straight up",
+                  "UNKNOWN: whether the pop-up teeth retract → they go back down 1.5 s after they came up: a cell hop cannot "
+                  "clear them, so Nib stops short and waits them out with the block behind him",
                   "UNKNOWN: the block's trigger height → standing on the left column's top step (288)",
-                  "UNKNOWN: the pop-up teeth's trigger → Nib walking left past x 584 in the corridor once the block has started; they come up ≈ 0.7 s ahead of a running Nib",
-                  "The block surfaces 3.7 s after the trigger (reference ≈ 4.5 s): our Nib climbs faster; the margin of a clean climb stays ≈ 0.6 s"],
+                  "UNKNOWN: the pop-up teeth's trigger → Nib walking left past x 584 in the corridor once the block has started",
+                  "The block surfaces 4.5 s after the trigger at 140 pt/s, as in the reference. Bot: a 0.5 s rest on the left "
+                  "column still clears, 1 s dies; at the teeth a stop of 0.5–1.25 s clears"],
 }
 
 # ---- 021·2 Dug Out: the solid room opens as Nib moves; saws run along the new tunnels ---------------------------------
@@ -187,17 +203,17 @@ def s2_col(i):
 
 S2_FEET = {0: 96, 2: 192, 4: 288, 6: 384, 8: 480, 10: 576}
 S2_SAW_R = 20
-S2_TO_BRANCH = ["dir r", "to 832", "dir 0", "wait 8", "jump 30", "grounded", "jump 30", "grounded"]   # 528, 480
-S2_CONNECTOR = ["dir l", "to 466", "dir 0", "jump 30", "grounded", "jump 30", "grounded"]            # 432, 384
-S2_THIRD = ["dir r", "to 734", "dir 0", "wait 4", "jump 30", "grounded", "jump 30", "grounded"]        # 336, 288
-S2_UPPER = ["jump 30", "grounded", "jump 30", "grounded", "dir l", "to 514", "dir 0"]                 # 240, 192, left
-S2_SOLUTION = S2_TO_BRANCH + S2_CONNECTOR + S2_THIRD + S2_UPPER + ["jump 30", "grounded", "jump 30", "grounded",
-                                                                  "dir r", "clear 300"]
+S2_TO_BRANCH = ["dir r", "to 836", "dir 0", "wait 6"] + hops(2)          # 528, 480
+S2_CONNECTOR = ["dir l", "to 460", "dir 0", "wait 4"] + hops(2)         # 432, 384
+S2_THIRD = ["dir r", "to 740", "dir 0", "wait 4"] + hops(2)             # 336, 288
+S2_UPPER = hops(2) + ["dir l", "to 508", "dir 0", "wait 4"]            # 240, 192, left
+S2_SOLUTION = S2_TO_BRANCH + S2_CONNECTOR + S2_THIRD + S2_UPPER + hops(2)[:-1] + ["dir r", "clear 400"]
 
 STAGE2 = {
     "spawn": v(648, 576), "kill_y": KILL_Y, "props": ref_props(576.0),
     "solids": walls() + side_fill(288, 1008) + [r(288, 0, 720, 48), r(288, 624, 720, 96)] + s2_cells("#"),
     "nodes": [
+        cell_rule(),
         *s2_dig("Dig", "r", trigger_rect=r(696, 528, 24, 48), trigger_delay=0.25),
         *s2_dig("DigLeft", "l", trigger_rect=r(576, 528, 24, 48)),
         *s2_dig("Branch", "b", trigger_rect=r(816, 440, 48, 40), zone_require="grounded"),
@@ -210,20 +226,20 @@ STAGE2 = {
         step("Third336", 720, 336), step("Third288", 720, 288), step("Third240", 720, 240), step("Third192", 720, 192),
         step("Left144", 480, 144), step("Left96", 480, 96),
         saw("FloorSaw", v(264, 552), S2_SAW_R, start_hidden=True, fire_with=Path("../DigLeft1"),
-            steps=[{"to": v(264, 552), "time": 0.0}, {"to": v(744, 552), "speed": 300.0}]),
+            steps=[{"to": v(264, 552), "time": 0.0}, {"to": v(744, 552), "speed": 170.0}]),
         saw("ShaftSaw", v(840, 168), S2_SAW_R, start_hidden=True, fire_with=Path("../Dig1"),
             hold_triggers=[r(816, 440, 48, 40)], hold_require="grounded",
             steps=[{"to": v(840, 168), "time": 0.0}, {"hold": 0, "wait": 1.7, "to": v(840, 456), "speed": 320.0},
-                   {"to": v(504, 456), "speed": 240.0},
-                   {"wait": 0.5, "to": v(456, 456), "speed": 240.0}, {"to": v(456, 360), "speed": 240.0},
-                   {"to": v(700, 360), "speed": 220.0}]),
+                   {"to": v(504, 456), "speed": 136.0},
+                   {"wait": 0.5, "to": v(456, 456), "speed": 136.0}, {"to": v(456, 360), "speed": 136.0},
+                   {"to": v(700, 360), "speed": 130.0}]),
         saw("LeftSaw", v(264, 456), S2_SAW_R, start_hidden=True, trigger_rect=r(288, 432, 72, 48), armed_by=Path("../Branch1"),
-            steps=[{"to": v(264, 456), "time": 0.0}, {"to": v(792, 456), "speed": 300.0}]),
+            steps=[{"to": v(264, 456), "time": 0.0}, {"to": v(792, 456), "speed": 170.0}]),
         saw("LoopSaw", v(792, 168), S2_SAW_R, start_hidden=True, trigger_rect=r(480, 144, 232, 48), armed_by=Path("../Loop1"),
-            trigger_delay=0.2, steps=[{"to": v(792, 168), "time": 0.0}, {"to": v(520, 168), "speed": 230.0}]),
+            trigger_delay=0.2, steps=[{"to": v(792, 168), "time": 0.0}, {"to": v(520, 168), "speed": 132.0}]),
         ("exit", "Exit", {"position": v(840, 96)}),
     ],
-    "def": d(mechanic="moving_block", naive_dies=False, solution=S2_SOLUTION, par=20.0, deaths=(5, 12),
+    "def": d(mechanic="moving_block", naive_dies=False, solution=S2_SOLUTION, par=24.0, deaths=(5, 12),
              goal="The room is solid until you move; every tunnel you open lets a saw in behind you.",
              tags=["keep_moving", "reading", "saw", "vertical", "chain"]),
     "name": "Dug Out",
@@ -231,7 +247,7 @@ STAGE2 = {
         ("R1", "R21-2-1: walking right digs the tunnel on and a shaft up to a waiting saw",
          ["Dig1", "Dig2"], "RETAINED"),
         ("R2", "R21-2-2: invisible 48 pt steps up the shaft; an invisible lid stops a third jump",
-         ["Shaft528", "Shaft480", "Shaft432", "ShaftLid"], "RETAINED"),
+         ["Rule", "Shaft528", "Shaft480", "Shaft432", "ShaftLid"], "RETAINED"),
         ("R3", "R21-2-3: on the second step two branches and a connector open on the left",
          ["Branch1", "Branch2", "Branch3"], "RETAINED"),
         ("R4", "R21-2-4: 1.7 s later the saw drops down the shaft and runs along the lower branch after Nib",
@@ -262,7 +278,8 @@ STAGE2 = {
     "decisions": ["UNKNOWN: whether the connector opens only after the saws park → it is always there, from its foot "
                   "only (the bump beside it stays); the saw follows Nib up it instead of parking",
                   "UNKNOWN: the loop's exact shape → our own: two horizontals off the third shaft, the upper one leads on",
-                  "Saw speeds are set against our faster Nib: the chase runs at 240 pt/s (Nib ≈ 245)"],
+                  "Movement: reference L21's own (walk 137 pt/s, cell hops). The chase runs at 136 pt/s, Nib's own speed, as measured "
+                  "(reference ≈ 150 px/s with Nib ≈ 137)"],
 }
 
 
@@ -287,7 +304,7 @@ S3_GRID = [
     ".###.###.#.###.#.###.###.",   # 10 shafts down to the band
 ]
 S3_BAND = 576.0
-S3_RISE, S3_FAST = 41.0, 82.0      # the cog wall (pt/s): reference 30 → 60–65 px/s; tuned on the bot route (decisions)
+S3_RISE, S3_FAST = 32.0, 64.0      # the cog wall (pt/s): reference 30 → 60–65 px/s; tuned on the bot route (decisions)
 S3_COG_R = 100.0
 S3_COGS = [(145, 1), (285, 0), (434, 1), (570, 0), (722, 1), (860, 0), (1008, 1), (1150, 0)]   # (x, lower row)
 
@@ -340,6 +357,8 @@ def s3_steps():
                 out.append(step("St%d_%d" % (y, i), s3_x(i), y))
     for i in (2, 15, 22):
         out.append(step("St144_%d" % i, s3_x(i), 144))
+    for y in (240, 192):                    # the middle shaft's own cells: it can be climbed once it has opened
+        out.append(step("St%d_15" % y, s3_x(15), y))
     return out
 
 
@@ -374,11 +393,11 @@ def s3_cog(n, x, low):
 
 
 S3_COG_NAMES = ["Cog%d" % (n + 1) for n in range(len(S3_COGS))]
-S3_BAND_UP = ["dir l", "to 462", "dir 0", "wait 4", "jump 30", "grounded", "jump 30", "grounded"]   # i8 → row E (480)
-S3_ROW_E = ["dir l", "to 272", "dir 0", "wait 84"]                                                # i4: the blink
-S3_CLIMB = ["jump 30", "grounded"] * 5                                                             # 432 … 240 (pocket)
-S3_POCKET = ["dir l", "to 80", "dir 0", "wait 54", "jump 30", "grounded", "jump 30", "grounded"]  # i0: blink, 192, 144
-S3_CORRIDOR = ["dir r", "to 832", "dir 0", "wait 2", "jump 30", "grounded", "jump 30", "grounded"]  # far shaft i16: 96, 48
+S3_BAND_UP = ["dir l", "to 460", "dir 0", "wait 4"] + hops(2)           # i8 → row E (480)
+S3_ROW_E = ["dir l", "to 268", "dir 0", "wait 84"]                     # i4: the blink
+S3_CLIMB = hops(5)                                                     # 432 … 240 (pocket)
+S3_POCKET = ["dir l", "to 76", "dir 0", "wait 54"] + hops(2)           # i0: blink, 192, 144
+S3_CORRIDOR = ["dir r", "to 836", "dir 0", "wait 4"] + hops(2)[:-1]         # far shaft i16: 96, 48
 S3_SOLUTION = S3_BAND_UP + S3_ROW_E + S3_CLIMB + S3_POCKET + S3_CORRIDOR + ["dir l", "clear 200"]
 
 
@@ -406,7 +425,7 @@ S4_PILLARS = [(6, 6, 6, 8), (10, 10, 6, 8)]   # the spiked room's side walls, on
 S4_SPAWN_X = 600
 S4_DOOR_X0, S4_DOOR_X1 = 696.0, 1128.0   # the door's run: from right of the wall into the middle of the spiked end
 S4_TEETH_X = 1056                         # the spiked end of B: cols 22–24
-S4_DOOR_TIME = 22.0                       # the whole slide at constant speed (19.6 pt/s); see decisions
+S4_DOOR_TIME = 24.6                       # the whole slide at constant speed (17.6 pt/s); see decisions
 S4_SHAFT = v(840, 480)                    # the shaft bottom under D
 S4_BOTTOM = v(840, 576)                   # the bottom corridor
 S4_ROOM = (336, 288, 144, 144)            # the spiked room
@@ -463,19 +482,17 @@ def s4_teeth(name, **kw):
 
 
 S4_OPEN = ["dir l", "to 392", "dir 0", "wait 10"]                       # stop short of stamp B: the connector opens
-S4_UP_A = ["dir r", "to 448", "dir 0", "wait 6", "jump 30", "grounded", "jump 30", "grounded"]   # 192, 144: corridor A
+S4_UP_A = ["dir r", "to 452", "dir 0", "wait 6"] + hops(2)              # 192, 144: corridor A
 S4_TO_A = ["dir r", "to 950", "dir 0", "wait 45", "grounded"]           # past the door line; stamp A dodges; → the C
-S4_C = ["dir r", "to 256", "dir 0", "wait 4", "jump 30", "grounded", "jump 30", "grounded",   # 432, 384
-        "dir l", "to 206", "dir 0", "wait 45", "grounded"]              # stamp C → the shaft bottom
-S4_CLIMB = ["jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded"]                 # 432, 384, 336: D
+S4_C = ["dir r", "to 260", "dir 0", "wait 4"] + hops(2) + ["dir l", "to 206", "dir 0", "wait 45", "grounded"]   # → the shaft
+S4_CLIMB = hops(3)                                                      # 432, 384, 336: D
 S4_D = ["dir r", "to 950", "dir 0", "wait 45", "grounded"]              # a D stamp (D-right)
 S4_TO_BOTTOM = S4_OPEN + S4_UP_A + S4_TO_A + S4_C + S4_CLIMB + S4_D + S4_CLIMB + S4_D
-S4_TO_F = ["dir r", "to 930", "dir 0", "wait 4", "jump 30", "grounded", "jump 30", "grounded",   # 528, 480: the arm
-           "dir r", "to 1074", "dir 0", "wait 4", "jump 30", "grounded", "jump 30", "grounded",  # 432, 384
-           "jump 30", "wait 45", "grounded"]                             # into stamp F → B's right part
+S4_TO_F = ["dir r", "to 932", "dir 0", "wait 4"] + hops(2) + [           # 528, 480: the arm
+           "dir r", "to 1076", "dir 0", "wait 4"] + hops(2) + [          # 432, 384
+           "jump 4", "wait 55", "grounded"]                              # into stamp F → B's right part
 S4_SOLUTION = S4_TO_BOTTOM + S4_TO_F + ["dir r", "clear 600"]
-S4_LEFT_E = ["dir l", "to 744", "dir 0", "wait 4", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded",
-             "dir l", "wait 200"]                                        # wrong: left from the bottom corridor into E
+S4_LEFT_E = ["dir l", "to 748", "dir 0", "wait 4"] + hops(3) + ["dir l", "wait 200"]   # wrong: left, up into E
 
 
 # ---- 021·5 Strings Attached: the buttons drive the blocks, not Nib; carried up, pushed right, dropped into the door --
@@ -507,6 +524,7 @@ STAGE3 = {
     "spawn": v(648, S3_BAND), "kill_y": KILL_Y, "props": ref_props(S3_BAND),
     "solids": walls() + [r(576, -46, 288, 48), r(624, S3_BAND, 48, 48)] + s3_solids(),   # a lid on the door pocket
     "nodes": [
+        cell_rule(),
         trap("Floor", "hidden_platform", {"platform_rect": r(48, S3_BAND, 1200, 24), "reveal": NEVER, "blink_count": 0}),
         *S3_STEPS,
         trap("FirstInput", "first_input", {}),
@@ -522,7 +540,7 @@ STAGE3 = {
         s3_shut("SwapL", 6, 3, 2, trigger_rect=r(240, 296, 144, 88), extra_triggers=[r(912, 296, 144, 88)]),
         s3_shut("SwapR", 18, 3, 2, fire_with=Path("../SwapL")),
         s3_open("Mid", 15, 3, 2, fire_with=Path("../SwapL")),
-        s3_shut("CheckC", 15, 5, trigger_rect=r(768, 150, 48, 50)),
+        s3_shut("CheckC", 15, 5, trigger_rect=r(768, 200, 48, 36), zone_require="grounded"),
         s3_shut("CheckTop", 15, 2, fire_with=Path("../CheckC")),
         s3_open("CheckDoor", 15, 1, fire_with=Path("../CheckC")),
         s3_open("CheckLow", 15, 6, fire_with=Path("../CheckC")),
@@ -535,13 +553,13 @@ STAGE3 = {
         *[s3_cog(n + 1, x, low) for n, (x, low) in enumerate(S3_COGS)],
         ("exit", "Exit", {"position": v(792, 48)}),
     ],
-    "def": d(mechanic="saw_blade", naive_dies=True, solution=S3_SOLUTION, par=16.0, deaths=(10, 20),
+    "def": d(mechanic="saw_blade", naive_dies=True, solution=S3_SOLUTION, par=20.0, deaths=(10, 20),
              goal="Climb the maze to the door before the cogs do: every wall that shuts behind you speeds them up.",
              tags=["vertical", "keep_moving", "patience", "reading", "saw", "low_ceiling", "multi_trap"]),
     "name": "The Cog Maze",
     "map": [
         ("R1", "R21-3-1: an invisible floor under the maze and an invisible step at every 48 pt of every shaft",
-         ["Floor"] + [n[1] for n in S3_STEPS], "RETAINED"),
+         ["Rule", "Floor"] + [n[1] for n in S3_STEPS], "RETAINED"),
         ("R2", "R21-3-2: a wall of large cogs rises straight up through the maze from Nib's first input",
          ["FirstInput"] + S3_COG_NAMES, "RETAINED"),
         ("R3", "R21-3-3: walking under the middle box's shaft up shuts the box: the shaft up and both shafts down turn to "
@@ -567,17 +585,14 @@ STAGE3 = {
     ],
     "wrong": [
         ("wait on row E", S3_BAND_UP + ["wait 600"], ["FirstInput"]),
-        ("into the middle box", ["dir l", "to 556", "dir 0", "wait 4", "jump 30", "grounded", "jump 30", "grounded",
-                                 "dir r", "wait 400"], ["BoxSeal"]),
-        ("up the outer shaft", S3_BAND_UP + ["dir l", "to 172", "dir 0", "wait 4"] + ["jump 30", "grounded"] * 3 +
-         ["jump 30", "wait 400"], ["BlinkL", "OuterL"]),
-        ("row D to row C and the middle shaft", S3_BAND_UP + S3_ROW_E + ["jump 30", "grounded"] * 2 +
-         ["dir r", "to 452", "dir 0", "wait 4", "jump 30", "grounded", "jump 30", "grounded", "dir r", "to 788", "dir 0",
-          "wait 4", "jump 30", "wait 400"], ["SwapL", "CheckC"]),
+        ("into the middle box", ["dir l", "to 556", "dir 0", "wait 4"] + hops(2) + ["dir r", "wait 700"], ["BoxSeal"]),
+        ("up the outer shaft", S3_BAND_UP + ["dir l", "to 172", "dir 0", "wait 4"] + hops(3) +
+         ["jump 4", "wait 700"], ["BlinkL", "OuterL"]),
+        ("row D to row C and the middle shaft", S3_BAND_UP + S3_ROW_E + hops(2) +
+         ["dir r", "to 454", "dir 0", "wait 4"] + hops(2) + ["dir r", "to 790", "dir 0", "wait 4", "jump 4", "wait 700"], ["SwapL", "CheckC"]),
         ("the near door shaft", S3_BAND_UP + S3_ROW_E + S3_CLIMB + S3_POCKET +
-         ["dir r", "to 596", "dir 0", "wait 2", "jump 30", "grounded", "dir r", "to 832", "dir 0", "wait 2", "jump 30",
-          "grounded", "jump 30", "grounded", "dir l", "wait 200"], ["DoorL"]),
-        ("one 1 s hesitation", S3_BAND_UP + ["wait 60"] + S3_ROW_E + S3_CLIMB + S3_POCKET + S3_CORRIDOR +
+         ["dir r", "to 596", "dir 0", "wait 60", "dir r", "to 836", "dir 0", "wait 4"] + hops(2) + ["dir l", "wait 200"], ["DoorL"]),
+        ("one 2 s hesitation", S3_BAND_UP + ["wait 120"] + S3_ROW_E + S3_CLIMB + S3_POCKET + S3_CORRIDOR +
          ["dir l", "wait 200"], ["FirstInput", "DoorL"]),
     ],
     "why": "The reference gives the cogs one speed-up and the climb one blink; ours makes the near door shaft a seal too, "
@@ -586,12 +601,12 @@ STAGE3 = {
         "Layout: the reference maze on our 48 pt grid, one row higher (lowest floor 576). The door pocket moved right of "
         "the HUD's stage pips (door shafts cols 11 / 16, door x 792): the two routes still need the same walk "
         "(corridor + door block 816 pt each way)",
-        "Timing: our Nib walks ≈ 2× faster than the reference's (245 vs ≈ 110–150 px/s) but climbs at the same rate, so the "
-        "cogs rise at 41 pt/s (reference 30) and 82 pt/s after a seal (reference 60–65); they show 0.5 s after the first "
-        "input at the room's bottom edge, as measured. Bot, intended (left) route, 13.95 s: one extra stop before the "
-        "corridor of up to 56 f (0.93 s) still clears, 60 f (1 s) dies; after the near door shaft has closed (double "
-        "speed) 30 f clears, 36 f dies. Mirror (right) route: up to 66 f clears, 72 f dies. The reference's clear "
-        "had < 1 s to spare",
+        "Movement: reference L21's own (walk 137 pt/s, cell hops)",
+        "Timing: the cogs rise at 32 pt/s (reference 30) and 64 pt/s after a seal (reference 60–65); they show 0.5 s after "
+        "the first input at the room's bottom edge, as measured. Bot, intended (left) route: one extra 1 s stop before the "
+        "corridor still clears, 2 s dies; after the near door shaft has closed (double speed) 0.5 s clears, 0.75 s dies. "
+        "Mirror (right) route, a shorter corridor walk: 2 s clears, 2.5 s dies. The "
+        "reference's clear had < 1 s to spare",
         "The cogs are drawn over the terrain (the cog look, terrain colours): the wall is a visible hazard all the way up",
         "UNKNOWN: the box seal's trigger → Nib under the box's shaft up (col 12), from either side",
         "UNKNOWN: the shaft swap's trigger → Nib arriving on row D from a side shaft (the zone covers the shaft cell above "
@@ -612,7 +627,7 @@ STAGE4 = {
     "nodes": [
         block("Connector", r(432, 144, 48, 48), crush=False, trigger_rect=r(336, 192, 48, 48), zone_dir=-1,
               steps=[{"to": v(-48, 0), "time": 0.13, "hide": True}]),
-        step("Conn192", 432, 192), step("Conn144", 432, 144),
+        cell_rule(), step("Conn192", 432, 192), step("Conn144", 432, 144),
         s4_stamp("StampB", 292, 196, v(408, 384)),
         trap("Hover", "hidden_platform", {"platform_rect": r(384, 384, 48, 12), "reveal": NEVER, "blink_count": 0,
                                           "action": VANISH, "fire_with": Path("../StampB"), "chain_delay": 1.15}),
@@ -633,10 +648,10 @@ STAGE4 = {
         saw("GearE", v(744, 408), 11, start_hidden=True, cog=True, trigger_rect=r(640, 384, 96, 48), zone_dir=-1,
             trigger_delay=0.6, steps=[{"radius": 100.0, "radius_time": 1.5}]),
         saw("GearBottom", v(744, 552), 4, start_hidden=True, cog=True, trigger_rect=r(792, 528, 96, 48),
-            trigger_delay=0.8, steps=[{"radius": 18.0, "radius_time": 0.2}, {"to": v(948, 552), "speed": 300.0},
+            trigger_delay=1.1, steps=[{"radius": 18.0, "radius_time": 0.2}, {"to": v(948, 552), "speed": 220.0},
                                       {"radius": 0.0, "radius_time": 0.3}]),
         step("Right528", 912, 528), step("Right480", 912, 480),
-        step("Far432", 1056, 432), step("Far384", 1056, 384),
+        step("Far432", 1056, 432), step("Far384", 1056, 384), step("Far336", 1056, 336),
         s4_stamp("StampF", 1060, 292, v(696, 240)),
         spikes_up("EndFloor", S4_TEETH_X, 240, 6),
         spikes_down("EndCeiling", S4_TEETH_X, 192, 6),
@@ -644,13 +659,13 @@ STAGE4 = {
                                      "triggers": [r(588, 96, 24, 48)], "zone_dir": 1, "hop_linear": True,
                                      "hop_arcs": [0.0], "hop_times": [S4_DOOR_TIME], "hop_open": [True]}),
     ],
-    "def": d(mechanic="teleporter", naive_dies=False, solution=S4_SOLUTION, par=24.0, deaths=(4, 10),
+    "def": d(mechanic="teleporter", naive_dies=False, solution=S4_SOLUTION, par=28.0, deaths=(4, 10),
              goal="Every stamp sends you somewhere else; chain them before the door slides into the teeth.",
              tags=["teleport", "keep_moving", "vertical", "bait", "chain", "saw", "spikes", "exit", "reading"]),
     "name": "Stamp Chain",
     "map": [
         ("R1", "R21-4-1: walking left in the start pocket, short of stamp B, slides the A–B connector open; two invisible "
-               "48 pt steps climb it to corridor A", ["Connector", "Conn192", "Conn144"], "RETAINED"),
+               "48 pt steps climb it to corridor A", ["Rule", "Connector", "Conn192", "Conn144"], "RETAINED"),
         ("R2", "R21-4-2: stamp B puts Nib in the closed spiked room; teeth grow on its four walls and the hover floor "
                "gives way", ["StampB", "Hover", "RoomFloor", "RoomCeiling", "RoomLeft", "RoomRight"], "RETAINED"),
         ("R3", "R21-4-3: every stamp dissolves Nib and reforms him 0.65 s later at its exit (not solid, touch = use)",
@@ -669,11 +684,11 @@ STAGE4 = {
          "RETAINED"),
         ("R10", "R21-4-10: from the bottom corridor right, up the right vertical and the far-right shaft (invisible "
                 "steps), stamp F → B's right part, behind the door", ["Right528", "Right480", "Far432", "Far384",
-                                                                       "StampF"], "RETAINED"),
+                                                                       "Far336", "StampF"], "RETAINED"),
         ("R11", "R21-4-11: static teeth on the floor and ceiling of B's right end; the door slides into them",
          ["EndFloor", "EndCeiling", "Door"], "RETAINED"),
         ("A1", "A21-4-1: stamp A dodges once: as Nib comes near it slides 96 pt on along corridor A", ["StampA"], "ADDED"),
-        ("A2", "A21-4-2: a second gear grows at the bottom corridor's left end 0.5 s after Nib reforms there and rolls "
+        ("A2", "A21-4-2: a second gear grows at the bottom corridor's left end 1.1 s after Nib reforms there and rolls "
                "right under the right vertical", ["GearBottom"], "ADDED"),
     ],
     "wrong": [
@@ -681,12 +696,12 @@ STAGE4 = {
         ("stand still in the spiked room", S4_OPEN + ["dir l", "to 350", "dir 0", "wait 200"],
          ["StampB", "Hover", "RoomFloor"]),
         ("go left from the bottom corridor, up into E", S4_TO_BOTTOM + S4_LEFT_E, ["GearE"]),
-        ("stop 1.3 s where the last D stamp puts Nib", S4_TO_BOTTOM + ["wait 80"] + S4_TO_F + ["dir r", "wait 300"],
+        ("stop 1.8 s where the last D stamp puts Nib", S4_TO_BOTTOM + ["wait 110"] + S4_TO_F + ["dir r", "wait 300"],
          ["GearBottom"]),
         ("stop 3 s in D: the door slides into the teeth first", S4_TO_BOTTOM[:-5] + ["wait 180"] + S4_TO_BOTTOM[-5:] + S4_TO_F
          + ["dir r", "wait 300"], ["Door"]),
     ],
-    "why": "The reference races the door through one loop-back; ours re-times the race to our faster Nib (≈ 2.4 s to "
+    "why": "The reference races the door through one loop-back; ours keeps a tighter race (≈ 2.5 s to "
            "spare), makes stamp A run from Nib once and sends a second gear after a Nib who pauses where the last D "
            "stamp puts him, so no reform is a place to stop.",
     "decisions": [
@@ -703,11 +718,12 @@ STAGE4 = {
         "18.6 s after the trigger it cannot be reached without touching a tooth: the life is lost (as 010·3's spike bed), "
         "walking into the teeth or Restart. No new door behaviour",
         "UNKNOWN: the trigger lines → the connector opens when Nib's left edge passes x 384 walking left (52 pt short of "
-        "stamp B: the reference's ≈ 0.2 s stopping window at our 245 pt/s); the door line is x 588–612 in A, walking right",
+        "stamp B: the reference's ≈ 0.2 s stopping window); the door line is x 588–612 in A, walking right",
         "UNKNOWN: second uses of stamps A, C, F → the same exit every time",
-        "Re-timing: the door slides 696 → 1128 in 22.0 s (19.6 pt/s; reference ≈ 15 px/s, 22.6 s to the teeth): the "
-        "bot's route reaches it with ≈ 2.4 s to spare; the route with a 2 s stop still clears, a 2.7 s stop (about one more "
-        "shaft climb) loses it",
+        "Movement: reference L21's own (walk 137 pt/s, cell hops); a third invisible step at 336 in the far-right shaft lets a "
+        "hop reach stamp F",
+        "Timing: the door slides 696 → 1128 in 24.6 s (17.6 pt/s; reference ≈ 15 px/s): the route with a 2 s stop still "
+        "clears, a 3 s stop loses it",
         "Room: reference y − 48 (lowest floor 576) on the 48 pt grid; corridor A runs two cells past stamp A for A21-4-1",
         "Both gears use the SawBlade cog look (terrain colour, L20 S5): no new skin",
     ],

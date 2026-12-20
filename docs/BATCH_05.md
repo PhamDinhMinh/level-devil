@@ -32,10 +32,10 @@ recorded the owner playing **our own game** after L21: not research material.
 
 | Stage | Name | Tier | Par (s) | Deaths exp. | Bot clear (s) | Narrowest window (f) | R | A | Wrong routes |
 |---|---|---|---|---|---|---|---|---|---|
-| 021·1 | The Stairs Nobody Drew | D5 | 16.0 | 5–12 | 9.47 | 8 | 5 | 2 | 6 |
-| 021·2 | Dug Out | D5 | 20.0 | 5–12 | 11.45 | 6 | 8 | 2 | 6 |
-| 021·3 | The Cog Maze | D5 | 16.0 | 10–20 | 13.95 | – | 10 | 2 | 6 |
-| 021·4 | Stamp Chain | D5 | 24.0 | 4–10 | 19.25 | – | 11 | 2 | 5 |
+| 021·1 | The Stairs Nobody Drew | D5 | 20.0 | 5–12 | 13.17 | – | 5 | 2 | 7 |
+| 021·2 | Dug Out | D5 | 24.0 | 5–12 | 14.38 | – | 8 | 2 | 6 |
+| 021·3 | The Cog Maze | D5 | 20.0 | 10–20 | 16.43 | – | 10 | 2 | 6 |
+| 021·4 | Stamp Chain | D5 | 28.0 | 4–10 | 22.03 | – | 11 | 2 | 5 |
 | 021·5 | Strings Attached | D5 | 12.0 | 3–8 | 7.88 | – | 8 | 2 | 6 |
 <!-- generated:end overview -->
 
@@ -44,16 +44,16 @@ recorded the owner playing **our own game** after L21: not research material.
 <!-- generated:begin mapping -->
 #### 021·1 · The Stairs Nobody Drew
 
-Why harder: The reference's block stops where it surfaces; ours follows Nib along the corridor, so the jump over the teeth has to come at once, and the last climb has no step to rest on.
+Why harder: The reference's block stops where it surfaces; ours follows Nib along the corridor as fast as he walks, so the stop at the teeth must be short, and the last climb has no step to rest on.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
 | R1 | R21-1-1: a jump from the start block lands on an invisible ledge under the lower room's ceiling | Floor, Ledge | RETAINED |
-| R2 | R21-1-2: invisible 48 pt stairs zig-zag up the shaft | Step480, Step432, Step384, Step336, Step288, Step240, Step144 | RETAINED |
+| R2 | R21-1-2: invisible 48 pt stairs zig-zag up the shaft | Rule, Step480, Step432, Step384, Step336, Step288, Step240, Step144 | RETAINED |
 | R3 | R21-1-3: teeth on the shaft's blocks kill a straight jump and a step taken at the wrong height | TeethLow, TeethMid, TeethTop | RETAINED |
 | R4 | R21-1-4: when Nib reaches the left column's top step a spiked block rises through the terrain after him | Chaser | RETAINED |
 | R5 | R21-1-5: teeth pop up on the corridor floor before the door once the block has surfaced | DoorTeeth | RETAINED |
-| A1 | A21-1-1: the surfaced block slides on along the corridor toward the door and stops at the teeth | Chaser | ADDED |
+| A1 | A21-1-1: the surfaced block slides on along the corridor after Nib, past the teeth | Chaser | ADDED |
 | A2 | A21-1-2: the step at 192 gives way 0.45 s after Nib lands on it: no pause on the last climb | Step192 | ADDED |
 
 #### 021·2 · Dug Out
@@ -63,7 +63,7 @@ Why harder: In the reference the saws park and the climb waits for them; ours ke
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
 | R1 | R21-2-1: walking right digs the tunnel on and a shaft up to a waiting saw | Dig1, Dig2 | RETAINED |
-| R2 | R21-2-2: invisible 48 pt steps up the shaft; an invisible lid stops a third jump | Shaft528, Shaft480, Shaft432, ShaftLid | RETAINED |
+| R2 | R21-2-2: invisible 48 pt steps up the shaft; an invisible lid stops a third jump | Rule, Shaft528, Shaft480, Shaft432, ShaftLid | RETAINED |
 | R3 | R21-2-3: on the second step two branches and a connector open on the left | Branch1, Branch2, Branch3 | RETAINED |
 | R4 | R21-2-4: 1.7 s later the saw drops down the shaft and runs along the lower branch after Nib | ShaftSaw | RETAINED |
 | R5 | R21-2-5: a saw comes in from the left wall at the left end of a tunnel (the start tunnel and the lower branch) | DigLeft1, FloorSaw, LeftSaw | RETAINED |
@@ -79,7 +79,7 @@ Why harder: The reference gives the cogs one speed-up and the climb one blink; o
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
-| R1 | R21-3-1: an invisible floor under the maze and an invisible step at every 48 pt of every shaft | Floor, St48_11, St48_16, St96_11, St96_16, St144_0, St144_4, St144_6, St144_18, St144_20, St144_24, St192_0, St192_4, St192_6, St192_18, St192_20, St192_24, St240_2, St240_4, St240_6, St240_18, St240_20, St240_22, St288_2, St288_4, St288_8, St288_16, St288_20, St288_22, St336_2, St336_4, St336_8, St336_16, St336_20, St336_22, St384_2, St384_4, St384_12, St384_20, St384_22, St432_2, St432_4, St432_12, St432_20, St432_22, St480_0, St480_4, St480_8, St480_10, St480_14, St480_16, St480_20, St480_24, St528_0, St528_4, St528_8, St528_10, St528_14, St528_16, St528_20, St528_24, St144_2, St144_15, St144_22 | RETAINED |
+| R1 | R21-3-1: an invisible floor under the maze and an invisible step at every 48 pt of every shaft | Rule, Floor, St48_11, St48_16, St96_11, St96_16, St144_0, St144_4, St144_6, St144_18, St144_20, St144_24, St192_0, St192_4, St192_6, St192_18, St192_20, St192_24, St240_2, St240_4, St240_6, St240_18, St240_20, St240_22, St288_2, St288_4, St288_8, St288_16, St288_20, St288_22, St336_2, St336_4, St336_8, St336_16, St336_20, St336_22, St384_2, St384_4, St384_12, St384_20, St384_22, St432_2, St432_4, St432_12, St432_20, St432_22, St480_0, St480_4, St480_8, St480_10, St480_14, St480_16, St480_20, St480_24, St528_0, St528_4, St528_8, St528_10, St528_14, St528_16, St528_20, St528_24, St144_2, St144_15, St144_22, St240_15, St192_15 | RETAINED |
 | R2 | R21-3-2: a wall of large cogs rises straight up through the maze from Nib's first input | FirstInput, Cog1, Cog2, Cog3, Cog4, Cog5, Cog6, Cog7, Cog8 | RETAINED |
 | R3 | R21-3-3: walking under the middle box's shaft up shuts the box: the shaft up and both shafts down turn to terrain | BoxSeal, BoxSealL, BoxSealR | RETAINED |
 | R4 | R21-3-4: the box seal, the outer-shaft seal and the checkered column double the cogs' speed for the life | Cog1, Cog2, Cog3, Cog4, Cog5, Cog6, Cog7, Cog8, BoxSeal, OuterL, CheckC | RETAINED |
@@ -94,11 +94,11 @@ Why harder: The reference gives the cogs one speed-up and the climb one blink; o
 
 #### 021·4 · Stamp Chain
 
-Why harder: The reference races the door through one loop-back; ours re-times the race to our faster Nib (≈ 2.4 s to spare), makes stamp A run from Nib once and sends a second gear after a Nib who pauses where the last D stamp puts him, so no reform is a place to stop.
+Why harder: The reference races the door through one loop-back; ours keeps a tighter race (≈ 2.5 s to spare), makes stamp A run from Nib once and sends a second gear after a Nib who pauses where the last D stamp puts him, so no reform is a place to stop.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
-| R1 | R21-4-1: walking left in the start pocket, short of stamp B, slides the A–B connector open; two invisible 48 pt steps climb it to corridor A | Connector, Conn192, Conn144 | RETAINED |
+| R1 | R21-4-1: walking left in the start pocket, short of stamp B, slides the A–B connector open; two invisible 48 pt steps climb it to corridor A | Rule, Connector, Conn192, Conn144 | RETAINED |
 | R2 | R21-4-2: stamp B puts Nib in the closed spiked room; teeth grow on its four walls and the hover floor gives way | StampB, Hover, RoomFloor, RoomCeiling, RoomLeft, RoomRight | RETAINED |
 | R3 | R21-4-3: every stamp dissolves Nib and reforms him 0.65 s later at its exit (not solid, touch = use) | StampB, StampA, StampC, StampDL, StampDR, StampE, StampF | RETAINED |
 | R4 | R21-4-4: walking right along corridor A starts the door sliding at constant speed toward the spiked end | Door | RETAINED |
@@ -107,10 +107,10 @@ Why harder: The reference races the door through one loop-back; ours re-times th
 | R7 | R21-4-7: the first use of either D stamp loops back to the shaft bottom, the second use of either goes to the bottom corridor | StampDL, StampDR | RETAINED |
 | R8 | R21-4-8: an invisible wall in corridor E stops Nib short of stamp E; three invisible steps up to E | EWall, StampE, Left528, Left480, Left432 | RETAINED |
 | R9 | R21-4-9: walking left in E grows a spiked gear behind Nib at the junction (60 pt/s to r 88) | GearE | RETAINED |
-| R10 | R21-4-10: from the bottom corridor right, up the right vertical and the far-right shaft (invisible steps), stamp F → B's right part, behind the door | Right528, Right480, Far432, Far384, StampF | RETAINED |
+| R10 | R21-4-10: from the bottom corridor right, up the right vertical and the far-right shaft (invisible steps), stamp F → B's right part, behind the door | Right528, Right480, Far432, Far384, Far336, StampF | RETAINED |
 | R11 | R21-4-11: static teeth on the floor and ceiling of B's right end; the door slides into them | EndFloor, EndCeiling, Door | RETAINED |
 | A1 | A21-4-1: stamp A dodges once: as Nib comes near it slides 96 pt on along corridor A | StampA | ADDED |
-| A2 | A21-4-2: a second gear grows at the bottom corridor's left end 0.5 s after Nib reforms there and rolls right under the right vertical | GearBottom | ADDED |
+| A2 | A21-4-2: a second gear grows at the bottom corridor's left end 1.1 s after Nib reforms there and rolls right under the right vertical | GearBottom | ADDED |
 
 #### 021·5 · Strings Attached
 
@@ -135,20 +135,21 @@ Why harder: The reference door waits under the push lane; ours steps aside when 
 <!-- generated:begin routes -->
 #### 021·1 · The Stairs Nobody Drew
 
-Solution: `dir r · to 470 · jump 30 · grounded · to 878 · dir 0 · wait 6 · jump 30 · grounded · jump 30 · grounded · dir l · to 800 · dir 0 · jump 30 · grounded · dir l · jump 30 · grounded · dir 0 · jump 30 · grounded · dir r · to 872 · dir 0 · jump 30 · grounded · jump 30 · grounded · jump 30 · grounded · dir l · to 452 · jump 30 · grounded · clear 240`
+Solution: `dir r · to 470 · dir 0 · wait 4 · jump 4 · grounded · wait 8 · dir r · to 874 · dir 0 · wait 6 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · dir l · to 804 · dir 0 · wait 4 · jump 4 · grounded · wait 8 · dir l · to 756 · dir 0 · wait 4 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · dir r · to 868 · dir 0 · wait 4 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · dir l · to 446 · dir 0 · wait 40 · dir l · clear 240`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
 | walk along the floor | – |
 | walk left from the shaft's first step | – |
-| jump straight up twice from the block | – |
+| climb again from the block's step | – |
 | rest on the left column | Chaser |
-| rest on the 192 step | Step192 |
-| wait for the teeth to go | Chaser, DoorTeeth |
+| rest on the 192 step | Step192, Chaser |
+| run straight on into the teeth | Chaser, DoorTeeth |
+| wait too long at the teeth | Chaser, DoorTeeth |
 
 #### 021·2 · Dug Out
 
-Solution: `dir r · to 832 · dir 0 · wait 8 · jump 30 · grounded · jump 30 · grounded · dir l · to 466 · dir 0 · jump 30 · grounded · jump 30 · grounded · dir r · to 734 · dir 0 · wait 4 · jump 30 · grounded · jump 30 · grounded · jump 30 · grounded · jump 30 · grounded · dir l · to 514 · dir 0 · jump 30 · grounded · jump 30 · grounded · dir r · clear 300`
+Solution: `dir r · to 836 · dir 0 · wait 6 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · dir l · to 460 · dir 0 · wait 4 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · dir r · to 740 · dir 0 · wait 4 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · dir l · to 508 · dir 0 · wait 4 · jump 4 · grounded · wait 8 · jump 4 · grounded · dir r · clear 400`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
@@ -161,7 +162,7 @@ Solution: `dir r · to 832 · dir 0 · wait 8 · jump 30 · grounded · jump 30 
 
 #### 021·3 · The Cog Maze
 
-Solution: `dir l · to 462 · dir 0 · wait 4 · jump 30 · grounded · jump 30 · grounded · dir l · to 272 · dir 0 · wait 84 · jump 30 · grounded · jump 30 · grounded · jump 30 · grounded · jump 30 · grounded · jump 30 · grounded · dir l · to 80 · dir 0 · wait 54 · jump 30 · grounded · jump 30 · grounded · dir r · to 832 · dir 0 · wait 2 · jump 30 · grounded · jump 30 · grounded · dir l · clear 200`
+Solution: `dir l · to 460 · dir 0 · wait 4 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · dir l · to 268 · dir 0 · wait 84 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · dir l · to 76 · dir 0 · wait 54 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · dir r · to 836 · dir 0 · wait 4 · jump 4 · grounded · wait 8 · jump 4 · grounded · dir l · clear 200`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
@@ -170,18 +171,18 @@ Solution: `dir l · to 462 · dir 0 · wait 4 · jump 30 · grounded · jump 30 
 | up the outer shaft | BlinkL, OuterL |
 | row D to row C and the middle shaft | SwapL, CheckC |
 | the near door shaft | DoorL |
-| one 1 s hesitation | FirstInput, DoorL |
+| one 2 s hesitation | FirstInput, DoorL |
 
 #### 021·4 · Stamp Chain
 
-Solution: `dir l · to 392 · dir 0 · wait 10 · dir r · to 448 · dir 0 · wait 6 · jump 30 · grounded · jump 30 · grounded · dir r · to 950 · dir 0 · wait 45 · grounded · dir r · to 256 · dir 0 · wait 4 · jump 30 · grounded · jump 30 · grounded · dir l · to 206 · dir 0 · wait 45 · grounded · jump 30 · grounded · jump 30 · grounded · jump 30 · grounded · dir r · to 950 · dir 0 · wait 45 · grounded · jump 30 · grounded · jump 30 · grounded · jump 30 · grounded · dir r · to 950 · dir 0 · wait 45 · grounded · dir r · to 930 · dir 0 · wait 4 · jump 30 · grounded · jump 30 · grounded · dir r · to 1074 · dir 0 · wait 4 · jump 30 · grounded · jump 30 · grounded · jump 30 · wait 45 · grounded · dir r · clear 600`
+Solution: `dir l · to 392 · dir 0 · wait 10 · dir r · to 452 · dir 0 · wait 6 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · dir r · to 950 · dir 0 · wait 45 · grounded · dir r · to 260 · dir 0 · wait 4 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · dir l · to 206 · dir 0 · wait 45 · grounded · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · dir r · to 950 · dir 0 · wait 45 · grounded · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · dir r · to 950 · dir 0 · wait 45 · grounded · dir r · to 932 · dir 0 · wait 4 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · dir r · to 1076 · dir 0 · wait 4 · jump 4 · grounded · wait 8 · jump 4 · grounded · wait 8 · jump 4 · wait 55 · grounded · dir r · clear 600`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
 | walk left into stamp B | Connector, StampB, RoomLeft |
 | stand still in the spiked room | StampB, Hover, RoomFloor |
 | go left from the bottom corridor, up into E | GearE |
-| stop 1.3 s where the last D stamp puts Nib | GearBottom |
+| stop 1.8 s where the last D stamp puts Nib | GearBottom |
 | stop 3 s in D: the door slides into the teeth first | Door |
 
 #### 021·5 · Strings Attached
@@ -201,9 +202,9 @@ Solution: `jump 4 · wait 22 · jump 4 · wait 22 · jump 4 · wait 22 · jump 4
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-20T16:43:32 · Godot 4.7.2-stable (official) · 541 tests · 16893 checks · 0 failed · 1 skipped · 544.3 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-20T18:37:25 · Godot 4.7.2-stable (official) · 548 tests · 17055 checks · 0 failed · 1 skipped · 542.6 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 5/5 stages cleared first try, 0 time stretch, avg FPS 58.6–59.8 (device_play_21.json)
+Device replay (state-based, `qa_app.py play`): 5/5 stages cleared first try, 0 time stretch, avg FPS 58.7–59.8 (device_play_21.json)
 
 Validator: 0 errors · 0 warnings · 1 info (report-only)
 
@@ -219,9 +220,9 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 
 | Stage | Probes | Pause: cleared / died / stuck | Run: died / blocked / cleared | Findings |
 |---|---|---|---|---|
-| 021·1 | 15 | 9 / 6 / 0 | 7 / 8 / 0 | – |
+| 021·1 | 16 | 10 / 6 / 0 | 7 / 9 / 0 | – |
 | 021·2 | 14 | 13 / 1 / 0 | 4 / 10 / 0 | – |
-| 021·3 | 15 | 1 / 14 / 0 | 15 / 0 / 0 | – |
+| 021·3 | 15 | 1 / 14 / 0 | 8 / 7 / 0 | – |
 | 021·4 | 28 | 25 / 3 / 0 | 4 / 24 / 0 | – |
 | 021·5 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
 <!-- generated:end feasibility -->

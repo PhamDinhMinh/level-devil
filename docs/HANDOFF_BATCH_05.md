@@ -19,17 +19,28 @@
   `svc power stayon` is `true` (recording, device replay): set it back to `false` at the end of the phone session.
   A part of chunk c06 may still sit on the phone in `/data/local/tmp/qp_b05_owner_c06`: do not delete without the owner.
 
+## Plan agreed with the owner (2026-12-20, evening)
+
+- **That evening, on the home Mac:** the owner plays reference L23, then L24, L25; after each level: analyse, write
+  `docs/research/batch05_lNN_measured.md`, commit, push this branch. Research only, no design.
+- **Next day, on the office Mac:** pull this branch, read this file, then design Level 022 onward from the research docs.
+  The videos stay on the home Mac (`~/qaplay-runs/`, not in git), so the research docs must stand on their own. Needs
+  Godot 4.7.2, Pencil, and the Android tools for device checks; the QA app there may need an uninstall first (other
+  debug key).
+
 ## Next
 
 1. Owner: Batch 04 G14; the Batch 05 Research Gate (L21 part); a look at the Level 021 draft (report §2).
    Owner's hand play 2026-12-20 (report §6): traps fine; **movement differs from the reference** (F2, measured:
    reference L21 walks ≈ 137 px/s and climbs by straight 48-px cell hops; ours is P-S2). **Owner
    decided 2026-12-20: option A** (report §6): cell movement in Level 021 only, P-S2 everywhere else (L22 moves like
-   Part 1). Not implemented yet; next gameplay task on Level 021.
+   Part 1). **Implemented** (`ControlRule.cell_hop`, 021·1–4; clocks re-timed, report §2.1); the owner has to play
+   Level 021 again.
    Level 022 decisions (same day): S2's cage stays as in the reference, S5 keeps its full difficulty; the aim is harder
    than the reference ([research/batch05_l22_measured.md](research/batch05_l22_measured.md), "Owner's decisions").
-2. Pencil: a changed card is re-placed in frame `TCX58` (Delete the old card, `R21.card`, Move to its index).
-3. Device: replay done 2026-12-20 (OPPO, 5 / 5, 0 deaths, fps 58.6–59.8, report §5). Owner's Manual QA:
+2. Pencil: **board 72 still shows 021·1–4 with the old movement**; re-place the cards from `design/specs/l021.pencil.js`,
+   re-export the PNGs, owner saves (Cmd+S), then commit. A changed card is re-placed in frame `TCX58` (Delete the old card, `R21.card`, Move to its index).
+3. Device: replay done 2026-12-20 (OPPO, cell movement, 5 / 5, 0 deaths, fps 58.7–59.8, report §5). Owner's Manual QA:
    `ANDROID_SERIAL=192.168.1.2:5555 python3 -I tools/android/qa_app.py open 21 [S]` (QA app, World 02 override
    `WorldRegistry.allow_unreleased`, autoplay only; the owner's QA save is untouched).
 4. Research L23–L25 when the phone is free (owner plays, Claude records passively, as for L21). In every stage,

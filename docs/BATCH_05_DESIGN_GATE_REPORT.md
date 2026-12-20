@@ -22,44 +22,46 @@ The owner asked (2026-12-19, late) to finish the analysis and then do the whole 
 
 | Stage | Name | Reference idea | Added (A) | Bot clear | Par | Deaths expected |
 |---|---|---|---|---|---|---|
-| 021·1 | The Stairs Nobody Drew | invisible stairs up a toothed shaft; a spiked block rises after Nib; teeth before the door | the block follows Nib along the corridor to the teeth; the last-but-one step gives way 0.45 s after landing | 9.5 s | 16 s | 5–12 |
-| 021·2 | Dug Out | the solid room digs tunnels as Nib moves; saws run along them; a closing tunnel | the parked saw climbs the connector after Nib; a saw comes out of the wall behind Nib in the loop | 11.5 s | 20 s | 5–12 |
-| 021·3 | The Cog Maze | a shifting 48 pt maze over a wall of cogs that rises from the first input; seals speed the cogs up; the near door shaft closes | the near door shaft is a seal too (cogs ×2 for the last run); the pocket's outer column blinks shut for 1 s | 14.0 s | 16 s | 10–20 |
-| 021·4 | Stamp Chain | a chain of teleport stamps; a deadly stamp into a spiked room; the door slides toward a spiked end; a growing gear | stamp A dodges once; a gear rolls through the bottom corridor 0.8 s after Nib arrives | 19.3 s | 24 s | 4–10 |
+| 021·1 | The Stairs Nobody Drew | invisible stairs up a toothed shaft; a spiked block rises after Nib; teeth before the door | the block follows Nib along the corridor, past the teeth; the last-but-one step gives way 0.45 s after landing | 13.2 s | 20 s | 5–12 |
+| 021·2 | Dug Out | the solid room digs tunnels as Nib moves; saws run along them; a closing tunnel | the parked saw climbs the connector after Nib; a saw comes out of the wall behind Nib in the loop | 14.4 s | 24 s | 5–12 |
+| 021·3 | The Cog Maze | a shifting 48 pt maze over a wall of cogs that rises from the first input; seals speed the cogs up; the near door shaft closes | the near door shaft is a seal too (cogs ×2 for the last run); the pocket's outer column blinks shut for 1 s | 16.4 s | 20 s | 10–20 |
+| 021·4 | Stamp Chain | a chain of teleport stamps; a deadly stamp into a spiked room; the door slides toward a spiked end; a growing gear | stamp A dodges once; a gear rolls through the bottom corridor 1.1 s after Nib arrives | 22.0 s | 28 s | 4–10 |
 | 021·5 | Strings Attached | the buttons move the blocks, not Nib; a pusher pops in at the 6th lift; drop into the door | the door steps one cell right when Nib arrives over it; a block drops into the lane for 1.5 s | 7.9 s | 12 s | 3–8 |
 
 | Check | Result |
 |---|---|
-| Full regression, all levels and suites, `qa_scope.py batch` (2026-12-20) | 540 tests, 0 fail, 1 skip; `build_batch01.py --check` clean |
+| Full regression, all levels and suites, `qa_scope.py batch` (2026-12-20) | 548 tests, 0 fail, 1 skip (with the cell movement); `build_batch01.py 1-21 --check` clean |
 | Level 021 content suites (18 validation, 19 bot, 27 look, 34 components) | 0 fail |
 | Level 001–020 specs against generated files | clean |
 | Bot solutions | 5 / 5 clear |
-| Written wrong routes | 29, none clears (each dies and fires its traps) |
+| Written wrong routes | 30, none clears (each dies and fires its traps) |
 | Feasibility probe (pause after each step, run on) | stuck 0, bypass 0 on all five stages |
 | Validator | no error or warning on Level 021 (021·5: info "dynamic: bot-verified") |
-| Input tolerance (one press 2 f late / early) | 021·1, ·2, ·4, ·5: no strict press; **021·3: 4 presses** fail at ±2 f (may be the bot's press at a window edge: to check by hand) |
+| Input tolerance (one press 2 f late / early) | no strict press on any stage (before the cell movement 021·3 had 4) |
 
 ## 2. What the owner decides
 
-### 2.1 Re-timing against our faster Nib
+### 2.1 Movement and timing (changed 2026-12-20, owner's option A)
 
-Our Nib walks ≈ 245 pt/s; the reference Nib measured ≈ 110–150 px/s in L21. A copy of the reference clocks would make
-every chase trivial, so the clocks were set against our physics. **Never slower than the reference** where the
-reference value is a speed:
+021·1–4 now use reference L21's own movement: walk 137 pt/s, and Jump climbs exactly one 48 pt cell straight up in
+≈ 0.18 s (no sideways carry, no overshoot), or bumps 4 pt when there is no step one cell above. Nib stays upright, as in
+the reference. 021·5 is unchanged (there the buttons move the blocks). Every other level keeps P-S2. With the
+reference's movement the clocks are back near the reference's own values:
 
-| Stage | Reference | Ours | Margin of the bot's clean route |
+| Stage | Reference | Ours | Margin on the bot's route (extra stop) |
 |---|---|---|---|
-| 021·1 | block surfaces ≈ 4.5 s after the trigger | 3.7 s | ≈ 0.6 s |
-| 021·2 | saw chases at ≈ Nib's speed | 240 pt/s (Nib 245) | no waiting place in any tunnel |
-| 021·3 | cogs 30 px/s, ×2 after a seal | 41 pt/s, 82 after a seal | 0.93 s (a 1 s stop dies) |
-| 021·4 | door slides ≈ 22.6 s to the teeth (15 px/s) | 22.0 s for the whole slide (19.6 pt/s) | ≈ 2.4 s (a 2 s stop clears, ≈ 2.7 s loses the door) |
+| 021·1 | block surfaces ≈ 4.5 s after the trigger, 140 px/s | the same | 0.5 s on the left column clears, 1 s dies |
+| 021·2 | saw chases at ≈ Nib's speed | 136 pt/s (Nib 137) | ≈ 2 s on top of the connector, ≈ 0.3 s under the left vertical |
+| 021·3 | cogs 30 px/s, 60–65 after a seal | 32 and 64 pt/s | left route: 1 s clears, 2 s dies; right route: 2 s clears, 2.5 s dies |
+| 021·4 | door ≈ 15 px/s | 17.6 pt/s (24.6 s for the whole slide) | 2 s clears, 3 s loses the door |
 | 021·5 | one cell per press, no buffer | the same (0.2 s step, 0.1 s lockout) | – |
 
 ### 2.2 UNKNOWN items resolved by a design choice
 
 Each is written in its stage's `decisions` and on its card. The main ones:
 
-- 021·1: the pop-up teeth stay up (Nib jumps them); they come up when Nib walks past x 584 in the corridor.
+- 021·1: the pop-up teeth come up when Nib walks past x 584 in the corridor and go back down after 1.5 s: a cell hop
+  cannot clear them, so Nib stops short and waits with the block behind him (before: they stayed up and he jumped them).
 - 021·2: the connector is always open from its foot (the bump beside it stays); the saws do not park there for long.
 - 021·3: the seal speed-up does not stack; decoy holes cannot be used; the blink happens once per life.
 - 021·4: the D stamps share one use count (the first use of either loops back); stamp E is real but cannot be reached;
@@ -77,8 +79,9 @@ Each is written in its stage's `decisions` and on its card. The main ones:
 
 ### 2.4 Stages to judge by hand first
 
-1. **021·3** (tightest: 0.93 s, the longest maze to learn, and 4 presses the tolerance probe marks strict at ±2 f).
-2. **021·4** (a long chain; a human who pauses after every teleport is close to the 2.4 s margin).
+1. **021·1** (the only stage whose solution changed: stop before the teeth, wait, run; the block is close behind).
+2. **021·3** (the longest maze) and **021·4** (a long chain; a player who pauses after every teleport is close to the
+   margin).
 3. **021·5** (a new control rule: check that the touch buttons feel like one press = one cell).
 
 ## 3. Design Gate checklist
@@ -90,20 +93,21 @@ Each is written in its stage's `decisions` and on its card. The main ones:
 | G3 | No retained trap UNKNOWN, or a written choice | met | `decisions` per stage, §2.2 |
 | G4 | CHANGED items approved | **owner** | §2.1, §2.3 |
 | G5 | Added traps on every stage | met | 10 A (2 per stage) |
-| G6 | Windows ≥ tier floor | met | narrowest take-off window 8 f (021·1), 6 f (021·2), D5 floor 6 f; BATCH_05.md |
+| G6 | Windows ≥ tier floor | met | 021·1–4 have no running take-off (Nib stops before each hop); tolerance probe: every press survives 2 f late or early |
 | G7 | Tier ≥ reference | **owner**, after play | all five stages D5 (provisional) |
 | G8 | Skip check | met | feasibility probe: bypass 0 |
-| G9 | Solution feasible under P-S2 | met | suite 19; full regression 540 / 0 |
+| G9 | Solution feasible under the stage's movement (021·1–4 cell movement, 021·5 P-S2) | met | suite 19; full regression 548 tests / 0 fail |
 | G10 | "Why harder" per stage | met | specs, cards |
 | G11 | Production tooling | met | wrong routes die (suite 19) |
 | G12 | No hints, VTC | met | suite 27 |
-| G13 | Board drawn and exported | met | board 72, PNGs in `docs/screenshots/phase-4-5/design_gate/` |
+| G13 | Board drawn and exported | **to refresh** | board 72 and its PNGs still show 021·1–4 with the old movement; new cards in `design/specs/l021.pencil.js`, `design/review/batch05/l021/` |
 | G14 | Owner's approval | **open** | |
 
 ## 4. Engine changes (all default off)
 
 | File | Change | For |
 |---|---|---|
+| `player/player.gd`, `traps/control_rule.gd` | `cell_hop`: Jump climbs one 48 pt cell straight up or bumps; upright walk pose (existing frames) | 021·1–4 |
 | `traps/puppet_blocks.gd` (new) | `PuppetBlocks`: Jump lifts the group one cell, Left / Right slide it one cell; no buffer; a block joins after the n-th lift with a pop-in | 021·5 |
 | `player/player.gd`, `traps/control_rule.gd` | `move_mode` (NORMAL / DISABLED / REMAP) beside `jump_mode`: under REMAP a Left / Right press calls `pulse_move` on the remap targets | 021·5 |
 | `traps/moving_block.gd` | `carry_x` (a block that lifts but never carries sideways), `pop_in`, `slide_to`; `extra_triggers` (more zones, any fires) | 021·5, 021·3 |
@@ -116,7 +120,7 @@ Each is written in its stage's `decisions` and on its card. The main ones:
 | `tools/levels/build_batch01.py` | `LEVEL["world"]` (default 1) | Level 021 = World 02 |
 | `tests/suites/test_19_gameplay_bot.gd` | the runner test skips levels of an unreleased world | Level 021 |
 
-New tests: `tests/suites/test_34_batch05_s3.gd`, `…_s4.gd`, `…_s5.gd` (component contracts, resets, the stages' own
+New tests: `tests/suites/test_34_batch05_hop.gd` (cell movement), `…_s3.gd`, `…_s4.gd`, `…_s5.gd` (component contracts, resets, the stages' own
 timing and wiring, random input on 021·5).
 
 ## 5. Open issues
@@ -124,12 +128,11 @@ timing and wiring, random input on 021·5).
 1. **Pencil.** The app stopped answering for a while on 2026-12-20; board 72 was drawn once it answered again
    (only a small first call worked: build a board in small steps). Board 72 is in the committed `.pen`.
 2. **Device replay done (2026-12-20).** OPPO, QA app, `qa_app.py play 21`: **5 / 5 stages cleared, 0 deaths**;
-   average fps 021·1 58.6, ·2 59.6, ·3 59.8, ·4 59.7, ·5 59.2; battery 23.7 °C (`tests/output/device_play_21.json`,
+   average fps 021·1 58.7, ·2 59.7, ·3 59.8, ·4 59.8, ·5 59.2, with the cell movement (`tests/output/device_play_21.json`,
    local). World 02 stays unreleased: the QA app's autoplay sets `WorldRegistry.allow_unreleased` (QA hook, never
    set by the game). For the owner's hand play: `qa_app.py open 21 [S]` opens the stage in the QA app (separate
    perf save; the owner's QA save is untouched).
-3. **Tuned on the bot only.** The margins in §2.1 are the bot's; the owner's hand play (§6) found the traps fine and
-   the movement different from the reference (F2, open).
+3. **Tuned on the bot only.** The margins in §2.1 are the bot's. The owner's hand play (§6) was with the old movement.
 4. **Level 022**: reference measured 5 / 5 ([batch05_l22_measured.md](research/batch05_l22_measured.md)), no design yet. **Level 023–025** are not
    researched.
 
@@ -140,11 +143,10 @@ The owner played Level 021 on the OPPO (`qa_app.py open 21`; no ADB input while 
 | # | Owner's words | Class | Finding | Status |
 |---|---|---|---|---|
 | F1 | "bẫy thì oke" (the traps are fine) | Traps | No trap change asked | Noted |
-| F2 | "kiểm tra cách di chuyển ở bên bản gốc đi, từ hình ảnh khi đi ngang lên, cảm giác hơi khác" (check the reference's movement: walking across and going up feel a bit different) | Control feel / reference fidelity | **Confirmed by measurement** ([batch05_l21_measured.md](research/batch05_l21_measured.md), "Nib movement in L21"). Reference L21: walk **≈ 137 px/s** in all 5 stages (L20: 245), no run pose; a jump is a **straight 48-px rise in ≈ 0.17–0.2 s** that stops dead on the next cell, no arc, no sideways carry; falls as in Part 1. Ours (P-S2): walk 244, a ballistic jump that rises past the step to ≈ 55–60 pt and drops back onto it at ≈ 0.28 s | **Decided: A** (2026-12-20, below); not implemented yet |
+| F2 | "kiểm tra cách di chuyển ở bên bản gốc đi, từ hình ảnh khi đi ngang lên, cảm giác hơi khác" (check the reference's movement: walking across and going up feel a bit different) | Control feel / reference fidelity | **Confirmed by measurement** ([batch05_l21_measured.md](research/batch05_l21_measured.md), "Nib movement in L21"). Reference L21: walk **≈ 137 px/s** in all 5 stages (L20: 245), no run pose; a jump is a **straight 48-px rise in ≈ 0.17–0.2 s** that stops dead on the next cell, no arc, no sideways carry; falls as in Part 1. Ours (P-S2): walk 244, a ballistic jump that rises past the step to ≈ 55–60 pt and drops back onto it at ≈ 0.28 s | **Decided: A; implemented** (2026-12-20, §2.1); owner plays it again |
 
-F2 is not a bug: §2.1 already re-timed the traps for "our Nib walks ≈ 2× faster", which made the stages fair but
-kept the Part 1 feel. What to do with it is a physics decision (P-S2 is fixed for all levels), so nothing is changed
-yet. Options:
+F2 was not a bug: the traps had been re-timed for "our Nib walks ≈ 2× faster", which made the stages fair but kept the
+Part 1 feel. It was a physics decision (P-S2 is fixed for all levels). The options were:
 
 - **A. Level 021 movement rule** (a stage `ControlRule`, like L16 S5's speed change): walk ≈ 137 pt/s and a
   "cell hop" jump (straight 48-pt rise in ≈ 0.18 s; a 4-pt bump where no cell is above). The invisible steps become
@@ -159,8 +161,8 @@ measured (L21 and L22; L23–L25 open); C only if the owner prefers one feel for
 
 **Owner's decision (2026-12-20): only L21 is different, as far as known today** ("chỉ mình L21 khác tính tới thời điểm
 hiện tại"). Read as option **A**: the cell movement is a rule of Level 021 only, P-S2 stays for every other level; look at
-it again if L23–L25 show the same movement. Not implemented yet: it changes the movement and the trap timings of all
-five Level 021 stages, so bot, regression, cards and device replay have to be redone.
+it again if L23–L25 show the same movement. Implemented the same day (§2.1, §4). F1 ("the traps are fine") was said
+about the old movement: the timings of 021·1–4 have changed, so the owner's hand play has to be repeated.
 
 ## 7. After approval
 

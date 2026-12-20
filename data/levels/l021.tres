@@ -14,9 +14,9 @@ difficulty = 5
 teaching_goal = "Find the stairs nobody drew, and do not stop once the block below starts to rise."
 mechanic = &"hidden_platform"
 tags = PackedStringArray("vertical", "keep_moving", "reading", "disguise", "spikes", "timing")
-par_time_s = 16
+par_time_s = 20
 expected_deaths = Vector2i(5, 12)
-solution = PackedStringArray("dir r", "to 470", "jump 30", "grounded", "to 878", "dir 0", "wait 6", "jump 30", "grounded", "jump 30", "grounded", "dir l", "to 800", "dir 0", "jump 30", "grounded", "dir l", "jump 30", "grounded", "dir 0", "jump 30", "grounded", "dir r", "to 872", "dir 0", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "dir l", "to 452", "jump 30", "grounded", "clear 240")
+solution = PackedStringArray("dir r", "to 470", "dir 0", "wait 4", "jump 4", "grounded", "wait 8", "dir r", "to 874", "dir 0", "wait 6", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "dir l", "to 804", "dir 0", "wait 4", "jump 4", "grounded", "wait 8", "dir l", "to 756", "dir 0", "wait 4", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "dir r", "to 868", "dir 0", "wait 4", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "dir l", "to 446", "dir 0", "wait 40", "dir l", "clear 240")
 naive_dies = false
 
 [sub_resource type="Resource" id="Stage_2"]
@@ -30,9 +30,9 @@ difficulty = 5
 teaching_goal = "The room is solid until you move; every tunnel you open lets a saw in behind you."
 mechanic = &"moving_block"
 tags = PackedStringArray("keep_moving", "reading", "saw", "vertical", "chain")
-par_time_s = 20
+par_time_s = 24
 expected_deaths = Vector2i(5, 12)
-solution = PackedStringArray("dir r", "to 832", "dir 0", "wait 8", "jump 30", "grounded", "jump 30", "grounded", "dir l", "to 466", "dir 0", "jump 30", "grounded", "jump 30", "grounded", "dir r", "to 734", "dir 0", "wait 4", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "dir l", "to 514", "dir 0", "jump 30", "grounded", "jump 30", "grounded", "dir r", "clear 300")
+solution = PackedStringArray("dir r", "to 836", "dir 0", "wait 6", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "dir l", "to 460", "dir 0", "wait 4", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "dir r", "to 740", "dir 0", "wait 4", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "dir l", "to 508", "dir 0", "wait 4", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "dir r", "clear 400")
 naive_dies = false
 
 [sub_resource type="Resource" id="Stage_3"]
@@ -46,9 +46,9 @@ difficulty = 5
 teaching_goal = "Climb the maze to the door before the cogs do: every wall that shuts behind you speeds them up."
 mechanic = &"saw_blade"
 tags = PackedStringArray("vertical", "keep_moving", "patience", "reading", "saw", "low_ceiling", "multi_trap")
-par_time_s = 16
+par_time_s = 20
 expected_deaths = Vector2i(10, 20)
-solution = PackedStringArray("dir l", "to 462", "dir 0", "wait 4", "jump 30", "grounded", "jump 30", "grounded", "dir l", "to 272", "dir 0", "wait 84", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "dir l", "to 80", "dir 0", "wait 54", "jump 30", "grounded", "jump 30", "grounded", "dir r", "to 832", "dir 0", "wait 2", "jump 30", "grounded", "jump 30", "grounded", "dir l", "clear 200")
+solution = PackedStringArray("dir l", "to 460", "dir 0", "wait 4", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "dir l", "to 268", "dir 0", "wait 84", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "dir l", "to 76", "dir 0", "wait 54", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "dir r", "to 836", "dir 0", "wait 4", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "dir l", "clear 200")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_4"]
@@ -62,9 +62,9 @@ difficulty = 5
 teaching_goal = "Every stamp sends you somewhere else; chain them before the door slides into the teeth."
 mechanic = &"teleporter"
 tags = PackedStringArray("teleport", "keep_moving", "vertical", "bait", "chain", "saw", "spikes", "exit", "reading")
-par_time_s = 24
+par_time_s = 28
 expected_deaths = Vector2i(4, 10)
-solution = PackedStringArray("dir l", "to 392", "dir 0", "wait 10", "dir r", "to 448", "dir 0", "wait 6", "jump 30", "grounded", "jump 30", "grounded", "dir r", "to 950", "dir 0", "wait 45", "grounded", "dir r", "to 256", "dir 0", "wait 4", "jump 30", "grounded", "jump 30", "grounded", "dir l", "to 206", "dir 0", "wait 45", "grounded", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "dir r", "to 950", "dir 0", "wait 45", "grounded", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "grounded", "dir r", "to 950", "dir 0", "wait 45", "grounded", "dir r", "to 930", "dir 0", "wait 4", "jump 30", "grounded", "jump 30", "grounded", "dir r", "to 1074", "dir 0", "wait 4", "jump 30", "grounded", "jump 30", "grounded", "jump 30", "wait 45", "grounded", "dir r", "clear 600")
+solution = PackedStringArray("dir l", "to 392", "dir 0", "wait 10", "dir r", "to 452", "dir 0", "wait 6", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "dir r", "to 950", "dir 0", "wait 45", "grounded", "dir r", "to 260", "dir 0", "wait 4", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "dir l", "to 206", "dir 0", "wait 45", "grounded", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "dir r", "to 950", "dir 0", "wait 45", "grounded", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "dir r", "to 950", "dir 0", "wait 45", "grounded", "dir r", "to 932", "dir 0", "wait 4", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "dir r", "to 1076", "dir 0", "wait 4", "jump 4", "grounded", "wait 8", "jump 4", "grounded", "wait 8", "jump 4", "wait 55", "grounded", "dir r", "clear 600")
 naive_dies = false
 
 [sub_resource type="Resource" id="Stage_5"]

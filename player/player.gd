@@ -142,6 +142,23 @@ var rule_jump_velocity := 0.0
 ## has been pressed in a life, Nib keeps running that way at the full run speed with no button held, in the air too;
 ## a wall stops him but does not turn him; only the other button turns him. A life starts standing. Off by default.
 var rule_auto_run := false
+## Batch 05 cell movement (ControlRule.cell_hop; reference L21, docs/research/batch05_l21_measured.md "Nib movement in
+## L21", owner's decision 2026-12-20: Level 021 only). Off by default, so P-S2 and every other level are unchanged.
+## While on, a Jump press on the ground does not jump:
+##   a one-way step exactly one cell (CELL_H) above the feet, with free space up to it → a straight rise onto it at HOP_SPEED
+##     (≈ 0.18 s), no sideways motion and no overshoot; holding or releasing Jump changes nothing;
+##   no such step → a BUMP_H bump on the spot (≈ 0.17 s).
+## Walking speed is the rule's phys_run_speed; falling is P-S2. Nib stays upright (no run or jump pose), as measured.
+const CELL_H := 48.0
+const HOP_SPEED := 270.0
+const BUMP_H := 4.0
+const BUMP_FRAMES := 10
+var cell_hop := false
+var hop_count := 0              ## Cell hops this life (tests).
+var bump_count := 0             ## Bumps this life (tests).
+var _hop_left := 0.0            ## pt still to rise (0 = not hopping).
+var _hop_y := INF               ## Where the hop left Nib last frame: anything else has moved him, so the hop ends.
+var _bump_f := 0                ## Frames of the bump left.
 var _auto_dir := 0
 ## Phase 4.3 Stage.kill_top_y (open top): Nib dies (cause fall) once his whole body is above this y. -INF = off.
 var kill_top_y := -INF
@@ -251,6 +268,7 @@ func _build_frames() -> SpriteFrames:
 	var anims := {
 		"idle": [["idle1", "idle2"], 2.0, true],
 		"run": [["run1", "run2"], 10.0, true],
+		"walk": [["idle1", "idle2"], 6.0, true],      # cell movement (cell_hop): upright, never the run pose
 		"jump": [["jump"], 1.0, true],
 		"fall": [["fall"], 1.0, true],
 		"land": [["land"], 1.0, true],
@@ -306,6 +324,9 @@ func _physics_process(delta: float) -> void:
 		return
 	if side_dir != 0:
 		_side_step(delta)
+		return
+	if _hop_left > 0.0 or _bump_f > 0:
+		_hop_step(delta)
 		return
 	var axis := Input.get_axis("move_left", "move_right") if input_enabled else 0.0
 	if reverse_x:
@@ -383,6 +404,10 @@ func _physics_process(delta: float) -> void:
 			return
 		elif flip_ok or flip_in_air:
 			_flip_gravity()
+	elif cell_hop:
+		if press_ok and is_on_floor():
+			_start_hop(delta)
+			return
 	elif press_ok and grounded_ok:
 		_do_jump(_jump_v() * jump_scale * form_jump, true)
 		if flight:
@@ -459,6 +484,100 @@ func _physics_process(delta: float) -> void:
 	if state != State.ACTIVE:
 		return
 	_update_anim(delta)
+
+
+## ControlRule entry point for cell_hop.
+func set_cell_hop(on: bool) -> void:
+	cell_hop = on
+	if not on:
+		_end_hop()
+
+
+## A hop or a bump is running.
+func is_hopping() -> bool:
+	return _hop_left > 0.0 or _bump_f > 0
+
+
+func _end_hop() -> void:
+	_hop_left = 0.0
+	_bump_f = 0
+	collision_mask |= 1 << 5
+
+
+## The cell above: a one-way step whose top is CELL_H above the feet, and no solid on the way up to it.
+func _cell_above() -> bool:
+	var half := tuning.collider_size * body_scale / 2.0
+	var space := get_world_2d().direct_space_state
+	var q := PhysicsShapeQueryParameters2D.new()
+	var r := RectangleShape2D.new()
+	q.shape = r
+	q.exclude = [get_rid()]
+	# the way up: solids only (a one-way step never stops a rise)
+	r.size = Vector2(half.x * 2.0 - 1.0, half.y * 2.0 + CELL_H - 2.0)
+	q.collision_mask = 1 << 0
+	q.transform = Transform2D(0.0, global_position + Vector2(0, -half.y - CELL_H / 2.0))
+	if not space.intersect_shape(q, 1).is_empty():
+		return false
+	# the landing: a one-way step with its top within 1.5 pt of one cell up (nothing solid is there, see above)
+	r.size = Vector2(half.x * 2.0 - 1.0, 1.0)
+	q.collision_mask = 1 << 5
+	q.transform = Transform2D(0.0, global_position + Vector2(0, -CELL_H + 2.0))
+	if space.intersect_shape(q, 1).is_empty():
+		return false
+	q.transform = Transform2D(0.0, global_position + Vector2(0, -CELL_H - 2.0))
+	return space.intersect_shape(q, 1).is_empty()
+
+
+func _start_hop(delta: float) -> void:
+	_buffer = 0.0
+	_coyote = 0.0
+	_press_age = NO_PRESS
+	velocity = Vector2.ZERO
+	if _cell_above():
+		_hop_left = CELL_H
+		collision_mask &= ~(1 << 5)      # the step he rises through must not push him up (no overshoot)
+		hop_count += 1
+	else:
+		_bump_f = BUMP_FRAMES
+		bump_count += 1
+	_hop_y = global_position.y
+	_was_on_floor = false
+	_fall_peak_y = global_position.y
+	last_jump_frame = Engine.get_physics_frames()
+	Audio.play("jump")
+	jumped.emit()
+	_hop_step(delta)
+
+
+## One physics frame of a hop (straight up, then standing on the step) or of a bump (up and back).
+func _hop_step(delta: float) -> void:
+	if absf(global_position.y - _hop_y) > 1.0:
+		_end_hop()                 # carried or teleported: normal physics from the next frame on
+		return
+	velocity.x = 0.0
+	var want := 0.0
+	if _hop_left > 0.0:
+		want = -minf(HOP_SPEED * delta, _hop_left)
+	else:
+		want = -2.0 * BUMP_H / BUMP_FRAMES if _bump_f > BUMP_FRAMES / 2 else 2.0 * BUMP_H / BUMP_FRAMES
+	var y0 := global_position.y
+	velocity.y = want / delta
+	move_and_slide()
+	velocity = Vector2.ZERO
+	_hop_y = global_position.y
+	if _hop_left > 0.0:
+		_hop_left = maxf(0.0, _hop_left + want)
+		if _hop_left <= 0.0 or global_position.y > y0 + want + 0.5:
+			_end_hop()             # on the step; or a solid has come in the way: fall back
+	else:
+		_bump_f -= 1
+	_press_age += 1
+	if kill_x != Vector2.ZERO and (global_position.x < kill_x.x or global_position.x > kill_x.y) or feet_rect().end.y < kill_top_y:
+		die(&"fall")
+		return
+	_check_hazards()
+	if state == State.ACTIVE:
+		_update_anim(delta)
 
 
 func _jump_v() -> float:
@@ -819,12 +938,14 @@ func _update_anim(delta: float) -> void:
 		_anim_lock = ""
 	_land_timer -= delta
 	var a := "idle"
-	if not has_footing():
+	if is_hopping():
+		pass                       # cell movement: Nib stays upright
+	elif not has_footing():
 		a = "jump" if velocity.y * grav_sign < 0.0 else "fall"
 	elif _land_timer > 0.0:
 		a = "land"
 	elif absf(velocity.x) > 8.0:
-		a = "run"
+		a = "walk" if cell_hop else "run"
 	if sprite.animation != a:
 		sprite.play(a)
 
@@ -920,6 +1041,7 @@ func teleport_out() -> void:
 		return
 	_begin_sequence()
 	state = State.FROZEN
+	_end_hop()
 	velocity = Vector2.ZERO
 	sprite.visible = false
 
@@ -1071,6 +1193,9 @@ func _clear_motion() -> void:
 	flap_count = 0
 	flight_dir = 0
 	_auto_dir = 0
+	_end_hop()
+	hop_count = 0
+	bump_count = 0
 	turnarounds = 0
 	flight_regime2 = false
 	_press_axis = 0

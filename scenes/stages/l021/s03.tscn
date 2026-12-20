@@ -1,12 +1,13 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
-[ext_resource type="Script" path="res://traps/hidden_platform.gd" id="3"]
-[ext_resource type="Script" path="res://traps/first_input.gd" id="4"]
-[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
-[ext_resource type="Script" path="res://traps/saw_blade.gd" id="6"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_platform.gd" id="4"]
+[ext_resource type="Script" path="res://traps/first_input.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="6"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="7"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="8"]
 
 [node name="Stage03" type="Node2D"]
 script = ExtResource("1")
@@ -22,15 +23,22 @@ main_floor_y = 576
 script = ExtResource("2")
 solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(576, -46, 288, 48), Rect2(624, 576, 48, 48), Rect2(48, 0, 528, 96), Rect2(864, 0, 384, 96), Rect2(624, 48, 144, 48), Rect2(96, 144, 48, 48), Rect2(192, 144, 48, 48), Rect2(288, 144, 48, 144), Rect2(384, 144, 384, 96), Rect2(816, 144, 96, 96), Rect2(960, 144, 48, 144), Rect2(1056, 144, 48, 48), Rect2(1152, 144, 48, 48), Rect2(48, 240, 96, 192), Rect2(192, 240, 48, 192), Rect2(1056, 240, 48, 192), Rect2(1152, 240, 96, 192), Rect2(288, 288, 144, 48), Rect2(480, 288, 288, 48), Rect2(864, 288, 144, 48), Rect2(288, 384, 336, 48), Rect2(672, 384, 336, 48), Rect2(480, 432, 48, 96), Rect2(768, 432, 48, 96), Rect2(96, 480, 144, 48), Rect2(288, 480, 144, 48), Rect2(576, 480, 144, 48), Rect2(864, 480, 144, 48), Rect2(1056, 480, 144, 48)])
 
-[node name="Floor" type="Node2D" parent="."]
+[node name="Rule" type="Node2D" parent="."]
 script = ExtResource("3")
+cell_hop = true
+phys_run_speed = 137
+show_cue = false
+trap_id = &"l021_s03_rule"
+
+[node name="Floor" type="Node2D" parent="."]
+script = ExtResource("4")
 platform_rect = Rect2(48, 576, 1200, 24)
 reveal = 0
 blink_count = 0
 trap_id = &"l021_s03_floor"
 
 [node name="St48_11" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(576, 48, 48, 12)
 one_way = true
 reveal = 0
@@ -38,7 +46,7 @@ blink_count = 0
 trap_id = &"l021_s03_st48_11"
 
 [node name="St48_16" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(816, 48, 48, 12)
 one_way = true
 reveal = 0
@@ -46,7 +54,7 @@ blink_count = 0
 trap_id = &"l021_s03_st48_16"
 
 [node name="St96_11" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(576, 96, 48, 12)
 one_way = true
 reveal = 0
@@ -54,7 +62,7 @@ blink_count = 0
 trap_id = &"l021_s03_st96_11"
 
 [node name="St96_16" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(816, 96, 48, 12)
 one_way = true
 reveal = 0
@@ -62,7 +70,7 @@ blink_count = 0
 trap_id = &"l021_s03_st96_16"
 
 [node name="St144_0" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(48, 144, 48, 12)
 one_way = true
 reveal = 0
@@ -70,7 +78,7 @@ blink_count = 0
 trap_id = &"l021_s03_st144_0"
 
 [node name="St144_4" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(240, 144, 48, 12)
 one_way = true
 reveal = 0
@@ -78,7 +86,7 @@ blink_count = 0
 trap_id = &"l021_s03_st144_4"
 
 [node name="St144_6" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(336, 144, 48, 12)
 one_way = true
 reveal = 0
@@ -86,7 +94,7 @@ blink_count = 0
 trap_id = &"l021_s03_st144_6"
 
 [node name="St144_18" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(912, 144, 48, 12)
 one_way = true
 reveal = 0
@@ -94,7 +102,7 @@ blink_count = 0
 trap_id = &"l021_s03_st144_18"
 
 [node name="St144_20" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1008, 144, 48, 12)
 one_way = true
 reveal = 0
@@ -102,7 +110,7 @@ blink_count = 0
 trap_id = &"l021_s03_st144_20"
 
 [node name="St144_24" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1200, 144, 48, 12)
 one_way = true
 reveal = 0
@@ -110,7 +118,7 @@ blink_count = 0
 trap_id = &"l021_s03_st144_24"
 
 [node name="St192_0" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(48, 192, 48, 12)
 one_way = true
 reveal = 0
@@ -118,7 +126,7 @@ blink_count = 0
 trap_id = &"l021_s03_st192_0"
 
 [node name="St192_4" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(240, 192, 48, 12)
 one_way = true
 reveal = 0
@@ -126,7 +134,7 @@ blink_count = 0
 trap_id = &"l021_s03_st192_4"
 
 [node name="St192_6" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(336, 192, 48, 12)
 one_way = true
 reveal = 0
@@ -134,7 +142,7 @@ blink_count = 0
 trap_id = &"l021_s03_st192_6"
 
 [node name="St192_18" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(912, 192, 48, 12)
 one_way = true
 reveal = 0
@@ -142,7 +150,7 @@ blink_count = 0
 trap_id = &"l021_s03_st192_18"
 
 [node name="St192_20" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1008, 192, 48, 12)
 one_way = true
 reveal = 0
@@ -150,7 +158,7 @@ blink_count = 0
 trap_id = &"l021_s03_st192_20"
 
 [node name="St192_24" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1200, 192, 48, 12)
 one_way = true
 reveal = 0
@@ -158,7 +166,7 @@ blink_count = 0
 trap_id = &"l021_s03_st192_24"
 
 [node name="St240_2" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(144, 240, 48, 12)
 one_way = true
 reveal = 0
@@ -166,7 +174,7 @@ blink_count = 0
 trap_id = &"l021_s03_st240_2"
 
 [node name="St240_4" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(240, 240, 48, 12)
 one_way = true
 reveal = 0
@@ -174,7 +182,7 @@ blink_count = 0
 trap_id = &"l021_s03_st240_4"
 
 [node name="St240_6" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(336, 240, 48, 12)
 one_way = true
 reveal = 0
@@ -182,7 +190,7 @@ blink_count = 0
 trap_id = &"l021_s03_st240_6"
 
 [node name="St240_18" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(912, 240, 48, 12)
 one_way = true
 reveal = 0
@@ -190,7 +198,7 @@ blink_count = 0
 trap_id = &"l021_s03_st240_18"
 
 [node name="St240_20" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1008, 240, 48, 12)
 one_way = true
 reveal = 0
@@ -198,7 +206,7 @@ blink_count = 0
 trap_id = &"l021_s03_st240_20"
 
 [node name="St240_22" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1104, 240, 48, 12)
 one_way = true
 reveal = 0
@@ -206,7 +214,7 @@ blink_count = 0
 trap_id = &"l021_s03_st240_22"
 
 [node name="St288_2" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(144, 288, 48, 12)
 one_way = true
 reveal = 0
@@ -214,7 +222,7 @@ blink_count = 0
 trap_id = &"l021_s03_st288_2"
 
 [node name="St288_4" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(240, 288, 48, 12)
 one_way = true
 reveal = 0
@@ -222,7 +230,7 @@ blink_count = 0
 trap_id = &"l021_s03_st288_4"
 
 [node name="St288_8" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(432, 288, 48, 12)
 one_way = true
 reveal = 0
@@ -230,7 +238,7 @@ blink_count = 0
 trap_id = &"l021_s03_st288_8"
 
 [node name="St288_16" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(816, 288, 48, 12)
 one_way = true
 reveal = 0
@@ -238,7 +246,7 @@ blink_count = 0
 trap_id = &"l021_s03_st288_16"
 
 [node name="St288_20" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1008, 288, 48, 12)
 one_way = true
 reveal = 0
@@ -246,7 +254,7 @@ blink_count = 0
 trap_id = &"l021_s03_st288_20"
 
 [node name="St288_22" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1104, 288, 48, 12)
 one_way = true
 reveal = 0
@@ -254,7 +262,7 @@ blink_count = 0
 trap_id = &"l021_s03_st288_22"
 
 [node name="St336_2" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(144, 336, 48, 12)
 one_way = true
 reveal = 0
@@ -262,7 +270,7 @@ blink_count = 0
 trap_id = &"l021_s03_st336_2"
 
 [node name="St336_4" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(240, 336, 48, 12)
 one_way = true
 reveal = 0
@@ -270,7 +278,7 @@ blink_count = 0
 trap_id = &"l021_s03_st336_4"
 
 [node name="St336_8" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(432, 336, 48, 12)
 one_way = true
 reveal = 0
@@ -278,7 +286,7 @@ blink_count = 0
 trap_id = &"l021_s03_st336_8"
 
 [node name="St336_16" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(816, 336, 48, 12)
 one_way = true
 reveal = 0
@@ -286,7 +294,7 @@ blink_count = 0
 trap_id = &"l021_s03_st336_16"
 
 [node name="St336_20" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1008, 336, 48, 12)
 one_way = true
 reveal = 0
@@ -294,7 +302,7 @@ blink_count = 0
 trap_id = &"l021_s03_st336_20"
 
 [node name="St336_22" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1104, 336, 48, 12)
 one_way = true
 reveal = 0
@@ -302,7 +310,7 @@ blink_count = 0
 trap_id = &"l021_s03_st336_22"
 
 [node name="St384_2" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(144, 384, 48, 12)
 one_way = true
 reveal = 0
@@ -310,7 +318,7 @@ blink_count = 0
 trap_id = &"l021_s03_st384_2"
 
 [node name="St384_4" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(240, 384, 48, 12)
 one_way = true
 reveal = 0
@@ -318,7 +326,7 @@ blink_count = 0
 trap_id = &"l021_s03_st384_4"
 
 [node name="St384_12" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(624, 384, 48, 12)
 one_way = true
 reveal = 0
@@ -326,7 +334,7 @@ blink_count = 0
 trap_id = &"l021_s03_st384_12"
 
 [node name="St384_20" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1008, 384, 48, 12)
 one_way = true
 reveal = 0
@@ -334,7 +342,7 @@ blink_count = 0
 trap_id = &"l021_s03_st384_20"
 
 [node name="St384_22" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1104, 384, 48, 12)
 one_way = true
 reveal = 0
@@ -342,7 +350,7 @@ blink_count = 0
 trap_id = &"l021_s03_st384_22"
 
 [node name="St432_2" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(144, 432, 48, 12)
 one_way = true
 reveal = 0
@@ -350,7 +358,7 @@ blink_count = 0
 trap_id = &"l021_s03_st432_2"
 
 [node name="St432_4" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(240, 432, 48, 12)
 one_way = true
 reveal = 0
@@ -358,7 +366,7 @@ blink_count = 0
 trap_id = &"l021_s03_st432_4"
 
 [node name="St432_12" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(624, 432, 48, 12)
 one_way = true
 reveal = 0
@@ -366,7 +374,7 @@ blink_count = 0
 trap_id = &"l021_s03_st432_12"
 
 [node name="St432_20" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1008, 432, 48, 12)
 one_way = true
 reveal = 0
@@ -374,7 +382,7 @@ blink_count = 0
 trap_id = &"l021_s03_st432_20"
 
 [node name="St432_22" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1104, 432, 48, 12)
 one_way = true
 reveal = 0
@@ -382,7 +390,7 @@ blink_count = 0
 trap_id = &"l021_s03_st432_22"
 
 [node name="St480_0" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(48, 480, 48, 12)
 one_way = true
 reveal = 0
@@ -390,7 +398,7 @@ blink_count = 0
 trap_id = &"l021_s03_st480_0"
 
 [node name="St480_4" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(240, 480, 48, 12)
 one_way = true
 reveal = 0
@@ -398,7 +406,7 @@ blink_count = 0
 trap_id = &"l021_s03_st480_4"
 
 [node name="St480_8" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(432, 480, 48, 12)
 one_way = true
 reveal = 0
@@ -406,7 +414,7 @@ blink_count = 0
 trap_id = &"l021_s03_st480_8"
 
 [node name="St480_10" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(528, 480, 48, 12)
 one_way = true
 reveal = 0
@@ -414,7 +422,7 @@ blink_count = 0
 trap_id = &"l021_s03_st480_10"
 
 [node name="St480_14" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(720, 480, 48, 12)
 one_way = true
 reveal = 0
@@ -422,7 +430,7 @@ blink_count = 0
 trap_id = &"l021_s03_st480_14"
 
 [node name="St480_16" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(816, 480, 48, 12)
 one_way = true
 reveal = 0
@@ -430,7 +438,7 @@ blink_count = 0
 trap_id = &"l021_s03_st480_16"
 
 [node name="St480_20" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1008, 480, 48, 12)
 one_way = true
 reveal = 0
@@ -438,7 +446,7 @@ blink_count = 0
 trap_id = &"l021_s03_st480_20"
 
 [node name="St480_24" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1200, 480, 48, 12)
 one_way = true
 reveal = 0
@@ -446,7 +454,7 @@ blink_count = 0
 trap_id = &"l021_s03_st480_24"
 
 [node name="St528_0" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(48, 528, 48, 12)
 one_way = true
 reveal = 0
@@ -454,7 +462,7 @@ blink_count = 0
 trap_id = &"l021_s03_st528_0"
 
 [node name="St528_4" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(240, 528, 48, 12)
 one_way = true
 reveal = 0
@@ -462,7 +470,7 @@ blink_count = 0
 trap_id = &"l021_s03_st528_4"
 
 [node name="St528_8" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(432, 528, 48, 12)
 one_way = true
 reveal = 0
@@ -470,7 +478,7 @@ blink_count = 0
 trap_id = &"l021_s03_st528_8"
 
 [node name="St528_10" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(528, 528, 48, 12)
 one_way = true
 reveal = 0
@@ -478,7 +486,7 @@ blink_count = 0
 trap_id = &"l021_s03_st528_10"
 
 [node name="St528_14" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(720, 528, 48, 12)
 one_way = true
 reveal = 0
@@ -486,7 +494,7 @@ blink_count = 0
 trap_id = &"l021_s03_st528_14"
 
 [node name="St528_16" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(816, 528, 48, 12)
 one_way = true
 reveal = 0
@@ -494,7 +502,7 @@ blink_count = 0
 trap_id = &"l021_s03_st528_16"
 
 [node name="St528_20" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1008, 528, 48, 12)
 one_way = true
 reveal = 0
@@ -502,7 +510,7 @@ blink_count = 0
 trap_id = &"l021_s03_st528_20"
 
 [node name="St528_24" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1200, 528, 48, 12)
 one_way = true
 reveal = 0
@@ -510,7 +518,7 @@ blink_count = 0
 trap_id = &"l021_s03_st528_24"
 
 [node name="St144_2" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(144, 144, 48, 12)
 one_way = true
 reveal = 0
@@ -518,7 +526,7 @@ blink_count = 0
 trap_id = &"l021_s03_st144_2"
 
 [node name="St144_15" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(768, 144, 48, 12)
 one_way = true
 reveal = 0
@@ -526,19 +534,35 @@ blink_count = 0
 trap_id = &"l021_s03_st144_15"
 
 [node name="St144_22" type="Node2D" parent="."]
-script = ExtResource("3")
+script = ExtResource("4")
 platform_rect = Rect2(1104, 144, 48, 12)
 one_way = true
 reveal = 0
 blink_count = 0
 trap_id = &"l021_s03_st144_22"
 
-[node name="FirstInput" type="Node2D" parent="."]
+[node name="St240_15" type="Node2D" parent="."]
 script = ExtResource("4")
+platform_rect = Rect2(768, 240, 48, 12)
+one_way = true
+reveal = 0
+blink_count = 0
+trap_id = &"l021_s03_st240_15"
+
+[node name="St192_15" type="Node2D" parent="."]
+script = ExtResource("4")
+platform_rect = Rect2(768, 192, 48, 12)
+one_way = true
+reveal = 0
+blink_count = 0
+trap_id = &"l021_s03_st192_15"
+
+[node name="FirstInput" type="Node2D" parent="."]
+script = ExtResource("5")
 trap_id = &"l021_s03_firstinput"
 
 [node name="BoxSeal" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(624, 384, 48, 48)
 stone = false
 behind_terrain = false
@@ -552,7 +576,7 @@ trigger_rect = Rect2(624, 436, 48, 44)
 trap_id = &"l021_s03_boxseal"
 
 [node name="BoxSealL" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(528, 480, 48, 48)
 stone = false
 behind_terrain = false
@@ -566,7 +590,7 @@ fire_with = NodePath("../BoxSeal")
 trap_id = &"l021_s03_boxseall"
 
 [node name="BoxSealR" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(720, 480, 48, 48)
 stone = false
 behind_terrain = false
@@ -580,7 +604,7 @@ fire_with = NodePath("../BoxSeal")
 trap_id = &"l021_s03_boxsealr"
 
 [node name="BlinkL" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(240, 384, 48, 48)
 stone = false
 behind_terrain = false
@@ -601,7 +625,7 @@ extra_triggers = Array[Rect2]([Rect2(1008, 440, 48, 88)])
 trap_id = &"l021_s03_blinkl"
 
 [node name="BlinkR" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(1008, 384, 48, 48)
 stone = false
 behind_terrain = false
@@ -621,7 +645,7 @@ fire_with = NodePath("../BlinkL")
 trap_id = &"l021_s03_blinkr"
 
 [node name="OuterL" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(144, 240, 48, 48)
 stone = false
 behind_terrain = false
@@ -636,7 +660,7 @@ extra_triggers = Array[Rect2]([Rect2(1104, 296, 48, 34)])
 trap_id = &"l021_s03_outerl"
 
 [node name="OuterR" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(1104, 240, 48, 48)
 stone = false
 behind_terrain = false
@@ -650,7 +674,7 @@ fire_with = NodePath("../OuterL")
 trap_id = &"l021_s03_outerr"
 
 [node name="DecoyL" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(144, 144, 48, 48)
 stone = false
 behind_terrain = false
@@ -664,7 +688,7 @@ fire_with = NodePath("../OuterL")
 trap_id = &"l021_s03_decoyl"
 
 [node name="DecoyR" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(1104, 144, 48, 48)
 stone = false
 behind_terrain = false
@@ -678,7 +702,7 @@ fire_with = NodePath("../OuterL")
 trap_id = &"l021_s03_decoyr"
 
 [node name="SwapL" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(336, 144, 48, 96)
 stone = false
 behind_terrain = false
@@ -693,7 +717,7 @@ extra_triggers = Array[Rect2]([Rect2(912, 296, 144, 88)])
 trap_id = &"l021_s03_swapl"
 
 [node name="SwapR" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(912, 144, 48, 96)
 stone = false
 behind_terrain = false
@@ -707,7 +731,7 @@ fire_with = NodePath("../SwapL")
 trap_id = &"l021_s03_swapr"
 
 [node name="Mid" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(768, 144, 48, 96)
 stone = false
 behind_terrain = false
@@ -721,7 +745,7 @@ fire_with = NodePath("../SwapL")
 trap_id = &"l021_s03_mid"
 
 [node name="CheckC" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(768, 240, 48, 48)
 stone = false
 behind_terrain = false
@@ -731,11 +755,12 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, 0),
 "time": 0.05
 }])
-trigger_rect = Rect2(768, 150, 48, 50)
+trigger_rect = Rect2(768, 200, 48, 36)
+zone_require = 1
 trap_id = &"l021_s03_checkc"
 
 [node name="CheckTop" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(768, 96, 48, 48)
 stone = false
 behind_terrain = false
@@ -749,7 +774,7 @@ fire_with = NodePath("../CheckC")
 trap_id = &"l021_s03_checktop"
 
 [node name="CheckDoor" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(768, 48, 48, 48)
 stone = false
 behind_terrain = false
@@ -763,7 +788,7 @@ fire_with = NodePath("../CheckC")
 trap_id = &"l021_s03_checkdoor"
 
 [node name="CheckLow" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(768, 288, 48, 48)
 stone = false
 behind_terrain = false
@@ -777,7 +802,7 @@ fire_with = NodePath("../CheckC")
 trap_id = &"l021_s03_checklow"
 
 [node name="CapL" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(240, 144, 48, 48)
 stone = false
 behind_terrain = false
@@ -792,7 +817,7 @@ extra_triggers = Array[Rect2]([Rect2(1008, 200, 48, 36)])
 trap_id = &"l021_s03_capl"
 
 [node name="CapR" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(1008, 144, 48, 48)
 stone = false
 behind_terrain = false
@@ -806,7 +831,7 @@ fire_with = NodePath("../CapL")
 trap_id = &"l021_s03_capr"
 
 [node name="PBlinkL" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(48, 144, 48, 48)
 stone = false
 behind_terrain = false
@@ -827,7 +852,7 @@ extra_triggers = Array[Rect2]([Rect2(1200, 200, 48, 36)])
 trap_id = &"l021_s03_pblinkl"
 
 [node name="PBlinkR" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(1200, 144, 48, 48)
 stone = false
 behind_terrain = false
@@ -847,7 +872,7 @@ fire_with = NodePath("../PBlinkL")
 trap_id = &"l021_s03_pblinkr"
 
 [node name="DoorL" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(576, 48, 48, 48)
 stone = false
 behind_terrain = false
@@ -862,7 +887,7 @@ cancel_with = NodePath("../DoorR")
 trap_id = &"l021_s03_doorl"
 
 [node name="DoorR" type="Node2D" parent="."]
-script = ExtResource("5")
+script = ExtResource("6")
 block_rect = Rect2(816, 48, 48, 48)
 stone = false
 behind_terrain = false
@@ -877,7 +902,7 @@ cancel_with = NodePath("../DoorL")
 trap_id = &"l021_s03_doorr"
 
 [node name="Cog1" type="Node2D" parent="."]
-script = ExtResource("6")
+script = ExtResource("7")
 center = Vector2(145, 870)
 radius = 100
 cog = true
@@ -886,14 +911,14 @@ fire_with = NodePath("../FirstInput")
 steps = Array[Dictionary]([{
 "wait": 0.5,
 "to": Vector2(145, -330),
-"speed": 41
+"speed": 32
 }])
 boost_with_any = Array[NodePath]([NodePath("../BoxSeal"), NodePath("../OuterL"), NodePath("../CheckC"), NodePath("../DoorL"), NodePath("../DoorR")])
-boost_speed = 82
+boost_speed = 64
 trap_id = &"l021_s03_cog1"
 
 [node name="Cog2" type="Node2D" parent="."]
-script = ExtResource("6")
+script = ExtResource("7")
 center = Vector2(285, 820)
 radius = 100
 cog = true
@@ -902,14 +927,14 @@ fire_with = NodePath("../FirstInput")
 steps = Array[Dictionary]([{
 "wait": 0.5,
 "to": Vector2(285, -380),
-"speed": 41
+"speed": 32
 }])
 boost_with_any = Array[NodePath]([NodePath("../BoxSeal"), NodePath("../OuterL"), NodePath("../CheckC"), NodePath("../DoorL"), NodePath("../DoorR")])
-boost_speed = 82
+boost_speed = 64
 trap_id = &"l021_s03_cog2"
 
 [node name="Cog3" type="Node2D" parent="."]
-script = ExtResource("6")
+script = ExtResource("7")
 center = Vector2(434, 870)
 radius = 100
 cog = true
@@ -918,14 +943,14 @@ fire_with = NodePath("../FirstInput")
 steps = Array[Dictionary]([{
 "wait": 0.5,
 "to": Vector2(434, -330),
-"speed": 41
+"speed": 32
 }])
 boost_with_any = Array[NodePath]([NodePath("../BoxSeal"), NodePath("../OuterL"), NodePath("../CheckC"), NodePath("../DoorL"), NodePath("../DoorR")])
-boost_speed = 82
+boost_speed = 64
 trap_id = &"l021_s03_cog3"
 
 [node name="Cog4" type="Node2D" parent="."]
-script = ExtResource("6")
+script = ExtResource("7")
 center = Vector2(570, 820)
 radius = 100
 cog = true
@@ -934,14 +959,14 @@ fire_with = NodePath("../FirstInput")
 steps = Array[Dictionary]([{
 "wait": 0.5,
 "to": Vector2(570, -380),
-"speed": 41
+"speed": 32
 }])
 boost_with_any = Array[NodePath]([NodePath("../BoxSeal"), NodePath("../OuterL"), NodePath("../CheckC"), NodePath("../DoorL"), NodePath("../DoorR")])
-boost_speed = 82
+boost_speed = 64
 trap_id = &"l021_s03_cog4"
 
 [node name="Cog5" type="Node2D" parent="."]
-script = ExtResource("6")
+script = ExtResource("7")
 center = Vector2(722, 870)
 radius = 100
 cog = true
@@ -950,14 +975,14 @@ fire_with = NodePath("../FirstInput")
 steps = Array[Dictionary]([{
 "wait": 0.5,
 "to": Vector2(722, -330),
-"speed": 41
+"speed": 32
 }])
 boost_with_any = Array[NodePath]([NodePath("../BoxSeal"), NodePath("../OuterL"), NodePath("../CheckC"), NodePath("../DoorL"), NodePath("../DoorR")])
-boost_speed = 82
+boost_speed = 64
 trap_id = &"l021_s03_cog5"
 
 [node name="Cog6" type="Node2D" parent="."]
-script = ExtResource("6")
+script = ExtResource("7")
 center = Vector2(860, 820)
 radius = 100
 cog = true
@@ -966,14 +991,14 @@ fire_with = NodePath("../FirstInput")
 steps = Array[Dictionary]([{
 "wait": 0.5,
 "to": Vector2(860, -380),
-"speed": 41
+"speed": 32
 }])
 boost_with_any = Array[NodePath]([NodePath("../BoxSeal"), NodePath("../OuterL"), NodePath("../CheckC"), NodePath("../DoorL"), NodePath("../DoorR")])
-boost_speed = 82
+boost_speed = 64
 trap_id = &"l021_s03_cog6"
 
 [node name="Cog7" type="Node2D" parent="."]
-script = ExtResource("6")
+script = ExtResource("7")
 center = Vector2(1008, 870)
 radius = 100
 cog = true
@@ -982,14 +1007,14 @@ fire_with = NodePath("../FirstInput")
 steps = Array[Dictionary]([{
 "wait": 0.5,
 "to": Vector2(1008, -330),
-"speed": 41
+"speed": 32
 }])
 boost_with_any = Array[NodePath]([NodePath("../BoxSeal"), NodePath("../OuterL"), NodePath("../CheckC"), NodePath("../DoorL"), NodePath("../DoorR")])
-boost_speed = 82
+boost_speed = 64
 trap_id = &"l021_s03_cog7"
 
 [node name="Cog8" type="Node2D" parent="."]
-script = ExtResource("6")
+script = ExtResource("7")
 center = Vector2(1150, 820)
 radius = 100
 cog = true
@@ -998,12 +1023,12 @@ fire_with = NodePath("../FirstInput")
 steps = Array[Dictionary]([{
 "wait": 0.5,
 "to": Vector2(1150, -380),
-"speed": 41
+"speed": 32
 }])
 boost_with_any = Array[NodePath]([NodePath("../BoxSeal"), NodePath("../OuterL"), NodePath("../CheckC"), NodePath("../DoorL"), NodePath("../DoorR")])
-boost_speed = 82
+boost_speed = 64
 trap_id = &"l021_s03_cog8"
 
 [node name="Exit" type="Node2D" parent="."]
 position = Vector2(792, 48)
-script = ExtResource("7")
+script = ExtResource("8")

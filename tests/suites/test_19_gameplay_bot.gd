@@ -170,7 +170,7 @@ func test_spec_wrong_routes_die() -> void:
 func _takeoff_speed(sd: StageDef, i: int, run_speed: float) -> float:
 	var pair := await _fresh(sd)
 	var s: Stage = pair[0]
-	if not s.traps().any(func(t: TrapBase) -> bool: return t is ControlRule and (t as ControlRule).fire_run_speed > 0.0):
+	if not s.traps().any(func(t: TrapBase) -> bool: return t is ControlRule and ((t as ControlRule).fire_run_speed > 0.0 or (t as ControlRule).cell_hop)):
 		return run_speed
 	await (pair[1] as SolutionBot).run(sd.solution.slice(0, i + 1))
 	var v := s.player.rule_run_speed
