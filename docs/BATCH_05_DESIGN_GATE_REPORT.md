@@ -132,7 +132,7 @@ timing and wiring, random input on 021·5).
    local). World 02 stays unreleased: the QA app's autoplay sets `WorldRegistry.allow_unreleased` (QA hook, never
    set by the game). For the owner's hand play: `qa_app.py open 21 [S]` opens the stage in the QA app (separate
    perf save; the owner's QA save is untouched).
-3. **Tuned on the bot only.** The margins in §2.1 are the bot's. The owner's hand play (§6) was with the old movement.
+3. **Tuned on the bot only.** The margins in §2.1 are the bot's. The owner then played the new movement and found Level 021 fine (§6, F3).
 4. **Level 022**: reference measured 5 / 5 ([batch05_l22_measured.md](research/batch05_l22_measured.md)), no design yet. **Level 023–025** are not
    researched.
 
@@ -143,7 +143,8 @@ The owner played Level 021 on the OPPO (`qa_app.py open 21`; no ADB input while 
 | # | Owner's words | Class | Finding | Status |
 |---|---|---|---|---|
 | F1 | "bẫy thì oke" (the traps are fine) | Traps | No trap change asked | Noted |
-| F2 | "kiểm tra cách di chuyển ở bên bản gốc đi, từ hình ảnh khi đi ngang lên, cảm giác hơi khác" (check the reference's movement: walking across and going up feel a bit different) | Control feel / reference fidelity | **Confirmed by measurement** ([batch05_l21_measured.md](research/batch05_l21_measured.md), "Nib movement in L21"). Reference L21: walk **≈ 137 px/s** in all 5 stages (L20: 245), no run pose; a jump is a **straight 48-px rise in ≈ 0.17–0.2 s** that stops dead on the next cell, no arc, no sideways carry; falls as in Part 1. Ours (P-S2): walk 244, a ballistic jump that rises past the step to ≈ 55–60 pt and drops back onto it at ≈ 0.28 s | **Decided: A; implemented** (2026-12-20, §2.1); owner plays it again |
+| F2 | "kiểm tra cách di chuyển ở bên bản gốc đi, từ hình ảnh khi đi ngang lên, cảm giác hơi khác" (check the reference's movement: walking across and going up feel a bit different) | Control feel / reference fidelity | **Confirmed by measurement** ([batch05_l21_measured.md](research/batch05_l21_measured.md), "Nib movement in L21"). Reference L21: walk **≈ 137 px/s** in all 5 stages (L20: 245), no run pose; a jump is a **straight 48-px rise in ≈ 0.17–0.2 s** that stops dead on the next cell, no arc, no sideways carry; falls as in Part 1. Ours (P-S2): walk 244, a ballistic jump that rises past the step to ≈ 55–60 pt and drops back onto it at ≈ 0.28 s | **Closed**: A implemented (2026-12-20, §2.1); F3 |
+| F3 | "L21 ổn rồi" (L21 is fine now) | Replay with the cell movement | Said after the QA app build with the cell movement was opened for the owner; no change asked | **Accepted** 2026-12-20 (hand play; G14 is a separate approval) |
 
 F2 was not a bug: the traps had been re-timed for "our Nib walks ≈ 2× faster", which made the stages fair but kept the
 Part 1 feel. It was a physics decision (P-S2 is fixed for all levels). The options were:
@@ -162,7 +163,7 @@ measured (L21 and L22; L23–L25 open); C only if the owner prefers one feel for
 **Owner's decision (2026-12-20): only L21 is different, as far as known today** ("chỉ mình L21 khác tính tới thời điểm
 hiện tại"). Read as option **A**: the cell movement is a rule of Level 021 only, P-S2 stays for every other level; look at
 it again if L23–L25 show the same movement. Implemented the same day (§2.1, §4). F1 ("the traps are fine") was said
-about the old movement: the timings of 021·1–4 have changed, so the owner's hand play has to be repeated.
+about the old movement; the owner accepted the re-timed stages the same day (F3).
 
 ## 7. After approval
 

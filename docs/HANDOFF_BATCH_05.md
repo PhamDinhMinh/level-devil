@@ -34,8 +34,8 @@
    Owner's hand play 2026-12-20 (report §6): traps fine; **movement differs from the reference** (F2, measured:
    reference L21 walks ≈ 137 px/s and climbs by straight 48-px cell hops; ours is P-S2). **Owner
    decided 2026-12-20: option A** (report §6): cell movement in Level 021 only, P-S2 everywhere else (L22 moves like
-   Part 1). **Implemented** (`ControlRule.cell_hop`, 021·1–4; clocks re-timed, report §2.1); the owner has to play
-   Level 021 again.
+   Part 1). **Implemented** (`ControlRule.cell_hop`, 021·1–4; clocks re-timed, report §2.1); the owner
+   played it again the same day: "L21 ổn rồi" (accepted; G14 still open).
    Level 022 decisions (same day): S2's cage stays as in the reference, S5 keeps its full difficulty; the aim is harder
    than the reference ([research/batch05_l22_measured.md](research/batch05_l22_measured.md), "Owner's decisions").
 2. Pencil: **board 72 still shows 021·1–4 with the old movement**; re-place the cards from `design/specs/l021.pencil.js`,
