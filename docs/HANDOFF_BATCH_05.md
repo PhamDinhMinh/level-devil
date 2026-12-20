@@ -12,8 +12,9 @@
   movement). **Reference L24 ("Jumping") done 2026-12-20, 5 / 5 stages** ([batch05_l24_measured.md](research/batch05_l24_measured.md), 45 R-IDs;
   chunks `b05_l23_c03–c05`, 41 attempts, 36 deaths): in S1–S4 Nib jumps by himself and the Jump button does nothing; in S5 it
   works again. **Reference L25 ("Updown") done 2026-12-20, 5 / 5 stages** ([batch05_l25_measured.md](research/batch05_l25_measured.md), 35 R-IDs;
-  chunks `b05_l23_c06–c07`, 31 attempts, 26 deaths; Part 1 movement). **Batch 05 research is complete (L21–L25).** L26 and L27
-  (Batch 06, `b05_l23_c08…`): recorded the same evening, analysis to follow. Chunks `b05_owner_c03…c06` recorded the owner playing our
+  chunks `b05_l23_c06–c07`, 31 attempts, 26 deaths; Part 1 movement). **Batch 05 research is complete (L21–L25).** **Reference L27 ("Rhythm", Batch 06) done
+  2026-12-20, 5 / 5 stages** ([batch06_l27_measured.md](research/batch06_l27_measured.md), 40 R-IDs, 89 attempts, 84 deaths): a 1.20 s
+  clock flips something in every stage; S5 swaps Left and Right (owner's note, confirmed). L26 ("Invert", Batch 06): analysis to follow. Chunks `b05_owner_c03…c06` recorded the owner playing our
   own game (Green Kingdom, Level 010): not research material, not analysed.
 - **Design (owner's request 2026-12-19 late, read as Level 021):** Level 021 "The Room Moves" is a Design Gate
   **draft**: spec `tools/levels/batch05/l021.py`, 5 / 5 stages generated and cleared by the bot, engine options and

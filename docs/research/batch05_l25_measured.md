@@ -18,7 +18,7 @@ One idea, five rules: climb up one side on dashed platforms, get down the other,
 | S4 | Two spiked walls close in, the door runs to the middle, a step blocks the way back, the floor splits beside the door | 2 | 1 (own slip) | R25-4-1…6 |
 | S5 | No floor: a ring of platforms around a block up to the door; fake platforms, a platform that slides off, a box, a saw, a bridge that helps | 10 | 9 | R25-5-1…7 |
 
-Total: 31 attempts, 26 deaths, 5 clears, 35 R-IDs. By count the game's death counter should read 845 on the next map (819 before): not read yet.
+Total: 31 attempts, 26 deaths, 5 clears, 35 R-IDs. The game's death counter agrees: 819 on the map before, 845 on the map after (`c08`, 43.9 s).
 
 Common to the stages (each measured separately):
 - **No level-wide rule was seen:** no platform reacts to being stood on or jumped on. Every change is a trap with its own trigger, mostly Nib's x position.
