@@ -14,7 +14,9 @@
   works again. **Reference L25 ("Updown") done 2026-12-20, 5 / 5 stages** ([batch05_l25_measured.md](research/batch05_l25_measured.md), 35 R-IDs;
   chunks `b05_l23_c06–c07`, 31 attempts, 26 deaths; Part 1 movement). **Batch 05 research is complete (L21–L25).** **Reference L27 ("Rhythm", Batch 06) done
   2026-12-20, 5 / 5 stages** ([batch06_l27_measured.md](research/batch06_l27_measured.md), 40 R-IDs, 89 attempts, 84 deaths): a 1.20 s
-  clock flips something in every stage; S5 swaps Left and Right (owner's note, confirmed). L26 ("Invert", Batch 06): analysis to follow. Chunks `b05_owner_c03…c06` recorded the owner playing our
+  clock flips something in every stage; S5 swaps Left and Right (owner's note, confirmed). **Reference L26 ("Invert", Batch 06) done 2026-12-20,
+  5 / 5 stages** ([batch06_l26_measured.md](research/batch06_l26_measured.md), 46 R-IDs, 46 attempts, 41 deaths): gravity points up for the whole
+  level; S4 walks at 61 px/s; S5 has portals. L28 is not recorded. Chunks `b05_owner_c03…c06` recorded the owner playing our
   own game (Green Kingdom, Level 010): not research material, not analysed.
 - **Design (owner's request 2026-12-19 late, read as Level 021):** Level 021 "The Room Moves" is a Design Gate
   **draft**: spec `tools/levels/batch05/l021.py`, 5 / 5 stages generated and cleared by the bot, engine options and
@@ -22,14 +24,14 @@
   tables: [BATCH_05.md](BATCH_05.md). World 02 stays unreleased (Coming Soon in the runner).
 - Cards: `design/specs/l021.*`; Pencil board 72 (`IoiJx`, level frame `TCX58`) drawn, exported
   (`docs/screenshots/phase-4-5/design_gate/`) and committed; local renders `design/review/batch05/l021/`.
-- Captures and attempt log: `~/qaplay-runs/batch05/` (local only, not in git). The recorder has stopped. The OPPO's
-  `svc power stayon` is `true` (recording, device replay): set it back to `false` at the end of the phone session.
-  A part of chunk c06 may still sit on the phone in `/data/local/tmp/qp_b05_owner_c06`: do not delete without the owner.
+- Captures and attempt log: `~/qaplay-runs/batch05/` (local only, not in git). The recorder has stopped (2026-12-20,
+  20:04); all 15 chunks `b05_l23_c01–c15` are on the home Mac and pass `gzip -t`. The OPPO's `svc power stayon` is back to `false`,
+  and no `qp_b05*` folder was left in its `/data/local/tmp`.
 
 ## Plan agreed with the owner (2026-12-20, evening)
 
-- **That evening, on the home Mac:** the owner plays reference L23, then L24, L25; after each level: analyse, write
-  `docs/research/batch05_lNN_measured.md`, commit, push this branch. Research only, no design.
+- **That evening, on the home Mac:** **done** — the owner played reference L23–L27; each is analysed, written up in
+  `docs/research/` and pushed. Research only, no design.
 - **Next day, on the office Mac:** pull this branch, read this file, then design Level 022 onward from the research docs.
   The videos stay on the home Mac (`~/qaplay-runs/`, not in git), so the research docs must stand on their own. Needs
   Godot 4.7.2, Pencil, and the Android tools for device checks; the QA app there may need an uninstall first (other
@@ -52,6 +54,9 @@
    `WorldRegistry.allow_unreleased`, autoplay only; the owner's QA save is untouched).
 4. Research L21–L25 is done: next is the design of Level 022, then 023–025, from the research docs (owner's decisions for Level 022 above).
    Level 024 needs a new control rule (auto-jump), see its research doc.
+5. Batch 06 is researched for L26 and L27 only; its design does not start before Batch 05. Likely new rules (inference): gravity up and
+   a portal (L26), a timed speed flip and a timed Left/Right swap (L27).
+6. Open check: the reference game's map should show 970 deaths after L27 (886 before, 84 counted); the owner reads it before playing on.
 
 ## Resume the research
 
