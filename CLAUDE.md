@@ -49,9 +49,10 @@ A report is a `.md` file written directly in the local repository, never an Arti
   ([HANDOFF_BATCH_05.md](docs/HANDOFF_BATCH_05.md), [BATCH_05_DESIGN_GATE_REPORT.md](docs/BATCH_05_DESIGN_GATE_REPORT.md) §8,
   [BATCH_05_OPPO_CHECKLIST.md](docs/BATCH_05_OPPO_CHECKLIST.md)). L21's cell movement is a rule of 021·1–4 only (owner, 2026-12-20).
 - Batch 06 (Level 026–027 only) on `feat/world-02-batch-06`, from the tip of Batch 05 (merge 05 first): **both levels are drafts, bot 10 / 10**
-  (2026-12-21, full regression 598 tests / 0 fail). **Level 028 must not be started.** G14 open; Pencil board 73 done; OPPO round of
-  001–027 done, 135 / 135, main app repaired ([BATCH_05_OPPO_QA_REPORT.md](docs/BATCH_05_OPPO_QA_REPORT.md)); owed: the owner's
-  hand play ([MANUAL_QA_L021_L027.md](docs/MANUAL_QA_L021_L027.md)) ([HANDOFF_BATCH_06.md](docs/HANDOFF_BATCH_06.md), [BATCH_06_DESIGN_GATE_REPORT.md](docs/BATCH_06_DESIGN_GATE_REPORT.md)).
+  (2026-12-21, full regression 605 tests / 0 fail). **Level 028 must not be started.** G14 open; Pencil board 73 done; OPPO round of
+  001–027 done, 135 / 135, main app repaired ([BATCH_05_OPPO_QA_REPORT.md](docs/BATCH_05_OPPO_QA_REPORT.md)). Owner's hand play done
+  2026-12-21; its two fixes (024·5 steering, buttons of 022–024) are built on Batch 05 and merged here; owed: the owner feels 024·5 once
+  more ([MANUAL_QA_L021_L027.md](docs/MANUAL_QA_L021_L027.md)) ([HANDOFF_BATCH_06.md](docs/HANDOFF_BATCH_06.md), [BATCH_06_DESIGN_GATE_REPORT.md](docs/BATCH_06_DESIGN_GATE_REPORT.md)).
 - Phase 4.4 Batch 04 (Level 016–020, completes World 01) on `feat/world-01-batch-04`: Design Gate ready, **G14 waits for
   the owner**. 2026-12-19: owner's P1–P3 applied; owner's Manual QA round 2 (20 / 25 stages played, six items) fixed
   with regression tests, board 71 fully re-placed and saved, full regression 519 / 0, OPPO 25 / 25 + 75 / 75 with 0

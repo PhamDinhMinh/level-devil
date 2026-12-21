@@ -345,9 +345,9 @@ Solution: `to 176 · jump 2 · to 270 · dir 0 · grounded · tick 1 · wait 4 �
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-21T13:59:00 · Godot 4.7.2-stable (official) · 599 tests · 20058 checks · 0 failed · 1 skipped · 149.9 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-21T16:39:07 · Godot 4.7.2-stable (official) · 605 tests · 20116 checks · 0 failed · 1 skipped · 115.4 s · scope batch
 
-Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
+Device replay (state-based, `qa_app.py play`): 10/10 stages cleared first try, 0 time stretch, avg FPS 58.9–59.7 (device_play_21-27.json)
 
 Validator: 0 errors · 0 warnings · 0 info (report-only)
 <!-- generated:end evidence -->

@@ -31,6 +31,13 @@ easy or fair: that is the hand play ([BATCH_05_OPPO_CHECKLIST.md](BATCH_05_OPPO_
 | 35 stages at rest, looked at | no hidden trap shows; Level 026 is drawn upside down with HUD and buttons in their usual places | VTC |
 | Trembling of 027·4 and 027·5 (40 screens each, ≈ 3 per second) | the room stood 1–4 px off its place in 9 and in 6 of the 40 screens and at its place in all others; the HUD never moved | light, room only |
 
+### After the owner's two fixes (2026-12-21, 16:42–16:49)
+
+New QA APK (sha256 `4657736d…`), `selftest-save` PASS, the QA app's four saved files unchanged, the main app still found by Android. Bot on
+022–024: **15 / 15, 0 deaths**, 0 script errors, 58.3–59.7 fps, PSS 196–204 MB. On the screen the button of 022·4 is the same picture as the one of
+014·3 (enlarged side by side: same width, height and colour bands). What this does not show: how the slower steering of 024·5 feels; that is for the owner's hand. The table in §4 is the
+first round, before the fixes.
+
 ## 3. For the owner to judge
 
 | Stage | Seen | Question |

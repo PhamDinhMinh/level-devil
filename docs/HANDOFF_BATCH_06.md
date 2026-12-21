@@ -2,8 +2,14 @@
 
 ## State 2026-12-21 (read this first)
 
+- **Hand play of 021–027 done (evening); two fixes built.** 024·5: no flight over two floors with a direction held; buttons of 022–024 as in 014·3
+  (fixed on `feat/world-02-batch-05`, merged here; [Batch 05 report](BATCH_05_DESIGN_GATE_REPORT.md) §8.4). 026·1 and 026·2 were called OK stage by
+  stage; 026·3–027·5 are accepted by the owner's word only ("Các màn còn lại có vẻ oke r"), the phone recorded no clear there. Level 026 and 027 have
+  no buttons and did not change. **Left for the owner: feel 024·5 once more, then G14.**
+- **Pencil:** the nine changed cards of board 72 (022·4, 023·1/2/4/5, 024·1/2/3/5) are redrawn in **this** branch's `.pen`; the file on the Batch 05
+  branch still shows the old ones until this branch is merged. Its local renders (`design/review/batch05/`) are current on both.
 - Branch `feat/world-02-batch-06`, started from the tip of `feat/world-02-batch-05` (`7623de9`). **Level 026 and 027 are drafts, built and
-  cleared by the bot (10 / 10).** Full regression 599 tests, 0 fail, 1 skip; `build_batch01.py 1-27 --check` clean.
+  cleared by the bot (10 / 10).** Full regression 605 tests, 0 fail, 1 skip (16:39, after the two fixes); `build_batch01.py 1-27 --check` clean.
 - **Stop here: Level 028 must not be started** (not recorded, not analysed; owner, 2026-12-21).
 - **G14 is open. No merge to `main`.** World 02 is unreleased.
 - Report with the added traps, the choices to review and the checks: [BATCH_06_DESIGN_GATE_REPORT.md](BATCH_06_DESIGN_GATE_REPORT.md).
@@ -26,4 +32,4 @@ two batches is kept apart: this branch adds commits only for Level 026–027.
    again, because World 02 is unreleased.
 4. **Pencil: done (2026-12-21).** Board 73 (`YQdHN`; level frames 026 `D4Cr2`, 027 `xapKZ`) holds the ten cards; board 72 is on the Batch 05 branch.
    A card with a room shown upside down needs the exporter's `R21_FLIP` (first drawn upright by mistake, found by eye, fixed in `pencil_export.py`).
-5. Owner: play by hand with [MANUAL_QA_L021_L027.md](MANUAL_QA_L021_L027.md) (024, 026, 027·4, 027·5 first; their four decisions were made on 2026-12-21), then G14 for Batch 04, 05 and 06.
+5. Owner: play 024·5 again ([MANUAL_QA_L021_L027.md](MANUAL_QA_L021_L027.md) holds the verdicts of the other stages), then G14 for Batch 04, 05 and 06.
