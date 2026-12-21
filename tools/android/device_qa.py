@@ -9,16 +9,18 @@ back, pictures at rest. Only dev.internal.leveldevil2.qa is driven; the main app
   python3 -I tools/android/device_qa.py restart NAME L.S [N]    N restarts by touch: memory, same picture at the start
   python3 -I tools/android/device_qa.py pause NAME L.S          Home for 4 s and back: must be paused, then go on
   python3 -I tools/android/device_qa.py shots NAME A-B          every stage at rest (hidden traps must not show)
-  python3 -I tools/android/device_qa.py film NAME L.S [SEC]     screen recording at rest (Level 027's trembling)
+  python3 -I tools/android/device_qa.py film NAME L.S [N]       N screens in a row at rest (Level 027's trembling)
   python3 -I tools/android/device_qa.py report NAME             tables from the files of the run
 
 Files go to ~/qaplay-runs/NAME/ (local only, never in git). Do not run it while the owner is playing.
 A bot clear shows that a stage can be cleared, not how hard it is.
 """
+import gzip
 import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import threading
@@ -153,13 +155,36 @@ def shots(d, rng):
             shot(d, "rest_%03d-%d" % (lv, st))
 
 
-def film(d, ls, sec=8):
+def film(d, ls, n=40):
+    """n screens in a row (≈ 3 per second; the phone has no screenrecord), kept as one .raw.gz. Prints how far the room
+    stands from its usual place in each, in pixels, and whether the Restart button stood still."""
     open_stage(ls)
     tap(RESTART)
-    far = "/data/local/tmp/ld2_film.mp4"
-    sh("screenrecord --time-limit %d --bit-rate 16000000 %s" % (int(sec), far))
-    adb("pull", far, str(d / ("film_%s.mp4" % ls)))
-    sh("rm -f %s" % far)
+    b = adb("exec-out", "for i in $(seq %d); do screencap; done | gzip -1" % int(n)).stdout
+    need_front()
+    (d / ("film_%s.raw.gz" % ls)).write_bytes(b)
+    raw = gzip.decompress(b)
+    w, h = struct.unpack("<2I", raw[:8])
+    size = 16 + w * h * 4
+    frames = [raw[k + 16:k + size] for k in range(0, len(raw), size)]
+
+    def line(f, pts):
+        return tuple(f[(y * w + x) * 4:(y * w + x) * 4 + 3] for x, y in pts)
+
+    def shift(a, b, m=14):
+        return max(range(-m, m + 1), key=lambda v: (sum(a[k] == b[k + v] for k in range(m, len(a) - m)), -abs(v)))
+
+    # one row and one column through the ground of 027·4 and 027·5, clear of the HUD and of Nib
+    y, x = {"27.4": (235, 1390)}.get(ls, (450, 400))
+    rows = [line(f, [(v, y) for v in range(170, w - 170)]) for f in frames]
+    cols = [line(f, [(x, v) for v in range(90, h - 120)]) for f in frames]
+    huds = [line(f, [(v, RESTART[1]) for v in range(RESTART[0] - 8, RESTART[0] + 9)]) for f in frames]
+    usual = [max(set(q), key=q.count) for q in (rows, cols)]
+    off = [(shift(usual[0], r), shift(usual[1], c)) for r, c in zip(rows, cols)]
+    res = {"stage": ls, "frames": len(frames), "moved": sum(o != (0, 0) for o in off), "offsets_px": [o for o in off if o != (0, 0)],
+           "hud_still": len(set(huds)) == 1}
+    save(d, "film_%s" % ls, res)
+    print("film %s: %s" % (ls, res))
 
 
 def report(d):
@@ -181,7 +206,7 @@ def report(d):
             v = [x[k] for x in s if x[k] is not None]
             if v:
                 print("\n%s: first %.1f, last %.1f, min %.1f, max %.1f (%d samples)" % (k, v[0], v[-1], min(v), max(v), len(v)))
-    for f in sorted(d.glob("restart_*.json")) + sorted(d.glob("pause_*.json")):
+    for f in [g for k in ("restart", "pause", "film") for g in sorted(d.glob(k + "_*.json"))]:
         print("\n%s: %s" % (f.stem, json.dumps({k: v for k, v in json.loads(f.read_text()).items() if k != "stage"})))
     return 1 if bad else 0
 
@@ -223,7 +248,7 @@ def main():
         elif cmd == "shots":
             shots(d, a[2])
         elif cmd == "film":
-            film(d, a[2], a[3] if len(a) > 3 else 8)
+            film(d, a[2], a[3] if len(a) > 3 else 40)
     finally:
         sh("am force-stop %s" % QA_PKG)
         sh("svc power stayon false")

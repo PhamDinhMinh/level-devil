@@ -44,8 +44,8 @@ A report is a `.md` file written directly in the local repository, never an Arti
 - Phase 4.3 Batch 03 (Level 011–015) **closed 2026-12-18**: owner approved G14 and the closeout, `main` `db75614`,
   tag `phase-4.3-complete` ([PHASE_4_3_CLOSEOUT_REPORT.md](docs/PHASE_4_3_CLOSEOUT_REPORT.md)). Level 001–015 frozen.
 - Batch 05 (Level 021–025) on `feat/world-02-batch-05` (from Batch 04 `2253caa`): **all five levels are drafts, bot 25 / 25**
-  (2026-12-21, full regression 580 tests / 0 fail). World 02 unreleased, **G14 open**, no merge to `main`. Owed: OPPO replay of
-  022–025 (phone off adb since its reboot), Pencil boards 72 (refresh) and 022–025 (allowance used up), the owner's hand play
+  (2026-12-21, full regression 580 tests / 0 fail). World 02 unreleased, **G14 open**, no merge to `main`. OPPO round
+  and Pencil board 72 done 2026-12-21 ([BATCH_05_OPPO_QA_REPORT.md](docs/BATCH_05_OPPO_QA_REPORT.md)). Owed: the owner's hand play
   ([HANDOFF_BATCH_05.md](docs/HANDOFF_BATCH_05.md), [BATCH_05_DESIGN_GATE_REPORT.md](docs/BATCH_05_DESIGN_GATE_REPORT.md) §8,
   [BATCH_05_OPPO_CHECKLIST.md](docs/BATCH_05_OPPO_CHECKLIST.md)). L21's cell movement is a rule of 021·1–4 only (owner, 2026-12-20).
 - Batch 06 (Level 026–027 only) continues on `feat/world-02-batch-06`, from the tip of Batch 05. **Level 028 must not be started.**
