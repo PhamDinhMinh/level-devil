@@ -1,0 +1,1596 @@
+{
+ "level": 24,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l024_s01",
+   "solution": [
+    "dir r",
+    "to 236",
+    "dir 0",
+    "grounded",
+    "wait 38",
+    "dir r",
+    "to 486",
+    "dir 0",
+    "wait 8",
+    "dir r",
+    "to 726",
+    "dir 0",
+    "wait 8",
+    "dir r",
+    "to 850",
+    "dir 0",
+    "grounded",
+    "grounded",
+    "wait 45",
+    "dir r",
+    "wait 90",
+    "to 1168",
+    "dir 0",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Right",
+     "route": [
+      "dir r",
+      "wait 400"
+     ],
+     "fires": [
+      "Cap1"
+     ]
+    },
+    {
+     "label": "walk out on the left",
+     "route": [
+      "dir l",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "rise under the first column",
+     "route": [
+      "dir r",
+      "to 292",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Teeth1"
+     ]
+    },
+    {
+     "label": "rise under the third column",
+     "route": [
+      "dir r",
+      "to 236",
+      "dir 0",
+      "grounded",
+      "wait 38",
+      "dir r",
+      "to 486",
+      "dir 0",
+      "wait 8",
+      "dir r",
+      "to 726",
+      "dir 0",
+      "to 780",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Column3",
+      "Teeth3"
+     ]
+    },
+    {
+     "label": "fly past the fourth cap too low",
+     "route": [
+      "dir r",
+      "to 236",
+      "dir 0",
+      "grounded",
+      "wait 38",
+      "dir r",
+      "to 486",
+      "dir 0",
+      "wait 8",
+      "dir r",
+      "to 726",
+      "dir 0",
+      "wait 8",
+      "dir r",
+      "to 850",
+      "dir 0",
+      "grounded",
+      "grounded",
+      "wait 45",
+      "dir r",
+      "to 985",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Pit"
+     ]
+    },
+    {
+     "label": "rest before the door",
+     "route": [
+      "dir r",
+      "to 236",
+      "dir 0",
+      "grounded",
+      "wait 38",
+      "dir r",
+      "to 486",
+      "dir 0",
+      "wait 8",
+      "dir r",
+      "to 726",
+      "dir 0",
+      "wait 8",
+      "dir r",
+      "to 850",
+      "dir 0",
+      "grounded",
+      "grounded",
+      "wait 45",
+      "dir r",
+      "to 1112",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "LastFloor"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R24-1-1: Nib jumps by himself, 210 pt high, once a second",
+     "nodes": [
+      "Rule"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R24-1-2: Left and Right work in the air at full speed; Jump does nothing",
+     "nodes": [
+      "Rule"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R24-1-3: the caps under columns 1–3 turn into teeth when Nib comes near",
+     "nodes": [
+      "Cap1",
+      "Teeth1",
+      "Cap2",
+      "Teeth2",
+      "Cap3",
+      "Teeth3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R24-1-4: the columns are solid",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R24-1-5: the floor before the door opens from left to right as Nib flies over it",
+     "nodes": [
+      "Pit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R24-1-6: the fourth cap looks the same but is a button: hit it with the head and the floor closes",
+     "nodes": [
+      "Cap4",
+      "Pit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R24-1-7: a head bump makes the bounce shorter",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R24-1-8: the left edge is open and deadly",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A24-1-1: the third column comes down one cell with its teeth: less room below it than under the others",
+     "nodes": [
+      "Column3",
+      "Teeth3"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A24-1-2: the floor before the door drops after one landing: the next bounce has to end in the door",
+     "nodes": [
+      "LastFloor"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l024_s02",
+   "solution": [
+    "to 1210",
+    "dir l",
+    "to 280",
+    "dir 0",
+    "wait 20",
+    "to 1072",
+    "dir 0",
+    "wait 70",
+    "grounded",
+    "dir l",
+    "to 950",
+    "dir 0",
+    "grounded",
+    "dir l",
+    "to 470",
+    "dir 0",
+    "wait 130",
+    "to 690",
+    "dir 0",
+    "wait 90",
+    "dir r",
+    "to 836",
+    "to 925",
+    "dir 0",
+    "grounded",
+    "dir l",
+    "to 660",
+    "dir 0",
+    "clear 300"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "leave the third button at once",
+     "route": [
+      "to 1210",
+      "dir l",
+      "to 280",
+      "dir 0",
+      "wait 20",
+      "to 1072",
+      "dir 0",
+      "wait 70",
+      "grounded",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Hole"
+     ]
+    },
+    {
+     "label": "stay under the fifth button",
+     "route": [
+      "to 1210",
+      "dir l",
+      "to 280",
+      "dir 0",
+      "wait 20",
+      "to 1072",
+      "dir 0",
+      "wait 70",
+      "grounded",
+      "dir l",
+      "to 950",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 470",
+      "dir 0",
+      "wait 130",
+      "to 690",
+      "dir 0",
+      "wait 90",
+      "dir r",
+      "to 836",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "FloorM"
+     ]
+    },
+    {
+     "label": "rest on the right post",
+     "route": [
+      "to 1210",
+      "dir l",
+      "to 280",
+      "dir 0",
+      "wait 20",
+      "to 1072",
+      "dir 0",
+      "wait 70",
+      "grounded",
+      "dir l",
+      "to 950",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 470",
+      "dir 0",
+      "wait 130",
+      "to 690",
+      "dir 0",
+      "wait 90",
+      "dir r",
+      "to 836",
+      "to 925",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "PostB"
+     ]
+    },
+    {
+     "label": "steer past the right post",
+     "route": [
+      "to 1210",
+      "dir l",
+      "to 280",
+      "dir 0",
+      "wait 20",
+      "to 1072",
+      "dir 0",
+      "wait 70",
+      "grounded",
+      "dir l",
+      "to 950",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 470",
+      "dir 0",
+      "wait 130",
+      "to 690",
+      "dir 0",
+      "wait 90",
+      "dir r",
+      "to 836",
+      "wait 120"
+     ],
+     "fires": [
+      "FloorR"
+     ]
+    },
+    {
+     "label": "leave the post too late",
+     "route": [
+      "to 1210",
+      "dir l",
+      "to 280",
+      "dir 0",
+      "wait 20",
+      "to 1072",
+      "dir 0",
+      "wait 70",
+      "grounded",
+      "dir l",
+      "to 950",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 470",
+      "dir 0",
+      "wait 130",
+      "to 690",
+      "dir 0",
+      "wait 90",
+      "dir r",
+      "to 836",
+      "to 925",
+      "dir 0",
+      "grounded",
+      "wait 40",
+      "dir l",
+      "to 660",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "PostB"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R24-2-1: Nib bounces by himself; the height depends only on the number of buttons pressed",
+     "nodes": [
+      "Rule"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R24-2-2: the Jump button does nothing",
+     "nodes": [
+      "Rule"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R24-2-3: five ceiling buttons, each makes the next bounce higher",
+     "nodes": [
+      "Button1",
+      "Button2",
+      "Button3",
+      "Button4",
+      "Button5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R24-2-4: their order is forced by the height",
+     "nodes": [
+      "Button1",
+      "Button2",
+      "Button3",
+      "Button4",
+      "Button5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R24-2-5: the fifth button drops the whole floor but two posts",
+     "nodes": [
+      "FloorL",
+      "FloorM",
+      "Hole",
+      "FloorR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R24-2-6: the pit kills",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R24-2-7: ceilings and walls only block",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R24-2-8: the door hangs in a shaft; Nib has to rise into it",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A24-2-1: on the way back from the third button a piece of the floor falls just where the bounce wants to land",
+     "nodes": [
+      "Hole"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A24-2-2: the right post sinks after one landing: no bounce to spare on it",
+     "nodes": [
+      "PostB"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l024_s03",
+   "solution": [
+    "wait 20",
+    "to 1130",
+    "dir 0",
+    "wait 100",
+    "dir l",
+    "to 990",
+    "dir 0",
+    "wait 80",
+    "dir l",
+    "to 846",
+    "dir 0",
+    "wait 60",
+    "dir l",
+    "to 700",
+    "dir 0",
+    "wait 40",
+    "dir r",
+    "to 736",
+    "dir 0",
+    "wait 60",
+    "dir l",
+    "to 560",
+    "dir 0",
+    "wait 60",
+    "dir l",
+    "to 430",
+    "dir 0",
+    "wait 40",
+    "dir r",
+    "to 780",
+    "wait 1",
+    "dir l",
+    "to 540",
+    "dir 0",
+    "wait 30",
+    "dir l",
+    "to 82",
+    "dir 0",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Right at the spawn",
+     "route": [
+      "dir r",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "hold Left",
+     "route": [
+      "dir l",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "miss the second button",
+     "route": [
+      "wait 20",
+      "to 1130",
+      "dir 0",
+      "wait 100",
+      "wait 47",
+      "dir l",
+      "to 860",
+      "dir 0",
+      "wait 80",
+      "dir l",
+      "to 730",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": []
+    },
+    {
+     "label": "go on without looking at the fourth button",
+     "route": [
+      "wait 20",
+      "to 1130",
+      "dir 0",
+      "wait 100",
+      "dir l",
+      "to 990",
+      "dir 0",
+      "wait 80",
+      "dir l",
+      "to 846",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "to 700",
+      "dir 0",
+      "wait 40",
+      "wait 30",
+      "dir l",
+      "to 600",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "Button4"
+     ]
+    },
+    {
+     "label": "stand still after the sixth button",
+     "route": [
+      "wait 20",
+      "to 1130",
+      "dir 0",
+      "wait 100",
+      "dir l",
+      "to 990",
+      "dir 0",
+      "wait 80",
+      "dir l",
+      "to 846",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "to 700",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "to 736",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "to 560",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "to 430",
+      "dir 0",
+      "wait 40",
+      "wait 300"
+     ],
+     "fires": [
+      "Button6",
+      "SpikeL"
+     ]
+    },
+    {
+     "label": "run to the door after the sixth button",
+     "route": [
+      "wait 20",
+      "to 1130",
+      "dir 0",
+      "wait 100",
+      "dir l",
+      "to 990",
+      "dir 0",
+      "wait 80",
+      "dir l",
+      "to 846",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "to 700",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "to 736",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "to 560",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "to 430",
+      "dir 0",
+      "wait 40",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Button6",
+      "SpikeL"
+     ]
+    },
+    {
+     "label": "run back without looking at the floor",
+     "route": [
+      "wait 20",
+      "to 1130",
+      "dir 0",
+      "wait 100",
+      "dir l",
+      "to 990",
+      "dir 0",
+      "wait 80",
+      "dir l",
+      "to 846",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "to 700",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "to 736",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "to 560",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "to 430",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "to 780",
+      "wait 1",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Hole"
+     ]
+    },
+    {
+     "label": "wait after the new button",
+     "route": [
+      "wait 20",
+      "to 1130",
+      "dir 0",
+      "wait 100",
+      "dir l",
+      "to 990",
+      "dir 0",
+      "wait 80",
+      "dir l",
+      "to 846",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "to 700",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "to 736",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "to 560",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "to 430",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "to 780",
+      "wait 1",
+      "dir l",
+      "to 640",
+      "dir 0",
+      "wait 700"
+     ],
+     "fires": [
+      "Pressed"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R24-3-1: Nib bounces by himself, first 470 pt high",
+     "nodes": [
+      "Rule"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R24-3-2: the Jump button does nothing, not even while he walks",
+     "nodes": [
+      "Rule"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R24-3-3: floor buttons 1–5 make the next bounce one cell lower",
+     "nodes": [
+      "Button1",
+      "Button2",
+      "Button3",
+      "Button4",
+      "Button5",
+      "Pressed4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R24-3-4: button 6 ends the bounce and clears all buttons",
+     "nodes": [
+      "Button6",
+      "Button7"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R24-3-5: a spike grows beside the door, waits, then runs right at 300",
+     "nodes": [
+      "SpikeL"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R24-3-6: a second one comes in from the right edge",
+     "nodes": [
+      "SpikeR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R24-3-7: a new button comes up 1.1 s later",
+     "nodes": [
+      "ButtonN"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R24-3-8: it takes both spikes away",
+     "nodes": [
+      "ButtonN",
+      "Pressed",
+      "SpikeL",
+      "SpikeR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "R24-3-9: the bounce comes back and grows without end",
+     "nodes": [
+      "Rule",
+      "Pressed"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R10",
+     "reference": "R24-3-10: the right edge beside the spawn is open and deadly",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R11",
+     "reference": "R24-3-11: the stair of teeth kills",
+     "nodes": [
+      "Stair1",
+      "Stair2",
+      "Stair3",
+      "Stair4",
+      "Stair5",
+      "Stair6",
+      "Stair7",
+      "Stair8"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R12",
+     "reference": "R24-3-12: the door takes him from the air",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A24-3-1: the fourth button slips one cell to the right as Nib comes down on it",
+     "nodes": [
+      "Button4",
+      "Pressed4"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A24-3-2: two cells of floor drop on the way to the door: the growing bounce has to carry him over, and he may not wait long",
+     "nodes": [
+      "Hole"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l024_s04",
+   "solution": [
+    "wait 36",
+    "dir l",
+    "to 446",
+    "dir 0",
+    "wait 4",
+    "grounded",
+    "dir r",
+    "to 910",
+    "dir l",
+    "to 356",
+    "dir 0",
+    "wait 150",
+    "grounded",
+    "dir r",
+    "to 414",
+    "dir 0",
+    "wait 74",
+    "dir r",
+    "to 524",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 552",
+    "dir 0",
+    "wait 44",
+    "dir r",
+    "to 642",
+    "dir 0",
+    "clear 200"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "stay on the fifth row",
+     "route": [
+      "wait 36",
+      "dir l",
+      "to 446",
+      "dir 0",
+      "wait 4",
+      "grounded",
+      "dir r",
+      "to 910",
+      "dir 0",
+      "wait 900"
+     ],
+     "fires": [
+      "Ceiling"
+     ]
+    },
+    {
+     "label": "stay on the seventh row",
+     "route": [
+      "wait 36",
+      "dir l",
+      "to 446",
+      "dir 0",
+      "wait 4",
+      "grounded",
+      "dir r",
+      "to 910",
+      "dir l",
+      "to 440",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "to 356",
+      "dir r",
+      "to 700",
+      "dir 0",
+      "wait 700"
+     ],
+     "fires": [
+      "Ceiling",
+      "Row7"
+     ]
+    },
+    {
+     "label": "walk on over the last row",
+     "route": [
+      "wait 36",
+      "dir l",
+      "to 446",
+      "dir 0",
+      "wait 4",
+      "grounded",
+      "dir r",
+      "to 910",
+      "dir l",
+      "to 356",
+      "dir 0",
+      "wait 150",
+      "grounded",
+      "dir r",
+      "to 414",
+      "dir 0",
+      "wait 30",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "Row8End"
+     ]
+    },
+    {
+     "label": "press Jump at the gap",
+     "route": [
+      "wait 36",
+      "dir l",
+      "to 446",
+      "dir 0",
+      "wait 4",
+      "grounded",
+      "dir r",
+      "to 910",
+      "dir l",
+      "to 356",
+      "dir 0",
+      "wait 150",
+      "grounded",
+      "dir r",
+      "to 414",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "jump 20",
+      "wait 120"
+     ],
+     "fires": [
+      "Row8End"
+     ]
+    },
+    {
+     "label": "wait on the last row",
+     "route": [
+      "wait 36",
+      "dir l",
+      "to 446",
+      "dir 0",
+      "wait 4",
+      "grounded",
+      "dir r",
+      "to 910",
+      "dir l",
+      "to 356",
+      "dir 0",
+      "wait 150",
+      "grounded",
+      "dir r",
+      "to 414",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Row8End"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R24-4-1: Nib walks, and jumps by himself every 1.25 s",
+     "nodes": [
+      "Rule"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R24-4-2: a tick in the air is lost",
+     "nodes": [
+      "Rule"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R24-4-3: the Jump button does nothing",
+     "nodes": [
+      "Rule"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R24-4-4: the first landing on the third row sends a ceiling of teeth down the shaft at 24 pt/s",
+     "nodes": [
+      "Ceiling"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R24-4-5: the seventh row slides one cell 1.8 s after he lands on it: its gap changes sides",
+     "nodes": [
+      "Row7"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R24-4-6: the dashed rows are one-way",
+     "nodes": [
+      "Row1a",
+      "Row1b",
+      "Row1c",
+      "Row2a",
+      "Row2b",
+      "Row3",
+      "Row4a",
+      "Row4b",
+      "Row4c",
+      "Row4d",
+      "Row4e",
+      "Row4f",
+      "Row4g",
+      "Row5",
+      "Row6a",
+      "Row6b",
+      "Row6c",
+      "Row6d",
+      "Row8a",
+      "Row8b",
+      "Row8c"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R24-4-7: the gaps of the last row kill",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R24-4-8: the door on its post, one cell below the last row",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A24-4-1: from the seventh row on the ceiling comes down faster (42 pt/s)",
+     "nodes": [
+      "Ceiling"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A24-4-2: the left end of the last row holds for 3.4 s only: two ticks, then it is gone",
+     "nodes": [
+      "Row8End"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l024_s05",
+   "solution": [
+    "to 176",
+    "dir 0",
+    "jump 4",
+    "wait 13",
+    "dir r",
+    "to 282",
+    "dir 0",
+    "grounded",
+    "jump 4",
+    "dir r",
+    "to 400",
+    "wait 10",
+    "to 446",
+    "dir 0",
+    "grounded",
+    "jump 4",
+    "wait 60",
+    "grounded",
+    "jump 4",
+    "wait 14",
+    "dir r",
+    "to 540",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 566",
+    "dir 0",
+    "wait 112",
+    "dir r",
+    "to 740",
+    "dir 0",
+    "jump 4",
+    "dir r",
+    "wait 20",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 888",
+    "dir 0",
+    "jump 4",
+    "dir r",
+    "wait 25",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 1012",
+    "dir 0",
+    "jump 4",
+    "dir r",
+    "to 1168",
+    "dir 0",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "jump at the start",
+     "route": [
+      "jump 4",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "walk on",
+     "route": [
+      "dir r",
+      "wait 120"
+     ],
+     "fires": []
+    },
+    {
+     "label": "jump on the run",
+     "route": [
+      "to 180",
+      "jump 4",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "rest on the second floor",
+     "route": [
+      "to 176",
+      "dir 0",
+      "jump 4",
+      "wait 13",
+      "dir r",
+      "to 282",
+      "dir 0",
+      "grounded",
+      "wait 200"
+     ],
+     "fires": [
+      "Second"
+     ]
+    },
+    {
+     "label": "steer right at once from the third floor",
+     "route": [
+      "to 176",
+      "dir 0",
+      "jump 4",
+      "wait 13",
+      "dir r",
+      "to 282",
+      "dir 0",
+      "grounded",
+      "jump 4",
+      "dir r",
+      "to 400",
+      "wait 10",
+      "to 446",
+      "dir 0",
+      "grounded",
+      "jump 4",
+      "dir r",
+      "wait 60"
+     ],
+     "fires": [
+      "Slider"
+     ]
+    },
+    {
+     "label": "jump over the hole, under the ghost",
+     "route": [
+      "to 176",
+      "dir 0",
+      "jump 4",
+      "wait 13",
+      "dir r",
+      "to 282",
+      "dir 0",
+      "grounded",
+      "jump 4",
+      "dir r",
+      "to 400",
+      "wait 10",
+      "to 446",
+      "dir 0",
+      "grounded",
+      "jump 4",
+      "wait 60",
+      "grounded",
+      "jump 4",
+      "wait 14",
+      "dir r",
+      "to 540",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 580",
+      "dir 0",
+      "jump 4",
+      "dir r",
+      "wait 60"
+     ],
+     "fires": [
+      "Hole"
+     ]
+    },
+    {
+     "label": "walk on over the long floor",
+     "route": [
+      "to 176",
+      "dir 0",
+      "jump 4",
+      "wait 13",
+      "dir r",
+      "to 282",
+      "dir 0",
+      "grounded",
+      "jump 4",
+      "dir r",
+      "to 400",
+      "wait 10",
+      "to 446",
+      "dir 0",
+      "grounded",
+      "jump 4",
+      "wait 60",
+      "grounded",
+      "jump 4",
+      "wait 14",
+      "dir r",
+      "to 540",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Hole"
+     ]
+    },
+    {
+     "label": "land on all of the sixth floor",
+     "route": [
+      "to 176",
+      "dir 0",
+      "jump 4",
+      "wait 13",
+      "dir r",
+      "to 282",
+      "dir 0",
+      "grounded",
+      "jump 4",
+      "dir r",
+      "to 400",
+      "wait 10",
+      "to 446",
+      "dir 0",
+      "grounded",
+      "jump 4",
+      "wait 60",
+      "grounded",
+      "jump 4",
+      "wait 14",
+      "dir r",
+      "to 540",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 566",
+      "dir 0",
+      "wait 112",
+      "dir r",
+      "to 740",
+      "dir 0",
+      "jump 4",
+      "dir r",
+      "wait 20",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 888",
+      "dir 0",
+      "jump 4",
+      "dir r",
+      "wait 12",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "Shrink"
+     ]
+    },
+    {
+     "label": "come down short of the door",
+     "route": [
+      "to 176",
+      "dir 0",
+      "jump 4",
+      "wait 13",
+      "dir r",
+      "to 282",
+      "dir 0",
+      "grounded",
+      "jump 4",
+      "dir r",
+      "to 400",
+      "wait 10",
+      "to 446",
+      "dir 0",
+      "grounded",
+      "jump 4",
+      "wait 60",
+      "grounded",
+      "jump 4",
+      "wait 14",
+      "dir r",
+      "to 540",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 566",
+      "dir 0",
+      "wait 112",
+      "dir r",
+      "to 740",
+      "dir 0",
+      "jump 4",
+      "dir r",
+      "wait 20",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 888",
+      "dir 0",
+      "jump 4",
+      "dir r",
+      "wait 25",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 1012",
+      "dir 0",
+      "jump 4",
+      "dir r",
+      "to 1120",
+      "dir 0",
+      "wait 100"
+     ],
+     "fires": [
+      "DoorTeeth"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R24-5-1: Jump works again, but there is only one huge jump",
+     "nodes": [
+      "Rule"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R24-5-2: out of the top of the screen = death",
+     "nodes": [
+      "@stage.kill_top_y"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R24-5-3: a jump from the third floor makes the small block slide in over it: it saves him, and opens the sky beside it",
+     "nodes": [
+      "Slider"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R24-5-4: the block over the long floor is a ghost",
+     "nodes": [
+      "Ghost"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R24-5-5: the long floor opens under the ghost for 1.8 s, once",
+     "nodes": [
+      "Hole"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R24-5-6: the sixth floor shrinks to one cell while he flies to it",
+     "nodes": [
+      "Shrink"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R24-5-7: the gaps kill",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R24-5-8: the blocks only stop his head",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "R24-5-9: the door takes him from the air",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A24-5-1: the second floor drops half a second after the landing: no time to think there",
+     "nodes": [
+      "Second"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A24-5-2: teeth come up at the near end of the last floor during the last jump: only the door itself is safe",
+     "nodes": [
+      "DoorTeeth"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

@@ -19,8 +19,8 @@ method: [BATCH_05_RESEARCH_REPORT.md](BATCH_05_RESEARCH_REPORT.md).
 | 021 | S1 Claude (bot); S2–S5 **owner**, recorded passively | S1 6, S2 2 (+7 bot), S3 10, S4 2, S5 2 | `l21s1_*`, `b05_owner_c01–c02` | [batch05_l21_measured.md](research/batch05_l21_measured.md) | **draft, 5 / 5** | `PuppetBlocks` + small options | suites 18, 19, 27, 34 |
 | 022 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 10, S2 7 (+1 restart), S3 5, S4 6, S5 5 | `b05_l22_c01–c03` | [batch05_l22_measured.md](research/batch05_l22_measured.md) | **draft, 5 / 5** | `Shells` (bombs) | suites 18, 19, 21, 22, 27, 35 |
 | 023 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 7, S2 6, S3 3, S4 5, S5 0 | `b05_l23_c01–c02` | [batch05_l23_measured.md](research/batch05_l23_measured.md) | **draft, 5 / 5** | `Shells` (bullets, homing missiles), `LaunchPad`, cannon and dashed-line looks | suites 18, 19, 21, 22, 27, 35 |
-| 024 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 7, S2 1, S3 7, S4 4, S5 17 | `b05_l23_c03–c05` | [batch05_l24_measured.md](research/batch05_l24_measured.md) | – | – | – |
-| 025 | S1–S5 **owner**, recorded passively (2026-12-20) | see the notes | see the notes | [batch05_l25_measured.md](research/batch05_l25_measured.md) | – | – | – |
+| 024 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 7, S2 1, S3 7, S4 4, S5 17 | `b05_l23_c03–c05` | [batch05_l24_measured.md](research/batch05_l24_measured.md) | **draft, 5 / 5** | `ControlRule.auto_jump` (Nib jumps by himself) + small options | suites 18, 19, 21, 22, 27, 35 |
+| 025 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 3, S2 3, S3 10, S4 1, S5 9 | `b05_l23_c06–c07` | [batch05_l25_measured.md](research/batch05_l25_measured.md) | – | – | – |
 
 Captures stay in `~/qaplay-runs/batch05/` (local only, never in git or a cloud drive). Chunks `b05_owner_c03…c06`
 recorded the owner playing **our own game** after L21: not research material.
@@ -33,6 +33,7 @@ recorded the owner playing **our own game** after L21: not research material.
 | 021 | The Room Moves | reference L21 | Rooms that change as you move: invisible steps, tunnels that open and close, and a door that runs. |
 | 022 | Bombs Away | reference L22 | Bombs fall, and the safe place means something else in every room. |
 | 023 | Line of Fire | reference L23 | A cannon fires flat bullets, and what sets it off changes in every room. |
+| 024 | Out of Your Hands | reference L24 | Nib jumps by himself. You only choose where he comes down. |
 
 | Stage | Name | Tier | Par (s) | Deaths exp. | Bot clear (s) | Narrowest window (f) | R | A | Wrong routes |
 |---|---|---|---|---|---|---|---|---|---|
@@ -51,6 +52,11 @@ recorded the owner playing **our own game** after L21: not research material.
 | 023·3 | Wrong Way Round | D5 | 22.0 | 5–14 | 17.62 | – | 10 | 2 | 7 |
 | 023·4 | The Decoy | D6 | 20.0 | 6–18 | 10.60 | 11 | 9 | 2 | 5 |
 | 023·5 | Three Buttons Up | D6 | 36.0 | 3–12 | 9.22 | 11 | 11 | 2 | 4 |
+| 024·1 | Heads Down | D5 | 16.0 | 6–16 | 7.32 | – | 8 | 2 | 6 |
+| 024·2 | Five Higher | D5 | 32.0 | 4–14 | 21.93 | – | 8 | 2 | 5 |
+| 024·3 | Lower, Lower | D6 | 26.0 | 6–18 | 16.98 | – | 12 | 2 | 8 |
+| 024·4 | Every Second and a Quarter | D6 | 30.0 | 5–16 | 11.98 | – | 8 | 2 | 5 |
+| 024·5 | Twelve Cells | D6 | 30.0 | 10–24 | 11.20 | 12 | 9 | 2 | 9 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
@@ -317,6 +323,96 @@ Why harder: The owner cleared the reference's room at the first try with one mis
 | R11 | R23-5-11: the door stands free in the air on its block | Exit | RETAINED |
 | A1 | A23-5-1: button 2 fires a second missile | Missile2 | ADDED |
 | A2 | A23-5-2: button 3 makes every missile a third faster, for the climb to the door | Pressed3, Missile, Missile2 | ADDED |
+
+#### 024·1 · Heads Down
+
+Why harder: In the reference every column asks for the same thing and the closed floor is safe; ours changes the third column and lets the closed floor hold only once.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R24-1-1: Nib jumps by himself, 210 pt high, once a second | Rule | RETAINED |
+| R2 | R24-1-2: Left and Right work in the air at full speed; Jump does nothing | Rule | RETAINED |
+| R3 | R24-1-3: the caps under columns 1–3 turn into teeth when Nib comes near | Cap1, Teeth1, Cap2, Teeth2, Cap3, Teeth3 | RETAINED |
+| R4 | R24-1-4: the columns are solid | @terrain | RETAINED |
+| R5 | R24-1-5: the floor before the door opens from left to right as Nib flies over it | Pit | RETAINED |
+| R6 | R24-1-6: the fourth cap looks the same but is a button: hit it with the head and the floor closes | Cap4, Pit | RETAINED |
+| R7 | R24-1-7: a head bump makes the bounce shorter | @terrain | RETAINED |
+| R8 | R24-1-8: the left edge is open and deadly | @stage.open_sides | RETAINED |
+| A1 | A24-1-1: the third column comes down one cell with its teeth: less room below it than under the others | Column3, Teeth3 | ADDED |
+| A2 | A24-1-2: the floor before the door drops after one landing: the next bounce has to end in the door | LastFloor | ADDED |
+
+#### 024·2 · Five Higher
+
+Why harder: The reference takes the floor away once, at the end; ours also takes the landing place of the third height and gives the right post only once.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R24-2-1: Nib bounces by himself; the height depends only on the number of buttons pressed | Rule | RETAINED |
+| R2 | R24-2-2: the Jump button does nothing | Rule | RETAINED |
+| R3 | R24-2-3: five ceiling buttons, each makes the next bounce higher | Button1, Button2, Button3, Button4, Button5 | RETAINED |
+| R4 | R24-2-4: their order is forced by the height | Button1, Button2, Button3, Button4, Button5 | RETAINED |
+| R5 | R24-2-5: the fifth button drops the whole floor but two posts | FloorL, FloorM, Hole, FloorR | RETAINED |
+| R6 | R24-2-6: the pit kills | @terrain | RETAINED |
+| R7 | R24-2-7: ceilings and walls only block | @terrain | RETAINED |
+| R8 | R24-2-8: the door hangs in a shaft; Nib has to rise into it | Exit | RETAINED |
+| A1 | A24-2-1: on the way back from the third button a piece of the floor falls just where the bounce wants to land | Hole | ADDED |
+| A2 | A24-2-2: the right post sinks after one landing: no bounce to spare on it | PostB | ADDED |
+
+#### 024·3 · Lower, Lower
+
+Why harder: In the reference every button is where it looks and the way back is one held button; ours moves one button and opens the floor under the way back while the bounce grows.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R24-3-1: Nib bounces by himself, first 470 pt high | Rule | RETAINED |
+| R2 | R24-3-2: the Jump button does nothing, not even while he walks | Rule | RETAINED |
+| R3 | R24-3-3: floor buttons 1–5 make the next bounce one cell lower | Button1, Button2, Button3, Button4, Button5, Pressed4 | RETAINED |
+| R4 | R24-3-4: button 6 ends the bounce and clears all buttons | Button6, Button7 | RETAINED |
+| R5 | R24-3-5: a spike grows beside the door, waits, then runs right at 300 | SpikeL | RETAINED |
+| R6 | R24-3-6: a second one comes in from the right edge | SpikeR | RETAINED |
+| R7 | R24-3-7: a new button comes up 1.1 s later | ButtonN | RETAINED |
+| R8 | R24-3-8: it takes both spikes away | ButtonN, Pressed, SpikeL, SpikeR | RETAINED |
+| R9 | R24-3-9: the bounce comes back and grows without end | Rule, Pressed | RETAINED |
+| R10 | R24-3-10: the right edge beside the spawn is open and deadly | @stage.open_sides | RETAINED |
+| R11 | R24-3-11: the stair of teeth kills | Stair1, Stair2, Stair3, Stair4, Stair5, Stair6, Stair7, Stair8 | RETAINED |
+| R12 | R24-3-12: the door takes him from the air | Exit | RETAINED |
+| A1 | A24-3-1: the fourth button slips one cell to the right as Nib comes down on it | Button4, Pressed4 | ADDED |
+| A2 | A24-3-2: two cells of floor drop on the way to the door: the growing bounce has to carry him over, and he may not wait long | Hole | ADDED |
+
+#### 024·4 · Every Second and a Quarter
+
+Why harder: The owner cleared the reference with four seconds to spare and could wait on the last row; ours has a faster ceiling at the end and a last row that does not wait.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R24-4-1: Nib walks, and jumps by himself every 1.25 s | Rule | RETAINED |
+| R2 | R24-4-2: a tick in the air is lost | Rule | RETAINED |
+| R3 | R24-4-3: the Jump button does nothing | Rule | RETAINED |
+| R4 | R24-4-4: the first landing on the third row sends a ceiling of teeth down the shaft at 24 pt/s | Ceiling | RETAINED |
+| R5 | R24-4-5: the seventh row slides one cell 1.8 s after he lands on it: its gap changes sides | Row7 | RETAINED |
+| R6 | R24-4-6: the dashed rows are one-way | Row1a, Row1b, Row1c, Row2a, Row2b, Row3, Row4a, Row4b, Row4c, Row4d, Row4e, Row4f, Row4g, Row5, Row6a, Row6b, Row6c, Row6d, Row8a, Row8b, Row8c | RETAINED |
+| R7 | R24-4-7: the gaps of the last row kill | @terrain | RETAINED |
+| R8 | R24-4-8: the door on its post, one cell below the last row | Exit | RETAINED |
+| A1 | A24-4-1: from the seventh row on the ceiling comes down faster (42 pt/s) | Ceiling | ADDED |
+| A2 | A24-4-2: the left end of the last row holds for 3.4 s only: two ticks, then it is gone | Row8End | ADDED |
+
+#### 024·5 · Twelve Cells
+
+Why harder: This was the hardest room of the reference (17 deaths) and it leaves time to think on every floor; ours takes that time away once and makes the last landing exact.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R24-5-1: Jump works again, but there is only one huge jump | Rule | RETAINED |
+| R2 | R24-5-2: out of the top of the screen = death | @stage.kill_top_y | RETAINED |
+| R3 | R24-5-3: a jump from the third floor makes the small block slide in over it: it saves him, and opens the sky beside it | Slider | RETAINED |
+| R4 | R24-5-4: the block over the long floor is a ghost | Ghost | RETAINED |
+| R5 | R24-5-5: the long floor opens under the ghost for 1.8 s, once | Hole | RETAINED |
+| R6 | R24-5-6: the sixth floor shrinks to one cell while he flies to it | Shrink | RETAINED |
+| R7 | R24-5-7: the gaps kill | @terrain | RETAINED |
+| R8 | R24-5-8: the blocks only stop his head | @terrain | RETAINED |
+| R9 | R24-5-9: the door takes him from the air | Exit | RETAINED |
+| A1 | A24-5-1: the second floor drops half a second after the landing: no time to think there | Second | ADDED |
+| A2 | A24-5-2: teeth come up at the near end of the last floor during the last jump: only the door itself is safe | DoorTeeth | ADDED |
 <!-- generated:end mapping -->
 
 ## Solutions and wrong routes
@@ -515,16 +611,84 @@ Solution: `dir l · to 412 · jump 16 · to 283 · dir r · to 316 · jump 16 ·
 | rest after the second button | Button2, Missile |
 | rest after the third button | Pressed3, Missile |
 | walk off the floor | – |
+
+#### 024·1 · Heads Down
+
+Solution: `dir r · to 236 · dir 0 · grounded · wait 38 · dir r · to 486 · dir 0 · wait 8 · dir r · to 726 · dir 0 · wait 8 · dir r · to 850 · dir 0 · grounded · grounded · wait 45 · dir r · wait 90 · to 1168 · dir 0 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| hold Right | Cap1 |
+| walk out on the left | – |
+| rise under the first column | Teeth1 |
+| rise under the third column | Column3, Teeth3 |
+| fly past the fourth cap too low | Pit |
+| rest before the door | LastFloor |
+
+#### 024·2 · Five Higher
+
+Solution: `to 1210 · dir l · to 280 · dir 0 · wait 20 · to 1072 · dir 0 · wait 70 · grounded · dir l · to 950 · dir 0 · grounded · dir l · to 470 · dir 0 · wait 130 · to 690 · dir 0 · wait 90 · dir r · to 836 · to 925 · dir 0 · grounded · dir l · to 660 · dir 0 · clear 300`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| leave the third button at once | Hole |
+| stay under the fifth button | FloorM |
+| rest on the right post | PostB |
+| steer past the right post | FloorR |
+| leave the post too late | PostB |
+
+#### 024·3 · Lower, Lower
+
+Solution: `wait 20 · to 1130 · dir 0 · wait 100 · dir l · to 990 · dir 0 · wait 80 · dir l · to 846 · dir 0 · wait 60 · dir l · to 700 · dir 0 · wait 40 · dir r · to 736 · dir 0 · wait 60 · dir l · to 560 · dir 0 · wait 60 · dir l · to 430 · dir 0 · wait 40 · dir r · to 780 · wait 1 · dir l · to 540 · dir 0 · wait 30 · dir l · to 82 · dir 0 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| hold Right at the spawn | – |
+| hold Left | – |
+| miss the second button | – |
+| go on without looking at the fourth button | Button4 |
+| stand still after the sixth button | Button6, SpikeL |
+| run to the door after the sixth button | Button6, SpikeL |
+| run back without looking at the floor | Hole |
+| wait after the new button | Pressed |
+
+#### 024·4 · Every Second and a Quarter
+
+Solution: `wait 36 · dir l · to 446 · dir 0 · wait 4 · grounded · dir r · to 910 · dir l · to 356 · dir 0 · wait 150 · grounded · dir r · to 414 · dir 0 · wait 74 · dir r · to 524 · dir 0 · grounded · dir r · to 552 · dir 0 · wait 44 · dir r · to 642 · dir 0 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| stay on the fifth row | Ceiling |
+| stay on the seventh row | Ceiling, Row7 |
+| walk on over the last row | Row8End |
+| press Jump at the gap | Row8End |
+| wait on the last row | Row8End |
+
+#### 024·5 · Twelve Cells
+
+Solution: `to 176 · dir 0 · jump 4 · wait 13 · dir r · to 282 · dir 0 · grounded · jump 4 · dir r · to 400 · wait 10 · to 446 · dir 0 · grounded · jump 4 · wait 60 · grounded · jump 4 · wait 14 · dir r · to 540 · dir 0 · grounded · dir r · to 566 · dir 0 · wait 112 · dir r · to 740 · dir 0 · jump 4 · dir r · wait 20 · dir 0 · grounded · dir r · to 888 · dir 0 · jump 4 · dir r · wait 25 · dir 0 · grounded · dir r · to 1012 · dir 0 · jump 4 · dir r · to 1168 · dir 0 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| jump at the start | – |
+| walk on | – |
+| jump on the run | – |
+| rest on the second floor | Second |
+| steer right at once from the third floor | Slider |
+| jump over the hole, under the ghost | Hole |
+| walk on over the long floor | Hole |
+| land on all of the sixth floor | Shrink |
+| come down short of the door | DoorTeeth |
 <!-- generated:end routes -->
 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-21T11:40:52 · Godot 4.7.2-stable (official) · 566 tests · 18033 checks · 0 failed · 1 skipped · 194.7 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-21T12:01:23 · Godot 4.7.2-stable (official) · 572 tests · 18501 checks · 0 failed · 1 skipped · 90.2 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 
-Validator: 0 errors · 0 warnings · 4 info (report-only)
+Validator: 0 errors · 0 warnings · 5 info (report-only)
 
 | Stage | Code | Severity | Message |
 |---|---|---|---|
@@ -532,6 +696,7 @@ Validator: 0 errors · 0 warnings · 4 info (report-only)
 | l022_s02 | EXIT_UNREACHABLE | info | no static jump path to exit (78.0, 192.0); dynamic: bot-verified (PairA, BombB, StepB, PairC, BetweenC, BombD, StepD, DoorBomb: suite 19 plays the solution) |
 | l023_s04 | EXIT_UNREACHABLE | info | no static jump path to exit (168.0, 144.0); dynamic: bot-verified (Missile, Springs: suite 19 plays the solution) |
 | l023_s05 | EXIT_UNREACHABLE | info | no static jump path to exit (648.0, 144.0); dynamic: bot-verified (Missile, Missile2, Springs: suite 19 plays the solution) |
+| l024_s02 | EXIT_UNREACHABLE | info | no static jump path to exit (648.0, 112.0); dynamic: bot-verified (Rule: suite 19 plays the solution) |
 <!-- generated:end evidence -->
 
 ## Feasibility probes (report only)
@@ -542,7 +707,7 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 | Stage | Probes | Pause: cleared / died / stuck | Run: died / blocked / cleared | Findings |
 |---|---|---|---|---|
 
-Not probed yet: 021, 022, 023
+Not probed yet: 021, 022, 023, 024
 <!-- generated:end feasibility -->
 
 ## Decisions (hand-written)

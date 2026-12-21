@@ -205,7 +205,7 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 			_add(n, sid, "EXIT_UNDER_HUD", ERROR, "the HUD covers the exit door at %s" % e)
 		if not world.has_point(e - Vector2(0, 1)):
 			_add(n, sid, "EXIT_OUT_OF_BOUNDS", ERROR, "exit %s outside the world" % e)
-		elif not g.supported(e):
+		elif not g.supported(e) and not e in g.air_exits:
 			_add(n, sid, "EXIT_NO_GROUND", ERROR, "exit %s is not standing on a surface" % e)
 		elif g.blocked(e, Vector2(18, 33), true):
 			_add(n, sid, "EXIT_BLOCKED", ERROR, "exit %s is inside a solid" % e)

@@ -15,6 +15,7 @@ var spring_launch := {}               ## Spring rect → its own launch speed (S
 var hazards: Array[Rect2] = []        ## Always-live hazards (static Spikes).
 var warps: Array = []                  ## [tile Rect2, exit feet Vector2] of every teleport tile position.
 var exits: Array[Vector2] = []        ## Door feet points the player must reach (final anchors).
+var air_exits: Array[Vector2] = []    ## Those of `exits` that take Nib from the air (ExitDoor.enter_airborne): they may hang.
 var puppet_exits: Array[Vector2] = []  ## PuppetDoor feet (the door comes to Nib; no route check).
 var traps: Array[TrapBase] = []
 var triggers: Array[Rect2] = []
@@ -100,6 +101,8 @@ func _walk(n: Node, origin: Vector2) -> void:
 				continue
 		elif c is ExitDoor:
 			exits.append((c as Node2D).position + o)
+			if (c as ExitDoor).enter_airborne:
+				air_exits.append(exits[-1])
 			continue
 		if c is Node2D and not (c is TrapBase):
 			o = origin + (c as Node2D).position

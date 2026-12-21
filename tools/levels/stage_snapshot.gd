@@ -10,7 +10,7 @@ extends Node
 ##     Phase 4.4: a turned piece (RotatingBody) also carries its four corners ("q"), a ball or a cog peg is a saw entry
 ##     with "ball" / "cog"; pieces behind the terrain come before it, so the card's terrain covers them as in the game;
 ##     a bomb or bullet (Shells) is a saw entry with "bomb" (its length), "a" (its turn) and "bl" (its blast);
-##     a cannon or a launch pad is a saw entry with "art" (its rects), a dashed line that can act is a plain one-way line;
+##     a cannon, a button (nub) or a launch pad is a saw entry with "art" (its rects), a dashed line that can act is a plain one-way line;
 ##   - fires: [frame, trap] for every TrapBase.triggered;
 ##   - route: Nib's feet every --every frames (the DEV solution line);
 ##   - zones: every trap's trigger rects (the DEV zones).
@@ -168,7 +168,11 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 				var rec := DrawRecorder.new()
 				BlockVisual.draw_cannon(rec, Rect2(-r.size / 2.0, r.size), bv.facing)
 				saws.append(_art(r.get_center(), r.size.x / 2.0, rec.ops, key, bv.z_index <= 0))
-			elif bv.stone or bv.nub:
+			elif bv.nub:
+				var nr := DrawRecorder.new()
+				SunsetMint.draw_nub(nr, Rect2(-r.size / 2.0, r.size), bv.base_side())
+				saws.append(_art(r.get_center(), r.size.x / 2.0, nr.ops, key, bv.z_index <= 0))
+			elif bv.stone:
 				blocks.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "n": key, "k": key})
 			else:
 				var e := {"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "top": bv.top, "bot": false, "n": key, "k": key}

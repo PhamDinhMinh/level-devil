@@ -36,10 +36,12 @@ enum Action { NONE, VANISH, MOVE }
 @export var dot_look := false
 ## Batch 05 (L023·4): drawn as an ordinary dashed one-way line (OneWayPlatform), so one that gives way looks like the rest.
 @export var line_look := false
+## Batch 05 (reference L24 S4): false = a MOVE slides the platform under Nib, it does not take him along.
+@export var carry := true
 @export var dot_radius := 7.0
 @export var dot_color := Color("#F2A516")
 
-var body: AnimatableBody2D
+var body: StaticBody2D               ## An AnimatableBody2D, or a plain StaticBody2D with carry off.
 var shape: CollisionShape2D
 var revealed := false
 var contact_count := 0
@@ -50,11 +52,15 @@ var _was_on := false
 
 func _build() -> void:
 	def_id = &"hidden_platform"
-	body = AnimatableBody2D.new()
+	if carry:
+		var ab := AnimatableBody2D.new()
+		ab.sync_to_physics = true
+		body = ab
+	else:
+		body = StaticBody2D.new()
 	body.name = "Platform"
 	body.collision_layer = (1 << 5) if one_way else (1 << 0)
 	body.collision_mask = 0
-	body.sync_to_physics = true
 	add_child(body)
 	shape = CollisionShape2D.new()
 	var s := RectangleShape2D.new()

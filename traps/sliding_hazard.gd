@@ -45,6 +45,8 @@ extends TrapBase
 @export var return_with: NodePath
 @export var return_with_step := -1
 @export var return_with_delay := 0.0
+## Batch 05 (reference L24 S3, R24-3-8): a trap that takes the row away at once, wherever it is, for the rest of the life.
+@export var remove_with: NodePath
 
 var holder: Node2D
 var hazard: Hazard
@@ -113,6 +115,20 @@ func _connect_chain() -> void:
 			src.step_started.connect(_on_return_step)
 	elif src is TrapBase and not src.triggered.is_connected(_on_return_source):
 		src.triggered.connect(_on_return_source)
+	var gone := get_node_or_null(remove_with) as TrapBase if not remove_with.is_empty() else null
+	if gone and not gone.triggered.is_connected(_on_remove_source):
+		gone.triggered.connect(_on_remove_source)
+
+
+func _on_remove_source(_t: TrapBase) -> void:
+	_gen += 1
+	for old in _tweens:
+		if old and old.is_valid():
+			old.kill()
+	_tweens.clear()
+	hazard.active = false
+	holder.visible = false
+	_set_state(State.AFTER)
 
 
 func _on_return_step(_b: MovingBlock, i: int) -> void:

@@ -58,6 +58,13 @@ extends TrapBase
 ##   cell_hop           Batch 05 (reference L21, owner's decision 2026-12-20: Level 021 only): Jump climbs exactly one 48 pt
 ##                      cell straight up, or bumps when there is none (Player.cell_hop). With phys_run_speed 137 this is
 ##                      L21's measured movement. Off by default.
+##   auto_jump          Batch 05 (reference L24, docs/research/batch05_l24_measured.md): Nib jumps by himself on a clock that ticks
+##                      every auto_jump s (Player.auto_period; 0 = off, the default). Use with jump_mode DISABLED.
+##   auto_rises         heights of that jump (pt): a life starts with the first; each trap of auto_step_with moves one on when it
+##                      triggers (the buttons of L24 S2 / S3). Height 0 = no jump.
+##   auto_stop_with     a trap that ends the jumping (height 0) when it triggers (S3's sixth button)
+##   auto_grow_with / auto_grow   when that trap triggers, the height follows the curve [Vector2(seconds after it, height)]
+##                      (straight lines between the points, the last height stays): S3's bounce that comes back
 ## Every life starts from the base rule: reset() re-applies it.
 
 enum FireReverse { KEEP, SET_NORMAL, SET_REVERSED, TOGGLE }
@@ -121,6 +128,12 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var phys_jump_velocity := 0.0
 @export var phys_auto_run := false
 @export var cell_hop := false
+@export var auto_jump := 0.0
+@export var auto_rises: Array[float] = []
+@export var auto_step_with: Array[NodePath] = []
+@export var auto_stop_with: NodePath
+@export var auto_grow_with: NodePath
+@export var auto_grow: Array[Vector2] = []
 @export var fire_run_speed := 0.0
 @export var fire_run_scale := 0.0     ## Phase 4.4 (reference L16 S5): × the run speed Nib has now, on fire (0 = off).
 @export var fire_gravity := 0.0
@@ -129,6 +142,8 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 var toggle_count := 0
 var remap_count := 0
 var move_remap_count := 0    ## Batch 05: Left / Right presses routed to remap_targets (tests).
+var auto_step := 0           ## Batch 05: how many auto_step_with traps have triggered this life.
+var _grow_t := -1.0          ## Seconds since auto_grow_with triggered (−1 = not yet).
 var cue: ControlCue
 var _player_ref: Player
 var _stage_ref: Stage
@@ -173,6 +188,8 @@ func _attach() -> void:
 
 func _restore() -> void:
 	toggle_count = 0
+	auto_step = 0
+	_grow_t = -1.0
 	if _player_ref:
 		_apply_base()
 
@@ -192,7 +209,56 @@ func _apply_base() -> void:
 		_player_ref.set_auto_run(phys_auto_run)
 	if cell_hop or _player_ref.cell_hop:
 		_player_ref.set_cell_hop(cell_hop)
+	if auto_jump > 0.0 or _player_ref.auto_period > 0.0:
+		_set_rise(auto_rises[0] if not auto_rises.is_empty() else 0.0)
 	_publish()
+
+
+func _set_rise(h: float) -> void:
+	if _player_ref:
+		_player_ref.set_auto_jump(auto_jump, h)
+
+
+func _connect_chain() -> void:
+	super()
+	for np in auto_step_with:
+		var src := get_node_or_null(np) as TrapBase
+		if src and not src.triggered.is_connected(_on_auto_step):
+			src.triggered.connect(_on_auto_step)
+	var stop := get_node_or_null(auto_stop_with) as TrapBase if not auto_stop_with.is_empty() else null
+	if stop and not stop.triggered.is_connected(_on_auto_stop):
+		stop.triggered.connect(_on_auto_stop)
+	var grow := get_node_or_null(auto_grow_with) as TrapBase if not auto_grow_with.is_empty() else null
+	if grow and not grow.triggered.is_connected(_on_auto_grow):
+		grow.triggered.connect(_on_auto_grow)
+
+
+func _on_auto_step(_t: TrapBase) -> void:
+	auto_step += 1
+	_set_rise(auto_rises[mini(auto_step, auto_rises.size() - 1)])
+
+
+func _on_auto_stop(_t: TrapBase) -> void:
+	_set_rise(0.0)
+
+
+func _on_auto_grow(_t: TrapBase) -> void:
+	_grow_t = 0.0
+	_set_rise(grow_height(0.0))
+
+
+## The height of the auto_grow curve `t` s after its trigger.
+func grow_height(t: float) -> float:
+	for i in range(1, auto_grow.size()):
+		if t <= auto_grow[i].x:
+			return lerpf(auto_grow[i - 1].y, auto_grow[i].y, clampf(inverse_lerp(auto_grow[i - 1].x, auto_grow[i].x, t), 0.0, 1.0))
+	return auto_grow[-1].y if not auto_grow.is_empty() else 0.0
+
+
+func _physics_process(delta: float) -> void:
+	if _grow_t >= 0.0:
+		_grow_t += delta
+		_set_rise(grow_height(_grow_t))
 
 
 func _set_flight(on: bool) -> void:
@@ -222,7 +288,7 @@ func dynamic_reach() -> bool:
 
 
 func _changes_physics() -> bool:
-	return cell_hop or phys_auto_run or phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
+	return cell_hop or auto_jump > 0.0 or phys_auto_run or phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
 		or fire_run_speed > 0.0 or fire_run_scale > 0.0 or fire_gravity > 0.0 or fire_max_fall > 0.0
 
 

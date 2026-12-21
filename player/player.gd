@@ -142,6 +142,14 @@ var rule_jump_velocity := 0.0
 ## has been pressed in a life, Nib keeps running that way at the full run speed with no button held, in the air too;
 ## a wall stops him but does not turn him; only the other button turns him. A life starts standing. Off by default.
 var rule_auto_run := false
+## Batch 05 automatic jump (ControlRule.auto_jump; reference L24, docs/research/batch05_l24_measured.md). Off by default.
+##   auto_period  > 0: a clock that starts with the life ticks every auto_period s; at a tick Nib jumps if he stands (a tick in the
+##                air is lost, the clock does not shift). 0.1 = he bounces on every landing, 1.25 = a jump now and then.
+##   auto_rise    height of that jump (pt); never cut by the button. 0 = no jump: he walks.
+var auto_period := 0.0
+var auto_rise := 0.0
+var auto_count := 0             ## Automatic jumps this life (tests).
+var _auto_clock := 0            ## Physics frames since the life started.
 ## Batch 05 cell movement (ControlRule.cell_hop; reference L21, docs/research/batch05_l21_measured.md "Nib movement in
 ## L21", owner's decision 2026-12-20: Level 021 only). Off by default, so P-S2 and every other level are unchanged.
 ## While on, a Jump press on the ground does not jump:
@@ -414,6 +422,10 @@ func _physics_process(delta: float) -> void:
 			_start_run()      # L12: the first jump press from standing starts the auto-run too
 	if flight:
 		_flight_step(delta, on_floor, jump_pressed and jump_mode == JumpMode.NORMAL and not grounded_ok)
+	if auto_period > 0.0 and input_enabled:
+		_auto_clock += 1
+		if _auto_clock % maxi(1, roundi(auto_period / delta)) == 0 and auto_rise > 0.0 and is_on_floor():
+			_auto_jump()
 	# Variable jump height: releasing while rising multiplies vy once.
 	if _jumping and not _cut_done and velocity.y * grav_sign < 0.0 and not (input_enabled and Input.is_action_pressed("jump")):
 		velocity.y *= tuning.jump_cut
@@ -637,6 +649,22 @@ func _do_jump(v: float, cuttable: bool) -> void:
 		last_jump_frame = Engine.get_physics_frames()
 		Audio.play("jump")
 		jumped.emit()
+
+
+## Batch 05: the jump of the auto_period clock, exactly auto_rise high in this stage's gravity.
+func _auto_jump() -> void:
+	var g := (rule_gravity if rule_gravity > 0.0 else tuning.gravity) * form_gravity
+	_do_jump(-sqrt(2.0 * g * auto_rise), false)
+	auto_count += 1
+	last_jump_frame = Engine.get_physics_frames()
+	Audio.play("jump")
+	jumped.emit()
+
+
+## ControlRule.auto_jump: period 0 = off. The clock itself starts again only with a new life.
+func set_auto_jump(period: float, rise: float) -> void:
+	auto_period = period
+	auto_rise = rise
 
 
 ## Gravity flip: reverse the gravity sign. The body keeps the space it occupies (the origin moves from the
@@ -1193,6 +1221,8 @@ func _clear_motion() -> void:
 	flap_count = 0
 	flight_dir = 0
 	_auto_dir = 0
+	_auto_clock = 0
+	auto_count = 0
 	_end_hop()
 	hop_count = 0
 	bump_count = 0
