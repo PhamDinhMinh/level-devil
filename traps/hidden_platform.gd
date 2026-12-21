@@ -34,6 +34,8 @@ enum Action { NONE, VANISH, MOVE }
 ## Phase 4.4 (reference L16 S3): the cell is drawn as a pickup ember at its centre, always, also once Nib stands on
 ## it: the same look as a real pickup (the trap is which is which). The solid cell itself stays invisible.
 @export var dot_look := false
+## Batch 05 (L023·4): drawn as an ordinary dashed one-way line (OneWayPlatform), so one that gives way looks like the rest.
+@export var line_look := false
 @export var dot_radius := 7.0
 @export var dot_color := Color("#F2A516")
 
@@ -65,6 +67,8 @@ func _build() -> void:
 	_vis = BlockVisual.new()
 	_vis.rect = platform_rect
 	_vis.bleed_bottom = 0.0
+	if line_look:
+		_vis.look = BlockVisual.Look.LINE
 	body.add_child(_vis)
 	if dot_look:
 		var dot := Node2D.new()

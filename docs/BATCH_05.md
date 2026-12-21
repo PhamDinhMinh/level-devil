@@ -18,7 +18,9 @@ method: [BATCH_05_RESEARCH_REPORT.md](BATCH_05_RESEARCH_REPORT.md).
 |---|---|---|---|---|---|---|---|
 | 021 | S1 Claude (bot); S2–S5 **owner**, recorded passively | S1 6, S2 2 (+7 bot), S3 10, S4 2, S5 2 | `l21s1_*`, `b05_owner_c01–c02` | [batch05_l21_measured.md](research/batch05_l21_measured.md) | **draft, 5 / 5** | `PuppetBlocks` + small options | suites 18, 19, 27, 34 |
 | 022 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 10, S2 7 (+1 restart), S3 5, S4 6, S5 5 | `b05_l22_c01–c03` | [batch05_l22_measured.md](research/batch05_l22_measured.md) | **draft, 5 / 5** | `Shells` (bombs) | suites 18, 19, 21, 22, 27, 35 |
-| 023–025 | not researched | – | – | – | – | – | – |
+| 023 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 7, S2 6, S3 3, S4 5, S5 0 | `b05_l23_c01–c02` | [batch05_l23_measured.md](research/batch05_l23_measured.md) | **draft, 5 / 5** | `Shells` (bullets, homing missiles), `LaunchPad`, cannon and dashed-line looks | suites 18, 19, 21, 22, 27, 35 |
+| 024 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 7, S2 1, S3 7, S4 4, S5 17 | `b05_l23_c03–c05` | [batch05_l24_measured.md](research/batch05_l24_measured.md) | – | – | – |
+| 025 | S1–S5 **owner**, recorded passively (2026-12-20) | see the notes | see the notes | [batch05_l25_measured.md](research/batch05_l25_measured.md) | – | – | – |
 
 Captures stay in `~/qaplay-runs/batch05/` (local only, never in git or a cloud drive). Chunks `b05_owner_c03…c06`
 recorded the owner playing **our own game** after L21: not research material.
@@ -30,6 +32,7 @@ recorded the owner playing **our own game** after L21: not research material.
 |---|---|---|---|
 | 021 | The Room Moves | reference L21 | Rooms that change as you move: invisible steps, tunnels that open and close, and a door that runs. |
 | 022 | Bombs Away | reference L22 | Bombs fall, and the safe place means something else in every room. |
+| 023 | Line of Fire | reference L23 | A cannon fires flat bullets, and what sets it off changes in every room. |
 
 | Stage | Name | Tier | Par (s) | Deaths exp. | Bot clear (s) | Narrowest window (f) | R | A | Wrong routes |
 |---|---|---|---|---|---|---|---|---|---|
@@ -43,6 +46,11 @@ recorded the owner playing **our own game** after L21: not research material.
 | 022·3 | Mind the Gap | D5 | 20.0 | 6–14 | 11.43 | – | 8 | 2 | 6 |
 | 022·4 | Left Is Right | D6 | 20.0 | 6–16 | 13.93 | 16 | 8 | 2 | 6 |
 | 022·5 | Under the Plank | D6 | 36.0 | 6–18 | 35.98 | – | 9 | 2 | 6 |
+| 023·1 | Steady, Steady, Burst | D5 | 26.0 | 6–14 | 17.83 | 10 | 7 | 2 | 7 |
+| 023·2 | Dig It Yourself | D5 | 32.0 | 5–14 | 26.80 | – | 7 | 2 | 6 |
+| 023·3 | Wrong Way Round | D5 | 22.0 | 5–14 | 17.62 | – | 10 | 2 | 7 |
+| 023·4 | The Decoy | D6 | 20.0 | 6–18 | 10.60 | 11 | 9 | 2 | 5 |
+| 023·5 | Three Buttons Up | D6 | 36.0 | 3–12 | 9.22 | 11 | 11 | 2 | 4 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
@@ -220,6 +228,95 @@ Why harder: All five shelters keep the reference's timing (owner 2026-12-20: not
 | R9 | R22-5-9: the last plank vanishes in the end | PlankE | RETAINED |
 | A1 | A22-5-1: in corridor 3 a second homing bomb comes 0.94 s behind the first: do not leave the plank after one blast | Bomb3b | ADDED |
 | A2 | A22-5-2: a plain bomb drops through corridor 4's hole just after it has opened: the first one through meets it | HoleBomb | ADDED |
+
+#### 023·1 · Steady, Steady, Burst
+
+Why harder: In the reference the way is free once the burst has passed, and an open wall means a safe door; ours fires once more and opens the floor behind the wall.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R23-1-1: the cannon starts on Nib's first step right and fires one bullet every 1.5 s | Steady, Cannon | RETAINED |
+| R2 | R23-1-2: past the middle the steady fire stops and three bullets come together, too close to land between | Burst | RETAINED |
+| R3 | R23-1-3: the dashed platform is the answer: every bullet passes below it | Rest | RETAINED |
+| R4 | R23-1-4: the button on the lower floor sends three bullets from behind, 0.67 s later | Button, Behind | RETAINED |
+| R5 | R23-1-5: the wall before the door slides open 3.25 s after the press, slowly | WallUp, WallDown | RETAINED |
+| R6 | R23-1-6: the bullets follow through the open wall and past the door | Behind | RETAINED |
+| R7 | R23-1-7: both edges of the room are open and deadly | @stage.open_sides | RETAINED |
+| A1 | A23-1-1: the silence after the burst is a lie: one last bullet as Nib comes back from the platform | LastShot | ADDED |
+| A2 | A23-1-2: the floor before the door drops as Nib gets through the wall, with the bullets half a second behind him | DoorHole | ADDED |
+
+#### 023·2 · Dig It Yourself
+
+Why harder: The reference's button never moves and its trap in the tunnel is one bullet; ours brings the last press close to the muzzle and sends two.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R23-2-1: the button fires the cannon and stays down until the bullet has gone off; it is good for four | Button1, Button2, Button3, Button4 | RETAINED |
+| R2 | R23-2-2: one bullet, faster than Nib, straight at the wall | Cannon, Shot1, Shot2, Shot3, Shot4 | RETAINED |
+| R3 | R23-2-3: each bullet sinks one block of the wall | Block1, Block2, Block3, Block4 | RETAINED |
+| R4 | R23-2-4: the blast at the wall | Shot1, Shot2, Shot3, Shot4 | RETAINED |
+| R5 | R23-2-5: Nib in the tunnel's mouth: the last block comes up again and a fifth bullet is fired without the button | Block4, Fifth | RETAINED |
+| R6 | R23-2-6: a bullet goes off on Nib | Shot1, Shot2, Shot3, Shot4, Fifth | RETAINED |
+| R7 | R23-2-7: the right edge of the ledge is open and deadly | @stage.open_sides | RETAINED |
+| A1 | A23-2-1: a sixth bullet 0.9 s behind the fifth: whoever turns to follow the fifth has to jump again | Sixth | ADDED |
+| A2 | A23-2-2: the fourth time the button comes up 96 pt nearer the cannon: half the time to turn round | Button4, Shot4 | ADDED |
+
+#### 023·3 · Wrong Way Round
+
+Why harder: The reference's gaps wait where they are but for one; ours has two more that step on in front of a Nib who already has a bullet behind him.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R23-3-1: flat bullets at 1.8 times Nib's speed; the corridors are too low to jump them | Volley1, Volley2, Volley3, Volley4, DoorShot, Cannon1, Cannon2 | RETAINED |
+| R2 | R23-3-2: the first volley, one bullet in each of the four corridors, when Nib is past the middle of the first | Volley1 | RETAINED |
+| R3 | R23-3-3: the second volley past the middle of the second corridor, now from behind | Volley2 | RETAINED |
+| R4 | R23-3-4: near the middle of the third corridor the gap moves to the other end and both cannons change sides | Gap3, Cannon3R, Cannon3L, Cannon4L, Cannon4R | RETAINED |
+| R5 | R23-3-5: the third volley 1.02 s later, behind a Nib who has turned | Volley3 | RETAINED |
+| R6 | R23-3-6: the fourth volley 1.9 s after he lands in the fourth corridor | Volley4 | RETAINED |
+| R7 | R23-3-7: the door runs out on the right and comes in on the left; a cannon takes its place | Exit, Cannon5 | RETAINED |
+| R8 | R23-3-8: that cannon's shot 1.02 s later | DoorShot | RETAINED |
+| R9 | R23-3-9: a bullet goes off on Nib | Volley1, Volley2, Volley3, Volley4, DoorShot | RETAINED |
+| R10 | R23-3-10: both ends of every corridor are open and deadly | @stage.open_sides | RETAINED |
+| A1 | A23-3-1: the second floor's gap steps on 48 pt as Nib comes to it: the bullet behind him gains 0.2 s | Gap2 | ADDED |
+| A2 | A23-3-2: the fourth floor's gap steps on 96 pt just before Nib is there | Gap4 | ADDED |
+
+#### 023·4 · The Decoy
+
+Why harder: The reference's missile never gets faster and every platform holds; ours gains on a Nib who rests, and two resting places near the top do not hold.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R23-4-1: the gate sinks by itself when Nib walks to it | Gate | RETAINED |
+| R2 | R23-4-2: 1.0 s later a cannon comes up at the far end of the tunnel | Cannon | RETAINED |
+| R3 | R23-4-3: the button is a pure trap: it calls the cannon at once and opens nothing | Button, Cannon | RETAINED |
+| R4 | R23-4-4: the missile fills the tunnel at 600 | Missile | RETAINED |
+| R5 | R23-4-5: past the tunnel it stops for a moment, then follows Nib at 150 through terrain and platforms | Missile | RETAINED |
+| R6 | R23-4-6: it goes off on Nib | Missile | RETAINED |
+| R7 | R23-4-7: three springs, 180 pt | Springs | RETAINED |
+| R8 | R23-4-8: a Jump press in the same frame cancels the spring | Springs | RETAINED |
+| R9 | R23-4-9: the dashed platforms are one-way | L96, L144b, L192b, L192c, L192d, L240a, L240b, L240c, L288a, L288b, L336 | RETAINED |
+| A1 | A23-4-1: two of the last dashed platforms give way after Nib has landed on them | L144a, L192a | ADDED |
+| A2 | A23-4-2: the missile does not keep its speed: 150, then faster all the time up to 200 | Missile | ADDED |
+
+#### 023·5 · Three Buttons Up
+
+Why harder: The owner cleared the reference's room at the first try with one missile at one speed; ours has two of them for the second half, and they are faster on the way to the door.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R23-5-1: springs that throw Nib up from any touch | Springs | RETAINED |
+| R2 | R23-5-2: a second spring met on the way up starts the throw again | Springs | RETAINED |
+| R3 | R23-5-3: the outer end of a hanging spring's base is a place to stand | Springs | RETAINED |
+| R4 | R23-5-4: button 1 lifts the cage one step | Button1, CageL, CageR | RETAINED |
+| R5 | R23-5-5: the same press fires the homing missile | Cannon, Missile | RETAINED |
+| R6 | R23-5-6: it flies at 89, always straight at Nib | Missile | RETAINED |
+| R7 | R23-5-7: springs do not stop it | Missile | RETAINED |
+| R8 | R23-5-8: the block under the door does | Missile | RETAINED |
+| R9 | R23-5-9: button 2 comes up 1.76 s later where the floor looked empty: the second step | Button2, CageL, CageR | RETAINED |
+| R10 | R23-5-10: button 3 comes up on the spawn: the cage is gone | Button3, CageL, CageR | RETAINED |
+| R11 | R23-5-11: the door stands free in the air on its block | Exit | RETAINED |
+| A1 | A23-5-1: button 2 fires a second missile | Missile2 | ADDED |
+| A2 | A23-5-2: button 3 makes every missile a third faster, for the climb to the door | Pressed3, Missile, Missile2 | ADDED |
 <!-- generated:end mapping -->
 
 ## Solutions and wrong routes
@@ -354,21 +451,87 @@ Solution: `dir r · to 660 · dir l · to 648 · dir 0 · wait 170 · dir l · t
 | leave the plank after the first blast | Bomb3, Bomb3b |
 | take the hole as soon as it opens | HoleBomb |
 | trust the decoy | SlabE, Bomb5 |
+
+#### 023·1 · Steady, Steady, Burst
+
+Solution: `dir r · to 588 · jump 22 · grounded · dir l · to 372 · jump 22 · to 300 · dir 0 · grounded · wait 175 · dir r · to 800 · jump 22 · grounded · to 975 · dir 0 · grounded · dir l · to 574 · dir r · to 1100 · jump 16 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| run on into the first bullet | Steady |
+| walk out on the left | – |
+| go on against the burst | Burst |
+| jump the burst's first bullet | Burst |
+| walk on after the platform | LastShot |
+| walk back to meet the bullets | Behind |
+| walk straight to the door | DoorHole |
+
+#### 023·2 · Dig It Yourself
+
+Solution: `dir l · to 700 · dir l · to 392 · dir r · to 470 · dir l · to 452 · dir 0 · wait 22 · dir l · jump 20 · grounded · dir r · to 440 · dir 0 · wait 105 · dir l · to 392 · dir r · to 470 · dir l · to 452 · dir 0 · wait 22 · dir l · jump 20 · grounded · dir r · to 440 · dir 0 · wait 115 · dir l · to 392 · dir r · to 470 · dir l · to 452 · dir 0 · wait 22 · dir l · jump 20 · grounded · dir r · to 440 · dir 0 · wait 125 · dir l · to 300 · dir 0 · wait 16 · dir l · jump 20 · grounded · dir r · to 440 · dir 0 · wait 170 · dir r · to 909 · dir l · to 700 · dir 0 · wait 46 · dir l · jump 20 · grounded · wait 2 · jump 20 · grounded · dir r · to 1176 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| walk off the ledge on the right | – |
+| press and walk away | Button1, Shot1 |
+| hide under the ledge | Button1, Shot1 |
+| turn at the last button as at the others | Button4, Shot4 |
+| run on through the tunnel | Block4, Fifth |
+| follow the fifth bullet at once | Fifth, Sixth |
+
+#### 023·3 · Wrong Way Round
+
+Solution: `dir l · to 312 · dir 0 · grounded · dir r · to 1034 · dir 0 · grounded · dir l · to 610 · dir r · to 984 · dir 0 · grounded · dir l · to 216 · dir 0 · grounded · dir r · to 640 · dir l · clear 300`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| walk out on the right | – |
+| stop in the first corridor | Volley1 |
+| stop at the old gap of the second | Volley2, Gap2 |
+| go on to the third corridor's old gap | Gap3, Volley3 |
+| rest below the third gap | Volley4 |
+| stop at the fourth corridor's old gap | Gap4, Volley4 |
+| run after the door | Exit, DoorShot |
+
+#### 023·4 · The Decoy
+
+Solution: `dir r · to 1070 · launched · aim 1176 · launched · aim 1100 · grounded · dir l · to 870 · jump 22 · aim 690 · grounded · dir l · to 592 · jump 22 · to 562 · dir 0 · grounded · jump 22 · grounded · jump 22 · grounded · dir r · jump 22 · to 590 · dir 0 · grounded · dir l · jump 22 · to 562 · dir 0 · grounded · dir l · to 446 · jump 22 · to 316 · dir 0 · grounded · dir l · to 262 · jump 22 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| press the button | Button, Cannon, Missile |
+| turn back into the tunnel | Gate, Cannon, Missile |
+| stand still on the slab | Gate, Missile |
+| rest on the first row | Missile |
+| rest below the top | Missile |
+
+#### 023·5 · Three Buttons Up
+
+Solution: `dir l · to 412 · jump 16 · to 283 · dir r · to 316 · jump 16 · to 604 · jump 16 · to 892 · jump 16 · to 1001 · dir l · to 980 · jump 16 · to 692 · jump 16 · to 535 · dir r · to 580 · jump 16 · aim 655 · launched · aim 792 · launched · aim 916 · launched · aim 744 · launched · aim 655 · grounded · dir l · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| rest after the first button | Button1, Missile |
+| rest after the second button | Button2, Missile |
+| rest after the third button | Pressed3, Missile |
+| walk off the floor | – |
 <!-- generated:end routes -->
 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-21T11:24:56 · Godot 4.7.2-stable (official) · 559 tests · 17563 checks · 0 failed · 1 skipped · 179.8 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-21T11:40:52 · Godot 4.7.2-stable (official) · 566 tests · 18033 checks · 0 failed · 1 skipped · 194.7 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 
-Validator: 0 errors · 0 warnings · 2 info (report-only)
+Validator: 0 errors · 0 warnings · 4 info (report-only)
 
 | Stage | Code | Severity | Message |
 |---|---|---|---|
 | l021_s05 | EXIT_UNREACHABLE | info | no static jump path to exit (888.0, 528.0); dynamic: bot-verified (Rule, Blocks: suite 19 plays the solution) |
 | l022_s02 | EXIT_UNREACHABLE | info | no static jump path to exit (78.0, 192.0); dynamic: bot-verified (PairA, BombB, StepB, PairC, BetweenC, BombD, StepD, DoorBomb: suite 19 plays the solution) |
+| l023_s04 | EXIT_UNREACHABLE | info | no static jump path to exit (168.0, 144.0); dynamic: bot-verified (Missile, Springs: suite 19 plays the solution) |
+| l023_s05 | EXIT_UNREACHABLE | info | no static jump path to exit (648.0, 144.0); dynamic: bot-verified (Missile, Missile2, Springs: suite 19 plays the solution) |
 <!-- generated:end evidence -->
 
 ## Feasibility probes (report only)
@@ -379,7 +542,7 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 | Stage | Probes | Pause: cleared / died / stuck | Run: died / blocked / cleared | Findings |
 |---|---|---|---|---|
 
-Not probed yet: 021, 022
+Not probed yet: 021, 022, 023
 <!-- generated:end feasibility -->
 
 ## Decisions (hand-written)

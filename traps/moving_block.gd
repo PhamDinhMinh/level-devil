@@ -116,6 +116,10 @@ extends TrapBase
 ## trap, so no fire_with loop is needed for "either side"). Default empty = trigger_rect only, as before.
 @export var extra_triggers: Array[Rect2] = []
 
+## Batch 05 (reference L23): cannon ±1 = the cannon look, facing right / left (scenery: use with solid = false), drawn
+## behind the terrain so it can sink into the floor. Look only. 0 (default) = off.
+@export_range(-1, 1) var cannon := 0
+
 signal switched(block: MovingBlock)
 signal step_started(block: MovingBlock, index: int)
 
@@ -170,8 +174,11 @@ func _build() -> void:
 	_vis.stone = stone
 	_vis.nub = nub
 	_vis.nub_base = nub_base
+	if cannon != 0:
+		_vis.look = BlockVisual.Look.CANNON
+		_vis.facing = cannon
 	body.add_child(_vis)
-	if behind_terrain or nub:
+	if behind_terrain or nub or cannon != 0:
 		_vis.z_index = 0        # after add_child: BlockVisual._ready sets z 1
 	if spiked:
 		_build_teeth()

@@ -81,6 +81,10 @@ func _tick(s: Stage, every: int) -> void:
 				var b := sb as SawBlade
 				if b.disc.visible:
 					extra += " %s=(%.0f, %.0f r%.0f)" % [b.name, b.disc_center().x, b.disc_center().y, b.radius_now]
+		for sh in s.find_children("*", "Shells", true, false):      # homing missiles: always worth seeing
+			for one in (sh as Shells).shells:
+				if one.phase == Shells.Phase.CHASE or one.phase == Shells.Phase.HANG:
+					extra += " %s=(%.0f, %.0f)" % [sh.name, one.pos.x, one.pos.y]
 		if OS.get_cmdline_user_args().has("--dbg=1"):
 			extra += " v=(%.0f, %.0f) up=(%.0f, %.0f) rot=%.2f" % [p.velocity.x, p.velocity.y, p.up_direction.x, p.up_direction.y, p.global_rotation]
 			if p.is_on_floor():

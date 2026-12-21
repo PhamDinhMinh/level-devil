@@ -20,6 +20,12 @@ extends TrapBase
 ##   blast         width × height of the blast; it stands on the surface hit from above, else it is centred on the shell.
 ##                 It kills for blast_kill s and is drawn for blast_time s. A solid between its centre and Nib shields him
 ##                 (the plank of R22-5-1). Blasts do not harm terrain or other shells.
+##   dirs          per shell: its own direction instead of dir (the four corridors of L23 S3)
+##   loop_time     > 0: every shell is fired again loop_time s after its last start (the steady cannon of L23 S1: 4 shells,
+##                 stagger 1.5, loop 6), until the trap stop_with fires: from then on nothing more starts
+##   chase_shells  shells that turn into a homing missile after flying chase_dist pt (R23-4-4, R23-5-5): they hang for chase_wait s,
+##                 then fly straight at Nib at chase_speed (+ chase_accel pt/s² up to chase_max; + chase_boost each time a
+##                 trap of boost_with fires), turned to their course; chase_ghost = through terrain, else a solid sets them off
 ##   shake         camera shake (pt) of a blast (0 = none)
 ## The clock runs on after Nib's death until the stage resets, as measured. All motion is stepped here (no tweens).
 ## Signals: launched(trap, i), landed(trap, i) for a dud or the rocket, burst(trap, i). Chains: fire_with + fire_signal.
@@ -29,7 +35,7 @@ signal landed(trap: Shells, index: int)
 signal burst(trap: Shells, index: int)
 
 enum Look { BOMB, BULLET }
-enum Phase { WAIT, FLY, DUD, LYING, ROCKET, BLAST, GONE }
+enum Phase { WAIT, FLY, DUD, LYING, ROCKET, HANG, CHASE, BLAST, GONE }
 
 const CONTACT_INSET := 4.0      ## The shell's kill box is this much smaller than its picture on every side.
 const WALL := 3.0               ## Thickness of the cage's sides.
@@ -59,6 +65,19 @@ const OUT := 120.0              ## A shell this far outside the room is gone.
 @export var rocket_wait := 0.5
 @export var rocket_speed := 430.0
 @export var rocket_dir := -1
+@export var dirs: Array[Vector2] = []
+@export var loop_time := 0.0
+@export var stop_with: NodePath
+@export var chase_shells: Array[int] = []
+@export var chase_dist := 0.0
+@export var chase_wait := 0.12
+@export var chase_speed := 150.0
+@export var chase_accel := 0.0
+@export var chase_max := 0.0
+@export var chase_boost := 0.0
+@export var boost_with: Array[NodePath] = []
+@export var chase_ghost := true
+@export var chase_hits: Array[Rect2] = []     ## chase_ghost: solids (stage coords) that set it off all the same (R23-5-8).
 @export var blast := Vector2(116, 108)
 @export var blast_time := 0.45
 @export var blast_kill := 0.2
@@ -72,6 +91,8 @@ var kills := 0                       ## Nib deaths by this trap this life (tests
 var caged := -1                      ## Index of the dud Nib is shut in (−1 = none).
 var _clock := 0.0
 var _sounded := false
+var _stopped := false            ## stop_with has fired this life.
+var _boosts := 0                 ## boost_with firings this life.
 var _query: PhysicsShapeQueryParameters2D
 
 
@@ -133,6 +154,17 @@ func _build() -> void:
 		_add_zone(extra_triggers[i], "Trigger%d" % (i + 2))
 
 
+func _connect_chain() -> void:
+	super()
+	var st := get_node_or_null(stop_with) as TrapBase if not stop_with.is_empty() else null
+	if st:
+		st.triggered.connect(func(_t: TrapBase) -> void: _stopped = true)
+	for path in boost_with:
+		var b := get_node_or_null(path) as TrapBase
+		if b:
+			b.triggered.connect(func(_t: TrapBase) -> void: _boosts += 1)
+
+
 ## A dud's solid (its full box) and its cage (two sides and a lid), all off until it has landed.
 func _build_dud(i: int) -> StaticBody2D:
 	var b := StaticBody2D.new()
@@ -163,6 +195,8 @@ func _dud_solid(s: Dictionary, full: bool, walls: bool) -> void:
 func _restore() -> void:
 	_clock = 0.0
 	_sounded = false
+	_stopped = false
+	_boosts = 0
 	kills = 0
 	caged = -1
 	for i in shells.size():
@@ -175,11 +209,10 @@ func _restore() -> void:
 		s.bt = 0.0
 		s.landed_on = false
 		s.hang = false
-		var art := s.art as ShellArt
-		art.visible = false
-		art.blast_rect = Rect2()
-		art.rotation = _turn(dir)
-		art.position = s.pos
+		s.n = 0
+		s.head = dir_of(i)
+		(s.art as ShellArt).visible = false
+		_aim_art(i, s)
 		_dud_solid(s, false, false)
 	set_physics_process(false)
 
@@ -187,6 +220,33 @@ func _restore() -> void:
 ## The bomb art points down (its round nose); a shell is turned so that its nose leads.
 func _turn(d: Vector2) -> float:
 	return d.angle() - PI / 2.0
+
+
+func dir_of(i: int) -> Vector2:
+	return dirs[i] if i < dirs.size() else dir
+
+
+## The picture at the shell's start.
+func _aim_art(i: int, s: Dictionary) -> void:
+	var art := s.art as ShellArt
+	art.blast_rect = Rect2()
+	art.rotation = _turn(dir_of(i))
+	art.position = s.pos
+	art.z_index = 0 if behind_terrain else 2
+	art.queue_redraw()
+
+
+## loop_time: the shell is ready to be fired again.
+func _reload(i: int, s: Dictionary) -> void:
+	s.n += 1
+	s.pos = origins[i]
+	s.t = 0.0
+	s.v = speed
+	s.drifted = 0.0
+	s.landed_on = false
+	s.hang = false
+	s.phase = Phase.WAIT
+	_aim_art(i, s)
 
 
 func delay_of(i: int) -> float:
@@ -209,13 +269,15 @@ func _physics_process(delta: float) -> void:
 		var s := shells[i]
 		match s.phase:
 			Phase.WAIT:
-				if _clock >= delay_of(i):
+				if _stopped:
+					s.phase = Phase.GONE
+				elif _clock >= delay_of(i) + int(s.n) * loop_time:
 					s.phase = Phase.FLY
 					if home_x and p:
 						s.pos.x = _home(p)
 						(s.art as ShellArt).position = s.pos
 					(s.art as ShellArt).visible = true
-					if not _sounded:            # one cue per volley, with the first motion (VTC)
+					if not _sounded or loop_time > 0.0:      # one cue per volley, with the first motion (VTC)
 						_sounded = true
 						_cue("trap")
 					launched.emit(self, i)
@@ -225,8 +287,17 @@ func _physics_process(delta: float) -> void:
 				if not _contact(i, s, p) and s.bt >= rocket_wait:
 					s.phase = Phase.ROCKET
 			Phase.ROCKET: _rocket(i, s, delta, p)
+			Phase.HANG:
+				s.bt += delta
+				if not _contact(i, s, p) and s.bt >= chase_wait:
+					s.phase = Phase.CHASE
+					s.v = chase_speed
+					(s.art as ShellArt).z_index = 2
+			Phase.CHASE: _chase(i, s, delta, p)
 			Phase.BLAST: _blast_step(s, delta, p)
 			Phase.DUD: _fuse_step(i, s, delta, p)
+		if s.phase == Phase.GONE and loop_time > 0.0 and not _stopped:
+			_reload(i, s)
 		if s.phase != Phase.GONE and (s.phase != Phase.DUD or (fuse > 0.0 and i in fuse_shells)):
 			live = true
 	if not live:
@@ -240,14 +311,43 @@ func _fly(i: int, s: Dictionary, delta: float, p: Player) -> void:
 	s.v += accel * delta
 	if max_speed > 0.0:
 		s.v = minf(s.v, max_speed)
-	var d: Vector2 = dir * float(s.v) * delta
+	var d: Vector2 = dir_of(i) * float(s.v) * delta
 	if drift != Vector2.ZERO and s.t > drift_at and s.drifted < 1.0 and (drift_shells.is_empty() or i in drift_shells):
 		var k := minf(1.0, (s.t - drift_at) / maxf(0.01, drift_time))
 		d += drift * (k - float(s.drifted))
 		s.drifted = k
 	if home_x and p:
 		d.x += move_toward(s.pos.x, _home(p), home_speed * delta) - float(s.pos.x)
+	if i in chase_shells and (s.pos + d - origins[i]).length() >= chase_dist:
+		s.pos = origins[i] + dir_of(i) * chase_dist
+		(s.art as Node2D).position = s.pos
+		s.phase = Phase.HANG
+		s.bt = 0.0
+		_contact(i, s, p)
+		return
 	_move(i, s, d, p)
+
+
+## Pure pursuit: straight at Nib's middle, no turn limit (R23-4-5, R23-5-6). After his death it flies on.
+func _chase(i: int, s: Dictionary, delta: float, p: Player) -> void:
+	s.v += chase_accel * delta
+	if chase_max > 0.0:
+		s.v = minf(s.v, chase_max)
+	if p:
+		var to: Vector2 = to_local(hurt_rect(p).get_center()) - s.pos
+		if to.length() > 1.0:
+			s.head = to.normalized()
+	(s.art as Node2D).rotation = _turn(s.head)
+	var d: Vector2 = s.head * (float(s.v) + _boosts * chase_boost) * delta
+	var nose: Vector2 = s.pos + d
+	if (not chase_ghost and _solid_at(nose, s)) or chase_hits.any(func(r: Rect2) -> bool: return r.grow(size.x / 2.0).has_point(nose)):
+		if not _contact(i, s, p):
+			s.landed_on = false
+			_explode(i, s, p)
+		return
+	s.pos += d
+	(s.art as Node2D).position = s.pos
+	_contact(i, s, p)
 
 
 func _home(p: Player) -> float:
@@ -305,7 +405,9 @@ func _move(i: int, s: Dictionary, d: Vector2, p: Player) -> void:
 
 
 func _box(s: Dictionary) -> Vector2:
-	var side: bool = s.phase == Phase.LYING or s.phase == Phase.ROCKET or absf(dir.x) > absf(dir.y)
+	if s.phase == Phase.CHASE:
+		return Vector2.ONE * size.x          # against solids: its thickness, whatever its course
+	var side: bool = s.phase == Phase.LYING or s.phase == Phase.ROCKET or absf((s.head as Vector2).x) > absf((s.head as Vector2).y)
 	return Vector2(size.y, size.x) if side else size
 
 
@@ -331,14 +433,28 @@ static func hurt_rect(p: Player) -> Rect2:
 func _contact(i: int, s: Dictionary, p: Player) -> bool:
 	if p == null or i in duds:
 		return false
-	var b := _box(s) - Vector2.ONE * CONTACT_INSET * 2.0
-	if not Rect2(to_global(s.pos) - b / 2.0, b).intersects(hurt_rect(p)):
-		return false
+	if s.phase == Phase.CHASE:
+		if not _turned_box_hits(s, hurt_rect(p)):
+			return false
+	else:
+		var b := _box(s) - Vector2.ONE * CONTACT_INSET * 2.0
+		if not Rect2(to_global(s.pos) - b / 2.0, b).intersects(hurt_rect(p)):
+			return false
 	s.landed_on = false
 	_explode(i, s, null)
 	kills += 1
 	p.die(&"hazard")
 	return true
+
+
+func _turned_box_hits(s: Dictionary, h: Rect2) -> bool:
+	var half := (size - Vector2.ONE * CONTACT_INSET * 2.0) / 2.0
+	var xf := Transform2D(_turn(s.head), to_global(s.pos))
+	var a: PackedVector2Array = []
+	for c: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+		a.append(xf * (c * half))
+	var b := PackedVector2Array([h.position, Vector2(h.end.x, h.position.y), h.end, Vector2(h.position.x, h.end.y)])
+	return not Geometry2D.intersect_polygons(a, b).is_empty()
 
 
 func _explode(i: int, s: Dictionary, p: Player) -> void:
@@ -347,6 +463,7 @@ func _explode(i: int, s: Dictionary, p: Player) -> void:
 	s.hang = s.landed_on and not _solid_point(s.pos + Vector2(0, _box(s).y / 2.0 + 6.0))
 	var art := s.art as ShellArt
 	art.rotation = 0.0
+	art.z_index = 2
 	art.blast_rect = _blast_rect(s)
 	art.blast_k = 0.0
 	art.queue_redraw()

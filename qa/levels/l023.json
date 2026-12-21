@@ -1,0 +1,1432 @@
+{
+ "level": 23,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l023_s01",
+   "solution": [
+    "dir r",
+    "to 588",
+    "jump 22",
+    "grounded",
+    "dir l",
+    "to 372",
+    "jump 22",
+    "to 300",
+    "dir 0",
+    "grounded",
+    "wait 175",
+    "dir r",
+    "to 800",
+    "jump 22",
+    "grounded",
+    "to 975",
+    "dir 0",
+    "grounded",
+    "dir l",
+    "to 574",
+    "dir r",
+    "to 1100",
+    "jump 16",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "run on into the first bullet",
+     "route": [
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "Steady"
+     ]
+    },
+    {
+     "label": "walk out on the left",
+     "route": [
+      "dir l",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "go on against the burst",
+     "route": [
+      "dir r",
+      "to 588",
+      "jump 22",
+      "grounded",
+      "wait 100"
+     ],
+     "fires": [
+      "Burst"
+     ]
+    },
+    {
+     "label": "jump the burst's first bullet",
+     "route": [
+      "dir r",
+      "to 588",
+      "jump 22",
+      "grounded",
+      "to 890",
+      "jump 22",
+      "wait 60"
+     ],
+     "fires": [
+      "Burst"
+     ]
+    },
+    {
+     "label": "walk on after the platform",
+     "route": [
+      "dir r",
+      "to 588",
+      "jump 22",
+      "grounded",
+      "dir l",
+      "to 372",
+      "jump 22",
+      "to 300",
+      "dir 0",
+      "grounded",
+      "wait 175",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "LastShot"
+     ]
+    },
+    {
+     "label": "walk back to meet the bullets",
+     "route": [
+      "dir r",
+      "to 588",
+      "jump 22",
+      "grounded",
+      "dir l",
+      "to 372",
+      "jump 22",
+      "to 300",
+      "dir 0",
+      "grounded",
+      "wait 175",
+      "dir r",
+      "to 800",
+      "jump 22",
+      "grounded",
+      "to 975",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 574",
+      "dir r",
+      "to 800",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Behind"
+     ]
+    },
+    {
+     "label": "walk straight to the door",
+     "route": [
+      "dir r",
+      "to 588",
+      "jump 22",
+      "grounded",
+      "dir l",
+      "to 372",
+      "jump 22",
+      "to 300",
+      "dir 0",
+      "grounded",
+      "wait 175",
+      "dir r",
+      "to 800",
+      "jump 22",
+      "grounded",
+      "to 975",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 574",
+      "dir r",
+      "to 1100",
+      "wait 200"
+     ],
+     "fires": [
+      "DoorHole"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R23-1-1: the cannon starts on Nib's first step right and fires one bullet every 1.5 s",
+     "nodes": [
+      "Steady",
+      "Cannon"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R23-1-2: past the middle the steady fire stops and three bullets come together, too close to land between",
+     "nodes": [
+      "Burst"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R23-1-3: the dashed platform is the answer: every bullet passes below it",
+     "nodes": [
+      "Rest"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R23-1-4: the button on the lower floor sends three bullets from behind, 0.67 s later",
+     "nodes": [
+      "Button",
+      "Behind"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R23-1-5: the wall before the door slides open 3.25 s after the press, slowly",
+     "nodes": [
+      "WallUp",
+      "WallDown"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R23-1-6: the bullets follow through the open wall and past the door",
+     "nodes": [
+      "Behind"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R23-1-7: both edges of the room are open and deadly",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A23-1-1: the silence after the burst is a lie: one last bullet as Nib comes back from the platform",
+     "nodes": [
+      "LastShot"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A23-1-2: the floor before the door drops as Nib gets through the wall, with the bullets half a second behind him",
+     "nodes": [
+      "DoorHole"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l023_s02",
+   "solution": [
+    "dir l",
+    "to 700",
+    "dir l",
+    "to 392",
+    "dir r",
+    "to 470",
+    "dir l",
+    "to 452",
+    "dir 0",
+    "wait 22",
+    "dir l",
+    "jump 20",
+    "grounded",
+    "dir r",
+    "to 440",
+    "dir 0",
+    "wait 105",
+    "dir l",
+    "to 392",
+    "dir r",
+    "to 470",
+    "dir l",
+    "to 452",
+    "dir 0",
+    "wait 22",
+    "dir l",
+    "jump 20",
+    "grounded",
+    "dir r",
+    "to 440",
+    "dir 0",
+    "wait 115",
+    "dir l",
+    "to 392",
+    "dir r",
+    "to 470",
+    "dir l",
+    "to 452",
+    "dir 0",
+    "wait 22",
+    "dir l",
+    "jump 20",
+    "grounded",
+    "dir r",
+    "to 440",
+    "dir 0",
+    "wait 125",
+    "dir l",
+    "to 300",
+    "dir 0",
+    "wait 16",
+    "dir l",
+    "jump 20",
+    "grounded",
+    "dir r",
+    "to 440",
+    "dir 0",
+    "wait 170",
+    "dir r",
+    "to 909",
+    "dir l",
+    "to 700",
+    "dir 0",
+    "wait 46",
+    "dir l",
+    "jump 20",
+    "grounded",
+    "wait 2",
+    "jump 20",
+    "grounded",
+    "dir r",
+    "to 1176",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk off the ledge on the right",
+     "route": [
+      "dir r",
+      "wait 120"
+     ],
+     "fires": []
+    },
+    {
+     "label": "press and walk away",
+     "route": [
+      "dir l",
+      "to 392",
+      "dir r",
+      "to 640",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Button1",
+      "Shot1"
+     ]
+    },
+    {
+     "label": "hide under the ledge",
+     "route": [
+      "dir l",
+      "to 392",
+      "dir r",
+      "to 890",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Button1",
+      "Shot1"
+     ]
+    },
+    {
+     "label": "turn at the last button as at the others",
+     "route": [
+      "dir l",
+      "to 700",
+      "dir l",
+      "to 392",
+      "dir r",
+      "to 470",
+      "dir l",
+      "to 452",
+      "dir 0",
+      "wait 22",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "wait 105",
+      "dir l",
+      "to 392",
+      "dir r",
+      "to 470",
+      "dir l",
+      "to 452",
+      "dir 0",
+      "wait 22",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "wait 115",
+      "dir l",
+      "to 392",
+      "dir r",
+      "to 470",
+      "dir l",
+      "to 452",
+      "dir 0",
+      "wait 22",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "wait 125",
+      "dir l",
+      "to 300",
+      "dir r",
+      "to 378",
+      "dir l",
+      "to 360",
+      "dir 0",
+      "wait 40"
+     ],
+     "fires": [
+      "Button4",
+      "Shot4"
+     ]
+    },
+    {
+     "label": "run on through the tunnel",
+     "route": [
+      "dir l",
+      "to 700",
+      "dir l",
+      "to 392",
+      "dir r",
+      "to 470",
+      "dir l",
+      "to 452",
+      "dir 0",
+      "wait 22",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "wait 105",
+      "dir l",
+      "to 392",
+      "dir r",
+      "to 470",
+      "dir l",
+      "to 452",
+      "dir 0",
+      "wait 22",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "wait 115",
+      "dir l",
+      "to 392",
+      "dir r",
+      "to 470",
+      "dir l",
+      "to 452",
+      "dir 0",
+      "wait 22",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "wait 125",
+      "dir l",
+      "to 300",
+      "dir 0",
+      "wait 16",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "wait 170",
+      "dir r",
+      "wait 400"
+     ],
+     "fires": [
+      "Block4",
+      "Fifth"
+     ]
+    },
+    {
+     "label": "follow the fifth bullet at once",
+     "route": [
+      "dir l",
+      "to 700",
+      "dir l",
+      "to 392",
+      "dir r",
+      "to 470",
+      "dir l",
+      "to 452",
+      "dir 0",
+      "wait 22",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "wait 105",
+      "dir l",
+      "to 392",
+      "dir r",
+      "to 470",
+      "dir l",
+      "to 452",
+      "dir 0",
+      "wait 22",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "wait 115",
+      "dir l",
+      "to 392",
+      "dir r",
+      "to 470",
+      "dir l",
+      "to 452",
+      "dir 0",
+      "wait 22",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "wait 125",
+      "dir l",
+      "to 300",
+      "dir 0",
+      "wait 16",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 440",
+      "dir 0",
+      "wait 170",
+      "dir r",
+      "to 909",
+      "dir l",
+      "to 700",
+      "dir 0",
+      "wait 46",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Fifth",
+      "Sixth"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R23-2-1: the button fires the cannon and stays down until the bullet has gone off; it is good for four",
+     "nodes": [
+      "Button1",
+      "Button2",
+      "Button3",
+      "Button4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R23-2-2: one bullet, faster than Nib, straight at the wall",
+     "nodes": [
+      "Cannon",
+      "Shot1",
+      "Shot2",
+      "Shot3",
+      "Shot4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R23-2-3: each bullet sinks one block of the wall",
+     "nodes": [
+      "Block1",
+      "Block2",
+      "Block3",
+      "Block4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R23-2-4: the blast at the wall",
+     "nodes": [
+      "Shot1",
+      "Shot2",
+      "Shot3",
+      "Shot4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R23-2-5: Nib in the tunnel's mouth: the last block comes up again and a fifth bullet is fired without the button",
+     "nodes": [
+      "Block4",
+      "Fifth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R23-2-6: a bullet goes off on Nib",
+     "nodes": [
+      "Shot1",
+      "Shot2",
+      "Shot3",
+      "Shot4",
+      "Fifth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R23-2-7: the right edge of the ledge is open and deadly",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A23-2-1: a sixth bullet 0.9 s behind the fifth: whoever turns to follow the fifth has to jump again",
+     "nodes": [
+      "Sixth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A23-2-2: the fourth time the button comes up 96 pt nearer the cannon: half the time to turn round",
+     "nodes": [
+      "Button4",
+      "Shot4"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l023_s03",
+   "solution": [
+    "dir l",
+    "to 312",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 1034",
+    "dir 0",
+    "grounded",
+    "dir l",
+    "to 610",
+    "dir r",
+    "to 984",
+    "dir 0",
+    "grounded",
+    "dir l",
+    "to 216",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 640",
+    "dir l",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk out on the right",
+     "route": [
+      "dir r",
+      "wait 120"
+     ],
+     "fires": []
+    },
+    {
+     "label": "stop in the first corridor",
+     "route": [
+      "dir l",
+      "to 600",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Volley1"
+     ]
+    },
+    {
+     "label": "stop at the old gap of the second",
+     "route": [
+      "dir l",
+      "to 312",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 984",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Volley2",
+      "Gap2"
+     ]
+    },
+    {
+     "label": "go on to the third corridor's old gap",
+     "route": [
+      "dir l",
+      "to 312",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 1034",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 330",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Gap3",
+      "Volley3"
+     ]
+    },
+    {
+     "label": "rest below the third gap",
+     "route": [
+      "dir l",
+      "to 312",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 1034",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 610",
+      "dir r",
+      "to 984",
+      "dir 0",
+      "grounded",
+      "wait 300"
+     ],
+     "fires": [
+      "Volley4"
+     ]
+    },
+    {
+     "label": "stop at the fourth corridor's old gap",
+     "route": [
+      "dir l",
+      "to 312",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 1034",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 610",
+      "dir r",
+      "to 984",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 312",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Gap4",
+      "Volley4"
+     ]
+    },
+    {
+     "label": "run after the door",
+     "route": [
+      "dir l",
+      "to 312",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 1034",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 610",
+      "dir r",
+      "to 984",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 216",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 1000",
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "Exit",
+      "DoorShot"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R23-3-1: flat bullets at 1.8 times Nib's speed; the corridors are too low to jump them",
+     "nodes": [
+      "Volley1",
+      "Volley2",
+      "Volley3",
+      "Volley4",
+      "DoorShot",
+      "Cannon1",
+      "Cannon2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R23-3-2: the first volley, one bullet in each of the four corridors, when Nib is past the middle of the first",
+     "nodes": [
+      "Volley1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R23-3-3: the second volley past the middle of the second corridor, now from behind",
+     "nodes": [
+      "Volley2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R23-3-4: near the middle of the third corridor the gap moves to the other end and both cannons change sides",
+     "nodes": [
+      "Gap3",
+      "Cannon3R",
+      "Cannon3L",
+      "Cannon4L",
+      "Cannon4R"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R23-3-5: the third volley 1.02 s later, behind a Nib who has turned",
+     "nodes": [
+      "Volley3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R23-3-6: the fourth volley 1.9 s after he lands in the fourth corridor",
+     "nodes": [
+      "Volley4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R23-3-7: the door runs out on the right and comes in on the left; a cannon takes its place",
+     "nodes": [
+      "Exit",
+      "Cannon5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R23-3-8: that cannon's shot 1.02 s later",
+     "nodes": [
+      "DoorShot"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "R23-3-9: a bullet goes off on Nib",
+     "nodes": [
+      "Volley1",
+      "Volley2",
+      "Volley3",
+      "Volley4",
+      "DoorShot"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R10",
+     "reference": "R23-3-10: both ends of every corridor are open and deadly",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A23-3-1: the second floor's gap steps on 48 pt as Nib comes to it: the bullet behind him gains 0.2 s",
+     "nodes": [
+      "Gap2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A23-3-2: the fourth floor's gap steps on 96 pt just before Nib is there",
+     "nodes": [
+      "Gap4"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l023_s04",
+   "solution": [
+    "dir r",
+    "to 1070",
+    "launched",
+    "aim 1176",
+    "launched",
+    "aim 1100",
+    "grounded",
+    "dir l",
+    "to 870",
+    "jump 22",
+    "aim 690",
+    "grounded",
+    "dir l",
+    "to 592",
+    "jump 22",
+    "to 562",
+    "dir 0",
+    "grounded",
+    "jump 22",
+    "grounded",
+    "jump 22",
+    "grounded",
+    "dir r",
+    "jump 22",
+    "to 590",
+    "dir 0",
+    "grounded",
+    "dir l",
+    "jump 22",
+    "to 562",
+    "dir 0",
+    "grounded",
+    "dir l",
+    "to 446",
+    "jump 22",
+    "to 316",
+    "dir 0",
+    "grounded",
+    "dir l",
+    "to 262",
+    "jump 22",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "press the button",
+     "route": [
+      "dir l",
+      "to 370",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Button",
+      "Cannon",
+      "Missile"
+     ]
+    },
+    {
+     "label": "turn back into the tunnel",
+     "route": [
+      "dir r",
+      "to 1000",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Gate",
+      "Cannon",
+      "Missile"
+     ]
+    },
+    {
+     "label": "stand still on the slab",
+     "route": [
+      "dir r",
+      "to 1070",
+      "launched",
+      "aim 960",
+      "grounded",
+      "dir 0",
+      "wait 500"
+     ],
+     "fires": [
+      "Gate",
+      "Missile"
+     ]
+    },
+    {
+     "label": "rest on the first row",
+     "route": [
+      "dir r",
+      "to 1070",
+      "launched",
+      "aim 1176",
+      "launched",
+      "aim 1100",
+      "grounded",
+      "wait 700"
+     ],
+     "fires": [
+      "Missile"
+     ]
+    },
+    {
+     "label": "rest below the top",
+     "route": [
+      "dir r",
+      "to 1070",
+      "launched",
+      "aim 1176",
+      "launched",
+      "aim 1100",
+      "grounded",
+      "dir l",
+      "to 870",
+      "jump 22",
+      "aim 690",
+      "grounded",
+      "dir l",
+      "to 592",
+      "jump 22",
+      "to 562",
+      "dir 0",
+      "grounded",
+      "jump 22",
+      "grounded",
+      "jump 22",
+      "grounded",
+      "wait 500"
+     ],
+     "fires": [
+      "Missile"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R23-4-1: the gate sinks by itself when Nib walks to it",
+     "nodes": [
+      "Gate"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R23-4-2: 1.0 s later a cannon comes up at the far end of the tunnel",
+     "nodes": [
+      "Cannon"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R23-4-3: the button is a pure trap: it calls the cannon at once and opens nothing",
+     "nodes": [
+      "Button",
+      "Cannon"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R23-4-4: the missile fills the tunnel at 600",
+     "nodes": [
+      "Missile"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R23-4-5: past the tunnel it stops for a moment, then follows Nib at 150 through terrain and platforms",
+     "nodes": [
+      "Missile"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R23-4-6: it goes off on Nib",
+     "nodes": [
+      "Missile"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R23-4-7: three springs, 180 pt",
+     "nodes": [
+      "Springs"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R23-4-8: a Jump press in the same frame cancels the spring",
+     "nodes": [
+      "Springs"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "R23-4-9: the dashed platforms are one-way",
+     "nodes": [
+      "L96",
+      "L144b",
+      "L192b",
+      "L192c",
+      "L192d",
+      "L240a",
+      "L240b",
+      "L240c",
+      "L288a",
+      "L288b",
+      "L336"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A23-4-1: two of the last dashed platforms give way after Nib has landed on them",
+     "nodes": [
+      "L144a",
+      "L192a"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A23-4-2: the missile does not keep its speed: 150, then faster all the time up to 200",
+     "nodes": [
+      "Missile"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l023_s05",
+   "solution": [
+    "dir l",
+    "to 412",
+    "jump 16",
+    "to 283",
+    "dir r",
+    "to 316",
+    "jump 16",
+    "to 604",
+    "jump 16",
+    "to 892",
+    "jump 16",
+    "to 1001",
+    "dir l",
+    "to 980",
+    "jump 16",
+    "to 692",
+    "jump 16",
+    "to 535",
+    "dir r",
+    "to 580",
+    "jump 16",
+    "aim 655",
+    "launched",
+    "aim 792",
+    "launched",
+    "aim 916",
+    "launched",
+    "aim 744",
+    "launched",
+    "aim 655",
+    "grounded",
+    "dir l",
+    "clear 200"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "rest after the first button",
+     "route": [
+      "dir l",
+      "to 412",
+      "jump 16",
+      "to 283",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Button1",
+      "Missile"
+     ]
+    },
+    {
+     "label": "rest after the second button",
+     "route": [
+      "dir l",
+      "to 412",
+      "jump 16",
+      "to 283",
+      "dir r",
+      "to 316",
+      "jump 16",
+      "to 604",
+      "jump 16",
+      "to 892",
+      "jump 16",
+      "to 1001",
+      "dir 0",
+      "wait 700"
+     ],
+     "fires": [
+      "Button2",
+      "Missile"
+     ]
+    },
+    {
+     "label": "rest after the third button",
+     "route": [
+      "dir l",
+      "to 412",
+      "jump 16",
+      "to 283",
+      "dir r",
+      "to 316",
+      "jump 16",
+      "to 604",
+      "jump 16",
+      "to 892",
+      "jump 16",
+      "to 1001",
+      "dir l",
+      "to 980",
+      "jump 16",
+      "to 692",
+      "jump 16",
+      "to 535",
+      "dir r",
+      "to 560",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Pressed3",
+      "Missile"
+     ]
+    },
+    {
+     "label": "walk off the floor",
+     "route": [
+      "dir r",
+      "to 604",
+      "jump 16",
+      "to 892",
+      "jump 16",
+      "to 1130",
+      "jump 16",
+      "wait 120"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R23-5-1: springs that throw Nib up from any touch",
+     "nodes": [
+      "Springs"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R23-5-2: a second spring met on the way up starts the throw again",
+     "nodes": [
+      "Springs"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R23-5-3: the outer end of a hanging spring's base is a place to stand",
+     "nodes": [
+      "Springs"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R23-5-4: button 1 lifts the cage one step",
+     "nodes": [
+      "Button1",
+      "CageL",
+      "CageR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R23-5-5: the same press fires the homing missile",
+     "nodes": [
+      "Cannon",
+      "Missile"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R23-5-6: it flies at 89, always straight at Nib",
+     "nodes": [
+      "Missile"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R23-5-7: springs do not stop it",
+     "nodes": [
+      "Missile"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R23-5-8: the block under the door does",
+     "nodes": [
+      "Missile"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "R23-5-9: button 2 comes up 1.76 s later where the floor looked empty: the second step",
+     "nodes": [
+      "Button2",
+      "CageL",
+      "CageR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R10",
+     "reference": "R23-5-10: button 3 comes up on the spawn: the cage is gone",
+     "nodes": [
+      "Button3",
+      "CageL",
+      "CageR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R11",
+     "reference": "R23-5-11: the door stands free in the air on its block",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A23-5-1: button 2 fires a second missile",
+     "nodes": [
+      "Missile2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A23-5-2: button 3 makes every missile a third faster, for the climb to the door",
+     "nodes": [
+      "Pressed3",
+      "Missile",
+      "Missile2"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

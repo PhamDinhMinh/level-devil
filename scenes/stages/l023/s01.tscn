@@ -1,0 +1,153 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="3"]
+[ext_resource type="Script" path="res://traps/shells.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l023_s01"
+spawn_point = Vector2(72, 336)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 336, 960, 48), Rect2(1008, 336, 288, 48), Rect2(0, 480, 1128, 240), Rect2(1176, 480, 120, 240)])
+
+[node name="Rest" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(240, 288, 96, 12)
+
+[node name="Steady" type="Node2D" parent="."]
+script = ExtResource("4")
+origins = Array[Vector2]([Vector2(1176, 311), Vector2(1176, 311), Vector2(1176, 311), Vector2(1176, 311)])
+speed = 240
+size = Vector2(34, 48)
+look = 1
+behind_terrain = true
+blast = Vector2(116, 110)
+dir = Vector2(-1, 0)
+stagger = 1.5
+loop_time = 6
+stop_with = NodePath("../Burst")
+trigger_rect = Rect2(100, 200, 24, 136)
+zone_dir = 1
+trap_id = &"l023_s01_steady"
+
+[node name="Burst" type="Node2D" parent="."]
+script = ExtResource("4")
+origins = Array[Vector2]([Vector2(1176, 311), Vector2(1176, 311), Vector2(1176, 311)])
+speed = 240
+size = Vector2(34, 48)
+look = 1
+behind_terrain = true
+blast = Vector2(116, 110)
+dir = Vector2(-1, 0)
+delays = [0.5, 0.85, 1.19]
+trigger_rect = Rect2(626, 0, 24, 336)
+zone_dir = 1
+trap_id = &"l023_s01_burst"
+
+[node name="LastShot" type="Node2D" parent="."]
+script = ExtResource("4")
+origins = Array[Vector2]([Vector2(1176, 311)])
+speed = 240
+size = Vector2(34, 48)
+look = 1
+behind_terrain = true
+blast = Vector2(116, 110)
+dir = Vector2(-1, 0)
+armed_by = NodePath("../Burst")
+trigger_delay = 0.2
+trigger_rect = Rect2(492, 0, 24, 336)
+zone_dir = 1
+trap_id = &"l023_s01_lastshot"
+
+[node name="Cannon" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(1152, 288, 48, 48)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+cannon = -1
+trap_id = &"l023_s01_cannon"
+
+[node name="Button" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(537, 462, 30, 18)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(537, 440, 30, 40)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 12),
+"snap": true
+}])
+trap_id = &"l023_s01_button"
+
+[node name="Behind" type="Node2D" parent="."]
+script = ExtResource("4")
+origins = Array[Vector2]([Vector2(-24, 455), Vector2(-24, 455), Vector2(-24, 455)])
+speed = 234
+size = Vector2(34, 48)
+look = 1
+behind_terrain = true
+blast = Vector2(116, 110)
+dir = Vector2(1, 0)
+delays = [0.64, 1.05, 1.46]
+fire_with = NodePath("../Button")
+chain_delay = 0
+trap_id = &"l023_s01_behind"
+
+[node name="WallUp" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(1056, 384, 48, 46)
+stone = false
+behind_terrain = true
+crush = false
+fire_with = NodePath("../Button")
+chain_delay = 3.25
+steps = Array[Dictionary]([{
+"to": Vector2(0, -46),
+"speed": 30.7
+}])
+trap_id = &"l023_s01_wallup"
+
+[node name="WallDown" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(1056, 434, 48, 46)
+stone = false
+behind_terrain = true
+crush = false
+fire_with = NodePath("../Button")
+chain_delay = 3.25
+steps = Array[Dictionary]([{
+"to": Vector2(0, 46),
+"speed": 30.7
+}])
+trap_id = &"l023_s01_walldown"
+
+[node name="DoorHole" type="Node2D" parent="."]
+script = ExtResource("6")
+segment_rect = Rect2(1128, 480, 48, 240)
+trigger_rect = Rect2(1092, 386, 24, 94)
+zone_dir = 1
+shake_time = 0
+trap_id = &"l023_s01_doorhole"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1224, 480)
+script = ExtResource("7")

@@ -10,6 +10,7 @@ extends Node
 ##     Phase 4.4: a turned piece (RotatingBody) also carries its four corners ("q"), a ball or a cog peg is a saw entry
 ##     with "ball" / "cog"; pieces behind the terrain come before it, so the card's terrain covers them as in the game;
 ##     a bomb or bullet (Shells) is a saw entry with "bomb" (its length), "a" (its turn) and "bl" (its blast);
+##     a cannon or a launch pad is a saw entry with "art" (its rects), a dashed line that can act is a plain one-way line;
 ##   - fires: [frame, trap] for every TrapBase.triggered;
 ##   - route: Nib's feet every --every frames (the DEV solution line);
 ##   - zones: every trap's trigger rects (the DEV zones).
@@ -149,7 +150,7 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			var o := _local(bv).origin
 			var r := Rect2(bv.rect.position + o, bv.rect.size)
 			var xf := _local(bv)
-			if bv.z_index > 0 and not bv.nub:
+			if bv.z_index > 0 and not bv.nub and bv.look == BlockVisual.Look.BLOCK:
 				covers.append([xf.affine_inverse(), bv.rect])
 			if absf(xf.get_rotation()) > 0.005:
 				var q := []
@@ -161,7 +162,13 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 				terrain.append({"x": box.position.x, "y": box.position.y, "w": box.size.x, "h": box.size.y, "top": true, "bot": false,
 					"n": key, "k": key, "q": q})
 				continue
-			if bv.stone or bv.nub:
+			if bv.look == BlockVisual.Look.LINE:
+				oneways.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": 12.0, "k": key})
+			elif bv.look == BlockVisual.Look.CANNON:
+				var rec := DrawRecorder.new()
+				BlockVisual.draw_cannon(rec, Rect2(-r.size / 2.0, r.size), bv.facing)
+				saws.append(_art(r.get_center(), r.size.x / 2.0, rec.ops, key, bv.z_index <= 0))
+			elif bv.stone or bv.nub:
 				blocks.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "n": key, "k": key})
 			else:
 				var e := {"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "top": bv.top, "bot": false, "n": key, "k": key}
@@ -213,6 +220,9 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			if sa.blast_rect.has_area():
 				e["bl"] = [so.x + sa.blast_rect.position.x, so.y + sa.blast_rect.position.y, sa.blast_rect.size.x, sa.blast_rect.size.y, sa.seed_i, snappedf(sa.blast_k, 0.01)]
 			saws.append(e)
+		elif n is LaunchPad.PadArt:
+			var pa := n as LaunchPad.PadArt
+			saws.append(_art(_local(pa).origin, pa.width / 2.0, pa.rects(), key, pa.z_index <= 0))
 		elif n is Pickup:
 			var pk := n as Pickup
 			if not pk._dot.visible:
@@ -243,6 +253,16 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 	return {"frame": frame, "why": why, "fired": fired, "terrain": terrain, "blocks": blocks,
 		"spikes": _join_rows(rows), "springs": springs, "doors": doors, "domes": domes, "tiles": tiles,
 		"embers": embers, "saws": saws, "oneways": oneways, "nib": nib}
+
+
+## A piece drawn from plain rects ([Rect2, Color] around its origin): a saw entry with "art" = [x, y, w, h, colour name].
+func _art(at: Vector2, r: float, ops: Array, key: String, is_behind: bool) -> Dictionary:
+	var names := {SunsetMint.BODY: "body", SunsetMint.EDGE: "edge", SunsetMint.SURFACE: "surf"}
+	var out := []
+	for op: Array in ops:
+		var q: Rect2 = op[0]
+		out.append([q.position.x, q.position.y, q.size.x, q.size.y, names.get(op[1], "body")])
+	return {"x": snappedf(at.x, 0.5), "y": snappedf(at.y, 0.5), "r": snappedf(r, 0.5), "k": key, "b": is_behind, "cog": false, "art": out}
 
 
 ## The stage child a node belongs to ("PitSp" for a tooth sprite of a static Spikes row).

@@ -1,0 +1,240 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/shells.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/launch_pad.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l023_s05"
+spawn_point = Vector2(504, 576)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(48, 576, 1200, 144), Rect2(0, 192, 96, 48), Rect2(624, 144, 48, 48)])
+
+[node name="Missile" type="Node2D" parent="."]
+script = ExtResource("3")
+origins = Array[Vector2]([Vector2(72, 168)])
+speed = 500
+size = Vector2(34, 48)
+look = 1
+behind_terrain = true
+blast = Vector2(116, 110)
+dir = Vector2(1, 0)
+chase_shells = [0]
+chase_dist = 94
+chase_wait = 0.1
+chase_speed = 89
+chase_hits = Array[Rect2]([Rect2(624, 144, 48, 48)])
+chase_boost = 30
+boost_with = Array[NodePath]([NodePath("../Pressed3")])
+fire_with = NodePath("../Button1")
+chain_delay = 0
+trap_id = &"l023_s05_missile"
+
+[node name="Missile2" type="Node2D" parent="."]
+script = ExtResource("3")
+origins = Array[Vector2]([Vector2(72, 168)])
+speed = 500
+size = Vector2(34, 48)
+look = 1
+behind_terrain = true
+blast = Vector2(116, 110)
+dir = Vector2(1, 0)
+chase_shells = [0]
+chase_dist = 94
+chase_wait = 0.1
+chase_speed = 89
+chase_hits = Array[Rect2]([Rect2(624, 144, 48, 48)])
+chase_boost = 30
+boost_with = Array[NodePath]([NodePath("../Pressed3")])
+fire_with = NodePath("../Button2")
+chain_delay = 0
+fire_signal = &"step_started"
+fire_count = 3
+trap_id = &"l023_s05_missile2"
+
+[node name="Cannon" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(48, 144, 48, 48)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+cannon = 1
+trap_id = &"l023_s05_cannon"
+
+[node name="Springs" type="Node2D" parent="."]
+script = ExtResource("5")
+pads = Array[Vector2]([Vector2(120, 567), Vector2(360, 567), Vector2(648, 567), Vector2(936, 567), Vector2(1176, 567), Vector2(264, 471), Vector2(1032, 471), Vector2(504, 423), Vector2(792, 423), Vector2(120, 329), Vector2(360, 329), Vector2(936, 329), Vector2(1176, 329), Vector2(552, 231), Vector2(744, 231)])
+bases = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+trap_id = &"l023_s05_springs"
+
+[node name="Button1" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(249, 558, 30, 18)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(245, 540, 38, 36)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 12),
+"time": 0.02
+}])
+trap_id = &"l023_s05_button1"
+
+[node name="Button2" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1017, 558, 30, 18)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+nub = true
+nub_base = Vector2(0, 1)
+start_hidden = true
+hold_triggers = Array[Rect2]([Rect2(1013, 540, 38, 36)])
+hold_in_turn = true
+fire_with = NodePath("../Button1")
+chain_delay = 1.76
+steps = Array[Dictionary]([{
+"to": Vector2(0, 18),
+"snap": true
+}, {
+"to": Vector2(0, 0),
+"time": 0.08
+}, {
+"hold": 0,
+"to": Vector2(0, 12),
+"time": 0.02
+}])
+trap_id = &"l023_s05_button2"
+
+[node name="Button3" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(489, 558, 30, 18)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+nub = true
+nub_base = Vector2(0, 1)
+start_hidden = true
+hold_triggers = Array[Rect2]([Rect2(485, 540, 38, 36)])
+hold_in_turn = true
+fire_with = NodePath("../Button2")
+chain_delay = 1.76
+fire_signal = &"step_started"
+fire_count = 3
+steps = Array[Dictionary]([{
+"to": Vector2(0, 18),
+"snap": true
+}, {
+"to": Vector2(0, 0),
+"time": 0.08
+}, {
+"hold": 0,
+"to": Vector2(0, 12),
+"time": 0.02
+}])
+trap_id = &"l023_s05_button3"
+
+[node name="Pressed3" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(504, 640, 12, 12)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+fire_with = NodePath("../Button3")
+chain_delay = 0
+fire_signal = &"step_started"
+fire_count = 3
+steps = Array[Dictionary]([{
+"to": Vector2(0, 1),
+"time": 0.01
+}])
+trap_id = &"l023_s05_pressed3"
+
+[node name="CageL" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(610, 0, 14, 240)
+stone = false
+behind_terrain = false
+crush = false
+hold_in_turn = true
+hold_triggers = Array[Rect2]([Rect2(1013, 540, 38, 36), Rect2(485, 540, 38, 36)])
+fire_with = NodePath("../Button1")
+chain_delay = 0
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"speed": 150
+}, {
+"wait": 1.5,
+"to": Vector2(0, -48),
+"time": 0.01
+}, {
+"hold": 0,
+"to": Vector2(0, -96),
+"speed": 150
+}, {
+"wait": 1.5,
+"to": Vector2(0, -96),
+"time": 0.01
+}, {
+"hold": 1,
+"to": Vector2(0, -250),
+"speed": 150,
+"hide": true
+}])
+trap_id = &"l023_s05_cagel"
+
+[node name="CageR" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(672, 0, 14, 240)
+stone = false
+behind_terrain = false
+crush = false
+hold_in_turn = true
+hold_triggers = Array[Rect2]([Rect2(1013, 540, 38, 36), Rect2(485, 540, 38, 36)])
+fire_with = NodePath("../Button1")
+chain_delay = 0
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"speed": 150
+}, {
+"wait": 1.5,
+"to": Vector2(0, -48),
+"time": 0.01
+}, {
+"hold": 0,
+"to": Vector2(0, -96),
+"speed": 150
+}, {
+"wait": 1.5,
+"to": Vector2(0, -96),
+"time": 0.01
+}, {
+"hold": 1,
+"to": Vector2(0, -250),
+"speed": 150,
+"hide": true
+}])
+trap_id = &"l023_s05_cager"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(648, 144)
+script = ExtResource("6")

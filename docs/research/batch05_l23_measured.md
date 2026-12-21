@@ -292,6 +292,11 @@ C5                                                        [DOOR]      after T5: 
 y 480 ============================================================
 ```
 
+**Correction (2026-12-21, while building Level 023):** the table and the map above put floor 4's gap at x 1111–1160. That contradicts
+this section's own solution (step 4: he lands in C4 through the moved gap at 1111–1160 and walks **left** to gap 4), the C4 margin of
+532 px and a2 (1.9 s standing at 1109–1160 in C4 without falling). Gap 4 is therefore read as **x 440–489**, like gap 3 before it moves
+(inference from the text; the video is on the home Mac and was not checked again). Level 023·3 is built that way.
+
 **The main finding: there is no repeating clock.** C1–C4 fire *together, one bullet each*, once per event; each event is set off by
 Nib's progress. The "one clock" impression comes from all four being in step. Proof that nothing repeats: 4.0 s in C1 without
 a shot (a1, 222.07–226.1), 6.5 s between the first and second volley when Nib dawdled in C2 (a2, c01 228.75 → 235.27), and no shot

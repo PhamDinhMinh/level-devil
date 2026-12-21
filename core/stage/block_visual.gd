@@ -32,6 +32,12 @@ const CRACK_B := [Vector2(16, 3), Vector2(19, 8), Vector2(15, 13)]
 ## from where the piece is now, so a button that jumps walls turns with it).
 @export var nub := false
 @export var nub_base := Vector2.ZERO
+## Batch 05: other looks in the terrain colours, never linked to the terrain (they are seen for what they are).
+##   LINE     a dashed one-way line (SunsetMint.draw_oneway), for a line that can act (HiddenPlatform.line_look)
+##   CANNON   the block on a small foot with a muzzle of reference L23, facing `facing` (scenery: MovingBlock.cannon)
+enum Look { BLOCK, LINE, CANNON }
+@export var look: Look = Look.BLOCK
+@export var facing := 1
 var cracks := false
 
 ## Link to the stage terrain (set by link_stage; stage coordinates). Unlinked pieces keep the plain
@@ -136,7 +142,7 @@ static func relink_stage(stage: Node2D) -> void:
 
 static func _collect(n: Node, out: Array[BlockVisual]) -> void:
 	for c in n.get_children():
-		if c is BlockVisual and not (c as BlockVisual).stone and not (c as BlockVisual).nub:
+		if c is BlockVisual and not (c as BlockVisual).stone and not (c as BlockVisual).nub and (c as BlockVisual).look == Look.BLOCK:
 			out.append(c)
 		_collect(c, out)
 
@@ -174,6 +180,12 @@ func _draw() -> void:
 func paint(ci: Object) -> void:
 	if nub:
 		SunsetMint.draw_nub(ci, rect, base_side())
+		return
+	if look == Look.LINE:
+		SunsetMint.draw_oneway(ci, Rect2(rect.position, Vector2(rect.size.x, 6)))
+		return
+	if look == Look.CANNON:
+		draw_cannon(ci, rect, facing)
 		return
 	if SunsetMint.active():
 		if stone:
@@ -284,6 +296,19 @@ class Shift:
 
 	func draw_rect(r: Rect2, c: Color, _filled := true, _width := -1.0, _aa := false) -> void:
 		ci.draw_rect(Rect2(r.position + o, r.size), c)
+
+
+## The cannon of reference L23: a terrain-coloured body on a small foot, its open muzzle on the `dir` side.
+static func draw_cannon(ci: Object, r: Rect2, dir: int) -> void:
+	var foot := 6.0
+	var body := Rect2(r.position, Vector2(r.size.x, r.size.y - foot))
+	ci.draw_rect(Rect2(r.get_center().x - 9.0, body.end.y, 18.0, foot), SunsetMint.EDGE)
+	ci.draw_rect(body, SunsetMint.EDGE)
+	ci.draw_rect(body.grow(-3.0), SunsetMint.BODY)
+	ci.draw_rect(Rect2(body.position, Vector2(body.size.x, 3.0)), SunsetMint.SURFACE)
+	var mx := body.end.x - 9.0 if dir > 0 else body.position.x
+	ci.draw_rect(Rect2(mx, body.position.y + 6.0, 9.0, body.size.y - 12.0), SunsetMint.EDGE)
+	ci.draw_rect(Rect2(mx - 6.0 if dir > 0 else mx + 9.0, body.position.y + 3.0, 6.0, body.size.y - 6.0), SunsetMint.SURFACE)
 
 
 static func draw_stone(ci: CanvasItem, r: Rect2) -> void:

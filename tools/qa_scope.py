@@ -160,9 +160,10 @@ def run_godot(args, out):
         return rc or 1, {}
 
 
-JOBS = 5
+JOBS = max(3, min(7, (os.cpu_count() or 4) - 1))
 BOT = "19_gameplay_bot"
-WINDOWS = "test_timing_windows_and_difficulty_estimate"      # by far the longest test: a loop over stages, split by level
+# The longest tests are loops over levels: each is split into this many processes (every n-th level together: even load).
+SPLIT = {"test_timing_windows_and_difficulty_estimate": 10, "test_spec_wrong_routes_die": 3, "test_soak_solutions_repeat_without_growth": 2}
 
 
 def planned_tests():
@@ -182,12 +183,13 @@ def shards(levels):
     plan = planned_tests()
     bot = [t.split(".")[1] for t in plan if t.startswith(BOT + ".")]
     out = []
-    n = 6                                          # the window sweep: every 6th level together (even load)
-    for k in range(n):
-        part = levels[k::n]
-        if part:
-            out.append(("win%d" % k, ["--suite=" + BOT, "--test=" + WINDOWS, "--level=" + ",".join(map(str, part))]))
-    out += [("bot_" + t[5:25], ["--suite=" + BOT, "--test=" + t]) for t in bot if t != WINDOWS]
+    for test, n in SPLIT.items():
+        assert test in bot, test
+        for k in range(n):
+            part = levels[k::n]
+            if part:
+                out.append(("%s_%d" % (test[5:12], k), ["--suite=" + BOT, "--test=" + test, "--level=" + ",".join(map(str, part))]))
+    out += [("bot_" + t[5:25], ["--suite=" + BOT, "--test=" + t]) for t in bot if t not in SPLIT]
     suites = [x for x in dict.fromkeys(t.split(".")[0] for t in plan) if x != BOT]
     heavy = [x for x in ("33_batch04_robustness", "23_physics_lab", "27_trap_look", "31_batch03_components",
                          "14_navigation", "15_adventure_map") if x in suites]

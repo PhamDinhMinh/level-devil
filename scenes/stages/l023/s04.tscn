@@ -1,0 +1,175 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/shells.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/launch_pad.gd" id="5"]
+[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="6"]
+[ext_resource type="Script" path="res://traps/hidden_platform.gd" id="7"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="8"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l023_s04"
+spawn_point = Vector2(456, 528)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 528
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(48, 0, 48, 480), Rect2(48, 528, 1200, 192), Rect2(96, 432, 912, 48), Rect2(1200, 0, 96, 720), Rect2(1152, 384, 48, 48), Rect2(96, 144, 144, 48)])
+
+[node name="Missile" type="Node2D" parent="."]
+script = ExtResource("3")
+origins = Array[Vector2]([Vector2(72, 504)])
+speed = 600
+size = Vector2(34, 48)
+look = 1
+behind_terrain = true
+blast = Vector2(116, 110)
+dir = Vector2(1, 0)
+chase_shells = [0]
+chase_dist = 960
+chase_wait = 0.12
+chase_speed = 150
+chase_accel = 8
+chase_max = 200
+fire_with = NodePath("../Cannon")
+chain_delay = 0.5
+trap_id = &"l023_s04_missile"
+
+[node name="Cannon" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(48, 480, 48, 48)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+cannon = 1
+start_hidden = true
+trigger_rect = Rect2(340, 480, 40, 48)
+fire_with = NodePath("../Gate")
+chain_delay = 1
+steps = Array[Dictionary]([{
+"to": Vector2(0, 48),
+"snap": true
+}, {
+"wait": 0,
+"to": Vector2(0, 0),
+"time": 0.08
+}])
+trap_id = &"l023_s04_cannon"
+
+[node name="Button" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(345, 510, 30, 18)
+stone = false
+behind_terrain = true
+solid = false
+crush = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(340, 480, 40, 48)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 12),
+"snap": true
+}])
+trap_id = &"l023_s04_button"
+
+[node name="Gate" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(960, 480, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+trigger_rect = Rect2(910, 480, 24, 48)
+zone_dir = 1
+steps = Array[Dictionary]([{
+"to": Vector2(0, 48),
+"speed": 295
+}])
+trap_id = &"l023_s04_gate"
+
+[node name="Springs" type="Node2D" parent="."]
+script = ExtResource("5")
+pads = Array[Vector2]([Vector2(1080, 519), Vector2(936, 423), Vector2(1176, 375)])
+launch = 1005
+trap_id = &"l023_s04_springs"
+
+[node name="L96" type="StaticBody2D" parent="."]
+script = ExtResource("6")
+rect = Rect2(432, 96, 144, 12)
+
+[node name="L144a" type="Node2D" parent="."]
+script = ExtResource("7")
+platform_rect = Rect2(576, 144, 96, 12)
+one_way = true
+reveal = 2
+line_look = true
+action = 1
+blink_count = 0
+wobble_time = 0.55
+trigger_rect = Rect2(576, 108, 96, 36)
+zone_require = 1
+trap_id = &"l023_s04_l144a"
+
+[node name="L144b" type="StaticBody2D" parent="."]
+script = ExtResource("6")
+rect = Rect2(816, 144, 240, 12)
+
+[node name="L192a" type="Node2D" parent="."]
+script = ExtResource("7")
+platform_rect = Rect2(240, 192, 96, 12)
+one_way = true
+reveal = 2
+line_look = true
+action = 1
+blink_count = 0
+wobble_time = 0.35
+trigger_rect = Rect2(240, 156, 96, 36)
+zone_require = 1
+trap_id = &"l023_s04_l192a"
+
+[node name="L192b" type="StaticBody2D" parent="."]
+script = ExtResource("6")
+rect = Rect2(528, 192, 96, 12)
+
+[node name="L192c" type="StaticBody2D" parent="."]
+script = ExtResource("6")
+rect = Rect2(768, 192, 48, 12)
+
+[node name="L192d" type="StaticBody2D" parent="."]
+script = ExtResource("6")
+rect = Rect2(864, 192, 288, 12)
+
+[node name="L240a" type="StaticBody2D" parent="."]
+script = ExtResource("6")
+rect = Rect2(288, 240, 96, 12)
+
+[node name="L240b" type="StaticBody2D" parent="."]
+script = ExtResource("6")
+rect = Rect2(480, 240, 96, 12)
+
+[node name="L240c" type="StaticBody2D" parent="."]
+script = ExtResource("6")
+rect = Rect2(960, 240, 144, 12)
+
+[node name="L288a" type="StaticBody2D" parent="."]
+script = ExtResource("6")
+rect = Rect2(480, 288, 96, 12)
+
+[node name="L288b" type="StaticBody2D" parent="."]
+script = ExtResource("6")
+rect = Rect2(864, 288, 144, 12)
+
+[node name="L336" type="StaticBody2D" parent="."]
+script = ExtResource("6")
+rect = Rect2(528, 336, 192, 12)
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(168, 144)
+script = ExtResource("8")
