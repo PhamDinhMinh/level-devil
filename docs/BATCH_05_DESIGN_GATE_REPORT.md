@@ -1,11 +1,13 @@
-# Batch 05 Design Gate report: Level 021 (draft, 2026-12-20)
+# Batch 05 Design Gate report: Level 021–025 (drafts, 2026-12-21)
 
 For the owner. Branch `feat/world-02-batch-05`. **Nothing here is approved.** Batch 04 G14 and the Batch 05 Research
-Gate are still open; nothing is merged to `main`; World 02 stays unreleased (the game shows Coming Soon for Level 021,
-so it can only be played through the QA tools until the owner releases it). Reference L22–L25 are
-researched (2026-12-20, no design yet).
-Generated tables (mapping, routes, evidence): [BATCH_05.md](BATCH_05.md). Research:
-[research/batch05_l21_measured.md](research/batch05_l21_measured.md).
+Gate are still open; nothing is merged to `main`; World 02 stays unreleased (the game shows Coming Soon for Level 021
+on, so these levels can only be played through the QA tools until the owner releases them).
+Generated tables (mapping, routes, evidence): [BATCH_05.md](BATCH_05.md). Hand-play list:
+[BATCH_05_OPPO_CHECKLIST.md](BATCH_05_OPPO_CHECKLIST.md). Research: `research/batch05_l21…l25_measured.md`.
+
+§1–§7 are Level 021 (2026-12-20). **§8 is Level 022–025 (2026-12-21)**, with the checks of the whole batch and what is
+still owed.
 
 The owner asked (2026-12-19, late) to finish the analysis and then do the whole design while the phone was away;
 "level 20 21" was read as **Level 021** (Level 020 already has its design and is waiting at G14).
@@ -133,8 +135,7 @@ timing and wiring, random input on 021·5).
    set by the game). For the owner's hand play: `qa_app.py open 21 [S]` opens the stage in the QA app (separate
    perf save; the owner's QA save is untouched).
 3. **Tuned on the bot only.** The margins in §2.1 are the bot's. The owner then played the new movement and found Level 021 fine (§6, F3).
-4. **Level 022**: reference measured 5 / 5 ([batch05_l22_measured.md](research/batch05_l22_measured.md)), no design yet. **Level 023–025**: reference measured 5 / 5
-   each (`research/batch05_l23…l25_measured.md`), no design yet.
+4. Level 022–025: see §8.
 
 ## 6. Owner's hand play (2026-12-20, OPPO, QA app)
 
@@ -167,4 +168,70 @@ about the old movement; the owner accepted the re-timed stages the same day (F3)
 
 ## 7. After approval
 
-The owner's Manual QA (`qa_app.py open 21 [S]`), then the same steps for Level 022–025 after their research.
+The owner's Manual QA (`qa_app.py open 21 [S]`), then G14 for the batch.
+
+## 8. Level 022–025 (2026-12-21)
+
+Designed and built from the research documents only; no new recording. Every measured trap (R) is kept in its order;
+each stage has two added traps (025·5 has three). Movement is P-S2 everywhere, except where the reference itself
+has a rule (024: Nib jumps by himself, with the reference's own bounce).
+
+### 8.1 Stages
+
+| Stage | Name | Tier | Added (A) |
+|---|---|---|---|
+| 022·1 | One Full Row | D5 | the safe strip drops 1.05 s after the bombs; two late bombs before the door |
+| 022·2 | The Wrong One | D5 | the step in the spikes has a slow fuse; a third bomb between the pair |
+| 022·3 | Mind the Gap | D5 | a straggler before row 2 shows its gap; a second rocket from behind in row 4 |
+| 022·4 | Left Is Right | D6 | button 2 ducks and comes up behind Nib; a hole on the fast run |
+| 022·5 | Under the Plank | D6 | a second homing bomb 0.94 s behind the first; a bomb through the new hole |
+| 023·1 | Steady, Steady, Burst | D5 | one last bullet after the silence; the floor before the door drops |
+| 023·2 | Dig It Yourself | D5 | a sixth bullet behind the fifth; the fourth button nearer to the cannon |
+| 023·3 | Wrong Way Round | D5 | two gaps step on as Nib comes to them |
+| 023·4 | The Decoy | D6 | two dashed platforms give way after the landing; the missile gets faster (150 → 200) |
+| 023·5 | Three Buttons Up | D6 | a second missile; button 3 makes both a third faster |
+| 024·1 | Heads Down | D5 | the third column comes down one cell; the last floor holds for one bounce |
+| 024·2 | Five Higher | D5 | a hole where the bounce lands; the right post holds for one bounce |
+| 024·3 | Lower, Lower | D6 | the fourth button slips one cell; two cells of floor drop before the door |
+| 024·4 | Every Second and a Quarter | D6 | the ceiling gets faster from row 7; the end of the last row holds for 3.4 s |
+| 024·5 | Twelve Cells | D6 | the second floor drops 0.5 s after the landing; teeth beside the door on the last jump |
+| 025·1 | Mirror Image | D5 | the beam opens a second time; the last real step on the left gives way |
+| 025·2 | Four Towers | D6 | teeth at the bottom of the third shaft; a rung that holds 0.33 s |
+| 025·3 | The Pit Below | D6 | one more tile that is only drawn; the last platform gives way after 0.6 s |
+| 025·4 | The Door Comes to You | D6 | teeth under the first shaft; teeth at the near end of the beam |
+| 025·5 | No Floor | D6 | the bridge leaves after 5 s; the last step gives way after 0.4 s; a second saw behind the first |
+
+### 8.2 Choices the owner may want to change
+
+- **Level 024 uses gravity 2350 instead of 2596**, as a rule of that level only: the reference's height, air time and its
+  1.00 s period only fit together with its own value. The common World 02 physics is unchanged.
+- **022·2** keeps the cage from which there is no way out but Restart, and **022·5** keeps the 0.3 s margin (the
+  owner's decisions of 2026-12-20).
+- **023·3**: the research table and its own winning run disagree about the side of floor 4's gap; ours follows the run (left).
+- **024·2** is one cell lower than the reference and its last bounce is 470 instead of 534 pt, to keep the door clear of the HUD.
+- **025·5**: the door's block can be reached by a direct jump from the last right platform, as in the reference, but only
+  within two or three frames.
+- Every other UNKNOWN has a written choice in its stage's `decisions` (`tools/levels/batch05/lNNN.py`).
+
+### 8.3 Checks
+
+| Check | Result |
+|---|---|
+| Full regression, all levels and suites (`qa_scope.py batch`, 2026-12-21) | 580 tests: 579 pass, 0 fail, 1 skip |
+| `build_batch01.py 1-25 --check` | clean; Level 001–020 unchanged |
+| Bot solutions 021–025 | 25 / 25 clear; Level 025 also with other start times (7, 23, 61 frames later) |
+| Written wrong routes | none clears |
+| Feasibility probe | no softlock. Two "stuck" lines (022·2, 024·4) are the probe losing its direction or clock. 024·4 and 025·4: the last leg clears when Nib simply keeps going toward the door, as in the reference |
+| A real bypass found and closed | 023·2: running right behind the fourth bullet skipped the rest; now it does not, with its own wrong route |
+| Tolerance (one press 2 f late) | holds for nearly every action; weakest: 024·3 (24 of 28; pressing 2 f early 0 of 9) |
+| VTC (suite 27) | pass |
+
+### 8.4 Still owed
+
+1. **Pencil.** The Pencil account has used up its allowance, so no board could be drawn on 2026-12-21. Owed: refresh board 72
+   (021·1–4 still show the old movement) and new boards for 022–025. The full cards (base, player, triggered, late, DEV)
+   exist as generated scripts `design/specs/lNNN.pencil.js` and as local renders in `design/review/batch05/`. G13 is **not met**.
+2. **OPPO.** See [HANDOFF_BATCH_05.md](HANDOFF_BATCH_05.md): the replay of 022–025 needs the phone back on adb.
+3. **Difficulty by hand.** A bot clear says nothing about how hard a stage feels: the tiers are provisional until the owner
+   has played ([checklist](BATCH_05_OPPO_CHECKLIST.md)).
+4. **G14: open.**

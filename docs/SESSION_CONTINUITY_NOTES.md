@@ -2,12 +2,14 @@
 
 Written 2026-12-15 so that work can continue on another machine without the chat history or the local Claude
 memory of the office Mac. Everything below was in that local memory; it is now in the repository. The current
-batch state and the resume order are in the **Handoff** section of the current batch doc: now Batch 04,
-`docs/BATCH_04.md` and [HANDOFF_BATCH_04.md](HANDOFF_BATCH_04.md) (one file per batch, Phase 4.2.1). Batch 02 history: [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS.md).
+batch state and the resume order are in the handoff file of the current batch: now Batch 05 / 06,
+[HANDOFF_BATCH_05.md](HANDOFF_BATCH_05.md) (one file per batch, Phase 4.2.1). Batch 02 history: [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS.md).
 
 Reply to the owner in **Vietnamese**.
 
-**Now (2026-12-19):** automated OPPO pass done, owner plays next ([BATCH_04_OPPO_QA_REPORT.md](BATCH_04_OPPO_QA_REPORT.md)).
+**Now (2026-12-21):** Level 021–025 are drafts cleared by the bot; Level 026–027 follow on `feat/world-02-batch-06`; Level 028 is not to be
+started. Waiting for the owner: G14 of Batch 04 and 05, the phone back on adb, the Pencil allowance.
+**Before (2026-12-19):** automated OPPO pass done, owner plays next ([BATCH_04_OPPO_QA_REPORT.md](BATCH_04_OPPO_QA_REPORT.md)).
 **Before (2026-12-18 night):** Phase 4.4 Design Gate ready: Level 016–020 playable drafts, board 71, report
 ([BATCH_04_DESIGN_GATE_REPORT.md](BATCH_04_DESIGN_GATE_REPORT.md)). G14 waits for the owner, then Manual QA on the OPPO.
 No merge to `main`, no Level 021 before the owner decides. State and resume steps: [HANDOFF_BATCH_04.md](HANDOFF_BATCH_04.md) §9.

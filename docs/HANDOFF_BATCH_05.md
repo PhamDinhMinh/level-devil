@@ -1,6 +1,26 @@
 # Batch 05 handoff: Level 021–025
 
-## State 2026-12-20 (night)
+## State 2026-12-21 (read this first)
+
+- **Level 021–025: all five are drafts, built and cleared by the bot (25 / 25).** Commits on this branch: `b9be418` (022), `8971d96`
+  (023), `ba4a8ad` (024), `72eeb4d` (025 and the 023·2 bypass fix), `f0aa48b` (full regression in ≈ 100 s), `4320c01` (QA install keeps
+  the saves). Full regression 580 tests, 0 fail, 1 skip; `build_batch01.py 1-25 --check` clean.
+- Report with every added trap, the choices to review and the checks: [BATCH_05_DESIGN_GATE_REPORT.md](BATCH_05_DESIGN_GATE_REPORT.md) §8.
+  Hand-play list: [BATCH_05_OPPO_CHECKLIST.md](BATCH_05_OPPO_CHECKLIST.md). **G14 is open. No merge to `main`.**
+- **OPPO: not done for 022–025.** While installing the QA app on 2026-12-21 the phone's package service stopped and the phone
+  rebooted; adb over Wi-Fi is off since then (the phone answers a ping only). To go on: USB cable, `adb tcpip 5555`,
+  `adb connect 192.168.52.140:5555` (office network), then `qa_app.py build`, `install`, `play 21-25`, `play 1-20`, memory, temperature,
+  restart, Home and back. Run folder `~/qaplay-runs/batch05_oppo_2026-12-21/`.
+- **The QA app's save on the phone was lost** on 2026-12-21: the installed QA app had the home Mac's debug key, and the install replaced it
+  with its data before a copy had been made. It held QA progress only; the main app and its save were not touched. `qa_app.py install`
+  now copies the QA saves to `~/qaplay-runs/` first and puts them back (that last part has not run on a phone yet).
+- **Pencil: owed.** The account's allowance is used up: board 72 (021·1–4) to refresh, boards for 022–025 to draw from
+  `design/specs/lNNN.pencil.js`, PNG export, then Cmd+S by the owner and a commit of its own.
+- **Batch 06 (Level 026, 027) continues on `feat/world-02-batch-06`, started from the tip of this branch**: it needs this branch's engine
+  work and the World 02 set-up, so Batch 05 has to be merged first (`docs/HANDOFF_BATCH_06.md` on that branch). A fix to Level 021–025 goes on
+  this branch and is then merged into the other one.
+
+## State 2026-12-20 (night, history)
 
 - Branch `feat/world-02-batch-05`, from `feat/world-01-batch-04` at `2253caa` (dependency: report §1). Not merged to
   `main`. Batch 04 G14 and the Batch 05 Research Gate are still open.
@@ -37,7 +57,7 @@
   Godot 4.7.2, Pencil, and the Android tools for device checks; the QA app there may need an uninstall first (other
   debug key).
 
-## Next
+## Next (written 2026-12-20; items 2–5 are replaced by the state above)
 
 1. Owner: Batch 04 G14; the Batch 05 Research Gate (L21 part); a look at the Level 021 draft (report §2).
    Owner's hand play 2026-12-20 (report §6): traps fine; **movement differs from the reference** (F2, measured:
