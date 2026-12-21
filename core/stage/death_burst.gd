@@ -9,6 +9,7 @@ const SCATTER := 0.2
 
 var _parts: Array = []     # [pos, vel, color]
 var _t := 0.0
+var fall := 300.0          ## Gravity of the pieces (pt/s²); negative in a room shown upside down.
 
 
 func setup(frame_tex: AtlasTexture, facing: int, reduced_motion: bool) -> void:
@@ -37,7 +38,7 @@ func _physics_process(delta: float) -> void:
 	_t += delta
 	var drag := 0.0 if _t < BURST else 6.0
 	for p in _parts:
-		p[1] = p[1] * (1.0 - drag * delta) + Vector2(0, 300.0 * delta)
+		p[1] = p[1] * (1.0 - drag * delta) + Vector2(0, fall * delta)
 		p[0] += p[1] * delta
 	queue_redraw()
 	if _t >= BURST + SCATTER:

@@ -32,6 +32,7 @@ var issues: Array[Dictionary] = []
 var tuning: PlayerTuning = preload("res://player/player_tuning.tres")
 var worlds: Array[WorldDef] = []
 var levels_checked := 0
+var _hud_flipped := false     ## The stage being checked is shown upside down (Stage.view_flipped): so is its HUD, seen from the room.
 var _ref_hud := false         ## The stage being checked uses the reference-room HUD.
 var stages_checked := 0
 var _stage_ids := {}          ## id → "lNNN"
@@ -178,6 +179,7 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 	var world := st.world_rect()
 	var tn := stage_tuning(st)
 	_ref_hud = st.view_rect.has_area()
+	_hud_flipped = st.view_flipped
 	# Spawn
 	var sp := st.spawn_point
 	if not world.has_point(sp - Vector2(0, 1)):
@@ -246,6 +248,8 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 
 
 func _under_hud(r: Rect2, embers := false) -> bool:
+	if _hud_flipped:
+		r.position.y = Stage.ROOM.y - r.end.y
 	if _ref_hud:
 		return REF_HUD_RECTS.any(func(h: Rect2) -> bool: return h.intersects(r))
 	if embers and HUD_EMBERS.intersects(r):

@@ -25,6 +25,7 @@ extends TrapBase
 ##   "wait": float    pause, the saw still
 ##   "to": Vector2    straight move of the centre to this point, at "speed" (pt/s) or in "time" s
 ##                    (time 0 = snap). Rush-and-park, a wall swap (time 0.1), a climb, a bounce leg.
+##   "by": Vector2    Batch 06 (reference L26 S3): like "to", but this far from where the saw is when the step starts
 ##   "roll": ±1       roll along x at "speed" until "until_x" (then the step ends). "fall" (default true):
 ##                    with nothing solid at "probe" pt under the centre (default 2 = a half disc on its
 ##                    surface) it falls with "gravity" (default 1800 pt/s²) and is removed below despawn_y.
@@ -166,6 +167,7 @@ var _live_next := false              ## A hidden saw that starts a "rise": made 
                                      ## disc sits below its place (the overlaps then see the lowered disc).
 var _rise_time := 0.0
 var _vy := 0.0
+var _to := Vector2.ZERO      ## Where the running "to" / "by" move ends.
 var _roll_dir := 1.0         ## The running roll step's direction (+1 right, -1 left).
 var _rad_from := 0.0
 var _rad_to := -1.0
@@ -258,7 +260,7 @@ func _vanish() -> void:
 
 func _boost() -> void:
 	boosted = true
-	if step_index >= 0 and _phase == 2 and steps[step_index].has("to"):
+	if step_index >= 0 and _phase == 2 and (steps[step_index].has("to") or steps[step_index].has("by")):
 		_move_speed = boost_speed
 	if boost_radius > 0.0:
 		var t := _tween()
@@ -450,8 +452,9 @@ func _begin_act(st: Dictionary) -> void:
 		_rise_time = maxf(float(st["rise"]), 0.001)
 		_rise_k = 0.0
 		disc.z_index = 0
-	if st.has("to"):
-		var to: Vector2 = st["to"]
+	if st.has("to") or st.has("by"):
+		var to: Vector2 = st["to"] if st.has("to") else pos + st["by"]
+		_to = to
 		if st.has("speed"):
 			_move_speed = maxf(float(st["speed"]), 1.0)
 		else:
@@ -475,9 +478,9 @@ func _act_move(st: Dictionary, delta: float) -> bool:
 		_rise_k = minf(1.0, _rise_k + delta / _rise_time)
 		if _rise_k >= 1.0 and not st.has("z"):
 			disc.z_index = 1
-		return _rise_k >= 1.0 and not st.has("to") and not st.has("roll")
-	if st.has("to"):
-		var to: Vector2 = st["to"]
+		return _rise_k >= 1.0 and not st.has("to") and not st.has("by") and not st.has("roll")
+	if st.has("to") or st.has("by"):
+		var to := _to
 		pos = to if _move_speed == INF else pos.move_toward(to, _move_speed * delta)
 		return pos.is_equal_approx(to)
 	if st.has("roll"):

@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l026_s01"
+index = 1
+name_key = "stage.l026.s01"
+scene = "res://scenes/stages/l026/s01.tscn"
+spawn = Vector2(124, 288)
+difficulty = 5
+teaching_goal = "Everything he knows is upside down, and the way is walked twice."
+mechanic = &"moving_block"
+tags = PackedStringArray("inversion", "backtrack", "momentum")
+par_time_s = 22
+expected_deaths = Vector2i(5, 14)
+solution = PackedStringArray("dir r", "to 262", "jump 2", "grounded", "to 640", "dir 0", "wait 12", "to 662", "jump 2", "dir r", "grounded", "to 1060", "dir l", "to 940", "dir 0", "wait 12", "to 916", "jump 2", "dir l", "to 826", "dir 0", "grounded", "to 774", "jump 2", "dir l", "grounded", "to 330", "dir 0", "wait 12", "to 294", "jump 2", "to 196", "dir 0", "grounded", "wait 6", "to 156", "jump 2", "to 72", "dir 0", "clear 300")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l026_s02"
+index = 2
+name_key = "stage.l026.s02"
+scene = "res://scenes/stages/l026/s02.tscn"
+spawn = Vector2(456, 240)
+difficulty = 5
+teaching_goal = "A closed row opens for whoever dares, an open one does not stay open."
+mechanic = &"spike_runner"
+tags = PackedStringArray("inversion", "reading", "timing", "chase")
+par_time_s = 24
+expected_deaths = Vector2i(6, 16)
+solution = PackedStringArray("dir r", "jump 2", "grounded", "to 806", "dir 0", "wait 12", "to 834", "to 862", "dir 0", "grounded", "dir l", "to 838", "jump 2", "to 744", "dir 0", "grounded", "dir l", "to 530", "dir 0", "jump 2", "dir l", "to 460", "dir 0", "grounded", "dir r", "to 540", "dir 0", "wait 10", "jump 2", "to 644", "dir 0", "grounded", "to 650", "dir 0", "wait 6", "jump 2", "to 736", "dir 0", "grounded", "aim 744", "wait 92", "jump 2", "wait 2", "dir r", "to 888", "clear 200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l026_s03"
+index = 3
+name_key = "stage.l026.s03"
+scene = "res://scenes/stages/l026/s03.tscn"
+spawn = Vector2(82, 576)
+difficulty = 6
+teaching_goal = "The stairs say hurry, the saw says keep running, and the last floor says do not rest."
+mechanic = &"saw_blade"
+tags = PackedStringArray("inversion", "saw", "timing", "chase")
+par_time_s = 16
+expected_deaths = Vector2i(7, 18)
+solution = PackedStringArray("jump 2", "to 110", "dir 0", "grounded", "jump 2", "to 158", "dir 0", "grounded", "jump 2", "to 206", "dir 0", "grounded", "jump 2", "to 256", "dir r", "grounded", "to 505", "jump 2", "dir r", "grounded", "dir r", "to 1016", "dir 0", "wait 14", "to 1036", "jump 2", "dir r", "to 1230", "dir 0", "grounded", "dir l", "to 1062", "jump 2", "dir l", "to 888", "clear 200")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l026_s04"
+index = 4
+name_key = "stage.l026.s04"
+scene = "res://scenes/stages/l026/s04.tscn"
+spawn = Vector2(1035, 384)
+difficulty = 6
+teaching_goal = "He walks as if there were all the time in the world. The saws do not."
+mechanic = &"moving_exit"
+tags = PackedStringArray("inversion", "saw", "timing", "patience")
+par_time_s = 34
+expected_deaths = Vector2i(6, 16)
+solution = PackedStringArray("dir l", "to 973", "wait 72", "jump 2", "grounded", "wait 24", "jump 2", "to 829", "wait 44", "jump 2", "to 685", "wait 86", "jump 2", "grounded", "to 493", "dir r", "wait 58", "jump 2", "grounded", "dir 0", "wait 106", "jump 2", "grounded", "dir l", "clear 400")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l026_s05"
+index = 5
+name_key = "stage.l026.s05"
+scene = "res://scenes/stages/l026/s05.tscn"
+spawn = Vector2(124, 288)
+difficulty = 5
+teaching_goal = "The thing that takes him to pieces is the only way on. Twice."
+mechanic = &"teleporter"
+tags = PackedStringArray("inversion", "disguise", "bait", "patience")
+par_time_s = 34
+expected_deaths = Vector2i(10, 26)
+solution = PackedStringArray("dir r", "to 128", "jump 2", "to 282", "dir 0", "grounded", "to 308", "dir 0", "wait 45", "jump 2", "to 216", "dir 0", "wait 40", "grounded", "wait 10", "to 474", "jump 2", "to 640", "dir 0", "grounded", "to 644", "dir 0", "wait 120", "jump 2", "to 552", "dir 0", "wait 40", "grounded", "wait 10", "to 810", "jump 2", "dir r", "to 976", "dir 0", "grounded", "to 984", "dir 0", "wait 190", "jump 2", "to 1078", "dir 0", "wait 40", "grounded", "wait 10", "to 1142", "jump 2", "to 1194", "dir 0", "wait 16", "dir l", "to 1130", "dir 0", "clear 200")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 26
+world = 2
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l026"
+teaching_goal = "Down is up. The rooms know every trick you know, the other way round."
+tags = PackedStringArray("inversion", "momentum", "timing", "disguise")

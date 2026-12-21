@@ -254,6 +254,10 @@ def build_sp(level, idx, st, snap, spec):
         # Stage.hud_solid_progress: the HUD fills the stage-progress chip opaque (HUD_FILL over SKY, pre-blended), as
         # the game draws it; the renderer (R21.HUD_SOLID) overrides the overlay chip's fill on this card only.
         sp["hud_solid"] = True
+    if st.get("props", {}).get("view_flipped"):
+        # Stage.view_flipped: every coordinate of the card is the room's; the picture is shown upside down (not the sky, the
+        # hills, the HUD and the texts). render_cards.py does it; on a Pencil board the room group gets flipY.
+        sp["flipped"] = True
     return sp
 
 

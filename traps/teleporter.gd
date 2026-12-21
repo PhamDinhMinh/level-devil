@@ -38,6 +38,10 @@ const ROOM_FLOOR_Y := 720.0
 ## n-th use of any tile of the group takes exit n). Each tile keeps its own exits. Empty (default) = own count.
 @export var use_group: StringName = &""
 
+## Batch 06 (reference L26 S5: the square that has been the way on twice is a fake the third time): after this many uses in a
+## life the tile stays as it is, but touching it does nothing. 0 (default) = no limit.
+@export var uses_max := 0
+
 signal used(trap: Teleporter, count: int)
 
 var tile: Node2D
@@ -100,7 +104,7 @@ func current_exit() -> Vector2:
 
 func _physics_process(delta: float) -> void:
 	_cooldown -= delta
-	if is_hidden or travelling or not enabled or _cooldown > 0.0:
+	if is_hidden or travelling or not enabled or _cooldown > 0.0 or (uses_max > 0 and use_count >= uses_max):
 		return
 	var p := stage_player()
 	if p == null or not p.is_active():

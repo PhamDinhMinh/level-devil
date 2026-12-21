@@ -8,6 +8,11 @@ extends TrapBase
 ##   "wait": float    pause before the step, the tooth still
 ##   "to": Vector2    straight move of the tooth's CENTRE to this place, at "speed" (pt/s) or in "time" s
 ##   "angle": float   turned to this absolute angle at the end of the move (degrees, 0 = tip up, 90 = tip right)
+## Batch 06 (reference L26 S2: groups of teeth that pop out, close, open, chase, hide and come back), all off by default:
+##   count            that many teeth side by side (`start` is the centre of the row)
+##   start_hidden     the row starts lowered inside its floor: out of sight and harmless
+##   behind_terrain   drawn behind the terrain, so the row can hide in a floor or come out of a wall
+##   step "out"       true = the row comes out of its floor, false = it sinks into it, in "time" s (before the step's move, if it has one)
 ## Every step emits step_started(runner, i) once its hold and wait are over.
 
 signal step_started(runner: SpikeRunner, index: int)
@@ -17,6 +22,16 @@ signal step_started(runner: SpikeRunner, index: int)
 @export var steps: Array[Dictionary] = []
 @export var hold_triggers: Array[Rect2] = []
 
+@export var count := 1
+@export var start_hidden := false
+@export var behind_terrain := false
+
+const SUNK := 16.0      ## How far a hidden row is lowered (pt).
+
+var is_out := true
+var _sunk := 0.0:       ## 0 = out, SUNK = hidden.
+	set = _set_sunk
+var _teeth: Node2D
 var holder: Node2D
 var hazard: Hazard
 var step_index := -1
@@ -28,16 +43,20 @@ func _build() -> void:
 	def_id = &"spike_runner"
 	holder = Node2D.new()
 	holder.name = "Tooth"
-	holder.z_index = 1
+	holder.z_index = 0 if behind_terrain else 1
 	add_child(holder)
-	var s := Sprite2D.new()
-	s.texture = Spikes.TEX
-	s.scale = Vector2(3, 3)
-	holder.add_child(s)
+	_teeth = Node2D.new()
+	holder.add_child(_teeth)
+	for i in count:
+		var s := Sprite2D.new()
+		s.texture = Spikes.TEX
+		s.scale = Vector2(3, 3)
+		s.position.x = (i - (count - 1) / 2.0) * 24.0
+		_teeth.add_child(s)
 	hazard = Hazard.new()
-	var rs := Spikes.tooth_rects(1, false)
+	var rs := Spikes.tooth_rects(count, false)
 	for i in rs.size():
-		rs[i].position -= Vector2(12, 6)
+		rs[i].position -= Vector2(12.0 * count, 6)
 	hazard.rect = rs[0]
 	hazard.extra = rs.slice(1)
 	holder.add_child(hazard)
@@ -57,7 +76,15 @@ func _restore() -> void:
 	_waiting = -1
 	holder.position = start
 	holder.rotation_degrees = 0.0
-	hazard.active = true
+	is_out = not start_hidden
+	_sunk = SUNK if start_hidden else 0.0
+	hazard.active = is_out
+
+
+func _set_sunk(d: float) -> void:
+	_sunk = d
+	_teeth.position.y = d
+	_teeth.visible = d < SUNK
 
 
 func _on_trigger(_player: Player) -> void:
@@ -95,6 +122,16 @@ func _act(i: int) -> void:
 	t.tween_callback(func() -> void:
 		_cue("trap")
 		step_started.emit(self, i))
+	if st.has("out"):
+		var up: bool = st["out"]
+		var pop := float(st.get("time", 0.07))
+		t.tween_callback(func() -> void:
+			is_out = up
+			hazard.active = up)
+		t.tween_property(self, "_sunk", 0.0 if up else SUNK, pop)
+		if not st.has("to"):
+			t.tween_callback(func() -> void: _run(i + 1))
+			return
 	t.tween_property(holder, "position", to, dur)
 	if st.has("angle"):
 		t.parallel().tween_property(holder, "rotation_degrees", float(st["angle"]), dur)

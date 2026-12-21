@@ -320,6 +320,14 @@ def others(st):
         out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="%s"/>'
                    % (d["x"], d["y"], d["w"], d["h"], d["h"] / 2, INK))
     for t in st.get("tiles", []):
+        if any(q["x"] <= t["x"] and q["y"] <= t["y"] and q["x"] + q["w"] >= t["x"] + t["w"]
+               and q["y"] + q["h"] >= t["y"] + t["h"] for q in st.get("terrain", [])):
+            continue                 # inside the terrain: the game draws tiles behind it
+        if t.get("sq"):              # Teleporter.block_look: concentric squares
+            step = min(t["w"], t["h"]) / 8.0
+            for g, c in ((0, INK), (step * 0.5, "#4FA3FF"), (step * 1.5, INK), (step * 2.5, "#4FA3FF")):
+                out.append(rect(t["x"] + g, t["y"] + g, t["w"] - 2 * g, t["h"] - 2 * g, c))
+            continue
         out.append(rect(t["x"], t["y"], t["w"], t["h"], ACCENT, ' stroke="%s" stroke-width="2"' % INK))
     for e in st.get("embers", []):
         out.append('<circle cx="%.1f" cy="%.1f" r="9" fill="#F2A516" stroke="%s" stroke-width="2"/>'
@@ -371,7 +379,10 @@ def esc(t):
 def room_svg(card, i, dev):
     room, st = merged(card, i)
     g = []
+    flipped = card.get("flipped")
     g += background(floor_y(room.get("terrain", [])))
+    if flipped:
+        g.append('<g transform="matrix(1 0 0 -1 0 %g)">' % H)
     g += saws([s for s in room.get("saws", []) if s.get("b")])     # behind_terrain saws (half discs)
     g += oneways([o for o in room.get("oneways", []) if o.get("b")])
     g += terrain(room.get("terrain", []))
@@ -383,10 +394,12 @@ def room_svg(card, i, dev):
     g += springs(room.get("springs", []))
     g += doors(room.get("doors", []))
     g += nib(st.get("nib"))
+    if flipped:
+        g.append("</g>")
     g += margins()                                                 # ViewMask: nothing is seen beside the room
     g += hud()
     if dev:
-        g += dev_overlay(card["dev"])
+        g += dev_overlay(flip_dev(card["dev"]) if flipped else card["dev"])
     return g
 
 
@@ -407,6 +420,17 @@ def break_wraps(g, jump=300.0):
         out.append("%s%.1f %.1f" % (cmd, x, y))
         last = (x, y)
     return " ".join(out) or g
+
+
+def flip_dev(dev):
+    """The DEV layer of a room shown upside down: places are mirrored, texts are not."""
+    out = dict(dev)
+    out["zones"] = [dict(z, y=H - z["y"] - z["h"]) for z in dev.get("zones", [])]
+    out["sol"] = [dict(s, ly=H - s["ly"] - 60, g=re.sub(r"([ML])\s*(-?[\d.]+)[ ,](-?[\d.]+)",
+                                                       lambda m: "%s%s %g" % (m[1], m[2], H - float(m[3])), s["g"]))
+                  for s in dev.get("sol", [])]
+    out["labels"] = [dict(lb, y=H - lb["y"]) for lb in dev.get("labels", [])]
+    return out
 
 
 def dev_overlay(dev):

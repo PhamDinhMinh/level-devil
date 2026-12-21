@@ -65,6 +65,13 @@ const BASELINE_TUNING := preload("res://player/player_tuning_ps2.tres")
 ## so the chip reads as UI in front of the terrain. Look only: geometry, collision and play are unchanged.
 @export var hud_solid_progress := false
 
+## Batch 06 (reference L26 "Invert", docs/research/batch06_l26_measured.md): the whole level has its gravity pointing up, and the
+## measurements are those of the ordinary movement mirrored top to bottom. true = the room is built and played as every
+## other room and only SHOWN upside down (the camera looks at it mirrored): Nib hangs under ceilings, Jump pushes him down the
+## screen, a pit is a hole above him. Physics, traps, bot and validators work in the unmirrored room (screen y = 720 − y).
+## The HUD and the buttons are not mirrored, the hills stay upright and a dead Nib's pieces fall down the screen.
+@export var view_flipped := false
+
 ## R3 reference room (27 × 15 modules); with view_rect = REF_VIEW the camera shows its central 1280 pt.
 const ROOM := Vector2(1296, 720)
 const REF_VIEW := Rect2(8, 0, 1280, 720)
@@ -114,6 +121,9 @@ func _ready() -> void:
 	move_child(bg, 0)
 	var hills := BackgroundHills.new().setup(String(stage_id) if stage_id != &"" else scene_file_path,
 		ROOM.x if view_rect.has_area() else BackgroundHills.WORLD.x, main_floor_y - 288.0)
+	if view_flipped:
+		hills.scale.y = -1.0
+		hills.position.y = view_rect.position.y + view_rect.end.y
 	add_child(hills)
 	move_child(hills, 1)
 	camera = Camera2D.new()
@@ -252,6 +262,8 @@ func _on_player_died(cause: StringName) -> void:
 	var burst := DeathBurst.new()
 	burst.setup(Player.frame_texture(_frame_name()), player.facing, Settings.get_value("gameplay/reduced_motion"))
 	burst.position = player.position
+	if view_flipped:
+		burst.fall = -burst.fall
 	add_child(burst)
 	player.hide_body()
 	# R2.0: the reference shakes the whole frame ~0.6 s at up to ~6 px of its 720 px view (measured).
@@ -353,7 +365,7 @@ func _apply_view() -> void:
 	if not view_rect.has_area() or camera == null:
 		return
 	var f := fit_view(view_rect, get_viewport_rect().size)
-	camera.zoom = Vector2.ONE * float(f.zoom)
+	camera.zoom = Vector2(1.0, -1.0 if view_flipped else 1.0) * float(f.zoom)
 	camera.position = view_rect.get_center()
 	camera.limit_left = -10000000
 	camera.limit_top = -10000000

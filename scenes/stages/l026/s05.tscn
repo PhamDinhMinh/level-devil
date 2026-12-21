@@ -1,0 +1,130 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="3"]
+[ext_resource type="Script" path="res://traps/teleporter.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="5"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l026_s05"
+spawn_point = Vector2(124, 288)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+view_flipped = true
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 288, 144, 432), Rect2(384, 288, 96, 48), Rect2(720, 288, 96, 48), Rect2(1056, 288, 96, 48), Rect2(1248, 576, 48, 144)])
+
+[node name="Pillar1" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(336, 576, 48, 144)
+stone = false
+behind_terrain = true
+crush = false
+trigger_rect = Rect2(148, 332, 236, 40)
+steps = Array[Dictionary]([{
+"to": Vector2(-48, 0),
+"speed": 300
+}])
+trap_id = &"l026_s05_pillar1"
+
+[node name="Pillar2" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(624, 576, 48, 144)
+stone = false
+behind_terrain = true
+crush = false
+trigger_rect = Rect2(484, 291, 200, 40)
+steps = Array[Dictionary]([{
+"to": Vector2(-48, 0),
+"speed": 300
+}, {
+"wait": 0.14,
+"to": Vector2(0, 0),
+"speed": 320
+}])
+trap_id = &"l026_s05_pillar2"
+
+[node name="Pillar3" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(912, 576, 48, 144)
+stone = false
+behind_terrain = true
+crush = false
+trigger_rect = Rect2(820, 291, 200, 40)
+steps = Array[Dictionary]([{
+"to": Vector2(48, 0),
+"speed": 300
+}, {
+"wait": 4.6,
+"to": Vector2(48, 160),
+"speed": 300,
+"hide": true
+}])
+trap_id = &"l026_s05_pillar3"
+
+[node name="Square" type="Node2D" parent="."]
+script = ExtResource("4")
+tile_rect = Rect2(100, 584, 36, 36)
+block_look = true
+travel_time = 0.7
+exit_points = Array[Vector2]([Vector2(412, 288), Vector2(746, 288)])
+uses_max = 2
+fire_with = NodePath("../Pillar1")
+chain_delay = 0
+steps = Array[Dictionary]([{
+"wait": 1.2,
+"to": Vector2(98, 0),
+"time": 0.33
+}, {
+"on": "signal",
+"source": NodePath("../Pillar2"),
+"signal": "triggered",
+"wait": 1.23,
+"to": Vector2(435, 0),
+"time": 1.12
+}, {
+"on": "signal",
+"source": NodePath("../Pillar3"),
+"signal": "triggered",
+"wait": 1.23,
+"to": Vector2(720, 0),
+"time": 0.95
+}])
+trap_id = &"l026_s05_square"
+
+[node name="SquareUp" type="Node2D" parent="."]
+script = ExtResource("4")
+tile_rect = Rect2(1060, 584, 36, 36)
+block_look = true
+travel_time = 0.7
+exit_feet = Vector2(1081, 288)
+start_hidden = true
+fire_with = NodePath("../Pillar3")
+chain_delay = 0
+steps = Array[Dictionary]([{
+"to": Vector2(0, 146),
+"time": 0.01,
+"show": true
+}, {
+"wait": 3.1,
+"to": Vector2(0, 0),
+"time": 0.4
+}])
+trap_id = &"l026_s05_squareup"
+
+[node name="Door" type="Node2D" parent="."]
+script = ExtResource("5")
+anchors = Array[Vector2]([Vector2(1224, 576), Vector2(1128, 576)])
+triggers = Array[Rect2]([Rect2(1156, 299, 132, 40)])
+hop_times = [0.31]
+hop_linear = true
+pedestal = Vector2(48, 144)
+trap_id = &"l026_s05_door"
