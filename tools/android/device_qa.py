@@ -32,6 +32,7 @@ from qa_app import QA_PKG, ROOT, adb  # noqa: E402
 FPS_MIN = 56.9                    # the lowest stage of Batch 03 and 04 (011·1)
 RESTART, RIGHT = (1393, 45), (540, 654)     # HUD places on the 1600 × 720 screen
 RESTART_STAGES, PAUSE_STAGES = ["24.3", "26.5", "27.5"], ["22.3", "24.1", "26.4", "27.4", "27.5"]
+FILM_STAGES = ["27.4", "27.5"]
 
 
 def sh(cmd):
@@ -206,12 +207,14 @@ def main():
             for rng in a[2:]:
                 rc |= play(d, rng)
         if cmd == "all":
-            for ls in RESTART_STAGES:
+            lo, _, hi = a[2].partition("-")
+            mine = lambda stages: [x for x in stages if int(lo) <= int(x.split(".")[0]) <= int(hi or lo)]  # noqa: E731
+            for ls in mine(RESTART_STAGES):
                 restart(d, ls)
-            for ls in PAUSE_STAGES:
+            for ls in mine(PAUSE_STAGES):
                 pause(d, ls)
             shots(d, a[2])
-            for ls in ("27.4", "27.5"):
+            for ls in mine(FILM_STAGES):
                 film(d, ls)
         elif cmd == "restart":
             restart(d, a[2], int(a[3]) if len(a) > 3 else 20)

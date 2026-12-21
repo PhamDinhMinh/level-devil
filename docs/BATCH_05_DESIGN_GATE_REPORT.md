@@ -102,7 +102,7 @@ Each is written in its stage's `decisions` and on its card. The main ones:
 | G10 | "Why harder" per stage | met | specs, cards |
 | G11 | Production tooling | met | wrong routes die (suite 19) |
 | G12 | No hints, VTC | met | suite 27 |
-| G13 | Board drawn and exported | **to refresh** | board 72 and its PNGs still show 021·1–4 with the old movement; new cards in `design/specs/l021.pencil.js`, `design/review/batch05/l021/` |
+| G13 | Board drawn and exported | **met** (2026-12-21) | board 72 redrawn with the cell movement; PNGs in `docs/screenshots/phase-4-5/design_gate/` |
 | G14 | Owner's approval | **open** | |
 
 ## 4. Engine changes (all default off)
@@ -228,9 +228,8 @@ has a rule (024: Nib jumps by himself, with the reference's own bounce).
 
 ### 8.4 Still owed
 
-1. **Pencil.** The Pencil account has used up its allowance, so no board could be drawn on 2026-12-21. Owed: refresh board 72
-   (021·1–4 still show the old movement) and new boards for 022–025. The full cards (base, player, triggered, late, DEV)
-   exist as generated scripts `design/specs/lNNN.pencil.js` and as local renders in `design/review/batch05/`. G13 is **not met**.
+1. **Pencil: done (2026-12-21).** Board 72 holds all 25 cards (base, player, triggered, late, DEV), redrawn from the spec, looked at
+   and exported to `docs/screenshots/phase-4-5/design_gate/`. G13 is **met**.
 2. **OPPO.** See [HANDOFF_BATCH_05.md](HANDOFF_BATCH_05.md): the replay of 022–025 needs the phone back on adb.
 3. **Difficulty by hand.** A bot clear says nothing about how hard a stage feels: the tiers are provisional until the owner
    has played ([checklist](BATCH_05_OPPO_CHECKLIST.md)).
