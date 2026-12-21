@@ -142,6 +142,10 @@ var rule_jump_velocity := 0.0
 ## has been pressed in a life, Nib keeps running that way at the full run speed with no button held, in the air too;
 ## a wall stops him but does not turn him; only the other button turns him. A life starts standing. Off by default.
 var rule_auto_run := false
+## Batch 05 (ControlRule.bump_run_scale; 024·5, owner 2026-12-21: "holding a direction while falling he flies two floors far"): after his head
+## has hit a ceiling Nib steers at this share of the run speed until he lands. 1 = off, the default.
+var rule_bump_run := 1.0
+var head_bumped := false
 ## Batch 05 automatic jump (ControlRule.auto_jump; reference L24, docs/research/batch05_l24_measured.md). Off by default.
 ##   auto_period  > 0: a clock that starts with the life ticks every auto_period s; at a tick Nib jumps if he stands (a tick in the
 ##                air is lost, the clock does not shift). 0.1 = he bounces on every landing, 1.25 = a jump now and then.
@@ -356,7 +360,7 @@ func _physics_process(delta: float) -> void:
 		axis = 0.0
 	else:
 		# Horizontal: accelerate toward target, decelerate faster (spec accel 0.06 s / decel 0.04 s).
-		var run := (rule_run_speed if rule_run_speed > 0.0 else tuning.run_speed) * form_run
+		var run := (rule_run_speed if rule_run_speed > 0.0 else tuning.run_speed) * form_run * (rule_bump_run if head_bumped else 1.0)
 		var target := axis * run
 		if flight and flight_ground_start and flight_dir == 0:
 			if absf(axis) > 0.01 and is_on_floor():
@@ -460,6 +464,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0.0
 	if is_on_ceiling() and velocity.y * grav_sign < 0.0:
 		velocity.y = 0.0
+	if is_on_floor():
+		head_bumped = false
+	elif is_on_ceiling():
+		head_bumped = true
 	on_floor = has_footing()
 	if not on_floor:
 		if _was_on_floor:
@@ -1200,6 +1208,7 @@ func _begin_sequence() -> int:
 
 func _clear_motion() -> void:
 	velocity = Vector2.ZERO
+	head_bumped = false
 	x_lock_frames = 0
 	facing = 1
 	_coyote = 0.0

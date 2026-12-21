@@ -57,7 +57,7 @@ recorded the owner playing **our own game** after L21: not research material.
 | 024·2 | Five Higher | D5 | 32.0 | 4–14 | 21.93 | – | 8 | 2 | 5 |
 | 024·3 | Lower, Lower | D6 | 26.0 | 6–18 | 16.98 | – | 12 | 2 | 8 |
 | 024·4 | Every Second and a Quarter | D6 | 30.0 | 5–16 | 11.98 | – | 8 | 2 | 5 |
-| 024·5 | Twelve Cells | D6 | 30.0 | 10–24 | 11.20 | 12 | 9 | 2 | 9 |
+| 024·5 | Twelve Cells | D6 | 30.0 | 10–24 | 11.42 | 14 | 9 | 2 | 10 |
 | 025·1 | Mirror Image | D5 | 22.0 | 4–12 | 9.52 | 14 | 6 | 2 | 8 |
 | 025·2 | Four Towers | D6 | 34.0 | 5–16 | 17.43 | 6 | 9 | 2 | 7 |
 | 025·3 | The Pit Below | D6 | 26.0 | 8–22 | 9.23 | 8 | 7 | 2 | 6 |
@@ -408,7 +408,7 @@ Why harder: This was the hardest room of the reference (17 deaths) and it leaves
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
-| R1 | R24-5-1: Jump works again, but there is only one huge jump | Rule | RETAINED |
+| R1 | R24-5-1: Jump works again, but there is only one huge jump; after the bump of his head he steers at 40 % until he lands (ours) | Rule | RETAINED |
 | R2 | R24-5-2: out of the top of the screen = death | @stage.kill_top_y | RETAINED |
 | R3 | R24-5-3: a jump from the third floor makes the small block slide in over it: it saves him, and opens the sky beside it | Slider | RETAINED |
 | R4 | R24-5-4: the block over the long floor is a ghost | Ghost | RETAINED |
@@ -754,13 +754,14 @@ Solution: `wait 36 · dir l · to 446 · dir 0 · wait 4 · grounded · dir r ·
 
 #### 024·5 · Twelve Cells
 
-Solution: `to 176 · dir 0 · jump 4 · wait 13 · dir r · to 282 · dir 0 · grounded · jump 4 · dir r · to 400 · wait 10 · to 446 · dir 0 · grounded · jump 4 · wait 60 · grounded · jump 4 · wait 14 · dir r · to 540 · dir 0 · grounded · dir r · to 566 · dir 0 · wait 112 · dir r · to 740 · dir 0 · jump 4 · dir r · wait 20 · dir 0 · grounded · dir r · to 888 · dir 0 · jump 4 · dir r · wait 25 · dir 0 · grounded · dir r · to 1012 · dir 0 · jump 4 · dir r · to 1168 · dir 0 · clear 200`
+Solution: `to 176 · dir 0 · jump 4 · wait 13 · dir r · to 282 · dir 0 · grounded · jump 4 · dir r · to 400 · wait 10 · to 446 · dir 0 · grounded · jump 4 · wait 60 · grounded · jump 4 · wait 14 · dir r · to 540 · dir 0 · grounded · dir r · to 566 · dir 0 · wait 112 · dir r · to 740 · dir 0 · jump 4 · dir r · to 850 · dir 0 · grounded · dir r · to 888 · dir 0 · jump 4 · dir r · to 984 · dir 0 · grounded · dir r · to 1008 · dir 0 · jump 4 · dir r · to 1150 · dir 0 · clear 200`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
 | jump at the start | – |
 | walk on | – |
 | jump on the run | – |
+| hold Right all the way from the first floor | Second |
 | rest on the second floor | Second |
 | steer right at once from the third floor | Slider |
 | jump over the hole, under the ghost | Hole |
@@ -840,7 +841,7 @@ Solution: `to 634 · jump 2 · to 604 · dir 0 · grounded · to 588 · jump 2 �
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-21T12:24:52 · Godot 4.7.2-stable (official) · 580 tests · 18961 checks · 0 failed · 1 skipped · 100.3 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-21T16:36:13 · Godot 4.7.2-stable (official) · 586 tests · 19019 checks · 0 failed · 1 skipped · 127.0 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 

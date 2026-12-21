@@ -34,7 +34,7 @@ trap_id = &"l024_s01_rule"
 
 [node name="Cap1" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(299, 240, 26, 17)
+block_rect = Rect2(296, 240, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -42,7 +42,7 @@ crush = false
 nub = true
 nub_base = Vector2(0, -1)
 steps = Array[Dictionary]([{
-"to": Vector2(0, -17),
+"to": Vector2(0, -12),
 "time": 0.07
 }])
 trigger_rect = Rect2(242, 0, 24, 480)
@@ -62,7 +62,7 @@ trap_id = &"l024_s01_teeth1"
 
 [node name="Cap2" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(539, 240, 26, 17)
+block_rect = Rect2(536, 240, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -70,7 +70,7 @@ crush = false
 nub = true
 nub_base = Vector2(0, -1)
 steps = Array[Dictionary]([{
-"to": Vector2(0, -17),
+"to": Vector2(0, -12),
 "time": 0.07
 }])
 trigger_rect = Rect2(482, 0, 24, 480)
@@ -104,7 +104,7 @@ trap_id = &"l024_s01_column3"
 
 [node name="Cap3" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(779, 240, 26, 17)
+block_rect = Rect2(776, 240, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -112,7 +112,7 @@ crush = false
 nub = true
 nub_base = Vector2(0, -1)
 steps = Array[Dictionary]([{
-"to": Vector2(0, -17),
+"to": Vector2(0, -12),
 "time": 0.07
 }])
 trigger_rect = Rect2(722, 0, 24, 480)
@@ -133,7 +133,7 @@ trap_id = &"l024_s01_teeth3"
 
 [node name="Cap4" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(1019, 240, 26, 17)
+block_rect = Rect2(1016, 240, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -143,7 +143,7 @@ nub_base = Vector2(0, -1)
 switch_rect = Rect2(1014, 240, 36, 20)
 switch_require = 0
 switch_steps = Array[Dictionary]([{
-"to": Vector2(0, -11),
+"to": Vector2(0, -6),
 "snap": true
 }])
 trap_id = &"l024_s01_cap4"

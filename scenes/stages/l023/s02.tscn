@@ -121,7 +121,7 @@ trap_id = &"l023_s02_cannon"
 
 [node name="Button1" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(345, 414, 30, 18)
+block_rect = Rect2(344, 420, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -130,11 +130,11 @@ nub = true
 nub_base = Vector2(0, 1)
 trigger_rect = Rect2(336, 380, 48, 52)
 steps = Array[Dictionary]([{
-"to": Vector2(0, 12),
+"to": Vector2(0, 6),
 "time": 0.02
 }, {
 "wait": 3.253,
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "time": 0.03,
 "hide": true
 }])
@@ -142,7 +142,7 @@ trap_id = &"l023_s02_button1"
 
 [node name="Button2" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(345, 414, 30, 18)
+block_rect = Rect2(344, 420, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -157,18 +157,18 @@ chain_delay = 0.42
 fire_signal = &"burst"
 fire_count = 1
 steps = Array[Dictionary]([{
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "snap": true
 }, {
 "to": Vector2(0, 0),
 "time": 0.05
 }, {
-"to": Vector2(0, 12),
+"to": Vector2(0, 6),
 "time": 0.02,
 "hold": 0
 }, {
 "wait": 3.42,
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "time": 0.03,
 "hide": true
 }])
@@ -176,7 +176,7 @@ trap_id = &"l023_s02_button2"
 
 [node name="Button3" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(345, 414, 30, 18)
+block_rect = Rect2(344, 420, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -191,18 +191,18 @@ chain_delay = 0.42
 fire_signal = &"burst"
 fire_count = 1
 steps = Array[Dictionary]([{
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "snap": true
 }, {
 "to": Vector2(0, 0),
 "time": 0.05
 }, {
-"to": Vector2(0, 12),
+"to": Vector2(0, 6),
 "time": 0.02,
 "hold": 0
 }, {
 "wait": 3.587,
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "time": 0.03,
 "hide": true
 }])
@@ -210,7 +210,7 @@ trap_id = &"l023_s02_button3"
 
 [node name="Button4" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(249, 414, 30, 18)
+block_rect = Rect2(248, 420, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -225,18 +225,18 @@ chain_delay = 0.42
 fire_signal = &"burst"
 fire_count = 1
 steps = Array[Dictionary]([{
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "snap": true
 }, {
 "to": Vector2(0, 0),
 "time": 0.05
 }, {
-"to": Vector2(0, 12),
+"to": Vector2(0, 6),
 "time": 0.02,
 "hold": 0
 }, {
 "wait": 3.753,
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "time": 0.03,
 "hide": true
 }])

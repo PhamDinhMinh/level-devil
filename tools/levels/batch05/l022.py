@@ -265,10 +265,10 @@ S4_SOLUTION = ["dir l", "to 960", "wait 14", "to 756", "dir 0", "wait 45", "to 5
 
 
 def button(name, x, **kw):
-    """A floor button 30 wide, 18 high, the shared nub look; it never blocks Nib."""
+    """A floor button as in Level 014–019 (owner, 2026-12-21): 32 × 12, half of it stays out when pressed. x = its middle."""
     p = {"solid": False, "crush": False, "nub": True, "nub_base": v(0, 1)}
     p.update(kw)
-    return block(name, r(x, S4_F - 18, 30, 18), **p)
+    return block(name, r(x - 16, S4_F - 12, 32, 12), **p)
 
 
 STAGE4 = {
@@ -281,14 +281,14 @@ STAGE4 = {
         shells("Row3", S4_ROWS[2], speed=S4_FALL, **follow("Row1", S4_AT[2])),
         shells("Row4", S4_ROWS[3], speed=S4_FALL, **follow("Row1", S4_AT[3])),
         shells("Wave", S4_WAVE, speed=S4_FALL, stagger=0.167, **follow("Row1", S4_WAVE_AT)),
-        button("Button1", 922, trigger_rect=r(922, 420, 30, 108), hold_triggers=[],
-               steps=[{"to": v(0, 12), "snap": True}, {"wait": 4.4, "to": v(0, 24), "time": 0.1, "hide": True}]),
+        button("Button1", 937, trigger_rect=r(922, 420, 30, 108), hold_triggers=[],
+               steps=[{"to": v(0, 6), "snap": True}, {"wait": 4.4, "to": v(0, 14), "time": 0.1, "hide": True}]),
         trap("Slow", "control_rule", dict({"apply_base": False, "show_cue": False, "fire_reverse": 2, "fire_run_speed": 90.0},
                                           **follow("Button1"))),
-        button("Button2", 874, start_hidden=True, **follow("Row3", 2.45),
+        button("Button2", 889, start_hidden=True, **follow("Row3", 2.45),
                hold_triggers=[r(858, 420, 30, 108)], hold_in_turn=True,
-               steps=[{"to": v(0, 24), "snap": True}, {"to": v(0, 0), "time": 0.07},
-                      {"hold": 0, "to": v(0, 24), "time": 0.07}, {"to": v(-84, 24), "snap": True},
+               steps=[{"to": v(0, 14), "snap": True}, {"to": v(0, 0), "time": 0.07},
+                      {"hold": 0, "to": v(0, 14), "time": 0.07}, {"to": v(-84, 14), "snap": True},
                       {"to": v(-84, 0), "time": 0.07}]),
         trap("Fast", "control_rule", {"apply_base": False, "show_cue": False, "fire_reverse": 1, "fire_run_speed": 356.0,
                                       "trigger_rect": r(790, 420, 30, 108), "armed_by": Path("../Button2Out")}),
@@ -334,6 +334,8 @@ STAGE4 = {
     "decisions": [
         "UNKNOWN: row 1's trigger → walking left past x 1198 (the reference cannot tell a line from the first step)",
         "UNKNOWN: whether the block before the door follows place or clock → place",
+        "Button look (owner, 2026-12-21: 'look at the switches of the earlier levels and do the same'): 32 × 12 and half sunk when pressed, as in "
+        "014–019; the reference's are 18 high. The zones that press it are unchanged",
         "UNKNOWN: whether button 1 can be pressed twice → no, it stays down until it sinks away",
         "UNKNOWN: whether button 2 can be missed → no, its zone is taller than a jump, as button 1's",
     ],

@@ -49,10 +49,10 @@ def rise(t=0.08, wait=0.0):
 
 
 def button(name, x, floor, **kw):
-    """A floor button 30 wide, 18 high, the shared nub look; it never blocks Nib. x = its middle."""
+    """A floor button as in Level 014–019 (owner, 2026-12-21): 32 × 12, half of it stays out when pressed. x = its middle."""
     p = {"solid": False, "crush": False, "nub": True, "nub_base": v(0, 1)}
     p.update(kw)
-    return block(name, r(x - 15, floor - 18, 30, 18), **p)
+    return block(name, r(x - 16, floor - 12, 32, 12), **p)
 
 
 def follow(src, delay=0.0, signal=None, count=1):
@@ -105,7 +105,7 @@ STAGE1 = {
         bullets("LastShot", [S1_CAN], 240, dir=L, armed_by=Path("../Burst"), trigger_delay=0.2,
                 trigger_rect=r(492, 0, 24, 336), zone_dir=1),
         cannon("Cannon", 1152, 288, -1),
-        button("Button", 552, S1_L, trigger_rect=r(537, 440, 30, 40), steps=[{"to": v(0, 12), "snap": True}]),
+        button("Button", 552, S1_L, trigger_rect=r(537, 440, 30, 40), steps=[{"to": v(0, 6), "snap": True}]),
         bullets("Behind", [(-24, 455)] * 3, 234, dir=R, delays=[0.64, 1.05, 1.46], **follow("Button")),
         block("WallUp", r(1056, 384, 48, 46), crush=False, **follow("Button", 3.25), steps=[{"to": v(0, -46), "speed": 30.7}]),
         block("WallDown", r(1056, 434, 48, 46), crush=False, **follow("Button", 3.25), steps=[{"to": v(0, 46), "speed": 30.7}]),
@@ -144,6 +144,8 @@ STAGE1 = {
     "decisions": [
         "UNKNOWN: whether the burst can be jumped → it cannot: 83 pt between the bullets is less than a landing needs; the platform "
         "or a place far behind it is the way",
+        "Button look (owner, 2026-12-21: 'look at the switches of the earlier levels and do the same'): 32 × 12 and half sunk when pressed, as in "
+        "014–019; the reference's are 18 high. The zones that press it are unchanged",
         "UNKNOWN: whether the button reacts to a jump over it → it does: its zone is 40 pt tall",
         "UNKNOWN: whether the wall crushes → no, it only blocks",
         "The 5 pt slit between the halves of the wall is kept (4 pt)",
@@ -161,13 +163,13 @@ S2_LAG = [0.0, 0.1, 0.17, 0.24]
 def s2_button(k):
     """Button k (1–4): goes down on touch, stays down until its bullet has gone off, then the next one takes its place."""
     x = 360 if k < 4 else 264                                       # A2: the last one comes up nearer the cannon
-    down = {"to": v(0, 12), "time": 0.02}
-    gone = {"wait": round(S2_HIT[k - 1] + 0.42, 3), "to": v(0, 18), "time": 0.03, "hide": True}
+    down = {"to": v(0, 6), "time": 0.02}
+    gone = {"wait": round(S2_HIT[k - 1] + 0.42, 3), "to": v(0, 12), "time": 0.03, "hide": True}
     if k == 1:
         return button("Button1", x, S2_F, trigger_rect=r(x - 24, 380, 48, 52), steps=[down, gone])
     return button("Button%d" % k, x, S2_F, start_hidden=True, hold_triggers=[r(x - 24, 380, 48, 52)], hold_in_turn=True,
                   **follow("Shot%d" % (k - 1), 0.42, "burst"),
-                  steps=[{"to": v(0, 18), "snap": True}, {"to": v(0, 0), "time": 0.05}, dict(down, hold=0), gone])
+                  steps=[{"to": v(0, 12), "snap": True}, {"to": v(0, 0), "time": 0.05}, dict(down, hold=0), gone])
 
 
 def s2_shot(k):
@@ -350,7 +352,7 @@ STAGE4 = {
         bullets("Missile", [(72, 504)], 600, dir=R, chase_shells=[0], chase_dist=960.0, chase_wait=0.12, chase_speed=150.0,
                 chase_accel=8.0, chase_max=200.0, **follow("Cannon", 0.5)),
         cannon("Cannon", 48, 480, 1, start_hidden=True, trigger_rect=r(340, 480, 40, 48), **follow("Gate", 1.0), steps=rise()),
-        button("Button", 360, S4_F, trigger_rect=r(340, 480, 40, 48), steps=[{"to": v(0, 12), "snap": True}]),
+        button("Button", 360, S4_F, trigger_rect=r(340, 480, 40, 48), steps=[{"to": v(0, 6), "snap": True}]),
         block("Gate", r(960, 480, 48, 48), crush=False, trigger_rect=r(910, 480, 24, 48), zone_dir=1,
               steps=[{"to": v(0, 48), "speed": 295.0}]),
         pads("Springs", [(1080, 519), (936, 423), (1176, 375)], launch=1005.0),
@@ -421,7 +423,7 @@ def s5_button(k, x):
     src = "Button1" if k == 2 else "Button2"
     how = follow(src, 1.76) if k == 2 else follow(src, 1.76, "step_started", 3)
     return button("Button%d" % k, x, S5_F, start_hidden=True, hold_triggers=[r(x - 19, 540, 38, 36)], hold_in_turn=True, **how,
-                  steps=[{"to": v(0, 18), "snap": True}, {"to": v(0, 0), "time": 0.08}, {"hold": 0, "to": v(0, 12), "time": 0.02}])
+                  steps=[{"to": v(0, 12), "snap": True}, {"to": v(0, 0), "time": 0.08}, {"hold": 0, "to": v(0, 6), "time": 0.02}])
 
 
 def s5_cage(name, x):
@@ -441,7 +443,7 @@ STAGE5 = {
         s5_missile("Missile2", follow("Button2", 0.0, "step_started", 3)),
         cannon("Cannon", 48, 144, 1),
         pads("Springs", S5_PADS, bases=list(range(5, 15))),
-        button("Button1", 264, S5_F, trigger_rect=r(245, 540, 38, 36), steps=[{"to": v(0, 12), "time": 0.02}]),
+        button("Button1", 264, S5_F, trigger_rect=r(245, 540, 38, 36), steps=[{"to": v(0, 6), "time": 0.02}]),
         s5_button(2, 1032), s5_button(3, 504),
         block("Pressed3", r(504, 640, 12, 12), solid=False, crush=False, **follow("Button3", 0.0, "step_started", 3),
               steps=[{"to": v(0, 1), "time": 0.01}]),

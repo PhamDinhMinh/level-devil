@@ -226,11 +226,24 @@ has a rule (024: Nib jumps by himself, with the reference's own bounce).
 | Tolerance (one press 2 f late) | holds for nearly every action; weakest: 024·3 (24 of 28; pressing 2 f early 0 of 9) |
 | VTC (suite 27) | pass |
 
-### 8.4 Still owed
+### 8.4 The owner's hand play and the two fixes (2026-12-21)
+
+The owner played Level 021–025 on the OPPO (QA app) and asked for two changes; both are in the specs.
+
+| Request | Cause | Change | Checked |
+|---|---|---|---|
+| **024·5:** holding a direction while falling carries Nib two floors on, past the trap | after the bump under the ceiling he still steered at full run speed, and the next floor but one was within reach | `control_rule.bump_run_scale` 0.4, in 024·5 only: from the bump until the landing he steers at 40 % of the run speed. The door stands 24 pt nearer (x 1152), so the last jump still works | 432 jumps from each of the floors 1, 2, 4 and 5, standing and running, every time of the press: before, skips from each; now 0. Suite 35 keeps 16 per floor and fails when the scale is put back to 1.0. The bot's presses may come 2 frames late in 40 of 40 cases |
+| **Buttons of Level 022–027** as in the earlier levels | 022–024 had the reference's sizes (30 × 18, 30 × 20, 26 × 17) | 32 × 12, half stays out when pressed, the shared terrain look, as in 014·3: 022·4, 023·1, 023·2, 023·4, 023·5, 024·1, 024·2, 024·3. The places and the zones that press them did not change. Level 025, 026 and 027 have no buttons | suite 35 measures every button of 022–027; the bot clears and the wrong routes still fail |
+
+Verdicts: 021 OK; 022·4 "hay oke", 022·5 OK; 023·1–4 cleared, 023·5 OK; 024·1, 024·2 and 024·4 cleared, 024·3 OK, 024·5 fixed as above
+and **not yet played again**; 025·1, 025·2 and 025·5 cleared, 025·3 and 025·4 OK. Deaths read from the QA save: 21 in 023·1–4, 16 in 024·1–2, 16 in 025·1–2.
+
+Full regression after both fixes (`qa_scope.py batch --force`, 2026-12-21 16:36): 586 tests, 585 pass, 0 fail, 1 skip; `build_batch01.py 1-25 --check` clean.
+
+### 8.5 Still owed
 
 1. **Pencil: done (2026-12-21).** Board 72 holds all 25 cards (base, player, triggered, late, DEV), redrawn from the spec, looked at
    and exported to `docs/screenshots/phase-4-5/design_gate/`. G13 is **met**.
-2. **OPPO.** See [HANDOFF_BATCH_05.md](HANDOFF_BATCH_05.md): the replay of 022–025 needs the phone back on adb.
-3. **Difficulty by hand.** A bot clear says nothing about how hard a stage feels: the tiers are provisional until the owner
-   has played ([checklist](BATCH_05_OPPO_CHECKLIST.md)).
+2. **OPPO.** Round done 2026-12-21 ([report](BATCH_05_OPPO_QA_REPORT.md)).
+3. **By hand:** the owner has played (§8.4); 024·5 has to be felt once more after its change.
 4. **G14: open.**

@@ -2,6 +2,9 @@
 
 ## State 2026-12-21 (read this first)
 
+- **Hand play done, two fixes built (2026-12-21, evening).** The owner played 021–027 and asked for (1) 024·5: no flight over two floors when a
+  direction is held after the bump (`control_rule.bump_run_scale`), (2) the buttons of 022–024 in the size and look of 014·3. Details, checks
+  and verdicts: [BATCH_05_DESIGN_GATE_REPORT.md](BATCH_05_DESIGN_GATE_REPORT.md) §8.4. The owner still has to feel 024·5 once more.
 - **Level 021–025: all five are drafts, built and cleared by the bot (25 / 25).** Commits on this branch: `b9be418` (022), `8971d96`
   (023), `ba4a8ad` (024), `72eeb4d` (025 and the 023·2 bypass fix), `f0aa48b` (full regression in ≈ 100 s), `4320c01` (QA install keeps
   the saves). Full regression 580 tests, 0 fail, 1 skip; `build_batch01.py 1-25 --check` clean.

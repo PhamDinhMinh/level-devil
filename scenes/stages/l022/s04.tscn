@@ -71,7 +71,7 @@ trap_id = &"l022_s04_wave"
 
 [node name="Button1" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(922, 510, 30, 18)
+block_rect = Rect2(921, 516, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -81,11 +81,11 @@ nub_base = Vector2(0, 1)
 trigger_rect = Rect2(922, 420, 30, 108)
 hold_triggers = []
 steps = Array[Dictionary]([{
-"to": Vector2(0, 12),
+"to": Vector2(0, 6),
 "snap": true
 }, {
 "wait": 4.4,
-"to": Vector2(0, 24),
+"to": Vector2(0, 14),
 "time": 0.1,
 "hide": true
 }])
@@ -103,7 +103,7 @@ trap_id = &"l022_s04_slow"
 
 [node name="Button2" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(874, 510, 30, 18)
+block_rect = Rect2(873, 516, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -116,17 +116,17 @@ chain_delay = 2.45
 hold_triggers = Array[Rect2]([Rect2(858, 420, 30, 108)])
 hold_in_turn = true
 steps = Array[Dictionary]([{
-"to": Vector2(0, 24),
+"to": Vector2(0, 14),
 "snap": true
 }, {
 "to": Vector2(0, 0),
 "time": 0.07
 }, {
 "hold": 0,
-"to": Vector2(0, 24),
+"to": Vector2(0, 14),
 "time": 0.07
 }, {
-"to": Vector2(-84, 24),
+"to": Vector2(-84, 14),
 "snap": true
 }, {
 "to": Vector2(-84, 0),

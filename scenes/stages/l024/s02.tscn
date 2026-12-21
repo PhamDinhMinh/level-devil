@@ -32,7 +32,7 @@ trap_id = &"l024_s02_rule"
 
 [node name="Button1" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(1209, 480, 30, 20)
+block_rect = Rect2(1208, 480, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -41,14 +41,14 @@ nub = true
 nub_base = Vector2(0, -1)
 trigger_rect = Rect2(1201, 480, 46, 48)
 steps = Array[Dictionary]([{
-"to": Vector2(0, -13),
+"to": Vector2(0, -6),
 "snap": true
 }])
 trap_id = &"l024_s02_button1"
 
 [node name="Button2" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(249, 384, 30, 20)
+block_rect = Rect2(248, 384, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -57,14 +57,14 @@ nub = true
 nub_base = Vector2(0, -1)
 trigger_rect = Rect2(241, 384, 46, 48)
 steps = Array[Dictionary]([{
-"to": Vector2(0, -13),
+"to": Vector2(0, -6),
 "snap": true
 }])
 trap_id = &"l024_s02_button2"
 
 [node name="Button3" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(1065, 288, 30, 20)
+block_rect = Rect2(1064, 288, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -73,14 +73,14 @@ nub = true
 nub_base = Vector2(0, -1)
 trigger_rect = Rect2(1057, 288, 46, 48)
 steps = Array[Dictionary]([{
-"to": Vector2(0, -13),
+"to": Vector2(0, -6),
 "snap": true
 }])
 trap_id = &"l024_s02_button3"
 
 [node name="Button4" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(441, 192, 30, 20)
+block_rect = Rect2(440, 192, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -89,14 +89,14 @@ nub = true
 nub_base = Vector2(0, -1)
 trigger_rect = Rect2(433, 192, 46, 48)
 steps = Array[Dictionary]([{
-"to": Vector2(0, -13),
+"to": Vector2(0, -6),
 "snap": true
 }])
 trap_id = &"l024_s02_button4"
 
 [node name="Button5" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(825, 96, 30, 20)
+block_rect = Rect2(824, 96, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -105,7 +105,7 @@ nub = true
 nub_base = Vector2(0, -1)
 trigger_rect = Rect2(817, 96, 46, 48)
 steps = Array[Dictionary]([{
-"to": Vector2(0, -13),
+"to": Vector2(0, -6),
 "snap": true
 }])
 trap_id = &"l024_s02_button5"

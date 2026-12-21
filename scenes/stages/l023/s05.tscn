@@ -82,7 +82,7 @@ trap_id = &"l023_s05_springs"
 
 [node name="Button1" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(249, 558, 30, 18)
+block_rect = Rect2(248, 564, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -91,14 +91,14 @@ nub = true
 nub_base = Vector2(0, 1)
 trigger_rect = Rect2(245, 540, 38, 36)
 steps = Array[Dictionary]([{
-"to": Vector2(0, 12),
+"to": Vector2(0, 6),
 "time": 0.02
 }])
 trap_id = &"l023_s05_button1"
 
 [node name="Button2" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(1017, 558, 30, 18)
+block_rect = Rect2(1016, 564, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -111,21 +111,21 @@ hold_in_turn = true
 fire_with = NodePath("../Button1")
 chain_delay = 1.76
 steps = Array[Dictionary]([{
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "snap": true
 }, {
 "to": Vector2(0, 0),
 "time": 0.08
 }, {
 "hold": 0,
-"to": Vector2(0, 12),
+"to": Vector2(0, 6),
 "time": 0.02
 }])
 trap_id = &"l023_s05_button2"
 
 [node name="Button3" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(489, 558, 30, 18)
+block_rect = Rect2(488, 564, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -140,14 +140,14 @@ chain_delay = 1.76
 fire_signal = &"step_started"
 fire_count = 3
 steps = Array[Dictionary]([{
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "snap": true
 }, {
 "to": Vector2(0, 0),
 "time": 0.08
 }, {
 "hold": 0,
-"to": Vector2(0, 12),
+"to": Vector2(0, 6),
 "time": 0.02
 }])
 trap_id = &"l023_s05_button3"
