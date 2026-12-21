@@ -180,7 +180,7 @@ def s2_block(k):
     steps = [{"to": v(0, 48), "speed": 85.0}]
     kw = {}
     if k == 4:
-        kw = {"hold_triggers": [r(921, 384, 24, 48)], "hold_in_turn": True}
+        kw = {"hold_triggers": [r(921, 384, 183, 48)], "hold_in_turn": True}
         steps += [{"hold": 0, "to": v(0, 0), "time": 0.5},
                   {"wait": round(S2_HIT[3] - 0.5 + 0.24, 3), "to": v(0, 48), "speed": 85.0}]
     return block("Block%d" % k, r(x, 384, 48, 48), steps=steps, **follow("Shot%d" % k, S2_LAG[k - 1], "burst"), **kw)
@@ -233,6 +233,7 @@ STAGE2 = {
         ("turn at the last button as at the others", S2_THREE + ["dir l", "to 300", "dir r", "to 378", "dir l", "to 360", "dir 0", "wait 40"],
          ["Button4", "Shot4"]),
         ("run on through the tunnel", S2_THREE + S2_FOURTH + ["dir r", "wait 400"], ["Block4", "Fifth"]),
+        ("run right behind the fourth bullet", S2_THREE + S2_FOURTH[:-4] + ["dir r", "wait 300"], ["Block4", "Fifth"]),
         ("follow the fifth bullet at once", S2_THREE + S2_FOURTH + S2_OUT + ["dir r", "wait 200"], ["Fifth", "Sixth"]),
     ],
     "why": "The reference's button never moves and its trap in the tunnel is one bullet; ours brings the last press close to the "

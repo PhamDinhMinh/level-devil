@@ -72,6 +72,8 @@ const TRAPS := {
 		"tags": ["spring", "launch", "vertical", "harmless"]},
 	&"shells": {"script": "res://traps/shells.gd", "library": 0, "min_tier": 3,
 		"tags": ["ceiling", "drop", "chase", "timed", "bait"]},
+	&"spike_runner": {"script": "res://traps/spike_runner.gd", "library": 0, "min_tier": 3,
+		"tags": ["spikes", "sequence", "chase", "timed"]},
 }
 
 ## Engine features that implement library entries without their own script.

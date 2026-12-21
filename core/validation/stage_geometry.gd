@@ -91,6 +91,8 @@ func _walk(n: Node, origin: Vector2) -> void:
 				if last >= 1 and last - 1 < me.hop_open.size() and me.hop_open[last - 1] and me.anchors[last - 1].x >= 0.0:
 					last -= 1
 				exits.append(me.anchors[last] + me.position + o)
+				if me.door_enter_airborne:
+					air_exits.append(exits[-1])
 				if me.pedestal != Vector2.ZERO:      # 019·4: the door brings its own floor
 					solids.append(Rect2(exits[-1] - Vector2(me.pedestal.x / 2.0, 0.0), me.pedestal))
 				continue          # its ExitDoor child is created in _build (not present here)

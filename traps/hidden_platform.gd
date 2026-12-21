@@ -17,7 +17,7 @@ extends TrapBase
 ##                 (the tell that it moved; 0 = none)
 
 enum Reveal { NEVER, ON_CONTACT, ALWAYS }
-enum Action { NONE, VANISH, MOVE }
+enum Action { NONE, VANISH, MOVE, APPEAR }
 
 @export var platform_rect := Rect2(384, 264, 48, 24)
 @export var one_way := false
@@ -38,6 +38,16 @@ enum Action { NONE, VANISH, MOVE }
 @export var line_look := false
 ## Batch 05 (reference L24 S4): false = a MOVE slides the platform under Nib, it does not take him along.
 @export var carry := true
+## Batch 05 (reference L25), all off by default:
+##   fake         drawn like every other line, but Nib falls through it (it never collides)
+##   linear       a MOVE runs at constant speed instead of easing out
+##   behind       drawn behind the terrain (a step that slides out of a ledge)
+##   APPEAR       action: the platform is not there (not drawn, not solid) until it fires; stay_time > 0 = it goes again
+##                that many seconds later, for the rest of the life
+@export var fake := false
+@export var linear := false
+@export var behind := false
+@export var stay_time := 0.0
 @export var dot_radius := 7.0
 @export var dot_color := Color("#F2A516")
 
@@ -76,6 +86,8 @@ func _build() -> void:
 	if line_look:
 		_vis.look = BlockVisual.Look.LINE
 	body.add_child(_vis)
+	if behind:
+		_vis.z_index = 0        # after add_child: BlockVisual._ready sets z 1
 	if dot_look:
 		var dot := Node2D.new()
 		dot.name = "Dot"
@@ -90,10 +102,15 @@ func _build() -> void:
 func _restore() -> void:
 	body.position = Vector2.ZERO
 	_vis.position = Vector2.ZERO
-	body.visible = true
-	shape.set_deferred("disabled", false)
+	_set_present(action != Action.APPEAR)
 	_was_on = false
 	_set_revealed(reveal == Reveal.ALWAYS or (keep_revealed and GameplayPolicy.keep_revealed and _ever_revealed))
+
+
+## There (drawn and solid) or gone. A fake platform is only ever drawn.
+func _set_present(on: bool) -> void:
+	body.visible = on
+	shape.set_deferred("disabled", not on or fake)
 
 
 ## Active Restart Stage: what the player found is forgotten with the memory marks, so a
@@ -151,12 +168,20 @@ func _on_trigger(player: Player) -> void:
 				t.tween_interval(blink_count * maxf(0.1, blink_time))   # VTC: the blink's time, no blink
 			_announce_after(t, cue, player)
 			t.tween_callback(func() -> void:
-				body.visible = false
-				shape.set_deferred("disabled", true)
+				_set_present(false)
 				_set_state(State.AFTER))
+		Action.APPEAR:
+			_announce_after(t, cue, player)
+			t.tween_callback(func() -> void: _set_present(true))
+			if stay_time > 0.0:
+				t.tween_interval(stay_time)
+				t.tween_callback(func() -> void: _set_present(false))
+			t.tween_callback(func() -> void: _set_state(State.AFTER))
 		Action.MOVE:
 			_announce_after(t, cue, player)
-			t.tween_property(body, "position", move_offset, maxf(0.01, move_time)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			var mv := t.tween_property(body, "position", move_offset, maxf(0.01, move_time))
+			if not linear:
+				mv.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			if flash_time > 0.0:
 				t.tween_callback(func() -> void:
 					if not revealed:
@@ -170,7 +195,7 @@ func _on_trigger(player: Player) -> void:
 
 
 func solid_rects() -> Array[Rect2]:
-	return [] if one_way else [Rect2(platform_rect.position + position, platform_rect.size)]
+	return [] if one_way or fake else [Rect2(platform_rect.position + position, platform_rect.size)]
 
 
 func after_rects() -> Array[Rect2]:
@@ -180,7 +205,12 @@ func after_rects() -> Array[Rect2]:
 
 
 func floor_only_rects() -> Array[Rect2]:
-	return [Rect2(platform_rect.position + position, platform_rect.size)] if one_way else [] as Array[Rect2]
+	return [Rect2(platform_rect.position + position, platform_rect.size)] if one_way and not fake else [] as Array[Rect2]
+
+
+## Batch 05: a line that slides away or comes later changes the way itself; the bot's solution proves the stage.
+func dynamic_reach() -> bool:
+	return one_way and action in [Action.MOVE, Action.APPEAR]
 
 
 func _draw() -> void:

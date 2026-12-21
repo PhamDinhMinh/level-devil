@@ -3,6 +3,9 @@ extends TrapBase
 ## "Shifting Pit" (research §3.3, variant of #05/#06): a floor strip with an honest, visible gap.
 ## When triggered the gap slides to gap_to over move_time; the old gap becomes floor. The end
 ## position is fixed, never tracking the player. Collision follows the visuals every frame.
+## Batch 05 (reference L25 S3, docs/research/batch05_l25_measured.md R25-3-1): follow = true is the one exception, a pit
+## that is always exactly under Nib: from the first frame of a life its middle is his x, without lag or limit (only the
+## strip's ends hold it). It is the floor of that room, not a chase: no trigger, no motion of its own.
 
 @export var strip_rect := Rect2(240, 288, 480, 96)   ## Whole strip incl. the gap (world rect).
 @export var gap_width := 48.0
@@ -10,6 +13,7 @@ extends TrapBase
 @export var gap_to := 408.0         ## World x of the gap's left edge in AFTER.
 @export var move_time := 0.2
 @export var trigger_rect := Rect2()
+@export var follow := false
 
 var body: StaticBody2D
 var _left: CollisionShape2D
@@ -45,6 +49,16 @@ func _shape() -> CollisionShape2D:
 
 func _restore() -> void:
 	_set_gap(gap_from)
+
+
+func _physics_process(_d: float) -> void:
+	if not follow or not enabled:
+		return
+	var p := stage_player()
+	if p and p.is_active():
+		var x := p.global_position.x - global_position.x - gap_width / 2.0
+		if not is_equal_approx(clampf(x, strip_rect.position.x, strip_rect.end.x - gap_width), gap_x):
+			_set_gap(x)
 
 
 func _set_gap(x: float) -> void:

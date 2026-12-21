@@ -20,7 +20,7 @@ method: [BATCH_05_RESEARCH_REPORT.md](BATCH_05_RESEARCH_REPORT.md).
 | 022 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 10, S2 7 (+1 restart), S3 5, S4 6, S5 5 | `b05_l22_c01–c03` | [batch05_l22_measured.md](research/batch05_l22_measured.md) | **draft, 5 / 5** | `Shells` (bombs) | suites 18, 19, 21, 22, 27, 35 |
 | 023 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 7, S2 6, S3 3, S4 5, S5 0 | `b05_l23_c01–c02` | [batch05_l23_measured.md](research/batch05_l23_measured.md) | **draft, 5 / 5** | `Shells` (bullets, homing missiles), `LaunchPad`, cannon and dashed-line looks | suites 18, 19, 21, 22, 27, 35 |
 | 024 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 7, S2 1, S3 7, S4 4, S5 17 | `b05_l23_c03–c05` | [batch05_l24_measured.md](research/batch05_l24_measured.md) | **draft, 5 / 5** | `ControlRule.auto_jump` (Nib jumps by himself) + small options | suites 18, 19, 21, 22, 27, 35 |
-| 025 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 3, S2 3, S3 10, S4 1, S5 9 | `b05_l23_c06–c07` | [batch05_l25_measured.md](research/batch05_l25_measured.md) | – | – | – |
+| 025 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 3, S2 3, S3 10, S4 1, S5 9 | `b05_l23_c06–c07` | [batch05_l25_measured.md](research/batch05_l25_measured.md) | **draft, 5 / 5** | `SpikeRunner`, `ShiftingGap.follow`, `HiddenPlatform` options | suites 18, 19, 21, 22, 27, 35 |
 
 Captures stay in `~/qaplay-runs/batch05/` (local only, never in git or a cloud drive). Chunks `b05_owner_c03…c06`
 recorded the owner playing **our own game** after L21: not research material.
@@ -34,6 +34,7 @@ recorded the owner playing **our own game** after L21: not research material.
 | 022 | Bombs Away | reference L22 | Bombs fall, and the safe place means something else in every room. |
 | 023 | Line of Fire | reference L23 | A cannon fires flat bullets, and what sets it off changes in every room. |
 | 024 | Out of Your Hands | reference L24 | Nib jumps by himself. You only choose where he comes down. |
+| 025 | Updown | reference L25 | Up one side, down the other. Some of the steps are only drawn. |
 
 | Stage | Name | Tier | Par (s) | Deaths exp. | Bot clear (s) | Narrowest window (f) | R | A | Wrong routes |
 |---|---|---|---|---|---|---|---|---|---|
@@ -48,7 +49,7 @@ recorded the owner playing **our own game** after L21: not research material.
 | 022·4 | Left Is Right | D6 | 20.0 | 6–16 | 13.93 | 16 | 8 | 2 | 6 |
 | 022·5 | Under the Plank | D6 | 36.0 | 6–18 | 35.98 | – | 9 | 2 | 6 |
 | 023·1 | Steady, Steady, Burst | D5 | 26.0 | 6–14 | 17.83 | 10 | 7 | 2 | 7 |
-| 023·2 | Dig It Yourself | D5 | 32.0 | 5–14 | 26.80 | – | 7 | 2 | 6 |
+| 023·2 | Dig It Yourself | D5 | 32.0 | 5–14 | 26.80 | – | 7 | 2 | 7 |
 | 023·3 | Wrong Way Round | D5 | 22.0 | 5–14 | 17.62 | – | 10 | 2 | 7 |
 | 023·4 | The Decoy | D6 | 20.0 | 6–18 | 10.60 | 11 | 9 | 2 | 5 |
 | 023·5 | Three Buttons Up | D6 | 36.0 | 3–12 | 9.22 | 11 | 11 | 2 | 4 |
@@ -57,6 +58,11 @@ recorded the owner playing **our own game** after L21: not research material.
 | 024·3 | Lower, Lower | D6 | 26.0 | 6–18 | 16.98 | – | 12 | 2 | 8 |
 | 024·4 | Every Second and a Quarter | D6 | 30.0 | 5–16 | 11.98 | – | 8 | 2 | 5 |
 | 024·5 | Twelve Cells | D6 | 30.0 | 10–24 | 11.20 | 12 | 9 | 2 | 9 |
+| 025·1 | Mirror Image | D5 | 22.0 | 4–12 | 9.52 | 14 | 6 | 2 | 8 |
+| 025·2 | Four Towers | D6 | 34.0 | 5–16 | 17.43 | 6 | 9 | 2 | 7 |
+| 025·3 | The Pit Below | D6 | 26.0 | 8–22 | 9.23 | 8 | 7 | 2 | 6 |
+| 025·4 | The Door Comes to You | D6 | 34.0 | 5–16 | 16.32 | 10 | 6 | 2 | 6 |
+| 025·5 | No Floor | D6 | 34.0 | 9–24 | 7.62 | 10 | 7 | 3 | 6 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
@@ -413,6 +419,87 @@ Why harder: This was the hardest room of the reference (17 deaths) and it leaves
 | R9 | R24-5-9: the door takes him from the air | Exit | RETAINED |
 | A1 | A24-5-1: the second floor drops half a second after the landing: no time to think there | Second | ADDED |
 | A2 | A24-5-2: teeth come up at the near end of the last floor during the last jump: only the door itself is safe | DoorTeeth | ADDED |
+
+#### 025·1 · Mirror Image
+
+Why harder: In the reference every step but the fake one waits for ever; ours opens the beam twice and has one real step that does not wait.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R25-1-1: the right edge beside the spawn is open and deadly | @stage.open_sides | RETAINED |
+| R2 | R25-1-2: teeth cover the tops of both side blocks as soon as he walks out on the right one | BlockR, BlockL | RETAINED |
+| R3 | R25-1-3: the beam opens one cell, from right to left, just before he gets there | Gap | RETAINED |
+| R4 | R25-1-4: teeth grow out of the whole inner face of the left block as he drops off the top | Face | RETAINED |
+| R5 | R25-1-5: the last inner step on the left is only drawn; its mirror image on the right is real | Fake | RETAINED |
+| R6 | R25-1-6: the pit kills | @terrain | RETAINED |
+| A1 | A25-1-1: the beam opens a second time, right after the landing | Gap2 | ADDED |
+| A2 | A25-1-2: the last real inner step on the left gives way half a second after he lands | LastInner | ADDED |
+
+#### 025·2 · Four Towers
+
+Why harder: The reference leaves about a second on the last ladder and all the time in the world before it; ours starts the race the moment he lands and has one rung that does not wait.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R25-2-1: the corridor is too low to jump in | @terrain | RETAINED |
+| R2 | R25-2-2: four ladders of nine one-way rungs | Rung, L1_1, L1_2, L1_3, L1_4, L1_5, L1_6, L1_7, L1_8, L1_9, L2_1, L2_2, L2_3, L2_4, L2_5, L2_6, L2_7, L2_8, L2_9, L3_1, L3_2, L3_3, L3_4, L3_5, L3_6, L3_7, L3_8, L3_9, L4_1, L4_2, L4_3, L4_4, L4_6, L4_7, L4_8, L4_9 | RETAINED |
+| R3 | R25-2-3: the top of the second tower grows teeth as he steps into the first shaft, and the floor spike runs ahead of him | Teeth2, Runner | RETAINED |
+| R4 | R25-2-4: teeth on the third tower as he comes near: a bluff | Teeth3 | RETAINED |
+| R5 | R25-2-5: they sink when he leaves the edge, and the floor spike moves right under that shaft | Teeth3, Edge, Runner | RETAINED |
+| R6 | R25-2-6: the fourth tower grows teeth as he steps into the third shaft | Teeth4 | RETAINED |
+| R7 | R25-2-7: a block closes the corridor to the door | Lid | RETAINED |
+| R8 | R25-2-8: the floor spike turns into an arrow and flies along the corridor | Runner | RETAINED |
+| R9 | R25-2-9: then it shoots up the last ladder | Runner | RETAINED |
+| A1 | A25-2-1: teeth come up at the bottom of the third shaft a moment after the landing: no stop there | Teeth | ADDED |
+| A2 | A25-2-2: the fifth rung of the last ladder holds for a third of a second: a missed jump there costs the climb | Rung | ADDED |
+
+#### 025·3 · The Pit Below
+
+Why harder: The reference's catcher is honest and its last platform waits for ever; ours has a third false tile and no time before the last jump.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R25-3-1: the lower floor has one pit, and it is always exactly under Nib | Pit | RETAINED |
+| R2 | R25-3-2: the first tile of the first platform is only drawn | False0 | RETAINED |
+| R3 | R25-3-3: so is the first tile at the top of the climb | False1 | RETAINED |
+| R4 | R25-3-4: the next platform slides away as soon as he jumps for it | P2 | RETAINED |
+| R5 | R25-3-5: the middle tile drops when he walks over it | Drop | RETAINED |
+| R6 | R25-3-6: a step slides out of the door's ledge to catch him: it helps | Helper | RETAINED |
+| R7 | R25-3-7: the left edge is open and deadly | @stage.open_sides | RETAINED |
+| A1 | A25-3-1: the first tile of the platform that catches him is only drawn too | FalseM | ADDED |
+| A2 | A25-3-2: the last platform before the door gives way after 0.6 s: the jump to a door that looks too far has to come at once | R1 | ADDED |
+
+#### 025·4 · The Door Comes to You
+
+Why harder: The owner cleared the reference on the second try; ours also punishes the first fall and the way back, with the same two moves the end needs.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R25-4-1: a spiked wall comes in from the left at 90 pt/s and stops at the shaft | WallL | RETAINED |
+| R2 | R25-4-2: the door and its block run to the middle as he comes near | Exit | RETAINED |
+| R3 | R25-4-3: a step rises out of the beam when he turns back | Step | RETAINED |
+| R4 | R25-4-4: half a second later a faster wall comes in from the right | WallR | RETAINED |
+| R5 | R25-4-5: the floor beside the door splits while he falls towards it | Split | RETAINED |
+| R6 | R25-4-6: the dashed rows are one-way and never move | Left1, Left2, Left3, Left4, Left5, Left6, Left7, Left8, Right1, Right2, Right3, Right4, Right5, Right6, Right7, Right8 | RETAINED |
+| A1 | A25-4-1: teeth come up under the first shaft as he falls: only a fall along the column is safe, the same move the end asks for | Shaft | ADDED |
+| A2 | A25-4-2: on the way back the near end of the beam grows teeth: the run has to end in a jump | BeamEnd | ADDED |
+
+#### 025·5 · No Floor
+
+Why harder: The reference's bridge stays for ever and every step near the door is safe; ours gives him one timed run, two saws and one quick last jump.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R25-5-1: the inner half of the first left platform slides away as he walks onto it | Half | RETAINED |
+| R2 | R25-5-2: the block below it shrinks away at the same moment | LowBlock | RETAINED |
+| R3 | R25-5-3: two platforms are only drawn: low on the right and high on the left | FakeLow, Fake288, GhostR | RETAINED |
+| R4 | R25-5-4: a box rises behind him on the centre block and sweeps to its right edge | Box | RETAINED |
+| R5 | R25-5-5: a saw flies out from under the door along the last row | Saw | RETAINED |
+| R6 | R25-5-6: a bridge fills in from the right 1.3 s after he reached the last row: it helps | Landing, Bridge1, Bridge2, Bridge3, Bridge4, Bridge5, Bridge6 | RETAINED |
+| R7 | R25-5-7: there is no floor | @terrain | RETAINED |
+| A1 | A25-5-1: the bridge does not stay: five seconds, then it leaves the way it came | Bridge1, Bridge2, Bridge3, Bridge4, Bridge5, Bridge6 | ADDED |
+| A2 | A25-5-2: the last step beside the door gives way after 0.4 s | DoorR | ADDED |
+| A3 | A25-5-3: a second saw follows a quarter of a second behind the first: whoever jumps over that one comes down on this one | Saw2 | ADDED |
 <!-- generated:end mapping -->
 
 ## Solutions and wrong routes
@@ -573,6 +660,7 @@ Solution: `dir l · to 700 · dir l · to 392 · dir r · to 470 · dir l · to 
 | hide under the ledge | Button1, Shot1 |
 | turn at the last button as at the others | Button4, Shot4 |
 | run on through the tunnel | Block4, Fifth |
+| run right behind the fourth bullet | Block4, Fifth |
 | follow the fifth bullet at once | Fifth, Sixth |
 
 #### 023·3 · Wrong Way Round
@@ -679,16 +767,84 @@ Solution: `to 176 · dir 0 · jump 4 · wait 13 · dir r · to 282 · dir 0 · g
 | walk on over the long floor | Hole |
 | land on all of the sixth floor | Shrink |
 | come down short of the door | DoorTeeth |
+
+#### 025·1 · Mirror Image
+
+Solution: `to 1110 · dir 0 · wait 6 · jump 2 · to 1062 · dir 0 · grounded · jump 2 · to 988 · dir 0 · grounded · jump 2 · to 1030 · dir 0 · grounded · jump 2 · to 988 · dir 0 · grounded · jump 2 · to 1030 · dir 0 · grounded · jump 2 · to 988 · dir 0 · grounded · jump 2 · to 1030 · dir 0 · grounded · jump 2 · to 988 · dir 0 · grounded · to 706 · dir 0 · wait 20 · to 676 · jump 2 · to 580 · dir 0 · grounded · to 514 · dir 0 · wait 20 · to 484 · jump 2 · to 390 · dir 0 · grounded · dir l · to 262 · dir 0 · grounded · to 302 · dir 0 · grounded · to 274 · dir 0 · grounded · to 302 · dir 0 · grounded · to 274 · dir 0 · grounded · to 302 · wait 2 · to 240 · to 120 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| hold Left | – |
+| walk out on the right | – |
+| go right at the top | BlockR |
+| run over the beam | Gap |
+| run on after the first gap | Gap2 |
+| hold on to the face | Face |
+| trust the last step | – |
+| rest on the last inner step | LastInner |
+
+#### 025·2 · Four Towers
+
+Solution: `jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · dir r · to 252 · wait 20 · grounded · to 402 · dir 0 · wait 12 · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · to 506 · dir 0 · wait 20 · jump 2 · to 540 · to 506 · dir 0 · grounded · wait 40 · to 520 · jump 2 · to 612 · dir 0 · grounded · dir r · to 838 · dir 0 · grounded · to 978 · dir 0 · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · dir r · to 1176 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| walk right | – |
+| jump to the second tower | Teeth2 |
+| drop down the second shaft | Runner |
+| jump to the fourth tower | Teeth4 |
+| rest at the bottom of the third shaft | Teeth |
+| try the corridor first | Runner |
+| rest on the ladder | Runner |
+
+#### 025·3 · The Pit Below
+
+Solution: `to 92 · jump 2 · to 206 · dir 0 · grounded · jump 2 · to 212 · dir 0 · grounded · jump 2 · to 212 · dir 0 · grounded · jump 2 · to 212 · dir 0 · grounded · jump 2 · to 214 · dir 0 · grounded · to 262 · dir 0 · wait 8 · jump 2 · to 314 · dir 0 · grounded · to 368 · dir 0 · wait 20 · jump 2 · to 396 · to 366 · dir 0 · grounded · wait 45 · to 384 · jump 2 · to 556 · dir 0 · grounded · to 590 · dir 0 · jump 2 · to 600 · dir 0 · grounded · wait 4 · jump 2 · to 650 · dir 0 · grounded · to 706 · dir 0 · wait 10 · to 716 · jump 2 · to 800 · dir 0 · grounded · wait 30 · dir r · to 940 · grounded · to 1000 · jump 2 · dir r · to 1224 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| hold Right | – |
+| jump out on the left | – |
+| jump to the running platform | P2 |
+| fall straight after it left | – |
+| stop on the last tile but one | Drop |
+| wait for the door to come nearer | R1 |
+
+#### 025·4 · The Door Comes to You
+
+Solution: `to 100 · jump 2 · to 190 · dir 0 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · to 230 · jump 2 · dir r · to 600 · wait 42 · dir 0 · grounded · to 690 · dir 0 · wait 200 · to 716 · jump 2 · to 800 · dir 0 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · to 852 · jump 2 · to 930 · dir 0 · grounded · dir r · to 1140 · dir 0 · wait 30 · to 1072 · jump 2 · to 1042 · dir 0 · grounded · to 1006 · jump 2 · to 846 · dir 0 · grounded · dir l · to 750 · wait 10 · to 706 · dir 0 · wait 12 · dir l · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| hold Right | – |
+| wait on the first ladder | WallL |
+| fall straight down the shaft | Shaft |
+| wait at the end of the beam | WallR |
+| run back over the beam | BeamEnd |
+| fall straight beside the column | Split |
+
+#### 025·5 · No Floor
+
+Solution: `to 634 · jump 2 · to 604 · dir 0 · grounded · to 588 · jump 2 · to 505 · grounded · jump 2 · wait 1 · to 480 · dir 0 · grounded · jump 2 · grounded · to 516 · jump 2 · to 600 · dir 0 · grounded · to 700 · jump 2 · to 790 · dir 0 · grounded · to 830 · jump 2 · to 850 · dir 0 · grounded · jump 2 · grounded · to 836 · jump 2 · to 796 · dir 0 · grounded · dir l · to 700 · dir 0 · grounded · to 708 · jump 2 · to 790 · dir 0 · grounded · to 830 · jump 2 · to 850 · dir 0 · grounded · jump 2 · grounded · to 696 · dir 0 · wait 6 · jump 2 · grounded · jump 2 · to 655 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| go right first | – |
+| rest on the first left platform | Half, LowBlock |
+| stay on the centre block | Box |
+| climb the left side | – |
+| jump straight for the door | Saw |
+| rest beside the door | DoorR |
 <!-- generated:end routes -->
 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-21T12:01:23 · Godot 4.7.2-stable (official) · 572 tests · 18501 checks · 0 failed · 1 skipped · 90.2 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-21T12:24:52 · Godot 4.7.2-stable (official) · 580 tests · 18961 checks · 0 failed · 1 skipped · 100.3 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 
-Validator: 0 errors · 0 warnings · 5 info (report-only)
+Validator: 0 errors · 0 warnings · 6 info (report-only)
 
 | Stage | Code | Severity | Message |
 |---|---|---|---|
@@ -697,6 +853,7 @@ Validator: 0 errors · 0 warnings · 5 info (report-only)
 | l023_s04 | EXIT_UNREACHABLE | info | no static jump path to exit (168.0, 144.0); dynamic: bot-verified (Missile, Springs: suite 19 plays the solution) |
 | l023_s05 | EXIT_UNREACHABLE | info | no static jump path to exit (648.0, 144.0); dynamic: bot-verified (Missile, Missile2, Springs: suite 19 plays the solution) |
 | l024_s02 | EXIT_UNREACHABLE | info | no static jump path to exit (648.0, 112.0); dynamic: bot-verified (Rule: suite 19 plays the solution) |
+| l025_s03 | EXIT_UNREACHABLE | info | no static jump path to exit (1224.0, 384.0); dynamic: bot-verified (P2, Drop, Helper: suite 19 plays the solution) |
 <!-- generated:end evidence -->
 
 ## Feasibility probes (report only)
@@ -706,8 +863,31 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 
 | Stage | Probes | Pause: cleared / died / stuck | Run: died / blocked / cleared | Findings |
 |---|---|---|---|---|
-
-Not probed yet: 021, 022, 023, 024
+| 021·1 | 16 | 10 / 6 / 0 | 7 / 9 / 0 | – |
+| 021·2 | 14 | 13 / 1 / 0 | 4 / 10 / 0 | – |
+| 021·3 | 15 | 1 / 14 / 0 | 8 / 7 / 0 | – |
+| 021·4 | 28 | 25 / 3 / 0 | 4 / 24 / 0 | – |
+| 021·5 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
+| 022·1 | 4 | 2 / 2 / 0 | 4 / 0 / 0 | – |
+| 022·2 | 18 | 11 / 5 / 2 | 7 / 11 / 0 | pause-stuck after step 5 'to 1078', 54 'to 302' |
+| 022·3 | 5 | 1 / 4 / 0 | 5 / 0 / 0 | – |
+| 022·4 | 8 | 1 / 7 / 0 | 8 / 0 / 0 | – |
+| 022·5 | 20 | 16 / 4 / 0 | 15 / 5 / 0 | – |
+| 023·1 | 11 | 6 / 5 / 0 | 8 / 3 / 0 | – |
+| 023·2 | 23 | 9 / 14 / 0 | 16 / 7 / 0 | – |
+| 023·3 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
+| 023·4 | 14 | 1 / 13 / 0 | 13 / 1 / 0 | – |
+| 023·5 | 2 | 1 / 1 / 0 | 2 / 0 / 0 | – |
+| 024·1 | 8 | 8 / 0 / 0 | 8 / 0 / 0 | – |
+| 024·2 | 9 | 7 / 2 / 0 | 3 / 6 / 0 | – |
+| 024·3 | 10 | 7 / 3 / 0 | 10 / 0 / 0 | – |
+| 024·4 | 10 | 3 / 6 / 1 | 0 / 5 / 5 | pause-stuck after step 5 'grounded'<br>BYPASS run-on after step 12 'grounded' clears; skipped: wait 74, wait 44<br>BYPASS run-on after step 14 'to 414' clears; skipped: wait 74, wait 44<br>BYPASS run-on after step 18 'to 524' clears; skipped: wait 44<br>BYPASS run-on after step 20 'grounded' clears; skipped: wait 44<br>BYPASS run-on after step 22 'to 552' clears; skipped: wait 44 |
+| 024·5 | 12 | 11 / 1 / 0 | 12 / 0 / 0 | – |
+| 025·1 | 27 | 24 / 3 / 0 | 27 / 0 / 0 | – |
+| 025·2 | 37 | 26 / 11 / 0 | 21 / 16 / 0 | – |
+| 025·3 | 22 | 19 / 3 / 0 | 22 / 0 / 0 | – |
+| 025·4 | 31 | 23 / 8 / 0 | 28 / 0 / 3 | BYPASS run-on after step 66 'grounded' clears; skipped: wait 10, wait 12<br>BYPASS run-on after step 68 'to 750' clears; skipped: wait 10, wait 12<br>BYPASS run-on after step 70 'to 706' clears; skipped: wait 12 |
+| 025·5 | 25 | 18 / 7 / 0 | 25 / 0 / 0 | – |
 <!-- generated:end feasibility -->
 
 ## Decisions (hand-written)

@@ -308,7 +308,7 @@ fire_with = NodePath("../Shot4")
 chain_delay = 0.24
 fire_signal = &"burst"
 fire_count = 1
-hold_triggers = Array[Rect2]([Rect2(921, 384, 24, 48)])
+hold_triggers = Array[Rect2]([Rect2(921, 384, 183, 48)])
 hold_in_turn = true
 trap_id = &"l023_s02_block4"
 

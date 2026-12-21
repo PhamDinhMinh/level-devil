@@ -1298,7 +1298,7 @@
      {
       "x": 921.0,
       "y": 384.0,
-      "w": 24.0,
+      "w": 183.0,
       "h": 48.0,
       "t": "R3/R5 Block4"
      }
@@ -1342,6 +1342,7 @@
     "Wrong (must die, suite 19): hide under the ledge",
     "Wrong (must die, suite 19): turn at the last button as at the others",
     "Wrong (must die, suite 19): run on through the tunnel",
+    "Wrong (must die, suite 19): run right behind the fourth bullet",
     "Wrong (must die, suite 19): follow the fifth bullet at once",
     "Decision: UNKNOWN: whether a blast at the wall kills → yes, like every blast (116 wide), so nobody waits beside the block",
     "Decision: UNKNOWN: whether block 4 hurts a Nib standing on it as it comes up → it presses him into the ceiling (crush)",

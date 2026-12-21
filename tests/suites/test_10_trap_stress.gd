@@ -40,14 +40,30 @@ func _cycling_spikes() -> Array:
 	return [s, hs]
 
 
-func _slope(pts: Array) -> float:
-	# Least-squares slope of [x, y] points.
-	var n := float(pts.size())
-	var sx := 0.0; var sy := 0.0; var sxx := 0.0; var sxy := 0.0
-	for p in pts:
-		sx += p[0]; sy += p[1]; sxx += p[0] * p[0]; sxy += p[0] * p[1]
-	var den := n * sxx - sx * sx
-	return 0.0 if is_zero_approx(den) else (n * sxy - sx * sy) / den
+## Growth per cycle between the lowest sample of the first half and the lowest of the second half: the level right after
+## a batch of finished tweens was freed.
+func _trough_slope(pts: Array) -> float:
+	var half := pts.size() / 2
+	var low := func(a: Array) -> Array: return a.reduce(func(m: Array, q: Array) -> Array: return q if q[1] < m[1] else m)
+	var a: Array = low.call(pts.slice(0, half))
+	var b: Array = low.call(pts.slice(half))
+	return float(b[1] - a[1]) / maxf(1.0, float(b[0] - a[0]))
+
+
+func test_trough_slope_sees_a_leak_and_not_the_sawtooth() -> void:
+	var worst := 0.0
+	var least := INF
+	for phase in range(0, 400, 25):
+		var flat: Array = []
+		var leak: Array = []
+		for c in range(50, 1001, 50):
+			var saw := float((c + phase) % 400)
+			flat.append([c, 2000.0 + saw])
+			leak.append([c, 2000.0 + saw + c * 1.0])       # one object kept per cycle
+		worst = maxf(worst, _trough_slope(flat))
+		least = minf(least, _trough_slope(leak))
+	check(worst < 0.25, "no leak: flat for every phase of the sawtooth", snappedf(worst, 0.001))
+	check(least > 0.5, "one object kept per cycle is seen for every phase (at least twice the limit of 0.25)", snappedf(least, 0.001))
 
 
 func test_hidden_spikes_1000_cycles_no_reset() -> void:
@@ -82,8 +98,10 @@ func test_hidden_spikes_1000_cycles_no_reset() -> void:
 	eq(nodes.max() - nodes.min(), 0, "node count flat over all samples")
 	# Finished tweens are freed in batches, so raw counts oscillate; the trend is what matters.
 	# Before the fix every cycle retained ~4 tween objects (slope ≈ 4/cycle).
-	var obj_slope := _slope(obj_pts)
-	var mem_slope := _slope(mem_pts)
+	# 2026-12-21: measured from trough to trough. A straight line through the sawtooth depended on where the samples
+	# started in it (0.7 to 1.3 KB / cycle for the same code); a real leak lifts the troughs just the same.
+	var obj_slope := _trough_slope(obj_pts)
+	var mem_slope := _trough_slope(mem_pts)
 	check(obj_slope < 0.25, "object-count trend flat (< 0.25 objects / cycle)", snappedf(obj_slope, 0.001))
 	check(mem_slope < 1.0, "static memory trend flat (< 1 KB / cycle)", snappedf(mem_slope, 0.001))
 	metric("max_tracked_tweens", max_tracked)

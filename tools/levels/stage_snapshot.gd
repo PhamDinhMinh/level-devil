@@ -163,7 +163,7 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 					"n": key, "k": key, "q": q})
 				continue
 			if bv.look == BlockVisual.Look.LINE:
-				oneways.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": 12.0, "k": key})
+				oneways.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": 12.0, "k": key}.merged({"b": true} if bv.z_index <= 0 else {}))
 			elif bv.look == BlockVisual.Look.CANNON:
 				var rec := DrawRecorder.new()
 				BlockVisual.draw_cannon(rec, Rect2(-r.size / 2.0, r.size), bv.facing)

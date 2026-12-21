@@ -292,7 +292,16 @@ def shell_shapes(r, length, look):
 
 
 def oneways(items):
-    return [image(SPRITES["one_way"], o["x"], o["y"], o["w"], o["h"]) for o in items]
+    """The one-way line as the game draws it (SunsetMint.draw_oneway: 6 pt, dashes of 18 on a 24 pt pitch)."""
+    out = []
+    for o in items:
+        x = 0.0
+        while x < o["w"] - 0.5:
+            wd = min(x + 21.0, o["w"] - 3.0) - x - 3.0
+            if wd > 0.5:
+                out.append(rect(o["x"] + x + 3, o["y"], wd, 3, SURFACE) + rect(o["x"] + x + 3, o["y"] + 3, wd, 3, EDGE))
+            x += 24.0
+    return out
 
 
 def doors(items):
@@ -363,10 +372,10 @@ def room_svg(card, i, dev):
     room, st = merged(card, i)
     g = []
     g += background(floor_y(room.get("terrain", [])))
-    g += margins()
     g += saws([s for s in room.get("saws", []) if s.get("b")])     # behind_terrain saws (half discs)
+    g += oneways([o for o in room.get("oneways", []) if o.get("b")])
     g += terrain(room.get("terrain", []))
-    g += oneways(room.get("oneways", []))
+    g += oneways([o for o in room.get("oneways", []) if not o.get("b")])
     g += blocks(room.get("blocks", []))
     g += others(room)
     g += saws([s for s in room.get("saws", []) if not s.get("b")])
@@ -374,6 +383,7 @@ def room_svg(card, i, dev):
     g += springs(room.get("springs", []))
     g += doors(room.get("doors", []))
     g += nib(st.get("nib"))
+    g += margins()                                                 # ViewMask: nothing is seen beside the room
     g += hud()
     if dev:
         g += dev_overlay(card["dev"])
