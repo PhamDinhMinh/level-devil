@@ -26,7 +26,7 @@ Do not run Godot while a device round is going: it restarts the adb server.
 
 | Step | Command | Must say |
 |---|---|---|
-| 1. Logic | `python3 tools/android/test_qa_app.py` | `OK` (7 tests, no phone needed) |
+| 1. Logic | `python3 tools/android/test_qa_app.py` | `OK` (9 tests, no phone needed) |
 | 2. This phone, made-up data | `qa_app.py selftest-save` | `save self-test: PASS` |
 | 3. Install | `qa_app.py install` | "copied and checked", then "all … unchanged" or "restored … all equal to the copy" |
 
@@ -50,12 +50,13 @@ python3 -I tools/android/device_qa.py all NAME 21-25 1-20
 | restart | 20 restarts by touch in 024·3, 026·5, 027·5 | same picture at the start (SSIM), PSS flat |
 | pause | Home for 4 s and back in 022·3, 024·1, 026·4, 027·4, 027·5 | comes back paused, nothing moves, goes on after Resume |
 | shots | every stage of the first range at rest | looked at by eye: no hidden trap shows |
-| film | 027·4 and 027·5 recorded for 8 s | is the trembling visible? |
+| film | 40 screens in a row (≈ 3 per second) in 027·4 and 027·5; the phone has no `screenrecord` | the room moves a few px and comes back, the HUD stands still |
 
 `device_qa.py report NAME` prints the tables again. Results stay in `~/qaplay-runs/NAME/` (local only). `all` leaves out
 the stages that are not in the first range.
 
-`device_qa.py` itself has not run on a phone yet (written while the phone was off adb): watch the first round.
+First full round: 2026-12-21 (about 38 min for 21–27 and 1–20). The phone is not to be touched meanwhile. 005·1 lasts 2.6 s, so its two start
+frames alone put it at 56.5–57.2 fps: a "(low)" there is not a regression.
 
 ## 4. When the main app has lost its APK (2026-12-21)
 
@@ -64,6 +65,11 @@ The save cannot be copied first: the installed build is not debuggable. **Only w
 
 1. Do not uninstall, clear or restart anything.
 2. Rehearse on the probe app: remove its APK but keep its data (`pm uninstall -k`), install it again, compare the data.
-3. Install the same APK over it: `adb install --no-incremental -r build/level-devil-2-b02-release-signed.apk` (built 2026-12-16 12:01, the build that
-   was on the phone; same version code, and its signing certificate has the hash Android has on record, `7b27112c`).
-4. The owner opens the app and checks the progress. Any error in step 3: stop; do not try `uninstall`.
+3. Push the same APK, compare its hash on the phone, then `pm install -r --user 0 <file>` once. The build that was on the phone is
+   `build/level-devil-2-b02-release-signed.apk` (2026-12-16 12:01; same version code, certificate hash `7b27112c` as in Android's record).
+4. Look at the map only: tap a level node to open its card (best time). Never tap the gold button, PLAY or a chest, and stay out of Settings (Reset
+   Progress is there). Then the owner checks the progress. Any error in step 3: stop; do not try `uninstall`.
+
+Done once, 2026-12-21 14:17–14:23: the rehearsal passed, the install took 15.6 s, the data folder and signature stayed the same, the system process
+did not restart, and the progress was there. `lastUpdateTime` keeps the APK's old date, so it does not show such an install; the file date in
+`/data/app/…/base.apk` does.
