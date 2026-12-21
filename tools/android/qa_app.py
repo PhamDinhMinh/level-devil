@@ -134,9 +134,15 @@ def restore(pkg, folder) -> int:
 
 
 def main_app_state() -> str:
-    """Install times of the player's app (package manager only: its save is never read)."""
+    """Install times of the player's app and whether Android can still start it (package manager only: its save is never
+    read). The times alone are not enough: on 2026-12-21 they stayed the same while the APK was gone."""
     out = adb("shell", "dumpsys package %s" % MAIN_PKG, check=False).stdout.decode(errors="replace")
-    return " ".join(re.findall(r"(?:firstInstallTime|lastUpdateTime)=[^\n\r]+", out))
+    times = " ".join(re.findall(r"(?:firstInstallTime|lastUpdateTime)=[^\n\r]+", out))
+    if not times:
+        if not re.search("Queries:|Unable to find package", out):                  # no answer is not the same as "not there"
+            sys.exit("STOP: the phone does not say whether %s is installed. Nothing was installed." % MAIN_PKG)
+        return "not installed"
+    return times + (" usable" if installed(MAIN_PKG) else " BROKEN (known to Android, but its APK is gone)")
 
 
 def install(pkg=QA_PKG, apk=None, label="qa_save_backup") -> int:
@@ -147,11 +153,16 @@ def install(pkg=QA_PKG, apk=None, label="qa_save_backup") -> int:
     if not os.path.exists(apk):
         sys.exit("no APK at %s" % apk)
     player = main_app_state()
+    if "BROKEN" in player:
+        sys.exit("STOP: main app %s: %s. Its data may still be there: repair it before anything else is installed "
+                 "(docs/OPPO_ROUND_GUIDE.md §4)." % (MAIN_PKG, player))
     folder, before = None, {}
     if installed(pkg):
         adb("shell", "am", "force-stop", pkg, check=False)      # nothing may write between the copy and the install
         folder, before = backup(pkg, label)
-    r = adb("install", "-r", apk, check=False)
+    # never "incremental" (adb's default on Android 11): such an app lives on a mount that is lost when the phone's system
+    # process restarts; on 2026-12-21 that took away the APK of the main app
+    r = adb("install", "--no-incremental", "-r", apk, check=False)
     print((r.stdout + r.stderr).decode(errors="replace").strip())
     rc = r.returncode
     if before and installed(pkg):                                # also after a failed install: the data may be gone
@@ -166,7 +177,7 @@ def install(pkg=QA_PKG, apk=None, label="qa_save_backup") -> int:
         print("%s is no longer installed; its files are safe in %s (qa_app.py restore)" % (pkg, folder), file=sys.stderr)
         rc = rc or 1
     if main_app_state() != player:
-        print("WARNING: the install times of the main app %s changed" % MAIN_PKG, file=sys.stderr)
+        print("WARNING: the main app %s changed: before %s, now %s" % (MAIN_PKG, player, main_app_state()), file=sys.stderr)
         rc = rc or 1
     return rc
 

@@ -228,7 +228,7 @@ def main():
         sh("am force-stop %s" % QA_PKG)
         sh("svc power stayon false")
     if qa_app.main_app_state() != player:
-        print("WARNING: the main app's install times changed", file=sys.stderr)
+        print("WARNING: the main app's state changed", file=sys.stderr)
         rc = 1
     if qa_app.data_hashes(QA_PKG).get("save.json") != qa_before:
         print("WARNING: the QA app's save.json changed during the run", file=sys.stderr)
