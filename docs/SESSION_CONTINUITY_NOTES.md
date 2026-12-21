@@ -8,7 +8,7 @@ batch state and the resume order are in the handoff file of the current batch: n
 Reply to the owner in **Vietnamese**.
 
 **Now (2026-12-21):** Level 021–025 (`feat/world-02-batch-05`) and 026–027 (`feat/world-02-batch-06`, built on it) are drafts cleared by the bot;
-work stops there: Level 028 is not to be started. Waiting for the owner: G14 of Batch 04, 05 and 06, the phone back on adb (USB, then `qa_app.py wifi`; [OPPO_ROUND_GUIDE.md](OPPO_ROUND_GUIDE.md)). Pencil boards 72 and 73 are done.
+work stops there: Level 028 is not to be started. The OPPO round of 001–027 is done ([BATCH_05_OPPO_QA_REPORT.md](BATCH_05_OPPO_QA_REPORT.md)). Waiting for the owner: hand play of 021–027, then G14 of Batch 04, 05 and 06. Pencil boards 72 and 73 are done.
 **Before (2026-12-19):** automated OPPO pass done, owner plays next ([BATCH_04_OPPO_QA_REPORT.md](BATCH_04_OPPO_QA_REPORT.md)).
 **Before (2026-12-18 night):** Phase 4.4 Design Gate ready: Level 016–020 playable drafts, board 71, report
 ([BATCH_04_DESIGN_GATE_REPORT.md](BATCH_04_DESIGN_GATE_REPORT.md)). G14 waits for the owner, then Manual QA on the OPPO.

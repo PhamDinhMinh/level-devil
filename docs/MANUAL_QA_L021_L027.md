@@ -5,7 +5,7 @@ Dành cho chủ dự án. Bot đã qua đủ 35 / 35 stage trên máy Mac, nhưn
 
 ## Cách chơi
 
-- Mở stage bằng lệnh `ANDROID_SERIAL=<máy> python3 -I tools/android/qa_app.py open LEVEL [STAGE]`, ví dụ `open 24 1`. Qua một stage thì game tự sang stage sau.
+- Mở stage bằng lệnh `ANDROID_SERIAL=<máy> python3 -I tools/android/qa_app.py open LEVEL [STAGE]`, ví dụ `open 24 1`. Qua một stage thì game tự sang stage sau; hết level thì bấm nút sang level kế tiếp. Nếu app LD2 QA bị tắt thì phải mở lại bằng lệnh này.
 - Đây là app **LD2 QA**, save riêng. App chính và save của nó không bị đụng tới.
 - Mỗi stage ghi một trong: **OK / quá dễ / quá khó / không công bằng / lỗi**, thêm số lần chết nếu nhớ.
 - Khi bạn đang chơi, không chạy bot hay lệnh nào khác trên máy.
@@ -20,7 +20,7 @@ Level này dùng trọng lực 2350 thay vì 2596, chỉ riêng Level 024. Có v
 |---|---|---|
 | 024·1 Heads Down | Có tự hiểu là Nib tự nhảy, nút Jump không có tác dụng? | |
 | 024·2 Five Higher | Đoán được độ cao cú nảy tiếp theo không? | |
-| 024·3 Lower, Lower | Nhịp gắt nhất batch: bấm sớm 2 khung hình là hỏng. Gắt quá không? | |
+| 024·3 Lower, Lower | Nhịp gắt nhất batch: bấm sớm 2 khung hình là hỏng. Gắt quá không? Lúc đầu Nib nảy lên phía sau nút Restart: có vướng mắt không? | |
 | 024·4 Every Second and a Quarter | Trần răng nhanh dần: căng hay quá sức? | |
 | 024·5 Twelve Cells | Dự kiến chết nhiều nhất batch (10–24 lần). Có nhận ra nút Jump dùng lại được? | |
 
@@ -71,7 +71,7 @@ Trái và Phải đổi chỗ mỗi 1,2 giây. Dấu hiệu duy nhất là các 
 | 022·5 Under the Plank | **cao** | 36 giây mỗi lượt, hành lang cuối chỉ dư 0,3 giây | |
 | 023·1 Steady, Steady, Burst | vừa | Viên đạn cuối sau khoảng lặng có đáng cười? | |
 | 023·2 Dig It Yourself | vừa | Có hiểu chính đạn mở đường? | |
-| 023·3 Wrong Way Round | vừa | Khe sàn dịch chỗ: có công bằng khi chơi cảm ứng? | |
+| 023·3 Wrong Way Round | vừa | Khe sàn dịch chỗ: có công bằng khi chơi cảm ứng? Khẩu pháo góc trên phải nằm một phần sau nút Restart: có nhìn ra không? | |
 | 023·4 The Decoy | **cao** | Tên lửa nhanh dần: căng hay quá tay? | |
 | 023·5 Three Buttons Up | **cao** | Hai tên lửa trên đường leo | |
 | 025·1 Mirror Image | vừa | Có tự tìm ra bậc giả? | |

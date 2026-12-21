@@ -57,8 +57,8 @@ A tell found on a card and removed: the cell of 027·4 that opens before the doo
 
 ## 4. Still owed
 
-1. **OPPO: nothing of Batch 06 has run on a phone.** The upside-down picture of Level 026 has only been seen on cards and checked in
-   tests; look at it first on the real screen. Steps: [HANDOFF_BATCH_06.md](HANDOFF_BATCH_06.md).
+1. **OPPO: done (2026-12-21).** 10 / 10 cleared, 0 deaths, 58.9–59.7 fps; the upside-down picture of Level 026 is right on the real screen; the trembling
+   of 027·4 and 027·5 is 1–4 px with the HUD still ([BATCH_05_OPPO_QA_REPORT.md](BATCH_05_OPPO_QA_REPORT.md)).
 2. **Pencil: done (2026-12-21).** Board 73 holds the ten cards, looked at and exported to `docs/screenshots/phase-4-5/design_gate/`. G13 is **met**.
 3. **Difficulty by hand:** [MANUAL_QA_L021_L027.md](MANUAL_QA_L021_L027.md) (Vietnamese; the four open decisions come first). The tiers are provisional until then.
 4. **G14: open.**
