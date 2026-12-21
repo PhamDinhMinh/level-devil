@@ -35,7 +35,7 @@ easy or fair: that is the hand play ([BATCH_05_OPPO_CHECKLIST.md](BATCH_05_OPPO_
 
 | Stage | Seen | Question |
 |---|---|---|
-| 024·3 Lower, Lower | Nib starts in the last column on the right; at the top of his first bounces he passes partly behind the half-transparent Restart button | Does it disturb? If yes: move the start one cell to the left |
+| 024·3 Lower, Lower | Nib starts in the last column on the right; at the top of his first bounces he passes partly behind the half-transparent Restart button | Does it disturb? The start beside the open, deadly edge is kept from the reference (R24-3-10), so moving Nib would lose a trap |
 | 023·3 Wrong Way Round | The top right gun stands partly behind the Restart button; its bullets come out to the left of it | Can the gun still be read? |
 
 Not measurable here: thumb reach, whether the trembling is noticed while playing, difficulty, fairness.
