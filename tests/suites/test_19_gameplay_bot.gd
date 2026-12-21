@@ -166,14 +166,17 @@ func test_spec_wrong_routes_die() -> void:
 ## Timing window: each scripted take-off (a `to X` right before a hop/jump) is moved ±36 pt in
 ## 3 pt steps; the contiguous range around the scripted X that still clears is the window.
 ## Nib's run speed at take-off i: a stage may have slowed him by then (016·5: 62 pt/s after four bumps), and the same
-## distance then lasts longer. Never above the tuning speed, so no other stage's window changes.
+## distance then lasts longer. Never above the tuning speed (but for a stage whose speed follows a Beat).
 func _takeoff_speed(sd: StageDef, i: int, run_speed: float) -> float:
 	var pair := await _fresh(sd)
 	var s: Stage = pair[0]
-	if not s.traps().any(func(t: TrapBase) -> bool: return t is ControlRule and ((t as ControlRule).fire_run_speed > 0.0 or (t as ControlRule).cell_hop)):
+	var beats := s.traps().any(func(t: TrapBase) -> bool: return t is ControlRule and not (t as ControlRule).beat_speeds.is_empty())
+	if not beats and not s.traps().any(func(t: TrapBase) -> bool: return t is ControlRule and ((t as ControlRule).fire_run_speed > 0.0 or (t as ControlRule).cell_hop)):
 		return run_speed
 	await (pair[1] as SolutionBot).run(sd.solution.slice(0, i + 1))
 	var v := s.player.rule_run_speed
+	if beats and v > 0.0:
+		return v      # 027·2: the fast beat is faster than the tuning's run, so the same distance lasts shorter
 	return minf(run_speed, v) if v > 0.0 else run_speed
 
 
@@ -183,7 +186,7 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 		metric("timing_windows", "skipped in --realtime (measured in the fixed-step run)")
 		skip("deterministic only in fixed step; measured in the fixed-step run")
 		return
-	_budget(40)   # binary-searches every take-off: many runs per stage
+	_budget(200)   # tries every take-off: many runs per stage (027·4: 9 take-offs on a 23 s route)
 	for sd in _stages_with_solution():
 		# R3 stages run on P-S2: windows in frames use the stage's own run speed
 		var run_speed: float = ((await _fresh(sd))[0] as Stage).player.tuning.run_speed

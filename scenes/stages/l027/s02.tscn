@@ -1,0 +1,121 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/beat.gd" id="3"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="5"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="6"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="7"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="8"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="9"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l027_s02"
+spawn_point = Vector2(120, 144)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 144, 1104, 48), Rect2(1200, 144, 96, 48), Rect2(0, 288, 96, 48), Rect2(192, 288, 1104, 48), Rect2(0, 432, 720, 48), Rect2(816, 432, 288, 48), Rect2(1200, 432, 96, 48), Rect2(0, 576, 624, 144), Rect2(816, 576, 288, 144)])
+
+[node name="Clock" type="Node2D" parent="."]
+script = ExtResource("3")
+first = 1.28
+period = 1.2
+trap_id = &"l027_s02_clock"
+
+[node name="Pace" type="Node2D" parent="."]
+script = ExtResource("4")
+show_cue = false
+beat_with = NodePath("../Clock")
+beat_speeds = [605, 105]
+beat_stops = [0.19, 0.03]
+trap_id = &"l027_s02_pace"
+
+[node name="Teeth" type="Node2D" parent="."]
+position = Vector2(912, 129)
+script = ExtResource("5")
+count = 2
+tall = true
+visual_hazard = true
+
+[node name="Patrol" type="Node2D" parent="."]
+script = ExtResource("6")
+center = Vector2(551, 288)
+radius = 22
+behind_terrain = true
+start_hidden = true
+trigger_rect = Rect2(1104, 162, 96, 60)
+patrol_a = Vector2(528, 288)
+patrol_b = Vector2(816, 288)
+patrol_dir = -1
+patrol_speed = 330
+patrol_on_fire = true
+trap_id = &"l027_s02_patrol"
+
+[node name="HoleL" type="Node2D" parent="."]
+script = ExtResource("7")
+block_rect = Rect2(720, 432, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+trigger_rect = Rect2(626, 340, 40, 92)
+zone_dir = 1
+steps = Array[Dictionary]([{
+"to": Vector2(-48, 0),
+"speed": 315
+}])
+trap_id = &"l027_s02_holel"
+
+[node name="HoleR" type="Node2D" parent="."]
+script = ExtResource("7")
+block_rect = Rect2(768, 432, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+steps = Array[Dictionary]([{
+"to": Vector2(48, 0),
+"speed": 315
+}])
+fire_with = NodePath("../HoleL")
+chain_delay = 0
+trap_id = &"l027_s02_holer"
+
+[node name="Step" type="Node2D" parent="."]
+script = ExtResource("8")
+spikes_pos = Vector2(336, 561)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+pop_time = 0.07
+trigger_rect = Rect2(428, 490, 40, 86)
+zone_dir = -1
+trap_id = &"l027_s02_step"
+
+[node name="Pier" type="Node2D" parent="."]
+script = ExtResource("7")
+block_rect = Rect2(1104, 576, 192, 144)
+stone = false
+behind_terrain = true
+crush = false
+trigger_rect = Rect2(1104, 540, 192, 36)
+zone_require = 1
+trigger_delay = 2
+steps = Array[Dictionary]([{
+"to": Vector2(0, 300),
+"speed": 600,
+"hide": true
+}])
+trap_id = &"l027_s02_pier"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(120, 576)
+script = ExtResource("9")

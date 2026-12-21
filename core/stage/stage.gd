@@ -324,6 +324,10 @@ func _on_exit_reached(door: ExitDoor) -> void:
 			cleared.emit(self))
 
 
+func is_shaking() -> bool:
+	return _shake_t > 0.0
+
+
 func shake(amp: float, dur: float) -> void:
 	# SETTINGS_SPECIFICATION: Reduced Motion forces shake off.
 	if not Settings.get_value("gameplay/screen_shake") or Settings.get_value("gameplay/reduced_motion"):

@@ -138,6 +138,7 @@ var rule_run_speed := 0.0
 var rule_gravity := 0.0
 var rule_max_fall := 0.0
 var rule_jump_velocity := 0.0
+var rule_stop_time := 0.0          ## Batch 06: replaces tuning.decel_time (s) when > 0 (set_stop_time).
 ## Phase 4.3 (ControlRule phys_auto_run; reference L14 S1, docs/research/batch03_l14_measured.md §B): once L or R
 ## has been pressed in a life, Nib keeps running that way at the full run speed with no button held, in the air too;
 ## a wall stops him but does not turn him; only the other button turns him. A life starts standing. Off by default.
@@ -379,7 +380,8 @@ func _physics_process(delta: float) -> void:
 		if reversing and tuning.instant_turn:
 			velocity.x = target
 		else:
-			var rate := run / (tuning.accel_time if accelerating else tuning.decel_time)
+			var stop_time := rule_stop_time if rule_stop_time > 0.0 else tuning.decel_time
+			var rate := run / (tuning.accel_time if accelerating else stop_time)
 			velocity.x = move_toward(velocity.x, target, rate * delta)
 	# Coyote + buffer.
 	var on_floor := is_on_floor()
@@ -602,6 +604,12 @@ func set_physics_rule(run_speed := 0.0, gravity := 0.0, max_fall := 0.0, jump_ve
 	rule_gravity = gravity
 	rule_max_fall = max_fall
 	rule_jump_velocity = jump_velocity
+
+
+## ControlRule.beat_stops (Batch 06, reference L27 S2): the time a full run needs to stop once the button is let go (s), 0 = the
+## tuning's own. The slide is run speed × this / 2.
+func set_stop_time(t: float) -> void:
+	rule_stop_time = t
 
 
 ## ControlRule phys_auto_run (see rule_auto_run). Switching it clears the kept direction.

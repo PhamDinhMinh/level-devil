@@ -17,6 +17,8 @@ extends RefCounted
 ##                 they can see (007·5 shifting row), so a script survives a different take-off
 ##   stay X N      keep near X for N frames: walk back to it whenever more than AIM_SLOP pt off (a player holding
 ##                 his place on a piece that turns under him, 020·3); then the direction is let go
+##   tick [N]      wait for the stage's Beat (Batch 06, reference L27): until its N-th tick of this life, or the next one; the
+##                 held direction stays. A player hears the rhythm too, so a script does not count frames from the start
 ##   clear [M]     wait until the stage reports cleared (max M frames, default 300)
 ##
 ## `to` and `dir` describe where Nib should move. Under a ControlRule that reverses X (L005) the
@@ -71,7 +73,7 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 			"dir", "press":
 				if c.args.size() != 1 or not c.args[0] in ["r", "l", "0"]:
 					errors.append("'%s' needs r, l or 0" % c.op)
-			"hop", "grounded", "clear":
+			"hop", "grounded", "clear", "tick":
 				if c.args.size() > 1 or (c.args.size() == 1 and not String(c.args[0]).is_valid_int()):
 					errors.append("'%s' takes an optional frame count" % c.op)
 			"launched":
@@ -226,6 +228,10 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 					await _frame()
 				_dir = 0
 				ok = _alive() or cleared
+			"tick":
+				var bt := _beat()
+				var goal := int(c.args[0]) if c.args.size() > 0 else (bt.count + 1 if bt else 0)
+				ok = bt != null and await _wait_until(func() -> bool: return bt.count >= goal, MAX_TO_FRAMES)
 			"clear":
 				ok = await _wait_until(func() -> bool: return cleared, int(c.args[0]) if c.args.size() > 0 else 300)
 		if cleared:
@@ -245,6 +251,14 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 	if not result.ok and result.reason == "":
 		result.reason = "died" if deaths > 0 else "script ended without clearing"
 	return result
+
+
+## The stage's clock (null = none).
+func _beat() -> Beat:
+	for t in stage.traps():
+		if t is Beat:
+			return t
+	return null
 
 
 ## Naive player: hold toward the exit (and nothing else) for up to max_frames.

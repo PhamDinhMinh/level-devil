@@ -74,6 +74,13 @@ const TRAPS := {
 		"tags": ["ceiling", "drop", "chase", "timed", "bait"]},
 	&"spike_runner": {"script": "res://traps/spike_runner.gd", "library": 0, "min_tier": 3,
 		"tags": ["spikes", "sequence", "chase", "timed"]},
+	# Batch 6 engine components (Phase 4.5, reference L27): a clock and the pieces that move with it.
+	&"beat": {"script": "res://traps/beat.gd", "library": 0, "min_tier": 2,
+		"tags": ["rhythm", "timed", "harmless"]},
+	&"beat_spikes": {"script": "res://traps/beat_spikes.gd", "library": 0, "min_tier": 2,
+		"tags": ["spikes", "rhythm", "timed"]},
+	&"beat_block": {"script": "res://traps/beat_block.gd", "library": 0, "min_tier": 2,
+		"tags": ["block", "rhythm", "timed"]},
 }
 
 ## Engine features that implement library entries without their own script.

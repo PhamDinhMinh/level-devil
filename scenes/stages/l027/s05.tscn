@@ -1,0 +1,72 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/beat.gd" id="3"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/shells.gd" id="6"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="7"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l027_s05"
+spawn_point = Vector2(75, 384)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 384
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 384, 192, 96), Rect2(240, 384, 96, 96), Rect2(528, 384, 96, 96), Rect2(672, 384, 96, 96), Rect2(816, 384, 96, 96), Rect2(960, 384, 96, 96), Rect2(1104, 384, 192, 96)])
+
+[node name="Clock" type="Node2D" parent="."]
+script = ExtResource("3")
+first = 1.28
+period = 1.2
+trap_id = &"l027_s05_clock"
+
+[node name="Swap" type="Node2D" parent="."]
+script = ExtResource("4")
+show_cue = false
+beat_with = NodePath("../Clock")
+beat_reverse = true
+trap_id = &"l027_s05_swap"
+
+[node name="Third" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(384, 384, 96, 96)
+stone = false
+behind_terrain = true
+crush = false
+trigger_rect = Rect2(385, 348, 94, 36)
+zone_require = 1
+trigger_delay = 2.5
+steps = Array[Dictionary]([{
+"to": Vector2(0, 480),
+"speed": 600,
+"hide": true
+}])
+trap_id = &"l027_s05_third"
+
+[node name="Bombs" type="Node2D" parent="."]
+script = ExtResource("6")
+origins = Array[Vector2]([Vector2(168, -24), Vector2(263, -24), Vector2(313, -24), Vector2(408, -24), Vector2(457, -24), Vector2(552, -24), Vector2(600, -24), Vector2(697, -24), Vector2(743, -24), Vector2(840, -24), Vector2(891, -24), Vector2(985, -24), Vector2(1034, -24)])
+delays = [0.213, 0.546, 0.879, 1.212, 1.545, 1.878, 2.211, 2.544, 2.877, 3.21, 3.543, 3.876, 4.209]
+speed = 144
+size = Vector2(36, 48)
+trigger_rect = Rect2(673, 348, 94, 36)
+zone_require = 1
+trap_id = &"l027_s05_bombs"
+
+[node name="Door" type="Node2D" parent="."]
+script = ExtResource("7")
+anchors = Array[Vector2]([Vector2(1176, 384), Vector2(1248, 384)])
+triggers = Array[Rect2]([Rect2(1105, 348, 180, 36)])
+zone_require = 1
+hop_times = [0.24]
+hop_linear = true
+trap_id = &"l027_s05_door"

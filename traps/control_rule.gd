@@ -65,6 +65,11 @@ extends TrapBase
 ##   auto_stop_with     a trap that ends the jumping (height 0) when it triggers (S3's sixth button)
 ##   auto_grow_with / auto_grow   when that trap triggers, the height follows the curve [Vector2(seconds after it, height)]
 ##                      (straight lines between the points, the last height stays): S3's bounce that comes back
+##   beat_with          Batch 06 (reference L27, docs/research/batch06_l27_measured.md): a Beat whose ticks change the rule, on the
+##                      ground and in the air, for a held button too (it does not have to be pressed again)
+##   beat_reverse       every tick swaps Left and Right (S5); a life starts with them the right way round
+##   beat_speeds        [run speed after every odd tick, after every even one] (S2); before the first tick the base rule holds
+##   beat_stops         the same for the time he needs to stop once the button is let go (s): the long slide of the fast beat
 ## Every life starts from the base rule: reset() re-applies it.
 
 enum FireReverse { KEEP, SET_NORMAL, SET_REVERSED, TOGGLE }
@@ -138,6 +143,10 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var fire_run_scale := 0.0     ## Phase 4.4 (reference L16 S5): × the run speed Nib has now, on fire (0 = off).
 @export var fire_gravity := 0.0
 @export var fire_max_fall := 0.0
+@export var beat_with: NodePath
+@export var beat_reverse := false
+@export var beat_speeds: Array[float] = []
+@export var beat_stops: Array[float] = []
 
 var toggle_count := 0
 var remap_count := 0
@@ -205,6 +214,8 @@ func _apply_base() -> void:
 	if gravity_flip or _player_ref.gravity_flip:
 		_set_gravity_flip(gravity_flip)
 	_player_ref.set_physics_rule(phys_run_speed, phys_gravity, phys_max_fall, phys_jump_velocity)
+	if not beat_stops.is_empty():
+		_player_ref.set_stop_time(0.0)
 	if phys_auto_run or _player_ref.rule_auto_run:
 		_player_ref.set_auto_run(phys_auto_run)
 	if cell_hop or _player_ref.cell_hop:
@@ -231,6 +242,22 @@ func _connect_chain() -> void:
 	var grow := get_node_or_null(auto_grow_with) as TrapBase if not auto_grow_with.is_empty() else null
 	if grow and not grow.triggered.is_connected(_on_auto_grow):
 		grow.triggered.connect(_on_auto_grow)
+	var b := get_node_or_null(beat_with) as Beat if not beat_with.is_empty() else null
+	if b and not b.tick.is_connected(_on_beat):
+		b.tick.connect(_on_beat)
+
+
+func _on_beat(_b: Beat, n: int) -> void:
+	if not enabled or _player_ref == null:
+		return
+	if beat_reverse:
+		toggle()
+	var i := (n + 1) % 2          # 0 = odd tick
+	if i < beat_speeds.size():
+		var pr := _player_ref
+		pr.set_physics_rule(beat_speeds[i], pr.rule_gravity, pr.rule_max_fall, pr.rule_jump_velocity)
+	if i < beat_stops.size():
+		_player_ref.set_stop_time(beat_stops[i])
 
 
 func _on_auto_step(_t: TrapBase) -> void:
@@ -288,7 +315,7 @@ func dynamic_reach() -> bool:
 
 
 func _changes_physics() -> bool:
-	return cell_hop or auto_jump > 0.0 or phys_auto_run or phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
+	return not beat_speeds.is_empty() or cell_hop or auto_jump > 0.0 or phys_auto_run or phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
 		or fire_run_speed > 0.0 or fire_run_scale > 0.0 or fire_gravity > 0.0 or fire_max_fall > 0.0
 
 

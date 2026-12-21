@@ -1,0 +1,194 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/beat.gd" id="3"]
+[ext_resource type="Script" path="res://traps/beat_spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l027_s04"
+spawn_point = Vector2(1226, 192)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 192, 96, 96), Rect2(144, 192, 240, 96), Rect2(384, 240, 912, 48), Rect2(720, 192, 48, 48), Rect2(912, 192, 48, 48), Rect2(1104, 192, 192, 48), Rect2(0, 432, 240, 96), Rect2(240, 480, 816, 48), Rect2(432, 432, 48, 48), Rect2(672, 432, 48, 48), Rect2(912, 432, 48, 48), Rect2(1104, 432, 192, 96)])
+
+[node name="Clock" type="Node2D" parent="."]
+script = ExtResource("3")
+first = 1.28
+period = 1.2
+shake_delay = 0.1
+trap_id = &"l027_s04_clock"
+
+[node name="PitA" type="Node2D" parent="."]
+script = ExtResource("4")
+beat = NodePath("../Clock")
+spikes_pos = Vector2(960, 228)
+count = 6
+phase = 1
+trap_id = &"l027_s04_pita"
+
+[node name="PitB" type="Node2D" parent="."]
+script = ExtResource("4")
+beat = NodePath("../Clock")
+spikes_pos = Vector2(768, 228)
+count = 6
+phase = 1
+trap_id = &"l027_s04_pitb"
+
+[node name="PitC" type="Node2D" parent="."]
+script = ExtResource("4")
+beat = NodePath("../Clock")
+spikes_pos = Vector2(528, 228)
+count = 8
+phase = 1
+trap_id = &"l027_s04_pitc"
+
+[node name="PitD" type="Node2D" parent="."]
+script = ExtResource("4")
+beat = NodePath("../Clock")
+spikes_pos = Vector2(384, 228)
+count = 6
+phase = 1
+trap_id = &"l027_s04_pitd"
+
+[node name="PillarC" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(528, 192, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+trigger_rect = Rect2(562, 130, 40, 110)
+zone_dir = -1
+steps = Array[Dictionary]([{
+"to": Vector2(-48, 0),
+"speed": 290
+}])
+trap_id = &"l027_s04_pillarc"
+
+[node name="OnB" type="Node2D" parent="."]
+script = ExtResource("6")
+apply_base = false
+show_cue = false
+trigger_rect = Rect2(721, 156, 46, 36)
+zone_require = 1
+trap_id = &"l027_s04_onb"
+
+[node name="PillarB" type="Node2D" parent="."]
+script = ExtResource("4")
+beat = NodePath("../Clock")
+spikes_pos = Vector2(720, 180)
+count = 2
+phase = 1
+from_with = NodePath("../OnB")
+from_rises = 2
+trap_id = &"l027_s04_pillarb"
+
+[node name="PitE" type="Node2D" parent="."]
+script = ExtResource("4")
+beat = NodePath("../Clock")
+spikes_pos = Vector2(240, 468)
+count = 8
+phase = 1
+trap_id = &"l027_s04_pite"
+
+[node name="Past" type="Node2D" parent="."]
+script = ExtResource("6")
+apply_base = false
+show_cue = false
+trigger_rect = Rect2(492, 380, 40, 100)
+zone_dir = 1
+trap_id = &"l027_s04_past"
+
+[node name="PitF" type="Node2D" parent="."]
+script = ExtResource("4")
+beat = NodePath("../Clock")
+spikes_pos = Vector2(480, 468)
+count = 8
+phase = 1
+until_with = NodePath("../Past")
+trap_id = &"l027_s04_pitf"
+
+[node name="PillarF" type="Node2D" parent="."]
+script = ExtResource("4")
+beat = NodePath("../Clock")
+spikes_pos = Vector2(672, 420)
+count = 2
+phase = 1
+from_with = NodePath("../Past")
+trap_id = &"l027_s04_pillarf"
+
+[node name="PitG" type="Node2D" parent="."]
+script = ExtResource("4")
+beat = NodePath("../Clock")
+spikes_pos = Vector2(720, 468)
+count = 8
+phase = 1
+trap_id = &"l027_s04_pitg"
+
+[node name="PitH" type="Node2D" parent="."]
+script = ExtResource("4")
+beat = NodePath("../Clock")
+spikes_pos = Vector2(960, 468)
+count = 4
+phase = 1
+trap_id = &"l027_s04_pith"
+
+[node name="HoleTeeth" type="Node2D" parent="."]
+script = ExtResource("4")
+beat = NodePath("../Clock")
+spikes_pos = Vector2(1056, 468)
+count = 2
+phase = 1
+until_with = NodePath("../Hole")
+until_gone = true
+trap_id = &"l027_s04_holeteeth"
+
+[node name="PillarG" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(792, 480, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+hold_triggers = Array[Rect2]([Rect2(793, 396, 46, 36)])
+hold_require = 1
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"time": 0.1
+}, {
+"hold": 0,
+"wait": 2.2,
+"to": Vector2(0, 0),
+"time": 0.1
+}])
+fire_with = NodePath("../PillarF")
+chain_delay = 0.5
+trap_id = &"l027_s04_pillarg"
+
+[node name="Hole" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(1056, 480, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+trigger_rect = Rect2(969, 340, 40, 140)
+zone_dir = 1
+steps = Array[Dictionary]([{
+"to": Vector2(48, 0),
+"speed": 290
+}])
+trap_id = &"l027_s04_hole"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1224, 432)
+script = ExtResource("7")

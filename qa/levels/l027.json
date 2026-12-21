@@ -1,0 +1,1671 @@
+{
+ "level": 27,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l027_s01",
+   "solution": [
+    "tick 2",
+    "dir l",
+    "to 268",
+    "dir 0",
+    "grounded",
+    "to 690",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 880",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 1024",
+    "dir 0",
+    "grounded",
+    "to 902",
+    "jump 2",
+    "dir l",
+    "grounded",
+    "to 795",
+    "jump 2",
+    "dir l",
+    "grounded",
+    "to 610",
+    "jump 2",
+    "dir l",
+    "grounded",
+    "jump 2",
+    "to 408",
+    "dir 0",
+    "grounded",
+    "dir l",
+    "clear 120"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Right",
+     "route": [
+      "dir r",
+      "wait 100",
+      "dir l",
+      "to 268",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "wait where he lands",
+     "route": [
+      "dir l",
+      "to 268",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Landing"
+     ]
+    },
+    {
+     "label": "run through the upper corridor",
+     "route": [
+      "dir l",
+      "to 268",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "UpperA2"
+     ]
+    },
+    {
+     "label": "stand on a bare place",
+     "route": [
+      "dir l",
+      "to 268",
+      "dir 0",
+      "grounded",
+      "to 744",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "UpperA2"
+     ]
+    },
+    {
+     "label": "run through the lower corridor",
+     "route": [
+      "tick 2",
+      "dir l",
+      "to 268",
+      "dir 0",
+      "grounded",
+      "to 690",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 880",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1024",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "LowerA3"
+     ]
+    },
+    {
+     "label": "take his time below",
+     "route": [
+      "tick 2",
+      "dir l",
+      "to 268",
+      "dir 0",
+      "grounded",
+      "to 690",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 880",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1024",
+      "dir 0",
+      "grounded",
+      "to 1036",
+      "dir 0",
+      "wait 700"
+     ],
+     "fires": [
+      "Saw"
+     ]
+    },
+    {
+     "label": "run on to the door",
+     "route": [
+      "tick 2",
+      "dir l",
+      "to 268",
+      "dir 0",
+      "grounded",
+      "to 690",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 880",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1024",
+      "dir 0",
+      "grounded",
+      "to 902",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "to 795",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "to 610",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "dir l",
+      "wait 60"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R27-1-1, -2: two sets of teeth change places every 1.20 s; a life always starts with the same set up",
+     "nodes": [
+      "Clock",
+      "UpperB1",
+      "UpperB2",
+      "LowerB1",
+      "LowerB2",
+      "UpperA1",
+      "UpperA2",
+      "LowerA1",
+      "LowerA2",
+      "LowerA3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R27-1-3, -4: one set sinks, the floor is bare for a tenth of a second, the other one rises; the picture trembles with it",
+     "nodes": [
+      "Clock"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R27-1-7, -8: 6 s after he has left the upper corridor a saw comes out of the wall and grows until nothing gets past it",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A27-1-1: the place where he comes down from the alcove belongs to a set too: no waiting there",
+     "nodes": [
+      "Landing"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A27-1-2: so does the doorstep: the last run needs its moment as well",
+     "nodes": [
+      "Doorstep"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l027_s02",
+   "solution": [
+    "dir r",
+    "to 742",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "dir 0",
+    "tick 4",
+    "to 1100",
+    "dir 0",
+    "tick 6",
+    "to 1120",
+    "dir 0",
+    "grounded",
+    "dir l",
+    "to 742",
+    "jump 2",
+    "dir l",
+    "grounded",
+    "to 260",
+    "dir 0",
+    "tick 10",
+    "to 172",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 650",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "dir 0",
+    "tick 13",
+    "to 1000",
+    "dir 0",
+    "tick 14",
+    "to 1118",
+    "dir 0",
+    "grounded",
+    "tick 15",
+    "to 870",
+    "jump 2",
+    "dir l",
+    "grounded",
+    "dir 0",
+    "tick 17",
+    "to 446",
+    "jump 2",
+    "dir l",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Right",
+     "route": [
+      "dir r",
+      "wait 300"
+     ],
+     "fires": []
+    },
+    {
+     "label": "jump the teeth in the slow beat",
+     "route": [
+      "dir r",
+      "to 760",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "to 885",
+      "jump 2",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": []
+    },
+    {
+     "label": "hold on to the right edge",
+     "route": [
+      "dir r",
+      "to 742",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "tick 4",
+      "to 1100",
+      "dir 0",
+      "tick 6",
+      "to 1120",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "run back on the second floor",
+     "route": [
+      "dir r",
+      "to 742",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "tick 4",
+      "to 1100",
+      "dir 0",
+      "tick 6",
+      "to 1120",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Patrol"
+     ]
+    },
+    {
+     "label": "run along the third floor",
+     "route": [
+      "dir r",
+      "to 742",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "tick 4",
+      "to 1100",
+      "dir 0",
+      "tick 6",
+      "to 1120",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 742",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "to 260",
+      "dir 0",
+      "tick 10",
+      "to 172",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "HoleL"
+     ]
+    },
+    {
+     "label": "jump the pit in the slow beat",
+     "route": [
+      "dir r",
+      "to 742",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "tick 4",
+      "to 1100",
+      "dir 0",
+      "tick 6",
+      "to 1120",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 742",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "to 260",
+      "dir 0",
+      "tick 10",
+      "to 172",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 650",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "tick 13",
+      "to 1000",
+      "dir 0",
+      "tick 14",
+      "to 1118",
+      "dir 0",
+      "grounded",
+      "tick 15",
+      "to 950",
+      "dir 0",
+      "tick 16",
+      "to 830",
+      "jump 2",
+      "dir l",
+      "wait 150"
+     ],
+     "fires": []
+    },
+    {
+     "label": "wait for the next fast beat at the edge",
+     "route": [
+      "dir r",
+      "to 742",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "tick 4",
+      "to 1100",
+      "dir 0",
+      "tick 6",
+      "to 1120",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 742",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "to 260",
+      "dir 0",
+      "tick 10",
+      "to 172",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 650",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "tick 13",
+      "to 1000",
+      "dir 0",
+      "tick 14",
+      "to 1118",
+      "dir 0",
+      "grounded",
+      "wait 240"
+     ],
+     "fires": [
+      "Pier"
+     ]
+    },
+    {
+     "label": "run home from the pit",
+     "route": [
+      "dir r",
+      "to 742",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "tick 4",
+      "to 1100",
+      "dir 0",
+      "tick 6",
+      "to 1120",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 742",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "to 260",
+      "dir 0",
+      "tick 10",
+      "to 172",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 650",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "tick 13",
+      "to 1000",
+      "dir 0",
+      "tick 14",
+      "to 1118",
+      "dir 0",
+      "grounded",
+      "tick 15",
+      "to 870",
+      "jump 2",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Step"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R27-2-1, -2: after the first tick he runs two and a half times as fast, after the next one at less than half his speed, and so on, in the air too",
+     "nodes": [
+      "Clock",
+      "Pace"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R27-2-3, -4: he slides far when he lets go of the fast one; the height of the jump never changes",
+     "nodes": [
+      "Pace"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R27-2-5: a row of teeth that a slow jump cannot clear",
+     "nodes": [
+      "Teeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R27-2-6: a saw comes out of the second floor as he falls to it, and patrols",
+     "nodes": [
+      "Patrol"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R27-2-7: a hole opens in the third floor, right over the pit",
+     "nodes": [
+      "HoleL",
+      "HoleR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R27-2-8: a pit that only a fast jump clears",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R27-2-9: both edges of the screen kill",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A27-2-1: teeth come up on the last stretch, right where the fast jump over the pit runs out",
+     "nodes": [
+      "Step"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A27-2-2: the pier at the right edge, where he would wait for the fast beat, goes down 2 s after he has landed on it",
+     "nodes": [
+      "Pier"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l027_s03",
+   "solution": [
+    "to 258",
+    "dir 0",
+    "tick 2",
+    "wait 12",
+    "to 352",
+    "jump 2",
+    "to 404",
+    "dir 0",
+    "grounded",
+    "jump 2",
+    "to 450",
+    "dir 0",
+    "grounded",
+    "tick 4",
+    "wait 12",
+    "to 642",
+    "dir 0",
+    "tick 6",
+    "wait 12",
+    "to 738",
+    "dir 0",
+    "tick 8",
+    "wait 12",
+    "jump 2",
+    "to 786",
+    "dir 0",
+    "grounded",
+    "jump 2",
+    "to 834",
+    "dir 0",
+    "grounded",
+    "tick 10",
+    "wait 12",
+    "to 930",
+    "dir 0",
+    "tick 12",
+    "wait 8",
+    "to 950",
+    "wait 20",
+    "jump 2",
+    "to 1026",
+    "dir 0",
+    "grounded",
+    "jump 2",
+    "to 1074",
+    "dir 0",
+    "grounded",
+    "to 1122",
+    "dir 0",
+    "grounded",
+    "jump 2",
+    "to 1170",
+    "dir 0",
+    "grounded",
+    "jump 2",
+    "to 1218",
+    "dir 0",
+    "clear 200"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "rest on the wrong cell",
+     "route": [
+      "to 210",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "F1b"
+     ]
+    },
+    {
+     "label": "walk on without the beat",
+     "route": [
+      "to 258",
+      "dir 0",
+      "wait 45",
+      "to 306",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": []
+    },
+    {
+     "label": "rest on the good cell",
+     "route": [
+      "to 258",
+      "dir 0",
+      "tick 2",
+      "wait 12",
+      "to 352",
+      "jump 2",
+      "to 404",
+      "dir 0",
+      "grounded",
+      "jump 2",
+      "to 450",
+      "dir 0",
+      "grounded",
+      "tick 4",
+      "wait 12",
+      "to 642",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Rest"
+     ]
+    },
+    {
+     "label": "trust the second step",
+     "route": [
+      "to 258",
+      "dir 0",
+      "tick 2",
+      "wait 12",
+      "to 352",
+      "jump 2",
+      "to 404",
+      "dir 0",
+      "grounded",
+      "jump 2",
+      "to 450",
+      "dir 0",
+      "grounded",
+      "tick 4",
+      "wait 12",
+      "to 642",
+      "dir 0",
+      "tick 6",
+      "wait 12",
+      "to 738",
+      "dir 0",
+      "tick 8",
+      "wait 12",
+      "jump 2",
+      "to 786",
+      "dir 0",
+      "grounded",
+      "wait 200"
+     ],
+     "fires": [
+      "Stone"
+     ]
+    },
+    {
+     "label": "stop at the wall",
+     "route": [
+      "to 258",
+      "dir 0",
+      "tick 2",
+      "wait 12",
+      "to 352",
+      "jump 2",
+      "to 404",
+      "dir 0",
+      "grounded",
+      "jump 2",
+      "to 450",
+      "dir 0",
+      "grounded",
+      "tick 4",
+      "wait 12",
+      "to 642",
+      "dir 0",
+      "tick 6",
+      "wait 12",
+      "to 738",
+      "dir 0",
+      "tick 8",
+      "wait 12",
+      "jump 2",
+      "to 786",
+      "dir 0",
+      "grounded",
+      "jump 2",
+      "to 834",
+      "dir 0",
+      "grounded",
+      "tick 10",
+      "wait 12",
+      "to 930",
+      "dir 0",
+      "tick 12",
+      "wait 8",
+      "to 950",
+      "wait 20",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "RoofDrops"
+     ]
+    },
+    {
+     "label": "rest on the roof",
+     "route": [
+      "to 258",
+      "dir 0",
+      "tick 2",
+      "wait 12",
+      "to 352",
+      "jump 2",
+      "to 404",
+      "dir 0",
+      "grounded",
+      "jump 2",
+      "to 450",
+      "dir 0",
+      "grounded",
+      "tick 4",
+      "wait 12",
+      "to 642",
+      "dir 0",
+      "tick 6",
+      "wait 12",
+      "to 738",
+      "dir 0",
+      "tick 8",
+      "wait 12",
+      "jump 2",
+      "to 786",
+      "dir 0",
+      "grounded",
+      "jump 2",
+      "to 834",
+      "dir 0",
+      "grounded",
+      "tick 10",
+      "wait 12",
+      "to 930",
+      "dir 0",
+      "tick 12",
+      "wait 8",
+      "to 950",
+      "wait 20",
+      "jump 2",
+      "to 1026",
+      "dir 0",
+      "grounded",
+      "jump 2",
+      "to 1074",
+      "dir 0",
+      "grounded",
+      "wait 200"
+     ],
+     "fires": [
+      "RoofEnd"
+     ]
+    },
+    {
+     "label": "rest on the last step",
+     "route": [
+      "to 258",
+      "dir 0",
+      "tick 2",
+      "wait 12",
+      "to 352",
+      "jump 2",
+      "to 404",
+      "dir 0",
+      "grounded",
+      "jump 2",
+      "to 450",
+      "dir 0",
+      "grounded",
+      "tick 4",
+      "wait 12",
+      "to 642",
+      "dir 0",
+      "tick 6",
+      "wait 12",
+      "to 738",
+      "dir 0",
+      "tick 8",
+      "wait 12",
+      "jump 2",
+      "to 786",
+      "dir 0",
+      "grounded",
+      "jump 2",
+      "to 834",
+      "dir 0",
+      "grounded",
+      "tick 10",
+      "wait 12",
+      "to 930",
+      "dir 0",
+      "tick 12",
+      "wait 8",
+      "to 950",
+      "wait 20",
+      "jump 2",
+      "to 1026",
+      "dir 0",
+      "grounded",
+      "jump 2",
+      "to 1074",
+      "dir 0",
+      "grounded",
+      "to 1122",
+      "dir 0",
+      "grounded",
+      "jump 2",
+      "to 1170",
+      "dir 0",
+      "grounded",
+      "wait 200"
+     ],
+     "fires": [
+      "LastStep"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R27-3-1, -2: every second cell of all three floors slides away for 1.2 s and comes back for 1.2 s; a life starts with whole floors",
+     "nodes": [
+      "Clock",
+      "F1a",
+      "F1b",
+      "F1c",
+      "F2a",
+      "F2b",
+      "F2c",
+      "F3a",
+      "F3b",
+      "F3c"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R27-3-3: the second step was safe until he has nearly reached it; from then on it goes with the floors",
+     "nodes": [
+      "Stone",
+      "Trust"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R27-3-4: a piece of the roof drops as a wall in front of him while the piece beside it opens: the way on is over it",
+     "nodes": [
+      "RoofDrops",
+      "RoofSlides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R27-3-5: whoever stands on a hole falls out of the room",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R27-3-6: the picture trembles with every change",
+     "nodes": [
+      "Clock"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A27-3-1: one of the safe cells grows teeth when he has rested there for more than one breath",
+     "nodes": [
+      "Rest"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A27-3-2: the last two resting places, the end of the roof and the last step, give way about half a second after he has landed on them",
+     "nodes": [
+      "RoofEnd",
+      "LastStep"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l027_s04",
+   "solution": [
+    "tick 2",
+    "wait 8",
+    "to 1040",
+    "jump 2",
+    "to 936",
+    "dir 0",
+    "grounded",
+    "tick 4",
+    "wait 8",
+    "to 840",
+    "jump 2",
+    "to 748",
+    "dir 0",
+    "grounded",
+    "tick 6",
+    "wait 8",
+    "to 600",
+    "jump 2",
+    "to 510",
+    "dir 0",
+    "grounded",
+    "tick 8",
+    "wait 8",
+    "to 480",
+    "jump 2",
+    "dir l",
+    "grounded",
+    "to 128",
+    "dir 0",
+    "grounded",
+    "to 210",
+    "dir 0",
+    "tick 10",
+    "wait 8",
+    "to 372",
+    "jump 2",
+    "to 446",
+    "dir 0",
+    "grounded",
+    "tick 12",
+    "wait 8",
+    "to 576",
+    "dir 0",
+    "tick 14",
+    "wait 8",
+    "to 625",
+    "jump 2",
+    "dir r",
+    "to 745",
+    "grounded",
+    "jump 2",
+    "to 808",
+    "dir 0",
+    "grounded",
+    "tick 16",
+    "wait 8",
+    "to 830",
+    "jump 2",
+    "to 930",
+    "dir 0",
+    "grounded",
+    "tick 18",
+    "wait 8",
+    "dir r",
+    "to 1040",
+    "jump 2",
+    "dir r",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Left",
+     "route": [
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "PitA"
+     ]
+    },
+    {
+     "label": "rest on the second pillar",
+     "route": [
+      "tick 2",
+      "wait 8",
+      "to 1040",
+      "jump 2",
+      "to 936",
+      "dir 0",
+      "grounded",
+      "tick 4",
+      "wait 8",
+      "to 840",
+      "jump 2",
+      "to 748",
+      "dir 0",
+      "grounded",
+      "wait 300"
+     ],
+     "fires": [
+      "PillarB"
+     ]
+    },
+    {
+     "label": "jump for the third pillar where it is",
+     "route": [
+      "tick 2",
+      "wait 8",
+      "to 1040",
+      "jump 2",
+      "to 936",
+      "dir 0",
+      "grounded",
+      "tick 4",
+      "wait 8",
+      "to 840",
+      "jump 2",
+      "to 748",
+      "dir 0",
+      "grounded",
+      "tick 6",
+      "wait 8",
+      "to 650",
+      "jump 2",
+      "to 580",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "PillarC"
+     ]
+    },
+    {
+     "label": "rest on the pillar after the pit",
+     "route": [
+      "tick 2",
+      "wait 8",
+      "to 1040",
+      "jump 2",
+      "to 936",
+      "dir 0",
+      "grounded",
+      "tick 4",
+      "wait 8",
+      "to 840",
+      "jump 2",
+      "to 748",
+      "dir 0",
+      "grounded",
+      "tick 6",
+      "wait 8",
+      "to 600",
+      "jump 2",
+      "to 510",
+      "dir 0",
+      "grounded",
+      "tick 8",
+      "wait 8",
+      "to 480",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "to 128",
+      "dir 0",
+      "grounded",
+      "to 210",
+      "dir 0",
+      "tick 10",
+      "wait 8",
+      "to 372",
+      "jump 2",
+      "to 446",
+      "dir 0",
+      "grounded",
+      "tick 12",
+      "wait 8",
+      "to 625",
+      "jump 2",
+      "to 690",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "PillarF"
+     ]
+    },
+    {
+     "label": "rest on the pillar that came to help",
+     "route": [
+      "tick 2",
+      "wait 8",
+      "to 1040",
+      "jump 2",
+      "to 936",
+      "dir 0",
+      "grounded",
+      "tick 4",
+      "wait 8",
+      "to 840",
+      "jump 2",
+      "to 748",
+      "dir 0",
+      "grounded",
+      "tick 6",
+      "wait 8",
+      "to 600",
+      "jump 2",
+      "to 510",
+      "dir 0",
+      "grounded",
+      "tick 8",
+      "wait 8",
+      "to 480",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "to 128",
+      "dir 0",
+      "grounded",
+      "to 210",
+      "dir 0",
+      "tick 10",
+      "wait 8",
+      "to 372",
+      "jump 2",
+      "to 446",
+      "dir 0",
+      "grounded",
+      "tick 12",
+      "wait 8",
+      "to 576",
+      "dir 0",
+      "tick 14",
+      "wait 8",
+      "to 625",
+      "jump 2",
+      "dir r",
+      "to 745",
+      "grounded",
+      "jump 2",
+      "to 808",
+      "dir 0",
+      "grounded",
+      "wait 300"
+     ],
+     "fires": [
+      "PillarG"
+     ]
+    },
+    {
+     "label": "run to the door",
+     "route": [
+      "tick 2",
+      "wait 8",
+      "to 1040",
+      "jump 2",
+      "to 936",
+      "dir 0",
+      "grounded",
+      "tick 4",
+      "wait 8",
+      "to 840",
+      "jump 2",
+      "to 748",
+      "dir 0",
+      "grounded",
+      "tick 6",
+      "wait 8",
+      "to 600",
+      "jump 2",
+      "to 510",
+      "dir 0",
+      "grounded",
+      "tick 8",
+      "wait 8",
+      "to 480",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "to 128",
+      "dir 0",
+      "grounded",
+      "to 210",
+      "dir 0",
+      "tick 10",
+      "wait 8",
+      "to 372",
+      "jump 2",
+      "to 446",
+      "dir 0",
+      "grounded",
+      "tick 12",
+      "wait 8",
+      "to 576",
+      "dir 0",
+      "tick 14",
+      "wait 8",
+      "to 625",
+      "jump 2",
+      "dir r",
+      "to 745",
+      "grounded",
+      "jump 2",
+      "to 808",
+      "dir 0",
+      "grounded",
+      "tick 16",
+      "wait 8",
+      "to 830",
+      "jump 2",
+      "to 930",
+      "dir 0",
+      "grounded",
+      "tick 18",
+      "wait 8",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "Hole"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R27-4-1, -2: every pit grows teeth for one beat and is bare for the next; the picture trembles with it",
+     "nodes": [
+      "Clock",
+      "PitA",
+      "PitB",
+      "PitC",
+      "PitD",
+      "PitE",
+      "PitF",
+      "PitG",
+      "PitH",
+      "HoleTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R27-4-3: the third pillar slides away from under the jump",
+     "nodes": [
+      "PillarC"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R27-4-4: a pit and the pillar behind it change roles once he is on his way: the pit is safe, the pillar has the teeth",
+     "nodes": [
+      "PillarF",
+      "PitF",
+      "Past"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R27-4-5: half a second later a pillar rises in the widest pit",
+     "nodes": [
+      "PillarG"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R27-4-6: the end of the last pit opens in front of the door",
+     "nodes": [
+      "Hole"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A27-4-1: the second pillar is safe for one beat only: the next time the teeth come up, they come up there too",
+     "nodes": [
+      "PillarB",
+      "OnB"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A27-4-2: the pillar that came to help goes down again 2.2 s after he has landed on it",
+     "nodes": [
+      "PillarG"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l027_s05",
+   "solution": [
+    "to 176",
+    "jump 2",
+    "to 270",
+    "dir 0",
+    "grounded",
+    "tick 1",
+    "wait 4",
+    "to 320",
+    "jump 2",
+    "to 416",
+    "dir 0",
+    "grounded",
+    "tick 2",
+    "wait 4",
+    "to 464",
+    "jump 2",
+    "to 560",
+    "dir 0",
+    "grounded",
+    "tick 3",
+    "wait 4",
+    "to 608",
+    "jump 2",
+    "to 704",
+    "dir 0",
+    "grounded",
+    "tick 4",
+    "wait 4",
+    "to 752",
+    "jump 2",
+    "to 848",
+    "dir 0",
+    "grounded",
+    "tick 5",
+    "wait 4",
+    "to 896",
+    "jump 2",
+    "to 992",
+    "dir 0",
+    "grounded",
+    "tick 6",
+    "wait 4",
+    "to 1040",
+    "jump 2",
+    "dir r",
+    "clear 200"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "hold Right",
+     "route": [
+      "press r",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "hold Right over the first tick",
+     "route": [
+      "wait 60",
+      "press r",
+      "wait 150"
+     ],
+     "fires": []
+    },
+    {
+     "label": "jump just before a tick",
+     "route": [
+      "to 176",
+      "jump 2",
+      "to 270",
+      "dir 0",
+      "grounded",
+      "tick 1",
+      "wait 50",
+      "press l",
+      "wait 8",
+      "jump 2",
+      "press l",
+      "wait 150"
+     ],
+     "fires": []
+    },
+    {
+     "label": "rest on the third block",
+     "route": [
+      "to 176",
+      "jump 2",
+      "to 270",
+      "dir 0",
+      "grounded",
+      "tick 1",
+      "wait 4",
+      "to 320",
+      "jump 2",
+      "to 416",
+      "dir 0",
+      "grounded",
+      "wait 250"
+     ],
+     "fires": [
+      "Third"
+     ]
+    },
+    {
+     "label": "rest on the fifth block",
+     "route": [
+      "to 176",
+      "jump 2",
+      "to 270",
+      "dir 0",
+      "grounded",
+      "tick 1",
+      "wait 4",
+      "to 320",
+      "jump 2",
+      "to 416",
+      "dir 0",
+      "grounded",
+      "tick 2",
+      "wait 4",
+      "to 464",
+      "jump 2",
+      "to 560",
+      "dir 0",
+      "grounded",
+      "tick 3",
+      "wait 4",
+      "to 608",
+      "jump 2",
+      "to 704",
+      "dir 0",
+      "grounded",
+      "wait 420"
+     ],
+     "fires": [
+      "Bombs"
+     ]
+    },
+    {
+     "label": "the right button one tick too late",
+     "route": [
+      "to 176",
+      "jump 2",
+      "to 270",
+      "dir 0",
+      "grounded",
+      "tick 1",
+      "wait 4",
+      "to 320",
+      "jump 2",
+      "to 416",
+      "dir 0",
+      "grounded",
+      "tick 2",
+      "wait 4",
+      "to 464",
+      "jump 2",
+      "to 560",
+      "dir 0",
+      "grounded",
+      "tick 3",
+      "wait 4",
+      "to 608",
+      "jump 2",
+      "to 704",
+      "dir 0",
+      "grounded",
+      "tick 4",
+      "wait 4",
+      "to 752",
+      "jump 2",
+      "to 848",
+      "dir 0",
+      "grounded",
+      "tick 5",
+      "wait 4",
+      "to 896",
+      "jump 2",
+      "to 992",
+      "dir 0",
+      "grounded",
+      "tick 6",
+      "wait 4",
+      "to 1040",
+      "jump 2",
+      "to 1150",
+      "dir 0",
+      "tick 7",
+      "press r",
+      "wait 60"
+     ],
+     "fires": [
+      "Door"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R27-5-1, -3: Left and Right swap on every tick, at once, for a held button and in the air too; the jump is never touched",
+     "nodes": [
+      "Clock",
+      "Swap"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R27-5-2: the only sign is the trembling picture",
+     "nodes": [
+      "Clock"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R27-5-5: the edge of the screen kills",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R27-5-6: seven gaps, each good for one jump that no tick may cut in two",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R27-5-7, -8, -9, -10: his landing on the fifth block starts thirteen bombs that sweep the way from left to right",
+     "nodes": [
+      "Bombs"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A27-5-1: the third block goes down 2.5 s after he has landed on it: two ticks to understand, not more",
+     "nodes": [
+      "Third"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A27-5-2: the door steps aside, toward the deadly edge, when he lands on the last block",
+     "nodes": [
+      "Door"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

@@ -124,7 +124,7 @@ func _next_wait(cmds: Array, i: int) -> int:
 	for j in range(i + 1, cmds.size()):
 		if cmds[j].op == "wait":
 			return j
-		if cmds[j].op in ACTIONS or cmds[j].op in ["grounded", "launched", "clear"]:
+		if cmds[j].op in ACTIONS or cmds[j].op in ["grounded", "launched", "clear", "tick"]:
 			return -1
 	return -1
 
