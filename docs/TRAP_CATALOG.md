@@ -259,6 +259,14 @@ Interactables (not traps, no state machine): `Spikes` (static), `Spring`, `ExitD
 | 31 | Fake Checkpoint | ⏳ | No checkpoints in single-screen stages yet |
 | 32 | Runaway Key | ⏳ | Reuses `MovingExit` anchors with a key pickup; needs a lock door |
 
+### Batch 5 / 6 engine components (Phase 4.5)
+
+Reference L21–L27 ([research/](research/)). Every option is off by default; Level 001–020 scenes are unchanged. Tests: suites 34 and 35.
+
+| def_id | What it is | Main parameters | Notes |
+|---|---|---|---|
+| `shells` | A row or volley of bombs / bullets that start out of sight, fly and go off on the first solid or on Nib; the blast kills for 0.2 s and a solid shields him | `origins`, `delays` / `stagger`, `dir`, `speed` / `accel` / `max_speed`, `drift*` (a sideways step in flight), `home_x` / `home_range` (starts over Nib, copies his x), `duds` (land and stay as a solid step; `cage`), `fuse` + `fuse_shells`, `rocket*` (lies down, then flies along the floor), `blast`, `blast_kill`, `shake`, `look` | Signals `launched` / `landed` / `burst`. A shell that lands with its middle past an edge also blasts down beside it (R22-5-3). Measured numbers: [batch05_l22_measured.md](research/batch05_l22_measured.md) |
+
 ## Placement rules
 
 1. **Tier gate.** Do not use a trap below its `min_tier` (validator rule `TRAP_TIER`).

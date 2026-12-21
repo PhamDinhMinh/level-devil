@@ -6,6 +6,7 @@ extends Node
 ## with a wait up to the frame the run ended, so the replay holds its last inputs until the exit.
 ## Prints the player's feet position every N frames (--every, default 10) and the result; "flipped" marks a
 ## reversed gravity (then the position is the top of the body); --dbg=1 adds the velocity and the floor normal;
+## --events=1 prints every trap that fires and every shell that launches, lands or goes off, with its frame and place.
 ## --saws=1 adds each visible saw blade's centre and radius. Without --solution the StageDef's own solution is used.
 
 var _embers := 0   ## Embers collected in the current life.
@@ -35,6 +36,8 @@ func _ready() -> void:
 		_pause_at(s, int(args.pause_at), float(args.get("pause_s", "0.6")))
 	s.player.died.connect(func(c: StringName) -> void:
 		print("DIED cause=%s f%d at (%.1f, %.1f)" % [c, Engine.get_physics_frames(), s.player.global_position.x, s.player.global_position.y]))
+	if args.has("events"):
+		_events(s)
 	for t in s.traps():
 		if t is Pickup:
 			(t as Pickup).collected.connect(func(_p: Pickup) -> void: _embers += 1)
@@ -51,6 +54,16 @@ func _ready() -> void:
 		bot.deaths, r.failed_at, lines[r.failed_at] if r.failed_at >= 0 else "-", r.reason, r.frames, p.global_position.x, p.global_position.y,
 		_embers, s.pickups_total()])
 	get_tree().quit()
+
+
+func _events(s: Stage) -> void:
+	for t in s.traps():
+		t.triggered.connect(func(x: TrapBase) -> void:
+			print("      f%d %s fires, Nib (%.0f, %.0f)" % [Engine.get_physics_frames(), x.name, s.player.global_position.x, s.player.global_position.y]))
+		if t is Shells:
+			for sig: StringName in [&"launched", &"landed", &"burst"]:
+				t.connect(sig, func(x: Shells, i: int) -> void:
+					print("      f%d %s[%d] %s (%.0f, %.0f)" % [Engine.get_physics_frames(), x.name, i, sig, x.shells[i].pos.x, x.shells[i].pos.y]))
 
 
 func _tick(s: Stage, every: int) -> void:

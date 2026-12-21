@@ -1,0 +1,83 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/shells.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="4"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l022_s03"
+spawn_point = Vector2(72, 432)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 432
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 432, 1296, 288)])
+
+[node name="Row1" type="Node2D" parent="."]
+script = ExtResource("3")
+origins = Array[Vector2]([Vector2(72, -24), Vector2(168, -24), Vector2(264, -24), Vector2(360, -24), Vector2(600, -24), Vector2(696, -24), Vector2(792, -24), Vector2(888, -24), Vector2(984, -24), Vector2(1080, -24), Vector2(1176, -24)])
+speed = 75
+accel = 117
+max_speed = 215
+trigger_rect = Rect2(121, 330, 24, 102)
+zone_dir = 1
+trap_id = &"l022_s03_row1"
+
+[node name="Straggler" type="Node2D" parent="."]
+script = ExtResource("3")
+origins = Array[Vector2]([Vector2(432, -24)])
+speed = 215
+fire_with = NodePath("../Row1")
+chain_delay = 1.45
+trap_id = &"l022_s03_straggler"
+
+[node name="Row2" type="Node2D" parent="."]
+script = ExtResource("3")
+origins = Array[Vector2]([Vector2(24, -24), Vector2(120, -24), Vector2(216, -24), Vector2(312, -24), Vector2(408, -24), Vector2(504, -24), Vector2(600, -24), Vector2(840, -24), Vector2(936, -24), Vector2(1032, -24), Vector2(1128, -24)])
+speed = 215
+drift = Vector2(144, 0)
+drift_at = 0.9
+drift_time = 0.5
+drift_shells = [5, 6]
+fire_with = NodePath("../Row1")
+chain_delay = 2.5
+trap_id = &"l022_s03_row2"
+
+[node name="Row3" type="Node2D" parent="."]
+script = ExtResource("3")
+origins = Array[Vector2]([Vector2(24, -24), Vector2(120, -24), Vector2(216, -24), Vector2(312, -24), Vector2(408, -24), Vector2(504, -24), Vector2(600, -24), Vector2(840, -24), Vector2(936, -24), Vector2(1032, -24), Vector2(1128, -24)])
+speed = 215
+fire_with = NodePath("../Row1")
+chain_delay = 4.5
+trap_id = &"l022_s03_row3"
+
+[node name="Row4" type="Node2D" parent="."]
+script = ExtResource("3")
+origins = Array[Vector2]([Vector2(120, -24), Vector2(216, -24), Vector2(312, -24), Vector2(408, -24), Vector2(504, -24), Vector2(600, -24), Vector2(696, -24), Vector2(792, -24), Vector2(1032, -24), Vector2(1128, -24)])
+speed = 205
+rocket = 9
+fire_with = NodePath("../Row1")
+chain_delay = 6.3
+trap_id = &"l022_s03_row4"
+
+[node name="Row4Left" type="Node2D" parent="."]
+script = ExtResource("3")
+origins = Array[Vector2]([Vector2(24, -24)])
+speed = 205
+rocket = 0
+rocket_dir = 1
+rocket_wait = 0.9
+fire_with = NodePath("../Row1")
+chain_delay = 6.3
+trap_id = &"l022_s03_row4left"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1224, 432)
+script = ExtResource("4")

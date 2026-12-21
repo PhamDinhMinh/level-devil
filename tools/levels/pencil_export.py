@@ -25,6 +25,7 @@ Overrides (spec stage key "views", kept in the spec so a re-export never loses t
             "captions": ["…", "…", "…"],   # replace the generated captions
             "notes": ["…"]}                # extra DEV notes
 """
+import concurrent.futures
 import hashlib
 import json
 import os
@@ -269,7 +270,7 @@ R21_EXT = (
     "var q=r.q,k=function(a,b,d){var l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [+(a[0]+(b[0]-a[0])*d/l).toFixed(1),+(a[1]+(b[1]-a[1])*d/l).toFixed(1)];};"
     "P(q,' (turned terrain)',C.body);P([k(q[0],q[3],9),k(q[1],q[2],9),k(q[1],q[2],12),k(q[0],q[3],12)],' edge',C.edge);"
     "P([q[0],q[1],k(q[1],q[2],9),k(q[0],q[3],9)],' surface',C.surf);};"
-    "R21.saw=function(A,s){if(s.ball){var e=function(nm,r,f){A.push({type:'ellipse',name:s.k+nm,x:s.x+DX-r,y:s.y-r,width:2*r,height:2*r,fill:f});};"
+    "R21.saw=function(A,s){if(s.bl){A.push(R21.rect(s.k+' (blast)',s.bl[0]+DX,s.bl[1],s.bl[2],s.bl[3],C.body));return;}if(s.ball){var e=function(nm,r,f){A.push({type:'ellipse',name:s.k+nm,x:s.x+DX-r,y:s.y-r,width:2*r,height:2*r,fill:f});};"
     "e(' (ball)',s.r,C.edge);e(' body',s.r-3,C.body);return;}"   # no light cap (owner's Manual QA 2026-12-19, as BallArt)
     "var n=A.length;S(A,s);if(s.cog){A[n].fill=C.body;A[n].stroke=C.edge;A[n].name=s.k+' (cog peg r '+s.r+')';A[n+1].fill=C.edge;}};"
     # Pencil mirrors a node about its top left corner: without the shift a Nib facing left stands 30 pt too far left and a
@@ -296,11 +297,14 @@ def main(argv):
     spec = gen.load_spec(level)
     want = [int(x) for x in a[1].split(",")] if len(a) > 1 else list(range(1, len(spec.STAGES) + 1))
     sps = []
+    frames_of = lambda i: spec.STAGES[i - 1].get("views", {}).get("frames", [])  # noqa: E731
+    if run:      # one headless Godot per stage, side by side (they only read the project)
+        with concurrent.futures.ThreadPoolExecutor(5) as ex:
+            snaps = dict(zip(want, ex.map(lambda i: snapshot(level, i, frames_of(i)), want)))
     for idx in want:
         st = spec.STAGES[idx - 1]
-        frames = st.get("views", {}).get("frames", [])
         if run:
-            snap = snapshot(level, idx, frames)
+            snap = snaps[idx]
         else:
             with open(os.path.join(SNAP_DIR, "l%03d_s%02d.json" % (level, idx))) as f:
                 snap = json.load(f)

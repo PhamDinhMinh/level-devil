@@ -17,7 +17,7 @@ method: [BATCH_05_RESEARCH_REPORT.md](BATCH_05_RESEARCH_REPORT.md).
 | Level | Played (who cleared) | Deaths | Video | Measured notes | Spec | Engine | Tests |
 |---|---|---|---|---|---|---|---|
 | 021 | S1 Claude (bot); S2–S5 **owner**, recorded passively | S1 6, S2 2 (+7 bot), S3 10, S4 2, S5 2 | `l21s1_*`, `b05_owner_c01–c02` | [batch05_l21_measured.md](research/batch05_l21_measured.md) | **draft, 5 / 5** | `PuppetBlocks` + small options | suites 18, 19, 27, 34 |
-| 022 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 10, S2 7 (+1 restart), S3 5, S4 6, S5 5 | `b05_l22_c01–c03` | [batch05_l22_measured.md](research/batch05_l22_measured.md) | – | – | – |
+| 022 | S1–S5 **owner**, recorded passively (2026-12-20) | S1 10, S2 7 (+1 restart), S3 5, S4 6, S5 5 | `b05_l22_c01–c03` | [batch05_l22_measured.md](research/batch05_l22_measured.md) | **draft, 5 / 5** | `Shells` (bombs) | suites 18, 19, 21, 22, 27, 35 |
 | 023–025 | not researched | – | – | – | – | – | – |
 
 Captures stay in `~/qaplay-runs/batch05/` (local only, never in git or a cloud drive). Chunks `b05_owner_c03…c06`
@@ -29,6 +29,7 @@ recorded the owner playing **our own game** after L21: not research material.
 | Level | Name | Reference | Goal |
 |---|---|---|---|
 | 021 | The Room Moves | reference L21 | Rooms that change as you move: invisible steps, tunnels that open and close, and a door that runs. |
+| 022 | Bombs Away | reference L22 | Bombs fall, and the safe place means something else in every room. |
 
 | Stage | Name | Tier | Par (s) | Deaths exp. | Bot clear (s) | Narrowest window (f) | R | A | Wrong routes |
 |---|---|---|---|---|---|---|---|---|---|
@@ -37,6 +38,11 @@ recorded the owner playing **our own game** after L21: not research material.
 | 021·3 | The Cog Maze | D5 | 20.0 | 10–20 | 16.43 | – | 10 | 2 | 6 |
 | 021·4 | Stamp Chain | D5 | 28.0 | 4–10 | 22.03 | – | 11 | 2 | 5 |
 | 021·5 | Strings Attached | D5 | 12.0 | 3–8 | 7.88 | – | 8 | 2 | 6 |
+| 022·1 | One Full Row | D5 | 16.0 | 5–14 | 10.13 | – | 6 | 2 | 6 |
+| 022·2 | The Wrong One | D5 | 26.0 | 6–14 | 16.25 | 8 | 10 | 2 | 6 |
+| 022·3 | Mind the Gap | D5 | 20.0 | 6–14 | 11.43 | – | 8 | 2 | 6 |
+| 022·4 | Left Is Right | D6 | 20.0 | 6–16 | 13.93 | 16 | 8 | 2 | 6 |
+| 022·5 | Under the Plank | D6 | 36.0 | 6–18 | 35.98 | – | 9 | 2 | 6 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
@@ -128,6 +134,92 @@ Why harder: The reference door waits under the push lane; ours steps aside when 
 | R8 | R21-5-8: the left-wall nub at Nib's row slides into the wall on the first Jump of each life; the ceiling nub over his column stays | WallNub, CeilNub | RETAINED |
 | A1 | A21-5-1: when Nib is pushed over the door, the door slides one cell right on its block: one more push, then the drop | Door | ADDED |
 | A2 | A21-5-2: when Nib is pushed into col 6, a ceiling block drops into the lane at col 8 for 1.5 s: a push into it crushes him against it, so the pushes stop for a beat at col 7 | LaneBlock | ADDED |
+
+#### 022·1 · One Full Row
+
+Why harder: The reference's strip is safe for good and the walk to the door is free; ours drops the strip as soon as the blasts are gone and drops two more bombs in front of the door.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R22-1-1: eleven bombs in one level row fall when Nib passes the middle-left going right; no gap | Row | RETAINED |
+| R2 | R22-1-2: each bomb goes off on the floor; neighbouring blasts join, nowhere between two bombs is safe | Row | RETAINED |
+| R3 | R22-1-3: a platform rises out of the floor under the third bomb and stops it | ShelterL, ShelterR | RETAINED |
+| R4 | R22-1-4: from 2.0 s on the platform splits in two over whoever is under it, and the bomb falls through | ShelterL, ShelterR | RETAINED |
+| R5 | R22-1-5: a falling bomb goes off on Nib | Row | RETAINED |
+| R6 | R22-1-6: the left edge of the room is open and deadly | @stage.open_sides | RETAINED |
+| A1 | A22-1-1: the only safe strip does not last: its floor drops 1.05 s after the bombs land | StripFloor | ADDED |
+| A2 | A22-1-2: two late bombs land right before the door as Nib runs up to it | DoorBombs | ADDED |
+
+#### 022·2 · The Wrong One
+
+Why harder: The reference's steps are safe once they have landed and the place between a pair is always safe; ours puts a fuse on the step in the spikes and a third bomb between the third pair.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R22-2-1: pair A falls on Nib's first steps left; the right one is a bomb | PairA | RETAINED |
+| R2 | R22-2-2: the left one of pair A does not go off: it lands and is the step out of the start pit | PairA | RETAINED |
+| R3 | R22-2-3: standing in the corner under the step, Nib is shut in it (owner 2026-12-20: kept as it is) | PairA | RETAINED |
+| R4 | R22-2-4: pair B's bomb falls behind Nib, slides left in the air and lands on the block's edge | BombB | RETAINED |
+| R5 | R22-2-5: pair B's step lands in the middle of the spikes | StepB | RETAINED |
+| R6 | R22-2-6: a pit of spikes, always visible | Pit | RETAINED |
+| R7 | R22-2-7: pair C's right one is a bomb, behind Nib | PairC | RETAINED |
+| R8 | R22-2-8: pair C's left one is the step | PairC | RETAINED |
+| R9 | R22-2-9: two in one column: the first is the bomb, the second, 1.1 s later, the step | BombD, StepD | RETAINED |
+| R10 | R22-2-10: a single bomb before the door: whoever stops is hit | DoorBomb | RETAINED |
+| A1 | A22-2-1: the step in the spikes has a slow fuse: it goes off 0.8 s after Nib stands on it | StepB | ADDED |
+| A2 | A22-2-2: at pair C a third bomb falls between the two, where the first pair taught Nib to stand | BetweenC | ADDED |
+
+#### 022·3 · Mind the Gap
+
+Why harder: The reference gives the first gap to rest in and one rocket; ours drops a straggler into that gap and sends a second rocket from behind right after the first.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R22-3-1: the first row of bombs starts when Nib walks right; it has one gap | Row1 | RETAINED |
+| R2 | R22-3-2: the left edge of the room is open and deadly | @stage.open_sides | RETAINED |
+| R3 | R22-3-3: a bomb still in the air goes off on Nib, alone | Row1, Row2, Row3, Row4 | RETAINED |
+| R4 | R22-3-4: every bomb of a row goes off on the floor; only the 240 pt gap is safe | Row1, Row2, Row3, Row4 | RETAINED |
+| R5 | R22-3-5: row 2 shows a gap, then two bombs slide and the real gap is elsewhere | Row2 | RETAINED |
+| R6 | R22-3-6: row 3 looks the same and does not slide | Row3 | RETAINED |
+| R7 | R22-3-7: row 4 comes 0.25 s before row 3 has landed | Row4, Row4Left | RETAINED |
+| R8 | R22-3-8: the last bomb of row 4 does not go off: it lies down, waits 0.5 s and flies along the floor | Row4 | RETAINED |
+| A1 | A22-3-1: a straggler falls into the left half of the first gap before row 2 has shown its real one | Straggler | ADDED |
+| A2 | A22-3-2: the first bomb of row 4 is a rocket too: a second one comes from behind | Row4Left | ADDED |
+
+#### 022·4 · Left Is Right
+
+Why harder: The reference's second button waits for Nib and the last run needs one jump; ours ducks away once, and the floor opens on the fast run, with the same wave behind.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R22-4-1: four rows of bombs with one gap each, on a clock started by Nib's first walk left | Row1, Row2, Row3, Row4 | RETAINED |
+| R2 | R22-4-2: a bomb goes off on the floor or on Nib | Row1, Row2, Row3, Row4, Wave | RETAINED |
+| R3 | R22-4-3: button 1 swaps Left and Right and slows Nib to 90; jumping over it does not help | Base, Button1, Slow | RETAINED |
+| R4 | R22-4-4: on the clock button 1 sinks and button 2 comes up in row 4's gap, behind Nib | Button1, Button2 | RETAINED |
+| R5 | R22-4-5: button 2 puts Left and Right back and makes Nib fast (356) | Button2, Fast | RETAINED |
+| R6 | R22-4-6: a diagonal wave of twelve bombs without a gap sweeps left behind Nib: the door is the only way out | Wave | RETAINED |
+| R7 | R22-4-7: a block comes up before the door; a jump clears it | Wall | RETAINED |
+| R8 | R22-4-8: the right edge is open and deadly | @stage.open_sides | RETAINED |
+| A1 | A22-4-1: button 2 ducks as Nib reaches it and comes up 84 pt behind him, still in the gap: he has to turn back once more with his legs swapped | Button2, Button2Out, Fast | ADDED |
+| A2 | A22-4-2: on the fast run a piece of the floor drops: one jump at full speed | Hole | ADDED |
+
+#### 022·5 · Under the Plank
+
+Why harder: All five shelters keep the reference's timing (owner 2026-12-20: not eased); ours sends a second bomb into the corridor with the sliding plank and one down the last hole.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R22-5-1: the ceiling of each corridor runs in from both ends and leaves one plank: the shelter | FirstMove, SlabA, SlabB, SlabC, SlabD, SlabE | RETAINED |
+| R2 | R22-5-2: one bomb per corridor falls at a constant speed (107 … 206) and copies Nib's x all the way | Bomb1, Bomb2, Bomb3, Bomb4, Bomb5 | RETAINED |
+| R3 | R22-5-3: it goes off on the plank or on Nib; beside the plank's end the blast reaches him | Bomb1, Bomb2, Bomb3, Bomb4, Bomb5 | RETAINED |
+| R4 | R22-5-4: corridor 2's plank shrinks to 72 just before its bomb arrives | SlabB | RETAINED |
+| R5 | R22-5-5: corridor 3's plank slides 94 left: follow it | SlabC | RETAINED |
+| R6 | R22-5-6: corridor 4's plank closes to nothing and a new one grows 190 to the left; corridor 5 shows a decoy first | SlabD, PlankD, SlabE, Decoy, PlankE | RETAINED |
+| R7 | R22-5-7: the hole down opens at the far end on the corridor's clock | HoleB, HoleC, HoleD, HoleE | RETAINED |
+| R8 | R22-5-8: in corridor 5 the left wall gives way and the door slides 96 on | LeftWall, Door | RETAINED |
+| R9 | R22-5-9: the last plank vanishes in the end | PlankE | RETAINED |
+| A1 | A22-5-1: in corridor 3 a second homing bomb comes 0.94 s behind the first: do not leave the plank after one blast | Bomb3b | ADDED |
+| A2 | A22-5-2: a plain bomb drops through corridor 4's hole just after it has opened: the first one through meets it | HoleBomb | ADDED |
 <!-- generated:end mapping -->
 
 ## Solutions and wrong routes
@@ -197,20 +289,86 @@ Solution: `jump 4 · wait 22 · jump 4 · wait 22 · jump 4 · wait 22 · jump 4
 | keep pushing into the lane | Pusher, LaneBlock |
 | drop where the door was | Door |
 | one push too many | Door |
+
+#### 022·1 · One Full Row
+
+Solution: `dir r · to 540 · dir l · to 60 · dir 0 · wait 30 · dir r · to 950 · dir 0 · wait 65 · dir r · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| run for the door | Row |
+| wait between two bombs | Row |
+| hide under the platform | Row, ShelterL, ShelterR |
+| run out on the left | Row |
+| stay on the safe strip | Row, StripFloor |
+| run on to the door after the wave | DoorBombs |
+
+#### 022·2 · The Wrong One
+
+Solution: `dir l · to 1108 · dir 0 · wait 158 · dir l · to 1078 · jump 20 · to 1036 · dir 0 · grounded · wait 8 · dir l · jump 20 · to 975 · grounded · dir l · to 960 · dir r · to 990 · dir 0 · wait 150 · dir l · to 838 · jump 20 · to 748 · dir 0 · grounded · wait 6 · dir l · jump 20 · to 655 · grounded · dir l · to 600 · dir r · to 545 · dir 0 · wait 100 · dir l · to 494 · jump 20 · to 458 · dir 0 · grounded · wait 8 · dir l · jump 20 · to 420 · grounded · dir r · to 400 · dir 0 · wait 150 · dir l · to 302 · jump 20 · to 266 · dir 0 · grounded · wait 8 · dir l · jump 20 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| stay under the right one | PairA |
+| wait at the block's edge | BombB |
+| jump into the spikes | PairA |
+| rest on the step in the spikes | StepB |
+| stay between pair C | PairC, BetweenC |
+| stop before the door | DoorBomb |
+
+#### 022·3 · Mind the Gap
+
+Solution: `dir r · to 505 · dir 0 · wait 192 · dir r · to 710 · dir 0 · wait 66 · dir r · to 900 · dir 0 · wait 72 · hop 20 · wait 10 · hop 20 · dir r · clear 300`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| walk out on the left | – |
+| stay in the first gap | Row1, Straggler |
+| trust the gap row 2 shows | Row2 |
+| expect row 3 to slide too | Row3 |
+| stand still after row 4 | Row4 |
+| jump only the first rocket | Row4, Row4Left |
+
+#### 022·4 · Left Is Right
+
+Solution: `dir l · to 960 · wait 14 · to 756 · dir 0 · wait 45 · to 580 · dir 0 · wait 20 · to 722 · dir 0 · wait 36 · to 852 · dir l · to 826 · dir 0 · wait 80 · dir l · to 556 · jump 20 · to 236 · jump 20 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| walk right off the floor | – |
+| keep Left held | Button1, Slow |
+| stand still after button 1 | Row1, Button1 |
+| stay in the first gap | Row2 |
+| rest after the last row | Wave |
+| run on without a jump | Fast, Hole |
+
+#### 022·5 · Under the Plank
+
+Solution: `dir r · to 660 · dir l · to 648 · dir 0 · wait 170 · dir l · to 218 · wait 20 · grounded · dir r · to 696 · dir 0 · wait 200 · to 1082 · wait 20 · grounded · dir l · to 640 · dir r · to 670 · dir 0 · wait 42 · to 506 · dir 0 · wait 100 · dir l · to 218 · wait 20 · grounded · dir r · to 700 · dir l · to 506 · dir 0 · wait 190 · dir r · to 1000 · dir 0 · wait 20 · to 1082 · wait 20 · grounded · dir l · to 700 · dir r · to 793 · dir 0 · wait 190 · dir l · clear 400`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| run away from the bomb | Bomb1 |
+| stand beside the plank | Bomb1 |
+| stay under corridor 3's old place | SlabC, Bomb3 |
+| leave the plank after the first blast | Bomb3, Bomb3b |
+| take the hole as soon as it opens | HoleBomb |
+| trust the decoy | SlabE, Bomb5 |
 <!-- generated:end routes -->
 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-20T18:37:25 · Godot 4.7.2-stable (official) · 548 tests · 17055 checks · 0 failed · 1 skipped · 542.6 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-21T11:24:56 · Godot 4.7.2-stable (official) · 559 tests · 17563 checks · 0 failed · 1 skipped · 179.8 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 5/5 stages cleared first try, 0 time stretch, avg FPS 58.7–59.8 (device_play_21.json)
+Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 
-Validator: 0 errors · 0 warnings · 1 info (report-only)
+Validator: 0 errors · 0 warnings · 2 info (report-only)
 
 | Stage | Code | Severity | Message |
 |---|---|---|---|
 | l021_s05 | EXIT_UNREACHABLE | info | no static jump path to exit (888.0, 528.0); dynamic: bot-verified (Rule, Blocks: suite 19 plays the solution) |
+| l022_s02 | EXIT_UNREACHABLE | info | no static jump path to exit (78.0, 192.0); dynamic: bot-verified (PairA, BombB, StepB, PairC, BetweenC, BombD, StepD, DoorBomb: suite 19 plays the solution) |
 <!-- generated:end evidence -->
 
 ## Feasibility probes (report only)
@@ -220,11 +378,8 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 
 | Stage | Probes | Pause: cleared / died / stuck | Run: died / blocked / cleared | Findings |
 |---|---|---|---|---|
-| 021·1 | 16 | 10 / 6 / 0 | 7 / 9 / 0 | – |
-| 021·2 | 14 | 13 / 1 / 0 | 4 / 10 / 0 | – |
-| 021·3 | 15 | 1 / 14 / 0 | 8 / 7 / 0 | – |
-| 021·4 | 28 | 25 / 3 / 0 | 4 / 24 / 0 | – |
-| 021·5 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
+
+Not probed yet: 021, 022
 <!-- generated:end feasibility -->
 
 ## Decisions (hand-written)

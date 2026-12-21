@@ -16,18 +16,24 @@ How the decision is made:
   generator, the validator, the bot, the test runner, a suite, a tool, an asset...) means the impact on the
   shared engine is not proven, and the run becomes the full fixed regression (scope batch).
 - Files that were uncommitted during the last green full run and are byte-identical now count as verified.
+- The full regression runs in parallel shards (run_sharded): every suite and test exactly as in one run, each process with
+  its own user:// folder, merged into one report that is only green when no planned test is missing. --serial = one process.
 - No state yet (fresh clone, other machine), or the recorded commit is not an ancestor: full regression.
 - Every level whose content changed since its last green run joins the level list, so a level scope never
   leaves another edited level untested.
 - Shared suites are skipped only with --shared=0, which this tool passes only when nothing shared changed.
 Reports: tests/output/scope_<scope>[_lNNN].json (the runner's JSON).
 """
+import concurrent.futures
 import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "tests", "output", "qa_scope_state.json")
@@ -154,6 +160,121 @@ def run_godot(args, out):
         return rc or 1, {}
 
 
+JOBS = 5
+BOT = "19_gameplay_bot"
+WINDOWS = "test_timing_windows_and_difficulty_estimate"      # by far the longest test: a loop over stages, split by level
+
+
+def planned_tests():
+    """Every suite.test_name in tests/suites, in file order."""
+    d = os.path.join(ROOT, "tests", "suites")
+    out = []
+    for f in sorted(os.listdir(d)):
+        if f.endswith(".gd"):
+            with open(os.path.join(d, f)) as h:
+                seen = dict.fromkeys(re.findall(r"^func (test_\w+)\(", h.read(), re.M))
+            out += ["%s.%s" % (f[5:-3], t) for t in seen]
+    return out
+
+
+def shards(levels):
+    """[(name, runner args)]: independent parts that together are the full run."""
+    plan = planned_tests()
+    bot = [t.split(".")[1] for t in plan if t.startswith(BOT + ".")]
+    out = []
+    n = 6                                          # the window sweep: every 6th level together (even load)
+    for k in range(n):
+        part = levels[k::n]
+        if part:
+            out.append(("win%d" % k, ["--suite=" + BOT, "--test=" + WINDOWS, "--level=" + ",".join(map(str, part))]))
+    out += [("bot_" + t[5:25], ["--suite=" + BOT, "--test=" + t]) for t in bot if t != WINDOWS]
+    suites = [x for x in dict.fromkeys(t.split(".")[0] for t in plan) if x != BOT]
+    heavy = [x for x in ("33_batch04_robustness", "23_physics_lab", "27_trap_look", "31_batch03_components",
+                         "14_navigation", "15_adventure_map") if x in suites]
+    out += [("s_" + x, ["--suite=" + x]) for x in heavy]
+    out.append(("rest", ["--suite=" + ",".join(x for x in suites if x not in heavy)]))
+    return out
+
+
+def run_sharded(out):
+    """The full regression as parallel processes; → (rc, summary) and tests/output/<out>.json like one run."""
+    t0 = time.time()
+    subprocess.run(["godot", "--headless", "--path", ROOT, "--import"], cwd=ROOT, stdout=subprocess.DEVNULL,
+                   stderr=subprocess.DEVNULL)
+    todo = shards(all_levels())
+    tmp = tempfile.mkdtemp(prefix="ld_shards_")
+
+    def one(sh):
+        name, args = sh
+        env = dict(os.environ, HOME=os.path.join(tmp, name))      # own user:// (Godot on macOS follows HOME, not XDG_*)
+        os.makedirs(env["HOME"], exist_ok=True)
+        tag = "shard_" + name
+        rep = os.path.join(ROOT, "tests", "output", tag + ".json")
+        if os.path.exists(rep):
+            os.remove(rep)
+        r = subprocess.run(["godot", "--headless", "--path", ROOT, "res://tests/test_main.tscn", "--fixed-fps", "60", "--",
+                            "--mode=fixed", "--time-limit=870", "--out=" + tag] + args, cwd=ROOT, env=env,
+                           capture_output=True, text=True)
+        try:
+            with open(rep) as f:
+                d = json.load(f)
+            os.remove(rep)
+        except (OSError, ValueError):
+            d = {"tests": [], "metrics": {}, "suites": {}, "environment": {}}
+            print("shard %s wrote no report:\n%s" % (name, (r.stdout + r.stderr)[-1500:]))
+        return name, r.returncode, d
+
+    with concurrent.futures.ThreadPoolExecutor(JOBS) as ex:
+        res = list(ex.map(one, todo))
+    shutil.rmtree(tmp, ignore_errors=True)
+    by, metrics, rc = {}, {}, 0
+    for name, code, d in res:
+        rc = rc or code
+        metrics.update(d.get("metrics", {}))
+        for t in d["tests"]:
+            if t["name"] not in by:
+                by[t["name"]] = t
+                continue
+            a = by[t["name"]]                                              # the split window sweep
+            a["checks"] += t["checks"]
+            a["metrics"].update(t["metrics"])
+            a["ms"] += t["ms"]
+            order = ["skip", "pass", "not_run", "timeout", "fail"]
+            a["status"] = max(a["status"], t["status"], key=order.index)
+            a["ok"] = a["status"] in ("pass", "skip")
+    missing = [t for t in planned_tests() if t not in by]
+    for t in missing:
+        by[t] = {"name": t, "suite": t.split(".")[0], "status": "not_run", "ok": False, "ms": 0, "checks": [], "metrics": {},
+                 "reason": "no shard ran it"}
+    tests = [by[k] for k in sorted(by)]
+    n = {k: sum(t["status"] == k for t in tests) for k in ("pass", "fail", "skip", "timeout", "not_run")}
+    suites = {}
+    for t in tests:
+        row = suites.setdefault(t["suite"], {"ms": 0, "tests": 0, "checks": 0})
+        row["ms"] += round(t["ms"])
+        row["tests"] += 1
+        row["checks"] += len(t["checks"])
+        row[t["status"]] = row.get(t["status"], 0) + 1
+    summ = dict(n, tests=len(tests), checks=sum(len(t["checks"]) for t in tests), failed=n["fail"] + n["timeout"],
+                complete=n["not_run"] == 0 and n["timeout"] == 0, scope="batch", filter="none (full run, %d shards)" % len(todo),
+                wall_ms=round((time.time() - t0) * 1000))
+    env = next((d["environment"] for _, _, d in res if d.get("environment")), {})
+    with open(os.path.join(ROOT, "tests", "output", out + ".json"), "w") as f:
+        json.dump({"environment": env, "summary": summ, "suites": suites, "metrics": metrics, "tests": tests, "warnings": []}, f,
+                  indent=1, ensure_ascii=False)
+    for k in sorted(suites):
+        r = suites[k]
+        print("  %-24s %7.1f s  %s" % (k, r["ms"] / 1000.0, ", ".join("%d %s" % (r[x], x) for x in n if r.get(x))))
+    for t in tests:
+        if t["status"] in ("fail", "timeout", "not_run"):
+            print("  %s %s" % (t["status"].upper(), t["name"]))
+            for c in t["checks"]:
+                if not c["ok"]:
+                    print("      ✗ %s %s" % (c["what"], c.get("detail", "")))
+    print("PASS %(pass)d · FAIL %(fail)d · SKIP %(skip)d · TIMEOUT %(timeout)d · NOT RUN %(not_run)d" % n)
+    return rc, summ
+
+
 def main(argv):
     dry = "--dry" in argv
     force = "--force" in argv
@@ -195,7 +316,10 @@ def main(argv):
             return 1
     head = git("rev-parse", "HEAD").stdout.strip()
     dirty = bool(changed_files("HEAD"))
-    rc, summ = run_godot(args, out)
+    if run_scope == "batch" and "--serial" not in argv:
+        rc, summ = run_sharded(out)
+    else:
+        rc, summ = run_godot(args, out)
     green = rc == 0 and summ.get("failed", 1) == 0 and summ.get("complete", False)
     print("scope: %s · %s tests · %s failed · %.1f s → %s" % (out, summ.get("tests", "?"), summ.get("failed", "?"),
           summ.get("wall_ms", 0) / 1000.0, "GREEN" if green else "NOT GREEN"))

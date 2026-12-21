@@ -1,0 +1,349 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/first_input.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/shells.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="6"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l022_s05"
+spawn_point = Vector2(650, 144)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 528
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 96, 720), Rect2(96, 0, 96, 480), Rect2(1104, 0, 192, 720), Rect2(96, 528, 1008, 192)])
+
+[node name="FirstMove" type="Node2D" parent="."]
+script = ExtResource("3")
+trap_id = &"l022_s05_firstmove"
+
+[node name="SlabA" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(192, 48, 912, 48)
+stone = false
+behind_terrain = false
+crush = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, 0),
+"time": 1.04,
+"size": Vector2(142, 48)
+}, {
+"wait": 1.96,
+"to": Vector2(0, 0),
+"time": 0.3,
+"size": Vector2(2, 48),
+"hide": true
+}])
+fire_with = NodePath("../FirstMove")
+chain_delay = 0
+trap_id = &"l022_s05_slaba"
+
+[node name="Bomb1" type="Node2D" parent="."]
+script = ExtResource("5")
+origins = Array[Vector2]([Vector2(648, -24)])
+home_x = true
+home_range = Vector2(214, 1082)
+speed = 107
+fire_with = NodePath("../FirstMove")
+chain_delay = 1.34
+trap_id = &"l022_s05_bomb1"
+
+[node name="HoleB" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(192, 144, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+fire_with = NodePath("../FirstMove")
+chain_delay = 3
+steps = Array[Dictionary]([{
+"to": Vector2(-48, 0),
+"time": 0.2,
+"hide": true
+}])
+trap_id = &"l022_s05_holeb"
+
+[node name="SlabB" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(240, 144, 864, 48)
+stone = false
+behind_terrain = false
+crush = false
+steps = Array[Dictionary]([{
+"to": Vector2(24, 0),
+"time": 1.04,
+"size": Vector2(142, 48)
+}, {
+"wait": 0.96,
+"to": Vector2(24, 0),
+"time": 0.25,
+"size": Vector2(72, 48)
+}, {
+"wait": 1.75,
+"to": Vector2(24, 0),
+"time": 0.3,
+"size": Vector2(2, 48),
+"hide": true
+}])
+trigger_rect = Rect2(530, 192, 24, 48)
+zone_dir = 1
+trap_id = &"l022_s05_slabb"
+
+[node name="Bomb2" type="Node2D" parent="."]
+script = ExtResource("5")
+origins = Array[Vector2]([Vector2(648, -24)])
+home_x = true
+home_range = Vector2(214, 1082)
+speed = 126
+fire_with = NodePath("../SlabB")
+chain_delay = 1.15
+trap_id = &"l022_s05_bomb2"
+
+[node name="HoleC" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1056, 240, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+fire_with = NodePath("../SlabB")
+chain_delay = 4
+steps = Array[Dictionary]([{
+"to": Vector2(48, 0),
+"time": 0.2,
+"hide": true
+}])
+trap_id = &"l022_s05_holec"
+
+[node name="SlabC" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(192, 240, 864, 48)
+stone = false
+behind_terrain = false
+crush = false
+steps = Array[Dictionary]([{
+"to": Vector2(-24, 0),
+"time": 1.04,
+"size": Vector2(142, 48)
+}, {
+"wait": 0.96,
+"to": Vector2(-118, 0),
+"speed": 148
+}, {
+"wait": 1.9,
+"to": Vector2(-118, 0),
+"time": 0.3,
+"size": Vector2(2, 48),
+"hide": true
+}])
+trigger_rect = Rect2(746, 288, 24, 48)
+zone_dir = -1
+trap_id = &"l022_s05_slabc"
+
+[node name="Bomb3" type="Node2D" parent="."]
+script = ExtResource("5")
+origins = Array[Vector2]([Vector2(648, -24)])
+home_x = true
+home_range = Vector2(214, 1082)
+speed = 144
+fire_with = NodePath("../SlabC")
+chain_delay = 1.01
+trap_id = &"l022_s05_bomb3"
+
+[node name="Bomb3b" type="Node2D" parent="."]
+script = ExtResource("5")
+origins = Array[Vector2]([Vector2(648, -24)])
+home_x = true
+home_range = Vector2(214, 1082)
+speed = 144
+fire_with = NodePath("../SlabC")
+chain_delay = 1.95
+trap_id = &"l022_s05_bomb3b"
+
+[node name="HoleD" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(192, 336, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+fire_with = NodePath("../SlabC")
+chain_delay = 4
+steps = Array[Dictionary]([{
+"to": Vector2(-48, 0),
+"time": 0.2,
+"hide": true
+}])
+trap_id = &"l022_s05_holed"
+
+[node name="SlabD" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(240, 336, 864, 48)
+stone = false
+behind_terrain = false
+crush = false
+steps = Array[Dictionary]([{
+"to": Vector2(24, 0),
+"time": 2,
+"size": Vector2(2, 48),
+"hide": true
+}])
+trigger_rect = Rect2(529, 384, 24, 48)
+zone_dir = 1
+trap_id = &"l022_s05_slabd"
+
+[node name="Bomb4" type="Node2D" parent="."]
+script = ExtResource("5")
+origins = Array[Vector2]([Vector2(648, -24)])
+home_x = true
+home_range = Vector2(214, 1082)
+speed = 162
+fire_with = NodePath("../SlabD")
+chain_delay = 0.9
+trap_id = &"l022_s05_bomb4"
+
+[node name="PlankD" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(504, 336, 2, 48)
+stone = false
+behind_terrain = false
+crush = false
+start_hidden = true
+fire_with = NodePath("../SlabD")
+chain_delay = 2.2
+steps = Array[Dictionary]([{
+"to": Vector2(1, 0),
+"time": 0.5,
+"size": Vector2(142, 48)
+}, {
+"wait": 2.3,
+"to": Vector2(1, 0),
+"time": 0.3,
+"size": Vector2(2, 48),
+"hide": true
+}])
+trap_id = &"l022_s05_plankd"
+
+[node name="HoleE" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1056, 432, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+fire_with = NodePath("../SlabD")
+chain_delay = 5
+steps = Array[Dictionary]([{
+"to": Vector2(48, 0),
+"time": 0.2,
+"hide": true
+}])
+trap_id = &"l022_s05_holee"
+
+[node name="HoleBomb" type="Node2D" parent="."]
+script = ExtResource("5")
+origins = Array[Vector2]([Vector2(1080, -24)])
+speed = 300
+fire_with = NodePath("../SlabD")
+chain_delay = 4.35
+trap_id = &"l022_s05_holebomb"
+
+[node name="SlabE" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(192, 432, 864, 48)
+stone = false
+behind_terrain = false
+crush = false
+steps = Array[Dictionary]([{
+"to": Vector2(-24, 0),
+"time": 2,
+"size": Vector2(2, 48),
+"hide": true
+}])
+trigger_rect = Rect2(984, 480, 24, 48)
+zone_dir = -1
+trap_id = &"l022_s05_slabe"
+
+[node name="Bomb5" type="Node2D" parent="."]
+script = ExtResource("5")
+origins = Array[Vector2]([Vector2(648, -24)])
+home_x = true
+home_range = Vector2(214, 1082)
+speed = 206
+fire_with = NodePath("../SlabE")
+chain_delay = 0.71
+trap_id = &"l022_s05_bomb5"
+
+[node name="Decoy" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(407, 432, 2, 48)
+stone = false
+behind_terrain = false
+crush = false
+start_hidden = true
+fire_with = NodePath("../SlabE")
+chain_delay = 2.13
+steps = Array[Dictionary]([{
+"to": Vector2(0, 0),
+"time": 0.22,
+"size": Vector2(46, 48)
+}, {
+"wait": 0.03,
+"to": Vector2(0, 0),
+"time": 0.12,
+"size": Vector2(2, 48),
+"hide": true
+}])
+trap_id = &"l022_s05_decoy"
+
+[node name="PlankE" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(793, 432, 2, 48)
+stone = false
+behind_terrain = false
+crush = false
+start_hidden = true
+fire_with = NodePath("../SlabE")
+chain_delay = 2.73
+steps = Array[Dictionary]([{
+"to": Vector2(-2, 0),
+"time": 0.27,
+"size": Vector2(192, 48)
+}, {
+"wait": 2.5,
+"to": Vector2(-2, 0),
+"time": 0.25,
+"size": Vector2(2, 48),
+"hide": true
+}])
+trap_id = &"l022_s05_planke"
+
+[node name="LeftWall" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(96, 480, 96, 48)
+stone = false
+behind_terrain = true
+crush = false
+fire_with = NodePath("../SlabE")
+chain_delay = 2.5
+steps = Array[Dictionary]([{
+"to": Vector2(-96, 0),
+"time": 0.6,
+"hide": true
+}])
+trap_id = &"l022_s05_leftwall"
+
+[node name="Door" type="Node2D" parent="."]
+script = ExtResource("6")
+anchors = Array[Vector2]([Vector2(264, 528), Vector2(168, 528)])
+triggers = []
+hop_linear = true
+hop_time = 0.6
+fire_with = NodePath("../SlabE")
+chain_delay = 2.5
+trap_id = &"l022_s05_door"

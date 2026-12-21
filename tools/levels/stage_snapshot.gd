@@ -9,6 +9,7 @@ extends Node
 ##     rects, spike / spring / door sprites, domes, teleport tiles, embers, Nib and his body scale);
 ##     Phase 4.4: a turned piece (RotatingBody) also carries its four corners ("q"), a ball or a cog peg is a saw entry
 ##     with "ball" / "cog"; pieces behind the terrain come before it, so the card's terrain covers them as in the game;
+##     a bomb or bullet (Shells) is a saw entry with "bomb" (its length), "a" (its turn) and "bl" (its blast);
 ##   - fires: [frame, trap] for every TrapBase.triggered;
 ##   - route: Nib's feet every --every frames (the DEV solution line);
 ##   - zones: every trap's trigger rects (the DEV zones).
@@ -204,6 +205,14 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			var bo := _local(ba).origin
 			saws.append({"x": snappedf(bo.x, 0.5), "y": snappedf(bo.y, 0.5), "r": snappedf(ba.r, 0.5), "k": key,
 				"b": ba.z_index <= 0, "cog": false, "ball": true})
+		elif n is Shells.ShellArt:
+			var sa := n as Shells.ShellArt
+			var so := _local(sa).origin
+			var e := {"x": snappedf(so.x, 0.5), "y": snappedf(so.y, 0.5), "r": snappedf(sa.size.x / 2.0, 0.5), "k": key, "b": sa.z_index <= 0,
+				"cog": false, "ball": true, "bomb": snappedf(sa.size.y, 0.5), "a": roundf(rad_to_deg(sa.rotation)), "look": sa.look}
+			if sa.blast_rect.has_area():
+				e["bl"] = [so.x + sa.blast_rect.position.x, so.y + sa.blast_rect.position.y, sa.blast_rect.size.x, sa.blast_rect.size.y, sa.seed_i, snappedf(sa.blast_k, 0.01)]
+			saws.append(e)
 		elif n is Pickup:
 			var pk := n as Pickup
 			if not pk._dot.visible:

@@ -68,6 +68,8 @@ const TRAPS := {
 	# Batch 5 engine components (Phase 4.5, reference L21).
 	&"puppet_blocks": {"script": "res://traps/puppet_blocks.gd", "library": 0, "min_tier": 4,
 		"tags": ["controls", "puppet", "block", "crush"]},
+	&"shells": {"script": "res://traps/shells.gd", "library": 0, "min_tier": 3,
+		"tags": ["ceiling", "drop", "chase", "timed", "bait"]},
 }
 
 ## Engine features that implement library entries without their own script.

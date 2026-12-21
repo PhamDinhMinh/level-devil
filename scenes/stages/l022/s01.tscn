@@ -1,0 +1,110 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="3"]
+[ext_resource type="Script" path="res://traps/shells.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l022_s01"
+spawn_point = Vector2(120, 480)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(144, 480, 1152, 240)])
+
+[node name="StripFloor" type="Node2D" parent="."]
+script = ExtResource("3")
+segment_rect = Rect2(0, 480, 144, 240)
+trigger_rect = Rect2(0, 0, 0, 0)
+shake_time = 0
+fire_with = NodePath("../Row")
+chain_delay = 1.05
+fire_signal = &"burst"
+fire_count = 2
+trap_id = &"l022_s01_stripfloor"
+
+[node name="Row" type="Node2D" parent="."]
+script = ExtResource("4")
+origins = Array[Vector2]([Vector2(168, -24), Vector2(264, -24), Vector2(360, -24), Vector2(456, -24), Vector2(552, -24), Vector2(648, -24), Vector2(744, -24), Vector2(840, -24), Vector2(936, -24), Vector2(1032, -24), Vector2(1128, -24)])
+speed = 75
+accel = 88
+trigger_rect = Rect2(450, 300, 24, 180)
+zone_dir = 1
+trap_id = &"l022_s01_row"
+
+[node name="ShelterL" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(312, 480, 48, 24)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+hold_in_turn = true
+hold_triggers = Array[Rect2]([Rect2(332, 372, 56, 108)])
+steps = Array[Dictionary]([{
+"wait": 0.33,
+"to": Vector2(0, -132),
+"speed": 150
+}, {
+"wait": 0.75,
+"to": Vector2(0, -132),
+"time": 0.01
+}, {
+"hold": 0,
+"to": Vector2(-75, -132),
+"time": 0.25
+}])
+fire_with = NodePath("../Row")
+chain_delay = 0
+trap_id = &"l022_s01_shelterl"
+
+[node name="ShelterR" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(360, 480, 48, 24)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+hold_in_turn = true
+hold_triggers = Array[Rect2]([Rect2(332, 372, 56, 108)])
+steps = Array[Dictionary]([{
+"wait": 0.33,
+"to": Vector2(0, -132),
+"speed": 150
+}, {
+"wait": 0.75,
+"to": Vector2(0, -132),
+"time": 0.01
+}, {
+"hold": 0,
+"to": Vector2(75, -132),
+"time": 0.25
+}])
+fire_with = NodePath("../Row")
+chain_delay = 0
+trap_id = &"l022_s01_shelterr"
+
+[node name="DoorBombs" type="Node2D" parent="."]
+script = ExtResource("4")
+origins = Array[Vector2]([Vector2(1080, -24), Vector2(1176, -24)])
+speed = 460
+accel = 400
+trigger_rect = Rect2(912, 300, 24, 180)
+zone_dir = 1
+armed_by = NodePath("../StripFloor")
+trigger_delay = 0.15
+trap_id = &"l022_s01_doorbombs"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1176, 480)
+script = ExtResource("6")

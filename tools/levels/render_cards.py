@@ -10,17 +10,19 @@ title, the reference/ours line, 1 Player view at rest, 2–3 triggered views, th
 solution line, R/A labels) and the DEV notes. The room is painted with the G2 Sunset Mint rules
 ported from core/stage/sunset_mint.gd (body dots, surface notches, ridges, brick margins) and the
 game's own sprites (Nib, door, spike, spring); stone blocks and saws follow block_visual.gd and
-saw_blade.gd. Output: design/review/batch03/lNNN/NNN-S_title.png (rsvg-convert, local; the SVG stays in a temp dir).
+saw_blade.gd. Output: design/review/batch03/lNNN/NNN-S_title.png (rsvg-convert or a local headless Chrome; the SVG stays in a temp dir).
 
 Nothing here is typed by hand: re-run pencil_export.py after a spec change, then this tool.
 The Pencil cards stay the master once the service is available again (same JSON).
 """
 import base64
+import concurrent.futures
 import html
 import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -243,6 +245,25 @@ def saws(items):
     out = []
     for s in items:
         x, y, r = s["x"], s["y"], s["r"]
+        if s.get("bl"):                      # Shells: the blast, squares of the terrain material (ShellArt._draw_blast)
+            bx, by, bw, bh, seed, k = s["bl"]
+            grow = min(1.0, k / 0.18) if k < 0.4 else max(0.0, min(1.0, 1 - (k - 0.4) / 0.6))
+            for i in range(20):
+                h = hash2(int(seed) * 31 + i, 17)
+                c = max(bw / 5, bh / 4) * (0.85 + 0.07 * (h % 5)) * grow
+                if c >= 2:
+                    out.append(rect(bx + (i % 5 + 0.5) * bw / 5 - c / 2, by + (i // 5 + 0.5) * bh / 4 - c / 2, c, c,
+                                    EDGE if h % 3 == 0 else BODY))
+            continue
+        if s.get("bomb"):                    # Shells: a bomb (nose down at 0°) or a bullet, as ShellArt draws it
+            g = shell_shapes(r, s["bomb"], s.get("look", 0))
+            out.append('<g transform="translate(%.1f %.1f) rotate(%.1f)">%s</g>' % (x, y, s.get("a", 0), g))
+            continue
+        if s.get("ball"):
+            out.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (x, y, r, EDGE))
+            out.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (x, y, r - 3, BODY))
+            continue
+        cog = s.get("cog")
         n = max(8, int(r * 2 * math.pi / 14))
         pts = []
         for i in range(n * 2):
@@ -250,9 +271,21 @@ def saws(items):
             rr = r if i % 2 == 0 else r - min(7, r * 0.25)
             pts.append("%.1f,%.1f" % (x + rr * math.cos(a), y + rr * math.sin(a)))
         out.append('<polygon points="%s" fill="%s" stroke="%s" stroke-width="3" stroke-linejoin="round"/>'
-                   % (" ".join(pts), METAL, INK))
-        out.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (x, y, max(3, r * 0.22), INK))
+                   % (" ".join(pts), BODY if cog else METAL, EDGE if cog else INK))
+        out.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (x, y, max(3, r * 0.22), EDGE if cog else INK))
     return out
+
+
+def shell_shapes(r, length, look):
+    """ShellArt._draw_shell in its own space, nose down."""
+    h = length / 2.0
+    c = h - r
+    circ = lambda rr, col: '<circle cx="0" cy="%.1f" r="%.1f" fill="%s"/>' % (c, rr, col)  # noqa: E731
+    if look == 1:                            # a bullet: a flat tail and a round nose
+        return (rect(-r, -h, 2 * r, length - r, EDGE) + circ(r, EDGE) + rect(-r + 3, -h + 3, 2 * r - 6, length - r - 3, BODY)
+                + circ(r - 3, BODY))
+    return (rect(-r * 0.62, -h, r * 1.24, 9, EDGE) + rect(-r * 0.4, -h + 6, r * 0.8, 12, EDGE) + circ(r, EDGE)
+            + circ(r - 3, BODY) + rect(-r * 0.62 + 3, -h + 3, r * 1.24 - 6, 3, BODY))
 
 
 def oneways(items):
@@ -454,6 +487,33 @@ def font_env():
     return env
 
 
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+
+def render_png(svg_path, png_path, width, env):
+    """rsvg-convert when it is installed, else a local headless Chrome (throw-away profile, file:// only, no network)."""
+    if shutil.which("rsvg-convert"):
+        subprocess.run(["rsvg-convert", "-w", str(width), "-o", png_path, svg_path], check=True, env=env)
+        return
+    if not os.path.exists(CHROME):
+        sys.exit("render_cards: neither rsvg-convert (brew install librsvg) nor Google Chrome is here")
+    with open(svg_path) as f:
+        svg = f.read()
+    height = int(re.match(r'<svg [^>]*height="(\d+)"', svg).group(1))
+    faces = "".join("@font-face{font-family:'%s';src:url('file://%s');}" % (n, os.path.join(ROOT, "art", "fonts", f))
+                    for n, f in (("Silkscreen", "Silkscreen-Regular.ttf"), ("Noto Sans", "NotoSans.ttf")))
+    page = svg_path[:-4] + ".html"
+    with open(page, "w") as f:
+        f.write("<!doctype html><meta charset=utf-8><style>%shtml,body{margin:0;overflow:hidden}svg{display:block}</style>%s"
+                % (faces, svg))
+    prof = tempfile.mkdtemp(prefix="cards_chrome_")
+    subprocess.run([CHROME, "--headless=new", "--user-data-dir=" + prof, "--no-first-run", "--disable-background-networking",
+                    "--disable-extensions", "--hide-scrollbars", "--allow-file-access-from-files", "--disable-gpu",
+                    "--force-device-scale-factor=1", "--window-size=%d,%d" % (width, height), "--screenshot=" + png_path,
+                    "file://" + page], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+    shutil.rmtree(prof, ignore_errors=True)
+
+
 def slug(t):
     return re.sub(r"[^a-z0-9]+", "_", t.lower()).strip("_")
 
@@ -466,6 +526,7 @@ def main():
     only = {int(x) for x in sys.argv[2].split(",")} if len(sys.argv) > 2 else None
     env = font_env()
     tmp = tempfile.mkdtemp(prefix="cards_svg_")      # the SVG is an intermediate: only the PNG is kept
+    jobs = []
     for lv in levels:
         data = json.load(open(os.path.join(SPEC_DIR, "l%03d.json" % lv)))
         out_dir = os.path.join(OUT_ROOT, "batch%02d" % ((lv - 1) // 5 + 1), "l%03d" % lv)
@@ -479,8 +540,11 @@ def main():
             with open(sp, "w") as f:
                 f.write(svg)
             pp = os.path.join(out_dir, name + ".png")
-            subprocess.run(["rsvg-convert", "-w", str(int(width * 1.0)), "-o", pp, sp], check=True, env=env)
-            print(os.path.relpath(pp, ROOT))
+            jobs.append((sp, pp, int(width)))
+    with concurrent.futures.ThreadPoolExecutor(3) as ex:
+        list(ex.map(lambda j: render_png(j[0], j[1], j[2], env), jobs))
+    for _, pp, _ in jobs:
+        print(os.path.relpath(pp, ROOT))
     for b in sorted({(lv - 1) // 5 + 1 for lv in levels}):
         write_index(b)
 
