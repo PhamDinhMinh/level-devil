@@ -34,7 +34,7 @@ Do not run Godot while a device round is going: it restarts the adb server.
   same key and with another key (the case that cost a QA save on 2026-12-21), damages them on purpose and restores them. **On FAIL: no install.**
 - Step 3 stops before the install when the QA saves cannot be read or a copy differs by one byte. Copies: `~/qaplay-runs/qa_save_backup_<time>/`
   with `SHA256SUMS`; by hand: `qa_app.py backup`, `qa_app.py restore FOLDER`.
-- The main app is only watched: its install times (from the package manager) must be the same before and after.
+- The main app is only watched: its install times and whether Android can still find its APK must be the same before and after.
 
 ## 3. The round
 
@@ -56,3 +56,14 @@ python3 -I tools/android/device_qa.py all NAME 21-25 1-20
 the stages that are not in the first range.
 
 `device_qa.py` itself has not run on a phone yet (written while the phone was off adb): watch the first round.
+
+## 4. When the main app has lost its APK (2026-12-21)
+
+Sign: the icon is gone, `pm path dev.internal.leveldevil2.debug` says nothing, `pm list packages -u` still lists it, and its data folder is there.
+The save cannot be copied first: the installed build is not debuggable. **Only with the owner's word:**
+
+1. Do not uninstall, clear or restart anything.
+2. Rehearse on the probe app: remove its APK but keep its data (`pm uninstall -k`), install it again, compare the data.
+3. Install the same APK over it: `adb install --no-incremental -r build/level-devil-2-b02-release-signed.apk` (built 2026-12-16 12:01, the build that
+   was on the phone; same version code, and its signing certificate has the hash Android has on record, `7b27112c`).
+4. The owner opens the app and checks the progress. Any error in step 3: stop; do not try `uninstall`.

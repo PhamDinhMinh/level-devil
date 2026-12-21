@@ -7,15 +7,19 @@
   the saves). Full regression 580 tests, 0 fail, 1 skip; `build_batch01.py 1-25 --check` clean.
 - Report with every added trap, the choices to review and the checks: [BATCH_05_DESIGN_GATE_REPORT.md](BATCH_05_DESIGN_GATE_REPORT.md) §8.
   Hand-play list: [BATCH_05_OPPO_CHECKLIST.md](BATCH_05_OPPO_CHECKLIST.md). **G14 is open. No merge to `main`.**
-- **OPPO: not done for 022–025.** While installing the QA app on 2026-12-21 the phone's package service stopped and the phone
-  rebooted; adb over Wi-Fi is off since then (the phone answers a ping only). To go on: USB cable, `adb tcpip 5555`,
-  `adb connect 192.168.52.140:5555` (office network); `qa_app.py wifi` does the last two. Then the round of
+- **OPPO: not done for 022–025.** While installing the QA app on 2026-12-21 the phone's system process crashed and restarted
+  (not a full reboot: the uptime went on). adb is back since 13:56. Then the round of
   [OPPO_ROUND_GUIDE.md](OPPO_ROUND_GUIDE.md). Run folder `~/qaplay-runs/batch05_oppo_2026-12-21/`.
 - **The QA app's save on the phone was lost** on 2026-12-21: the installed QA app had the home Mac's debug key, and the install replaced it
-  with its data before a copy had been made. It held QA progress only; the main app and its save were not touched. `qa_app.py install`
+  with its data before a copy had been made. It held QA progress only. `qa_app.py install`
   now copies saves and settings to `~/qaplay-runs/` first, checks every copy, compares after the install and puts back what changed; it
-  stops when they cannot be read. Checked on a made-up phone (`tools/android/test_qa_app.py`, 7 / 7); **not yet on a real one**: run
-  `qa_app.py selftest-save` (made-up data in a probe app of its own) before the first `install`.
+  stops when they cannot be read. Checked on a made-up phone (`tools/android/test_qa_app.py`, 7 / 7); on the OPPO
+  `qa_app.py selftest-save` passed (2026-12-21 13:56, made-up data in a probe app of its own).
+- **The main app was damaged by that install (found 2026-12-21, 13:57; an earlier note here said "not touched", which was wrong).** Android still
+  has its record and its data folder (`/data/data/dev.internal.leveldevil2.debug`, about 600 KB, owner unchanged), but the APK is gone, so it
+  cannot be started. Probable cause: adb's *incremental* install keeps an app on a mount that is lost when the system process restarts. Do not
+  uninstall it, do not clear it, do not restart the phone; repair: [OPPO_ROUND_GUIDE.md](OPPO_ROUND_GUIDE.md) §4, **only with the owner's word**.
+  The QA tools no longer use incremental installs, and stop while the main app is broken.
 - **Pencil: done (2026-12-21, afternoon).** Pencil answered again: board 72 (`IoiJx`) holds all 25 cards, 021 redrawn with the cell
   movement. Level frames: 021 `TCX58`, 022 `gPIol`, 023 `jjUjm`, 024 `SE6rK`, 025 `GuUZM`. Saved, read back from disk, all 25 cards looked
   at, PNGs in `docs/screenshots/phase-4-5/design_gate/`.

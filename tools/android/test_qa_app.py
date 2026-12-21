@@ -25,6 +25,7 @@ KEPT = {n: b for n, b in SAVE.items() if n != "log.txt"}
 class Phone:
     def __init__(self, mode=""):
         self.mode, self.files, self.log = mode, {qa_app.QA_PKG: dict(SAVE), qa_app.MAIN_PKG: {"save.json": b"PLAYER"}}, []
+        self.broken = False
         self.times = "firstInstallTime=1\nlastUpdateTime=2\n"
 
     def __call__(self, *a, data=None, check=True):
@@ -35,6 +36,10 @@ class Phone:
     def answer(self, a, data):
         line = " ".join(a)
         if a[0] == "install":
+            assert "--no-incremental" in a, "an incremental install loses other apps when the phone's system restarts"
+            if self.mode == "crash":
+                self.broken = True
+                return "cmd: Can't find service: package", 1
             if self.mode == "refuse":
                 return "Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE]", 1
             if self.mode == "wipe" or qa_app.QA_PKG not in self.files:
@@ -44,6 +49,8 @@ class Phone:
             return "Success", 0
         if "pm path" in line:
             pkg = a[1].split()[-1]
+            if pkg == qa_app.MAIN_PKG and self.broken:
+                return "", 1
             return ("package:/data/x", 0) if pkg in self.files else ("", 1)
         if "dumpsys package" in line:
             return self.times, 0
@@ -115,6 +122,15 @@ class SaveSafety(unittest.TestCase):
 
     def test_no_install_when_the_copy_is_damaged(self):
         p, rc, _ = self.go("damage")
+        self.assertIn("STOP", rc)
+        self.assertEqual(p.installs(), 0)
+
+    def test_main_app_lost_during_the_install_is_reported(self):
+        _, rc, _ = self.go("crash")
+        self.assertEqual(rc, 1)
+
+    def test_no_install_while_the_main_app_is_broken(self):
+        p, rc, _ = self.go("", lambda p: setattr(p, "broken", True))
         self.assertIn("STOP", rc)
         self.assertEqual(p.installs(), 0)
 
