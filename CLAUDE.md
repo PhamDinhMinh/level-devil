@@ -49,7 +49,8 @@ A report is a `.md` file written directly in the local repository, never an Arti
   ([HANDOFF_BATCH_05.md](docs/HANDOFF_BATCH_05.md), [BATCH_05_DESIGN_GATE_REPORT.md](docs/BATCH_05_DESIGN_GATE_REPORT.md) §8,
   [BATCH_05_OPPO_CHECKLIST.md](docs/BATCH_05_OPPO_CHECKLIST.md)). L21's cell movement is a rule of 021·1–4 only (owner, 2026-12-20).
 - Batch 06 (Level 026–027 only) on `feat/world-02-batch-06`, from the tip of Batch 05 (merge 05 first): **both levels are drafts, bot 10 / 10**
-  (2026-12-21, full regression 598 tests / 0 fail). **Level 028 must not be started.** G14 open; Pencil board 73 done; owed: OPPO,
+  (2026-12-21, full regression 598 tests / 0 fail). **Level 028 must not be started.** G14 open; Pencil board 73 done; owed: OPPO
+  (**first the main app that lost its APK on the phone, guide §4, owner's word needed**),
   hand play ([MANUAL_QA_L021_L027.md](docs/MANUAL_QA_L021_L027.md)) ([HANDOFF_BATCH_06.md](docs/HANDOFF_BATCH_06.md), [BATCH_06_DESIGN_GATE_REPORT.md](docs/BATCH_06_DESIGN_GATE_REPORT.md)).
 - Phase 4.4 Batch 04 (Level 016–020, completes World 01) on `feat/world-01-batch-04`: Design Gate ready, **G14 waits for
   the owner**. 2026-12-19: owner's P1–P3 applied; owner's Manual QA round 2 (20 / 25 stages played, six items) fixed

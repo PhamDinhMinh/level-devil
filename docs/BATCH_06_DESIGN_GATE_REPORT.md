@@ -22,14 +22,18 @@ Every measured trap (R) is kept, in its order. Each stage has two added traps (A
 
 ## 2. Choices the owner may want to change
 
+**Decided by the owner on 2026-12-21:** Level 026 stays a picture turned upside down; 027·4 trembles before the teeth, as the reference; 027·5's
+sign is a light trembling of the things in the room, not a shake of the screen or the phone. (Level 024's own gravity 2350 stays too, Batch 05.)
+
 - **Level 026 is an ordinary room shown upside down**, not a room with reversed gravity. The research measured the ordinary movement mirrored
   top to bottom, so it plays the same, and Nib's physics stays untouched. The HUD and the buttons are not turned.
 - **026·3:** the big saw comes in at 48 pt/s instead of ≈ 30, so that it always hangs at the same height when it is thrown.
 - **026·5** is declared D5: the estimator says D3 (few traps that kill), and the declared tier may be two away at most.
-- **Level 027, the trembling picture:** it comes with the change, never before it (VTC). In 027·4 the reference trembles 0.15–0.2 s
-  earlier, which warns the player; ours does not.
-- **027·5 with Screen Shake off or Reduced Motion on:** the trembling is the only sign of the swap, so it is then gone. A second sign
-  (a sound on the tick, for example) would be a new decision. Whether the reference has a sound is UNKNOWN: the recordings are silent.
+- **Level 027, the trembling:** the things in the room tremble by a few points (3 pt in 027·4 and ·5, 2.5 pt elsewhere); HUD and buttons stand
+  still. It comes with the change, never before it (VTC). **Exception, owner 2026-12-21:** in 027·4 it starts 0.17 s before the teeth rise and
+  comes again for 0.2 s after they have sunk, as measured (R27-4-2).
+- **It is a sign of the game, not the Screen Shake effect** (`Stage.tremble`): it stays with Screen Shake off and with Reduced Motion on, because
+  027·5 has no other sign of the swap. No sound was added.
 - **027·2 changes Nib's speed (605 / 105 pt/s) and his slide** as a rule of that stage only, as measured. The common World 02 physics
   is unchanged.
 - Every other UNKNOWN has a written choice in its stage's `decisions` (`tools/levels/batch06/lNNN.py`).

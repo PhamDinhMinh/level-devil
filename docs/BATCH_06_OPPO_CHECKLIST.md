@@ -1,5 +1,7 @@
 # Batch 06 on the OPPO: hand-play checklist (Level 026–027)
 
+**The Vietnamese list for Level 021–027 replaces this one: [MANUAL_QA_L021_L027.md](MANUAL_QA_L021_L027.md).**
+
 For the owner. The bot has cleared all ten stages, but that does not show how hard they feel. Design notes:
 [BATCH_06_DESIGN_GATE_REPORT.md](BATCH_06_DESIGN_GATE_REPORT.md).
 
@@ -25,6 +27,5 @@ Mark each stage **OK / too easy / too hard / unfair / bug**. Priority **A** need
 
 ## Only a hand can answer
 
-- Whether the trembling (2.5 pt, 0.15 s) can be felt and seen at 720 p, and whether it tires the eyes over a whole level.
-- Whether 027·5 needs a second sign for players who turn Screen Shake off.
+- Whether the trembling (2.5–3 pt, 0.15 s) can be seen at 720 p, and whether it tires the eyes over a whole level.
 - Thumb reach and a short tap during the fast beat.

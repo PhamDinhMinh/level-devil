@@ -10,7 +10,7 @@ Dành cho chủ dự án. Bot đã qua đủ 35 / 35 stage trên máy Mac, nhưn
 - Mỗi stage ghi một trong: **OK / quá dễ / quá khó / không công bằng / lỗi**, thêm số lần chết nếu nhớ.
 - Khi bạn đang chơi, không chạy bot hay lệnh nào khác trên máy.
 
-## Phần 1: bốn chỗ cần bạn quyết (chơi trước)
+## Phần 1: bốn chỗ nên chơi trước
 
 ### Level 024: Nib tự nhảy
 
@@ -24,7 +24,7 @@ Level này dùng trọng lực 2350 thay vì 2596, chỉ riêng Level 024. Có v
 | 024·4 Every Second and a Quarter | Trần răng nhanh dần: căng hay quá sức? | |
 | 024·5 Twelve Cells | Dự kiến chết nhiều nhất batch (10–24 lần). Có nhận ra nút Jump dùng lại được? | |
 
-**Quyết định 1:** giữ trọng lực riêng cho Level 024? Đề xuất: **giữ**.
+**Đã chốt (2026-12-21):** giữ trọng lực riêng cho Level 024.
 
 ### Level 026: căn phòng lộn ngược
 
@@ -38,34 +38,26 @@ Chỉ hình ảnh căn phòng bị lật, vật lý vẫn như cũ. Các nút v�
 | 026·4 In No Hurry | 34 giây đi rất chậm: căng thẳng hay chán sau lần chết thứ năm? | |
 | 026·5 Stepping Stones | Có hiểu ô vuông là đường đi, và lúc nào nên chờ ô thứ hai? | |
 
-**Quyết định 2:** giữ cách lật hình, không đảo trọng lực thật? Đề xuất: **giữ**.
+**Đã chốt (2026-12-21):** giữ cách lật hình.
 
-### 027·4 Pits and Pillars: có báo trước hay không
+### 027·4 Pits and Pillars: rung trước khi răng nhô
 
-Bản gốc rung hình **trước** khi răng nhô 0,15–0,2 giây. Bản của mình rung **cùng lúc**, theo quy tắc không để lộ bẫy trước.
+**Đã chốt (2026-12-21):** làm như bản gốc. Vật trong phòng rung nhẹ 0,17 giây **trước** khi răng nhô, rồi rung lần nữa ngay sau khi răng thụt.
 
 | Cần xem | Kết quả |
 |---|---|
-| Chết vì răng có cảm giác do mình sai nhịp, hay do không thể biết trước? | |
+| Có kịp nhận ra dấu hiệu rung trước khi răng nhô? | |
 | Cột thứ hai chỉ an toàn một nhịp: đùa hay, hay ức chế? | |
 
-**Quyết định 3:** giữ rung cùng lúc, hay rung sớm như bản gốc? Đề xuất: **giữ**, chỉ đổi nếu bạn thấy cái chết không công bằng.
+### 027·5 Left Is Right: vật trong phòng rung nhẹ
 
-### 027·5 Left Is Right: khi người chơi tắt rung
-
-Trái và Phải đổi chỗ mỗi 1,2 giây. Dấu hiệu duy nhất là hình rung nhẹ (2,5 điểm, 0,15 giây). Ai tắt "Screen Shake" hoặc bật "Reduced Motion" thì **không còn dấu hiệu nào**.
+Trái và Phải đổi chỗ mỗi 1,2 giây. Dấu hiệu duy nhất là các vật trong phòng rung nhẹ (3 điểm, 0,15 giây), nút bấm đứng yên. **Đã chốt (2026-12-21):** đây không phải rung màn hình hay rung máy, nên tắt "Screen Shake" vẫn thấy.
 
 | Cần xem | Kết quả |
 |---|---|
-| Rung có đủ thấy trên điện thoại không? | |
-| Vào Settings tắt Screen Shake rồi chơi lại: còn chơi được không? Nhớ bật lại sau đó. | |
+| Rung có đủ thấy trên điện thoại, hay cần mạnh hơn / nhẹ hơn? | |
+| Tắt Screen Shake trong Settings: vẫn thấy rung chứ? Nhớ bật lại sau đó. | |
 | Rung suốt cả level có mỏi mắt không? | |
-
-**Quyết định 4:** chọn một:
-
-- **A.** Để nguyên như hiện tại.
-- **B.** Thêm tiếng "tích" nhỏ đúng lúc đổi chiều. Đề xuất, vì không báo trước mà người tắt rung vẫn có dấu hiệu.
-- **C.** Riêng Level 027 luôn rung, bỏ qua cài đặt. Không nên, vì đi ngược lựa chọn của người chơi.
 
 ## Phần 2: các stage còn lại
 
