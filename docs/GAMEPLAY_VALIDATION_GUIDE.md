@@ -22,6 +22,7 @@ Write one command per line; `#` starts a comment. The held direction **persists*
 | `hop [N]` | `jump N` (default 30), then wait until grounded |
 | `grounded [M]` | Wait until standing (max M frames, default 240) |
 | `launched` | Wait until launched upward fast (spring), max 90 frames |
+| `tick [N]` | Wait until the stage's `Beat` has ticked N times in this life (without N: the next tick); the direction stays held (Batch 06) |
 | `clear [M]` | Wait for the stage-cleared signal |
 
 Examples (Level 001):

@@ -3,12 +3,12 @@
 Written 2026-12-15 so that work can continue on another machine without the chat history or the local Claude
 memory of the office Mac. Everything below was in that local memory; it is now in the repository. The current
 batch state and the resume order are in the handoff file of the current batch: now Batch 05 / 06,
-[HANDOFF_BATCH_05.md](HANDOFF_BATCH_05.md) (one file per batch, Phase 4.2.1). Batch 02 history: [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS.md).
+[HANDOFF_BATCH_06.md](HANDOFF_BATCH_06.md) and [HANDOFF_BATCH_05.md](HANDOFF_BATCH_05.md) (one file per batch, Phase 4.2.1). Batch 02 history: [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS.md).
 
 Reply to the owner in **Vietnamese**.
 
-**Now (2026-12-21):** Level 021–025 are drafts cleared by the bot; Level 026–027 follow on `feat/world-02-batch-06`; Level 028 is not to be
-started. Waiting for the owner: G14 of Batch 04 and 05, the phone back on adb, the Pencil allowance.
+**Now (2026-12-21):** Level 021–025 (`feat/world-02-batch-05`) and 026–027 (`feat/world-02-batch-06`, built on it) are drafts cleared by the bot;
+work stops there: Level 028 is not to be started. Waiting for the owner: G14 of Batch 04, 05 and 06, the phone back on adb, the Pencil allowance.
 **Before (2026-12-19):** automated OPPO pass done, owner plays next ([BATCH_04_OPPO_QA_REPORT.md](BATCH_04_OPPO_QA_REPORT.md)).
 **Before (2026-12-18 night):** Phase 4.4 Design Gate ready: Level 016–020 playable drafts, board 71, report
 ([BATCH_04_DESIGN_GATE_REPORT.md](BATCH_04_DESIGN_GATE_REPORT.md)). G14 waits for the owner, then Manual QA on the OPPO.
@@ -232,3 +232,11 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
 - Agent worktrees (`isolation: worktree`) were created at an old commit (`37161c1`); each agent had to
   `git reset --hard` its clean branch to the batch tip first. Tell agents to check their base.
 - `build_batch01.py N` prints mapping ERROR lines but still writes the files: read its output, not just the exit.
+
+**Batch 05 / 06 design session (2026-12-21)**
+- A stage in a test or on the phone is alive a few frames before the bot starts, so a script that counts frames from the start drifts against a
+  clock. For a stage with a `Beat` use the bot's `tick N`; let a jump start from a full stop when its place depends on the clock.
+- A trap that is only a place (starts others, does nothing itself): `control_rule` with `apply_base = false`, `show_cue = false` and a `trigger_rect`.
+- A cell of floor that will open must look like its neighbours in every phase, teeth included (027·4).
+- `tolerance_probe` with a list of stages (`--stages=1,4`) hangs: one stage or a range `a-b` per process; five processes at once take ≈ 10 s.
+- Godot `--import` restarts adb: never during a phone run.

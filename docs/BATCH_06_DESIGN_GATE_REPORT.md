@@ -1,0 +1,61 @@
+# Batch 06 Design Gate report: Level 026–027
+
+2026-12-21, branch `feat/world-02-batch-06`. **Drafts. G14 is open and is the owner's decision.** Tables (R/A mapping, routes, evidence):
+[BATCH_06.md](BATCH_06.md). Built from the research documents only; no new recording.
+
+## 1. Stages
+
+Every measured trap (R) is kept, in its order. Each stage has two added traps (A).
+
+| Stage | Name | Tier | Added (A) |
+|---|---|---|---|
+| 026·1 | The Ceiling Has Holes | D5 | the island between the shafts goes 0.6 s after the landing; the birthplace opens before the door |
+| 026·2 | The Closed Row Is Open | D5 | the very first group of teeth follows him too; teeth on the landing place after 0.6 s |
+| 026·3 | Upstairs, Downstairs | D6 | a fifth stair saw on the long floor; a tooth on the last run |
+| 026·4 | In No Hurry | D6 | a second saw 0.85 s behind the first; the last saw comes back |
+| 026·5 | Stepping Stones | D5 | the third pillar moves and does not come back; it leaves when he waits too long |
+| 027·1 | Two Sets of Teeth | D5 | the place where he lands and the doorstep are on the clock too |
+| 027·2 | Fast, Slow | D6 | teeth on the last stretch; the pier at the right edge goes down after 2 s |
+| 027·3 | Every Other Floor | D5 | a safe cell grows teeth after 2.65 s; the end of the roof and the last step give way |
+| 027·4 | Pits and Pillars | D6 | the second pillar is safe for one beat only; the pillar that came to help sinks after 2.2 s |
+| 027·5 | Left Is Right | D7 | the third block goes down after 2.5 s; the door steps aside toward the deadly edge |
+
+## 2. Choices the owner may want to change
+
+- **Level 026 is an ordinary room shown upside down**, not a room with reversed gravity. The research measured the ordinary movement mirrored
+  top to bottom, so it plays the same, and Nib's physics stays untouched. The HUD and the buttons are not turned.
+- **026·3:** the big saw comes in at 48 pt/s instead of ≈ 30, so that it always hangs at the same height when it is thrown.
+- **026·5** is declared D5: the estimator says D3 (few traps that kill), and the declared tier may be two away at most.
+- **Level 027, the trembling picture:** it comes with the change, never before it (VTC). In 027·4 the reference trembles 0.15–0.2 s
+  earlier, which warns the player; ours does not.
+- **027·5 with Screen Shake off or Reduced Motion on:** the trembling is the only sign of the swap, so it is then gone. A second sign
+  (a sound on the tick, for example) would be a new decision. Whether the reference has a sound is UNKNOWN: the recordings are silent.
+- **027·2 changes Nib's speed (605 / 105 pt/s) and his slide** as a rule of that stage only, as measured. The common World 02 physics
+  is unchanged.
+- Every other UNKNOWN has a written choice in its stage's `decisions` (`tools/levels/batch06/lNNN.py`).
+
+## 3. Checks
+
+| Check | Result |
+|---|---|
+| Full regression, all levels and suites (`qa_scope.py batch`, 2026-12-21) | 598 tests: 597 pass, 0 fail, 1 skip |
+| `build_batch01.py 1-27 --check` | clean; Level 001–020 unchanged |
+| Bot solutions 026, 027 | 10 / 10 clear |
+| Written wrong routes | none clears |
+| Feasibility probe | 10 stages: no softlock, no bypass |
+| Tolerance (one press 2 f late), Level 027 | 159 of 160 actions hold; the weak one is in 027·1 |
+| VTC (suite 27) | pass |
+| Cards | all ten looked at (`design/review/batch06/`) |
+
+The bot hears the clock of Level 027 (command `tick`), as a player does. Its clears say nothing about how hard a stage feels.
+
+A tell found on a card and removed: the cell of 027·4 that opens before the door had no teeth while its neighbours did.
+
+## 4. Still owed
+
+1. **OPPO: nothing of Batch 06 has run on a phone.** The upside-down picture of Level 026 has only been seen on cards and checked in
+   tests; look at it first on the real screen. Steps: [HANDOFF_BATCH_06.md](HANDOFF_BATCH_06.md).
+2. **Pencil:** no boards yet (the account's allowance is used up). The cards are ready as `design/specs/l026.pencil.js` and `l027.pencil.js`, with local
+   renders in `design/review/batch06/`. G13 is **not met**.
+3. **Difficulty by hand:** [BATCH_06_OPPO_CHECKLIST.md](BATCH_06_OPPO_CHECKLIST.md). The tiers are provisional until then.
+4. **G14: open.**

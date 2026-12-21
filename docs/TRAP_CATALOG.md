@@ -261,7 +261,7 @@ Interactables (not traps, no state machine): `Spikes` (static), `Spring`, `ExitD
 
 ### Batch 5 / 6 engine components (Phase 4.5)
 
-Reference L21–L27 ([research/](research/)). Every option is off by default; Level 001–020 scenes are unchanged. Tests: suites 34 and 35.
+Reference L21–L27 ([research/](research/)). Every option is off by default; Level 001–020 scenes are unchanged. Tests: suites 34–37.
 
 | def_id | What it is | Main parameters | Notes |
 |---|---|---|---|
@@ -272,6 +272,13 @@ Reference L21–L27 ([research/](research/)). Every option is off by default; Le
 | `spike_runner` | One floor spike, seen from the start, that travels: along the floor, then lying down as an arrow through a corridor and up a ladder; tooth and hazard turn together | `start`, `trigger_rect`, `steps` (`hold` a zone, `wait`, `to` + `speed` / `time`, `angle`), `hold_triggers` | Reference L25 S2. Signal `step_started` |
 | `shifting_gap.follow` | The pit is exactly under Nib in every frame, without lag or limit: the room's floor, no trigger | `follow` | Reference L25 S3: the only pit that follows Nib; every other gap keeps its fixed end place |
 | `hidden_platform` (options) | `fake`: a dashed line that is only drawn; `linear`: it leaves at a constant speed; `behind`: it slides out of a ledge; action APPEAR: it is not there until it fires, `stay_time` later it is gone again | – | Reference L25 S1, S3, S5 |
+| `spike_runner` (groups) | A group of teeth that hides in its floor, comes out, moves and hides again | `count`, `start_hidden`, `behind_terrain`, step `out` | Reference L26 S2. Suite 36 |
+| `stage.view_flipped` | The room is built and played as usual and only shown upside down; HUD and buttons stay | – | Reference L26: gravity points up and the movement is the ordinary one mirrored |
+| `beat` | The level's clock: a tick 1.28 s after Nib has control, then every 1.20 s; it restarts with every life and nothing he does moves it. The picture trembles with each tick, never before it | `first`, `period`, `shake`, `shake_time`, `shake_delay` | Signal `tick(beat, n)`; any trap can follow it (`fire_signal = "tick"`). Follows the Screen Shake and Reduced Motion settings. Reference L27, suite 37 |
+| `beat_spikes` | A `hidden_spikes` row that goes up and down with a clock | `beat`, `phase` (0 = up at the start), `gap`, `from_with` + `from_rises` (joins later), `until_with` (never again), `until_gone` (its floor opens) | Reference L27 S1, S4 |
+| `beat_block` | A cell of floor that slides under its neighbour at one tick and back at the next; it does not carry Nib with `carry_x = false` | `beat`, `beat_to`, `beat_time`, `phase`, `from_with` | Reference L27 S3 |
+| `control_rule` (beat) | A tick changes the controls, at once, for a held button and in the air | `beat_with`, `beat_reverse` (Left / Right swap), `beat_speeds` and `beat_stops` (run speed and stopping time after odd / even ticks) | Reference L27 S2, S5 |
+| `saw_blade` step `by`, `teleporter.uses_max` | A move relative to where the saw is; a square that stops working after n uses | – | Reference L26 S3, S5 |
 
 Looks (no gameplay): `moving_block.cannon` ±1 = the cannon of reference L23, facing right / left (with `solid = false`); `hidden_platform.line_look` = drawn exactly like a real dashed one-way line (suite 35 compares the two).
 
