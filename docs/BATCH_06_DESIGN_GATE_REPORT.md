@@ -55,7 +55,6 @@ A tell found on a card and removed: the cell of 027·4 that opens before the doo
 
 1. **OPPO: nothing of Batch 06 has run on a phone.** The upside-down picture of Level 026 has only been seen on cards and checked in
    tests; look at it first on the real screen. Steps: [HANDOFF_BATCH_06.md](HANDOFF_BATCH_06.md).
-2. **Pencil:** no boards yet (the account's allowance is used up). The cards are ready as `design/specs/l026.pencil.js` and `l027.pencil.js`, with local
-   renders in `design/review/batch06/`. G13 is **not met**.
-3. **Difficulty by hand:** [BATCH_06_OPPO_CHECKLIST.md](BATCH_06_OPPO_CHECKLIST.md). The tiers are provisional until then.
+2. **Pencil: done (2026-12-21).** Board 73 holds the ten cards, looked at and exported to `docs/screenshots/phase-4-5/design_gate/`. G13 is **met**.
+3. **Difficulty by hand:** [MANUAL_QA_L021_L027.md](MANUAL_QA_L021_L027.md) (Vietnamese; the four open decisions come first). The tiers are provisional until then.
 4. **G14: open.**

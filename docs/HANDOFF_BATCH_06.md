@@ -7,7 +7,7 @@
 - **Stop here: Level 028 must not be started** (not recorded, not analysed; owner, 2026-12-21).
 - **G14 is open. No merge to `main`.** World 02 is unreleased.
 - Report with the added traps, the choices to review and the checks: [BATCH_06_DESIGN_GATE_REPORT.md](BATCH_06_DESIGN_GATE_REPORT.md).
-  Hand-play list: [BATCH_06_OPPO_CHECKLIST.md](BATCH_06_OPPO_CHECKLIST.md). Tables: [BATCH_06.md](BATCH_06.md).
+  Hand-play list for 021–027, in Vietnamese: [MANUAL_QA_L021_L027.md](MANUAL_QA_L021_L027.md). Tables: [BATCH_06.md](BATCH_06.md).
 
 ## Dependency on Batch 05
 
@@ -17,12 +17,11 @@ two batches is kept apart: this branch adds commits only for Level 026–027.
 
 ## Next
 
-1. **Phone back on adb** (it rebooted on 2026-12-21; since then it answers a ping but not adb): USB cable, `adb tcpip 5555`,
-   `adb connect 192.168.52.140:5555` (office network).
-2. `qa_app.py build` (an APK built before Level 026 is out of date), `install`, `play 21-27`, `play 1-20`, memory, temperature, restart, Home and back.
-   `install` copies the QA saves first and puts them back; that has not run on a phone yet, so check the first time. `svc power stayon true` before
-   and `false` after. Run folder `~/qaplay-runs/batch05_oppo_2026-12-21/`. Write the result to `docs/BATCH_05_OPPO_QA_REPORT.md`.
-3. Look at Level 026 on the phone first: the upside-down picture has not been seen on a real screen.
-4. **Pencil**, once the allowance is back: board 72 refresh (021·1–4), boards for 022–027 from `design/specs/lNNN.pencil.js`, PNG export, Cmd+S by the
-   owner, a commit of its own.
-5. Owner: play by hand, then G14 for Batch 04, 05 and 06.
+1. **Phone back on adb** (it rebooted on 2026-12-21; since then it answers a ping but not adb). USB cable, then `qa_app.py wifi`:
+   [OPPO_ROUND_GUIDE.md](OPPO_ROUND_GUIDE.md) §1.
+2. **Save safety on the real phone:** `qa_app.py selftest-save` must say PASS before `qa_app.py install` (guide §2).
+3. **The round:** `qa_app.py build` (an APK built before the last code change is out of date), then `device_qa.py all batch05_06 21-27 1-20` (guide §3).
+   Look at Level 026 first: the upside-down picture has not been seen on a real screen. Write the result to `docs/BATCH_05_OPPO_QA_REPORT.md`.
+4. **Pencil: done (2026-12-21).** Board 73 (`YQdHN`; level frames 026 `D4Cr2`, 027 `xapKZ`) holds the ten cards; board 72 is on the Batch 05 branch.
+   A card with a room shown upside down needs the exporter's `R21_FLIP` (first drawn upright by mistake, found by eye, fixed in `pencil_export.py`).
+5. Owner: play by hand with [MANUAL_QA_L021_L027.md](MANUAL_QA_L021_L027.md) (four decisions first: 024, 026, 027·4, 027·5), then G14 for Batch 04, 05 and 06.

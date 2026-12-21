@@ -8,7 +8,7 @@ batch state and the resume order are in the handoff file of the current batch: n
 Reply to the owner in **Vietnamese**.
 
 **Now (2026-12-21):** Level 021–025 (`feat/world-02-batch-05`) and 026–027 (`feat/world-02-batch-06`, built on it) are drafts cleared by the bot;
-work stops there: Level 028 is not to be started. Waiting for the owner: G14 of Batch 04, 05 and 06, the phone back on adb, the Pencil allowance.
+work stops there: Level 028 is not to be started. Waiting for the owner: G14 of Batch 04, 05 and 06, the phone back on adb (USB, then `qa_app.py wifi`; [OPPO_ROUND_GUIDE.md](OPPO_ROUND_GUIDE.md)). Pencil boards 72 and 73 are done.
 **Before (2026-12-19):** automated OPPO pass done, owner plays next ([BATCH_04_OPPO_QA_REPORT.md](BATCH_04_OPPO_QA_REPORT.md)).
 **Before (2026-12-18 night):** Phase 4.4 Design Gate ready: Level 016–020 playable drafts, board 71, report
 ([BATCH_04_DESIGN_GATE_REPORT.md](BATCH_04_DESIGN_GATE_REPORT.md)). G14 waits for the owner, then Manual QA on the OPPO.
@@ -227,6 +227,10 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
   whole document is too slow (interrupted). `Insert(null, {...})` was tried for a new top-level board and timed out; after
   that every call timed out ("pen.dev did not answer") for a while. Later a small `Insert('page', {frame + title})` worked;
   then the pitch and the level frame, then one card per call. Board 72 = `IoiJx`, level frame `TCX58`.
+- Board 73 (Batch 06) = `YQdHN`. `Delete` and re-drawing the same cards in one `execute` fails ("node id already exists"): two calls. After
+  drawing, compare each card with the local render: board 73 first showed Level 026 the right way up.
+- Commit the `.pen` of another branch from a `git worktree` (a `git switch` in the main tree would swap the file under the open Pencil).
+- Two `run_tests.sh` at the same time share `user://` and fail the save tests: run side by side only through `qa_scope.py`.
 - Without Pencil, `python3 -I tools/levels/render_cards.py N` draws the same cards locally (`design/review/batchNN/`).
 - `tolerance_probe` takes `--stages=1-5` (a range); `--stages=1,2` crashes after a long run.
 - Agent worktrees (`isolation: worktree`) were created at an old commit (`37161c1`); each agent had to
