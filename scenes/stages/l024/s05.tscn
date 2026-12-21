@@ -27,6 +27,7 @@ solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 
 script = ExtResource("3")
 phys_gravity = 2350
 phys_jump_velocity = -1675
+bump_run_scale = 0.4
 show_cue = false
 trap_id = &"l024_s05_rule"
 
@@ -106,6 +107,6 @@ visual_hazard = true
 trap_id = &"l024_s05_doorteeth"
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(1176, 576)
+position = Vector2(1152, 576)
 script = ExtResource("7")
 enter_airborne = true

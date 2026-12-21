@@ -41,8 +41,9 @@ def auto(period, rises, **kw):
     return trap("Rule", "control_rule", p)
 
 
-def nub(name, x, y, up, w=30, h=18, zone=None, press=None, **kw):
-    """A button (x = its middle, y = the terrain it sits on): up = +1 on a floor, −1 under a ceiling. Never blocks Nib."""
+def nub(name, x, y, up, w=32, h=12, zone=None, press=None, **kw):
+    """A button (x = its middle, y = the terrain it sits on): up = +1 on a floor, −1 under a ceiling. Never blocks Nib.
+    The size of the buttons of Level 014–019 (owner, 2026-12-21): 32 × 12, half of it stays out when pressed."""
     rect = r(x - w / 2, y - h if up > 0 else y, w, h)
     p = {"solid": False, "crush": False, "nub": True, "nub_base": v(0, up)}
     if zone:
@@ -90,16 +91,16 @@ STAGE1 = {
     "solids": [r(0, S1_F, 912, 240), r(1152, S1_F, 144, 240), r(288, 0, 48, S1_C), r(528, 0, 48, S1_C), r(1008, 0, 48, S1_C)],
     "nodes": [
         auto(0.1, [S1_RISE]),
-        nub("Cap1", 312, S1_C, -1, 26, 17, steps=[{"to": v(0, -17), "time": 0.07}], **s1_line(230)),
+        nub("Cap1", 312, S1_C, -1, steps=[{"to": v(0, -12), "time": 0.07}], **s1_line(230)),
         teeth_down("Teeth1", 288, S1_C, 2, **follow("Cap1", 0.08)),
-        nub("Cap2", 552, S1_C, -1, 26, 17, steps=[{"to": v(0, -17), "time": 0.07}], **s1_line(470)),
+        nub("Cap2", 552, S1_C, -1, steps=[{"to": v(0, -12), "time": 0.07}], **s1_line(470)),
         teeth_down("Teeth2", 528, S1_C, 2, **follow("Cap2", 0.08)),
         block("Column3", r(768, -96, 48, S1_C + 96), behind_terrain=False, crush=False, **follow("Cap3", 0.07),
               steps=[{"to": v(0, 48), "time": 0.12}]),
-        nub("Cap3", 792, S1_C, -1, 26, 17, steps=[{"to": v(0, -17), "time": 0.07}], **s1_line(710)),
+        nub("Cap3", 792, S1_C, -1, steps=[{"to": v(0, -12), "time": 0.07}], **s1_line(710)),
         teeth_down("Teeth3", 768, S1_C + 48, 2, reveal_on_fire=True, **follow("Cap3", 0.19)),
-        nub("Cap4", 1032, S1_C, -1, 26, 17, switch_rect=r(1014, 240, 36, 20), switch_require="any",
-            switch_steps=[{"to": v(0, -11), "snap": True}]),
+        nub("Cap4", 1032, S1_C, -1, switch_rect=r(1014, 240, 36, 20), switch_require="any",
+            switch_steps=[{"to": v(0, -6), "snap": True}]),
         block("Pit", r(912, S1_F, 192, 240), trigger_rect=r(984, 0, 24, S1_F), zone_dir=1, steps=[{"to": v(192, 0), "speed": 600.0}],
               switch_with=Path("../Cap4"), switch_steps=[{"wait": 0.14, "to": v(0, 0), "speed": 600.0}]),
         trap("LastFloor", "collapsing_floor", {"segment_rect": r(1104, S1_F, 48, 240), "trigger_rect": r(1104, 440, 48, 40),
@@ -136,6 +137,8 @@ STAGE1 = {
     "why": "In the reference every column asks for the same thing and the closed floor is safe; ours changes the third column and lets the "
            "closed floor hold only once.",
     "decisions": [
+        "Button look (owner, 2026-12-21: 'look at the switches of the earlier levels and do the same'): 32 × 12 and half sunk when pressed, as in "
+        "014–019; the reference's are 18 high. The zones that press it are unchanged",
         "The bounce uses the reference's own gravity (2350) as a rule of this level: with it height, air time and the 1.00 s period all match; "
         "the World's P-S2 value (2596) is untouched everywhere else",
         "UNKNOWN: whether Jump does anything here (never pressed in the reference) → nothing, as in S2–S4",
@@ -160,7 +163,7 @@ S2_SOLUTION = S2_ALL + ["to 925", "dir 0", "grounded", "dir l", "to 660", "dir 0
 
 def s2_button(k, x, y):
     """Pressed when Nib's head comes within ≈ 24 pt of it from below, ± 35 pt to the side."""
-    return nub("Button%d" % k, x, y, -1, 30, 20, zone=r(x - 23, y, 46, 48), press=13)
+    return nub("Button%d" % k, x, y, -1, zone=r(x - 23, y, 46, 48))
 
 
 def slab(name, x, w, **kw):
@@ -244,7 +247,7 @@ def s3_zone(x):
 def s3_button(k, **kw):
     """Goes down on touch; button 6 takes them all away."""
     x = S3_X[k - 1]
-    p = dict(switch_with=Path("../Button6"), switch_steps=[{"to": v(0, 18), "snap": True, "hide": True}])
+    p = dict(switch_with=Path("../Button6"), switch_steps=[{"to": v(0, 12), "snap": True, "hide": True}])
     p.update(kw)
     return nub("Button%d" % k, x, S3_F, 1, **p)
 
@@ -265,16 +268,16 @@ STAGE3 = {
         s3_button(1, zone=s3_zone(S3_X[0])), s3_button(2, zone=s3_zone(S3_X[1])), s3_button(3, zone=s3_zone(S3_X[2])),
         # A1: the fourth button slips one cell to the right as Nib comes down on it
         s3_button(4, trigger_rect=r(S3_X[3] - 24, 400, 48, 60), hold_triggers=[s3_zone(S3_X[3] + 48)], hold_in_turn=True,
-                  steps=[{"to": v(48, 0), "time": 0.12}, {"hold": 0, "to": v(48, 12), "snap": True}]),
+                  steps=[{"to": v(48, 0), "time": 0.12}, {"hold": 0, "to": v(48, 6), "snap": True}]),
         signal_box("Pressed4", **follow("Button4", 0.0, "step_started", 2)),
         s3_button(5, zone=s3_zone(S3_X[4])),
         nub("Button6", S3_X[5], S3_F, 1, switch_rect=s3_zone(S3_X[5]), switch_require="any",
-            switch_steps=[{"to": v(0, 18), "snap": True, "hide": True}]),
+            switch_steps=[{"to": v(0, 12), "snap": True, "hide": True}]),
         s3_button(7, zone=s3_zone(S3_X[6])),
         s3_spike("SpikeL", 108, 1250, 0.13, 1.0),
         s3_spike("SpikeR", 1440, -1500, 0.93, 1.07),
         nub("ButtonN", 792, S3_F, 1, start_hidden=True, hold_triggers=[r(772, 492, 40, 36)], hold_in_turn=True, **follow("Button6", 1.1),
-            steps=[{"to": v(0, 18), "snap": True}, {"to": v(0, 0), "time": 0.04}, {"hold": 0, "to": v(0, 12), "snap": True}]),
+            steps=[{"to": v(0, 12), "snap": True}, {"to": v(0, 0), "time": 0.04}, {"hold": 0, "to": v(0, 6), "snap": True}]),
         signal_box("Pressed", **follow("ButtonN", 0.0, "step_started", 3)),
         block("Hole", r(408, S3_F, 96, 192), crush=False, armed_by=Path("../Pressed"), trigger_rect=r(576, 400, 24, 128), zone_dir=-1,
               steps=[{"to": v(0, 200), "speed": 600.0, "hide": True}]),
@@ -402,10 +405,10 @@ S5_TWO = ["jump 4", "dir r", "to 400", "wait 10", "to 446", "dir 0", "grounded"]
 S5_THREE = ["jump 4", "wait 60", "grounded"]                                  # straight up: the block slides in
 S5_FOUR = ["jump 4", "wait 14", "dir r", "to 540", "dir 0", "grounded"]
 S5_HOLE = ["dir r", "to 566", "dir 0", "wait 112", "dir r", "to 740", "dir 0"]
-S5_FIVE = ["jump 4", "dir r", "wait 20", "dir 0", "grounded"]
-S5_SIX = ["dir r", "to 888", "dir 0", "jump 4", "dir r", "wait 25", "dir 0", "grounded"]
+S5_FIVE = ["jump 4", "dir r", "to 850", "dir 0", "grounded"]
+S5_SIX = ["dir r", "to 888", "dir 0", "jump 4", "dir r", "to 984", "dir 0", "grounded"]
 S5_ALL = S5_ONE + S5_TWO + S5_THREE + S5_FOUR + S5_HOLE + S5_FIVE + S5_SIX
-S5_SOLUTION = S5_ALL + ["dir r", "to 1012", "dir 0", "jump 4", "dir r", "to 1168", "dir 0", "clear 200"]
+S5_SOLUTION = S5_ALL + ["dir r", "to 1008", "dir 0", "jump 4", "dir r", "to 1150", "dir 0", "clear 200"]
 
 
 def roof(name, x, w, **kw):
@@ -418,7 +421,7 @@ STAGE5 = {
                r(672, S5_F, 96, 144), r(816, S5_F, 96, 144), r(1104, S5_F, 144, 144), r(144, S5_C, 96, 48), r(336, S5_C, 96, 48),
                r(768, S5_C, 96, 48), r(912, S5_C, 96, 48), r(1056, S5_C, 96, 48)],
     "nodes": [
-        trap("Rule", "control_rule", {"phys_gravity": G24, "phys_jump_velocity": -1675.0, "show_cue": False}),
+        trap("Rule", "control_rule", {"phys_gravity": G24, "phys_jump_velocity": -1675.0, "bump_run_scale": 0.4, "show_cue": False}),
         trap("Second", "collapsing_floor", {"segment_rect": r(240, S5_F, 96, 144), "trigger_rect": r(240, 540, 96, 36),
                                             "zone_require": "grounded", "shake_time": 0.5}),
         roof("Slider", 480, 48, trigger_rect=r(456, 536, 24, 40), zone_require="jump", steps=[{"wait": 0.02, "to": v(-48, 0), "time": 0.1}]),
@@ -429,14 +432,14 @@ STAGE5 = {
               steps=[{"to": v(0, 0), "time": 0.5, "size": v(48, 144)}]),
         trap("DoorTeeth", "hidden_spikes", {"spikes_pos": v(1104, S5_F - 12), "count": 2, "up_time": -1.0,
                                             "trigger_rect": r(1092, 150, 24, 300), "zone_dir": 1, "visual_hazard": True}),
-        ("exit", "Exit", {"position": v(1176, S5_F), "enter_airborne": True}),
+        ("exit", "Exit", {"position": v(1152, S5_F), "enter_airborne": True}),
     ],
     "def": d(mechanic="control_rule", difficulty=6, solution=S5_SOLUTION, par=30.0, deaths=(10, 24),
              goal="The button works again. You will wish it did less.",
              tags=["precision_jump", "patience", "disguise", "commit_late"]),
     "name": "Twelve Cells",
     "map": [
-        ("R1", "R24-5-1: Jump works again, but there is only one huge jump", ["Rule"], "RETAINED"),
+        ("R1", "R24-5-1: Jump works again, but there is only one huge jump; after the bump of his head he steers at 40 % until he lands (ours)", ["Rule"], "RETAINED"),
         ("R2", "R24-5-2: out of the top of the screen = death", ["@stage.kill_top_y"], "RETAINED"),
         ("R3", "R24-5-3: a jump from the third floor makes the small block slide in over it: it saves him, and opens the sky beside it", ["Slider"],
          "RETAINED"),
@@ -453,6 +456,7 @@ STAGE5 = {
         ("jump at the start", ["jump 4", "wait 60"], []),
         ("walk on", ["dir r", "wait 120"], []),
         ("jump on the run", ["to 180", "jump 4", "wait 60"], []),
+        ("hold Right all the way from the first floor", ["to 176", "dir 0", "jump 4", "wait 13", "dir r", "wait 200"], ["Second"]),
         ("rest on the second floor", S5_ONE + ["wait 200"], ["Second"]),
         ("steer right at once from the third floor", S5_ONE + S5_TWO + ["jump 4", "dir r", "wait 60"], ["Slider"]),
         ("jump over the hole, under the ghost", S5_ONE + S5_TWO + S5_THREE + S5_FOUR + ["dir r", "to 580", "dir 0", "jump 4", "dir r", "wait 60"],
@@ -464,6 +468,10 @@ STAGE5 = {
     "why": "This was the hardest room of the reference (17 deaths) and it leaves time to think on every floor; ours takes that time away once and "
            "makes the last landing exact.",
     "decisions": [
+        "Owner's play 2026-12-21: 'holding a direction while he falls, he flies two floors far and past the trap'. True, and in the reference too: "
+        "0.78 s of falling at 244 pt/s is 190 pt, the floor after the next is 72–120 pt from the block. After the bump he now steers at 40 % "
+        "(bump_run_scale, this stage only): one jump, one floor. Checked from every floor, standing and running (suite 35)",
+        "The door stands 24 pt nearer than the reference's, so that the last jump keeps its room with the slower steering",
         "UNKNOWN: the true height of the jump → take-off 1675 pt/s, which meets the blocks after 0.3 s as measured",
         "UNKNOWN: whether the ghost block is one from the start → it is",
         "UNKNOWN: whether the closing floor hurts → no, it only pushes",

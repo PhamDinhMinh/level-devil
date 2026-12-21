@@ -55,6 +55,9 @@ extends TrapBase
 ##   phys_auto_run      Phase 4.3 (reference L14 S1, docs/research/batch03_l14_measured.md §B): once L or R has been
 ##                      pressed in a life, Nib keeps running that way with no button held (Player.rule_auto_run).
 ##                      Off by default.
+##   bump_run_scale     Batch 05 (024·5, owner 2026-12-21): after a bump of the head Nib steers at this share of his run speed until he
+##                      lands, so one jump under a ceiling reaches the next floor and not the one after it (Player.rule_bump_run).
+##                      1 = off, the default.
 ##   cell_hop           Batch 05 (reference L21, owner's decision 2026-12-20: Level 021 only): Jump climbs exactly one 48 pt
 ##                      cell straight up, or bumps when there is none (Player.cell_hop). With phys_run_speed 137 this is
 ##                      L21's measured movement. Off by default.
@@ -132,6 +135,7 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var phys_max_fall := 0.0
 @export var phys_jump_velocity := 0.0
 @export var phys_auto_run := false
+@export var bump_run_scale := 1.0
 @export var cell_hop := false
 @export var auto_jump := 0.0
 @export var auto_rises: Array[float] = []
@@ -218,6 +222,7 @@ func _apply_base() -> void:
 		_player_ref.set_stop_time(0.0)
 	if phys_auto_run or _player_ref.rule_auto_run:
 		_player_ref.set_auto_run(phys_auto_run)
+	_player_ref.rule_bump_run = bump_run_scale
 	if cell_hop or _player_ref.cell_hop:
 		_player_ref.set_cell_hop(cell_hop)
 	if auto_jump > 0.0 or _player_ref.auto_period > 0.0:

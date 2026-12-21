@@ -189,3 +189,101 @@ func test_hidden_platform_carry_off_slides_under_nib() -> void:
 		near(s.player.global_position.x - x, 48.0 if carry else 0.0, 6.0, "carry %s" % carry)
 		check(s.player.is_on_floor(), "he still stands on it")
 		await _free(s)
+
+
+## Owner's play of 024·5, 2026-12-21: with a direction held while he fell, Nib flew over the next floor and its trap. A jump under the
+## blocks now reaches the next floor and never the one after it, from a stand and from a run, up to the last coyote frame.
+func test_twelve_cells_no_skip_from_floor_1() -> void:
+	await _no_skip(192.0, 384.0)
+
+
+func test_twelve_cells_no_skip_from_floor_2() -> void:
+	await _no_skip(336.0, 528.0)
+
+
+func test_twelve_cells_no_skip_from_floor_4() -> void:
+	await _no_skip(768.0, 960.0)
+
+
+func test_twelve_cells_no_skip_from_floor_5() -> void:
+	await _no_skip(912.0, 1104.0)
+
+
+## edge = right end of the floor he leaves, second = left end of the floor after the next one.
+func _no_skip(edge: float, second: float) -> void:
+	var pack: PackedScene = load("res://scenes/stages/l024/s05.tscn")
+	var landed := 0
+	var far := 0.0
+	for x: float in [edge - 18.0, edge - 6.0, edge + 6.0, edge + 15.0]:      # the last two: a run off the edge, on coyote time
+		for hold in [0, 5, 10, 15]:
+			var s: Stage = pack.instantiate()
+			world.add_child(s)
+			await frames(2)
+			s.player.global_position = Vector2(edge - 40.0, 576.0)
+			await frames(2)
+			press("move_right")
+			await until(func() -> bool: return s.player.global_position.x >= x or not s.player.is_active(), 30)
+			if hold > 0:
+				release("move_right")
+			press("jump")
+			if hold > 0:
+				await frames(hold)
+			press("move_right")
+			await frames(4)
+			release("jump")
+			await until(func() -> bool: return s.player.is_on_floor() or not s.player.is_active(), 80)
+			if s.player.is_active() and s.player.is_on_floor() and s.player.global_position.x > edge + 24.0:      # falling into the pit is no landing
+				landed += 1
+				far = maxf(far, s.player.global_position.x)
+			await _free(s)
+	check(landed > 0, "the next floor can be reached", landed)
+	check(far < second - 12.0, "and never the one after it", far)
+
+
+func test_bump_run_scale_slows_only_after_the_bump_and_until_the_landing() -> void:
+	var c := ControlRule.new()
+	c.name = "Rule"
+	c.show_cue = false
+	c.bump_run_scale = 0.4
+	var s := await _stage([c], Vector2(300, 576), [Rect2(0, 576, 1296, 144), Rect2(0, 440, 1296, 48)] as Array[Rect2])
+	press("move_right")
+	await frames(6)
+	near(s.player.velocity.x, s.player.tuning.run_speed, 0.5, "full speed on the floor")
+	press("jump")
+	await until(func() -> bool: return s.player.head_bumped, 60)
+	check(s.player.head_bumped, "his head meets the ceiling")
+	await frames(3)
+	near(s.player.velocity.x, s.player.tuning.run_speed * 0.4, 0.5, "40 % after the bump")
+	release("jump")
+	await until(func() -> bool: return s.player.is_on_floor(), 60)
+	await frames(4)
+	near(s.player.velocity.x, s.player.tuning.run_speed, 0.5, "full speed again after the landing")
+	s.reset_stage()
+	await frames(3)
+	check(not s.player.head_bumped, "a new life starts without it")
+	near(s.player.rule_bump_run, 0.4, 0.001, "and with the rule")
+	await _free(s)
+
+
+## Owner, 2026-12-21: the switches of Level 022–027 look like those of the earlier levels (014·3): 32 × 12 along their terrain, and a
+## pressed one that stays keeps half of itself out.
+func test_buttons_have_the_size_of_the_earlier_levels() -> void:
+	var seen := 0
+	for lv in range(22, 28):
+		var def := WorldRegistry.level_def(lv)
+		if def == null:
+			continue
+		for i in def.stages.size():
+			var s: Stage = (load(def.stages[i].scene) as PackedScene).instantiate()
+			for n in s.get_children():
+				var b := n as MovingBlock
+				if b == null or not b.nub:
+					continue
+				seen += 1
+				var tag := "%03d·%d %s" % [lv, i + 1, b.name]
+				check(b.block_rect.size == Vector2(32, 12), tag + " is 32 × 12", b.block_rect.size)
+				for st: Dictionary in b.steps + b.switch_steps:
+					if not st.get("hide", false) and not st.get("snap", false) and absf((st.to as Vector2).y) > 0.0:
+						check(absf((st.to as Vector2).y) in [6.0, 12.0, 14.0], tag + " sinks half or all", st.to)
+			s.free()
+	check(seen >= 20, "buttons checked", seen)

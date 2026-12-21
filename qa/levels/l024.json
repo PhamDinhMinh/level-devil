@@ -1226,7 +1226,7 @@
     "dir 0",
     "jump 4",
     "dir r",
-    "wait 20",
+    "to 850",
     "dir 0",
     "grounded",
     "dir r",
@@ -1234,15 +1234,15 @@
     "dir 0",
     "jump 4",
     "dir r",
-    "wait 25",
+    "to 984",
     "dir 0",
     "grounded",
     "dir r",
-    "to 1012",
+    "to 1008",
     "dir 0",
     "jump 4",
     "dir r",
-    "to 1168",
+    "to 1150",
     "dir 0",
     "clear 200"
    ],
@@ -1272,6 +1272,20 @@
       "wait 60"
      ],
      "fires": []
+    },
+    {
+     "label": "hold Right all the way from the first floor",
+     "route": [
+      "to 176",
+      "dir 0",
+      "jump 4",
+      "wait 13",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Second"
+     ]
     },
     {
      "label": "rest on the second floor",
@@ -1424,7 +1438,7 @@
       "dir 0",
       "jump 4",
       "dir r",
-      "wait 20",
+      "to 850",
       "dir 0",
       "grounded",
       "dir r",
@@ -1476,7 +1490,7 @@
       "dir 0",
       "jump 4",
       "dir r",
-      "wait 20",
+      "to 850",
       "dir 0",
       "grounded",
       "dir r",
@@ -1484,7 +1498,7 @@
       "dir 0",
       "jump 4",
       "dir r",
-      "wait 25",
+      "to 984",
       "dir 0",
       "grounded",
       "dir r",
@@ -1504,7 +1518,7 @@
    "map": [
     {
      "id": "R1",
-     "reference": "R24-5-1: Jump works again, but there is only one huge jump",
+     "reference": "R24-5-1: Jump works again, but there is only one huge jump; after the bump of his head he steers at 40 % until he lands (ours)",
      "nodes": [
       "Rule"
      ],

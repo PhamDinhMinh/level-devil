@@ -94,7 +94,7 @@ trap_id = &"l024_s03_rule"
 
 [node name="Button1" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(1113, 510, 30, 18)
+block_rect = Rect2(1112, 516, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -103,12 +103,12 @@ nub = true
 nub_base = Vector2(0, 1)
 trigger_rect = Rect2(1104, 478, 48, 50)
 steps = Array[Dictionary]([{
-"to": Vector2(0, 12),
+"to": Vector2(0, 6),
 "snap": true
 }])
 switch_with = NodePath("../Button6")
 switch_steps = Array[Dictionary]([{
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "snap": true,
 "hide": true
 }])
@@ -116,7 +116,7 @@ trap_id = &"l024_s03_button1"
 
 [node name="Button2" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(969, 510, 30, 18)
+block_rect = Rect2(968, 516, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -125,12 +125,12 @@ nub = true
 nub_base = Vector2(0, 1)
 trigger_rect = Rect2(960, 478, 48, 50)
 steps = Array[Dictionary]([{
-"to": Vector2(0, 12),
+"to": Vector2(0, 6),
 "snap": true
 }])
 switch_with = NodePath("../Button6")
 switch_steps = Array[Dictionary]([{
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "snap": true,
 "hide": true
 }])
@@ -138,7 +138,7 @@ trap_id = &"l024_s03_button2"
 
 [node name="Button3" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(825, 510, 30, 18)
+block_rect = Rect2(824, 516, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -147,12 +147,12 @@ nub = true
 nub_base = Vector2(0, 1)
 trigger_rect = Rect2(816, 478, 48, 50)
 steps = Array[Dictionary]([{
-"to": Vector2(0, 12),
+"to": Vector2(0, 6),
 "snap": true
 }])
 switch_with = NodePath("../Button6")
 switch_steps = Array[Dictionary]([{
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "snap": true,
 "hide": true
 }])
@@ -160,7 +160,7 @@ trap_id = &"l024_s03_button3"
 
 [node name="Button4" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(681, 510, 30, 18)
+block_rect = Rect2(680, 516, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -169,7 +169,7 @@ nub = true
 nub_base = Vector2(0, 1)
 switch_with = NodePath("../Button6")
 switch_steps = Array[Dictionary]([{
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "snap": true,
 "hide": true
 }])
@@ -181,7 +181,7 @@ steps = Array[Dictionary]([{
 "time": 0.12
 }, {
 "hold": 0,
-"to": Vector2(48, 12),
+"to": Vector2(48, 6),
 "snap": true
 }])
 trap_id = &"l024_s03_button4"
@@ -205,7 +205,7 @@ trap_id = &"l024_s03_pressed4"
 
 [node name="Button5" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(537, 510, 30, 18)
+block_rect = Rect2(536, 516, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -214,12 +214,12 @@ nub = true
 nub_base = Vector2(0, 1)
 trigger_rect = Rect2(528, 478, 48, 50)
 steps = Array[Dictionary]([{
-"to": Vector2(0, 12),
+"to": Vector2(0, 6),
 "snap": true
 }])
 switch_with = NodePath("../Button6")
 switch_steps = Array[Dictionary]([{
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "snap": true,
 "hide": true
 }])
@@ -227,7 +227,7 @@ trap_id = &"l024_s03_button5"
 
 [node name="Button6" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(393, 510, 30, 18)
+block_rect = Rect2(392, 516, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -237,7 +237,7 @@ nub_base = Vector2(0, 1)
 switch_rect = Rect2(384, 478, 48, 50)
 switch_require = 0
 switch_steps = Array[Dictionary]([{
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "snap": true,
 "hide": true
 }])
@@ -245,7 +245,7 @@ trap_id = &"l024_s03_button6"
 
 [node name="Button7" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(249, 510, 30, 18)
+block_rect = Rect2(248, 516, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -254,12 +254,12 @@ nub = true
 nub_base = Vector2(0, 1)
 trigger_rect = Rect2(240, 478, 48, 50)
 steps = Array[Dictionary]([{
-"to": Vector2(0, 12),
+"to": Vector2(0, 6),
 "snap": true
 }])
 switch_with = NodePath("../Button6")
 switch_steps = Array[Dictionary]([{
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "snap": true,
 "hide": true
 }])
@@ -299,7 +299,7 @@ trap_id = &"l024_s03_spiker"
 
 [node name="ButtonN" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(777, 510, 30, 18)
+block_rect = Rect2(776, 516, 32, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -312,14 +312,14 @@ hold_in_turn = true
 fire_with = NodePath("../Button6")
 chain_delay = 1.1
 steps = Array[Dictionary]([{
-"to": Vector2(0, 18),
+"to": Vector2(0, 12),
 "snap": true
 }, {
 "to": Vector2(0, 0),
 "time": 0.04
 }, {
 "hold": 0,
-"to": Vector2(0, 12),
+"to": Vector2(0, 6),
 "snap": true
 }])
 trap_id = &"l024_s03_buttonn"
