@@ -198,6 +198,20 @@ def shards(levels):
     return out
 
 
+def single_thread_root(tmp):
+    """A folder of links to this project plus an override.cfg with one worker thread. With Godot's default (one per core) several
+    processes at once spend two thirds of their time waking each other's threads; results are the same (compared test by test,
+    2026-12-21). The project itself and the game keep the default."""
+    lane = os.path.join(tmp, "project")
+    os.makedirs(lane)
+    for f in os.listdir(ROOT):
+        if f not in (".git", "override.cfg"):
+            os.symlink(os.path.join(ROOT, f), os.path.join(lane, f))
+    with open(os.path.join(lane, "override.cfg"), "w") as h:
+        h.write("[threading]\nworker_pool/max_threads=1\n")
+    return lane
+
+
 def run_sharded(out):
     """The full regression as parallel processes; → (rc, summary) and tests/output/<out>.json like one run."""
     t0 = time.time()
@@ -205,6 +219,7 @@ def run_sharded(out):
                    stderr=subprocess.DEVNULL)
     todo = shards(all_levels())
     tmp = tempfile.mkdtemp(prefix="ld_shards_")
+    lane = single_thread_root(tmp)
 
     def one(sh):
         name, args = sh
@@ -214,7 +229,7 @@ def run_sharded(out):
         rep = os.path.join(ROOT, "tests", "output", tag + ".json")
         if os.path.exists(rep):
             os.remove(rep)
-        r = subprocess.run(["godot", "--headless", "--path", ROOT, "res://tests/test_main.tscn", "--fixed-fps", "60", "--",
+        r = subprocess.run(["godot", "--headless", "--path", lane, "res://tests/test_main.tscn", "--fixed-fps", "60", "--",
                             "--mode=fixed", "--time-limit=870", "--out=" + tag] + args, cwd=ROOT, env=env,
                            capture_output=True, text=True)
         try:
