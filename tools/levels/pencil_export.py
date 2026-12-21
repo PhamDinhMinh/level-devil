@@ -256,7 +256,7 @@ def build_sp(level, idx, st, snap, spec):
         sp["hud_solid"] = True
     if st.get("props", {}).get("view_flipped"):
         # Stage.view_flipped: every coordinate of the card is the room's; the picture is shown upside down (not the sky, the
-        # hills, the HUD and the texts). render_cards.py does it; on a Pencil board the room group gets flipY.
+        # hills, the HUD and the texts). render_cards.py does it for the local cards, R21_FLIP on a Pencil board.
         sp["flipped"] = True
     return sp
 
@@ -284,11 +284,25 @@ R21_EXT = (
     "var TL=R21.tile;R21.tile=function(A,t){if(!t.sq){TL(A,t);return;}var d=Math.min(t.w,t.h)/8,q=function(g,c){A.push(R21.rect((t.n||'Stamp')+' square',"
     "t.x+DX+g,t.y+g,t.w-2*g,t.h-2*g,c,t.o));};q(0,C.ink);q(d*0.5,'#4FA3FF');q(d*1.5,C.ink);q(d*2.5,'#4FA3FF');};})();")
 
+# Batch 06: a card with "flipped" (Stage.view_flipped). Everything between the sky and the HUD goes into one mirrored
+# group; the DEV layer's places are mirrored one by one, so that its texts stay readable (render_cards.flip_dev).
+# Only added to levels that need it: the other levels' scripts stay as they are.
+R21_FLIP = (
+    "(function(){var H=720,M=R21.room;R21.room=function(sp,st,dev){if(!sp.flipped)return M(sp,st,dev);"
+    "var D=sp.dev||{},m=function(g){return g.replace(/([ML])\\s*(-?[\\d.]+)[ ,](-?[\\d.]+)/g,function(_,c,x,y){return c+x+' '+(H-y);});};"
+    "var d=Object.assign({},D,{zones:(D.zones||[]).map(function(z){return Object.assign({},z,{y:H-z.y-z.h});}),"
+    "sol:(D.sol||[]).map(function(s){return Object.assign({},s,{g:m(s.g),ly:H-s.ly-28});}),"
+    "labels:(D.labels||[]).map(function(l){return Object.assign({},l,{y:H-l.y-28});})});"
+    "var r=M(Object.assign({},sp,{dev:d}),st,dev),c=r.children,o=c.findIndex(function(n){return n.name==='Room overlay';});"
+    "r.children=[c[0],{type:'frame',name:'Room (shown upside down)',x:0,y:H,width:1600,height:H,layout:'none',flipY:true,children:c.slice(1,o)}].concat(c.slice(o));"
+    "return r;};})();")
+
 
 def snippet(level, sps):
     body = json.dumps(sps, separators=(",", ":"), ensure_ascii=False)
     return ("eval(Get(\"%s\").content);%svar SPS=%s;var DEST=typeof DEST_ID!==\"undefined\"?DEST_ID:\"__DEST__\";"
-            "SPS.forEach(function(sp){Print(sp.id,R21.card(DEST,sp));});\n" % (R21_NODE, R21_EXT if level > 15 else "", body))
+            "SPS.forEach(function(sp){Print(sp.id,R21.card(DEST,sp));});\n" % (R21_NODE, (R21_EXT if level > 15 else "")
+                                                                   + (R21_FLIP if any(sp.get("flipped") for sp in sps) else ""), body))
 
 
 def main(argv):
