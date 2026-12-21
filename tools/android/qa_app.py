@@ -6,7 +6,9 @@ data folder, so its user://save.json is not the main app's save. Use it for ever
 replay, solution-bot route or other automated run on a device (rule set 2026-12-15).
 
   python3 -I tools/android/qa_app.py build                 export build/level-devil-2-qa.apk
-  python3 -I tools/android/qa_app.py install               adb install -r the QA APK
+  python3 -I tools/android/qa_app.py install               adb install -r the QA APK; the QA saves on the phone are
+                                                           copied to ~/qaplay-runs first and put back if the
+                                                           install wiped them (another machine's debug key)
   python3 -I tools/android/qa_app.py seed LEVEL [STAGE]    QA save: levels < LEVEL done, resume LEVEL·STAGE
   python3 -I tools/android/qa_app.py launch                start the QA app
   python3 -I tools/android/qa_app.py uninstall             remove the QA app and its data
@@ -49,6 +51,31 @@ MAX_STAGES = 5
 
 def adb(*args, data=None, check=True):
     return subprocess.run(["adb", *args], input=data, capture_output=True, check=check)
+
+
+def install() -> int:
+    """2026-12-21: an install -r over a copy signed with another key replaced the package and its data, the owner's QA
+    save included. So the saves are pulled first, and pushed back when they are gone afterwards."""
+    names = [n for n in adb("shell", "run-as %s ls files" % QA_PKG, check=False).stdout.decode().split()
+             if n.endswith((".json", ".json.bak"))]
+    saved = {n: adb("exec-out", "run-as %s cat files/%s" % (QA_PKG, n)).stdout for n in names}
+    if saved:
+        d = Path.home() / "qaplay-runs" / ("qa_save_backup_" + time.strftime("%Y%m%d_%H%M%S"))
+        d.mkdir(parents=True)
+        for n, b in saved.items():
+            (d / n).write_bytes(b)
+        print("QA saves copied to %s (%s)" % (d, ", ".join(names)))
+    r = adb("install", "-r", str(ROOT / QA_APK), check=False)
+    print((r.stdout + r.stderr).decode().strip())
+    if r.returncode:
+        return r.returncode
+    left = adb("shell", "run-as %s ls files" % QA_PKG, check=False).stdout.decode().split()
+    gone = [n for n in names if n not in left]
+    for n in gone:
+        adb("shell", "run-as %s sh -c 'mkdir -p files && cat > files/%s'" % (QA_PKG, n), data=saved[n])
+    if gone:
+        print("the install had wiped the QA app's data: put back %s" % ", ".join(gone))
+    return 0
 
 
 def build() -> int:
@@ -173,8 +200,7 @@ def main() -> int:
     if cmd == "build":
         return build()
     if cmd == "install":
-        print(adb("install", "-r", str(ROOT / QA_APK)).stdout.decode().strip())
-        return 0
+        return install()
     if cmd == "seed" and len(a) >= 2:
         return seed(int(a[1]), int(a[2]) if len(a) > 2 else 1)
     if cmd == "launch":
