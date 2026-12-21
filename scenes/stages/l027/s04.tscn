@@ -26,7 +26,8 @@ solids = Array[Rect2]([Rect2(0, 192, 96, 96), Rect2(144, 192, 240, 96), Rect2(38
 script = ExtResource("3")
 first = 1.28
 period = 1.2
-shake_delay = 0.1
+shake = 3
+shake_windows = Array[Vector2]([Vector2(-0.07, 0.27), Vector2(0.04, 0.2)])
 trap_id = &"l027_s04_clock"
 
 [node name="PitA" type="Node2D" parent="."]

@@ -90,24 +90,56 @@ func test_picture_trembles_with_the_tick_and_not_before() -> void:
 	var s := await _stage([b])
 	var early := false
 	while b.count == 0:
-		early = early or s.is_shaking()
+		early = early or s.is_trembling()
 		await frames(1)
 	check(not early, "nothing moves before the tick (VTC)")
 	await frames(1)
-	check(s.is_shaking(), "it trembles with it")
+	check(s.is_trembling(), "it trembles with it")
 	await frames(12)
-	check(not s.is_shaking(), "for a moment only")
+	check(not s.is_trembling(), "for a moment only")
 	s.shake(9.0, 1.5)
 	await _to_tick(b, 2)
 	await frames(1)
 	near(s._shake_amp, 9.0, 0.001, "a stronger shake goes on undisturbed")
-	Settings.set_value("gameplay/screen_shake", false)
 	s._shake_t = 0.0
-	await _to_tick(b, 3)
-	await frames(2)
-	check(not s.is_shaking(), "Screen Shake off: no trembling")
-	Settings.set_value("gameplay/screen_shake", true)
+	for key in ["gameplay/screen_shake", "gameplay/reduced_motion"]:
+		var was: bool = Settings.get_value(key)
+		Settings.set_value(key, key == "gameplay/reduced_motion")
+		s.shake(9.0, 1.0)
+		check(not s.is_shaking(), "%s: no screen shake" % key)
+		await _to_tick(b, b.count + 1)
+		var moved := false
+		for i in 6:
+			await frames(1)
+			moved = moved or s.camera.offset.length() > 0.2
+		check(moved, "%s: the sign of the tick stays" % key)
+		Settings.set_value(key, was)
+	await frames(12)
+	eq(s.camera.offset, Vector2.ZERO, "and the room stands still again")
 	await _free(s)
+
+
+## 027·4 (R27-4-2, the owner's exception to VTC): the room trembles 0.15–0.2 s before the teeth rise and after they have sunk.
+func test_teeth_of_027_4_are_announced_as_in_the_reference() -> void:
+	var s := (load("res://scenes/stages/l027/s04.tscn") as PackedScene).instantiate() as Stage
+	world.add_child(s)
+	await frames(2)
+	var b := s.get_node("Clock") as Beat
+	var pit := s.get_node("PitA") as BeatSpikes
+	await until(func() -> bool: return b.running, 120)
+	for n in [1, 3]:
+		await until(func() -> bool: return s.is_trembling() and b.count == n - 1 and b.clock > b.first + (n - 2) * b.period + 0.5, 200)
+		var t0 := b.clock
+		var y0 := pit.holder.position
+		await until(func() -> bool: return pit.holder.position != y0, 60)
+		var lead := b.clock - t0
+		check(lead >= 0.14 and lead <= 0.21, "rise %d comes 0.15–0.2 s after the first trembling" % n, lead)
+		await until(func() -> bool: return not s.is_trembling(), 60)
+		await until(func() -> bool: return s.is_trembling(), 120)
+		check(b.count == n + 1 and not pit.is_up, "the next trembling comes when they have gone down", b.count)
+		await until(func() -> bool: return not s.is_trembling(), 60)
+	s.queue_free()
+	await frames(2)
 
 
 func test_two_sets_of_teeth_change_places() -> void:

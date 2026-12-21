@@ -53,7 +53,7 @@ Stored in `user://settings.cfg` by the `Settings` autoload (`autoload/settings.g
 | Use device language, Language | ✅ | `TranslationServer` locale switches live (en, vi) |
 | Mute All, Master, Music on/vol, SFX on/vol | ✅ | Audio buses Master / Music / SFX (mute + dB) |
 | Vibration | ✅ | `Input.vibrate_handheld(40)` on death (no effect on desktop) |
-| Screen Shake | ✅ | Death shake 4 pt / 0.12 s |
+| Screen Shake | ✅ | Death shake 4 pt / 0.12 s. Not touched by it (nor by Reduced Motion): the light trembling of the room in Level 027, which is the sign of the beat (owner, 2026-12-21) |
 | Reduced Motion | ✅ | Forces shake off, slower death-burst particles, shorter stage banner (0.2 s instead of 0.4 s) |
 | Flash Effects | ✅ | White flash → red tint |
 | Auto Retry | ✅ | OFF: death screen waits for jump / tap, with a hint |

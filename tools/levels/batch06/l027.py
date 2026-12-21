@@ -255,7 +255,9 @@ STAGE4 = {
     "solids": [r(0, UP, 96, 96), r(144, UP, 240, 96), r(384, UP_F, 912, 48), r(720, UP, 48, 48), r(912, UP, 48, 48), r(1104, UP, 192, 48),
                r(0, LO, 240, 96), r(240, LO_F, 816, 48), r(432, LO, 48, 48), r(672, LO, 48, 48), r(912, LO, 48, 48), r(1104, LO, 192, 96)],
     "nodes": [
-        clock(shake_delay=0.1),
+        # the teeth come up 0.1 s after an odd tick and are down 0.04 s after an even one: trembling from 0.17 s before they rise
+        # until 0.1 s into it, and for 0.2 s after they have sunk (R27-4-2)
+        clock(shake=3.0, shake_windows=[v(-0.07, 0.27), v(0.04, 0.2)]),
         teeth("PitA", 960, UP_F, 6, 1), teeth("PitB", 768, UP_F, 6, 1), teeth("PitC", 528, UP_F, 8, 1), teeth("PitD", 384, UP_F, 6, 1),
         block("PillarC", r(528, UP, 48, 48), trigger_rect=left_of(614, 130, 110), zone_dir=-1, steps=[{"to": v(-48, 0), "speed": 290.0}]),
         switch("OnB", r(721, 156, 46, 36), zone_require="grounded"),
@@ -294,7 +296,7 @@ STAGE4 = {
     ],
     "why": "The reference changes the roles once and warns him with nothing else; ours lets two more pillars run out while he counts.",
     "decisions": [
-        "VTC: the reference's picture trembles 0.15–0.2 s BEFORE the teeth come up in this stage; ours trembles as they move, never earlier",
+        "The picture trembles 0.17 s BEFORE the teeth come up, as in the reference (0.15–0.2 s): the owner's exception to VTC for this stage, 2026-12-21",
         "UNKNOWN: the exact line of the change of roles → the moment he leaves the fifth pillar to the right",
         "UNKNOWN: what happens if he goes back after it → nothing changes back",
         "UNKNOWN: whether the slid pillar can crush → no",
@@ -317,7 +319,7 @@ STAGE5 = {
     "spawn": v(75, B), "kill_y": KILL_Y, "props": props(B, open_sides=True),
     "solids": [r(0, B, 192, 96), r(240, B, 96, 96), r(528, B, 96, 96), r(672, B, 96, 96), r(816, B, 96, 96), r(960, B, 96, 96), r(1104, B, 192, 96)],
     "nodes": [
-        clock(),
+        clock(shake=3.0),
         trap("Swap", "control_rule", {"show_cue": False, "beat_with": Path("../Clock"), "beat_reverse": True}),
         block("Third", r(384, B, 96, 96), trigger_rect=r(385, 348, 94, 36), zone_require="grounded", trigger_delay=2.5, steps=[{"to": v(0, 480), "speed": 600.0, "hide": True}]),
         trap("Bombs", "shells", {"origins": [v(x, -24) for x in BOMBS], "delays": [round(0.213 + 0.333 * i, 3) for i in range(13)], "speed": 144.0, "size": v(36, 48),
@@ -330,7 +332,7 @@ STAGE5 = {
     "name": "Left Is Right",
     "map": [
         ("R1", "R27-5-1, -3: Left and Right swap on every tick, at once, for a held button and in the air too; the jump is never touched", ["Clock", "Swap"], "RETAINED"),
-        ("R2", "R27-5-2: the only sign is the trembling picture", ["Clock"], "RETAINED"),
+        ("R2", "R27-5-2: the only sign: the things in the room tremble a little, the buttons do not", ["Clock"], "RETAINED"),
         ("R3", "R27-5-5: the edge of the screen kills", ["@stage.open_sides"], "RETAINED"),
         ("R4", "R27-5-6: seven gaps, each good for one jump that no tick may cut in two", ["@terrain"], "RETAINED"),
         ("R5", "R27-5-7, -8, -9, -10: his landing on the fifth block starts thirteen bombs that sweep the way from left to right", ["Bombs"], "RETAINED"),
@@ -351,7 +353,7 @@ STAGE5 = {
         "UNKNOWN: whether the right edge kills → yes, like the left one",
         "UNKNOWN: whether a blast on the ground kills → yes, as every blast in our game",
         "UNKNOWN: whether the bombs can be started twice → no",
-        "With Screen Shake off (or Reduced Motion) the trembling is gone and nothing else shows the tick: left as it is, listed for the owner",
+        "The trembling is a sign of the game, not the Screen Shake effect: it stays when Screen Shake is off or Reduced Motion is on (owner, 2026-12-21)",
     ],
 }
 

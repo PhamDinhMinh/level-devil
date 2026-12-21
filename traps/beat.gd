@@ -4,8 +4,10 @@ extends TrapBase
 ## Nib has control, then one every `period` s for as long as the life lasts; nothing he does moves it, and every life starts it
 ## again. What a tick does is up to the pieces that listen to it: BeatSpikes, BeatBlock, ControlRule.beat_with, or any trap
 ## with fire_with = this and fire_signal = "tick" (fire_count = the n-th tick).
-## The only sign is the reference's own: the picture trembles by a few points while the change happens (shake, shake_time).
-## It comes with the change, never before it (VTC), and follows the player's Screen Shake and Reduced Motion settings.
+## The only sign is the reference's own: the things in the room tremble by a few points while the change happens (shake,
+## shake_time); the HUD and the buttons stand still. It is a sign of the game, not the Screen Shake effect, so no setting turns it
+## off (owner, 2026-12-21). It comes with the change, never before it (VTC); only 027·4 trembles a moment earlier, as the reference
+## does (shake_windows; owner, 2026-12-21).
 
 signal tick(beat: Beat, n: int)
 
@@ -14,10 +16,14 @@ signal tick(beat: Beat, n: int)
 @export var shake := 2.5
 @export var shake_time := 0.15
 @export var shake_delay := 0.0       ## The trembling waits this long, for pieces that start to move that much after the tick.
+## (start in s from the tick, length in s) for the odd and for the even ticks; a start below 0 trembles before the tick. Used
+## instead of shake_delay and shake_time when set.
+@export var shake_windows: Array[Vector2] = []
 
 var count := 0              ## Ticks so far in this life.
 var clock := 0.0            ## Seconds since Nib got control.
 var running := false
+var _early := 0             ## The tick whose early trembling has started.
 
 
 func _build() -> void:
@@ -28,6 +34,7 @@ func _restore() -> void:
 	count = 0
 	clock = 0.0
 	running = false
+	_early = 0
 
 
 func _physics_process(delta: float) -> void:
@@ -37,22 +44,31 @@ func _physics_process(delta: float) -> void:
 			return
 		running = true
 	clock += delta
-	if clock + 0.0001 < first + count * period:
+	var at := first + count * period
+	var w := _window(count + 1)
+	if w.x < 0.0 and _early <= count and clock + 0.0001 >= at + w.x:
+		_early = count + 1
+		_tremble(w.y)
+	if clock + 0.0001 < at:
 		return
 	count += 1
-	if shake_delay > 0.0:
-		_after(shake_delay, _tremble)
-	else:
-		_tremble()
+	if w.x > 0.0:
+		_after(w.x, _tremble.bind(w.y))
+	elif w.x == 0.0:
+		_tremble(w.y)
 	if state == State.BEFORE:
 		fire(null)
 	tick.emit(self, count)
 
 
-func _tremble() -> void:
+func _window(n: int) -> Vector2:
+	return shake_windows[(n + 1) % 2] if shake_windows.size() == 2 else Vector2(shake_delay, shake_time)
+
+
+func _tremble(time: float) -> void:
 	var st := stage_node()
-	if st and not st.is_shaking():      # a death's or a blast's own shake is stronger and goes on
-		st.shake(shake, shake_time)
+	if st:
+		st.tremble(shake, time)
 
 
 func _on_trigger(_player: Player) -> void:

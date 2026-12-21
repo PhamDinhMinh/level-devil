@@ -87,6 +87,8 @@ var _seq := 0
 var _clearing := false
 var _shake_t := 0.0
 var _shake_amp := 0.0
+var _tremble_t := 0.0
+var _tremble_amp := 0.0
 
 
 func _enter_tree() -> void:
@@ -206,6 +208,7 @@ func reset_stage() -> void:
 	_clearing = false
 	waiting_for_retry = false
 	_shake_t = 0.0
+	_tremble_t = 0.0
 	camera.offset = Vector2.ZERO
 	for c in get_children():
 		if c is DeathBurst:   # restart during the burst: no particles left flying
@@ -336,6 +339,17 @@ func shake(amp: float, dur: float) -> void:
 	_shake_t = dur
 
 
+## Batch 06: the room trembles for a moment as a sign of the game (Beat). Not the Screen Shake effect: the settings do not touch
+## it. A death's or a blast's own shake is stronger and hides it.
+func tremble(amp: float, dur: float) -> void:
+	_tremble_amp = amp
+	_tremble_t = dur
+
+
+func is_trembling() -> bool:
+	return _tremble_t > 0.0
+
+
 ## Fixed reference framing (R2.0). Call with an empty rect to go back to the caller's camera.
 func set_view(r: Rect2) -> void:
 	view_rect = r
@@ -380,9 +394,11 @@ func _apply_view() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _shake_t > 0.0:
+	if _shake_t > 0.0 or _tremble_t > 0.0:
 		_shake_t -= delta
-		camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake_amp if _shake_t > 0.0 else Vector2.ZERO
+		_tremble_t -= delta
+		var amp := _shake_amp if _shake_t > 0.0 else (_tremble_amp if _tremble_t > 0.0 else 0.0)
+		camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * amp
 	if edge_footing > 0.0:
 		_edge_slip(delta)
 

@@ -190,7 +190,7 @@ Why harder: The reference let him stand on the first four blocks for as long as 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
 | R1 | R27-5-1, -3: Left and Right swap on every tick, at once, for a held button and in the air too; the jump is never touched | Clock, Swap | RETAINED |
-| R2 | R27-5-2: the only sign is the trembling picture | Clock | RETAINED |
+| R2 | R27-5-2: the only sign: the things in the room tremble a little, the buttons do not | Clock | RETAINED |
 | R3 | R27-5-5: the edge of the screen kills | @stage.open_sides | RETAINED |
 | R4 | R27-5-6: seven gaps, each good for one jump that no tick may cut in two | @terrain | RETAINED |
 | R5 | R27-5-7, -8, -9, -10: his landing on the fifth block starts thirteen bombs that sweep the way from left to right | Bombs | RETAINED |
@@ -345,7 +345,7 @@ Solution: `to 176 · jump 2 · to 270 · dir 0 · grounded · tick 1 · wait 4 �
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-21T13:02:37 · Godot 4.7.2-stable (official) · 598 tests · 20050 checks · 0 failed · 1 skipped · 103.2 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-21T13:59:00 · Godot 4.7.2-stable (official) · 599 tests · 20058 checks · 0 failed · 1 skipped · 149.9 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 
