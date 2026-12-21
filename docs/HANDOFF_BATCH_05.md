@@ -9,13 +9,16 @@
   Hand-play list: [BATCH_05_OPPO_CHECKLIST.md](BATCH_05_OPPO_CHECKLIST.md). **G14 is open. No merge to `main`.**
 - **OPPO: not done for 022–025.** While installing the QA app on 2026-12-21 the phone's package service stopped and the phone
   rebooted; adb over Wi-Fi is off since then (the phone answers a ping only). To go on: USB cable, `adb tcpip 5555`,
-  `adb connect 192.168.52.140:5555` (office network), then `qa_app.py build`, `install`, `play 21-25`, `play 1-20`, memory, temperature,
-  restart, Home and back. Run folder `~/qaplay-runs/batch05_oppo_2026-12-21/`.
+  `adb connect 192.168.52.140:5555` (office network); `qa_app.py wifi` does the last two. Then the round of
+  [OPPO_ROUND_GUIDE.md](OPPO_ROUND_GUIDE.md). Run folder `~/qaplay-runs/batch05_oppo_2026-12-21/`.
 - **The QA app's save on the phone was lost** on 2026-12-21: the installed QA app had the home Mac's debug key, and the install replaced it
   with its data before a copy had been made. It held QA progress only; the main app and its save were not touched. `qa_app.py install`
-  now copies the QA saves to `~/qaplay-runs/` first and puts them back (that last part has not run on a phone yet).
-- **Pencil: owed.** The account's allowance is used up: board 72 (021·1–4) to refresh, boards for 022–025 to draw from
-  `design/specs/lNNN.pencil.js`, PNG export, then Cmd+S by the owner and a commit of its own.
+  now copies saves and settings to `~/qaplay-runs/` first, checks every copy, compares after the install and puts back what changed; it
+  stops when they cannot be read. Checked on a made-up phone (`tools/android/test_qa_app.py`, 7 / 7); **not yet on a real one**: run
+  `qa_app.py selftest-save` (made-up data in a probe app of its own) before the first `install`.
+- **Pencil: done (2026-12-21, afternoon).** Pencil answered again: board 72 (`IoiJx`) holds all 25 cards, 021 redrawn with the cell
+  movement. Level frames: 021 `TCX58`, 022 `gPIol`, 023 `jjUjm`, 024 `SE6rK`, 025 `GuUZM`. Saved, read back from disk, all 25 cards looked
+  at, PNGs in `docs/screenshots/phase-4-5/design_gate/`.
 - **Batch 06 (Level 026, 027) continues on `feat/world-02-batch-06`, started from the tip of this branch**: it needs this branch's engine
   work and the World 02 set-up, so Batch 05 has to be merged first (`docs/HANDOFF_BATCH_06.md` on that branch). A fix to Level 021–025 goes on
   this branch and is then merged into the other one.
@@ -67,7 +70,7 @@
    played it again the same day: "L21 ổn rồi" (accepted; G14 still open).
    Level 022 decisions (same day): S2's cage stays as in the reference, S5 keeps its full difficulty; the aim is harder
    than the reference ([research/batch05_l22_measured.md](research/batch05_l22_measured.md), "Owner's decisions").
-2. Pencil: **board 72 still shows 021·1–4 with the old movement**; re-place the cards from `design/specs/l021.pencil.js`,
+2. Pencil (done 2026-12-21): board 72 still showed 021·1–4 with the old movement; re-place the cards from `design/specs/l021.pencil.js`,
    re-export the PNGs, owner saves (Cmd+S), then commit. A changed card is re-placed in frame `TCX58` (Delete the old card, `R21.card`, Move to its index).
 3. Device: replay done 2026-12-20 (OPPO, cell movement, 5 / 5, 0 deaths, fps 58.7–59.8, report §5). Owner's Manual QA:
    `ANDROID_SERIAL=192.168.1.2:5555 python3 -I tools/android/qa_app.py open 21 [S]` (QA app, World 02 override
