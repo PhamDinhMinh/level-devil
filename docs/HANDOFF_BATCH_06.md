@@ -12,7 +12,7 @@
 - **Level 028 and 029 are released for work (owner, 2026-12-22); this lifts the stop of 2026-12-21.** Order: the owner plays the reference while Claude
   records, Claude analyses, then both levels are designed and built. Level 030 and later are not started.
   - **L28: recorded and measured, 5 / 5 stages** ([batch06_l28_measured.md](research/batch06_l28_measured.md)). **Built as a draft the same day, bot 5 / 5;
-    G14 open; OPPO bot run 5 / 5** ([report](BATCH_06_DESIGN_GATE_REPORT.md) §5). Cards on board 73, frame `fcTUA`.
+    OPPO bot run 5 / 5, owner's hand play done (028·3 skipped), no open remark; G14 open** ([report](BATCH_06_DESIGN_GATE_REPORT.md) §5). Cards on board 73, frame `fcTUA`.
   - New engine parts for L28, all off by default: thrust while Jump is held, a slow-down of Nib (S4), a room taller than the screen with a camera that follows (S5).
   - **Owner's order for 028·5: spikes close to the side walls may be added to make it harder.** Built (A1).
   - L29: the owner still has to play it, recorded. Door 13 on the reference's second map.

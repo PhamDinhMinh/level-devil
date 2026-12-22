@@ -119,5 +119,7 @@ draws them right since 2026-12-22.)
 
 1. **OPPO (2026-12-22):** the bot cleared 5 / 5 with 0 deaths, 59.0–59.8 fps, the tall room included. Screenshots looked at: 028·1 at rest and the first half
    of 028·5. Not looked at on the phone: 028·2–4 and the chimney. In 028·5 the three touch buttons are faint against the bright sky.
-2. **Hand play by the owner.** The bot says nothing about how hard flying feels on touch; the tiers are provisional.
+2. **Hand play by the owner: done 2026-12-22**, 028·3 skipped at the owner's request. Remarks: button sizes, bullets of 028·5 (both fixed, §5.1); a pressed
+   button that stays half out is fine. After the last fix the owner said "Oke rồi", no open remark. 028·4 and 028·5 together took 4 deaths, fewer than
+   expected for D6 and D7; the owner did not ask for them to be harder, so the tiers stay as they are.
 3. **G14 of Level 028:** the owner's decision.
