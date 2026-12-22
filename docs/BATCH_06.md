@@ -664,7 +664,7 @@ Solution: `dir r · to 1118 · jump 2 · wait 20 · dir 0 · wait 30 · grounded
 <!-- generated:begin evidence -->
 Test run: `tests/output/scope_batch.json` · 2026-12-22T17:17:56 · Godot 4.7.2-stable (official) · 634 tests · 21806 checks · 0 failed · 1 skipped · 134.9 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 18/18 stages cleared first try, 0 time stretch, avg FPS 58.3–59.7 (device_play_21-27.json, device_play_28.json, device_play_28_s1-1.json, device_play_28_s4-4.json, device_play_28_s5-5.json, device_play_29_s1-3.json)
+Device replay (state-based, `qa_app.py play`): 20/20 stages cleared first try, 0 time stretch, avg FPS 58.2–59.7 (device_play_21-27.json, device_play_28.json, device_play_28_s1-1.json, device_play_28_s4-4.json, device_play_28_s5-5.json, device_play_29_s1-3.json, device_play_29_s4-5.json)
 
 Validator: 0 errors · 0 warnings · 5 info (report-only)
 
@@ -703,7 +703,7 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 | 029·2 | 11 | 4 / 1 / 6 | 5 / 6 / 0 | pause-stuck after step 15 'to 930', 17 'grounded', 19 'grounded', 21 'grounded', 23 'grounded', 25 'grounded' |
 | 029·3 | 4 | 1 / 3 / 0 | 4 / 0 / 0 | – |
 | 029·4 | 12 | 5 / 7 / 0 | 11 / 1 / 0 | – |
-| 029·5 | 19 | 1 / 18 / 0 | 19 / 0 / 0 | – |
+| 029·5 | 15 | 1 / 14 / 0 | 15 / 0 / 0 | – |
 <!-- generated:end feasibility -->
 
 ## Decisions (hand-written)
