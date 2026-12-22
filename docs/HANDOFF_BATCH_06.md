@@ -20,9 +20,11 @@
   - **Owner's order for 028·5: spikes close to the side walls may be added to make it harder.** Built (A1).
   - **L29: recorded and measured 5 / 5 ([batch06_l29_measured.md](research/batch06_l29_measured.md)), built as a draft the same day.** The owner's hand play is
     done; its one remark (size of the squares in 029·5) is fixed. **G14 approved for now** ("tạm duyệt", 2026-12-22). Open: whether 026·5 gets the 40 × 40 squares too. Report §6; cards on board 73, frame `o0wMQU`.
-- **Pencil files (owner, 2026-12-22):** the cards of 028 and 029 go into the present `design/level-devil.pen`. A **new `.pen` file starts with Level 030**, made as a
-  copy of this one with the old level boards deleted, so components, variables and helper code are kept and nothing is drawn again. Before that, move
-  the two "SM/Room" components out of board 50. The present file stays the master of the components.
+- **Pencil files (owner, 2026-12-22): two files, because GitHub refuses a file over 100 MB.** `design/level-devil.pen` (62 MB) holds the cards of Level 001-029 and
+  stays the master of the components. **`design/level-devil-030-060.pen` (5.5 MB, made 2026-12-22) holds the cards of Level 030-060.** It is a copy without the old
+  level boards; node ids are the same, so the card scripts and `Get("RAuQp")` / `P179g9` work in it unchanged (tried with 029·1 and 026·1). All 94 components and
+  124 variables are there; the two "SM/Room" components sit in board `OEtoi`. Board 74 `p8pN8`, level frame 030 `n5hVJ` (`DEST_ID`), empty.
+  A change to a shared component has to be made in both files.
 
 ## State 2026-12-21 (history)
 

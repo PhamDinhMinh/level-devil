@@ -45,7 +45,7 @@ A report is a `.md` file written directly in the local repository, never an Arti
   specs of 001-029 clean). G14 approved for 016-028; Level 029 approved for now ("tạm duyệt"). World 02 stays unreleased (Coming Soon).
   Not done: closeout reports and phase tags for these batches. Open: do the squares of 026·5 become 40 × 40 ([report](docs/BATCH_06_DESIGN_GATE_REPORT.md) §6.4).
 - **Next: Level 030** (the last level of Batch 06), on `feat/world-02-batch-06`. Order: the owner plays reference L30 while Claude records → measured
-  research doc → spec, build, bot → cards in a **new `.pen` file** → owner's hand play → G14. Read [HANDOFF_BATCH_06.md](docs/HANDOFF_BATCH_06.md) first.
+  research doc → spec, build, bot → cards in `design/level-devil-030-060.pen` (Level 030–060; 001–029 stay in `level-devil.pen`) → owner's hand play → G14. Read [HANDOFF_BATCH_06.md](docs/HANDOFF_BATCH_06.md) first.
 - Phase 4.3 Batch 03 (Level 011–015) closed 2026-12-18, tag `phase-4.3-complete`
   ([PHASE_4_3_CLOSEOUT_REPORT.md](docs/PHASE_4_3_CLOSEOUT_REPORT.md)). Level 001–015 frozen.
 - L21's cell movement is a rule of 021·1–4 only (owner, 2026-12-20).

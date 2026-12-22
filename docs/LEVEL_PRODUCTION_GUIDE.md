@@ -192,8 +192,8 @@ reads what the game shows (so disguised pieces look like terrain: VTC by constru
 `design/specs/l011.json` + `l011.pencil.js` (R2.1 cards: Player view, triggered, late, DEV overlay, notes). Run the `.js`
 in Pencil (`DEST_ID` = the target frame). Never patch a generated card: change the spec or its `views`, then regenerate.
 Approved boards are never overwritten; new cards go to a new frame. The owner saves (Cmd+S) before the `.pen` commit.
-**Pencil files (owner, 2026-12-22):** `design/level-devil.pen` holds the cards up to Level 029. A new `.pen` file starts with Level 030, as a copy with
-the old level boards deleted (components and variables stay); details in [HANDOFF_BATCH_06.md](HANDOFF_BATCH_06.md).
+**Pencil files (owner, 2026-12-22):** `design/level-devil.pen` holds the cards up to Level 029, `design/level-devil-030-060.pen` those of Level 030–060 (same
+components, variables and node ids; GitHub refuses a file over 100 MB). Pass the right file's uri to Pencil; details in [HANDOFF_BATCH_06.md](HANDOFF_BATCH_06.md).
 
 **Feasibility probes (report only).** `godot --headless --path . res://tools/levels/feasibility_probe.tscn --fixed-fps 60 -- --level=11 --out=$PWD/tests/output/feas/l011.json`
 pauses 2 s after each standing step and tries a run-on toward the exit: stuck (script desync or softlock), blocked
