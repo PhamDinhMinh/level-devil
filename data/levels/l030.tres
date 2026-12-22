@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="LevelDef" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
 [ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
@@ -10,85 +10,21 @@ index = 1
 name_key = "stage.l030.s01"
 scene = "res://scenes/stages/l030/s01.tscn"
 spawn = Vector2(120, 576)
-difficulty = 6
-teaching_goal = "What looks deadly is safe, and what looks safe is not."
-mechanic = &"fake_floor"
-tags = PackedStringArray("fake", "memory", "bait", "hidden")
-par_time_s = 20
-expected_deaths = Vector2i(8, 25)
-solution = PackedStringArray("to 400", "jump 2", "dir r", "grounded", "to 690", "to 885", "jump 2", "dir r", "grounded", "to 1118", "jump 2", "dir r", "grounded", "to 1352", "jump 2", "dir r", "grounded", "to 1616", "jump 2", "dir r", "grounded", "to 1925", "dir l", "wait 24", "dir 0", "wait 30", "to 1862", "jump 2", "dir r", "grounded", "to 2350", "dir 0", "wait 20", "to 2222", "jump 2", "dir l", "grounded", "to 2040", "dir 0", "wait 60", "to 2025", "jump 2", "dir l", "grounded", "dir l", "clear 200")
-naive_dies = true
-
-[sub_resource type="Resource" id="Stage_2"]
-script = ExtResource("2_stage")
-id = &"l030_s02"
-index = 2
-name_key = "stage.l030.s02"
-scene = "res://scenes/stages/l030/s02.tscn"
-spawn = Vector2(168, 576)
 difficulty = 7
-teaching_goal = "Something is behind him the whole way, and there is no time to look at what is in front."
-mechanic = &"saw_blade"
-tags = PackedStringArray("chase", "fake", "memory", "timing")
-par_time_s = 16
-expected_deaths = Vector2i(10, 30)
-solution = PackedStringArray("to 415", "jump 2", "dir r", "grounded", "to 550", "jump 2", "dir r", "grounded", "to 905", "jump 2", "dir r", "grounded", "to 1108", "jump 2", "dir r", "grounded", "to 1620", "jump 2", "dir r", "grounded", "to 1808", "jump 2", "dir r", "grounded", "to 1934", "jump 2", "dir r", "grounded", "to 2120", "dir 0", "wait 10", "jump 2", "dir l", "grounded", "dir 0", "wait 45", "to 2388", "jump 2", "dir r", "grounded", "dir r", "clear 200")
-naive_dies = true
-
-[sub_resource type="Resource" id="Stage_3"]
-script = ExtResource("2_stage")
-id = &"l030_s03"
-index = 3
-name_key = "stage.l030.s03"
-scene = "res://scenes/stages/l030/s03.tscn"
-spawn = Vector2(168, 576)
-difficulty = 7
-teaching_goal = "The floor cannot be trusted, and half-way neither can his own hands."
-mechanic = &"control_rule"
-tags = PackedStringArray("controls", "fake", "timing", "memory")
-par_time_s = 18
-expected_deaths = Vector2i(10, 35)
-solution = PackedStringArray("to 470", "jump 2", "dir r", "grounded", "to 646", "jump 2", "dir r", "grounded", "to 815", "jump 2", "dir r", "grounded", "to 1000", "jump 2", "dir r", "grounded", "to 1090", "dir 0", "wait 42", "to 1158", "jump 2", "dir r", "grounded", "dir 0", "wait 48", "to 1334", "jump 2", "dir r", "grounded", "dir 0", "wait 18", "to 1516", "jump 2", "dir r", "grounded", "dir 0", "wait 12", "to 1700", "jump 2", "dir r", "grounded", "dir 0", "to 2130", "dir 0", "wait 66", "to 2156", "jump 2", "dir r", "grounded", "to 2300", "dir 0", "to 2362", "dir 0", "wait 60", "to 2308", "jump 2", "dir l", "grounded", "to 2120", "dir 0", "wait 18", "to 2056", "jump 2", "dir l", "grounded", "to 1830", "dir 0", "dir l", "to 1825", "dir 0", "clear 200")
-naive_dies = true
-
-[sub_resource type="Resource" id="Stage_4"]
-script = ExtResource("2_stage")
-id = &"l030_s04"
-index = 4
-name_key = "stage.l030.s04"
-scene = "res://scenes/stages/l030/s04.tscn"
-spawn = Vector2(168, 576)
-difficulty = 7
-teaching_goal = "He can fly, but every opening knows that he is coming."
-mechanic = &"control_rule"
-tags = PackedStringArray("controls", "timing", "memory", "fake")
-par_time_s = 30
-expected_deaths = Vector2i(10, 35)
-solution = PackedStringArray("to 300", "fly 420 330", "fly 560 480", "fly 700 480", "fly 860 300", "fly 1000 350", "fly 1160 350", "fly 1300 420", "dir r", "grounded", "to 1458", "jump 2", "dir r", "grounded", "to 1574", "jump 2", "dir r", "grounded", "to 1735", "dir 0", "wait 200", "to 1790", "fly 1950 390", "fly 2130 390", "fly 2330 420", "dir r", "grounded", "to 2410", "dir 0", "wait 100", "dir l", "to 2370", "fly 2150 390", "fly 2000 390", "fly 1850 450", "dir l", "clear 300")
-naive_dies = true
-
-[sub_resource type="Resource" id="Stage_5"]
-script = ExtResource("2_stage")
-id = &"l030_s05"
-index = 5
-name_key = "stage.l030.s05"
-scene = "res://scenes/stages/l030/s05.tscn"
-spawn = Vector2(168, 576)
-difficulty = 7
-teaching_goal = "One long room, there and back. The second time every rule in it is another one."
+teaching_goal = "One long way in five parts. Every part has its own lie, and the last one is the way back."
 mechanic = &"checkpoint"
-tags = PackedStringArray("combination", "memory", "bait", "timing", "controls")
-par_time_s = 46
-expected_deaths = Vector2i(15, 50)
-solution = PackedStringArray("to 205", "jump 2", "dir r", "grounded", "to 350", "dir 0", "tick 1", "to 480", "dir 0", "wait 28", "jump 2", "dir r", "grounded", "to 624", "dir 0", "wait 28", "jump 2", "dir r", "grounded", "to 768", "dir 0", "wait 45", "jump 2", "dir r", "grounded", "to 1066", "jump 2", "dir r", "grounded", "to 1360", "jump 2", "dir r", "grounded", "to 1592", "jump 2", "dir r", "grounded", "to 1827", "jump 2", "dir r", "grounded", "to 2072", "jump 2", "dir r", "grounded", "to 2570", "jump 2", "dir r", "grounded", "to 2705", "jump 2", "dir r", "grounded", "to 2830", "jump 2", "dir r", "grounded", "to 3190", "dir 0", "wait 60", "fly 3060 420", "fly 2900 560", "fly 2700 630", "fly 2230 500", "dir l", "grounded", "jump 2", "dir l", "grounded", "to 1900", "dir 0", "to 1690", "dir 0", "wait 25", "to 1662", "jump 2", "dir l", "grounded", "dir 0", "to 1520", "dir 0", "wait 55", "to 1462", "jump 2", "dir l", "grounded", "dir 0", "to 1210", "dir 0", "wait 50", "to 1186", "jump 2", "dir l", "grounded", "to 990", "dir 0", "tick +19", "wait 40", "jump 2", "dir l", "grounded", "to 846", "dir 0", "wait 16", "jump 2", "dir l", "grounded", "to 702", "dir 0", "wait 20", "jump 2", "dir l", "grounded", "to 558", "dir 0", "wait 20", "jump 2", "dir l", "grounded", "to 320", "jump 2", "dir l", "grounded", "to 170", "dir 0", "wait 60", "to 258", "jump 2", "dir r", "grounded", "dir r", "clear 200")
-naive_dies = false
+tags = PackedStringArray("combination", "memory", "bait", "fake", "timing", "controls")
+par_time_s = 130
+expected_deaths = Vector2i(50, 180)
+solution = PackedStringArray("dir r", "to 400", "jump 2", "dir r", "grounded", "to 690", "to 885", "jump 2", "dir r", "grounded", "to 1118", "jump 2", "dir r", "grounded", "to 1352", "jump 2", "dir r", "grounded", "to 1616", "jump 2", "dir r", "grounded", "to 1925", "dir l", "wait 24", "dir 0", "wait 30", "to 1862", "jump 2", "dir r", "grounded", "to 2350", "dir 0", "wait 20", "to 2222", "jump 2", "dir l", "grounded", "to 2040", "dir 0", "wait 60", "to 2025", "jump 2", "dir l", "grounded", "dir 0", "wait 20", "to 2095", "to 2100", "jump 2", "dir r", "grounded", "dir r", "flag F2", "dir 0", "wait 8", "to 3007", "jump 2", "dir r", "grounded", "to 3142", "jump 2", "dir r", "grounded", "to 3497", "jump 2", "dir r", "grounded", "to 3700", "jump 2", "dir r", "grounded", "to 4212", "jump 2", "dir r", "grounded", "to 4400", "jump 2", "dir r", "grounded", "to 4526", "jump 2", "dir r", "grounded", "to 4712", "dir 0", "wait 10", "jump 2", "dir l", "grounded", "dir 0", "wait 45", "to 4980", "jump 2", "dir r", "grounded", "dir r", "flag F3", "dir 0", "wait 8", "to 5654", "jump 2", "dir r", "grounded", "to 5830", "jump 2", "dir r", "grounded", "to 5999", "jump 2", "dir r", "grounded", "to 6184", "jump 2", "dir r", "grounded", "to 6274", "dir 0", "wait 42", "to 6342", "jump 2", "dir r", "grounded", "dir 0", "wait 48", "to 6518", "jump 2", "dir r", "grounded", "dir 0", "wait 18", "to 6700", "jump 2", "dir r", "grounded", "dir 0", "wait 12", "to 6884", "jump 2", "dir r", "grounded", "dir 0", "to 7314", "dir 0", "wait 66", "to 7340", "jump 2", "dir r", "grounded", "to 7484", "dir 0", "to 7546", "dir 0", "wait 60", "to 7492", "jump 2", "dir l", "grounded", "to 7304", "dir 0", "wait 18", "to 7240", "jump 2", "dir l", "grounded", "to 7114", "dir 0", "wait 30", "to 7146", "jump 2", "dir r", "grounded", "dir 0", "wait 20", "to 7340", "jump 2", "dir r", "grounded", "dir r", "flag F4", "dir 0", "wait 8", "to 8076", "fly 8196 330", "fly 8336 480", "fly 8476 480", "fly 8636 300", "fly 8776 350", "fly 8936 350", "fly 9076 420", "dir r", "grounded", "to 9234", "jump 2", "dir r", "grounded", "to 9350", "jump 2", "dir r", "grounded", "to 9511", "dir 0", "wait 200", "to 9566", "fly 9726 390", "fly 9906 390", "fly 10106 420", "dir r", "grounded", "to 10186", "dir 0", "wait 70", "dir r", "flag F5", "dir 0", "wait 8", "to 10573", "jump 2", "dir r", "grounded", "to 10718", "dir 0", "tick 1", "to 10848", "dir 0", "wait 28", "jump 2", "dir r", "grounded", "to 10992", "dir 0", "wait 28", "jump 2", "dir r", "grounded", "to 11136", "dir 0", "wait 45", "jump 2", "dir r", "grounded", "to 11434", "jump 2", "dir r", "grounded", "to 11728", "jump 2", "dir r", "grounded", "to 11960", "jump 2", "dir r", "grounded", "to 12195", "jump 2", "dir r", "grounded", "to 12440", "jump 2", "dir r", "grounded", "to 12938", "jump 2", "dir r", "grounded", "to 13073", "jump 2", "dir r", "grounded", "to 13198", "jump 2", "dir r", "grounded", "to 13558", "dir 0", "flag Turn_5", "wait 60", "fly 13428 420", "fly 13268 560", "fly 13068 630", "fly 12598 500", "dir l", "grounded", "jump 2", "dir l", "grounded", "to 12268", "dir 0", "to 12058", "dir 0", "wait 25", "to 12030", "jump 2", "dir l", "grounded", "dir 0", "to 11888", "dir 0", "wait 55", "to 11830", "jump 2", "dir l", "grounded", "dir 0", "to 11578", "dir 0", "wait 50", "to 11554", "jump 2", "dir l", "grounded", "to 11358", "dir 0", "tick +19", "wait 40", "jump 2", "dir l", "grounded", "to 11214", "dir 0", "wait 16", "jump 2", "dir l", "grounded", "to 11070", "dir 0", "wait 20", "jump 2", "dir l", "grounded", "to 10926", "dir 0", "wait 20", "jump 2", "dir l", "grounded", "to 10688", "jump 2", "dir l", "grounded", "to 10538", "dir 0", "wait 60", "to 10626", "jump 2", "dir r", "grounded", "dir r", "clear 200")
+naive_dies = true
 
 [resource]
 script = ExtResource("1_level")
 number = 30
 world = 2
 has_chest = false
-stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1")])
 schema_version = 2
 title_key = "level.l030"
 teaching_goal = "What he has learned to trust lies to him: teeth, floors, flags, doors, his own hands, and at last the way he came."

@@ -176,45 +176,54 @@ over their line and 0.65 s, as in 021·4; suite 39 keeps the size. **026·5 stil
 2. Decided by the owner on 2026-12-22: the squares of 026·5 stay 36 × 36 (all others are 40 × 40).
 3. The merge to `main` (04, 05, 06) and the closeout, on the owner's word.
 
-## 7. Level 030 · The Way Back (five stages, second draft, G14 open)
+## 7. Level 030 · The Way Back (one long stage in five parts, third draft, G14 open)
 
-Our own design. The first draft (2026-12-22) was one long stage. The owner played it the same day: too easy, easier than the original, not surprising enough;
-more stages and more false traps. This second draft has five stages, each two to three screens wide with a camera that goes with him. No layout is taken from a
-reference level. The pieces are those of Level 021–029 plus three new lies: teeth that do nothing, a flag that keeps nothing, a step nobody can see.
-Spec: `tools/levels/batch06/l030.py`.
+Our own design; no layout is taken from a reference level. The pieces are those of Level 021–029 plus three new lies: teeth that do nothing, a flag that keeps
+nothing, a step nobody can see. Spec: `tools/levels/batch06/l030.py`.
 
-| Stage | Idea | What lies to him |
+| Draft (all 2026-12-22) | What it was | The owner |
 |---|---|---|
-| 030·1 The Opposite | every rule is turned round once | a hole he can walk over with a hole behind it he cannot see; teeth that do nothing, then the same teeth, real; a false flag, a false door; the real door jumps back |
-| 030·2 No Time to Look | a saw is behind him all the way, a little faster than he runs | teeth under a low ceiling that do nothing; a false door; a wall shuts the way, he has to jump back over the saw; at the end a floor that is not there |
-| 030·3 Wrong Way Round | Left and Right change places without a word | a ledge that is not there; bullets at the height of his head that only hit him when he jumps; a false flag gives him his hands back, the door takes them again |
-| 030·4 Smoke | he flies | openings that drop or rise when he comes near, one that does not; a false flag takes the smoke away; the door sinks and comes up behind him |
-| 030·5 There and Back | the stage of the first draft, harder; the only real checkpoint | on the way back the cannon has risen (he has to stand where he jumped before), a false door in the second room, and the real door leaps over him once more |
+| 1 | one stage of three screens, 34 s | too easy, not surprising enough; more stages, more false traps |
+| 2 | five stages, 102 s together | "looks good"; join them to one long stage |
+| 3 (this one) | one stage of more than ten screens (13,824 pt), 106 s without a mistake | hand play open |
+
+Each part ends the same way: the door runs away, the wall behind it opens, a real flag stands right after the wall, and the wall shuts again. A death starts at the
+last real flag. The five marks at the top of the screen count the parts.
+
+| Part | Idea | What lies to him | How it ends |
+|---|---|---|---|
+| 1 The Opposite | every rule is turned round once | a hole he can walk over with a hole behind it he cannot see; teeth that do nothing, then the same teeth, real; a false flag, a false door | the door jumps back; when he has followed it, it leaps over him |
+| 2 No Time to Look | a saw is behind him all the way, a little faster than he runs | harmless teeth under a low ceiling; a false door; a wall that makes him jump back over the saw | the door leaves while he is in the air over the last false floor |
+| 3 Wrong Way Round | Left and Right change places without a word | a ledge that is not there; bullets that only hit him when he jumps; a false flag gives him his hands back, the door takes them again | the door jumps back, then leaps over him |
+| 4 Smoke | he flies | openings that drop or rise when he comes near, one that does not; a false flag takes the smoke away | the door comes up behind him as in parts 1 and 3, but this time it bites: the way on is the wall, which opens a second later |
+| 5 There and Back | the first draft, harder; its own flag where he turns round | on the way back the cannon has risen, a false door, no floor | the real door leaps over him once more; this one is the exit |
 
 ### 7.1 Choices the owner may want to change
 
-- **Only 030·5 has a checkpoint.** In 030·1–4 a death starts the stage again; a clean run takes 12 to 21 s.
-- **030·3 does not say when Left and Right change** and when they change back.
-- **Restart in the pause menu** goes back to the very start of 030·5, not to the flag.
-- Tier, par and expected deaths are estimates, to be corrected after the hand play.
+- **The flags are not saved.** They last as long as the level is open. Leaving it, or Android closing the game in the background, starts it from part 1.
+- **Part 3 does not say when Left and Right change** and when they change back.
+- **Restart** (the button and the pause menu) goes back to the very start of part 1, not to the last flag.
+- Tier, par (130 s) and expected deaths (50–180) are estimates, to be corrected after the hand play.
 
 ### 7.2 Checks
 
 | Check | Result |
 |---|---|
-| Full regression | 644 pass, 0 fail, 1 skip |
-| Bot, headless | 5 / 5, 0 deaths: 14.4 + 11.7 + 16.0 + 21.0 + 38.7 s (first draft: 33.6 s in all) |
-| Take-off windows | narrowest 7 frames in 030·2, 8 in 030·4, 10 or more elsewhere (floor for D7: 5) |
+| Full regression | 648 pass, 0 fail, 1 skip |
+| Bot, headless | the whole way in one go, 0 deaths, 106.4 s |
+| Take-off windows | 46 take-offs, narrowest 6 frames (part 3, on the way out past the bullets), all others 7 or more; floor 6 |
 | Wrong routes | 40, each dies |
-| Dead ends, bypasses | 128 probes: none |
-| Phone | OPPO CPH1933, QA app, bot 5 / 5, 0 deaths, 58.5–59.8 frames per second |
+| Dead ends, bypasses | 134 probes: none |
+| Phone | installed on the OPPO CPH1933 (QA app, saves unchanged); **the bot run on the phone is still to be done**: the phone was in use |
 
-The timing test tries take-offs after the flag of 030·5 from the flag, as a player would, so it measures the two halves one after the other.
+Take-offs, wrong routes and probes are tried from the flag of their part, as a player would. The whole way is also played in one go.
 
-Found on the way and fixed: a rolling saw was taken away at x 1500, the width of an ordinary room, so the saw of 030·2 vanished half-way (now the width of the
-room it is in); a pillar that rises showed its cut-off lower end (now all of a moving block is drawn).
+Found on the way and fixed: a rolling saw was taken away at x 1500, the width of an ordinary room (now the width of the room it is in); a pillar that rises showed its
+cut-off lower end (now all of a moving block is drawn); the hills in the background ended after a few screens (in a very wide room they now move almost with the screen).
 
 ### 7.3 Still owed
 
 1. The owner's hand play, then G14.
-2. The cards in Pencil: board 74 still shows the three cards of the first draft. They are redrawn once the owner accepts the stages.
+2. The cards in Pencil: board 74 still shows the three cards of the first draft. They are redrawn once the owner accepts the stage.
+3. Before World 02 is released: the map, the level card and the Level Complete screen draw five marks for every level. For Level 030 they stand for its parts, and all
+   five light up only when the level is cleared.

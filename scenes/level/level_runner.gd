@@ -127,6 +127,9 @@ func load_stage(i: int) -> void:
 	stage.respawned.connect(func(_s: Stage, _ms: float) -> void: hud.show_retry_hint(false))
 	stage.awaiting_retry.connect(func(_s: Stage) -> void: hud.show_retry_hint(true))
 	hud.set_stage(i, def.stage_count(), i - 1)
+	if stage.parts() > 1:       # one long stage (Level 030): the marks count its parts
+		hud.set_stage(1, stage.parts(), 0)
+		stage.part_changed.connect(func(p: int) -> void: hud.set_stage(p, stage.parts(), p - 1))
 	hud.set_deaths(SaveService.deaths(level))
 	_hook_embers(stage)
 	_apply_stage_view(stage)
@@ -305,6 +308,8 @@ func pause() -> void:
 	_store_run_time()
 	SaveService.flush()
 	var pm := PauseMenu.new().setup(level, stage_index, def.stage_count(), stage_index - 1)
+	if stage.parts() > 1:
+		pm = PauseMenu.new().setup(level, stage.part(), stage.parts(), stage.part() - 1)
 	pm.resume_requested.connect(resume)
 	pm.restart_requested.connect(func() -> void:
 		resume()

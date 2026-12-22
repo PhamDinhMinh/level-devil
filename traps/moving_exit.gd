@@ -32,6 +32,9 @@ extends TrapBase
 ##   pedestal         > (0, 0): a terrain column (width, height) under the door that moves with it.
 @export var zones_any_order := false
 @export var pedestal := Vector2.ZERO
+## Batch 06 (Level 030, our own design), off by default: a door that only runs away. It looks like every other and cannot be entered at any
+## of its stops; once it has made its last hop it is gone. (The exit of the stage is another MovingExit.)
+@export var runs_away := false
 
 signal hop_started(exit: MovingExit, index: int)
 
@@ -66,7 +69,7 @@ func _restore() -> void:
 	hopping = false
 	_waiting_hops = 0
 	door.position = anchors[0]
-	door.enabled = true
+	door.enabled = not runs_away
 	door.visible = true
 	_arm_turn()
 
@@ -135,7 +138,7 @@ func _on_trigger(player: Player) -> void:
 
 func _hop() -> void:
 	hopping = true
-	door.enabled = hop_index < hop_open.size() and hop_open[hop_index]
+	door.enabled = not runs_away and hop_index < hop_open.size() and hop_open[hop_index]
 	_cue("trap")
 	hop_started.emit(self, hop_index)
 	var from: Vector2 = anchors[hop_index]
@@ -161,9 +164,10 @@ func _hop() -> void:
 	t.tween_callback(func() -> void:
 		hop_index += 1
 		hopping = false
-		door.enabled = true
+		door.enabled = not runs_away
 		_arm_turn()
 		if hop_index >= max_hops():
+			door.visible = not runs_away
 			_set_state(State.AFTER)
 		elif _waiting_hops > 0:
 			_waiting_hops -= 1

@@ -17,6 +17,8 @@ signal tick(beat: Beat, n: int)
 @export var first := 1.28
 @export var period := 1.2
 @export var quick_with: NodePath
+## Off by default: the clock stands still until that trap fires (a clock in a later part of a long room). quick_with starts it too.
+@export var start_with: NodePath
 @export var quick_period := 0.9
 @export var shake := 2.5
 @export var shake_time := 0.15
@@ -28,6 +30,7 @@ signal tick(beat: Beat, n: int)
 var count := 0              ## Ticks so far in this life.
 var clock := 0.0            ## Seconds since Nib got control.
 var running := false
+var _go := false            ## start_with has fired.
 var _quick_at := -1.0       ## Clock time at which quick_with fired (-1 = not yet).
 var _quick_n := 0           ## Ticks before that.
 var _early := 0             ## The tick whose early trembling has started.
@@ -41,6 +44,7 @@ func _restore() -> void:
 	count = 0
 	clock = 0.0
 	running = false
+	_go = false
 	_early = 0
 	_quick_at = -1.0
 	_quick_n = 0
@@ -48,6 +52,8 @@ func _restore() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not running:
+		if not start_with.is_empty() and not _go:
+			return
 		var p := stage_player()
 		if p == null or not p.is_active() or not p.input_enabled:
 			return
@@ -93,9 +99,13 @@ func _connect_chain() -> void:
 	var q := get_node_or_null(quick_with) as TrapBase if not quick_with.is_empty() else null
 	if q and not q.triggered.is_connected(_on_quick):
 		q.triggered.connect(_on_quick)
+	var s := get_node_or_null(start_with) as TrapBase if not start_with.is_empty() else null
+	if s:
+		s.triggered.connect(func(_t: TrapBase) -> void: _go = true)
 
 
 func _on_quick(_t: TrapBase) -> void:
+	_go = true
 	_quick_at = clock
 	_quick_n = count
 

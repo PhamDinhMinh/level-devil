@@ -11,12 +11,15 @@ extends Node
 ##            died = the trap catches a run-on · blocked = alive, no clear (a wall or dead end: the
 ##            player turns back, so it is informational) · cleared = BYPASS
 ##            candidate when the skipped steps still had a jump / wait / aim in them
+## A long stage with flags (Level 030) is probed part by part: each from its flag, and "cleared" there means the next flag is reached.
+## --share=K/N takes only every N-th point, from the K-th on, so several processes can share one long stage.
 ## Wrong routes (spec `wrong`) and jump windows (suite 19 timing windows) are measured by the tests;
 ## this tool adds the generic probes a designer would otherwise try by hand.
 
 var _stage: Stage
 var _sd: StageDef
 var _exit_x := 0.0
+var _goal := ""          ## The flag that ends the part being probed ("" = the exit).
 
 
 func _ready() -> void:
@@ -41,9 +44,20 @@ func _ready() -> void:
 		var lines := QaSpec.solution(sd)
 		var base := await _play(lines)
 		var st := {"stage": String(sd.id), "baseline": base, "probes": [], "stuck": [], "blocked": [], "bypass": []}
+		var share := String(args.get("share", "0/1")).split("/")
+		var nth := -1
 		for i in _probe_points(lines):
-			var head := lines.slice(0, i + 1)
-			var tail := lines.slice(i + 1)
+			nth += 1
+			if nth % int(share[1]) != int(share[0]):
+				continue
+			var part := _part_of(lines, i)
+			_goal = lines[part.y].get_slice(" ", 1) if part.y < lines.size() else ""
+			var head := lines.slice(part.x, i + 1)
+			if part.x > 0:
+				head[0] = "from " + head[0].get_slice(" ", 1)
+			var tail := lines.slice(i + 1, part.y + 1)
+			if _goal != "":
+				tail.append("dir 0")
 			var after := "start" if i < 0 else lines[i].get_slice("#", 0).strip_edges()
 			var p := await _play(head + PackedStringArray(["dir 0", "wait %d" % pause_f]) + tail)
 			var dir := "r" if _exit_x >= _stage_x(head) else "l"
@@ -71,6 +85,17 @@ func _ready() -> void:
 	get_tree().quit()
 
 
+## The commands of the part of a stage that point i is in: from the flag it starts at to the flag that ends it (lines.size() = the end).
+static func _part_of(lines: PackedStringArray, i: int) -> Vector2i:
+	var from := 0
+	for k in lines.size():
+		if lines[k].begins_with("flag "):
+			if k > i:
+				return Vector2i(from, k)
+			from = k
+	return Vector2i(from, lines.size())
+
+
 ## Fresh stage, one script, the bot's result (+ deaths).
 func _play(lines: PackedStringArray) -> Dictionary:
 	if _stage:
@@ -85,6 +110,9 @@ func _play(lines: PackedStringArray) -> Dictionary:
 	var bot := SolutionBot.new(get_tree(), _stage)
 	var r := await bot.run(lines)
 	r["deaths"] = bot.deaths
+	if _goal != "" and (_stage.get_node(_goal) as Checkpoint).reached:
+		r["cleared"] = true
+		r["deaths"] = 0          # what happens to him after the flag belongs to the next part
 	return r
 
 

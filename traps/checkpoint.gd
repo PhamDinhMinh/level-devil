@@ -6,11 +6,15 @@ extends TrapBase
 ## trap. After every later death the stage resets as always, Nib comes back at `feet`, and the checkpoint fires again at once, so the
 ## second half starts from its own beginning. The pause menu's Restart forgets it: the stage starts at its spawn point.
 ## Never saved: leaving the level forgets it too.
+## A stage may have several: the last one reached in the order of the scene tree counts (Stage.checkpoint).
 
 @export var trigger_rect := Rect2()
 @export var feet := Vector2.ZERO
 ## A flag that lies: it looks and goes up like a real one, but keeps nothing. What follows it (fire_with) is the trap.
 @export var fake := false
+## 0 or more: a new part of a long room begins at this x. Once the flag is reached the screen no longer shows what lies to the left of
+## it, and the HUD lights the next of its marks (Stage.parts).
+@export var part_left := -1.0
 
 const POLE := 42.0
 
@@ -29,6 +33,8 @@ func _on_trigger(_player: Player) -> void:
 	reached = not fake
 	up = true
 	queue_redraw()
+	if part_left >= 0.0 and not fake and stage_player():
+		stage_node().set_part_edge(true)
 	_set_state(State.AFTER)
 
 

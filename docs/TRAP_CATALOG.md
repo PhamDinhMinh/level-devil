@@ -256,7 +256,7 @@ Interactables (not traps, no state machine): `Spikes` (static), `Spring`, `ExitD
 | 28 | Fake Victory | ⏳ | Needs a HUD banner hook; finale only |
 | 29 | Expanding Obstacle | ⏳ | `ShiftingGap`'s re-fitted shape technique applies |
 | 30 | Shrinking Platform | ⏳ | Same technique |
-| 31 | Fake Checkpoint | ✅ | `checkpoint` with `fake = true` (030·1, 3, 4) |
+| 31 | Fake Checkpoint | ✅ | `checkpoint` with `fake = true` (Level 030, parts 1, 3, 4) |
 | 32 | Runaway Key | ⏳ | Reuses `MovingExit` anchors with a key pickup; needs a lock door |
 
 ### Batch 5 / 6 engine components (Phase 4.5)
@@ -288,11 +288,13 @@ Reference L21–L27 ([research/](research/)). Every option is off by default; Le
 | `moving_block` step `tremble` | The room trembles by that many pt while the step moves, never before it | `tremble` | Reference L29 S2 |
 | `spike_wall` | A column as high as the room with teeth on both sides: stands still until it fires, then moves at one speed over everything and turns round every time one of its traps gives the sign | `center_x`, `speed`, `dir`, `trigger_rect`, `turn_with` (teleporters), `turn_signal`, `half_body` | Reference L29 S5. Suite 39 |
 | `stage.room_top` | A room taller than the screen: it goes on above y = 0 up to `room_top` (negative); the camera follows Nib and stops at both ends | `room_top` (0 = one screen) | Reference L28 S5. Needs `view_rect` |
-| `checkpoint` | A place where the next life starts, for a stage longer than one screen: a small flag that goes up when Nib reaches it. Other traps can follow it (`fire_with`, `armed_by`); after every later death it fires again at once, so the second half starts from its own beginning. The pause menu's Restart forgets it; it is never saved. `fake`: a flag that goes up in the same way and keeps nothing (its followers still fire) | `trigger_rect`, `feet`, `fake` | Our own (030·5; fake: 030·1, 3, 4). Suite 40 |
-| `hidden_spikes` (harmless) | Teeth that look like all the others and do nothing: he can walk through them | `harmless` (with `up_at_start`) | Our own (030·1, 030·2). Suite 40 |
-| `stage.room_width` | A room wider than the screen: the camera follows Nib sideways and stops at both ends | `room_width` (0 = one screen) | Our own (030·1–5). Cards: one per part of 1296 pt (spec `views.parts`) |
-| `control_rule` (thrust on a sign) | The jet pack is given or taken away while he plays | `fire_thrust` (−1 = unchanged, 0 = off, 1 = on) | Our own (030·4, 030·5) |
-| `beat` (quicker) | The clock changes its period when another trap fires | `quick_with`, `quick_period`; bot command `tick +N` = the N-th tick after that | Our own (030·5) |
+| `checkpoint` | A place where the next life starts, for a stage longer than one screen: a small flag that goes up when Nib reaches it. Other traps can follow it (`fire_with`, `armed_by`); after every later death it fires again at once, so the second half starts from its own beginning. The pause menu's Restart forgets it; it is never saved. `fake`: a flag that goes up in the same way and keeps nothing (its followers still fire) A stage may have several: the last one reached counts. `part_left`: a new part of a long room begins there; the screen glides to it and shows nothing of the old part, the HUD lights the next mark | `trigger_rect`, `feet`, `fake`, `part_left` | Our own (Level 030). Suite 40 |
+| `moving_exit` (runs away) | A door that looks like every other and is never the exit: it hops from stop to stop and is gone after the last one | `runs_away` | Our own (Level 030, parts 1–4). Suite 40 |
+| `beat` (waits) | The clock of a later part stands still until a trap fires | `start_with` | Our own (Level 030, part 5). Suite 40 |
+| `hidden_spikes` (harmless) | Teeth that look like all the others and do nothing: he can walk through them | `harmless` (with `up_at_start`) | Our own (Level 030, parts 1 and 2). Suite 40 |
+| `stage.room_width` | A room wider than the screen: the camera follows Nib sideways and stops at both ends | `room_width` (0 = one screen) | Our own (Level 030). Cards: one per part of 1296 pt (spec `views.parts`) |
+| `control_rule` (thrust on a sign) | The jet pack is given or taken away while he plays | `fire_thrust` (−1 = unchanged, 0 = off, 1 = on) | Our own (Level 030, parts 4 and 5) |
+| `beat` (quicker) | The clock changes its period when another trap fires | `quick_with`, `quick_period`; bot command `tick +N` = the N-th tick after that | Our own (Level 030, part 5) |
 
 Looks (no gameplay): `moving_block.cannon` ±1 = the cannon of reference L23, facing right / left (with `solid = false`); `hidden_platform.line_look` = drawn exactly like a real dashed one-way line (suite 35 compares the two).
 

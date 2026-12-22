@@ -1,5 +1,5 @@
 extends TestSuite
-## Level 030 "The Way Back" (our own design, five wide stages) and the engine parts made for it: a room wider than the screen
+## Level 030 "The Way Back" (our own design, one long stage in five parts) and the engine parts made for it: a room wider than the screen
 ## (Stage.room_width), the checkpoint, the jet pack that a rule turns on and off (ControlRule.fire_thrust) and the clock that gets
 ## quicker (Beat.quick_with), teeth that do nothing (HiddenSpikes.harmless) and a flag that keeps nothing (Checkpoint.fake).
 
@@ -197,24 +197,104 @@ func test_a_rolling_saw_goes_on_to_the_end_of_a_wide_room() -> void:
 	near(saw.pos.x, 2000.0, 1.0, "and stops where it was told to")
 
 
-func test_030_second_half_starts_at_the_flag_in_its_own_state() -> void:
-	var s := await add_stage("res://scenes/stages/l030/s05.tscn")
-	var cp := s.get_node("Turn") as Checkpoint
+func _part_flag(n: String, x: float) -> Checkpoint:
+	var c := Checkpoint.new()
+	c.name = n
+	c.trigger_rect = Rect2(x + 100, 440, 40, 136)
+	c.feet = Vector2(x + 168, 576)
+	c.part_left = x
+	return c
+
+
+func test_a_long_room_in_parts_keeps_the_last_flag_and_shows_only_that_part() -> void:
+	var s := await _stage([_part_flag("F2", 1296.0), _part_flag("F3", 2160.0)])
+	var seen: Array[int] = []
+	s.part_changed.connect(func(p: int) -> void: seen.append(p))
+	eq([s.parts(), s.part()], [3, 1], "two flags make three parts")
+	s.player.global_position.x = 1410.0
+	await until(func() -> bool: return s.part() == 2, 30)
+	var x0 := s.camera.position.x
+	await frames(4)
+	check(s.camera.position.x > x0 and s.camera.position.x < 1296.0 + 648.0, "the screen glides to the new part, it does not jump")
+	await frames(40)
+	near(s.camera.position.x, 1296.0 + 648.0, 0.5, "and then shows nothing of the old one")
+	s.player.global_position.x = 2280.0
+	await until(func() -> bool: return s.part() == 3, 30)
+	eq(seen, [2, 3], "the marks are told")
+	await _die(s)
+	near(s.player.global_position.x, 2328.0, 0.5, "the last flag counts")
+	near(s.camera.position.x, 2160.0 + 648.0, 0.5, "a new life starts with the picture in its place")
+	s.restart()
+	await frames(3)
+	eq(s.part(), 1, "a Restart starts with the first part")
+	near(s.camera.position.x, 648.0, 0.5, "seen from its left end")
+	s.start_from(s.get_node("F2"))
+	near(s.player.global_position.x, 1464.0, 0.5, "a route may start at a flag")
+	eq(s.part(), 2, "in its part")
+
+
+func test_a_door_that_runs_away_is_never_the_exit() -> void:
+	var d := MovingExit.new()
+	d.name = "Door"
+	d.anchors = [Vector2(600, 576), Vector2(1200, 576)]
+	d.triggers = [Rect2(700, 440, 40, 136)] as Array[Rect2]
+	d.hop_time = 0.3
+	d.runs_away = true
+	var s := await _stage([d])
+	var out := [false]
+	s.cleared.connect(func(_s: Stage) -> void: out[0] = true)
+	s.player.global_position.x = 600.0
+	await frames(20)
+	check(not out[0] and d.door.visible, "he stands in it and nothing happens")
+	s.player.global_position.x = 720.0
+	await frames(40)
+	check(not d.door.visible and not d.door.enabled, "after its last hop it is gone")
+	await _die(s)
+	check(d.door.visible and not d.door.enabled, "a new life: there again, still no exit")
+
+
+func test_a_clock_can_wait_for_its_part() -> void:
+	var c := Beat.new()
+	c.name = "Clock"
+	c.start_with = NodePath("../Turn")
+	var cp := _flag()
+	await _stage([c, cp])
+	await frames(120)
+	eq(c.count, 0, "it stands still")
+	cp.fire(null)
+	await frames(100)
+	eq(c.count, 1, "and starts with the flag")
+
+
+func test_030_marks_count_the_parts() -> void:
+	var s := await add_stage("res://scenes/stages/l030/s01.tscn")
+	eq([s.parts(), s.part()], [5, 1], "five parts, five marks")
+	for n in ["Door_1", "Door_2", "Door_3", "Door_4"]:
+		check((s.get_node(n) as MovingExit).runs_away, "%s is not the exit" % n)
+	check(not (s.get_node("Door_5") as MovingExit).runs_away, "the last one is")
+
+
+func test_030_second_half_of_the_last_part_starts_at_its_flag() -> void:
+	const X := 10368.0
+	var s := await add_stage("res://scenes/stages/l030/s01.tscn")
+	var cp := s.get_node("Turn_5") as Checkpoint
+	s.start_from(s.get_node("F5"))
 	await frames(60)
-	near((s.get_node("Door") as MovingExit).door.position.x, 3324.0, 0.5, "on the way there the door stands at the far end")
-	s.player.global_position = Vector2(3200, 576)
+	eq(s.player.thrust_accel, 0.0, "the smoke of part 4 is gone")
+	near((s.get_node("Door_5") as MovingExit).door.position.x, X + 3324.0, 0.5, "on the way there the door stands at the far end")
+	s.player.global_position = Vector2(X + 3200, 576)
 	await until(func() -> bool: return cp.reached, 60)
 	await frames(120)
 	await _die(s)
-	near(s.player.global_position.x, 3240.0, 0.5, "he is back at the flag")
+	near(s.player.global_position.x, X + 3240.0, 0.5, "he is back at the flag")
 	check(s.player.thrust_accel > 0.0, "with his jet pack")
 	await frames(120)
-	check(not (s.get_node("Floor") as MovingBlock).body.visible, "the floor of the third room is gone")
-	near((s.get_node("Door") as MovingExit).door.position.x, 96.0, 0.5, "the door is at the start")
-	for n in ["Gun", "Marchers"]:
+	check(not (s.get_node("Floor_5") as MovingBlock).body.visible, "the floor of the third room is gone")
+	near((s.get_node("Door_5") as MovingExit).door.position.x, X + 96.0, 0.5, "the door is at the start of the part")
+	for n in ["Gun_5", "Marchers_5"]:
 		eq((s.get_node(n) as TrapBase).state, TrapBase.State.BEFORE, "%s belongs to the way there" % n)
 		check((s.get_node(n) as TrapBase).cancelled, "%s cannot go off any more" % n)
 	s.restart()
 	await frames(3)
-	near(s.player.global_position.x, 168.0, 0.5, "Restart: the whole stage again")
+	near(s.player.global_position.x, 120.0, 0.5, "Restart: the whole stage again")
 	eq(s.player.thrust_accel, 0.0, "without the jet pack")

@@ -49,9 +49,12 @@ func _wait_control(s: Stage) -> bool:
 	return await until(func() -> bool: return s.player.is_active() and s.player.input_enabled and not s.player.has_running_sequence(), 180) >= 0
 
 
-## Per-test frame budget that grows with the stage count: `clears` stage clears (≈ 30 s each).
+## Per-test frame budget that grows with the stages: `clears` stage clears (≈ 30 s each, or as long as a long stage may take).
 func _budget(clears: int) -> void:
-	runner.timeout_frames = 60 * 30 * clears * _stages_with_solution().size() + 60 * 60
+	var secs := 0.0
+	for sd in _stages_with_solution():
+		secs += maxf(30.0, sd.par_time_s * 1.25)
+	runner.timeout_frames = int(60 * clears * secs) + 60 * 60
 
 
 func test_solution_scripts_parse() -> void:
@@ -162,8 +165,20 @@ func test_spec_wrong_routes_die() -> void:
 			bot.release_all()
 			s.restart()
 			await _wait_control(s)
-			var r := await SolutionBot.new(get_tree(), s).run(sd.solution)
-			check(r.ok, "%s: solution clears after '%s' (full reset)" % [sd.id, w.label], r)
+			# a route of a later part of a long stage starts at a flag ("from NAME"): so does the way on from there
+			var flag := String(w.route[0]).get_slice(" ", 1) if String(w.route[0]).begins_with("from ") else ""
+			var rest := sd.solution
+			if flag != "":
+				rest = rest.slice(rest.find("flag " + flag))
+				rest[0] = "from " + flag
+			var p := _part_of(sd, sd.solution.size() - rest.size() + 1)
+			if p.y < sd.solution.size() - 1:
+				rest = _stopping(sd.solution.slice(p.x, p.y + 1))
+				if flag != "":
+					rest[0] = "from " + flag
+			var again := SolutionBot.new(get_tree(), s)
+			var r := await again.run(rest)
+			check(r.ok or (p.y < sd.solution.size() - 1 and r.failed_at < 0 and again.deaths == 0), "%s: solution clears after '%s' (full reset)" % [sd.id, w.label], r)
 	metric("spec_wrong_routes", n)
 
 
@@ -184,35 +199,45 @@ func _takeoff_speed(sd: StageDef, i: int, run_speed: float) -> float:
 	return minf(run_speed, v) if v > 0.0 else run_speed
 
 
-## A stage with a checkpoint (Level 030) is two halves for a player: a take-off on the way to the flag is good when he gets there, one
-## after it is tried from the flag. Returns the command that reaches the flag (-1 = no checkpoint).
-func _flag_command(sd: StageDef) -> int:
-	var pair := await _fresh(sd)
-	var cps := (pair[0] as Stage).traps().filter(func(t: TrapBase) -> bool: return t is Checkpoint and not (t as Checkpoint).fake)
-	if cps.is_empty():
-		return -1
-	var bot: SolutionBot = pair[1]
-	var at := [-1]
-	(cps[0] as Checkpoint).triggered.connect(func(_t: TrapBase) -> void: at[0] = bot.at)
-	await bot.run(sd.solution)
-	return at[0]
+## A stage with flags (Level 030) is played in parts: a take-off is good when he gets to the next flag from the last one, so every part is
+## tried from its own flag. Returns the first command of the part command i is in, and the command that waits for the next flag (or the end).
+func _part_of(sd: StageDef, i: int) -> Vector2i:
+	var from := 0
+	for k in sd.solution.size():
+		if not sd.solution[k].begins_with("flag "):
+			continue
+		if k >= i:
+			return Vector2i(from, k)
+		from = k
+	return Vector2i(from, sd.solution.size() - 1)
 
 
-## Plays the solution with command i moved by dx: all of it, or only the half of the stage that command is in.
-func _try(sd: StageDef, i: int, dx: float, flag: int) -> bool:
-	var pair := await _fresh(sd)
-	var s: Stage = pair[0]
-	var bot: SolutionBot = pair[1]
-	if flag < 0:
-		return (await bot.run(sd.solution, {i: dx})).ok
-	var cp: Checkpoint = s.traps().filter(func(t: TrapBase) -> bool: return t is Checkpoint and not (t as Checkpoint).fake)[0]
-	if i <= flag:
-		await bot.run(sd.solution.slice(0, flag + 1), {i: dx})
-		return cp.reached and bot.deaths == 0
-	cp.reached = true
-	s.reset_stage()
-	s.player.reset_to(s.start_point())
-	return (await bot.run(sd.solution.slice(flag + 1), {i - flag - 1: dx})).ok
+## --share=K/N: this process takes only every N-th take-off, from the K-th on (0-based). Level 030 is one stage of 106 s, so
+## tools/qa_scope.py splits its sweep between processes; together they try every take-off.
+func _share() -> Vector2i:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--share="):
+			var p := a.trim_prefix("--share=").split("/")
+			return Vector2i(int(p[0]), int(p[1]))
+	return Vector2i(0, 1)
+
+
+## A part that ends at a flag: he stands still there, or he would run on into the next part.
+func _stopping(lines: PackedStringArray) -> PackedStringArray:
+	if lines[-1].begins_with("flag "):
+		lines.append("dir 0")
+	return lines
+
+
+## Plays the solution with command i moved by dx, or only the part of the stage that command is in.
+func _try(sd: StageDef, i: int, dx: float) -> bool:
+	var bot: SolutionBot = (await _fresh(sd))[1]
+	var p := _part_of(sd, i)
+	var lines := _stopping(sd.solution.slice(p.x, p.y + 1))
+	if p.x > 0:
+		lines[0] = "from " + lines[0].get_slice(" ", 1)
+	var r := await bot.run(lines, {i - p.x: dx})
+	return r.ok or (p.y < sd.solution.size() - 1 and r.failed_at < 0 and bot.deaths == 0)
 
 
 func test_timing_windows_and_difficulty_estimate() -> void:
@@ -221,24 +246,28 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 		metric("timing_windows", "skipped in --realtime (measured in the fixed-step run)")
 		skip("deterministic only in fixed step; measured in the fixed-step run")
 		return
+	var share := _share()
 	_budget(200)   # tries every take-off: many runs per stage (027·4: 9 take-offs on a 23 s route)
 	for sd in _stages_with_solution():
 		# R3 stages run on P-S2: windows in frames use the stage's own run speed
 		var run_speed: float = ((await _fresh(sd))[0] as Stage).player.tuning.run_speed
 		var cmds := SolutionBot.parse(sd.solution)
 		var narrowest := 9999
-		var flag := await _flag_command(sd)
+		var nth := -1
 		for i in cmds.size() - 1:
 			# R3 solutions keep running through a take-off with "to X | dir r | hop"
 			var through: bool = i + 2 < cmds.size() and cmds[i + 1].op == "dir" and cmds[i + 2].op in ["hop", "jump"]
 			if cmds[i].op != "to" or not (cmds[i + 1].op in ["hop", "jump"] or through):
+				continue
+			nth += 1
+			if nth % share.y != share.x:
 				continue
 			var lo := 0.0
 			var hi := 0.0
 			for dir in [-1, 1]:
 				var d := WINDOW_STEP
 				while d <= WINDOW_SPAN:
-					if not await _try(sd, i, d * dir, flag):
+					if not await _try(sd, i, d * dir):
 						break
 					if dir < 0:
 						lo = d
@@ -384,7 +413,7 @@ func test_soak_solutions_repeat_without_growth() -> void:
 		check(false, "no solutions to soak")
 		return
 	# Up to ~30 s of play per stage clear (the finale with its tide wait is ~17 s).
-	runner.timeout_frames = 60 * 30 * sds.size() * 4 + 60 * 60
+	_budget(4)
 	var nodes0 := 0
 	var objs: Array[int] = []
 	for rep in 4:

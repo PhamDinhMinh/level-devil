@@ -24,6 +24,8 @@ extends RefCounted
 ##   tick [N]      wait for the stage's Beat (Batch 06, reference L27): until its N-th tick of this life, or the next one; the
 ##                 held direction stays. A player hears the rhythm too, so a script does not count frames from the start
 ##                 tick +N (Level 030): the N-th tick since the clock got quicker (Beat.quick_with)
+##   flag NAME     go on until that flag (Checkpoint node of a long stage, Level 030) is reached; the held direction stays
+##   from NAME     only as the first line: start the life at that flag, as after a death there (routes of a later part)
 ##   clear [M]     wait until the stage reports cleared (max M frames, default 300)
 ##
 ## `to` and `dir` describe where Nib should move. Under a ControlRule that reverses X (L005) the
@@ -91,6 +93,9 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 			"hop", "grounded", "clear", "tick":
 				if c.args.size() > 1 or (c.args.size() == 1 and not String(c.args[0]).is_valid_int()):
 					errors.append("'%s' takes an optional frame count" % c.op)
+			"flag", "from":
+				if c.args.size() != 1:
+					errors.append("'%s' needs the name of a flag" % c.op)
 			"launched":
 				pass
 			_:
@@ -320,6 +325,14 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 				if bt and c.args.size() > 0 and String(c.args[0]).begins_with("+"):
 					goal += bt.quick_from()
 				ok = bt != null and await _wait_until(func() -> bool: return bt.count >= goal, MAX_TO_FRAMES)
+			"flag":
+				var flag := stage.get_node_or_null(NodePath(String(c.args[0]))) as Checkpoint
+				ok = flag != null and await _wait_until(func() -> bool: return flag.reached, MAX_TO_FRAMES)
+			"from":
+				var home := stage.get_node_or_null(NodePath(String(c.args[0]))) as Checkpoint
+				ok = home != null
+				if home:
+					stage.start_from(home)
 			"clear":
 				ok = await _wait_until(func() -> bool: return cleared, int(c.args[0]) if c.args.size() > 0 else 300)
 		if cleared:

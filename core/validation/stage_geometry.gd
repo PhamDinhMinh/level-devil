@@ -83,7 +83,7 @@ func _walk(n: Node, origin: Vector2) -> void:
 					floor_only.append(fr)
 			for k in range(1, stops.size()):
 				carries.append([Rect2(stops[k - 1].position + o, stops[k - 1].size), Rect2(stops[k].position + o, stops[k].size)])
-			if t is MovingExit:
+			if t is MovingExit and not (t as MovingExit).runs_away:
 				var me := t as MovingExit
 				var last := me.anchors.size() - 1
 				# 010·3: a last hop that stays open (hop_open) can be caught as it starts.

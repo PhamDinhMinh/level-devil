@@ -166,6 +166,10 @@ BOT = "19_gameplay_bot"
 SPLIT = {"test_timing_windows_and_difficulty_estimate": 10, "test_spec_wrong_routes_die": 3, "test_soak_solutions_repeat_without_growth": 2}
 
 
+# Level 030 is one stage of 106 s: its own sweep is split again, by take-offs (suite 19 _share).
+LONG = {"test_timing_windows_and_difficulty_estimate": 5}
+
+
 def planned_tests():
     """Every suite.test_name in tests/suites, in file order."""
     d = os.path.join(ROOT, "tests", "suites")
@@ -185,8 +189,14 @@ def shards(levels):
     out = []
     for test, n in SPLIT.items():
         assert test in bot, test
+        if test in LONG and 30 in levels:
+            out += [("%s_030_%d" % (test[5:12], k), ["--suite=" + BOT, "--test=" + test, "--level=030", "--share=%d/%d" % (k, LONG[test])])
+                    for k in range(LONG[test])]
+            pool = [x for x in levels if x != 30]
+        else:
+            pool = levels
         for k in range(n):
-            part = levels[k::n]
+            part = pool[k::n]
             if part:
                 out.append(("%s_%d" % (test[5:12], k), ["--suite=" + BOT, "--test=" + test, "--level=" + ",".join(map(str, part))]))
     out += [("bot_" + t[5:25], ["--suite=" + BOT, "--test=" + t]) for t in bot if t not in SPLIT]

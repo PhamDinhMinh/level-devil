@@ -1,7 +1,8 @@
 # Level 030 · The Way Back (D7). Phase 4.5 Batch 06 — DRAFT (pre Design Gate): not approved, not in production.
-# Our own design (owner, 2026-12-22): five long stages full of things that are not what they look like, harder than anything before them. No layout is
-# taken from a reference level; the pieces are those of Level 021–029 and three new lies: teeth that do nothing, a flag that keeps nothing, a step that
-# is not there. Every stage is wider than the screen (Stage.room_width), the camera goes with him; only 030·5 has a real checkpoint.
+# Our own design (owner, 2026-12-22): ONE long stage in five parts, full of things that are not what they look like, harder than anything before it. No
+# layout is taken from a reference level; the pieces are those of Level 021–029 and three new lies: teeth that do nothing, a flag that keeps nothing, a
+# step that is not there. The parts are written below one by one, each in its own coordinates (S1 … S5); join() puts them behind each other. At the end
+# of a part the door runs away and the wall behind it opens; right after the wall stands a real flag (Stage.parts), and the wall shuts again.
 # Helpers injected by build_batch01.py: ground, walls, ref_props, spikes_up, spikes_down, v, r, Path, Sn, saw.
 
 LEVEL = {
@@ -75,7 +76,7 @@ B_GUN = B_CANNON + ["to 1690", "dir 0", "wait 25"] + jump(1662, "l") + ["dir 0",
 B_CLOCK = ["to 990", "dir 0", "tick +19", "wait 40"] + HOP_L + sum([["to %d" % x, "dir 0", "wait %d" % n] + HOP_L for x, n in ((846, 16), (702, 20), (558, 20))], [])
 B_STEP = jump(320, "l")
 B_LAST = ["to 170", "dir 0", "wait 60"] + jump(258, "r") + ["dir r"]
-SOLUTION = OUTWARD + B_FLY + B_GUN + B_CLOCK + B_STEP + B_LAST + ["clear 200"]
+SOLUTION = OUTWARD + ["flag Turn"] + B_FLY + B_GUN + B_CLOCK + B_STEP + B_LAST + ["clear 200"]
 
 def teeth_row(name, x, n, **kw):
     """n teeth of 12 pt standing on the floor from the start of the life. All rows look the same; harmless=True does nothing."""
@@ -108,7 +109,6 @@ S1 = {
     "solids": [r(0, 0, 48, 720), r(2544, 0, 48, 720), r(48, F, 288, 144), r(480, F, 648, 144), r(1224, F, 888, 144), r(2208, F, 336, 144),
                r(1800, 0, 96, 384), r(1896, 0, 96, 336), r(1992, 0, 552, 384)],
     "nodes": [
-        rule("Base", apply_base=True),
         trap("Bridge", "hidden_platform", {"platform_rect": r(336, F, 72, 24), "reveal": 0}),
         trap("Lid", "fake_floor", {"tile_rect": r(408, F, 72, 144), "reveal_after_first": False}),
         teeth_row("Paper", 600, 2, harmless=True),
@@ -120,23 +120,24 @@ S1 = {
         *lying_door("Door1", 1668),
         trap("Slab", "falling_block", {"block_rect": r(1896, 336, 96, 48), "land_y": F, "trigger_rect": r(1900, 384, 24, 192), "shake_time": 0.0, "stone": False,
                                        "fall_gravity": 2600.0}),
-        trap("Door", "moving_exit", {"anchors": [v(2460, F), v(1848, F)], "triggers": [r(2340, 440, 40, 136)], "hop_time": 1.1, "arc_height": 130.0}),
+        trap("Door", "moving_exit", {"anchors": [v(2460, F), v(1848, F), v(3300, F)], "triggers": [r(2340, 440, 40, 136), r(1896, 430, 72, 98)], "hop_time": 1.1,
+                                     "hop_times": [1.1, 2.0], "arc_height": 130.0, "zones_in_turn": True, "runs_away": True}),
         drop("Hole", r(2112, F, 96, 144), trigger_rect=r(2216, 440, 24, 136), zone_dir=-1),
         trap("SlabTeeth", "hidden_spikes", {"spikes_pos": v(1896, 516), "count": 4, "pop_time": 0.06, "up_time": 1.3, "reveal_on_fire": True,
                                             "fire_with": Path("../Hole"), "chain_delay": 0.35}),
     ],
 }
-SOL1 = ["to 400", "jump 2", "dir r", "grounded", "to 690"] + jump(885, "r") + jump(1118, "r") + jump(1352, "r") + jump(1616, "r") \
-    + ["to 1925", "dir l", "wait 24", "dir 0", "wait 30"] + jump(1862, "r") + ["to 2350", "dir 0", "wait 20"] + jump(2222, "l") + ["to 2040", "dir 0", "wait 60"] + jump(2025, "l") + ["dir l", "clear 200"]
+SOL1 = ["dir r", "to 400", "jump 2", "dir r", "grounded", "to 690"] + jump(885, "r") + jump(1118, "r") + jump(1352, "r") + jump(1616, "r") \
+    + ["to 1925", "dir l", "wait 24", "dir 0", "wait 30"] + jump(1862, "r") + ["to 2350", "dir 0", "wait 20"] + jump(2222, "l") + ["to 2040", "dir 0", "wait 60"] + jump(2025, "l") + ["dir 0", "wait 20", "to 2095"] + jump(2100, "r") + ["dir r"]
 S1["def"] = {"difficulty": 6, "naive_dies": True, "mechanic": "fake_floor", "solution": SOL1, "par": 20.0, "deaths": (8, 25), "goal": "What looks deadly is safe, and what looks safe is not.", "tags": ["fake", "memory", "bait", "hidden"]}
 S1["name"] = "The Opposite"
 S1["map"] = [
-    ("A1", "a hole he can walk over, and a floor right behind it that is not there", ["Base", "Bridge", "Lid"], "ADDED"),
+    ("A1", "a hole he can walk over, and a floor right behind it that is not there", ["Bridge", "Lid"], "ADDED"),
     ("A2", "teeth that do nothing; whoever jumps them comes down on teeth that do. The next row looks the same and is real", ["Paper", "Landing", "Real"], "ADDED"),
     ("A3", "whoever stops to look at the second hole is bitten", ["Edge"], "ADDED"),
     ("A4", "a flag that keeps nothing and bites, a door that is none", ["Flag", "FlagTeeth", "Door1", "Door1Teeth"], "ADDED"),
     ("A5", "a piece of the ceiling comes down in front of him and is a step afterwards", ["Slab"], "ADDED"),
-    ("A6", "the real door jumps back behind the step, right beside the wrong one; the floor behind him falls, the step grows teeth for a moment", ["Door", "Hole", "SlabTeeth"], "ADDED"),
+    ("A6", "the real door jumps back behind the step, right beside the wrong one; the floor behind him falls, the step grows teeth for a moment; when he is nearly there it leaps over him and is gone", ["Door", "Hole", "SlabTeeth"], "ADDED"),
 ]
 S1["wrong"] = [
     ("jump over the hole", ["to 325", "jump 2", "dir r", "wait 90"], ["Lid"]),
@@ -158,8 +159,7 @@ S2 = {
     "solids": [r(0, 0, 48, 720), r(2544, 0, 48, 720), r(48, F, 512, 144), r(640, F, 480, 144), r(1216, F, 1184, 144), r(2472, F, 72, 144),
                r(1296, 0, 216, 492)],
     "nodes": [
-        rule("Base", apply_base=True),
-        saw("Chaser", v(0, F), 44, behind_terrain=True, trigger_rect=r(196, 440, 20, 136), steps=[
+        saw("Chaser", v(0, F), 44, behind_terrain=True, start_hidden=True, trigger_rect=r(196, 440, 20, 136), steps=[
             {"roll": 1, "speed": 250.0, "until_x": 2124.0, "fall": False}, {"radius": 0.0, "time": 0.12}]),
         pop("First", 432, 2, r(330, 440, 20, 136), up_time=-1.0),
         block("StepUp", r(960, F, 48, 144), start_hidden=True, trigger_rect=r(850, 440, 20, 136), steps=[{"to": v(0, -48), "speed": 700.0}]),
@@ -171,15 +171,15 @@ S2 = {
         block("Wall", r(2160, F, 48, 144), start_hidden=True, trigger_rect=r(2040, 440, 20, 136), steps=[
             {"to": v(0, -143), "speed": 900.0}, {"wait": 1.5, "to": v(0, 0), "speed": 500.0, "hide": True}]),
         trap("Lid", "fake_floor", {"tile_rect": r(2400, F, 72, 144), "reveal_after_first": False}),
-        trap("Door", "moving_exit", {"anchors": [v(2508, F)], "triggers": [], "hop_time": 0.5}),
+        trap("Door", "moving_exit", {"anchors": [v(2508, F), v(3300, F)], "triggers": [r(2408, 380, 60, 150)], "hop_time": 1.2, "arc_height": 130.0, "runs_away": True}),
     ],
 }
 SOL2 = jump(415, "r") + jump(550, "r") + jump(905, "r") + jump(1108, "r") + jump(1620, "r") + jump(1808, "r") + jump(1934, "r") \
-    + ["to 2120", "dir 0", "wait 10", "jump 2", "dir l", "grounded", "dir 0", "wait 45"] + jump(2388, "r") + ["dir r", "clear 200"]
+    + ["to 2120", "dir 0", "wait 10", "jump 2", "dir l", "grounded", "dir 0", "wait 45"] + jump(2388, "r") + ["dir r"]
 S2["def"] = {"difficulty": 7, "naive_dies": True, "mechanic": "saw_blade", "solution": SOL2, "par": 16.0, "deaths": (10, 30), "goal": "Something is behind him the whole way, and there is no time to look at what is in front.", "tags": ["chase", "fake", "memory", "timing"]}
 S2["name"] = "No Time to Look"
 S2["map"] = [
-    ("A1", "a saw comes out of the wall behind him and rolls after him to the far end, a little faster than he runs", ["Base", "Chaser"], "ADDED"),
+    ("A1", "a saw comes out of the wall behind him and rolls after him to the far end, a little faster than he runs", ["Chaser"], "ADDED"),
     ("A2", "teeth and a step come out of the floor in front of him", ["First", "StepUp"], "ADDED"),
     ("A3", "teeth under a low ceiling full of teeth: he cannot jump them, and he does not have to", ["Low", "Paper"], "ADDED"),
     ("A4", "a door in the middle of the run that is none", ["Door1", "Door1Teeth"], "ADDED"),
@@ -211,7 +211,6 @@ S3 = {
     "solids": [r(0, 0, 48, 720), r(2544, 0, 48, 720), r(48, F, 432, 144), r(560, F, 96, 24), r(1072, F, 96, 24), r(1248, F, 96, 24), r(1424, F, 96, 24),
                r(1776, F, 768, 144), r(2184, 528, 96, 48)],
     "nodes": [
-        rule("Base", apply_base=True),
         ledge("Gone", 736, trigger_rect=r(736, 566, 96, 12), action=1, wobble_time=0.3, blink_count=0, zone_require="grounded"),
         trap("Air", "fake_floor", {"tile_rect": r(912, F, 96, 24), "reveal_after_first": False}),
         trap("Net", "hidden_platform", {"platform_rect": r(894, 624, 132, 24), "reveal": 1, "trigger_rect": r(894, 614, 132, 12), "action": 1, "wobble_time": 0.55, "blink_count": 0,
@@ -220,19 +219,20 @@ S3 = {
         ledge("Dodger", 1600, trigger_rect=r(1524, 440, 40, 130), action=2, move_offset=v(20, 0), move_time=0.12, zone_require="airborne"),
         block("Cannon", r(2208, 480, 48, 48), solid=False, cannon=-1),
         trap("Gun", "shells", {"origins": [v(2232, 504)] * 4, "delays": [0.1 + 1.3 * k for k in range(4)], "loop_time": 5.2, "dir": v(-1, 0), "look": 1, "size": v(34, 48),
-                               "speed": 430.0, "behind_terrain": True, "blast": v(116, 110), "fire_with": Path("../Swap")}),
+                               "speed": 430.0, "behind_terrain": True, "blast": v(116, 110), "fire_with": Path("../Swap"), "stop_with": Path("../@F4")}),
         trap("Flag", "checkpoint", {"trigger_rect": r(1884, 544, 24, 32), "feet": v(1896, F), "fake": True}),
         rule("Back", fire_with=Path("../Flag"), fire_reverse=1),
-        trap("Door", "moving_exit", {"anchors": [v(2460, F), v(1812, F)], "triggers": [r(2350, 440, 40, 136)], "hop_time": 1.2, "arc_height": 330.0}),
+        trap("Door", "moving_exit", {"anchors": [v(2460, F), v(1812, F), v(3300, F)], "triggers": [r(2350, 440, 40, 136), r(1890, 440, 60, 136)], "hop_time": 1.2,
+                                     "hop_times": [1.2, 2.0], "arc_height": 330.0, "hop_arcs": [330.0, 150.0], "zones_in_turn": True, "runs_away": True}),
         pop("Late", 1976, 2, None, fire_with=Path("../Door"), chain_delay=0.4, up_time=-1.0),
         rule("Again", fire_with=Path("../Door"), fire_reverse=2),
     ],
 }
-SOL3 = """to 470|jump 2|dir r|grounded|to 646|jump 2|dir r|grounded|to 815|jump 2|dir r|grounded|to 1000|jump 2|dir r|grounded|to 1090|dir 0|wait 42|to 1158|jump 2|dir r|grounded|dir 0|wait 48|to 1334|jump 2|dir r|grounded|dir 0|wait 18|to 1516|jump 2|dir r|grounded|dir 0|wait 12|to 1700|jump 2|dir r|grounded|dir 0|to 2130|dir 0|wait 66|to 2156|jump 2|dir r|grounded|to 2300|dir 0|to 2362|dir 0|wait 60|to 2308|jump 2|dir l|grounded|to 2120|dir 0|wait 18|to 2056|jump 2|dir l|grounded|to 1830|dir 0|dir l|to 1825|dir 0|clear 200""".split("|")
+SOL3 = """to 470|jump 2|dir r|grounded|to 646|jump 2|dir r|grounded|to 815|jump 2|dir r|grounded|to 1000|jump 2|dir r|grounded|to 1090|dir 0|wait 42|to 1158|jump 2|dir r|grounded|dir 0|wait 48|to 1334|jump 2|dir r|grounded|dir 0|wait 18|to 1516|jump 2|dir r|grounded|dir 0|wait 12|to 1700|jump 2|dir r|grounded|dir 0|to 2130|dir 0|wait 66|to 2156|jump 2|dir r|grounded|to 2300|dir 0|to 2362|dir 0|wait 60|to 2308|jump 2|dir l|grounded|to 2120|dir 0|wait 18|to 2056|jump 2|dir l|grounded|to 1930|dir 0|wait 30|to 1962|jump 2|dir r|grounded|dir 0|wait 20|to 2156|jump 2|dir r|grounded|dir r""".split("|")
 S3["def"] = {"difficulty": 7, "naive_dies": True, "mechanic": "control_rule", "solution": SOL3, "par": 18.0, "deaths": (10, 35), "goal": "The floor cannot be trusted, and half-way neither can his own hands.", "tags": ["controls", "fake", "timing", "memory"]}
 S3["name"] = "Wrong Way Round"
 S3["map"] = [
-    ("A1", "a ledge that goes as soon as he stands on it", ["Base", "Gone"], "ADDED"),
+    ("A1", "a ledge that goes as soon as he stands on it", ["Gone"], "ADDED"),
     ("A2", "a ledge that is not there; under it something holds him, but not for long", ["Air", "Net"], "ADDED"),
     ("A3", "on the next ledge Left and Right change places, without a word", ["Swap"], "ADDED"),
     ("A4", "bullets at the height of his head: safe while he stands, deadly when he jumps at the wrong moment", ["Cannon", "Gun"], "ADDED"),
@@ -269,7 +269,7 @@ S4 = {
     "spawn": v(168, F), "kill_y": KILL_Y, "props": dict(ref_props(F), room_width=W1),
     "solids": [r(0, 0, 48, 720), r(2544, 0, 48, 720), r(48, F, 288, 144), r(1344, F, 240, 144), r(1680, F, 144, 144), r(2352, F, 192, 144), r(48, 0, 2496, 96)],
     "nodes": [
-        rule("Jet", apply_base=True, **JET),
+        rule("Jet", fire_with=Path("../Start"), fire_reverse=1, fire_thrust=1, **JET),
         *gate("G1", 552, 230, 150, 160),
         *gate("G2", 840, 400, 150, -190),
         *gate("G3", 1128, 260, 150, 0),
@@ -278,11 +278,12 @@ S4 = {
         pop("Island", 1476, 2, None, fire_with=Path("../Flag"), chain_delay=0.25),
         rule("On", trigger_rect=r(1760, 96, 40, 480), fire_thrust=1, **JET),
         *gate("G4", 2040, 240, 240, (70, -60), speed=130.0),
-        saw("Saw", v(2220, 170), 40, start_hidden=False, patrol_a=v(2220, 170), patrol_b=v(2220, 690), patrol_dir=1, patrol_speed=260.0),
-        trap("Door", "moving_exit", {"anchors": [v(2496, F), v(1728, F)], "triggers": [r(2380, 300, 40, 276)], "hop_time": 1.4, "arc_height": -200.0}),
+        saw("Saw", v(2220, 170), 40, start_hidden=False, patrol_a=v(2220, 170), patrol_b=v(2220, 690), patrol_dir=1, patrol_speed=260.0, patrol_on_fire=True, fire_with=Path("../Start")),
+        trap("Door", "moving_exit", {"anchors": [v(2496, F), v(1728, F), v(1728, F)], "triggers": [r(2380, 300, 40, 276), r(1740, 690, 12, 12)], "hop_time": 1.4, "arc_height": -200.0, "runs_away": True}),
+        pop("DoorTeeth", 1692, 3, r(1690, 500, 76, 76), armed_by=Path("../Door"), up_time=-1.0, pop_time=0.03),
     ],
 }
-SOL4 = """to 300|fly 420 330|fly 560 480|fly 700 480|fly 860 300|fly 1000 350|fly 1160 350|fly 1300 420|dir r|grounded|to 1458|jump 2|dir r|grounded|to 1574|jump 2|dir r|grounded|to 1735|dir 0|wait 200|to 1790|fly 1950 390|fly 2130 390|fly 2330 420|dir r|grounded|to 2410|dir 0|wait 100|dir l|to 2370|fly 2150 390|fly 2000 390|fly 1850 450|dir l|clear 300""".split("|")
+SOL4 = """to 300|fly 420 330|fly 560 480|fly 700 480|fly 860 300|fly 1000 350|fly 1160 350|fly 1300 420|dir r|grounded|to 1458|jump 2|dir r|grounded|to 1574|jump 2|dir r|grounded|to 1735|dir 0|wait 200|to 1790|fly 1950 390|fly 2130 390|fly 2330 420|dir r|grounded|to 2410|dir 0|wait 70|dir r""".split("|")
 S4["def"] = {"difficulty": 7, "naive_dies": True, "mechanic": "control_rule", "solution": SOL4, "par": 30.0, "deaths": (10, 35), "goal": "He can fly, but every opening knows that he is coming.", "tags": ["controls", "timing", "memory", "fake"]}
 S4["name"] = "Smoke"
 S4["map"] = [
@@ -292,14 +293,14 @@ S4["map"] = [
     ("A3", "a flag that keeps nothing and takes the smoke away; teeth right behind it", ["Flag", "Out", "Island"], "ADDED"),
     ("A4", "the smoke comes back over the next hole; the opening there closes to a slit", ["On", "G4Up", "G4Low", "G4UpTeeth", "G4LowTeeth"], "ADDED"),
     ("A5", "a saw goes up and down behind the slit", ["Saw"], "ADDED"),
-    ("A6", "the door sinks and comes up on the other side of all that", ["Door"], "ADDED"),
+    ("A6", "the door sinks and comes up on the other side of all that, as he has learned by now; whoever flies back to it is bitten: this time the way out is the wall, which opens a moment later", ["Door", "DoorTeeth"], "ADDED"),
 ]
 S4["wrong"] = [
     ("fly straight at the first opening", ["to 300", "fly 420 330", "fly 700 432", "wait 90"], ["G1Up"]),
     ("stay at the height that worked", SOL4[:4] + ["fly 1000 356", "wait 90"], ["G2Up"]),
     ("run on past the flag", SOL4[:10] + ["dir r", "wait 60"], ["Island"]),
     ("fly on without looking at the saw", SOL4[:SOL4.index("to 1735")] + ["to 1735", "dir 0", "wait 10"] + SOL4[SOL4.index("to 1790"):SOL4.index("to 2410")] + ["wait 5"], ["G4Up"]),
-    ("walk after the door", SOL4[:SOL4.index("to 2410")] + ["to 2410", "dir l", "wait 150"], ["Door"]),
+    ("fly back after the door", SOL4[:-3] + ["dir 0", "wait 100", "dir l", "to 2370", "fly 2150 390", "fly 2000 390", "fly 1850 450", "dir l", "wait 120"], ["Door", "DoorTeeth"]),
 ]
 S4["why"] = "Flying was the easy way out of a trap. Here everything moves because he flies."
 
@@ -309,10 +310,10 @@ STAGE5 = {
     "solids": [r(0, 0, 48, 720), r(3408, 0, 48, 720), r(48, F, 1512, 144), r(1632, F, 432, 144), r(2112, F, 144, 144), r(3120, F, 288, 144),
                r(1104, 528, 48, 48), r(2112, 528, 96, 48), r(2208, 0, 1200, 96)],
     "nodes": [
-        rule("Base", apply_base=True),
+        rule("Calm", fire_with=Path("../Start"), fire_reverse=1, fire_thrust=0),
         trap("Turn", "checkpoint", {"trigger_rect": r(3180, 440, 40, 136), "feet": v(3240, F)}),
         # the first room: a clock
-        trap("Clock", "beat", {"first": 1.28, "period": 1.2, "quick_with": Path("../Turn"), "quick_period": 0.9}),
+        trap("Clock", "beat", {"start_with": Path("../Start"), "first": 1.28, "period": 1.2, "quick_with": Path("../Turn"), "quick_period": 0.9}),
         teeth("TeethA", 384, 0), teeth("TeethB", 528, 1), teeth("TeethC", 672, 0), teeth("TeethD", 816, 1),
         # the second room: a cannon
         block("Cannon", r(2064, 528, 48, 48), solid=False, cannon=-1, steps=[{"to": v(0, -48), "speed": 300.0}], **turn()),
@@ -348,7 +349,7 @@ STAGE5 = {
             "tags": ["combination", "memory", "bait", "timing", "controls"]},
     "name": "There and Back",
     "map": [
-        ("A1", "one room of almost three screens, seen by a camera that goes with him; a flag where he turns round is the only place that is kept", ["@stage.room_width", "Base", "Turn"], "ADDED"),
+        ("A1", "one room of almost three screens, seen by a camera that goes with him; a flag where he turns round is the only place that is kept", ["@stage.room_width", "Calm", "Turn"], "ADDED"),
         ("A2", "first room: four fields of teeth change places with a clock", ["Clock", "TeethA", "TeethB", "TeethC", "TeethD"], "ADDED"),
         ("A3", "second room: a cannon shoots along the floor; on the way there he meets the bullets and jumps them at a run", ["Cannon", "Gun"], "ADDED"),
         ("A4", "third room: small spikes run at him, the last two faster than the others", ["Marchers", "March1", "March2", "March3"], "ADDED"),
@@ -367,14 +368,14 @@ STAGE5 = {
         ("run into the bullets", O_STEP + O_CLOCK + jump(1066, "r") + ["dir r", "wait 200"], ["Gun"]),
         ("jump the first spike and run on", O_STEP + O_CLOCK + O_GUN + jump(2570, "r") + ["dir r", "wait 100"], ["March2"]),
         ("take the last spikes for one more", O_STEP + O_CLOCK + O_GUN + jump(2570, "r") + jump(2705, "r") + ["dir r", "wait 100"], ["March3"]),
-        ("walk after the door", OUTWARD + ["dir l", "wait 200"], ["Floor"]),
-        ("fly off at once", OUTWARD + ["wait 20"] + B_FLY[1:], ["SawLow"]),
-        ("squeeze through under the pillar", OUTWARD + B_FLY[:2] + ["fly 2900 570", "fly 2700 560", "wait 60"], ["Column"]),
-        ("jump the bullets as before", OUTWARD + B_FLY + B_CANNON + ["to 1690", "dir 0", "wait 60"] + jump(1662, "l") + ["wait 20"], ["GunBack"]),
-        ("walk where the floor was", OUTWARD + B_FLY + B_CANNON + ["dir l", "wait 200"], ["Bridge"]),
-        ("take the door of the second room", OUTWARD + B_FLY + B_GUN[:B_GUN.index("to 1520")] + ["dir l", "wait 120"], ["Door1"]),
-        ("rest on the step", OUTWARD + B_FLY + B_GUN + B_CLOCK + B_STEP + ["dir 0", "wait 100"], ["StepTeeth"]),
-        ("run back to the door", OUTWARD + B_FLY + B_GUN + B_CLOCK + B_STEP + ["to 170", "dir 0", "wait 60", "dir r", "wait 60"], ["Last"]),
+        ("walk after the door", ["from Turn"] + ["dir l", "wait 200"], ["Floor"]),
+        ("fly off at once", ["from Turn"] + ["wait 20"] + B_FLY[1:], ["SawLow"]),
+        ("squeeze through under the pillar", ["from Turn"] + B_FLY[:2] + ["fly 2900 570", "fly 2700 560", "wait 60"], ["Column"]),
+        ("jump the bullets as before", ["from Turn"] + B_FLY + B_CANNON + ["to 1690", "dir 0", "wait 60"] + jump(1662, "l") + ["wait 20"], ["GunBack"]),
+        ("walk where the floor was", ["from Turn"] + B_FLY + B_CANNON + ["dir l", "wait 200"], ["Bridge"]),
+        ("take the door of the second room", ["from Turn"] + B_FLY + B_GUN[:B_GUN.index("to 1520")] + ["dir l", "wait 120"], ["Door1"]),
+        ("rest on the step", ["from Turn"] + B_FLY + B_GUN + B_CLOCK + B_STEP + ["dir 0", "wait 100"], ["StepTeeth"]),
+        ("run back to the door", ["from Turn"] + B_FLY + B_GUN + B_CLOCK + B_STEP + ["to 170", "dir 0", "wait 60", "dir r", "wait 60"], ["Last"]),
     ],
     "why": "Our own stage. Everything he learned on the way there is a habit that kills him on the way back.",
     "decisions": [
@@ -384,4 +385,89 @@ STAGE5 = {
     ],
 }
 
-STAGES = [S1, S2, S3, S4, STAGE5]
+
+# ---- the one stage ----------------------------------------------------------------------------------------------------------------
+PARTS = [S1, S2, S3, S4, STAGE5]
+ABS = {"block_rect", "trigger_rect", "platform_rect", "tile_rect", "spikes_pos", "door_pos", "feet", "anchors", "triggers", "origins", "center", "patrol_a", "patrol_b",
+       "start", "position"}
+REL = {"dir", "size", "blast", "move_offset", "to"}
+
+
+def moved(key, x, dx):
+    """A property of a piece with every place in it moved by dx; what is an offset or a size stays."""
+    if isinstance(x, list):
+        return [moved(key, e, dx) for e in x]
+    if isinstance(x, dict):
+        return {k: (e + dx if k == "until_x" else moved(k, e, dx)) for k, e in x.items()}
+    if isinstance(x, (V2, R2)):
+        if key in REL:
+            return x
+        assert key in ABS, key
+        return type(x)((x[0] + dx,) + tuple(x[1:]))
+    return x
+
+
+def named(x, n):
+    """Names inside a part are its own: Door of part 2 is Door_2; @F4 is the flag of part 4 seen from another part, Start a part's own flag."""
+    x = str(x)
+    return x[1:] if x.startswith("@F") else ("F%d" % n if x == "Start" else "%s_%d" % (x, n))
+
+
+def route(lines, n, dx):
+    out = []
+    for c in lines:
+        op, *a = c.split()
+        if op in ("to", "fly", "hover", "aim", "stay"):
+            a[0] = "%g" % (float(a[0]) + dx)
+        elif op in ("flag", "from"):
+            a[0] = named(a[0], n)
+        out.append(" ".join([op] + a))
+    return out
+
+
+def join():
+    """The five parts behind each other. Between two parts: a wall with a way through at the floor that opens when the door has run away (Gate) and shuts for
+    good behind him once he has reached the flag (Shut)."""
+    solids, nodes, rows, wrong, solution, x0 = [r(0, 0, 48, 720)], [rule("Base", apply_base=True)], [], [], [], 0.0
+    for n, p in enumerate(PARTS, 1):
+        width, last = p["props"]["room_width"], n == len(PARTS)
+        if n > 1:
+            nodes.append(trap("F%d" % n, "checkpoint", {"trigger_rect": r(x0 + 100, 96, 40, 480), "feet": v(x0 + 168, F), "part_left": x0}))
+            nodes.append(block("Shut_%d" % n, r(x0 - 48, F, 96, 144), start_hidden=True, fire_with=Path("../F%d" % n), steps=[{"to": v(0, -144), "speed": 1000.0}]))
+            solution += ["flag F%d" % n, "dir 0", "wait 8"]
+        for s in p["solids"]:
+            if s[0] == 0 or (s[0] + s[2] == width and not last):      # the ends of a part: see Gate
+                continue
+            solids.append(R2((s[0] + x0,) + tuple(s[1:])))
+        for kind, name, props in p["nodes"]:
+            q = {k: moved(k, x, x0) for k, x in props.items()}
+            for k, x in q.items():
+                if isinstance(x, Path):
+                    q[k] = Path("../" + named(x[3:], n))
+            assert not any(isinstance(x, list) and any(isinstance(e, Path) for e in x) for x in q.values()), name
+            nodes.append((kind, named(name, n), q))
+        if not last:
+            solids += [r(x0 + width - 48, 0, 96, 432), r(x0 + width - 48, F, 96, 144)]
+            nodes.append(block("Gate_%d" % n, r(x0 + width - 48, 432, 96, 144), steps=[{"to": v(0, 144), "speed": 500.0, "hide": True}],
+                               fire_with=Path("../Door_%d" % n), fire_signal=Sn("hop_started"), **p["gate"]))
+        for _, text, names, status in p["map"]:
+            rows.append(("A%d" % (len(rows) + 1), "part %d: %s" % (n, text), [m if m.startswith("@") else named(m, n) for m in names], status))
+        rows.append(("A%d" % (len(rows) + 1), "part %d ends with a door that has run away and a wall that opens; behind it a real flag, and the wall shuts" % n,
+                     ["Gate_%d" % n, "F%d" % (n + 1), "Shut_%d" % (n + 1)], "ADDED") if not last else
+                    ("A%d" % (len(rows) + 1), "every part starts with the ordinary controls", ["Base"], "ADDED"))
+        for label, lines, fired in p["wrong"]:
+            start = [] if n == 1 or lines[0].startswith("from ") else ["from Start"]
+            wrong.append(("part %d: %s" % (n, label), route(start + lines, n, x0), [named(m, n) for m in fired]))
+        solution += route(p["def"]["solution"], n, x0)
+        x0 += width
+    return {"spawn": S1["spawn"], "kill_y": KILL_Y, "props": dict(ref_props(F), room_width=x0), "solids": solids, "nodes": nodes, "map": rows, "wrong": wrong,
+            "name": "The Way Back",
+            "def": {"difficulty": 7, "naive_dies": True, "mechanic": "checkpoint", "solution": solution, "par": 130.0, "deaths": (50, 180),
+                    "goal": "One long way in five parts. Every part has its own lie, and the last one is the way back.",
+                    "tags": ["combination", "memory", "bait", "fake", "timing", "controls"]},
+            "why": " ".join(p["why"] for p in PARTS),
+            "decisions": ["Owner, 2026-12-22: the five stages of the second draft are joined to one long stage, with a real flag at every join"] + STAGE5["decisions"]}
+
+
+S1["gate"], S2["gate"], S3["gate"], S4["gate"] = {"fire_count": 2}, {}, {"fire_count": 2}, {"chain_delay": 1.0}
+STAGES = [join()]

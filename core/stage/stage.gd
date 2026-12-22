@@ -12,6 +12,7 @@ signal cleared(stage: Stage)
 signal player_died(stage: Stage, cause: StringName)
 signal respawned(stage: Stage, ms: float)
 signal awaiting_retry(stage: Stage)          ## Auto Retry OFF: death screen is waiting for a tap.
+signal part_changed(part: int)               ## Level 030: he came into the next part of a long room, or a life started in one.
 
 const PLAYER_SCENE := preload("res://player/player.tscn")
 const FLASH_TIME := 0.05
@@ -100,6 +101,10 @@ var _shake_t := 0.0
 var _shake_amp := 0.0
 var _tremble_t := 0.0
 var _tremble_amp := 0.0
+var _part_x := 0.0          ## The screen shows nothing to the left of this x (Checkpoint.part_left); it glides there in PART_GLIDE s.
+var _part_to := 0.0
+var _part_speed := 0.0
+const PART_GLIDE := 0.5
 
 
 func _enter_tree() -> void:
@@ -121,6 +126,37 @@ func _enter_tree() -> void:
 ## Playable bounds in stage coords: the reference room for a fixed-view stage, else the legacy world.
 func world_rect() -> Rect2:
 	return Rect2(0.0, room_top, width(), ROOM.y - room_top) if view_rect.has_area() else Rect2(Vector2.ZERO, WORLD)
+
+
+## A long room in parts (Level 030): one more than its flags with part_left; 1 for every other stage.
+func parts() -> int:
+	return 1 + _part_flags().size()
+
+
+## The part he is in (1-based): it counts the flags of that kind he has reached.
+func part() -> int:
+	return 1 + _part_flags().filter(func(c: Checkpoint) -> bool: return c.reached).size()
+
+
+func _part_flags() -> Array[Checkpoint]:
+	var out: Array[Checkpoint] = []
+	for t in traps():
+		if t is Checkpoint and (t as Checkpoint).part_left >= 0.0 and not (t as Checkpoint).fake:
+			out.append(t)
+	return out
+
+
+## Starts a life at that flag, as if he had reached it and all before it (tests and QA routes: the bot command `from`).
+func start_from(cp: Checkpoint) -> void:
+	for t in traps():
+		t.forget_memory()
+	for t in traps():
+		if t is Checkpoint and not (t as Checkpoint).fake:
+			(t as Checkpoint).reached = true
+			if t == cp:
+				break
+	reset_stage()
+	player.reset_to(start_point())
 
 
 ## Width of the reference room (room_width, or one screen).
@@ -145,6 +181,7 @@ func view_at(y: float, x := 0.0) -> Rect2:
 		return view_rect
 	var half := view_rect.size.y / 2.0
 	var left := clampf(x - view_rect.size.x / 2.0, view_rect.position.x, view_rect.position.x + width() - ROOM.x)
+	left = maxf(left, _part_x)
 	return Rect2(left, clampf(y - 18.0, room_top + half, view_rect.end.y - half) - half, view_rect.size.x, view_rect.size.y)
 
 
@@ -259,15 +296,32 @@ func reset_stage() -> void:
 	var cp := checkpoint()
 	if cp:
 		cp.resume()       # after every reset: what follows the checkpoint starts again with it
+	set_part_edge(false)
 	_sync_moved_bodies(self)
 
 
-## The checkpoint reached in this visit (null = none). A Restart forgets it.
+## The left end of the part he is in: at once at the start of a life, gliding when he has just come into it.
+func set_part_edge(glide: bool) -> void:
+	var to := 0.0
+	for c in _part_flags():
+		if c.reached:
+			to = maxf(to, c.part_left + view_rect.position.x)
+	if glide and to > _part_to:
+		_part_x = maxf(_part_x, view_at(player.global_position.y, player.global_position.x).position.x)
+		_part_speed = (to - _part_x) / PART_GLIDE
+	else:
+		_part_x = to
+	_part_to = to
+	part_changed.emit(part())
+
+
+## The checkpoint reached last in this visit (null = none). A Restart forgets it.
 func checkpoint() -> Checkpoint:
+	var last: Checkpoint = null
 	for t in traps():
 		if t is Checkpoint and (t as Checkpoint).reached:
-			return t
-	return null
+			last = t
+	return last
 
 
 ## Where the next life starts.
@@ -451,6 +505,7 @@ func _apply_view() -> void:
 
 
 const HILLS_FOLLOW := 0.8       ## A scrolling room: the hills move with the view at this share, so they sink away slowly.
+const HILLS_DRIFT := 300.0      ## Sideways they fall behind by this many pt at most over the whole room: they are only drawn a little past the screen.
 
 
 ## Puts the camera (and what stands still on the screen) where Nib is.
@@ -462,11 +517,13 @@ func _follow() -> void:
 		var d := v.position - view_rect.position
 		view_mask.position = d
 		if _hills:
-			_hills.position = d * HILLS_FOLLOW
+			var wide := width() - ROOM.x
+			_hills.position = Vector2(d.x * maxf(HILLS_FOLLOW, 1.0 - HILLS_DRIFT / wide if wide > 0.0 else 0.0), d.y * HILLS_FOLLOW)
 
 
 func _physics_process(delta: float) -> void:
 	if scrolls():
+		_part_x = move_toward(_part_x, _part_to, _part_speed * delta)
 		_follow()
 	if _shake_t > 0.0 or _tremble_t > 0.0:
 		_shake_t -= delta
