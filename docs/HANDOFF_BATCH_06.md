@@ -2,6 +2,9 @@
 
 ## State 2026-12-22 (read this first)
 
+- **Merged (2026-12-22, later than the notes below): Batch 04, 05 and 06 are on `main`, on the owner's word** (fast-forward). Before it, on this branch:
+  full regression 634 pass, 0 fail, 1 skip; specs of 001-029 clean. Closeout reports and phase tags are not made yet.
+- **Level 030 is released for work (owner, 2026-12-22).** First step: the owner plays reference L30 while Claude records.
 - **The owner's hand play of Batch 04, 05 and 06 is finished; no open remark. The owner approved G14 for Batch 04, 05 and 06 and the
   Batch 05 Research Gate on 2026-12-22. Left: the merge to `main` (04, 05, 06 in this order) and the closeout, on the owner's word.**
 - Played and accepted today: 017·1–5, 018·1–2, 019·5, 020·2, 020·4, 020·5, 022·1–3, 024·5, 027·4–5.

@@ -41,28 +41,13 @@ A report is a `.md` file written directly in the local repository, never an Arti
 
 ## Current state (update at each checkpoint)
 
-- **2026-12-22:** the owner's hand play of Batch 04, 05 and 06 is finished, no open remark; fixes: 024·5 at 50 % steering, pictures of 020·4,
-  softer trembling in 027·4–5. **G14 of the three batches and the Batch 05 Research Gate approved by the owner.** Left: merge to `main`
-  (04, 05, 06) and closeout, only on the owner's word. **Level 028 and 029 are released for work**
-  (L28 reference measured, L29 still to be recorded; a new `.pen` file only from Level 030). This line is newer than the "G14 open", "owed" and "028" notes below. Read `docs/HANDOFF_BATCH_06.md`.
-- **2026-12-22, later:** Level 028 "Jet Pack" is built as a draft on `feat/world-02-batch-06` (bot 5 / 5, full regression 622 tests / 0 fail, board 73).
-  OPPO bot run 5 / 5; the owner's hand play done (028·3 skipped), no open remark; **its G14 approved by the owner** ([BATCH_06_DESIGN_GATE_REPORT.md](docs/BATCH_06_DESIGN_GATE_REPORT.md) §5).
-- **2026-12-22, evening:** Level 029 "Small Spike": reference measured 5 / 5, all five stages built and played by the owner, one remark (squares of 029·5 → 40 × 40) fixed; **G14 approved for now ("tạm duyệt")** ([report](docs/BATCH_06_DESIGN_GATE_REPORT.md) §6).
-- Phase 4.3 Batch 03 (Level 011–015) **closed 2026-12-18**: owner approved G14 and the closeout, `main` `db75614`,
-  tag `phase-4.3-complete` ([PHASE_4_3_CLOSEOUT_REPORT.md](docs/PHASE_4_3_CLOSEOUT_REPORT.md)). Level 001–015 frozen.
-- Batch 05 (Level 021–025) on `feat/world-02-batch-05` (from Batch 04 `2253caa`): **all five levels are drafts, bot 25 / 25**
-  (2026-12-21, full regression 580 tests / 0 fail). World 02 unreleased, **G14 open**, no merge to `main`. OPPO round
-  done 2026-12-21 ([OPPO_ROUND_GUIDE.md](docs/OPPO_ROUND_GUIDE.md)); owed: the owner's hand play; Pencil board 72 done
-  ([HANDOFF_BATCH_05.md](docs/HANDOFF_BATCH_05.md), [BATCH_05_DESIGN_GATE_REPORT.md](docs/BATCH_05_DESIGN_GATE_REPORT.md) §8,
-  [BATCH_05_OPPO_CHECKLIST.md](docs/BATCH_05_OPPO_CHECKLIST.md)). L21's cell movement is a rule of 021·1–4 only (owner, 2026-12-20).
-- Batch 06 (Level 026–027 only) on `feat/world-02-batch-06`, from the tip of Batch 05 (merge 05 first): **both levels are drafts, bot 10 / 10**
-  (2026-12-21, full regression 605 tests / 0 fail). Level 028 was on hold until 2026-12-22. G14 open; Pencil board 73 done; OPPO round of
-  001–027 done, 135 / 135, main app repaired ([BATCH_05_OPPO_QA_REPORT.md](docs/BATCH_05_OPPO_QA_REPORT.md)). Owner's hand play done
-  2026-12-21; its two fixes (024·5 steering, buttons of 022–024) are built on Batch 05 and merged here; owed: the owner feels 024·5 once
-  more ([MANUAL_QA_L021_L027.md](docs/MANUAL_QA_L021_L027.md)) ([HANDOFF_BATCH_06.md](docs/HANDOFF_BATCH_06.md), [BATCH_06_DESIGN_GATE_REPORT.md](docs/BATCH_06_DESIGN_GATE_REPORT.md)).
-- Phase 4.4 Batch 04 (Level 016–020, completes World 01) on `feat/world-01-batch-04`: Design Gate ready, **G14 waits for
-  the owner**. 2026-12-19: owner's P1–P3 applied; owner's Manual QA round 2 (20 / 25 stages played, six items) fixed
-  with regression tests, board 71 fully re-placed and saved, full regression 519 / 0, OPPO 25 / 25 + 75 / 75 with 0
-  deaths ([BATCH_04_OPPO_QA_REPORT.md](docs/BATCH_04_OPPO_QA_REPORT.md) §8; owner re-check list §8.6). Not merged to
-  `main`. Phase 6 store debt: W01-027 … W01-030. Read `docs/HANDOFF_BATCH_04.md` first, then
-  `docs/SESSION_CONTINUITY_NOTES.md`, `docs/BATCH_04.md`. Captures: `~/qaplay-runs/` (local only). Reply to the owner in Vietnamese.
+- **2026-12-22: Batch 04, 05 and 06 (Level 016-029) merged to `main` on the owner's word** (fast-forward, full regression 634 pass / 0 fail / 1 skip,
+  specs of 001-029 clean). G14 approved for 016-028; Level 029 approved for now ("tạm duyệt"). World 02 stays unreleased (Coming Soon).
+  Not done: closeout reports and phase tags for these batches. Open: do the squares of 026·5 become 40 × 40 ([report](docs/BATCH_06_DESIGN_GATE_REPORT.md) §6.4).
+- **Next: Level 030** (the last level of Batch 06), on `feat/world-02-batch-06`. Order: the owner plays reference L30 while Claude records → measured
+  research doc → spec, build, bot → cards in a **new `.pen` file** → owner's hand play → G14. Read [HANDOFF_BATCH_06.md](docs/HANDOFF_BATCH_06.md) first.
+- Phase 4.3 Batch 03 (Level 011–015) closed 2026-12-18, tag `phase-4.3-complete`
+  ([PHASE_4_3_CLOSEOUT_REPORT.md](docs/PHASE_4_3_CLOSEOUT_REPORT.md)). Level 001–015 frozen.
+- L21's cell movement is a rule of 021·1–4 only (owner, 2026-12-20).
+- Phase 6 store debt: W01-027 … W01-030 ([backlog](docs/WORLD_01_POLISH_BACKLOG.md)). History: `docs/HANDOFF_BATCH_04.md`,
+  `docs/HANDOFF_BATCH_05.md`, `docs/SESSION_CONTINUITY_NOTES.md`. Captures: `~/qaplay-runs/` (local only). Reply to the owner in Vietnamese.
