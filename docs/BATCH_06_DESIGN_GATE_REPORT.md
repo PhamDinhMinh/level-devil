@@ -1,4 +1,4 @@
-# Batch 06 Design Gate report: Level 026–028
+# Batch 06 Design Gate report: Level 026–029
 
 > **Level 028 (2026-12-22): see §5. Its G14 was approved by the owner on 2026-12-22.** Sections 1–4 are about Level 026–027.
 >
@@ -123,3 +123,43 @@ draws them right since 2026-12-22.)
    button that stays half out is fine. After the last fix the owner said "Oke rồi", no open remark. 028·4 and 028·5 together took 4 deaths, fewer than
    expected for D6 and D7; the owner did not ask for them to be harder, so the tiers stay as they are.
 3. **G14 of Level 028: approved by the owner on 2026-12-22** ("duyệt 28"). Left: the merge to `main` and the closeout, on the owner's word.
+
+## 6. Level 029 · Small Spike (draft of stages 1–3, 2026-12-22, G14 open)
+
+The owner played reference S1–S3 and asked for the design and the tests of these three at once. S4 and S5 follow when the owner has played them
+([batch06_l29_measured.md](research/batch06_l29_measured.md)). A room with one small spike in it, and the spike is never just that.
+
+| Stage | Name | Tier | What we added (the reference part is kept whole) |
+|---|---|---|---|
+| 029·1 | Three Small Spikes | D6 | one spike comes a third time, from behind, for whoever takes his time; a tooth on the doorstep |
+| 029·2 | The Tip | D6 | teeth on the floor on both sides where the pyramid comes down, for a second; the wave of spikes runs on along the floor to the door |
+| 029·3 | It Comes Back | D6 | teeth in the far corner for whoever rests there; the spike looks out once more just after it has sunk |
+
+### 6.1 Choices the owner may want to change
+
+- **029·1:** he can jump straight onto the block when it comes up, or land beside it as the owner did; both work. The reference itself cost the owner 24 deaths.
+- **029·2:** what starts the wave of spikes was seen only once. Ours starts by place, on his way down the far side, so a slow climb is not punished.
+- **029·2:** the first step is 60 px high in the reference, more than a free jump there. Ours is 54 pt; a jump is 60.
+- **029·2:** the room trembles by 1.5 pt while the pyramid rises (027·4–5), the reference by about 6.
+- **029·3:** the moment to run is 0.4 s long (25 frames) from the place where he waits. A first idea, a gate of teeth before the door, left almost no
+  time and was dropped.
+- The small spikes are ours (24 × 12), as in every level.
+
+### 6.2 Checks
+
+| Check | Result |
+|---|---|
+| Bot, headless | 3 / 3, 0 deaths: 8.9 s, 13.9 s, 9.5 s |
+| Wrong routes | 25, all die by the trap they should |
+| Soft locks, bypasses | none. The probe marks six stops on the pyramid as stuck: its script had let go of Left. With 2 s of rest on every step and Left held again the stage clears |
+| Tolerance (one action too late) | 2 frames: all hold. 6 frames: 10 / 13, 20 / 20, 6 / 8 |
+| Full regression | 630 tests: 629 pass, 0 fail, 1 skip; the specs of all 29 levels match their files |
+| Phone | OPPO CPH1933, QA app: bot 3 / 3, 0 deaths, 58–59 frames per second (2026-12-22). The owner's save files unchanged |
+| Cards | `design/review/batch06/l029/` and Pencil board 73, frame `o0wMQU`; PNGs in `docs/screenshots/phase-4-5/design_gate/`. On the Pencil cards of 029·1 and 029·2 the high floor hides the hills, which the renderer draws at one height; the game shows them |
+
+The validator reports one warning, "3 stages (guideline is 5)": true until S4 and S5 are built. Suite 18 names it as the only one allowed and fails when it is gone.
+
+### 6.3 Still owed
+
+1. Reference S4 and S5: the owner plays, recorded.
+2. Hand play of 029·1–3 by the owner; then S4 and S5; then G14.

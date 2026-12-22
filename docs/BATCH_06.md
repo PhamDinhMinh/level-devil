@@ -1,7 +1,7 @@
-# Batch 06 · Levels 026–028 (World 02)
+# Batch 06 · Levels 026–029 (World 02)
 
 One file per batch (Phase 4.2.1). Sections between `generated` markers are written by
-`python3 tools/levels/batch_report.py 26-28 --doc docs/BATCH_06.md`: never edit them by hand. Edit the
+`python3 tools/levels/batch_report.py 26-29 --doc docs/BATCH_06.md`: never edit them by hand. Edit the
 spec (`tools/levels/batch*/lNNN.py`) or rerun the tests, then regenerate. `--check` fails when the
 doc no longer matches the spec and the latest runs.
 
@@ -9,8 +9,8 @@ Rules live in one place and are linked, not repeated: [CLAUDE.md](../CLAUDE.md) 
 [LEVEL_PRODUCTION_GUIDE.md](LEVEL_PRODUCTION_GUIDE.md) (Reference-first, VTC, gates),
 [templates/GATE_CHECKLISTS.md](templates/GATE_CHECKLISTS.md).
 
-**Scope now: Level 026 and 027 (G14 approved 2026-12-22) and Level 028 (draft, 2026-12-22).** Level 029 is released too, but its reference still has to
-be recorded. Level 030 is not started.
+**Scope now: Level 026, 027 and 028 (G14 approved 2026-12-22) and Level 029 (draft of stages 1–3, 2026-12-22).** Stages 4 and 5 of reference L29 still have
+to be played and recorded. Level 030 is not started.
 
 **Depends on Batch 05** (`feat/world-02-batch-05`): its engine parts, the World 02 set-up and the QA tools. Merge order: Batch 04, 05, 06.
 
@@ -21,6 +21,7 @@ be recorded. Level 030 is not started.
 | 026 | S1–S5 **owner**, recorded passively (2026-12-20) | 41 in 46 attempts | home Mac only | [batch06_l26_measured.md](research/batch06_l26_measured.md) | **draft, 5 / 5** | `Stage.view_flipped`, groups of teeth in `SpikeRunner`, small options | suites 18, 19, 21, 22, 27, 36 |
 | 027 | S1–S5 **owner**, recorded passively (2026-12-20) | 84 in 89 attempts | home Mac only | [batch06_l27_measured.md](research/batch06_l27_measured.md) | **draft, 5 / 5** | `Beat`, `BeatSpikes`, `BeatBlock`, `ControlRule.beat_*`; bot command `tick` | suites 18, 19, 21, 22, 27, 37 |
 | 028 | S1–S5 **owner**, recorded passively (2026-12-22) | see the measured notes | home Mac only | [batch06_l28_measured.md](research/batch06_l28_measured.md) | **draft, 5 / 5** | `ControlRule` thrust and slow, `Stage.room_top` (camera follows), `rides_on`, bot commands `fly` / `alt` / `hover` | suites 18, 19, 21, 22, 27, 38 |
+| 029 | S1–S3 **owner**, recorded passively (2026-12-22); **S4, S5 not played yet** | 36 in 39 lives | home Mac only | [batch06_l29_measured.md](research/batch06_l29_measured.md) | **draft, 3 / 5** | `SpikeRunner.cut_with`, `HiddenPlatform` ON_HEAD, `MovingBlock` step `tremble` | suites 18, 19, 21, 22, 27, 39 |
 
 Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 
@@ -32,6 +33,7 @@ Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 | 026 | Invert | reference L26 | Down is up. The rooms know every trick you know, the other way round. |
 | 027 | Rhythm | reference L27 | Something turns over 50 times a minute, and it never waits for him. |
 | 028 | Jet Pack | reference L28 | He can fly now. Everything else has been waiting for that. |
+| 029 | Small Spike | reference L29 | An empty room and one small spike. What could it do? |
 
 | Stage | Name | Tier | Par (s) | Deaths exp. | Bot clear (s) | Narrowest window (f) | R | A | Wrong routes |
 |---|---|---|---|---|---|---|---|---|---|
@@ -50,6 +52,9 @@ Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 | 028·3 | There and Back | D6 | 24.0 | 5–16 | 21.58 | – | 4 | 2 | 7 |
 | 028·4 | One Too Many | D6 | 24.0 | 5–18 | 19.52 | – | 5 | 2 | 5 |
 | 028·5 | The Shaft | D7 | 60.0 | 10–40 | 47.22 | – | 10 | 2 | 7 |
+| 029·1 | Three Small Spikes | D6 | 14.0 | 10–30 | 8.88 | 6 | 8 | 2 | 8 |
+| 029·2 | The Tip | D6 | 16.0 | 5–16 | 13.92 | 10 | 7 | 2 | 9 |
+| 029·3 | It Comes Back | D6 | 10.0 | 6–20 | 9.52 | – | 5 | 2 | 8 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
@@ -280,6 +285,53 @@ Why harder: The reference's walls are bare: hugging them is the safe way past ev
 | R10 | R28-5-12, -13: saws, teeth and the open bottom kill; no place on the way is kept | @terrain | RETAINED |
 | A1 | A28-5-1 (owner, 2026-12-22): spikes on the side walls beside both rows of saws: the way past is there, but not along the wall | WallLow1, WallLow2, WallHigh1, WallHigh2 | ADDED |
 | A2 | A28-5-2: between the two rows the walls grow teeth 0.9 s after he has come to them to rest | RestL, RestR | ADDED |
+
+#### 029·1 · Three Small Spikes
+
+Why harder: In the reference nothing happens any more once the row has gone by; its owner took five seconds for the last stretch. Ours comes once more, and the doorstep bites.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R29-1-1: the first spike runs at him as soon as he comes near | SpikeA | RETAINED |
+| R2 | R29-1-2: while he is over the second one, the third runs ahead to where he wants to land | SpikeC | RETAINED |
+| R3 | R29-1-3: the one he has just jumped comes after him, faster than he can run | SpikeB | RETAINED |
+| R4 | R29-1-4, -5: the other two follow on a clock, and the three stand together again further on | SpikeC, SpikeA | RETAINED |
+| R5 | R29-1-6: a block is there from one moment to the next, right in front of him; it is the only safe place | Block | RETAINED |
+| R6 | R29-1-7: a second later all three turn, whatever they are doing, and sweep the floor to the left | SpikeA, SpikeB, SpikeC | RETAINED |
+| R7 | R29-1-8: and come back from the right, over the whole floor | Return | RETAINED |
+| R8 | R29-1-10, -11, -12: the open edges kill; each line works once in a life; every life starts from nothing | @stage.open_sides | RETAINED |
+| A1 | A29-1-1: one of them comes a third time, from behind, for whoever thinks it is over and takes his time | Straggler | ADDED |
+| A2 | A29-1-2: the doorstep grows a tooth when he comes near | Doorstep | ADDED |
+
+#### 029·2 · The Tip
+
+Why harder: In the reference he may stand right beside the falling pyramid, and once he is down on the far side nothing follows him; its owner stopped there for half a second.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R29-2-1, -2: the spike is the tip of a pyramid eleven cells wide: it rises out of the floor when he comes near, the room trembling, and hangs in the air | Tip, Step1, Step2, Step3, Step4, Step5, Step6 | RETAINED |
+| R2 | R29-2-3: every step has a spike of its own; the pyramid itself is solid and carries him | StepTooth1, StepTooth2, StepTooth3, StepTooth4, StepTooth5, StepTooth6, StepTooth7, StepTooth8, StepTooth9, StepTooth10 | RETAINED |
+| R3 | R29-2-4: under it the whole underside grows teeth: no more jumping there | Under | RETAINED |
+| R4 | R29-2-5: a second later it comes down, wherever he is, faster than he can run through | Step1 | RETAINED |
+| R5 | R29-2-6: once it stands, the spikes on its steps go in and the way is over the top | StepTooth1, StepTooth2, StepTooth3, StepTooth4, StepTooth5, StepTooth6, StepTooth7, StepTooth8, StepTooth9, StepTooth10 | RETAINED |
+| R6 | R29-2-7: they come back behind him, step by step, while he runs down the other side | Past, Wave1, Wave2, Wave3, Wave4, Wave5, Wave6, Wave7, Wave8, Wave9, Wave10, Wave11 | RETAINED |
+| R7 | R29-2-8, -9: the open edges kill, and every life starts from nothing | @stage.open_sides | RETAINED |
+| A1 | A29-2-1: where it comes down the floor beside it grows teeth for a second: standing at its edge is too close | FootRight, FootLeft | ADDED |
+| A2 | A29-2-2: the wave does not end at the foot: it runs on along the floor to the door | WaveOn | ADDED |
+
+#### 029·3 · It Comes Back
+
+Why harder: The reference lets him rest in the corner and run the moment the spike has sunk; ours takes the corner away, and the spike looks out once more.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R29-3-1: the spike comes at him, always along the same way, whatever he does | Spike | RETAINED |
+| R2 | R29-3-4, -5: from then on there is a ceiling over the whole way that shows itself only where his head has hit it: no jump gets over the spike | Lid1, Lid2, Lid3, Lid4, Lid5, Lid6, Lid7, Lid8, Lid9, Lid10, Lid11, Lid12, Lid13, Lid14, Lid15, Lid16, Lid17, Lid18, Lid19, Lid20, Lid21, Lid22, Lid23 | RETAINED |
+| R3 | R29-3-2: it stops short of the end and sinks | Spike | RETAINED |
+| R4 | R29-3-3: it comes back from behind, much faster than he runs, over the whole floor | Again | RETAINED |
+| R5 | R29-3-7, -8: the open edges kill, and every life starts from nothing | @stage.open_sides | RETAINED |
+| A1 | A29-3-1: the far corner, where he would wait for it to go, grows teeth when he rests there | Corner | ADDED |
+| A2 | A29-3-2: a moment after it has sunk it puts its head out once more, in the same place: whoever runs at once meets it | Peek | ADDED |
 <!-- generated:end mapping -->
 
 ## Solutions and wrong routes
@@ -489,16 +541,62 @@ Solution: `dir r · fly 100 520 · fly 610 480 · hover 648 470 30 · hover 648 
 | up through the middle | Middle |
 | into the corridor and on | Volley2 |
 | rest in the chimney | Below |
+
+#### 029·1 · Three Small Spikes
+
+Solution: `dir r · to 176 · jump 2 · grounded · to 316 · jump 2 · grounded · to 440 · jump 2 · grounded · to 600 · jump 2 · grounded · dir 0 · wait 236 · dir r · to 1096 · jump 2 · grounded · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| hold Right | SpikeA |
+| leave on the left | – |
+| land and run on | SpikeC |
+| stop after the third | SpikeB |
+| stay on the floor beside the block | SpikeC, Block |
+| go on before they are back | Return |
+| take his time on the last stretch | Straggler |
+| walk into the door | Doorstep |
+
+#### 029·2 · The Tip
+
+Solution: `dir l · to 826 · dir r · to 980 · dir 0 · wait 130 · dir l · to 772 · dir 0 · wait 6 · dir r · to 1010 · dir 0 · wait 170 · dir l · to 930 · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · jump 2 · grounded · dir l · clear 300`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| hold Left | Step1 |
+| jump on as it rises | Step1 |
+| leave on the right | – |
+| jump under it | Under |
+| run through under it | Under, Step1 |
+| wait at its edge | FootRight |
+| climb at once | Step1 |
+| rest on the last steps | Past |
+| rest at the foot | WaveOn |
+
+#### 029·3 · It Comes Back
+
+Solution: `dir r · to 500 · dir l · to 120 · dir r · to 150 · dir 0 · wait 84 · dir r · clear 300`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| hold Right | Spike |
+| jump over it | Spike, Lid1 |
+| stand and wait | Spike |
+| leave on the left | – |
+| wait in the corner | Corner |
+| take his time | Again |
+| run as soon as it is gone | Peek |
+| stop on the way | Again |
 <!-- generated:end routes -->
 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-22T15:58:57 · Godot 4.7.2-stable (official) · 622 tests · 21153 checks · 0 failed · 1 skipped · 127.1 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-22T16:49:12 · Godot 4.7.2-stable (official) · 630 tests · 21567 checks · 0 failed · 1 skipped · 115.8 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 15/15 stages cleared first try, 0 time stretch, avg FPS 58.5–59.7 (device_play_21-27.json, device_play_28.json, device_play_28_s1-1.json, device_play_28_s4-4.json, device_play_28_s5.json)
+Device replay (state-based, `qa_app.py play`): 18/18 stages cleared first try, 0 time stretch, avg FPS 58.3–59.7 (device_play_21-27.json, device_play_28.json, device_play_28_s1-1.json, device_play_28_s4-4.json, device_play_28_s5-5.json, device_play_29_s1-3.json)
 
-Validator: 0 errors · 0 warnings · 5 info (report-only)
+Validator: 0 errors · 1 warnings · 5 info (report-only)
 
 | Stage | Code | Severity | Message |
 |---|---|---|---|
@@ -507,6 +605,7 @@ Validator: 0 errors · 0 warnings · 5 info (report-only)
 | l028_s03 | EXIT_TOO_CLOSE | info | exit within 2 tiles of spawn (a moving door ends there) |
 | l028_s04 | EXIT_TOO_CLOSE | info | exit within 2 tiles of spawn (a moving door ends there) |
 | l028_s05 | EXIT_UNREACHABLE | info | no static jump path to exit (528.0, -1824.0); dynamic: bot-verified (Jet, Volley1, Volley2: suite 19 plays the solution) |
+|  | SCHEMA_STAGE_COUNT | warning | 3 stages (guideline is 5) |
 <!-- generated:end evidence -->
 
 ## Feasibility probes (report only)
@@ -531,6 +630,9 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 | 028·3 | 1 | 1 / 0 / 0 | 0 / 1 / 0 | – |
 | 028·4 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
 | 028·5 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
+| 029·1 | 10 | 4 / 6 / 0 | 10 / 0 / 0 | – |
+| 029·2 | 11 | 4 / 1 / 6 | 5 / 6 / 0 | pause-stuck after step 15 'to 930', 17 'grounded', 19 'grounded', 21 'grounded', 23 'grounded', 25 'grounded' |
+| 029·3 | 4 | 1 / 3 / 0 | 4 / 0 / 0 | – |
 <!-- generated:end feasibility -->
 
 ## Decisions (hand-written)

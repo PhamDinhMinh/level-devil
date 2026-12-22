@@ -7,7 +7,7 @@ batch state and the resume order are in the handoff file of the current batch: n
 
 Reply to the owner in **Vietnamese**.
 
-**Now (2026-12-22):** G14 of Batch 04, 05 and 06 (026–028) approved; Level 028 is built and played, Level 029 waits for the owner's recording.
+**Now (2026-12-22):** G14 of Batch 04, 05 and 06 (026–028) approved; Level 028 is built and played, Level 029 has stages 1–3 as a draft, S4 and S5 wait for the owner's recording.
 [HANDOFF_BATCH_06.md](HANDOFF_BATCH_06.md) is the newest state.
 **Before (2026-12-21):** Level 021–025 (`feat/world-02-batch-05`) and 026–027 (`feat/world-02-batch-06`, built on it) are drafts cleared by the bot;
 work stops there: Level 028 is not to be started. The OPPO round of 001–027 is done ([BATCH_05_OPPO_QA_REPORT.md](BATCH_05_OPPO_QA_REPORT.md)). Waiting for the owner: hand play of 021–027, then G14 of Batch 04, 05 and 06. Pencil boards 72 and 73 are done.
@@ -251,3 +251,9 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
 - Flying stages: the bot's `fly X Y`, `alt Y`, `hover X Y N` hold Jump between them; any other command lets go of it. A `wait` in the air is a fall.
 - zsh `noclobber`: `> file` on an existing log fails and the old log stays. A "green" result must show today's test and level counts.
 - One `tolerance_probe` process per stage; 028·5 (45 actions, 47 s each) takes almost three minutes.
+
+**Level 029 session (2026-12-22)**
+- A recorder chunk that ends in an advertisement takes minutes to copy. `slice.py` can cut the played part from the unfinished `.gz` (give it a `meta.json`).
+- Bot marks for a take-off should sit 10 pt or more past the landing before them: closer ones make him walk back, and the window looks strict when it is not.
+- Do not change a spec while the full regression runs: stop it and start again.
+- A pyramid or any stepped piece: nested blocks with one common foot, the widest first in the tree. No seams, and each block runs the same steps.

@@ -1,0 +1,166 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/spike_runner.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l029_s01"
+spawn_point = Vector2(72, 384)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 384
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 384, 1296, 336)])
+
+[node name="SpikeA" type="Node2D" parent="."]
+script = ExtResource("3")
+start = Vector2(336, 378)
+count = 1
+behind_terrain = true
+trigger_rect = Rect2(193, 224, 40, 160)
+hold_triggers = Array[Rect2]([Rect2(480, 224, 40, 160)])
+steps = Array[Dictionary]([{
+"to": Vector2(240, 378),
+"speed": 300
+}, {
+"hold": 0,
+"wait": 1.745,
+"to": Vector2(732, 378),
+"speed": 455
+}])
+cut_with = NodePath("../Block")
+cut_delay = 0.98
+cut_steps = Array[Dictionary]([{
+"to": Vector2(-60, 378),
+"speed": 600
+}, {
+"out": false,
+"time": 0.05
+}])
+trap_id = &"l029_s01_spikea"
+
+[node name="SpikeB" type="Node2D" parent="."]
+script = ExtResource("3")
+start = Vector2(360, 378)
+count = 1
+behind_terrain = true
+trigger_rect = Rect2(480, 224, 40, 160)
+steps = Array[Dictionary]([{
+"to": Vector2(756, 378),
+"speed": 375
+}])
+cut_with = NodePath("../Block")
+cut_delay = 0.98
+cut_steps = Array[Dictionary]([{
+"to": Vector2(-60, 378),
+"speed": 600
+}, {
+"out": false,
+"time": 0.05
+}])
+trap_id = &"l029_s01_spikeb"
+
+[node name="SpikeC" type="Node2D" parent="."]
+script = ExtResource("3")
+start = Vector2(384, 378)
+count = 1
+behind_terrain = true
+trigger_rect = Rect2(354, 224, 40, 160)
+hold_triggers = Array[Rect2]([Rect2(480, 224, 40, 160)])
+steps = Array[Dictionary]([{
+"to": Vector2(480, 378),
+"speed": 300
+}, {
+"hold": 0,
+"wait": 1.19,
+"to": Vector2(780, 378),
+"speed": 450
+}])
+cut_with = NodePath("../Block")
+cut_delay = 0.98
+cut_steps = Array[Dictionary]([{
+"to": Vector2(-60, 378),
+"speed": 600
+}, {
+"out": false,
+"time": 0.05
+}])
+trap_id = &"l029_s01_spikec"
+
+[node name="Block" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(672, 336, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+trigger_rect = Rect2(670, 224, 40, 160)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 0),
+"time": 0.02
+}])
+trap_id = &"l029_s01_block"
+
+[node name="Return" type="Node2D" parent="."]
+script = ExtResource("3")
+start = Vector2(1330, 378)
+count = 3
+behind_terrain = true
+start_hidden = true
+steps = Array[Dictionary]([{
+"out": true,
+"time": 0.02
+}, {
+"to": Vector2(-60, 378),
+"speed": 528
+}, {
+"out": false,
+"time": 0.05
+}])
+fire_with = NodePath("../Block")
+chain_delay = 2.63
+trap_id = &"l029_s01_return"
+
+[node name="Straggler" type="Node2D" parent="."]
+script = ExtResource("3")
+start = Vector2(-40, 378)
+count = 1
+behind_terrain = true
+start_hidden = true
+steps = Array[Dictionary]([{
+"out": true,
+"time": 0.02
+}, {
+"to": Vector2(1340, 378),
+"speed": 400
+}, {
+"out": false,
+"time": 0.05
+}])
+fire_with = NodePath("../Block")
+chain_delay = 5.7
+trap_id = &"l029_s01_straggler"
+
+[node name="Doorstep" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(1140, 372)
+count = 1
+up_time = -1
+pop_time = 0.07
+trigger_rect = Rect2(1052, 224, 40, 160)
+armed_by = NodePath("../Block")
+trap_id = &"l029_s01_doorstep"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1224, 384)
+script = ExtResource("6")

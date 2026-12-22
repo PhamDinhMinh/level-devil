@@ -5,6 +5,7 @@ extends TrapBase
 ##                 ON_CONTACT shows itself the first time the player stands on it (our fairness
 ##                            upgrade over invisible stones: the player sees what held them)
 ##                 ALWAYS     visible from the start (a normal platform that can still act)
+##                 ON_HEAD    Batch 06 (reference L29 S3): shows itself when his head hits it from below
 ##   keep_revealed a revealed platform stays visible after a death (like fake_floor's outline);
 ##                 an active Restart Stage hides it again, the same clean slate as memory marks.
 ##                 R1.3 HINT-01: only while GameplayPolicy.keep_revealed is on (off by default),
@@ -16,7 +17,7 @@ extends TrapBase
 ##   flash_time    after a MOVE, a still-hidden platform shows itself this long at its new place
 ##                 (the tell that it moved; 0 = none)
 
-enum Reveal { NEVER, ON_CONTACT, ALWAYS }
+enum Reveal { NEVER, ON_CONTACT, ALWAYS, ON_HEAD }
 enum Action { NONE, VANISH, MOVE, APPEAR }
 
 @export var platform_rect := Rect2(384, 264, 48, 24)
@@ -139,6 +140,16 @@ func _physics_process(_d: float) -> void:
 		if reveal == Reveal.ON_CONTACT and not revealed:
 			_set_revealed(true)
 	_was_on = on
+	if reveal == Reveal.ON_HEAD and not revealed and is_bumped(p):
+		_set_revealed(true)
+
+
+## His head is against the underside (a jump that ends there).
+func is_bumped(p: Player) -> bool:
+	var r := current_rect()
+	var f := p.feet_rect()
+	var head := f.end.y - p.tuning.collider_size.y
+	return p.is_on_ceiling() and absf(head - r.end.y) <= 2.0 and f.end.x > r.position.x and f.position.x < r.end.x
 
 
 func is_standing(p: Player) -> bool:

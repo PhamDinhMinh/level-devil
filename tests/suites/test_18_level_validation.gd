@@ -80,10 +80,16 @@ func test_real_levels_validate_clean() -> void:
 	var v := LevelValidator.new()
 	v.validate_dir("res://data/levels")
 	v.finish()
+	# Level 029 is a draft with stages 1–3 only: reference S4 and S5 are not recorded yet (owner, 2026-12-22). Take this
+	# exception out when they are built: without the warning it fails.
+	var open_drafts := 0
 	for i in v.issues:
 		printerr("    %s %s %s" % [i.code, i.stage, i.message])
+		if i.code == "SCHEMA_STAGE_COUNT" and i.level == 29:
+			open_drafts += 1
 	eq(v.error_count(), 0, "data/levels: no validation errors")
-	eq(v.warning_count(), 0, "data/levels: no validation warnings")
+	eq(open_drafts, 1, "Level 029 is still the one level that is short of stages")
+	eq(v.warning_count(), open_drafts, "data/levels: no other validation warnings")
 	check(v.stages_checked >= 5, "every shipped stage checked", v.stages_checked)
 	metric("levels_checked", v.levels_checked)
 

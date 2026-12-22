@@ -13,6 +13,10 @@ extends TrapBase
 ##   start_hidden     the row starts lowered inside its floor: out of sight and harmless
 ##   behind_terrain   drawn behind the terrain, so the row can hide in a floor or come out of a wall
 ##   step "out"       true = the row comes out of its floor, false = it sinks into it, in "time" s (before the step's move, if it has one)
+## Batch 06 (reference L29 S1, docs/research/batch06_l29_measured.md R29-1-7: whatever the spikes are doing, they all turn and sweep
+## out together), off by default:
+##   cut_with         another trap: cut_delay s after it triggers, the running step is dropped where the row is and cut_steps run
+##                    instead, for the rest of the life (a row that has not been fired yet starts with them)
 ## Every step emits step_started(runner, i) once its hold and wait are over.
 
 signal step_started(runner: SpikeRunner, index: int)
@@ -25,6 +29,9 @@ signal step_started(runner: SpikeRunner, index: int)
 @export var count := 1
 @export var start_hidden := false
 @export var behind_terrain := false
+@export var cut_with: NodePath
+@export var cut_delay := 0.0
+@export var cut_steps: Array[Dictionary] = []
 
 const SUNK := 16.0      ## How far a hidden row is lowered (pt).
 
@@ -36,6 +43,8 @@ var holder: Node2D
 var hazard: Hazard
 var step_index := -1
 var _waiting := -1
+var is_cut := false     ## cut_with has taken over in this life.
+var _seq: Array[Dictionary] = []
 var _hold_zones: Array[TriggerZone] = []
 
 
@@ -74,6 +83,8 @@ func _build() -> void:
 func _restore() -> void:
 	step_index = -1
 	_waiting = -1
+	is_cut = false
+	_seq = steps
 	holder.position = start
 	holder.rotation_degrees = 0.0
 	is_out = not start_hidden
@@ -91,6 +102,37 @@ func _on_trigger(_player: Player) -> void:
 	_run(0)
 
 
+func _connect_chain() -> void:
+	super()
+	var src := get_node_or_null(cut_with) as TrapBase if not cut_with.is_empty() else null
+	if src and not src.triggered.is_connected(_on_cut_source):
+		src.triggered.connect(_on_cut_source)
+
+
+## Deferred: the timer that calls it is one of the tweens it stops.
+func _on_cut_source(_t: TrapBase) -> void:
+	var g := _gen
+	_after(cut_delay, func() -> void: _cut.call_deferred(g))
+
+
+func _cut(g: int) -> void:
+	if g != _gen or is_cut or not enabled:
+		return
+	is_cut = true
+	_gen += 1
+	for t in _tweens:
+		if t and t.is_valid():
+			t.kill()
+	_tweens.clear()
+	_waiting = -1
+	_seq = cut_steps
+	if state == State.BEFORE:
+		fire()
+	else:
+		_set_state(State.TRIGGERED)
+		_run(0)
+
+
 func _on_hold(i: int) -> void:
 	if _waiting == i:
 		_waiting = -1
@@ -98,11 +140,11 @@ func _on_hold(i: int) -> void:
 
 
 func _run(i: int) -> void:
-	if i >= steps.size():
+	if i >= _seq.size():
 		_set_state(State.AFTER)
 		return
 	step_index = i
-	var h := int(steps[i].get("hold", -1))
+	var h := int(_seq[i].get("hold", -1))
 	if h >= 0 and h < _hold_zones.size():
 		_waiting = h
 		_hold_zones[h].rearm()
@@ -111,7 +153,7 @@ func _run(i: int) -> void:
 
 
 func _act(i: int) -> void:
-	var st := steps[i]
+	var st := _seq[i]
 	var to: Vector2 = st.get("to", holder.position)
 	var dur := maxf(0.01, float(st.get("time", 0.1)))
 	if st.has("speed"):
@@ -141,6 +183,6 @@ func _act(i: int) -> void:
 func _draw() -> void:
 	super()
 	if Game.debug_overlay:
-		for st in steps:
+		for st in steps + cut_steps:
 			if st.has("to"):
 				draw_circle(st["to"], 3.0, UiTheme.C.red)

@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l029_s01"
+index = 1
+name_key = "stage.l029.s01"
+scene = "res://scenes/stages/l029/s01.tscn"
+spawn = Vector2(72, 384)
+difficulty = 6
+teaching_goal = "Three small spikes on a bare floor. He can jump three small spikes."
+mechanic = &"spike_runner"
+tags = PackedStringArray("chase", "timing", "memory", "bait")
+par_time_s = 14
+expected_deaths = Vector2i(10, 30)
+solution = PackedStringArray("dir r", "to 176", "jump 2", "grounded", "to 316", "jump 2", "grounded", "to 440", "jump 2", "grounded", "to 600", "jump 2", "grounded", "dir 0", "wait 236", "dir r", "to 1096", "jump 2", "grounded", "clear 200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l029_s02"
+index = 2
+name_key = "stage.l029.s02"
+scene = "res://scenes/stages/l029/s02.tscn"
+spawn = Vector2(1180, 384)
+difficulty = 6
+teaching_goal = "One small spike in the middle of the floor. That is all there is to see of it."
+mechanic = &"moving_block"
+tags = PackedStringArray("bait", "reading", "timing", "keep_moving")
+par_time_s = 16
+expected_deaths = Vector2i(5, 16)
+solution = PackedStringArray("dir l", "to 826", "dir r", "to 980", "dir 0", "wait 130", "dir l", "to 772", "dir 0", "wait 6", "dir r", "to 1010", "dir 0", "wait 170", "dir l", "to 930", "jump 2", "grounded", "jump 2", "grounded", "jump 2", "grounded", "jump 2", "grounded", "jump 2", "grounded", "jump 2", "grounded", "dir l", "clear 300")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l029_s03"
+index = 3
+name_key = "stage.l029.s03"
+scene = "res://scenes/stages/l029/s03.tscn"
+spawn = Vector2(72, 480)
+difficulty = 6
+teaching_goal = "One spike comes along the floor, slowly. He has jumped a hundred of them."
+mechanic = &"spike_runner"
+tags = PackedStringArray("chase", "bait", "timing", "memory")
+par_time_s = 10
+expected_deaths = Vector2i(6, 20)
+solution = PackedStringArray("dir r", "to 500", "dir l", "to 120", "dir r", "to 150", "dir 0", "wait 84", "dir r", "clear 300")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 29
+world = 2
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3")])
+schema_version = 2
+title_key = "level.l029"
+teaching_goal = "An empty room and one small spike. What could it do?"
+tags = PackedStringArray("chase", "bait", "timing", "memory")

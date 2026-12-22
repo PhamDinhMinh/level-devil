@@ -1,0 +1,1185 @@
+{
+ "level": 29,
+ "generated_by": "tools/levels/pencil_export.py",
+ "cards": [
+  {
+   "id": "029·1",
+   "title": "Three Small Spikes",
+   "tier": "D6",
+   "line": "R1 the first spike runs at him as soon as he comes near · R2 while he is over the second one, the third runs ahead to where he wants to land · R3 the one he has just jumped comes after him, faster than he can run · R4 the other two follow on a clock, and the three stand together again further on · R5 a block is there from one moment to the next, right in front of him; it is the only safe place · R6 a second later all three turn, whatever they are doing, and sweep the floor to the left · R7 and come back from the right, over the whole floor · R8 the open edges kill; each line works once in a life; every life starts from nothing · A1 one of them comes a third time, from behind, for whoever thinks it is over and takes his time · A2 the doorstep grows a tooth when he comes near",
+   "stage": 1,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 384.0,
+      "w": 1296.0,
+      "h": 336.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te120a33",
+      "ts": [
+       [
+        -1200.0,
+        2496.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [
+     {
+      "d": "u",
+      "k": "sp0e58aa",
+      "n": 1,
+      "x": 324.0,
+      "y": 372.0,
+      "nm": "SpikeA"
+     },
+     {
+      "d": "u",
+      "k": "sp5bf74e",
+      "n": 1,
+      "x": 348.0,
+      "y": 372.0,
+      "nm": "SpikeB"
+     },
+     {
+      "d": "u",
+      "k": "sp85d5da",
+      "n": 1,
+      "x": 372.0,
+      "y": 372.0,
+      "nm": "SpikeC"
+     }
+    ],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do194b2e",
+      "open": false,
+      "x": 1224.0,
+      "y": 384.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 72.0,
+      "y": 384.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 2.05 s (frame 123): fired R1/R4/R6 SpikeA, R2/R4/R6 SpikeC, R3/R6 SpikeB",
+     "rm": [
+      "sp0e58aa",
+      "sp5bf74e",
+      "sp85d5da"
+     ],
+     "add": {
+      "spikes": [
+       {
+        "d": "u",
+        "k": "spedb960",
+        "n": 1,
+        "x": 228.0,
+        "y": 372.0,
+        "nm": "SpikeA"
+       },
+       {
+        "d": "u",
+        "k": "sp602eef",
+        "n": 1,
+        "x": 498.0,
+        "y": 372.0,
+        "nm": "SpikeB"
+       },
+       {
+        "d": "u",
+        "k": "sp4a1a03",
+        "n": 1,
+        "x": 468.0,
+        "y": 372.0,
+        "nm": "SpikeC"
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 572.0,
+      "y": 384.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 8.28 s (frame 497): fired R5 Block, R7 Return, A2 Doorstep, A1 Straggler",
+     "rm": [
+      "sp0e58aa",
+      "sp5bf74e",
+      "sp85d5da",
+      "te120a33"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 0.0,
+        "y": 384.0,
+        "w": 1296.0,
+        "h": 336.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te6aaae2",
+        "ts": [
+         [
+          -1200.0,
+          672.0
+         ],
+         [
+          720.0,
+          2496.0
+         ]
+        ],
+        "bs": []
+       },
+       {
+        "x": 672.0,
+        "y": 336.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Block",
+        "k": "te04a001",
+        "ts": [
+         [
+          672.0,
+          720.0
+         ]
+        ],
+        "bs": []
+       }
+      ],
+      "spikes": [
+       {
+        "d": "u",
+        "k": "sp85de69",
+        "n": 1,
+        "x": 1140.0,
+        "y": 372.0,
+        "nm": "Doorstep"
+       },
+       {
+        "d": "u",
+        "k": "spe102ee",
+        "n": 1,
+        "x": -12.0,
+        "y": 372.0,
+        "nm": "Straggler"
+       }
+      ]
+     },
+     "nib": {
+      "p": "jump",
+      "x": 1142.5,
+      "y": 327.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 193.0,
+      "y": 224.0,
+      "w": 40.0,
+      "h": 160.0,
+      "t": "R1/R4/R6 SpikeA"
+     },
+     {
+      "x": 480.0,
+      "y": 224.0,
+      "w": 40.0,
+      "h": 160.0,
+      "t": "R3/R6 SpikeB"
+     },
+     {
+      "x": 354.0,
+      "y": 224.0,
+      "w": 40.0,
+      "h": 160.0,
+      "t": "R2/R4/R6 SpikeC"
+     },
+     {
+      "x": 670.0,
+      "y": 224.0,
+      "w": 40.0,
+      "h": 160.0,
+      "t": "R5 Block"
+     },
+     {
+      "x": 1052.0,
+      "y": 224.0,
+      "w": 40.0,
+      "h": 160.0,
+      "t": "A2 Doorstep"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M88.5 364 L104.5 364 L121 364 L137 364 L153.5 364 L169.5 364 L186 355 L202 326.5 L218.5 309.5 L234.5 304 L251 310 L267 327.5 L283.5 356.5 L299.5 364 L316 364 L332.5 339.5 L348.5 316.5 L365 305 L381 305.5 L397.5 317.5 L413.5 340.5 L430 364 L446 364 L462.5 332.5 L478.5 312.5 L495 304 L511 307.5 L527.5 322 L543.5 348.5 L560 364 L576.5 364 L592.5 364 L609 355 L625 326.5 L641.5 309.5 L657.5 304 L674 310 L688 316 L699 316 L715.5 316 L731.5 316 L748 321.5 L764 339 L780.5 364 L797 364 L813 364 L829.5 364 L845.5 364 L862 364 L878 364 L894.5 364 L910.5 364 L927 364 L943 364 L959.5 364 L975.5 364 L992 364 L1008 364 L1024.5 364 L1041 364 L1057 364 L1073.5 364 L1089.5 364 L1106 355 L1122 326.5 L1138.5 309.5 L1154.5 304 L1171 310 L1187 327.5 L1203.5 356.5",
+      "t": "solution (bot, 8.88 s)",
+      "lx": 52.0,
+      "ly": 274.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: In the reference nothing happens any more once the row has gone by; its owner took five seconds for the last stretch. Ours comes once more, and the doorstep bites.",
+    "R1 RETAINED · R29-1-1: the first spike runs at him as soon as he comes near → SpikeA",
+    "R2 RETAINED · R29-1-2: while he is over the second one, the third runs ahead to where he wants to land → SpikeC",
+    "R3 RETAINED · R29-1-3: the one he has just jumped comes after him, faster than he can run → SpikeB",
+    "R4 RETAINED · R29-1-4, -5: the other two follow on a clock, and the three stand together again further on → SpikeC, SpikeA",
+    "R5 RETAINED · R29-1-6: a block is there from one moment to the next, right in front of him; it is the only safe place → Block",
+    "R6 RETAINED · R29-1-7: a second later all three turn, whatever they are doing, and sweep the floor to the left → SpikeA, SpikeB, SpikeC",
+    "R7 RETAINED · R29-1-8: and come back from the right, over the whole floor → Return",
+    "R8 RETAINED · R29-1-10, -11, -12: the open edges kill; each line works once in a life; every life starts from nothing → @stage.open_sides",
+    "A1 ADDED · A29-1-1: one of them comes a third time, from behind, for whoever thinks it is over and takes his time → Straggler",
+    "A2 ADDED · A29-1-2: the doorstep grows a tooth when he comes near → Doorstep",
+    "Fires on the solution run: R1/R4/R6 SpikeA 0.47 s → R2/R4/R6 SpikeC 1.13 s → R3/R6 SpikeB 1.65 s → R5 Block 2.43 s → R7 Return 5.05 s → A2 Doorstep 7.88 s → A1 Straggler 8.13 s",
+    "Par 14 s · bot clear 8.88 s · deaths expected 10–30 · tier D6",
+    "Wrong (must die, suite 19): hold Right",
+    "Wrong (must die, suite 19): leave on the left",
+    "Wrong (must die, suite 19): land and run on",
+    "Wrong (must die, suite 19): stop after the third",
+    "Wrong (must die, suite 19): stay on the floor beside the block",
+    "Wrong (must die, suite 19): go on before they are back",
+    "Wrong (must die, suite 19): take his time on the last stretch",
+    "Wrong (must die, suite 19): walk into the door",
+    "Decision: UNKNOWN: whether the second and third line also count for a Nib on the floor → yes, at any height",
+    "Decision: UNKNOWN: what the block does to a Nib who stands in its place → he cannot: its line is in front of it",
+    "Decision: UNKNOWN: the right edge → it kills, as the left one",
+    "Decision: UNKNOWN: whether they come back after the return → ours do, once (A1)",
+    "Decision: The spikes are ours (24 wide), so the three stand 24 apart and end 12 pt further right, clear of the block",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l029.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "029·2",
+   "title": "The Tip",
+   "tier": "D6",
+   "line": "R1 the spike is the tip of a pyramid eleven cells wide: it rises out of the floor when he comes near, the room trembling, and hangs in the air · R2 every step has a spike of its own; the pyramid itself is solid and carries him · R3 under it the whole underside grows teeth: no more jumping there · R4 a second later it comes down, wherever he is, faster than he can run through · R5 once it stands, the spikes on its steps go in and the way is over the top · R6 they come back behind him, step by step, while he runs down the other side · R7 the open edges kill, and every life starts from nothing · A1 where it comes down the floor beside it grows teeth for a second: standing at its edge is too close · A2 the wave does not end at the foot: it runs on along the floor to the door",
+   "stage": 2,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 384.0,
+      "w": 1296.0,
+      "h": 336.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te120a33",
+      "ts": [
+       [
+        -1200.0,
+        2496.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [
+     {
+      "d": "u",
+      "k": "sp8171aa",
+      "n": 1,
+      "x": 636.0,
+      "y": 372.0,
+      "nm": "Tip"
+     }
+    ],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do0ee45d",
+      "open": false,
+      "x": 120.0,
+      "y": 384.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 1180.0,
+      "y": 384.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 6.98 s (frame 419): fired R1/R4 Step1, R1 Step2, R1 Step3, R1 Step4, R1 Step5, R1 Step6, R1 Tip, R2/R5 StepTooth1, R2/R5 StepTooth2, R2/R5 StepTooth3, R2/R5 StepTooth4, R2/R5 StepTooth5, R2/R5 StepTooth6, R2/R5 StepTooth7, R2/R5 StepTooth8, R2/R5 StepTooth9, R2/R5 StepTooth10, R3 Under, A1 FootRight, A1 FootLeft",
+     "rm": [
+      "sp8171aa"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 384.0,
+        "y": 330.0,
+        "w": 528.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Step1",
+        "k": "te0a10d6",
+        "ts": [
+         [
+          384.0,
+          912.0
+         ]
+        ],
+        "bs": [
+         [
+          384.0,
+          912.0
+         ]
+        ]
+       },
+       {
+        "x": 432.0,
+        "y": 282.0,
+        "w": 432.0,
+        "h": 96.0,
+        "top": true,
+        "bot": false,
+        "n": "Step2",
+        "k": "teb8a3ef",
+        "ts": [
+         [
+          432.0,
+          864.0
+         ]
+        ],
+        "bs": [
+         [
+          432.0,
+          864.0
+         ]
+        ]
+       },
+       {
+        "x": 480.0,
+        "y": 234.0,
+        "w": 336.0,
+        "h": 144.0,
+        "top": true,
+        "bot": false,
+        "n": "Step3",
+        "k": "te05dfaa",
+        "ts": [
+         [
+          480.0,
+          816.0
+         ]
+        ],
+        "bs": [
+         [
+          480.0,
+          816.0
+         ]
+        ]
+       },
+       {
+        "x": 528.0,
+        "y": 186.0,
+        "w": 240.0,
+        "h": 192.0,
+        "top": true,
+        "bot": false,
+        "n": "Step4",
+        "k": "te0732cc",
+        "ts": [
+         [
+          528.0,
+          768.0
+         ]
+        ],
+        "bs": [
+         [
+          528.0,
+          768.0
+         ]
+        ]
+       },
+       {
+        "x": 576.0,
+        "y": 138.0,
+        "w": 144.0,
+        "h": 240.0,
+        "top": true,
+        "bot": false,
+        "n": "Step5",
+        "k": "te210483",
+        "ts": [
+         [
+          576.0,
+          720.0
+         ]
+        ],
+        "bs": [
+         [
+          576.0,
+          720.0
+         ]
+        ]
+       },
+       {
+        "x": 624.0,
+        "y": 90.0,
+        "w": 48.0,
+        "h": 288.0,
+        "top": true,
+        "bot": false,
+        "n": "Step6",
+        "k": "te5a48ea",
+        "ts": [
+         [
+          624.0,
+          672.0
+         ]
+        ],
+        "bs": [
+         [
+          624.0,
+          672.0
+         ]
+        ]
+       }
+      ],
+      "spikes": [
+       {
+        "d": "d",
+        "k": "sp197b08",
+        "n": 22,
+        "x": 384.0,
+        "y": 378.0,
+        "nm": "Under"
+       },
+       {
+        "d": "u",
+        "k": "spfda905",
+        "n": 2,
+        "x": 336.0,
+        "y": 372.0,
+        "nm": "FootLeft"
+       },
+       {
+        "d": "u",
+        "k": "sp3abf03",
+        "n": 2,
+        "x": 912.0,
+        "y": 372.0,
+        "nm": "FootRight"
+       },
+       {
+        "d": "u",
+        "k": "spfc938a",
+        "n": 1,
+        "x": 876.0,
+        "y": 318.0,
+        "nm": "StepTooth1"
+       },
+       {
+        "d": "u",
+        "k": "sp1a8b9d",
+        "n": 1,
+        "x": 396.0,
+        "y": 318.0,
+        "nm": "StepTooth10"
+       },
+       {
+        "d": "u",
+        "k": "spd16d37",
+        "n": 1,
+        "x": 828.0,
+        "y": 270.0,
+        "nm": "StepTooth2"
+       },
+       {
+        "d": "u",
+        "k": "spd09905",
+        "n": 1,
+        "x": 780.0,
+        "y": 222.0,
+        "nm": "StepTooth3"
+       },
+       {
+        "d": "u",
+        "k": "sp1398f5",
+        "n": 1,
+        "x": 732.0,
+        "y": 174.0,
+        "nm": "StepTooth4"
+       },
+       {
+        "d": "u",
+        "k": "sp02f0cd",
+        "n": 1,
+        "x": 684.0,
+        "y": 126.0,
+        "nm": "StepTooth5"
+       },
+       {
+        "d": "u",
+        "k": "sp42c12a",
+        "n": 1,
+        "x": 588.0,
+        "y": 126.0,
+        "nm": "StepTooth6"
+       },
+       {
+        "d": "u",
+        "k": "spe9b77d",
+        "n": 1,
+        "x": 540.0,
+        "y": 174.0,
+        "nm": "StepTooth7"
+       },
+       {
+        "d": "u",
+        "k": "sp55a580",
+        "n": 1,
+        "x": 492.0,
+        "y": 222.0,
+        "nm": "StepTooth8"
+       },
+       {
+        "d": "u",
+        "k": "spf34171",
+        "n": 1,
+        "x": 444.0,
+        "y": 270.0,
+        "nm": "StepTooth9"
+       },
+       {
+        "d": "u",
+        "k": "sp1b4c1b",
+        "n": 1,
+        "x": 636.0,
+        "y": 78.0,
+        "nm": "Tip"
+       }
+      ]
+     },
+     "nib": {
+      "p": "idle",
+      "x": 1022.5,
+      "y": 384.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 13.90 s (frame 834): fired R6 Wave1, R6 Past, R6 Wave2, R6 Wave3, R6 Wave4, R6 Wave5, R6 Wave6, R6 Wave7, R6 Wave8, R6 Wave9, R6 Wave10, R6 Wave11, A2 WaveOn",
+     "rm": [
+      "do0ee45d",
+      "sp8171aa"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 384.0,
+        "y": 330.0,
+        "w": 528.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Step1",
+        "k": "te0a10d6",
+        "ts": [
+         [
+          384.0,
+          912.0
+         ]
+        ],
+        "bs": [
+         [
+          384.0,
+          912.0
+         ]
+        ]
+       },
+       {
+        "x": 432.0,
+        "y": 282.0,
+        "w": 432.0,
+        "h": 96.0,
+        "top": true,
+        "bot": false,
+        "n": "Step2",
+        "k": "teb8a3ef",
+        "ts": [
+         [
+          432.0,
+          864.0
+         ]
+        ],
+        "bs": [
+         [
+          432.0,
+          864.0
+         ]
+        ]
+       },
+       {
+        "x": 480.0,
+        "y": 234.0,
+        "w": 336.0,
+        "h": 144.0,
+        "top": true,
+        "bot": false,
+        "n": "Step3",
+        "k": "te05dfaa",
+        "ts": [
+         [
+          480.0,
+          816.0
+         ]
+        ],
+        "bs": [
+         [
+          480.0,
+          816.0
+         ]
+        ]
+       },
+       {
+        "x": 528.0,
+        "y": 186.0,
+        "w": 240.0,
+        "h": 192.0,
+        "top": true,
+        "bot": false,
+        "n": "Step4",
+        "k": "te0732cc",
+        "ts": [
+         [
+          528.0,
+          768.0
+         ]
+        ],
+        "bs": [
+         [
+          528.0,
+          768.0
+         ]
+        ]
+       },
+       {
+        "x": 576.0,
+        "y": 138.0,
+        "w": 144.0,
+        "h": 240.0,
+        "top": true,
+        "bot": false,
+        "n": "Step5",
+        "k": "te210483",
+        "ts": [
+         [
+          576.0,
+          720.0
+         ]
+        ],
+        "bs": [
+         [
+          576.0,
+          720.0
+         ]
+        ]
+       },
+       {
+        "x": 624.0,
+        "y": 90.0,
+        "w": 48.0,
+        "h": 288.0,
+        "top": true,
+        "bot": false,
+        "n": "Step6",
+        "k": "te5a48ea",
+        "ts": [
+         [
+          624.0,
+          672.0
+         ]
+        ],
+        "bs": [
+         [
+          624.0,
+          672.0
+         ]
+        ]
+       }
+      ],
+      "spikes": [
+       {
+        "d": "d",
+        "k": "sp197b08",
+        "n": 22,
+        "x": 384.0,
+        "y": 378.0,
+        "nm": "Under"
+       },
+       {
+        "d": "u",
+        "k": "sp62b122",
+        "n": 1,
+        "x": 876.0,
+        "y": 318.0,
+        "nm": "Wave1"
+       },
+       {
+        "d": "u",
+        "k": "sp687349",
+        "n": 1,
+        "x": 444.0,
+        "y": 270.0,
+        "nm": "Wave10"
+       },
+       {
+        "d": "u",
+        "k": "sp107827",
+        "n": 1,
+        "x": 396.0,
+        "y": 318.0,
+        "nm": "Wave11"
+       },
+       {
+        "d": "u",
+        "k": "sp5a8ced",
+        "n": 1,
+        "x": 828.0,
+        "y": 270.0,
+        "nm": "Wave2"
+       },
+       {
+        "d": "u",
+        "k": "spf68d39",
+        "n": 1,
+        "x": 780.0,
+        "y": 222.0,
+        "nm": "Wave3"
+       },
+       {
+        "d": "u",
+        "k": "spdf9670",
+        "n": 1,
+        "x": 732.0,
+        "y": 174.0,
+        "nm": "Wave4"
+       },
+       {
+        "d": "u",
+        "k": "spb8e295",
+        "n": 1,
+        "x": 684.0,
+        "y": 126.0,
+        "nm": "Wave5"
+       },
+       {
+        "d": "u",
+        "k": "sp0a4d15",
+        "n": 1,
+        "x": 636.0,
+        "y": 78.0,
+        "nm": "Wave6"
+       },
+       {
+        "d": "u",
+        "k": "sp84545c",
+        "n": 1,
+        "x": 588.0,
+        "y": 126.0,
+        "nm": "Wave7"
+       },
+       {
+        "d": "u",
+        "k": "spf02f89",
+        "n": 1,
+        "x": 540.0,
+        "y": 174.0,
+        "nm": "Wave8"
+       },
+       {
+        "d": "u",
+        "k": "spe95e8d",
+        "n": 1,
+        "x": 492.0,
+        "y": 222.0,
+        "nm": "Wave9"
+       },
+       {
+        "d": "u",
+        "k": "spf415b7",
+        "n": 5,
+        "x": 216.0,
+        "y": 372.0,
+        "nm": "WaveOn"
+       }
+      ],
+      "doors": [
+       {
+        "fake": false,
+        "k": "do21283a",
+        "open": true,
+        "x": 120.0,
+        "y": 384.0,
+        "n": "Exit"
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "idle",
+      "x": 120.0,
+      "y": 384.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 774.0,
+      "y": 44.0,
+      "w": 40.0,
+      "h": 340.0,
+      "t": "R1/R4 Step1"
+     },
+     {
+      "x": 693.0,
+      "y": 300.0,
+      "w": 60.0,
+      "h": 84.0,
+      "t": "R1/R4 Step1"
+     },
+     {
+      "x": 774.0,
+      "y": 44.0,
+      "w": 40.0,
+      "h": 340.0,
+      "t": "R1 Step2"
+     },
+     {
+      "x": 693.0,
+      "y": 300.0,
+      "w": 60.0,
+      "h": 84.0,
+      "t": "R1 Step2"
+     },
+     {
+      "x": 774.0,
+      "y": 44.0,
+      "w": 40.0,
+      "h": 340.0,
+      "t": "R1 Step3"
+     },
+     {
+      "x": 693.0,
+      "y": 300.0,
+      "w": 60.0,
+      "h": 84.0,
+      "t": "R1 Step3"
+     },
+     {
+      "x": 774.0,
+      "y": 44.0,
+      "w": 40.0,
+      "h": 340.0,
+      "t": "R1 Step4"
+     },
+     {
+      "x": 693.0,
+      "y": 300.0,
+      "w": 60.0,
+      "h": 84.0,
+      "t": "R1 Step4"
+     },
+     {
+      "x": 774.0,
+      "y": 44.0,
+      "w": 40.0,
+      "h": 340.0,
+      "t": "R1 Step5"
+     },
+     {
+      "x": 693.0,
+      "y": 300.0,
+      "w": 60.0,
+      "h": 84.0,
+      "t": "R1 Step5"
+     },
+     {
+      "x": 774.0,
+      "y": 44.0,
+      "w": 40.0,
+      "h": 340.0,
+      "t": "R1 Step6"
+     },
+     {
+      "x": 693.0,
+      "y": 300.0,
+      "w": 60.0,
+      "h": 84.0,
+      "t": "R1 Step6"
+     },
+     {
+      "x": 368.0,
+      "y": 44.0,
+      "w": 40.0,
+      "h": 340.0,
+      "t": "R6 Past"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M1163.5 364 L1147.5 364 L1131 364 L1115 364 L1098.5 364 L1082.5 364 L1066 364 L1050 364 L1033.5 364 L1017.5 364 L1001 364 L985 364 L968.5 364 L952.5 364 L936 364 L919.5 364 L903.5 364 L887 364 L871 364 L854.5 364 L838.5 364 L822 364 L838.5 364 L854.5 364 L871 364 L887 364 L903.5 364 L919.5 364 L936 364 L952.5 364 L968.5 364 L984 364 L961.5 364 L945 364 L929 364 L912.5 364 L896 364 L880 364 L863.5 364 L847.5 364 L831 364 L815 364 L798.5 364 L782.5 364 L767 364 L789.5 364 L806 364 L822 364 L838.5 364 L854.5 364 L871 364 L887 364 L903.5 364 L919.5 364 L936 364 L952.5 364 L968.5 364 L985 364 L1001 364 L1016.5 364 L994 364 L977.5 364 L961.5 364 L945 364 L929 364 L924 339.5 L924 316.5 L916 305 L899.5 305.5 L883.5 310 L876 278.5 L876 258.5 L860 250 L843.5 253.5 L828 262 L828 230.5 L828 210.5 L812 202 L795.5 205.5 L780 214 L780 182.5 L780 162.5 L764 154 L747.5 157.5 L732 166 L732 134.5 L732 114.5 L716 106 L699.5 109.5 L684 118 L684 86.5 L684 66.5 L668 58 L651.5 61.5 L635.5 70 L619 70 L602.5 71.5 L586.5 83 L570 106 L554 140.5 L537.5 166 L521.5 166 L505 167.5 L489 179 L472.5 202.5 L456.5 237 L440 262 L424 262 L407.5 265 L391.5 279.5 L375 305.5 L358.5 313 L342.5 327.5 L326 353.5 L310 364 L293.5 364 L277.5 364 L261 364 L245 364 L228.5 364 L212.5 364 L196 364 L180 364 L163.5 364 L147.5 364 L131 364",
+      "t": "solution (bot, 13.92 s)",
+      "lx": 1160.0,
+      "ly": 274.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 636.0,
+      "y": 338.0,
+      "t": "R1 Tip"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: In the reference he may stand right beside the falling pyramid, and once he is down on the far side nothing follows him; its owner stopped there for half a second.",
+    "R1 RETAINED · R29-2-1, -2: the spike is the tip of a pyramid eleven cells wide: it rises out of the floor when he comes near, the room trembling, and hangs in the air → Tip, Step1, Step2, Step3, Step4, Step5, Step6",
+    "R2 RETAINED · R29-2-3: every step has a spike of its own; the pyramid itself is solid and carries him → StepTooth1, StepTooth2, StepTooth3, StepTooth4, StepTooth5, StepTooth6, StepTooth7, StepTooth8, StepTooth9, StepTooth10",
+    "R3 RETAINED · R29-2-4: under it the whole underside grows teeth: no more jumping there → Under",
+    "R4 RETAINED · R29-2-5: a second later it comes down, wherever he is, faster than he can run through → Step1",
+    "R5 RETAINED · R29-2-6: once it stands, the spikes on its steps go in and the way is over the top → StepTooth1, StepTooth2, StepTooth3, StepTooth4, StepTooth5, StepTooth6, StepTooth7, StepTooth8, StepTooth9, StepTooth10",
+    "R6 RETAINED · R29-2-7: they come back behind him, step by step, while he runs down the other side → Past, Wave1, Wave2, Wave3, Wave4, Wave5, Wave6, Wave7, Wave8, Wave9, Wave10, Wave11",
+    "R7 RETAINED · R29-2-8, -9: the open edges kill, and every life starts from nothing → @stage.open_sides",
+    "A1 ADDED · A29-2-1: where it comes down the floor beside it grows teeth for a second: standing at its edge is too close → FootRight, FootLeft",
+    "A2 ADDED · A29-2-2: the wave does not end at the foot: it runs on along the floor to the door → WaveOn",
+    "Fires on the solution run: R1/R4 Step1 1.48 s → R1 Step2 1.48 s → R1 Step3 1.48 s → R1 Step4 1.48 s → R1 Step5 1.48 s → R1 Step6 1.48 s → R1 Tip 5.23 s → R2/R5 StepTooth1 5.23 s → R2/R5 StepTooth2 5.23 s → R2/R5 StepTooth3 5.23 s → R2/R5 StepTooth4 5.23 s → R2/R5 StepTooth5 5.23 s → R2/R5 StepTooth6 5.23 s → R2/R5 StepTooth7 5.23 s → R2/R5 StepTooth8 5.23 s → R2/R5 StepTooth9 5.23 s → R2/R5 StepTooth10 5.23 s → R3 Under 5.23 s → A1 FootRight 6.58 s → A1 FootLeft 6.58 s → R6 Wave1 12.43 s → R6 Past 12.43 s → R6 Wave2 12.53 s → R6 Wave3 12.63 s → R6 Wave4 12.75 s → R6 Wave5 12.85 s → R6 Wave6 12.97 s → R6 Wave7 13.07 s → R6 Wave8 13.17 s → R6 Wave9 13.28 s → R6 Wave10 13.38 s → R6 Wave11 13.50 s → A2 WaveOn 13.62 s",
+    "Par 16 s · bot clear 13.92 s · deaths expected 5–16 · tier D6",
+    "Wrong (must die, suite 19): hold Left",
+    "Wrong (must die, suite 19): jump on as it rises",
+    "Wrong (must die, suite 19): leave on the right",
+    "Wrong (must die, suite 19): jump under it",
+    "Wrong (must die, suite 19): run through under it",
+    "Wrong (must die, suite 19): wait at its edge",
+    "Wrong (must die, suite 19): climb at once",
+    "Wrong (must die, suite 19): rest on the last steps",
+    "Wrong (must die, suite 19): rest at the foot",
+    "Decision: UNKNOWN: what starts the wave (place, the landing on the step, or a clock) → the place: his way down the far side; a slow climb is not punished",
+    "Decision: UNKNOWN: whether the lines count for a Nib in the air → yes",
+    "Decision: UNKNOWN: whether the underside hurts without its teeth → no",
+    "Decision: The first step is 60 pt high in the reference, more than its own free jump; ours stands with half its teeth in the floor: 54 pt",
+    "Decision: The trembling is 1.5 pt, as the owner chose for 027·4 and 027·5 (the reference shakes by about 6)",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l029.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "029·3",
+   "title": "It Comes Back",
+   "tier": "D6",
+   "line": "R1 the spike comes at him, always along the same way, whatever he does · R2 from then on there is a ceiling over the whole way that shows itself only where his head has hit it: no jump gets over the spike · R3 it stops short of the end and sinks · R4 it comes back from behind, much faster than he runs, over the whole floor · R5 the open edges kill, and every life starts from nothing · A1 the far corner, where he would wait for it to go, grows teeth when he rests there · A2 a moment after it has sunk it puts its head out once more, in the same place: whoever runs at once meets it",
+   "stage": 3,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 480.0,
+      "w": 1296.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teb573e1",
+      "ts": [
+       [
+        -1200.0,
+        2496.0
+       ]
+      ],
+      "bs": [
+       [
+        -1200.0,
+        2496.0
+       ]
+      ]
+     }
+    ],
+    "spikes": [
+     {
+      "d": "u",
+      "k": "spc44109",
+      "n": 1,
+      "x": 636.0,
+      "y": 468.0,
+      "nm": "Spike"
+     }
+    ],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "doc3bbb4",
+      "open": false,
+      "x": 1224.0,
+      "y": 480.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 72.0,
+      "y": 480.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 5.08 s (frame 305): fired R2 Lid1, R2 Lid2, R2 Lid3, R2 Lid4, R2 Lid5, R2 Lid6, R2 Lid7, R2 Lid8, R2 Lid9, R2 Lid10, R2 Lid11, R2 Lid12, R2 Lid13, R2 Lid14, R2 Lid15, R2 Lid16, R2 Lid17, R2 Lid18, R2 Lid19, R2 Lid20, R2 Lid21, R2 Lid22, R2 Lid23, R1/R3 Spike, A2 Peek",
+     "rm": [
+      "spc44109"
+     ],
+     "add": {},
+     "nib": {
+      "p": "run",
+      "x": 207.0,
+      "y": 480.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 6.45 s (frame 387): fired R4 Again",
+     "rm": [
+      "spc44109"
+     ],
+     "add": {
+      "spikes": [
+       {
+        "d": "u",
+        "k": "spc36069",
+        "n": 1,
+        "x": 78.0,
+        "y": 468.0,
+        "nm": "Again"
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 540.5,
+      "y": 480.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 453.0,
+      "y": 380.0,
+      "w": 820.0,
+      "h": 100.0,
+      "t": "R1/R3 Spike"
+     },
+     {
+      "x": 8.0,
+      "y": 440.0,
+      "w": 60.0,
+      "h": 40.0,
+      "t": "A1 Corner"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M88.5 460 L104.5 460 L121 460 L137 460 L153.5 460 L169.5 460 L186 460 L202 460 L218.5 460 L234.5 460 L251 460 L267 460 L283.5 460 L299.5 460 L316 460 L332.5 460 L348.5 460 L365 460 L381 460 L397.5 460 L413.5 460 L430 460 L446 460 L462.5 460 L478.5 460 L495 460 L478.5 460 L462.5 460 L446 460 L430 460 L413.5 460 L397.5 460 L381 460 L365 460 L348.5 460 L332.5 460 L316 460 L299.5 460 L283.5 460 L267 460 L251 460 L234.5 460 L218.5 460 L202 460 L186 460 L169.5 460 L153.5 460 L137 460 L121 460 L145 460 L159 460 L170.5 460 L187 460 L203 460 L219.5 460 L235.5 460 L252 460 L268 460 L284.5 460 L300.5 460 L317 460 L333 460 L349.5 460 L365.5 460 L382 460 L398 460 L414.5 460 L431 460 L447 460 L463.5 460 L479.5 460 L496 460 L512 460 L528.5 460 L544.5 460 L561 460 L577 460 L593.5 460 L609.5 460 L626 460 L642 460 L658.5 460 L675 460 L691 460 L707.5 460 L723.5 460 L740 460 L756 460 L772.5 460 L788.5 460 L805 460 L821 460 L837.5 460 L853.5 460 L870 460 L886 460 L902.5 460 L919 460 L935 460 L951.5 460 L967.5 460 L984 460 L1000 460 L1016.5 460 L1032.5 460 L1049 460 L1065 460 L1081.5 460 L1097.5 460 L1114 460 L1130 460 L1146.5 460 L1163 460 L1179 460 L1195.5 460 L1211.5 460",
+      "t": "solution (bot, 9.52 s)",
+      "lx": 52.0,
+      "ly": 370.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: The reference lets him rest in the corner and run the moment the spike has sunk; ours takes the corner away, and the spike looks out once more.",
+    "R1 RETAINED · R29-3-1: the spike comes at him, always along the same way, whatever he does → Spike",
+    "R2 RETAINED · R29-3-4, -5: from then on there is a ceiling over the whole way that shows itself only where his head has hit it: no jump gets over the spike → Lid1, Lid2, Lid3, Lid4, Lid5, Lid6, Lid7, Lid8, Lid9, Lid10, Lid11, Lid12, Lid13, Lid14, Lid15, Lid16, Lid17, Lid18, Lid19, Lid20, Lid21, Lid22, Lid23",
+    "R3 RETAINED · R29-3-2: it stops short of the end and sinks → Spike",
+    "R4 RETAINED · R29-3-3: it comes back from behind, much faster than he runs, over the whole floor → Again",
+    "R5 RETAINED · R29-3-7, -8: the open edges kill, and every life starts from nothing → @stage.open_sides",
+    "A1 ADDED · A29-3-1: the far corner, where he would wait for it to go, grows teeth when he rests there → Corner",
+    "A2 ADDED · A29-3-2: a moment after it has sunk it puts its head out once more, in the same place: whoever runs at once meets it → Peek",
+    "Fires on the solution run: R2 Lid1 1.53 s → R2 Lid2 1.53 s → R2 Lid3 1.53 s → R2 Lid4 1.53 s → R2 Lid5 1.53 s → R2 Lid6 1.53 s → R2 Lid7 1.53 s → R2 Lid8 1.53 s → R2 Lid9 1.53 s → R2 Lid10 1.53 s → R2 Lid11 1.53 s → R2 Lid12 1.53 s → R2 Lid13 1.53 s → R2 Lid14 1.53 s → R2 Lid15 1.53 s → R2 Lid16 1.53 s → R2 Lid17 1.53 s → R2 Lid18 1.53 s → R2 Lid19 1.53 s → R2 Lid20 1.53 s → R2 Lid21 1.53 s → R2 Lid22 1.53 s → R2 Lid23 1.53 s → R1/R3 Spike 1.53 s → A2 Peek 4.68 s → R4 Again 6.05 s",
+    "Par 10 s · bot clear 9.52 s · deaths expected 6–20 · tier D6",
+    "Wrong (must die, suite 19): hold Right",
+    "Wrong (must die, suite 19): jump over it",
+    "Wrong (must die, suite 19): stand and wait",
+    "Wrong (must die, suite 19): leave on the left",
+    "Wrong (must die, suite 19): wait in the corner",
+    "Wrong (must die, suite 19): take his time",
+    "Wrong (must die, suite 19): run as soon as it is gone",
+    "Wrong (must die, suite 19): stop on the way",
+    "Decision: UNKNOWN: whether the ceiling is a row of cells or made over him → a fixed row on the 48 pt grid, there as soon as the spike moves",
+    "Decision: UNKNOWN: whether the line counts in the air → no, at the next landing: a cell must not appear around his head",
+    "Decision: UNKNOWN: the cells the owner never touched → they are there too",
+    "Decision: UNKNOWN: whether the spike comes a third time → no",
+    "Decision: From where he waits (48 pt beside the place where it sinks) the moment to run is about 0.4 s long (25 frames)",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l029.py: edit the spec (or its \"views\"), never this card."
+   ]
+  }
+ ]
+}

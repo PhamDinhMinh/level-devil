@@ -1,0 +1,837 @@
+{
+ "level": 29,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l029_s01",
+   "solution": [
+    "dir r",
+    "to 176",
+    "jump 2",
+    "grounded",
+    "to 316",
+    "jump 2",
+    "grounded",
+    "to 440",
+    "jump 2",
+    "grounded",
+    "to 600",
+    "jump 2",
+    "grounded",
+    "dir 0",
+    "wait 236",
+    "dir r",
+    "to 1096",
+    "jump 2",
+    "grounded",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Right",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "SpikeA"
+     ]
+    },
+    {
+     "label": "leave on the left",
+     "route": [
+      "dir l",
+      "wait 100"
+     ],
+     "fires": []
+    },
+    {
+     "label": "land and run on",
+     "route": [
+      "dir r",
+      "to 176",
+      "jump 2",
+      "grounded",
+      "to 316",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "wait 100"
+     ],
+     "fires": [
+      "SpikeC"
+     ]
+    },
+    {
+     "label": "stop after the third",
+     "route": [
+      "dir r",
+      "to 176",
+      "jump 2",
+      "grounded",
+      "to 316",
+      "jump 2",
+      "grounded",
+      "to 440",
+      "jump 2",
+      "grounded",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "SpikeB"
+     ]
+    },
+    {
+     "label": "stay on the floor beside the block",
+     "route": [
+      "dir r",
+      "to 176",
+      "jump 2",
+      "grounded",
+      "to 316",
+      "jump 2",
+      "grounded",
+      "to 440",
+      "jump 2",
+      "grounded",
+      "to 570",
+      "jump 2",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "SpikeC",
+      "Block"
+     ]
+    },
+    {
+     "label": "go on before they are back",
+     "route": [
+      "dir r",
+      "to 176",
+      "jump 2",
+      "grounded",
+      "to 316",
+      "jump 2",
+      "grounded",
+      "to 440",
+      "jump 2",
+      "grounded",
+      "to 600",
+      "jump 2",
+      "grounded",
+      "dir 0",
+      "wait 60",
+      "dir r",
+      "to 900",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Return"
+     ]
+    },
+    {
+     "label": "take his time on the last stretch",
+     "route": [
+      "dir r",
+      "to 176",
+      "jump 2",
+      "grounded",
+      "to 316",
+      "jump 2",
+      "grounded",
+      "to 440",
+      "jump 2",
+      "grounded",
+      "to 600",
+      "jump 2",
+      "grounded",
+      "dir 0",
+      "wait 236",
+      "dir r",
+      "to 960",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Straggler"
+     ]
+    },
+    {
+     "label": "walk into the door",
+     "route": [
+      "dir r",
+      "to 176",
+      "jump 2",
+      "grounded",
+      "to 316",
+      "jump 2",
+      "grounded",
+      "to 440",
+      "jump 2",
+      "grounded",
+      "to 600",
+      "jump 2",
+      "grounded",
+      "dir 0",
+      "wait 236",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Doorstep"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R29-1-1: the first spike runs at him as soon as he comes near",
+     "nodes": [
+      "SpikeA"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R29-1-2: while he is over the second one, the third runs ahead to where he wants to land",
+     "nodes": [
+      "SpikeC"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R29-1-3: the one he has just jumped comes after him, faster than he can run",
+     "nodes": [
+      "SpikeB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R29-1-4, -5: the other two follow on a clock, and the three stand together again further on",
+     "nodes": [
+      "SpikeC",
+      "SpikeA"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R29-1-6: a block is there from one moment to the next, right in front of him; it is the only safe place",
+     "nodes": [
+      "Block"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R29-1-7: a second later all three turn, whatever they are doing, and sweep the floor to the left",
+     "nodes": [
+      "SpikeA",
+      "SpikeB",
+      "SpikeC"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R29-1-8: and come back from the right, over the whole floor",
+     "nodes": [
+      "Return"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R29-1-10, -11, -12: the open edges kill; each line works once in a life; every life starts from nothing",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A29-1-1: one of them comes a third time, from behind, for whoever thinks it is over and takes his time",
+     "nodes": [
+      "Straggler"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A29-1-2: the doorstep grows a tooth when he comes near",
+     "nodes": [
+      "Doorstep"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l029_s02",
+   "solution": [
+    "dir l",
+    "to 826",
+    "dir r",
+    "to 980",
+    "dir 0",
+    "wait 130",
+    "dir l",
+    "to 772",
+    "dir 0",
+    "wait 6",
+    "dir r",
+    "to 1010",
+    "dir 0",
+    "wait 170",
+    "dir l",
+    "to 930",
+    "jump 2",
+    "grounded",
+    "jump 2",
+    "grounded",
+    "jump 2",
+    "grounded",
+    "jump 2",
+    "grounded",
+    "jump 2",
+    "grounded",
+    "jump 2",
+    "grounded",
+    "dir l",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Left",
+     "route": [
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "Step1"
+     ]
+    },
+    {
+     "label": "jump on as it rises",
+     "route": [
+      "dir l",
+      "to 800",
+      "jump 2",
+      "wait 100"
+     ],
+     "fires": [
+      "Step1"
+     ]
+    },
+    {
+     "label": "leave on the right",
+     "route": [
+      "dir r",
+      "wait 100"
+     ],
+     "fires": []
+    },
+    {
+     "label": "jump under it",
+     "route": [
+      "dir l",
+      "to 826",
+      "dir r",
+      "to 980",
+      "dir 0",
+      "wait 130",
+      "dir l",
+      "to 772",
+      "dir 0",
+      "wait 6",
+      "jump 2",
+      "wait 60"
+     ],
+     "fires": [
+      "Under"
+     ]
+    },
+    {
+     "label": "run through under it",
+     "route": [
+      "dir l",
+      "to 826",
+      "dir r",
+      "to 980",
+      "dir 0",
+      "wait 130",
+      "dir l",
+      "dir l",
+      "wait 150"
+     ],
+     "fires": [
+      "Under",
+      "Step1"
+     ]
+    },
+    {
+     "label": "wait at its edge",
+     "route": [
+      "dir l",
+      "to 826",
+      "dir r",
+      "to 980",
+      "dir 0",
+      "wait 130",
+      "dir l",
+      "to 772",
+      "dir 0",
+      "wait 6",
+      "dir r",
+      "to 930",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "FootRight"
+     ]
+    },
+    {
+     "label": "climb at once",
+     "route": [
+      "dir l",
+      "to 826",
+      "dir r",
+      "to 980",
+      "dir 0",
+      "wait 130",
+      "dir l",
+      "to 772",
+      "dir 0",
+      "wait 6",
+      "dir r",
+      "to 1010",
+      "dir 0",
+      "wait 45",
+      "dir l",
+      "to 930",
+      "jump 2",
+      "wait 90"
+     ],
+     "fires": [
+      "Step1"
+     ]
+    },
+    {
+     "label": "rest on the last steps",
+     "route": [
+      "dir l",
+      "to 826",
+      "dir r",
+      "to 980",
+      "dir 0",
+      "wait 130",
+      "dir l",
+      "to 772",
+      "dir 0",
+      "wait 6",
+      "dir r",
+      "to 1010",
+      "dir 0",
+      "wait 170",
+      "dir l",
+      "to 930",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "dir l",
+      "to 420",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Past"
+     ]
+    },
+    {
+     "label": "rest at the foot",
+     "route": [
+      "dir l",
+      "to 826",
+      "dir r",
+      "to 980",
+      "dir 0",
+      "wait 130",
+      "dir l",
+      "to 772",
+      "dir 0",
+      "wait 6",
+      "dir r",
+      "to 1010",
+      "dir 0",
+      "wait 170",
+      "dir l",
+      "to 930",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "dir l",
+      "to 330",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "WaveOn"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R29-2-1, -2: the spike is the tip of a pyramid eleven cells wide: it rises out of the floor when he comes near, the room trembling, and hangs in the air",
+     "nodes": [
+      "Tip",
+      "Step1",
+      "Step2",
+      "Step3",
+      "Step4",
+      "Step5",
+      "Step6"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R29-2-3: every step has a spike of its own; the pyramid itself is solid and carries him",
+     "nodes": [
+      "StepTooth1",
+      "StepTooth2",
+      "StepTooth3",
+      "StepTooth4",
+      "StepTooth5",
+      "StepTooth6",
+      "StepTooth7",
+      "StepTooth8",
+      "StepTooth9",
+      "StepTooth10"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R29-2-4: under it the whole underside grows teeth: no more jumping there",
+     "nodes": [
+      "Under"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R29-2-5: a second later it comes down, wherever he is, faster than he can run through",
+     "nodes": [
+      "Step1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R29-2-6: once it stands, the spikes on its steps go in and the way is over the top",
+     "nodes": [
+      "StepTooth1",
+      "StepTooth2",
+      "StepTooth3",
+      "StepTooth4",
+      "StepTooth5",
+      "StepTooth6",
+      "StepTooth7",
+      "StepTooth8",
+      "StepTooth9",
+      "StepTooth10"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R29-2-7: they come back behind him, step by step, while he runs down the other side",
+     "nodes": [
+      "Past",
+      "Wave1",
+      "Wave2",
+      "Wave3",
+      "Wave4",
+      "Wave5",
+      "Wave6",
+      "Wave7",
+      "Wave8",
+      "Wave9",
+      "Wave10",
+      "Wave11"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R29-2-8, -9: the open edges kill, and every life starts from nothing",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A29-2-1: where it comes down the floor beside it grows teeth for a second: standing at its edge is too close",
+     "nodes": [
+      "FootRight",
+      "FootLeft"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A29-2-2: the wave does not end at the foot: it runs on along the floor to the door",
+     "nodes": [
+      "WaveOn"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l029_s03",
+   "solution": [
+    "dir r",
+    "to 500",
+    "dir l",
+    "to 120",
+    "dir r",
+    "to 150",
+    "dir 0",
+    "wait 84",
+    "dir r",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Right",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Spike"
+     ]
+    },
+    {
+     "label": "jump over it",
+     "route": [
+      "dir r",
+      "to 500",
+      "jump 2",
+      "grounded",
+      "to 560",
+      "jump 2",
+      "wait 60"
+     ],
+     "fires": [
+      "Spike",
+      "Lid1"
+     ]
+    },
+    {
+     "label": "stand and wait",
+     "route": [
+      "dir r",
+      "to 500",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Spike"
+     ]
+    },
+    {
+     "label": "leave on the left",
+     "route": [
+      "dir l",
+      "wait 100"
+     ],
+     "fires": []
+    },
+    {
+     "label": "wait in the corner",
+     "route": [
+      "dir r",
+      "to 500",
+      "dir l",
+      "to 50",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Corner"
+     ]
+    },
+    {
+     "label": "take his time",
+     "route": [
+      "dir r",
+      "to 500",
+      "dir l",
+      "to 120",
+      "dir r",
+      "to 150",
+      "dir 0",
+      "wait 84",
+      "wait 90",
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "Again"
+     ]
+    },
+    {
+     "label": "run as soon as it is gone",
+     "route": [
+      "dir r",
+      "to 500",
+      "dir l",
+      "to 120",
+      "dir r",
+      "to 150",
+      "dir 0",
+      "wait 64",
+      "dir r",
+      "wait 60"
+     ],
+     "fires": [
+      "Peek"
+     ]
+    },
+    {
+     "label": "stop on the way",
+     "route": [
+      "dir r",
+      "to 500",
+      "dir l",
+      "to 120",
+      "dir r",
+      "to 150",
+      "dir 0",
+      "wait 84",
+      "dir r",
+      "to 900",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Again"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R29-3-1: the spike comes at him, always along the same way, whatever he does",
+     "nodes": [
+      "Spike"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R29-3-4, -5: from then on there is a ceiling over the whole way that shows itself only where his head has hit it: no jump gets over the spike",
+     "nodes": [
+      "Lid1",
+      "Lid2",
+      "Lid3",
+      "Lid4",
+      "Lid5",
+      "Lid6",
+      "Lid7",
+      "Lid8",
+      "Lid9",
+      "Lid10",
+      "Lid11",
+      "Lid12",
+      "Lid13",
+      "Lid14",
+      "Lid15",
+      "Lid16",
+      "Lid17",
+      "Lid18",
+      "Lid19",
+      "Lid20",
+      "Lid21",
+      "Lid22",
+      "Lid23"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R29-3-2: it stops short of the end and sinks",
+     "nodes": [
+      "Spike"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R29-3-3: it comes back from behind, much faster than he runs, over the whole floor",
+     "nodes": [
+      "Again"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R29-3-7, -8: the open edges kill, and every life starts from nothing",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A29-3-1: the far corner, where he would wait for it to go, grows teeth when he rests there",
+     "nodes": [
+      "Corner"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A29-3-2: a moment after it has sunk it puts its head out once more, in the same place: whoever runs at once meets it",
+     "nodes": [
+      "Peek"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

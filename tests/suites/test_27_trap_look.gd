@@ -243,7 +243,11 @@ func test_spike_rows_sit_flush_like_static_rows() -> void:
 			elif c is HiddenSpikes and (c as HiddenSpikes).ceiling:
 				# Phase 4.4 (016·1, 016·4): a ceiling row hides in, and hangs flush under, an underside
 				var up: Vector2 = c.spikes_pos
-				check(_under(rs, up.x, up.x + c.count * 24.0, up.y), "%s %s hangs flush under a ceiling" % [tag, c.name])
+				var over: Array[Rect2] = rs.duplicate()
+				var carrier := c.get_node_or_null(c.rides_on) as MovingBlock if not (c as HiddenSpikes).rides_on.is_empty() else null
+				if carrier:        # 029·2: under a block that still waits, hidden, inside the floor
+					over.append(carrier.block_rect)
+				check(_under(over, up.x, up.x + c.count * 24.0, up.y), "%s %s hangs flush under a ceiling" % [tag, c.name])
 			elif c is SlidingHazard or c is HiddenSpikes:
 				var p: Vector2 = c.spikes_pos
 				var h := 15.0 if c.tall else 12.0

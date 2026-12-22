@@ -30,6 +30,7 @@ extends TrapBase
 ##                   "center": bool  Batch 06: this and the later "size" tweens keep the block's centre, not its top edge
 ##                                   (a block that shrinks away to nothing, reference L28 S2)
 ##                   "size_time": float  Phase 4.2: the "size" tween's own time (default the move's)
+##                   "tremble": float  Batch 06 (reference L29 S2): the room trembles by this many pt while the step moves
 ##                 every step emits step_started(block, i) when it starts (after its hold), so other
 ##                 traps can follow one stop of the sequence (sliding_hazard.return_with_step).
 ##                 loop = true repeats the sequence forever (the trap then never reaches AFTER);
@@ -372,6 +373,8 @@ func _continue(i: int) -> void:
 		if st.has("speed"):
 			# the block is still while it waits or shakes, so its distance is known now
 			dur = maxf(0.01, offset.distance_to(to) / maxf(1.0, float(st["speed"])))
+		if st.has("tremble") and stage_node():
+			t.tween_callback(stage_node().tremble.bind(float(st["tremble"]), dur))
 		t.tween_property(self, "offset", to, dur)
 		if st.get("center", false):
 			_grow_center = true

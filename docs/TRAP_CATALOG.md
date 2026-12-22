@@ -283,6 +283,9 @@ Reference L21–L27 ([research/](research/)). Every option is off by default; Le
 | `control_rule` (thrust) | The jet pack of reference L28: Nib is pushed up while Jump is held and falls when it is let go; dark flakes under him show it | `thrust` (acceleration, 0 = off), `thrust_rise` (top speed), `thrust_glide` (sideways stop), `fire_slow` (share of his speed for the rest of the life), `fire_shake` | Measured: [batch06_l28_measured.md](research/batch06_l28_measured.md). Suite 38 |
 | any trap: `rides_on` | The whole trap, zone included, goes along with a `moving_block` (buttons and teeth on the column of 028·2) | `rides_on` = path of the block | The validator skips the zones of such traps: they move |
 | `moving_block` step `center` | A size change keeps the middle of the block | `center` | Reference L28 S2 |
+| `spike_runner` (called off) | Whatever the spike is doing, it drops it where it is and runs other steps instead, for the rest of the life | `cut_with` (another trap), `cut_delay`, `cut_steps` | Reference L29 S1: three spikes turn together. Suite 39 |
+| `hidden_platform` reveal ON_HEAD (3) | An invisible solid cell that shows itself when his head hits it from below; with action APPEAR it is not there before it fires | `reveal`, `action` | Reference L29 S3. Suite 39 |
+| `moving_block` step `tremble` | The room trembles by that many pt while the step moves, never before it | `tremble` | Reference L29 S2 |
 | `stage.room_top` | A room taller than the screen: it goes on above y = 0 up to `room_top` (negative); the camera follows Nib and stops at both ends | `room_top` (0 = one screen) | Reference L28 S5. Needs `view_rect` |
 
 Looks (no gameplay): `moving_block.cannon` ±1 = the cannon of reference L23, facing right / left (with `solid = false`); `hidden_platform.line_look` = drawn exactly like a real dashed one-way line (suite 35 compares the two).
