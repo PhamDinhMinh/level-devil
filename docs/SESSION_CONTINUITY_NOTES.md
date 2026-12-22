@@ -7,7 +7,7 @@ batch state and the resume order are in the handoff file of the current batch: n
 
 Reply to the owner in **Vietnamese**.
 
-**Now (2026-12-22):** G14 of Batch 04, 05 and 06 (026–027) approved; Level 028 is built as a draft, Level 029 waits for the owner's recording.
+**Now (2026-12-22):** G14 of Batch 04, 05 and 06 (026–028) approved; Level 028 is built and played, Level 029 waits for the owner's recording.
 [HANDOFF_BATCH_06.md](HANDOFF_BATCH_06.md) is the newest state.
 **Before (2026-12-21):** Level 021–025 (`feat/world-02-batch-05`) and 026–027 (`feat/world-02-batch-06`, built on it) are drafts cleared by the bot;
 work stops there: Level 028 is not to be started. The OPPO round of 001–027 is done ([BATCH_05_OPPO_QA_REPORT.md](BATCH_05_OPPO_QA_REPORT.md)). Waiting for the owner: hand play of 021–027, then G14 of Batch 04, 05 and 06. Pencil boards 72 and 73 are done.

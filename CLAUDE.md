@@ -46,7 +46,7 @@ A report is a `.md` file written directly in the local repository, never an Arti
   (04, 05, 06) and closeout, only on the owner's word. **Level 028 and 029 are released for work**
   (L28 reference measured, L29 still to be recorded; a new `.pen` file only from Level 030). This line is newer than the "G14 open", "owed" and "028" notes below. Read `docs/HANDOFF_BATCH_06.md`.
 - **2026-12-22, later:** Level 028 "Jet Pack" is built as a draft on `feat/world-02-batch-06` (bot 5 / 5, full regression 622 tests / 0 fail, board 73).
-  OPPO bot run 5 / 5; the owner's hand play done (028·3 skipped), no open remark. Owed: its G14 ([BATCH_06_DESIGN_GATE_REPORT.md](docs/BATCH_06_DESIGN_GATE_REPORT.md) §5). Next: the owner plays reference L29, recorded.
+  OPPO bot run 5 / 5; the owner's hand play done (028·3 skipped), no open remark; **its G14 approved by the owner** ([BATCH_06_DESIGN_GATE_REPORT.md](docs/BATCH_06_DESIGN_GATE_REPORT.md) §5). Next: the owner plays reference L29, recorded.
 - Phase 4.3 Batch 03 (Level 011–015) **closed 2026-12-18**: owner approved G14 and the closeout, `main` `db75614`,
   tag `phase-4.3-complete` ([PHASE_4_3_CLOSEOUT_REPORT.md](docs/PHASE_4_3_CLOSEOUT_REPORT.md)). Level 001–015 frozen.
 - Batch 05 (Level 021–025) on `feat/world-02-batch-05` (from Batch 04 `2253caa`): **all five levels are drafts, bot 25 / 25**

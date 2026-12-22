@@ -1,11 +1,11 @@
 # Batch 06 Design Gate report: Level 026–028
 
-> **Level 028 is a new draft (2026-12-22): see §5. Its G14 is open.** Sections 1–4 are about Level 026–027.
+> **Level 028 (2026-12-22): see §5. Its G14 was approved by the owner on 2026-12-22.** Sections 1–4 are about Level 026–027.
 >
 > **2026-12-22: G14 of Level 026–027 is approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Not merged to
 > `main` yet: that needs the owner's word. Older "open" notes below are history.
 
-2026-12-21, branch `feat/world-02-batch-06`. **Drafts. G14 is open and is the owner's decision.** Tables (R/A mapping, routes, evidence):
+2026-12-21, branch `feat/world-02-batch-06`. **G14 approved by the owner on 2026-12-22.** Tables (R/A mapping, routes, evidence):
 [BATCH_06.md](BATCH_06.md). Built from the research documents only; no new recording.
 
 ## 1. Stages
@@ -68,7 +68,7 @@ A tell found on a card and removed: the cell of 027·4 that opens before the doo
 3. **Difficulty by hand:** [MANUAL_QA_L021_L027.md](MANUAL_QA_L021_L027.md) (Vietnamese; the four open decisions come first). The tiers are provisional until then.
 4. **G14: approved by the owner 2026-12-22.**
 
-## 5. Level 028 · Jet Pack (draft, 2026-12-22, G14 open)
+## 5. Level 028 · Jet Pack (2026-12-22, G14 approved)
 
 Built from [batch06_l28_measured.md](research/batch06_l28_measured.md) (owner's play). While Jump is held Nib is pushed up, when it is let go he falls: 1280 pt/s²
 both ways, at most 300 pt/s, 183 pt/s sideways. Every measured trap (R) is kept; two traps (A) are added per stage.
@@ -122,4 +122,4 @@ draws them right since 2026-12-22.)
 2. **Hand play by the owner: done 2026-12-22**, 028·3 skipped at the owner's request. Remarks: button sizes, bullets of 028·5 (both fixed, §5.1); a pressed
    button that stays half out is fine. After the last fix the owner said "Oke rồi", no open remark. 028·4 and 028·5 together took 4 deaths, fewer than
    expected for D6 and D7; the owner did not ask for them to be harder, so the tiers stay as they are.
-3. **G14 of Level 028:** the owner's decision.
+3. **G14 of Level 028: approved by the owner on 2026-12-22** ("duyệt 28"). Left: the merge to `main` and the closeout, on the owner's word.
