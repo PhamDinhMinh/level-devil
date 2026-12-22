@@ -29,7 +29,7 @@ sign is a light trembling of the things in the room, not a shake of the screen o
   top to bottom, so it plays the same, and Nib's physics stays untouched. The HUD and the buttons are not turned.
 - **026·3:** the big saw comes in at 48 pt/s instead of ≈ 30, so that it always hangs at the same height when it is thrown.
 - **026·5** is declared D5: the estimator says D3 (few traps that kill), and the declared tier may be two away at most.
-- **Level 027, the trembling:** the things in the room tremble by a few points (3 pt in 027·4 and ·5, 2.5 pt elsewhere); HUD and buttons stand
+- **Level 027, the trembling:** the things in the room tremble by a few points (1.5 pt in 027·4 and ·5, was 3 until the owner found it too strong and too easy to notice on 2026-12-22; 2.5 pt elsewhere); HUD and buttons stand
   still. It comes with the change, never before it (VTC). **Exception, owner 2026-12-21:** in 027·4 it starts 0.17 s before the teeth rise and
   comes again for 0.2 s after they have sunk, as measured (R27-4-2).
 - **It is a sign of the game, not the Screen Shake effect** (`Stage.tremble`): it stays with Screen Shake off and with Reduced Motion on, because

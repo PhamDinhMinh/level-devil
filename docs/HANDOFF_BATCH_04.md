@@ -71,6 +71,9 @@ Batch 03 deferred UNKNOWNs ([BATCH_03.md](BATCH_03.md) D-table).
 
 ## 9. State (update at each checkpoint)
 
+**2026-12-22, owner's re-check finished.** All items of the QA report §8.6 are answered: OK; two picture faults of 020·4 were found, fixed and
+accepted ([BATCH_04_OPPO_QA_REPORT.md](BATCH_04_OPPO_QA_REPORT.md) §8.8). All 25 stages have been cleared by the owner. **Left: G14.** No merge to `main` yet.
+
 **2026-12-19 (afternoon), owner's Manual QA round 2 applied.** The owner played 20 / 25 stages and reported six items;
 all six handled with regression tests that fail on the old code, plus a batch review for the same classes
 ([BATCH_04_OPPO_QA_REPORT.md](BATCH_04_OPPO_QA_REPORT.md) §8). Engine (`block_visual.gd`, `hidden_spikes.gd`,

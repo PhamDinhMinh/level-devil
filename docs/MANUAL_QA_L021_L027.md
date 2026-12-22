@@ -13,7 +13,7 @@ Chủ dự án đã chơi trên OPPO (app LD2 QA). Cột "Kết quả" bên dư�
 
 Hai yêu cầu sửa, đã làm xong cùng ngày ([báo cáo Batch 05](BATCH_05_DESIGN_GATE_REPORT.md) §8.4):
 
-1. **024·5:** sau khi chạm trần, Nib chỉ lái được bằng 40 % tốc độ chạy cho tới khi đáp đất. Mỗi lần nhảy chỉ sang được một bậc. **Cần chủ dự án chơi lại để xem cảm giác lái.**
+1. **024·5:** sau khi chạm trần, Nib chỉ lái được bằng 40 % tốc độ chạy cho tới khi đáp đất. Mỗi lần nhảy chỉ sang được một bậc. Ngày 2026-12-22 chủ dự án chơi lại: "oke rồi, để 50%, 40 hơi ít". Đã đổi thành 50 %, mép trái của bậc 4 và bậc cuối lùi 16 điểm để vẫn chỉ sang được một bậc. Chơi trên bản mới: OK.
 2. **Công tắc 022–024:** cùng cỡ và kiểu như 014·3 (32 × 12, nhấn xuống còn lộ một nửa). Level 025–027 không có công tắc.
 
 ## Cách chơi
@@ -35,7 +35,7 @@ Level này dùng trọng lực 2350 thay vì 2596, chỉ riêng Level 024. Có v
 | 024·2 Five Higher | Đoán được độ cao cú nảy tiếp theo không? | Chủ dự án đã qua |
 | 024·3 Lower, Lower | Nhịp gắt nhất batch: bấm sớm 2 khung hình là hỏng. Gắt quá không? Lúc đầu Nib nảy lên phía sau nút Restart: có vướng mắt không? | OK |
 | 024·4 Every Second and a Quarter | Trần răng nhanh dần: căng hay quá sức? | Chủ dự án đã qua |
-| 024·5 Twelve Cells | Dự kiến chết nhiều nhất batch (10–24 lần). Có nhận ra nút Jump dùng lại được? | **Đã sửa, cần chơi lại.** Giữ hướng lúc rơi thì bay xa 2 bậc, qua cả bẫy |
+| 024·5 Twelve Cells | Dự kiến chết nhiều nhất batch (10–24 lần). Có nhận ra nút Jump dùng lại được? | OK (2026-12-22) ở mức lái 40 %, xin tăng lên 50 %: đã làm, chơi trên bản mới: OK |
 
 **Đã chốt (2026-12-21):** giữ trọng lực riêng cho Level 024.
 
@@ -59,16 +59,16 @@ Chỉ hình ảnh căn phòng bị lật, vật lý vẫn như cũ. Các nút v�
 
 | Cần xem | Kết quả |
 |---|---|
-| Có kịp nhận ra dấu hiệu rung trước khi răng nhô? | |
+| Có kịp nhận ra dấu hiệu rung trước khi răng nhô? | OK (2026-12-22), nhưng rung hơi mạnh, quá dễ nhận ra: giảm 3 → 1,5 điểm, chơi lại: OK |
 | Cột thứ hai chỉ an toàn một nhịp: đùa hay, hay ức chế? | |
 
 ### 027·5 Left Is Right: vật trong phòng rung nhẹ
 
-Trái và Phải đổi chỗ mỗi 1,2 giây. Dấu hiệu duy nhất là các vật trong phòng rung nhẹ (3 điểm, 0,15 giây), nút bấm đứng yên. **Đã chốt (2026-12-21):** đây không phải rung màn hình hay rung máy, nên tắt "Screen Shake" vẫn thấy.
+Trái và Phải đổi chỗ mỗi 1,2 giây. Dấu hiệu duy nhất là các vật trong phòng rung nhẹ (1,5 điểm, 0,15 giây; trước 2026-12-22 là 3 điểm), nút bấm đứng yên. **Đã chốt (2026-12-21):** đây không phải rung màn hình hay rung máy, nên tắt "Screen Shake" vẫn thấy.
 
 | Cần xem | Kết quả |
 |---|---|
-| Rung có đủ thấy trên điện thoại, hay cần mạnh hơn / nhẹ hơn? | |
+| Rung có đủ thấy trên điện thoại, hay cần mạnh hơn / nhẹ hơn? | Hơi mạnh (2026-12-22): giảm 3 → 1,5 điểm, chơi lại: OK |
 | Tắt Screen Shake trong Settings: vẫn thấy rung chứ? Nhớ bật lại sau đó. | |
 | Rung suốt cả level có mỏi mắt không? | |
 
@@ -77,9 +77,9 @@ Trái và Phải đổi chỗ mỗi 1,2 giây. Dấu hiệu duy nhất là các 
 | Stage | Ưu tiên | Cần xem | Kết quả |
 |---|---|---|---|
 | 021·1–5 | thấp | Bạn đã chấp nhận ngày 2026-12-20, chỉ liếc lại | OK cả level |
-| 022·1 One Full Row | vừa | Sau 2–3 lần chết có hiểu dải an toàn nằm đâu và nó không giữ lâu? | |
-| 022·2 The Wrong One | **cao** | Cái lồng chỉ thoát được bằng Restart (bạn đã chọn giữ): chơi rồi còn thấy ổn? | |
-| 022·3 Mind the Gap | vừa | Có kịp đọc khe hở trên màn hình nhỏ? | |
+| 022·1 One Full Row | vừa | Sau 2–3 lần chết có hiểu dải an toàn nằm đâu và nó không giữ lâu? | OK (2026-12-22), giữ nguyên |
+| 022·2 The Wrong One | **cao** | Cái lồng chỉ thoát được bằng Restart (bạn đã chọn giữ): chơi rồi còn thấy ổn? | OK theo lời (2026-12-22), giữ nguyên |
+| 022·3 Mind the Gap | vừa | Có kịp đọc khe hở trên màn hình nhỏ? | OK (2026-12-22), xử lý kịp |
 | 022·4 Left Is Right | **cao** | Hai chân bị đổi, rồi nút nhô lên phía sau: vui hay chỉ rối? | OK ("hay oke") |
 | 022·5 Under the Plank | **cao** | 36 giây mỗi lượt, hành lang cuối chỉ dư 0,3 giây | OK |
 | 023·1 Steady, Steady, Burst | vừa | Viên đạn cuối sau khoảng lặng có đáng cười? | Chủ dự án đã qua (21 lần chết ở 023·1–4) |

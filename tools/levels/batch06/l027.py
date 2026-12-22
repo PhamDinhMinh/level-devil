@@ -257,7 +257,8 @@ STAGE4 = {
     "nodes": [
         # the teeth come up 0.1 s after an odd tick and are down 0.04 s after an even one: trembling from 0.17 s before they rise
         # until 0.1 s into it, and for 0.2 s after they have sunk (R27-4-2)
-        clock(shake=3.0, shake_windows=[v(-0.07, 0.27), v(0.04, 0.2)]),
+        # 1.5 pt, was 3 (owner, 2026-12-22: "the trembling feels a bit strong, too easy to notice"); the reference moves ≈ 2 px
+        clock(shake=1.5, shake_windows=[v(-0.07, 0.27), v(0.04, 0.2)]),
         teeth("PitA", 960, UP_F, 6, 1), teeth("PitB", 768, UP_F, 6, 1), teeth("PitC", 528, UP_F, 8, 1), teeth("PitD", 384, UP_F, 6, 1),
         block("PillarC", r(528, UP, 48, 48), trigger_rect=left_of(614, 130, 110), zone_dir=-1, steps=[{"to": v(-48, 0), "speed": 290.0}]),
         switch("OnB", r(721, 156, 46, 36), zone_require="grounded"),
@@ -319,7 +320,7 @@ STAGE5 = {
     "spawn": v(75, B), "kill_y": KILL_Y, "props": props(B, open_sides=True),
     "solids": [r(0, B, 192, 96), r(240, B, 96, 96), r(528, B, 96, 96), r(672, B, 96, 96), r(816, B, 96, 96), r(960, B, 96, 96), r(1104, B, 192, 96)],
     "nodes": [
-        clock(shake=3.0),
+        clock(shake=1.5),        # was 3: as in 027·4
         trap("Swap", "control_rule", {"show_cue": False, "beat_with": Path("../Clock"), "beat_reverse": True}),
         block("Third", r(384, B, 96, 96), trigger_rect=r(385, 348, 94, 36), zone_require="grounded", trigger_delay=2.5, steps=[{"to": v(0, 480), "speed": 600.0, "hide": True}]),
         trap("Bombs", "shells", {"origins": [v(x, -24) for x in BOMBS], "delays": [round(0.213 + 0.333 * i, 3) for i in range(13)], "speed": 144.0, "size": v(36, 48),

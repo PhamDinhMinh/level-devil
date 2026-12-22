@@ -197,7 +197,9 @@ engine picture fixes change only how some pieces look **at rest**, now as they s
 | 8 | The five stages not played yet | The save cannot tell which; Level 020 shows 4 / 5 |
 
 **Owner's answers, 2026-12-22 (QA app, build of 2026-12-21 16:41):** 1 and 2 (017·1–5) OK, all five cleared; 3 (018·1) OK, cleared; 4 (018·2) OK by
-the owner's word, no clear recorded; 5 (019·5) OK, nothing shows at rest, no clear recorded. Items 6–8 are still open.
+the owner's word, no clear recorded; 5 (019·5) OK, nothing shows at rest, no clear recorded. 6 (020·4): two
+picture faults, fixed (§8.8) and accepted on the new build; 7 (020·2) OK, the ledge that moves while Nib is in the air stays; 8: 020·5, the only stage the save showed
+without a clear, OK and cleared (6 deaths).
 
 Before / after pictures of 019·5 at rest on the OPPO (crops of the phone screen, scale ×2):
 [niches before](screenshots/phase-4-4/manual_qa_r2/019-5_niches_before.png) ·
@@ -231,4 +233,5 @@ and the rest shots of 019·5).
 | "The turning thing at the bottom is a little open", "it shows the trap" | The turning centre of a panel lies on half a pixel, and the engine rounds each node's position: the three panels stood 1 px off, with a pink line at the joint. The same in 020·2, 020·3 and 020·5 | `rotating_body.gd`: the picture has its own node with the stage's origin | `test_pieces_at_rest_are_drawn_on_their_pixel`, all levels |
 
 The first fix also corrects pieces of frozen levels while they move (seen by the test in 009·2, 012·4, 012·5, 013·1, 013·4, 014·2, 014·5) and of 018·3, 019·2,
-019·4, 019·5; gameplay and data are unchanged. Full regression 523 tests, 0 failed. Not yet seen on the phone.
+019·4, 019·5; gameplay and data are unchanged. Full regression 523 tests, 0 failed. On the phone (QA build of 2026-12-22 13:49, installed with the saves
+unchanged): the floor is one line at rest (screenshot, enlarged), and the owner played it: "giờ chuẩn r nhé".

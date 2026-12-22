@@ -27,7 +27,7 @@ solids = Array[Rect2]([Rect2(0, 384, 192, 96), Rect2(240, 384, 96, 96), Rect2(52
 script = ExtResource("3")
 first = 1.28
 period = 1.2
-shake = 3
+shake = 1.5
 trap_id = &"l027_s05_clock"
 
 [node name="Swap" type="Node2D" parent="."]

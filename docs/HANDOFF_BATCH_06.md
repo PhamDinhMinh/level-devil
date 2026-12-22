@@ -1,6 +1,16 @@
 # Batch 06 handoff: Level 026–027
 
-## State 2026-12-21 (read this first)
+## State 2026-12-22 (read this first)
+
+- **The owner's hand play of Batch 04, 05 and 06 is finished; no open remark. Left: the owner's G14 for Batch 04, 05 and 06, and the Batch 05
+  Research Gate. No merge to `main` before the owner says so.**
+- Played and accepted today: 017·1–5, 018·1–2, 019·5, 020·2, 020·4, 020·5, 022·1–3, 024·5, 027·4–5.
+- Changed today: 024·5 steers at 50 % (Batch 05 report §8.4); 020·4 lost its false column and its open joint (engine pictures, Batch 04 QA
+  report §8.8); 027·4 and 027·5 tremble at 1.5 pt instead of 3 (this batch's report §2). 027·1–3 stay at 2.5 pt.
+- The QA app on the phone holds this state (installed 2026-12-22, saves unchanged). The automated OPPO round was not repeated after today's changes.
+- Pencil: card 024·5 of board 72 redrawn in this branch's `.pen`.
+
+## State 2026-12-21 (history)
 
 - **Hand play of 021–027 done (evening); two fixes built.** 024·5: no flight over two floors with a direction held; buttons of 022–024 as in 014·3
   (fixed on `feat/world-02-batch-05`, merged here; [Batch 05 report](BATCH_05_DESIGN_GATE_REPORT.md) §8.4). 026·1 and 026·2 were called OK stage by

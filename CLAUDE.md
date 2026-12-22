@@ -41,6 +41,9 @@ A report is a `.md` file written directly in the local repository, never an Arti
 
 ## Current state (update at each checkpoint)
 
+- **2026-12-22:** the owner's hand play of Batch 04, 05 and 06 is finished, no open remark; fixes: 024·5 at 50 % steering, pictures of 020·4,
+  softer trembling in 027·4–5. Left: the owner's G14 for the three batches and the Batch 05 Research Gate; no merge to `main` before the
+  owner's word. This line is newer than the "owed" notes below. Read `docs/HANDOFF_BATCH_06.md`.
 - Phase 4.3 Batch 03 (Level 011–015) **closed 2026-12-18**: owner approved G14 and the closeout, `main` `db75614`,
   tag `phase-4.3-complete` ([PHASE_4_3_CLOSEOUT_REPORT.md](docs/PHASE_4_3_CLOSEOUT_REPORT.md)). Level 001–015 frozen.
 - Batch 05 (Level 021–025) on `feat/world-02-batch-05` (from Batch 04 `2253caa`): **all five levels are drafts, bot 25 / 25**
