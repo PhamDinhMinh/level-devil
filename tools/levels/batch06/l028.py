@@ -13,7 +13,7 @@ LEVEL = {
 }
 
 KILL_Y = 744.0          # his head is still on the screen: no way round under a piece that reaches the bottom edge
-NUB_L, NUB_WALL, NUB_H, OUT = 32, 24, 12, 6      # as in 014·3 (floor, ceiling) and 014·4 (wall)
+NUB_L, NUB_H, OUT = 32, 12, 6
 
 
 def props(floor, **kw):
@@ -58,14 +58,13 @@ SIDES = {"u": (0, -1), "d": (0, 1), "l": (-1, 0), "r": (1, 0)}      # the way th
 
 
 def nub(name, x, y, side, reach=10, first=False, **kw):
-    """A button as in the earlier levels, half of it stays out when pressed: 32 × 12 on a floor or ceiling (014·3), 12 × 24 on a wall (014·4).
-    (x, y) = the middle of its foot. The place that presses it is as long on a wall as on a floor.
+    """A button of the one size (32 along its terrain, 12 out: 014·3; owner, 2026-12-22: the same on a wall, so no two sizes in one room),
+    half of it stays out when pressed. (x, y) = the middle of its foot on the face.
     A touch in passing presses it, from `reach` pt away. first = out from the start; else it waits inside until its turn."""
     ox, oy = SIDES[side]
-    w, h = (NUB_L, NUB_H) if oy else (NUB_H, NUB_WALL)
+    w, h = (NUB_L, NUB_H) if oy else (NUB_H, NUB_L)
     out = (x - w / 2 if oy else (x if ox > 0 else x - w), (y if oy > 0 else y - h) if oy else y - h / 2)
-    along = (NUB_L - NUB_WALL) / 2 if ox else 0
-    zone = r(out[0] - reach, out[1] - reach - along, w + 2 * reach, h + 2 * (reach + along))
+    zone = r(out[0] - reach, out[1] - reach, w + 2 * reach, h + 2 * reach)
     p = {"solid": False, "nub": True, "nub_base": v(-ox, -oy)}
     if first:
         p.update(trigger_rect=zone, steps=[{"to": v(-ox * OUT, -oy * OUT), "time": 0.05}])
@@ -151,7 +150,7 @@ STAGE1 = {
         "UNKNOWN: whether the fake turns for a Nib who comes from the left or from below → yes, distance along x only",
         "UNKNOWN: the side edges above the ledges → they kill, as in 028·3",
         "UNKNOWN: whether the first button is out from the first frame of the first life → yes",
-        "Buttons are ours (32 × 12, on a wall 12 × 24, half stays out); a touch 10 pt away counts, as measured",
+        "Buttons are ours (one size: 32 along the terrain, 12 out, half stays out); a touch 10 pt away counts, as measured",
     ],
 }
 

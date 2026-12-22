@@ -494,9 +494,9 @@ Solution: `dir r · fly 100 520 · fly 610 480 · hover 648 470 30 · hover 648 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-22T15:32:38 · Godot 4.7.2-stable (official) · 620 tests · 20931 checks · 0 failed · 1 skipped · 138.1 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-22T15:45:08 · Godot 4.7.2-stable (official) · 621 tests · 21019 checks · 0 failed · 1 skipped · 125.0 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 15/15 stages cleared first try, 0 time stretch, avg FPS 58.9–59.7 (device_play_21-27.json, device_play_28.json, device_play_28_s5.json)
+Device replay (state-based, `qa_app.py play`): 15/15 stages cleared first try, 0 time stretch, avg FPS 58.6–59.7 (device_play_21-27.json, device_play_28.json, device_play_28_s1-1.json, device_play_28_s5.json)
 
 Validator: 0 errors · 0 warnings · 5 info (report-only)
 

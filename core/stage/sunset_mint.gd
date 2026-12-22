@@ -168,6 +168,12 @@ static func draw_nub(ci: Object, r: Rect2, base := Vector2i(0, 1)) -> void:
 			break
 		var first := k == 0
 		var last := k == rows - 1
+		if base.x != 0 and rows > 3:      # on a wall the underside is always a full 3 pt row; the row above gives way
+			if last:
+				y = r.end.y - 3.0
+				h = 3.0
+			elif k == rows - 2:
+				h = minf(3.0, r.end.y - 3.0 - y)
 		var col := BODY
 		if top_open and first:
 			col = SURFACE

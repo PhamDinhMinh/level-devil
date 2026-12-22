@@ -86,9 +86,9 @@ both ways, at most 300 pt/s, 183 pt/s sideways. Every measured trap (R) is kept;
 - **028·4:** the shell is drawn in front of the blocks it flies through, so it can always be seen. The reference hides it for up to 0.5 s.
 - **028·5:** the camera keeps Nib in the middle of the screen and stops at the two ends of the shaft. HUD and buttons stand still.
 - **028·5** is long: the bot needs 47 s, and no place on the way is kept after a death, as in the reference.
-- **Buttons** are ours, not the reference's size: 32 × 12 on a floor or ceiling as in 014·3, 12 × 24 on a wall as in 014·4; half stays out when pressed. The
-  first draft had 12 × 32 on the walls of 028·1, ·2 and ·4; found in the owner's check of the buttons (2026-12-22), fixed, and suite 35 now checks every level
-  from 022 on. The places and the zones that press them did not change.
+- **Buttons** are ours, not the reference's size: one size for the whole level, 32 along the terrain and 12 out (014·3), on floors, ceilings and walls; half
+  stays out when pressed. Owner's checks of 2026-12-22: the first draft's wall buttons had a cut lower edge; a first fix made them 24 long as in 014·4, which
+  put two sizes into one room and was taken back. The reference has one size too (29–31). Suite 35 checks every level from 022 on. 014·4 itself is unchanged.
 - Every UNKNOWN of the research has a written choice in its stage's `decisions` (`tools/levels/batch06/l028.py`).
 
 ### 5.2 Engine parts (all off by default)

@@ -58,7 +58,7 @@ trap_id = &"l028_s02_startblock"
 
 [node name="B1" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(624, 108, 12, 24)
+block_rect = Rect2(624, 104, 12, 32)
 stone = false
 behind_terrain = true
 crush = false
@@ -83,7 +83,7 @@ trap_id = &"l028_s02_b1"
 
 [node name="B2" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(660, 60, 12, 24)
+block_rect = Rect2(660, 56, 12, 32)
 stone = false
 behind_terrain = true
 crush = false
@@ -110,7 +110,7 @@ trap_id = &"l028_s02_b2"
 
 [node name="B3" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(624, 12, 12, 24)
+block_rect = Rect2(624, 8, 12, 32)
 stone = false
 behind_terrain = true
 crush = false
@@ -137,7 +137,7 @@ trap_id = &"l028_s02_b3"
 
 [node name="B4" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(660, -36, 12, 24)
+block_rect = Rect2(660, -40, 12, 32)
 stone = false
 behind_terrain = true
 crush = false
@@ -164,7 +164,7 @@ trap_id = &"l028_s02_b4"
 
 [node name="B5Left" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(624, -82, 12, 24)
+block_rect = Rect2(624, -86, 12, 32)
 stone = false
 behind_terrain = true
 crush = false
@@ -192,7 +192,7 @@ trap_id = &"l028_s02_b5left"
 
 [node name="B5" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(660, -82, 12, 24)
+block_rect = Rect2(660, -86, 12, 32)
 stone = false
 behind_terrain = true
 crush = false

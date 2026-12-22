@@ -265,8 +265,8 @@ func test_bump_run_scale_slows_only_after_the_bump_and_until_the_landing() -> vo
 	await _free(s)
 
 
-## Owner, 2026-12-21: the switches from Level 022 on look like those of the earlier levels: 32 × 12 on a floor or ceiling (014·3), 12 × 24 on
-## a wall (014·4; owner, 2026-12-22), and a pressed one that stays keeps half of itself out.
+## Owner, 2026-12-21: the switches from Level 022 on look like those of the earlier levels (014·3): 32 along their terrain and 12 out, on a floor,
+## a ceiling and a wall alike (owner, 2026-12-22: no two sizes in one level); a pressed one that stays keeps half of itself out.
 func test_buttons_have_the_size_of_the_earlier_levels() -> void:
 	var seen := 0
 	for lv in range(22, WorldRegistry.total_levels() + 1):
@@ -282,9 +282,28 @@ func test_buttons_have_the_size_of_the_earlier_levels() -> void:
 				seen += 1
 				var tag := "%03d·%d %s" % [lv, i + 1, b.name]
 				var wall := b.nub_base.x != 0.0
-				check(b.block_rect.size == (Vector2(12, 24) if wall else Vector2(32, 12)), tag + " has the size of 014·3 / 014·4", b.block_rect.size)
+				check(b.block_rect.size == (Vector2(12, 32) if wall else Vector2(32, 12)), tag + " is 32 along its terrain, 12 out", b.block_rect.size)
 				for st: Dictionary in b.steps + b.switch_steps:
 					if not st.get("hide", false) and not st.get("snap", false) and absf((st.to as Vector2).x if wall else (st.to as Vector2).y) > 0.0:
 						check(absf((st.to as Vector2).x if wall else (st.to as Vector2).y) in [6.0, 12.0, 14.0], tag + " sinks half or all", st.to)
 			s.free()
 	check(seen >= 20, "buttons checked", seen)
+
+
+## The drawn button: a wall one has a full 3 pt underside whatever its height, and nothing is drawn outside its box or twice.
+func test_wall_button_is_drawn_whole() -> void:
+	for h: float in [24.0, 32.0]:
+		for side: int in [-1, 1]:
+			var rec := DrawRecorder.new()
+			var box := Rect2(0, 0, 12, h)
+			SunsetMint.draw_nub(rec, box, Vector2i(side, 0))
+			var y := 0.0
+			for op: Array in rec.ops:
+				var q: Rect2 = op[0]
+				near(q.position.y, y, 0.001, "rows follow each other (%d high)" % int(h))
+				check(box.encloses(q), "row inside the box", q)
+				y = q.end.y
+			near(y, h, 0.001, "drawn down to its end")
+			var under: Array = rec.ops[-1]
+			near((under[0] as Rect2).size.y, 3.0, 0.001, "underside 3 pt")
+			check(under[1] == SunsetMint.EDGE, "underside in the edge colour")
