@@ -284,6 +284,66 @@ func test_moved_terrain_piece_is_drawn_where_it_collides() -> void:
 	metric("pieces looked at", looked)
 
 
+## The same pillar on the phone (owner, 2026-12-22): the test above paints each piece anew, the game only when something asks for it. The
+## picture of the slide, bled up past the ceiling, went down with the pillar and stood in the corridor as a false column. So: what is
+## on the screen (BlockVisual.shown, set by the engine's own draw call) has to be what a new painting would give.
+func test_picture_follows_the_piece_001_010() -> void:
+	await _picture_follows(1, 10)
+
+
+func test_picture_follows_the_piece_011_020() -> void:
+	await _picture_follows(11, 20)
+
+
+func test_picture_follows_the_piece_021_up() -> void:
+	await _picture_follows(21, WorldRegistry.total_levels())
+
+
+## Only stages with a piece that reaches a room edge at rest: nothing else is bled, so nothing else can be left behind.
+func _picture_follows(from: int, to: int) -> void:
+	runner.timeout_frames = maxi(runner.timeout_frames, 60 * 60 * 30)
+	var looked := 0
+	check(from <= to or from > WorldRegistry.total_levels(), "a range of levels, or none built yet")
+	for lv in range(from, to + 1):
+		if not runner.filter.level_ok(lv) or WorldRegistry.level_def(lv) == null:
+			continue
+		for sd: StageDef in WorldRegistry.level_def(lv).stages:
+			var s: Stage = (load(sd.scene) as PackedScene).instantiate()
+			world.add_child(s)
+			await frames(2)
+			s.restart()
+			await frames(2)
+			if not s.find_children("*", "BlockVisual", true, false).any(func(v: BlockVisual) -> bool:
+					return v._linked and not v.body_rect().is_equal_approx(v.rect)):
+				s.queue_free()
+				await frames(1)
+				continue
+			var bot := CutBot.new(get_tree(), s)
+			var cleared := [false]
+			s.cleared.connect(func(_s: Stage) -> void: cleared[0] = true)
+			bot.run(QaSpec.solution(sd))
+			var bad := ""
+			for k in 2400:
+				if cleared[0] or bad != "":
+					break
+				await frames(1)
+				if k % 6 != 0:
+					continue
+				for v: BlockVisual in s.find_children("*", "BlockVisual", true, false):
+					if not v.is_visible_in_tree() or v.nub or v.stone or not v._linked:
+						continue
+					looked += 1
+					if not v.shown.is_equal_approx(v.body_rect()):
+						bad = "frame %d %s: on screen %s, should be %s" % [k, s.get_path_to(v), v.shown, v.body_rect()]
+						break
+			bot.stop()
+			release_all()
+			check(bad == "", "%s: the picture follows the piece" % sd.id, bad)
+			s.queue_free()
+			await frames(2)
+	metric("pictures looked at", looked)
+
+
 ## 018·2: the bump sits on a hidden slot tile. Once the bump was pushed off, the tile still drew no top of its own and
 ## the gap in the floor line showed where the slot is. After the push, the tile at rest draws the floor's mint top.
 func test_slot_of_018_2_keeps_the_floor_line_once_the_bump_is_gone() -> void:
@@ -681,3 +741,36 @@ func test_nothing_hidden_shows_at_rest() -> void:
 						check(b.z_index > d.z_index, "%s: the covered door is drawn behind the piece" % sd.scene.get_file())
 			s.queue_free()
 			await frames(2)
+
+
+## 020·4 on the phone (2026-12-22): the three floor panels that turn over stood one pixel off, with a pink line at a joint: a trap that
+## shows at rest. The engine rounds every node's own position to a pixel (snap_2d_transforms_to_pixel), and their turning centre lies on half
+## a pixel. A terrain piece at rest has to come out where its numbers say.
+func test_pieces_at_rest_are_drawn_on_their_pixel() -> void:
+	var looked := 0
+	for lv in range(1, WorldRegistry.total_levels() + 1):
+		if not runner.filter.level_ok(lv) or WorldRegistry.level_def(lv) == null:
+			continue
+		for sd: StageDef in WorldRegistry.level_def(lv).stages:
+			var s: Stage = (load(sd.scene) as PackedScene).instantiate()
+			world.add_child(s)
+			await frames(1)
+			var bad := ""
+			for v: BlockVisual in s.find_children("*", "BlockVisual", true, false):
+				if not v._linked:
+					continue
+				looked += 1
+				var exact := Vector2.ZERO
+				var drawn := Vector2.ZERO
+				var n: Node = v
+				while n != s:
+					if n is Node2D:
+						exact += (n as Node2D).position
+						drawn += ((n as Node2D).position + Vector2(0.5, 0.5)).floor()
+					n = n.get_parent()
+				if not drawn.is_equal_approx((exact + Vector2(0.5, 0.5)).floor()):
+					bad += "%s is drawn %s off; " % [s.get_path_to(v), drawn - exact]
+			check(bad == "", "%s: no piece at rest stands beside its pixel" % sd.id, bad)
+			s.queue_free()
+			await frames(1)
+	metric("pieces at rest", looked)
