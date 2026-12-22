@@ -264,7 +264,7 @@ func _autoplay_r3() -> void:
 	for lv in r3_levels:
 		var def := WorldRegistry.level_def(lv)
 		var first: int = play_range.first if play and lv == r3_levels[0] else 1
-		var last: int = play_range.last if play and lv == r3_levels[-1] else def.stage_count()
+		var last: int = mini(play_range.last, def.stage_count()) if play and lv == r3_levels[-1] else def.stage_count()   # Level 030 has one stage
 		if play and first > 1:
 			SaveService.complete_stage(lv, first - 1, def.stage_count())   # resume at stage `first`
 		Nav.play_level(lv, first)

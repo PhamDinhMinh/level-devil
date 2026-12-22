@@ -44,9 +44,13 @@ func can_hurt() -> bool:
 
 func _draw() -> void:
 	super()
-	var x := feet.x - 1.0
-	var y := feet.y - POLE
-	draw_rect(Rect2(x, y, 3, POLE), SunsetMint.EDGE)
-	var fy := y if reached else feet.y - 18.0
-	draw_rect(Rect2(x + 3, fy, 18, 12), SunsetMint.EDGE)
-	draw_rect(Rect2(x + 3, fy + 2, 16, 8), SunsetMint.SUN if reached else SunsetMint.BODY)
+	draw_flag(self, feet, reached)
+
+
+static func draw_flag(ci: Object, at: Vector2, up: bool) -> void:
+	var x := at.x - 1.0
+	var y := at.y - POLE
+	ci.draw_rect(Rect2(x, y, 3, POLE), SunsetMint.EDGE)
+	var fy := y if up else at.y - 18.0
+	ci.draw_rect(Rect2(x + 3, fy, 18, 12), SunsetMint.EDGE)
+	ci.draw_rect(Rect2(x + 3, fy + 2, 16, 8), SunsetMint.SUN if up else SunsetMint.BODY)

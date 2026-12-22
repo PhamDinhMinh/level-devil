@@ -138,6 +138,20 @@ STAGE1 = {
         ("rest on the step", OUTWARD + B_FLY + B_GUN + B_CLOCK + B_STEP + ["dir 0", "wait 100"], ["StepTeeth"]),
         ("stop in front of the door", OUTWARD + B_FLY + B_GUN + B_CLOCK + B_STEP + ["to 200", "dir 0", "wait 100"], ["Step"]),
     ],
+    "views": {"notes": ["The cards draw five stage pips as for every level; the game shows one here (the HUD counts the stages of the level)."], "parts": [
+        {"left": 0, "name": "first room (x 0–1296)", "frames": [99, 1984], "captions": [
+            "1 · Player view at rest (frame 0): a step on the floor and a door that is not in this room",
+            "2 · On the way there (1.65 s): the fields of teeth change places with the clock",
+            "3 · On the way back (33.1 s): the step has grown teeth and comes after him; the door is at the start"]},
+        {"left": 984, "name": "second room (x 984–2280)", "frames": [432, 1500], "captions": [
+            "1 · Player view at rest (frame 0): the cannon looks at him from the far end",
+            "2 · On the way there (7.2 s): he jumps the bullets at a run",
+            "3 · On the way back (25.0 s): the same cannon at his back, and a piece of the floor is gone"]},
+        {"left": 2160, "name": "third room (x 2160–3456)", "frames": [781, 1069], "dev_on": 2, "captions": [
+            "1 · Player view at rest (frame 0): the door stands at the end of the room",
+            "2 · On the way there (13.0 s): small spikes run at him",
+            "3 · On the way back (17.8 s): no floor, a jet pack, two saws and the pillar that drops; the door has left"]},
+    ]},
     "why": "Our own stage. Everything he learned on the way there is a habit that kills him on the way back.",
     "decisions": [
         "Owner, 2026-12-22: the last level is one long stage, designed by us, with one checkpoint where he turns round",

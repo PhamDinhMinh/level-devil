@@ -1,10 +1,14 @@
-# Batch 06 handoff: Level 026–028 (built), 029 (built, draft)
+# Batch 06 handoff: Level 026–029 (on main), 030 (draft)
 
 ## State 2026-12-22 (read this first)
 
 - **Merged (2026-12-22, later than the notes below): Batch 04, 05 and 06 are on `main`, on the owner's word** (fast-forward). Before it, on this branch:
   full regression 634 pass, 0 fail, 1 skip; specs of 001-029 clean. Closeout reports and phase tags are not made yet.
-- **Level 030 is released for work (owner, 2026-12-22).** First step: the owner plays reference L30 while Claude records.
+- **Level 030 is built as a draft (2026-12-22): one long stage there and back, our own design** ([report](BATCH_06_DESIGN_GATE_REPORT.md) §7). Bot clean on the Mac and on
+  the OPPO, three cards on board 74. **Open: the owner's hand play, then G14.** The owner played reference L30 while Claude recorded; only general ideas were used,
+  nothing was measured for a rebuild.
+- **The QA app on the OPPO now carries the home Mac's debug key** (2026-12-22, with the owner's word: the old one was removed, its 4 save files put back and
+  compared). An install from the office Mac will fail the same way until both use one `debug.keystore`. The main app was not touched.
 - **The owner's hand play of Batch 04, 05 and 06 is finished; no open remark. The owner approved G14 for Batch 04, 05 and 06 and the
   Batch 05 Research Gate on 2026-12-22. Left: the merge to `main` (04, 05, 06 in this order) and the closeout, on the owner's word.**
 - Played and accepted today: 017·1–5, 018·1–2, 019·5, 020·2, 020·4, 020·5, 022·1–3, 024·5, 027·4–5.
@@ -23,7 +27,7 @@
 - **Pencil files (owner, 2026-12-22): two files, because GitHub refuses a file over 100 MB.** `design/level-devil.pen` (62 MB) holds the cards of Level 001-029 and
   stays the master of the components. **`design/level-devil-030-060.pen` (5.5 MB, made 2026-12-22) holds the cards of Level 030-060.** It is a copy without the old
   level boards; node ids are the same, so the card scripts and `Get("RAuQp")` / `P179g9` work in it unchanged (tried with 029·1 and 026·1). All 94 components and
-  124 variables are there; the two "SM/Room" components sit in board `OEtoi`. Board 74 `p8pN8`, level frame 030 `n5hVJ` (`DEST_ID`), empty.
+  124 variables are there; the two "SM/Room" components sit in board `OEtoi`. Board 74 `p8pN8`, level frame 030 `n5hVJ` (`DEST_ID`): cards 030·1a–c (`Kw400`, `v6xkZe`, `yYVTd`).
   A change to a shared component has to be made in both files.
 
 ## State 2026-12-21 (history)

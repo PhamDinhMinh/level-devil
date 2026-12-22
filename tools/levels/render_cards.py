@@ -256,7 +256,7 @@ def saws(items):
                                     EDGE if h % 3 == 0 else BODY))
             continue
         if s.get("art"):                     # a cannon (BlockVisual.draw_cannon) or a launch pad (LaunchPad.PadArt)
-            out += [rect(x + a[0], y + a[1], a[2], a[3], {"body": BODY, "edge": EDGE, "surf": SURFACE}[a[4]]) for a in s["art"]]
+            out += [rect(x + a[0], y + a[1], a[2], a[3], {"body": BODY, "edge": EDGE, "surf": SURFACE}.get(a[4], a[4])) for a in s["art"]]
             continue
         if s.get("bomb"):                    # Shells: a bomb (nose down at 0°) or a bullet, as ShellArt draws it
             g = shell_shapes(r, s["bomb"], s.get("look", 0))

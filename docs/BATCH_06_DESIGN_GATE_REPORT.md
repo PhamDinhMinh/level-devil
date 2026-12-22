@@ -1,4 +1,4 @@
-# Batch 06 Design Gate report: Level 026–029
+# Batch 06 Design Gate report: Level 026–030
 
 > **Level 028 (2026-12-22): see §5. Its G14 was approved by the owner on 2026-12-22.** Sections 1–4 are about Level 026–027.
 >
@@ -175,3 +175,42 @@ over their line and 0.65 s, as in 021·4; suite 39 keeps the size. **026·5 stil
 1. **G14 of Level 029: approved for now by the owner on 2026-12-22** ("oke tạm duyệt"): the owner may still come back with remarks before the merge.
 2. Decided by the owner on 2026-12-22: the squares of 026·5 stay 36 × 36 (all others are 40 × 40).
 3. The merge to `main` (04, 05, 06) and the closeout, on the owner's word.
+
+## 7. Level 030 · The Way Back (one stage, draft, G14 open)
+
+Our own design (owner, 2026-12-22: one level, one stage; more traps and harder than the original). No layout is taken from a reference level. The pieces are
+those of Level 021–029. The stage is 3456 pt wide, almost three screens, and the camera goes with him. Spec: `tools/levels/batch06/l030.py`.
+
+| Room | On the way there | On the way back |
+|---|---|---|
+| 1 | a harmless step, four fields of teeth that change places with a clock | the clock is a quarter faster; the step grows teeth, then comes after him |
+| 2 | a cannon shoots along the floor, he jumps the bullets at a run | the cannon shoots at his back, a piece of the floor is gone |
+| 3 | small spikes run at him, the last two faster | no floor: a jet pack, two saws and a pillar that drops |
+
+At the end of room 3 the door leaps over his head, back to where he started. A flag there is the only checkpoint.
+
+### 7.1 Choices the owner may want to change
+
+- **One checkpoint.** A death on the way back costs up to 17 s. A second flag after the third room is easy to add if that is too much.
+- **The jet pack comes without a word,** at the moment the floor falls. The first death there is expected.
+- **Restart in the pause menu** goes back to the very start, not to the flag.
+- Expected deaths 12–45, par 40 s, tier D7: estimates, to be corrected after the hand play.
+
+### 7.2 Checks
+
+| Check | Result |
+|---|---|
+| Bot, headless | 1 / 1, 0 deaths, 33.6 s |
+| Take-off windows | narrowest 11 frames (floor for D7: 5) |
+| Wrong routes | 12, all die by the trap they should |
+| Dead ends, bypasses | 46 probes: none |
+| Phone | OPPO CPH1933, QA app, bot 1 / 1, 0 deaths, 58.9 frames per second |
+| Cards | three, one per room: `design/review/batch06/l030/`, `design/level-devil-030-060.pen` board 74, frame `n5hVJ` |
+
+The timing test tries take-offs after the flag from the flag, as a player would, so it measures the two halves one after the other.
+
+### 7.3 Still owed
+
+1. The owner's hand play, then G14.
+2. Before World 02 is released: the map, the level card and the Level Complete screen draw five stage marks for every level. Level 030 has one stage. In the
+   stage itself the HUD already shows one.

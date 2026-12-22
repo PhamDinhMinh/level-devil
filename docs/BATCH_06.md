@@ -1,7 +1,7 @@
-# Batch 06 · Levels 026–029 (World 02)
+# Batch 06 · Levels 026–030 (World 02)
 
 One file per batch (Phase 4.2.1). Sections between `generated` markers are written by
-`python3 tools/levels/batch_report.py 26-29 --doc docs/BATCH_06.md`: never edit them by hand. Edit the
+`python3 tools/levels/batch_report.py 26-30 --doc docs/BATCH_06.md`: never edit them by hand. Edit the
 spec (`tools/levels/batch*/lNNN.py`) or rerun the tests, then regenerate. `--check` fails when the
 doc no longer matches the spec and the latest runs.
 
@@ -10,7 +10,7 @@ Rules live in one place and are linked, not repeated: [CLAUDE.md](../CLAUDE.md) 
 [templates/GATE_CHECKLISTS.md](templates/GATE_CHECKLISTS.md).
 
 **Scope now: Level 026, 027 and 028 (G14 approved 2026-12-22) and Level 029 (5 / 5 stages, G14 approved for now 2026-12-22).**
-Level 030 is not started.
+Level 030 is a draft (one long stage, our own design; bot and phone clean, owner's hand play and G14 open).
 
 **Depends on Batch 05** (`feat/world-02-batch-05`): its engine parts, the World 02 set-up and the QA tools. Merge order: Batch 04, 05, 06.
 
@@ -22,6 +22,7 @@ Level 030 is not started.
 | 027 | S1–S5 **owner**, recorded passively (2026-12-20) | 84 in 89 attempts | home Mac only | [batch06_l27_measured.md](research/batch06_l27_measured.md) | **draft, 5 / 5** | `Beat`, `BeatSpikes`, `BeatBlock`, `ControlRule.beat_*`; bot command `tick` | suites 18, 19, 21, 22, 27, 37 |
 | 028 | S1–S5 **owner**, recorded passively (2026-12-22) | see the measured notes | home Mac only | [batch06_l28_measured.md](research/batch06_l28_measured.md) | **draft, 5 / 5** | `ControlRule` thrust and slow, `Stage.room_top` (camera follows), `rides_on`, bot commands `fly` / `alt` / `hover` | suites 18, 19, 21, 22, 27, 38 |
 | 029 | S1–S5 **owner**, recorded passively in two sittings (2026-12-22) | 50 in 55 lives | home Mac only | [batch06_l29_measured.md](research/batch06_l29_measured.md) | **5 / 5, G14 approved for now** | `SpikeWall`, `SpikeRunner.cut_with`, `HiddenPlatform` ON_HEAD, `MovingBlock` step `tremble` | suites 18, 19, 21, 22, 27, 39 |
+| 030 | none: our own design (owner, 2026-12-22) | – | – | – | **draft, 1 / 1** | `Checkpoint`, `Stage.room_width` (camera follows sideways), `ControlRule.fire_thrust`, `Beat.quick_with`; bot command `tick +N` | suites 18, 19, 27, 35, 40 |
 
 Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 
@@ -34,6 +35,7 @@ Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 | 027 | Rhythm | reference L27 | Something turns over 50 times a minute, and it never waits for him. |
 | 028 | Jet Pack | reference L28 | He can fly now. Everything else has been waiting for that. |
 | 029 | Small Spike | reference L29 | An empty room and one small spike. What could it do? |
+| 030 | The Way Back | none (our own design) | The door was never at the end. It is where he started, and nothing on the way back is what it was. |
 
 | Stage | Name | Tier | Par (s) | Deaths exp. | Bot clear (s) | Narrowest window (f) | R | A | Wrong routes |
 |---|---|---|---|---|---|---|---|---|---|
@@ -57,6 +59,7 @@ Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 | 029·3 | It Comes Back | D6 | 10.0 | 6–20 | 9.52 | – | 5 | 2 | 8 |
 | 029·4 | Five Floors | D6 | 20.0 | 6–18 | 15.27 | 16 | 8 | 2 | 10 |
 | 029·5 | The Wall Turns | D6 | 20.0 | 8–26 | 14.70 | 12 | 7 | 2 | 11 |
+| 030·1 | There and Back | D7 | 40.0 | 12–45 | 33.57 | 11 | 0 | 10 | 12 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
@@ -367,6 +370,23 @@ Why harder: The reference's first square stands still and its last line is whole
 | R7 | R29-5-9, -10: below there is nothing, the sides kill, and every life starts from nothing | @stage.open_sides | RETAINED |
 | A1 | A29-5-1: the first square jumps up when he comes: whoever runs into it runs under it and out of the room | Square1 | ADDED |
 | A2 | A29-5-2: the last line loses a piece too, in front of his feet: a jump with the buttons the wrong way round | LastGap | ADDED |
+
+#### 030·1 · There and Back
+
+Why harder: Our own stage. Everything he learned on the way there is a habit that kills him on the way back.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| A1 | one room of almost three screens, seen by a camera that goes with him; a flag where he turns round is the only place that is kept | @stage.room_width, Base, Turn | ADDED |
+| A2 | first room: four fields of teeth change places with a clock | Clock, TeethA, TeethB, TeethC, TeethD | ADDED |
+| A3 | second room: a cannon shoots along the floor; on the way there he meets the bullets and jumps them at a run | Cannon, Gun | ADDED |
+| A4 | third room: small spikes run at him, the last two faster than the others | Marchers, March1, March2, March3 | ADDED |
+| A5 | he is almost at the door when it leaps over his head, back to where he started | Door | ADDED |
+| A6 | the floor of the third room falls away and he has a jet pack until he is across | Floor, JetOn, JetOff | ADDED |
+| A7 | two saws cross his way up and down, and the pillar between them drops when he wants to pass under it | SawLow, SawHigh, Column, ColumnTeeth | ADDED |
+| A8 | the cannon now shoots at his back: bullets catch up with whoever runs, he has to stand and jump; a piece of the floor is gone | GunBack, Bridge | ADDED |
+| A9 | the clock is a quarter faster on the way back | Clock | ADDED |
+| A10 | the harmless step he crossed first of all grows teeth under him, then comes after him to the door | Step, StepTeeth | ADDED |
 <!-- generated:end mapping -->
 
 ## Solutions and wrong routes
@@ -657,16 +677,35 @@ Solution: `dir r · to 1118 · jump 2 · wait 20 · dir 0 · wait 30 · grounded
 | rest on the small line | Wall |
 | press Left on the last line | Slow |
 | walk to the door without a jump | LastGap |
+
+#### 030·1 · There and Back
+
+Solution: `to 205 · jump 2 · dir r · grounded · to 350 · dir 0 · tick 1 · to 480 · dir 0 · wait 28 · jump 2 · dir r · grounded · to 624 · dir 0 · wait 28 · jump 2 · dir r · grounded · to 768 · dir 0 · wait 45 · jump 2 · dir r · grounded · to 1066 · jump 2 · dir r · grounded · to 1360 · jump 2 · dir r · grounded · to 1592 · jump 2 · dir r · grounded · to 1827 · jump 2 · dir r · grounded · to 2072 · jump 2 · dir r · grounded · to 2570 · jump 2 · dir r · grounded · to 2705 · jump 2 · dir r · grounded · to 2830 · jump 2 · dir r · grounded · to 3190 · dir 0 · wait 60 · fly 3060 420 · fly 2900 560 · fly 2700 630 · fly 2230 500 · dir l · grounded · jump 2 · dir l · grounded · to 1850 · dir 0 · wait 30 · jump 2 · grounded · to 1662 · jump 2 · dir l · grounded · to 1306 · dir 0 · wait 4 · jump 2 · grounded · wait 14 · to 1186 · jump 2 · dir l · grounded · to 990 · dir 0 · tick +15 · wait 44 · jump 2 · dir l · grounded · to 846 · dir 0 · wait 16 · jump 2 · dir l · grounded · to 702 · dir 0 · wait 16 · jump 2 · dir l · grounded · to 558 · dir 0 · wait 16 · jump 2 · dir l · grounded · to 320 · jump 2 · dir l · grounded · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| run on over the step | – |
+| stand still in a field | TeethA |
+| run into the bullets | Gun |
+| jump the first spike and run on | March2 |
+| take the last spikes for one more | March3 |
+| walk after the door | Floor |
+| fly off at once | SawLow |
+| squeeze through under the pillar | Column |
+| run away from the bullets | GunBack |
+| walk where the floor was | Bridge |
+| rest on the step | StepTeeth |
+| stop in front of the door | Step |
 <!-- generated:end routes -->
 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-22T17:26:18 · Godot 4.7.2-stable (official) · 635 tests · 21831 checks · 0 failed · 1 skipped · 134.6 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-22T19:40:29 · Godot 4.7.2-stable (official) · 641 tests · 22041 checks · 0 failed · 1 skipped · 120.3 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 20/20 stages cleared first try, 0 time stretch, avg FPS 58.2–59.7 (device_play_21-27.json, device_play_28.json, device_play_28_s1-1.json, device_play_28_s4-4.json, device_play_28_s5-5.json, device_play_29_s1-3.json, device_play_29_s4-5.json, device_play_29_s5-5.json)
+Device replay (state-based, `qa_app.py play`): 1/1 stages cleared first try, 0 time stretch, avg FPS 58.9–58.9 (device_play_30.json)
 
-Validator: 0 errors · 0 warnings · 5 info (report-only)
+Validator: 0 errors · 0 warnings · 6 info (report-only)
 
 | Stage | Code | Severity | Message |
 |---|---|---|---|
@@ -675,6 +714,7 @@ Validator: 0 errors · 0 warnings · 5 info (report-only)
 | l028_s03 | EXIT_TOO_CLOSE | info | exit within 2 tiles of spawn (a moving door ends there) |
 | l028_s04 | EXIT_TOO_CLOSE | info | exit within 2 tiles of spawn (a moving door ends there) |
 | l028_s05 | EXIT_UNREACHABLE | info | no static jump path to exit (528.0, -1824.0); dynamic: bot-verified (Jet, Volley1, Volley2: suite 19 plays the solution) |
+|  | SCHEMA_STAGE_COUNT | info | 1 stages (guideline is 5) |
 <!-- generated:end evidence -->
 
 ## Feasibility probes (report only)
@@ -684,26 +724,9 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 
 | Stage | Probes | Pause: cleared / died / stuck | Run: died / blocked / cleared | Findings |
 |---|---|---|---|---|
-| 026·1 | 16 | 13 / 3 / 0 | 16 / 0 / 0 | – |
-| 026·2 | 14 | 9 / 5 / 0 | 14 / 0 / 0 | – |
-| 026·3 | 11 | 2 / 9 / 0 | 10 / 1 / 0 | – |
-| 026·4 | 6 | 2 / 4 / 0 | 6 / 0 / 0 | – |
-| 026·5 | 14 | 12 / 2 / 0 | 14 / 0 / 0 | – |
-| 027·1 | 15 | 13 / 2 / 0 | 14 / 1 / 0 | – |
-| 027·2 | 19 | 14 / 5 / 0 | 19 / 0 / 0 | – |
-| 027·3 | 16 | 8 / 8 / 0 | 10 / 6 / 0 | – |
-| 027·4 | 21 | 10 / 11 / 0 | 19 / 2 / 0 | – |
-| 027·5 | 14 | 13 / 1 / 0 | 14 / 0 / 0 | – |
-| 028·1 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
-| 028·2 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
-| 028·3 | 1 | 1 / 0 / 0 | 0 / 1 / 0 | – |
-| 028·4 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
-| 028·5 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
-| 029·1 | 10 | 4 / 6 / 0 | 10 / 0 / 0 | – |
-| 029·2 | 11 | 4 / 1 / 6 | 5 / 6 / 0 | pause-stuck after step 15 'to 930', 17 'grounded', 19 'grounded', 21 'grounded', 23 'grounded', 25 'grounded' |
-| 029·3 | 4 | 1 / 3 / 0 | 4 / 0 / 0 | – |
-| 029·4 | 12 | 5 / 7 / 0 | 11 / 1 / 0 | – |
-| 029·5 | 15 | 1 / 14 / 0 | 15 / 0 / 0 | – |
+| 030·1 | 46 | 5 / 41 / 0 | 35 / 11 / 0 | – |
+
+Not probed yet: 026, 027, 028, 029
 <!-- generated:end feasibility -->
 
 ## Decisions (hand-written)
@@ -711,6 +734,7 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 - 2026-12-21: owner: finish the design and the code of Level 021–027 without asking after every step; do not start Level 028; do not
   approve G14 for the owner; do not merge to `main`.
 - 2026-12-22: owner: Level 028 and 029 released; for 028·5 spikes close to the side walls may be added (built as A1); build 028 now, record 029 later.
+- 2026-12-22: owner: Level 030 is one level with one stage; improve on the original, with more traps and harder. Built as our own design.
 - Design Gate report with the choices to review: [BATCH_06_DESIGN_GATE_REPORT.md](BATCH_06_DESIGN_GATE_REPORT.md).
 
 ## Handoff (hand-written)

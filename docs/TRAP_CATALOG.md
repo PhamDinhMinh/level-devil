@@ -288,6 +288,10 @@ Reference L21–L27 ([research/](research/)). Every option is off by default; Le
 | `moving_block` step `tremble` | The room trembles by that many pt while the step moves, never before it | `tremble` | Reference L29 S2 |
 | `spike_wall` | A column as high as the room with teeth on both sides: stands still until it fires, then moves at one speed over everything and turns round every time one of its traps gives the sign | `center_x`, `speed`, `dir`, `trigger_rect`, `turn_with` (teleporters), `turn_signal`, `half_body` | Reference L29 S5. Suite 39 |
 | `stage.room_top` | A room taller than the screen: it goes on above y = 0 up to `room_top` (negative); the camera follows Nib and stops at both ends | `room_top` (0 = one screen) | Reference L28 S5. Needs `view_rect` |
+| `checkpoint` | A place where the next life starts, for a stage longer than one screen: a small flag that goes up when Nib reaches it. Other traps can follow it (`fire_with`, `armed_by`); after every later death it fires again at once, so the second half starts from its own beginning. The pause menu's Restart forgets it; it is never saved | `trigger_rect`, `feet` | Our own (030·1). Suite 40 |
+| `stage.room_width` | A room wider than the screen: the camera follows Nib sideways and stops at both ends | `room_width` (0 = one screen) | Our own (030·1). Cards: one per part of 1296 pt (spec `views.parts`) |
+| `control_rule` (thrust on a sign) | The jet pack is given or taken away while he plays | `fire_thrust` (−1 = unchanged, 0 = off, 1 = on) | Our own (030·1) |
+| `beat` (quicker) | The clock changes its period when another trap fires | `quick_with`, `quick_period`; bot command `tick +N` = the N-th tick after that | Our own (030·1) |
 
 Looks (no gameplay): `moving_block.cannon` ±1 = the cannon of reference L23, facing right / left (with `solid = false`); `hidden_platform.line_look` = drawn exactly like a real dashed one-way line (suite 35 compares the two).
 

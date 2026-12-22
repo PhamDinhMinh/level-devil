@@ -16,6 +16,7 @@ extends Node
 ##   - zones: every trap's trigger rects (the DEV zones).
 ## Pieces sunk inside terrain (a lowered hidden spike row) are dropped: the player cannot see them.
 
+const SUN_HEX := "#FFF1C4"   ## The raised flag: a colour the card renderers have no name for.
 const BURST_GAP := 30       ## fires closer than this belong to one burst
 const BURST_SETTLE := 24    ## snapshot this many frames after a burst starts
 
@@ -57,7 +58,7 @@ func _ready() -> void:
 	var fr := Engine.get_physics_frames() - _f0
 	_out = {"stage": String(sd.id), "level": int(ls[0]), "index": int(ls[1]), "difficulty": sd.difficulty,
 		"par": sd.par_time_s, "result": {"ok": r.ok, "frames": r.frames, "reason": r.reason},
-		"room": {"w": 1296, "h": 720}, "spawn": [_stage.spawn_point.x, _stage.spawn_point.y],
+		"room": {"w": int(_stage.width()), "h": 720}, "spawn": [_stage.spawn_point.x, _stage.spawn_point.y],
 		"fires": _fires, "route": _route, "zones": _zones(), "snapshots": _snaps, "end_frame": fr}
 	var f := FileAccess.open(String(args.get("out", "user://stage_snapshot.json")), FileAccess.WRITE)
 	f.store_string(JSON.stringify(_out, " "))
@@ -224,6 +225,11 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			if sa.blast_rect.has_area():
 				e["bl"] = [so.x + sa.blast_rect.position.x, so.y + sa.blast_rect.position.y, sa.blast_rect.size.x, sa.blast_rect.size.y, sa.seed_i, snappedf(sa.blast_k, 0.01)]
 			saws.append(e)
+		elif n is Checkpoint:
+			var cp := n as Checkpoint
+			var fr := DrawRecorder.new()
+			Checkpoint.draw_flag(fr, Vector2.ZERO, cp.reached)
+			saws.append(_art(_local(cp) * cp.feet, 24.0, fr.ops, key, true))
 		elif n is LaunchPad.PadArt:
 			var pa := n as LaunchPad.PadArt
 			saws.append(_art(_local(pa).origin, pa.width / 2.0, pa.rects(), key, pa.z_index <= 0))
@@ -264,7 +270,7 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 
 ## A piece drawn from plain rects ([Rect2, Color] around its origin): a saw entry with "art" = [x, y, w, h, colour name].
 func _art(at: Vector2, r: float, ops: Array, key: String, is_behind: bool) -> Dictionary:
-	var names := {SunsetMint.BODY: "body", SunsetMint.EDGE: "edge", SunsetMint.SURFACE: "surf"}
+	var names := {SunsetMint.BODY: "body", SunsetMint.EDGE: "edge", SunsetMint.SURFACE: "surf", SunsetMint.SUN: SUN_HEX}
 	var out := []
 	for op: Array in ops:
 		var q: Rect2 = op[0]

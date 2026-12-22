@@ -23,7 +23,9 @@ Overrides (spec stage key "views", kept in the spec so a re-export never loses t
                                            # last burst of the first half of the run, and the last burst)
             "dev_on": 1,                   # which view carries the DEV overlay (0-2, default 1)
             "captions": ["…", "…", "…"],   # replace the generated captions
-            "notes": ["…"]}                # extra DEV notes
+            "notes": ["…"],                # extra DEV notes
+            "parts": [{"left": 0, "name": "…", …}, …]}   # a room wider than the screen (Stage.room_width): one card for each
+                                           # part of 1296 pt from `left`; a part can carry its own frames / dev_on / captions
 """
 import concurrent.futures
 import hashlib
@@ -155,6 +157,68 @@ def framed(r, top):
 def framed_zone(z, top):
     y0, y1 = max(z["y"] - top, 0.0), min(z["y"] - top + z["h"], 720.0)
     return dict(z, y=y0, h=y1 - y0) if y1 - y0 > 0 else None
+
+
+ROOM_W, MARGIN = 1296.0, 160.0     # the panel shows 152 pt beyond the room on both sides
+
+
+def part_of(snap, left):
+    """The snapshot of a wide room (Stage.room_width) as one screen of it, `left` moved to x 0. Pieces outside the panel are dropped, long
+    ones cut a little beyond its edges."""
+    lo, hi = left - MARGIN, left + ROOM_W + MARGIN
+
+    def boxes(rows, cut):
+        out = []
+        for e in rows:
+            x0, x1 = e["x"], e["x"] + e["w"]
+            if x1 <= lo or x0 >= hi:
+                continue
+            c0, c1 = (max(x0, lo), min(x1, hi)) if cut and not e.get("q") else (x0, x1)
+            e = dict(e, x=c0 - left, w=c1 - c0)
+            for a in ("ts", "bs"):
+                if a in e:
+                    e[a] = [[max(p, lo) - left, min(q, hi) - left] for p, q in e[a] if q > lo and p < hi]
+            if "q" in e:
+                e["q"] = [[a - left, b] for a, b in e["q"]]
+            out.append(e)
+        return out
+
+    def points(rows):
+        out = []
+        for e in rows:
+            reach = e.get("r", 0) + (24 * e["n"] if e.get("d") in ("u", "d") else e.get("w", 48))
+            if e["x"] + reach <= lo or e["x"] - e.get("r", 24) >= hi:
+                continue
+            e = dict(e, x=e["x"] - left)
+            if "bl" in e:
+                e["bl"] = [e["bl"][0] - left] + list(e["bl"][1:])
+            out.append(e)
+        return out
+
+    snaps = []
+    for s in snap["snapshots"]:
+        s = dict(s, nib=dict(s["nib"], x=s["nib"]["x"] - left))
+        s["terrain"] = boxes(s["terrain"], True)
+        for k in ("blocks", "domes", "tiles"):
+            s[k] = boxes(s[k], False)
+        for k in ("spikes", "springs", "doors", "embers", "saws", "oneways"):
+            s[k] = points(s.get(k, []))
+        snaps.append(s)
+    return dict(snap, snapshots=snaps, spawn=[max(snap["spawn"][0] - left, 80.0), snap["spawn"][1]],
+                zones=boxes(snap["zones"], True),
+                route=[[x - left, y] for x, y in snap["route"] if -20 <= x - left <= ROOM_W + 20])
+
+
+def parts_of(idx, st, snap):
+    """[(stage, snapshot, card id suffix)]: one card for a stage, one for each part of a wide one."""
+    views = st.get("views", {})
+    if not views.get("parts"):
+        return [(st, snap, "")]
+    out = []
+    for i, p in enumerate(views["parts"]):
+        own = dict({k: v for k, v in views.items() if k != "parts"}, **{k: v for k, v in p.items() if k not in ("left", "name")})
+        out.append((dict(st, name="%s, %s" % (st.get("name", "Stage %d" % idx), p["name"]), views=own), part_of(snap, float(p["left"])), "abcdef"[i]))
+    return out
 
 
 def keyed(r):
@@ -353,9 +417,10 @@ R21_FLIP = (
 
 def snippet(level, sps):
     body = json.dumps(sps, separators=(",", ":"), ensure_ascii=False)
+    named = "".join("R21.C['%s']='%s';" % (c, c) for c in sorted(set(re.findall(r'"(#[0-9A-F]{6})"\]', body))))   # the flag of a Checkpoint
     return ("eval(Get(\"%s\").content);%svar SPS=%s;var DEST=typeof DEST_ID!==\"undefined\"?DEST_ID:\"__DEST__\";"
             "SPS.forEach(function(sp){Print(sp.id,R21.card(DEST,sp));});\n" % (R21_NODE, (R21_EXT if level > 15 else "")
-                                                                   + (R21_FLIP if any(sp.get("flipped") for sp in sps) else ""), body))
+                                                                   + (R21_FLIP if any(sp.get("flipped") for sp in sps) else "") + named, body))
 
 
 def main(argv):
@@ -368,7 +433,11 @@ def main(argv):
     spec = gen.load_spec(level)
     want = [int(x) for x in a[1].split(",")] if len(a) > 1 else list(range(1, len(spec.STAGES) + 1))
     sps = []
-    frames_of = lambda i: spec.STAGES[i - 1].get("views", {}).get("frames", [])  # noqa: E731
+
+    def frames_of(i):
+        views = spec.STAGES[i - 1].get("views", {})
+        return sorted(set(views.get("frames", [])) | {f for p in views.get("parts", []) for f in p.get("frames", [])})
+
     if run:      # one headless Godot per stage, side by side (they only read the project)
         with concurrent.futures.ThreadPoolExecutor(5) as ex:
             snaps = dict(zip(want, ex.map(lambda i: snapshot(level, i, frames_of(i)), want)))
@@ -382,7 +451,10 @@ def main(argv):
         if not snap["result"]["ok"]:
             print("WARNING %03d·%d: the solution did not clear (%s): the card shows the run as it went"
                   % (level, idx, snap["result"]["reason"]))
-        sps.append(build_sp(level, idx, st, snap, spec))
+        for pst, psnap, letter in parts_of(idx, st, snap):
+            sp = build_sp(level, idx, pst, psnap, spec)
+            sp["id"] += letter
+            sps.append(sp)
     os.makedirs(OUT_DIR, exist_ok=True)
     suffix = "" if len(want) == len(spec.STAGES) else "_s" + "_".join(map(str, want))
     jpath = os.path.join(OUT_DIR, "l%03d%s.json" % (level, suffix))
