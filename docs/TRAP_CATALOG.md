@@ -286,6 +286,7 @@ Reference L21–L27 ([research/](research/)). Every option is off by default; Le
 | `spike_runner` (called off) | Whatever the spike is doing, it drops it where it is and runs other steps instead, for the rest of the life | `cut_with` (another trap), `cut_delay`, `cut_steps` | Reference L29 S1: three spikes turn together. Suite 39 |
 | `hidden_platform` reveal ON_HEAD (3) | An invisible solid cell that shows itself when his head hits it from below; with action APPEAR it is not there before it fires | `reveal`, `action` | Reference L29 S3. Suite 39 |
 | `moving_block` step `tremble` | The room trembles by that many pt while the step moves, never before it | `tremble` | Reference L29 S2 |
+| `spike_wall` | A column as high as the room with teeth on both sides: stands still until it fires, then moves at one speed over everything and turns round every time one of its traps gives the sign | `center_x`, `speed`, `dir`, `trigger_rect`, `turn_with` (teleporters), `turn_signal`, `half_body` | Reference L29 S5. Suite 39 |
 | `stage.room_top` | A room taller than the screen: it goes on above y = 0 up to `room_top` (negative); the camera follows Nib and stops at both ends | `room_top` (0 = one screen) | Reference L28 S5. Needs `view_rect` |
 
 Looks (no gameplay): `moving_block.cannon` ±1 = the cannon of reference L23, facing right / left (with `solid = false`); `hidden_platform.line_look` = drawn exactly like a real dashed one-way line (suite 35 compares the two).

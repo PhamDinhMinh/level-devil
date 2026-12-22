@@ -1,0 +1,165 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_platform.gd" id="4"]
+[ext_resource type="Script" path="res://traps/teleporter.gd" id="5"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
+[ext_resource type="Script" path="res://traps/spike_wall.gd" id="8"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l029_s05"
+spawn_point = Vector2(888, 576)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 144, 144, 48), Rect2(0, 576, 144, 144), Rect2(1152, 576, 144, 144)])
+
+[node name="TopLeftA" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(144, 144, 96, 12)
+
+[node name="LastGap" type="Node2D" parent="."]
+script = ExtResource("4")
+platform_rect = Rect2(240, 144, 48, 12)
+one_way = true
+reveal = 2
+line_look = true
+action = 1
+blink_count = 0
+trigger_rect = Rect2(280, 100, 40, 44)
+trap_id = &"l029_s05_lastgap"
+
+[node name="TopLeftB" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(288, 144, 192, 12)
+
+[node name="MidLeftA" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(96, 336, 192, 12)
+
+[node name="Gap" type="Node2D" parent="."]
+script = ExtResource("4")
+platform_rect = Rect2(288, 336, 48, 12)
+one_way = true
+reveal = 2
+line_look = true
+action = 1
+blink_count = 0
+fire_with = NodePath("../Square3")
+chain_delay = 0.66
+fire_signal = &"used"
+fire_count = 1
+trap_id = &"l029_s05_gap"
+
+[node name="MidLeftB" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(336, 336, 96, 12)
+
+[node name="LowLeft" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(144, 576, 288, 12)
+
+[node name="TopRight" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(1008, 144, 48, 12)
+
+[node name="MidRight" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(768, 432, 288, 12)
+
+[node name="LowRight" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(864, 576, 288, 12)
+
+[node name="Square1" type="Node2D" parent="."]
+script = ExtResource("5")
+tile_rect = Rect2(1158, 534, 36, 36)
+block_look = true
+travel_time = 0.66
+exit_feet = Vector2(408, 522)
+uses_to_fire = 0
+approach_rect = Rect2(1116, 480, 40, 96)
+steps = Array[Dictionary]([{
+"on": "approach",
+"to": Vector2(0, -48),
+"time": 0.08
+}])
+trap_id = &"l029_s05_square1"
+
+[node name="Square2" type="Node2D" parent="."]
+script = ExtResource("5")
+tile_rect = Rect2(102, 534, 36, 36)
+block_look = true
+travel_time = 0.66
+exit_feet = Vector2(792, 138)
+trap_id = &"l029_s05_square2"
+
+[node name="Square3" type="Node2D" parent="."]
+script = ExtResource("5")
+tile_rect = Rect2(1014, 390, 36, 36)
+block_look = true
+travel_time = 0.66
+exit_feet = Vector2(120, 234)
+trap_id = &"l029_s05_square3"
+
+[node name="Square4" type="Node2D" parent="."]
+script = ExtResource("5")
+tile_rect = Rect2(390, 294, 36, 36)
+block_look = true
+travel_time = 0.66
+exit_feet = Vector2(1032, 90)
+trap_id = &"l029_s05_square4"
+
+[node name="Square5" type="Node2D" parent="."]
+script = ExtResource("5")
+tile_rect = Rect2(1062, 246, 36, 36)
+block_look = true
+travel_time = 0.66
+exit_feet = Vector2(360, 90)
+uses_to_fire = 0
+approach_rect = Rect2(1062, 180, 48, 40)
+steps = Array[Dictionary]([{
+"on": "approach",
+"to": Vector2(-96, 0),
+"time": 0.16
+}])
+trap_id = &"l029_s05_square5"
+
+[node name="Base" type="Node2D" parent="."]
+script = ExtResource("6")
+show_cue = false
+trap_id = &"l029_s05_base"
+
+[node name="Slow" type="Node2D" parent="."]
+script = ExtResource("6")
+apply_base = false
+show_cue = false
+fire_reverse = 2
+fire_run_speed = 105
+fire_with = NodePath("../Square5")
+chain_delay = 0.73
+fire_signal = &"used"
+fire_count = 1
+trap_id = &"l029_s05_slow"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(120, 144)
+script = ExtResource("7")
+
+[node name="Wall" type="Node2D" parent="."]
+script = ExtResource("8")
+center_x = 648
+speed = 144
+trigger_rect = Rect2(916, 400, 40, 176)
+turn_with = Array[NodePath]([NodePath("../Square1"), NodePath("../Square2"), NodePath("../Square3"), NodePath("../Square4"), NodePath("../Square5")])
+trap_id = &"l029_s05_wall"

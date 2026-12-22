@@ -7,7 +7,7 @@ batch state and the resume order are in the handoff file of the current batch: n
 
 Reply to the owner in **Vietnamese**.
 
-**Now (2026-12-22):** G14 of Batch 04, 05 and 06 (026–028) approved; Level 028 is built and played, Level 029 has stages 1–3 as a draft, S4 and S5 wait for the owner's recording.
+**Now (2026-12-22):** G14 of Batch 04, 05 and 06 (026–028) approved; Level 028 is built and played, Level 029 is a draft of five stages: the owner has played 029·1–3 (no remark), 029·4–5 are owed, then its G14.
 [HANDOFF_BATCH_06.md](HANDOFF_BATCH_06.md) is the newest state.
 **Before (2026-12-21):** Level 021–025 (`feat/world-02-batch-05`) and 026–027 (`feat/world-02-batch-06`, built on it) are drafts cleared by the bot;
 work stops there: Level 028 is not to be started. The OPPO round of 001–027 is done ([BATCH_05_OPPO_QA_REPORT.md](BATCH_05_OPPO_QA_REPORT.md)). Waiting for the owner: hand play of 021–027, then G14 of Batch 04, 05 and 06. Pencil boards 72 and 73 are done.
@@ -253,6 +253,8 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
 - One `tolerance_probe` process per stage; 028·5 (45 actions, 47 s each) takes almost three minutes.
 
 **Level 029 session (2026-12-22)**
+- A rule that changes his controls for the rest of a life (`control_rule` with `apply_base` off) needs a `Base` rule in the same stage: only that one puts them back in the next life.
+- Bot script and teleports: `to X` close before a square never ends when he touches it a moment earlier. Stop 20 pt short, then `wait`.
 - A recorder chunk that ends in an advertisement takes minutes to copy. `slice.py` can cut the played part from the unfinished `.gz` (give it a `meta.json`).
 - Bot marks for a take-off should sit 10 pt or more past the landing before them: closer ones make him walk back, and the window looks strict when it is not.
 - Do not change a spec while the full regression runs: stop it and start again.

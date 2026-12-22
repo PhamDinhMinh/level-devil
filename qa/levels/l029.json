@@ -832,6 +832,767 @@
      "status": "ADDED"
     }
    ]
+  },
+  {
+   "id": "l029_s04",
+   "solution": [
+    "dir r",
+    "to 930",
+    "wait 8",
+    "dir l",
+    "to 700",
+    "dir 0",
+    "wait 34",
+    "dir l",
+    "to 366",
+    "wait 8",
+    "dir r",
+    "to 930",
+    "wait 8",
+    "dir r",
+    "to 1222",
+    "wait 30",
+    "grounded",
+    "dir l",
+    "to 922",
+    "jump 2",
+    "grounded",
+    "to 682",
+    "jump 2",
+    "grounded",
+    "to 262",
+    "jump 2",
+    "grounded",
+    "clear 200"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "hold Right",
+     "route": [
+      "dir r",
+      "wait 400"
+     ],
+     "fires": [
+      "Saw2"
+     ]
+    },
+    {
+     "label": "stop on the first floor",
+     "route": [
+      "dir r",
+      "to 600",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Saw1"
+     ]
+    },
+    {
+     "label": "run through the second floor",
+     "route": [
+      "dir r",
+      "to 930",
+      "wait 8",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Pause"
+     ]
+    },
+    {
+     "label": "wait too long for the small spike",
+     "route": [
+      "dir r",
+      "to 930",
+      "wait 8",
+      "dir l",
+      "to 700",
+      "dir 0",
+      "wait 160"
+     ],
+     "fires": [
+      "Saw2"
+     ]
+    },
+    {
+     "label": "rest on the third floor",
+     "route": [
+      "dir r",
+      "to 930",
+      "wait 8",
+      "dir l",
+      "to 700",
+      "dir 0",
+      "wait 34",
+      "dir l",
+      "to 366",
+      "wait 8",
+      "dir r",
+      "to 500",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Saw3"
+     ]
+    },
+    {
+     "label": "go for the hole he can see",
+     "route": [
+      "dir r",
+      "to 930",
+      "wait 8",
+      "dir l",
+      "to 700",
+      "dir 0",
+      "wait 34",
+      "dir l",
+      "to 366",
+      "wait 8",
+      "dir r",
+      "to 930",
+      "wait 8",
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "Saw4"
+     ]
+    },
+    {
+     "label": "go back to the button",
+     "route": [
+      "dir r",
+      "to 930",
+      "wait 8",
+      "dir l",
+      "to 700",
+      "dir 0",
+      "wait 34",
+      "dir l",
+      "to 366",
+      "wait 8",
+      "dir r",
+      "to 930",
+      "wait 8",
+      "dir l",
+      "to 700",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Saw4"
+     ]
+    },
+    {
+     "label": "stop in front of the blocks",
+     "route": [
+      "dir r",
+      "to 930",
+      "wait 8",
+      "dir l",
+      "to 700",
+      "dir 0",
+      "wait 34",
+      "dir l",
+      "to 366",
+      "wait 8",
+      "dir r",
+      "to 930",
+      "wait 8",
+      "dir r",
+      "to 1222",
+      "wait 30",
+      "grounded",
+      "dir l",
+      "to 1000",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Block1",
+      "Saw5"
+     ]
+    },
+    {
+     "label": "jump the third block too",
+     "route": [
+      "dir r",
+      "to 930",
+      "wait 8",
+      "dir l",
+      "to 700",
+      "dir 0",
+      "wait 34",
+      "dir l",
+      "to 366",
+      "wait 8",
+      "dir r",
+      "to 930",
+      "wait 8",
+      "dir r",
+      "to 1222",
+      "wait 30",
+      "grounded",
+      "dir l",
+      "to 922",
+      "jump 2",
+      "grounded",
+      "to 682",
+      "jump 2",
+      "grounded",
+      "to 442",
+      "jump 2",
+      "wait 20",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Block3",
+      "Saw5"
+     ]
+    },
+    {
+     "label": "walk to the door",
+     "route": [
+      "dir r",
+      "to 930",
+      "wait 8",
+      "dir l",
+      "to 700",
+      "dir 0",
+      "wait 34",
+      "dir l",
+      "to 366",
+      "wait 8",
+      "dir r",
+      "to 930",
+      "wait 8",
+      "dir r",
+      "to 1222",
+      "wait 30",
+      "grounded",
+      "dir l",
+      "to 922",
+      "jump 2",
+      "grounded",
+      "to 682",
+      "jump 2",
+      "grounded",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Doorman"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R29-4-1, -6: he is on his way when a saw as high as a floor comes out of the wall behind him, more than twice as fast as he runs",
+     "nodes": [
+      "Saw1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R29-4-2, -3: every floor has its own saw; it comes a good two seconds after he has dropped in",
+     "nodes": [
+      "Drop1",
+      "Saw2",
+      "Drop2",
+      "Saw3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R29-4-7: the hole in the fourth floor is only drawn: he walks across it",
+     "nodes": [
+      "FakeHole"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R29-4-8, -9: the way on is at the other end: a button that comes out of the wall behind his back opens the floor",
+     "nodes": [
+      "Drop3",
+      "Button",
+      "Trapdoor"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R29-4-4: and the saw of that floor is the fastest: there is no time to see both ends",
+     "nodes": [
+      "Saw4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R29-4-10, -11: on the last floor blocks shoot up right in front of him",
+     "nodes": [
+      "Block1",
+      "Block2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R29-4-12: the third one does not stop, it sticks to the ceiling: whoever jumps it as the others hits it with his head",
+     "nodes": [
+      "Block3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R29-4-5: the last saw is slow and runs through everything",
+     "nodes": [
+      "Saw5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A29-4-1: on the second floor one small spike comes up in front of him for a moment: here he has to stop, with the saw on its way",
+     "nodes": [
+      "Pause"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A29-4-2: under the last block he thinks he is through: one small spike comes at him from the door",
+     "nodes": [
+      "Doorman"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l029_s05",
+   "solution": [
+    "dir r",
+    "to 1118",
+    "jump 2",
+    "wait 20",
+    "dir 0",
+    "wait 30",
+    "grounded",
+    "dir l",
+    "to 170",
+    "wait 14",
+    "dir r",
+    "wait 40",
+    "to 970",
+    "wait 58",
+    "to 228",
+    "jump 2",
+    "grounded",
+    "wait 24",
+    "dir 0",
+    "wait 40",
+    "grounded",
+    "wait 30",
+    "dir r",
+    "to 1069",
+    "dir 0",
+    "wait 18",
+    "dir l",
+    "wait 26",
+    "dir r",
+    "wait 45",
+    "to 228",
+    "jump 2",
+    "grounded",
+    "wait 24",
+    "dir 0",
+    "wait 40",
+    "grounded",
+    "dir l",
+    "to 994",
+    "dir 0",
+    "wait 60",
+    "grounded",
+    "dir l",
+    "to 285",
+    "jump 2",
+    "grounded",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Right",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Square1"
+     ]
+    },
+    {
+     "label": "leave on the left",
+     "route": [
+      "dir l",
+      "wait 100"
+     ],
+     "fires": []
+    },
+    {
+     "label": "think about it on the first line",
+     "route": [
+      "dir r",
+      "to 960",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Wall"
+     ]
+    },
+    {
+     "label": "stand where the first square puts him",
+     "route": [
+      "dir r",
+      "to 1118",
+      "jump 2",
+      "wait 20",
+      "dir 0",
+      "wait 30",
+      "grounded",
+      "wait 200"
+     ],
+     "fires": [
+      "Wall"
+     ]
+    },
+    {
+     "label": "keep running to the right",
+     "route": [
+      "dir r",
+      "to 1118",
+      "jump 2",
+      "wait 20",
+      "dir 0",
+      "wait 30",
+      "grounded",
+      "dir r",
+      "wait 100"
+     ],
+     "fires": [
+      "Square1"
+     ]
+    },
+    {
+     "label": "stand where the second square puts him",
+     "route": [
+      "dir r",
+      "to 1118",
+      "jump 2",
+      "wait 20",
+      "dir 0",
+      "wait 30",
+      "grounded",
+      "dir l",
+      "to 170",
+      "wait 14",
+      "wait 40",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Square2",
+      "Wall"
+     ]
+    },
+    {
+     "label": "run on along the third line",
+     "route": [
+      "dir r",
+      "to 1118",
+      "jump 2",
+      "wait 20",
+      "dir 0",
+      "wait 30",
+      "grounded",
+      "dir l",
+      "to 170",
+      "wait 14",
+      "dir r",
+      "wait 40",
+      "to 970",
+      "wait 58",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Gap"
+     ]
+    },
+    {
+     "label": "wait for the last square to come back",
+     "route": [
+      "dir r",
+      "to 1118",
+      "jump 2",
+      "wait 20",
+      "dir 0",
+      "wait 30",
+      "grounded",
+      "dir l",
+      "to 170",
+      "wait 14",
+      "dir r",
+      "wait 40",
+      "to 970",
+      "wait 58",
+      "to 228",
+      "jump 2",
+      "grounded",
+      "wait 24",
+      "dir 0",
+      "wait 40",
+      "grounded",
+      "dir r",
+      "to 1069",
+      "dir 0",
+      "wait 10",
+      "dir l",
+      "grounded",
+      "dir 0",
+      "wait 240"
+     ],
+     "fires": [
+      "Square5",
+      "Wall"
+     ]
+    },
+    {
+     "label": "rest on the small line",
+     "route": [
+      "dir r",
+      "to 1118",
+      "jump 2",
+      "wait 20",
+      "dir 0",
+      "wait 30",
+      "grounded",
+      "dir l",
+      "to 170",
+      "wait 14",
+      "dir r",
+      "wait 40",
+      "to 970",
+      "wait 58",
+      "to 228",
+      "jump 2",
+      "grounded",
+      "wait 24",
+      "dir 0",
+      "wait 40",
+      "grounded",
+      "wait 400"
+     ],
+     "fires": [
+      "Wall"
+     ]
+    },
+    {
+     "label": "press Left on the last line",
+     "route": [
+      "dir r",
+      "to 1118",
+      "jump 2",
+      "wait 20",
+      "dir 0",
+      "wait 30",
+      "grounded",
+      "dir l",
+      "to 170",
+      "wait 14",
+      "dir r",
+      "wait 40",
+      "to 970",
+      "wait 58",
+      "to 228",
+      "jump 2",
+      "grounded",
+      "wait 24",
+      "dir 0",
+      "wait 40",
+      "grounded",
+      "wait 30",
+      "dir r",
+      "to 1069",
+      "dir 0",
+      "wait 18",
+      "dir l",
+      "wait 26",
+      "dir r",
+      "wait 45",
+      "to 228",
+      "jump 2",
+      "grounded",
+      "wait 24",
+      "dir 0",
+      "wait 40",
+      "grounded",
+      "dir l",
+      "to 994",
+      "dir 0",
+      "wait 60",
+      "grounded",
+      "press l",
+      "wait 300"
+     ],
+     "fires": [
+      "Slow"
+     ]
+    },
+    {
+     "label": "walk to the door without a jump",
+     "route": [
+      "dir r",
+      "to 1118",
+      "jump 2",
+      "wait 20",
+      "dir 0",
+      "wait 30",
+      "grounded",
+      "dir l",
+      "to 170",
+      "wait 14",
+      "dir r",
+      "wait 40",
+      "to 970",
+      "wait 58",
+      "to 228",
+      "jump 2",
+      "grounded",
+      "wait 24",
+      "dir 0",
+      "wait 40",
+      "grounded",
+      "wait 30",
+      "dir r",
+      "to 1069",
+      "dir 0",
+      "wait 18",
+      "dir l",
+      "wait 26",
+      "dir r",
+      "wait 45",
+      "to 228",
+      "jump 2",
+      "grounded",
+      "wait 24",
+      "dir 0",
+      "wait 40",
+      "grounded",
+      "dir l",
+      "to 994",
+      "dir 0",
+      "wait 60",
+      "grounded",
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "LastGap"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R29-5-1, -3: a wall of spikes as high as the room starts with his first step to the right; nothing shelters from it",
+     "nodes": [
+      "Wall"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R29-5-4, -5: five squares, one after the other, take him to pieces and put him together over the next line",
+     "nodes": [
+      "Square1",
+      "Square2",
+      "Square3",
+      "Square4",
+      "Square5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R29-5-2: every square turns the wall round: he goes on, and it comes from the other side",
+     "nodes": [
+      "Wall"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R29-5-6: a piece of the third line is gone the moment he arrives",
+     "nodes": [
+      "Gap"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R29-5-7: the last square dodges when he drops down beside it, to where he would have been on the other side",
+     "nodes": [
+      "Square5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R29-5-8: on the last line Left is Right, and he is slow",
+     "nodes": [
+      "Base",
+      "Slow"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R29-5-9, -10: below there is nothing, the sides kill, and every life starts from nothing",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A29-5-1: the first square jumps up when he comes: whoever runs into it runs under it and out of the room",
+     "nodes": [
+      "Square1"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A29-5-2: the last line loses a piece too, in front of his feet: a jump with the buttons the wrong way round",
+     "nodes": [
+      "LastGap"
+     ],
+     "status": "ADDED"
+    }
+   ]
   }
  ]
 }

@@ -81,6 +81,9 @@ const TRAPS := {
 		"tags": ["spikes", "rhythm", "timed"]},
 	&"beat_block": {"script": "res://traps/beat_block.gd", "library": 0, "min_tier": 2,
 		"tags": ["block", "rhythm", "timed"]},
+	# Batch 6, reference L29: the wall that turns round at every teleport.
+	&"spike_wall": {"script": "res://traps/spike_wall.gd", "library": 0, "min_tier": 3,
+		"tags": ["spikes", "chase", "timed", "keep_moving"]},
 }
 
 ## Engine features that implement library entries without their own script.

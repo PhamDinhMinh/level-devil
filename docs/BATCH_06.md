@@ -9,8 +9,8 @@ Rules live in one place and are linked, not repeated: [CLAUDE.md](../CLAUDE.md) 
 [LEVEL_PRODUCTION_GUIDE.md](LEVEL_PRODUCTION_GUIDE.md) (Reference-first, VTC, gates),
 [templates/GATE_CHECKLISTS.md](templates/GATE_CHECKLISTS.md).
 
-**Scope now: Level 026, 027 and 028 (G14 approved 2026-12-22) and Level 029 (draft of stages 1–3, 2026-12-22).** Stages 4 and 5 of reference L29 still have
-to be played and recorded. Level 030 is not started.
+**Scope now: Level 026, 027 and 028 (G14 approved 2026-12-22) and Level 029 (draft, 5 / 5 stages, 2026-12-22).**
+Level 030 is not started.
 
 **Depends on Batch 05** (`feat/world-02-batch-05`): its engine parts, the World 02 set-up and the QA tools. Merge order: Batch 04, 05, 06.
 
@@ -21,7 +21,7 @@ to be played and recorded. Level 030 is not started.
 | 026 | S1–S5 **owner**, recorded passively (2026-12-20) | 41 in 46 attempts | home Mac only | [batch06_l26_measured.md](research/batch06_l26_measured.md) | **draft, 5 / 5** | `Stage.view_flipped`, groups of teeth in `SpikeRunner`, small options | suites 18, 19, 21, 22, 27, 36 |
 | 027 | S1–S5 **owner**, recorded passively (2026-12-20) | 84 in 89 attempts | home Mac only | [batch06_l27_measured.md](research/batch06_l27_measured.md) | **draft, 5 / 5** | `Beat`, `BeatSpikes`, `BeatBlock`, `ControlRule.beat_*`; bot command `tick` | suites 18, 19, 21, 22, 27, 37 |
 | 028 | S1–S5 **owner**, recorded passively (2026-12-22) | see the measured notes | home Mac only | [batch06_l28_measured.md](research/batch06_l28_measured.md) | **draft, 5 / 5** | `ControlRule` thrust and slow, `Stage.room_top` (camera follows), `rides_on`, bot commands `fly` / `alt` / `hover` | suites 18, 19, 21, 22, 27, 38 |
-| 029 | S1–S3 **owner**, recorded passively (2026-12-22); **S4, S5 not played yet** | 36 in 39 lives | home Mac only | [batch06_l29_measured.md](research/batch06_l29_measured.md) | **draft, 3 / 5** | `SpikeRunner.cut_with`, `HiddenPlatform` ON_HEAD, `MovingBlock` step `tremble` | suites 18, 19, 21, 22, 27, 39 |
+| 029 | S1–S5 **owner**, recorded passively in two sittings (2026-12-22) | 50 in 55 lives | home Mac only | [batch06_l29_measured.md](research/batch06_l29_measured.md) | **draft, 5 / 5** | `SpikeWall`, `SpikeRunner.cut_with`, `HiddenPlatform` ON_HEAD, `MovingBlock` step `tremble` | suites 18, 19, 21, 22, 27, 39 |
 
 Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 
@@ -55,6 +55,8 @@ Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 | 029·1 | Three Small Spikes | D6 | 14.0 | 10–30 | 8.88 | 6 | 8 | 2 | 8 |
 | 029·2 | The Tip | D6 | 16.0 | 5–16 | 13.92 | 10 | 7 | 2 | 9 |
 | 029·3 | It Comes Back | D6 | 10.0 | 6–20 | 9.52 | – | 5 | 2 | 8 |
+| 029·4 | Five Floors | D6 | 20.0 | 6–18 | 15.27 | 16 | 8 | 2 | 10 |
+| 029·5 | The Wall Turns | D6 | 20.0 | 8–26 | 14.83 | 12 | 7 | 2 | 11 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
@@ -332,6 +334,39 @@ Why harder: The reference lets him rest in the corner and run the moment the spi
 | R5 | R29-3-7, -8: the open edges kill, and every life starts from nothing | @stage.open_sides | RETAINED |
 | A1 | A29-3-1: the far corner, where he would wait for it to go, grows teeth when he rests there | Corner | ADDED |
 | A2 | A29-3-2: a moment after it has sunk it puts its head out once more, in the same place: whoever runs at once meets it | Peek | ADDED |
+
+#### 029·4 · Five Floors
+
+Why harder: In the reference a player who keeps running never meets anything on the first three floors, and after the third block the way to the door is free.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R29-4-1, -6: he is on his way when a saw as high as a floor comes out of the wall behind him, more than twice as fast as he runs | Saw1 | RETAINED |
+| R2 | R29-4-2, -3: every floor has its own saw; it comes a good two seconds after he has dropped in | Drop1, Saw2, Drop2, Saw3 | RETAINED |
+| R3 | R29-4-7: the hole in the fourth floor is only drawn: he walks across it | FakeHole | RETAINED |
+| R4 | R29-4-8, -9: the way on is at the other end: a button that comes out of the wall behind his back opens the floor | Drop3, Button, Trapdoor | RETAINED |
+| R5 | R29-4-4: and the saw of that floor is the fastest: there is no time to see both ends | Saw4 | RETAINED |
+| R6 | R29-4-10, -11: on the last floor blocks shoot up right in front of him | Block1, Block2 | RETAINED |
+| R7 | R29-4-12: the third one does not stop, it sticks to the ceiling: whoever jumps it as the others hits it with his head | Block3 | RETAINED |
+| R8 | R29-4-5: the last saw is slow and runs through everything | Saw5 | RETAINED |
+| A1 | A29-4-1: on the second floor one small spike comes up in front of him for a moment: here he has to stop, with the saw on its way | Pause | ADDED |
+| A2 | A29-4-2: under the last block he thinks he is through: one small spike comes at him from the door | Doorman | ADDED |
+
+#### 029·5 · The Wall Turns
+
+Why harder: The reference's first square stands still and its last line is whole.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R29-5-1, -3: a wall of spikes as high as the room starts with his first step to the right; nothing shelters from it | Wall | RETAINED |
+| R2 | R29-5-4, -5: five squares, one after the other, take him to pieces and put him together over the next line | Square1, Square2, Square3, Square4, Square5 | RETAINED |
+| R3 | R29-5-2: every square turns the wall round: he goes on, and it comes from the other side | Wall | RETAINED |
+| R4 | R29-5-6: a piece of the third line is gone the moment he arrives | Gap | RETAINED |
+| R5 | R29-5-7: the last square dodges when he drops down beside it, to where he would have been on the other side | Square5 | RETAINED |
+| R6 | R29-5-8: on the last line Left is Right, and he is slow | Base, Slow | RETAINED |
+| R7 | R29-5-9, -10: below there is nothing, the sides kill, and every life starts from nothing | @stage.open_sides | RETAINED |
+| A1 | A29-5-1: the first square jumps up when he comes: whoever runs into it runs under it and out of the room | Square1 | ADDED |
+| A2 | A29-5-2: the last line loses a piece too, in front of his feet: a jump with the buttons the wrong way round | LastGap | ADDED |
 <!-- generated:end mapping -->
 
 ## Solutions and wrong routes
@@ -587,16 +622,51 @@ Solution: `dir r · to 500 · dir l · to 120 · dir r · to 150 · dir 0 · wai
 | take his time | Again |
 | run as soon as it is gone | Peek |
 | stop on the way | Again |
+
+#### 029·4 · Five Floors
+
+Solution: `dir r · to 930 · wait 8 · dir l · to 700 · dir 0 · wait 34 · dir l · to 366 · wait 8 · dir r · to 930 · wait 8 · dir r · to 1222 · wait 30 · grounded · dir l · to 922 · jump 2 · grounded · to 682 · jump 2 · grounded · to 262 · jump 2 · grounded · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| hold Right | Saw2 |
+| stop on the first floor | Saw1 |
+| run through the second floor | Pause |
+| wait too long for the small spike | Saw2 |
+| rest on the third floor | Saw3 |
+| go for the hole he can see | Saw4 |
+| go back to the button | Saw4 |
+| stop in front of the blocks | Block1, Saw5 |
+| jump the third block too | Block3, Saw5 |
+| walk to the door | Doorman |
+
+#### 029·5 · The Wall Turns
+
+Solution: `dir r · to 1118 · jump 2 · wait 20 · dir 0 · wait 30 · grounded · dir l · to 170 · wait 14 · dir r · wait 40 · to 970 · wait 58 · to 228 · jump 2 · grounded · wait 24 · dir 0 · wait 40 · grounded · wait 30 · dir r · to 1069 · dir 0 · wait 18 · dir l · wait 26 · dir r · wait 45 · to 228 · jump 2 · grounded · wait 24 · dir 0 · wait 40 · grounded · dir l · to 994 · dir 0 · wait 60 · grounded · dir l · to 285 · jump 2 · grounded · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| hold Right | Square1 |
+| leave on the left | – |
+| think about it on the first line | Wall |
+| stand where the first square puts him | Wall |
+| keep running to the right | Square1 |
+| stand where the second square puts him | Square2, Wall |
+| run on along the third line | Gap |
+| wait for the last square to come back | Square5, Wall |
+| rest on the small line | Wall |
+| press Left on the last line | Slow |
+| walk to the door without a jump | LastGap |
 <!-- generated:end routes -->
 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-22T16:49:12 · Godot 4.7.2-stable (official) · 630 tests · 21567 checks · 0 failed · 1 skipped · 115.8 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-22T17:17:56 · Godot 4.7.2-stable (official) · 634 tests · 21806 checks · 0 failed · 1 skipped · 134.9 s · scope batch
 
 Device replay (state-based, `qa_app.py play`): 18/18 stages cleared first try, 0 time stretch, avg FPS 58.3–59.7 (device_play_21-27.json, device_play_28.json, device_play_28_s1-1.json, device_play_28_s4-4.json, device_play_28_s5-5.json, device_play_29_s1-3.json)
 
-Validator: 0 errors · 1 warnings · 5 info (report-only)
+Validator: 0 errors · 0 warnings · 5 info (report-only)
 
 | Stage | Code | Severity | Message |
 |---|---|---|---|
@@ -605,7 +675,6 @@ Validator: 0 errors · 1 warnings · 5 info (report-only)
 | l028_s03 | EXIT_TOO_CLOSE | info | exit within 2 tiles of spawn (a moving door ends there) |
 | l028_s04 | EXIT_TOO_CLOSE | info | exit within 2 tiles of spawn (a moving door ends there) |
 | l028_s05 | EXIT_UNREACHABLE | info | no static jump path to exit (528.0, -1824.0); dynamic: bot-verified (Jet, Volley1, Volley2: suite 19 plays the solution) |
-|  | SCHEMA_STAGE_COUNT | warning | 3 stages (guideline is 5) |
 <!-- generated:end evidence -->
 
 ## Feasibility probes (report only)
@@ -633,6 +702,8 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 | 029·1 | 10 | 4 / 6 / 0 | 10 / 0 / 0 | – |
 | 029·2 | 11 | 4 / 1 / 6 | 5 / 6 / 0 | pause-stuck after step 15 'to 930', 17 'grounded', 19 'grounded', 21 'grounded', 23 'grounded', 25 'grounded' |
 | 029·3 | 4 | 1 / 3 / 0 | 4 / 0 / 0 | – |
+| 029·4 | 12 | 5 / 7 / 0 | 11 / 1 / 0 | – |
+| 029·5 | 19 | 1 / 18 / 0 | 19 / 0 / 0 | – |
 <!-- generated:end feasibility -->
 
 ## Decisions (hand-written)

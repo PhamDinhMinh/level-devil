@@ -124,9 +124,9 @@ draws them right since 2026-12-22.)
    expected for D6 and D7; the owner did not ask for them to be harder, so the tiers stay as they are.
 3. **G14 of Level 028: approved by the owner on 2026-12-22** ("duyệt 28"). Left: the merge to `main` and the closeout, on the owner's word.
 
-## 6. Level 029 · Small Spike (draft of stages 1–3, 2026-12-22, G14 open)
+## 6. Level 029 · Small Spike (draft, 5 / 5 stages, 2026-12-22, G14 open)
 
-The owner played reference S1–S3 and asked for the design and the tests of these three at once. S4 and S5 follow when the owner has played them
+The owner played the reference in two sittings (S1–S3, then S4–S5) and asked for the design and the tests at once
 ([batch06_l29_measured.md](research/batch06_l29_measured.md)). A room with one small spike in it, and the spike is never just that.
 
 | Stage | Name | Tier | What we added (the reference part is kept whole) |
@@ -134,6 +134,8 @@ The owner played reference S1–S3 and asked for the design and the tests of the
 | 029·1 | Three Small Spikes | D6 | one spike comes a third time, from behind, for whoever takes his time; a tooth on the doorstep |
 | 029·2 | The Tip | D6 | teeth on the floor on both sides where the pyramid comes down, for a second; the wave of spikes runs on along the floor to the door |
 | 029·3 | It Comes Back | D6 | teeth in the far corner for whoever rests there; the spike looks out once more just after it has sunk |
+| 029·4 | Five Floors | D6 | on the second floor one small spike comes up in front of him: he has to stop with the saw on its way; under the last block one comes at him from the door |
+| 029·5 | The Wall Turns | D6 | the first square jumps up when he comes, so he has to jump into it; the last line loses a piece in front of him, with Left and Right swapped |
 
 ### 6.1 Choices the owner may want to change
 
@@ -143,23 +145,29 @@ The owner played reference S1–S3 and asked for the design and the tests of the
 - **029·2:** the room trembles by 1.5 pt while the pyramid rises (027·4–5), the reference by about 6.
 - **029·3:** the moment to run is 0.4 s long (25 frames) from the place where he waits. A first idea, a gate of teeth before the door, left almost no
   time and was dropped.
+- **029·4:** the drawn hole of the fourth floor is there from the start, as in the reference. In the reference its three first floors only ask him to keep running.
+- **029·5:** there are two ways past the dodging square: catch it while it slides (quick, a window of a few frames), or drop past it, go round once more and
+  leave the small line on its left side, as the owner did. The bot takes the second one.
+- **029·5:** if he falls off the last line, Left and Right stay swapped until that life ends (not seen in the reference).
 - The small spikes are ours (24 × 12), as in every level.
 
 ### 6.2 Checks
 
 | Check | Result |
 |---|---|
-| Bot, headless | 3 / 3, 0 deaths: 8.9 s, 13.9 s, 9.5 s |
-| Wrong routes | 25, all die by the trap they should |
-| Soft locks, bypasses | none. The probe marks six stops on the pyramid as stuck: its script had let go of Left. With 2 s of rest on every step and Left held again the stage clears |
-| Tolerance (one action too late) | 2 frames: all hold. 6 frames: 10 / 13, 20 / 20, 6 / 8 |
-| Full regression | 630 tests: 629 pass, 0 fail, 1 skip; the specs of all 29 levels match their files |
-| Phone | OPPO CPH1933, QA app: bot 3 / 3, 0 deaths, 58–59 frames per second (2026-12-22). The owner's save files unchanged |
+| Bot, headless | 5 / 5, 0 deaths: 8.9 s, 13.9 s, 9.5 s, 15.3 s, 14.8 s |
+| Wrong routes | 46, all die by the trap they should |
+| Soft locks, bypasses | none. The probe marks six stops on the pyramid (029·2) as stuck: its script had let go of Left. With 2 s of rest on every step and Left held again the stage clears |
+| Tolerance (one action too late) | 2 frames: all hold. 6 frames: 10 / 13, 20 / 20, 6 / 8, 18 / 18, 25 / 25 |
+| Found by the tests and fixed | 029·5: after a death on the last line the next life would have kept the swapped, slow controls |
+| Full regression | 634 tests: 633 pass, 0 fail, 1 skip; the specs of all 29 levels match their files |
+| Phone | 029·1–3: OPPO CPH1933, QA app, bot 3 / 3, 0 deaths, 58–59 frames per second. 029·4–5: bot 2 / 2, 0 deaths, 58–59 frames per second. The owner's save files unchanged |
 | Cards | `design/review/batch06/l029/` and Pencil board 73, frame `o0wMQU`; PNGs in `docs/screenshots/phase-4-5/design_gate/`. On the Pencil cards of 029·1 and 029·2 the high floor hides the hills, which the renderer draws at one height; the game shows them |
 
-The validator reports one warning, "3 stages (guideline is 5)": true until S4 and S5 are built. Suite 18 names it as the only one allowed and fails when it is gone.
+### 6.3 Owner's hand play
 
-### 6.3 Still owed
+2026-12-22, OPPO, QA app: the owner played 029·1–3, no open remark ("oke rồi"). The choices of §6.1 stay as they are.
 
-1. Reference S4 and S5: the owner plays, recorded.
-2. Hand play of 029·1–3 by the owner; then S4 and S5; then G14.
+### 6.4 Still owed
+
+1. Hand play of 029·4–5 by the owner; then G14.

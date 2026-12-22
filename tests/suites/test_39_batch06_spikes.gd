@@ -1,7 +1,8 @@
 extends TestSuite
 ## Batch 06 pieces of reference L29 (docs/research/batch06_l29_measured.md): running spikes that are all called off at once
 ## (SpikeRunner.cut_with), a hidden cell that shows itself where a head hits it (HiddenPlatform ON_HEAD), a block whose move makes the
-## room tremble (MovingBlock step "tremble"), and the three stages of Level 029 that rest on them.
+## room tremble (MovingBlock step "tremble"), the wall of spikes that turns round at every teleport (SpikeWall), and the five stages
+## of Level 029 that rest on them.
 
 const FLOOR: Array[Rect2] = [Rect2(0, 576, 1296, 144)]
 
@@ -194,4 +195,93 @@ func test_029_3_the_lid_is_there_with_the_spike_and_not_before() -> void:
 	(s.get_node("Spike") as SpikeRunner).fire()
 	await frames(4)
 	check(lids.all(func(h: HiddenPlatform) -> bool: return not h.shape.disabled and not h._vis.visible), "then all of it, and none of it to be seen")
+	await _free(s)
+
+
+func test_spike_wall_waits_moves_and_turns_with_the_teleports() -> void:
+	var tele := Teleporter.new()
+	tele.name = "Square"
+	tele.tile_rect = Rect2(300, 540, 36, 36)
+	tele.exit_feet = Vector2(500, 576)
+	tele.travel_time = 0.3
+	var w := SpikeWall.new()
+	w.name = "Wall"
+	w.center_x = 900.0
+	w.speed = 120.0
+	w.dir = -1
+	w.turn_with = [NodePath("../Square")] as Array[NodePath]
+	var s := await _stage([tele, w])
+	await seconds(0.3)
+	eq(w.wall_x(), 900.0, "it stands still until it fires")
+	s.player.global_position = Vector2(318, 576)
+	await frames(2)
+	eq(w.dir_now, -1, "a teleport before that changes nothing")
+	await seconds(0.6)
+	w.fire()
+	await seconds(0.5)
+	near(w.wall_x(), 840.0, 3.0, "then it moves at its one speed")
+	s.player.global_position = Vector2(318, 576)
+	await frames(3)
+	eq(w.dir_now, 1, "it turns when he touches the square, not when he arrives")
+	var x := w.wall_x()
+	await seconds(0.25)
+	near(w.wall_x(), x + 30.0, 3.0, "the same speed the other way")
+	s.reset_stage()
+	await frames(3)
+	check(w.wall_x() == 900.0 and w.dir_now == -1 and w.state == TrapBase.State.BEFORE, "the next life starts from its place")
+	await _free(s)
+
+
+func test_spike_wall_kills_from_both_sides() -> void:
+	for side: float in [-1.0, 1.0]:
+		var w := SpikeWall.new()
+		w.name = "Wall"
+		w.center_x = 700.0
+		var s := await _stage([w])
+		var died := [0]
+		s.player_died.connect(func(_s: Stage, _c: StringName) -> void: died[0] += 1)
+		s.player.global_position = Vector2(700.0 + side * 45.0, 576)
+		await frames(3)
+		eq(died[0], 0, "45 pt from its middle he lives")
+		s.player.global_position = Vector2(700.0 + side * 28.0, 576)
+		await frames(3)
+		eq(died[0], 1, "28 pt from it he does not")
+		await _free(s)
+
+
+func test_029_4_the_drawn_hole_carries_and_the_button_opens_the_real_one() -> void:
+	var s := await _level_stage(4)
+	var door := s.get_node("Trapdoor") as MovingBlock
+	var button := s.get_node("Button") as MovingBlock
+	s.player.global_position = Vector2(360, 431)
+	s.player.velocity = Vector2.ZERO
+	await seconds(0.4)
+	near(s.player.global_position.y, 432.0, 1.0, "he stands on the hole of the fourth floor")
+	check(button._hidden and door.offset == Vector2.ZERO, "no button and no way down yet")
+	(s.get_node("Drop3") as TrapBase).fire()
+	await seconds(0.8)
+	check(not button._hidden, "0.7 s after his fall the button is out")
+	s.player.global_position = Vector2(1215, 432)
+	await seconds(0.4)
+	near(door.offset.x, 48.0, 0.5, "touched, it opens the floor at the wall")
+	await _free(s)
+
+
+func test_029_5_the_last_line_turns_his_buttons_round_for_this_life_only() -> void:
+	var s := await _level_stage(5)
+	var p := s.player
+	p.global_position = Vector2(360, 144)
+	(s.get_node("Slow") as TrapBase).fire()
+	await frames(3)
+	press("move_right")
+	await seconds(0.3)
+	release("move_right")
+	check(p.global_position.x < 345.0 and p.global_position.x > 320.0, "Right takes him to the left, slowly", p.global_position.x)
+	s.reset_stage()
+	await seconds(0.5)
+	var x := p.global_position.x
+	press("move_left")
+	await seconds(0.2)
+	release("move_left")
+	check(p.global_position.x < x - 25.0, "in the next life Left is Left again, at his own speed", p.global_position.x - x)
 	await _free(s)
