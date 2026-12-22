@@ -70,10 +70,9 @@ func _build() -> void:
 	body.add_child(shape)
 	_vis = BlockVisual.new()
 	_vis.rect = rect
-	_vis.position = -pivot
 	_vis.bleed_bottom = 0.0
 	_vis.bleed_moving = false
-	body.add_child(_vis)
+	add_child(_vis)          # not under the body: see _place
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
 	for i in hold_triggers.size():
@@ -96,12 +95,16 @@ func _restore() -> void:
 	_hold_hit.fill(false)
 	_place()
 	body.visible = true
+	_vis.visible = true
 	shape.set_deferred("disabled", false)
 
 
 func _place() -> void:
 	body.position = pivot + offset
 	body.rotation = deg_to_rad(angle)
+	# The picture turns with the body but has its own node with the origin of the stage: the engine rounds every node's position to a
+	# pixel, and a turning centre on half a pixel put the panels of 020·4 one pixel beside the floor they pretend to be (2026-12-22).
+	_vis.transform = Transform2D(body.rotation, pivot + offset - pivot.rotated(body.rotation))
 
 
 func _on_trigger(_player: Player) -> void:
@@ -192,6 +195,7 @@ func _end(st: Dictionary) -> void:
 		shape.disabled = false
 	if st.get("hide", false):
 		body.visible = false
+		_vis.visible = false
 		shape.set_deferred("disabled", true)
 	if st.get("snap", false):
 		angle = 0.0
