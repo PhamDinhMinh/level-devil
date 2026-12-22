@@ -2,12 +2,12 @@
 
 ## State 2026-12-22 (read this first)
 
-- **The owner's hand play of Batch 04, 05 and 06 is finished; no open remark. Left: the owner's G14 for Batch 04, 05 and 06, and the Batch 05
-  Research Gate. No merge to `main` before the owner says so.**
+- **The owner's hand play of Batch 04, 05 and 06 is finished; no open remark. The owner approved G14 for Batch 04, 05 and 06 and the
+  Batch 05 Research Gate on 2026-12-22. Left: the merge to `main` (04, 05, 06 in this order) and the closeout, on the owner's word.**
 - Played and accepted today: 017·1–5, 018·1–2, 019·5, 020·2, 020·4, 020·5, 022·1–3, 024·5, 027·4–5.
 - Changed today: 024·5 steers at 50 % (Batch 05 report §8.4); 020·4 lost its false column and its open joint (engine pictures, Batch 04 QA
   report §8.8); 027·4 and 027·5 tremble at 1.5 pt instead of 3 (this batch's report §2). 027·1–3 stay at 2.5 pt.
-- The QA app on the phone holds this state (installed 2026-12-22, saves unchanged). The automated OPPO round was not repeated after today's changes.
+- The QA app on the phone holds this state (installed 2026-12-22, saves unchanged). The automated OPPO round was not repeated after today's changes: waived by the owner.
 - Pencil: card 024·5 of board 72 redrawn in this branch's `.pen`.
 
 ## State 2026-12-21 (history)

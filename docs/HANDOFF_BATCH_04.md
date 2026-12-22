@@ -1,5 +1,8 @@
 # Batch 04 handoff: Level 016–020 (Phase 4.4, completes World 01)
 
+> **2026-12-22: G14 is approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Not merged to
+> `main` yet: that needs the owner's word. Older "open" notes below are history.
+
 **Strategy:**
 - Reference-first, Additive Difficulty Upgrade ([GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md));
 - Visual Trap Consistency;

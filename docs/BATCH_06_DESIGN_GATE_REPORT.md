@@ -1,5 +1,8 @@
 # Batch 06 Design Gate report: Level 026–027
 
+> **2026-12-22: G14 is approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Not merged to
+> `main` yet: that needs the owner's word. Older "open" notes below are history.
+
 2026-12-21, branch `feat/world-02-batch-06`. **Drafts. G14 is open and is the owner's decision.** Tables (R/A mapping, routes, evidence):
 [BATCH_06.md](BATCH_06.md). Built from the research documents only; no new recording.
 
@@ -61,4 +64,4 @@ A tell found on a card and removed: the cell of 027·4 that opens before the doo
    of 027·4 and 027·5 is 1–4 px with the HUD still ([BATCH_05_OPPO_QA_REPORT.md](BATCH_05_OPPO_QA_REPORT.md)).
 2. **Pencil: done (2026-12-21).** Board 73 holds the ten cards, looked at and exported to `docs/screenshots/phase-4-5/design_gate/`. G13 is **met**.
 3. **Difficulty by hand:** [MANUAL_QA_L021_L027.md](MANUAL_QA_L021_L027.md) (Vietnamese; the four open decisions come first). The tiers are provisional until then.
-4. **G14: open.**
+4. **G14: approved by the owner 2026-12-22.**

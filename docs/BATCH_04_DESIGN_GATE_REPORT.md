@@ -1,5 +1,8 @@
 # Batch 04 Design Gate report: Level 016–020 (2026-12-18)
 
+> **2026-12-22: G14 is approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Not merged to
+> `main` yet: that needs the owner's word. Older "open" notes below are history.
+
 For the owner. Branch `feat/world-01-batch-04`. **Gate G14 is open: nothing here is approved, nothing is merged to
 `main`, Level 021 is not started.** Generated tables (mapping, routes, evidence): [BATCH_04.md](BATCH_04.md).
 
@@ -99,7 +102,7 @@ enough" would let Nib skip shafts 1 and 3.
 | G11 | Production tooling | met | Wrong routes die (suite 19); cards in a new frame |
 | G12 | No hints, VTC | met | Suite 27 |
 | G13 | Board drawn and exported | met, **needs a new Cmd+S** | All 25 cards drawn again on 2026-12-18 (night); the `.pen` is committed after the owner saves |
-| G14 | Owner's approval | **open** | |
+| G14 | Owner's approval | **approved by the owner 2026-12-22** | after the hand play of the whole batch |
 
 ## 4. Found and fixed while drawing the board
 

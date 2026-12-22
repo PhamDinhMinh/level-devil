@@ -1,5 +1,8 @@
 # Batch 05 Research Gate report: reference L21–L25 → our Level 021–025 (IN PROGRESS)
 
+> **2026-12-22: G14 and this Research Gate are approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Not merged to
+> `main` yet: that needs the owner's word. Older "open" notes below are history.
+
 Status 2026-12-19 (late evening): **Level 21 researched, 5 / 5 stages cleared** (S1 by Claude's bot; S2–S5 by the
 owner, recorded passively and analysed in parallel). **Level 22 researched 2026-12-20, 5 / 5** (owner, same method).
 **L23–L25 (15 stages) not yet researched**; the method is fixed (owner plays, Claude records passively and analyses). Nothing here is a spec, and no Batch 05 gameplay has been

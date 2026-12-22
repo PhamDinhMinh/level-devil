@@ -1,5 +1,8 @@
 # Batch 05 Design Gate report: Level 021–025 (drafts, 2026-12-21)
 
+> **2026-12-22: G14 and the Batch 05 Research Gate are approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Not merged to
+> `main` yet: that needs the owner's word. Older "open" notes below are history.
+
 For the owner. Branch `feat/world-02-batch-05`. **Nothing here is approved.** Batch 04 G14 and the Batch 05 Research
 Gate are still open; nothing is merged to `main`; World 02 stays unreleased (the game shows Coming Soon for Level 021
 on, so these levels can only be played through the QA tools until the owner releases them).
@@ -103,7 +106,7 @@ Each is written in its stage's `decisions` and on its card. The main ones:
 | G11 | Production tooling | met | wrong routes die (suite 19) |
 | G12 | No hints, VTC | met | suite 27 |
 | G13 | Board drawn and exported | **met** (2026-12-21) | board 72 redrawn with the cell movement; PNGs in `docs/screenshots/phase-4-5/design_gate/` |
-| G14 | Owner's approval | **open** | |
+| G14 | Owner's approval | **approved by the owner 2026-12-22** | after the hand play of the whole batch |
 
 ## 4. Engine changes (all default off)
 
@@ -252,4 +255,4 @@ in 40 of 40 cases; probe: no softlock, no bypass. The owner played the 50 % buil
    and exported to `docs/screenshots/phase-4-5/design_gate/`. G13 is **met**.
 2. **OPPO.** Round done 2026-12-21 ([report](BATCH_05_OPPO_QA_REPORT.md)).
 3. **By hand:** the owner has played (§8.4); 024·5 was accepted on 2026-12-22, in its 50 % build. Nothing left.
-4. **G14: open.**
+4. **G14: approved by the owner 2026-12-22.**
