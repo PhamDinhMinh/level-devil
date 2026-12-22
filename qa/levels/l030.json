@@ -5,6 +5,1223 @@
   {
    "id": "l030_s01",
    "solution": [
+    "to 400",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 690",
+    "to 885",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 1118",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 1352",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 1616",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 1925",
+    "dir l",
+    "wait 24",
+    "dir 0",
+    "wait 30",
+    "to 1862",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 2350",
+    "dir 0",
+    "wait 20",
+    "to 2222",
+    "jump 2",
+    "dir l",
+    "grounded",
+    "to 2040",
+    "dir 0",
+    "wait 60",
+    "to 2025",
+    "jump 2",
+    "dir l",
+    "grounded",
+    "dir l",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "jump over the hole",
+     "route": [
+      "to 325",
+      "jump 2",
+      "dir r",
+      "wait 90"
+     ],
+     "fires": [
+      "Lid"
+     ]
+    },
+    {
+     "label": "jump over the first teeth",
+     "route": [
+      "to 400",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 588",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "Landing"
+     ]
+    },
+    {
+     "label": "walk through the second teeth too",
+     "route": [
+      "to 400",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 690",
+      "dir r",
+      "wait 90"
+     ],
+     "fires": []
+    },
+    {
+     "label": "stop at the edge",
+     "route": [
+      "to 400",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 690",
+      "to 885",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1080",
+      "dir 0",
+      "wait 90"
+     ],
+     "fires": [
+      "Edge"
+     ]
+    },
+    {
+     "label": "take the flag",
+     "route": [
+      "to 400",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 690",
+      "to 885",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1118",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir r",
+      "wait 90"
+     ],
+     "fires": [
+      "Flag"
+     ]
+    },
+    {
+     "label": "take the first door",
+     "route": [
+      "to 400",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 690",
+      "to 885",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1118",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1352",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir r",
+      "wait 90"
+     ],
+     "fires": [
+      "Door1"
+     ]
+    },
+    {
+     "label": "run on under the ceiling",
+     "route": [
+      "to 400",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 690",
+      "to 885",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1118",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1352",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1616",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "Slab"
+     ]
+    },
+    {
+     "label": "run after the door",
+     "route": [
+      "to 400",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 690",
+      "to 885",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1118",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1352",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1616",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1925",
+      "dir l",
+      "wait 24",
+      "dir 0",
+      "wait 30",
+      "to 1862",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 2350",
+      "dir 0",
+      "wait 20",
+      "dir l",
+      "wait 120"
+     ],
+     "fires": [
+      "Hole"
+     ]
+    },
+    {
+     "label": "climb the block at once",
+     "route": [
+      "to 400",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 690",
+      "to 885",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1118",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1352",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1616",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1925",
+      "dir l",
+      "wait 24",
+      "dir 0",
+      "wait 30",
+      "to 1862",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 2350",
+      "dir 0",
+      "wait 20",
+      "to 2222",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "to 2025",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "wait 30"
+     ],
+     "fires": [
+      "SlabTeeth"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "A1",
+     "reference": "a hole he can walk over, and a floor right behind it that is not there",
+     "nodes": [
+      "Base",
+      "Bridge",
+      "Lid"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "teeth that do nothing; whoever jumps them comes down on teeth that do. The next row looks the same and is real",
+     "nodes": [
+      "Paper",
+      "Landing",
+      "Real"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "whoever stops to look at the second hole is bitten",
+     "nodes": [
+      "Edge"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "a flag that keeps nothing and bites, a door that is none",
+     "nodes": [
+      "Flag",
+      "FlagTeeth",
+      "Door1",
+      "Door1Teeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A5",
+     "reference": "a piece of the ceiling comes down in front of him and is a step afterwards",
+     "nodes": [
+      "Slab"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A6",
+     "reference": "the real door jumps back behind the step, right beside the wrong one; the floor behind him falls, the step grows teeth for a moment",
+     "nodes": [
+      "Door",
+      "Hole",
+      "SlabTeeth"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l030_s02",
+   "solution": [
+    "to 415",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 550",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 905",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 1108",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 1620",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 1808",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 1934",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 2120",
+    "dir 0",
+    "wait 10",
+    "jump 2",
+    "dir l",
+    "grounded",
+    "dir 0",
+    "wait 45",
+    "to 2388",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "dir r",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "stop and look",
+     "route": [
+      "to 400",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "Chaser"
+     ]
+    },
+    {
+     "label": "run on into the first teeth",
+     "route": [
+      "dir r",
+      "wait 90"
+     ],
+     "fires": [
+      "First"
+     ]
+    },
+    {
+     "label": "stop at the hole",
+     "route": [
+      "to 415",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 540",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "Chaser"
+     ]
+    },
+    {
+     "label": "jump the teeth under the ceiling",
+     "route": [
+      "to 415",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 550",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 905",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1108",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1375",
+      "jump 2",
+      "dir r",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "run into the door",
+     "route": [
+      "to 415",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 550",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 905",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1108",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Door1"
+     ]
+    },
+    {
+     "label": "run on after the first of the two rows",
+     "route": [
+      "to 415",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 550",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 905",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1108",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1620",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1808",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir r",
+      "wait 60"
+     ],
+     "fires": [
+      "Twin2"
+     ]
+    },
+    {
+     "label": "wait at the wall",
+     "route": [
+      "to 415",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 550",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 905",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1108",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1620",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1808",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1934",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 2120",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Chaser",
+      "Wall"
+     ]
+    },
+    {
+     "label": "run to the door",
+     "route": [
+      "to 415",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 550",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 905",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1108",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1620",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1808",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1934",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 2120",
+      "dir 0",
+      "wait 10",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "dir 0",
+      "wait 45",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Lid"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "A1",
+     "reference": "a saw comes out of the wall behind him and rolls after him to the far end, a little faster than he runs",
+     "nodes": [
+      "Base",
+      "Chaser"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "teeth and a step come out of the floor in front of him",
+     "nodes": [
+      "First",
+      "StepUp"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "teeth under a low ceiling full of teeth: he cannot jump them, and he does not have to",
+     "nodes": [
+      "Low",
+      "Paper"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "a door in the middle of the run that is none",
+     "nodes": [
+      "Door1",
+      "Door1Teeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A5",
+     "reference": "two rows of teeth with one place to land between them",
+     "nodes": [
+      "Twin1",
+      "Twin2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A6",
+     "reference": "a wall shuts the way: he has to turn round and jump over the saw",
+     "nodes": [
+      "Wall"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A7",
+     "reference": "once nothing is behind him any more, the last piece of floor is not there",
+     "nodes": [
+      "Lid",
+      "Door"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l030_s03",
+   "solution": [
+    "to 470",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 646",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 815",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 1000",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 1090",
+    "dir 0",
+    "wait 42",
+    "to 1158",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "dir 0",
+    "wait 48",
+    "to 1334",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "dir 0",
+    "wait 18",
+    "to 1516",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "dir 0",
+    "wait 12",
+    "to 1700",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "dir 0",
+    "to 2130",
+    "dir 0",
+    "wait 66",
+    "to 2156",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 2300",
+    "dir 0",
+    "to 2362",
+    "dir 0",
+    "wait 60",
+    "to 2308",
+    "jump 2",
+    "dir l",
+    "grounded",
+    "to 2120",
+    "dir 0",
+    "wait 18",
+    "to 2056",
+    "jump 2",
+    "dir l",
+    "grounded",
+    "to 1830",
+    "dir 0",
+    "dir l",
+    "to 1825",
+    "dir 0",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "rest on the second ledge",
+     "route": [
+      "to 470",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 646",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 90"
+     ],
+     "fires": [
+      "Gone"
+     ]
+    },
+    {
+     "label": "rest where he was caught",
+     "route": [
+      "to 470",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 646",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 815",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Air",
+      "Net"
+     ]
+    },
+    {
+     "label": "press right, as always",
+     "route": [
+      "to 470",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 646",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 815",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1000",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "press r",
+      "wait 90"
+     ],
+     "fires": [
+      "Swap"
+     ]
+    },
+    {
+     "label": "jump on at once",
+     "route": [
+      "to 470",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 646",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 815",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1000",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1090",
+      "dir 0",
+      "wait 42",
+      "to 1158",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1334",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "wait 30"
+     ],
+     "fires": [
+      "Gun"
+     ]
+    },
+    {
+     "label": "run back to the door",
+     "route": [
+      "to 470",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 646",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 815",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1000",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1090",
+      "dir 0",
+      "wait 42",
+      "to 1158",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 48",
+      "to 1334",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 18",
+      "to 1516",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "wait 12",
+      "to 1700",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir 0",
+      "to 2130",
+      "dir 0",
+      "wait 66",
+      "to 2156",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 2300",
+      "dir 0",
+      "to 2362",
+      "dir 0",
+      "wait 60",
+      "to 2308",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "dir l",
+      "wait 150"
+     ],
+     "fires": [
+      "Late"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "A1",
+     "reference": "a ledge that goes as soon as he stands on it",
+     "nodes": [
+      "Base",
+      "Gone"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "a ledge that is not there; under it something holds him, but not for long",
+     "nodes": [
+      "Air",
+      "Net"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "on the next ledge Left and Right change places, without a word",
+     "nodes": [
+      "Swap"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "bullets at the height of his head: safe while he stands, deadly when he jumps at the wrong moment",
+     "nodes": [
+      "Cannon",
+      "Gun"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A5",
+     "reference": "the last ledge moves away under his jump",
+     "nodes": [
+      "Dodger"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A6",
+     "reference": "a flag that keeps nothing: it gives him his hands back, in the middle of a run",
+     "nodes": [
+      "Flag",
+      "Back"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A7",
+     "reference": "the door jumps back to the edge of the hole, his hands change again, and teeth come up between them",
+     "nodes": [
+      "Door",
+      "Again",
+      "Late"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l030_s04",
+   "solution": [
+    "to 300",
+    "fly 420 330",
+    "fly 560 480",
+    "fly 700 480",
+    "fly 860 300",
+    "fly 1000 350",
+    "fly 1160 350",
+    "fly 1300 420",
+    "dir r",
+    "grounded",
+    "to 1458",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 1574",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 1735",
+    "dir 0",
+    "wait 200",
+    "to 1790",
+    "fly 1950 390",
+    "fly 2130 390",
+    "fly 2330 420",
+    "dir r",
+    "grounded",
+    "to 2410",
+    "dir 0",
+    "wait 100",
+    "dir l",
+    "to 2370",
+    "fly 2150 390",
+    "fly 2000 390",
+    "fly 1850 450",
+    "dir l",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "fly straight at the first opening",
+     "route": [
+      "to 300",
+      "fly 420 330",
+      "fly 700 432",
+      "wait 90"
+     ],
+     "fires": [
+      "G1Up"
+     ]
+    },
+    {
+     "label": "stay at the height that worked",
+     "route": [
+      "to 300",
+      "fly 420 330",
+      "fly 560 480",
+      "fly 700 480",
+      "fly 1000 356",
+      "wait 90"
+     ],
+     "fires": [
+      "G2Up"
+     ]
+    },
+    {
+     "label": "run on past the flag",
+     "route": [
+      "to 300",
+      "fly 420 330",
+      "fly 560 480",
+      "fly 700 480",
+      "fly 860 300",
+      "fly 1000 350",
+      "fly 1160 350",
+      "fly 1300 420",
+      "dir r",
+      "grounded",
+      "dir r",
+      "wait 60"
+     ],
+     "fires": [
+      "Island"
+     ]
+    },
+    {
+     "label": "fly on without looking at the saw",
+     "route": [
+      "to 300",
+      "fly 420 330",
+      "fly 560 480",
+      "fly 700 480",
+      "fly 860 300",
+      "fly 1000 350",
+      "fly 1160 350",
+      "fly 1300 420",
+      "dir r",
+      "grounded",
+      "to 1458",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1574",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1735",
+      "dir 0",
+      "wait 10",
+      "to 1790",
+      "fly 1950 390",
+      "fly 2130 390",
+      "fly 2330 420",
+      "dir r",
+      "grounded",
+      "wait 5"
+     ],
+     "fires": [
+      "G4Up"
+     ]
+    },
+    {
+     "label": "walk after the door",
+     "route": [
+      "to 300",
+      "fly 420 330",
+      "fly 560 480",
+      "fly 700 480",
+      "fly 860 300",
+      "fly 1000 350",
+      "fly 1160 350",
+      "fly 1300 420",
+      "dir r",
+      "grounded",
+      "to 1458",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1574",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1735",
+      "dir 0",
+      "wait 200",
+      "to 1790",
+      "fly 1950 390",
+      "fly 2130 390",
+      "fly 2330 420",
+      "dir r",
+      "grounded",
+      "to 2410",
+      "dir l",
+      "wait 150"
+     ],
+     "fires": [
+      "Door"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "A1",
+     "reference": "he flies from the first step; every opening has teeth on both lips",
+     "nodes": [
+      "Jet"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "the first opening drops when he comes near, the second one rises, the third one only looks as if it would",
+     "nodes": [
+      "G1Up",
+      "G1Low",
+      "G1UpTeeth",
+      "G1LowTeeth",
+      "G2Up",
+      "G2Low",
+      "G2UpTeeth",
+      "G2LowTeeth",
+      "G3Up",
+      "G3Low",
+      "G3UpTeeth",
+      "G3LowTeeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "a flag that keeps nothing and takes the smoke away; teeth right behind it",
+     "nodes": [
+      "Flag",
+      "Out",
+      "Island"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "the smoke comes back over the next hole; the opening there closes to a slit",
+     "nodes": [
+      "On",
+      "G4Up",
+      "G4Low",
+      "G4UpTeeth",
+      "G4LowTeeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A5",
+     "reference": "a saw goes up and down behind the slit",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A6",
+     "reference": "the door sinks and comes up on the other side of all that",
+     "nodes": [
+      "Door"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l030_s05",
+   "solution": [
     "to 205",
     "jump 2",
     "dir r",
@@ -74,29 +1291,35 @@
     "jump 2",
     "dir l",
     "grounded",
-    "to 1850",
+    "to 1900",
     "dir 0",
-    "wait 30",
-    "jump 2",
-    "grounded",
+    "to 1690",
+    "dir 0",
+    "wait 25",
     "to 1662",
     "jump 2",
     "dir l",
     "grounded",
-    "to 1306",
     "dir 0",
-    "wait 4",
+    "to 1520",
+    "dir 0",
+    "wait 55",
+    "to 1462",
     "jump 2",
+    "dir l",
     "grounded",
-    "wait 14",
+    "dir 0",
+    "to 1210",
+    "dir 0",
+    "wait 50",
     "to 1186",
     "jump 2",
     "dir l",
     "grounded",
     "to 990",
     "dir 0",
-    "tick +15",
-    "wait 44",
+    "tick +19",
+    "wait 40",
     "jump 2",
     "dir l",
     "grounded",
@@ -108,13 +1331,13 @@
     "grounded",
     "to 702",
     "dir 0",
-    "wait 16",
+    "wait 20",
     "jump 2",
     "dir l",
     "grounded",
     "to 558",
     "dir 0",
-    "wait 16",
+    "wait 20",
     "jump 2",
     "dir l",
     "grounded",
@@ -122,6 +1345,14 @@
     "jump 2",
     "dir l",
     "grounded",
+    "to 170",
+    "dir 0",
+    "wait 60",
+    "to 258",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "dir r",
     "clear 200"
    ],
    "naive_dies": false,
@@ -534,7 +1765,7 @@
      ]
     },
     {
-     "label": "run away from the bullets",
+     "label": "jump the bullets as before",
      "route": [
       "to 205",
       "jump 2",
@@ -605,12 +1836,16 @@
       "jump 2",
       "dir l",
       "grounded",
+      "to 1900",
+      "dir 0",
+      "to 1690",
+      "dir 0",
+      "wait 60",
       "to 1662",
       "jump 2",
       "dir l",
       "grounded",
-      "dir l",
-      "wait 300"
+      "wait 20"
      ],
      "fires": [
       "GunBack"
@@ -688,16 +1923,102 @@
       "jump 2",
       "dir l",
       "grounded",
-      "to 1850",
+      "to 1900",
       "dir 0",
-      "wait 30",
-      "jump 2",
-      "grounded",
       "dir l",
       "wait 200"
      ],
      "fires": [
       "Bridge"
+     ]
+    },
+    {
+     "label": "take the door of the second room",
+     "route": [
+      "to 205",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 350",
+      "dir 0",
+      "tick 1",
+      "to 480",
+      "dir 0",
+      "wait 28",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 624",
+      "dir 0",
+      "wait 28",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 768",
+      "dir 0",
+      "wait 45",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1066",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1360",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1592",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 1827",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 2072",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 2570",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 2705",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 2830",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 3190",
+      "dir 0",
+      "wait 60",
+      "fly 3060 420",
+      "fly 2900 560",
+      "fly 2700 630",
+      "fly 2230 500",
+      "dir l",
+      "grounded",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "to 1900",
+      "dir 0",
+      "to 1690",
+      "dir 0",
+      "wait 25",
+      "to 1662",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "dir 0",
+      "dir l",
+      "wait 120"
+     ],
+     "fires": [
+      "Door1"
      ]
     },
     {
@@ -772,29 +2093,35 @@
       "jump 2",
       "dir l",
       "grounded",
-      "to 1850",
+      "to 1900",
       "dir 0",
-      "wait 30",
-      "jump 2",
-      "grounded",
+      "to 1690",
+      "dir 0",
+      "wait 25",
       "to 1662",
       "jump 2",
       "dir l",
       "grounded",
-      "to 1306",
       "dir 0",
-      "wait 4",
+      "to 1520",
+      "dir 0",
+      "wait 55",
+      "to 1462",
       "jump 2",
+      "dir l",
       "grounded",
-      "wait 14",
+      "dir 0",
+      "to 1210",
+      "dir 0",
+      "wait 50",
       "to 1186",
       "jump 2",
       "dir l",
       "grounded",
       "to 990",
       "dir 0",
-      "tick +15",
-      "wait 44",
+      "tick +19",
+      "wait 40",
       "jump 2",
       "dir l",
       "grounded",
@@ -806,13 +2133,13 @@
       "grounded",
       "to 702",
       "dir 0",
-      "wait 16",
+      "wait 20",
       "jump 2",
       "dir l",
       "grounded",
       "to 558",
       "dir 0",
-      "wait 16",
+      "wait 20",
       "jump 2",
       "dir l",
       "grounded",
@@ -828,7 +2155,7 @@
      ]
     },
     {
-     "label": "stop in front of the door",
+     "label": "run back to the door",
      "route": [
       "to 205",
       "jump 2",
@@ -899,29 +2226,35 @@
       "jump 2",
       "dir l",
       "grounded",
-      "to 1850",
+      "to 1900",
       "dir 0",
-      "wait 30",
-      "jump 2",
-      "grounded",
+      "to 1690",
+      "dir 0",
+      "wait 25",
       "to 1662",
       "jump 2",
       "dir l",
       "grounded",
-      "to 1306",
       "dir 0",
-      "wait 4",
+      "to 1520",
+      "dir 0",
+      "wait 55",
+      "to 1462",
       "jump 2",
+      "dir l",
       "grounded",
-      "wait 14",
+      "dir 0",
+      "to 1210",
+      "dir 0",
+      "wait 50",
       "to 1186",
       "jump 2",
       "dir l",
       "grounded",
       "to 990",
       "dir 0",
-      "tick +15",
-      "wait 44",
+      "tick +19",
+      "wait 40",
       "jump 2",
       "dir l",
       "grounded",
@@ -933,13 +2266,13 @@
       "grounded",
       "to 702",
       "dir 0",
-      "wait 16",
+      "wait 20",
       "jump 2",
       "dir l",
       "grounded",
       "to 558",
       "dir 0",
-      "wait 16",
+      "wait 20",
       "jump 2",
       "dir l",
       "grounded",
@@ -947,12 +2280,14 @@
       "jump 2",
       "dir l",
       "grounded",
-      "to 200",
+      "to 170",
       "dir 0",
-      "wait 100"
+      "wait 60",
+      "dir r",
+      "wait 60"
      ],
      "fires": [
-      "Step"
+      "Last"
      ]
     }
    ],
@@ -1030,9 +2365,11 @@
     },
     {
      "id": "A8",
-     "reference": "the cannon now shoots at his back: bullets catch up with whoever runs, he has to stand and jump; a piece of the floor is gone",
+     "reference": "the cannon has risen: where he had to jump the bullets he now has to stand, and a piece of the floor is gone",
      "nodes": [
+      "Base2",
       "GunBack",
+      "Quiet",
       "Bridge"
      ],
      "status": "ADDED"
@@ -1047,10 +2384,27 @@
     },
     {
      "id": "A10",
-     "reference": "the harmless step he crossed first of all grows teeth under him, then comes after him to the door",
+     "reference": "the harmless step he crossed first of all grows teeth under him",
+     "nodes": [
+      "StepTeeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A11",
+     "reference": "a door in the second room that is none, in his way both times",
+     "nodes": [
+      "Door1",
+      "Door1Teeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A12",
+     "reference": "at the last moment the real door leaps over him once more; the step sinks, one tooth comes up where he would run",
      "nodes": [
       "Step",
-      "StepTeeth"
+      "Last"
      ],
      "status": "ADDED"
     }

@@ -37,6 +37,9 @@ extends TrapBase
 @export var retract_count := 1
 @export var up_at_start := false
 @export var reach := 12.0
+## Batch 06 (Level 030, our own design), off by default:
+##   harmless      teeth that look like all the others and do nothing: he can walk through them
+@export var harmless := false
 
 var holder: Node2D
 var hazard: Hazard
@@ -142,7 +145,7 @@ func _restore() -> void:
 	_retract_hits = 0
 	holder.visible = not reveal_on_fire
 	holder.position = Vector2.ZERO if up_at_start else _lowered()
-	hazard.active = up_at_start
+	hazard.active = up_at_start and not harmless
 
 
 func _on_trigger(player: Player) -> void:
@@ -155,7 +158,7 @@ func _on_trigger(player: Player) -> void:
 		return
 	var t := _tween()
 	t.tween_property(holder, "position", Vector2.ZERO, pop_time)
-	_after(pop_time * 0.5, func() -> void: hazard.active = true)
+	_after(pop_time * 0.5, func() -> void: hazard.active = not harmless)
 	if up_time > 0.0:
 		_after(pop_time + up_time, _retract)
 	else:
@@ -187,6 +190,10 @@ func _depth() -> float:
 ## Where the row hides: under the floor, or inside the wall for a wall column.
 func _lowered() -> Vector2:
 	return Vector2(-wall_dir * _depth(), 0.0) if wall_dir != 0 else Vector2(0.0, -_depth() if ceiling else _depth())
+
+
+func can_hurt() -> bool:
+	return super() and not harmless
 
 
 func is_raised() -> bool:

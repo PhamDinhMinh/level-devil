@@ -1,14 +1,14 @@
 # Level 030 · The Way Back (D7). Phase 4.5 Batch 06 — DRAFT (pre Design Gate): not approved, not in production.
-# Our own design (owner, 2026-12-22): the last level of the world is ONE long stage. No layout is taken from a reference level; the pieces are
-# those of Level 021–029. He runs through three rooms to a door, the door runs back to where he started, and every room has changed its rule.
-# The room is 3456 pt wide (Stage.room_width), the camera goes with him; a checkpoint stands where he turns round.
+# Our own design (owner, 2026-12-22): five long stages full of things that are not what they look like, harder than anything before them. No layout is
+# taken from a reference level; the pieces are those of Level 021–029 and three new lies: teeth that do nothing, a flag that keeps nothing, a step that
+# is not there. Every stage is wider than the screen (Stage.room_width), the camera goes with him; only 030·5 has a real checkpoint.
 # Helpers injected by build_batch01.py: ground, walls, ref_props, spikes_up, spikes_down, v, r, Path, Sn, saw.
 
 LEVEL = {
     "name": "The Way Back",
     "reference": "none (our own design)",
     "own_design": True,
-    "goal": "The door was never at the end. It is where he started, and nothing on the way back is what it was.",
+    "goal": "What he has learned to trust lies to him: teeth, floors, flags, doors, his own hands, and at last the way he came.",
     "tags": ["combination", "memory", "bait", "timing"],
     "world": 2,
 }
@@ -69,14 +69,244 @@ O_SPIKES = jump(2570, "r") + jump(2705, "r") + jump(2830, "r")
 OUTWARD = O_STEP + O_CLOCK + O_GUN + O_SPIKES + ["to 3190", "dir 0"]
 # Back.
 B_FLY = ["wait 60", "fly 3060 420", "fly 2900 560", "fly 2700 630", "fly 2230 500", "dir l", "grounded"]
-B_GUN = HOP_L + ["to 1850", "dir 0", "wait 30", "jump 2", "grounded"] + jump(1662, "l") + ["to 1306", "dir 0", "wait 4", "jump 2", "grounded", "wait 14"] + jump(1186, "l")
-B_CLOCK = ["to 990", "dir 0", "tick +15", "wait 44"] + HOP_L + sum([["to %d" % x, "dir 0", "wait 16"] + HOP_L for x in (846, 702, 558)], [])
+B_CANNON = HOP_L + ["to 1900", "dir 0"]
+B_GUN = B_CANNON + ["to 1690", "dir 0", "wait 25"] + jump(1662, "l") + ["dir 0", "to 1520", "dir 0", "wait 55"] + jump(1462, "l") + ["dir 0", "to 1210", "dir 0", "wait 50"] \
+    + jump(1186, "l")
+B_CLOCK = ["to 990", "dir 0", "tick +19", "wait 40"] + HOP_L + sum([["to %d" % x, "dir 0", "wait %d" % n] + HOP_L for x, n in ((846, 16), (702, 20), (558, 20))], [])
 B_STEP = jump(320, "l")
-SOLUTION = OUTWARD + B_FLY + B_GUN + B_CLOCK + B_STEP + ["clear 200"]
+B_LAST = ["to 170", "dir 0", "wait 60"] + jump(258, "r") + ["dir r"]
+SOLUTION = OUTWARD + B_FLY + B_GUN + B_CLOCK + B_STEP + B_LAST + ["clear 200"]
 
-STAGE1 = {
+def teeth_row(name, x, n, **kw):
+    """n teeth of 12 pt standing on the floor from the start of the life. All rows look the same; harmless=True does nothing."""
+    return trap(name, "hidden_spikes", dict({"spikes_pos": v(x, F - 12), "count": n, "up_at_start": True}, **kw))
+
+
+def pop(name, x, n, zone=None, **kw):
+    """n teeth that come out of the floor when he enters `zone` (or with a chain) and go in again."""
+    p = {"spikes_pos": v(x, F - 12), "count": n, "pop_time": 0.06, "up_time": 0.9}
+    if zone:
+        p["trigger_rect"] = zone
+    return trap(name, "hidden_spikes", dict(p, **kw))
+
+
+def lying_door(name, x, n=4, **kw):
+    """A door like every other. Whoever touches it stands on teeth."""
+    return [trap(name, "fake_exit", dict({"door_pos": v(x, F), "trigger_rect": r(x - 8, F - 32, 16, 32), "spikes_path": Path("../%sTeeth" % name)}, **kw)),
+            pop(name + "Teeth", x - 12 * n, n, up_time=-1.0)]
+
+
+def drop(name, rect, **kw):
+    """A piece of the floor that falls away for good."""
+    return block(name, rect, steps=[{"to": v(0, 170), "speed": 700.0, "hide": True}], **kw)
+
+
+# ---- 030·1 ------------------------------------------------------------------------------------------------------------------------
+W1 = 2592.0
+S1 = {
+    "spawn": v(120, F), "kill_y": KILL_Y, "props": dict(ref_props(F), room_width=W1),
+    "solids": [r(0, 0, 48, 720), r(2544, 0, 48, 720), r(48, F, 288, 144), r(480, F, 648, 144), r(1224, F, 888, 144), r(2208, F, 336, 144),
+               r(1800, 0, 96, 384), r(1896, 0, 96, 336), r(1992, 0, 552, 384)],
+    "nodes": [
+        rule("Base", apply_base=True),
+        trap("Bridge", "hidden_platform", {"platform_rect": r(336, F, 72, 24), "reveal": 0}),
+        trap("Lid", "fake_floor", {"tile_rect": r(408, F, 72, 144), "reveal_after_first": False}),
+        teeth_row("Paper", 600, 2, harmless=True),
+        pop("Landing", 672, 5, r(600, 440, 78, 118), zone_require="airborne"),
+        teeth_row("Real", 912, 2),
+        pop("Edge", 1056, 3, r(1050, 440, 78, 136), zone_require="grounded", trigger_delay=0.35),
+        trap("Flag", "checkpoint", {"trigger_rect": r(1392, 544, 24, 32), "feet": v(1404, F), "fake": True}),
+        pop("FlagTeeth", 1368, 4, None, fire_with=Path("../Flag"), pop_time=0.03),
+        *lying_door("Door1", 1668),
+        trap("Slab", "falling_block", {"block_rect": r(1896, 336, 96, 48), "land_y": F, "trigger_rect": r(1900, 384, 24, 192), "shake_time": 0.0, "stone": False,
+                                       "fall_gravity": 2600.0}),
+        trap("Door", "moving_exit", {"anchors": [v(2460, F), v(1848, F)], "triggers": [r(2340, 440, 40, 136)], "hop_time": 1.1, "arc_height": 130.0}),
+        drop("Hole", r(2112, F, 96, 144), trigger_rect=r(2216, 440, 24, 136), zone_dir=-1),
+        trap("SlabTeeth", "hidden_spikes", {"spikes_pos": v(1896, 516), "count": 4, "pop_time": 0.06, "up_time": 1.3, "reveal_on_fire": True,
+                                            "fire_with": Path("../Hole"), "chain_delay": 0.35}),
+    ],
+}
+SOL1 = ["to 400", "jump 2", "dir r", "grounded", "to 690"] + jump(885, "r") + jump(1118, "r") + jump(1352, "r") + jump(1616, "r") \
+    + ["to 1925", "dir l", "wait 24", "dir 0", "wait 30"] + jump(1862, "r") + ["to 2350", "dir 0", "wait 20"] + jump(2222, "l") + ["to 2040", "dir 0", "wait 60"] + jump(2025, "l") + ["dir l", "clear 200"]
+S1["def"] = {"difficulty": 6, "naive_dies": True, "mechanic": "fake_floor", "solution": SOL1, "par": 20.0, "deaths": (8, 25), "goal": "What looks deadly is safe, and what looks safe is not.", "tags": ["fake", "memory", "bait", "hidden"]}
+S1["name"] = "The Opposite"
+S1["map"] = [
+    ("A1", "a hole he can walk over, and a floor right behind it that is not there", ["Base", "Bridge", "Lid"], "ADDED"),
+    ("A2", "teeth that do nothing; whoever jumps them comes down on teeth that do. The next row looks the same and is real", ["Paper", "Landing", "Real"], "ADDED"),
+    ("A3", "whoever stops to look at the second hole is bitten", ["Edge"], "ADDED"),
+    ("A4", "a flag that keeps nothing and bites, a door that is none", ["Flag", "FlagTeeth", "Door1", "Door1Teeth"], "ADDED"),
+    ("A5", "a piece of the ceiling comes down in front of him and is a step afterwards", ["Slab"], "ADDED"),
+    ("A6", "the real door jumps back behind the step, right beside the wrong one; the floor behind him falls, the step grows teeth for a moment", ["Door", "Hole", "SlabTeeth"], "ADDED"),
+]
+S1["wrong"] = [
+    ("jump over the hole", ["to 325", "jump 2", "dir r", "wait 90"], ["Lid"]),
+    ("jump over the first teeth", SOL1[:4] + jump(588, "r") + ["wait 60"], ["Landing"]),
+    ("walk through the second teeth too", SOL1[:5] + ["dir r", "wait 90"], []),
+    ("stop at the edge", SOL1[:9] + ["to 1080", "dir 0", "wait 90"], ["Edge"]),
+    ("take the flag", SOL1[:13] + ["dir r", "wait 90"], ["Flag"]),
+    ("take the first door", SOL1[:17] + ["dir r", "wait 90"], ["Door1"]),
+    ("run on under the ceiling", SOL1[:21] + ["dir r", "wait 120"], ["Slab"]),
+    ("run after the door", SOL1[:SOL1.index("to 2350")] + ["to 2350", "dir 0", "wait 20", "dir l", "wait 120"], ["Hole"]),
+    ("climb the block at once", SOL1[:SOL1.index("to 2040")] + jump(2025, "l") + ["wait 30"], ["SlabTeeth"]),
+]
+S1["why"] = "Every rule he learned in twenty-nine levels is turned round once, and then turned back."
+
+
+# ---- 030·2 ------------------------------------------------------------------------------------------------------------------------
+S2 = {
+    "spawn": v(168, F), "kill_y": KILL_Y, "props": dict(ref_props(F), room_width=W1),
+    "solids": [r(0, 0, 48, 720), r(2544, 0, 48, 720), r(48, F, 512, 144), r(640, F, 480, 144), r(1216, F, 1184, 144), r(2472, F, 72, 144),
+               r(1296, 0, 216, 492)],
+    "nodes": [
+        rule("Base", apply_base=True),
+        saw("Chaser", v(0, F), 44, behind_terrain=True, trigger_rect=r(196, 440, 20, 136), steps=[
+            {"roll": 1, "speed": 250.0, "until_x": 2124.0, "fall": False}, {"radius": 0.0, "time": 0.12}]),
+        pop("First", 432, 2, r(330, 440, 20, 136), up_time=-1.0),
+        block("StepUp", r(960, F, 48, 144), start_hidden=True, trigger_rect=r(850, 440, 20, 136), steps=[{"to": v(0, -48), "speed": 700.0}]),
+        spikes_down("Low", 1296, 492.0, 9),
+        teeth_row("Paper", 1392, 3, harmless=True),
+        *lying_door("Door1", 1668),
+        pop("Twin1", 1824, 2, r(1730, 440, 20, 136), up_time=-1.0),
+        pop("Twin2", 1960, 2, None, fire_with=Path("../Twin1"), chain_delay=0.45, up_time=-1.0),
+        block("Wall", r(2160, F, 48, 144), start_hidden=True, trigger_rect=r(2040, 440, 20, 136), steps=[
+            {"to": v(0, -143), "speed": 900.0}, {"wait": 1.5, "to": v(0, 0), "speed": 500.0, "hide": True}]),
+        trap("Lid", "fake_floor", {"tile_rect": r(2400, F, 72, 144), "reveal_after_first": False}),
+        trap("Door", "moving_exit", {"anchors": [v(2508, F)], "triggers": [], "hop_time": 0.5}),
+    ],
+}
+SOL2 = jump(415, "r") + jump(550, "r") + jump(905, "r") + jump(1108, "r") + jump(1620, "r") + jump(1808, "r") + jump(1934, "r") \
+    + ["to 2120", "dir 0", "wait 10", "jump 2", "dir l", "grounded", "dir 0", "wait 45"] + jump(2388, "r") + ["dir r", "clear 200"]
+S2["def"] = {"difficulty": 7, "naive_dies": True, "mechanic": "saw_blade", "solution": SOL2, "par": 16.0, "deaths": (10, 30), "goal": "Something is behind him the whole way, and there is no time to look at what is in front.", "tags": ["chase", "fake", "memory", "timing"]}
+S2["name"] = "No Time to Look"
+S2["map"] = [
+    ("A1", "a saw comes out of the wall behind him and rolls after him to the far end, a little faster than he runs", ["Base", "Chaser"], "ADDED"),
+    ("A2", "teeth and a step come out of the floor in front of him", ["First", "StepUp"], "ADDED"),
+    ("A3", "teeth under a low ceiling full of teeth: he cannot jump them, and he does not have to", ["Low", "Paper"], "ADDED"),
+    ("A4", "a door in the middle of the run that is none", ["Door1", "Door1Teeth"], "ADDED"),
+    ("A5", "two rows of teeth with one place to land between them", ["Twin1", "Twin2"], "ADDED"),
+    ("A6", "a wall shuts the way: he has to turn round and jump over the saw", ["Wall"], "ADDED"),
+    ("A7", "once nothing is behind him any more, the last piece of floor is not there", ["Lid", "Door"], "ADDED"),
+]
+S2["wrong"] = [
+    ("stop and look", ["to 400", "dir 0", "wait 150"], ["Chaser"]),
+    ("run on into the first teeth", ["dir r", "wait 90"], ["First"]),
+    ("stop at the hole", SOL2[:4] + ["to 540", "dir 0", "wait 150"], ["Chaser"]),
+    ("jump the teeth under the ceiling", SOL2[:16] + ["to 1375", "jump 2", "dir r", "wait 60"], []),
+    ("run into the door", SOL2[:16] + ["dir r", "wait 200"], ["Door1"]),
+    ("run on after the first of the two rows", SOL2[:24] + ["dir r", "wait 60"], ["Twin2"]),
+    ("wait at the wall", SOL2[:28] + ["to 2120", "dir 0", "wait 120"], ["Chaser", "Wall"]),
+    ("run to the door", SOL2[:SOL2.index("to 2388")] + ["dir r", "wait 200"], ["Lid"]),
+]
+S2["why"] = "The lies are those of the stage before, but now there is no time to test them."
+
+
+# ---- 030·3 ------------------------------------------------------------------------------------------------------------------------
+def ledge(name, x, w=96, **kw):
+    """A piece of floor hanging over nothing that looks like the solid ones around it."""
+    return trap(name, "hidden_platform", dict({"platform_rect": r(x, F, w, 24), "reveal": 2}, **kw))
+
+
+S3 = {
+    "spawn": v(168, F), "kill_y": KILL_Y, "props": dict(ref_props(F), room_width=W1),
+    "solids": [r(0, 0, 48, 720), r(2544, 0, 48, 720), r(48, F, 432, 144), r(560, F, 96, 24), r(1072, F, 96, 24), r(1248, F, 96, 24), r(1424, F, 96, 24),
+               r(1776, F, 768, 144), r(2184, 528, 96, 48)],
+    "nodes": [
+        rule("Base", apply_base=True),
+        ledge("Gone", 736, trigger_rect=r(736, 566, 96, 12), action=1, wobble_time=0.3, blink_count=0, zone_require="grounded"),
+        trap("Air", "fake_floor", {"tile_rect": r(912, F, 96, 24), "reveal_after_first": False}),
+        trap("Net", "hidden_platform", {"platform_rect": r(894, 624, 132, 24), "reveal": 1, "trigger_rect": r(894, 614, 132, 12), "action": 1, "wobble_time": 0.55, "blink_count": 0,
+                                        "zone_require": "grounded"}),
+        rule("Swap", trigger_rect=r(1072, 440, 96, 136), zone_require="grounded", fire_reverse=2),
+        ledge("Dodger", 1600, trigger_rect=r(1524, 440, 40, 130), action=2, move_offset=v(20, 0), move_time=0.12, zone_require="airborne"),
+        block("Cannon", r(2208, 480, 48, 48), solid=False, cannon=-1),
+        trap("Gun", "shells", {"origins": [v(2232, 504)] * 4, "delays": [0.1 + 1.3 * k for k in range(4)], "loop_time": 5.2, "dir": v(-1, 0), "look": 1, "size": v(34, 48),
+                               "speed": 430.0, "behind_terrain": True, "blast": v(116, 110), "fire_with": Path("../Swap")}),
+        trap("Flag", "checkpoint", {"trigger_rect": r(1884, 544, 24, 32), "feet": v(1896, F), "fake": True}),
+        rule("Back", fire_with=Path("../Flag"), fire_reverse=1),
+        trap("Door", "moving_exit", {"anchors": [v(2460, F), v(1812, F)], "triggers": [r(2350, 440, 40, 136)], "hop_time": 1.2, "arc_height": 330.0}),
+        pop("Late", 1976, 2, None, fire_with=Path("../Door"), chain_delay=0.4, up_time=-1.0),
+        rule("Again", fire_with=Path("../Door"), fire_reverse=2),
+    ],
+}
+SOL3 = """to 470|jump 2|dir r|grounded|to 646|jump 2|dir r|grounded|to 815|jump 2|dir r|grounded|to 1000|jump 2|dir r|grounded|to 1090|dir 0|wait 42|to 1158|jump 2|dir r|grounded|dir 0|wait 48|to 1334|jump 2|dir r|grounded|dir 0|wait 18|to 1516|jump 2|dir r|grounded|dir 0|wait 12|to 1700|jump 2|dir r|grounded|dir 0|to 2130|dir 0|wait 66|to 2156|jump 2|dir r|grounded|to 2300|dir 0|to 2362|dir 0|wait 60|to 2308|jump 2|dir l|grounded|to 2120|dir 0|wait 18|to 2056|jump 2|dir l|grounded|to 1830|dir 0|dir l|to 1825|dir 0|clear 200""".split("|")
+S3["def"] = {"difficulty": 7, "naive_dies": True, "mechanic": "control_rule", "solution": SOL3, "par": 18.0, "deaths": (10, 35), "goal": "The floor cannot be trusted, and half-way neither can his own hands.", "tags": ["controls", "fake", "timing", "memory"]}
+S3["name"] = "Wrong Way Round"
+S3["map"] = [
+    ("A1", "a ledge that goes as soon as he stands on it", ["Base", "Gone"], "ADDED"),
+    ("A2", "a ledge that is not there; under it something holds him, but not for long", ["Air", "Net"], "ADDED"),
+    ("A3", "on the next ledge Left and Right change places, without a word", ["Swap"], "ADDED"),
+    ("A4", "bullets at the height of his head: safe while he stands, deadly when he jumps at the wrong moment", ["Cannon", "Gun"], "ADDED"),
+    ("A5", "the last ledge moves away under his jump", ["Dodger"], "ADDED"),
+    ("A6", "a flag that keeps nothing: it gives him his hands back, in the middle of a run", ["Flag", "Back"], "ADDED"),
+    ("A7", "the door jumps back to the edge of the hole, his hands change again, and teeth come up between them", ["Door", "Again", "Late"], "ADDED"),
+]
+S3["wrong"] = [
+    ("rest on the second ledge", SOL3[:8] + ["dir 0", "wait 90"], ["Gone"]),
+    ("rest where he was caught", SOL3[:12] + ["dir 0", "wait 120"], ["Air", "Net"]),
+    ("press right, as always", SOL3[:16] + ["press r", "wait 90"], ["Swap"]),
+    ("jump on at once", SOL3[:23] + jump(1334, "r") + ["wait 30"], ["Gun"]),
+    ("run back to the door", SOL3[:SOL3.index("to 2308")] + jump(2308, "l") + ["dir l", "wait 150"], ["Late"]),
+]
+S3["why"] = "A floor that lies, hands that lie, and a gun that punishes the one habit that always helped: jumping."
+
+
+# ---- 030·4 ------------------------------------------------------------------------------------------------------------------------
+JET = dict(thrust=1280.0, thrust_rise=300.0, thrust_glide=0.47, phys_run_speed=183.0, phys_gravity=1280.0, phys_max_fall=300.0)
+
+
+def gate(name, x, top, gap, shift, speed=520.0, zone=None, **kw):
+    """Two pillars with an opening of `gap` pt from y = top, teeth on both lips. When he comes near, the opening goes `shift` pt down (or up)."""
+    z = zone or r(x - 150, 0, 30, 720)
+    up, low = name + "Up", name + "Low"
+    move = lambda d: {"steps": [{"to": v(0, d), "speed": speed}], "trigger_rect": z} if d else {}  # noqa: E731
+    a, b = shift if isinstance(shift, tuple) else (shift, shift)
+    return [block(up, r(x, top - 700, 48, 700), **dict(move(a), **kw)), block(low, r(x, top + gap, 48, 700), **dict(move(b), **kw)),
+            trap(up + "Teeth", "hidden_spikes", {"spikes_pos": v(x, top), "count": 2, "ceiling": True, "up_at_start": True, "rides_on": Path("../" + up)}),
+            trap(low + "Teeth", "hidden_spikes", {"spikes_pos": v(x, top + gap - 12), "count": 2, "up_at_start": True, "rides_on": Path("../" + low)})]
+
+
+S4 = {
+    "spawn": v(168, F), "kill_y": KILL_Y, "props": dict(ref_props(F), room_width=W1),
+    "solids": [r(0, 0, 48, 720), r(2544, 0, 48, 720), r(48, F, 288, 144), r(1344, F, 240, 144), r(1680, F, 144, 144), r(2352, F, 192, 144), r(48, 0, 2496, 96)],
+    "nodes": [
+        rule("Jet", apply_base=True, **JET),
+        *gate("G1", 552, 230, 150, 160),
+        *gate("G2", 840, 400, 150, -190),
+        *gate("G3", 1128, 260, 150, 0),
+        trap("Flag", "checkpoint", {"trigger_rect": r(1428, 96, 24, 480), "feet": v(1440, F), "fake": True}),
+        rule("Out", fire_with=Path("../Flag"), fire_thrust=0),
+        pop("Island", 1476, 2, None, fire_with=Path("../Flag"), chain_delay=0.25),
+        rule("On", trigger_rect=r(1760, 96, 40, 480), fire_thrust=1, **JET),
+        *gate("G4", 2040, 240, 240, (70, -60), speed=130.0),
+        saw("Saw", v(2220, 170), 40, start_hidden=False, patrol_a=v(2220, 170), patrol_b=v(2220, 690), patrol_dir=1, patrol_speed=260.0),
+        trap("Door", "moving_exit", {"anchors": [v(2496, F), v(1728, F)], "triggers": [r(2380, 300, 40, 276)], "hop_time": 1.4, "arc_height": -200.0}),
+    ],
+}
+SOL4 = """to 300|fly 420 330|fly 560 480|fly 700 480|fly 860 300|fly 1000 350|fly 1160 350|fly 1300 420|dir r|grounded|to 1458|jump 2|dir r|grounded|to 1574|jump 2|dir r|grounded|to 1735|dir 0|wait 200|to 1790|fly 1950 390|fly 2130 390|fly 2330 420|dir r|grounded|to 2410|dir 0|wait 100|dir l|to 2370|fly 2150 390|fly 2000 390|fly 1850 450|dir l|clear 300""".split("|")
+S4["def"] = {"difficulty": 7, "naive_dies": True, "mechanic": "control_rule", "solution": SOL4, "par": 30.0, "deaths": (10, 35), "goal": "He can fly, but every opening knows that he is coming.", "tags": ["controls", "timing", "memory", "fake"]}
+S4["name"] = "Smoke"
+S4["map"] = [
+    ("A1", "he flies from the first step; every opening has teeth on both lips", ["Jet"], "ADDED"),
+    ("A2", "the first opening drops when he comes near, the second one rises, the third one only looks as if it would",
+     [g + p for g in ("G1", "G2", "G3") for p in ("Up", "Low", "UpTeeth", "LowTeeth")], "ADDED"),
+    ("A3", "a flag that keeps nothing and takes the smoke away; teeth right behind it", ["Flag", "Out", "Island"], "ADDED"),
+    ("A4", "the smoke comes back over the next hole; the opening there closes to a slit", ["On", "G4Up", "G4Low", "G4UpTeeth", "G4LowTeeth"], "ADDED"),
+    ("A5", "a saw goes up and down behind the slit", ["Saw"], "ADDED"),
+    ("A6", "the door sinks and comes up on the other side of all that", ["Door"], "ADDED"),
+]
+S4["wrong"] = [
+    ("fly straight at the first opening", ["to 300", "fly 420 330", "fly 700 432", "wait 90"], ["G1Up"]),
+    ("stay at the height that worked", SOL4[:4] + ["fly 1000 356", "wait 90"], ["G2Up"]),
+    ("run on past the flag", SOL4[:10] + ["dir r", "wait 60"], ["Island"]),
+    ("fly on without looking at the saw", SOL4[:SOL4.index("to 1735")] + ["to 1735", "dir 0", "wait 10"] + SOL4[SOL4.index("to 1790"):SOL4.index("to 2410")] + ["wait 5"], ["G4Up"]),
+    ("walk after the door", SOL4[:SOL4.index("to 2410")] + ["to 2410", "dir l", "wait 150"], ["Door"]),
+]
+S4["why"] = "Flying was the easy way out of a trap. Here everything moves because he flies."
+
+
+STAGE5 = {
     "spawn": v(168, F), "kill_y": KILL_Y, "props": dict(ref_props(F), room_width=W),
-    "solids": [r(0, 0, 48, 720), r(3408, 0, 48, 720), r(48, F, 1512, 144), r(1632, F, 624, 144), r(3120, F, 288, 144),
+    "solids": [r(0, 0, 48, 720), r(3408, 0, 48, 720), r(48, F, 1512, 144), r(1632, F, 432, 144), r(2112, F, 144, 144), r(3120, F, 288, 144),
                r(1104, 528, 48, 48), r(2112, 528, 96, 48), r(2208, 0, 1200, 96)],
     "nodes": [
         rule("Base", apply_base=True),
@@ -85,9 +315,11 @@ STAGE1 = {
         trap("Clock", "beat", {"first": 1.28, "period": 1.2, "quick_with": Path("../Turn"), "quick_period": 0.9}),
         teeth("TeethA", 384, 0), teeth("TeethB", 528, 1), teeth("TeethC", 672, 0), teeth("TeethD", 816, 1),
         # the second room: a cannon
-        block("Cannon", r(2064, 528, 48, 48), solid=False, cannon=-1),
+        block("Cannon", r(2064, 528, 48, 48), solid=False, cannon=-1, steps=[{"to": v(0, -48), "speed": 300.0}], **turn()),
+        block("Base2", r(2064, F, 48, 200), steps=[{"to": v(0, -48), "speed": 300.0}], **turn()),
         gun("Gun", 0.2, 1.5, trigger_rect=r(1000, 440, 40, 136), stop_with=Path("../Turn"), cancel_with=Path("../Turn")),
-        gun("GunBack", 0.9, 1.4, **back(trigger_rect=r(1960, 400, 60, 176))),
+        rule("Quiet", **back(trigger_rect=r(1010, 400, 40, 176))),
+        gun("GunBack", 0.3, 1.3, origins=[v(2088, 504)] * 4, stop_with=Path("../Quiet"), **back(trigger_rect=r(1960, 400, 60, 176))),
         block("Bridge", r(1560, F, 72, 144), steps=[{"to": v(0, 170), "speed": 700.0, "hide": True}], **turn()),
         # the third room: small spikes, then no floor at all
         rule("Marchers", trigger_rect=r(2290, 440, 40, 136), cancel_with=Path("../Turn")),
@@ -102,13 +334,16 @@ STAGE1 = {
         block("Column", r(2736, -96, 48, 480), steps=[{"to": v(0, 144), "speed": 520.0}], **back(trigger_rect=r(2830, 96, 40, 624), zone_dir=-1)),
         trap("ColumnTeeth", "hidden_spikes", {"spikes_pos": v(2736, 384), "count": 2, "ceiling": True, "up_at_start": True, "rides_on": Path("../Column")}),
         # the start, which is the end
-        trap("Door", "moving_exit", dict({"anchors": [v(3324, F), v(96, F)], "triggers": [], "hop_time": 1.5, "arc_height": 330.0}, **turn())),
-        block("Step", r(240, 528, 48, 48), steps=[{"wait": 0.3, "to": v(-240, 0), "speed": 330.0, "lethal": True, "hide": True}],
-              **back(trigger_rect=r(176, 440, 52, 136), zone_dir=-1)),
+        trap("Door", "moving_exit", dict({"anchors": [v(3324, F), v(96, F), v(342, F)], "triggers": [r(3420, 680, 20, 20), r(150, 440, 30, 136)], "hop_time": 1.5,
+                                         "hop_times": [1.5, 0.6], "arc_height": 330.0, "hop_arcs": [330.0, 130.0], "zones_in_turn": True, "door_enter_airborne": True}, **turn())),
+        *lying_door("Door1", 1412),
+        block("Step", r(240, 528, 48, 48), steps=[{"wait": 0.5, "to": v(0, 60), "speed": 500.0, "hide": True}], fire_with=Path("../Door"), fire_signal=Sn("hop_started"),
+              fire_count=2),
+        pop("Last", 288, 1, None, fire_with=Path("../Door"), fire_signal=Sn("hop_started"), fire_count=2, chain_delay=0.8, up_time=-1.0),
         trap("StepTeeth", "hidden_spikes", dict({"spikes_pos": v(240, 516), "count": 2, "trigger_rect": r(240, 470, 48, 58), "zone_require": "grounded", "trigger_delay": 0.3,
                                                  "up_time": -1.0, "rides_on": Path("../Step")}, **back())),
     ],
-    "def": {"difficulty": 7, "naive_dies": False, "mechanic": "checkpoint", "solution": SOLUTION, "par": 40.0, "deaths": (12, 45),
+    "def": {"difficulty": 7, "naive_dies": False, "mechanic": "checkpoint", "solution": SOLUTION, "par": 46.0, "deaths": (15, 50),
             "goal": "One long room, there and back. The second time every rule in it is another one.",
             "tags": ["combination", "memory", "bait", "timing", "controls"]},
     "name": "There and Back",
@@ -120,9 +355,11 @@ STAGE1 = {
         ("A5", "he is almost at the door when it leaps over his head, back to where he started", ["Door"], "ADDED"),
         ("A6", "the floor of the third room falls away and he has a jet pack until he is across", ["Floor", "JetOn", "JetOff"], "ADDED"),
         ("A7", "two saws cross his way up and down, and the pillar between them drops when he wants to pass under it", ["SawLow", "SawHigh", "Column", "ColumnTeeth"], "ADDED"),
-        ("A8", "the cannon now shoots at his back: bullets catch up with whoever runs, he has to stand and jump; a piece of the floor is gone", ["GunBack", "Bridge"], "ADDED"),
+        ("A8", "the cannon has risen: where he had to jump the bullets he now has to stand, and a piece of the floor is gone", ["Base2", "GunBack", "Quiet", "Bridge"], "ADDED"),
         ("A9", "the clock is a quarter faster on the way back", ["Clock"], "ADDED"),
-        ("A10", "the harmless step he crossed first of all grows teeth under him, then comes after him to the door", ["Step", "StepTeeth"], "ADDED"),
+        ("A10", "the harmless step he crossed first of all grows teeth under him", ["StepTeeth"], "ADDED"),
+        ("A11", "a door in the second room that is none, in his way both times", ["Door1", "Door1Teeth"], "ADDED"),
+        ("A12", "at the last moment the real door leaps over him once more; the step sinks, one tooth comes up where he would run", ["Step", "Last"], "ADDED"),
     ],
     "wrong": [
         ("run on over the step", O_STEP + ["dir r", "wait 200"], []),
@@ -133,30 +370,18 @@ STAGE1 = {
         ("walk after the door", OUTWARD + ["dir l", "wait 200"], ["Floor"]),
         ("fly off at once", OUTWARD + ["wait 20"] + B_FLY[1:], ["SawLow"]),
         ("squeeze through under the pillar", OUTWARD + B_FLY[:2] + ["fly 2900 570", "fly 2700 560", "wait 60"], ["Column"]),
-        ("run away from the bullets", OUTWARD + B_FLY + HOP_L + jump(1662, "l") + ["dir l", "wait 300"], ["GunBack"]),
-        ("walk where the floor was", OUTWARD + B_FLY + B_GUN[:8] + ["dir l", "wait 200"], ["Bridge"]),
+        ("jump the bullets as before", OUTWARD + B_FLY + B_CANNON + ["to 1690", "dir 0", "wait 60"] + jump(1662, "l") + ["wait 20"], ["GunBack"]),
+        ("walk where the floor was", OUTWARD + B_FLY + B_CANNON + ["dir l", "wait 200"], ["Bridge"]),
+        ("take the door of the second room", OUTWARD + B_FLY + B_GUN[:B_GUN.index("to 1520")] + ["dir l", "wait 120"], ["Door1"]),
         ("rest on the step", OUTWARD + B_FLY + B_GUN + B_CLOCK + B_STEP + ["dir 0", "wait 100"], ["StepTeeth"]),
-        ("stop in front of the door", OUTWARD + B_FLY + B_GUN + B_CLOCK + B_STEP + ["to 200", "dir 0", "wait 100"], ["Step"]),
+        ("run back to the door", OUTWARD + B_FLY + B_GUN + B_CLOCK + B_STEP + ["to 170", "dir 0", "wait 60", "dir r", "wait 60"], ["Last"]),
     ],
-    "views": {"notes": ["The cards draw five stage pips as for every level; the game shows one here (the HUD counts the stages of the level)."], "parts": [
-        {"left": 0, "name": "first room (x 0–1296)", "frames": [99, 1984], "captions": [
-            "1 · Player view at rest (frame 0): a step on the floor and a door that is not in this room",
-            "2 · On the way there (1.65 s): the fields of teeth change places with the clock",
-            "3 · On the way back (33.1 s): the step has grown teeth and comes after him; the door is at the start"]},
-        {"left": 984, "name": "second room (x 984–2280)", "frames": [432, 1500], "captions": [
-            "1 · Player view at rest (frame 0): the cannon looks at him from the far end",
-            "2 · On the way there (7.2 s): he jumps the bullets at a run",
-            "3 · On the way back (25.0 s): the same cannon at his back, and a piece of the floor is gone"]},
-        {"left": 2160, "name": "third room (x 2160–3456)", "frames": [781, 1069], "dev_on": 2, "captions": [
-            "1 · Player view at rest (frame 0): the door stands at the end of the room",
-            "2 · On the way there (13.0 s): small spikes run at him",
-            "3 · On the way back (17.8 s): no floor, a jet pack, two saws and the pillar that drops; the door has left"]},
-    ]},
     "why": "Our own stage. Everything he learned on the way there is a habit that kills him on the way back.",
     "decisions": [
-        "Owner, 2026-12-22: the last level is one long stage, designed by us, with one checkpoint where he turns round",
+        "Owner, 2026-12-22, after the hand play of the one-stage draft: too easy, not surprising enough, more stages and more false traps. Four stages added before this one, this one made harder",
         "A death after the flag starts at the flag; the pause menu's Restart starts from the beginning",
+        "The bullets of the way back fly at the height of his head: jumping them on the spot left a window of 4 frames",
     ],
 }
 
-STAGES = [STAGE1]
+STAGES = [S1, S2, S3, S4, STAGE5]

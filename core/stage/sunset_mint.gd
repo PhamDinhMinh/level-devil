@@ -110,10 +110,11 @@ static func notch_rects(x0: float, x1: float, top: float) -> Array[Rect2]:
 	return out
 
 
-static func draw_body(ci: Object, r: Rect2, min_y: float) -> void:
+## `max_y`: the body is not drawn below it (INF: all of it, for a piece that has left its place).
+static func draw_body(ci: Object, r: Rect2, min_y: float, max_y := DOT_MAX_Y) -> void:
 	var v := r
-	if v.end.y > DOT_MAX_Y and v.position.y < DOT_MAX_Y:
-		v.size.y = DOT_MAX_Y - v.position.y
+	if v.end.y > max_y and v.position.y < max_y:
+		v.size.y = max_y - v.position.y
 	ci.draw_rect(v, BODY)
 	for d in dot_rects(r, min_y):
 		ci.draw_rect(d[0], d[1])

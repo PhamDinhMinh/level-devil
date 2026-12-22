@@ -188,7 +188,7 @@ func _takeoff_speed(sd: StageDef, i: int, run_speed: float) -> float:
 ## after it is tried from the flag. Returns the command that reaches the flag (-1 = no checkpoint).
 func _flag_command(sd: StageDef) -> int:
 	var pair := await _fresh(sd)
-	var cps := (pair[0] as Stage).traps().filter(func(t: TrapBase) -> bool: return t is Checkpoint)
+	var cps := (pair[0] as Stage).traps().filter(func(t: TrapBase) -> bool: return t is Checkpoint and not (t as Checkpoint).fake)
 	if cps.is_empty():
 		return -1
 	var bot: SolutionBot = pair[1]
@@ -205,7 +205,7 @@ func _try(sd: StageDef, i: int, dx: float, flag: int) -> bool:
 	var bot: SolutionBot = pair[1]
 	if flag < 0:
 		return (await bot.run(sd.solution, {i: dx})).ok
-	var cp: Checkpoint = s.traps().filter(func(t: TrapBase) -> bool: return t is Checkpoint)[0]
+	var cp: Checkpoint = s.traps().filter(func(t: TrapBase) -> bool: return t is Checkpoint and not (t as Checkpoint).fake)[0]
 	if i <= flag:
 		await bot.run(sd.solution.slice(0, flag + 1), {i: dx})
 		return cp.reached and bot.deaths == 0

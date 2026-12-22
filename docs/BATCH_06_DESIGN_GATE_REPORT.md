@@ -176,41 +176,45 @@ over their line and 0.65 s, as in 021·4; suite 39 keeps the size. **026·5 stil
 2. Decided by the owner on 2026-12-22: the squares of 026·5 stay 36 × 36 (all others are 40 × 40).
 3. The merge to `main` (04, 05, 06) and the closeout, on the owner's word.
 
-## 7. Level 030 · The Way Back (one stage, draft, G14 open)
+## 7. Level 030 · The Way Back (five stages, second draft, G14 open)
 
-Our own design (owner, 2026-12-22: one level, one stage; more traps and harder than the original). No layout is taken from a reference level. The pieces are
-those of Level 021–029. The stage is 3456 pt wide, almost three screens, and the camera goes with him. Spec: `tools/levels/batch06/l030.py`.
+Our own design. The first draft (2026-12-22) was one long stage. The owner played it the same day: too easy, easier than the original, not surprising enough;
+more stages and more false traps. This second draft has five stages, each two to three screens wide with a camera that goes with him. No layout is taken from a
+reference level. The pieces are those of Level 021–029 plus three new lies: teeth that do nothing, a flag that keeps nothing, a step nobody can see.
+Spec: `tools/levels/batch06/l030.py`.
 
-| Room | On the way there | On the way back |
+| Stage | Idea | What lies to him |
 |---|---|---|
-| 1 | a harmless step, four fields of teeth that change places with a clock | the clock is a quarter faster; the step grows teeth, then comes after him |
-| 2 | a cannon shoots along the floor, he jumps the bullets at a run | the cannon shoots at his back, a piece of the floor is gone |
-| 3 | small spikes run at him, the last two faster | no floor: a jet pack, two saws and a pillar that drops |
-
-At the end of room 3 the door leaps over his head, back to where he started. A flag there is the only checkpoint.
+| 030·1 The Opposite | every rule is turned round once | a hole he can walk over with a hole behind it he cannot see; teeth that do nothing, then the same teeth, real; a false flag, a false door; the real door jumps back |
+| 030·2 No Time to Look | a saw is behind him all the way, a little faster than he runs | teeth under a low ceiling that do nothing; a false door; a wall shuts the way, he has to jump back over the saw; at the end a floor that is not there |
+| 030·3 Wrong Way Round | Left and Right change places without a word | a ledge that is not there; bullets at the height of his head that only hit him when he jumps; a false flag gives him his hands back, the door takes them again |
+| 030·4 Smoke | he flies | openings that drop or rise when he comes near, one that does not; a false flag takes the smoke away; the door sinks and comes up behind him |
+| 030·5 There and Back | the stage of the first draft, harder; the only real checkpoint | on the way back the cannon has risen (he has to stand where he jumped before), a false door in the second room, and the real door leaps over him once more |
 
 ### 7.1 Choices the owner may want to change
 
-- **One checkpoint.** A death on the way back costs up to 17 s. A second flag after the third room is easy to add if that is too much.
-- **The jet pack comes without a word,** at the moment the floor falls. The first death there is expected.
-- **Restart in the pause menu** goes back to the very start, not to the flag.
-- Expected deaths 12–45, par 40 s, tier D7: estimates, to be corrected after the hand play.
+- **Only 030·5 has a checkpoint.** In 030·1–4 a death starts the stage again; a clean run takes 12 to 21 s.
+- **030·3 does not say when Left and Right change** and when they change back.
+- **Restart in the pause menu** goes back to the very start of 030·5, not to the flag.
+- Tier, par and expected deaths are estimates, to be corrected after the hand play.
 
 ### 7.2 Checks
 
 | Check | Result |
 |---|---|
-| Bot, headless | 1 / 1, 0 deaths, 33.6 s |
-| Take-off windows | narrowest 11 frames (floor for D7: 5) |
-| Wrong routes | 12, all die by the trap they should |
-| Dead ends, bypasses | 46 probes: none |
-| Phone | OPPO CPH1933, QA app, bot 1 / 1, 0 deaths, 58.9 frames per second |
-| Cards | three, one per room: `design/review/batch06/l030/`, `design/level-devil-030-060.pen` board 74, frame `n5hVJ` |
+| Full regression | 644 pass, 0 fail, 1 skip |
+| Bot, headless | 5 / 5, 0 deaths: 14.4 + 11.7 + 16.0 + 21.0 + 38.7 s (first draft: 33.6 s in all) |
+| Take-off windows | narrowest 7 frames in 030·2, 8 in 030·4, 10 or more elsewhere (floor for D7: 5) |
+| Wrong routes | 40, each dies |
+| Dead ends, bypasses | 128 probes: none |
+| Phone | OPPO CPH1933, QA app, bot 5 / 5, 0 deaths, 58.5–59.8 frames per second |
 
-The timing test tries take-offs after the flag from the flag, as a player would, so it measures the two halves one after the other.
+The timing test tries take-offs after the flag of 030·5 from the flag, as a player would, so it measures the two halves one after the other.
+
+Found on the way and fixed: a rolling saw was taken away at x 1500, the width of an ordinary room, so the saw of 030·2 vanished half-way (now the width of the
+room it is in); a pillar that rises showed its cut-off lower end (now all of a moving block is drawn).
 
 ### 7.3 Still owed
 
 1. The owner's hand play, then G14.
-2. Before World 02 is released: the map, the level card and the Level Complete screen draw five stage marks for every level. Level 030 has one stage. In the
-   stage itself the HUD already shows one.
+2. The cards in Pencil: board 74 still shows the three cards of the first draft. They are redrawn once the owner accepts the stages.

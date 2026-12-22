@@ -151,6 +151,7 @@ const METAL := Color("#C9C2D1")
 var disc: SawDisc
 var pos := Vector2.ZERO              ## Centre now (trap-local).
 var radius_now := 24.0
+var _right_end := 1500.0             ## Past this a rolling saw is gone; a wide room (Stage.room_width) moves it out.
 var patrolling := false
 var step_index := -1                 ## Running step (−1 = none).
 var removed := false                 ## Hidden for good this life (despawned / shrunk away / "hide").
@@ -193,6 +194,9 @@ var _ride: RotatingBody
 
 
 func _build() -> void:
+	var room := stage_node()
+	if room:
+		_right_end = maxf(1500.0, room.width())
 	def_id = &"saw_blade"
 	disc = SawDisc.new()
 	disc.name = "Disc"
@@ -505,7 +509,7 @@ func _act_move(st: Dictionary, delta: float) -> bool:
 			if _vy > 0.0 or not _supported(float(st.get("probe", 2.0))):
 				_vy += float(st.get("gravity", 1800.0)) * delta
 				pos.y += _vy * delta
-		if pos.y > despawn_y or pos.x < -radius_now - 200.0 or pos.x > 1500.0 + radius_now:
+		if pos.y > despawn_y or pos.x < -radius_now - 200.0 or pos.x > _right_end + radius_now:
 			_remove()
 		return false
 	return true

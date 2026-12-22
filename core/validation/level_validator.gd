@@ -15,7 +15,6 @@ const WARNING := "warning"
 const INFO := "info"
 const REPORT_ONLY_MAX := 10
 const STAGES_PER_LEVEL := 5
-const ONE_STAGE_LEVELS: Array[int] = [30]     ## The last level of a world as one long stage (owner, 2026-12-22): reported, no warning.
 const SIMILARITY_WARN := 0.8
 ## Gameplay HUD footprint in world pt (pause + level chip, stage pips, deaths + restart), measured
 ## on the 20:9 phone with a small margin. A door or the spawned player under it is unreadable.
@@ -104,7 +103,7 @@ func validate_level(def: LevelDef) -> void:
 	elif w.order != def.world:
 		_add(n, "", "SCHEMA_WORLD", ERROR, "level %d says world %d, WorldDefs say %d" % [n, def.world, w.order])
 	if def.stages.size() != STAGES_PER_LEVEL:
-		_add(n, "", "SCHEMA_STAGE_COUNT", INFO if n in ONE_STAGE_LEVELS and def.stages.size() == 1 else WARNING, "%d stages (guideline is %d)" % [def.stages.size(), STAGES_PER_LEVEL])
+		_add(n, "", "SCHEMA_STAGE_COUNT", WARNING, "%d stages (guideline is %d)" % [def.stages.size(), STAGES_PER_LEVEL])
 	if v2 and def.teaching_goal.strip_edges() == "":
 		_add(n, "", "DESIGN_NO_GOAL", ERROR, "schema v2 level needs a teaching_goal")
 	for t in def.tags:

@@ -4,9 +4,9 @@
 
 - **Merged (2026-12-22, later than the notes below): Batch 04, 05 and 06 are on `main`, on the owner's word** (fast-forward). Before it, on this branch:
   full regression 634 pass, 0 fail, 1 skip; specs of 001-029 clean. Closeout reports and phase tags are not made yet.
-- **Level 030 is built as a draft (2026-12-22): one long stage there and back, our own design** ([report](BATCH_06_DESIGN_GATE_REPORT.md) §7). Bot clean on the Mac and on
-  the OPPO, three cards on board 74. **Open: the owner's hand play, then G14.** The owner played reference L30 while Claude recorded; only general ideas were used,
-  nothing was measured for a rebuild.
+- **Level 030 is built as a draft (2026-12-22): five long stages, our own design** ([report](BATCH_06_DESIGN_GATE_REPORT.md) §7). It is the second draft: the owner played the first one (one stage)
+  and found it too easy and not surprising enough. **Open: the owner's hand play of the five stages, then G14, then the cards** (board 74 still shows the first draft).
+  The owner played reference L30 while Claude recorded; only general ideas were used, nothing was measured for a rebuild.
 - **The QA app on the OPPO now carries the home Mac's debug key** (2026-12-22, with the owner's word: the old one was removed, its 4 save files put back and
   compared). An install from the office Mac will fail the same way until both use one `debug.keystore`. The main app was not touched.
 - **The owner's hand play of Batch 04, 05 and 06 is finished; no open remark. The owner approved G14 for Batch 04, 05 and 06 and the

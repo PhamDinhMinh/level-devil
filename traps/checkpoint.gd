@@ -9,10 +9,13 @@ extends TrapBase
 
 @export var trigger_rect := Rect2()
 @export var feet := Vector2.ZERO
+## A flag that lies: it looks and goes up like a real one, but keeps nothing. What follows it (fire_with) is the trap.
+@export var fake := false
 
 const POLE := 42.0
 
 var reached := false
+var up := false          ## The flag as it is drawn.
 
 
 func _build() -> void:
@@ -23,7 +26,9 @@ func _build() -> void:
 
 
 func _on_trigger(_player: Player) -> void:
-	reached = true
+	reached = not fake
+	up = true
+	queue_redraw()
 	_set_state(State.AFTER)
 
 
@@ -35,6 +40,12 @@ func resume() -> void:
 func forget_memory() -> void:
 	super()
 	reached = false
+	up = false
+	queue_redraw()
+
+
+func _restore() -> void:
+	up = reached
 	queue_redraw()
 
 
@@ -44,7 +55,7 @@ func can_hurt() -> bool:
 
 func _draw() -> void:
 	super()
-	draw_flag(self, feet, reached)
+	draw_flag(self, feet, up)
 
 
 static func draw_flag(ci: Object, at: Vector2, up: bool) -> void:

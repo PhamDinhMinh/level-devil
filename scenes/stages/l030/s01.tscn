@@ -1,32 +1,31 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
 [ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
-[ext_resource type="Script" path="res://traps/checkpoint.gd" id="4"]
-[ext_resource type="Script" path="res://traps/beat.gd" id="5"]
-[ext_resource type="Script" path="res://traps/beat_spikes.gd" id="6"]
-[ext_resource type="Script" path="res://traps/moving_block.gd" id="7"]
-[ext_resource type="Script" path="res://traps/shells.gd" id="8"]
-[ext_resource type="Script" path="res://traps/spike_runner.gd" id="9"]
-[ext_resource type="Script" path="res://traps/saw_blade.gd" id="10"]
-[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="11"]
-[ext_resource type="Script" path="res://traps/moving_exit.gd" id="12"]
+[ext_resource type="Script" path="res://traps/hidden_platform.gd" id="4"]
+[ext_resource type="Script" path="res://traps/fake_floor.gd" id="5"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="6"]
+[ext_resource type="Script" path="res://traps/checkpoint.gd" id="7"]
+[ext_resource type="Script" path="res://traps/fake_exit.gd" id="8"]
+[ext_resource type="Script" path="res://traps/falling_block.gd" id="9"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="10"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="11"]
 
 [node name="Stage01" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l030_s01"
-spawn_point = Vector2(168, 576)
+spawn_point = Vector2(120, 576)
 kill_y = 744
 view_rect = Rect2(8, 0, 1280, 720)
 baseline_physics = true
 art_style = &"sunset_mint"
 main_floor_y = 576
-room_width = 3456
+room_width = 2592
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(3408, 0, 48, 720), Rect2(48, 576, 1512, 144), Rect2(1632, 576, 624, 144), Rect2(3120, 576, 288, 144), Rect2(1104, 528, 48, 48), Rect2(2112, 528, 96, 48), Rect2(2208, 0, 1200, 96)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(2544, 0, 48, 720), Rect2(48, 576, 288, 144), Rect2(480, 576, 648, 144), Rect2(1224, 576, 888, 144), Rect2(2208, 576, 336, 144), Rect2(1800, 0, 96, 384), Rect2(1896, 0, 96, 336), Rect2(1992, 0, 552, 384)])
 
 [node name="Base" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -34,179 +33,106 @@ apply_base = true
 show_cue = false
 trap_id = &"l030_s01_base"
 
-[node name="Turn" type="Node2D" parent="."]
-script = ExtResource("4")
-trigger_rect = Rect2(3180, 440, 40, 136)
-feet = Vector2(3240, 576)
-trap_id = &"l030_s01_turn"
-
-[node name="Clock" type="Node2D" parent="."]
-script = ExtResource("5")
-first = 1.28
-period = 1.2
-quick_with = NodePath("../Turn")
-quick_period = 0.9
-trap_id = &"l030_s01_clock"
-
-[node name="TeethA" type="Node2D" parent="."]
-script = ExtResource("6")
-beat = NodePath("../Clock")
-spikes_pos = Vector2(384, 564)
-count = 6
-phase = 0
-trap_id = &"l030_s01_teetha"
-
-[node name="TeethB" type="Node2D" parent="."]
-script = ExtResource("6")
-beat = NodePath("../Clock")
-spikes_pos = Vector2(528, 564)
-count = 6
-phase = 1
-trap_id = &"l030_s01_teethb"
-
-[node name="TeethC" type="Node2D" parent="."]
-script = ExtResource("6")
-beat = NodePath("../Clock")
-spikes_pos = Vector2(672, 564)
-count = 6
-phase = 0
-trap_id = &"l030_s01_teethc"
-
-[node name="TeethD" type="Node2D" parent="."]
-script = ExtResource("6")
-beat = NodePath("../Clock")
-spikes_pos = Vector2(816, 564)
-count = 6
-phase = 1
-trap_id = &"l030_s01_teethd"
-
-[node name="Cannon" type="Node2D" parent="."]
-script = ExtResource("7")
-block_rect = Rect2(2064, 528, 48, 48)
-stone = false
-behind_terrain = true
-crush = false
-solid = false
-cannon = -1
-trap_id = &"l030_s01_cannon"
-
-[node name="Gun" type="Node2D" parent="."]
-script = ExtResource("8")
-origins = Array[Vector2]([Vector2(2088, 552), Vector2(2088, 552), Vector2(2088, 552), Vector2(2088, 552)])
-delays = [0.2, 1.7, 3.2, 4.7]
-loop_time = 6
-dir = Vector2(-1, 0)
-look = 1
-size = Vector2(34, 48)
-speed = 430
-behind_terrain = true
-blast = Vector2(116, 110)
-trigger_rect = Rect2(1000, 440, 40, 136)
-stop_with = NodePath("../Turn")
-cancel_with = NodePath("../Turn")
-trap_id = &"l030_s01_gun"
-
-[node name="GunBack" type="Node2D" parent="."]
-script = ExtResource("8")
-origins = Array[Vector2]([Vector2(2088, 552), Vector2(2088, 552), Vector2(2088, 552), Vector2(2088, 552)])
-delays = [0.9, 2.3, 3.7, 5.1]
-loop_time = 5.6
-dir = Vector2(-1, 0)
-look = 1
-size = Vector2(34, 48)
-speed = 430
-behind_terrain = true
-blast = Vector2(116, 110)
-armed_by = NodePath("../Turn")
-trigger_rect = Rect2(1960, 400, 60, 176)
-trap_id = &"l030_s01_gunback"
-
 [node name="Bridge" type="Node2D" parent="."]
-script = ExtResource("7")
-block_rect = Rect2(1560, 576, 72, 144)
-stone = false
-behind_terrain = true
-crush = false
-steps = Array[Dictionary]([{
-"to": Vector2(0, 170),
-"speed": 700,
-"hide": true
-}])
-fire_with = NodePath("../Turn")
-chain_delay = 0
+script = ExtResource("4")
+platform_rect = Rect2(336, 576, 72, 24)
+reveal = 0
 trap_id = &"l030_s01_bridge"
 
-[node name="Marchers" type="Node2D" parent="."]
-script = ExtResource("3")
-apply_base = false
-show_cue = false
-trigger_rect = Rect2(2290, 440, 40, 136)
-cancel_with = NodePath("../Turn")
-trap_id = &"l030_s01_marchers"
+[node name="Lid" type="Node2D" parent="."]
+script = ExtResource("5")
+tile_rect = Rect2(408, 576, 72, 144)
+reveal_after_first = false
+trap_id = &"l030_s01_lid"
 
-[node name="March1" type="Node2D" parent="."]
-script = ExtResource("9")
-start = Vector2(2900, 570)
-count = 1
-start_hidden = true
-behind_terrain = true
-fire_with = NodePath("../Marchers")
-chain_delay = 0
-steps = Array[Dictionary]([{
-"out": true,
-"time": 0.1
-}, {
-"to": Vector2(2290, 570),
-"speed": 200
-}, {
-"out": false,
-"time": 0.1
-}])
-trap_id = &"l030_s01_march1"
-
-[node name="March2" type="Node2D" parent="."]
-script = ExtResource("9")
-start = Vector2(3100, 570)
-count = 1
-start_hidden = true
-behind_terrain = true
-fire_with = NodePath("../Marchers")
-chain_delay = 0
-steps = Array[Dictionary]([{
-"out": true,
-"time": 0.1
-}, {
-"to": Vector2(2290, 570),
-"speed": 200
-}, {
-"out": false,
-"time": 0.1
-}])
-trap_id = &"l030_s01_march2"
-
-[node name="March3" type="Node2D" parent="."]
-script = ExtResource("9")
-start = Vector2(3090, 570)
+[node name="Paper" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(600, 564)
 count = 2
-start_hidden = true
-behind_terrain = true
-fire_with = NodePath("../Marchers")
-chain_delay = 1.7
-steps = Array[Dictionary]([{
-"out": true,
-"time": 0.1
-}, {
-"to": Vector2(2290, 570),
-"speed": 330
-}, {
-"out": false,
-"time": 0.1
-}])
-trap_id = &"l030_s01_march3"
+up_at_start = true
+harmless = true
+trap_id = &"l030_s01_paper"
 
-[node name="Floor" type="Node2D" parent="."]
+[node name="Landing" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(672, 564)
+count = 5
+pop_time = 0.06
+up_time = 0.9
+trigger_rect = Rect2(600, 440, 78, 118)
+zone_require = 2
+trap_id = &"l030_s01_landing"
+
+[node name="Real" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(912, 564)
+count = 2
+up_at_start = true
+trap_id = &"l030_s01_real"
+
+[node name="Edge" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(1056, 564)
+count = 3
+pop_time = 0.06
+up_time = 0.9
+trigger_rect = Rect2(1050, 440, 78, 136)
+zone_require = 1
+trigger_delay = 0.35
+trap_id = &"l030_s01_edge"
+
+[node name="Flag" type="Node2D" parent="."]
 script = ExtResource("7")
-block_rect = Rect2(2256, 576, 864, 144)
+trigger_rect = Rect2(1392, 544, 24, 32)
+feet = Vector2(1404, 576)
+fake = true
+trap_id = &"l030_s01_flag"
+
+[node name="FlagTeeth" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(1368, 564)
+count = 4
+pop_time = 0.03
+up_time = 0.9
+fire_with = NodePath("../Flag")
+trap_id = &"l030_s01_flagteeth"
+
+[node name="Door1" type="Node2D" parent="."]
+script = ExtResource("8")
+door_pos = Vector2(1668, 576)
+trigger_rect = Rect2(1660, 544, 16, 32)
+spikes_path = NodePath("../Door1Teeth")
+trap_id = &"l030_s01_door1"
+
+[node name="Door1Teeth" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(1620, 564)
+count = 4
+pop_time = 0.06
+up_time = -1
+trap_id = &"l030_s01_door1teeth"
+
+[node name="Slab" type="Node2D" parent="."]
+script = ExtResource("9")
+block_rect = Rect2(1896, 336, 96, 48)
+land_y = 576
+trigger_rect = Rect2(1900, 384, 24, 192)
+shake_time = 0
+stone = false
+fall_gravity = 2600
+trap_id = &"l030_s01_slab"
+
+[node name="Door" type="Node2D" parent="."]
+script = ExtResource("10")
+anchors = Array[Vector2]([Vector2(2460, 576), Vector2(1848, 576)])
+triggers = Array[Rect2]([Rect2(2340, 440, 40, 136)])
+hop_time = 1.1
+arc_height = 130
+trap_id = &"l030_s01_door"
+
+[node name="Hole" type="Node2D" parent="."]
+script = ExtResource("11")
+block_rect = Rect2(2112, 576, 96, 144)
 stone = false
 behind_terrain = true
 crush = false
@@ -215,124 +141,17 @@ steps = Array[Dictionary]([{
 "speed": 700,
 "hide": true
 }])
-fire_with = NodePath("../Turn")
-chain_delay = 0.25
-trap_id = &"l030_s01_floor"
-
-[node name="JetOn" type="Node2D" parent="."]
-script = ExtResource("3")
-apply_base = false
-show_cue = false
-fire_thrust = 1
-thrust = 1280
-thrust_rise = 300
-thrust_glide = 0.47
-phys_run_speed = 183
-phys_gravity = 1280
-phys_max_fall = 300
-fire_with = NodePath("../Turn")
-chain_delay = 0
-trap_id = &"l030_s01_jeton"
-
-[node name="JetOff" type="Node2D" parent="."]
-script = ExtResource("3")
-apply_base = false
-show_cue = false
-fire_thrust = 0
-armed_by = NodePath("../Turn")
-trigger_rect = Rect2(2112, 96, 130, 480)
-trap_id = &"l030_s01_jetoff"
-
-[node name="SawLow" type="Node2D" parent="."]
-script = ExtResource("10")
-center = Vector2(2976, 790)
-radius = 44
-start_hidden = true
-behind_terrain = true
-patrol_a = Vector2(2976, 790)
-patrol_b = Vector2(2976, 170)
-patrol_dir = 1
-patrol_speed = 300
-patrol_on_fire = true
-fire_with = NodePath("../Turn")
-chain_delay = 0.4
-trap_id = &"l030_s01_sawlow"
-
-[node name="SawHigh" type="Node2D" parent="."]
-script = ExtResource("10")
-center = Vector2(2496, 40)
-radius = 44
-start_hidden = true
-behind_terrain = true
-patrol_a = Vector2(2496, 40)
-patrol_b = Vector2(2496, 640)
-patrol_dir = 1
-patrol_speed = 300
-patrol_on_fire = true
-fire_with = NodePath("../Turn")
-chain_delay = 0.4
-trap_id = &"l030_s01_sawhigh"
-
-[node name="Column" type="Node2D" parent="."]
-script = ExtResource("7")
-block_rect = Rect2(2736, -96, 48, 480)
-stone = false
-behind_terrain = true
-crush = false
-steps = Array[Dictionary]([{
-"to": Vector2(0, 144),
-"speed": 520
-}])
-armed_by = NodePath("../Turn")
-trigger_rect = Rect2(2830, 96, 40, 624)
+trigger_rect = Rect2(2216, 440, 24, 136)
 zone_dir = -1
-trap_id = &"l030_s01_column"
+trap_id = &"l030_s01_hole"
 
-[node name="ColumnTeeth" type="Node2D" parent="."]
-script = ExtResource("11")
-spikes_pos = Vector2(2736, 384)
-count = 2
-ceiling = true
-up_at_start = true
-rides_on = NodePath("../Column")
-trap_id = &"l030_s01_columnteeth"
-
-[node name="Door" type="Node2D" parent="."]
-script = ExtResource("12")
-anchors = Array[Vector2]([Vector2(3324, 576), Vector2(96, 576)])
-triggers = []
-hop_time = 1.5
-arc_height = 330
-fire_with = NodePath("../Turn")
-chain_delay = 0
-trap_id = &"l030_s01_door"
-
-[node name="Step" type="Node2D" parent="."]
-script = ExtResource("7")
-block_rect = Rect2(240, 528, 48, 48)
-stone = false
-behind_terrain = true
-crush = false
-steps = Array[Dictionary]([{
-"wait": 0.3,
-"to": Vector2(-240, 0),
-"speed": 330,
-"lethal": true,
-"hide": true
-}])
-armed_by = NodePath("../Turn")
-trigger_rect = Rect2(176, 440, 52, 136)
-zone_dir = -1
-trap_id = &"l030_s01_step"
-
-[node name="StepTeeth" type="Node2D" parent="."]
-script = ExtResource("11")
-spikes_pos = Vector2(240, 516)
-count = 2
-trigger_rect = Rect2(240, 470, 48, 58)
-zone_require = 1
-trigger_delay = 0.3
-up_time = -1
-rides_on = NodePath("../Step")
-armed_by = NodePath("../Turn")
-trap_id = &"l030_s01_stepteeth"
+[node name="SlabTeeth" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(1896, 516)
+count = 4
+pop_time = 0.06
+up_time = 1.3
+reveal_on_fire = true
+fire_with = NodePath("../Hole")
+chain_delay = 0.35
+trap_id = &"l030_s01_slabteeth"

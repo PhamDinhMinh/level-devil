@@ -261,7 +261,8 @@ func _paint_as_terrain(target: Object) -> void:
 		var pv: BlockVisual = pr[0]
 		if is_instance_valid(pv) and pv._at_rest and pv.is_visible_in_tree():
 			all.append(pr[1])
-	SunsetMint.draw_body(ci, vr, RectTerrain.body_min_y(r, _world_top))
+	# at rest it ends under the screen; once it has left, all of it is drawn: the cut end of a pillar that rises would come into view
+	SunsetMint.draw_body(ci, vr, RectTerrain.body_min_y(r, _world_top), SunsetMint.DOT_MAX_Y if _at_rest else INF)
 	var whole: Array[Vector2] = [Vector2(vr.position.x, vr.end.x)]
 	if r.position.y > _world_top + 0.5 and (top or _at_rest):
 		for seg in (RectTerrain.exposed(all, 0, true) if _at_rest else whole):

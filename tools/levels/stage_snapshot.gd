@@ -228,7 +228,7 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 		elif n is Checkpoint:
 			var cp := n as Checkpoint
 			var fr := DrawRecorder.new()
-			Checkpoint.draw_flag(fr, Vector2.ZERO, cp.reached)
+			Checkpoint.draw_flag(fr, Vector2.ZERO, cp.up)
 			saws.append(_art(_local(cp) * cp.feet, 24.0, fr.ops, key, true))
 		elif n is LaunchPad.PadArt:
 			var pa := n as LaunchPad.PadArt

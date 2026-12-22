@@ -1,7 +1,7 @@
 extends TestSuite
-## Level 030 "The Way Back" (our own design, one long stage) and the engine parts made for it: a room wider than the screen
+## Level 030 "The Way Back" (our own design, five wide stages) and the engine parts made for it: a room wider than the screen
 ## (Stage.room_width), the checkpoint, the jet pack that a rule turns on and off (ControlRule.fire_thrust) and the clock that gets
-## quicker (Beat.quick_with).
+## quicker (Beat.quick_with), teeth that do nothing (HiddenSpikes.harmless) and a flag that keeps nothing (Checkpoint.fake).
 
 const W := 3456.0
 
@@ -140,9 +140,68 @@ func test_the_clock_gets_quicker() -> void:
 	eq(at[1] - at[0], 72, "a new start is slow again")
 
 
+func _teeth(harmless: bool) -> HiddenSpikes:
+	var h := HiddenSpikes.new()
+	h.name = "Paper"
+	h.spikes_pos = Vector2(600, 564)
+	h.count = 2
+	h.up_at_start = true
+	h.harmless = harmless
+	return h
+
+
+func test_harmless_teeth_look_the_same_and_do_nothing() -> void:
+	var h := _teeth(true)
+	var s := await _stage([h])
+	check(h.holder.visible and not h.can_hurt(), "they are out, and cannot hurt")
+	s.player.global_position.x = 616.0
+	await frames(30)
+	check(s.player.is_active(), "he stands in them and lives")
+	s.restart()
+	await frames(3)
+	check(not h.hazard.active, "after a new start too")
+
+
+func test_ordinary_teeth_are_real() -> void:
+	var h := _teeth(false)
+	var s := await _stage([h])
+	check(h.can_hurt(), "nothing asked for: they hurt")
+	s.player.global_position.x = 616.0
+	await until(func() -> bool: return not s.player.is_active(), 30)
+	check(not s.player.is_active(), "and kill")
+
+
+func test_a_flag_that_lies_goes_up_and_keeps_nothing() -> void:
+	var cp := _flag()
+	cp.fake = true
+	var s := await _stage([cp])
+	s.player.global_position.x = 918.0
+	await until(func() -> bool: return cp.state != TrapBase.State.BEFORE, 60)
+	check(cp.up, "it goes up like a real one")
+	check(not cp.reached, "but nothing is kept")
+	await _die(s)
+	near(s.player.global_position.x, 200.0, 0.5, "he starts at the start")
+	check(not cp.up, "and the flag is down again")
+
+
+func test_a_rolling_saw_goes_on_to_the_end_of_a_wide_room() -> void:
+	var saw := SawBlade.new()
+	saw.name = "Chaser"
+	saw.center = Vector2(1400, 576)
+	saw.radius = 24.0
+	saw.steps = [{"roll": 1, "speed": 400.0, "until_x": 2000.0, "fall": false}] as Array[Dictionary]
+	await _stage([saw])
+	saw.fire(null)
+	await until(func() -> bool: return saw.pos.x >= 2000.0 or saw.removed, 200)
+	check(not saw.removed, "it is still there past the width of one screen")
+	near(saw.pos.x, 2000.0, 1.0, "and stops where it was told to")
+
+
 func test_030_second_half_starts_at_the_flag_in_its_own_state() -> void:
-	var s := await add_stage("res://scenes/stages/l030/s01.tscn")
+	var s := await add_stage("res://scenes/stages/l030/s05.tscn")
 	var cp := s.get_node("Turn") as Checkpoint
+	await frames(60)
+	near((s.get_node("Door") as MovingExit).door.position.x, 3324.0, 0.5, "on the way there the door stands at the far end")
 	s.player.global_position = Vector2(3200, 576)
 	await until(func() -> bool: return cp.reached, 60)
 	await frames(120)

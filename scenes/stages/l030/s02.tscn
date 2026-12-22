@@ -1,0 +1,154 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="4"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="7"]
+[ext_resource type="Script" path="res://traps/fake_exit.gd" id="8"]
+[ext_resource type="Script" path="res://traps/fake_floor.gd" id="9"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="10"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l030_s02"
+spawn_point = Vector2(168, 576)
+kill_y = 744
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+room_width = 2592
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(2544, 0, 48, 720), Rect2(48, 576, 512, 144), Rect2(640, 576, 480, 144), Rect2(1216, 576, 1184, 144), Rect2(2472, 576, 72, 144), Rect2(1296, 0, 216, 492)])
+
+[node name="Base" type="Node2D" parent="."]
+script = ExtResource("3")
+apply_base = true
+show_cue = false
+trap_id = &"l030_s02_base"
+
+[node name="Chaser" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(0, 576)
+radius = 44
+behind_terrain = true
+trigger_rect = Rect2(196, 440, 20, 136)
+steps = Array[Dictionary]([{
+"roll": 1,
+"speed": 250,
+"until_x": 2124,
+"fall": false
+}, {
+"radius": 0,
+"time": 0.12
+}])
+trap_id = &"l030_s02_chaser"
+
+[node name="First" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(432, 564)
+count = 2
+pop_time = 0.06
+up_time = -1
+trigger_rect = Rect2(330, 440, 20, 136)
+trap_id = &"l030_s02_first"
+
+[node name="StepUp" type="Node2D" parent="."]
+script = ExtResource("6")
+block_rect = Rect2(960, 576, 48, 144)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+trigger_rect = Rect2(850, 440, 20, 136)
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"speed": 700
+}])
+trap_id = &"l030_s02_stepup"
+
+[node name="Low" type="Node2D" parent="."]
+position = Vector2(1296, 492)
+script = ExtResource("7")
+count = 9
+direction = 1
+visual_hazard = true
+
+[node name="Paper" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(1392, 564)
+count = 3
+up_at_start = true
+harmless = true
+trap_id = &"l030_s02_paper"
+
+[node name="Door1" type="Node2D" parent="."]
+script = ExtResource("8")
+door_pos = Vector2(1668, 576)
+trigger_rect = Rect2(1660, 544, 16, 32)
+spikes_path = NodePath("../Door1Teeth")
+trap_id = &"l030_s02_door1"
+
+[node name="Door1Teeth" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(1620, 564)
+count = 4
+pop_time = 0.06
+up_time = -1
+trap_id = &"l030_s02_door1teeth"
+
+[node name="Twin1" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(1824, 564)
+count = 2
+pop_time = 0.06
+up_time = -1
+trigger_rect = Rect2(1730, 440, 20, 136)
+trap_id = &"l030_s02_twin1"
+
+[node name="Twin2" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(1960, 564)
+count = 2
+pop_time = 0.06
+up_time = -1
+fire_with = NodePath("../Twin1")
+chain_delay = 0.45
+trap_id = &"l030_s02_twin2"
+
+[node name="Wall" type="Node2D" parent="."]
+script = ExtResource("6")
+block_rect = Rect2(2160, 576, 48, 144)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+trigger_rect = Rect2(2040, 440, 20, 136)
+steps = Array[Dictionary]([{
+"to": Vector2(0, -143),
+"speed": 900
+}, {
+"wait": 1.5,
+"to": Vector2(0, 0),
+"speed": 500,
+"hide": true
+}])
+trap_id = &"l030_s02_wall"
+
+[node name="Lid" type="Node2D" parent="."]
+script = ExtResource("9")
+tile_rect = Rect2(2400, 576, 72, 144)
+reveal_after_first = false
+trap_id = &"l030_s02_lid"
+
+[node name="Door" type="Node2D" parent="."]
+script = ExtResource("10")
+anchors = Array[Vector2]([Vector2(2508, 576)])
+triggers = []
+hop_time = 0.5
+trap_id = &"l030_s02_door"

@@ -10,7 +10,7 @@ Rules live in one place and are linked, not repeated: [CLAUDE.md](../CLAUDE.md) 
 [templates/GATE_CHECKLISTS.md](templates/GATE_CHECKLISTS.md).
 
 **Scope now: Level 026, 027 and 028 (G14 approved 2026-12-22) and Level 029 (5 / 5 stages, G14 approved for now 2026-12-22).**
-Level 030 is a draft (one long stage, our own design; bot and phone clean, owner's hand play and G14 open).
+Level 030 is a second draft (five long stages, our own design; owner's hand play and G14 open).
 
 **Depends on Batch 05** (`feat/world-02-batch-05`): its engine parts, the World 02 set-up and the QA tools. Merge order: Batch 04, 05, 06.
 
@@ -22,7 +22,7 @@ Level 030 is a draft (one long stage, our own design; bot and phone clean, owner
 | 027 | S1–S5 **owner**, recorded passively (2026-12-20) | 84 in 89 attempts | home Mac only | [batch06_l27_measured.md](research/batch06_l27_measured.md) | **draft, 5 / 5** | `Beat`, `BeatSpikes`, `BeatBlock`, `ControlRule.beat_*`; bot command `tick` | suites 18, 19, 21, 22, 27, 37 |
 | 028 | S1–S5 **owner**, recorded passively (2026-12-22) | see the measured notes | home Mac only | [batch06_l28_measured.md](research/batch06_l28_measured.md) | **draft, 5 / 5** | `ControlRule` thrust and slow, `Stage.room_top` (camera follows), `rides_on`, bot commands `fly` / `alt` / `hover` | suites 18, 19, 21, 22, 27, 38 |
 | 029 | S1–S5 **owner**, recorded passively in two sittings (2026-12-22) | 50 in 55 lives | home Mac only | [batch06_l29_measured.md](research/batch06_l29_measured.md) | **5 / 5, G14 approved for now** | `SpikeWall`, `SpikeRunner.cut_with`, `HiddenPlatform` ON_HEAD, `MovingBlock` step `tremble` | suites 18, 19, 21, 22, 27, 39 |
-| 030 | none: our own design (owner, 2026-12-22) | – | – | – | **draft, 1 / 1** | `Checkpoint`, `Stage.room_width` (camera follows sideways), `ControlRule.fire_thrust`, `Beat.quick_with`; bot command `tick +N` | suites 18, 19, 27, 35, 40 |
+| 030 | none: our own design (owner, 2026-12-22) | – | – | – | **second draft, 5 / 5** | `Checkpoint` (and a false one), `HiddenSpikes.harmless`, `Stage.room_width` (camera follows sideways), `ControlRule.fire_thrust`, `Beat.quick_with`; bot command `tick +N` | suites 18, 19, 27, 35, 40 |
 
 Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 
@@ -35,7 +35,7 @@ Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 | 027 | Rhythm | reference L27 | Something turns over 50 times a minute, and it never waits for him. |
 | 028 | Jet Pack | reference L28 | He can fly now. Everything else has been waiting for that. |
 | 029 | Small Spike | reference L29 | An empty room and one small spike. What could it do? |
-| 030 | The Way Back | none (our own design) | The door was never at the end. It is where he started, and nothing on the way back is what it was. |
+| 030 | The Way Back | none (our own design) | What he has learned to trust lies to him: teeth, floors, flags, doors, his own hands, and at last the way he came. |
 
 | Stage | Name | Tier | Par (s) | Deaths exp. | Bot clear (s) | Narrowest window (f) | R | A | Wrong routes |
 |---|---|---|---|---|---|---|---|---|---|
@@ -59,7 +59,11 @@ Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 | 029·3 | It Comes Back | D6 | 10.0 | 6–20 | 9.52 | – | 5 | 2 | 8 |
 | 029·4 | Five Floors | D6 | 20.0 | 6–18 | 15.27 | 16 | 8 | 2 | 10 |
 | 029·5 | The Wall Turns | D6 | 20.0 | 8–26 | 14.70 | 12 | 7 | 2 | 11 |
-| 030·1 | There and Back | D7 | 40.0 | 12–45 | 33.57 | 11 | 0 | 10 | 12 |
+| 030·1 | The Opposite | D6 | 20.0 | 8–25 | 14.40 | 10 | 0 | 6 | 9 |
+| 030·2 | No Time to Look | D7 | 16.0 | 10–30 | 11.65 | 7 | 0 | 7 | 8 |
+| 030·3 | Wrong Way Round | D7 | 18.0 | 10–35 | 15.95 | 10 | 0 | 7 | 5 |
+| 030·4 | Smoke | D7 | 30.0 | 10–35 | 21.02 | 8 | 0 | 6 | 5 |
+| 030·5 | There and Back | D7 | 46.0 | 15–50 | 38.72 | 11 | 0 | 12 | 13 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
@@ -371,7 +375,61 @@ Why harder: The reference's first square stands still and its last line is whole
 | A1 | A29-5-1: the first square jumps up when he comes: whoever runs into it runs under it and out of the room | Square1 | ADDED |
 | A2 | A29-5-2: the last line loses a piece too, in front of his feet: a jump with the buttons the wrong way round | LastGap | ADDED |
 
-#### 030·1 · There and Back
+#### 030·1 · The Opposite
+
+Why harder: Every rule he learned in twenty-nine levels is turned round once, and then turned back.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| A1 | a hole he can walk over, and a floor right behind it that is not there | Base, Bridge, Lid | ADDED |
+| A2 | teeth that do nothing; whoever jumps them comes down on teeth that do. The next row looks the same and is real | Paper, Landing, Real | ADDED |
+| A3 | whoever stops to look at the second hole is bitten | Edge | ADDED |
+| A4 | a flag that keeps nothing and bites, a door that is none | Flag, FlagTeeth, Door1, Door1Teeth | ADDED |
+| A5 | a piece of the ceiling comes down in front of him and is a step afterwards | Slab | ADDED |
+| A6 | the real door jumps back behind the step, right beside the wrong one; the floor behind him falls, the step grows teeth for a moment | Door, Hole, SlabTeeth | ADDED |
+
+#### 030·2 · No Time to Look
+
+Why harder: The lies are those of the stage before, but now there is no time to test them.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| A1 | a saw comes out of the wall behind him and rolls after him to the far end, a little faster than he runs | Base, Chaser | ADDED |
+| A2 | teeth and a step come out of the floor in front of him | First, StepUp | ADDED |
+| A3 | teeth under a low ceiling full of teeth: he cannot jump them, and he does not have to | Low, Paper | ADDED |
+| A4 | a door in the middle of the run that is none | Door1, Door1Teeth | ADDED |
+| A5 | two rows of teeth with one place to land between them | Twin1, Twin2 | ADDED |
+| A6 | a wall shuts the way: he has to turn round and jump over the saw | Wall | ADDED |
+| A7 | once nothing is behind him any more, the last piece of floor is not there | Lid, Door | ADDED |
+
+#### 030·3 · Wrong Way Round
+
+Why harder: A floor that lies, hands that lie, and a gun that punishes the one habit that always helped: jumping.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| A1 | a ledge that goes as soon as he stands on it | Base, Gone | ADDED |
+| A2 | a ledge that is not there; under it something holds him, but not for long | Air, Net | ADDED |
+| A3 | on the next ledge Left and Right change places, without a word | Swap | ADDED |
+| A4 | bullets at the height of his head: safe while he stands, deadly when he jumps at the wrong moment | Cannon, Gun | ADDED |
+| A5 | the last ledge moves away under his jump | Dodger | ADDED |
+| A6 | a flag that keeps nothing: it gives him his hands back, in the middle of a run | Flag, Back | ADDED |
+| A7 | the door jumps back to the edge of the hole, his hands change again, and teeth come up between them | Door, Again, Late | ADDED |
+
+#### 030·4 · Smoke
+
+Why harder: Flying was the easy way out of a trap. Here everything moves because he flies.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| A1 | he flies from the first step; every opening has teeth on both lips | Jet | ADDED |
+| A2 | the first opening drops when he comes near, the second one rises, the third one only looks as if it would | G1Up, G1Low, G1UpTeeth, G1LowTeeth, G2Up, G2Low, G2UpTeeth, G2LowTeeth, G3Up, G3Low, G3UpTeeth, G3LowTeeth | ADDED |
+| A3 | a flag that keeps nothing and takes the smoke away; teeth right behind it | Flag, Out, Island | ADDED |
+| A4 | the smoke comes back over the next hole; the opening there closes to a slit | On, G4Up, G4Low, G4UpTeeth, G4LowTeeth | ADDED |
+| A5 | a saw goes up and down behind the slit | Saw | ADDED |
+| A6 | the door sinks and comes up on the other side of all that | Door | ADDED |
+
+#### 030·5 · There and Back
 
 Why harder: Our own stage. Everything he learned on the way there is a habit that kills him on the way back.
 
@@ -384,9 +442,11 @@ Why harder: Our own stage. Everything he learned on the way there is a habit tha
 | A5 | he is almost at the door when it leaps over his head, back to where he started | Door | ADDED |
 | A6 | the floor of the third room falls away and he has a jet pack until he is across | Floor, JetOn, JetOff | ADDED |
 | A7 | two saws cross his way up and down, and the pillar between them drops when he wants to pass under it | SawLow, SawHigh, Column, ColumnTeeth | ADDED |
-| A8 | the cannon now shoots at his back: bullets catch up with whoever runs, he has to stand and jump; a piece of the floor is gone | GunBack, Bridge | ADDED |
+| A8 | the cannon has risen: where he had to jump the bullets he now has to stand, and a piece of the floor is gone | Base2, GunBack, Quiet, Bridge | ADDED |
 | A9 | the clock is a quarter faster on the way back | Clock | ADDED |
-| A10 | the harmless step he crossed first of all grows teeth under him, then comes after him to the door | Step, StepTeeth | ADDED |
+| A10 | the harmless step he crossed first of all grows teeth under him | StepTeeth | ADDED |
+| A11 | a door in the second room that is none, in his way both times | Door1, Door1Teeth | ADDED |
+| A12 | at the last moment the real door leaps over him once more; the step sinks, one tooth comes up where he would run | Step, Last | ADDED |
 <!-- generated:end mapping -->
 
 ## Solutions and wrong routes
@@ -678,9 +738,64 @@ Solution: `dir r · to 1118 · jump 2 · wait 20 · dir 0 · wait 30 · grounded
 | press Left on the last line | Slow |
 | walk to the door without a jump | LastGap |
 
-#### 030·1 · There and Back
+#### 030·1 · The Opposite
 
-Solution: `to 205 · jump 2 · dir r · grounded · to 350 · dir 0 · tick 1 · to 480 · dir 0 · wait 28 · jump 2 · dir r · grounded · to 624 · dir 0 · wait 28 · jump 2 · dir r · grounded · to 768 · dir 0 · wait 45 · jump 2 · dir r · grounded · to 1066 · jump 2 · dir r · grounded · to 1360 · jump 2 · dir r · grounded · to 1592 · jump 2 · dir r · grounded · to 1827 · jump 2 · dir r · grounded · to 2072 · jump 2 · dir r · grounded · to 2570 · jump 2 · dir r · grounded · to 2705 · jump 2 · dir r · grounded · to 2830 · jump 2 · dir r · grounded · to 3190 · dir 0 · wait 60 · fly 3060 420 · fly 2900 560 · fly 2700 630 · fly 2230 500 · dir l · grounded · jump 2 · dir l · grounded · to 1850 · dir 0 · wait 30 · jump 2 · grounded · to 1662 · jump 2 · dir l · grounded · to 1306 · dir 0 · wait 4 · jump 2 · grounded · wait 14 · to 1186 · jump 2 · dir l · grounded · to 990 · dir 0 · tick +15 · wait 44 · jump 2 · dir l · grounded · to 846 · dir 0 · wait 16 · jump 2 · dir l · grounded · to 702 · dir 0 · wait 16 · jump 2 · dir l · grounded · to 558 · dir 0 · wait 16 · jump 2 · dir l · grounded · to 320 · jump 2 · dir l · grounded · clear 200`
+Solution: `to 400 · jump 2 · dir r · grounded · to 690 · to 885 · jump 2 · dir r · grounded · to 1118 · jump 2 · dir r · grounded · to 1352 · jump 2 · dir r · grounded · to 1616 · jump 2 · dir r · grounded · to 1925 · dir l · wait 24 · dir 0 · wait 30 · to 1862 · jump 2 · dir r · grounded · to 2350 · dir 0 · wait 20 · to 2222 · jump 2 · dir l · grounded · to 2040 · dir 0 · wait 60 · to 2025 · jump 2 · dir l · grounded · dir l · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| jump over the hole | Lid |
+| jump over the first teeth | Landing |
+| walk through the second teeth too | – |
+| stop at the edge | Edge |
+| take the flag | Flag |
+| take the first door | Door1 |
+| run on under the ceiling | Slab |
+| run after the door | Hole |
+| climb the block at once | SlabTeeth |
+
+#### 030·2 · No Time to Look
+
+Solution: `to 415 · jump 2 · dir r · grounded · to 550 · jump 2 · dir r · grounded · to 905 · jump 2 · dir r · grounded · to 1108 · jump 2 · dir r · grounded · to 1620 · jump 2 · dir r · grounded · to 1808 · jump 2 · dir r · grounded · to 1934 · jump 2 · dir r · grounded · to 2120 · dir 0 · wait 10 · jump 2 · dir l · grounded · dir 0 · wait 45 · to 2388 · jump 2 · dir r · grounded · dir r · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| stop and look | Chaser |
+| run on into the first teeth | First |
+| stop at the hole | Chaser |
+| jump the teeth under the ceiling | – |
+| run into the door | Door1 |
+| run on after the first of the two rows | Twin2 |
+| wait at the wall | Chaser, Wall |
+| run to the door | Lid |
+
+#### 030·3 · Wrong Way Round
+
+Solution: `to 470 · jump 2 · dir r · grounded · to 646 · jump 2 · dir r · grounded · to 815 · jump 2 · dir r · grounded · to 1000 · jump 2 · dir r · grounded · to 1090 · dir 0 · wait 42 · to 1158 · jump 2 · dir r · grounded · dir 0 · wait 48 · to 1334 · jump 2 · dir r · grounded · dir 0 · wait 18 · to 1516 · jump 2 · dir r · grounded · dir 0 · wait 12 · to 1700 · jump 2 · dir r · grounded · dir 0 · to 2130 · dir 0 · wait 66 · to 2156 · jump 2 · dir r · grounded · to 2300 · dir 0 · to 2362 · dir 0 · wait 60 · to 2308 · jump 2 · dir l · grounded · to 2120 · dir 0 · wait 18 · to 2056 · jump 2 · dir l · grounded · to 1830 · dir 0 · dir l · to 1825 · dir 0 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| rest on the second ledge | Gone |
+| rest where he was caught | Air, Net |
+| press right, as always | Swap |
+| jump on at once | Gun |
+| run back to the door | Late |
+
+#### 030·4 · Smoke
+
+Solution: `to 300 · fly 420 330 · fly 560 480 · fly 700 480 · fly 860 300 · fly 1000 350 · fly 1160 350 · fly 1300 420 · dir r · grounded · to 1458 · jump 2 · dir r · grounded · to 1574 · jump 2 · dir r · grounded · to 1735 · dir 0 · wait 200 · to 1790 · fly 1950 390 · fly 2130 390 · fly 2330 420 · dir r · grounded · to 2410 · dir 0 · wait 100 · dir l · to 2370 · fly 2150 390 · fly 2000 390 · fly 1850 450 · dir l · clear 300`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| fly straight at the first opening | G1Up |
+| stay at the height that worked | G2Up |
+| run on past the flag | Island |
+| fly on without looking at the saw | G4Up |
+| walk after the door | Door |
+
+#### 030·5 · There and Back
+
+Solution: `to 205 · jump 2 · dir r · grounded · to 350 · dir 0 · tick 1 · to 480 · dir 0 · wait 28 · jump 2 · dir r · grounded · to 624 · dir 0 · wait 28 · jump 2 · dir r · grounded · to 768 · dir 0 · wait 45 · jump 2 · dir r · grounded · to 1066 · jump 2 · dir r · grounded · to 1360 · jump 2 · dir r · grounded · to 1592 · jump 2 · dir r · grounded · to 1827 · jump 2 · dir r · grounded · to 2072 · jump 2 · dir r · grounded · to 2570 · jump 2 · dir r · grounded · to 2705 · jump 2 · dir r · grounded · to 2830 · jump 2 · dir r · grounded · to 3190 · dir 0 · wait 60 · fly 3060 420 · fly 2900 560 · fly 2700 630 · fly 2230 500 · dir l · grounded · jump 2 · dir l · grounded · to 1900 · dir 0 · to 1690 · dir 0 · wait 25 · to 1662 · jump 2 · dir l · grounded · dir 0 · to 1520 · dir 0 · wait 55 · to 1462 · jump 2 · dir l · grounded · dir 0 · to 1210 · dir 0 · wait 50 · to 1186 · jump 2 · dir l · grounded · to 990 · dir 0 · tick +19 · wait 40 · jump 2 · dir l · grounded · to 846 · dir 0 · wait 16 · jump 2 · dir l · grounded · to 702 · dir 0 · wait 20 · jump 2 · dir l · grounded · to 558 · dir 0 · wait 20 · jump 2 · dir l · grounded · to 320 · jump 2 · dir l · grounded · to 170 · dir 0 · wait 60 · to 258 · jump 2 · dir r · grounded · dir r · clear 200`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
@@ -692,18 +807,19 @@ Solution: `to 205 · jump 2 · dir r · grounded · to 350 · dir 0 · tick 1 ·
 | walk after the door | Floor |
 | fly off at once | SawLow |
 | squeeze through under the pillar | Column |
-| run away from the bullets | GunBack |
+| jump the bullets as before | GunBack |
 | walk where the floor was | Bridge |
+| take the door of the second room | Door1 |
 | rest on the step | StepTeeth |
-| stop in front of the door | Step |
+| run back to the door | Last |
 <!-- generated:end routes -->
 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-22T19:40:29 · Godot 4.7.2-stable (official) · 641 tests · 22041 checks · 0 failed · 1 skipped · 120.3 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-22T20:10:33 · Godot 4.7.2-stable (official) · 645 tests · 22524 checks · 0 failed · 1 skipped · 141.1 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 1/1 stages cleared first try, 0 time stretch, avg FPS 58.9–58.9 (device_play_30.json)
+Device replay (state-based, `qa_app.py play`): 5/5 stages cleared first try, 0 time stretch, avg FPS 58.5–59.8 (device_play_30.json)
 
 Validator: 0 errors · 0 warnings · 6 info (report-only)
 
@@ -714,7 +830,7 @@ Validator: 0 errors · 0 warnings · 6 info (report-only)
 | l028_s03 | EXIT_TOO_CLOSE | info | exit within 2 tiles of spawn (a moving door ends there) |
 | l028_s04 | EXIT_TOO_CLOSE | info | exit within 2 tiles of spawn (a moving door ends there) |
 | l028_s05 | EXIT_UNREACHABLE | info | no static jump path to exit (528.0, -1824.0); dynamic: bot-verified (Jet, Volley1, Volley2: suite 19 plays the solution) |
-|  | SCHEMA_STAGE_COUNT | info | 1 stages (guideline is 5) |
+| l030_s04 | EXIT_UNREACHABLE | info | no static jump path to exit (1728.0, 576.0); dynamic: bot-verified (Jet, Out, On: suite 19 plays the solution) |
 <!-- generated:end evidence -->
 
 ## Feasibility probes (report only)
@@ -724,7 +840,11 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 
 | Stage | Probes | Pause: cleared / died / stuck | Run: died / blocked / cleared | Findings |
 |---|---|---|---|---|
-| 030·1 | 46 | 5 / 41 / 0 | 35 / 11 / 0 | – |
+| 030·1 | 20 | 18 / 2 / 0 | 17 / 3 / 0 | – |
+| 030·2 | 18 | 4 / 14 / 0 | 18 / 0 / 0 | – |
+| 030·3 | 27 | 9 / 18 / 0 | 23 / 4 / 0 | – |
+| 030·4 | 12 | 11 / 1 / 0 | 12 / 0 / 0 | – |
+| 030·5 | 51 | 6 / 45 / 0 | 39 / 12 / 0 | – |
 
 Not probed yet: 026, 027, 028, 029
 <!-- generated:end feasibility -->
@@ -735,6 +855,8 @@ Not probed yet: 026, 027, 028, 029
   approve G14 for the owner; do not merge to `main`.
 - 2026-12-22: owner: Level 028 and 029 released; for 028·5 spikes close to the side walls may be added (built as A1); build 028 now, record 029 later.
 - 2026-12-22: owner: Level 030 is one level with one stage; improve on the original, with more traps and harder. Built as our own design.
+- 2026-12-22: owner, after the hand play of that draft: too easy, not surprising enough; add stages and false traps. Level 030 now has five stages, the first draft is
+  the last of them, made harder.
 - Design Gate report with the choices to review: [BATCH_06_DESIGN_GATE_REPORT.md](BATCH_06_DESIGN_GATE_REPORT.md).
 
 ## Handoff (hand-written)
