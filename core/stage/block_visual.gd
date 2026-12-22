@@ -48,6 +48,7 @@ var _rest := Vector2.ZERO            ## This node's origin in stage coords at re
 var _ctx: Array[Rect2] = []          ## Other solids as drawn (bled): terrain + other pieces at rest.
 var _terrain: Array[Rect2] = []      ## Terrain solids (raw) whose edges a piece may cover.
 var _world := Vector2.ZERO
+var _world_top := 0.0
 var _bleed := 1200.0
 var _at_rest := true
 ## The body rect of the picture on the screen (set by _draw only): a moving piece whose bleed changes is drawn again.
@@ -95,16 +96,17 @@ static func link_stage(stage: Node2D) -> void:
 		var v := pieces[i]
 		v._stage = stage
 		v._world = terrain.world_size
+		v._world_top = terrain.world_top
 		v._bleed = terrain.bleed
 		v._terrain = raw
 		v._ctx = []
 		for r in raw:
-			v._ctx.append(RectTerrain.bleed_rect(r, v._world, v._bleed))
+			v._ctx.append(RectTerrain.bleed_rect(r, v._world, v._bleed, v._world_top))
 		v._peers = []
 		for j in pieces.size():
 			# Peers count only when they are seen at rest (a start-hidden pillar is not there yet).
 			if j != i and pieces[j].is_visible_in_tree():
-				v._peers.append([pieces[j], RectTerrain.bleed_rect(rest[j], v._world, v._bleed)])
+				v._peers.append([pieces[j], RectTerrain.bleed_rect(rest[j], v._world, v._bleed, v._world_top)])
 		v._linked = true
 		v._at_rest = true
 		v._base_z = v.z_index if not v._plug else v._base_z
@@ -242,7 +244,7 @@ func body_rect() -> Rect2:
 	var d := Vector2.ZERO
 	if not _at_rest:
 		d = (_stage.global_transform.affine_inverse() * global_transform).origin - _rest
-	var cur := RectTerrain.bleed_rect(Rect2(r.position + d, r.size), _world, _bleed)
+	var cur := RectTerrain.bleed_rect(Rect2(r.position + d, r.size), _world, _bleed, _world_top)
 	return Rect2(cur.position - d - _rest, cur.size)
 
 
@@ -259,9 +261,9 @@ func _paint_as_terrain(target: Object) -> void:
 		var pv: BlockVisual = pr[0]
 		if is_instance_valid(pv) and pv._at_rest and pv.is_visible_in_tree():
 			all.append(pr[1])
-	SunsetMint.draw_body(ci, vr, RectTerrain.body_min_y(r))
+	SunsetMint.draw_body(ci, vr, RectTerrain.body_min_y(r, _world_top))
 	var whole: Array[Vector2] = [Vector2(vr.position.x, vr.end.x)]
-	if r.position.y > 0.5 and (top or _at_rest):
+	if r.position.y > _world_top + 0.5 and (top or _at_rest):
 		for seg in (RectTerrain.exposed(all, 0, true) if _at_rest else whole):
 			SunsetMint.draw_top(ci, seg.x, seg.y, r.position.y)
 	if vr.end.y < _world.y - 0.5 or not (_at_rest or bleed_moving):
@@ -271,13 +273,13 @@ func _paint_as_terrain(target: Object) -> void:
 		return
 	# Covers: terrain edges the joined mass would not draw, repainted as that terrain's body (+ dots).
 	for t in _terrain:
-		var tv := RectTerrain.bleed_rect(t, _world, _bleed)
+		var tv := RectTerrain.bleed_rect(t, _world, _bleed, _world_top)
 		var x0 := maxf(t.position.x, vr.position.x)
 		var x1 := minf(t.end.x, vr.end.x)
 		if x1 - x0 < 0.5:
 			continue
 		var y := t.position.y
-		if y > 0.5 and vr.position.y < y - 0.5 and vr.end.y >= y - 0.5:
+		if y > _world_top + 0.5 and vr.position.y < y - 0.5 and vr.end.y >= y - 0.5:
 			_cover(ci, Rect2(x0, y, x1 - x0, SunsetMint.SURFACE_H + SunsetMint.NOTCH).intersection(tv), t, vr, r)
 		var yb := t.end.y
 		if yb < _world.y - 0.5 and vr.position.y <= yb + 0.5 and vr.end.y > yb + 0.5:
@@ -295,7 +297,7 @@ func _cover(ci: Object, band: Rect2, t: Rect2, vr: Rect2, r: Rect2) -> void:
 	for part: Array in [[band.position.y, y0, t], [y0, y1, r], [y1, band.end.y, t]]:
 		var area := Rect2(band.position.x, part[0], band.size.x, part[1] - part[0])
 		if area.has_area():
-			for d in SunsetMint.dot_rects(area, RectTerrain.body_min_y(part[2])):
+			for d in SunsetMint.dot_rects(area, RectTerrain.body_min_y(part[2], _world_top)):
 				ci.draw_rect(d[0], d[1])
 
 

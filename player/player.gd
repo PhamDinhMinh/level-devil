@@ -173,6 +173,18 @@ var _hop_left := 0.0            ## pt still to rise (0 = not hopping).
 var _hop_y := INF               ## Where the hop left Nib last frame: anything else has moved him, so the hop ends.
 var _bump_f := 0                ## Frames of the bump left.
 var _auto_dir := 0
+## Batch 06 thrust (ControlRule.thrust; reference L28, docs/research/batch06_l28_measured.md "Movement of the level"): the Jump button is a
+## jet pack. Off by default, so P-S2 and every other level are unchanged. While on there is no jump at all:
+##   Jump held      thrust_accel (pt/s²) upwards, from the floor too, up to thrust_rise (pt/s); a ceiling stops him and he slides along it;
+##   Jump released  the rule's own gravity and fall cap (phys_gravity, phys_max_fall);
+##   thrust_glide   seconds a full run needs to stop once Left / Right is let go in the AIR (on the floor he stops as always).
+## rule_slow (ControlRule.fire_slow, L28 S4 button 3): every speed and acceleration of Nib × this, 1 = off.
+var thrust_accel := 0.0
+var thrust_rise := 0.0
+var thrust_glide := 0.0
+var thrusting := false          ## Jump pushes him up in this frame.
+var rule_slow := 1.0
+var _puffs: ThrustPuffs
 ## Phase 4.3 Stage.kill_top_y (open top): Nib dies (cause fall) once his whole body is above this y. -INF = off.
 var kill_top_y := -INF
 ## Batch 03 gravity-flip mode (ControlRule.gravity_flip; reference L13, docs/research/batch03_l13_measured.md §B).
@@ -361,7 +373,7 @@ func _physics_process(delta: float) -> void:
 		axis = 0.0
 	else:
 		# Horizontal: accelerate toward target, decelerate faster (spec accel 0.06 s / decel 0.04 s).
-		var run := (rule_run_speed if rule_run_speed > 0.0 else tuning.run_speed) * form_run * (rule_bump_run if head_bumped else 1.0)
+		var run := (rule_run_speed if rule_run_speed > 0.0 else tuning.run_speed) * form_run * rule_slow * (rule_bump_run if head_bumped else 1.0)
 		var target := axis * run
 		if flight and flight_ground_start and flight_dir == 0:
 			if absf(axis) > 0.01 and is_on_floor():
@@ -385,6 +397,8 @@ func _physics_process(delta: float) -> void:
 			velocity.x = target
 		else:
 			var stop_time := rule_stop_time if rule_stop_time > 0.0 else tuning.decel_time
+			if thrust_accel > 0.0 and thrust_glide > 0.0 and not is_on_floor():
+				stop_time = thrust_glide
 			var rate := run / (tuning.accel_time if accelerating else stop_time)
 			velocity.x = move_toward(velocity.x, target, rate * delta)
 	# Coyote + buffer.
@@ -409,7 +423,14 @@ func _physics_process(delta: float) -> void:
 		jump_remapped.emit()
 	var grounded_ok := _coyote > 0.0 if tuning.coyote_frames < 0 else _air_frames <= tuning.coyote_frames
 	var press_ok := _buffer > 0.0 if tuning.buffer_frames < 0 else _press_age <= tuning.buffer_frames
-	if gravity_flip and press_ok:
+	thrusting = thrust_accel > 0.0 and input_enabled and jump_mode == JumpMode.NORMAL and Input.is_action_pressed("jump")
+	if thrust_accel > 0.0:
+		if jump_pressed and jump_mode == JumpMode.NORMAL:
+			last_jump_frame = Engine.get_physics_frames()      # a jump press for JUMP zones
+			if on_floor:
+				Audio.play("jump")
+				jumped.emit()
+	elif gravity_flip and press_ok:
 		var flip_ok := grounded_ok if flip_grace_frames < 0 else _air_frames <= flip_grace_frames
 		if flip_jump and grounded_ok:
 			_do_jump(_jump_v() * jump_scale * form_jump * grav_sign, true)
@@ -454,7 +475,12 @@ func _physics_process(delta: float) -> void:
 			g = flip_gravity
 		if flip_max_fall > 0.0:
 			fall_cap = flip_max_fall
-	if grav_sign > 0:
+	if thrust_accel > 0.0:
+		var a := (-thrust_accel if thrusting else g) * rule_slow
+		velocity.y = clampf(velocity.y + a * delta * 0.5, -thrust_rise * rule_slow, fall_cap * rule_slow)
+		move_and_slide()
+		velocity.y = clampf(velocity.y + a * delta * 0.5, -thrust_rise * rule_slow, fall_cap * rule_slow)
+	elif grav_sign > 0:
 		velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
 		move_and_slide()
 		velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
@@ -618,6 +644,27 @@ func set_physics_rule(run_speed := 0.0, gravity := 0.0, max_fall := 0.0, jump_ve
 ## tuning's own. The slide is run speed × this / 2.
 func set_stop_time(t: float) -> void:
 	rule_stop_time = t
+
+
+## ControlRule.thrust (see thrust_accel). accel 0 = off.
+func set_thrust(accel := 0.0, rise := 0.0, glide := 0.0) -> void:
+	thrust_accel = accel
+	thrust_rise = rise
+	thrust_glide = glide
+	thrusting = false
+	if accel > 0.0 and _puffs == null and is_inside_tree():
+		_puffs = ThrustPuffs.new()
+		_puffs.name = "ThrustPuffs"
+		_puffs.player = self
+		add_child(_puffs)
+
+
+## ControlRule.fire_slow: Nib moves at this share of every speed from now on, whatever speed he has.
+func set_slow(k := 1.0) -> void:
+	rule_slow = k
+	if k < 1.0:
+		var run := (rule_run_speed if rule_run_speed > 0.0 else tuning.run_speed) * k
+		velocity = velocity.clamp(Vector2(-run, -INF), Vector2(run, INF)) * Vector2(1.0, k)
 
 
 ## ControlRule phys_auto_run (see rule_auto_run). Switching it clears the kept direction.
@@ -1216,6 +1263,9 @@ func _begin_sequence() -> int:
 
 func _clear_motion() -> void:
 	velocity = Vector2.ZERO
+	thrusting = false
+	if _puffs:
+		_puffs.clear()
 	head_bumped = false
 	x_lock_frames = 0
 	facing = 1

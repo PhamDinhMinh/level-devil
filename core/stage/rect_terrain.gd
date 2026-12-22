@@ -8,6 +8,7 @@ extends Node2D
 @export var solids: Array[Rect2] = []
 @export var world_size := Vector2(840, 384)
 @export var bleed := 1200.0
+@export var world_top := 0.0          ## Batch 06: top of a room taller than the screen (Stage.room_top).
 ## Phase 4.3: false = no invisible side walls (Stage.open_sides; Nib dies leaving the room sideways).
 @export var side_walls := true
 
@@ -29,18 +30,18 @@ func _ready() -> void:
 	for x in ([-24.0, world_size.x] if side_walls else []):
 		var w := CollisionShape2D.new()
 		var ws := RectangleShape2D.new()
-		ws.size = Vector2(24, 2000)
+		ws.size = Vector2(24, 2000.0 - world_top)
 		w.shape = ws
-		w.position = Vector2(x + 12, world_size.y - 1000)
+		w.position = Vector2(x + 12, world_size.y - (2000.0 - world_top) / 2.0)
 		body.add_child(w)
 
 
 func visual_rect(r: Rect2) -> Rect2:
-	return bleed_rect(r, world_size, bleed)
+	return bleed_rect(r, world_size, bleed, world_top)
 
 
 ## Edge bleed of one solid (static: trap pieces drawn as terrain use the same rule, BlockVisual).
-static func bleed_rect(r: Rect2, world: Vector2, amount: float) -> Rect2:
+static func bleed_rect(r: Rect2, world: Vector2, amount: float, top := 0.0) -> Rect2:
 	var v := r
 	if is_equal_approx(r.position.x, 0.0):
 		v.position.x -= amount
@@ -49,7 +50,7 @@ static func bleed_rect(r: Rect2, world: Vector2, amount: float) -> Rect2:
 		v.size.x += amount
 	if r.end.y >= world.y - 0.5:
 		v.size.y += amount
-	if r.position.y <= 0.5:
+	if r.position.y <= top + 0.5:
 		# Hangs from the top of the world (ceiling slab): extend upward so its grass top stays
 		# off-screen on tall screens instead of showing a grass line along the top edge.
 		v.position.y -= amount
@@ -77,10 +78,10 @@ func paint_sunset(ci: Object) -> void:
 	for r in solids:
 		vis.append(visual_rect(r))
 	for i in solids.size():
-		SunsetMint.draw_body(ci, vis[i], body_min_y(solids[i]))
+		SunsetMint.draw_body(ci, vis[i], body_min_y(solids[i], world_top))
 	for i in solids.size():
 		var r := solids[i]
-		if r.position.y > 0.5:
+		if r.position.y > world_top + 0.5:
 			for seg in exposed(vis, i, true):
 				SunsetMint.draw_top(ci, seg.x, seg.y, r.position.y)
 		if r.end.y < world_size.y - 0.5:
@@ -89,8 +90,8 @@ func paint_sunset(ci: Object) -> void:
 
 
 ## First y where a solid's body may show pixel dots (none just under a walkable top).
-static func body_min_y(r: Rect2) -> float:
-	return r.position.y + SunsetMint.TOP_CLEAR if r.position.y > 0.5 else -INF
+static func body_min_y(r: Rect2, top := 0.0) -> float:
+	return r.position.y + SunsetMint.TOP_CLEAR if r.position.y > top + 0.5 else -INF
 
 
 ## x-intervals (Vector2(x0, x1)) of rect i's top (or bottom) edge that no other rect touches.

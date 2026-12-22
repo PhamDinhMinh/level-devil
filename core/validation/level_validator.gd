@@ -33,6 +33,7 @@ var tuning: PlayerTuning = preload("res://player/player_tuning.tres")
 var worlds: Array[WorldDef] = []
 var levels_checked := 0
 var _hud_flipped := false     ## The stage being checked is shown upside down (Stage.view_flipped): so is its HUD, seen from the room.
+var _scrolling: Stage         ## The stage being checked is taller than the screen: its HUD is seen from where the camera stands.
 var _ref_hud := false         ## The stage being checked uses the reference-room HUD.
 var stages_checked := 0
 var _stage_ids := {}          ## id → "lNNN"
@@ -180,6 +181,7 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 	var tn := stage_tuning(st)
 	_ref_hud = st.view_rect.has_area()
 	_hud_flipped = st.view_flipped
+	_scrolling = st if st.scrolls() else null
 	# Spawn
 	var sp := st.spawn_point
 	if not world.has_point(sp - Vector2(0, 1)):
@@ -227,7 +229,9 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 			_add(n, sid, "CEILING_REACH", INFO if n <= REPORT_ONLY_MAX else WARNING,
 					"with ceilings no jump path reaches exit %s (head bonk; dynamic pieces ignored) → bot / Design Gate check" % e)
 	if sp.distance_to(g.exits[0] if g.exits.size() > 0 else sp + Vector2(999, 0)) < 48.0:
-		_add(n, sid, "EXIT_TOO_CLOSE", WARNING, "exit within 2 tiles of spawn")
+		# Batch 06 (reference L28 S3, S4): a door that only comes to the start at the end of the stage is meant to
+		var comes := g.traps.any(func(t: TrapBase) -> bool: return t is MovingExit and sp.distance_to((t as MovingExit).anchors[0]) >= 48.0)
+		_add(n, sid, "EXIT_TOO_CLOSE", INFO if comes else WARNING, "exit within 2 tiles of spawn%s" % (" (a moving door ends there)" if comes else ""))
 	# Bounds
 	for r in g.solids:
 		if not r.intersects(world):
@@ -248,6 +252,8 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 
 
 func _under_hud(r: Rect2, embers := false) -> bool:
+	if _scrolling:
+		r.position.y -= _scrolling.view_at(r.end.y).position.y
 	if _hud_flipped:
 		r.position.y = Stage.ROOM.y - r.end.y
 	if _ref_hud:

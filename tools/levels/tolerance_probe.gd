@@ -12,7 +12,7 @@ extends Node
 ##            `wait` after it absorbs the shift): a single sloppy press inside a rhythm (flaps, flips), the honest
 ##            measure for open-loop tap routes, where an uncompensated `late` drags every later tap with it.
 ##            Only where a `wait` follows the action before the next action.
-## Actions: jump, hop, dir, press, aim, to. A run "holds" when it still clears with 0 deaths.
+## Actions: jump, hop, dir, press, aim, to, and with the jet pack fly, alt, hover (late = Jump let go for k frames in the air). A run "holds" when it still clears with 0 deaths.
 ##   godot --headless --path . res://tools/levels/tolerance_probe.tscn --fixed-fps 60 -- --level=11 \
 ##     [--stages=1-5] [--out=$PWD/tests/output/tolerance/l011.json]
 ## Output: per stage, per action, the result of every perturbation, plus a summary (share of actions that hold).
@@ -22,7 +22,7 @@ extends Node
 const LATE := [2, 5, 6, 12, 18]
 const EARLY := [2, 5]
 const SHIFT := [-5, -2, 2, 5, 6, 12, 18]
-const ACTIONS := ["jump", "hop", "dir", "press", "aim", "to"]
+const ACTIONS := ["jump", "hop", "dir", "press", "aim", "to", "fly", "alt", "hover"]
 
 var args := {}
 

@@ -68,6 +68,10 @@ extends TrapBase
 ##   auto_stop_with     a trap that ends the jumping (height 0) when it triggers (S3's sixth button)
 ##   auto_grow_with / auto_grow   when that trap triggers, the height follows the curve [Vector2(seconds after it, height)]
 ##                      (straight lines between the points, the last height stays): S3's bounce that comes back
+##   thrust             Batch 06 (reference L28, docs/research/batch06_l28_measured.md): Jump is a jet pack (Player.thrust_accel): held, it
+##                      pushes Nib up at this many pt/s², up to thrust_rise pt/s; there is no jump. phys_gravity / phys_max_fall are the
+##                      way down, thrust_glide the seconds he glides on in the air once Left / Right is let go. 0 = off, the default.
+##   fire_slow          > 0: on fire Nib moves at this share of every speed until the life ends (L28 S4, the third button). 0 = off.
 ##   beat_with          Batch 06 (reference L27, docs/research/batch06_l27_measured.md): a Beat whose ticks change the rule, on the
 ##                      ground and in the air, for a held button too (it does not have to be pressed again)
 ##   beat_reverse       every tick swaps Left and Right (S5); a life starts with them the right way round
@@ -147,6 +151,11 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var fire_run_scale := 0.0     ## Phase 4.4 (reference L16 S5): × the run speed Nib has now, on fire (0 = off).
 @export var fire_gravity := 0.0
 @export var fire_max_fall := 0.0
+@export var thrust := 0.0
+@export var thrust_rise := 300.0
+@export var thrust_glide := 0.0
+@export var fire_slow := 0.0
+@export var fire_shake := 0.0          ## Room shake (pt, 0.45 s) with the fire (L28 S4). 0 = none.
 @export var beat_with: NodePath
 @export var beat_reverse := false
 @export var beat_speeds: Array[float] = []
@@ -223,6 +232,10 @@ func _apply_base() -> void:
 	if phys_auto_run or _player_ref.rule_auto_run:
 		_player_ref.set_auto_run(phys_auto_run)
 	_player_ref.rule_bump_run = bump_run_scale
+	if thrust > 0.0 or _player_ref.thrust_accel > 0.0:
+		_player_ref.set_thrust(thrust, thrust_rise, thrust_glide)
+	if _player_ref.rule_slow != 1.0:
+		_player_ref.set_slow(1.0)
 	if cell_hop or _player_ref.cell_hop:
 		_player_ref.set_cell_hop(cell_hop)
 	if auto_jump > 0.0 or _player_ref.auto_period > 0.0:
@@ -320,7 +333,7 @@ func dynamic_reach() -> bool:
 
 
 func _changes_physics() -> bool:
-	return not beat_speeds.is_empty() or cell_hop or auto_jump > 0.0 or phys_auto_run or phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
+	return thrust > 0.0 or fire_slow > 0.0 or not beat_speeds.is_empty() or cell_hop or auto_jump > 0.0 or phys_auto_run or phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
 		or fire_run_speed > 0.0 or fire_run_scale > 0.0 or fire_gravity > 0.0 or fire_max_fall > 0.0
 
 
@@ -397,6 +410,10 @@ func _on_trigger(_player: Player) -> void:
 		_set_flight(fire_flight == 1)
 	if fire_gravity_flip >= 0:
 		_set_gravity_flip(fire_gravity_flip == 1)
+	if fire_slow > 0.0:
+		_player_ref.set_slow(fire_slow)
+	if fire_shake > 0.0 and _stage_ref:
+		_stage_ref.shake(fire_shake, 0.45)
 	if fire_run_scale > 0.0:
 		var pl := _player_ref
 		var now := pl.rule_run_speed if pl.rule_run_speed > 0.0 else pl.tuning.run_speed

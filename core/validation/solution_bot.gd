@@ -17,6 +17,10 @@ extends RefCounted
 ##                 they can see (007·5 shifting row), so a script survives a different take-off
 ##   stay X N      keep near X for N frames: walk back to it whenever more than AIM_SLOP pt off (a player holding
 ##                 his place on a piece that turns under him, 020·3); then the direction is let go
+##   fly X Y       Batch 06 (reference L28, thrust rule): hold toward X until the feet cross X (the direction stays held after), the
+##                 Jump button held or let go so that his feet come to height Y and stay there
+##   alt Y         the same height rule until his feet reach Y; Left / Right stay as they are
+##   hover X Y N   hang in the air near (X, Y) for N frames, letting go of Left / Right early enough to glide onto X
 ##   tick [N]      wait for the stage's Beat (Batch 06, reference L27): until its N-th tick of this life, or the next one; the
 ##                 held direction stays. A player hears the rhythm too, so a script does not count frames from the start
 ##   clear [M]     wait until the stage reports cleared (max M frames, default 300)
@@ -73,6 +77,15 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 			"dir", "press":
 				if c.args.size() != 1 or not c.args[0] in ["r", "l", "0"]:
 					errors.append("'%s' needs r, l or 0" % c.op)
+			"alt":
+				if c.args.size() != 1 or not String(c.args[0]).is_valid_float():
+					errors.append("'alt' needs a height")
+			"fly":
+				if c.args.size() != 2 or not String(c.args[0]).is_valid_float() or not String(c.args[1]).is_valid_float():
+					errors.append("'fly' needs a place and a height")
+			"hover":
+				if c.args.size() != 3 or not String(c.args[0]).is_valid_float() or not String(c.args[1]).is_valid_float() or not String(c.args[2]).is_valid_int():
+					errors.append("'hover' needs a place, a height and a frame count")
 			"hop", "grounded", "clear", "tick":
 				if c.args.size() > 1 or (c.args.size() == 1 and not String(c.args[0]).is_valid_int()):
 					errors.append("'%s' takes an optional frame count" % c.op)
@@ -125,7 +138,47 @@ func _wait_until(cond: Callable, max_frames: int) -> bool:
 func release_all() -> void:
 	_dir = 0
 	_raw = false
+	_up = false
+	_up_frames = THUMB
 	_set_buttons(0)
+	_press_jump(false)
+
+
+## The thrust rule (Player.thrust_accel): Jump is held while Nib would come to rest below height y. A thumb is not a machine: once it
+## has changed, it stays for THUMB frames at least, and the height is only good to FLY_SLOP pt.
+const FLY_SLOP := 5.0
+const THUMB := 4
+var _up := false
+var _up_frames := THUMB
+
+func _hold_height(y: float) -> void:
+	var p := stage.player
+	var vy := p.velocity.y
+	var rest := p.global_position.y + vy * absf(vy) / (2.0 * maxf(1.0, p.thrust_accel * p.rule_slow))
+	var want := rest > y + (-FLY_SLOP if _up else FLY_SLOP)
+	_up_frames += 1
+	if want != _up and _up_frames >= THUMB:
+		_up = want
+		_up_frames = 0
+	_press_jump(_up)
+
+
+## Which way to hold so that Nib glides to rest at x (0 = let go).
+func _glide_dir(x: float) -> int:
+	var p := stage.player
+	var run := (p.rule_run_speed if p.rule_run_speed > 0.0 else p.tuning.run_speed) * p.rule_slow
+	var vx := p.velocity.x
+	var rest := p.global_position.x + vx * absf(vx) / run * p.thrust_glide / 2.0
+	var off := x - p.global_position.x
+	if absf(off) <= AIM_SLOP:
+		return 0
+	var to := 1 if off > 0.0 else -1
+	return 0 if vx * to > 0.0 and (rest - x) * to >= 0.0 else to      # let go in time; a glide a little too far is no reason to turn
+
+
+func _let_go() -> void:
+	_up = false
+	_up_frames = THUMB
 	_press_jump(false)
 
 
@@ -158,6 +211,8 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 	for i in cmds.size():
 		var c: Dictionary = cmds[i]
 		var ok := true
+		if _up and not c.op in ["fly", "alt", "hover", "dir"]:
+			_let_go()          # only the flying commands keep Jump held between them
 		match c.op:
 			"to":
 				var x := float(c.args[0]) + float(offsets.get(i, 0.0))
@@ -225,6 +280,34 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 						break
 					var off := sx - p.global_position.x
 					_dir = 0 if absf(off) <= AIM_SLOP else (1 if off > 0.0 else -1)
+					await _frame()
+				_dir = 0
+				ok = _alive() or cleared
+			"fly", "alt":
+				var fy := float(c.args[-1])
+				_raw = false
+				var end := func() -> bool: return absf(p.global_position.y - fy) <= FLY_SLOP
+				if c.op == "fly":
+					var fx := float(c.args[0]) + float(offsets.get(i, 0.0))
+					_dir = 1 if fx > p.global_position.x else -1
+					var fd := _dir
+					end = func() -> bool: return (p.global_position.x - fx) * fd >= 0.0
+				ok = false
+				for k in MAX_TO_FRAMES:
+					if cleared or end.call():
+						ok = true
+						break
+					if not _alive():
+						break
+					_hold_height(fy)
+					await _frame()
+			"hover":
+				_raw = false
+				for k in int(c.args[2]):
+					if cleared or not _alive():
+						break
+					_dir = _glide_dir(float(c.args[0]))
+					_hold_height(float(c.args[1]))
 					await _frame()
 				_dir = 0
 				ok = _alive() or cleared

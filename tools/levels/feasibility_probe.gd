@@ -125,7 +125,7 @@ static func _skill_steps(tail: PackedStringArray) -> PackedStringArray:
 	var out := PackedStringArray()
 	for l in tail:
 		var c := l.get_slice("#", 0).strip_edges()
-		if c.get_slice(" ", 0) in ["jump", "hop", "wait", "aim", "launched", "tick"]:
+		if c.get_slice(" ", 0) in ["jump", "hop", "wait", "aim", "launched", "tick", "fly", "alt", "hover"]:
 			out.append(c)
 	return out
 

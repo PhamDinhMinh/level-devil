@@ -32,6 +32,10 @@ extends Node2D
 ##                   other give "the first of the two wins": the door shaft Nib comes to first closes, the far one
 ##                   stays open.
 
+## Batch 06 (reference L28 S2: buttons and teeth on a column that grows down; S5: teeth on a slab that slides away), off by default:
+##   rides_on        a MovingBlock this trap sits on: the whole trap (picture, zones, teeth) is moved by the block's offset, so its own
+##                   numbers stay those of the block's BEFORE place. For pieces that do not carry or push Nib (solid = false).
+
 signal triggered(trap: TrapBase)
 signal state_changed(trap: TrapBase, new_state: State)
 signal was_reset(trap: TrapBase)
@@ -51,6 +55,7 @@ enum State { BEFORE, TRIGGERED, AFTER }
 @export var rearm_with: NodePath
 @export var rearm_signal := &"triggered"   ## Signal of rearm_with that re-arms (SpringTrap: "bounced").
 @export var cancel_with: NodePath          ## Batch 05: disarmed for the life once that trap triggers first.
+@export var rides_on: NodePath             ## Batch 06: moves with that MovingBlock (see above).
 @export var zone_require: TriggerZone.Require = TriggerZone.Require.ANY
 @export_range(-1, 1) var zone_dir := 0
 @export var zone_max_speed := -1.0     ## R3: copied onto zones (TriggerZone.max_speed).
@@ -83,6 +88,17 @@ func _ready() -> void:
 		add_child(_memory)
 	_apply_memory(false)
 	_connect_chain.call_deferred()   # siblings may not be ready yet
+	if not rides_on.is_empty():
+		_board.call_deferred()
+
+
+## rides_on: follow every move of the carrier (its tweens, its reset).
+func _board() -> void:
+	var b := get_node_or_null(rides_on)
+	if b == null or not b.has_signal(&"moved"):
+		return
+	var home := position
+	b.connect(&"moved", func(off: Vector2) -> void: position = home + off)
 
 
 ## Connected once (never in _restore), so resets cannot multiply chain connections.

@@ -380,7 +380,9 @@ def room_svg(card, i, dev):
     room, st = merged(card, i)
     g = []
     flipped = card.get("flipped")
-    g += background(floor_y(room.get("terrain", [])))
+    # a tall room: the hills go along with 4/5 of the camera's way (Stage.HILLS_FOLLOW), from the start screen's floor
+    g += background(floor_y(room.get("terrain", [])) if not any("view_top" in x for x in card["states"])
+                    else floor_y(merged(card, 0)[0].get("terrain", [])) - 0.2 * st.get("view_top", 0.0))
     if flipped:
         g.append('<g transform="matrix(1 0 0 -1 0 %g)">' % H)
     g += saws([s for s in room.get("saws", []) if s.get("b")])     # behind_terrain saws (half discs)

@@ -117,6 +117,46 @@ def room(s):
     }
 
 
+def framed(r, top):
+    """A room taller than the screen (Stage.room_top): the part the camera shows, moved into the 720 pt of a panel. Pieces outside are
+    dropped, long ones cut a little beyond the edges."""
+    if not top:
+        return r
+    out = dict(r)
+    lo, hi = -60.0, 780.0
+    for k in ("terrain", "blocks", "domes", "tiles"):
+        rows = []
+        for e in r[k]:
+            y0, y1 = e["y"] - top, e["y"] - top + e["h"]
+            if y1 <= lo or y0 >= hi:
+                continue
+            c0, c1 = (max(y0, lo), min(y1, hi)) if k == "terrain" and not e.get("q") else (y0, y1)
+            e = dict(e, y=c0, h=c1 - c0)
+            if "q" in e:
+                e["q"] = [[a, b - top] for a, b in e["q"]]
+            rows.append(e)
+        out[k] = rows
+    for k in ("spikes", "springs", "doors", "embers", "saws", "oneways"):
+        rows = []
+        for e in r[k]:
+            y = e["y"] - top
+            reach = e.get("r", 0) + (24 * e["n"] if e.get("d") in ("l", "r") else 48)
+            if y + reach <= lo or y - reach >= hi:
+                continue
+            e = dict(e, y=y)
+            if "bl" in e:
+                e["bl"] = [e["bl"][0], e["bl"][1] - top] + list(e["bl"][2:])
+            rows.append(e)
+        out[k] = rows
+    out["nib"] = dict(r["nib"], y=r["nib"]["y"] - top)
+    return out
+
+
+def framed_zone(z, top):
+    y0, y1 = max(z["y"] - top, 0.0), min(z["y"] - top + z["h"], 720.0)
+    return dict(z, y=y0, h=y1 - y0) if y1 - y0 > 0 else None
+
+
 def keyed(r):
     """Give every piece a key from its content, so views can be diffed against the Player view."""
     out = dict(r)
@@ -160,7 +200,7 @@ def route_path(route):
 
 def plain(ref):
     """A map text without its research id ("R16-1-1: "), for the stage line."""
-    ref = re.sub(r"^[RA]\d+-\d+-\d+( \([a-z]+\))?: ", "", ref)
+    ref = re.sub(r"^[RA]\d+-\d+-\d+(, -\d+)*( \([^)]*\))?: ", "", ref)
     return ref[0].lower() + ref[1:]
 
 
@@ -191,7 +231,8 @@ def build_sp(level, idx, st, snap, spec):
     dev_on = int(views.get("dev_on", 1))
     # the Player view is the base; the other views carry only what differs (R21.merge rm / add by key)
     kinds = ("terrain", "spikes", "blocks", "embers", "doors", "springs", "tiles", "domes", "saws", "oneways")
-    rooms = [keyed(room(s)) for s in picked]
+    tops = [s.get("view_top", 0.0) for s in picked]
+    rooms = [keyed(framed(room(s), y)) for s, y in zip(picked, tops)]
     base = {k: rooms[0][k] for k in kinds}
     base_keys = {e["k"] for k in kinds for e in base[k]}
     states = []
@@ -201,26 +242,38 @@ def build_sp(level, idx, st, snap, spec):
                        "rm": sorted(base_keys - keys),
                        "add": {k: [e for e in r[k] if e["k"] not in base_keys] for k in kinds if
                                any(e["k"] not in base_keys for e in r[k])}, "nib": r["nib"]})
+        if tops[i]:
+            states[-1]["view_top"] = tops[i]
+    on = min(max(dev_on, 0), 2)
+    dev_top = tops[on]
     zones = []
     for z in snap["zones"]:
+        z = framed_zone(z, dev_top) if any(tops) else z
+        if z is None:
+            continue
         zones.append({"x": z["x"], "y": z["y"], "w": max(z["w"], 4), "h": max(z["h"], 4), "t": tag(z["trap"], ids)})
     labels = []
     seen = set()
-    rest = picked[0]
+    rest = picked[on if any(tops) else 0]
     for rid, _ref, nodes, _st in st.get("map", []):
         for n in nodes:
             if n.startswith("@") or (rid, n) in seen:
                 continue
             a = anchor(rest, n)
+            if a and any(tops):
+                a = (a[0], a[1] - dev_top) if 0 <= a[1] - dev_top <= 720 else None
             if a and n not in [z["trap"] for z in snap["zones"]]:
                 labels.append({"x": a[0], "y": max(64, a[1] - 34), "t": "%s %s" % (rid, n)})
                 seen.add((rid, n))
             break
     sol = []
-    g = route_path(snap["route"])
+    route = snap["route"]
+    if any(tops):      # the part of the way that lies in the DEV panel's picture
+        route = [[x, y - dev_top] for x, y in route if 0 <= y - dev_top <= 720]
+    g = route_path(route)
     if g:
         sol.append({"g": g, "t": "solution (bot, %s)" % secs(snap["end_frame"]), "lx": snap["spawn"][0] - 20,
-                    "ly": max(64, snap["spawn"][1] - 110)})
+                    "ly": max(64, min(660, snap["spawn"][1] - dev_top - 110))})
     sd = st["def"]
     # the stage line: the R/A summary (as on the approved boards), else the teaching goal
     line = " · ".join("%s %s" % (m[0], plain(m[1])) for m in st.get("map", [])) or sd["goal"]
@@ -247,7 +300,7 @@ def build_sp(level, idx, st, snap, spec):
         "id": "%03d·%d" % (level, idx), "title": st.get("name", "Stage %d" % idx), "tier": "D%d" % sd["difficulty"],
         "line": line, "stage": idx,
         "base": base,
-        "states": states, "dev": {"on": min(max(dev_on, 0), 2), "zones": zones, "sol": sol, "labels": labels},
+        "states": states, "dev": {"on": on, "zones": zones, "sol": sol, "labels": labels},
         "notes": notes,
     }
     if st.get("props", {}).get("hud_solid_progress"):

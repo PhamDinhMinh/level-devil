@@ -280,6 +280,10 @@ Reference L21–L27 ([research/](research/)). Every option is off by default; Le
 | `beat_block` | A cell of floor that slides under its neighbour at one tick and back at the next; it does not carry Nib with `carry_x = false` | `beat`, `beat_to`, `beat_time`, `phase`, `from_with` | Reference L27 S3 |
 | `control_rule` (beat) | A tick changes the controls, at once, for a held button and in the air | `beat_with`, `beat_reverse` (Left / Right swap), `beat_speeds` and `beat_stops` (run speed and stopping time after odd / even ticks) | Reference L27 S2, S5 |
 | `saw_blade` step `by`, `teleporter.uses_max` | A move relative to where the saw is; a square that stops working after n uses | – | Reference L26 S3, S5 |
+| `control_rule` (thrust) | The jet pack of reference L28: Nib is pushed up while Jump is held and falls when it is let go; dark flakes under him show it | `thrust` (acceleration, 0 = off), `thrust_rise` (top speed), `thrust_glide` (sideways stop), `fire_slow` (share of his speed for the rest of the life), `fire_shake` | Measured: [batch06_l28_measured.md](research/batch06_l28_measured.md). Suite 38 |
+| any trap: `rides_on` | The whole trap, zone included, goes along with a `moving_block` (buttons and teeth on the column of 028·2) | `rides_on` = path of the block | The validator skips the zones of such traps: they move |
+| `moving_block` step `center` | A size change keeps the middle of the block | `center` | Reference L28 S2 |
+| `stage.room_top` | A room taller than the screen: it goes on above y = 0 up to `room_top` (negative); the camera follows Nib and stops at both ends | `room_top` (0 = one screen) | Reference L28 S5. Needs `view_rect` |
 
 Looks (no gameplay): `moving_block.cannon` ±1 = the cannon of reference L23, facing right / left (with `solid = false`); `hidden_platform.line_look` = drawn exactly like a real dashed one-way line (suite 35 compares the two).
 

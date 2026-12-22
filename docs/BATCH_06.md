@@ -1,7 +1,7 @@
-# Batch 06 · Levels 026–027 (World 02)
+# Batch 06 · Levels 026–028 (World 02)
 
 One file per batch (Phase 4.2.1). Sections between `generated` markers are written by
-`python3 tools/levels/batch_report.py 26-27 --doc docs/BATCH_06.md`: never edit them by hand. Edit the
+`python3 tools/levels/batch_report.py 26-28 --doc docs/BATCH_06.md`: never edit them by hand. Edit the
 spec (`tools/levels/batch*/lNNN.py`) or rerun the tests, then regenerate. `--check` fails when the
 doc no longer matches the spec and the latest runs.
 
@@ -9,8 +9,8 @@ Rules live in one place and are linked, not repeated: [CLAUDE.md](../CLAUDE.md) 
 [LEVEL_PRODUCTION_GUIDE.md](LEVEL_PRODUCTION_GUIDE.md) (Reference-first, VTC, gates),
 [templates/GATE_CHECKLISTS.md](templates/GATE_CHECKLISTS.md).
 
-**Scope: only the first two levels of the batch.** Reference L28–L30 has not been recorded or analysed, and Level 028 must not be
-started before the owner says so.
+**Scope now: Level 026 and 027 (G14 approved 2026-12-22) and Level 028 (draft, 2026-12-22).** Level 029 is released too, but its reference still has to
+be recorded. Level 030 is not started.
 
 **Depends on Batch 05** (`feat/world-02-batch-05`): its engine parts, the World 02 set-up and the QA tools. Merge order: Batch 04, 05, 06.
 
@@ -20,6 +20,7 @@ started before the owner says so.
 |---|---|---|---|---|---|---|---|
 | 026 | S1–S5 **owner**, recorded passively (2026-12-20) | 41 in 46 attempts | home Mac only | [batch06_l26_measured.md](research/batch06_l26_measured.md) | **draft, 5 / 5** | `Stage.view_flipped`, groups of teeth in `SpikeRunner`, small options | suites 18, 19, 21, 22, 27, 36 |
 | 027 | S1–S5 **owner**, recorded passively (2026-12-20) | 84 in 89 attempts | home Mac only | [batch06_l27_measured.md](research/batch06_l27_measured.md) | **draft, 5 / 5** | `Beat`, `BeatSpikes`, `BeatBlock`, `ControlRule.beat_*`; bot command `tick` | suites 18, 19, 21, 22, 27, 37 |
+| 028 | S1–S5 **owner**, recorded passively (2026-12-22) | see the measured notes | home Mac only | [batch06_l28_measured.md](research/batch06_l28_measured.md) | **draft, 5 / 5** | `ControlRule` thrust and slow, `Stage.room_top` (camera follows), `rides_on`, bot commands `fly` / `alt` / `hover` | suites 18, 19, 21, 22, 27, 38 |
 
 Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 
@@ -30,6 +31,7 @@ Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 |---|---|---|---|
 | 026 | Invert | reference L26 | Down is up. The rooms know every trick you know, the other way round. |
 | 027 | Rhythm | reference L27 | Something turns over 50 times a minute, and it never waits for him. |
+| 028 | Jet Pack | reference L28 | He can fly now. Everything else has been waiting for that. |
 
 | Stage | Name | Tier | Par (s) | Deaths exp. | Bot clear (s) | Narrowest window (f) | R | A | Wrong routes |
 |---|---|---|---|---|---|---|---|---|---|
@@ -43,6 +45,11 @@ Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 | 027·3 | Every Other Floor | D5 | 30.0 | 5–14 | 17.03 | 8 | 5 | 2 | 7 |
 | 027·4 | Pits and Pillars | D6 | 32.0 | 7–18 | 23.22 | 8 | 5 | 2 | 6 |
 | 027·5 | Left Is Right | D7 | 14.0 | 10–30 | 8.58 | 16 | 5 | 2 | 6 |
+| 028·1 | Five Buttons | D5 | 26.0 | 4–12 | 24.60 | – | 5 | 2 | 5 |
+| 028·2 | The Column | D6 | 18.0 | 6–20 | 15.25 | – | 8 | 2 | 6 |
+| 028·3 | There and Back | D6 | 24.0 | 5–16 | 21.58 | – | 4 | 2 | 7 |
+| 028·4 | One Too Many | D6 | 24.0 | 5–18 | 19.52 | – | 5 | 2 | 5 |
+| 028·5 | The Shaft | D7 | 60.0 | 10–40 | 47.22 | – | 10 | 2 | 7 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
@@ -196,6 +203,83 @@ Why harder: The reference let him stand on the first four blocks for as long as 
 | R5 | R27-5-7, -8, -9, -10: his landing on the fifth block starts thirteen bombs that sweep the way from left to right | Bombs | RETAINED |
 | A1 | A27-5-1: the third block goes down 2.5 s after he has landed on it: two ticks to understand, not more | Third | ADDED |
 | A2 | A27-5-2: the door steps aside, toward the deadly edge, when he lands on the last block | Door | ADDED |
+
+#### 028·1 · Five Buttons
+
+Why harder: In the reference the ceiling is safe all the way back and the place behind the door is where its owner landed; ours has teeth in both.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R28-1-1, -2: one button at a time, always in the same order; a touch in passing presses it | Jet, B1, B2, B3, B5 | RETAINED |
+| R2 | R28-1-3, -4: the fourth is a fake: it turns into teeth when he comes near, at any height, and they stay | Fake, FakeTeeth | RETAINED |
+| R3 | R28-1-5: the fifth comes by itself about a second after the fake has turned | B5 | RETAINED |
+| R4 | R28-1-6, -7: the door slides in from the edge of the screen and takes him from the ledge, not from above | Door | RETAINED |
+| R5 | R28-1-8: no floor between the ledges; a death starts everything again | @terrain | RETAINED |
+| A1 | A28-1-1: the ceiling, a good friend so far, grows teeth in front of him on the way back from the last button | WayBack | ADDED |
+| A2 | A28-1-2: whoever flies over the door and comes down behind it finds teeth there | BehindDoor | ADDED |
+
+#### 028·2 · The Column
+
+Why harder: In the reference every side of the column is safe and he may lean on it while he waits; ours takes its end after the second button and its side after the fourth.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R28-2-1, -2: nothing runs until his first move; then the block under him shrinks away and the column starts down | Jet, First, StartBlock | RETAINED |
+| R2 | R28-2-3, -4: the column comes down at a steady 30 pt/s and closes the room but for a crack; its sides are harmless walls | Column | RETAINED |
+| R3 | R28-2-5, -6: five buttons ride on it, one after the other, left and right in turn | B1, B2, B3, B4 | RETAINED |
+| R4 | R28-2-7: every button opens one of the five bars in front of the door | Bar1, Bar2, Bar3, Bar4, Bar5 | RETAINED |
+| R5 | R28-2-8: the last button comes out on the far side, waits a second and a half and comes out on his side instead | B5Left, B5 | RETAINED |
+| R6 | R28-2-9: teeth come up on the whole roof of the door's box as soon as he lands on it | RoofTeeth | RETAINED |
+| R7 | R28-2-10, -11: the open top kills, and so does the floor | @stage.kill_top_y, @terrain | RETAINED |
+| R8 | R28-2-12: every life starts from nothing | @terrain | RETAINED |
+| A1 | A28-2-1: with the second button the column's end grows teeth: the last two crossings have to go deeper | EndTeeth | ADDED |
+| A2 | A28-2-2: with the fourth button its right side grows teeth too, right where he would lean and wait for the fifth | SideTeeth | ADDED |
+
+#### 028·3 · There and Back
+
+Why harder: The reference let him slide along the ceiling and round the last corner without looking; ours has teeth on both once the saw is out.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R28-3-1, -2: once he comes down on the far side, the door slides into the stem and out on the other side, where he started | Jet, Door | RETAINED |
+| R2 | R28-3-3, -4, -5, -6: a second later a saw comes out of the stem, grows until it fills every passage and goes round the block after him | Saw | RETAINED |
+| R3 | R28-3-7: the open edges kill | @stage.open_sides | RETAINED |
+| R4 | R28-3-8: nothing is kept from one life to the next | @terrain | RETAINED |
+| A1 | A28-3-1: on the way back the ceiling has teeth: no more sliding along it | Roof | ADDED |
+| A2 | A28-3-2: the last corner has them under the slab, for whoever cuts it short | Under | ADDED |
+
+#### 028·4 · One Too Many
+
+Why harder: The reference let him stand on the right block until the shell was near and fly straight home; ours gives him less than a second there and a step in the way.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R28-4-1, -2: the buttons come one after another, but the fourth does not wait for the third | Jet, B1, B2, B4, B5 | RETAINED |
+| R2 | R28-4-3: the third button makes him crawl at an eighth of his speed for the rest of the life | B3, Slow | RETAINED |
+| R3 | R28-4-4, -5, -6, -7: a gun comes up where he started and fires one shell that flies straight at him, through everything, for ever | Gun, Shell | RETAINED |
+| R4 | R28-4-8, -9: the door comes in at the far end, where he started, behind the shell | Door | RETAINED |
+| R5 | nothing under the row but the fall | @terrain | RETAINED |
+| A1 | A28-4-1: the block on the right, the place to stand and wait for the shell, has teeth after 0.9 s | Rest | ADDED |
+| A2 | A28-4-2: on the way home the first block steps up into his way | Block1 | ADDED |
+
+#### 028·5 · The Shaft
+
+Why harder: The reference's walls are bare: hugging them is the safe way past every saw, and its owner rested there for five seconds. Ours has spikes there and wants him in the gap.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| R1 | R28-5-1: teeth rise on the whole slab behind him as he comes out of the hole, or under him if he lands | Jet, OnSlab, SlabTeethL, SlabTeethR | RETAINED |
+| R2 | R28-5-2: a row of saws that never moves: the way past is along the walls | Low1, Low2, Low3, Low4, Low5, Low6, Low7, Low8, Low9 | RETAINED |
+| R3 | R28-5-3: the row above is open in the middle; once he flies there it closes and opens at the walls instead | Middle, HighL1, HighL2, HighL3, HighL4, HighR1, HighR2, HighR3, HighR4 | RETAINED |
+| R4 | R28-5-4: the first button opens two slabs with teeth at opposite ends | B1, SlabBEnd, SlabCEnd, TeethBEnd, TeethCEnd | RETAINED |
+| R5 | R28-5-5, -6: a second and a half later three barrels come out of the wall and fire over his head | Gun1a, Gun1b, Gun1c, Volley1 | RETAINED |
+| R6 | R28-5-7, -8: in the corridor two barrels fill the whole height: the only way out is back | Inside, Gun2a, Gun2b, Volley2 | RETAINED |
+| R7 | R28-5-9: the second button opens a hole in a ceiling that showed none | B2, Lid | RETAINED |
+| R8 | R28-5-10: a saw grows out of the button's block and follows him up the chimney | Below | RETAINED |
+| R9 | R28-5-11: the third ledge of the chimney changes sides in front of him | Ledge | RETAINED |
+| R10 | R28-5-12, -13: saws, teeth and the open bottom kill; no place on the way is kept | @terrain | RETAINED |
+| A1 | A28-5-1 (owner, 2026-12-22): spikes on the side walls beside both rows of saws: the way past is there, but not along the wall | WallLow1, WallLow2, WallHigh1, WallHigh2 | ADDED |
+| A2 | A28-5-2: between the two rows the walls grow teeth 0.9 s after he has come to them to rest | RestL, RestR | ADDED |
 <!-- generated:end mapping -->
 
 ## Solutions and wrong routes
@@ -340,16 +424,89 @@ Solution: `to 176 · jump 2 · to 270 · dir 0 · grounded · tick 1 · wait 4 �
 | rest on the third block | Third |
 | rest on the fifth block | Bombs |
 | the right button one tick too late | Door |
+
+#### 028·1 · Five Buttons
+
+Solution: `fly 960 146 · fly 230 330 · fly 172 540 · hover 160 522 30 · fly 1060 330 · fly 1122 540 · hover 1130 522 30 · fly 470 260 · fly 330 146 · fly 430 260 · fly 1090 330 · fly 1160 396 · dir 0 · grounded · to 1176 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| walk off the ledge | – |
+| slide along the ceiling into the fourth button | FakeTeeth |
+| slide back along the ceiling | WayBack |
+| come down behind the door | BehindDoor |
+| leave by the side | – |
+
+#### 028·2 · The Column
+
+Solution: `dir r · fly 400 200 · fly 588 190 · hover 596 165 20 · fly 648 330 · fly 716 300 · hover 706 150 60 · fly 648 400 · hover 590 380 10 · hover 594 210 70 · fly 648 470 · hover 716 400 20 · hover 698 276 30 · hover 752 270 95 · hover 698 300 50 · fly 1010 226 · fly 1130 226 · dir r · grounded · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| hold Right | StartBlock |
+| hold on to Jump | – |
+| wait for the column | Column |
+| slide under the column's end | EndTeeth |
+| lean on the column and wait | SideTeeth |
+| land on the box | RoofTeeth |
+
+#### 028·3 · There and Back
+
+Solution: `fly 520 560 · fly 150 560 · hover 110 500 10 · hover 96 150 80 · fly 1130 160 · hover 1190 180 10 · hover 1200 460 60 · hover 1200 160 70 · fly 200 150 · hover 96 160 20 · hover 96 520 80 · fly 540 530 · dir 0 · grounded · to 552 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| walk off the ledge | – |
+| fly out on the right | – |
+| go on to the old door | Door, Saw |
+| wait on the far side | Saw |
+| slide back along the ceiling | Roof |
+| cut the last corner | Under |
+| take his time over the slab | Saw |
+
+#### 028·4 · One Too Many
+
+Solution: `fly 230 190 · hover 264 268 45 · fly 380 180 · fly 510 180 · hover 508 330 55 · hover 516 460 25 · fly 780 470 · hover 840 420 20 · hover 840 380 40 · fly 960 450 · hover 1096 430 30 · hover 1084 330 40 · hover 1150 480 185 · hover 1160 120 75 · fly 560 110 · fly 330 110 · fly 200 130 · hover 150 200 30 · fly 90 250 · dir 0 · grounded · to 72 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| walk off the block | – |
+| press the third button too | Slow, Shell |
+| wait for the shell on the right block | Rest |
+| fly home into the shell | Shell |
+| stay where he is | Shell |
+
+#### 028·5 · The Shaft
+
+Solution: `dir r · fly 100 520 · fly 610 480 · hover 648 470 30 · hover 648 200 65 · fly 1090 250 · hover 1158 240 40 · hover 1158 -100 90 · fly 930 -100 · fly 1090 -110 · hover 1150 -110 40 · hover 1150 -430 85 · fly 740 -600 · hover 648 -590 50 · hover 648 -548 40 · fly 720 -570 · fly 800 -420 · hover 830 -400 190 · fly 1160 -430 · hover 1200 -430 20 · hover 1200 -780 85 · fly 1040 -780 · fly 1160 -780 · hover 1200 -760 15 · hover 1200 -560 170 · hover 1200 -780 65 · fly 150 -780 · hover 96 -780 20 · hover 96 -990 60 · fly 560 -1140 · hover 648 -1130 40 · hover 648 -1076 40 · fly 690 -1130 · hover 696 -1160 15 · hover 696 -1420 65 · fly 612 -1430 · hover 600 -1430 10 · hover 600 -1562 40 · fly 650 -1562 · fly 612 -1562 · hover 600 -1562 10 · hover 600 -1850 75 · fly 545 -1850 · dir l · grounded · to 528 · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| fly past the hole and let go | – |
+| land on the slab | SlabTeethL |
+| pass the saws along the wall | – |
+| rest at the wall between the rows | RestR |
+| up through the middle | Middle |
+| into the corridor and on | Volley2 |
+| rest in the chimney | Below |
 <!-- generated:end routes -->
 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-22T14:20:20 · Godot 4.7.2-stable (official) · 609 tests · 20310 checks · 0 failed · 1 skipped · 117.1 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-22T15:19:48 · Godot 4.7.2-stable (official) · 620 tests · 20883 checks · 0 failed · 1 skipped · 129.2 s · scope batch
 
 Device replay (state-based, `qa_app.py play`): 10/10 stages cleared first try, 0 time stretch, avg FPS 58.9–59.7 (device_play_21-27.json)
 
-Validator: 0 errors · 0 warnings · 0 info (report-only)
+Validator: 0 errors · 0 warnings · 5 info (report-only)
+
+| Stage | Code | Severity | Message |
+|---|---|---|---|
+| l028_s01 | EXIT_UNREACHABLE | info | no static jump path to exit (1176.0, 432.0); dynamic: bot-verified (Jet: suite 19 plays the solution) |
+| l028_s02 | EXIT_UNREACHABLE | info | no static jump path to exit (1224.0, 240.0); dynamic: bot-verified (Jet: suite 19 plays the solution) |
+| l028_s03 | EXIT_TOO_CLOSE | info | exit within 2 tiles of spawn (a moving door ends there) |
+| l028_s04 | EXIT_TOO_CLOSE | info | exit within 2 tiles of spawn (a moving door ends there) |
+| l028_s05 | EXIT_UNREACHABLE | info | no static jump path to exit (528.0, -1824.0); dynamic: bot-verified (Jet, Volley1, Volley2: suite 19 plays the solution) |
 <!-- generated:end evidence -->
 
 ## Feasibility probes (report only)
@@ -369,12 +526,18 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 | 027·3 | 16 | 8 / 8 / 0 | 10 / 6 / 0 | – |
 | 027·4 | 21 | 10 / 11 / 0 | 19 / 2 / 0 | – |
 | 027·5 | 14 | 13 / 1 / 0 | 14 / 0 / 0 | – |
+| 028·1 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
+| 028·2 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
+| 028·3 | 1 | 1 / 0 / 0 | 0 / 1 / 0 | – |
+| 028·4 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
+| 028·5 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
 <!-- generated:end feasibility -->
 
 ## Decisions (hand-written)
 
 - 2026-12-21: owner: finish the design and the code of Level 021–027 without asking after every step; do not start Level 028; do not
   approve G14 for the owner; do not merge to `main`.
+- 2026-12-22: owner: Level 028 and 029 released; for 028·5 spikes close to the side walls may be added (built as A1); build 028 now, record 029 later.
 - Design Gate report with the choices to review: [BATCH_06_DESIGN_GATE_REPORT.md](BATCH_06_DESIGN_GATE_REPORT.md).
 
 ## Handoff (hand-written)

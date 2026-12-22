@@ -1,0 +1,1096 @@
+{
+ "level": 28,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l028_s01",
+   "solution": [
+    "fly 960 146",
+    "fly 230 330",
+    "fly 172 540",
+    "hover 160 522 30",
+    "fly 1060 330",
+    "fly 1122 540",
+    "hover 1130 522 30",
+    "fly 470 260",
+    "fly 330 146",
+    "fly 430 260",
+    "fly 1090 330",
+    "fly 1160 396",
+    "dir 0",
+    "grounded",
+    "to 1176",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk off the ledge",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "slide along the ceiling into the fourth button",
+     "route": [
+      "fly 960 146",
+      "fly 230 330",
+      "fly 172 540",
+      "hover 160 522 30",
+      "fly 1060 330",
+      "fly 1122 540",
+      "hover 1130 522 30",
+      "fly 900 140",
+      "fly 300 130",
+      "wait 120"
+     ],
+     "fires": [
+      "FakeTeeth"
+     ]
+    },
+    {
+     "label": "slide back along the ceiling",
+     "route": [
+      "fly 960 146",
+      "fly 230 330",
+      "fly 172 540",
+      "hover 160 522 30",
+      "fly 1060 330",
+      "fly 1122 540",
+      "hover 1130 522 30",
+      "fly 470 260",
+      "fly 330 146",
+      "fly 1100 130",
+      "wait 120"
+     ],
+     "fires": [
+      "WayBack"
+     ]
+    },
+    {
+     "label": "come down behind the door",
+     "route": [
+      "fly 960 146",
+      "fly 230 330",
+      "fly 172 540",
+      "hover 160 522 30",
+      "fly 1060 330",
+      "fly 1122 540",
+      "hover 1130 522 30",
+      "fly 470 260",
+      "fly 330 146",
+      "fly 430 260",
+      "fly 1090 330",
+      "fly 1236 330",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "BehindDoor"
+     ]
+    },
+    {
+     "label": "leave by the side",
+     "route": [
+      "dir l",
+      "wait 200"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R28-1-1, -2: one button at a time, always in the same order; a touch in passing presses it",
+     "nodes": [
+      "Jet",
+      "B1",
+      "B2",
+      "B3",
+      "B5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R28-1-3, -4: the fourth is a fake: it turns into teeth when he comes near, at any height, and they stay",
+     "nodes": [
+      "Fake",
+      "FakeTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R28-1-5: the fifth comes by itself about a second after the fake has turned",
+     "nodes": [
+      "B5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R28-1-6, -7: the door slides in from the edge of the screen and takes him from the ledge, not from above",
+     "nodes": [
+      "Door"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R28-1-8: no floor between the ledges; a death starts everything again",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A28-1-1: the ceiling, a good friend so far, grows teeth in front of him on the way back from the last button",
+     "nodes": [
+      "WayBack"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A28-1-2: whoever flies over the door and comes down behind it finds teeth there",
+     "nodes": [
+      "BehindDoor"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l028_s02",
+   "solution": [
+    "dir r",
+    "fly 400 200",
+    "fly 588 190",
+    "hover 596 165 20",
+    "fly 648 330",
+    "fly 716 300",
+    "hover 706 150 60",
+    "fly 648 400",
+    "hover 590 380 10",
+    "hover 594 210 70",
+    "fly 648 470",
+    "hover 716 400 20",
+    "hover 698 276 30",
+    "hover 752 270 95",
+    "hover 698 300 50",
+    "fly 1010 226",
+    "fly 1130 226",
+    "dir r",
+    "grounded",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Right",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "StartBlock"
+     ]
+    },
+    {
+     "label": "hold on to Jump",
+     "route": [
+      "dir r",
+      "jump 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "wait for the column",
+     "route": [
+      "dir r",
+      "fly 400 250",
+      "hover 420 250 700",
+      "fly 1000 570",
+      "wait 200"
+     ],
+     "fires": [
+      "Column"
+     ]
+    },
+    {
+     "label": "slide under the column's end",
+     "route": [
+      "dir r",
+      "fly 400 200",
+      "fly 588 190",
+      "hover 596 165 20",
+      "fly 648 330",
+      "fly 716 300",
+      "hover 706 150 60",
+      "hover 712 392 20",
+      "fly 652 392",
+      "hover 648 392 60"
+     ],
+     "fires": [
+      "EndTeeth"
+     ]
+    },
+    {
+     "label": "lean on the column and wait",
+     "route": [
+      "dir r",
+      "fly 400 200",
+      "fly 588 190",
+      "hover 596 165 20",
+      "fly 648 330",
+      "fly 716 300",
+      "hover 706 150 60",
+      "fly 648 400",
+      "hover 590 380 10",
+      "hover 594 210 70",
+      "fly 648 470",
+      "hover 716 400 20",
+      "hover 698 276 30",
+      "hover 690 340 200"
+     ],
+     "fires": [
+      "SideTeeth"
+     ]
+    },
+    {
+     "label": "land on the box",
+     "route": [
+      "dir r",
+      "fly 400 200",
+      "fly 588 190",
+      "hover 596 165 20",
+      "fly 648 330",
+      "fly 716 300",
+      "hover 706 150 60",
+      "fly 648 400",
+      "hover 590 380 10",
+      "hover 594 210 70",
+      "fly 648 470",
+      "hover 716 400 20",
+      "hover 698 276 30",
+      "hover 752 270 95",
+      "hover 698 300 50",
+      "fly 1150 90",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "RoofTeeth"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R28-2-1, -2: nothing runs until his first move; then the block under him shrinks away and the column starts down",
+     "nodes": [
+      "Jet",
+      "First",
+      "StartBlock"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R28-2-3, -4: the column comes down at a steady 30 pt/s and closes the room but for a crack; its sides are harmless walls",
+     "nodes": [
+      "Column"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R28-2-5, -6: five buttons ride on it, one after the other, left and right in turn",
+     "nodes": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R28-2-7: every button opens one of the five bars in front of the door",
+     "nodes": [
+      "Bar1",
+      "Bar2",
+      "Bar3",
+      "Bar4",
+      "Bar5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R28-2-8: the last button comes out on the far side, waits a second and a half and comes out on his side instead",
+     "nodes": [
+      "B5Left",
+      "B5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R28-2-9: teeth come up on the whole roof of the door's box as soon as he lands on it",
+     "nodes": [
+      "RoofTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R28-2-10, -11: the open top kills, and so does the floor",
+     "nodes": [
+      "@stage.kill_top_y",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R28-2-12: every life starts from nothing",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A28-2-1: with the second button the column's end grows teeth: the last two crossings have to go deeper",
+     "nodes": [
+      "EndTeeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A28-2-2: with the fourth button its right side grows teeth too, right where he would lean and wait for the fifth",
+     "nodes": [
+      "SideTeeth"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l028_s03",
+   "solution": [
+    "fly 520 560",
+    "fly 150 560",
+    "hover 110 500 10",
+    "hover 96 150 80",
+    "fly 1130 160",
+    "hover 1190 180 10",
+    "hover 1200 460 60",
+    "hover 1200 160 70",
+    "fly 200 150",
+    "hover 96 160 20",
+    "hover 96 520 80",
+    "fly 540 530",
+    "dir 0",
+    "grounded",
+    "to 552",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk off the ledge",
+     "route": [
+      "dir l",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "fly out on the right",
+     "route": [
+      "fly 520 560",
+      "fly 150 560",
+      "hover 110 500 10",
+      "hover 96 150 80",
+      "fly 1130 160",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "go on to the old door",
+     "route": [
+      "fly 520 560",
+      "fly 150 560",
+      "hover 110 500 10",
+      "hover 96 150 80",
+      "fly 1130 160",
+      "hover 1190 180 10",
+      "hover 1200 460 60",
+      "fly 760 530",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Door",
+      "Saw"
+     ]
+    },
+    {
+     "label": "wait on the far side",
+     "route": [
+      "fly 520 560",
+      "fly 150 560",
+      "hover 110 500 10",
+      "hover 96 150 80",
+      "fly 1130 160",
+      "hover 1190 180 10",
+      "hover 1200 460 60",
+      "hover 1200 460 200"
+     ],
+     "fires": [
+      "Saw"
+     ]
+    },
+    {
+     "label": "slide back along the ceiling",
+     "route": [
+      "fly 520 560",
+      "fly 150 560",
+      "hover 110 500 10",
+      "hover 96 150 80",
+      "fly 1130 160",
+      "hover 1190 180 10",
+      "hover 1200 460 60",
+      "hover 1200 160 70",
+      "fly 200 70",
+      "wait 60"
+     ],
+     "fires": [
+      "Roof"
+     ]
+    },
+    {
+     "label": "cut the last corner",
+     "route": [
+      "fly 520 560",
+      "fly 150 560",
+      "hover 110 500 10",
+      "hover 96 150 80",
+      "fly 1130 160",
+      "hover 1190 180 10",
+      "hover 1200 460 60",
+      "hover 1200 160 70",
+      "fly 200 150",
+      "hover 96 160 20",
+      "hover 96 474 60",
+      "fly 540 465",
+      "wait 60"
+     ],
+     "fires": [
+      "Under"
+     ]
+    },
+    {
+     "label": "take his time over the slab",
+     "route": [
+      "fly 520 560",
+      "fly 150 560",
+      "hover 110 500 10",
+      "hover 96 150 80",
+      "fly 1130 160",
+      "hover 1190 180 10",
+      "hover 1200 460 60",
+      "hover 1200 160 70",
+      "fly 700 150",
+      "hover 660 150 500"
+     ],
+     "fires": [
+      "Saw"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R28-3-1, -2: once he comes down on the far side, the door slides into the stem and out on the other side, where he started",
+     "nodes": [
+      "Jet",
+      "Door"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R28-3-3, -4, -5, -6: a second later a saw comes out of the stem, grows until it fills every passage and goes round the block after him",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R28-3-7: the open edges kill",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R28-3-8: nothing is kept from one life to the next",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A28-3-1: on the way back the ceiling has teeth: no more sliding along it",
+     "nodes": [
+      "Roof"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A28-3-2: the last corner has them under the slab, for whoever cuts it short",
+     "nodes": [
+      "Under"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l028_s04",
+   "solution": [
+    "fly 230 190",
+    "hover 264 268 45",
+    "fly 380 180",
+    "fly 510 180",
+    "hover 508 330 55",
+    "hover 516 460 25",
+    "fly 780 470",
+    "hover 840 420 20",
+    "hover 840 380 40",
+    "fly 960 450",
+    "hover 1096 430 30",
+    "hover 1084 330 40",
+    "hover 1150 480 185",
+    "hover 1160 120 75",
+    "fly 560 110",
+    "fly 330 110",
+    "fly 200 130",
+    "hover 150 200 30",
+    "fly 90 250",
+    "dir 0",
+    "grounded",
+    "to 72",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk off the block",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "press the third button too",
+     "route": [
+      "fly 230 190",
+      "hover 264 268 45",
+      "fly 380 180",
+      "fly 510 180",
+      "hover 508 330 55",
+      "fly 592 330",
+      "hover 598 326 40",
+      "fly 760 200",
+      "wait 600"
+     ],
+     "fires": [
+      "Slow",
+      "Shell"
+     ]
+    },
+    {
+     "label": "wait for the shell on the right block",
+     "route": [
+      "fly 230 190",
+      "hover 264 268 45",
+      "fly 380 180",
+      "fly 510 180",
+      "hover 508 330 55",
+      "hover 516 460 25",
+      "fly 780 470",
+      "hover 840 420 20",
+      "hover 840 380 40",
+      "fly 960 450",
+      "hover 1096 430 30",
+      "hover 1084 330 40",
+      "hover 1120 180 30",
+      "fly 1230 230",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Rest"
+     ]
+    },
+    {
+     "label": "fly home into the shell",
+     "route": [
+      "fly 230 190",
+      "hover 264 268 45",
+      "fly 380 180",
+      "fly 510 180",
+      "hover 508 330 55",
+      "hover 516 460 25",
+      "fly 780 470",
+      "hover 840 420 20",
+      "hover 840 380 40",
+      "fly 960 450",
+      "hover 1096 430 30",
+      "hover 1084 330 40",
+      "hover 1120 180 30",
+      "fly 100 200"
+     ],
+     "fires": [
+      "Shell"
+     ]
+    },
+    {
+     "label": "stay where he is",
+     "route": [
+      "fly 230 190",
+      "hover 264 268 45",
+      "fly 380 180",
+      "fly 510 180",
+      "hover 508 330 55",
+      "hover 540 400 600"
+     ],
+     "fires": [
+      "Shell"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R28-4-1, -2: the buttons come one after another, but the fourth does not wait for the third",
+     "nodes": [
+      "Jet",
+      "B1",
+      "B2",
+      "B4",
+      "B5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R28-4-3: the third button makes him crawl at an eighth of his speed for the rest of the life",
+     "nodes": [
+      "B3",
+      "Slow"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R28-4-4, -5, -6, -7: a gun comes up where he started and fires one shell that flies straight at him, through everything, for ever",
+     "nodes": [
+      "Gun",
+      "Shell"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R28-4-8, -9: the door comes in at the far end, where he started, behind the shell",
+     "nodes": [
+      "Door"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "nothing under the row but the fall",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A28-4-1: the block on the right, the place to stand and wait for the shell, has teeth after 0.9 s",
+     "nodes": [
+      "Rest"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A28-4-2: on the way home the first block steps up into his way",
+     "nodes": [
+      "Block1"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l028_s05",
+   "solution": [
+    "dir r",
+    "fly 100 520",
+    "fly 610 480",
+    "hover 648 470 30",
+    "hover 648 200 65",
+    "fly 1090 250",
+    "hover 1158 240 40",
+    "hover 1158 -100 90",
+    "fly 930 -100",
+    "fly 1090 -110",
+    "hover 1150 -110 40",
+    "hover 1150 -430 85",
+    "fly 740 -600",
+    "hover 648 -590 50",
+    "hover 648 -548 40",
+    "fly 720 -570",
+    "fly 800 -420",
+    "hover 830 -400 190",
+    "fly 1160 -430",
+    "hover 1200 -430 20",
+    "hover 1200 -780 85",
+    "fly 1040 -780",
+    "fly 1160 -780",
+    "hover 1200 -760 15",
+    "hover 1200 -560 170",
+    "hover 1200 -780 65",
+    "fly 150 -780",
+    "hover 96 -780 20",
+    "hover 96 -990 60",
+    "fly 560 -1140",
+    "hover 648 -1130 40",
+    "hover 648 -1076 40",
+    "fly 690 -1130",
+    "hover 696 -1160 15",
+    "hover 696 -1420 65",
+    "fly 612 -1430",
+    "hover 600 -1430 10",
+    "hover 600 -1562 40",
+    "fly 650 -1562",
+    "fly 612 -1562",
+    "hover 600 -1562 10",
+    "hover 600 -1850 75",
+    "fly 545 -1850",
+    "dir l",
+    "grounded",
+    "to 528",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "fly past the hole and let go",
+     "route": [
+      "dir r",
+      "fly 100 520",
+      "fly 1000 480",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "land on the slab",
+     "route": [
+      "dir r",
+      "fly 100 520",
+      "fly 610 480",
+      "hover 648 470 30",
+      "hover 648 296 10",
+      "fly 700 310",
+      "dir r",
+      "wait 100"
+     ],
+     "fires": [
+      "SlabTeethL"
+     ]
+    },
+    {
+     "label": "pass the saws along the wall",
+     "route": [
+      "dir r",
+      "fly 100 520",
+      "fly 610 480",
+      "hover 648 470 30",
+      "hover 648 200 65",
+      "fly 1090 250",
+      "fly 1232 240",
+      "hover 1234 -100 90"
+     ],
+     "fires": []
+    },
+    {
+     "label": "rest at the wall between the rows",
+     "route": [
+      "dir r",
+      "fly 100 520",
+      "fly 610 480",
+      "hover 648 470 30",
+      "hover 648 200 65",
+      "fly 1090 250",
+      "hover 1158 240 40",
+      "hover 1158 -100 90",
+      "fly 1230 -100",
+      "hover 1230 -110 200"
+     ],
+     "fires": [
+      "RestR"
+     ]
+    },
+    {
+     "label": "up through the middle",
+     "route": [
+      "dir r",
+      "fly 100 520",
+      "fly 610 480",
+      "hover 648 470 30",
+      "hover 648 200 65",
+      "fly 1090 250",
+      "hover 1158 240 40",
+      "hover 1158 -100 90",
+      "fly 760 -100",
+      "hover 648 -110 10",
+      "hover 648 -420 120"
+     ],
+     "fires": [
+      "Middle"
+     ]
+    },
+    {
+     "label": "into the corridor and on",
+     "route": [
+      "dir r",
+      "fly 100 520",
+      "fly 610 480",
+      "hover 648 470 30",
+      "hover 648 200 65",
+      "fly 1090 250",
+      "hover 1158 240 40",
+      "hover 1158 -100 90",
+      "fly 930 -100",
+      "fly 1090 -110",
+      "hover 1150 -110 40",
+      "hover 1150 -430 85",
+      "fly 740 -600",
+      "hover 648 -590 50",
+      "hover 648 -548 40",
+      "fly 720 -570",
+      "fly 800 -420",
+      "hover 830 -400 190",
+      "fly 1160 -430",
+      "hover 1200 -430 20",
+      "hover 1200 -780 85",
+      "fly 1040 -780",
+      "fly 150 -780",
+      "wait 60"
+     ],
+     "fires": [
+      "Volley2"
+     ]
+    },
+    {
+     "label": "rest in the chimney",
+     "route": [
+      "dir r",
+      "fly 100 520",
+      "fly 610 480",
+      "hover 648 470 30",
+      "hover 648 200 65",
+      "fly 1090 250",
+      "hover 1158 240 40",
+      "hover 1158 -100 90",
+      "fly 930 -100",
+      "fly 1090 -110",
+      "hover 1150 -110 40",
+      "hover 1150 -430 85",
+      "fly 740 -600",
+      "hover 648 -590 50",
+      "hover 648 -548 40",
+      "fly 720 -570",
+      "fly 800 -420",
+      "hover 830 -400 190",
+      "fly 1160 -430",
+      "hover 1200 -430 20",
+      "hover 1200 -780 85",
+      "fly 1040 -780",
+      "fly 1160 -780",
+      "hover 1200 -760 15",
+      "hover 1200 -560 170",
+      "hover 1200 -780 65",
+      "fly 150 -780",
+      "hover 96 -780 20",
+      "hover 96 -990 60",
+      "fly 560 -1140",
+      "hover 648 -1130 40",
+      "hover 648 -1076 40",
+      "fly 690 -1130",
+      "hover 696 -1160 15",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Below"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R28-5-1: teeth rise on the whole slab behind him as he comes out of the hole, or under him if he lands",
+     "nodes": [
+      "Jet",
+      "OnSlab",
+      "SlabTeethL",
+      "SlabTeethR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R28-5-2: a row of saws that never moves: the way past is along the walls",
+     "nodes": [
+      "Low1",
+      "Low2",
+      "Low3",
+      "Low4",
+      "Low5",
+      "Low6",
+      "Low7",
+      "Low8",
+      "Low9"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R28-5-3: the row above is open in the middle; once he flies there it closes and opens at the walls instead",
+     "nodes": [
+      "Middle",
+      "HighL1",
+      "HighL2",
+      "HighL3",
+      "HighL4",
+      "HighR1",
+      "HighR2",
+      "HighR3",
+      "HighR4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R28-5-4: the first button opens two slabs with teeth at opposite ends",
+     "nodes": [
+      "B1",
+      "SlabBEnd",
+      "SlabCEnd",
+      "TeethBEnd",
+      "TeethCEnd"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R28-5-5, -6: a second and a half later three barrels come out of the wall and fire over his head",
+     "nodes": [
+      "Gun1a",
+      "Gun1b",
+      "Gun1c",
+      "Volley1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R28-5-7, -8: in the corridor two barrels fill the whole height: the only way out is back",
+     "nodes": [
+      "Inside",
+      "Gun2a",
+      "Gun2b",
+      "Volley2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R28-5-9: the second button opens a hole in a ceiling that showed none",
+     "nodes": [
+      "B2",
+      "Lid"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R28-5-10: a saw grows out of the button's block and follows him up the chimney",
+     "nodes": [
+      "Below"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "R28-5-11: the third ledge of the chimney changes sides in front of him",
+     "nodes": [
+      "Ledge"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R10",
+     "reference": "R28-5-12, -13: saws, teeth and the open bottom kill; no place on the way is kept",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A28-5-1 (owner, 2026-12-22): spikes on the side walls beside both rows of saws: the way past is there, but not along the wall",
+     "nodes": [
+      "WallLow1",
+      "WallLow2",
+      "WallHigh1",
+      "WallHigh2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A28-5-2: between the two rows the walls grow teeth 0.9 s after he has come to them to rest",
+     "nodes": [
+      "RestL",
+      "RestR"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

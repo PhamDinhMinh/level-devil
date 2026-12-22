@@ -1,4 +1,4 @@
-# Batch 06 handoff: Level 026–027 (built), 028–029 (research)
+# Batch 06 handoff: Level 026–028 (built), 029 (to be recorded)
 
 ## State 2026-12-22 (read this first)
 
@@ -11,9 +11,10 @@
 - Pencil: card 024·5 of board 72 redrawn in this branch's `.pen`.
 - **Level 028 and 029 are released for work (owner, 2026-12-22); this lifts the stop of 2026-12-21.** Order: the owner plays the reference while Claude
   records, Claude analyses, then both levels are designed and built. Level 030 and later are not started.
-  - **L28: recorded and measured, 5 / 5 stages** ([batch06_l28_measured.md](research/batch06_l28_measured.md)). Not designed yet.
-  - L28 needs a new control rule (thrust while Jump is held), a stage-wide slow-down of Nib (S4) and a camera that follows up a room of almost four screens (S5).
-  - **Owner's order for 028·5: spikes close to the side walls may be added to make it harder.**
+  - **L28: recorded and measured, 5 / 5 stages** ([batch06_l28_measured.md](research/batch06_l28_measured.md)). **Built as a draft the same day, bot 5 / 5;
+    G14 open, not on the phone yet** ([report](BATCH_06_DESIGN_GATE_REPORT.md) §5). Cards on board 73, frame `fcTUA`.
+  - New engine parts for L28, all off by default: thrust while Jump is held, a slow-down of Nib (S4), a room taller than the screen with a camera that follows (S5).
+  - **Owner's order for 028·5: spikes close to the side walls may be added to make it harder.** Built (A1).
   - L29: the owner still has to play it, recorded. Door 13 on the reference's second map.
 - **Pencil files (owner, 2026-12-22):** the cards of 028 and 029 go into the present `design/level-devil.pen`. A **new `.pen` file starts with Level 030**, made as a
   copy of this one with the old level boards deleted, so components, variables and helper code are kept and nothing is drawn again. Before that, move

@@ -254,9 +254,12 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 	var nib := {"x": snappedf(p.global_position.x, 0.5), "y": snappedf(p.global_position.y, 0.5), "p": pose,
 		"sx": snappedf(p.body_scale.x, 0.01), "sy": snappedf(p.body_scale.y, 0.01), "fl": p.facing < 0,
 		"alive": p.is_active(), "gf": p.is_flipped()}
-	return {"frame": frame, "why": why, "fired": fired, "terrain": terrain, "blocks": blocks,
+	var shot := {"frame": frame, "why": why, "fired": fired, "terrain": terrain, "blocks": blocks,
 		"spikes": _join_rows(rows), "springs": springs, "doors": doors, "domes": domes, "tiles": tiles,
 		"embers": embers, "saws": saws, "oneways": oneways, "nib": nib}
+	if _stage.scrolls():                 # Batch 06: where the camera stands in a room taller than the screen
+		shot["view_top"] = snappedf(_stage.view_at(p.global_position.y).position.y, 1.0)
+	return shot
 
 
 ## A piece drawn from plain rects ([Rect2, Color] around its origin): a saw entry with "art" = [x, y, w, h, colour name].
@@ -327,18 +330,18 @@ func _edges(t: RectTerrain, solids: Array, pieces: Array) -> void:
 	var all: Array[Rect2] = []
 	var entries: Array = []
 	for e: Dictionary in solids:
-		all.append(RectTerrain.bleed_rect(Rect2(e.x, e.y, e.w, e.h), t.world_size, t.bleed))
+		all.append(RectTerrain.bleed_rect(Rect2(e.x, e.y, e.w, e.h), t.world_size, t.bleed, t.world_top))
 		entries.append(e)
 	for p: Array in pieces:
 		if (p[2] as BlockVisual).is_at_rest():
-			all.append(RectTerrain.bleed_rect(p[1], t.world_size, t.bleed))
+			all.append(RectTerrain.bleed_rect(p[1], t.world_size, t.bleed, t.world_top))
 			entries.append(p[0])
 		else:
 			p[0]["ts"] = [[p[0].x, p[0].x + p[0].w]] if p[0].top else []
 			p[0]["bs"] = [[p[0].x, p[0].x + p[0].w]]
 	for i in all.size():
 		var e: Dictionary = entries[i]
-		e["ts"] = RectTerrain.exposed(all, i, true).map(func(v: Vector2) -> Array: return [v.x, v.y]) if e.y > 0.5 else []
+		e["ts"] = RectTerrain.exposed(all, i, true).map(func(v: Vector2) -> Array: return [v.x, v.y]) if e.y > t.world_top + 0.5 else []
 		e["bs"] = RectTerrain.exposed(all, i, false).map(func(v: Vector2) -> Array: return [v.x, v.y]) if e.y + e.h < t.world_size.y - 0.5 else []
 
 

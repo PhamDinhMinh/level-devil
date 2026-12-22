@@ -7,7 +7,9 @@ batch state and the resume order are in the handoff file of the current batch: n
 
 Reply to the owner in **Vietnamese**.
 
-**Now (2026-12-21):** Level 021–025 (`feat/world-02-batch-05`) and 026–027 (`feat/world-02-batch-06`, built on it) are drafts cleared by the bot;
+**Now (2026-12-22):** G14 of Batch 04, 05 and 06 (026–027) approved; Level 028 is built as a draft, Level 029 waits for the owner's recording.
+[HANDOFF_BATCH_06.md](HANDOFF_BATCH_06.md) is the newest state.
+**Before (2026-12-21):** Level 021–025 (`feat/world-02-batch-05`) and 026–027 (`feat/world-02-batch-06`, built on it) are drafts cleared by the bot;
 work stops there: Level 028 is not to be started. The OPPO round of 001–027 is done ([BATCH_05_OPPO_QA_REPORT.md](BATCH_05_OPPO_QA_REPORT.md)). Waiting for the owner: hand play of 021–027, then G14 of Batch 04, 05 and 06. Pencil boards 72 and 73 are done.
 **Before (2026-12-19):** automated OPPO pass done, owner plays next ([BATCH_04_OPPO_QA_REPORT.md](BATCH_04_OPPO_QA_REPORT.md)).
 **Before (2026-12-18 night):** Phase 4.4 Design Gate ready: Level 016–020 playable drafts, board 71, report
@@ -244,3 +246,8 @@ Release APK: see the Handoff section of [BATCH_02_PROGRESS.md](BATCH_02_PROGRESS
 - A cell of floor that will open must look like its neighbours in every phase, teeth included (027·4).
 - `tolerance_probe` with a list of stages (`--stages=1,4`) hangs: one stage or a range `a-b` per process; five processes at once take ≈ 10 s.
 - Godot `--import` restarts adb: never during a phone run.
+
+**Level 028 session (2026-12-22)**
+- Flying stages: the bot's `fly X Y`, `alt Y`, `hover X Y N` hold Jump between them; any other command lets go of it. A `wait` in the air is a fall.
+- zsh `noclobber`: `> file` on an existing log fails and the old log stays. A "green" result must show today's test and level counts.
+- One `tolerance_probe` process per stage; 028·5 (45 actions, 47 s each) takes almost three minutes.

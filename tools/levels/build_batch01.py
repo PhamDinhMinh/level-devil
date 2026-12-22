@@ -332,7 +332,7 @@ SPECIAL = ("@terrain", "@exit", "@stage.", "@spawn")
 def _syntax(lines):
     """The SolutionBot grammar (core/validation/solution_bot.gd check_syntax)."""
     bad = []
-    nargs = {"to": 1, "dir": 1, "press": 1, "wait": 1, "jump": 1, "aim": 1, "stay": 2}
+    nargs = {"to": 1, "dir": 1, "press": 1, "wait": 1, "jump": 1, "aim": 1, "stay": 2, "alt": 1, "fly": 2, "hover": 3}
     opt = {"hop", "grounded", "clear", "tick"}
     for raw in lines:
         line = raw.split("#")[0].strip()

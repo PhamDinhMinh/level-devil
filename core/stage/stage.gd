@@ -72,6 +72,12 @@ const BASELINE_TUNING := preload("res://player/player_tuning_ps2.tres")
 ## The HUD and the buttons are not mirrored, the hills stay upright and a dead Nib's pieces fall down the screen.
 @export var view_flipped := false
 
+## Batch 06 (reference L28 S5, docs/research/batch06_l28_measured.md): a room taller than the screen. room_top < 0 = the room goes on
+## above the start screen up to this y (y 0–720 stays the start screen, so every number below keeps its meaning); the camera then
+## follows Nib up and down, his middle in the middle of the view, and stops at the room's top and at its bottom. The HUD, the
+## buttons and the light walls beside the room stand still. 0 (default) = one screen that never scrolls.
+@export var room_top := 0.0
+
 ## R3 reference room (27 × 15 modules); with view_rect = REF_VIEW the camera shows its central 1280 pt.
 const ROOM := Vector2(1296, 720)
 const REF_VIEW := Rect2(8, 0, 1280, 720)
@@ -82,6 +88,7 @@ var respawn_times_ms: Array[float] = []   ## Wall-clock, hit → control returne
 var respawn_frames: Array[int] = []        ## Same span in physics frames (game time = frames / 60).
 var waiting_for_retry := false
 var view_mask: ViewMask
+var _hills: BackgroundHills
 var deaths := 0      ## Deaths in this stage visit (a Restart does not clear it; rule cues read it).
 var _seq := 0
 var _clearing := false
@@ -100,6 +107,7 @@ func _enter_tree() -> void:
 		for c in get_children():
 			if c is RectTerrain:
 				(c as RectTerrain).world_size = ROOM
+				(c as RectTerrain).world_top = room_top
 	if open_sides or wrap_room:
 		for c in get_children():
 			if c is RectTerrain:
@@ -108,15 +116,34 @@ func _enter_tree() -> void:
 
 ## Playable bounds in stage coords: the reference room for a fixed-view stage, else the legacy world.
 func world_rect() -> Rect2:
-	return Rect2(Vector2.ZERO, ROOM) if view_rect.has_area() else Rect2(Vector2.ZERO, WORLD)
+	return Rect2(0.0, room_top, ROOM.x, ROOM.y - room_top) if view_rect.has_area() else Rect2(Vector2.ZERO, WORLD)
+
+
+## The room of the stage `n` belongs to, in stage coords (also for a stage that is not in the tree); without one, the reference room.
+static func room_of(n: Node) -> Rect2:
+	while n and not n is Stage:
+		n = n.get_parent()
+	return Rect2(0.0, (n as Stage).room_top, ROOM.x, ROOM.y - (n as Stage).room_top) if n else Rect2(Vector2.ZERO, ROOM)
+
+
+func scrolls() -> bool:
+	return room_top < 0.0 and view_rect.has_area()
+
+
+## The part of the room on the screen while Nib's feet are at `y` (room_top < 0; else view_rect).
+func view_at(y: float) -> Rect2:
+	if not scrolls():
+		return view_rect
+	var half := view_rect.size.y / 2.0
+	return Rect2(view_rect.position.x, clampf(y - 18.0, room_top + half, view_rect.end.y - half) - half, view_rect.size.x, view_rect.size.y)
 
 
 func _ready() -> void:
 	var bg := ColorRect.new()
 	bg.name = "Background"
 	bg.color = SunsetMint.SKY if SunsetMint.active() else UiTheme.C.gp_bg
-	bg.position = Vector2(-1600, -1600)
-	bg.size = Vector2(4040, 3600)
+	bg.position = Vector2(-1600, -1600 + room_top)
+	bg.size = Vector2(4040, 3600 - room_top)
 	bg.z_index = -10
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
@@ -128,6 +155,7 @@ func _ready() -> void:
 		hills.position.y = view_rect.position.y + view_rect.end.y
 	add_child(hills)
 	move_child(hills, 1)
+	_hills = hills
 	camera = Camera2D.new()
 	camera.name = "Camera"
 	camera.position = WORLD / 2.0
@@ -155,6 +183,8 @@ func _ready() -> void:
 	add_child(player)
 	player.global_position = spawn_point
 	player.z_index = 2
+	if scrolls():
+		_follow()
 	player.died.connect(_on_player_died)
 	for d in exits():
 		d.reached.connect(_on_exit_reached)
@@ -384,7 +414,7 @@ func _apply_view() -> void:
 		return
 	var f := fit_view(view_rect, get_viewport_rect().size)
 	camera.zoom = Vector2(1.0, -1.0 if view_flipped else 1.0) * float(f.zoom)
-	camera.position = view_rect.get_center()
+	_follow()
 	camera.limit_left = -10000000
 	camera.limit_top = -10000000
 	camera.limit_right = 10000000
@@ -393,7 +423,24 @@ func _apply_view() -> void:
 	camera.reset_smoothing()
 
 
+const HILLS_FOLLOW := 0.8       ## A scrolling room: the hills move with the view at this share, so they sink away slowly.
+
+
+## Puts the camera (and what stands still on the screen) where Nib is.
+func _follow() -> void:
+	var y := player.global_position.y if player and scrolls() else spawn_point.y
+	var v := view_at(y)
+	camera.position = v.get_center()
+	if scrolls():
+		var dy := v.position.y - view_rect.position.y
+		view_mask.position.y = dy
+		if _hills:
+			_hills.position.y = dy * HILLS_FOLLOW
+
+
 func _physics_process(delta: float) -> void:
+	if scrolls():
+		_follow()
 	if _shake_t > 0.0 or _tremble_t > 0.0:
 		_shake_t -= delta
 		_tremble_t -= delta

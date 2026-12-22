@@ -63,17 +63,25 @@ func _offset(s: Stage, n: Node2D) -> Vector2:
 	return (s.global_transform.affine_inverse() * n.global_transform).origin
 
 
+## A room taller than the screen (Stage.room_top, Batch 06) is painted whole: its picture is that much taller.
+func _px(s: Stage) -> Vector2i:
+	return ROOM_PX + Vector2i(0, int(-s.room_top))
+
+
 func _paint(s: Stage, merged: bool) -> Image:
-	var img := Image.create(ROOM_PX.x, ROOM_PX.y, false, Image.FORMAT_RGBA8)
+	var px := _px(s)
+	var up := Vector2(0, -s.room_top)
+	var img := Image.create(px.x, px.y, false, Image.FORMAT_RGBA8)
 	img.fill(SunsetMint.SKY)
 	var terrain := s.get_node("Terrain") as RectTerrain
 	var rec := DrawRecorder.new()
-	rec.offset = _offset(s, terrain)
+	rec.offset = _offset(s, terrain) + up
 	var pieces := _disguised(s, [] as Array[BlockVisual])
 	if merged:
 		var t := RectTerrain.new()
 		t.world_size = terrain.world_size
 		t.bleed = terrain.bleed
+		t.world_top = terrain.world_top
 		var solids := terrain.solids.duplicate()
 		for v in pieces:
 			solids.append(Rect2(v.rect.position + _offset(s, v), v.rect.size))
@@ -83,7 +91,7 @@ func _paint(s: Stage, merged: bool) -> Image:
 	else:
 		terrain.paint_sunset(rec)
 		for v in pieces:
-			rec.offset = _offset(s, v)
+			rec.offset = _offset(s, v) + up
 			v.paint(rec)
 	rec.paint(img)
 	return img
@@ -93,10 +101,14 @@ func _paint(s: Stage, merged: bool) -> Image:
 func _diff(s: Stage, a: Image, b: Image) -> Dictionary:
 	var pieces := _disguised(s, [] as Array[BlockVisual])
 	var out := {}
-	for y in ROOM_PX.y:
-		for x in ROOM_PX.x:
-			if a.get_pixel(x, y) == b.get_pixel(x, y):
+	if a.get_data() == b.get_data():
+		return out
+	var top := s.room_top
+	for iy in a.get_height():
+		for x in a.get_width():
+			if a.get_pixel(x, iy) == b.get_pixel(x, iy):
 				continue
+			var y := iy + top
 			var who := "terrain"
 			var best := INF
 			for v in pieces:
@@ -114,8 +126,8 @@ func _dump(tag: String, a: Image, b: Image) -> void:
 	var dir := ProjectSettings.globalize_path("res://tests/output/trap_look")
 	DirAccess.make_dir_recursive_absolute(dir)
 	var d := a.duplicate() as Image
-	for y in ROOM_PX.y:
-		for x in ROOM_PX.x:
+	for y in a.get_height():
+		for x in a.get_width():
 			if a.get_pixel(x, y) != b.get_pixel(x, y):
 				d.set_pixel(x, y, Color.MAGENTA)
 	a.save_png(dir + "/%s_actual.png" % tag)

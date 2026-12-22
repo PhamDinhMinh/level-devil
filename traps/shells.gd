@@ -400,7 +400,7 @@ func _move(i: int, s: Dictionary, d: Vector2, p: Player) -> void:
 			_lie_down(i, s)
 		else:
 			_explode(i, s, p)
-	elif not Rect2(Vector2.ZERO, Stage.ROOM).grow(OUT).has_point(s.pos) and s.t > 0.5:
+	elif not Stage.room_of(self).grow(OUT).has_point(s.pos) and s.t > 0.5:
 		_gone(s)
 
 

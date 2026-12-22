@@ -71,7 +71,7 @@ func _walk(n: Node, origin: Vector2) -> void:
 					spring_launch[sr] = absf(float(lv))
 			for r in t.floor_only_rects():
 				floor_only.append(Rect2(r.position + o, r.size))
-			for r in t.trigger_rects():
+			for r in t.trigger_rects() if t.rides_on.is_empty() else []:      # a rider's zones come into the room with its carrier
 				triggers.append(Rect2(r.position + o, r.size))
 			if t.has_method("warp_pairs"):
 				for w in t.call("warp_pairs"):

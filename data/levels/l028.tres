@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l028_s01"
+index = 1
+name_key = "stage.l028.s01"
+scene = "res://scenes/stages/l028/s01.tscn"
+spawn = Vector2(120, 432)
+difficulty = 5
+teaching_goal = "Fly to the button, touch it, fly to the next. He has learned it by the third one."
+mechanic = &"moving_block"
+tags = PackedStringArray("controls", "bait", "memory")
+par_time_s = 26
+expected_deaths = Vector2i(4, 12)
+solution = PackedStringArray("fly 960 146", "fly 230 330", "fly 172 540", "hover 160 522 30", "fly 1060 330", "fly 1122 540", "hover 1130 522 30", "fly 470 260", "fly 330 146", "fly 430 260", "fly 1090 330", "fly 1160 396", "dir 0", "grounded", "to 1176", "clear 200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l028_s02"
+index = 2
+name_key = "stage.l028.s02"
+scene = "res://scenes/stages/l028/s02.tscn"
+spawn = Vector2(120, 240)
+difficulty = 6
+teaching_goal = "The only way from side to side is under something that keeps coming down."
+mechanic = &"moving_block"
+tags = PackedStringArray("controls", "timing", "bait", "keep_moving")
+par_time_s = 18
+expected_deaths = Vector2i(6, 20)
+solution = PackedStringArray("dir r", "fly 400 200", "fly 588 190", "hover 596 165 20", "fly 648 330", "fly 716 300", "hover 706 150 60", "fly 648 400", "hover 590 380 10", "hover 594 210 70", "fly 648 470", "hover 716 400 20", "hover 698 276 30", "hover 752 270 95", "hover 698 300 50", "fly 1010 226", "fly 1130 226", "dir r", "grounded", "clear 200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l028_s03"
+index = 3
+name_key = "stage.l028.s03"
+scene = "res://scenes/stages/l028/s03.tscn"
+spawn = Vector2(552, 528)
+difficulty = 6
+teaching_goal = "The way to the door is only half the way."
+mechanic = &"moving_exit"
+tags = PackedStringArray("controls", "chase", "relocate", "saw")
+par_time_s = 24
+expected_deaths = Vector2i(5, 16)
+solution = PackedStringArray("fly 520 560", "fly 150 560", "hover 110 500 10", "hover 96 150 80", "fly 1130 160", "hover 1190 180 10", "hover 1200 460 60", "hover 1200 160 70", "fly 200 150", "hover 96 160 20", "hover 96 520 80", "fly 540 530", "dir 0", "grounded", "to 552", "clear 200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l028_s04"
+index = 4
+name_key = "stage.l028.s04"
+scene = "res://scenes/stages/l028/s04.tscn"
+spawn = Vector2(72, 288)
+difficulty = 6
+teaching_goal = "Press everything, he thinks. One of them was not for him."
+mechanic = &"shells"
+tags = PackedStringArray("controls", "bait", "chase", "memory")
+par_time_s = 24
+expected_deaths = Vector2i(5, 18)
+solution = PackedStringArray("fly 230 190", "hover 264 268 45", "fly 380 180", "fly 510 180", "hover 508 330 55", "hover 516 460 25", "fly 780 470", "hover 840 420 20", "hover 840 380 40", "fly 960 450", "hover 1096 430 30", "hover 1084 330 40", "hover 1150 480 185", "hover 1160 120 75", "fly 560 110", "fly 330 110", "fly 200 130", "hover 150 200 30", "fly 90 250", "dir 0", "grounded", "to 72", "clear 200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l028_s05"
+index = 5
+name_key = "stage.l028.s05"
+scene = "res://scenes/stages/l028/s05.tscn"
+spawn = Vector2(72, 576)
+difficulty = 7
+teaching_goal = "Everything he has learned, one above the other, and nothing in between to stand on."
+mechanic = &"saw_blade"
+tags = PackedStringArray("controls", "combination", "chase", "bait", "saw")
+par_time_s = 60
+expected_deaths = Vector2i(10, 40)
+solution = PackedStringArray("dir r", "fly 100 520", "fly 610 480", "hover 648 470 30", "hover 648 200 65", "fly 1090 250", "hover 1158 240 40", "hover 1158 -100 90", "fly 930 -100", "fly 1090 -110", "hover 1150 -110 40", "hover 1150 -430 85", "fly 740 -600", "hover 648 -590 50", "hover 648 -548 40", "fly 720 -570", "fly 800 -420", "hover 830 -400 190", "fly 1160 -430", "hover 1200 -430 20", "hover 1200 -780 85", "fly 1040 -780", "fly 1160 -780", "hover 1200 -760 15", "hover 1200 -560 170", "hover 1200 -780 65", "fly 150 -780", "hover 96 -780 20", "hover 96 -990 60", "fly 560 -1140", "hover 648 -1130 40", "hover 648 -1076 40", "fly 690 -1130", "hover 696 -1160 15", "hover 696 -1420 65", "fly 612 -1430", "hover 600 -1430 10", "hover 600 -1562 40", "fly 650 -1562", "fly 612 -1562", "hover 600 -1562 10", "hover 600 -1850 75", "fly 545 -1850", "dir l", "grounded", "to 528", "clear 200")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 28
+world = 2
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l028"
+teaching_goal = "He can fly now. Everything else has been waiting for that."
+tags = PackedStringArray("controls", "bait", "memory", "keep_moving")

@@ -1,0 +1,249 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/shells.gd" id="5"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="6"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="7"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l028_s04"
+spawn_point = Vector2(72, 288)
+kill_y = 744
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 288, 96, 48), Rect2(1200, 288, 96, 48), Rect2(432, 288, 48, 48), Rect2(624, 288, 48, 48), Rect2(816, 288, 48, 48), Rect2(1008, 288, 48, 48)])
+
+[node name="Jet" type="Node2D" parent="."]
+script = ExtResource("3")
+show_cue = false
+thrust = 1280
+thrust_rise = 300
+thrust_glide = 0.47
+phys_run_speed = 183
+phys_gravity = 1280
+phys_max_fall = 300
+trap_id = &"l028_s04_jet"
+
+[node name="B1" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(248, 276, 32, 12)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(238, 266, 52, 32)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 6),
+"time": 0.05
+}])
+rides_on = NodePath("../Block1")
+trap_id = &"l028_s04_b1"
+
+[node name="B2" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(468, 296, 12, 32)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+nub = true
+nub_base = Vector2(-1, 0)
+start_hidden = true
+hold_triggers = Array[Rect2]([Rect2(470, 286, 32, 52)])
+hold_in_turn = true
+steps = Array[Dictionary]([{
+"to": Vector2(12, 0),
+"time": 0.04
+}, {
+"hold": 0,
+"to": Vector2(6, 0),
+"time": 0.05
+}])
+fire_with = NodePath("../B1")
+chain_delay = 0.1
+trap_id = &"l028_s04_b2"
+
+[node name="B3" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(624, 296, 12, 32)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+nub = true
+nub_base = Vector2(1, 0)
+start_hidden = true
+hold_triggers = Array[Rect2]([Rect2(602, 286, 32, 52)])
+hold_in_turn = true
+steps = Array[Dictionary]([{
+"to": Vector2(-12, 0),
+"time": 0.04
+}, {
+"hold": 0,
+"to": Vector2(-6, 0),
+"time": 0.05
+}])
+fire_with = NodePath("../B2")
+chain_delay = 0.1
+fire_signal = &"step_started"
+fire_count = 2
+trap_id = &"l028_s04_b3"
+
+[node name="Slow" type="Node2D" parent="."]
+script = ExtResource("3")
+apply_base = false
+show_cue = false
+fire_slow = 0.125
+fire_shake = 3
+fire_with = NodePath("../B3")
+chain_delay = 0
+fire_signal = &"step_started"
+fire_count = 2
+trap_id = &"l028_s04_slow"
+
+[node name="B4" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(824, 324, 32, 12)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+nub = true
+nub_base = Vector2(0, -1)
+start_hidden = true
+hold_triggers = Array[Rect2]([Rect2(814, 326, 52, 32)])
+hold_in_turn = true
+steps = Array[Dictionary]([{
+"to": Vector2(0, 12),
+"time": 0.04
+}, {
+"hold": 0,
+"to": Vector2(0, 6),
+"time": 0.05
+}])
+fire_with = NodePath("../B2")
+chain_delay = 0.87
+fire_signal = &"step_started"
+fire_count = 2
+trap_id = &"l028_s04_b4"
+
+[node name="B5" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1044, 296, 12, 32)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+nub = true
+nub_base = Vector2(-1, 0)
+start_hidden = true
+hold_triggers = Array[Rect2]([Rect2(1046, 286, 32, 52)])
+hold_in_turn = true
+steps = Array[Dictionary]([{
+"to": Vector2(12, 0),
+"time": 0.04
+}, {
+"hold": 0,
+"to": Vector2(6, 0),
+"time": 0.05
+}])
+fire_with = NodePath("../B4")
+chain_delay = 0.1
+fire_signal = &"step_started"
+fire_count = 2
+trap_id = &"l028_s04_b5"
+
+[node name="Gun" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(48, 288, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+cannon = 1
+start_hidden = true
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"time": 0.27
+}, {
+"wait": 0.33,
+"to": Vector2(0, 0),
+"time": 0.25,
+"hide": true
+}])
+fire_with = NodePath("../B2")
+chain_delay = 1.24
+fire_signal = &"step_started"
+fire_count = 2
+trap_id = &"l028_s04_gun"
+
+[node name="Shell" type="Node2D" parent="."]
+script = ExtResource("5")
+origins = Array[Vector2]([Vector2(80, 264)])
+dir = Vector2(1, 0)
+look = 1
+size = Vector2(34, 48)
+speed = 105
+behind_terrain = true
+chase_shells = [0]
+chase_dist = 40
+chase_wait = 0
+chase_speed = 105
+blast = Vector2(116, 110)
+fire_with = NodePath("../B2")
+chain_delay = 1.57
+fire_signal = &"step_started"
+fire_count = 2
+trap_id = &"l028_s04_shell"
+
+[node name="Block1" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(240, 288, 48, 48)
+stone = false
+behind_terrain = false
+crush = false
+trigger_rect = Rect2(380, 48, 40, 690)
+zone_dir = -1
+armed_by = NodePath("../B5")
+steps = Array[Dictionary]([{
+"to": Vector2(0, -96),
+"time": 0.3
+}])
+trap_id = &"l028_s04_block1"
+
+[node name="Rest" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(1200, 273)
+count = 4
+tall = true
+visual_hazard = true
+up_time = -1
+pop_time = 0.07
+trigger_rect = Rect2(1200, 252, 96, 36)
+zone_require = 1
+trigger_delay = 0.9
+trap_id = &"l028_s04_rest"
+
+[node name="Door" type="Node2D" parent="."]
+script = ExtResource("7")
+anchors = Array[Vector2]([Vector2(-40, 288), Vector2(72, 288)])
+triggers = []
+hop_times = [0.39]
+hop_linear = true
+fire_with = NodePath("../B5")
+chain_delay = 0.57
+fire_signal = &"step_started"
+fire_count = 2
+trap_id = &"l028_s04_door"

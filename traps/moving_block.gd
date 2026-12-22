@@ -27,6 +27,8 @@ extends TrapBase
 ##                                   wall); "show": true makes it visible again after the snap
 ##                   "speed": float  Phase 4.2: the move's time is its distance / speed (pt/s), so a block
 ##                                   switched anywhere on its rail keeps one speed (006·2's row)
+##                   "center": bool  Batch 06: this and the later "size" tweens keep the block's centre, not its top edge
+##                                   (a block that shrinks away to nothing, reference L28 S2)
 ##                   "size_time": float  Phase 4.2: the "size" tween's own time (default the move's)
 ##                 every step emits step_started(block, i) when it starts (after its hold), so other
 ##                 traps can follow one stop of the sequence (sliding_hazard.return_with_step).
@@ -121,6 +123,7 @@ extends TrapBase
 @export_range(-1, 1) var cannon := 0
 
 signal switched(block: MovingBlock)
+signal moved(offset: Vector2)      ## Batch 06: the block's offset has changed (TrapBase.rides_on).
 signal step_started(block: MovingBlock, index: int)
 
 var _cue_pending := false    ## VTC: the trigger's sound waits for the first motion.
@@ -370,6 +373,8 @@ func _continue(i: int) -> void:
 			# the block is still while it waits or shakes, so its distance is known now
 			dur = maxf(0.01, offset.distance_to(to) / maxf(1.0, float(st["speed"])))
 		t.tween_property(self, "offset", to, dur)
+		if st.get("center", false):
+			_grow_center = true
 		if st.has("size"):
 			t.parallel().tween_property(self, "size_now", st["size"], float(st.get("size_time", dur)))
 	t.tween_callback(func() -> void:
@@ -433,6 +438,7 @@ func _set_offset(v: Vector2) -> void:
 	var p := _player() if body and d != Vector2.ZERO and state != State.BEFORE and not _snapping else null
 	var riding := p != null and not _hidden and _is_riding(p)
 	offset = v
+	moved.emit(v)
 	if body == null:
 		return
 	body.position = v
@@ -728,7 +734,7 @@ func solid_rects() -> Array[Rect2]:
 	if start_hidden or not solid:
 		return []
 	var r := Rect2(block_rect.position + position, block_rect.size)
-	if not r.intersects(Rect2(Vector2.ZERO, Stage.ROOM)):
+	if not r.intersects(Stage.room_of(self)):
 		return []          # Phase 4.3: a block that starts outside the room only enters it later (a lift from below)
 	return [r]
 

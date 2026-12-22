@@ -1,6 +1,8 @@
-# Batch 06 Design Gate report: Level 026–027
+# Batch 06 Design Gate report: Level 026–028
 
-> **2026-12-22: G14 is approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Not merged to
+> **Level 028 is a new draft (2026-12-22): see §5. Its G14 is open.** Sections 1–4 are about Level 026–027.
+>
+> **2026-12-22: G14 of Level 026–027 is approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Not merged to
 > `main` yet: that needs the owner's word. Older "open" notes below are history.
 
 2026-12-21, branch `feat/world-02-batch-06`. **Drafts. G14 is open and is the owner's decision.** Tables (R/A mapping, routes, evidence):
@@ -65,3 +67,50 @@ A tell found on a card and removed: the cell of 027·4 that opens before the doo
 2. **Pencil: done (2026-12-21).** Board 73 holds the ten cards, looked at and exported to `docs/screenshots/phase-4-5/design_gate/`. G13 is **met**.
 3. **Difficulty by hand:** [MANUAL_QA_L021_L027.md](MANUAL_QA_L021_L027.md) (Vietnamese; the four open decisions come first). The tiers are provisional until then.
 4. **G14: approved by the owner 2026-12-22.**
+
+## 5. Level 028 · Jet Pack (draft, 2026-12-22, G14 open)
+
+Built from [batch06_l28_measured.md](research/batch06_l28_measured.md) (owner's play). While Jump is held Nib is pushed up, when it is let go he falls: 1280 pt/s²
+both ways, at most 300 pt/s, 183 pt/s sideways. Every measured trap (R) is kept; two traps (A) are added per stage.
+
+| Stage | Name | Tier | Added (A) |
+|---|---|---|---|
+| 028·1 | Five Buttons | D5 | the ceiling grows teeth on the way back from the last button; teeth behind the door for whoever flies over it |
+| 028·2 | The Column | D6 | teeth under the column's end after the second button; teeth on its right side after the fourth |
+| 028·3 | There and Back | D6 | teeth on the ceiling on the way back; teeth under the slab at the last corner |
+| 028·4 | One Too Many | D6 | the right block has teeth 0.9 s after he lands there; the first block steps up on the way home |
+| 028·5 | The Shaft | D7 | **owner's order:** spikes on the side walls beside both rows of saws; wall teeth 0.9 s after he comes to rest between the rows |
+
+### 5.1 Choices the owner may want to change
+
+- **028·4:** the shell is drawn in front of the blocks it flies through, so it can always be seen. The reference hides it for up to 0.5 s.
+- **028·5:** the camera keeps Nib in the middle of the screen and stops at the two ends of the shaft. HUD and buttons stand still.
+- **028·5** is long: the bot needs 47 s, and no place on the way is kept after a death, as in the reference.
+- **Buttons** are ours (32 × 12, half stays out), not the reference's size, as in 014·3.
+- Every UNKNOWN of the research has a written choice in its stage's `decisions` (`tools/levels/batch06/l028.py`).
+
+### 5.2 Engine parts (all off by default)
+
+`ControlRule` thrust / slow, `Stage.room_top`, `TrapBase.rides_on`, `moving_block` step key `center`: [TRAP_CATALOG.md](TRAP_CATALOG.md). Bot commands `fly X Y`,
+`alt Y`, `hover X Y N`.
+
+### 5.3 Checks
+
+| Check | Result |
+|---|---|
+| Full regression (`qa_scope.py batch`, 2026-12-22) | 620 tests: 619 pass, 0 fail, 1 skip |
+| `build_batch01.py 1-28 --check` | clean; Level 001–027 unchanged |
+| Bot solutions | 5 / 5 clear, 0 deaths |
+| Written wrong routes | none clears |
+| Feasibility probe | 5 stages: no softlock, no bypass. Only one standing place per stage could be probed: the rest is flown |
+| Tolerance (Jump let go too long by k frames, 112 actions) | 6 frames: all hold; 12 frames: 106; 18 frames: 99. The weak ones at 12 frames are in 028·5 (5) and 028·2 (1) |
+| VTC (suite 27) | pass |
+| Cards | rendered locally (`design/review/batch06/l028/`) and on Pencil board 73, frame `fcTUA`, PNGs in `docs/screenshots/phase-4-5/design_gate/` |
+
+Known differences of the Pencil cards from the game: shells are drawn as discs, and in 028·5 the hills do not sink with the camera.
+
+### 5.4 Still owed
+
+1. **Not on the phone yet:** no OPPO run and no look at the real screen (frame rate of the tall room, the flakes under Nib, the camera).
+2. **Hand play by the owner.** The bot says nothing about how hard flying feels on touch; the tiers are provisional.
+3. **G14 of Level 028:** the owner's decision.

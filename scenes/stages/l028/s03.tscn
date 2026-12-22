@@ -1,0 +1,103 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="5"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="6"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="7"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l028_s03"
+spawn_point = Vector2(552, 528)
+kill_y = 744
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 528
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(192, 240, 912, 192), Rect2(576, 432, 144, 288), Rect2(528, 528, 48, 48), Rect2(720, 528, 48, 48)])
+
+[node name="Jet" type="Node2D" parent="."]
+script = ExtResource("3")
+show_cue = false
+thrust = 1280
+thrust_rise = 300
+thrust_glide = 0.47
+phys_run_speed = 183
+phys_gravity = 1280
+phys_max_fall = 300
+trap_id = &"l028_s03_jet"
+
+[node name="Teeth" type="Node2D" parent="."]
+position = Vector2(192, 225)
+script = ExtResource("4")
+count = 38
+tall = true
+visual_hazard = true
+
+[node name="Door" type="Node2D" parent="."]
+script = ExtResource("5")
+anchors = Array[Vector2]([Vector2(744, 528), Vector2(552, 528)])
+triggers = Array[Rect2]([Rect2(1104, 440, 192, 300)])
+hop_times = [0.4]
+hop_linear = true
+trap_id = &"l028_s03_door"
+
+[node name="Roof" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(336, 48)
+count = 26
+ceiling = true
+up_time = -1
+pop_time = 0.07
+fire_with = NodePath("../Door")
+chain_delay = 1
+trap_id = &"l028_s03_roof"
+
+[node name="Under" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(216, 432)
+count = 6
+ceiling = true
+up_time = -1
+pop_time = 0.07
+trigger_rect = Rect2(0, 300, 180, 60)
+armed_by = NodePath("../Door")
+trap_id = &"l028_s03_under"
+
+[node name="Saw" type="Node2D" parent="."]
+script = ExtResource("7")
+center = Vector2(648, 528)
+radius = 20
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"to": Vector2(1222, 528),
+"time": 1.27,
+"radius": 120,
+"radius_time": 1
+}, {
+"wait": 1.45,
+"to": Vector2(1222, 144),
+"speed": 300
+}, {
+"wait": 2.47,
+"to": Vector2(105, 144),
+"speed": 447
+}, {
+"to": Vector2(105, 528),
+"speed": 300
+}, {
+"wait": 1.22,
+"to": Vector2(552, 528),
+"speed": 447
+}])
+fire_with = NodePath("../Door")
+chain_delay = 1
+trap_id = &"l028_s03_saw"
