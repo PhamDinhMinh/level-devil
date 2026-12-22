@@ -265,11 +265,11 @@ func test_bump_run_scale_slows_only_after_the_bump_and_until_the_landing() -> vo
 	await _free(s)
 
 
-## Owner, 2026-12-21: the switches of Level 022–027 look like those of the earlier levels (014·3): 32 × 12 along their terrain, and a
-## pressed one that stays keeps half of itself out.
+## Owner, 2026-12-21: the switches from Level 022 on look like those of the earlier levels: 32 × 12 on a floor or ceiling (014·3), 12 × 24 on
+## a wall (014·4; owner, 2026-12-22), and a pressed one that stays keeps half of itself out.
 func test_buttons_have_the_size_of_the_earlier_levels() -> void:
 	var seen := 0
-	for lv in range(22, 28):
+	for lv in range(22, WorldRegistry.total_levels() + 1):
 		var def := WorldRegistry.level_def(lv)
 		if def == null:
 			continue
@@ -281,9 +281,10 @@ func test_buttons_have_the_size_of_the_earlier_levels() -> void:
 					continue
 				seen += 1
 				var tag := "%03d·%d %s" % [lv, i + 1, b.name]
-				check(b.block_rect.size == Vector2(32, 12), tag + " is 32 × 12", b.block_rect.size)
+				var wall := b.nub_base.x != 0.0
+				check(b.block_rect.size == (Vector2(12, 24) if wall else Vector2(32, 12)), tag + " has the size of 014·3 / 014·4", b.block_rect.size)
 				for st: Dictionary in b.steps + b.switch_steps:
-					if not st.get("hide", false) and not st.get("snap", false) and absf((st.to as Vector2).y) > 0.0:
-						check(absf((st.to as Vector2).y) in [6.0, 12.0, 14.0], tag + " sinks half or all", st.to)
+					if not st.get("hide", false) and not st.get("snap", false) and absf((st.to as Vector2).x if wall else (st.to as Vector2).y) > 0.0:
+						check(absf((st.to as Vector2).x if wall else (st.to as Vector2).y) in [6.0, 12.0, 14.0], tag + " sinks half or all", st.to)
 			s.free()
 	check(seen >= 20, "buttons checked", seen)

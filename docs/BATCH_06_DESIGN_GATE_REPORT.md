@@ -86,7 +86,9 @@ both ways, at most 300 pt/s, 183 pt/s sideways. Every measured trap (R) is kept;
 - **028·4:** the shell is drawn in front of the blocks it flies through, so it can always be seen. The reference hides it for up to 0.5 s.
 - **028·5:** the camera keeps Nib in the middle of the screen and stops at the two ends of the shaft. HUD and buttons stand still.
 - **028·5** is long: the bot needs 47 s, and no place on the way is kept after a death, as in the reference.
-- **Buttons** are ours (32 × 12, half stays out), not the reference's size, as in 014·3.
+- **Buttons** are ours, not the reference's size: 32 × 12 on a floor or ceiling as in 014·3, 12 × 24 on a wall as in 014·4; half stays out when pressed. The
+  first draft had 12 × 32 on the walls of 028·1, ·2 and ·4; found in the owner's check of the buttons (2026-12-22), fixed, and suite 35 now checks every level
+  from 022 on. The places and the zones that press them did not change.
 - Every UNKNOWN of the research has a written choice in its stage's `decisions` (`tools/levels/batch06/l028.py`).
 
 ### 5.2 Engine parts (all off by default)
@@ -111,6 +113,7 @@ Known differences of the Pencil cards from the game: shells are drawn as discs, 
 
 ### 5.4 Still owed
 
-1. **Not on the phone yet:** no OPPO run and no look at the real screen (frame rate of the tall room, the flakes under Nib, the camera).
+1. **OPPO (2026-12-22):** the bot cleared 5 / 5 with 0 deaths, 59.0–59.8 fps, the tall room included. Screenshots looked at: 028·1 at rest and the first half
+   of 028·5. Not looked at on the phone: 028·2–4 and the chimney. In 028·5 the three touch buttons are faint against the bright sky.
 2. **Hand play by the owner.** The bot says nothing about how hard flying feels on touch; the tiers are provisional.
 3. **G14 of Level 028:** the owner's decision.
