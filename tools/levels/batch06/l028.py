@@ -287,7 +287,7 @@ STAGE4 = {
         nub("B5", 1056, 312, "r", **pressed("B4", 0.1)),
         block("Gun", r(48, 288, 48, 48), solid=False, cannon=1, start_hidden=True,
               steps=[{"to": v(0, -48), "time": 0.27}, {"wait": 0.33, "to": v(0, 0), "time": 0.25, "hide": True}], **pressed("B2", 1.24)),
-        trap("Shell", "shells", dict({"origins": [v(80, 264)], "dir": v(1, 0), "look": 1, "size": v(34, 48), "speed": 105.0, "behind_terrain": True,
+        trap("Shell", "shells", dict({"origins": [v(72, 264)], "dir": v(1, 0), "look": 1, "size": v(34, 48), "speed": 105.0, "behind_terrain": True,
                                       "chase_shells": [0], "chase_dist": 40.0, "chase_wait": 0.0, "chase_speed": 105.0, "blast": v(116, 110)}, **pressed("B2", 1.57))),
         block("Block1", r(S4_X[0], 288, 48, 48), behind_terrain=False, trigger_rect=r(380, 48, 40, 690), zone_dir=-1, armed_by=Path("../B5"),
               steps=[{"to": v(0, -96), "time": 0.3}]),
@@ -344,14 +344,20 @@ def row(name, n, x0, y, **kw):
     return [saw("%s%d" % (name, k + 1), v(x0 + 96 * k, y), 48, **{a: (b(x0 + 96 * k) if callable(b) else b) for a, b in kw.items()}) for k in range(n)]
 
 
-def barrel(name, y, h, src, back):
-    """A gun barrel that comes out of the left wall, 0.3 s, and goes back in after `back` s."""
-    return block(name, r(0, y, 48, h), solid=False, cannon=1, start_hidden=True, steps=[{"to": v(48, 0), "time": 0.3}, {"wait": back, "to": v(0, 0), "time": 0.3, "hide": True}], **src)
+def barrel(name, y, src, back):
+    """The cannon of Level 023 (48 × 48) that comes out of the left wall, 0.3 s, and goes back in after `back` s."""
+    return block(name, r(0, y, 48, 48), solid=False, cannon=1, start_hidden=True, steps=[{"to": v(48, 0), "time": 0.3}, {"wait": back, "to": v(0, 0), "time": 0.3, "hide": True}], **src)
 
 
-def volley(name, ys, thick, speed, src):
-    return trap(name, "shells", dict({"origins": [v(66, y) for y in ys], "dir": v(1, 0), "look": 1, "size": v(thick, 54), "speed": speed, "behind_terrain": True,
-                                      "blast": v(108, 108)}, **src))
+def volley(name, tops, speed, src):
+    """One bullet of Level 023 (48 long, 34 thick, blast 116 × 110) out of each cannon whose top is in `tops`."""
+    return trap(name, "shells", dict({"origins": [v(72, y + 24) for y in tops], "dir": v(1, 0), "look": 1, "size": v(34, 48), "speed": speed, "behind_terrain": True,
+                                      "blast": v(116, 110)}, **src))
+
+
+# Three cannons one on the other, each standing on the next one's top (42 apart: the 6 pt feet are covered).
+GUN1 = [-672, -630, -588]                       # under slab B; there is room below
+GUN2 = [-864, -822, -780]                       # from slab C's underside down to the teeth of slab B: no gap a Nib fits through
 
 
 STAGE5 = {
@@ -380,11 +386,11 @@ STAGE5 = {
         spikes_up("TeethC", 144, -912, 46),
         teeth("TeethCEnd", 48, -912, 4, up_at_start=True, rides_on=Path("../SlabCEnd")),
         block("SlabCEnd", r(48, -912, 96, 48), steps=[{"to": v(-96, 0), "time": 0.2}], **follow("B1")),
-        volley("Volley1", [-648, -600, -552], 36, 430.0, follow("B1", 2.15)),
-        barrel("Gun1a", -672, 48, follow("B1", 1.5), 0.8), barrel("Gun1b", -624, 48, follow("B1", 1.5), 0.8), barrel("Gun1c", -576, 48, follow("B1", 1.5), 0.8),
+        volley("Volley1", GUN1, 430.0, follow("B1", 2.15)),
+        barrel("Gun1a", GUN1[0], follow("B1", 1.5), 0.8), barrel("Gun1b", GUN1[1], follow("B1", 1.5), 0.8), barrel("Gun1c", GUN1[2], follow("B1", 1.5), 0.8),
         switch("Inside", r(1036, -864, 40, 144), zone_dir=-1, armed_by=Path("../B1")),
-        volley("Volley2", [-832, -768], 60, 550.0, follow("Inside", 1.25)),
-        barrel("Gun2a", -864, 64, follow("Inside"), 1.6), barrel("Gun2b", -800, 64, follow("Inside"), 1.6),
+        volley("Volley2", GUN2, 550.0, follow("Inside", 1.25)),
+        barrel("Gun2a", GUN2[0], follow("Inside"), 1.6), barrel("Gun2b", GUN2[1], follow("Inside"), 1.6), barrel("Gun2c", GUN2[2], follow("Inside"), 1.6),
         nub("B2", 648, -1056, "u", first=True),
         block("Lid", r(672, -1392, 48, 48), steps=[{"to": v(48, 0), "time": 0.17}], **follow("B2")),
         saw("Below", v(648, -1032), 4, start_hidden=True, behind_terrain=True, steps=[{"to": v(648, -2160), "speed": 118.0, "radius": 95.0, "radius_time": 1.6}], **follow("B2", 1.1)),
@@ -402,7 +408,7 @@ STAGE5 = {
          ["Middle"] + ["HighL%d" % k for k in range(1, 5)] + ["HighR%d" % k for k in range(1, 5)], "RETAINED"),
         ("R4", "R28-5-4: the first button opens two slabs with teeth at opposite ends", ["B1", "SlabBEnd", "SlabCEnd", "TeethBEnd", "TeethCEnd"], "RETAINED"),
         ("R5", "R28-5-5, -6: a second and a half later three barrels come out of the wall and fire over his head", ["Gun1a", "Gun1b", "Gun1c", "Volley1"], "RETAINED"),
-        ("R6", "R28-5-7, -8: in the corridor two barrels fill the whole height: the only way out is back", ["Inside", "Gun2a", "Gun2b", "Volley2"], "RETAINED"),
+        ("R6", "R28-5-7, -8: in the corridor the barrels fill the whole height: the only way out is back", ["Inside", "Gun2a", "Gun2b", "Gun2c", "Volley2"], "RETAINED"),
         ("R7", "R28-5-9: the second button opens a hole in a ceiling that showed none", ["B2", "Lid"], "RETAINED"),
         ("R8", "R28-5-10: a saw grows out of the button's block and follows him up the chimney", ["Below"], "RETAINED"),
         ("R9", "R28-5-11: the third ledge of the chimney changes sides in front of him", ["Ledge"], "RETAINED"),
@@ -422,6 +428,7 @@ STAGE5 = {
     "why": "The reference's walls are bare: hugging them is the safe way past every saw, and its owner rested there for five seconds. Ours has spikes there and wants him in the gap.",
     "decisions": [
         "Owner, 2026-12-22: spikes close to the side walls, to make it harder",
+        "Owner, 2026-12-22: cannons and bullets are those of Level 023. The corridor's gun has three of them; the reference has two bigger ones for the same height",
         "UNKNOWN: whether the shells kill → yes; whether the guns fire again → no, once per life",
         "UNKNOWN: whether the row above also closes for a Nib who stays at the wall → no, it has to be set off",
         "UNKNOWN: whether the saw stops at the door → no; it passes the door about six seconds after it has come out",

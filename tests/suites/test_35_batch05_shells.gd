@@ -247,3 +247,45 @@ func test_shells_reset_contract_and_rest() -> void:
 	await until(func() -> bool: return x.state == TrapBase.State.AFTER, 300)
 	check(not x.is_physics_processing(), "off again when every shell has done its work")
 	await _free(s)
+
+
+## Owner, 2026-12-22 (028·5 had fat bullets and stretched cannons): one bomb, one bullet, one cannon and one blast in the whole game, as in
+## Level 022 / 023, and a bullet that waits in its cannon does not stick out of it.
+func test_shells_and_cannons_have_one_size_in_every_level() -> void:
+	var bullets := 0
+	var cannons := 0
+	for lv in range(22, WorldRegistry.total_levels() + 1):
+		var def := WorldRegistry.level_def(lv)
+		if def == null:
+			continue
+		for i in def.stages.size():
+			var s: Stage = (load(def.stages[i].scene) as PackedScene).instantiate()
+			var boxes: Array[Rect2] = []
+			for n in s.get_children():
+				var b := n as MovingBlock
+				if b and b.cannon != 0:
+					cannons += 1
+					check(b.block_rect.size == Vector2(48, 48), "%03d·%d %s is the 48 × 48 cannon" % [lv, i + 1, b.name], b.block_rect.size)
+					boxes.append(b.block_rect)
+					var at := b.block_rect
+					for st: Dictionary in b.steps:
+						if st.has("to"):
+							boxes.append(Rect2(at.position + (st.to as Vector2), at.size))
+			for n in s.get_children():
+				var x := n as Shells
+				if x == null:
+					continue
+				var tag := "%03d·%d %s" % [lv, i + 1, x.name]
+				if x.look != Shells.Look.BULLET:
+					check(x.size == Vector2(36, 48), tag + " is the 36 × 48 bomb", x.size)
+					continue
+				bullets += 1
+				check(x.size == Vector2(34, 48), tag + " is the 34 × 48 bullet", x.size)
+				check(x.blast == Vector2(116, 110), tag + " has the common blast", x.blast)
+				for o in x.origins:
+					var lying := Rect2(o - Vector2(24, 17), Vector2(48, 34))
+					var near_gun := boxes.filter(func(q: Rect2) -> bool: return q.has_point(o))
+					if not near_gun.is_empty():
+						check(near_gun.any(func(q: Rect2) -> bool: return q.grow(0.5).encloses(lying)), tag + " waits inside its cannon", lying)
+			s.free()
+	check(bullets >= 15 and cannons >= 12, "bullets and cannons checked", [bullets, cannons])

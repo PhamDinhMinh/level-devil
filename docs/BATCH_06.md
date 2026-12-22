@@ -273,7 +273,7 @@ Why harder: The reference's walls are bare: hugging them is the safe way past ev
 | R3 | R28-5-3: the row above is open in the middle; once he flies there it closes and opens at the walls instead | Middle, HighL1, HighL2, HighL3, HighL4, HighR1, HighR2, HighR3, HighR4 | RETAINED |
 | R4 | R28-5-4: the first button opens two slabs with teeth at opposite ends | B1, SlabBEnd, SlabCEnd, TeethBEnd, TeethCEnd | RETAINED |
 | R5 | R28-5-5, -6: a second and a half later three barrels come out of the wall and fire over his head | Gun1a, Gun1b, Gun1c, Volley1 | RETAINED |
-| R6 | R28-5-7, -8: in the corridor two barrels fill the whole height: the only way out is back | Inside, Gun2a, Gun2b, Volley2 | RETAINED |
+| R6 | R28-5-7, -8: in the corridor the barrels fill the whole height: the only way out is back | Inside, Gun2a, Gun2b, Gun2c, Volley2 | RETAINED |
 | R7 | R28-5-9: the second button opens a hole in a ceiling that showed none | B2, Lid | RETAINED |
 | R8 | R28-5-10: a saw grows out of the button's block and follows him up the chimney | Below | RETAINED |
 | R9 | R28-5-11: the third ledge of the chimney changes sides in front of him | Ledge | RETAINED |
@@ -494,9 +494,9 @@ Solution: `dir r · fly 100 520 · fly 610 480 · hover 648 470 30 · hover 648 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-22T15:45:08 · Godot 4.7.2-stable (official) · 621 tests · 21019 checks · 0 failed · 1 skipped · 125.0 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-22T15:58:57 · Godot 4.7.2-stable (official) · 622 tests · 21153 checks · 0 failed · 1 skipped · 127.1 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 15/15 stages cleared first try, 0 time stretch, avg FPS 58.6–59.7 (device_play_21-27.json, device_play_28.json, device_play_28_s1-1.json, device_play_28_s5.json)
+Device replay (state-based, `qa_app.py play`): 15/15 stages cleared first try, 0 time stretch, avg FPS 58.5–59.7 (device_play_21-27.json, device_play_28.json, device_play_28_s1-1.json, device_play_28_s4-4.json, device_play_28_s5.json)
 
 Validator: 0 errors · 0 warnings · 5 info (report-only)
 

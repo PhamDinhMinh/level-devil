@@ -89,6 +89,9 @@ both ways, at most 300 pt/s, 183 pt/s sideways. Every measured trap (R) is kept;
 - **Buttons** are ours, not the reference's size: one size for the whole level, 32 along the terrain and 12 out (014·3), on floors, ceilings and walls; half
   stays out when pressed. Owner's checks of 2026-12-22: the first draft's wall buttons had a cut lower edge; a first fix made them 24 long as in 014·4, which
   put two sizes into one room and was taken back. The reference has one size too (29–31). Suite 35 checks every level from 022 on. 014·4 itself is unchanged.
+- **Cannons and bullets** are those of Level 023 (cannon 48 × 48, bullet 48 × 34, blast 116 × 110). The first draft of 028·5 had fatter bullets and stretched
+  cannons; seen by the owner on 2026-12-22, fixed. The corridor's gun has three cannons where the reference has two bigger ones: it still leaves no gap. In 028·4
+  the shell starts 8 pt further back, inside the muzzle. Suite 35 checks the sizes in every level from 022 on.
 - Every UNKNOWN of the research has a written choice in its stage's `decisions` (`tools/levels/batch06/l028.py`).
 
 ### 5.2 Engine parts (all off by default)
@@ -109,7 +112,8 @@ both ways, at most 300 pt/s, 183 pt/s sideways. Every measured trap (R) is kept;
 | VTC (suite 27) | pass |
 | Cards | rendered locally (`design/review/batch06/l028/`) and on Pencil board 73, frame `fcTUA`, PNGs in `docs/screenshots/phase-4-5/design_gate/` |
 
-Known differences of the Pencil cards from the game: shells are drawn as discs, and in 028·5 the hills do not sink with the camera.
+Known difference of the Pencil cards from the game: in 028·5 the hills do not sink with the camera. (The cards of Level 023 still show bullets as discs; the exporter
+draws them right since 2026-12-22.)
 
 ### 5.4 Still owed
 

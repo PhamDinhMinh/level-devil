@@ -1028,11 +1028,12 @@
     },
     {
      "id": "R6",
-     "reference": "R28-5-7, -8: in the corridor two barrels fill the whole height: the only way out is back",
+     "reference": "R28-5-7, -8: in the corridor the barrels fill the whole height: the only way out is back",
      "nodes": [
       "Inside",
       "Gun2a",
       "Gun2b",
+      "Gun2c",
       "Volley2"
      ],
      "status": "RETAINED"

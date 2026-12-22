@@ -191,7 +191,7 @@ trap_id = &"l028_s04_gun"
 
 [node name="Shell" type="Node2D" parent="."]
 script = ExtResource("5")
-origins = Array[Vector2]([Vector2(80, 264)])
+origins = Array[Vector2]([Vector2(72, 264)])
 dir = Vector2(1, 0)
 look = 1
 size = Vector2(34, 48)

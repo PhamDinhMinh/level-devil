@@ -352,13 +352,13 @@ trap_id = &"l028_s05_slabcend"
 
 [node name="Volley1" type="Node2D" parent="."]
 script = ExtResource("8")
-origins = Array[Vector2]([Vector2(66, -648), Vector2(66, -600), Vector2(66, -552)])
+origins = Array[Vector2]([Vector2(72, -648), Vector2(72, -606), Vector2(72, -564)])
 dir = Vector2(1, 0)
 look = 1
-size = Vector2(36, 54)
+size = Vector2(34, 48)
 speed = 430
 behind_terrain = true
-blast = Vector2(108, 108)
+blast = Vector2(116, 110)
 fire_with = NodePath("../B1")
 chain_delay = 2.15
 trap_id = &"l028_s05_volley1"
@@ -387,7 +387,7 @@ trap_id = &"l028_s05_gun1a"
 
 [node name="Gun1b" type="Node2D" parent="."]
 script = ExtResource("7")
-block_rect = Rect2(0, -624, 48, 48)
+block_rect = Rect2(0, -630, 48, 48)
 stone = false
 behind_terrain = true
 crush = false
@@ -409,7 +409,7 @@ trap_id = &"l028_s05_gun1b"
 
 [node name="Gun1c" type="Node2D" parent="."]
 script = ExtResource("7")
-block_rect = Rect2(0, -576, 48, 48)
+block_rect = Rect2(0, -588, 48, 48)
 stone = false
 behind_terrain = true
 crush = false
@@ -440,20 +440,20 @@ trap_id = &"l028_s05_inside"
 
 [node name="Volley2" type="Node2D" parent="."]
 script = ExtResource("8")
-origins = Array[Vector2]([Vector2(66, -832), Vector2(66, -768)])
+origins = Array[Vector2]([Vector2(72, -840), Vector2(72, -798), Vector2(72, -756)])
 dir = Vector2(1, 0)
 look = 1
-size = Vector2(60, 54)
+size = Vector2(34, 48)
 speed = 550
 behind_terrain = true
-blast = Vector2(108, 108)
+blast = Vector2(116, 110)
 fire_with = NodePath("../Inside")
 chain_delay = 1.25
 trap_id = &"l028_s05_volley2"
 
 [node name="Gun2a" type="Node2D" parent="."]
 script = ExtResource("7")
-block_rect = Rect2(0, -864, 48, 64)
+block_rect = Rect2(0, -864, 48, 48)
 stone = false
 behind_terrain = true
 crush = false
@@ -475,7 +475,7 @@ trap_id = &"l028_s05_gun2a"
 
 [node name="Gun2b" type="Node2D" parent="."]
 script = ExtResource("7")
-block_rect = Rect2(0, -800, 48, 64)
+block_rect = Rect2(0, -822, 48, 48)
 stone = false
 behind_terrain = true
 crush = false
@@ -494,6 +494,28 @@ steps = Array[Dictionary]([{
 fire_with = NodePath("../Inside")
 chain_delay = 0
 trap_id = &"l028_s05_gun2b"
+
+[node name="Gun2c" type="Node2D" parent="."]
+script = ExtResource("7")
+block_rect = Rect2(0, -780, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+cannon = 1
+start_hidden = true
+steps = Array[Dictionary]([{
+"to": Vector2(48, 0),
+"time": 0.3
+}, {
+"wait": 1.6,
+"to": Vector2(0, 0),
+"time": 0.3,
+"hide": true
+}])
+fire_with = NodePath("../Inside")
+chain_delay = 0
+trap_id = &"l028_s05_gun2c"
 
 [node name="B2" type="Node2D" parent="."]
 script = ExtResource("7")
