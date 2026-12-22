@@ -80,7 +80,7 @@ mechanic = &"control_rule"
 tags = PackedStringArray("precision_jump", "patience", "disguise", "commit_late")
 par_time_s = 30
 expected_deaths = Vector2i(10, 24)
-solution = PackedStringArray("to 176", "dir 0", "jump 4", "wait 13", "dir r", "to 282", "dir 0", "grounded", "jump 4", "dir r", "to 400", "wait 10", "to 446", "dir 0", "grounded", "jump 4", "wait 60", "grounded", "jump 4", "wait 14", "dir r", "to 540", "dir 0", "grounded", "dir r", "to 566", "dir 0", "wait 112", "dir r", "to 740", "dir 0", "jump 4", "dir r", "to 850", "dir 0", "grounded", "dir r", "to 888", "dir 0", "jump 4", "dir r", "to 984", "dir 0", "grounded", "dir r", "to 1008", "dir 0", "jump 4", "dir r", "to 1150", "dir 0", "clear 200")
+solution = PackedStringArray("to 176", "dir 0", "jump 4", "wait 13", "dir r", "to 282", "dir 0", "grounded", "jump 4", "dir r", "to 400", "wait 10", "to 446", "dir 0", "grounded", "jump 4", "wait 60", "grounded", "jump 4", "wait 14", "dir r", "to 556", "dir 0", "grounded", "dir r", "to 566", "dir 0", "wait 112", "dir r", "to 740", "dir 0", "jump 4", "dir r", "to 850", "dir 0", "grounded", "dir r", "to 888", "dir 0", "jump 4", "dir r", "to 984", "dir 0", "grounded", "dir r", "to 1008", "dir 0", "jump 4", "dir r", "to 1150", "dir 0", "clear 200")
 naive_dies = true
 
 [resource]

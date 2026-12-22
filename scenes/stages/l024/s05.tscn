@@ -21,13 +21,13 @@ kill_top_y = 12
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 144, 144), Rect2(384, 576, 96, 144), Rect2(528, 576, 96, 144), Rect2(672, 576, 96, 144), Rect2(816, 576, 96, 144), Rect2(1104, 576, 144, 144), Rect2(144, 96, 96, 48), Rect2(336, 96, 96, 48), Rect2(768, 96, 96, 48), Rect2(912, 96, 96, 48), Rect2(1056, 96, 96, 48)])
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 144, 144), Rect2(384, 576, 96, 144), Rect2(544, 576, 80, 144), Rect2(672, 576, 96, 144), Rect2(816, 576, 96, 144), Rect2(1120, 576, 128, 144), Rect2(144, 96, 96, 48), Rect2(336, 96, 96, 48), Rect2(768, 96, 96, 48), Rect2(912, 96, 96, 48), Rect2(1056, 96, 96, 48)])
 
 [node name="Rule" type="Node2D" parent="."]
 script = ExtResource("3")
 phys_gravity = 2350
 phys_jump_velocity = -1675
-bump_run_scale = 0.4
+bump_run_scale = 0.5
 show_cue = false
 trap_id = &"l024_s05_rule"
 
@@ -98,7 +98,7 @@ trap_id = &"l024_s05_shrink"
 
 [node name="DoorTeeth" type="Node2D" parent="."]
 script = ExtResource("6")
-spikes_pos = Vector2(1104, 564)
+spikes_pos = Vector2(1120, 564)
 count = 2
 up_time = -1
 trigger_rect = Rect2(1092, 150, 24, 300)

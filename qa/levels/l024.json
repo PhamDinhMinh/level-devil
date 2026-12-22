@@ -1214,7 +1214,7 @@
     "jump 4",
     "wait 14",
     "dir r",
-    "to 540",
+    "to 556",
     "dir 0",
     "grounded",
     "dir r",
@@ -1354,7 +1354,7 @@
       "jump 4",
       "wait 14",
       "dir r",
-      "to 540",
+      "to 556",
       "dir 0",
       "grounded",
       "dir r",
@@ -1392,7 +1392,7 @@
       "jump 4",
       "wait 14",
       "dir r",
-      "to 540",
+      "to 556",
       "dir 0",
       "grounded",
       "dir r",
@@ -1426,7 +1426,7 @@
       "jump 4",
       "wait 14",
       "dir r",
-      "to 540",
+      "to 556",
       "dir 0",
       "grounded",
       "dir r",
@@ -1478,7 +1478,7 @@
       "jump 4",
       "wait 14",
       "dir r",
-      "to 540",
+      "to 556",
       "dir 0",
       "grounded",
       "dir r",
@@ -1518,7 +1518,7 @@
    "map": [
     {
      "id": "R1",
-     "reference": "R24-5-1: Jump works again, but there is only one huge jump; after the bump of his head he steers at 40 % until he lands (ours)",
+     "reference": "R24-5-1: Jump works again, but there is only one huge jump; after the bump of his head he steers at 50 % until he lands (ours)",
      "nodes": [
       "Rule"
      ],

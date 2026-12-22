@@ -3368,7 +3368,7 @@
    "id": "024·5",
    "title": "Twelve Cells",
    "tier": "D6",
-   "line": "R1 jump works again, but there is only one huge jump; after the bump of his head he steers at 40 % until he lands (ours) · R2 out of the top of the screen = death · R3 a jump from the third floor makes the small block slide in over it: it saves him, and opens the sky beside it · R4 the block over the long floor is a ghost · R5 the long floor opens under the ghost for 1.8 s, once · R6 the sixth floor shrinks to one cell while he flies to it · R7 the gaps kill · R8 the blocks only stop his head · R9 the door takes him from the air · A1 the second floor drops half a second after the landing: no time to think there · A2 teeth come up at the near end of the last floor during the last jump: only the door itself is safe",
+   "line": "R1 jump works again, but there is only one huge jump; after the bump of his head he steers at 50 % until he lands (ours) · R2 out of the top of the screen = death · R3 a jump from the third floor makes the small block slide in over it: it saves him, and opens the sky beside it · R4 the block over the long floor is a ghost · R5 the long floor opens under the ghost for 1.8 s, once · R6 the sixth floor shrinks to one cell while he flies to it · R7 the gaps kill · R8 the blocks only stop his head · R9 the door takes him from the air · A1 the second floor drops half a second after the landing: no time to think there · A2 teeth come up at the near end of the last floor during the last jump: only the door itself is safe",
    "stage": 5,
    "base": {
     "terrain": [
@@ -3431,17 +3431,17 @@
       "bs": []
      },
      {
-      "x": 528.0,
+      "x": 544.0,
       "y": 576.0,
-      "w": 96.0,
+      "w": 80.0,
       "h": 144.0,
       "top": true,
       "bot": false,
       "n": "Terrain",
-      "k": "te1e573c",
+      "k": "te325d0b",
       "ts": [
        [
-        528.0,
+        544.0,
         624.0
        ]
       ],
@@ -3482,17 +3482,17 @@
       "bs": []
      },
      {
-      "x": 1104.0,
+      "x": 1120.0,
       "y": 576.0,
-      "w": 144.0,
+      "w": 128.0,
       "h": 144.0,
       "top": true,
       "bot": false,
       "n": "Terrain",
-      "k": "te6e94bc",
+      "k": "te6553b4",
       "ts": [
        [
-        1104.0,
+        1120.0,
         1248.0
        ]
       ],
@@ -3737,7 +3737,7 @@
     },
     {
      "name": "Triggered view",
-     "cap": "2 · 5.48 s (frame 329): fired A1 Second, R3 Slider, R5 Hole",
+     "cap": "2 · 5.28 s (frame 317): fired A1 Second, R3 Slider, R5 Hole",
      "rm": [
       "te23088a",
       "ted777da",
@@ -3793,13 +3793,13 @@
      },
      "nib": {
       "p": "idle",
-      "x": 575.0,
+      "x": 578.5,
       "y": 576.0
      }
     },
     {
      "name": "Late view",
-     "cap": "3 · 10.83 s (frame 650): fired R6 Shrink, A2 DoorTeeth",
+     "cap": "3 · 10.63 s (frame 638): fired R6 Shrink, A2 DoorTeeth",
      "rm": [
       "tec6647d",
       "ted777da",
@@ -3850,9 +3850,9 @@
       "spikes": [
        {
         "d": "u",
-        "k": "spb55737",
+        "k": "sp2df2c9",
         "n": 2,
-        "x": 1104.0,
+        "x": 1120.0,
         "y": 564.0,
         "nm": "DoorTeeth"
        }
@@ -3860,7 +3860,7 @@
      },
      "nib": {
       "p": "fall",
-      "x": 1121.5,
+      "x": 1132.5,
       "y": 368.5
      }
     }
@@ -3906,8 +3906,8 @@
     ],
     "sol": [
      {
-      "g": "M88.5 556 L104.5 556 L121 556 L137 556 L153.5 556 L169.5 556 L183.5 528.5 L187 424.5 L187 331 L187 248 L191 175.5 L200.5 164 L207 178.5 L213.5 203 L220 238.5 L226.5 278.5 L233 318.5 L239.5 358.5 L246 398.5 L252.5 438.5 L259 478.5 L265.5 518.5 L272 556 L287.5 556 L293.5 475 L309.5 376.5 L326 288.5 L342 210.5 L357 160.5 L363.5 170 L370 189.5 L376.5 219.5 L383 258.5 L389.5 298.5 L396 338.5 L402.5 378.5 L409 418.5 L415.5 458.5 L422 498.5 L428.5 538.5 L440 556 L454 556 L457 449.5 L457 353.5 L457 268 L457 193 L457 162 L457 174 L457 196 L457 228.5 L457 268.5 L457 308.5 L457 348.5 L457 388.5 L457 428.5 L457 468.5 L457 508.5 L457 548.5 L457 501.5 L457 400 L457 309.5 L457 229 L461 160 L468.5 166.5 L475 183.5 L481.5 211 L488 248.5 L494.5 288.5 L501 328.5 L507.5 368.5 L514 408.5 L520.5 448.5 L527 488.5 L533.5 528.5 L542.5 556 L558 556 L572 556 L583 556 L599.5 556 L615.5 556 L632 556 L648.5 556 L664.5 556 L681 556 L697 556 L713.5 556 L729.5 556 L745 556 L754.5 449.5 L771 353.5 L787 268 L803.5 193 L815.5 162 L822 174 L828.5 196 L835 228.5 L841.5 268.5 L848 308.5 L853.5 348.5 L855 388.5 L855 428.5 L855 468.5 L855 508.5 L855 548.5 L867 556 L883.5 556 L897.5 528.5 L908.5 424.5 L924.5 331 L941 248 L957.5 175.5 L967 164 L973.5 178.5 L980 203 L986 238.5 L988.5 278.5 L988.5 318.5 L988.5 358.5 L988.5 398.5 L988.5 438.5 L988.5 478.5 L988.5 518.5 L988.5 556 L1005 556 L1016.5 501.5 L1030 400 L1046 309.5 L1062.5 229 L1078.5 160 L1086 166.5 L1092.5 183.5 L1099 211 L1105.5 248.5 L1112 288.5 L1118.5 328.5 L1125 368.5 L1131.5 408.5 L1138 448.5 L1144.5 488.5",
-      "t": "solution (bot, 11.42 s)",
+      "g": "M88.5 556 L104.5 556 L121 556 L137 556 L153.5 556 L169.5 556 L183.5 528.5 L187 424.5 L187 331 L187 248 L191 175.5 L201 164 L209 178.5 L217.5 203 L225.5 238.5 L233.5 278.5 L241.5 318.5 L250 358.5 L258 398.5 L266 438.5 L274 478.5 L282.5 518.5 L286.5 556 L286.5 475 L303 376.5 L319 288.5 L335.5 210.5 L349.5 160.5 L358 170 L366 189.5 L374 219.5 L382.5 258.5 L390.5 298.5 L398.5 338.5 L406.5 378.5 L415 418.5 L423 458.5 L431 498.5 L439 538.5 L450.5 556 L456.5 475 L456.5 376.5 L456.5 288.5 L456.5 210.5 L456.5 160.5 L456.5 189.5 L456.5 219.5 L456.5 258.5 L456.5 298.5 L456.5 338.5 L456.5 378.5 L456.5 418.5 L456.5 458.5 L456.5 498.5 L456.5 538.5 L456.5 528.5 L456.5 424.5 L456.5 331 L456.5 248 L456.5 175.5 L466.5 164 L474.5 178.5 L483 203 L491 238.5 L499 278.5 L507 318.5 L515.5 358.5 L523.5 398.5 L531.5 438.5 L539.5 478.5 L548 518.5 L556 556 L569.5 556 L595 556 L611 556 L627.5 556 L643.5 556 L660 556 L676 556 L692.5 556 L708.5 556 L725 556 L741 556 L750 475 L766 376.5 L782.5 288.5 L798.5 210.5 L813 160.5 L821 170 L829 189.5 L837.5 219.5 L845.5 258.5 L853.5 298.5 L856 338.5 L856 378.5 L856 418.5 L856 458.5 L856 498.5 L856 538.5 L864 556 L880.5 556 L894.5 528.5 L905.5 424.5 L922 331 L938 248 L954.5 175.5 L964.5 164 L972.5 178.5 L981 203 L988 238.5 L989.5 278.5 L989.5 318.5 L989.5 358.5 L989.5 398.5 L989.5 438.5 L989.5 478.5 L989.5 518.5 L989.5 556 L1005.5 556 L1017.5 501.5 L1030.5 400 L1047 309.5 L1063 229 L1079.5 160 L1087.5 166.5 L1095.5 183.5 L1104 211 L1112 248.5 L1120 288.5 L1128 328.5 L1136.5 368.5 L1144.5 408.5 L1152 448.5 L1155 488.5",
+      "t": "solution (bot, 11.22 s)",
       "lx": 52.0,
       "ly": 466.0
      }
@@ -3927,7 +3927,7 @@
    },
    "notes": [
     "Why harder: This was the hardest room of the reference (17 deaths) and it leaves time to think on every floor; ours takes that time away once and makes the last landing exact.",
-    "R1 RETAINED · R24-5-1: Jump works again, but there is only one huge jump; after the bump of his head he steers at 40 % until he lands (ours) → Rule",
+    "R1 RETAINED · R24-5-1: Jump works again, but there is only one huge jump; after the bump of his head he steers at 50 % until he lands (ours) → Rule",
     "R2 RETAINED · R24-5-2: out of the top of the screen = death → @stage.kill_top_y",
     "R3 RETAINED · R24-5-3: a jump from the third floor makes the small block slide in over it: it saves him, and opens the sky beside it → Slider",
     "R4 RETAINED · R24-5-4: the block over the long floor is a ghost → Ghost",
@@ -3938,8 +3938,8 @@
     "R9 RETAINED · R24-5-9: the door takes him from the air → Exit",
     "A1 ADDED · A24-5-1: the second floor drops half a second after the landing: no time to think there → Second",
     "A2 ADDED · A24-5-2: teeth come up at the near end of the last floor during the last jump: only the door itself is safe → DoorTeeth",
-    "Fires on the solution run: A1 Second 1.53 s → R3 Slider 2.82 s → R5 Hole 5.08 s → R6 Shrink 9.05 s → A2 DoorTeeth 10.43 s",
-    "Par 30 s · bot clear 11.42 s · deaths expected 10–24 · tier D6",
+    "Fires on the solution run: A1 Second 1.53 s → R3 Slider 2.70 s → R5 Hole 4.88 s → R6 Shrink 8.87 s → A2 DoorTeeth 10.23 s",
+    "Par 30 s · bot clear 11.22 s · deaths expected 10–24 · tier D6",
     "Wrong (must die, suite 19): jump at the start",
     "Wrong (must die, suite 19): walk on",
     "Wrong (must die, suite 19): jump on the run",
@@ -3950,8 +3950,9 @@
     "Wrong (must die, suite 19): walk on over the long floor",
     "Wrong (must die, suite 19): land on all of the sixth floor",
     "Wrong (must die, suite 19): come down short of the door",
-    "Decision: Owner's play 2026-12-21: 'holding a direction while he falls, he flies two floors far and past the trap'. True, and in the reference too: 0.78 s of falling at 244 pt/s is 190 pt, the floor after the next is 72–120 pt from the block. After the bump he now steers at 40 % (bump_run_scale, this stage only): one jump, one floor. Checked from every floor, standing and running (suite 35)",
+    "Decision: Owner's play 2026-12-21: 'holding a direction while he falls, he flies two floors far and past the trap'. True, and in the reference too: 0.78 s of falling at 244 pt/s is 190 pt, the floor after the next is 72–120 pt from the block. After the bump he now steers at 50 % (bump_run_scale, this stage only): one jump, one floor. Checked from every floor, standing and running (suite 35). First built with 40 %; the owner played it on 2026-12-22: fine, but 40 is a little low, make it 50",
     "Decision: The door stands 24 pt nearer than the reference's, so that the last jump keeps its room with the slower steering",
+    "Decision: The near edges of the fourth and the last floor stand 16 pt further right than the reference's (2026-12-22): at 50 % a jump off the last points of the second or fifth floor still caught them by 2 pt",
     "Decision: UNKNOWN: the true height of the jump → take-off 1675 pt/s, which meets the blocks after 0.3 s as measured",
     "Decision: UNKNOWN: whether the ghost block is one from the start → it is",
     "Decision: UNKNOWN: whether the closing floor hurts → no, it only pushes",
