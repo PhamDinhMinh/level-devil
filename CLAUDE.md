@@ -43,7 +43,8 @@ A report is a `.md` file written directly in the local repository, never an Arti
 
 - **2026-12-22:** the owner's hand play of Batch 04, 05 and 06 is finished, no open remark; fixes: 024·5 at 50 % steering, pictures of 020·4,
   softer trembling in 027·4–5. **G14 of the three batches and the Batch 05 Research Gate approved by the owner.** Left: merge to `main`
-  (04, 05, 06) and closeout, only on the owner's word. This line is newer than the "G14 open" and "owed" notes below. Read `docs/HANDOFF_BATCH_06.md`.
+  (04, 05, 06) and closeout, only on the owner's word. **Level 028 and 029 are released for work**
+  (L28 reference measured, L29 still to be recorded; a new `.pen` file only from Level 030). This line is newer than the "G14 open", "owed" and "028" notes below. Read `docs/HANDOFF_BATCH_06.md`.
 - Phase 4.3 Batch 03 (Level 011–015) **closed 2026-12-18**: owner approved G14 and the closeout, `main` `db75614`,
   tag `phase-4.3-complete` ([PHASE_4_3_CLOSEOUT_REPORT.md](docs/PHASE_4_3_CLOSEOUT_REPORT.md)). Level 001–015 frozen.
 - Batch 05 (Level 021–025) on `feat/world-02-batch-05` (from Batch 04 `2253caa`): **all five levels are drafts, bot 25 / 25**
@@ -52,7 +53,7 @@ A report is a `.md` file written directly in the local repository, never an Arti
   ([HANDOFF_BATCH_05.md](docs/HANDOFF_BATCH_05.md), [BATCH_05_DESIGN_GATE_REPORT.md](docs/BATCH_05_DESIGN_GATE_REPORT.md) §8,
   [BATCH_05_OPPO_CHECKLIST.md](docs/BATCH_05_OPPO_CHECKLIST.md)). L21's cell movement is a rule of 021·1–4 only (owner, 2026-12-20).
 - Batch 06 (Level 026–027 only) on `feat/world-02-batch-06`, from the tip of Batch 05 (merge 05 first): **both levels are drafts, bot 10 / 10**
-  (2026-12-21, full regression 605 tests / 0 fail). **Level 028 must not be started.** G14 open; Pencil board 73 done; OPPO round of
+  (2026-12-21, full regression 605 tests / 0 fail). Level 028 was on hold until 2026-12-22. G14 open; Pencil board 73 done; OPPO round of
   001–027 done, 135 / 135, main app repaired ([BATCH_05_OPPO_QA_REPORT.md](docs/BATCH_05_OPPO_QA_REPORT.md)). Owner's hand play done
   2026-12-21; its two fixes (024·5 steering, buttons of 022–024) are built on Batch 05 and merged here; owed: the owner feels 024·5 once
   more ([MANUAL_QA_L021_L027.md](docs/MANUAL_QA_L021_L027.md)) ([HANDOFF_BATCH_06.md](docs/HANDOFF_BATCH_06.md), [BATCH_06_DESIGN_GATE_REPORT.md](docs/BATCH_06_DESIGN_GATE_REPORT.md)).

@@ -19,7 +19,7 @@ restarts at every respawn. The only warning is a tiny shake of the world (about 
 | S4 | Spikes rise and sink in every pit (cycle 2.40 s) | A pillar slides from under the jump; a safe pillar and a deadly pit swap roles; a hole before the door | 11 | 10 | R27-4-1…6 |
 | S5 | **Left and Right swap** on every tick | Landing on block 5 starts a run of 13 bombs, left to right | 40 | 39 | R27-5-1…11 |
 
-Total: 89 attempts, 84 deaths, 5 clears, 40 R-IDs. By count the game's death counter should read 970 (886 on the map before S1, `c10` 211 s).
+Total: 89 attempts, 84 deaths, 5 clears, 40 R-IDs. By count the game's death counter should read 970 (886 on the map before S1, `c10` 211 s). **Confirmed 2026-12-22: the map read 970 before L28.**
 **Not checked yet:** the recording ends in the ad after S5.
 
 ### The owner's note on S5, checked

@@ -1,4 +1,4 @@
-# Batch 06 handoff: Level 026–027
+# Batch 06 handoff: Level 026–027 (built), 028–029 (research)
 
 ## State 2026-12-22 (read this first)
 
@@ -9,6 +9,15 @@
   report §8.8); 027·4 and 027·5 tremble at 1.5 pt instead of 3 (this batch's report §2). 027·1–3 stay at 2.5 pt.
 - The QA app on the phone holds this state (installed 2026-12-22, saves unchanged). The automated OPPO round was not repeated after today's changes: waived by the owner.
 - Pencil: card 024·5 of board 72 redrawn in this branch's `.pen`.
+- **Level 028 and 029 are released for work (owner, 2026-12-22); this lifts the stop of 2026-12-21.** Order: the owner plays the reference while Claude
+  records, Claude analyses, then both levels are designed and built. Level 030 and later are not started.
+  - **L28: recorded and measured, 5 / 5 stages** ([batch06_l28_measured.md](research/batch06_l28_measured.md)). Not designed yet.
+  - L28 needs a new control rule (thrust while Jump is held), a stage-wide slow-down of Nib (S4) and a camera that follows up a room of almost four screens (S5).
+  - **Owner's order for 028·5: spikes close to the side walls may be added to make it harder.**
+  - L29: the owner still has to play it, recorded. Door 13 on the reference's second map.
+- **Pencil files (owner, 2026-12-22):** the cards of 028 and 029 go into the present `design/level-devil.pen`. A **new `.pen` file starts with Level 030**, made as a
+  copy of this one with the old level boards deleted, so components, variables and helper code are kept and nothing is drawn again. Before that, move
+  the two "SM/Room" components out of board 50. The present file stays the master of the components.
 
 ## State 2026-12-21 (history)
 
@@ -20,7 +29,7 @@
   branch still shows the old ones until this branch is merged. Its local renders (`design/review/batch05/`) are current on both.
 - Branch `feat/world-02-batch-06`, started from the tip of `feat/world-02-batch-05` (`7623de9`). **Level 026 and 027 are drafts, built and
   cleared by the bot (10 / 10).** Full regression 605 tests, 0 fail, 1 skip (16:39, after the two fixes); `build_batch01.py 1-27 --check` clean.
-- **Stop here: Level 028 must not be started** (not recorded, not analysed; owner, 2026-12-21).
+- Level 028 was not to be started then (owner, 2026-12-21); lifted on 2026-12-22, see above.
 - **G14 is open. No merge to `main`.** World 02 is unreleased.
 - Report with the added traps, the choices to review and the checks: [BATCH_06_DESIGN_GATE_REPORT.md](BATCH_06_DESIGN_GATE_REPORT.md).
   Hand-play list for 021–027, in Vietnamese: [MANUAL_QA_L021_L027.md](MANUAL_QA_L021_L027.md). Tables: [BATCH_06.md](BATCH_06.md).
