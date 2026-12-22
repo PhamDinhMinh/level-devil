@@ -388,8 +388,8 @@ STAGE4 = {
 }
 
 # ---- 029·5 The Wall Turns: five squares, one after the other, and a wall of spikes that turns round at every one of them ------------------
-SQ = 36
-FLY = 0.66
+SQ = 40                                       # the one square of 016·3 and 021·4 (owner, 2026-12-22), 4 pt over its line
+FLY = 0.65
 SQUARES = ["Square%d" % (i + 1) for i in range(5)]
 
 
@@ -469,7 +469,7 @@ STAGE5 = {
         "UNKNOWN: whether Jump works on the last line → yes, as always",
         "UNKNOWN: whether the buttons stay the wrong way round if he falls off the last line → yes, until the life ends",
         "UNKNOWN: the right side → it kills, as the left one",
-        "The squares are ours (36 × 36, as in 026·5), the reference's are 40",
+        "The squares are the common ones (40 × 40, as in 016·3 and 021·4; owner, 2026-12-22), the size of the reference's",
     ],
 }
 

@@ -160,14 +160,17 @@ The owner played the reference in two sittings (S1–S3, then S4–S5) and asked
 | Soft locks, bypasses | none. The probe marks six stops on the pyramid (029·2) as stuck: its script had let go of Left. With 2 s of rest on every step and Left held again the stage clears |
 | Tolerance (one action too late) | 2 frames: all hold. 6 frames: 10 / 13, 20 / 20, 6 / 8, 18 / 18, 25 / 25 |
 | Found by the tests and fixed | 029·5: after a death on the last line the next life would have kept the swapped, slow controls |
-| Full regression | 634 tests: 633 pass, 0 fail, 1 skip; the specs of all 29 levels match their files |
+| Full regression | 635 tests: 634 pass, 0 fail, 1 skip; the specs of all 29 levels match their files |
 | Phone | 029·1–3: OPPO CPH1933, QA app, bot 3 / 3, 0 deaths, 58–59 frames per second. 029·4–5: bot 2 / 2, 0 deaths, 58–59 frames per second. The owner's save files unchanged |
 | Cards | `design/review/batch06/l029/` and Pencil board 73, frame `o0wMQU`; PNGs in `docs/screenshots/phase-4-5/design_gate/`. On the Pencil cards of 029·1 and 029·2 the high floor hides the hills, which the renderer draws at one height; the game shows them |
 
 ### 6.3 Owner's hand play
 
 2026-12-22, OPPO, QA app: the owner played 029·1–3, no open remark ("oke rồi"). The choices of §6.1 stay as they are.
+029·4–5 the same day: fine ("oke hay rồi"), one remark: the teleport squares of 029·5 were smaller (36 × 36) than those of the levels before it. Now 40 × 40, 4 pt
+over their line and 0.65 s, as in 021·4; suite 39 keeps the size. **026·5 still has 36 × 36** (approved before this remark): left as it is until the owner decides.
 
 ### 6.4 Still owed
 
-1. Hand play of 029·4–5 by the owner; then G14.
+1. G14 of Level 029 by the owner.
+2. The owner's word on the squares of 026·5 (36 × 36).

@@ -56,7 +56,7 @@ line_look = true
 action = 1
 blink_count = 0
 fire_with = NodePath("../Square3")
-chain_delay = 0.66
+chain_delay = 0.65
 fire_signal = &"used"
 fire_count = 1
 trap_id = &"l029_s05_gap"
@@ -83,9 +83,9 @@ rect = Rect2(864, 576, 288, 12)
 
 [node name="Square1" type="Node2D" parent="."]
 script = ExtResource("5")
-tile_rect = Rect2(1158, 534, 36, 36)
+tile_rect = Rect2(1156, 532, 40, 40)
 block_look = true
-travel_time = 0.66
+travel_time = 0.65
 exit_feet = Vector2(408, 522)
 uses_to_fire = 0
 approach_rect = Rect2(1116, 480, 40, 96)
@@ -98,33 +98,33 @@ trap_id = &"l029_s05_square1"
 
 [node name="Square2" type="Node2D" parent="."]
 script = ExtResource("5")
-tile_rect = Rect2(102, 534, 36, 36)
+tile_rect = Rect2(100, 532, 40, 40)
 block_look = true
-travel_time = 0.66
+travel_time = 0.65
 exit_feet = Vector2(792, 138)
 trap_id = &"l029_s05_square2"
 
 [node name="Square3" type="Node2D" parent="."]
 script = ExtResource("5")
-tile_rect = Rect2(1014, 390, 36, 36)
+tile_rect = Rect2(1012, 388, 40, 40)
 block_look = true
-travel_time = 0.66
+travel_time = 0.65
 exit_feet = Vector2(120, 234)
 trap_id = &"l029_s05_square3"
 
 [node name="Square4" type="Node2D" parent="."]
 script = ExtResource("5")
-tile_rect = Rect2(390, 294, 36, 36)
+tile_rect = Rect2(388, 292, 40, 40)
 block_look = true
-travel_time = 0.66
+travel_time = 0.65
 exit_feet = Vector2(1032, 90)
 trap_id = &"l029_s05_square4"
 
 [node name="Square5" type="Node2D" parent="."]
 script = ExtResource("5")
-tile_rect = Rect2(1062, 246, 36, 36)
+tile_rect = Rect2(1060, 244, 40, 40)
 block_look = true
-travel_time = 0.66
+travel_time = 0.65
 exit_feet = Vector2(360, 90)
 uses_to_fire = 0
 approach_rect = Rect2(1062, 180, 48, 40)

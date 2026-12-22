@@ -2013,49 +2013,49 @@
     "springs": [],
     "tiles": [
      {
-      "h": 36.0,
-      "k": "ti5b5f36",
+      "h": 40.0,
+      "k": "tifc9dc5",
       "n": "Square1",
       "sq": true,
-      "w": 36.0,
-      "x": 1158.0,
-      "y": 534.0
+      "w": 40.0,
+      "x": 1156.0,
+      "y": 532.0
      },
      {
-      "h": 36.0,
-      "k": "tib1c716",
+      "h": 40.0,
+      "k": "ti82ecc2",
       "n": "Square2",
       "sq": true,
-      "w": 36.0,
-      "x": 102.0,
-      "y": 534.0
+      "w": 40.0,
+      "x": 100.0,
+      "y": 532.0
      },
      {
-      "h": 36.0,
-      "k": "tie61940",
+      "h": 40.0,
+      "k": "ti648a32",
       "n": "Square3",
       "sq": true,
-      "w": 36.0,
-      "x": 1014.0,
-      "y": 390.0
+      "w": 40.0,
+      "x": 1012.0,
+      "y": 388.0
      },
      {
-      "h": 36.0,
-      "k": "tica5cc8",
+      "h": 40.0,
+      "k": "ti37825f",
       "n": "Square4",
       "sq": true,
-      "w": 36.0,
-      "x": 390.0,
-      "y": 294.0
+      "w": 40.0,
+      "x": 388.0,
+      "y": 292.0
      },
      {
-      "h": 36.0,
-      "k": "ti7188de",
+      "h": 40.0,
+      "k": "ti105ab2",
       "n": "Square5",
       "sq": true,
-      "w": 36.0,
-      "x": 1062.0,
-      "y": 246.0
+      "w": 40.0,
+      "x": 1060.0,
+      "y": 244.0
      }
     ],
     "domes": [],
@@ -2157,12 +2157,12 @@
     },
     {
      "name": "Triggered view",
-     "cap": "2 · 4.95 s (frame 297): fired R1/R3 Wall, R2/A1 Square1, R2 Square2, R2 Square3",
+     "cap": "2 · 4.88 s (frame 293): fired R1/R3 Wall, R2/A1 Square1, R2 Square2, R2 Square3",
      "rm": [
       "sp5dd184",
       "sp64087f",
       "te876c35",
-      "ti5b5f36"
+      "tifc9dc5"
      ],
      "add": {
       "terrain": [
@@ -2204,13 +2204,13 @@
       ],
       "tiles": [
        {
-        "h": 36.0,
-        "k": "tiaaca5f",
+        "h": 40.0,
+        "k": "ti739323",
         "n": "Square1",
         "sq": true,
-        "w": 36.0,
-        "x": 1158.0,
-        "y": 486.0
+        "w": 40.0,
+        "x": 1156.0,
+        "y": 484.0
        }
       ]
      },
@@ -2222,31 +2222,31 @@
     },
     {
      "name": "Late view",
-     "cap": "3 · 12.60 s (frame 756): fired R4 Gap, R2 Square4, R2/R5 Square5, R6 Slow",
+     "cap": "3 · 12.48 s (frame 749): fired R4 Gap, R2 Square4, R2/R5 Square5, R6 Slow",
      "rm": [
       "onb1c0b3",
       "sp5dd184",
       "sp64087f",
       "te876c35",
-      "ti5b5f36",
-      "ti7188de"
+      "ti105ab2",
+      "tifc9dc5"
      ],
      "add": {
       "terrain": [
        {
-        "x": 553.8,
+        "x": 565.8,
         "y": -24.0,
         "w": 30.0,
         "h": 768.0,
         "top": false,
         "bot": false,
         "n": "Wall",
-        "k": "te19f8d4",
+        "k": "te773c6a",
         "ts": [],
         "bs": [
          [
-          553.799194335938,
-          583.799194335938
+          565.79931640625,
+          595.79931640625
          ]
         ]
        }
@@ -2254,46 +2254,46 @@
       "spikes": [
        {
         "d": "l",
-        "k": "spcf2572",
+        "k": "spe380c3",
         "n": 32,
-        "x": 542.0,
+        "x": 554.0,
         "y": -24.0,
         "nm": "Wall"
        },
        {
         "d": "r",
-        "k": "spbe2b1e",
+        "k": "sp314f8d",
         "n": 32,
-        "x": 584.0,
+        "x": 596.0,
         "y": -24.0,
         "nm": "Wall"
        }
       ],
       "tiles": [
        {
-        "h": 36.0,
-        "k": "tiaaca5f",
+        "h": 40.0,
+        "k": "ti739323",
         "n": "Square1",
         "sq": true,
-        "w": 36.0,
-        "x": 1158.0,
-        "y": 486.0
+        "w": 40.0,
+        "x": 1156.0,
+        "y": 484.0
        },
        {
-        "h": 36.0,
-        "k": "ti0018cb",
+        "h": 40.0,
+        "k": "ti279675",
         "n": "Square5",
         "sq": true,
-        "w": 36.0,
-        "x": 966.0,
-        "y": 246.0
+        "w": 40.0,
+        "x": 964.0,
+        "y": 244.0
        }
       ]
      },
      "nib": {
       "fl": true,
       "p": "run",
-      "x": 335.5,
+      "x": 334.0,
       "y": 144.0
      }
     }
@@ -2309,10 +2309,10 @@
       "t": "A2 LastGap"
      },
      {
-      "x": 1158.0,
-      "y": 534.0,
-      "w": 36.0,
-      "h": 36.0,
+      "x": 1156.0,
+      "y": 532.0,
+      "w": 40.0,
+      "h": 40.0,
       "t": "R2/A1 Square1"
      },
      {
@@ -2323,31 +2323,31 @@
       "t": "R2/A1 Square1"
      },
      {
-      "x": 102.0,
-      "y": 534.0,
-      "w": 36.0,
-      "h": 36.0,
+      "x": 100.0,
+      "y": 532.0,
+      "w": 40.0,
+      "h": 40.0,
       "t": "R2 Square2"
      },
      {
-      "x": 1014.0,
-      "y": 390.0,
-      "w": 36.0,
-      "h": 36.0,
+      "x": 1012.0,
+      "y": 388.0,
+      "w": 40.0,
+      "h": 40.0,
       "t": "R2 Square3"
      },
      {
-      "x": 390.0,
-      "y": 294.0,
-      "w": 36.0,
-      "h": 36.0,
+      "x": 388.0,
+      "y": 292.0,
+      "w": 40.0,
+      "h": 40.0,
       "t": "R2 Square4"
      },
      {
-      "x": 1062.0,
-      "y": 246.0,
-      "w": 36.0,
-      "h": 36.0,
+      "x": 1060.0,
+      "y": 244.0,
+      "w": 40.0,
+      "h": 40.0,
       "t": "R2/R5 Square5"
      },
      {
@@ -2367,8 +2367,8 @@
     ],
     "sol": [
      {
-      "g": "M904.5 556 L920.5 556 L937 556 L953 556 L969.5 556 L985.5 556 L1002 556 L1018 556 L1034.5 556 L1050.5 556 L1067 556 L1083 556 L1099.5 556 L1115.5 556 L1132 539 L1148.5 513 M408 502 L408 525 L408 554 L396 556 L379.5 556 L363.5 556 L347 556 L330.5 556 L314.5 556 L298 556 L282 556 L265.5 556 L249.5 556 L233 556 L217 556 L200.5 556 L184.5 556 L168 556 L152 556 M804 121 L820.5 135.5 L836.5 161.5 L853 198.5 L869.5 238.5 L885.5 278.5 L902 318.5 L918 358.5 L934.5 398.5 L950.5 412 L967 412 L983 412 L999.5 412 M132 217 L148.5 231.5 L164.5 257.5 L181 294.5 L197.5 316 L213.5 316 L230 316 L246 291.5 L262.5 268.5 L278.5 257 L295 257.5 L311 269.5 L327.5 292.5 L343.5 316 L360 316 L376 316 M1032 73 L1032 87.5 L1032 113.5 L1032 124 L1056.5 124 L1072.5 124.5 L1081.5 133 L1081.5 153 L1081.5 185 L1081.5 224.5 L1073.5 264.5 L1057.5 304.5 L1041 344.5 M124 214.5 L140.5 223 L156.5 243 L173 275 L189 314.5 L205.5 316 L221.5 316 L238 307 L254 278.5 L270.5 261.5 L286.5 256 L303 262 L319.5 279.5 L335.5 308.5 L352 316 L368 316 M1032 70.5 L1032 99 L1032 124 L1007.5 124 L991.5 124.5 L982.5 133 L982.5 153 L982.5 185 L982.5 224.5 M360 73 L360 87.5 L360 113.5 L356.5 124 L342.5 124 L328.5 124 L314.5 124 L300.5 124 L286.5 124 L279.5 107 L272.5 81 L265.5 67 L251.5 73.5 L244.5 94 L237.5 124 L223.5 124 L209.5 124 L195.5 124 L181.5 124 L167.5 124 L153.5 124 L139.5 124",
-      "t": "solution (bot, 14.83 s)",
+      "g": "M904.5 556 L920.5 556 L937 556 L953 556 L969.5 556 L985.5 556 L1002 556 L1018 556 L1034.5 556 L1050.5 556 L1067 556 L1083 556 L1099.5 556 L1115.5 556 L1132 539 M408 503.5 L408 515 L408 538 L404 556 L387.5 556 L371.5 556 L355 556 L339 556 L322.5 556 L306.5 556 L290 556 L274 556 L257.5 556 L241.5 556 L225 556 L208.5 556 L192.5 556 L176 556 L160 556 M804 121 L820.5 135.5 L836.5 161.5 L853 198.5 L869.5 238.5 L885.5 278.5 L902 318.5 L918 358.5 L934.5 398.5 L950.5 412 L967 412 L983 412 L999.5 412 M120 214 L136.5 220 L152.5 237 L169 266 L185 304.5 L201.5 316 L217.5 316 L234 316 L250 284.5 L266.5 264.5 L282.5 256 L299 259.5 L315 274 L331.5 300.5 L347.5 316 L364 316 M1032 71.5 L1032 83 L1032 106 L1032 124 L1044 124 L1060.5 124 L1076 125.5 L1081.5 137 L1081.5 160 L1081.5 194.5 L1081.5 234.5 L1069.5 274.5 L1053 314.5 L1037 354.5 M132 217 L148.5 231.5 L164.5 257.5 L181 294.5 L197.5 316 L213.5 316 L230 316 L246 291.5 L262.5 268.5 L278.5 257 L295 257.5 L311 269.5 L327.5 292.5 L343.5 316 L360 316 L376 316 M1032 70.5 L1032 99 L1032 124 L1015.5 124 L999.5 124 L985.5 127 L982.5 141.5 L982.5 167.5 L982.5 204.5 M360 73 L360 87.5 L360 113.5 L356.5 124 L342.5 124 L328.5 124 L314.5 124 L300.5 124 L286.5 124 L279.5 107 L272.5 81 L265.5 67 L251.5 73.5 L244.5 94 L237.5 124 L223.5 124 L209.5 124 L195.5 124 L181.5 124 L167.5 124 L153.5 124 L139.5 124",
+      "t": "solution (bot, 14.70 s)",
       "lx": 868.0,
       "ly": 466.0
      }
@@ -2386,8 +2386,8 @@
     "R7 RETAINED · R29-5-9, -10: below there is nothing, the sides kill, and every life starts from nothing → @stage.open_sides",
     "A1 ADDED · A29-5-1: the first square jumps up when he comes: whoever runs into it runs under it and out of the room → Square1",
     "A2 ADDED · A29-5-2: the last line loses a piece too, in front of his feet: a jump with the buttons the wrong way round → LastGap",
-    "Fires on the solution run: R1/R3 Wall 0.08 s → R2/A1 Square1 0.92 s → R2 Square2 3.02 s → R2 Square3 4.55 s → R4 Gap 5.20 s → R2 Square4 6.28 s → R2/R5 Square5 8.05 s → R6 Slow 12.20 s → A2 LastGap 12.65 s",
-    "Par 20 s · bot clear 14.83 s · deaths expected 8–26 · tier D6",
+    "Fires on the solution run: R1/R3 Wall 0.08 s → R2/A1 Square1 0.92 s → R2 Square2 2.97 s → R2 Square3 4.48 s → R4 Gap 5.12 s → R2 Square4 6.18 s → R2/R5 Square5 7.97 s → R6 Slow 12.08 s → A2 LastGap 12.52 s",
+    "Par 20 s · bot clear 14.70 s · deaths expected 8–26 · tier D6",
     "Wrong (must die, suite 19): hold Right",
     "Wrong (must die, suite 19): leave on the left",
     "Wrong (must die, suite 19): think about it on the first line",
@@ -2404,7 +2404,7 @@
     "Decision: UNKNOWN: whether Jump works on the last line → yes, as always",
     "Decision: UNKNOWN: whether the buttons stay the wrong way round if he falls off the last line → yes, until the life ends",
     "Decision: UNKNOWN: the right side → it kills, as the left one",
-    "Decision: The squares are ours (36 × 36, as in 026·5), the reference's are 40",
+    "Decision: The squares are the common ones (40 × 40, as in 016·3 and 021·4; owner, 2026-12-22), the size of the reference's",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l029.py: edit the spec (or its \"views\"), never this card."
    ]
   }

@@ -285,3 +285,23 @@ func test_029_5_the_last_line_turns_his_buttons_round_for_this_life_only() -> vo
 	release("move_left")
 	check(p.global_position.x < x - 25.0, "in the next life Left is Left again, at his own speed", p.global_position.x - x)
 	await _free(s)
+
+
+## Owner, 2026-12-22 (029·5 had smaller gates than the levels before it): one teleport square in the whole game, 40 × 40 as in 016·3 and
+## 021·4. Level 026 (36 × 36) was approved before this and is left out here; the stamps of 016 and 018 come out of the terrain.
+func test_teleport_squares_have_one_size() -> void:
+	var seen := 0
+	for lv in range(21, WorldRegistry.total_levels() + 1):
+		var def := WorldRegistry.level_def(lv)
+		if def == null or lv == 26:
+			continue
+		for i in def.stages.size():
+			var s: Stage = (load(def.stages[i].scene) as PackedScene).instantiate()
+			for n in s.get_children():
+				var t := n as Teleporter
+				if t:
+					seen += 1
+					check(t.block_look and t.tile_rect.size == Vector2(40, 40), "%03d·%d %s is the 40 × 40 square" % [lv, i + 1, t.name], t.tile_rect.size)
+					near(t.travel_time, 0.65, 0.001, "and takes the same time")
+			s.free()
+	check(seen >= 12, "squares checked", seen)

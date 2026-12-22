@@ -15,8 +15,8 @@
     OPPO bot run 5 / 5, owner's hand play done (028·3 skipped), no open remark; G14 approved by the owner 2026-12-22** ([report](BATCH_06_DESIGN_GATE_REPORT.md) §5). Cards on board 73, frame `fcTUA`.
   - New engine parts for L28, all off by default: thrust while Jump is held, a slow-down of Nib (S4), a room taller than the screen with a camera that follows (S5).
   - **Owner's order for 028·5: spikes close to the side walls may be added to make it harder.** Built (A1).
-  - **L29: recorded and measured 5 / 5 ([batch06_l29_measured.md](research/batch06_l29_measured.md)), built as a draft the same day.** The owner's hand play of
-    029·1–3 is done, no open remark; **029·4–5 still to be played**, then G14. Report §6; cards on board 73, frame `o0wMQU`.
+  - **L29: recorded and measured 5 / 5 ([batch06_l29_measured.md](research/batch06_l29_measured.md)), built as a draft the same day.** The owner's hand play is
+    done; its one remark (size of the squares in 029·5) is fixed. **Left: G14**, and whether 026·5 gets the 40 × 40 squares too. Report §6; cards on board 73, frame `o0wMQU`.
 - **Pencil files (owner, 2026-12-22):** the cards of 028 and 029 go into the present `design/level-devil.pen`. A **new `.pen` file starts with Level 030**, made as a
   copy of this one with the old level boards deleted, so components, variables and helper code are kept and nothing is drawn again. Before that, move
   the two "SM/Room" components out of board 50. The present file stays the master of the components.

@@ -56,7 +56,7 @@ Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 | 029·2 | The Tip | D6 | 16.0 | 5–16 | 13.92 | 10 | 7 | 2 | 9 |
 | 029·3 | It Comes Back | D6 | 10.0 | 6–20 | 9.52 | – | 5 | 2 | 8 |
 | 029·4 | Five Floors | D6 | 20.0 | 6–18 | 15.27 | 16 | 8 | 2 | 10 |
-| 029·5 | The Wall Turns | D6 | 20.0 | 8–26 | 14.83 | 12 | 7 | 2 | 11 |
+| 029·5 | The Wall Turns | D6 | 20.0 | 8–26 | 14.70 | 12 | 7 | 2 | 11 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
@@ -662,9 +662,9 @@ Solution: `dir r · to 1118 · jump 2 · wait 20 · dir 0 · wait 30 · grounded
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-22T17:17:56 · Godot 4.7.2-stable (official) · 634 tests · 21806 checks · 0 failed · 1 skipped · 134.9 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-22T17:26:18 · Godot 4.7.2-stable (official) · 635 tests · 21831 checks · 0 failed · 1 skipped · 134.6 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 20/20 stages cleared first try, 0 time stretch, avg FPS 58.2–59.7 (device_play_21-27.json, device_play_28.json, device_play_28_s1-1.json, device_play_28_s4-4.json, device_play_28_s5-5.json, device_play_29_s1-3.json, device_play_29_s4-5.json)
+Device replay (state-based, `qa_app.py play`): 20/20 stages cleared first try, 0 time stretch, avg FPS 58.2–59.7 (device_play_21-27.json, device_play_28.json, device_play_28_s1-1.json, device_play_28_s4-4.json, device_play_28_s5-5.json, device_play_29_s1-3.json, device_play_29_s4-5.json, device_play_29_s5-5.json)
 
 Validator: 0 errors · 0 warnings · 5 info (report-only)
 
