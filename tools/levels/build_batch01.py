@@ -398,7 +398,7 @@ def check_meta(level, spec):
             for k in ("R", "A"):
                 if sorted(seen[k]) != list(range(1, len(seen[k]) + 1)):
                     errs.append("%s map: %s ids not 1..n without gaps or repeats: %s" % (sid, k, sorted(seen[k])))
-            if not seen["R"]:
+            if not seen["R"] and not spec.LEVEL.get("own_design"):      # Level 030: our own design has no reference to keep
                 errs.append("%s map: no R row (Reference-first keeps every reference trap)" % sid)
             for n in sorted(traps - mapped):
                 errs.append("%s map: trap node %r is in no R/A row" % (sid, n))

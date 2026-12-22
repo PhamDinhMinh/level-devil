@@ -65,7 +65,7 @@ func _offset(s: Stage, n: Node2D) -> Vector2:
 
 ## A room taller than the screen (Stage.room_top, Batch 06) is painted whole: its picture is that much taller.
 func _px(s: Stage) -> Vector2i:
-	return ROOM_PX + Vector2i(0, int(-s.room_top))
+	return Vector2i(int(s.width()), ROOM_PX.y - int(s.room_top))
 
 
 func _paint(s: Stage, merged: bool) -> Image:
@@ -319,9 +319,16 @@ func test_reset_restores_the_rest_look_and_no_per_frame_redraw() -> void:
 			for t in s.traps():
 				t.fire()
 			await seconds(1.2)
+			for t in s.traps():
+				if t is Checkpoint:
+					t.forget_memory()     # Level 030: a reached flag sets the second half off again at once, that is no rest look
 			s.reset_stage()
 			await frames(3)
-			var d := _diff(s, _paint(s, false), _paint(s, true))
+			var pa := _paint(s, false)
+			var pb := _paint(s, true)
+			var d := _diff(s, pa, pb)
+			if not d.is_empty():
+				_dump(tag + "_reset", pa, pb)
 			eq(d.size(), 0, "%s: after the traps fired and the stage reset, the rest look is exact %s" % [tag, JSON.stringify(d)])
 		s.queue_free()
 		await frames(2)

@@ -78,6 +78,10 @@ const BASELINE_TUNING := preload("res://player/player_tuning_ps2.tres")
 ## buttons and the light walls beside the room stand still. 0 (default) = one screen that never scrolls.
 @export var room_top := 0.0
 
+## Batch 06 (Level 030, our own design): a room wider than the screen. room_width > ROOM.x = the room goes on to the right up to this x;
+## the camera then follows Nib sideways as room_top does up and down, and stops at both ends. 0 (default) = one screen wide.
+@export var room_width := 0.0
+
 ## R3 reference room (27 × 15 modules); with view_rect = REF_VIEW the camera shows its central 1280 pt.
 const ROOM := Vector2(1296, 720)
 const REF_VIEW := Rect2(8, 0, 1280, 720)
@@ -106,7 +110,7 @@ func _enter_tree() -> void:
 	if view_rect.has_area():
 		for c in get_children():
 			if c is RectTerrain:
-				(c as RectTerrain).world_size = ROOM
+				(c as RectTerrain).world_size = Vector2(width(), ROOM.y)
 				(c as RectTerrain).world_top = room_top
 	if open_sides or wrap_room:
 		for c in get_children():
@@ -116,26 +120,32 @@ func _enter_tree() -> void:
 
 ## Playable bounds in stage coords: the reference room for a fixed-view stage, else the legacy world.
 func world_rect() -> Rect2:
-	return Rect2(0.0, room_top, ROOM.x, ROOM.y - room_top) if view_rect.has_area() else Rect2(Vector2.ZERO, WORLD)
+	return Rect2(0.0, room_top, width(), ROOM.y - room_top) if view_rect.has_area() else Rect2(Vector2.ZERO, WORLD)
+
+
+## Width of the reference room (room_width, or one screen).
+func width() -> float:
+	return maxf(ROOM.x, room_width)
 
 
 ## The room of the stage `n` belongs to, in stage coords (also for a stage that is not in the tree); without one, the reference room.
 static func room_of(n: Node) -> Rect2:
 	while n and not n is Stage:
 		n = n.get_parent()
-	return Rect2(0.0, (n as Stage).room_top, ROOM.x, ROOM.y - (n as Stage).room_top) if n else Rect2(Vector2.ZERO, ROOM)
+	return Rect2(0.0, (n as Stage).room_top, (n as Stage).width(), ROOM.y - (n as Stage).room_top) if n else Rect2(Vector2.ZERO, ROOM)
 
 
 func scrolls() -> bool:
-	return room_top < 0.0 and view_rect.has_area()
+	return (room_top < 0.0 or room_width > ROOM.x) and view_rect.has_area()
 
 
-## The part of the room on the screen while Nib's feet are at `y` (room_top < 0; else view_rect).
-func view_at(y: float) -> Rect2:
+## The part of the room on the screen while Nib's feet are at height `y` and at `x` (a room that scrolls; else view_rect).
+func view_at(y: float, x := 0.0) -> Rect2:
 	if not scrolls():
 		return view_rect
 	var half := view_rect.size.y / 2.0
-	return Rect2(view_rect.position.x, clampf(y - 18.0, room_top + half, view_rect.end.y - half) - half, view_rect.size.x, view_rect.size.y)
+	var left := clampf(x - view_rect.size.x / 2.0, view_rect.position.x, view_rect.position.x + width() - ROOM.x)
+	return Rect2(left, clampf(y - 18.0, room_top + half, view_rect.end.y - half) - half, view_rect.size.x, view_rect.size.y)
 
 
 func _ready() -> void:
@@ -143,7 +153,7 @@ func _ready() -> void:
 	bg.name = "Background"
 	bg.color = SunsetMint.SKY if SunsetMint.active() else UiTheme.C.gp_bg
 	bg.position = Vector2(-1600, -1600 + room_top)
-	bg.size = Vector2(4040, 3600 - room_top)
+	bg.size = Vector2(4040 + width() - ROOM.x, 3600 - room_top)
 	bg.z_index = -10
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
@@ -246,7 +256,24 @@ func reset_stage() -> void:
 	for n in get_tree().get_nodes_in_group(&"stage_resettable"):
 		if is_ancestor_of(n):
 			n.reset()
+	var cp := checkpoint()
+	if cp:
+		cp.resume()       # after every reset: what follows the checkpoint starts again with it
 	_sync_moved_bodies(self)
+
+
+## The checkpoint reached in this visit (null = none). A Restart forgets it.
+func checkpoint() -> Checkpoint:
+	for t in traps():
+		if t is Checkpoint and (t as Checkpoint).reached:
+			return t
+	return null
+
+
+## Where the next life starts.
+func start_point() -> Vector2:
+	var cp := checkpoint()
+	return cp.feet if cp else spawn_point
 
 
 ## Phase 4.3 (restart mid-motion): the physics server applies a moved kinematic body's new transform only
@@ -321,7 +348,7 @@ func _on_player_died(cause: StringName) -> void:
 	var my := _seq
 	# Callback instead of awaiting control_returned: a cancelled respawn (restart, scene change)
 	# leaves no coroutine waiting forever on the player.
-	player.respawn_at(spawn_point, func() -> void:
+	player.respawn_at(start_point(), func() -> void:
 		if my != _seq:
 			return
 		var ms := (Time.get_ticks_usec() - t0) / 1000.0
@@ -428,14 +455,14 @@ const HILLS_FOLLOW := 0.8       ## A scrolling room: the hills move with the vie
 
 ## Puts the camera (and what stands still on the screen) where Nib is.
 func _follow() -> void:
-	var y := player.global_position.y if player and scrolls() else spawn_point.y
-	var v := view_at(y)
+	var at := player.global_position if player and scrolls() else spawn_point
+	var v := view_at(at.y, at.x)
 	camera.position = v.get_center()
 	if scrolls():
-		var dy := v.position.y - view_rect.position.y
-		view_mask.position.y = dy
+		var d := v.position - view_rect.position
+		view_mask.position = d
 		if _hills:
-			_hills.position.y = dy * HILLS_FOLLOW
+			_hills.position = d * HILLS_FOLLOW
 
 
 func _physics_process(delta: float) -> void:

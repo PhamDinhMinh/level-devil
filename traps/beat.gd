@@ -9,10 +9,15 @@ extends TrapBase
 ## off (owner, 2026-12-21). It comes with the change, never before it (VTC); only 027·4 trembles a moment earlier, as the reference
 ## does (shake_windows; owner, 2026-12-21).
 
+## Batch 06 (Level 030, our own design), off by default: once the trap quick_with has fired, a tick comes every quick_period s (the next one
+## quick_period s after it).
+
 signal tick(beat: Beat, n: int)
 
 @export var first := 1.28
 @export var period := 1.2
+@export var quick_with: NodePath
+@export var quick_period := 0.9
 @export var shake := 2.5
 @export var shake_time := 0.15
 @export var shake_delay := 0.0       ## The trembling waits this long, for pieces that start to move that much after the tick.
@@ -23,6 +28,8 @@ signal tick(beat: Beat, n: int)
 var count := 0              ## Ticks so far in this life.
 var clock := 0.0            ## Seconds since Nib got control.
 var running := false
+var _quick_at := -1.0       ## Clock time at which quick_with fired (-1 = not yet).
+var _quick_n := 0           ## Ticks before that.
 var _early := 0             ## The tick whose early trembling has started.
 
 
@@ -35,6 +42,8 @@ func _restore() -> void:
 	clock = 0.0
 	running = false
 	_early = 0
+	_quick_at = -1.0
+	_quick_n = 0
 
 
 func _physics_process(delta: float) -> void:
@@ -44,7 +53,7 @@ func _physics_process(delta: float) -> void:
 			return
 		running = true
 	clock += delta
-	var at := first + count * period
+	var at := first + count * period if _quick_at < 0.0 else _quick_at + (count - _quick_n + 1) * quick_period
 	var w := _window(count + 1)
 	if w.x < 0.0 and _early <= count and clock + 0.0001 >= at + w.x:
 		_early = count + 1
@@ -77,3 +86,20 @@ func _on_trigger(_player: Player) -> void:
 
 func can_hurt() -> bool:
 	return false
+
+
+func _connect_chain() -> void:
+	super()
+	var q := get_node_or_null(quick_with) as TrapBase if not quick_with.is_empty() else null
+	if q and not q.triggered.is_connected(_on_quick):
+		q.triggered.connect(_on_quick)
+
+
+func _on_quick(_t: TrapBase) -> void:
+	_quick_at = clock
+	_quick_n = count
+
+
+## Ticks this life had before the clock got quicker (0 = it has not, or it was from the start).
+func quick_from() -> int:
+	return _quick_n

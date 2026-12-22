@@ -23,6 +23,7 @@ extends RefCounted
 ##   hover X Y N   hang in the air near (X, Y) for N frames, letting go of Left / Right early enough to glide onto X
 ##   tick [N]      wait for the stage's Beat (Batch 06, reference L27): until its N-th tick of this life, or the next one; the
 ##                 held direction stays. A player hears the rhythm too, so a script does not count frames from the start
+##                 tick +N (Level 030): the N-th tick since the clock got quicker (Beat.quick_with)
 ##   clear [M]     wait until the stage reports cleared (max M frames, default 300)
 ##
 ## `to` and `dir` describe where Nib should move. Under a ControlRule that reverses X (L005) the
@@ -38,6 +39,7 @@ var tree: SceneTree
 var stage: Stage
 var cleared := false
 var deaths := 0
+var at := 0              ## Index of the command that is running.
 var _dir := 0
 const AIM_SLOP := 4.0
 const AIM_MAX_FRAMES := 120
@@ -210,6 +212,7 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 	var result := {"ok": false, "cleared": false, "died": false, "frames": 0, "failed_at": -1, "reason": ""}
 	for i in cmds.size():
 		var c: Dictionary = cmds[i]
+		at = i
 		var ok := true
 		if _up and not c.op in ["fly", "alt", "hover", "dir"]:
 			_let_go()          # only the flying commands keep Jump held between them
@@ -314,6 +317,8 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 			"tick":
 				var bt := _beat()
 				var goal := int(c.args[0]) if c.args.size() > 0 else (bt.count + 1 if bt else 0)
+				if bt and c.args.size() > 0 and String(c.args[0]).begins_with("+"):
+					goal += bt.quick_from()
 				ok = bt != null and await _wait_until(func() -> bool: return bt.count >= goal, MAX_TO_FRAMES)
 			"clear":
 				ok = await _wait_until(func() -> bool: return cleared, int(c.args[0]) if c.args.size() > 0 else 300)

@@ -134,14 +134,18 @@ func test_restart_mid_route_then_solution_clears() -> void:
 ## (tools/levels/build_batch01.py --check enforces it).
 func test_spec_wrong_routes_die() -> void:
 	var n := 0
+	var secs := 0
 	for sd in _stages_with_solution():
-		n += QaSpec.wrong_routes(String(sd.id)).size()
+		var k := QaSpec.wrong_routes(String(sd.id)).size()
+		n += k
+		secs += k * maxi(45, sd.solution.size())
 	if n == 0:
 		skip("no spec wrong routes in the selected levels (Batch 01 keeps its table in suite 21)")
 		return
 	# Hang guard only: each route plus the solution replayed after it. 45 s per route since Batch 03
-	# (014·5 replays a 27 s ride-the-plates solution after each of its 7 routes).
-	runner.timeout_frames = 60 * 45 * n + 60 * 60
+	# (014·5 replays a 27 s ride-the-plates solution after each of its 7 routes); one second per command where that is
+	# more (Level 030: 33 s there and back, and routes that die near its end).
+	runner.timeout_frames = 60 * secs + 60 * 60
 	for sd in _stages_with_solution():
 		for w: Dictionary in QaSpec.wrong_routes(String(sd.id)):
 			var pair := await _fresh(sd)
@@ -180,6 +184,37 @@ func _takeoff_speed(sd: StageDef, i: int, run_speed: float) -> float:
 	return minf(run_speed, v) if v > 0.0 else run_speed
 
 
+## A stage with a checkpoint (Level 030) is two halves for a player: a take-off on the way to the flag is good when he gets there, one
+## after it is tried from the flag. Returns the command that reaches the flag (-1 = no checkpoint).
+func _flag_command(sd: StageDef) -> int:
+	var pair := await _fresh(sd)
+	var cps := (pair[0] as Stage).traps().filter(func(t: TrapBase) -> bool: return t is Checkpoint)
+	if cps.is_empty():
+		return -1
+	var bot: SolutionBot = pair[1]
+	var at := [-1]
+	(cps[0] as Checkpoint).triggered.connect(func(_t: TrapBase) -> void: at[0] = bot.at)
+	await bot.run(sd.solution)
+	return at[0]
+
+
+## Plays the solution with command i moved by dx: all of it, or only the half of the stage that command is in.
+func _try(sd: StageDef, i: int, dx: float, flag: int) -> bool:
+	var pair := await _fresh(sd)
+	var s: Stage = pair[0]
+	var bot: SolutionBot = pair[1]
+	if flag < 0:
+		return (await bot.run(sd.solution, {i: dx})).ok
+	var cp: Checkpoint = s.traps().filter(func(t: TrapBase) -> bool: return t is Checkpoint)[0]
+	if i <= flag:
+		await bot.run(sd.solution.slice(0, flag + 1), {i: dx})
+		return cp.reached and bot.deaths == 0
+	cp.reached = true
+	s.reset_stage()
+	s.player.reset_to(s.start_point())
+	return (await bot.run(sd.solution.slice(flag + 1), {i - flag - 1: dx})).ok
+
+
 func test_timing_windows_and_difficulty_estimate() -> void:
 	if "--mode=realtime" in OS.get_cmdline_user_args():   # tools/run_tests.sh --realtime passes --mode=realtime
 		# Deterministic only in fixed step; in real time it would take ~45 min of game time.
@@ -192,6 +227,7 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 		var run_speed: float = ((await _fresh(sd))[0] as Stage).player.tuning.run_speed
 		var cmds := SolutionBot.parse(sd.solution)
 		var narrowest := 9999
+		var flag := await _flag_command(sd)
 		for i in cmds.size() - 1:
 			# R3 solutions keep running through a take-off with "to X | dir r | hop"
 			var through: bool = i + 2 < cmds.size() and cmds[i + 1].op == "dir" and cmds[i + 2].op in ["hop", "jump"]
@@ -202,9 +238,7 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 			for dir in [-1, 1]:
 				var d := WINDOW_STEP
 				while d <= WINDOW_SPAN:
-					var pair := await _fresh(sd)
-					var r: Dictionary = await (pair[1] as SolutionBot).run(sd.solution, {i: d * dir})
-					if not r.ok:
+					if not await _try(sd, i, d * dir, flag):
 						break
 					if dir < 0:
 						lo = d
@@ -272,7 +306,7 @@ func test_level_runner_chains_saves_and_resumes() -> void:
 		for k in range(1, d.number):
 			SaveService.complete_stage(k, 5, 5, 1000)    # unlock up to this level
 		var r := await add_runner(d.number)
-		var cut := 2
+		var cut := mini(2, d.stage_count() - 1)
 		for i in range(1, cut + 1):
 			check(await _run_runner_stage(r, i, d.stages[i - 1]), "l%03d s%02d cleared through the runner" % [d.number, i])
 		await until(func() -> bool: return r.stage_index == cut + 1 and not r.transitioning, 240)

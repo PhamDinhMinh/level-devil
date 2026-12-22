@@ -84,6 +84,9 @@ const TRAPS := {
 	# Batch 6, reference L29: the wall that turns round at every teleport.
 	&"spike_wall": {"script": "res://traps/spike_wall.gd", "library": 0, "min_tier": 3,
 		"tags": ["spikes", "chase", "timed", "keep_moving"]},
+	# Batch 6, Level 030 (our own design): the flag half-way through a long room.
+	&"checkpoint": {"script": "res://traps/checkpoint.gd", "library": 0, "min_tier": 1,
+		"tags": ["harmless"]},
 }
 
 ## Engine features that implement library entries without their own script.
