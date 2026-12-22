@@ -19,7 +19,7 @@
   - New engine parts for L28, all off by default: thrust while Jump is held, a slow-down of Nib (S4), a room taller than the screen with a camera that follows (S5).
   - **Owner's order for 028·5: spikes close to the side walls may be added to make it harder.** Built (A1).
   - **L29: recorded and measured 5 / 5 ([batch06_l29_measured.md](research/batch06_l29_measured.md)), built as a draft the same day.** The owner's hand play is
-    done; its one remark (size of the squares in 029·5) is fixed. **G14 approved for now** ("tạm duyệt", 2026-12-22). Open: whether 026·5 gets the 40 × 40 squares too. Report §6; cards on board 73, frame `o0wMQU`.
+    done; its one remark (size of the squares in 029·5) is fixed. **G14 approved for now** ("tạm duyệt", 2026-12-22). 026·5 keeps its 36 × 36 squares (owner, 2026-12-22). Report §6; cards on board 73, frame `o0wMQU`.
 - **Pencil files (owner, 2026-12-22): two files, because GitHub refuses a file over 100 MB.** `design/level-devil.pen` (62 MB) holds the cards of Level 001-029 and
   stays the master of the components. **`design/level-devil-030-060.pen` (5.5 MB, made 2026-12-22) holds the cards of Level 030-060.** It is a copy without the old
   level boards; node ids are the same, so the card scripts and `Get("RAuQp")` / `P179g9` work in it unchanged (tried with 029·1 and 026·1). All 94 components and

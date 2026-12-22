@@ -168,10 +168,10 @@ The owner played the reference in two sittings (S1–S3, then S4–S5) and asked
 
 2026-12-22, OPPO, QA app: the owner played 029·1–3, no open remark ("oke rồi"). The choices of §6.1 stay as they are.
 029·4–5 the same day: fine ("oke hay rồi"), one remark: the teleport squares of 029·5 were smaller (36 × 36) than those of the levels before it. Now 40 × 40, 4 pt
-over their line and 0.65 s, as in 021·4; suite 39 keeps the size. **026·5 still has 36 × 36** (approved before this remark): left as it is until the owner decides.
+over their line and 0.65 s, as in 021·4; suite 39 keeps the size. **026·5 still has 36 × 36** (approved before this remark) and keeps them (owner, 2026-12-22).
 
 ### 6.4 Gate and what is left
 
 1. **G14 of Level 029: approved for now by the owner on 2026-12-22** ("oke tạm duyệt"): the owner may still come back with remarks before the merge.
-2. Open, no answer yet: the squares of 026·5 stay 36 × 36 (all others are 40 × 40).
+2. Decided by the owner on 2026-12-22: the squares of 026·5 stay 36 × 36 (all others are 40 × 40).
 3. The merge to `main` (04, 05, 06) and the closeout, on the owner's word.
