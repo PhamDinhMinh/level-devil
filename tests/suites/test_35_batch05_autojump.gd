@@ -198,7 +198,7 @@ func test_twelve_cells_no_skip_from_floor_1() -> void:
 
 
 func test_twelve_cells_no_skip_from_floor_2() -> void:
-	await _no_skip(336.0, 528.0)
+	await _no_skip(336.0, 544.0)
 
 
 func test_twelve_cells_no_skip_from_floor_4() -> void:
@@ -206,7 +206,7 @@ func test_twelve_cells_no_skip_from_floor_4() -> void:
 
 
 func test_twelve_cells_no_skip_from_floor_5() -> void:
-	await _no_skip(912.0, 1104.0)
+	await _no_skip(912.0, 1120.0)
 
 
 ## edge = right end of the floor he leaves, second = left end of the floor after the next one.

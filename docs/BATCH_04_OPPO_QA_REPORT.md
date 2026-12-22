@@ -196,6 +196,9 @@ engine picture fixes change only how some pieces look **at rest**, now as they s
 | 7 | 020·2 Three Planks | Same family as item 2 (a ledge that moves while Nib is in the air, on purpose): keep or change? |
 | 8 | The five stages not played yet | The save cannot tell which; Level 020 shows 4 / 5 |
 
+**Owner's answers, 2026-12-22 (QA app, build of 2026-12-21 16:41):** 1 and 2 (017·1–5) OK, all five cleared; 3 (018·1) OK, cleared; 4 (018·2) OK by
+the owner's word, no clear recorded; 5 (019·5) OK, nothing shows at rest, no clear recorded. Items 6–8 are still open.
+
 Before / after pictures of 019·5 at rest on the OPPO (crops of the phone screen, scale ×2):
 [niches before](screenshots/phase-4-4/manual_qa_r2/019-5_niches_before.png) ·
 [niches after](screenshots/phase-4-4/manual_qa_r2/019-5_niches_after.png) ·

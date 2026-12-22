@@ -403,7 +403,7 @@ S5_F, S5_C = 576.0, 96.0
 S5_ONE = ["to 176", "dir 0", "jump 4", "wait 13", "dir r", "to 282", "dir 0", "grounded"]
 S5_TWO = ["jump 4", "dir r", "to 400", "wait 10", "to 446", "dir 0", "grounded"]
 S5_THREE = ["jump 4", "wait 60", "grounded"]                                  # straight up: the block slides in
-S5_FOUR = ["jump 4", "wait 14", "dir r", "to 540", "dir 0", "grounded"]
+S5_FOUR = ["jump 4", "wait 14", "dir r", "to 556", "dir 0", "grounded"]
 S5_HOLE = ["dir r", "to 566", "dir 0", "wait 112", "dir r", "to 740", "dir 0"]
 S5_FIVE = ["jump 4", "dir r", "to 850", "dir 0", "grounded"]
 S5_SIX = ["dir r", "to 888", "dir 0", "jump 4", "dir r", "to 984", "dir 0", "grounded"]
@@ -417,11 +417,11 @@ def roof(name, x, w, **kw):
 
 STAGE5 = {
     "spawn": v(72, S5_F), "kill_y": KILL_Y, "props": dict(ref_props(S5_F), kill_top_y=12.0),
-    "solids": [r(0, 0, 48, 720), r(1248, 0, 48, 720), r(48, S5_F, 144, 144), r(384, S5_F, 96, 144), r(528, S5_F, 96, 144),
-               r(672, S5_F, 96, 144), r(816, S5_F, 96, 144), r(1104, S5_F, 144, 144), r(144, S5_C, 96, 48), r(336, S5_C, 96, 48),
+    "solids": [r(0, 0, 48, 720), r(1248, 0, 48, 720), r(48, S5_F, 144, 144), r(384, S5_F, 96, 144), r(544, S5_F, 80, 144),
+               r(672, S5_F, 96, 144), r(816, S5_F, 96, 144), r(1120, S5_F, 128, 144), r(144, S5_C, 96, 48), r(336, S5_C, 96, 48),
                r(768, S5_C, 96, 48), r(912, S5_C, 96, 48), r(1056, S5_C, 96, 48)],
     "nodes": [
-        trap("Rule", "control_rule", {"phys_gravity": G24, "phys_jump_velocity": -1675.0, "bump_run_scale": 0.4, "show_cue": False}),
+        trap("Rule", "control_rule", {"phys_gravity": G24, "phys_jump_velocity": -1675.0, "bump_run_scale": 0.5, "show_cue": False}),
         trap("Second", "collapsing_floor", {"segment_rect": r(240, S5_F, 96, 144), "trigger_rect": r(240, 540, 96, 36),
                                             "zone_require": "grounded", "shake_time": 0.5}),
         roof("Slider", 480, 48, trigger_rect=r(456, 536, 24, 40), zone_require="jump", steps=[{"wait": 0.02, "to": v(-48, 0), "time": 0.1}]),
@@ -430,7 +430,7 @@ STAGE5 = {
               steps=[{"to": v(48, 0), "speed": 150.0}, {"wait": 1.18, "to": v(0, 0), "speed": 150.0}]),
         block("Shrink", r(960, S5_F, 96, 144), crush=False, trigger_rect=r(926, 0, 24, 560), zone_require="airborne", zone_dir=1,
               steps=[{"to": v(0, 0), "time": 0.5, "size": v(48, 144)}]),
-        trap("DoorTeeth", "hidden_spikes", {"spikes_pos": v(1104, S5_F - 12), "count": 2, "up_time": -1.0,
+        trap("DoorTeeth", "hidden_spikes", {"spikes_pos": v(1120, S5_F - 12), "count": 2, "up_time": -1.0,
                                             "trigger_rect": r(1092, 150, 24, 300), "zone_dir": 1, "visual_hazard": True}),
         ("exit", "Exit", {"position": v(1152, S5_F), "enter_airborne": True}),
     ],
@@ -439,7 +439,7 @@ STAGE5 = {
              tags=["precision_jump", "patience", "disguise", "commit_late"]),
     "name": "Twelve Cells",
     "map": [
-        ("R1", "R24-5-1: Jump works again, but there is only one huge jump; after the bump of his head he steers at 40 % until he lands (ours)", ["Rule"], "RETAINED"),
+        ("R1", "R24-5-1: Jump works again, but there is only one huge jump; after the bump of his head he steers at 50 % until he lands (ours)", ["Rule"], "RETAINED"),
         ("R2", "R24-5-2: out of the top of the screen = death", ["@stage.kill_top_y"], "RETAINED"),
         ("R3", "R24-5-3: a jump from the third floor makes the small block slide in over it: it saves him, and opens the sky beside it", ["Slider"],
          "RETAINED"),
@@ -469,9 +469,12 @@ STAGE5 = {
            "makes the last landing exact.",
     "decisions": [
         "Owner's play 2026-12-21: 'holding a direction while he falls, he flies two floors far and past the trap'. True, and in the reference too: "
-        "0.78 s of falling at 244 pt/s is 190 pt, the floor after the next is 72–120 pt from the block. After the bump he now steers at 40 % "
-        "(bump_run_scale, this stage only): one jump, one floor. Checked from every floor, standing and running (suite 35)",
+        "0.78 s of falling at 244 pt/s is 190 pt, the floor after the next is 72–120 pt from the block. After the bump he now steers at 50 % "
+        "(bump_run_scale, this stage only): one jump, one floor. Checked from every floor, standing and running (suite 35). "
+        "First built with 40 %; the owner played it on 2026-12-22: fine, but 40 is a little low, make it 50",
         "The door stands 24 pt nearer than the reference's, so that the last jump keeps its room with the slower steering",
+        "The near edges of the fourth and the last floor stand 16 pt further right than the reference's (2026-12-22): at 50 % a jump off the last "
+        "points of the second or fifth floor still caught them by 2 pt",
         "UNKNOWN: the true height of the jump → take-off 1675 pt/s, which meets the blocks after 0.3 s as measured",
         "UNKNOWN: whether the ghost block is one from the start → it is",
         "UNKNOWN: whether the closing floor hurts → no, it only pushes",

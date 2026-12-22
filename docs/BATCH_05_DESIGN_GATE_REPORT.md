@@ -236,14 +236,20 @@ The owner played Level 021–025 on the OPPO (QA app) and asked for two changes;
 | **Buttons of Level 022–027** as in the earlier levels | 022–024 had the reference's sizes (30 × 18, 30 × 20, 26 × 17) | 32 × 12, half stays out when pressed, the shared terrain look, as in 014·3: 022·4, 023·1, 023·2, 023·4, 023·5, 024·1, 024·2, 024·3. The places and the zones that press them did not change. Level 025, 026 and 027 have no buttons | suite 35 measures every button of 022–027; the bot clears and the wrong routes still fail |
 
 Verdicts: 021 OK; 022·4 "hay oke", 022·5 OK; 023·1–4 cleared, 023·5 OK; 024·1, 024·2 and 024·4 cleared, 024·3 OK, 024·5 fixed as above
-and **not yet played again**; 025·1, 025·2 and 025·5 cleared, 025·3 and 025·4 OK. Deaths read from the QA save: 21 in 023·1–4, 16 in 024·1–2, 16 in 025·1–2.
+and played again on 2026-12-22 (below); 025·1, 025·2 and 025·5 cleared, 025·3 and 025·4 OK. Deaths read from the QA save: 21 in 023·1–4, 16 in 024·1–2, 16 in 025·1–2.
 
 Full regression after both fixes (`qa_scope.py batch --force`, 2026-12-21 16:36): 586 tests, 585 pass, 0 fail, 1 skip; `build_batch01.py 1-25 --check` clean.
+
+**2026-12-22, 024·5 played again:** the owner is satisfied and asked for 50 % steering instead of 40 % ("40 hơi ít"). At 50 % a jump taken from the
+last points of floor 2 or 5 (or on coyote time) caught the edge of the floor after the next one by ≈ 2 pt: 18 of 414 jumps from each. So the near
+edges of floors 4 and 7 stand 16 pt further right (x 544 and 1120; the door's teeth go with them) and `bump_run_scale` is 0.5. Measured with 1098 jumps from each
+of the floors 1, 2, 4 and 5 (every point from 30 before to 30 past the edge, 18 press times): no skip. The bot's presses may still come 2 frames late
+in 40 of 40 cases; probe: no softlock, no bypass. The owner has not yet played the 50 % build.
 
 ### 8.5 Still owed
 
 1. **Pencil: done (2026-12-21).** Board 72 holds all 25 cards (base, player, triggered, late, DEV), redrawn from the spec, looked at
    and exported to `docs/screenshots/phase-4-5/design_gate/`. G13 is **met**.
 2. **OPPO.** Round done 2026-12-21 ([report](BATCH_05_OPPO_QA_REPORT.md)).
-3. **By hand:** the owner has played (§8.4); 024·5 has to be felt once more after its change.
+3. **By hand:** the owner has played (§8.4); 024·5 was accepted on 2026-12-22 with 50 % steering asked; a short look at the 50 % build is left.
 4. **G14: open.**
