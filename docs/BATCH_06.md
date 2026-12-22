@@ -9,7 +9,7 @@ Rules live in one place and are linked, not repeated: [CLAUDE.md](../CLAUDE.md) 
 [LEVEL_PRODUCTION_GUIDE.md](LEVEL_PRODUCTION_GUIDE.md) (Reference-first, VTC, gates),
 [templates/GATE_CHECKLISTS.md](templates/GATE_CHECKLISTS.md).
 
-**Scope now: Level 026, 027 and 028 (G14 approved 2026-12-22) and Level 029 (draft, 5 / 5 stages, 2026-12-22).**
+**Scope now: Level 026, 027 and 028 (G14 approved 2026-12-22) and Level 029 (5 / 5 stages, G14 approved for now 2026-12-22).**
 Level 030 is not started.
 
 **Depends on Batch 05** (`feat/world-02-batch-05`): its engine parts, the World 02 set-up and the QA tools. Merge order: Batch 04, 05, 06.
@@ -21,7 +21,7 @@ Level 030 is not started.
 | 026 | S1–S5 **owner**, recorded passively (2026-12-20) | 41 in 46 attempts | home Mac only | [batch06_l26_measured.md](research/batch06_l26_measured.md) | **draft, 5 / 5** | `Stage.view_flipped`, groups of teeth in `SpikeRunner`, small options | suites 18, 19, 21, 22, 27, 36 |
 | 027 | S1–S5 **owner**, recorded passively (2026-12-20) | 84 in 89 attempts | home Mac only | [batch06_l27_measured.md](research/batch06_l27_measured.md) | **draft, 5 / 5** | `Beat`, `BeatSpikes`, `BeatBlock`, `ControlRule.beat_*`; bot command `tick` | suites 18, 19, 21, 22, 27, 37 |
 | 028 | S1–S5 **owner**, recorded passively (2026-12-22) | see the measured notes | home Mac only | [batch06_l28_measured.md](research/batch06_l28_measured.md) | **draft, 5 / 5** | `ControlRule` thrust and slow, `Stage.room_top` (camera follows), `rides_on`, bot commands `fly` / `alt` / `hover` | suites 18, 19, 21, 22, 27, 38 |
-| 029 | S1–S5 **owner**, recorded passively in two sittings (2026-12-22) | 50 in 55 lives | home Mac only | [batch06_l29_measured.md](research/batch06_l29_measured.md) | **draft, 5 / 5** | `SpikeWall`, `SpikeRunner.cut_with`, `HiddenPlatform` ON_HEAD, `MovingBlock` step `tremble` | suites 18, 19, 21, 22, 27, 39 |
+| 029 | S1–S5 **owner**, recorded passively in two sittings (2026-12-22) | 50 in 55 lives | home Mac only | [batch06_l29_measured.md](research/batch06_l29_measured.md) | **5 / 5, G14 approved for now** | `SpikeWall`, `SpikeRunner.cut_with`, `HiddenPlatform` ON_HEAD, `MovingBlock` step `tremble` | suites 18, 19, 21, 22, 27, 39 |
 
 Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 

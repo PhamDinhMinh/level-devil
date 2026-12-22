@@ -124,7 +124,7 @@ draws them right since 2026-12-22.)
    expected for D6 and D7; the owner did not ask for them to be harder, so the tiers stay as they are.
 3. **G14 of Level 028: approved by the owner on 2026-12-22** ("duyệt 28"). Left: the merge to `main` and the closeout, on the owner's word.
 
-## 6. Level 029 · Small Spike (draft, 5 / 5 stages, 2026-12-22, G14 open)
+## 6. Level 029 · Small Spike (5 / 5 stages, G14 approved for now by the owner, 2026-12-22)
 
 The owner played the reference in two sittings (S1–S3, then S4–S5) and asked for the design and the tests at once
 ([batch06_l29_measured.md](research/batch06_l29_measured.md)). A room with one small spike in it, and the spike is never just that.
@@ -170,7 +170,8 @@ The owner played the reference in two sittings (S1–S3, then S4–S5) and asked
 029·4–5 the same day: fine ("oke hay rồi"), one remark: the teleport squares of 029·5 were smaller (36 × 36) than those of the levels before it. Now 40 × 40, 4 pt
 over their line and 0.65 s, as in 021·4; suite 39 keeps the size. **026·5 still has 36 × 36** (approved before this remark): left as it is until the owner decides.
 
-### 6.4 Still owed
+### 6.4 Gate and what is left
 
-1. G14 of Level 029 by the owner.
-2. The owner's word on the squares of 026·5 (36 × 36).
+1. **G14 of Level 029: approved for now by the owner on 2026-12-22** ("oke tạm duyệt"): the owner may still come back with remarks before the merge.
+2. Open, no answer yet: the squares of 026·5 stay 36 × 36 (all others are 40 × 40).
+3. The merge to `main` (04, 05, 06) and the closeout, on the owner's word.
