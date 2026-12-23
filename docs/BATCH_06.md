@@ -769,7 +769,7 @@ Solution: `dir r · to 400 · jump 2 · dir r · grounded · to 690 · to 885 ·
 <!-- generated:begin evidence -->
 Test run: `tests/output/scope_batch.json` · 2026-12-23T13:24:28 · Godot 4.7.2-stable (official) · 649 tests · 22537 checks · 0 failed · 1 skipped · 218.7 s · scope batch
 
-Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
+Device replay (state-based, `qa_app.py play`): 1/1 stages cleared first try, 0 time stretch, avg FPS 59.3–59.3 (device_play_30.json)
 
 Validator: 0 errors · 0 warnings · 7 info (report-only)
 
