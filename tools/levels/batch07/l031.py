@@ -1,4 +1,4 @@
-# Level 031 · Round and Round (D6). Batch 07 — DRAFT: design approved by the owner 2026-12-23, G14 open, not in production.
+# Level 031 · Round and Round (D6). Batch 07 — design approved and G14 approved for now by the owner 2026-12-23, not in production.
 # Research: docs/research/batch07_l31_measured.md (authoritative). The level's idea: spiked balls on a circle nobody sees. The motion is one
 # plain formula, the same in every life; one step of Nib changes a number in it (radius, speed, way round, or what rides on the circle).
 # Rooms are ours: mirrored and wider than the reference's (stages 1-4), other ball places in stage 5. Speeds and times are the measured ones.

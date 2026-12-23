@@ -13,8 +13,8 @@ Rules live in one place and are linked, not repeated: [CLAUDE.md](../CLAUDE.md) 
 
 | Level | Played (who cleared) | Deaths | Video | Measured notes | Spec | Engine | Tests |
 |---|---|---|---|---|---|---|---|
-| 031 | S1–S5 **owner**, recorded passively (2026-12-23) | 31 | office Mac only | [batch07_l31_measured.md](research/batch07_l31_measured.md) | **draft, 5 / 5** | `BallRing`, `OrbitRing`, `RotatingBody.tilt` | suites 18, 19, 22, 27, 41 |
-| 032 | S1–S5 **owner**, recorded passively (2026-12-23) | 50 in 55 lives | office Mac only | [batch07_l32_measured.md](research/batch07_l32_measured.md) | **draft, 5 / 5** | `FakeExit.kills` / `rise_with`, `MovingBlock.switch_signal` | suites 18, 19, 22, 27, 42 |
+| 031 | S1–S5 **owner**, recorded passively (2026-12-23) | 31 | office Mac only | [batch07_l31_measured.md](research/batch07_l31_measured.md) | **5 / 5, G14 approved for now** | `BallRing`, `OrbitRing`, `RotatingBody.tilt` | suites 18, 19, 22, 27, 41 |
+| 032 | S1–S5 **owner**, recorded passively (2026-12-23) | 50 in 55 lives | office Mac only | [batch07_l32_measured.md](research/batch07_l32_measured.md) | **5 / 5, G14 approved for now** | `FakeExit.kills` / `rise_with`, `MovingBlock.switch_signal` | suites 18, 19, 22, 27, 42 |
 
 Design and choices: [BATCH_07_DESIGN_GATE_REPORT.md](BATCH_07_DESIGN_GATE_REPORT.md). State: [HANDOFF_BATCH_07.md](HANDOFF_BATCH_07.md).
 Captures stay on the office Mac (`~/qaplay-runs/batch07/`), never in git or a cloud drive.
@@ -319,7 +319,7 @@ Solution: `to 318 · jump 2 · grounded · to 404 · jump 2 · to 424 · to 150 
 <!-- generated:begin evidence -->
 Test run: `tests/output/scope_batch.json` · 2026-12-23T16:18:23 · Godot 4.7.2-stable (official) · 660 tests · 23353 checks · 0 failed · 1 skipped · 346.5 s · scope batch
 
-Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
+Device replay (state-based, `qa_app.py play`): 10/10 stages cleared first try, 0 time stretch, avg FPS 58.5–59.8 (device_play_31.json, device_play_32.json)
 
 Validator: 0 errors · 0 warnings · 2 info (report-only)
 

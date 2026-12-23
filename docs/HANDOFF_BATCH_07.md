@@ -1,4 +1,4 @@
-# Batch 07 handoff: Level 031, 032 (drafts)
+# Batch 07 handoff: Level 031, 032 (approved for now)
 
 ## State 2026-12-23 (read this first)
 
@@ -7,11 +7,14 @@
 - **Level 032 "Solid Ground" is built, 5 / 5 stages, a draft.** Engine: `FakeExit.kills` / `rise_with`, `MovingBlock.switch_signal`; suite 42. As built: report §2.3.
 - **Full regression with both levels: 659 pass, 0 fail, 1 skip; specs of 001–032 clean.** Probe of 032: no way round a trap; the one "stuck" at the start of 032·5 is the bot letting go of Right
   (checked by hand: with Right held again the route clears).
-- **Not done:** the look of 031 and 032 on the OPPO (nobody has seen either level drawn yet) (the phone was not connected on 2026-12-23), the bot run on the phone, the owner's hand play (G14), the cards in `design/level-devil-030-060.pen`.
-- Branch `feat/world-02-batch-07`, local commits only: push on the owner's word. World 02 stays unreleased.
+- **G14 approved for now by the owner on 2026-12-23** ("Tạm chấp nhận duyệt đi"). Seen of the hand play: 031·1 and 031·2 were opened on the OPPO; no hand play of 031·3–5 or of 032 is known.
+- **On the OPPO (QA app, 2026-12-23): bot run 10 / 10 stages with 0 deaths, twice, 58–60 fps on average.** The look of all ten stages was checked in captures of the bot's run: as designed.
+- **Open remark, for the owner to decide:** in 031·5 the upper row of balls is drawn under the pause button, the restart button and the progress strip.
+- **Not done:** the cards of 031 and 032 in `design/level-devil-030-060.pen`.
+- Branch `feat/world-02-batch-07`, pushed on the owner's word (2026-12-23). Merge to `main` only on the owner's word. World 02 stays unreleased.
 
 ## Where things are
 
-- Research: [batch07_l31_measured.md](research/batch07_l31_measured.md), [batch07_l32_measured.md](research/batch07_l32_measured.md). Captures: `~/qaplay-runs/batch07/` on the office Mac only.
+- Research: [batch07_l31_measured.md](research/batch07_l31_measured.md), [batch07_l32_measured.md](research/batch07_l32_measured.md). Captures: `~/qaplay-runs/batch07/` (reference), `~/qaplay-runs/batch07_draft/` (our bot run), on the office Mac only.
 - The QA app on the OPPO carries the office Mac's debug key: an install from the home Mac is refused until both use one `debug.keystore`.
 - Still owed from Batch 06: the cards of board 74 (Level 030).

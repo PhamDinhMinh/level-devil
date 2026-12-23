@@ -1,6 +1,6 @@
 # Batch 07 Design Gate report: Level 031, 032
 
-Status 2026-12-23: **designs and all proposals of Level 031 and 032 approved by the owner ("Oke duyệt"). Both levels are built as drafts, 5 / 5 stages each; G14 (hand play) open.**
+Status 2026-12-23: **designs and all proposals of Level 031 and 032 approved by the owner ("Oke duyệt"). Both levels are built, 5 / 5 stages each. G14 approved for now by the owner the same day; what was played and checked: [handoff](HANDOFF_BATCH_07.md).**
 Owner's order (2026-12-23): follow the reference and make it harder. Strategy and wording: [GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md) §1–§5.
 Rooms are our own on the 48 pt module; no reference layout is copied. All numbers of the additions are starting values, to be settled with the probes.
 

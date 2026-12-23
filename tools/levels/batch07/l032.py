@@ -1,4 +1,4 @@
-# Level 032 · Solid Ground (D6). Batch 07 — DRAFT: design approved by the owner 2026-12-23, G14 open, not in production.
+# Level 032 · Solid Ground (D6). Batch 07 — design approved and G14 approved for now by the owner 2026-12-23, not in production.
 # Research: docs/research/batch07_l32_measured.md (authoritative). The level's idea: the ground is never what it was a moment ago. Pieces
 # of one tile open, hop, sink, rise or wear away, set off by Nib's place, once a life; what looks like help is as often a lie.
 # Rooms are ours: mirrored, with other distances. Speeds, times and trigger distances are the measured ones unless a line says otherwise.

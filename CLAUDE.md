@@ -49,7 +49,7 @@ A report is a `.md` file written directly in the local repository, never an Arti
   `design/level-devil-030-060.pen` (Level 030–060; 001–029 stay in `level-devil.pen`); board 74 still shows the first draft.
   **G14 approved for now (owner, 2026-12-23). Part 2 made harder the same day (owner: too easy;
   [report](docs/BATCH_06_DESIGN_GATE_REPORT.md) §7.4), regression 648 / 0. On the OPPO, bot run 2 / 2. Accepted for now by the owner. Owed: the cards of board 74.**
-- **Batch 07 (Level 031, 032) on `feat/world-02-batch-07`** (2026-12-23): both designs approved by the owner; both built as drafts (regression 659 / 0). Phone check and hand play open. Read [HANDOFF_BATCH_07.md](docs/HANDOFF_BATCH_07.md) first.
+- **Batch 07 (Level 031, 032) on `feat/world-02-batch-07`** (2026-12-23): both designs approved by the owner; both built (regression 659 / 0), bot run on the OPPO 10 / 10, **G14 approved for now (owner, 2026-12-23)**. Owed: the cards of 031, 032. Read [HANDOFF_BATCH_07.md](docs/HANDOFF_BATCH_07.md) first.
 - For 030 read [HANDOFF_BATCH_06.md](docs/HANDOFF_BATCH_06.md) first.
 - Phase 4.3 Batch 03 (Level 011–015) closed 2026-12-18, tag `phase-4.3-complete`
   ([PHASE_4_3_CLOSEOUT_REPORT.md](docs/PHASE_4_3_CLOSEOUT_REPORT.md)). Level 001–015 frozen.
