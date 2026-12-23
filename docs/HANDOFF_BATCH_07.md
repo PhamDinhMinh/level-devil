@@ -1,0 +1,15 @@
+# Batch 07 handoff: Level 031, 032 (drafts)
+
+## State 2026-12-23 (read this first)
+
+- **Designs of Level 031 and 032 approved by the owner on 2026-12-23**, with all proposals ([report](BATCH_07_DESIGN_GATE_REPORT.md)). Owner's order: follow the reference and make it harder.
+- **Level 031 "Round and Round" is built, 5 / 5 stages, a draft.** Engine: `BallRing`, `OrbitRing`, `RotatingBody.tilt` ([catalogue](TRAP_CATALOG.md)); suite 41. As built: report §1.3.
+- **Level 032 "Solid Ground" is next**: spec `tools/levels/batch07/l032.py`.
+- **Not done:** the look of 031 on the OPPO (the phone was not connected on 2026-12-23), the bot run on the phone, the owner's hand play (G14), the cards in `design/level-devil-030-060.pen`.
+- Branch `feat/world-02-batch-07`, local commits only: push on the owner's word. World 02 stays unreleased.
+
+## Where things are
+
+- Research: [batch07_l31_measured.md](research/batch07_l31_measured.md), [batch07_l32_measured.md](research/batch07_l32_measured.md). Captures: `~/qaplay-runs/batch07/` on the office Mac only.
+- The QA app on the OPPO carries the office Mac's debug key: an install from the home Mac is refused until both use one `debug.keystore`.
+- Still owed from Batch 06: the cards of board 74 (Level 030).

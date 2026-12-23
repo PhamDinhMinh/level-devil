@@ -91,10 +91,13 @@ static func chained_threats(traps: Array, group_sprouts := false) -> int:
 
 
 ## Control-rule changes in a stage: a non-normal base rule, each trigger line that changes
-## something, each toggle line (toggle on landing counts as 2: it keeps changing).
+## something, each toggle line (toggle on landing counts as 2: it keeps changing). Batch 07: a ring that carries him
+## (OrbitRing) takes his own movement away, one change, and each of its turn lines is one more.
 static func control_changes(traps: Array) -> int:
 	var n := 0
 	for t in traps:
+		if t is OrbitRing:
+			n += 1 + (t as OrbitRing).turn_lines.size()
 		var c := t as ControlRule
 		if c == null:
 			continue

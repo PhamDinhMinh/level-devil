@@ -1,6 +1,6 @@
 # Batch 07 Design Gate report: Level 031 –
 
-Status 2026-12-23: **proposal for Level 031 and 032, waiting for the owner's approval; nothing is built.**
+Status 2026-12-23: **designs and all proposals of Level 031 and 032 approved by the owner ("Oke duyệt"). Level 031 is built, 5 / 5 stages; G14 (hand play) open.**
 Owner's order (2026-12-23): follow the reference and make it harder. Strategy and wording: [GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md) §1–§5.
 Rooms are our own on the 48 pt module; no reference layout is copied. All numbers of the additions are starting values, to be settled with the probes.
 
@@ -30,6 +30,20 @@ Research: [batch07_l31_measured.md](research/batch07_l31_measured.md) (rule ids 
   lie or roll; a door carried on the circle.
 - **Orbit control** for Nib (031·5): bound by the first input, Left / Right slide the ring, turning round at a line.
 - The rest exists: rising blocks, teeth, sinking floors, buttons, sliding ledge, one-way line. The ball uses the cog look that every lethal peg already has.
+
+### 1.3 As built (2026-12-23)
+
+Rooms of stages 1–4 are mirrored and wider than the reference's; stage 5 has its own ball places. Numbers settled with a search over many thousand runs and then checked in the game:
+
+| Stage | Settled numbers | What was found |
+|---|---|---|
+| 031·1 | Six teeth 0.5 s after he lands. A2: 70 pt after the wheel has begun to race it turns round, and two more balls swing out; the balls swing at 480 pt/s (reference 241) | With the reference's numbers a plain run over the last stretch wins at 24 of 24 moments of the wheel; in ours at 11 of 24, and a way exists at all 24 |
+| 031·2 | Shelf block 2.16 s after he is inside, ground block at 10.0 s (by the clock, §1.1), last ring radius 104 from 11.6 s | – |
+| 031·3 | Door and outer ring turn round 3.34 s after his line. Edge teeth after 0.5 s of standing still | The door turns just above his head, not on the floor: on the floor he could have jumped in at the first pass |
+| 031·4 | Balls on island 1 roll after 1.0 s at 260 pt/s; the middle island goes after 0.5 s | Both buttons can be survived at every one of 30 moments of the wheels' turn |
+| 031·5 | Second turning line at x 1104; ball 4 slides ± 48 at 60 pt/s | One press held to the end wins at 5 of 36 moments with the reference's spacing, at 0 of 36 in ours |
+
+Every solution also wins when it starts up to 0.1 s late, and no take-off window is narrower than 6 frames.
 
 ## 2. Level 032: the ground opens and falls away
 

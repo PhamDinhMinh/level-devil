@@ -216,6 +216,8 @@ var flip_grace_frames := -1
 ## respawn or Restart turns it off.
 var side_dir := 0
 signal turned_sideways(dir: int)
+## Batch 07 (reference L31 S5): the OrbitRing that carries Nib in place of his own movement (null = none, the default). Set by that trap.
+var orbit: OrbitRing
 ## Phase 4.3 (restart during a hazard death): the hurtbox's overlap list is refreshed by the physics step,
 ## so for the frames right after an instant teleport (reset_to) it still holds what Nib touched before.
 ## While this counts down, a reported overlap kills only if the hazard really overlaps him now.
@@ -349,6 +351,9 @@ func _physics_process(delta: float) -> void:
 		return
 	if side_dir != 0:
 		_side_step(delta)
+		return
+	if orbit != null:
+		_orbit_step(delta)
 		return
 	if _hop_left > 0.0 or _bump_f > 0:
 		_hop_step(delta)
@@ -847,6 +852,27 @@ func _side_step(delta: float) -> void:
 	_check_hazards()
 
 
+## One physics frame on an OrbitRing: it puts him on its circle; walls and floors do not count, hazards, kill lines and the door do.
+func _orbit_step(delta: float) -> void:
+	var axis := Input.get_axis("move_left", "move_right") if input_enabled else 0.0
+	var dir := 0 if absf(axis) <= 0.01 else (1 if (axis > 0.0) != reverse_x else -1)
+	var was := global_position
+	orbit.carry(self, dir, delta)
+	velocity = Vector2.ZERO
+	if absf(global_position.x - was.x) > 0.5:
+		facing = 1 if global_position.x > was.x else -1
+	sprite.flip_h = facing < 0
+	if sprite.animation != &"jump":
+		sprite.play("jump")
+	if global_position.y > kill_y or feet_rect().end.y < kill_top_y:
+		die(&"fall")
+		return
+	if kill_x != Vector2.ZERO and (global_position.x < kill_x.x or global_position.x > kill_x.y):
+		die(&"fall")
+		return
+	_check_hazards()
+
+
 func _flip_back_in_place() -> void:
 	var h := tuning.collider_size.y * body_scale.y
 	_set_grav_sign(1)
@@ -1300,6 +1326,7 @@ func _clear_motion() -> void:
 	_flap_cd = 0.0
 	_face_start()
 	flip_count = 0
+	orbit = null
 	_clear_side()
 	if grav_sign != 1:
 		_set_grav_sign(1)      # the caller has just put the feet at the spawn: no shift

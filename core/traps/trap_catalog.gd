@@ -87,6 +87,11 @@ const TRAPS := {
 	# Batch 6, Level 030 (our own design): the flag half-way through a long room.
 	&"checkpoint": {"script": "res://traps/checkpoint.gd", "library": 0, "min_tier": 1,
 		"tags": ["harmless"]},
+	# Batch 7, reference L31: balls on a circle, and the circle that carries Nib.
+	&"ball_ring": {"script": "res://traps/ball_ring.gd", "library": 0, "min_tier": 3,
+		"tags": ["reactive", "saw", "timed", "timing", "reading"]},
+	&"orbit_ring": {"script": "res://traps/orbit_ring.gd", "library": 0, "min_tier": 3,
+		"tags": ["controls", "timing", "harmless"]},
 }
 
 ## Engine features that implement library entries without their own script.

@@ -1,0 +1,134 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="3"]
+[ext_resource type="Script" path="res://traps/ball_ring.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="6"]
+[ext_resource type="Script" path="res://traps/rotating_body.gd" id="7"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="8"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l031_s04"
+spawn_point = Vector2(120, 192)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 96, 720), Rect2(1200, 0, 96, 720), Rect2(360, 198, 48, 48), Rect2(888, 198, 48, 48), Rect2(816, 576, 240, 48), Rect2(240, 576, 288, 48), Rect2(96, 576, 48, 48)])
+
+[node name="Line" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(96, 192, 1056, 6)
+
+[node name="WheelNear" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(384, 168)
+radius = 180
+spin = 40
+slots = [296.25, 330, 3.75, 116.25, 150, 183.75]
+change_with = Array[NodePath]([NodePath("../Button2")])
+changes = Array[Dictionary]([{
+"with": 0,
+"fall": 1900
+}])
+floors = Array[Rect2]([Rect2(360, 198, 48, 48), Rect2(888, 198, 48, 48), Rect2(816, 576, 240, 48), Rect2(624, 576, 96, 48), Rect2(240, 576, 288, 48)])
+slope = Array[Vector2]([Vector2(314.8, 480.9), Vector2(145.1, 311.2)])
+slope_with = NodePath("../Button2")
+slope_delay = 0.2
+trap_id = &"l031_s04_wheelnear"
+
+[node name="WheelFar" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(912, 168)
+radius = 180
+spin = 40
+slots = [26.25, 60, 93.75, 206.25, 240, 273.75]
+change_with = Array[NodePath]([NodePath("../Button1")])
+changes = Array[Dictionary]([{
+"with": 0,
+"fall": 1900
+}, {
+"after": [0, 1],
+"roll": -260
+}])
+floors = Array[Rect2]([Rect2(360, 198, 48, 48), Rect2(888, 198, 48, 48), Rect2(816, 576, 240, 48), Rect2(624, 576, 96, 48), Rect2(240, 576, 288, 48)])
+trap_id = &"l031_s04_wheelfar"
+
+[node name="Button1" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(824, 564, 32, 12)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(816, 470, 40, 106)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 6),
+"time": 0.05
+}])
+trap_id = &"l031_s04_button1"
+
+[node name="Button2" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(368, 564, 32, 12)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(360, 470, 40, 106)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 6),
+"time": 0.05
+}])
+trap_id = &"l031_s04_button2"
+
+[node name="Middle" type="Node2D" parent="."]
+script = ExtResource("6")
+segment_rect = Rect2(624, 576, 96, 48)
+trigger_rect = Rect2(624, 540, 96, 36)
+zone_require = 1
+shake_time = 0.5
+trap_id = &"l031_s04_middle"
+
+[node name="Ledge" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(48, 576, 96, 48)
+stone = false
+behind_terrain = true
+crush = false
+steps = Array[Dictionary]([{
+"to": Vector2(96, 0),
+"speed": 300
+}])
+fire_with = NodePath("../Button2")
+chain_delay = 0
+trap_id = &"l031_s04_ledge"
+
+[node name="Roof" type="Node2D" parent="."]
+script = ExtResource("7")
+rect = Rect2(-147, 389, 240, 48)
+pivot = Vector2(-27, 413)
+tilt = 45
+behind_terrain = true
+steps = Array[Dictionary]([{
+"to": Vector2(240, 0),
+"speed": 750
+}])
+fire_with = NodePath("../Button2")
+chain_delay = 0
+trap_id = &"l031_s04_roof"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(120, 576)
+script = ExtResource("8")

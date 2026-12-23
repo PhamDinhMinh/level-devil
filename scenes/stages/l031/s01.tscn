@@ -1,0 +1,67 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/ball_ring.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l031_s01"
+spawn_point = Vector2(1128, 192)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 96, 720), Rect2(1200, 0, 96, 720), Rect2(144, 192, 1056, 48), Rect2(96, 384, 1056, 48), Rect2(96, 576, 1104, 144)])
+
+[node name="Wheel" type="Node2D" parent="."]
+script = ExtResource("3")
+center = Vector2(648, 384)
+radius = 192
+spin = 30
+change_zones = Array[Rect2]([Rect2(528, 290, 40, 94), Rect2(916, 440, 40, 136), Rect2(436, 440, 40, 136), Rect2(368, 440, 40, 136)])
+changes = Array[Dictionary]([{
+"zone": 0,
+"balls": [2, 6],
+"radius": 96,
+"time": 0.5
+}, {
+"zone": 1,
+"turn": true
+}, {
+"zone": 2,
+"needs": 1,
+"spin": -70,
+"balls": [2, 6],
+"radius": 453,
+"time": 0.744
+}, {
+"zone": 3,
+"needs": 2,
+"turn": true,
+"balls": [0, 4],
+"radius": 453,
+"time": 0.544
+}])
+trap_id = &"l031_s01_wheel"
+
+[node name="Landing" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(1056, 564)
+count = 6
+up_time = -1
+pop_time = 0.07
+trigger_rect = Rect2(1056, 540, 144, 36)
+zone_require = 1
+trigger_delay = 0.5
+trap_id = &"l031_s01_landing"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(168, 576)
+script = ExtResource("5")

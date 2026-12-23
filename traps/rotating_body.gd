@@ -36,6 +36,10 @@ const MAX_SHOVE := 16.0         ## Longest sideways shove in one frame (pt); nee
 @export var hold_triggers: Array[Rect2] = []
 @export var hold_require: TriggerZone.Require = TriggerZone.Require.ANY
 @export var crush := true
+## Batch 07 (reference L31 S4, the slanted roof), off by default: the angle (deg) the box has at rest; the steps' angles are counted from it.
+## behind_terrain draws it behind the terrain (it slides out of a wall).
+@export var tilt := 0.0
+@export var behind_terrain := false
 
 var body: AnimatableBody2D
 var shape: CollisionShape2D
@@ -73,6 +77,8 @@ func _build() -> void:
 	_vis.bleed_bottom = 0.0
 	_vis.bleed_moving = false
 	add_child(_vis)          # not under the body: see _place
+	if behind_terrain:
+		_vis.z_index = 0     # after add_child: BlockVisual._ready sets z 1
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
 	for i in hold_triggers.size():
@@ -101,7 +107,7 @@ func _restore() -> void:
 
 func _place() -> void:
 	body.position = pivot + offset
-	body.rotation = deg_to_rad(angle)
+	body.rotation = deg_to_rad(angle + tilt)
 	# The picture turns with the body but has its own node with the origin of the stage: the engine rounds every node's position to a
 	# pixel, and a turning centre on half a pixel put the panels of 020·4 one pixel beside the floor they pretend to be (2026-12-22).
 	_vis.transform = Transform2D(body.rotation, pivot + offset - pivot.rotated(body.rotation))
@@ -308,7 +314,7 @@ func _try_push(p: Player, push: Vector2) -> bool:
 
 ## A point given in rest coordinates, carried by the body (stage coords): hazards that ride on it.
 func carried(rest_point: Vector2) -> Vector2:
-	return pivot + offset + (rest_point - pivot).rotated(deg_to_rad(angle))
+	return pivot + offset + (rest_point - pivot).rotated(deg_to_rad(angle + tilt))
 
 
 func solid_rects() -> Array[Rect2]:

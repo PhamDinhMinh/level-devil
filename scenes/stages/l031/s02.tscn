@@ -1,0 +1,102 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="3"]
+[ext_resource type="Script" path="res://traps/ball_ring.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l031_s02"
+spawn_point = Vector2(116, 192)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 96, 720), Rect2(1200, 0, 96, 720), Rect2(96, 192, 1056, 48), Rect2(1056, 240, 48, 192), Rect2(96, 480, 1104, 240)])
+
+[node name="Step1" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(1152, 288, 48, 6)
+
+[node name="Step2" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(1104, 336, 48, 6)
+
+[node name="Step3" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(1152, 384, 48, 6)
+
+[node name="Step4" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(1104, 432, 48, 6)
+
+[node name="Ring" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(360, 168)
+radius = 192
+spin = 20
+change_zones = Array[Rect2]([Rect2(334, 60, 40, 132)])
+changes = Array[Dictionary]([{
+"zone": 0,
+"spin": 180,
+"radius": 144,
+"time": 0.25
+}, {
+"after": [0, 1],
+"center": Vector2(1152, 168),
+"time": 3.9799
+}, {
+"after": [0, 5.9799],
+"center": Vector2(1152, 456),
+"time": 2.4
+}, {
+"after": [0, 8.4799],
+"center": Vector2(168, 456),
+"time": 4.4324
+}, {
+"after": [0, 11.6],
+"radius": 104,
+"time": 0.25
+}])
+trap_id = &"l031_s02_ring"
+
+[node name="ShelfBlock" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(744, 192, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"time": 0.4
+}])
+fire_with = NodePath("../Ring")
+chain_delay = 2.16
+trap_id = &"l031_s02_shelfblock"
+
+[node name="Block" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(600, 480, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"time": 0.4
+}])
+fire_with = NodePath("../Ring")
+chain_delay = 10
+trap_id = &"l031_s02_block"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(168, 480)
+script = ExtResource("6")

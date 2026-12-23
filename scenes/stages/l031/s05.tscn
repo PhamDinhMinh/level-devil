@@ -1,0 +1,202 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/orbit_ring.gd" id="3"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l031_s05"
+spawn_point = Vector2(120, 336)
+kill_y = 780
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 336
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(96, 336, 48, 48)])
+
+[node name="Moon" type="Node2D" parent="."]
+script = ExtResource("3")
+center = Vector2(264, 312)
+radius = 144
+spin = 100
+slide_speed = 130
+turn_lines = [704, 1104]
+trap_id = &"l031_s05_moon"
+
+[node name="Ball1" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(216, 312)
+radius = 24
+cog = true
+trap_id = &"l031_s05_ball1"
+
+[node name="Ball2" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(480, 312)
+radius = 24
+cog = true
+trap_id = &"l031_s05_ball2"
+
+[node name="Ball3" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(624, 312)
+radius = 24
+cog = true
+trap_id = &"l031_s05_ball3"
+
+[node name="Ball4" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(840, 312)
+radius = 24
+cog = true
+patrol_a = Vector2(792, 312)
+patrol_b = Vector2(888, 312)
+patrol_dir = 1
+patrol_speed = 60
+start_on_control = true
+trap_id = &"l031_s05_ball4"
+
+[node name="Ball5" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(1032, 312)
+radius = 24
+cog = true
+trap_id = &"l031_s05_ball5"
+
+[node name="Top1" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(72, 72)
+radius = 24
+cog = true
+trap_id = &"l031_s05_top1"
+
+[node name="Top2" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(216, 72)
+radius = 24
+cog = true
+trap_id = &"l031_s05_top2"
+
+[node name="Top3" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(360, 72)
+radius = 24
+cog = true
+trap_id = &"l031_s05_top3"
+
+[node name="Top4" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(504, 72)
+radius = 24
+cog = true
+trap_id = &"l031_s05_top4"
+
+[node name="Top5" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(648, 72)
+radius = 24
+cog = true
+trap_id = &"l031_s05_top5"
+
+[node name="Top6" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(792, 72)
+radius = 24
+cog = true
+trap_id = &"l031_s05_top6"
+
+[node name="Top7" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(936, 72)
+radius = 24
+cog = true
+trap_id = &"l031_s05_top7"
+
+[node name="Top8" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(1080, 72)
+radius = 24
+cog = true
+trap_id = &"l031_s05_top8"
+
+[node name="Top9" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(1224, 72)
+radius = 24
+cog = true
+trap_id = &"l031_s05_top9"
+
+[node name="Low1" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(72, 552)
+radius = 24
+cog = true
+trap_id = &"l031_s05_low1"
+
+[node name="Low2" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(216, 552)
+radius = 24
+cog = true
+trap_id = &"l031_s05_low2"
+
+[node name="Low3" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(360, 552)
+radius = 24
+cog = true
+trap_id = &"l031_s05_low3"
+
+[node name="Low4" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(504, 552)
+radius = 24
+cog = true
+trap_id = &"l031_s05_low4"
+
+[node name="Low5" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(648, 552)
+radius = 24
+cog = true
+trap_id = &"l031_s05_low5"
+
+[node name="Low6" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(792, 552)
+radius = 24
+cog = true
+trap_id = &"l031_s05_low6"
+
+[node name="Low7" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(936, 552)
+radius = 24
+cog = true
+trap_id = &"l031_s05_low7"
+
+[node name="Low8" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(1080, 552)
+radius = 24
+cog = true
+trap_id = &"l031_s05_low8"
+
+[node name="Low9" type="Node2D" parent="."]
+script = ExtResource("4")
+center = Vector2(1224, 552)
+radius = 24
+cog = true
+trap_id = &"l031_s05_low9"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1176, 336)
+script = ExtResource("5")
+enter_airborne = true
