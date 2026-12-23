@@ -1,7 +1,7 @@
 # Batch 05 Design Gate report: Level 021–025 (drafts, 2026-12-21)
 
-> **2026-12-22: G14 and the Batch 05 Research Gate are approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Not merged to
-> `main` yet: that needs the owner's word. Older "open" notes below are history.
+> **2026-12-22: G14 and the Batch 05 Research Gate are approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Merged to
+> `main` the same day ([closeout](BATCH_04_06_CLOSEOUT_REPORT.md)). Older "open" notes below are history.
 
 For the owner. Branch `feat/world-02-batch-05`. **Nothing here is approved.** Batch 04 G14 and the Batch 05 Research
 Gate are still open; nothing is merged to `main`; World 02 stays unreleased (the game shows Coming Soon for Level 021

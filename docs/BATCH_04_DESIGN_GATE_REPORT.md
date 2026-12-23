@@ -1,7 +1,7 @@
 # Batch 04 Design Gate report: Level 016–020 (2026-12-18)
 
-> **2026-12-22: G14 is approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Not merged to
-> `main` yet: that needs the owner's word. Older "open" notes below are history.
+> **2026-12-22: G14 is approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Merged to
+> `main` the same day ([closeout](BATCH_04_06_CLOSEOUT_REPORT.md)). Older "open" notes below are history.
 
 For the owner. Branch `feat/world-01-batch-04`. **Gate G14 is open: nothing here is approved, nothing is merged to
 `main`, Level 021 is not started.** Generated tables (mapping, routes, evidence): [BATCH_04.md](BATCH_04.md).

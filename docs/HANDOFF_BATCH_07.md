@@ -13,6 +13,8 @@
 - **Cards of 030, 031 and 032: generated and looked at as pictures, not yet in Pencil** (Pencil did not answer on 2026-12-23). 11 cards of 030 (one per screen of the long room), 5 each of 031 and 032:
   `design/review/batch06/l030/`, `design/review/batch07/`. To do in Pencil: run `design/specs/l030.pencil.js`, `l031.pencil.js`, `l032.pencil.js` into new frames of `design/level-devil-030-060.pen`; the three cards
   of board 74 show the first draft of 030. Then the owner saves (Cmd+S) and the `.pen` is committed on its own.
+- **Evening, home Mac:** licence screen in Settings, store export tool, closeout report of Batch 04–06, World 01 QA started; no level changed. The new QA APK is built there and **not
+  installed**: the app on the phone carries the other Mac's key. The build of 16:35 on the phone has all levels up to 032; bot run again, 10 / 10, 0 deaths, 58.8–59.7 fps.
 - Branch `feat/world-02-batch-07`, pushed on the owner's word (2026-12-23). Merge to `main` only on the owner's word. World 02 stays unreleased.
 
 ## Where things are

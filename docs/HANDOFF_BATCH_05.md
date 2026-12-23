@@ -1,7 +1,7 @@
 # Batch 05 handoff: Level 021–025
 
-> **2026-12-22: G14 and the Batch 05 Research Gate are approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Not merged to
-> `main` yet: that needs the owner's word. Older "open" notes below are history.
+> **2026-12-22: G14 and the Batch 05 Research Gate are approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Merged to
+> `main` the same day ([closeout](BATCH_04_06_CLOSEOUT_REPORT.md)). Older "open" notes below are history.
 
 ## State 2026-12-21 (read this first)
 

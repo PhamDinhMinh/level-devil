@@ -2,8 +2,8 @@
 
 > **Level 028 (2026-12-22): see §5. Its G14 was approved by the owner on 2026-12-22.** Sections 1–4 are about Level 026–027.
 >
-> **2026-12-22: G14 of Level 026–027 is approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Not merged to
-> `main` yet: that needs the owner's word. Older "open" notes below are history.
+> **2026-12-22: G14 of Level 026–027 is approved by the owner** after the hand play. The owner waived a repeat of the automated OPPO round after that day's fixes. Merged to
+> `main` the same day, without Level 030 ([closeout](BATCH_04_06_CLOSEOUT_REPORT.md)). Older "open" notes below are history.
 
 2026-12-21, branch `feat/world-02-batch-06`. **G14 approved by the owner on 2026-12-22.** Tables (R/A mapping, routes, evidence):
 [BATCH_06.md](BATCH_06.md). Built from the research documents only; no new recording.
