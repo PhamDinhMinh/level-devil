@@ -1,7 +1,7 @@
 class_name SettingsScreen
 extends Overlay
 ## Phase 3 full Settings (board 25): tab rail on the left, one page per tab on the right.
-## Tabs: General (language + Data: Reset Settings / Reset Progress), Audio, Gameplay, Controls (handedness / size / opacity + live layout
+## Tabs: General (language + Data: Reset Settings / Reset Progress / Licences), Audio, Gameplay, Controls (handedness / size / opacity + live layout
 ## preview), Accessibility & Graphics (Reduced Motion, Flash, Map Animation, FPS limit).
 ## Every control is backed by a real Settings key (meta "setting_key"); nothing decorative.
 ## All pages are built up front (cheap) and only the active one is visible, so a locale switch
@@ -181,6 +181,10 @@ func _page_general() -> void:
 		(b as Button).custom_minimum_size = Vector2(0, 40)
 		(b as Button).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_child(row)
+	var lic := Kit.button(tr("settings.licences"), "SecondaryButton", func() -> void: _open_child(LicencesScreen.new().setup()))
+	lic.name = "Licences"
+	lic.custom_minimum_size = Vector2(0, 40)
+	list.add_child(lic)
 
 
 func _page_audio() -> void:
@@ -356,7 +360,7 @@ func _confirm_reset_progress() -> void:
 
 ## Child dialogs go through the owning Screen's modal stack when there is one (Back closes them
 ## first); otherwise (in-game pause, tests) they are stacked on top of this overlay.
-func _open_child(d: ConfirmDialog) -> void:
+func _open_child(d: Overlay) -> void:
 	var s := _owner_screen()
 	if s:
 		s.open_modal(d)

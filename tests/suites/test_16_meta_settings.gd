@@ -108,6 +108,31 @@ func test_reset_progress_is_separate_and_confirmed() -> void:
 	eq(Settings.get_value("audio/music_volume"), 10, "settings kept")
 
 
+## W01-030: every shipped font file has its notice in the app, whole and with its copyright line.
+func test_licences_screen_shows_every_font_notice() -> void:
+	var s := await _settings()
+	(s.find_child("Licences", true, false) as Button).pressed.emit()
+	await frames(2)
+	var found := s.find_children("*", "LicencesScreen", true, false)
+	eq(found.size(), 1, "Licences opens from Settings")
+	var l := found[0] as LicencesScreen
+	var shown := ""
+	for n in l.find_children("*", "Label", true, false):
+		shown += (n as Label).text + "\n"
+	for n in LicencesScreen.NOTICES:
+		var text := FileAccess.get_file_as_string(n[1])
+		check(text.begins_with("Copyright") and shown.contains(LicencesScreen.clean(text)), "whole notice shown: %s" % n[0])
+	check(not shown.contains("\r"), "no doubled line ends")
+	check(shown.contains(Engine.get_license_text().strip_edges()), "engine licence shown")
+	for f in DirAccess.get_files_at("res://art/fonts"):
+		if f.ends_with(".ttf"):
+			var fam := (load("res://art/fonts/" + f) as FontFile).get_font_name()
+			check(LicencesScreen.NOTICES.any(func(n: Array) -> bool: return fam in String(n[0])), "%s (%s) has a notice" % [f, fam])
+	l.back()
+	await frames(2)
+	eq(s.find_children("*", "LicencesScreen", true, false).size(), 0, "Back closes it")
+
+
 func test_pause_settings_hide_reset_progress() -> void:
 	var s := SettingsScreen.new().setup("general", false)
 	world.add_child(s)

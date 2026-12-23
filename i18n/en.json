@@ -183,5 +183,7 @@
   "world_complete.next": "World %02d unlocked",
   "world_complete.next_soon": "World %02d is coming in a future update",
   "world_complete.continue": "CONTINUE",
-  "settings.section.data": "Data"
+  "settings.section.data": "Data",
+  "settings.licences": "LICENCES",
+  "licences.title": "Licences"
 }

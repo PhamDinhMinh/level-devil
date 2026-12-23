@@ -93,6 +93,7 @@ func test_qa_spec_files_match_the_levels_and_stay_out_of_release() -> void:
 	check(n >= 50, "every produced stage checked", n)
 	var tpl := FileAccess.get_file_as_string("res://tools/android/export_presets.template.cfg")
 	check("qa/*" in tpl.get_slice("exclude_filter=", 1).get_slice("\n", 0), "preset template excludes qa/*")
+	check("art/fonts/OFL_*.txt" in tpl.get_slice("include_filter=", 1).get_slice("\n", 0), "preset template ships the font licences")
 	var empty := StageDef.new()
 	empty.id = &"l009_s02"
 	eq(QaSpec.solution(empty), PackedStringArray(QaSpec.stage("l009_s02").solution),

@@ -183,5 +183,7 @@
   "world_complete.next": "Đã mở khóa Thế giới %02d",
   "world_complete.next_soon": "Thế giới %02d sẽ có trong bản cập nhật sau",
   "world_complete.continue": "TIẾP TỤC",
-  "settings.section.data": "Dữ liệu"
+  "settings.section.data": "Dữ liệu",
+  "settings.licences": "GIẤY PHÉP",
+  "licences.title": "Giấy phép"
 }
