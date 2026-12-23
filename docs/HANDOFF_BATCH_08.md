@@ -62,8 +62,8 @@ Suites 43 to 46. Suite 27 now knows teeth on hollow ground, on a block, on the d
 1. OPPO: look at the stages in motion; the run with pictures was stopped (a few in `~/qaplay-runs/batch08_bot_20261223/`).
 2. The owner's hand play (table above).
 3. Feasibility probe: run, no softlock. Its two "stuck" points (034·2 after `to 388`, 036·4 after `to 264`) are the bot jumping straight up after the pause; with the direction held both clear, after any wait.
-4. Cards: pictures are ready (`design/review/batch07/l033` … `l035`, `design/review/batch08/l036`; the tool files them by level number). **Not in Pencil**: on 2026-12-23 the Pencil plan of the
-   owner's account had reached its limit for tool use; do not work round it. Scripts `design/specs/l033.pencil.js` … `l036.pencil.js` for `design/level-devil-030-060.pen`; the owner saves first (Cmd+S).
+4. Cards: done 2026-12-24. Pencil board 76 (`sGQT5`; level frames 033 `zTjIW`, 034 `mdNxP`, 035 `Ha5Oe`, 036 `L96Ycz`) in `design/level-devil-030-060.pen`, and as pictures in `design/review/`.
+   A whole level goes in with one `execute`: `var DEST_ID='<level frame>';eval(ReadAsset('specs/lNNN.pencil.js'));` ("duplicate node id": run it again).
 5. Push, and merge to `main`, on the owner's word.
 
 Captures of the reference: `~/qaplay-runs/batch08/`, home Mac only, never in git.

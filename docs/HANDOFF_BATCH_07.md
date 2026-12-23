@@ -10,9 +10,8 @@
 - **G14 approved for now by the owner on 2026-12-23** ("Tạm chấp nhận duyệt đi"). Seen of the hand play: 031·1 and 031·2 were opened on the OPPO; no hand play of 031·3–5 or of 032 is known.
 - **On the OPPO (QA app, 2026-12-23): bot run 10 / 10 stages with 0 deaths, twice, 58–60 fps on average.** The look of all ten stages was checked in captures of the bot's run: as designed.
 - **Open remark, for the owner to decide:** in 031·5 the upper row of balls is drawn under the pause button, the restart button and the progress strip.
-- **Cards of 030, 031 and 032: generated and looked at as pictures, not yet in Pencil** (Pencil did not answer on 2026-12-23). 11 cards of 030 (one per screen of the long room), 5 each of 031 and 032:
-  `design/review/batch06/l030/`, `design/review/batch07/`. To do in Pencil: run `design/specs/l030.pencil.js`, `l031.pencil.js`, `l032.pencil.js` into new frames of `design/level-devil-030-060.pen`; the three cards
-  of board 74 show the first draft of 030. Then the owner saves (Cmd+S) and the `.pen` is committed on its own.
+- **Cards of 030, 031 and 032: in Pencil since 2026-12-24**, `design/level-devil-030-060.pen`: board 74 (`p8pN8`, level frame `n5hVJ`) with the 11 cards of 030, one per screen of the long room, instead of the three of
+  the first draft; board 75 (`WxnjJ`; 031 `cxIms`, 032 `QYFee`). As pictures in `design/review/batch06/l030/` and `design/review/batch07/`.
 - **Evening, home Mac:** licence screen in Settings, store export tool, closeout report of Batch 04–06, World 01 QA started; no level changed. The new QA APK is built there and **not
   installed**: the app on the phone carries the other Mac's key. The build of 16:35 on the phone has all levels up to 032; bot run again, 10 / 10, 0 deaths, 58.8–59.7 fps.
 - **Night, home Mac:** one switch look for the whole game ([report](BATCH_07_DESIGN_GATE_REPORT.md), last section), installed on the OPPO and accepted by the owner. The owner then asked to go faster: from Level 033 on
