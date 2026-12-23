@@ -1,0 +1,137 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/push_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/hidden_platform.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l032_s04"
+spawn_point = Vector2(1224, 480)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+open_sides = true
+kill_top_y = 0
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(1056, 480, 240, 240), Rect2(864, 480, 144, 240), Rect2(528, 480, 288, 240), Rect2(240, 480, 192, 240), Rect2(144, 480, 48, 240), Rect2(0, 480, 96, 240)])
+
+[node name="Rule" type="Node2D" parent="."]
+script = ExtResource("3")
+phys_jump_velocity = -1780
+phys_gravity = 2360
+show_cue = false
+trap_id = &"l032_s04_rule"
+
+[node name="Shaft1" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1056, 480, 48, 240)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+trigger_rect = Rect2(1061, 400, 40, 80)
+steps = Array[Dictionary]([{
+"wait": 1.47,
+"to": Vector2(-48, 0),
+"speed": 300
+}])
+trap_id = &"l032_s04_shaft1"
+
+[node name="RoofA" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(816, 288, 96, 48)
+stone = false
+behind_terrain = false
+crush = true
+trigger_rect = Rect2(804, 336, 120, 8)
+zone_require = 2
+steps = Array[Dictionary]([{
+"wait": 0.35,
+"to": Vector2(0, 144),
+"speed": 600
+}])
+trap_id = &"l032_s04_roofa"
+
+[node name="RoofB" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(576, 288, 96, 48)
+stone = false
+behind_terrain = false
+crush = false
+solid = false
+trap_id = &"l032_s04_roofb"
+
+[node name="Crate" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(576, 432, 48, 48)
+push_dir = -1
+gravity = 1970
+fall_slide = 100
+trap_id = &"l032_s04_crate"
+
+[node name="RoofC" type="Node2D" parent="."]
+script = ExtResource("6")
+platform_rect = Rect2(432, 192, 144, 48)
+reveal = 3
+trap_id = &"l032_s04_roofc"
+
+[node name="Pillar" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(384, 480, 48, 144)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+trigger_rect = Rect2(296, 400, 40, 80)
+steps = Array[Dictionary]([{
+"to": Vector2(0, -144),
+"speed": 600
+}, {
+"wait": 0.25,
+"to": Vector2(-144, -144),
+"speed": 146
+}])
+trap_id = &"l032_s04_pillar"
+
+[node name="Lift" type="Node2D" parent="."]
+script = ExtResource("6")
+platform_rect = Rect2(192, 576, 48, 48)
+trigger_rect = Rect2(196, 552, 40, 24)
+zone_require = 1
+trigger_delay = 1.46
+action = 2
+move_offset = Vector2(0, -96)
+move_time = 0.32
+linear = true
+trap_id = &"l032_s04_lift"
+
+[node name="Shaft5" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(96, 480, 48, 240)
+stone = false
+behind_terrain = true
+crush = false
+carry_x = false
+trigger_rect = Rect2(134, 400, 40, 80)
+steps = Array[Dictionary]([{
+"to": Vector2(-48, 0),
+"speed": 300
+}, {
+"wait": 1.31,
+"to": Vector2(0, 0),
+"speed": 300
+}])
+trap_id = &"l032_s04_shaft5"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(60, 480)
+script = ExtResource("7")

@@ -58,6 +58,10 @@ extends TrapBase
 @export var switch_steps: Array[Dictionary] = []
 @export var switch_loop := false
 @export var switch_with: NodePath
+## Batch 07 (reference L32 S5: a button that comes out and is pressed brings the pillars back): the signal of switch_with that switches this
+## block, at its n-th emission in a life. switch_with may then be any trap. Default = its `switched`, as before.
+@export var switch_signal := &"switched"
+@export var switch_signal_count := 1
 ## Phase 4.2 (010·2 A1): standing on the block (riding its top) for stand_time s without a break
 ## switches it (switch_steps, as if switch_rect were entered); stepping off resets the timer. 0 = off.
 @export var stand_time := 0.0
@@ -144,6 +148,7 @@ var _seq_loop := false
 var is_switched := false
 var _snapping := false
 var switch_count := 0
+var _switch_hits := 0               ## Emissions of switch_signal in this life.
 var stood := 0.0                    ## Seconds Nib has stood on the block without a break.
 var teeth_hazard: Hazard            ## spiked: the teeth's hazard (rides on the body).
 var size_now := Vector2.ZERO:       ## Current size (tweened by "size" steps).
@@ -223,6 +228,7 @@ func _restore() -> void:
 	_seq_steps = steps
 	_seq_loop = loop
 	is_switched = false
+	_switch_hits = 0
 	_grow_center = false
 	size_now = block_rect.size
 	stood = 0.0
@@ -308,13 +314,15 @@ func switch_now() -> void:
 
 func _connect_chain() -> void:
 	super()
-	var src := get_node_or_null(switch_with) as MovingBlock if not switch_with.is_empty() else null
-	if src and not src.switched.is_connected(_on_switch_source):
-		src.switched.connect(_on_switch_source)
+	var src := get_node_or_null(switch_with) as TrapBase if not switch_with.is_empty() else null
+	if src and src.has_signal(switch_signal) and not src.is_connected(switch_signal, _on_switch_source):
+		src.connect(switch_signal, _on_switch_source)
 
 
-func _on_switch_source(_b: MovingBlock) -> void:
-	switch_now()
+func _on_switch_source(_b = null, _n = null) -> void:
+	_switch_hits += 1
+	if _switch_hits == switch_signal_count:
+		switch_now()
 
 
 func _run(i: int) -> void:

@@ -1,6 +1,6 @@
-# Batch 07 Design Gate report: Level 031 –
+# Batch 07 Design Gate report: Level 031, 032
 
-Status 2026-12-23: **designs and all proposals of Level 031 and 032 approved by the owner ("Oke duyệt"). Level 031 is built, 5 / 5 stages; G14 (hand play) open.**
+Status 2026-12-23: **designs and all proposals of Level 031 and 032 approved by the owner ("Oke duyệt"). Both levels are built as drafts, 5 / 5 stages each; G14 (hand play) open.**
 Owner's order (2026-12-23): follow the reference and make it harder. Strategy and wording: [GAMEPLAY_DESIGN_RULES.md](GAMEPLAY_DESIGN_RULES.md) §1–§5.
 Rooms are our own on the 48 pt module; no reference layout is copied. All numbers of the additions are starting values, to be settled with the probes.
 
@@ -70,6 +70,20 @@ what looks like help is as often a lie.
 
 Most exist: moving blocks, hidden ceiling, crate, buttons, false door, bullets, jump strength and gravity per stage. To be added, off by default: a pillar that narrows and
 grows back around its centre on a button, with him on it; the ferry that wears away at two different speeds.
+
+### 2.3 As built (2026-12-23)
+
+All rooms are mirrored, with other distances. Speeds, delays and trigger distances are the reference's unless named here.
+
+| Stage | Settled numbers | What differs from the reference, and why |
+|---|---|---|
+| 032·1 | The strip goes down 0.7 s after the third door has begun to rise. The fifth shaft opens 103 pt before its edge | Between the two shafts of a side there is one tile (reference two): he has to land on it. The fifth shaft waits for his place, not for the door, so it cannot be avoided by running back early |
+| 032·2 | Bullet 450 pt/s, 1.5 s after the second pit. Ledge 0.6 s | Middle floor 432 long (384), so no run gets over it. The ferry goes 124 pt/s (120) and is gone 48 pt before the ledge |
+| 032·3 | Hop as in 032·2. The floor before the raised door goes 0.7 s after the line | The tile before the high block opens 0.15 s after it (0.25): with the reference's time a held run just got through under the block |
+| 032·4 | Jump 1780 pt/s, gravity 2360. The solid block falls 0.35 s after his head was there. The last shaft opens at 42 pt from its edge and shuts after 1.47 s | – |
+| 032·5 | The three steps after the jumping one sink at 12 pt/s: after about 0.7 s the next step is too high for him | The lift goes on up and out of the picture; for about 0.5 s the jump to the ledge is possible |
+
+Only two small engine options were needed; the wearing pillars and the ferry are ordinary moving blocks ([catalogue](TRAP_CATALOG.md)).
 
 ## 3. Order of work after the approval
 

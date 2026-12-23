@@ -4,8 +4,10 @@
 
 - **Designs of Level 031 and 032 approved by the owner on 2026-12-23**, with all proposals ([report](BATCH_07_DESIGN_GATE_REPORT.md)). Owner's order: follow the reference and make it harder.
 - **Level 031 "Round and Round" is built, 5 / 5 stages, a draft.** Engine: `BallRing`, `OrbitRing`, `RotatingBody.tilt` ([catalogue](TRAP_CATALOG.md)); suite 41. As built: report §1.3.
-- **Level 032 "Solid Ground" is next**: spec `tools/levels/batch07/l032.py`.
-- **Not done:** the look of 031 on the OPPO (the phone was not connected on 2026-12-23), the bot run on the phone, the owner's hand play (G14), the cards in `design/level-devil-030-060.pen`.
+- **Level 032 "Solid Ground" is built, 5 / 5 stages, a draft.** Engine: `FakeExit.kills` / `rise_with`, `MovingBlock.switch_signal`; suite 42. As built: report §2.3.
+- **Full regression with both levels: 659 pass, 0 fail, 1 skip; specs of 001–032 clean.** Probe of 032: no way round a trap; the one "stuck" at the start of 032·5 is the bot letting go of Right
+  (checked by hand: with Right held again the route clears).
+- **Not done:** the look of 031 and 032 on the OPPO (nobody has seen either level drawn yet) (the phone was not connected on 2026-12-23), the bot run on the phone, the owner's hand play (G14), the cards in `design/level-devil-030-060.pen`.
 - Branch `feat/world-02-batch-07`, local commits only: push on the owner's word. World 02 stays unreleased.
 
 ## Where things are
