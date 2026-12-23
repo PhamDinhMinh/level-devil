@@ -6,8 +6,8 @@ Android APK with the official app icon (1B).
   python3 -I tools/setup_android_preset.py --check   report only; exit 1 if a change is needed
 
 - No export_presets.cfg: it is created from tools/android/export_presets.template.cfg.
-- An existing file: only the four launcher_icons/* keys of the Android preset are added or
-  corrected. Every other line (including any keystore settings you added) is left untouched.
+- An existing file: the four launcher_icons/* keys of the Android preset are added or corrected, and
+  FILTERS are added to its filters when missing (QA data stays out, the font licences go in). Every other line (including any keystore settings you added) is left untouched.
 - No signing data is ever written. Debug builds use the editor's debug keystore.
 """
 import re
@@ -23,6 +23,7 @@ ICONS = {
     "launcher_icons/adaptive_background_432x432": "res://art/icon/adaptive_background_432.png",
     "launcher_icons/adaptive_monochrome_432x432": "res://art/icon/adaptive_monochrome_432.png",
 }
+FILTERS = {"include_filter": "art/fonts/OFL_*.txt", "exclude_filter": "qa/*"}
 SIGNING = re.compile(r'^(keystore/|package/signed_)?.*(keystore|password)[^=]*="[^"]+"', re.I)
 
 
@@ -73,6 +74,14 @@ def main() -> int:
         lines += [""] + [re.sub(r"^\[preset\.0", "[preset.%d" % nxt, l) for l in body]
     else:
         spans = {n: (s, e) for n, s, e in section_spans(lines)}
+        start, end = spans["preset.%d" % idx]
+        for key, value in FILTERS.items():
+            for i in range(start + 1, end):
+                if m := re.match(r'^%s="(.*)"$' % key, lines[i]):
+                    have = [p.strip() for p in m.group(1).split(",") if p.strip()]
+                    if value not in have:
+                        lines[i] = '%s="%s"' % (key, ", ".join(have + [value]))
+                        changes.append("added %s to %s" % (value, key))
         start, end = spans["preset.%d.options" % idx]
         for key, value in ICONS.items():
             want = '%s="%s"' % (key, value)
@@ -92,7 +101,7 @@ def main() -> int:
                 changes.append("added " + key)
 
     if not changes:
-        print("export_presets.cfg: Android launcher icons already set (official icon 1B)")
+        print("export_presets.cfg: Android launcher icons (official icon 1B) and filters already set")
         return 0
     for c in changes:
         print(("would be " if check else "") + c)

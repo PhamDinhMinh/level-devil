@@ -274,7 +274,7 @@ def build() -> int:
     qa = re.sub(r'^export_path=".*"$', 'export_path="%s"' % QA_APK, qa, count=1, flags=re.M)
     # the QA app alone ships the QA data (solutions, wrong routes): drop qa/* from the excludes, include the JSON
     qa = re.sub(r'^(exclude_filter=".*?)(, )?qa/\*(.*)$', r'\1\3', qa, count=1, flags=re.M)
-    qa = re.sub(r'^include_filter=".*"$', 'include_filter="qa/levels/*.json"', qa, count=1, flags=re.M)
+    qa = re.sub(r'^include_filter=".*"$', 'include_filter="qa/levels/*.json, art/fonts/OFL_*.txt"', qa, count=1, flags=re.M)
     try:
         PRESETS.write_text(qa, encoding="utf-8")
         r = subprocess.run(["godot", "--headless", "--path", str(ROOT), "--export-debug", "Android", QA_APK])

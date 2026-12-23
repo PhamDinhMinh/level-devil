@@ -1,0 +1,18 @@
+extends Node
+## Store build only (tools/android/store_export.py puts this in place of autoload/perf_trace.gd): the calls the
+## game makes, doing nothing. No autoplay, no trace, no bot (W01-027).
+
+const PERF_SAVE := ""
+var autoplay := false
+
+
+func mark(_n: String) -> void:
+	pass
+
+
+func span(_n: String, _usec: int) -> void:
+	pass
+
+
+func run_autoplay() -> void:
+	pass

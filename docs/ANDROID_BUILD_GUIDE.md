@@ -37,7 +37,7 @@ A preset named `Android` lives in the git-ignored `export_presets.cfg` (package 
 **On a fresh clone**, create it, with the official launcher icons, from the committed template:
 
 ```sh
-python3 -I tools/setup_android_preset.py           # creates export_presets.cfg, or only adds/corrects the 4 launcher_icons keys
+python3 -I tools/setup_android_preset.py           # creates export_presets.cfg, or only adds/corrects the 4 launcher_icons keys and the filters (qa/* out, font licences in)
 python3 -I tools/setup_android_preset.py --check   # report only
 ```
 
