@@ -1,4 +1,4 @@
-# Batch 07 · Levels 031–031
+# Batch 07 · Levels 031–032 (World 02)
 
 One file per batch (Phase 4.2.1). Sections between `generated` markers are written by
 `python3 tools/levels/batch_report.py <A-B> --doc docs/BATCH_07.md`: never edit them by hand. Edit the
