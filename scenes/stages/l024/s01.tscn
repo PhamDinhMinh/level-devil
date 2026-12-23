@@ -34,7 +34,7 @@ trap_id = &"l024_s01_rule"
 
 [node name="Cap1" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(296, 240, 32, 12)
+block_rect = Rect2(300, 240, 24, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -62,7 +62,7 @@ trap_id = &"l024_s01_teeth1"
 
 [node name="Cap2" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(536, 240, 32, 12)
+block_rect = Rect2(540, 240, 24, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -104,7 +104,7 @@ trap_id = &"l024_s01_column3"
 
 [node name="Cap3" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(776, 240, 32, 12)
+block_rect = Rect2(780, 240, 24, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -133,7 +133,7 @@ trap_id = &"l024_s01_teeth3"
 
 [node name="Cap4" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(1016, 240, 32, 12)
+block_rect = Rect2(1020, 240, 24, 12)
 stone = false
 behind_terrain = true
 solid = false

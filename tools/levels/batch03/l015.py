@@ -417,7 +417,7 @@ S4 = {
         "UNKNOWN (phone check §E1): do the belt saws wrap; ours a conveyor (wrap_x 48 → 1200, under the walls)",
         "Ours: right wall full height (the reference's right edge above the door ledge is not measured)",
         "UNKNOWN (phone check §E5): do the bumps kill; ours are plain switches (never kill)",
-        "Switch look (VTC, cross-stage): the bumps share the button look of the 014·3 floor buttons and 014·4 wall "
+        "[since 2026-12-23 every switch has the look of the nub of 021·5: one narrower dark row, no mint cap (SunsetMint.draw_switch); size unchanged. Before that:] Switch look (VTC, cross-stage): the bumps share the button look of the 014·3 floor buttons and 014·4 wall "
         "buttons (D4, owner-approved 2026-12-17: one switch art for both levels). Owner playtest 2026-12-17 ('the "
         "touch point looks ugly', then 'like the picture, no black lump'): that look is now moving_block nub "
         "(SunsetMint.draw_nub: a rounded 36 × 12 piece of the terrain material, mint top with pixel-cut corners, "

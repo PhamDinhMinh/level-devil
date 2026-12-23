@@ -416,7 +416,7 @@ S3 = {
         "behind Nib at the door (reference ≈ 29 pt, 0.1 s), so the door moves 48 pt right (1176 → 1224, against the "
         "right wall as 014·2) and button 4 8 pt left (still under the post): the saw is ≈ 0.1 s behind again "
         "(suite 19 'rest in corridor 3' and the solution check it)",
-        "Button look (owner playtest 2026-12-17, 'the touch point looks ugly', then 'like the picture, no black "
+        "[since 2026-12-23 every switch has the look of the nub of 021·5: one narrower dark row, no mint cap (SunsetMint.draw_switch); size unchanged. Before that:] Button look (owner playtest 2026-12-17, 'the touch point looks ugly', then 'like the picture, no black "
         "lump'): the shared nub look (moving_block nub, SunsetMint.draw_nub: a rounded 32 × 12 piece of the terrain "
         "material, 3 pt mint top with pixel-cut corners, 3 pt dark-teal edge line, teal body) instead of the first "
         "draft's terrain-linked hump; a press sinks it 6 pt behind the floor (only its mint top and edge stay out: "
@@ -528,7 +528,7 @@ S4 = {
         "(owner-approved 2026-12-17): the ceiling over the room is lowered to 48 pt headroom over the spawn block "
         "(ceiling bottom 72, was 48 = 72 pt headroom): our P-S2 jump there is a ≈ 12 pt hop into the ceiling, no "
         "advantage. UNKNOWN (§E3): an auto-run (Nib ran on 0.26 s with no button); ours none (the 0.09 s P-S2 stop)",
-        "Buttons: 12 × 24 non-solid wall bumps (gap 3) with the shared nub look (owner playtest 2026-12-17, "
+        "[since 2026-12-23 every switch has the look of the nub of 021·5: one narrower dark row, no mint cap (SunsetMint.draw_switch); size unchanged. Before that:] Buttons: 12 × 24 non-solid wall bumps (gap 3) with the shared nub look (owner playtest 2026-12-17, "
         "'the touch point looks ugly', then 'like the picture, no black lump': moving_block nub, SunsetMint.draw_nub, "
         "a rounded little ledge of the wall's own material, mint top, dark-teal edge line and underside, teal body, "
         "pixel-cut outer corners; button 4 turns with it when it jumps walls; the first draft drew a terrain-linked "

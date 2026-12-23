@@ -70,7 +70,7 @@ trap_id = &"l029_s04_drop3"
 
 [node name="Button" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(1248, 392, 12, 32)
+block_rect = Rect2(1248, 396, 12, 24)
 stone = false
 behind_terrain = true
 crush = false

@@ -1871,77 +1871,49 @@
      {
       "art": [
        [
-        -13.0,
-        -6.0,
-        26.0,
-        3.0,
-        "surf"
+        -12.0,
+        -3.0,
+        24.0,
+        9.0,
+        "body"
        ],
        [
-        -16.0,
-        -3.0,
-        32.0,
+        -9.0,
+        -6.0,
+        18.0,
         3.0,
         "edge"
-       ],
-       [
-        -16.0,
-        0.0,
-        32.0,
-        3.0,
-        "body"
-       ],
-       [
-        -16.0,
-        3.0,
-        32.0,
-        3.0,
-        "body"
        ]
       ],
       "b": true,
       "cog": false,
-      "k": "sa9e69b3",
-      "r": 16.0,
-      "x": 840.0,
+      "k": "sa478b0b",
+      "r": 12.0,
+      "x": 852.0,
       "y": 570.0,
       "n": "Button1"
      },
      {
       "art": [
        [
-        -13.0,
-        -6.0,
-        26.0,
-        3.0,
-        "surf"
+        -12.0,
+        -3.0,
+        24.0,
+        9.0,
+        "body"
        ],
        [
-        -16.0,
-        -3.0,
-        32.0,
+        -9.0,
+        -6.0,
+        18.0,
         3.0,
         "edge"
-       ],
-       [
-        -16.0,
-        0.0,
-        32.0,
-        3.0,
-        "body"
-       ],
-       [
-        -16.0,
-        3.0,
-        32.0,
-        3.0,
-        "body"
        ]
       ],
       "b": true,
       "cog": false,
-      "k": "sac11752",
-      "r": 16.0,
+      "k": "sa4a5248",
+      "r": 12.0,
       "x": 384.0,
       "y": 570.0,
       "n": "Button2"
@@ -1972,19 +1944,19 @@
     },
     {
      "name": "Triggered view",
-     "cap": "2 · 9.28 s (frame 557): fired R1/R3/A1 WheelFar, R3 Button1, A2 Middle",
+     "cap": "2 · 9.32 s (frame 559): fired R1/R3/A1 WheelFar, R3 Button1, A2 Middle",
      "rm": [
       "sa00c3be",
       "sa096541",
       "sa1eab34",
       "sa2bfdba",
       "sa2e42f0",
+      "sa478b0b",
       "sa482b2e",
       "sa4b4ec5",
       "sa64bb6b",
       "sa705ced",
       "sa85b7b6",
-      "sa9e69b3",
       "saa884a4",
       "saf49eb6"
      ],
@@ -1993,102 +1965,88 @@
        {
         "b": true,
         "cog": true,
-        "k": "sa2eee72",
+        "k": "sa47f66c",
         "r": 24.0,
-        "x": 495.5,
-        "y": 26.5,
+        "x": 498.5,
+        "y": 29.5,
         "n": "WheelNear"
        },
        {
         "b": true,
         "cog": true,
-        "k": "sae7eef0",
+        "k": "sa470198",
         "r": 24.0,
-        "x": 555.0,
-        "y": 112.5,
+        "x": 556.5,
+        "y": 116.5,
         "n": "WheelNear"
        },
        {
         "b": true,
         "cog": true,
-        "k": "sad50403",
+        "k": "sa50c52f",
         "r": 24.0,
-        "x": 557.0,
-        "y": 217.0,
+        "x": 556.0,
+        "y": 221.0,
         "n": "WheelNear"
        },
        {
         "b": true,
         "cog": true,
-        "k": "sa3ae932",
+        "k": "sa224b1f",
         "r": 24.0,
-        "x": 272.5,
-        "y": 309.5,
+        "x": 269.5,
+        "y": 306.5,
         "n": "WheelNear"
        },
        {
         "b": true,
         "cog": true,
-        "k": "sa1a2689",
+        "k": "sad24d9c",
         "r": 24.0,
-        "x": 213.0,
-        "y": 223.5,
+        "x": 211.5,
+        "y": 219.5,
         "n": "WheelNear"
        },
        {
         "b": true,
         "cog": true,
-        "k": "sa659c79",
+        "k": "sa0bc134",
         "r": 24.0,
-        "x": 211.0,
-        "y": 119.0,
+        "x": 212.0,
+        "y": 115.0,
         "n": "WheelNear"
        },
        {
         "b": true,
         "cog": true,
-        "k": "sa3fedac",
+        "k": "sa5db8d9",
         "r": 24.0,
-        "x": 871.0,
+        "x": 856.5,
         "y": 552.0,
         "n": "WheelFar"
        },
        {
         "art": [
          [
-          -13.0,
-          -6.0,
-          26.0,
-          3.0,
-          "surf"
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
          ],
          [
-          -16.0,
-          -3.0,
-          32.0,
+          -9.0,
+          -6.0,
+          18.0,
           3.0,
           "edge"
-         ],
-         [
-          -16.0,
-          0.0,
-          32.0,
-          3.0,
-          "body"
-         ],
-         [
-          -16.0,
-          3.0,
-          32.0,
-          3.0,
-          "body"
          ]
         ],
         "b": true,
         "cog": false,
-        "k": "sa1a55e6",
-        "r": 16.0,
-        "x": 840.0,
+        "k": "sae8268d",
+        "r": 12.0,
+        "x": 852.0,
         "y": 576.0,
         "n": "Button1"
        }
@@ -2097,27 +2055,27 @@
      "nib": {
       "fl": true,
       "p": "jump",
-      "x": 621.0,
-      "y": 538.5
+      "x": 613.0,
+      "y": 528.5
      }
     },
     {
      "name": "Late view",
-     "cap": "3 · 10.87 s (frame 652): fired R1/R4/R6 WheelNear, R5 Ledge, R6 Roof, R4 Button2",
+     "cap": "3 · 10.88 s (frame 653): fired R1/R4/R6 WheelNear, R5 Ledge, R6 Roof, R4 Button2",
      "rm": [
       "sa00c3be",
       "sa096541",
       "sa1eab34",
       "sa2bfdba",
       "sa2e42f0",
+      "sa478b0b",
       "sa482b2e",
+      "sa4a5248",
       "sa4b4ec5",
       "sa64bb6b",
       "sa705ced",
       "sa85b7b6",
-      "sa9e69b3",
       "saa884a4",
-      "sac11752",
       "saf49eb6",
       "te3279cf",
       "te6a1d04",
@@ -2181,28 +2139,28 @@
        {
         "b": true,
         "cog": true,
-        "k": "sae4cdff",
+        "k": "sa47283c",
         "r": 24.0,
         "x": 563.5,
-        "y": 312.5,
+        "y": 314.5,
         "n": "WheelNear"
        },
        {
         "b": true,
         "cog": true,
-        "k": "sac0f431",
+        "k": "sa0fce75",
         "r": 24.0,
-        "x": 541.0,
-        "y": 414.5,
+        "x": 540.0,
+        "y": 416.5,
         "n": "WheelNear"
        },
        {
         "b": true,
         "cog": true,
-        "k": "sab2ffa9",
+        "k": "sa2574e3",
         "r": 24.0,
-        "x": 465.5,
-        "y": 487.0,
+        "x": 463.5,
+        "y": 488.0,
         "n": "WheelNear"
        },
        {
@@ -2217,95 +2175,67 @@
        {
         "b": true,
         "cog": true,
-        "k": "sad9bf7b",
+        "k": "saff759d",
         "r": 24.0,
-        "x": 227.0,
-        "y": 238.0,
+        "x": 228.0,
+        "y": 236.5,
         "n": "WheelNear"
        },
        {
         "b": true,
         "cog": true,
-        "k": "sa5f1cc3",
+        "k": "sab9203c",
         "r": 24.0,
-        "x": 302.5,
-        "y": 166.0,
+        "x": 304.5,
+        "y": 165.0,
         "n": "WheelNear"
        },
        {
         "art": [
          [
-          -13.0,
-          -6.0,
-          26.0,
-          3.0,
-          "surf"
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
          ],
          [
-          -16.0,
-          -3.0,
-          32.0,
+          -9.0,
+          -6.0,
+          18.0,
           3.0,
           "edge"
-         ],
-         [
-          -16.0,
-          0.0,
-          32.0,
-          3.0,
-          "body"
-         ],
-         [
-          -16.0,
-          3.0,
-          32.0,
-          3.0,
-          "body"
          ]
         ],
         "b": true,
         "cog": false,
-        "k": "sa1a55e6",
-        "r": 16.0,
-        "x": 840.0,
+        "k": "sae8268d",
+        "r": 12.0,
+        "x": 852.0,
         "y": 576.0,
         "n": "Button1"
        },
        {
         "art": [
          [
-          -13.0,
-          -6.0,
-          26.0,
-          3.0,
-          "surf"
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
          ],
          [
-          -16.0,
-          -3.0,
-          32.0,
+          -9.0,
+          -6.0,
+          18.0,
           3.0,
           "edge"
-         ],
-         [
-          -16.0,
-          0.0,
-          32.0,
-          3.0,
-          "body"
-         ],
-         [
-          -16.0,
-          3.0,
-          32.0,
-          3.0,
-          "body"
          ]
         ],
         "b": true,
         "cog": false,
-        "k": "sa4b3428",
-        "r": 16.0,
+        "k": "sa0b5d21",
+        "r": 12.0,
         "x": 384.0,
         "y": 576.0,
         "n": "Button2"
@@ -2315,7 +2245,7 @@
      "nib": {
       "fl": true,
       "p": "run",
-      "x": 307.0,
+      "x": 303.0,
       "y": 576.0
      }
     }
@@ -2324,17 +2254,17 @@
     "on": 1,
     "zones": [
      {
-      "x": 816.0,
-      "y": 470.0,
-      "w": 40.0,
-      "h": 106.0,
+      "x": 840.0,
+      "y": 510.0,
+      "w": 24.0,
+      "h": 66.0,
       "t": "R3 Button1"
      },
      {
-      "x": 360.0,
-      "y": 470.0,
-      "w": 40.0,
-      "h": 106.0,
+      "x": 372.0,
+      "y": 552.0,
+      "w": 24.0,
+      "h": 24.0,
       "t": "R4 Button2"
      },
      {
@@ -2347,7 +2277,7 @@
     ],
     "sol": [
      {
-      "g": "M120 172 L144.5 172 L160.5 172 L177 172 L193 172 L209.5 172 L225.5 172 L242 172 L267.5 172 L283.5 172 L300 172 L316 172 L332.5 172 L348.5 172 L365 172 L381 172 L397.5 172 L413.5 172 L430 172 L446 172 L462.5 172 L479 172 L495 172 L511.5 172 L527.5 172 L544 172 L560 172 L576.5 172 L592.5 172 L608 172 L626 172 L642.5 172 L658.5 172 L675 172 L691 172 L707.5 172 L723.5 172 L740 172 L756 172 L772.5 172 L788.5 172 L805 172 L821.5 172 L837.5 172 L854 172 L870 172 L886.5 172 L902.5 172 L919 172 L935 172 L951.5 172 L967.5 172 L984 172 L1000 172 L1016.5 172 L1032.5 172 L1049 172 L1065.5 172 L1081.5 172 L1098 172 L1114 172 L1130.5 172 L1146.5 172 L1163 172 L1179 175.5 L1171 190 L1154.5 216 L1138.5 253 L1122 293 L1106 333 L1089.5 373 L1073.5 413 L1057 453 L1041 493 L1024.5 533 L1008.5 556 L992 556 L976 556 L959.5 556 L943.5 556 L927 556 L910.5 556 L894.5 556 L878 556 L862.5 556 L836.5 556 L820.5 547 L804 518.5 L788 501.5 L771.5 496 L755.5 502 L739 519.5 L723 548.5 L706.5 556 L690 556 L674 556 L657.5 556 L641.5 556 L625 524.5 L609 504.5 L592.5 496 L576.5 499.5 L560 514 L544 540.5 L527.5 556 L511.5 556 L495 556 L479 556 L462.5 556 L446 556 L430.5 556 L404.5 556 L388.5 556 L372 556 L356 556 L339.5 556 L323.5 556 L307 556 L291 556 L274.5 556 L258.5 556 L242 556 L225.5 556 L209.5 556 L193 556 L177 556 L160.5 556 L144.5 556",
+      "g": "M120 172 L144.5 172 L160.5 172 L177 172 L193 172 L209.5 172 L225.5 172 L242 172 L267.5 172 L283.5 172 L300 172 L316 172 L332.5 172 L348.5 172 L365 172 L381 172 L397.5 172 L413.5 172 L430 172 L446 172 L462.5 172 L479 172 L495 172 L511.5 172 L527.5 172 L544 172 L560 172 L576.5 172 L592.5 172 L608 172 L626 172 L642.5 172 L658.5 172 L675 172 L691 172 L707.5 172 L723.5 172 L740 172 L756 172 L772.5 172 L788.5 172 L805 172 L821.5 172 L837.5 172 L854 172 L870 172 L886.5 172 L902.5 172 L919 172 L935 172 L951.5 172 L967.5 172 L984 172 L1000 172 L1016.5 172 L1032.5 172 L1049 172 L1065.5 172 L1081.5 172 L1098 172 L1114 172 L1130.5 172 L1146.5 172 L1163 172 L1179 175.5 L1171 190 L1154.5 216 L1138.5 253 L1122 293 L1106 333 L1089.5 373 L1073.5 413 L1057 453 L1041 493 L1024.5 533 L1008.5 556 L992 556 L976 556 L959.5 556 L943.5 556 L927 556 L910.5 556 L894.5 556 L878 556 L866.5 556 L853 556 L836.5 556 L820.5 556 L804 531.5 L788 508.5 L771.5 497 L755.5 497.5 L739 509.5 L723 532.5 L706.5 556 L690 556 L674 556 L657.5 556 L641.5 556 L625 524.5 L609 504.5 L592.5 496 L576.5 499.5 L560 514 L544 540.5 L527.5 556 L511.5 556 L495 556 L479 556 L462.5 556 L446 556 L430.5 556 L404.5 556 L388.5 556 L372 556 L356 556 L339.5 556 L323.5 556 L307 556 L291 556 L274.5 556 L258.5 556 L242 556 L225.5 556 L209.5 556 L193 556 L177 556 L160.5 556 L144.5 556",
       "t": "solution (bot, 11.90 s)",
       "lx": 100.0,
       "ly": 82.0
@@ -2386,14 +2316,15 @@
     "R6 RETAINED · R31-4-8, -9: and pushes a slanted roof out of the wall: what falls on it rolls down behind him → Roof, WheelNear",
     "A1 ADDED · A31-4-1: the balls that lie on the first island do not stay there: a second later they roll after him → WheelFar",
     "A2 ADDED · A31-4-2: the island in the middle goes down half a second after he has landed on it → Middle",
-    "Fires on the solution run: R1/R3/A1 WheelFar 7.60 s → R3 Button1 7.60 s → A2 Middle 8.88 s → R1/R4/R6 WheelNear 10.47 s → R5 Ledge 10.47 s → R6 Roof 10.47 s → R4 Button2 10.47 s",
+    "Fires on the solution run: R1/R3/A1 WheelFar 7.57 s → R3 Button1 7.57 s → A2 Middle 8.92 s → R1/R4/R6 WheelNear 10.48 s → R5 Ledge 10.48 s → R6 Roof 10.48 s → R4 Button2 10.48 s",
     "Par 14 s · bot clear 11.90 s · deaths expected 6–20 · tier D6",
     "Wrong (must die, suite 19): hold Right",
     "Wrong (must die, suite 19): stay on the island in the middle",
     "Wrong (must die, suite 19): stay under the first wheel",
     "Decision: Where the balls come down depends on the moment of the press, as in the reference; every moment of one turn was tried for both buttons (30 of 30): there is always a way out",
     "Decision: UNKNOWN: whether a ball that lies still kills → yes, like every spiked ball",
-    "Decision: UNKNOWN: whether a button can be jumped over → no: its zone is higher than his jump",
+    "Decision: UNKNOWN: whether a button can be jumped over → the first one no: its zone is a little higher than his jump. The second one yes, but without it there is no last ledge",
+    "Decision: Switches (owner, 2026-12-23): look of 021·5; the first one stands 24 pt from the end of its island (it was 8), and none goes down long before he is there",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l031.py: edit the spec (or its \"views\"), never this card."
    ]
   },

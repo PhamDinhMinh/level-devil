@@ -265,10 +265,10 @@ S4_SOLUTION = ["dir l", "to 960", "wait 14", "to 756", "dir 0", "wait 45", "to 5
 
 
 def button(name, x, **kw):
-    """A floor button as in Level 014–019 (owner, 2026-12-21): 32 × 12, half of it stays out when pressed. x = its middle."""
+    """A floor button of the one switch size (24 × 12, look of 021·5; owner, 2026-12-23), half of it stays out when pressed. x = its middle."""
     p = {"solid": False, "crush": False, "nub": True, "nub_base": v(0, 1)}
     p.update(kw)
-    return block(name, r(x - 16, S4_F - 12, 32, 12), **p)
+    return block(name, r(x - 12, S4_F - 12, 24, 12), **p)
 
 
 STAGE4 = {
@@ -334,7 +334,7 @@ STAGE4 = {
     "decisions": [
         "UNKNOWN: row 1's trigger → walking left past x 1198 (the reference cannot tell a line from the first step)",
         "UNKNOWN: whether the block before the door follows place or clock → place",
-        "Button look (owner, 2026-12-21: 'look at the switches of the earlier levels and do the same'): 32 × 12 and half sunk when pressed, as in "
+        "Button look (owner, 2026-12-21: 'look at the switches of the earlier levels and do the same'): 32 × 12 (24 × 12 and without the mint cap since 2026-12-23, as the nub of 021·5) and half sunk when pressed, as in "
         "014–019; the reference's are 18 high. The zones that press it are unchanged",
         "UNKNOWN: whether button 1 can be pressed twice → no, it stays down until it sinks away",
         "UNKNOWN: whether button 2 can be missed → no, its zone is taller than a jump, as button 1's",

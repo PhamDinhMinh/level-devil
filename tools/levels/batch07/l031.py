@@ -61,8 +61,8 @@ def teeth(name, x, base, n, **kw):
 
 
 def button(name, x, floor, zone, **kw):
-    """The one button of the game (32 x 12, half of it stays out when pressed)."""
-    return block(name, r(x - 16, floor - 12, 32, 12), solid=False, nub=True, nub_base=v(0, 1), trigger_rect=zone,
+    """The one switch of the game (24 x 12, look of 021·5, half of it stays out when pressed; owner, 2026-12-23)."""
+    return block(name, r(x - 12, floor - 12, 24, 12), solid=False, nub=True, nub_base=v(0, 1), trigger_rect=zone,
                  steps=[{"to": v(0, 6), "time": 0.05}], **kw)
 
 
@@ -244,10 +244,12 @@ S4_L, S4_G = 192.0, 576.0
 S4_PH = 105.0
 NEAR, FAR = v(384, 168), v(912, 168)
 ISLANDS = [r(360, 198, 48, 48), r(888, 198, 48, 48), r(816, 576, 240, 48), r(624, 576, 96, 48), r(240, 576, 288, 48)]
-B1_ZONE, B2_ZONE = r(816, 470, 40, 106), r(360, 470, 40, 106)
+B1_X, B2_X = 852, 384
+# Button 1: 66 high, just more than he can jump, so nobody skips the first wheel. Button 2 has to be touched: only it brings the last ledge.
+B1_ZONE, B2_ZONE = r(B1_X - 12, 510, 24, 66), r(B2_X - 12, 552, 24, 24)
 
 S4_LINE = f("wait 98|to 238|dir 0|wait 12|to 604|dir 0|wait 10|to 1180|dir l|wait 12|grounded")
-S4_FIRST = f("to 870|dir 0|wait 44|to 830|jump 2|grounded")
+S4_FIRST = f("to 876|dir 0|wait 44|to 822|jump 2|grounded")
 S4_SOLUTION = S4_LINE + S4_FIRST + f("to 646|jump 2|grounded|to 436|dir 0|wait 20|dir l|clear 300")
 
 
@@ -265,8 +267,8 @@ STAGE4 = {
              floors=ISLANDS, slope=[v(314.8, 480.9), v(145.1, 311.2)], slope_with=Path("../Button2"), slope_delay=0.2),
         ring("WheelFar", FAR, 180, 40, slots=slots4(281.25), change_with=[Path("../Button1")],
              changes=[{"with": 0, "fall": 1900.0}, {"after": [0, 1.0], "roll": -260.0}], floors=ISLANDS),
-        button("Button1", 840, S4_G, B1_ZONE),
-        button("Button2", 384, S4_G, B2_ZONE),
+        button("Button1", B1_X, S4_G, B1_ZONE),
+        button("Button2", B2_X, S4_G, B2_ZONE),
         trap("Middle", "collapsing_floor", {"segment_rect": r(624, 576, 96, 48), "trigger_rect": r(624, 540, 96, 36), "zone_require": "grounded",
                                             "shake_time": 0.5}),
         block("Ledge", r(48, 576, 96, 48), steps=[{"to": v(96, 0), "speed": 300.0}], **follow("Button2")),
@@ -298,7 +300,8 @@ STAGE4 = {
     "decisions": [
         "Where the balls come down depends on the moment of the press, as in the reference; every moment of one turn was tried for both buttons (30 of 30): there is always a way out",
         "UNKNOWN: whether a ball that lies still kills → yes, like every spiked ball",
-        "UNKNOWN: whether a button can be jumped over → no: its zone is higher than his jump",
+        "UNKNOWN: whether a button can be jumped over → the first one no: its zone is a little higher than his jump. The second one yes, but without it there is no last ledge",
+        "Switches (owner, 2026-12-23): look of 021·5; the first one stands 24 pt from the end of its island (it was 8), and none goes down long before he is there",
     ],
 }
 

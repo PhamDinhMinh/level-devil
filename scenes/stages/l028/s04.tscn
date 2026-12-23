@@ -36,7 +36,7 @@ trap_id = &"l028_s04_jet"
 
 [node name="B1" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(248, 276, 32, 12)
+block_rect = Rect2(252, 276, 24, 12)
 stone = false
 behind_terrain = true
 crush = false
@@ -53,7 +53,7 @@ trap_id = &"l028_s04_b1"
 
 [node name="B2" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(468, 296, 12, 32)
+block_rect = Rect2(468, 300, 12, 24)
 stone = false
 behind_terrain = true
 crush = false
@@ -77,7 +77,7 @@ trap_id = &"l028_s04_b2"
 
 [node name="B3" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(624, 296, 12, 32)
+block_rect = Rect2(624, 300, 12, 24)
 stone = false
 behind_terrain = true
 crush = false
@@ -115,7 +115,7 @@ trap_id = &"l028_s04_slow"
 
 [node name="B4" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(824, 324, 32, 12)
+block_rect = Rect2(828, 324, 24, 12)
 stone = false
 behind_terrain = true
 crush = false
@@ -141,7 +141,7 @@ trap_id = &"l028_s04_b4"
 
 [node name="B5" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(1044, 296, 12, 32)
+block_rect = Rect2(1044, 300, 12, 24)
 stone = false
 behind_terrain = true
 crush = false

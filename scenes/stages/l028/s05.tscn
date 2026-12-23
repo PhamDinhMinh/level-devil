@@ -270,7 +270,7 @@ trap_id = &"l028_s05_restr"
 
 [node name="B1" type="Node2D" parent="."]
 script = ExtResource("7")
-block_rect = Rect2(632, -540, 32, 12)
+block_rect = Rect2(636, -540, 24, 12)
 stone = false
 behind_terrain = true
 crush = false
@@ -519,7 +519,7 @@ trap_id = &"l028_s05_gun2c"
 
 [node name="B2" type="Node2D" parent="."]
 script = ExtResource("7")
-block_rect = Rect2(632, -1068, 32, 12)
+block_rect = Rect2(636, -1068, 24, 12)
 stone = false
 behind_terrain = true
 crush = false

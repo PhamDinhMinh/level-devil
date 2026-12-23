@@ -274,7 +274,8 @@
       "saws": [
        {
         "b": false,
-        "k": "sa875fea",
+        "cog": false,
+        "k": "sa1d49dd",
         "r": 24.0,
         "x": 24.0,
         "y": 742.0,
@@ -282,7 +283,8 @@
        },
        {
         "b": false,
-        "k": "sa67da9e",
+        "cog": false,
+        "k": "sa38d365",
         "r": 24.0,
         "x": 168.0,
         "y": 742.0,
@@ -290,7 +292,8 @@
        },
        {
         "b": false,
-        "k": "sa51c571",
+        "cog": false,
+        "k": "sa8c302a",
         "r": 24.0,
         "x": 312.0,
         "y": 742.0,
@@ -298,7 +301,8 @@
        },
        {
         "b": false,
-        "k": "sae18882",
+        "cog": false,
+        "k": "sa4b993f",
         "r": 24.0,
         "x": 456.0,
         "y": 742.0,
@@ -306,7 +310,8 @@
        },
        {
         "b": false,
-        "k": "sa5709bb",
+        "cog": false,
+        "k": "sad19df6",
         "r": 24.0,
         "x": 600.0,
         "y": 742.0,
@@ -367,7 +372,8 @@
       "saws": [
        {
         "b": false,
-        "k": "sab20203",
+        "cog": false,
+        "k": "sade3fd3",
         "r": 24.0,
         "x": 120.0,
         "y": 600.0,
@@ -375,7 +381,8 @@
        },
        {
         "b": false,
-        "k": "sa65e705",
+        "cog": false,
+        "k": "sa450fc1",
         "r": 24.0,
         "x": 264.0,
         "y": 600.0,
@@ -383,7 +390,8 @@
        },
        {
         "b": false,
-        "k": "safb7a46",
+        "cog": false,
+        "k": "sad36f42",
         "r": 24.0,
         "x": 408.0,
         "y": 600.0,
@@ -391,7 +399,8 @@
        },
        {
         "b": false,
-        "k": "sa33a6cf",
+        "cog": false,
+        "k": "sa61c2d6",
         "r": 24.0,
         "x": 552.0,
         "y": 600.0,
@@ -399,7 +408,8 @@
        },
        {
         "b": false,
-        "k": "sa4cfd32",
+        "cog": false,
+        "k": "sa68cd08",
         "r": 24.0,
         "x": 696.0,
         "y": 600.0,
@@ -1150,40 +1160,7 @@
      }
     ],
     "spikes": [],
-    "blocks": [
-     {
-      "h": 12.0,
-      "k": "bl462274",
-      "n": "BumpA",
-      "w": 36.0,
-      "x": 96.0,
-      "y": 132.0
-     },
-     {
-      "h": 12.0,
-      "k": "bl15234c",
-      "n": "BumpB",
-      "w": 36.0,
-      "x": 480.0,
-      "y": 132.0
-     },
-     {
-      "h": 12.0,
-      "k": "bl0d90ef",
-      "n": "BumpD",
-      "w": 36.0,
-      "x": 732.0,
-      "y": 228.0
-     },
-     {
-      "h": 12.0,
-      "k": "bl6bde56",
-      "n": "BumpC",
-      "w": 36.0,
-      "x": 996.0,
-      "y": 132.0
-     }
-    ],
+    "blocks": [],
     "embers": [],
     "doors": [
      {
@@ -1198,7 +1175,108 @@
     "springs": [],
     "tiles": [],
     "domes": [],
-    "saws": [],
+    "saws": [
+     {
+      "art": [
+       [
+        -18.0,
+        -3.0,
+        36.0,
+        9.0,
+        "body"
+       ],
+       [
+        -15.0,
+        -6.0,
+        30.0,
+        3.0,
+        "edge"
+       ]
+      ],
+      "b": true,
+      "cog": false,
+      "k": "sa10262c",
+      "r": 18.0,
+      "x": 114.0,
+      "y": 138.0,
+      "n": "BumpA"
+     },
+     {
+      "art": [
+       [
+        -18.0,
+        -3.0,
+        36.0,
+        9.0,
+        "body"
+       ],
+       [
+        -15.0,
+        -6.0,
+        30.0,
+        3.0,
+        "edge"
+       ]
+      ],
+      "b": true,
+      "cog": false,
+      "k": "sae2abb6",
+      "r": 18.0,
+      "x": 498.0,
+      "y": 138.0,
+      "n": "BumpB"
+     },
+     {
+      "art": [
+       [
+        -18.0,
+        -3.0,
+        36.0,
+        9.0,
+        "body"
+       ],
+       [
+        -15.0,
+        -6.0,
+        30.0,
+        3.0,
+        "edge"
+       ]
+      ],
+      "b": true,
+      "cog": false,
+      "k": "sac90f34",
+      "r": 18.0,
+      "x": 750.0,
+      "y": 234.0,
+      "n": "BumpD"
+     },
+     {
+      "art": [
+       [
+        -18.0,
+        -3.0,
+        36.0,
+        9.0,
+        "body"
+       ],
+       [
+        -15.0,
+        -6.0,
+        30.0,
+        3.0,
+        "edge"
+       ]
+      ],
+      "b": true,
+      "cog": false,
+      "k": "sa25d5d5",
+      "r": 18.0,
+      "x": 1014.0,
+      "y": 138.0,
+      "n": "BumpC"
+     }
+    ],
     "oneways": []
    },
    "states": [
@@ -1217,8 +1295,8 @@
      "name": "Triggered view",
      "cap": "2 · 9.27 s (frame 556): fired R2 BumpA, R2 T1Door, R2 BumpB, R2 T2Door, R3 Belt01, R3 Belt02, R3 Belt03, R3 Belt04, R3 Belt05, R3 Belt06",
      "rm": [
-      "bl15234c",
-      "bl462274",
+      "sa10262c",
+      "sae2abb6",
       "te3d4114",
       "tecc156c"
      ],
@@ -1245,28 +1323,11 @@
         "k": "te77f98c"
        }
       ],
-      "blocks": [
-       {
-        "h": 12.0,
-        "k": "bl2648ed",
-        "n": "BumpA",
-        "w": 36.0,
-        "x": 96.0,
-        "y": 140.0
-       },
-       {
-        "h": 12.0,
-        "k": "bl6238d8",
-        "n": "BumpB",
-        "w": 36.0,
-        "x": 480.0,
-        "y": 140.0
-       }
-      ],
       "saws": [
        {
         "b": true,
-        "k": "sac8a2e9",
+        "cog": false,
+        "k": "sa9ced3d",
         "r": 47.0,
         "x": 575.0,
         "y": 720.0,
@@ -1274,7 +1335,8 @@
        },
        {
         "b": true,
-        "k": "sad5e6c0",
+        "cog": false,
+        "k": "sa83c7e8",
         "r": 47.0,
         "x": 480.5,
         "y": 720.0,
@@ -1282,7 +1344,8 @@
        },
        {
         "b": true,
-        "k": "sa1443b5",
+        "cog": false,
+        "k": "sa6d973c",
         "r": 47.0,
         "x": 383.5,
         "y": 720.0,
@@ -1290,7 +1353,8 @@
        },
        {
         "b": true,
-        "k": "sa1348fb",
+        "cog": false,
+        "k": "sae90c70",
         "r": 47.0,
         "x": 287.0,
         "y": 720.0,
@@ -1298,7 +1362,8 @@
        },
        {
         "b": true,
-        "k": "sa360f77",
+        "cog": false,
+        "k": "sa787609",
         "r": 47.0,
         "x": 192.0,
         "y": 720.0,
@@ -1306,11 +1371,62 @@
        },
        {
         "b": true,
-        "k": "sa06086d",
+        "cog": false,
+        "k": "sad8915e",
         "r": 47.0,
         "x": 95.5,
         "y": 720.0,
         "n": "Belt06"
+       },
+       {
+        "art": [
+         [
+          -18.0,
+          -3.0,
+          36.0,
+          9.0,
+          "body"
+         ],
+         [
+          -15.0,
+          -6.0,
+          30.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sab26807",
+        "r": 18.0,
+        "x": 114.0,
+        "y": 146.0,
+        "n": "BumpA"
+       },
+       {
+        "art": [
+         [
+          -18.0,
+          -3.0,
+          36.0,
+          9.0,
+          "body"
+         ],
+         [
+          -15.0,
+          -6.0,
+          30.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa7997f6",
+        "r": 18.0,
+        "x": 498.0,
+        "y": 146.0,
+        "n": "BumpB"
        }
       ]
      },
@@ -1324,10 +1440,10 @@
      "name": "Late view",
      "cap": "3 · 13.93 s (frame 836): fired R2 BumpD, R2 T3Door, R3 Belt07, R3 Belt08, A1 T3Stub, R3 Belt09, R3 Belt10, A2 CTeeth, R2/R4 BumpC, R2 T4Door, R3 Belt11, R3 Belt12",
      "rm": [
-      "bl0d90ef",
-      "bl15234c",
-      "bl462274",
-      "bl6bde56",
+      "sa10262c",
+      "sa25d5d5",
+      "sac90f34",
+      "sae2abb6",
       "te3d4114",
       "te6aef4c",
       "te832b17",
@@ -1377,44 +1493,11 @@
         "k": "te72d0d1"
        }
       ],
-      "blocks": [
-       {
-        "h": 12.0,
-        "k": "bl2648ed",
-        "n": "BumpA",
-        "w": 36.0,
-        "x": 96.0,
-        "y": 140.0
-       },
-       {
-        "h": 12.0,
-        "k": "bl6238d8",
-        "n": "BumpB",
-        "w": 36.0,
-        "x": 480.0,
-        "y": 140.0
-       },
-       {
-        "h": 12.0,
-        "k": "bla09124",
-        "n": "BumpD",
-        "w": 36.0,
-        "x": 732.0,
-        "y": 236.0
-       },
-       {
-        "h": 12.0,
-        "k": "bl7b3349",
-        "n": "BumpC",
-        "w": 36.0,
-        "x": 996.0,
-        "y": 140.0
-       }
-      ],
       "saws": [
        {
         "b": true,
-        "k": "sa42fc31",
+        "cog": false,
+        "k": "saca92de",
         "r": 47.0,
         "x": 1151.5,
         "y": 720.0,
@@ -1422,7 +1505,8 @@
        },
        {
         "b": true,
-        "k": "sad1af95",
+        "cog": false,
+        "k": "saba71c9",
         "r": 47.0,
         "x": 1056.5,
         "y": 720.0,
@@ -1430,7 +1514,8 @@
        },
        {
         "b": true,
-        "k": "sa9832f9",
+        "cog": false,
+        "k": "sa968469",
         "r": 47.0,
         "x": 960.0,
         "y": 720.0,
@@ -1438,7 +1523,8 @@
        },
        {
         "b": true,
-        "k": "sa79547b",
+        "cog": false,
+        "k": "sa5c8744",
         "r": 47.0,
         "x": 863.0,
         "y": 720.0,
@@ -1446,7 +1532,8 @@
        },
        {
         "b": true,
-        "k": "sa50f0e7",
+        "cog": false,
+        "k": "sa280fa3",
         "r": 47.0,
         "x": 768.5,
         "y": 720.0,
@@ -1454,7 +1541,8 @@
        },
        {
         "b": true,
-        "k": "sa33f366",
+        "cog": false,
+        "k": "sa233c37",
         "r": 47.0,
         "x": 671.5,
         "y": 720.0,
@@ -1462,7 +1550,8 @@
        },
        {
         "b": true,
-        "k": "safd1ec0",
+        "cog": false,
+        "k": "sa130d2e",
         "r": 47.0,
         "x": 575.0,
         "y": 720.0,
@@ -1470,7 +1559,8 @@
        },
        {
         "b": true,
-        "k": "sae233d3",
+        "cog": false,
+        "k": "sabdd797",
         "r": 47.0,
         "x": 480.5,
         "y": 720.0,
@@ -1478,7 +1568,8 @@
        },
        {
         "b": true,
-        "k": "sa213fd6",
+        "cog": false,
+        "k": "sa7adc6a",
         "r": 47.0,
         "x": 383.5,
         "y": 720.0,
@@ -1486,7 +1577,8 @@
        },
        {
         "b": true,
-        "k": "sa7363e5",
+        "cog": false,
+        "k": "sa53e451",
         "r": 47.0,
         "x": 289.0,
         "y": 720.0,
@@ -1494,7 +1586,8 @@
        },
        {
         "b": true,
-        "k": "sa8d753f",
+        "cog": false,
+        "k": "sa79b171",
         "r": 47.0,
         "x": 192.0,
         "y": 720.0,
@@ -1502,11 +1595,112 @@
        },
        {
         "b": true,
-        "k": "sac68693",
+        "cog": false,
+        "k": "sacd6ae6",
         "r": 47.0,
         "x": 95.5,
         "y": 720.0,
         "n": "Belt12"
+       },
+       {
+        "art": [
+         [
+          -18.0,
+          -3.0,
+          36.0,
+          9.0,
+          "body"
+         ],
+         [
+          -15.0,
+          -6.0,
+          30.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sab26807",
+        "r": 18.0,
+        "x": 114.0,
+        "y": 146.0,
+        "n": "BumpA"
+       },
+       {
+        "art": [
+         [
+          -18.0,
+          -3.0,
+          36.0,
+          9.0,
+          "body"
+         ],
+         [
+          -15.0,
+          -6.0,
+          30.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa7997f6",
+        "r": 18.0,
+        "x": 498.0,
+        "y": 146.0,
+        "n": "BumpB"
+       },
+       {
+        "art": [
+         [
+          -18.0,
+          -3.0,
+          36.0,
+          9.0,
+          "body"
+         ],
+         [
+          -15.0,
+          -6.0,
+          30.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa87035b",
+        "r": 18.0,
+        "x": 750.0,
+        "y": 242.0,
+        "n": "BumpD"
+       },
+       {
+        "art": [
+         [
+          -18.0,
+          -3.0,
+          36.0,
+          9.0,
+          "body"
+         ],
+         [
+          -15.0,
+          -6.0,
+          30.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sac35cdf",
+        "r": 18.0,
+        "x": 1014.0,
+        "y": 146.0,
+        "n": "BumpC"
        }
       ]
      },
@@ -1545,13 +1739,13 @@
     ],
     "labels": [
      {
-      "x": 96.0,
-      "y": 98.0,
+      "x": 114.0,
+      "y": 104.0,
       "t": "R2 BumpA"
      },
      {
-      "x": 996.0,
-      "y": 98.0,
+      "x": 1014.0,
+      "y": 104.0,
       "t": "R4 BumpC"
      }
     ]
@@ -1581,7 +1775,7 @@
     "Decision: UNKNOWN (phone check §E1): do the belt saws wrap; ours a conveyor (wrap_x 48 → 1200, under the walls)",
     "Decision: Ours: right wall full height (the reference's right edge above the door ledge is not measured)",
     "Decision: UNKNOWN (phone check §E5): do the bumps kill; ours are plain switches (never kill)",
-    "Decision: Switch look (VTC, cross-stage): the bumps share the button look of the 014·3 floor buttons and 014·4 wall buttons (D4, owner-approved 2026-12-17: one switch art for both levels). Owner playtest 2026-12-17 ('the touch point looks ugly', then 'like the picture, no black lump'): that look is now moving_block nub (SunsetMint.draw_nub: a rounded 36 × 12 piece of the terrain material, mint top with pixel-cut corners, dark-teal edge line, teal body; drawn behind the branch, so the 8 pt press leaves only its mint top and 1 pt of edge out); the first drafts used the stone look, then terrain-linked humps",
+    "Decision: [since 2026-12-23 every switch has the look of the nub of 021·5: one narrower dark row, no mint cap (SunsetMint.draw_switch); size unchanged. Before that:] Switch look (VTC, cross-stage): the bumps share the button look of the 014·3 floor buttons and 014·4 wall buttons (D4, owner-approved 2026-12-17: one switch art for both levels). Owner playtest 2026-12-17 ('the touch point looks ugly', then 'like the picture, no black lump'): that look is now moving_block nub (SunsetMint.draw_nub: a rounded 36 × 12 piece of the terrain material, mint top with pixel-cut corners, dark-teal edge line, teal body; drawn behind the branch, so the 8 pt press leaves only its mint top and 1 pt of edge out); the first drafts used the stone look, then terrain-linked humps",
     "Decision: Bumps are soft (not solid): the reference bump (17 pt) sits under a 49 pt branch gap that a 40 pt Nib could not stand in on top of it; walking onto it flattens it (switch)",
     "Decision: Belt conveyor wrap_x 48 → 1200 (under the slit); the saws come out of the left wall's face, no rise",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l015.py: edit the spec (or its \"views\"), never this card."
@@ -1818,7 +2012,8 @@
       "saws": [
        {
         "b": false,
-        "k": "sa441d5f",
+        "cog": false,
+        "k": "sa0c3e22",
         "r": 18.0,
         "x": 869.0,
         "y": 318.0,
@@ -1826,7 +2021,8 @@
        },
        {
         "b": false,
-        "k": "saab34ab",
+        "cog": false,
+        "k": "sac2f255",
         "r": 20.0,
         "x": 1079.5,
         "y": 220.0,
@@ -1858,7 +2054,8 @@
       "saws": [
        {
         "b": false,
-        "k": "sa1625e0",
+        "cog": false,
+        "k": "saf35b47",
         "r": 150.0,
         "x": 902.0,
         "y": -8.0,

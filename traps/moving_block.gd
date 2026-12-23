@@ -182,6 +182,7 @@ func _build() -> void:
 	_vis.bleed_bottom = 0.0
 	_vis.stone = stone
 	_vis.nub = nub
+	_vis.switch = nub and not solid
 	_vis.nub_base = nub_base
 	if cannon != 0:
 		_vis.look = BlockVisual.Look.CANNON

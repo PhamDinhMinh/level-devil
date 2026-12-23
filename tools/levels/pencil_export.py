@@ -420,12 +420,17 @@ R21_FLIP = (
     "r.children=[c[0],{type:'frame',name:'Room (shown upside down)',x:0,y:H,width:1600,height:H,layout:'none',flipY:true,children:c.slice(1,o)}].concat(c.slice(o));"
     "return r;};})();")
 
+# Level 001-015 keep the plain R2.1 renderer; only their switches (saw entries with "art", since 2026-12-23) need this much.
+R21_ART = (
+    "(function(){var S=R21.saw,C=R21.C,DX=R21.DX;R21.saw=function(A,s){if(!s.art){S(A,s);return;}"
+    "s.art.forEach(function(a){A.push(R21.rect(s.k+' (art)',s.x+DX+a[0],s.y+a[1],a[2],a[3],C[a[4]]));});};})();")
+
 
 def snippet(level, sps):
     body = json.dumps(sps, separators=(",", ":"), ensure_ascii=False)
     named = "".join("R21.C['%s']='%s';" % (c, c) for c in sorted(set(re.findall(r'"(#[0-9A-F]{6})"\]', body))))   # the flag of a Checkpoint
     return ("eval(Get(\"%s\").content);%svar SPS=%s;var DEST=typeof DEST_ID!==\"undefined\"?DEST_ID:\"__DEST__\";"
-            "SPS.forEach(function(sp){Print(sp.id,R21.card(DEST,sp));});\n" % (R21_NODE, (R21_EXT if level > 15 else "")
+            "SPS.forEach(function(sp){Print(sp.id,R21.card(DEST,sp));});\n" % (R21_NODE, (R21_EXT if level > 15 else R21_ART if '"art":' in body else "")
                                                                    + (R21_FLIP if any(sp.get("flipped") for sp in sps) else "") + named, body))
 
 

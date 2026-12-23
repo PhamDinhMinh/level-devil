@@ -49,10 +49,10 @@ def rise(t=0.08, wait=0.0):
 
 
 def button(name, x, floor, **kw):
-    """A floor button as in Level 014–019 (owner, 2026-12-21): 32 × 12, half of it stays out when pressed. x = its middle."""
+    """A floor button of the one switch size (24 × 12, look of 021·5; owner, 2026-12-23), half of it stays out when pressed. x = its middle."""
     p = {"solid": False, "crush": False, "nub": True, "nub_base": v(0, 1)}
     p.update(kw)
-    return block(name, r(x - 16, floor - 12, 32, 12), **p)
+    return block(name, r(x - 12, floor - 12, 24, 12), **p)
 
 
 def follow(src, delay=0.0, signal=None, count=1):
@@ -144,7 +144,7 @@ STAGE1 = {
     "decisions": [
         "UNKNOWN: whether the burst can be jumped → it cannot: 83 pt between the bullets is less than a landing needs; the platform "
         "or a place far behind it is the way",
-        "Button look (owner, 2026-12-21: 'look at the switches of the earlier levels and do the same'): 32 × 12 and half sunk when pressed, as in "
+        "Button look (owner, 2026-12-21: 'look at the switches of the earlier levels and do the same'): 32 × 12 (24 × 12 and without the mint cap since 2026-12-23, as the nub of 021·5) and half sunk when pressed, as in "
         "014–019; the reference's are 18 high. The zones that press it are unchanged",
         "UNKNOWN: whether the button reacts to a jump over it → it does: its zone is 40 pt tall",
         "UNKNOWN: whether the wall crushes → no, it only blocks",

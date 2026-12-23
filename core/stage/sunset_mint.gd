@@ -149,9 +149,30 @@ static func draw_mover(ci: Object, r: Rect2) -> void:
 	ci.draw_rect(Rect2(r.end.x - 15, y, 6, 6), SURFACE)
 
 
+## THE switch of the game (owner, 2026-12-23: the small nub under the ceiling of 021·5, the same on a floor, a ceiling and a wall, every level):
+## a plain piece of its terrain, BODY, with one narrower 3 pt EDGE row on the side away from its terrain. No mint cap. `base` is the side that
+## touches the terrain: (0, 1) on a floor, (0, −1) under a ceiling, (−1, 0) on a left-hand face, (1, 0) on a right-hand face. Pressed = it sinks
+## into its terrain (drawn behind it). Rects only (DrawRecorder-safe); no collision here.
+static func draw_switch(ci: Object, r: Rect2, base := Vector2i(0, 1)) -> void:
+	var body := r
+	var cap := r
+	if base.x != 0:
+		body.size.x -= 3.0
+		cap = Rect2(r.end.x - 3.0 if base.x < 0 else r.position.x, r.position.y + 3.0, 3.0, r.size.y - 6.0)
+		if base.x > 0:
+			body.position.x += 3.0
+	else:
+		body.size.y -= 3.0
+		cap = Rect2(r.position.x + 3.0, r.position.y if base.y > 0 else r.end.y - 3.0, r.size.x - 6.0, 3.0)
+		if base.y > 0:
+			body.position.y += 3.0
+	ci.draw_rect(body, BODY)
+	ci.draw_rect(cap, EDGE)
+
+
 ## Batch 03 (owner playtest 2026-12-17: "the touch-point icon looks ugly", then "no black lump: like the picture"):
-## the ONE look of every small nub that sticks out of the terrain: the L014 buttons, the L015 switch bumps and the
-## L012 turn stubs (MovingBlock.nub → BlockVisual.nub). It is a tiny piece of the terrain block it belongs to, in
+## the look of the small solid nubs that stick out of the terrain: the L012 turn stubs (MovingBlock.nub and solid). Until 2026-12-23 the
+## switches had it too; they are drawn by draw_switch now. It is a tiny piece of the terrain block it belongs to, in
 ## the terrain's own material: teal BODY, a 3 pt mint SURFACE top with the 3 pt dark-teal EDGE line under it when
 ## its top is open, a 3 pt EDGE underside when its bottom is open, and 3 pt pixel-cut corners on the side away
 ## from its base, so it reads as a rounded little ledge / hump of that terrain. `base` is the side that touches

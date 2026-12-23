@@ -41,9 +41,9 @@ def auto(period, rises, **kw):
     return trap("Rule", "control_rule", p)
 
 
-def nub(name, x, y, up, w=32, h=12, zone=None, press=None, **kw):
+def nub(name, x, y, up, w=24, h=12, zone=None, press=None, **kw):
     """A button (x = its middle, y = the terrain it sits on): up = +1 on a floor, −1 under a ceiling. Never blocks Nib.
-    The size of the buttons of Level 014–019 (owner, 2026-12-21): 32 × 12, half of it stays out when pressed."""
+    The one switch size (24 × 12, look of 021·5; owner, 2026-12-23), half of it stays out when pressed."""
     rect = r(x - w / 2, y - h if up > 0 else y, w, h)
     p = {"solid": False, "crush": False, "nub": True, "nub_base": v(0, up)}
     if zone:
@@ -137,7 +137,7 @@ STAGE1 = {
     "why": "In the reference every column asks for the same thing and the closed floor is safe; ours changes the third column and lets the "
            "closed floor hold only once.",
     "decisions": [
-        "Button look (owner, 2026-12-21: 'look at the switches of the earlier levels and do the same'): 32 × 12 and half sunk when pressed, as in "
+        "Button look (owner, 2026-12-21: 'look at the switches of the earlier levels and do the same'): 32 × 12 (24 × 12 and without the mint cap since 2026-12-23, as the nub of 021·5) and half sunk when pressed, as in "
         "014–019; the reference's are 18 high. The zones that press it are unchanged",
         "The bounce uses the reference's own gravity (2350) as a rule of this level: with it height, air time and the 1.00 s period all match; "
         "the World's P-S2 value (2596) is untouched everywhere else",

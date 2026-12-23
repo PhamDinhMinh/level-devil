@@ -32,6 +32,7 @@ const CRACK_B := [Vector2(16, 3), Vector2(19, 8), Vector2(15, 13)]
 ## from where the piece is now, so a button that jumps walls turns with it).
 @export var nub := false
 @export var nub_base := Vector2.ZERO
+@export var switch := false         ## a nub Nib presses (not solid): the one switch look, SunsetMint.draw_switch.
 ## Batch 05: other looks in the terrain colours, never linked to the terrain (they are seen for what they are).
 ##   LINE     a dashed one-way line (SunsetMint.draw_oneway), for a line that can act (HiddenPlatform.line_look)
 ##   CANNON   the block on a small foot with a muzzle of reference L23, facing `facing` (scenery: MovingBlock.cannon)
@@ -187,7 +188,10 @@ func _draw() -> void:
 ## Draws the block on `ci` (this node, or a DrawRecorder in the headless visual tests).
 func paint(ci: Object) -> void:
 	if nub:
-		SunsetMint.draw_nub(ci, rect, base_side())
+		if switch:
+			SunsetMint.draw_switch(ci, rect, base_side())
+		else:
+			SunsetMint.draw_nub(ci, rect, base_side())
 		return
 	if look == Look.LINE:
 		SunsetMint.draw_oneway(ci, Rect2(rect.position, Vector2(rect.size.x, 6)))

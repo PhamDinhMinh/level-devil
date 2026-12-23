@@ -84,7 +84,7 @@ trap_id = &"l023_s01_cannon"
 
 [node name="Button" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(536, 468, 32, 12)
+block_rect = Rect2(540, 468, 24, 12)
 stone = false
 behind_terrain = true
 solid = false

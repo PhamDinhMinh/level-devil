@@ -175,7 +175,10 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 				saws.append(_art(r.get_center(), r.size.x / 2.0, rec.ops, key, bv.z_index <= 0))
 			elif bv.nub:
 				var nr := DrawRecorder.new()
-				SunsetMint.draw_nub(nr, Rect2(-r.size / 2.0, r.size), bv.base_side())
+				if bv.switch:
+					SunsetMint.draw_switch(nr, Rect2(-r.size / 2.0, r.size), bv.base_side())
+				else:
+					SunsetMint.draw_nub(nr, Rect2(-r.size / 2.0, r.size), bv.base_side())
 				saws.append(_art(r.get_center(), r.size.x / 2.0, nr.ops, key, bv.z_index <= 0))
 			elif bv.stone:
 				blocks.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "n": key, "k": key})

@@ -71,7 +71,7 @@ trap_id = &"l022_s04_wave"
 
 [node name="Button1" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(921, 516, 32, 12)
+block_rect = Rect2(925, 516, 24, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -103,7 +103,7 @@ trap_id = &"l022_s04_slow"
 
 [node name="Button2" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(873, 516, 32, 12)
+block_rect = Rect2(877, 516, 24, 12)
 stone = false
 behind_terrain = true
 solid = false

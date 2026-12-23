@@ -336,7 +336,7 @@ STAGE5 = {
     "spawn": v(121, S5_G), "kill_y": KILL_Y, "props": props(S5_G, kill_top_y=0.0),
     "solids": [r(0, 0, 96, 720), r(96, S5_G, 240, 192), r(1104, 144, 192, 576), r(1200, 0, 96, 144)],
     "nodes": [
-        block("Button", r(84, 440, 12, 32), solid=False, nub=True, nub_base=v(-1, 0), hold_in_turn=True, hold_triggers=[r(96, 424, 40, 44)],
+        block("Button", r(84, 444, 12, 24), solid=False, nub=True, nub_base=v(-1, 0), hold_in_turn=True, hold_triggers=[r(96, 424, 40, 44)],
               steps=[{"wait": 2.24, "to": v(12, 0), "time": 0.07}, {"hold": 0, "to": v(6, 0), "time": 0.05}], **follow("P8")),
         pillar(8, 384), pillar(7, 480), pillar(6, 576),
         pillar(5, 672, [{"hold": 0, "to": v(0, -48), "speed": V}, {"wait": 0.19, "to": v(0, 0), "speed": V}], hold_triggers=[r(588, 300, 60, 100)], hold_require="jump"),

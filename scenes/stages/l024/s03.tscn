@@ -94,7 +94,7 @@ trap_id = &"l024_s03_rule"
 
 [node name="Button1" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(1112, 516, 32, 12)
+block_rect = Rect2(1116, 516, 24, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -116,7 +116,7 @@ trap_id = &"l024_s03_button1"
 
 [node name="Button2" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(968, 516, 32, 12)
+block_rect = Rect2(972, 516, 24, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -138,7 +138,7 @@ trap_id = &"l024_s03_button2"
 
 [node name="Button3" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(824, 516, 32, 12)
+block_rect = Rect2(828, 516, 24, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -160,7 +160,7 @@ trap_id = &"l024_s03_button3"
 
 [node name="Button4" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(680, 516, 32, 12)
+block_rect = Rect2(684, 516, 24, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -205,7 +205,7 @@ trap_id = &"l024_s03_pressed4"
 
 [node name="Button5" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(536, 516, 32, 12)
+block_rect = Rect2(540, 516, 24, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -227,7 +227,7 @@ trap_id = &"l024_s03_button5"
 
 [node name="Button6" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(392, 516, 32, 12)
+block_rect = Rect2(396, 516, 24, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -245,7 +245,7 @@ trap_id = &"l024_s03_button6"
 
 [node name="Button7" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(248, 516, 32, 12)
+block_rect = Rect2(252, 516, 24, 12)
 stone = false
 behind_terrain = true
 solid = false
@@ -299,7 +299,7 @@ trap_id = &"l024_s03_spiker"
 
 [node name="ButtonN" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(776, 516, 32, 12)
+block_rect = Rect2(780, 516, 24, 12)
 stone = false
 behind_terrain = true
 solid = false

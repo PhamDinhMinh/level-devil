@@ -64,7 +64,7 @@ mechanic = &"ball_ring"
 tags = PackedStringArray("timing", "reading", "drop", "switch", "vertical")
 par_time_s = 14
 expected_deaths = Vector2i(6, 20)
-solution = PackedStringArray("wait 98", "to 238", "dir 0", "wait 12", "to 604", "dir 0", "wait 10", "to 1180", "dir l", "wait 12", "grounded", "to 870", "dir 0", "wait 44", "to 830", "jump 2", "grounded", "to 646", "jump 2", "grounded", "to 436", "dir 0", "wait 20", "dir l", "clear 300")
+solution = PackedStringArray("wait 98", "to 238", "dir 0", "wait 12", "to 604", "dir 0", "wait 10", "to 1180", "dir l", "wait 12", "grounded", "to 876", "dir 0", "wait 44", "to 822", "jump 2", "grounded", "to 646", "jump 2", "grounded", "to 436", "dir 0", "wait 20", "dir l", "clear 300")
 naive_dies = false
 
 [sub_resource type="Resource" id="Stage_5"]

@@ -265,9 +265,9 @@ func test_bump_run_scale_slows_only_after_the_bump_and_until_the_landing() -> vo
 	await _free(s)
 
 
-## Owner, 2026-12-21: the switches from Level 022 on look like those of the earlier levels (014·3): 32 along their terrain and 12 out, on a floor,
-## a ceiling and a wall alike (owner, 2026-12-22: no two sizes in one level); a pressed one that stays keeps half of itself out.
-func test_buttons_have_the_size_of_the_earlier_levels() -> void:
+## Owner, 2026-12-23: every switch is the nub of 021·5; from Level 022 on 24 along its terrain and 12 out, on a floor, a ceiling and a wall
+## alike; a pressed one that stays keeps half of itself out.
+func test_switches_have_one_size() -> void:
 	var seen := 0
 	var named := RegEx.create_from_string("(?i)^(button|btn|switch)\\d*$")
 	for lv in range(22, WorldRegistry.total_levels() + 1):
@@ -287,7 +287,7 @@ func test_buttons_have_the_size_of_the_earlier_levels() -> void:
 				seen += 1
 				check(not b.solid and not b.crush and not b.stone, tag + " never blocks or crushes")
 				var wall := b.nub_base.x != 0.0
-				check(b.block_rect.size == (Vector2(12, 32) if wall else Vector2(32, 12)), tag + " is 32 along its terrain, 12 out", b.block_rect.size)
+				check(b.block_rect.size == (Vector2(12, 24) if wall else Vector2(24, 12)), tag + " is 24 along its terrain, 12 out", b.block_rect.size)
 				for st: Dictionary in b.steps + b.switch_steps:
 					if not st.get("hide", false) and not st.get("snap", false) and absf((st.to as Vector2).x if wall else (st.to as Vector2).y) > 0.0:
 						check(absf((st.to as Vector2).x if wall else (st.to as Vector2).y) in [6.0, 12.0, 14.0], tag + " sinks half or all", st.to)
@@ -297,7 +297,7 @@ func test_buttons_have_the_size_of_the_earlier_levels() -> void:
 
 ## The drawn button: a wall one has a full 3 pt underside whatever its height, and nothing is drawn outside its box or twice.
 func test_wall_button_is_drawn_whole() -> void:
-	for h: float in [24.0, 32.0]:
+	for h: float in [18.0, 24.0]:
 		for side: int in [-1, 1]:
 			var rec := DrawRecorder.new()
 			var box := Rect2(0, 0, 12, h)
@@ -312,3 +312,33 @@ func test_wall_button_is_drawn_whole() -> void:
 			var under: Array = rec.ops[-1]
 			near((under[0] as Rect2).size.y, 3.0, 0.001, "underside 3 pt")
 			check(under[1] == SunsetMint.EDGE, "underside in the edge colour")
+
+
+## Owner, 2026-12-23: one look for every switch of the game, frozen levels included: plain terrain, one narrower dark row away from it, no mint cap.
+func test_every_switch_has_the_one_look() -> void:
+	var seen := 0
+	for lv in range(1, WorldRegistry.total_levels() + 1):
+		var def := WorldRegistry.level_def(lv)
+		if def == null:
+			continue
+		for i in def.stages.size():
+			var s: Stage = (load(def.stages[i].scene) as PackedScene).instantiate()
+			world.add_child(s)
+			for n in s.get_children():
+				var b := n as MovingBlock
+				if b == null or not b.nub or b.solid:
+					continue
+				seen += 1
+				var tag := "%03d·%d %s" % [lv, i + 1, b.name]
+				var vis := b.find_children("*", "BlockVisual", true, false)[0] as BlockVisual
+				var rec := DrawRecorder.new()
+				vis.paint(rec)
+				eq(rec.ops.size(), 2, tag + ": body and one dark row")
+				check(rec.ops.all(func(op: Array) -> bool: return op[1] != SunsetMint.SURFACE), tag + ": no mint cap")
+				check(rec.ops.all(func(op: Array) -> bool: return vis.rect.encloses(op[0])), tag + ": inside its box")
+				var side := Vector2(vis.base_side())
+				var body: Rect2 = rec.ops[0][0]
+				var dark: Rect2 = rec.ops[1][0]
+				check((body.get_center() - dark.get_center()).normalized().is_equal_approx(side), tag + ": the dark row is away from its terrain", side)
+			s.free()
+	check(seen >= 60, "switches looked at", seen)

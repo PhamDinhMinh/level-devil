@@ -22,7 +22,7 @@ solids = Array[Rect2]([Rect2(0, 0, 96, 720), Rect2(96, 528, 240, 192), Rect2(110
 
 [node name="Button" type="Node2D" parent="."]
 script = ExtResource("3")
-block_rect = Rect2(84, 440, 12, 32)
+block_rect = Rect2(84, 444, 12, 24)
 stone = false
 behind_terrain = true
 crush = false

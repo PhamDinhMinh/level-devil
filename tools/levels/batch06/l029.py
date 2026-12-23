@@ -294,7 +294,7 @@ S4_F = [144.0, 240.0, 336.0, 432.0, 576.0]
 WALL_L, WALL_R = 48.0, 1248.0
 H_RIGHT, H_LEFT, H_END = 912, 336, 1200       # the left edges of the holes (48 wide)
 SAW_R = 50.0
-NUB_L, NUB_H, OUT = 32, 12, 6                 # the one button size (014·3, 028)
+NUB_L, NUB_H, OUT = 24, 12, 6                 # the one switch size (021·5; owner, 2026-12-23)
 
 
 def wheel(name, floor, way, speed, **kw):
@@ -333,7 +333,7 @@ STAGE4 = {
         trap("FakeHole", "hidden_platform", {"platform_rect": r(H_LEFT, 432, 48, 48), "reveal": 0, "blink_count": 0}),
         block("Trapdoor", r(H_END, 432, 48, 48), steps=[{"to": v(48, 0), "speed": 300.0}], **follow("Button", 0.0, "step_started", 2)),
         drop("Drop1", H_RIGHT, 144), drop("Drop2", H_LEFT, 240), drop("Drop3", H_RIGHT, 336),
-        block("Button", r(1248, 392, NUB_H, NUB_L), solid=False, nub=True, nub_base=v(1, 0), start_hidden=True, hold_in_turn=True,
+        block("Button", r(1248, 396, NUB_H, NUB_L), solid=False, nub=True, nub_base=v(1, 0), start_hidden=True, hold_in_turn=True,
               hold_triggers=[r(1220, 384, 28, 48)],
               steps=[{"to": v(-NUB_H, 0), "time": 0.04}, {"hold": 0, "to": v(OUT - NUB_H, 0), "time": 0.05}], **follow("Drop3", 0.70)),
         teeth("Pause", 608, 240, 1, trigger_rect=left_of(740, 192, 48), up_time=0.75),

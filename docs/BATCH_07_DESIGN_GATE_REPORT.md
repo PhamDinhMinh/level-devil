@@ -89,3 +89,11 @@ Only two small engine options were needed; the wearing pillars and the ferry are
 
 Specs in `tools/levels/batch07/`, engine parts with their own tests, bot routes, probes for every take-off (floor of 6 frames) and for ways round a trap, full regression, then the QA app on
 the OPPO and the owner's hand play. The cards go in `design/level-devil-030-060.pen`.
+
+## Switches after the owner's play of 031·4 (2026-12-23)
+
+The owner found the switches of 031·4 ugly and pointed at the ceiling nub of 021·5. Every switch of the game has that look now, on floors, ceilings and walls (82 switches; Level 001–021
+keep size, place and gameplay, only the drawing changed); from Level 022 on they are 24 × 12 (wall 12 × 24), with the touch zones as approved.
+
+031·4 also changed in play: button 1 stands 24 pt from the end of its island instead of 8, and its zone is 66 pt high instead of 106 (just more than a jump: 24 tries to jump over it, none
+did). Farther in (28 to 36 pt) the falling balls missed whoever walked straight on; at 24 pt standing still under the wheel kills in 47 of 48 tries, as before; button 2 goes down when Nib touches it. Way out after each press: tried at 30 moments of the wheels' turn, 30 of 30 for both.

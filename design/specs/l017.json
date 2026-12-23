@@ -92,16 +92,7 @@
      }
     ],
     "spikes": [],
-    "blocks": [
-     {
-      "h": 12.0,
-      "k": "bl79fd65",
-      "n": "Btn1",
-      "w": 24.0,
-      "x": 205.0,
-      "y": 516.0
-     }
-    ],
+    "blocks": [],
     "embers": [],
     "doors": [
      {
@@ -126,6 +117,31 @@
       "x": 222.0,
       "y": 188.0,
       "n": "Follower"
+     },
+     {
+      "art": [
+       [
+        -12.0,
+        -3.0,
+        24.0,
+        9.0,
+        "body"
+       ],
+       [
+        -9.0,
+        -6.0,
+        18.0,
+        3.0,
+        "edge"
+       ]
+      ],
+      "b": true,
+      "cog": false,
+      "k": "sac957d5",
+      "r": 12.0,
+      "x": 217.0,
+      "y": 522.0,
+      "n": "Btn1"
      }
     ],
     "oneways": []
@@ -146,8 +162,8 @@
      "name": "Triggered view",
      "cap": "2 · 7.43 s (frame 446): fired R2 Bar, R2 Btn2, R2 Btn1, R3 Exit, A1 Second",
      "rm": [
-      "bl79fd65",
       "dob7d330",
+      "sac957d5",
       "sad509aa",
       "tef2125d"
      ],
@@ -220,8 +236,8 @@
      "name": "Late view",
      "cap": "3 · 9.87 s (frame 592): fired R1 Follower",
      "rm": [
-      "bl79fd65",
       "dob7d330",
+      "sac957d5",
       "sad509aa",
       "tef2125d"
      ],

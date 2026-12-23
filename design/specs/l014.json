@@ -448,7 +448,8 @@
       "saws": [
        {
         "b": false,
-        "k": "sa63e17a",
+        "cog": false,
+        "k": "sa187903",
         "r": 22.0,
         "x": 264.0,
         "y": 128.0,
@@ -456,7 +457,8 @@
        },
        {
         "b": false,
-        "k": "sa208ec6",
+        "cog": false,
+        "k": "sa8a21b8",
         "r": 22.0,
         "x": 312.0,
         "y": 128.0,
@@ -464,7 +466,8 @@
        },
        {
         "b": false,
-        "k": "sa4a590b",
+        "cog": false,
+        "k": "sa208177",
         "r": 22.0,
         "x": 360.0,
         "y": 128.0,
@@ -548,7 +551,8 @@
       "saws": [
        {
         "b": false,
-        "k": "sab0ca41",
+        "cog": false,
+        "k": "sa6104fa",
         "r": 22.0,
         "x": 264.0,
         "y": 170.0,
@@ -556,7 +560,8 @@
        },
        {
         "b": false,
-        "k": "sab48b56",
+        "cog": false,
+        "k": "sa539f0a",
         "r": 22.0,
         "x": 312.0,
         "y": 170.0,
@@ -564,7 +569,8 @@
        },
        {
         "b": false,
-        "k": "sae0e5ad",
+        "cog": false,
+        "k": "sa9612fe",
         "r": 22.0,
         "x": 360.0,
         "y": 170.0,
@@ -825,40 +831,7 @@
      }
     ],
     "spikes": [],
-    "blocks": [
-     {
-      "h": 12.0,
-      "k": "blc8c27a",
-      "n": "Btn1",
-      "w": 32.0,
-      "x": 632.0,
-      "y": 228.0
-     },
-     {
-      "h": 12.0,
-      "k": "bl066301",
-      "n": "Btn2",
-      "w": 32.0,
-      "x": 632.0,
-      "y": 372.0
-     },
-     {
-      "h": 12.0,
-      "k": "blcf6b24",
-      "n": "Btn3",
-      "w": 32.0,
-      "x": 1208.0,
-      "y": 372.0
-     },
-     {
-      "h": 12.0,
-      "k": "bl2a8513",
-      "n": "Btn4",
-      "w": 32.0,
-      "x": 624.0,
-      "y": 516.0
-     }
-    ],
+    "blocks": [],
     "embers": [],
     "doors": [
      {
@@ -873,7 +846,108 @@
     "springs": [],
     "tiles": [],
     "domes": [],
-    "saws": [],
+    "saws": [
+     {
+      "art": [
+       [
+        -16.0,
+        -3.0,
+        32.0,
+        9.0,
+        "body"
+       ],
+       [
+        -13.0,
+        -6.0,
+        26.0,
+        3.0,
+        "edge"
+       ]
+      ],
+      "b": true,
+      "cog": false,
+      "k": "sa0b97e7",
+      "r": 16.0,
+      "x": 648.0,
+      "y": 234.0,
+      "n": "Btn1"
+     },
+     {
+      "art": [
+       [
+        -16.0,
+        -3.0,
+        32.0,
+        9.0,
+        "body"
+       ],
+       [
+        -13.0,
+        -6.0,
+        26.0,
+        3.0,
+        "edge"
+       ]
+      ],
+      "b": true,
+      "cog": false,
+      "k": "sac18eb1",
+      "r": 16.0,
+      "x": 648.0,
+      "y": 378.0,
+      "n": "Btn2"
+     },
+     {
+      "art": [
+       [
+        -16.0,
+        -3.0,
+        32.0,
+        9.0,
+        "body"
+       ],
+       [
+        -13.0,
+        -6.0,
+        26.0,
+        3.0,
+        "edge"
+       ]
+      ],
+      "b": true,
+      "cog": false,
+      "k": "sab61331",
+      "r": 16.0,
+      "x": 1224.0,
+      "y": 378.0,
+      "n": "Btn3"
+     },
+     {
+      "art": [
+       [
+        -16.0,
+        -3.0,
+        32.0,
+        9.0,
+        "body"
+       ],
+       [
+        -13.0,
+        -6.0,
+        26.0,
+        3.0,
+        "edge"
+       ]
+      ],
+      "b": true,
+      "cog": false,
+      "k": "sa0d26bd",
+      "r": 16.0,
+      "x": 640.0,
+      "y": 522.0,
+      "n": "Btn4"
+     }
+    ],
     "oneways": []
    },
    "states": [
@@ -892,8 +966,8 @@
      "name": "Triggered view",
      "cap": "2 · 14.67 s (frame 880): fired R2 Slow1, R2 Btn1, R3 Saw1, R4 Hole1, R5 Fast, R5 Btn2, R5/R6 Spikes2",
      "rm": [
-      "bl066301",
-      "blc8c27a",
+      "sa0b97e7",
+      "sac18eb1",
       "te6b1bc6"
      ],
      "add": {
@@ -907,32 +981,65 @@
         "nm": "Spikes2"
        }
       ],
-      "blocks": [
-       {
-        "h": 12.0,
-        "k": "bl6981e2",
-        "n": "Btn1",
-        "w": 32.0,
-        "x": 632.0,
-        "y": 234.0
-       },
-       {
-        "h": 12.0,
-        "k": "bl9bd43e",
-        "n": "Btn2",
-        "w": 32.0,
-        "x": 632.0,
-        "y": 378.0
-       }
-      ],
       "saws": [
        {
         "b": false,
-        "k": "sadd0400",
+        "cog": false,
+        "k": "sa154e64",
         "r": 36.0,
         "x": 84.0,
         "y": 204.0,
         "n": "Saw1"
+       },
+       {
+        "art": [
+         [
+          -16.0,
+          -3.0,
+          32.0,
+          9.0,
+          "body"
+         ],
+         [
+          -13.0,
+          -6.0,
+          26.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sab62076",
+        "r": 16.0,
+        "x": 648.0,
+        "y": 240.0,
+        "n": "Btn1"
+       },
+       {
+        "art": [
+         [
+          -16.0,
+          -3.0,
+          32.0,
+          9.0,
+          "body"
+         ],
+         [
+          -13.0,
+          -6.0,
+          26.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa35c1c0",
+        "r": 16.0,
+        "x": 648.0,
+        "y": 384.0,
+        "n": "Btn2"
        }
       ]
      },
@@ -946,10 +1053,10 @@
      "name": "Late view",
      "cap": "3 · 19.67 s (frame 1180): fired A1 Strip2, R6 Btn3, R6 Hole2, R6/R7 Saw2, R7 Slow2, R7 Btn4",
      "rm": [
-      "bl066301",
-      "bl2a8513",
-      "blc8c27a",
-      "blcf6b24",
+      "sa0b97e7",
+      "sa0d26bd",
+      "sab61331",
+      "sac18eb1",
       "te0857b6",
       "te6b1bc6"
      ],
@@ -964,44 +1071,11 @@
         "nm": "Strip2"
        }
       ],
-      "blocks": [
-       {
-        "h": 12.0,
-        "k": "bl6981e2",
-        "n": "Btn1",
-        "w": 32.0,
-        "x": 632.0,
-        "y": 234.0
-       },
-       {
-        "h": 12.0,
-        "k": "bl9bd43e",
-        "n": "Btn2",
-        "w": 32.0,
-        "x": 632.0,
-        "y": 378.0
-       },
-       {
-        "h": 12.0,
-        "k": "bl4f6322",
-        "n": "Btn3",
-        "w": 32.0,
-        "x": 1208.0,
-        "y": 378.0
-       },
-       {
-        "h": 12.0,
-        "k": "blf72788",
-        "n": "Btn4",
-        "w": 32.0,
-        "x": 624.0,
-        "y": 522.0
-       }
-      ],
       "saws": [
        {
         "b": false,
-        "k": "sadd0400",
+        "cog": false,
+        "k": "sa154e64",
         "r": 36.0,
         "x": 84.0,
         "y": 204.0,
@@ -1009,11 +1083,112 @@
        },
        {
         "b": false,
-        "k": "sa9ed098",
+        "cog": false,
+        "k": "sa75702a",
         "r": 44.0,
         "x": 140.0,
         "y": 340.0,
         "n": "Saw2"
+       },
+       {
+        "art": [
+         [
+          -16.0,
+          -3.0,
+          32.0,
+          9.0,
+          "body"
+         ],
+         [
+          -13.0,
+          -6.0,
+          26.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sab62076",
+        "r": 16.0,
+        "x": 648.0,
+        "y": 240.0,
+        "n": "Btn1"
+       },
+       {
+        "art": [
+         [
+          -16.0,
+          -3.0,
+          32.0,
+          9.0,
+          "body"
+         ],
+         [
+          -13.0,
+          -6.0,
+          26.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa35c1c0",
+        "r": 16.0,
+        "x": 648.0,
+        "y": 384.0,
+        "n": "Btn2"
+       },
+       {
+        "art": [
+         [
+          -16.0,
+          -3.0,
+          32.0,
+          9.0,
+          "body"
+         ],
+         [
+          -13.0,
+          -6.0,
+          26.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa8322fe",
+        "r": 16.0,
+        "x": 1224.0,
+        "y": 384.0,
+        "n": "Btn3"
+       },
+       {
+        "art": [
+         [
+          -16.0,
+          -3.0,
+          32.0,
+          9.0,
+          "body"
+         ],
+         [
+          -13.0,
+          -6.0,
+          26.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa837f41",
+        "r": 16.0,
+        "x": 640.0,
+        "y": 528.0,
+        "n": "Btn4"
        }
       ]
      },
@@ -1108,7 +1283,7 @@
     "Wrong (must die, suite 19): rest in corridor 3",
     "Decision: UNKNOWN (phone check §E1): buttons set fixed speeds (89 / 500 / 91) or toggle? Ours set (both fit the recording); the shelf-1 gap kept as terrain: reaching it means passing saw 1",
     "Decision: L14-5 / D6 (phone check 2026-12-17, owner-approved 2026-12-17): saw 2 waits at the hole for the corridor-3 button (41.7 s with no press: nothing came; also no timer before button 3, O1). After the press it leaves the hole +1.00 s, is on the floor +1.71 s and rolls +3.01 s at ≈ 300 pt/s (the old '2.97 s' was the roll). Ours copies it: hold on the button zone, +1.0 s / +1.7 s / +3.0 s (the first draft: 2.2 s, a 0.3 s drop, roll at +2.5 s). Race kept: with the reference times our corridor left the saw ≈ 160 pt (0.5 s) behind Nib at the door (reference ≈ 29 pt, 0.1 s), so the door moves 48 pt right (1176 → 1224, against the right wall as 014·2) and button 4 8 pt left (still under the post): the saw is ≈ 0.1 s behind again (suite 19 'rest in corridor 3' and the solution check it)",
-    "Decision: Button look (owner playtest 2026-12-17, 'the touch point looks ugly', then 'like the picture, no black lump'): the shared nub look (moving_block nub, SunsetMint.draw_nub: a rounded 32 × 12 piece of the terrain material, 3 pt mint top with pixel-cut corners, 3 pt dark-teal edge line, teal body) instead of the first draft's terrain-linked hump; a press sinks it 6 pt behind the floor (only its mint top and edge stay out: the pressed state); not solid; same rects, zones and steps",
+    "Decision: [since 2026-12-23 every switch has the look of the nub of 021·5: one narrower dark row, no mint cap (SunsetMint.draw_switch); size unchanged. Before that:] Button look (owner playtest 2026-12-17, 'the touch point looks ugly', then 'like the picture, no black lump'): the shared nub look (moving_block nub, SunsetMint.draw_nub: a rounded 32 × 12 piece of the terrain material, 3 pt mint top with pixel-cut corners, 3 pt dark-teal edge line, teal body) instead of the first draft's terrain-linked hump; a press sinks it 6 pt behind the floor (only its mint top and edge stay out: the pressed state); not solid; same rects, zones and steps",
     "Decision: Every life starts at the P-S2 walk: the base ControlRule (no change) resets the fired speeds",
     "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l014.py: edit the spec (or its \"views\"), never this card."
    ]
@@ -1173,16 +1348,7 @@
      }
     ],
     "spikes": [],
-    "blocks": [
-     {
-      "h": 24.0,
-      "k": "bl476fb3",
-      "n": "Btn1",
-      "w": 12.0,
-      "x": 1236.0,
-      "y": 232.0
-     }
-    ],
+    "blocks": [],
     "embers": [],
     "doors": [
      {
@@ -1200,11 +1366,37 @@
     "saws": [
      {
       "b": true,
-      "k": "sadd083b",
+      "cog": false,
+      "k": "sa9b88a1",
       "r": 4.5,
       "x": 648.0,
       "y": 648.0,
       "n": "Saw"
+     },
+     {
+      "art": [
+       [
+        -3.0,
+        -12.0,
+        9.0,
+        24.0,
+        "body"
+       ],
+       [
+        -6.0,
+        -9.0,
+        3.0,
+        18.0,
+        "edge"
+       ]
+      ],
+      "b": true,
+      "cog": false,
+      "k": "sa4fe224",
+      "r": 6.0,
+      "x": 1242.0,
+      "y": 244.0,
+      "n": "Btn1"
      }
     ],
     "oneways": []
@@ -1225,8 +1417,8 @@
      "name": "Triggered view",
      "cap": "2 · 4.52 s (frame 271): fired R4 Btn1, R3/R4/R6 Saw, R4 Btn2, A1 WallTeeth, R4 Btn3",
      "rm": [
-      "bl476fb3",
-      "sadd083b"
+      "sa4fe224",
+      "sa9b88a1"
      ],
      "add": {
       "spikes": [
@@ -1239,24 +1431,40 @@
         "nm": "WallTeeth"
        }
       ],
-      "blocks": [
-       {
-        "h": 24.0,
-        "k": "bl6fa915",
-        "n": "Btn3",
-        "w": 12.0,
-        "x": 1236.0,
-        "y": 423.0
-       }
-      ],
       "saws": [
        {
         "b": true,
-        "k": "sa4cc6e0",
+        "cog": false,
+        "k": "sa1aa703",
         "r": 122.0,
         "x": 648.0,
         "y": 648.0,
         "n": "Saw"
+       },
+       {
+        "art": [
+         [
+          -3.0,
+          -12.0,
+          9.0,
+          24.0,
+          "body"
+         ],
+         [
+          -6.0,
+          -9.0,
+          3.0,
+          18.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sad9ea70",
+        "r": 6.0,
+        "x": 1242.0,
+        "y": 435.0,
+        "n": "Btn3"
        }
       ]
      },
@@ -1270,9 +1478,9 @@
      "name": "Late view",
      "cap": "3 · 7.80 s (frame 468): fired R5 Btn4, R6/R7 Door",
      "rm": [
-      "bl476fb3",
       "doa41bd8",
-      "sadd083b"
+      "sa4fe224",
+      "sa9b88a1"
      ],
      "add": {
       "spikes": [
@@ -1388,7 +1596,7 @@
     "Wrong (must die, suite 19): go to button 4's first place",
     "Wrong (must die, suite 19): cross to button 3 at once",
     "Decision: L14-6 (phone check 2026-12-17, 8/8 presses on the spawn block): a jump exists but the ceiling stops it at once (feet ≈ 14 play above the block, head at the ceiling, standing again 2 frames later). D17 (owner-approved 2026-12-17): the ceiling over the room is lowered to 48 pt headroom over the spawn block (ceiling bottom 72, was 48 = 72 pt headroom): our P-S2 jump there is a ≈ 12 pt hop into the ceiling, no advantage. UNKNOWN (§E3): an auto-run (Nib ran on 0.26 s with no button); ours none (the 0.09 s P-S2 stop)",
-    "Decision: Buttons: 12 × 24 non-solid wall bumps (gap 3) with the shared nub look (owner playtest 2026-12-17, 'the touch point looks ugly', then 'like the picture, no black lump': moving_block nub, SunsetMint.draw_nub, a rounded little ledge of the wall's own material, mint top, dark-teal edge line and underside, teal body, pixel-cut outer corners; button 4 turns with it when it jumps walls; the first draft drew a terrain-linked bump); a touch = Nib's body against the wall at the button; each next button's zone only arms when its button shows (armed_by)",
+    "Decision: [since 2026-12-23 every switch has the look of the nub of 021·5: one narrower dark row, no mint cap (SunsetMint.draw_switch); size unchanged. Before that:] Buttons: 12 × 24 non-solid wall bumps (gap 3) with the shared nub look (owner playtest 2026-12-17, 'the touch point looks ugly', then 'like the picture, no black lump': moving_block nub, SunsetMint.draw_nub, a rounded little ledge of the wall's own material, mint top, dark-teal edge line and underside, teal body, pixel-cut outer corners; button 4 turns with it when it jumps walls; the first draft drew a terrain-linked bump); a touch = Nib's body against the wall at the button; each next button's zone only arms when its button shows (armed_by)",
     "Decision: Touch zones (owner playtest 2026-12-17, 'too fast on floor 2, no time to run'): the zones were the 24 pt bumps, tighter than the reference's touch (L13b_c04: button 2 counted with Nib's top 3 cap = 9 pt below the bump, life 1, 96.9 s; button 1 with his bottom 4–7 cap = 11–20 pt above it, lives 2 / 3). Window from touching button 1 to the latest take-off that still touches button 2 (60 fps): ours was 52 f (0.87 s), the reference ≈ 66 f (1.1 s: top 57 → 78 cap at 19 cap/s, ± 1 cap); ours now 68 f with zones 3 pt above and 9 pt below each bump (S4_ZUP / S4_ZDN; the bumps, speeds and heights are unchanged). A1 at button 2: take-off window 9–54 f after arriving (46 f, was 9–42 = 34 f), ≥ the D5 floor 6 f",
     "Decision: Constant fall: phys_max_fall 54 with the P-S2 gravity (54 is reached in 1 frame), also down the walls",
     "Decision: Saw radii as measured (183, 149, 100, 51 = 64, 52, 35, 18 cap); door on the pole top (feet 672, room bottom, main_floor_y 672 as 013·4)",
@@ -1403,6 +1611,26 @@
    "stage": 5,
    "base": {
     "terrain": [
+     {
+      "x": 1248.0,
+      "y": 336.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "P2",
+      "k": "tec7d536"
+     },
+     {
+      "x": -96.0,
+      "y": 144.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "P3",
+      "k": "ted7e2c8"
+     },
      {
       "x": 0.0,
       "y": 0.0,
@@ -1512,26 +1740,6 @@
       "bot": false,
       "n": "B5",
       "k": "te9d58c7"
-     },
-     {
-      "x": 1248.0,
-      "y": 336.0,
-      "w": 144.0,
-      "h": 48.0,
-      "top": true,
-      "bot": false,
-      "n": "P2",
-      "k": "tec7d536"
-     },
-     {
-      "x": -96.0,
-      "y": 144.0,
-      "w": 144.0,
-      "h": 48.0,
-      "top": true,
-      "bot": false,
-      "n": "P3",
-      "k": "ted7e2c8"
      }
     ],
     "spikes": [],
@@ -1585,16 +1793,6 @@
         "k": "tedb1f4d"
        },
        {
-        "x": 192.0,
-        "y": 685.9,
-        "w": 144.0,
-        "h": 48.0,
-        "top": true,
-        "bot": false,
-        "n": "E1",
-        "k": "te32a3af"
-       },
-       {
         "x": 1091.8,
         "y": 336.0,
         "w": 144.0,
@@ -1603,6 +1801,16 @@
         "bot": false,
         "n": "P2",
         "k": "te48b31c"
+       },
+       {
+        "x": 192.0,
+        "y": 685.9,
+        "w": 144.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "E1",
+        "k": "te32a3af"
        }
       ]
      },
@@ -1629,16 +1837,6 @@
      "add": {
       "terrain": [
        {
-        "x": 192.0,
-        "y": -11.8,
-        "w": 144.0,
-        "h": 48.0,
-        "top": true,
-        "bot": false,
-        "n": "E2",
-        "k": "ted94534"
-       },
-       {
         "x": 841.2,
         "y": 144.0,
         "w": 144.0,
@@ -1647,6 +1845,16 @@
         "bot": false,
         "n": "P3",
         "k": "te4c5fe5"
+       },
+       {
+        "x": 192.0,
+        "y": -11.8,
+        "w": 144.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "E2",
+        "k": "ted94534"
        }
       ],
       "spikes": [

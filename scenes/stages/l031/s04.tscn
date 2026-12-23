@@ -63,14 +63,14 @@ trap_id = &"l031_s04_wheelfar"
 
 [node name="Button1" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(824, 564, 32, 12)
+block_rect = Rect2(840, 564, 24, 12)
 stone = false
 behind_terrain = true
 crush = false
 solid = false
 nub = true
 nub_base = Vector2(0, 1)
-trigger_rect = Rect2(816, 470, 40, 106)
+trigger_rect = Rect2(840, 510, 24, 66)
 steps = Array[Dictionary]([{
 "to": Vector2(0, 6),
 "time": 0.05
@@ -79,14 +79,14 @@ trap_id = &"l031_s04_button1"
 
 [node name="Button2" type="Node2D" parent="."]
 script = ExtResource("5")
-block_rect = Rect2(368, 564, 32, 12)
+block_rect = Rect2(372, 564, 24, 12)
 stone = false
 behind_terrain = true
 crush = false
 solid = false
 nub = true
 nub_base = Vector2(0, 1)
-trigger_rect = Rect2(360, 470, 40, 106)
+trigger_rect = Rect2(372, 552, 24, 24)
 steps = Array[Dictionary]([{
 "to": Vector2(0, 6),
 "time": 0.05
