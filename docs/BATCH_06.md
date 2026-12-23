@@ -10,7 +10,7 @@ Rules live in one place and are linked, not repeated: [CLAUDE.md](../CLAUDE.md) 
 [templates/GATE_CHECKLISTS.md](templates/GATE_CHECKLISTS.md).
 
 **Scope now: Level 026, 027 and 028 (G14 approved 2026-12-22) and Level 029 (5 / 5 stages, G14 approved for now 2026-12-22).**
-Level 030 is a third draft (one long stage in five parts, our own design; owner's hand play and G14 open).
+Level 030 is a third draft (one long stage in five parts, our own design; G14 approved for now 2026-12-23, part 2 is to be made harder).
 
 **Depends on Batch 05** (`feat/world-02-batch-05`): its engine parts, the World 02 set-up and the QA tools. Merge order: Batch 04, 05, 06.
 
@@ -800,6 +800,7 @@ Not probed yet: 026, 027, 028, 029
 - 2026-12-22: owner, after the hand play of that draft: too easy, not surprising enough; add stages and false traps. Level 030 now has five stages, the first draft is
   the last of them, made harder.
 - 2026-12-22: owner: join the five stages to one long stage, with a real flag at every join. The second draft is commit `6bff3ac`.
+- 2026-12-23: owner: Level 030 approved for now; part 2 is too easy and will be changed at the office (report §7.3).
 - Design Gate report with the choices to review: [BATCH_06_DESIGN_GATE_REPORT.md](BATCH_06_DESIGN_GATE_REPORT.md).
 
 ## Handoff (hand-written)

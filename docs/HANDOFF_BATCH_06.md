@@ -1,11 +1,18 @@
 # Batch 06 handoff: Level 026–029 (on main), 030 (draft)
 
-## State 2026-12-22 (read this first)
+## State 2026-12-23 (read this first)
+
+- **Level 030: G14 approved for now by the owner. Next: make part 2 (the saw chase) harder; the owner found it too easy.** No change is made yet; ideas in the
+  [report](BATCH_06_DESIGN_GATE_REPORT.md) §7.3. Spec: `S2` / `SOL2` in `tools/levels/batch06/l030.py`. After it: the checks, the owner's hand play, the phone bot run, the cards.
+- Level 030 is not on `main`. For work at the office: branch `feat/world-02-batch-06`. `export_presets.cfg` (git-ignored) and this Mac's `debug.keystore` are needed there
+  to build and install the QA app; carry them over by hand, never commit them.
+
+## State 2026-12-22
 
 - **Merged (2026-12-22, later than the notes below): Batch 04, 05 and 06 are on `main`, on the owner's word** (fast-forward). Before it, on this branch:
   full regression 634 pass, 0 fail, 1 skip; specs of 001-029 clean. Closeout reports and phase tags are not made yet.
 - **Level 030 is built as a draft (2026-12-22): one long stage in five parts with a flag at every join, our own design** ([report](BATCH_06_DESIGN_GATE_REPORT.md) §7). It is the third draft: the first
-  (three screens) was too easy for the owner, the second (five stages) was joined on the owner's word. **Open: the owner's hand play, then G14, then the cards** (board 74 still shows the first draft).
+  (three screens) was too easy for the owner, the second (five stages) was joined on the owner's word. **G14 approved for now on 2026-12-23, see above; the cards are open** (board 74 still shows the first draft).
   The owner played reference L30 while Claude recorded; only general ideas were used, nothing was measured for a rebuild.
 - **The QA app on the OPPO now carries the home Mac's debug key** (2026-12-22, with the owner's word: the old one was removed, its 4 save files put back and
   compared). An install from the office Mac will fail the same way until both use one `debug.keystore`. The main app was not touched.

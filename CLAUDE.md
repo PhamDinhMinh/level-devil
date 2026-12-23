@@ -46,8 +46,8 @@ A report is a `.md` file written directly in the local repository, never an Arti
   Not done: closeout reports and phase tags for these batches. The squares of 026·5 stay 36 × 36 (owner, 2026-12-22).
 - **Level 030 is a third draft on `feat/world-02-batch-06`** (2026-12-22; the last level of Batch 06): one long stage in five parts (106 s) with a real flag at every
   join, our own design, no reference layout. The owner asked to join the five stages of the second draft (`6bff3ac`). Cards go in
-  `design/level-devil-030-060.pen` (Level 030–060; 001–029 stay in `level-devil.pen`); board 74 still shows the first draft. **Next: the owner's hand play, then
-  G14, then the cards.** Read [HANDOFF_BATCH_06.md](docs/HANDOFF_BATCH_06.md) first.
+  `design/level-devil-030-060.pen` (Level 030–060; 001–029 stay in `level-devil.pen`); board 74 still shows the first draft.
+  **G14 approved for now (owner, 2026-12-23). Next: make part 2 harder (owner: too easy), then the cards.** Read [HANDOFF_BATCH_06.md](docs/HANDOFF_BATCH_06.md) first.
 - Phase 4.3 Batch 03 (Level 011–015) closed 2026-12-18, tag `phase-4.3-complete`
   ([PHASE_4_3_CLOSEOUT_REPORT.md](docs/PHASE_4_3_CLOSEOUT_REPORT.md)). Level 001–015 frozen.
 - L21's cell movement is a rule of 021·1–4 only (owner, 2026-12-20).

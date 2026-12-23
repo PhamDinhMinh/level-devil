@@ -176,7 +176,7 @@ over their line and 0.65 s, as in 021·4; suite 39 keeps the size. **026·5 stil
 2. Decided by the owner on 2026-12-22: the squares of 026·5 stay 36 × 36 (all others are 40 × 40).
 3. The merge to `main` (04, 05, 06) and the closeout, on the owner's word.
 
-## 7. Level 030 · The Way Back (one long stage in five parts, third draft, G14 open)
+## 7. Level 030 · The Way Back (one long stage in five parts, third draft, G14 approved for now)
 
 Our own design; no layout is taken from a reference level. The pieces are those of Level 021–029 plus three new lies: teeth that do nothing, a flag that keeps
 nothing, a step nobody can see. Spec: `tools/levels/batch06/l030.py`.
@@ -185,7 +185,7 @@ nothing, a step nobody can see. Spec: `tools/levels/batch06/l030.py`.
 |---|---|---|
 | 1 | one stage of three screens, 34 s | too easy, not surprising enough; more stages, more false traps |
 | 2 | five stages, 102 s together | "looks good"; join them to one long stage |
-| 3 (this one) | one stage of more than ten screens (13,824 pt), 106 s without a mistake | hand play open |
+| 3 (this one) | one stage of more than ten screens (13,824 pt), 106 s without a mistake | approved for now (2026-12-23); part 2 is too easy |
 
 Each part ends the same way: the door runs away, the wall behind it opens, a real flag stands right after the wall, and the wall shuts again. A death starts at the
 last real flag. The five marks at the top of the screen count the parts.
@@ -223,7 +223,9 @@ cut-off lower end (now all of a moving block is drawn); the hills in the backgro
 
 ### 7.3 Still owed
 
-1. The owner's hand play, then G14.
-2. The cards in Pencil: board 74 still shows the three cards of the first draft. They are redrawn once the owner accepts the stage.
+1. **G14 approved for now by the owner on 2026-12-23** ("tạm thời duyệt"). **One open remark: part 2 is too easy ("phần 2 quá dễ").** The owner wants to change it at
+   the office. Nothing is changed yet. Ideas, not tested: a second saw about 1 s behind the first, so that he has to jump twice at the wall; teeth that come out
+   between the wall and the last false floor, where he thinks he is safe. Both need a new solution for part 2, map rows, wrong routes and the full checks.
+2. The cards in Pencil: board 74 still shows the three cards of the first draft. They are redrawn once part 2 is changed and accepted.
 3. Before World 02 is released: the map, the level card and the Level Complete screen draw five marks for every level. For Level 030 they stand for its parts, and all
    five light up only when the level is cleared.
