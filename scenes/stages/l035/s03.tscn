@@ -1,0 +1,150 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="4"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l035_s03"
+spawn_point = Vector2(72, 480)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 480, 1296, 48), Rect2(120, 432, 48, 48), Rect2(168, 384, 48, 48), Rect2(216, 336, 48, 48), Rect2(264, 288, 48, 48), Rect2(312, 384, 48, 48), Rect2(360, 336, 72, 48), Rect2(432, 0, 48, 336), Rect2(432, 432, 48, 48), Rect2(480, 384, 48, 48), Rect2(528, 336, 48, 48), Rect2(576, 288, 48, 48), Rect2(624, 384, 48, 48), Rect2(672, 336, 48, 48), Rect2(720, 0, 48, 336), Rect2(720, 432, 48, 48), Rect2(768, 384, 48, 48), Rect2(816, 336, 48, 48), Rect2(864, 288, 48, 48), Rect2(912, 384, 48, 48), Rect2(960, 336, 72, 48), Rect2(1032, 0, 48, 336), Rect2(1032, 432, 48, 48), Rect2(1080, 384, 48, 48), Rect2(1128, 336, 48, 48)])
+
+[node name="Wall" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(0, -48, 48, 816)
+stone = false
+behind_terrain = false
+crush = true
+trigger_rect = Rect2(108, 0, 40, 480)
+steps = Array[Dictionary]([{
+"to": Vector2(1344, 0),
+"speed": 72,
+"transient": true
+}])
+switch_with = NodePath("../Button")
+switch_signal = &"step_started"
+switch_signal_count = 2
+switch_steps = Array[Dictionary]([{
+"to": Vector2(1344, 0),
+"speed": 110
+}])
+trap_id = &"l035_s03_wall"
+
+[node name="Step2" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(576, 288, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+trigger_rect = Rect2(548, 200, 40, 160)
+steps = Array[Dictionary]([{
+"to": Vector2(48, 0),
+"speed": 600
+}, {
+"wait": 0.155,
+"to": Vector2(48, -48),
+"speed": 600
+}])
+trap_id = &"l035_s03_step2"
+
+[node name="Step3" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(864, 288, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+trigger_rect = Rect2(836, 200, 40, 160)
+steps = Array[Dictionary]([{
+"to": Vector2(48, 0),
+"speed": 600
+}, {
+"wait": 0.155,
+"to": Vector2(48, -48),
+"speed": 600
+}])
+trap_id = &"l035_s03_step3"
+
+[node name="Shutter" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(624, 384, 48, 48)
+stone = false
+behind_terrain = true
+crush = true
+start_hidden = true
+trigger_rect = Rect2(480, 390, 132, 90)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 48),
+"speed": 600
+}, {
+"wait": 0.8,
+"to": Vector2(0, 0),
+"speed": 600,
+"hide": true
+}])
+trap_id = &"l035_s03_shutter"
+
+[node name="Stone" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(912, 384, 48, 48)
+stone = false
+behind_terrain = false
+crush = false
+start_hidden = true
+solid = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, 48),
+"speed": 600
+}])
+fire_with = NodePath("../Step3")
+chain_delay = 0.37
+trap_id = &"l035_s03_stone"
+
+[node name="Button" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(868, 480, 24, 12)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+solid = false
+nub = true
+nub_base = Vector2(0, 1)
+hold_in_turn = true
+hold_triggers = Array[Rect2]([Rect2(873, 470, 14, 10)])
+steps = Array[Dictionary]([{
+"to": Vector2(0, -12),
+"speed": 150
+}, {
+"hold": 0,
+"to": Vector2(0, -6),
+"time": 0.05
+}, {
+"to": Vector2(0, -6),
+"time": 0.35,
+"tremble": 4
+}])
+fire_with = NodePath("../Step3")
+chain_delay = 0.37
+trap_id = &"l035_s03_button"
+
+[node name="Exit" type="Node2D" parent="."]
+script = ExtResource("4")
+anchors = [Vector2(1200, 480), Vector2(1104, 480)]
+triggers = Array[Rect2]([Rect2(1192, 200, 104, 280)])
+hop_time = 0.32
+arc_height = 0
+hop_linear = true
+trap_id = &"l035_s03_exit"

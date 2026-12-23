@@ -92,6 +92,12 @@ const TRAPS := {
 		"tags": ["reactive", "saw", "timed", "timing", "reading"]},
 	&"orbit_ring": {"script": "res://traps/orbit_ring.gd", "library": 0, "min_tier": 3,
 		"tags": ["controls", "timing", "harmless"]},
+	# Batch 8, reference L33 S3: ground that is only an outline.
+	&"hollow_ground": {"script": "res://traps/hollow_ground.gd", "library": 0, "min_tier": 3,
+		"tags": ["controls", "floor", "reading", "harmless"]},
+	# Batch 8, reference L34 S1: bare ground that kills, beside thorns that carry.
+	&"cursed_ground": {"script": "res://traps/cursed_ground.gd", "library": 0, "min_tier": 3,
+		"tags": ["floor", "hidden", "reading", "bait"]},
 }
 
 ## Engine features that implement library entries without their own script.

@@ -1,0 +1,174 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/spike_runner.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l035_s05"
+spawn_point = Vector2(1224, 480)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(48, 288, 1200, 96), Rect2(48, 480, 1200, 96)])
+
+[node name="Shove" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(1104, 480, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+carry_x = false
+trigger_rect = Rect2(1161, 384, 40, 96)
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"speed": 300
+}, {
+"wait": 0.04,
+"to": Vector2(96, -48),
+"speed": 300,
+"transient": true
+}, {
+"wait": 1.23,
+"to": Vector2(-24, -48),
+"speed": 450
+}])
+trap_id = &"l035_s05_shove"
+
+[node name="Teeth1" type="Node2D" parent="."]
+position = Vector2(960, 468)
+script = ExtResource("4")
+count = 2
+visual_hazard = true
+
+[node name="Hang" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(912, 336, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+trigger_rect = Rect2(912, 384, 133, 96)
+zone_require = 2
+steps = Array[Dictionary]([{
+"to": Vector2(0, 48),
+"speed": 300
+}, {
+"wait": 0.74,
+"to": Vector2(0, 0),
+"speed": 300,
+"hide": true
+}])
+trap_id = &"l035_s05_hang"
+
+[node name="Pillar" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(768, 288, 48, 96)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+carry_x = false
+trigger_rect = Rect2(682, 384, 40, 96)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 96),
+"speed": 450,
+"transient": true
+}, {
+"wait": 0.08,
+"to": Vector2(-96, 96),
+"speed": 300,
+"transient": true
+}, {
+"wait": 0.4,
+"to": Vector2(-144, 96),
+"speed": 300,
+"transient": true
+}])
+trap_id = &"l035_s05_pillar"
+
+[node name="Teeth2" type="Node2D" parent="."]
+position = Vector2(576, 468)
+script = ExtResource("4")
+count = 2
+visual_hazard = true
+
+[node name="Runner" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(240, 480, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+carry_x = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"speed": 300
+}, {
+"wait": 0.09,
+"to": Vector2(96, -48),
+"speed": 300
+}, {
+"wait": 0.38,
+"to": Vector2(336, -48),
+"speed": 450
+}])
+fire_with = NodePath("../Pillar")
+chain_delay = 1
+trap_id = &"l035_s05_runner"
+
+[node name="Step" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(96, 480, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+carry_x = false
+trigger_rect = Rect2(199, 384, 40, 96)
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"speed": 450
+}])
+stand_time = 0.02
+switch_steps = Array[Dictionary]([{
+"to": Vector2(0, 0),
+"time": 1,
+"hide": true
+}])
+trap_id = &"l035_s05_step"
+
+[node name="Teeth3" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(312, 474)
+count = 2
+steps = Array[Dictionary]([{
+"to": Vector2(168, 474),
+"speed": 450
+}])
+cut_with = NodePath("../Step")
+cut_signal = &"switched"
+cut_delay = 1
+cut_steps = Array[Dictionary]([{
+"to": Vector2(108, 474),
+"speed": 450
+}])
+fire_with = NodePath("../Step")
+chain_delay = 0.49
+trap_id = &"l035_s05_teeth3"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(72, 480)
+script = ExtResource("6")
+enter_airborne = true

@@ -1,0 +1,1605 @@
+{
+ "level": 36,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l036_s01",
+   "solution": [
+    "to 1174",
+    "jump 2",
+    "to 1085",
+    "dir 0",
+    "grounded",
+    "wait 122",
+    "jump 2",
+    "dir l",
+    "to 960",
+    "dir 0",
+    "grounded",
+    "wait 54",
+    "jump 2",
+    "dir l",
+    "to 818",
+    "dir 0",
+    "grounded",
+    "wait 42",
+    "jump 2",
+    "dir l",
+    "to 760",
+    "dir 0",
+    "grounded",
+    "to 706",
+    "dir 0",
+    "jump 2",
+    "grounded",
+    "wait 15",
+    "jump 2",
+    "dir l",
+    "to 525",
+    "dir 0",
+    "grounded",
+    "wait 160",
+    "jump 2",
+    "dir l",
+    "to 420",
+    "dir 0",
+    "grounded",
+    "to 360",
+    "dir 0",
+    "jump 2",
+    "grounded",
+    "wait 55",
+    "jump 2",
+    "dir l",
+    "to 310",
+    "dir 0",
+    "grounded",
+    "wait 60",
+    "dir l",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "stand still and ride",
+     "route": [
+      "to 1220",
+      "dir 0",
+      "wait 500"
+     ],
+     "fires": [
+      "Plank"
+     ]
+    },
+    {
+     "label": "over the first block without a stop",
+     "route": [
+      "to 1174",
+      "jump 2",
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "Plank"
+     ]
+    },
+    {
+     "label": "past the line and ride on",
+     "route": [
+      "to 1174",
+      "jump 2",
+      "to 1085",
+      "dir 0",
+      "grounded",
+      "wait 122",
+      "jump 2",
+      "dir l",
+      "to 960",
+      "dir 0",
+      "grounded",
+      "wait 54",
+      "jump 2",
+      "dir l",
+      "to 818",
+      "dir 0",
+      "grounded",
+      "wait 42",
+      "jump 2",
+      "dir l",
+      "to 760",
+      "dir 0",
+      "grounded",
+      "to 700",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Shover"
+     ]
+    },
+    {
+     "label": "jump the shover and keep to the rear end",
+     "route": [
+      "to 1174",
+      "jump 2",
+      "to 1085",
+      "dir 0",
+      "grounded",
+      "wait 122",
+      "jump 2",
+      "dir l",
+      "to 960",
+      "dir 0",
+      "grounded",
+      "wait 54",
+      "jump 2",
+      "dir l",
+      "to 818",
+      "dir 0",
+      "grounded",
+      "wait 42",
+      "jump 2",
+      "dir l",
+      "to 760",
+      "dir 0",
+      "grounded",
+      "to 706",
+      "jump 2",
+      "dir r",
+      "to 800",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Shover",
+      "Tail"
+     ]
+    },
+    {
+     "label": "straight onto the last block",
+     "route": [
+      "to 1174",
+      "jump 2",
+      "to 1085",
+      "dir 0",
+      "grounded",
+      "wait 122",
+      "jump 2",
+      "dir l",
+      "to 960",
+      "dir 0",
+      "grounded",
+      "wait 54",
+      "jump 2",
+      "dir l",
+      "to 818",
+      "dir 0",
+      "grounded",
+      "wait 42",
+      "jump 2",
+      "dir l",
+      "to 760",
+      "dir 0",
+      "grounded",
+      "to 706",
+      "dir 0",
+      "jump 2",
+      "grounded",
+      "wait 15",
+      "jump 2",
+      "dir l",
+      "to 525",
+      "dir 0",
+      "grounded",
+      "wait 160",
+      "jump 2",
+      "dir l",
+      "to 420",
+      "dir 0",
+      "grounded",
+      "to 390",
+      "jump 2",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Teeth"
+     ]
+    },
+    {
+     "label": "wait in front of the last block until the plank is there",
+     "route": [
+      "to 1174",
+      "jump 2",
+      "to 1085",
+      "dir 0",
+      "grounded",
+      "wait 122",
+      "jump 2",
+      "dir l",
+      "to 960",
+      "dir 0",
+      "grounded",
+      "wait 54",
+      "jump 2",
+      "dir l",
+      "to 818",
+      "dir 0",
+      "grounded",
+      "wait 42",
+      "jump 2",
+      "dir l",
+      "to 760",
+      "dir 0",
+      "grounded",
+      "to 706",
+      "dir 0",
+      "jump 2",
+      "grounded",
+      "wait 15",
+      "jump 2",
+      "dir l",
+      "to 525",
+      "dir 0",
+      "grounded",
+      "wait 160",
+      "jump 2",
+      "dir l",
+      "to 420",
+      "dir 0",
+      "grounded",
+      "to 360",
+      "dir 0",
+      "jump 2",
+      "grounded",
+      "wait 55",
+      "wait 300"
+     ],
+     "fires": [
+      "Tail",
+      "Teeth"
+     ]
+    },
+    {
+     "label": "over the last block and on, before the plank is there",
+     "route": [
+      "to 1174",
+      "jump 2",
+      "to 1085",
+      "dir 0",
+      "grounded",
+      "wait 122",
+      "jump 2",
+      "dir l",
+      "to 960",
+      "dir 0",
+      "grounded",
+      "wait 54",
+      "jump 2",
+      "dir l",
+      "to 818",
+      "dir 0",
+      "grounded",
+      "wait 42",
+      "jump 2",
+      "dir l",
+      "to 760",
+      "dir 0",
+      "grounded",
+      "to 706",
+      "dir 0",
+      "jump 2",
+      "grounded",
+      "wait 15",
+      "jump 2",
+      "dir l",
+      "to 525",
+      "dir 0",
+      "grounded",
+      "wait 160",
+      "jump 2",
+      "dir l",
+      "to 420",
+      "dir 0",
+      "grounded",
+      "to 360",
+      "dir 0",
+      "jump 2",
+      "grounded",
+      "wait 55",
+      "jump 2",
+      "dir l",
+      "to 310",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Block4"
+     ]
+    },
+    {
+     "label": "settle down on the second block",
+     "route": [
+      "to 1174",
+      "jump 2",
+      "to 1085",
+      "dir 0",
+      "grounded",
+      "wait 122",
+      "jump 2",
+      "dir l",
+      "to 960",
+      "dir 0",
+      "grounded",
+      "wait 54",
+      "jump 2",
+      "dir l",
+      "to 818",
+      "dir 0",
+      "grounded",
+      "wait 42",
+      "wait 900"
+     ],
+     "fires": [
+      "Block3",
+      "Shover"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R36-1-1, -2: with his first step the plank sets off for the door, 80 pt/s, and waits for nobody and nothing",
+     "nodes": [
+      "Go",
+      "Plank"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R36-1-4: single blocks stand on the line of its top; he has to go over them and wait there until the plank has come through below",
+     "nodes": [
+      "Block1",
+      "Block3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R36-1-5: once he is past x 707, the block behind him rushes 192 pt after him, 450 pt/s, and shoves him off the front end",
+     "nodes": [
+      "Shover"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R36-1-6, -7: his first jump beside the last block brings teeth out on its top, for 1 s, once a life",
+     "nodes": [
+      "Teeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A36-1-1: when the shover has run, the last tile of the plank stays behind, shakes for 0.5 s and falls",
+     "nodes": [
+      "Tail"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A36-1-2: 0.2 s after he has gone past it, the last block comes after him, 144 pt to the edge of the door's floor; before the plank has docked there is nothing there to be pushed onto",
+     "nodes": [
+      "Block4"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l036_s02",
+   "solution": [
+    "dir r",
+    "wait 3",
+    "dir 0",
+    "wait 125",
+    "dir r",
+    "jump 8",
+    "grounded",
+    "jump 8",
+    "grounded",
+    "jump 8",
+    "grounded",
+    "jump 8",
+    "grounded",
+    "jump 8",
+    "to 482",
+    "dir 0",
+    "grounded",
+    "wait 130",
+    "dir r",
+    "to 531",
+    "dir 0",
+    "grounded",
+    "wait 225",
+    "dir r",
+    "jump 8",
+    "grounded",
+    "jump 8",
+    "grounded",
+    "jump 8",
+    "grounded",
+    "jump 8",
+    "grounded",
+    "jump 8",
+    "to 1020",
+    "dir 0",
+    "grounded",
+    "wait 12",
+    "to 990",
+    "dir 0",
+    "grounded",
+    "wait 330",
+    "dir r",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Right",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Plank"
+     ]
+    },
+    {
+     "label": "drop at the first sight",
+     "route": [
+      "dir r",
+      "wait 3",
+      "dir 0",
+      "wait 125",
+      "dir r",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "to 482",
+      "dir 0",
+      "grounded",
+      "wait 25",
+      "dir r",
+      "to 531",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "Plank"
+     ]
+    },
+    {
+     "label": "take the second shaft as the first",
+     "route": [
+      "dir r",
+      "wait 3",
+      "dir 0",
+      "wait 125",
+      "dir r",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "to 482",
+      "dir 0",
+      "grounded",
+      "wait 130",
+      "dir r",
+      "to 531",
+      "dir 0",
+      "grounded",
+      "wait 225",
+      "dir r",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "to 1020",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "dir r",
+      "to 1083",
+      "dir 0",
+      "wait 700"
+     ],
+     "fires": [
+      "Lid"
+     ]
+    },
+    {
+     "label": "think too long over the gap",
+     "route": [
+      "dir r",
+      "wait 3",
+      "dir 0",
+      "wait 125",
+      "dir r",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "to 482",
+      "dir 0",
+      "grounded",
+      "wait 130",
+      "dir r",
+      "to 531",
+      "dir 0",
+      "grounded",
+      "wait 225",
+      "dir r",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "to 1020",
+      "dir 0",
+      "grounded",
+      "wait 150",
+      "dir l",
+      "wait 6",
+      "dir 0",
+      "wait 700"
+     ],
+     "fires": [
+      "Gap",
+      "StairB5"
+     ]
+    },
+    {
+     "label": "get off when the plank stops",
+     "route": [
+      "dir r",
+      "wait 3",
+      "dir 0",
+      "wait 125",
+      "dir r",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "to 482",
+      "dir 0",
+      "grounded",
+      "wait 130",
+      "dir r",
+      "to 531",
+      "dir 0",
+      "grounded",
+      "wait 225",
+      "dir r",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "to 1020",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "to 990",
+      "dir 0",
+      "grounded",
+      "wait 215",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Plank"
+     ]
+    },
+    {
+     "label": "stay on the first stair",
+     "route": [
+      "dir r",
+      "wait 3",
+      "dir 0",
+      "wait 125",
+      "dir r",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "grounded",
+      "jump 8",
+      "to 482",
+      "dir 0",
+      "grounded",
+      "wait 800"
+     ],
+     "fires": [
+      "StairA5"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R36-2-1, -2: a plank of three tiles sets off with his first step to the door, carries him, slow and constant, and waits for nobody",
+     "nodes": [
+      "Go",
+      "Plank"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "two solid stairs hang in the way, flat below, level with the plank's top: they stop him, the plank slides on under them, he climbs over",
+     "nodes": [
+      "StairA1",
+      "StairA2",
+      "StairA3",
+      "StairA4",
+      "StairA5",
+      "StairB1",
+      "StairB2",
+      "StairB3",
+      "StairB5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R36-2-3, -4: in the shaft behind the first stair the plank shows its edge, jumps back under the stair and comes on again 1.3 s later, slower",
+     "nodes": [
+      "Plank"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R36-2-5, -6: when he comes onto the last column of the second stair, the column behind him opens, then the foot of the last one: the way is back",
+     "nodes": [
+      "Gap",
+      "Foot"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R36-2-7, -8: the shaft beyond it shuts below him and holds him until the plank has gone, then lets him fall",
+     "nodes": [
+      "Lid"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R36-2-10, -11, -12: only the fall kills, the door is real, every life starts from nothing",
+     "nodes": [
+      "@terrain",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A36-2-1: the gap does not stay open: after 1.8 s it begins to close from its far side, slowly at first, then it is shut and the plank goes without him",
+     "nodes": [
+      "Gap"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A36-2-2: on the last ride the plank stops one tile short of the door for 1.3 s; who takes that for the end steps into the hole",
+     "nodes": [
+      "Plank"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "A36-2-3: a stair goes down with him who is still on it when the plank is out of reach",
+     "nodes": [
+      "StairA1",
+      "StairA2",
+      "StairA3",
+      "StairA4",
+      "StairA5",
+      "StairB1",
+      "StairB2",
+      "StairB3",
+      "StairB5"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l036_s03",
+   "solution": [
+    "dir l",
+    "wait 6",
+    "dir 0",
+    "wait 150",
+    "jump 20",
+    "grounded",
+    "wait 78",
+    "jump 20",
+    "grounded",
+    "to 710",
+    "dir 0",
+    "wait 208",
+    "jump 20",
+    "grounded",
+    "wait 8",
+    "dir l",
+    "wait 2",
+    "dir 0",
+    "wait 124",
+    "dir l",
+    "jump 20",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "one step, then stand",
+     "route": [
+      "dir l",
+      "wait 6",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Go",
+      "Tile6"
+     ]
+    },
+    {
+     "label": "hold Left",
+     "route": [
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Go",
+      "Way"
+     ]
+    },
+    {
+     "label": "one jump and rest",
+     "route": [
+      "dir l",
+      "wait 6",
+      "dir 0",
+      "wait 150",
+      "jump 20",
+      "grounded",
+      "wait 200"
+     ],
+     "fires": [
+      "Tile6"
+     ]
+    },
+    {
+     "label": "rest on the middle tile",
+     "route": [
+      "dir l",
+      "wait 6",
+      "dir 0",
+      "wait 150",
+      "jump 20",
+      "grounded",
+      "wait 74",
+      "jump 20",
+      "grounded",
+      "wait 250"
+     ],
+     "fires": [
+      "Tile3"
+     ]
+    },
+    {
+     "label": "do not look behind",
+     "route": [
+      "dir l",
+      "wait 6",
+      "dir 0",
+      "wait 150",
+      "jump 20",
+      "grounded",
+      "wait 78",
+      "jump 20",
+      "grounded",
+      "to 710",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Tile1"
+     ]
+    },
+    {
+     "label": "step back from the first trembling",
+     "route": [
+      "dir l",
+      "wait 6",
+      "dir 0",
+      "wait 150",
+      "jump 20",
+      "grounded",
+      "wait 78",
+      "jump 20",
+      "grounded",
+      "to 710",
+      "dir 0",
+      "wait 208",
+      "jump 20",
+      "grounded",
+      "wait 2",
+      "dir r",
+      "wait 8",
+      "dir 0",
+      "wait 160"
+     ],
+     "fires": [
+      "Tile1",
+      "Tile5",
+      "Tile4"
+     ]
+    },
+    {
+     "label": "jump off at the first trembling",
+     "route": [
+      "dir l",
+      "wait 6",
+      "dir 0",
+      "wait 150",
+      "jump 20",
+      "grounded",
+      "wait 78",
+      "jump 20",
+      "grounded",
+      "to 710",
+      "dir 0",
+      "wait 208",
+      "jump 20",
+      "grounded",
+      "wait 14",
+      "dir l",
+      "jump 20",
+      "wait 90"
+     ],
+     "fires": [
+      "Tile1",
+      "Tile5"
+     ]
+    },
+    {
+     "label": "stay on the last tile",
+     "route": [
+      "dir l",
+      "wait 6",
+      "dir 0",
+      "wait 150",
+      "jump 20",
+      "grounded",
+      "wait 78",
+      "jump 20",
+      "grounded",
+      "to 710",
+      "dir 0",
+      "wait 208",
+      "jump 20",
+      "grounded",
+      "wait 8",
+      "dir l",
+      "wait 2",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Tile5"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R36-3-1, -2: the plank sets off with his first step, goes at 81 pt/s and never waits; it carries him",
+     "nodes": [
+      "Go",
+      "Way",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R36-3-3, -4: the front tile rises as he passes a first place, is seen for a second and shoots back along the plank; it pushes or carries, it does not kill",
+     "nodes": [
+      "Tile6"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R36-3-5: at a second place the tile in the rear half drops out; two pairs with a hole between them are left",
+     "nodes": [
+      "Tile3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R36-3-6, -7: at a third place the rear tile rises and shoots forward a second later",
+     "nodes": [
+      "Tile1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R36-3-8, -9: the same place starts a clock that takes the rest one by one, at last the tile he rides on; it runs on whatever he does",
+     "nodes": [
+      "Tile2",
+      "Tile4",
+      "Tile5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R36-3-10, -11: the door is real, and only the fall kills",
+     "nodes": [
+      "@exit",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A36-3-1: the front tile stops behind the plank, travels along for 0.7 s and comes back once, at the same height",
+     "nodes": [
+      "Tile6"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A36-3-2: every tile trembles before it falls; the last one does so once for nothing, sinks a little, catches itself and holds, while the tile behind it goes",
+     "nodes": [
+      "Tile5",
+      "Tile4"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l036_s04",
+   "solution": [
+    "to 1100",
+    "dir 0",
+    "wait 314",
+    "to 938",
+    "dir 0",
+    "wait 380",
+    "to 660",
+    "dir 0",
+    "wait 530",
+    "to 264",
+    "jump 20",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "one small step, then stand still",
+     "route": [
+      "to 1072",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Slab1"
+     ]
+    },
+    {
+     "label": "stay at the right end",
+     "route": [
+      "to 1100",
+      "dir 0",
+      "wait 314",
+      "wait 120"
+     ],
+     "fires": [
+      "Slab1",
+      "Turn2"
+     ]
+    },
+    {
+     "label": "stay at the left end",
+     "route": [
+      "to 1036",
+      "dir 0",
+      "wait 430"
+     ],
+     "fires": [
+      "Slab1",
+      "Turn1"
+     ]
+    },
+    {
+     "label": "to the end again at the second stop",
+     "route": [
+      "to 1100",
+      "dir 0",
+      "wait 314",
+      "to 938",
+      "dir 0",
+      "wait 220",
+      "dir r",
+      "wait 10",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Slab2"
+     ]
+    },
+    {
+     "label": "stay in the middle at the third stop",
+     "route": [
+      "to 1100",
+      "dir 0",
+      "wait 314",
+      "to 938",
+      "dir 0",
+      "wait 380",
+      "wait 400"
+     ],
+     "fires": [
+      "LiftB"
+     ]
+    },
+    {
+     "label": "walk to the door",
+     "route": [
+      "to 1100",
+      "dir 0",
+      "wait 314",
+      "to 938",
+      "dir 0",
+      "wait 380",
+      "to 660",
+      "dir 0",
+      "wait 530",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Sill"
+     ]
+    },
+    {
+     "label": "hold Left",
+     "route": [
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "LiftA"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R36-4-1: the floor of the pit is a lift; it leaves with his first step, left or right",
+     "nodes": [
+      "Go",
+      "LiftA",
+      "LiftB",
+      "LiftC"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R36-4-2, -3, -8: from then on it is a clock: down, along under three pillars with a stop at each, up to the ledge; it waits for nobody",
+     "nodes": [
+      "LiftA",
+      "LiftB",
+      "LiftC"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R36-4-4, -5: 0.75 s after the stop the lowest part of the first pillar comes down; the teeth are over the middle: stand at an end",
+     "nodes": [
+      "Slab1",
+      "Teeth1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R36-4-4, -5: under the second pillar the teeth are over both ends: stand in the middle",
+     "nodes": [
+      "Slab2",
+      "Teeth2",
+      "Teeth3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R36-4-6, -7: the third pillar is full of teeth and never moves; the middle of the lift opens instead",
+     "nodes": [
+      "Row3",
+      "LiftB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R36-4-9: the door is real",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A36-4-1: the first pillar comes down twice; in between its teeth change places, and he has to change his",
+     "nodes": [
+      "Slab1",
+      "Turn1",
+      "Turn2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A36-4-2: the piece of the ledge that the lift would join slips away as he comes near: the last walk needs a jump",
+     "nodes": [
+      "Sill"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l036_s05",
+   "solution": [
+    "to 905",
+    "dir 0",
+    "wait 45",
+    "to 800",
+    "dir 0",
+    "wait 45",
+    "to 728",
+    "jump 2",
+    "grounded",
+    "to 560",
+    "dir 0",
+    "wait 55",
+    "to 440",
+    "dir 0",
+    "wait 8",
+    "to 256",
+    "to 425",
+    "dir 0",
+    "wait 122",
+    "to 454",
+    "jump 2",
+    "grounded",
+    "to 600",
+    "dir 0",
+    "wait 54",
+    "to 630",
+    "jump 2",
+    "grounded",
+    "to 735",
+    "dir 0",
+    "wait 42",
+    "to 791",
+    "jump 2",
+    "grounded",
+    "to 900",
+    "dir 0",
+    "wait 26",
+    "to 1037",
+    "to 960",
+    "dir 0",
+    "wait 155",
+    "to 880",
+    "dir 0",
+    "wait 20",
+    "to 780",
+    "dir 0",
+    "wait 20",
+    "to 690",
+    "dir 0",
+    "wait 218",
+    "to 596",
+    "dir 0",
+    "wait 24",
+    "to 490",
+    "dir 0",
+    "wait 22",
+    "to 408",
+    "dir 0",
+    "wait 24",
+    "to 325",
+    "dir 0",
+    "wait 24",
+    "to 270",
+    "dir 0",
+    "wait 20",
+    "dir l",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Left",
+     "route": [
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Plank",
+      "Pillar2"
+     ]
+    },
+    {
+     "label": "take one step and enjoy the ride",
+     "route": [
+      "to 925",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Plank"
+     ]
+    },
+    {
+     "label": "lean on the first switch",
+     "route": [
+      "to 905",
+      "dir 0",
+      "wait 45",
+      "to 800",
+      "dir 0",
+      "wait 45",
+      "to 728",
+      "jump 2",
+      "grounded",
+      "to 560",
+      "dir 0",
+      "wait 55",
+      "to 440",
+      "dir 0",
+      "wait 8",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Switch1"
+     ]
+    },
+    {
+     "label": "walk back through the teeth",
+     "route": [
+      "to 905",
+      "dir 0",
+      "wait 45",
+      "to 800",
+      "dir 0",
+      "wait 45",
+      "to 728",
+      "jump 2",
+      "grounded",
+      "to 560",
+      "dir 0",
+      "wait 55",
+      "to 440",
+      "dir 0",
+      "wait 8",
+      "to 256",
+      "to 425",
+      "dir 0",
+      "wait 122",
+      "dir r",
+      "wait 100"
+     ],
+     "fires": [
+      "Switch1",
+      "Pillar3"
+     ]
+    },
+    {
+     "label": "the way is free: walk on",
+     "route": [
+      "to 905",
+      "dir 0",
+      "wait 45",
+      "to 800",
+      "dir 0",
+      "wait 45",
+      "to 728",
+      "jump 2",
+      "grounded",
+      "to 560",
+      "dir 0",
+      "wait 55",
+      "to 440",
+      "dir 0",
+      "wait 8",
+      "to 256",
+      "to 425",
+      "dir 0",
+      "wait 122",
+      "to 454",
+      "jump 2",
+      "grounded",
+      "to 600",
+      "dir 0",
+      "wait 48",
+      "dir r",
+      "wait 100"
+     ],
+     "fires": [
+      "Switch1",
+      "Pillar2"
+     ]
+    },
+    {
+     "label": "walk on by habit after the stop",
+     "route": [
+      "to 905",
+      "dir 0",
+      "wait 45",
+      "to 800",
+      "dir 0",
+      "wait 45",
+      "to 728",
+      "jump 2",
+      "grounded",
+      "to 560",
+      "dir 0",
+      "wait 55",
+      "to 440",
+      "dir 0",
+      "wait 8",
+      "to 256",
+      "to 425",
+      "dir 0",
+      "wait 122",
+      "to 454",
+      "jump 2",
+      "grounded",
+      "to 600",
+      "dir 0",
+      "wait 54",
+      "to 630",
+      "jump 2",
+      "grounded",
+      "to 735",
+      "dir 0",
+      "wait 42",
+      "to 791",
+      "jump 2",
+      "grounded",
+      "to 900",
+      "dir 0",
+      "wait 26",
+      "to 1037",
+      "to 960",
+      "dir 0",
+      "wait 155",
+      "to 880",
+      "dir 0",
+      "wait 20",
+      "to 780",
+      "dir 0",
+      "wait 20",
+      "to 690",
+      "dir 0",
+      "wait 140",
+      "to 596",
+      "dir 0",
+      "wait 100"
+     ],
+     "fires": [
+      "Switch2"
+     ]
+    },
+    {
+     "label": "stand still on the last run",
+     "route": [
+      "to 905",
+      "dir 0",
+      "wait 45",
+      "to 800",
+      "dir 0",
+      "wait 45",
+      "to 728",
+      "jump 2",
+      "grounded",
+      "to 560",
+      "dir 0",
+      "wait 55",
+      "to 440",
+      "dir 0",
+      "wait 8",
+      "to 256",
+      "to 425",
+      "dir 0",
+      "wait 122",
+      "to 454",
+      "jump 2",
+      "grounded",
+      "to 600",
+      "dir 0",
+      "wait 54",
+      "to 630",
+      "jump 2",
+      "grounded",
+      "to 735",
+      "dir 0",
+      "wait 42",
+      "to 791",
+      "jump 2",
+      "grounded",
+      "to 900",
+      "dir 0",
+      "wait 26",
+      "to 1037",
+      "to 960",
+      "dir 0",
+      "wait 155",
+      "to 880",
+      "dir 0",
+      "wait 20",
+      "to 780",
+      "dir 0",
+      "wait 20",
+      "to 690",
+      "dir 0",
+      "wait 500"
+     ],
+     "fires": [
+      "Switch2"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R36-5-1, -2: the plank sets off with his first step towards the door, half as fast as he walks, and does not carry him: he has to walk to stay on it; only up it takes him along",
+     "nodes": [
+      "Plank"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R36-5-3: a toothed pillar comes up in its way; the plank runs through it, he has to jump the teeth",
+     "nodes": [
+      "Pillar2",
+      "Teeth2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R36-5-4, -5, -6: at the wall it waits for a switch, which sends up all three pillars, makes the plank a tile shorter from both ends and lifts it; then it goes back through three rows of teeth",
+     "nodes": [
+      "Switch1",
+      "Plank",
+      "Pillar1",
+      "Pillar2",
+      "Pillar3",
+      "Teeth1",
+      "Teeth2",
+      "Teeth3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R36-5-7, -8, -9: a second switch comes out of the other wall only when the plank is on its way; it takes another tile and lifts the plank slowly to the height of the door",
+     "nodes": [
+      "Switch2",
+      "Plank"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R36-5-10, -11, -12: on the last run it stops in the middle, loses a tile, goes on, loses another one while it runs, and stops at the foot of the door as a single tile",
+     "nodes": [
+      "Plank"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R36-5-13: the door is real; the teeth of the floor and of the pillars kill from every side",
+     "nodes": [
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A36-5-1: on the way back the middle pillar draws in before him, as if the way were free, and comes up again: soon, or at once under him who walks over it",
+     "nodes": [
+      "Pillar2",
+      "Teeth2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A36-5-2: after the stop in the middle the plank first goes a tile back, stops once more, and only then goes on to the door",
+     "nodes": [
+      "Plank"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

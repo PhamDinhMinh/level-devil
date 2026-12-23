@@ -1,0 +1,1181 @@
+{
+ "level": 33,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l033_s01",
+   "solution": [
+    "to 896",
+    "dir 0",
+    "wait 125",
+    "to 440",
+    "dir 0",
+    "wait 20",
+    "grounded",
+    "wait 86",
+    "jump 2",
+    "grounded",
+    "wait 19",
+    "jump 2",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "press the way back at once",
+     "route": [
+      "press r",
+      "wait 30"
+     ],
+     "fires": [
+      "Curse"
+     ]
+    },
+    {
+     "label": "hold Left",
+     "route": [
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "SawTop",
+      "SawLow"
+     ]
+    },
+    {
+     "label": "turn back before the saws",
+     "route": [
+      "to 896",
+      "dir 0",
+      "wait 30",
+      "press r",
+      "wait 30"
+     ],
+     "fires": [
+      "Curse"
+     ]
+    },
+    {
+     "label": "walk on over the hole",
+     "route": [
+      "to 896",
+      "dir 0",
+      "wait 125",
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "Hole",
+      "Slab"
+     ]
+    },
+    {
+     "label": "walk to the door",
+     "route": [
+      "to 896",
+      "dir 0",
+      "wait 125",
+      "to 440",
+      "dir 0",
+      "wait 20",
+      "grounded",
+      "press r",
+      "wait 30"
+     ],
+     "fires": [
+      "Curse"
+     ]
+    },
+    {
+     "label": "stand and be pushed",
+     "route": [
+      "to 896",
+      "dir 0",
+      "wait 125",
+      "to 440",
+      "dir 0",
+      "wait 20",
+      "grounded",
+      "wait 200"
+     ],
+     "fires": [
+      "Pillar",
+      "Teeth1"
+     ]
+    },
+    {
+     "label": "two jumps at once",
+     "route": [
+      "to 896",
+      "dir 0",
+      "wait 125",
+      "to 440",
+      "dir 0",
+      "wait 20",
+      "grounded",
+      "wait 86",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "Teeth2"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R33-1-1: the button for the way back kills the moment it goes down, on the floor, in the air, above and below; here it is Right",
+     "nodes": [
+      "Curse"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R33-1-2, -3, -4: past a line two saws, one above the other, rush out of the wall to a fixed place, wait there 0.79 s and go back; too high to jump, he has to stop short of them",
+     "nodes": [
+      "SawTop",
+      "SawLow"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R33-1-5: a hole opens 0.61 s after he has passed a line: under him who stops, behind him who walks on",
+     "nodes": [
+      "Hole"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R33-1-6, -7, -10: his fall calls the pillar; it pushes him to the door without a button, and without hurting him",
+     "nodes": [
+      "Pillar"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R33-1-8, -9: teeth rise in his way while he is pushed",
+     "nodes": [
+      "Teeth1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A33-1-1: a second row further on, up only when he has landed from the first jump; two jumps at once end in it",
+     "nodes": [
+      "Teeth2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A33-1-2: behind the hole the ground gives way, above and below, a moment after he has stepped on it; in the reference he stands there and is lost",
+     "nodes": [
+      "Slab",
+      "SlabLow"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l033_s02",
+   "solution": [
+    "to 940",
+    "dir 0",
+    "wait 118",
+    "jump 2",
+    "grounded",
+    "wait 6",
+    "jump 2",
+    "wait 30",
+    "grounded",
+    "wait 20",
+    "dir r",
+    "clear 400"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "press the way back",
+     "route": [
+      "wait 20",
+      "press l",
+      "wait 30"
+     ],
+     "fires": [
+      "Curse"
+     ]
+    },
+    {
+     "label": "hold Right",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Wall",
+      "Teeth"
+     ]
+    },
+    {
+     "label": "flee from the toothed wall",
+     "route": [
+      "to 940",
+      "dir 0",
+      "wait 30",
+      "dir l",
+      "wait 20"
+     ],
+     "fires": [
+      "Curse",
+      "Wall"
+     ]
+    },
+    {
+     "label": "let the wall push",
+     "route": [
+      "to 940",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Spikes1"
+     ]
+    },
+    {
+     "label": "one jump and rest",
+     "route": [
+      "to 940",
+      "dir 0",
+      "wait 118",
+      "jump 2",
+      "grounded",
+      "wait 100"
+     ],
+     "fires": [
+      "Spikes2"
+     ]
+    },
+    {
+     "label": "flee from the saw",
+     "route": [
+      "to 940",
+      "dir 0",
+      "wait 118",
+      "jump 2",
+      "grounded",
+      "wait 6",
+      "jump 2",
+      "wait 30",
+      "grounded",
+      "wait 20",
+      "to 980",
+      "dir 0",
+      "wait 20",
+      "dir l",
+      "wait 20"
+     ],
+     "fires": [
+      "Saw",
+      "Curse"
+     ]
+    },
+    {
+     "label": "wait for the saw to go away",
+     "route": [
+      "to 940",
+      "dir 0",
+      "wait 118",
+      "jump 2",
+      "grounded",
+      "wait 6",
+      "jump 2",
+      "wait 30",
+      "grounded",
+      "wait 20",
+      "to 1010",
+      "dir 0",
+      "wait 900"
+     ],
+     "fires": [
+      "Saw",
+      "Hunter",
+      "HunterTeeth"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R33-2-1, -2, -3: the button for the way back kills at once, at any place; being pushed that way does nothing",
+     "nodes": [
+      "Curse"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R33-2-4, -5: a bump jumps up in front of him and sinks again when he is near",
+     "nodes": [
+      "Bump"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R33-2-6: at that moment a toothed wall shoots out of the end of the corridor and stops short of him",
+     "nodes": [
+      "Wall",
+      "Teeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R33-2-7: its teeth go in, and it pushes him back all the way, unhurt",
+     "nodes": [
+      "Wall"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R33-2-8, -9, -10: spikes come up in his way; he can jump while he is pushed",
+     "nodes": [
+      "Spikes1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R33-2-11: the wall stops at the edge of the hole, he falls in, and the way up is shut",
+     "nodes": [
+      "Wall",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R33-2-12, -13: a big saw rolls over the door; it is only a picture, he walks into the door in it",
+     "nodes": [
+      "Saw",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A33-2-1: a second row of spikes, which comes up only when he is over the first",
+     "nodes": [
+      "Spikes2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A33-2-2: below, a toothed wall comes slowly after him: he cannot stand before the saw for as long as he likes",
+     "nodes": [
+      "Hunter",
+      "HunterTeeth"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l033_s03",
+   "solution": [
+    "to 900",
+    "dir l",
+    "wait 60",
+    "to 372",
+    "dir 0",
+    "wait 20",
+    "jump 2",
+    "grounded",
+    "wait 15",
+    "jump 2",
+    "grounded",
+    "wait 20",
+    "jump 2",
+    "grounded",
+    "to 516",
+    "dir 0",
+    "wait 20",
+    "jump 2",
+    "grounded",
+    "wait 20",
+    "jump 2",
+    "grounded",
+    "to 270",
+    "jump 2",
+    "grounded",
+    "wait 6",
+    "jump 2",
+    "grounded",
+    "to 222",
+    "dir 0",
+    "wait 20",
+    "jump 2",
+    "grounded",
+    "wait 20",
+    "dir l",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "jump at the start",
+     "route": [
+      "wait 10",
+      "jump 2",
+      "wait 100"
+     ],
+     "fires": [
+      "Hollow"
+     ]
+    },
+    {
+     "label": "jump on the plank",
+     "route": [
+      "to 900",
+      "dir 0",
+      "grounded",
+      "wait 4",
+      "jump 2",
+      "wait 100"
+     ],
+     "fires": [
+      "Plank"
+     ]
+    },
+    {
+     "label": "hold Left",
+     "route": [
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "Lip",
+      "Row1"
+     ]
+    },
+    {
+     "label": "down beside the opening",
+     "route": [
+      "to 900",
+      "dir l",
+      "wait 60",
+      "to 440",
+      "dir 0",
+      "wait 20",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "wait 60"
+     ],
+     "fires": [
+      "Row1b"
+     ]
+    },
+    {
+     "label": "rest in the opening",
+     "route": [
+      "to 900",
+      "dir l",
+      "wait 60",
+      "to 372",
+      "dir 0",
+      "wait 20",
+      "jump 2",
+      "grounded",
+      "wait 15",
+      "jump 2",
+      "grounded",
+      "wait 200"
+     ],
+     "fires": [
+      "Shut1"
+     ]
+    },
+    {
+     "label": "down at the first free place",
+     "route": [
+      "to 900",
+      "dir l",
+      "wait 60",
+      "to 372",
+      "dir 0",
+      "wait 20",
+      "jump 2",
+      "grounded",
+      "wait 15",
+      "jump 2",
+      "grounded",
+      "wait 20",
+      "jump 2",
+      "grounded",
+      "to 516",
+      "dir 0",
+      "wait 20",
+      "jump 2",
+      "grounded",
+      "wait 20",
+      "jump 2",
+      "grounded",
+      "to 400",
+      "jump 2",
+      "wait 60"
+     ],
+     "fires": [
+      "Walkers"
+     ]
+    },
+    {
+     "label": "down on the door",
+     "route": [
+      "to 900",
+      "dir l",
+      "wait 60",
+      "to 372",
+      "dir 0",
+      "wait 20",
+      "jump 2",
+      "grounded",
+      "wait 15",
+      "jump 2",
+      "grounded",
+      "wait 20",
+      "jump 2",
+      "grounded",
+      "to 516",
+      "dir 0",
+      "wait 20",
+      "jump 2",
+      "grounded",
+      "wait 20",
+      "jump 2",
+      "grounded",
+      "to 270",
+      "jump 2",
+      "grounded",
+      "wait 6",
+      "jump 2",
+      "to 172",
+      "dir 0",
+      "wait 20",
+      "jump 2",
+      "wait 60"
+     ],
+     "fires": [
+      "DoorTop"
+     ]
+    },
+    {
+     "label": "jump at the door",
+     "route": [
+      "to 900",
+      "dir l",
+      "wait 60",
+      "to 372",
+      "dir 0",
+      "wait 20",
+      "jump 2",
+      "grounded",
+      "wait 15",
+      "jump 2",
+      "grounded",
+      "wait 20",
+      "jump 2",
+      "grounded",
+      "to 516",
+      "dir 0",
+      "wait 20",
+      "jump 2",
+      "grounded",
+      "wait 20",
+      "jump 2",
+      "grounded",
+      "to 270",
+      "jump 2",
+      "grounded",
+      "wait 6",
+      "jump 2",
+      "grounded",
+      "to 222",
+      "dir 0",
+      "wait 20",
+      "jump 2",
+      "grounded",
+      "wait 20",
+      "jump 2",
+      "wait 60"
+     ],
+     "fires": [
+      "Hollow"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R33-3-1, -2: Jump never lifts him; it sinks him through what he stands on, one line at a time, and inside a slab he can walk",
+     "nodes": [
+      "Rule",
+      "Hollow"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R33-3-3: the block at the start and the bottom floor have no lower edge: a press there is the end",
+     "nodes": [
+      "Hollow"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R33-3-4: a plank shoots out under him who walks off the edge into the pit, and lifts him over; it lets him through like every floor",
+     "nodes": [
+      "Plank"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R33-3-5, -6, -7: once he is below the corridor's floor, teeth come up on all three shelves, each row with its opening elsewhere; they do nothing to him who is inside a slab",
+     "nodes": [
+      "Row1",
+      "Row1b",
+      "Row2",
+      "Row2b",
+      "Row3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R33-3-8: the last three teeth of the lowest row leave it and walk to the wall",
+     "nodes": [
+      "Walkers"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R33-3-9, -10: teeth on the door and on its far side as he comes down beside it; he goes in from the near side",
+     "nodes": [
+      "DoorTop",
+      "DoorSide"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A33-3-1: an opening is no place to rest: 1.2 s after he has come to stand in it, its own teeth come up too",
+     "nodes": [
+      "Shut1",
+      "Shut2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A33-3-2: the end of the corridor runs away from under him as he comes to look into the gap",
+     "nodes": [
+      "Lip"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "A33-3-3: the walking teeth set off while he is still inside the shelf above, and they come back: the last shelf has a rhythm",
+     "nodes": [
+      "Walkers"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l033_s04",
+   "solution": [
+    "to 1090",
+    "dir 0",
+    "wait 12",
+    "to 398",
+    "dir 0",
+    "wait 12",
+    "to 970",
+    "dir 0",
+    "wait 12",
+    "to 190",
+    "dir 0",
+    "wait 6",
+    "jump 2",
+    "grounded",
+    "wait 6",
+    "jump 2",
+    "grounded",
+    "wait 6",
+    "jump 2",
+    "grounded",
+    "wait 147",
+    "jump 2",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "go to the door",
+     "route": [
+      "dir l",
+      "wait 60"
+     ],
+     "fires": [
+      "Not1"
+     ]
+    },
+    {
+     "label": "turn round for the door after the first switch",
+     "route": [
+      "to 1090",
+      "dir 0",
+      "wait 12",
+      "to 900",
+      "dir 0",
+      "wait 10",
+      "dir r",
+      "wait 20"
+     ],
+     "fires": [
+      "Not2"
+     ]
+    },
+    {
+     "label": "jump the gap",
+     "route": [
+      "to 1090",
+      "dir 0",
+      "wait 12",
+      "to 876",
+      "jump 2",
+      "wait 60"
+     ],
+     "fires": [
+      "Not2"
+     ]
+    },
+    {
+     "label": "go on to the ladder",
+     "route": [
+      "to 1090",
+      "dir 0",
+      "wait 12",
+      "to 398",
+      "wait 60"
+     ],
+     "fires": [
+      "Not3"
+     ]
+    },
+    {
+     "label": "stay on a plank",
+     "route": [
+      "to 1090",
+      "dir 0",
+      "wait 12",
+      "to 398",
+      "dir 0",
+      "wait 12",
+      "to 970",
+      "dir 0",
+      "wait 12",
+      "to 190",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Plank2"
+     ]
+    },
+    {
+     "label": "walk to the door from the top",
+     "route": [
+      "to 1090",
+      "dir 0",
+      "wait 12",
+      "to 398",
+      "dir 0",
+      "wait 12",
+      "to 970",
+      "dir 0",
+      "wait 12",
+      "to 190",
+      "dir 0",
+      "wait 6",
+      "jump 2",
+      "grounded",
+      "wait 6",
+      "jump 2",
+      "grounded",
+      "wait 6",
+      "jump 2",
+      "grounded",
+      "wait 20",
+      "dir r",
+      "wait 30"
+     ],
+     "fires": [
+      "Not4"
+     ]
+    },
+    {
+     "label": "ride on the block",
+     "route": [
+      "to 1090",
+      "dir 0",
+      "wait 12",
+      "to 398",
+      "dir 0",
+      "wait 12",
+      "to 970",
+      "dir 0",
+      "wait 12",
+      "to 190",
+      "dir 0",
+      "wait 6",
+      "jump 2",
+      "grounded",
+      "wait 6",
+      "jump 2",
+      "grounded",
+      "wait 6",
+      "jump 2",
+      "grounded",
+      "wait 60",
+      "to 150",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Block"
+     ]
+    },
+    {
+     "label": "let the block do it all",
+     "route": [
+      "to 1090",
+      "dir 0",
+      "wait 12",
+      "to 398",
+      "dir 0",
+      "wait 12",
+      "to 970",
+      "dir 0",
+      "wait 12",
+      "to 190",
+      "dir 0",
+      "wait 6",
+      "jump 2",
+      "grounded",
+      "wait 6",
+      "jump 2",
+      "grounded",
+      "wait 6",
+      "jump 2",
+      "grounded",
+      "wait 300"
+     ],
+     "fires": [
+      "Teeth"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R33-4-1: at the start the button towards the door kills, the moment it goes down",
+     "nodes": [
+      "Not1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R33-4-4, -5: a switch comes up in front of him at the other end; pressed, it opens a gap behind him, and now the way on kills, and Jump too",
+     "nodes": [
+      "Switch1",
+      "Not2",
+      "Gap"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R33-4-6: he falls through the gap, and only then there is a floor below, with a switch and a ladder",
+     "nodes": [
+      "Lower",
+      "Switch2",
+      "Plank1",
+      "Plank2",
+      "Plank3",
+      "Plank4",
+      "Plank5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R33-4-7, -8: the switch before the ladder sends him back: now Left kills",
+     "nodes": [
+      "Switch3",
+      "Not3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R33-4-2, -8: the switch at the far end turns it round for the last time: Right kills, Jump is free",
+     "nodes": [
+      "Switch2",
+      "Not4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R33-4-3: a finger that is down already is spared for half a second after a switch",
+     "nodes": [
+      "Not2",
+      "Not3",
+      "Not4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R33-4-9, -10, -11: on top he may not go to the door; a block comes out of the slab, rises beside him and pushes him there",
+     "nodes": [
+      "Block"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R33-4-12, -13: nothing beside the slabs and the ladder; every life starts from nothing",
+     "nodes": [
+      "@stage.open_sides"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A33-4-1: every plank but the top one gives way 0.7 s after he has landed on it; when the first is gone, the whole lower slab follows",
+     "nodes": [
+      "Plank1",
+      "Plank2",
+      "Plank3",
+      "Plank4",
+      "Lower"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A33-4-2: teeth come up in the way he is pushed; Jump is free, and the block pushes him on in the air",
+     "nodes": [
+      "Teeth"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l033_s05",
+   "solution": [
+    "wait 30",
+    "jump 6",
+    "clear 1200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk to the right at once",
+     "route": [
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "Curse"
+     ]
+    },
+    {
+     "label": "walk away from the block",
+     "route": [
+      "jump 6",
+      "wait 150",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "Curse"
+     ]
+    },
+    {
+     "label": "jump over the block",
+     "route": [
+      "jump 6",
+      "wait 190",
+      "jump 6",
+      "wait 60"
+     ],
+     "fires": [
+      "Once"
+     ]
+    },
+    {
+     "label": "jump away from the big saw",
+     "route": [
+      "jump 6",
+      "wait 400",
+      "jump 6",
+      "wait 60"
+     ],
+     "fires": [
+      "Once"
+     ]
+    },
+    {
+     "label": "run from the second saw",
+     "route": [
+      "jump 6",
+      "wait 720",
+      "dir l",
+      "wait 60"
+     ],
+     "fires": [
+      "Curse"
+     ]
+    },
+    {
+     "label": "walk into the waiting door",
+     "route": [
+      "jump 6",
+      "wait 930",
+      "dir r",
+      "wait 60"
+     ],
+     "fires": [
+      "Curse"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R33-5-1: Left and Right kill the moment they go down, from the first moment of a life, on the floor and in the air; being pushed does nothing",
+     "nodes": [
+      "Curse"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R33-5-2: the first press of Jump is free, the second kills",
+     "nodes": [
+      "Once"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R33-5-3, -5: nothing moves until he jumps; the jump starts one clock, and everything after it goes by that clock",
+     "nodes": [
+      "Clock"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R33-5-4: the bump over his head draws in as he jumps",
+     "nodes": [
+      "Bump"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R33-5-6: a toothed block comes up at one end of the platform and pushes him off the other; its teeth do nothing",
+     "nodes": [
+      "Block",
+      "BlockTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R33-5-6: he falls among short teeth on a piece that has just grown out of the lower platform: they do nothing",
+     "nodes": [
+      "Piece",
+      "ShortTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R33-5-6: a big saw takes him back over the whole lower platform, through a long row of teeth: neither does anything",
+     "nodes": [
+      "Saw",
+      "LongTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "the ledge comes out of the wall just before he falls on it, the saw backs off, the ledge draws its teeth in and lifts him to the top",
+     "nodes": [
+      "Ledge",
+      "LedgeTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "the door itself drives to him",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A33-5-1: the door stops a step short of him and stands there for a second and a half: whoever walks in presses a button",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A33-5-2: before it, while he stands on top, a second saw rushes at him, stops a hair's breadth away and goes",
+     "nodes": [
+      "Saw2"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

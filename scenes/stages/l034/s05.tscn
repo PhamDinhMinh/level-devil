@@ -1,0 +1,329 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l034_s05"
+spawn_point = Vector2(1176, 168)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 168
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 1200, 72), Rect2(984, 168, 264, 552), Rect2(192, 168, 48, 552), Rect2(48, 168, 96, 552), Rect2(144, 312, 48, 408)])
+
+[node name="Front" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(984, 156)
+count = 2
+up_time = -1
+up_at_start = true
+retract_time = 0.05
+retract_with = NodePath("../Floor")
+retract_signal = &"step_started"
+retract_count = 2
+trap_id = &"l034_s05_front"
+
+[node name="FrontLast" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(960, 156)
+count = 1
+up_time = -1
+up_at_start = true
+retract_time = 0.05
+retract_with = NodePath("../Floor")
+retract_signal = &"step_started"
+retract_count = 2
+rides_on = NodePath("../Floor")
+trap_id = &"l034_s05_frontlast"
+
+[node name="Field" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(792, 156)
+count = 7
+up_time = -1
+pop_time = 0.03
+retract_time = 0.05
+reveal_on_fire = true
+audio_cue = &"none"
+rides_on = NodePath("../Floor")
+retract_with = NodePath("../Floor")
+retract_signal = &"step_started"
+retract_count = 2
+fire_with = NodePath("../Floor")
+chain_delay = 0.69
+trap_id = &"l034_s05_field"
+
+[node name="Group2" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(648, 156)
+count = 2
+up_time = -1
+pop_time = 0.03
+retract_time = 0.05
+reveal_on_fire = true
+audio_cue = &"none"
+rides_on = NodePath("../Floor")
+retract_with = NodePath("../Floor")
+retract_signal = &"step_started"
+retract_count = 2
+fire_with = NodePath("../Floor")
+chain_delay = 0.69
+trap_id = &"l034_s05_group2"
+
+[node name="Group3" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(528, 156)
+count = 2
+up_time = -1
+pop_time = 0.03
+retract_time = 0.05
+reveal_on_fire = true
+audio_cue = &"none"
+rides_on = NodePath("../Floor")
+retract_with = NodePath("../Floor")
+retract_signal = &"step_started"
+retract_count = 2
+fire_with = NodePath("../Floor")
+chain_delay = 0.69
+trap_id = &"l034_s05_group3"
+
+[node name="Group4" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(408, 156)
+count = 2
+up_time = -1
+pop_time = 0.03
+retract_time = 0.05
+reveal_on_fire = true
+audio_cue = &"none"
+rides_on = NodePath("../Floor")
+retract_with = NodePath("../Floor")
+retract_signal = &"step_started"
+retract_count = 2
+fire_with = NodePath("../Floor")
+chain_delay = 0.69
+trap_id = &"l034_s05_group4"
+
+[node name="Group5" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(312, 156)
+count = 2
+up_time = -1
+pop_time = 0.03
+retract_time = 0.05
+reveal_on_fire = true
+audio_cue = &"none"
+rides_on = NodePath("../Floor")
+retract_with = NodePath("../Floor")
+retract_signal = &"step_started"
+retract_count = 2
+fire_with = NodePath("../Floor")
+chain_delay = 0.69
+trap_id = &"l034_s05_group5"
+
+[node name="Group6" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(240, 156)
+count = 2
+up_time = -1
+pop_time = 0.03
+retract_time = 0.05
+reveal_on_fire = true
+audio_cue = &"none"
+rides_on = NodePath("../Floor")
+retract_with = NodePath("../Floor")
+retract_signal = &"step_started"
+retract_count = 2
+fire_with = NodePath("../Floor")
+chain_delay = 0.69
+trap_id = &"l034_s05_group6"
+
+[node name="Floor" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(240, 168, 744, 624)
+stone = false
+behind_terrain = true
+crush = false
+trigger_rect = Rect2(939, 72, 40, 96)
+hold_in_turn = true
+hold_triggers = Array[Rect2]([Rect2(398, 440, 40, 160)])
+steps = Array[Dictionary]([{
+"to": Vector2(0, 432),
+"speed": 600
+}, {
+"hold": 0,
+"to": Vector2(0, 0),
+"speed": 300
+}, {
+"to": Vector2(0, -56),
+"speed": 300,
+"transient": true
+}, {
+"to": Vector2(0, -56),
+"time": 2.3,
+"transient": true
+}, {
+"to": Vector2(0, 0),
+"speed": 300
+}])
+trap_id = &"l034_s05_floor"
+
+[node name="LidLeft" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(48, 168, 192, 72)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+steps = Array[Dictionary]([{
+"to": Vector2(0, -56),
+"speed": 300,
+"transient": true
+}, {
+"to": Vector2(0, -56),
+"time": 2.3,
+"transient": true
+}, {
+"to": Vector2(0, 0),
+"speed": 300,
+"hide": true
+}])
+fire_with = NodePath("../Floor")
+chain_delay = 0
+fire_signal = &"step_started"
+fire_count = 3
+trap_id = &"l034_s05_lidleft"
+
+[node name="LidRight" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(984, 168, 264, 72)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+steps = Array[Dictionary]([{
+"to": Vector2(0, -56),
+"speed": 300,
+"transient": true
+}, {
+"to": Vector2(0, -56),
+"time": 2.3,
+"transient": true
+}, {
+"to": Vector2(0, 0),
+"speed": 300,
+"hide": true
+}])
+fire_with = NodePath("../Floor")
+chain_delay = 0
+fire_signal = &"step_started"
+fire_count = 3
+trap_id = &"l034_s05_lidright"
+
+[node name="DoorTeeth" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(48, 72)
+count = 8
+ceiling = true
+visual_hazard = true
+up_time = -1
+pop_time = 0.07
+retract_time = 0.05
+retract_with = NodePath("../Floor")
+retract_signal = &"step_started"
+retract_count = 5
+fire_with = NodePath("../Floor")
+chain_delay = 0
+fire_signal = &"step_started"
+fire_count = 4
+trap_id = &"l034_s05_doorteeth"
+
+[node name="LeftTeeth" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(240, 72)
+count = 13
+ceiling = true
+visual_hazard = true
+up_time = -1
+pop_time = 0.07
+retract_time = 0.05
+retract_with = NodePath("../Tips")
+fire_with = NodePath("../Floor")
+chain_delay = 0
+fire_signal = &"step_started"
+fire_count = 4
+trap_id = &"l034_s05_leftteeth"
+
+[node name="Tips" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(504, 65)
+count = 31
+ceiling = true
+visual_hazard = true
+up_time = -1
+pop_time = 0.07
+retract_time = 0.05
+retract_with = NodePath("../Floor")
+retract_signal = &"step_started"
+retract_count = 5
+fire_with = NodePath("../Floor")
+chain_delay = 0.8
+fire_signal = &"step_started"
+fire_count = 4
+harmless = true
+trap_id = &"l034_s05_tips"
+
+[node name="RightTeeth" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(504, 72)
+count = 31
+ceiling = true
+visual_hazard = true
+up_time = -1
+pop_time = 0.07
+retract_time = 0.05
+retract_with = NodePath("../Floor")
+retract_signal = &"step_started"
+retract_count = 5
+fire_with = NodePath("../Tips")
+chain_delay = 0.85
+trap_id = &"l034_s05_rightteeth"
+
+[node name="TileTeeth" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(144, 300)
+count = 2
+up_time = -1
+pop_time = 0.03
+reveal_on_fire = true
+audio_cue = &"none"
+fire_with = NodePath("../Tile")
+chain_delay = 0.22
+trap_id = &"l034_s05_tileteeth"
+
+[node name="Tile" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(144, 168, 48, 144)
+stone = false
+behind_terrain = true
+crush = false
+trigger_rect = Rect2(191, 72, 40, 96)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 144),
+"speed": 600,
+"hide": true
+}])
+trap_id = &"l034_s05_tile"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(84, 168)
+script = ExtResource("5")

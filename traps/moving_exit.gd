@@ -35,6 +35,9 @@ extends TrapBase
 ## Batch 06 (Level 030, our own design), off by default: a door that only runs away. It looks like every other and cannot be entered at any
 ## of its stops; once it has made its last hop it is gone. (The exit of the stage is another MovingExit.)
 @export var runs_away := false
+## Batch 08 (Level 033, stage 5: the door stops a step short of him and then comes on), off by default: hop_after[i] >= 0 = that many seconds
+## after hop i has ended the next hop starts by itself, without a zone. Missing or < 0 = it waits for its zone, as before.
+@export var hop_after: Array[float] = []
 
 signal hop_started(exit: MovingExit, index: int)
 
@@ -171,7 +174,11 @@ func _hop() -> void:
 			_set_state(State.AFTER)
 		elif _waiting_hops > 0:
 			_waiting_hops -= 1
-			_hop())
+			_hop()
+		elif hop_index - 1 < hop_after.size() and hop_after[hop_index - 1] >= 0.0:
+			_after(hop_after[hop_index - 1], func() -> void:
+				if not hopping:
+					_hop()))
 
 
 func _draw() -> void:

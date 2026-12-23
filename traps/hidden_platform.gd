@@ -45,6 +45,9 @@ enum Action { NONE, VANISH, MOVE, APPEAR }
 ##   behind       drawn behind the terrain (a step that slides out of a ledge)
 ##   APPEAR       action: the platform is not there (not drawn, not solid) until it fires; stay_time > 0 = it goes again
 ##                that many seconds later, for the rest of the life
+## Batch 08 (reference L33 S4: a ladder that comes with the slab below), off by default:
+##   appear_with  not there (not drawn, not solid) until that trap has triggered; then an ordinary platform with its own action
+@export var appear_with: NodePath
 @export var fake := false
 @export var linear := false
 @export var behind := false
@@ -98,12 +101,20 @@ func _build() -> void:
 		body.add_child(dot)
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
+	if not appear_with.is_empty():
+		_connect_appear.call_deferred()
+
+
+func _connect_appear() -> void:
+	var src := get_node_or_null(appear_with) as TrapBase
+	if src:
+		src.triggered.connect(func(_t: TrapBase) -> void: _set_present(true))
 
 
 func _restore() -> void:
 	body.position = Vector2.ZERO
 	_vis.position = Vector2.ZERO
-	_set_present(action != Action.APPEAR)
+	_set_present(action != Action.APPEAR and appear_with.is_empty())
 	_was_on = false
 	_set_revealed(reveal == Reveal.ALWAYS or (keep_revealed and GameplayPolicy.keep_revealed and _ever_revealed))
 
@@ -221,7 +232,7 @@ func floor_only_rects() -> Array[Rect2]:
 
 ## Batch 05: a line that slides away or comes later changes the way itself; the bot's solution proves the stage.
 func dynamic_reach() -> bool:
-	return one_way and action in [Action.MOVE, Action.APPEAR]
+	return one_way and (action in [Action.MOVE, Action.APPEAR] or not appear_with.is_empty())
 
 
 func _draw() -> void:

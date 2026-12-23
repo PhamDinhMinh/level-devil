@@ -88,6 +88,10 @@ extends TrapBase
 ## Batch 05 (reference L21 S3: the cog wall speeds up when any of several sealing traps fires), off by default:
 ##   boost_with_any   more boost sources beside boost_with: the boost_signal of any of them boosts the saw (the
 ##                    boost does not stack: a second source sets the same boost_speed again). Empty = boost_with only.
+## Batch 08 (reference L33 S5: a saw that only carries him), both off by default:
+##   harmless         looks like every other saw and does nothing to him
+##   push_at          with harmless, > 0: while the saw moves sideways, a Nib in front of its centre and nearer to it than this many pt is
+##                    taken along at that distance, at the saw's speed. A saw that backs away from him leaves him where he is; a wall stops him.
 ## Rideable top (rideable): a one-way cap, the chord of a ride_arc° arc on top of the disc (60° = one
 ## radius wide); Nib stands on it and is carried (engine platform velocity).
 
@@ -147,6 +151,8 @@ const METAL := Color("#C9C2D1")
 @export var vanish_count := 1
 @export var vanish_time := 0.06
 @export var cog := false
+@export var harmless := false
+@export var push_at := 0.0
 
 var disc: SawDisc
 var pos := Vector2.ZERO              ## Centre now (trap-local).
@@ -204,6 +210,7 @@ func _build() -> void:
 	disc.rideable = rideable
 	disc.arc = ride_arc
 	disc.band = kill_band
+	disc.harmless = harmless
 	disc.art.cog = cog
 	add_child(disc)
 	if not ride.is_empty():
@@ -346,9 +353,24 @@ func _physics_process(delta: float) -> void:
 	disc.set_radius(radius_now)
 	disc.position = _place(pos + Vector2(0, 2.0 * radius_now * (1.0 - _rise_k)))
 	_vx = (disc.position.x - before.x) / delta if delta > 0.0 else 0.0
+	if harmless and push_at > 0.0:
+		_take_along(p)
 	if disc.visible and spin != 0.0 and absf(_vx) > 1.0:
 		disc.art.rotation += spin * delta * signf(_vx)
 	_check_jump_over(p)
+
+
+## push_at: Nib in front of the moving saw's centre is kept push_at pt ahead of it (never pulled back, never through a solid).
+func _take_along(p: Player) -> void:
+	if p == null or not disc.live or absf(_vx) <= 1.0:
+		return
+	var dir := signf(_vx)
+	var at := to_local(p.global_position) + BODY_OFFSET
+	var ahead := (at.x - disc.position.x) * dir
+	if ahead < 0.0 or ahead >= push_at or absf(at.y - disc.position.y) >= radius_now:
+		return
+	p.move_and_collide(Vector2((push_at - ahead) * dir, 0.0))
+	p.velocity.x = 0.0
 
 
 func _patrol(delta: float, p: Player) -> void:
@@ -639,6 +661,10 @@ func _player() -> Player:
 
 
 ## ---- validators / tests --------------------------------------------------------------------
+
+func can_hurt() -> bool:
+	return super() and not harmless
+
 
 ## World-space centre of the disc now.
 func disc_center() -> Vector2:

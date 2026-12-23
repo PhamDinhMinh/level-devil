@@ -40,6 +40,10 @@ extends TrapBase
 ## Batch 06 (Level 030, our own design), off by default:
 ##   harmless      teeth that look like all the others and do nothing: he can walk through them
 @export var harmless := false
+## Batch 08 (Level 034·2, our own design), off by default:
+##   overhang      a floor or ceiling row bites this many pt further at both ends, so that he cannot stand unhurt with half of him over the
+##                 edge of a shelf whose whole surface is thorns (Nib's feet hold until his middle is 10 pt out). Picture unchanged.
+@export var overhang := 0.0
 
 var holder: Node2D
 var hazard: Hazard
@@ -84,6 +88,8 @@ func _build() -> void:
 		hazard.extra = rs.slice(1)
 	else:
 		hazard.rect = Rect2(spikes_pos + Vector2(3, 0 if ceiling else 4), Vector2(count * 24 - 6, 8))
+	if overhang > 0.0 and wall_dir == 0 and not visual_hazard:
+		hazard.rect = hazard.rect.grow_individual(overhang, 0, overhang, 0)
 	hazard.active = false
 	add_child(hazard)
 	if trigger_rect.size != Vector2.ZERO:

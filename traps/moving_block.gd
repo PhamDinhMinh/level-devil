@@ -30,7 +30,12 @@ extends TrapBase
 ##                   "center": bool  Batch 06: this and the later "size" tweens keep the block's centre, not its top edge
 ##                                   (a block that shrinks away to nothing, reference L28 S2)
 ##                   "size_time": float  Phase 4.2: the "size" tween's own time (default the move's)
+##                   "by": Vector2   Batch 08 (036·1): instead of "to": this far from wherever the block is when the step begins
+##                                   (switch_steps of a block that is stopped somewhere on its way and falls there)
 ##                   "tremble": float  Batch 06 (reference L29 S2): the room trembles by this many pt while the step moves
+##                   "quiver": float Batch 08 (036·3): so many seconds the picture trembles before the move, whatever the policy on tells says:
+##                                   for a stage whose question is which warning is a real one. Collision and carrying go on unchanged
+##                   "leave": bool   Batch 08 (036·3): with `carrier`: from the start of this move on the carrier does not take the block along
 ##                 every step emits step_started(block, i) when it starts (after its hold), so other
 ##                 traps can follow one stop of the sequence (sliding_hazard.return_with_step).
 ##                 loop = true repeats the sequence forever (the trap then never reaches AFTER);
@@ -48,6 +53,13 @@ extends TrapBase
 @export var start_hidden := false
 @export var crush := true
 @export var loop := false
+## Batch 08 (reference L35 S2: once Nib has passed a place, the clock goes the other way), off by default: with loop, no new lap starts once
+## that trap has triggered; the lap that is running ends as usual, then the block is done (AFTER). Put the lap's pause at its end.
+@export var loop_until: NodePath
+## Batch 08 (reference L35 S2: he hangs over the gap and falls at once): the space left between the pushing side and Nib. 0.1 (default) = as
+## before. A block that stops flush with the edge of a floor leaves him touching that edge; if he holds the way back, the floor snap then lets
+## him slide down its side, still "standing". A little more than one frame of his walk (5) sets him free of it: he falls like from any edge.
+@export var push_gap := 0.1
 @export var stone := true            ## Honest stone look (gp-block); false = looks like terrain.
 ## Phase 4.2 moving platform (reference L6 S2): when the player enters switch_rect (switch_require,
 ## default GROUNDED = riding), the running sequence stops where it is and switch_steps run instead,
@@ -126,6 +138,23 @@ extends TrapBase
 ## Batch 05 (reference L23): cannon ±1 = the cannon look, facing right / left (scenery: use with solid = false), drawn
 ## behind the terrain so it can sink into the floor. Look only. 0 (default) = off.
 @export_range(-1, 1) var cannon := 0
+## Batch 08 (reference L35 S4: a ceiling that every switch sets to another speed): pace_with[i] = a trap whose pace_signal, at its
+## pace_count-th emission in a life, sets the running and every later "speed" move to pace_speeds[i] pt/s. The last switch counts. The
+## block goes on from where it is, with no stop; waits and "time" moves keep their length. Empty (default) = off.
+@export var pace_with: Array[NodePath] = []
+@export var pace_speeds: Array[float] = []
+@export var pace_signal := &"step_started"
+@export var pace_count := 2          ## Default 2: a switch's press (its first step is the rise).
+
+## Batch 08 (036·5: toothed pillars that a plank runs through at the height of their tops), off by default: the solid box is this much
+## narrower than the picture at the left and at the right, so that nobody stands on the rim of a pillar beside its teeth.
+@export var solid_inset := 0.0
+
+## Batch 08 (reference L36 S3: a plank of six tiles that travels all the time and loses them one by one), off by default: carrier = another
+## MovingBlock whose offset is added to this block's own. The steps are written as if the carrier stood still ("to" and "speed" are relative
+## to it), and all blocks of one carrier stay together to the frame however many steps each of them has run. Unlike rides_on it is for solid
+## blocks: they carry and push Nib. A step with "leave" ends the common way for the rest of the life.
+@export var carrier: NodePath
 
 signal switched(block: MovingBlock)
 signal moved(offset: Vector2)      ## Batch 06: the block's offset has changed (TrapBase.rides_on).
@@ -136,6 +165,12 @@ var body: StaticBody2D               ## An AnimatableBody2D, or a StaticBody2D w
 var shape: CollisionShape2D
 var offset := Vector2.ZERO:         ## Current offset from BEFORE (tweened; applied at once).
 	set = _set_offset
+var _own := Vector2.ZERO:            ## carrier: the block's own part of the offset (tweened by the steps).
+	set(v):
+		_own = v
+		offset = _ride + _own
+var _ride := Vector2.ZERO           ## carrier: the part that comes from the carrier.
+var _left := false                  ## carrier: a "leave" step has begun.
 var crushed_count := 0
 var _vis: BlockVisual
 var _hold_hit: Array[bool] = []
@@ -156,6 +191,10 @@ var size_now := Vector2.ZERO:       ## Current size (tweened by "size" steps).
 var gravity_vel := Vector2.ZERO     ## gravity_accel mode: the block's velocity now (pt/s).
 var _g_dest := Vector2.ZERO         ## gravity_accel mode: the offset of the rest it moves to.
 var _g_active := false              ## gravity_accel mode: moving (stepped in _physics_process).
+var pace := 0.0                     ## pace_with: the speed set last in this life (0 = the steps' own).
+var _pace_hits: Array[int] = []
+var _mover: Tween                   ## The tween of the "speed" move that runs now, and the speed it was made with.
+var _mover_speed := 0.0
 var _grow_center := false           ## Batch 05 pop_in(): the size tween keeps the block's centre, not its top edge.
 
 
@@ -173,7 +212,7 @@ func _build() -> void:
 	add_child(body)
 	shape = CollisionShape2D.new()
 	var s := RectangleShape2D.new()
-	s.size = block_rect.size
+	s.size = _solid_size(block_rect.size)
 	shape.shape = s
 	shape.position = block_rect.position + block_rect.size / 2.0
 	body.add_child(shape)
@@ -219,6 +258,9 @@ func _build() -> void:
 
 func _restore() -> void:
 	_cue_pending = false
+	_left = false
+	_ride = Vector2.ZERO
+	_own = Vector2.ZERO
 	offset = Vector2.ZERO        # the setter moves the body; reset never pushes (player respawns)
 	_vis.position = Vector2.ZERO
 	_step = -1
@@ -230,6 +272,10 @@ func _restore() -> void:
 	_seq_loop = loop
 	is_switched = false
 	_switch_hits = 0
+	pace = 0.0
+	_pace_hits.resize(pace_with.size())
+	_pace_hits.fill(0)
+	_mover = null
 	_grow_center = false
 	size_now = block_rect.size
 	stood = 0.0
@@ -315,9 +361,42 @@ func switch_now() -> void:
 
 func _connect_chain() -> void:
 	super()
+	var c := get_node_or_null(carrier) as MovingBlock if not carrier.is_empty() else null
+	if c and not c.moved.is_connected(_on_carrier_moved.bind(c)):
+		c.moved.connect(_on_carrier_moved.bind(c))
 	var src := get_node_or_null(switch_with) as TrapBase if not switch_with.is_empty() else null
 	if src and src.has_signal(switch_signal) and not src.is_connected(switch_signal, _on_switch_source):
 		src.connect(switch_signal, _on_switch_source)
+	for i in mini(pace_with.size(), pace_speeds.size()):
+		var by := get_node_or_null(pace_with[i])
+		if by == null or not by.has_signal(pace_signal):
+			continue
+		var argc := 0
+		for d in by.get_signal_list():
+			if d.name == pace_signal:
+				argc = (d.args as Array).size()
+		var to := _on_pace_source.bind(i)
+		by.connect(pace_signal, to.unbind(argc) if argc > 0 else to)
+
+
+## pace_with: from now on this speed, also in the middle of a move.
+func _on_pace_source(i: int) -> void:
+	_pace_hits[i] += 1
+	if _pace_hits[i] != pace_count:
+		return
+	pace = pace_speeds[i]
+	if _mover and _mover.is_valid():
+		_mover.set_speed_scale(pace / _mover_speed)
+
+
+## The carrier has moved: this block goes with it (a reset of the carrier takes nobody along).
+func _on_carrier_moved(off: Vector2, c: MovingBlock) -> void:
+	if _left:
+		return
+	_ride = off
+	_snapping = c.state == State.BEFORE
+	offset = _ride + _own
+	_snapping = false
 
 
 func _on_switch_source(_b = null, _n = null) -> void:
@@ -326,10 +405,16 @@ func _on_switch_source(_b = null, _n = null) -> void:
 		switch_now()
 
 
+## loop_until: that trap has triggered in this life.
+func _loop_over() -> bool:
+	var t := get_node_or_null(loop_until) as TrapBase if not loop_until.is_empty() else null
+	return t != null and t.state != State.BEFORE
+
+
 func _run(i: int) -> void:
 	var seq := _seq_steps
 	if i >= seq.size():
-		if _seq_loop and seq.size() > 0:
+		if _seq_loop and seq.size() > 0 and not _loop_over():
 			_hold_hit.fill(false)
 			for z in _hold_zones:
 				z.rearm()
@@ -358,6 +443,9 @@ func _continue(i: int) -> void:
 	var shake: float = float(st.get("shake", 0.0))
 	if shake > 0.0:
 		_wobble_or_wait(t, _vis, shake)   # VTC: tells off → the same wait, the block stays still
+	var quiver: float = float(st.get("quiver", 0.0))
+	if quiver > 0.0:
+		_quiver(t, quiver)
 	if _cue_pending:
 		_cue_pending = false
 		if wait > 0.0 or shake > 0.0:
@@ -370,7 +458,13 @@ func _continue(i: int) -> void:
 		t.tween_callback(func() -> void:
 			if g == _gen and _hidden:
 				_set_hidden(false))
-	var to: Vector2 = st.get("to", offset)
+	if st.get("leave", false):
+		t.tween_callback(func() -> void:
+			if g == _gen:
+				_left = true)
+	var prop := "offset" if carrier.is_empty() else "_own"
+	var from: Vector2 = get(prop)
+	var to: Vector2 = from + st["by"] if st.has("by") else st.get("to", from)
 	if snap:
 		t.tween_callback(func() -> void:
 			if g == _gen:
@@ -381,10 +475,19 @@ func _continue(i: int) -> void:
 		var dur := maxf(0.01, float(st.get("time", 0.4)))
 		if st.has("speed"):
 			# the block is still while it waits or shakes, so its distance is known now
-			dur = maxf(0.01, offset.distance_to(to) / maxf(1.0, float(st["speed"])))
+			var speed := maxf(1.0, float(st["speed"]))
+			dur = maxf(0.01, from.distance_to(to) / speed)
+			if not pace_with.is_empty():
+				t.tween_callback(func() -> void:
+					if g != _gen:
+						return
+					_mover = t
+					_mover_speed = speed
+					if pace > 0.0:
+						t.set_speed_scale(pace / speed))
 		if st.has("tremble") and stage_node():
 			t.tween_callback(stage_node().tremble.bind(float(st["tremble"]), dur))
-		t.tween_property(self, "offset", to, dur)
+		t.tween_property(self, prop, to, dur)
 		if st.get("center", false):
 			_grow_center = true
 		if st.has("size"):
@@ -392,15 +495,31 @@ func _continue(i: int) -> void:
 	t.tween_callback(func() -> void:
 		if g != _gen:
 			return
+		_mover = null
 		if st.get("hide", false):
 			_set_hidden(true)
 		_run(i + 1))
 
 
+const QUIVER := 2.0          ## "quiver": the picture goes so far to either side (pt) …
+const QUIVER_BEAT := 0.04    ## … and changes sides so often (s).
+
+func _quiver(t: Tween, time: float) -> void:
+	t.tween_callback(func() -> void: Audio.play("creak"))
+	var n := maxi(1, int(round(time / QUIVER_BEAT)))
+	for i in n:
+		t.tween_callback(func() -> void: _vis.position.x = QUIVER if i % 2 == 0 else -QUIVER)
+		t.tween_interval(time / n)
+	t.tween_callback(func() -> void: _vis.position.x = 0.0)
+
+
 ## A jump with no push or carry (the block is hidden, e.g. wrapping through a wall).
 func _snap_to(v: Vector2) -> void:
 	_snapping = true
-	offset = v
+	if carrier.is_empty():
+		offset = v
+	else:
+		_own = v
 	_snapping = false
 
 
@@ -408,11 +527,16 @@ func _set_size(v: Vector2) -> void:
 	size_now = v
 	if shape == null:
 		return
-	(shape.shape as RectangleShape2D).size = v
+	(shape.shape as RectangleShape2D).size = _solid_size(v)
 	var r := _sized(v)
 	shape.position = r.get_center()
 	_vis.rect = r
 	_vis.queue_redraw()
+
+
+## solid_inset: the size of the solid box of a block drawn at size v.
+func _solid_size(v: Vector2) -> Vector2:
+	return v if solid_inset <= 0.0 else Vector2(maxf(1.0, v.x - 2.0 * solid_inset), v.y)
 
 
 ## The block's rect (BEFORE place, no offset) at size v: top edge and horizontal centre kept, or (pop_in) the centre.
@@ -447,7 +571,7 @@ func slide_to(to: Vector2, time: float) -> void:
 
 func _set_offset(v: Vector2) -> void:
 	var d := v - offset
-	var p := _player() if body and d != Vector2.ZERO and state != State.BEFORE and not _snapping else null
+	var p := _player() if body and d != Vector2.ZERO and (state != State.BEFORE or _ride != Vector2.ZERO) and not _snapping else null
 	var riding := p != null and not _hidden and _is_riding(p)
 	offset = v
 	moved.emit(v)
@@ -658,11 +782,13 @@ func _player() -> Player:
 	return p if p and p.is_active() else null
 
 
-## Rect of the block now (stage-local; the trap node sits at the stage origin in our scenes).
+## Rect of the block's solid box now (stage-local; the trap node sits at the stage origin in our scenes).
 func current_rect() -> Rect2:
 	var sz := size_now if size_now != Vector2.ZERO else block_rect.size
 	var r := _sized(sz)
-	return Rect2(global_position + r.position + offset, sz)
+	if solid_inset > 0.0:
+		r = Rect2(r.position + Vector2(solid_inset, 0.0), _solid_size(sz))
+	return Rect2(global_position + r.position + offset, r.size)
 
 
 func _is_riding(p: Player) -> bool:
@@ -710,7 +836,10 @@ func _carry_y(p: Player, dy: float) -> void:
 func _push(p: Player, d: Vector2) -> void:
 	var r := current_rect()
 	var f := p.feet_rect()
-	if not r.intersects(f):
+	var reach := r
+	if push_gap > 0.1 and d.x != 0.0:      # push_gap: he is pushed as soon as he is nearer than that
+		reach = r.grow_side(SIDE_RIGHT if d.x > 0.0 else SIDE_LEFT, push_gap)
+	if not reach.intersects(f):
 		return
 	# R3: a step with "lethal": true is a hit, not a push (003·3's charge: contact kills)
 	if _step >= 0 and _step < _seq_steps.size() and bool(_seq_steps[_step].get("lethal", false)) and d.x != 0.0:
@@ -719,9 +848,9 @@ func _push(p: Player, d: Vector2) -> void:
 		return
 	var push := Vector2.ZERO
 	if d.x > 0.0:
-		push.x = r.end.x - f.position.x + 0.1
+		push.x = r.end.x - f.position.x + push_gap
 	elif d.x < 0.0:
-		push.x = r.position.x - f.end.x - 0.1
+		push.x = r.position.x - f.end.x - push_gap
 	if d.y < 0.0:
 		push.y = r.position.y - f.end.y - 0.1      # rising into the player lifts them
 	elif d.y > 0.0 and push.x == 0.0:
@@ -757,12 +886,14 @@ func solid_rects() -> Array[Rect2]:
 ## Batch 05: a block with cancel_with leaves no after rect (the static estimate cannot know which of the pair fires).
 func after_rects() -> Array[Rect2]:
 	var out: Array[Rect2] = []
+	if not carrier.is_empty():
+		return out     # Batch 08 (036·3): where a carried block's steps leave it depends on where its carrier is by then
 	if not solid or not cancel_with.is_empty():
 		return out     # Batch 05 (021·3): with cancel_with the block may never fire in a life (one of two door shafts)
 	var off := Vector2.ZERO
 	var sz := block_rect.size
 	for st in steps:
-		off = st.get("to", off)
+		off = off + st["by"] if st.has("by") else st.get("to", off)
 		sz = st.get("size", sz)
 		if not st.get("hide", false) and not st.get("transient", false):
 			out.append(_rect_at(off, sz))
@@ -780,7 +911,7 @@ func _stop_rects(seq: Array[Dictionary]) -> Array[Rect2]:
 	var off := Vector2.ZERO
 	var sz := block_rect.size
 	for st in seq:
-		off = st.get("to", off)
+		off = off + st["by"] if st.has("by") else st.get("to", off)
 		sz = st.get("size", sz)
 		if not st.get("hide", false) and not st.get("snap", false):
 			out.append(_rect_at(off, sz))
@@ -795,6 +926,11 @@ func carry_stops() -> Array[Rect2]:
 		return out
 	if not start_hidden:
 		out.append(Rect2(block_rect.position + position, block_rect.size))
+	var c := get_node_or_null(carrier) as MovingBlock if not carrier.is_empty() else null
+	if c:
+		for q in c._stop_rects(c.steps):      # Batch 08: at its own place on the carrier, wherever that stops
+			out.append(Rect2(q.position - c.block_rect.position + block_rect.position, block_rect.size))
+		return out
 	out.append_array(_stop_rects(steps))
 	if loop and out.size() >= 2:
 		out.append(out[0])

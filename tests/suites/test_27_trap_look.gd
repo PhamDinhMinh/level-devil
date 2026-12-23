@@ -182,6 +182,20 @@ func _surfaces(s: Stage) -> Array[Rect2]:
 	for tr in s.traps():
 		out.append_array(tr.solid_rects())
 		out.append_array(tr.after_rects())
+		if tr is HollowGround:     # 033·3: ground of which only the outline is solid; its teeth stand on it like on any other
+			out.append_array((tr as HollowGround).slabs)
+	return out
+
+
+## The block a row of teeth goes along with, where it waits (029·2, 033·5); no rect without one.
+func _carrier_rects(s: Stage, h: HiddenSpikes) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var b := h.get_node_or_null(h.rides_on) as MovingBlock if not h.rides_on.is_empty() else null
+	if b:
+		out.append(b.block_rect)
+	var ex := s.get_node_or_null("Exit") as Node2D
+	if h.reveal_on_fire and ex:    # 033·3: teeth that come out on the door itself (24 x 48)
+		out.append(Rect2(ex.position + Vector2(-12, -48), Vector2(24, 48)))
 	return out
 
 
@@ -239,20 +253,21 @@ func test_spike_rows_sit_flush_like_static_rows() -> void:
 			elif c is HiddenSpikes and (c as HiddenSpikes).wall_dir != 0:
 				# Phase 4.2 (009·5): a wall column hides in, and comes out flush with, a wall face
 				var hp: Vector2 = c.spikes_pos
-				check(_beside(rs, hp, c.count * 24.0, (c as HiddenSpikes).wall_dir, (c as HiddenSpikes).reach), "%s %s sits flush on a wall" % [tag, c.name])
+				check(_beside(rs + _carrier_rects(s, c), hp, c.count * 24.0, (c as HiddenSpikes).wall_dir, (c as HiddenSpikes).reach), "%s %s sits flush on a wall" % [tag, c.name])
 			elif c is HiddenSpikes and (c as HiddenSpikes).ceiling:
 				# Phase 4.4 (016·1, 016·4): a ceiling row hides in, and hangs flush under, an underside
 				var up: Vector2 = c.spikes_pos
-				var over: Array[Rect2] = rs.duplicate()
-				var carrier := c.get_node_or_null(c.rides_on) as MovingBlock if not (c as HiddenSpikes).rides_on.is_empty() else null
-				if carrier:        # 029·2: under a block that still waits, hidden, inside the floor
-					over.append(carrier.block_rect)
-				check(_under(over, up.x, up.x + c.count * 24.0, up.y), "%s %s hangs flush under a ceiling" % [tag, c.name])
+				# 029·2: under a block that still waits, hidden, inside the floor
+				# 034·5: a harmless row that never comes out further than its tips hangs 7 pt inside the ceiling; the real one follows it
+				var sunk := 7.0 if (c as HiddenSpikes).harmless else 0.0
+				var over: Array[Rect2] = rs + _carrier_rects(s, c)
+				check(_under(over, up.x, up.x + c.count * 24.0, up.y) or _under(over, up.x, up.x + c.count * 24.0, up.y + sunk), "%s %s hangs flush under a ceiling" % [tag, c.name])
 			elif c is SlidingHazard or c is HiddenSpikes:
 				var p: Vector2 = c.spikes_pos
 				var h := 15.0 if c.tall else 12.0
 				talls[c.tall] = true
-				check(_on_top(rs, p.x, p.x + c.count * 24.0, p.y + h), "%s %s rises from / slides on a surface" % [tag, c.name])
+				var on: Array[Rect2] = rs + _carrier_rects(s, c) if c is HiddenSpikes else rs
+				check(_on_top(on, p.x, p.x + c.count * 24.0, p.y + h), "%s %s rises from / slides on a surface" % [tag, c.name])
 			elif c is FallingBlock and (c as FallingBlock).style == FallingBlock.Style.SPIKES:
 				var fb := c as FallingBlock
 				var found := fb.find_children("Stub", "BlockVisual", true, false)

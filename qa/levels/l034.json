@@ -1,0 +1,1503 @@
+{
+ "level": 34,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l034_s01",
+   "solution": [
+    "to 1190",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "to 1118",
+    "jump 2",
+    "to 1059",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "to 1031",
+    "jump 2",
+    "to 963",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "to 937",
+    "jump 2",
+    "dir l",
+    "grounded",
+    "to 806",
+    "dir 0",
+    "wait 12",
+    "jump 2",
+    "grounded",
+    "wait 8",
+    "jump 2",
+    "to 712",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "to 656",
+    "dir 0",
+    "grounded",
+    "wait 8",
+    "to 604",
+    "jump 2",
+    "to 512",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "jump 2",
+    "to 462",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "jump 2",
+    "to 412",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "to 366",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "to 274",
+    "jump 2",
+    "to 184",
+    "dir 0",
+    "grounded",
+    "wait 12",
+    "to 154",
+    "jump 2",
+    "dir l",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Left",
+     "route": [
+      "dir l",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "the other way",
+     "route": [
+      "dir r",
+      "wait 100"
+     ],
+     "fires": []
+    },
+    {
+     "label": "jump for the place where the block stood",
+     "route": [
+      "to 1190",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1118",
+      "jump 2",
+      "to 1059",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1031",
+      "jump 2",
+      "to 963",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 937",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "to 806",
+      "dir 0",
+      "wait 12",
+      "jump 2",
+      "to 752",
+      "dir 0",
+      "wait 60"
+     ],
+     "fires": [
+      "Hopper"
+     ]
+    },
+    {
+     "label": "rest behind the block",
+     "route": [
+      "to 1190",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1118",
+      "jump 2",
+      "to 1059",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1031",
+      "jump 2",
+      "to 963",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 937",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "to 806",
+      "dir 0",
+      "wait 12",
+      "jump 2",
+      "grounded",
+      "wait 8",
+      "jump 2",
+      "to 712",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 656",
+      "dir 0",
+      "grounded",
+      "wait 8",
+      "to 620",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Turn"
+     ]
+    },
+    {
+     "label": "from the stairs into the thorns",
+     "route": [
+      "to 1190",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1118",
+      "jump 2",
+      "to 1059",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1031",
+      "jump 2",
+      "to 963",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 937",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "to 806",
+      "dir 0",
+      "wait 12",
+      "jump 2",
+      "grounded",
+      "wait 8",
+      "jump 2",
+      "to 712",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 656",
+      "dir 0",
+      "grounded",
+      "wait 8",
+      "to 604",
+      "jump 2",
+      "to 512",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "to 462",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "to 412",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 366",
+      "jump 2",
+      "to 236",
+      "dir 0",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "one row further, into the thorns",
+     "route": [
+      "to 1190",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1118",
+      "jump 2",
+      "to 1059",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1031",
+      "jump 2",
+      "to 963",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 937",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "to 806",
+      "dir 0",
+      "wait 12",
+      "jump 2",
+      "grounded",
+      "wait 8",
+      "jump 2",
+      "to 712",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 656",
+      "dir 0",
+      "grounded",
+      "wait 8",
+      "to 604",
+      "jump 2",
+      "to 512",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "to 462",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "to 412",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 366",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 274",
+      "jump 2",
+      "to 184",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "jump 2",
+      "to 104",
+      "dir 0",
+      "wait 60"
+     ],
+     "fires": [
+      "Row7"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R34-1-1, -2: up to the stairs the bare floor kills him who touches it, the piece behind the start as well; nothing shows it",
+     "nodes": [
+      "Ground"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R34-1-3: the thorns there carry him; they look exactly like all the others",
+     "nodes": [
+      "Row1",
+      "Row2",
+      "Row3",
+      "Row4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R34-1-5: the block hops one tile on the moment he jumps next to it, once a life; the tile it leaves is bare floor",
+     "nodes": [
+      "Hopper",
+      "HopperTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R34-1-4: the thorns on the block and on the three steps are harmless too",
+     "nodes": [
+      "HopperTeeth",
+      "Step1",
+      "Step2",
+      "Step3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R34-1-6, -7: past the stairs everything is as usual again: the floor is safe, the next row kills",
+     "nodes": [
+      "Row6"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R34-1-8, -9: the door on its block is real; every life starts from nothing",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A34-1-1: the row behind the block carries him for 0.8 s only; then its thorns go in, he sees it for a quarter of a second, and it is bare floor",
+     "nodes": [
+      "Row5",
+      "Turn"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A34-1-2: one more row comes up on the safe floor when he comes near the door; it kills, like the one before it",
+     "nodes": [
+      "Row7"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l034_s02",
+   "solution": [
+    "to 388",
+    "jump 20",
+    "to 340",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "jump 20",
+    "grounded",
+    "to 908",
+    "jump 20",
+    "to 956",
+    "dir 0",
+    "grounded",
+    "dir l",
+    "jump 20",
+    "grounded",
+    "to 518",
+    "dir 0",
+    "wait 118",
+    "to 388",
+    "jump 20",
+    "to 340",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "jump 20",
+    "grounded",
+    "to 740",
+    "dir 0",
+    "wait 56",
+    "jump 20",
+    "grounded",
+    "dir l",
+    "jump 20",
+    "grounded",
+    "clear 400"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "hold Right",
+     "route": [
+      "dir r",
+      "wait 100"
+     ],
+     "fires": []
+    },
+    {
+     "label": "walk on over the second shelf",
+     "route": [
+      "to 388",
+      "jump 20",
+      "to 340",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 20",
+      "grounded",
+      "to 908",
+      "jump 20",
+      "to 956",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "HoleA",
+      "Step0",
+      "Thorns1"
+     ]
+    },
+    {
+     "label": "walk on as soon as the hole has closed",
+     "route": [
+      "to 388",
+      "jump 20",
+      "to 340",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 20",
+      "grounded",
+      "to 908",
+      "jump 20",
+      "to 956",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "to 518",
+      "dir 0",
+      "wait 74",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "HoleA",
+      "Thorns1"
+     ]
+    },
+    {
+     "label": "wait too long before the hole",
+     "route": [
+      "to 388",
+      "jump 20",
+      "to 340",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 20",
+      "grounded",
+      "to 908",
+      "jump 20",
+      "to 956",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "to 518",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Thorns2"
+     ]
+    },
+    {
+     "label": "let the block push",
+     "route": [
+      "to 388",
+      "jump 20",
+      "to 340",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 20",
+      "grounded",
+      "to 908",
+      "jump 20",
+      "to 956",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "to 518",
+      "dir 0",
+      "wait 118",
+      "to 388",
+      "jump 20",
+      "to 340",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 20",
+      "grounded",
+      "to 740",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Block",
+      "Thorns3"
+     ]
+    },
+    {
+     "label": "rest on the block",
+     "route": [
+      "to 388",
+      "jump 20",
+      "to 340",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 20",
+      "grounded",
+      "to 908",
+      "jump 20",
+      "to 956",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "to 518",
+      "dir 0",
+      "wait 118",
+      "to 388",
+      "jump 20",
+      "to 340",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 20",
+      "grounded",
+      "to 740",
+      "dir 0",
+      "wait 56",
+      "jump 20",
+      "grounded",
+      "wait 400"
+     ],
+     "fires": [
+      "BlockThorns"
+     ]
+    },
+    {
+     "label": "stop before the door",
+     "route": [
+      "to 388",
+      "jump 20",
+      "to 340",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 20",
+      "grounded",
+      "to 908",
+      "jump 20",
+      "to 956",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "to 518",
+      "dir 0",
+      "wait 118",
+      "to 388",
+      "jump 20",
+      "to 340",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "jump 20",
+      "grounded",
+      "to 740",
+      "dir 0",
+      "wait 56",
+      "jump 20",
+      "grounded",
+      "dir l",
+      "jump 20",
+      "grounded",
+      "to 440",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Thorns4"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R34-2-1: a switch on the first shelf; the ceiling is too low to jump over it",
+     "nodes": [
+      "Switch"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R34-2-2, -3, -4: it starts a flood of thorns: the whole ground floor at once, then one floor after another from the bottom, by the clock, also under his feet",
+     "nodes": [
+      "Thorns0",
+      "Step0",
+      "Thorns1",
+      "Step1",
+      "Thorns2",
+      "Thorns2a",
+      "Thorns2b",
+      "Step2",
+      "Thorns3",
+      "Step3",
+      "BlockThorns",
+      "Thorns4",
+      "Thorns4b"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R34-2-5, -6: a hole in the second shelf opens towards him and closes again, one second after it began",
+     "nodes": [
+      "HoleA"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R34-2-7: a wide hole opens in the top shelf, over his head",
+     "nodes": [
+      "HoleB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R34-2-8, -9, -10: half a second later a block slides out of the step; it pushes him into a dead end without hurting him, and it is the step up through the hole",
+     "nodes": [
+      "Block"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R34-2-11: the sides of the tower are open; every life starts from nothing",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A34-2-1: the flood takes 1.6 s for a floor instead of 1.75, and 1.4 s for the last two",
+     "nodes": [
+      "Thorns0",
+      "Step0",
+      "Thorns1",
+      "Step1",
+      "Thorns2",
+      "Step2",
+      "Thorns3",
+      "Step3",
+      "Thorns4"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A34-2-2: the hole that has just closed opens a second time, for half a second",
+     "nodes": [
+      "HoleA"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l034_s03",
+   "solution": [
+    "to 805",
+    "dir l",
+    "grounded",
+    "wait 46",
+    "jump 2",
+    "grounded",
+    "jump 2",
+    "grounded",
+    "dir 0",
+    "wait 5",
+    "to 490",
+    "dir 0",
+    "wait 46",
+    "jump 2",
+    "dir l",
+    "to 368",
+    "to 690",
+    "dir 0",
+    "wait 80",
+    "jump 2",
+    "dir l",
+    "to 640",
+    "dir 0",
+    "grounded",
+    "wait 26",
+    "jump 2",
+    "dir r",
+    "to 676",
+    "dir 0",
+    "grounded",
+    "wait 5",
+    "to 690",
+    "dir 0",
+    "wait 118",
+    "jump 2",
+    "dir l",
+    "grounded",
+    "to 490",
+    "dir 0",
+    "wait 60",
+    "jump 2",
+    "dir l",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk on and stop in the tunnel",
+     "route": [
+      "to 805",
+      "dir l",
+      "grounded",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "TunnelTeeth"
+     ]
+    },
+    {
+     "label": "hold Left",
+     "route": [
+      "dir l",
+      "wait 250"
+     ],
+     "fires": [
+      "TunnelTeeth"
+     ]
+    },
+    {
+     "label": "stand under a block at the start",
+     "route": [
+      "to 1170",
+      "dir 0",
+      "wait 420"
+     ],
+     "fires": [
+      "First"
+     ]
+    },
+    {
+     "label": "walk off behind the spawn",
+     "route": [
+      "dir r",
+      "wait 120"
+     ],
+     "fires": []
+    },
+    {
+     "label": "on to the door while the gaps shut",
+     "route": [
+      "to 805",
+      "dir l",
+      "grounded",
+      "wait 46",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "dir 0",
+      "wait 5",
+      "to 490",
+      "dir 0",
+      "wait 46",
+      "jump 2",
+      "dir l",
+      "to 368",
+      "dir l",
+      "wait 60"
+     ],
+     "fires": [
+      "Ahead"
+     ]
+    },
+    {
+     "label": "stand still when the gaps shut",
+     "route": [
+      "to 805",
+      "dir l",
+      "grounded",
+      "wait 46",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "dir 0",
+      "wait 5",
+      "to 490",
+      "dir 0",
+      "wait 46",
+      "jump 2",
+      "dir l",
+      "to 368",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Ahead"
+     ]
+    },
+    {
+     "label": "jump the one from the door and rest",
+     "route": [
+      "to 805",
+      "dir l",
+      "grounded",
+      "wait 46",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "dir 0",
+      "wait 5",
+      "to 490",
+      "dir 0",
+      "wait 46",
+      "jump 2",
+      "dir l",
+      "to 368",
+      "to 690",
+      "dir 0",
+      "wait 80",
+      "jump 2",
+      "dir l",
+      "to 640",
+      "dir 0",
+      "grounded",
+      "wait 100"
+     ],
+     "fires": [
+      "Behind"
+     ]
+    },
+    {
+     "label": "run from the one behind",
+     "route": [
+      "to 805",
+      "dir l",
+      "grounded",
+      "wait 46",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "dir 0",
+      "wait 5",
+      "to 490",
+      "dir 0",
+      "wait 46",
+      "jump 2",
+      "dir l",
+      "to 368",
+      "to 690",
+      "dir 0",
+      "wait 80",
+      "jump 2",
+      "dir l",
+      "to 640",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "wait 120"
+     ],
+     "fires": [
+      "Group2"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R34-3-1, -2, -3, -4: groups of three thorns roll towards him, the first when he sets off, the others by the clock from the same place; they can only be jumped between the hanging blocks",
+     "nodes": [
+      "First",
+      "Group2",
+      "Group3",
+      "Group4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R34-3-5, -7: a pit nobody has drawn; he sinks into the floor and stands unhurt in a tunnel, and the groups pass over him",
+     "nodes": [
+      "Lid"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R34-3-6: the way out at its far end, two jumps up; from above it is floor",
+     "nodes": [
+      "Ledge",
+      "WayOut"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R34-3-8: as he comes near the door the last two gaps shut, and the next group comes up in front of him",
+     "nodes": [
+      "Shut1",
+      "Shut2",
+      "Ahead"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R34-3-9: 2.5 s later they open again, the last one as far as the door, once per life",
+     "nodes": [
+      "Shut1",
+      "Shut2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R34-3-10: the floor ends behind the spawn",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A34-3-1: the tunnel is no place to wait: teeth come up in it, one after the other, from the end where he fell in",
+     "nodes": [
+      "TunnelTeeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A34-3-2: while he waits in the earlier gap a group comes up behind him too: two jumps, one each way",
+     "nodes": [
+      "Behind"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l034_s04",
+   "solution": [
+    "to 1008",
+    "jump 20",
+    "grounded",
+    "to 800",
+    "jump 20",
+    "grounded",
+    "to 627",
+    "jump 20",
+    "grounded",
+    "to 408",
+    "jump 20",
+    "grounded",
+    "dir l",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Left",
+     "route": [
+      "dir l",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "rest behind row 1",
+     "route": [
+      "to 1008",
+      "jump 20",
+      "grounded",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Row1"
+     ]
+    },
+    {
+     "label": "stop in front of row 2",
+     "route": [
+      "to 1008",
+      "jump 20",
+      "grounded",
+      "to 806",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Row2",
+      "TileG"
+     ]
+    },
+    {
+     "label": "jump row 3 late",
+     "route": [
+      "to 1008",
+      "jump 20",
+      "grounded",
+      "to 800",
+      "jump 20",
+      "grounded",
+      "to 606",
+      "jump 20",
+      "grounded",
+      "wait 30"
+     ],
+     "fires": [
+      "Row3"
+     ]
+    },
+    {
+     "label": "rest behind row 3",
+     "route": [
+      "to 1008",
+      "jump 20",
+      "grounded",
+      "to 800",
+      "jump 20",
+      "grounded",
+      "to 627",
+      "jump 20",
+      "grounded",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "TileL"
+     ]
+    },
+    {
+     "label": "jump row 4 early",
+     "route": [
+      "to 1008",
+      "jump 20",
+      "grounded",
+      "to 800",
+      "jump 20",
+      "grounded",
+      "to 627",
+      "jump 20",
+      "grounded",
+      "to 430",
+      "jump 20",
+      "grounded",
+      "wait 30"
+     ],
+     "fires": [
+      "Row4"
+     ]
+    },
+    {
+     "label": "rest behind row 4",
+     "route": [
+      "to 1008",
+      "jump 20",
+      "grounded",
+      "to 800",
+      "jump 20",
+      "grounded",
+      "to 627",
+      "jump 20",
+      "grounded",
+      "to 408",
+      "jump 20",
+      "grounded",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Row4"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R34-4-1: the bare floor is safe; row 1 stands still until he has jumped it",
+     "nodes": [
+      "Row1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R34-4-2, -7: as he comes near, row 2 hops into the place where he wants to land, and back; once a life",
+     "nodes": [
+      "Row2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R34-4-3, -9: half a second after that hop the tile in front of row 2 is gone, for the rest of the life",
+     "nodes": [
+      "TileG"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R34-4-4: row 3 lunges towards him and goes back, not quite all the way: who jumps late meets it",
+     "nodes": [
+      "Row3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R34-4-5, -8: row 4 creeps away, so that an early jump falls short, rushes back under him, then races to the door and stays there; always the same path",
+     "nodes": [
+      "Row4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R34-4-6, -11: the lines are places, at any height, each once a life; every life starts from nothing",
+     "nodes": [
+      "Row2",
+      "Row3",
+      "Row4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A34-4-1: a moment after he has landed behind it, row 1 starts to walk after him as far as the edge of the hole: no resting place before row 2",
+     "nodes": [
+      "Row1"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A34-4-2: the ground where he lands behind row 3 goes too, half a second after he has touched it: no resting place before row 4",
+     "nodes": [
+      "TileL"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "A34-4-3: what lies behind an open hole sinks a moment later, thorns and all: whoever turned back is not left standing without a way",
+     "nodes": [
+      "Ground",
+      "Middle"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l034_s05",
+   "solution": [
+    "to 1058",
+    "jump 2",
+    "dir l",
+    "grounded",
+    "dir 0",
+    "wait 12",
+    "to 726",
+    "jump 2",
+    "to 632",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "to 612",
+    "jump 2",
+    "to 506",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "to 492",
+    "jump 2",
+    "to 392",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "to 588",
+    "dir 0",
+    "wait 84",
+    "to 464",
+    "dir 0",
+    "wait 70",
+    "to 222",
+    "jump 2",
+    "dir l",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Left (into the front teeth)",
+     "route": [
+      "dir l",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "let go in the fall",
+     "route": [
+      "to 1058",
+      "jump 2",
+      "to 940",
+      "dir 0",
+      "wait 100"
+     ],
+     "fires": [
+      "Field"
+     ]
+    },
+    {
+     "label": "walk on in the pit",
+     "route": [
+      "to 1058",
+      "jump 2",
+      "dir l",
+      "wait 160"
+     ],
+     "fires": [
+      "Group2"
+     ]
+    },
+    {
+     "label": "ride up where he landed",
+     "route": [
+      "to 1058",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "dir 0",
+      "wait 12",
+      "to 726",
+      "jump 2",
+      "to 632",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 612",
+      "jump 2",
+      "to 506",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 492",
+      "jump 2",
+      "to 392",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "LeftTeeth"
+     ]
+    },
+    {
+     "label": "stay in the free half",
+     "route": [
+      "to 1058",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "dir 0",
+      "wait 12",
+      "to 726",
+      "jump 2",
+      "to 632",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 612",
+      "jump 2",
+      "to 506",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 492",
+      "jump 2",
+      "to 392",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 588",
+      "dir 0",
+      "wait 250"
+     ],
+     "fires": [
+      "RightTeeth"
+     ]
+    },
+    {
+     "label": "walk to the door",
+     "route": [
+      "to 1058",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "dir 0",
+      "wait 12",
+      "to 726",
+      "jump 2",
+      "to 632",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 612",
+      "jump 2",
+      "to 506",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 492",
+      "jump 2",
+      "to 392",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 588",
+      "dir 0",
+      "wait 84",
+      "to 464",
+      "dir 0",
+      "wait 70",
+      "dir l",
+      "wait 150"
+     ],
+     "fires": [
+      "Tile",
+      "TileTeeth"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R34-5-1: a group of three teeth in the corridor, the door in sight behind it",
+     "nodes": [
+      "Front",
+      "FrontLast"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R34-5-2: in the jump over it the whole floor behind falls away, faster than he does",
+     "nodes": [
+      "Floor"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R34-5-3, -4, -5: teeth come up only when the floor is nearly down: a wide field first, so he has to hold the direction while he falls, then single groups with bare floor between them",
+     "nodes": [
+      "Field",
+      "Group2",
+      "Group3",
+      "Group4",
+      "Group5",
+      "Group6"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R34-5-6: in the jump over the fourth group the bottom becomes a lift, all teeth go in, and it carries him past the corridor floor until he just fits under the ceiling",
+     "nodes": [
+      "Floor",
+      "LidLeft",
+      "LidRight"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R34-5-7, -8, -9: at the top the half of the ceiling on the door's side grows teeth",
+     "nodes": [
+      "LeftTeeth",
+      "DoorTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R34-5-10, -11: the lift goes down to the corridor floor and stays: the corridor is whole",
+     "nodes": [
+      "Floor",
+      "LidLeft",
+      "LidRight"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R34-5-12: the door is real",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A34-5-1: the free half does not stay free: the first teeth go in, tips show over the other half, then its teeth come out; he has to cross back",
+     "nodes": [
+      "Tips",
+      "RightTeeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A34-5-2: when the corridor is whole again, one tile before the door drops as he comes near",
+     "nodes": [
+      "Tile",
+      "TileTeeth"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

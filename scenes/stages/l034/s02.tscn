@@ -1,0 +1,255 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l034_s02"
+spawn_point = Vector2(952, 576)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(360, 576, 624, 144), Rect2(312, 528, 48, 192), Rect2(408, 480, 528, 48), Rect2(936, 432, 48, 96), Rect2(480, 384, 408, 48), Rect2(360, 384, 48, 48), Rect2(312, 336, 48, 96), Rect2(408, 288, 528, 48), Rect2(936, 240, 48, 96), Rect2(312, 192, 384, 48), Rect2(792, 192, 96, 48)])
+
+[node name="Switch" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(840, 468, 24, 12)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(840, 432, 24, 48)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 6),
+"time": 0.05
+}])
+trap_id = &"l034_s02_switch"
+
+[node name="Thorns0" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(360, 564)
+count = 26
+up_time = -1
+pop_time = 0.07
+reveal_on_fire = true
+overhang = 12
+fire_with = NodePath("../Switch")
+chain_delay = 0.12
+trap_id = &"l034_s02_thorns0"
+
+[node name="Step0" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(312, 516)
+count = 2
+up_time = -1
+pop_time = 0.07
+reveal_on_fire = true
+overhang = 12
+fire_with = NodePath("../Switch")
+chain_delay = 1.72
+trap_id = &"l034_s02_step0"
+
+[node name="Thorns1" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(408, 468)
+count = 22
+up_time = -1
+pop_time = 0.07
+reveal_on_fire = true
+overhang = 12
+fire_with = NodePath("../Switch")
+chain_delay = 3.32
+trap_id = &"l034_s02_thorns1"
+
+[node name="Step1" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(936, 420)
+count = 2
+up_time = -1
+pop_time = 0.07
+reveal_on_fire = true
+overhang = 12
+fire_with = NodePath("../Switch")
+chain_delay = 4.92
+trap_id = &"l034_s02_step1"
+
+[node name="Thorns2" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(480, 372)
+count = 17
+up_time = -1
+pop_time = 0.07
+reveal_on_fire = true
+overhang = 12
+fire_with = NodePath("../Switch")
+chain_delay = 6.52
+trap_id = &"l034_s02_thorns2"
+
+[node name="Thorns2b" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(360, 372)
+count = 2
+up_time = -1
+pop_time = 0.07
+reveal_on_fire = true
+overhang = 12
+fire_with = NodePath("../Switch")
+chain_delay = 6.52
+trap_id = &"l034_s02_thorns2b"
+
+[node name="Thorns2a" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(408, 372)
+count = 3
+up_time = -1
+pop_time = 0.07
+reveal_on_fire = true
+overhang = 12
+fire_with = NodePath("../Switch")
+chain_delay = 6.52
+rides_on = NodePath("../HoleA")
+trap_id = &"l034_s02_thorns2a"
+
+[node name="Step2" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(312, 324)
+count = 2
+up_time = -1
+pop_time = 0.07
+reveal_on_fire = true
+overhang = 12
+fire_with = NodePath("../Switch")
+chain_delay = 8.12
+trap_id = &"l034_s02_step2"
+
+[node name="Thorns3" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(408, 276)
+count = 22
+up_time = -1
+pop_time = 0.07
+reveal_on_fire = true
+overhang = 12
+fire_with = NodePath("../Switch")
+chain_delay = 9.72
+trap_id = &"l034_s02_thorns3"
+
+[node name="Step3" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(936, 228)
+count = 2
+up_time = -1
+pop_time = 0.07
+reveal_on_fire = true
+overhang = 12
+fire_with = NodePath("../Switch")
+chain_delay = 11.12
+trap_id = &"l034_s02_step3"
+
+[node name="BlockThorns" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(936, 228)
+count = 2
+up_time = -1
+pop_time = 0.07
+reveal_on_fire = true
+overhang = 12
+fire_with = NodePath("../Switch")
+chain_delay = 11.12
+rides_on = NodePath("../Block")
+trap_id = &"l034_s02_blockthorns"
+
+[node name="Thorns4" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(312, 180)
+count = 16
+up_time = -1
+pop_time = 0.07
+reveal_on_fire = true
+overhang = 12
+fire_with = NodePath("../Switch")
+chain_delay = 12.52
+trap_id = &"l034_s02_thorns4"
+
+[node name="Thorns4b" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(792, 180)
+count = 4
+up_time = -1
+pop_time = 0.07
+reveal_on_fire = true
+overhang = 12
+fire_with = NodePath("../Switch")
+chain_delay = 12.52
+trap_id = &"l034_s02_thorns4b"
+
+[node name="HoleA" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(408, 384, 72, 48)
+stone = false
+behind_terrain = true
+crush = true
+carry_x = false
+trigger_rect = Rect2(491, 336, 40, 48)
+steps = Array[Dictionary]([{
+"to": Vector2(72, 0),
+"speed": 300
+}, {
+"wait": 0.76,
+"to": Vector2(0, 0),
+"speed": 300
+}, {
+"wait": 0.04,
+"to": Vector2(72, 0),
+"speed": 300
+}, {
+"wait": 0.26,
+"to": Vector2(0, 0),
+"speed": 300
+}])
+trap_id = &"l034_s02_holea"
+
+[node name="HoleB" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(696, 192, 96, 48)
+stone = false
+behind_terrain = true
+crush = false
+carry_x = false
+trigger_rect = Rect2(739, 240, 40, 48)
+steps = Array[Dictionary]([{
+"to": Vector2(96, 0),
+"speed": 300,
+"hide": true
+}])
+trap_id = &"l034_s02_holeb"
+
+[node name="Block" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(936, 240, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+steps = Array[Dictionary]([{
+"to": Vector2(-240, 0),
+"speed": 300
+}])
+fire_with = NodePath("../HoleB")
+chain_delay = 0.5
+trap_id = &"l034_s02_block"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(336, 192)
+script = ExtResource("5")

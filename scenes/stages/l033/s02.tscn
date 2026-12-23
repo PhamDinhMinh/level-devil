@@ -1,0 +1,157 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/first_input.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="7"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l033_s02"
+spawn_point = Vector2(720, 336)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 1296, 192), Rect2(0, 192, 96, 528), Rect2(1200, 192, 96, 528), Rect2(96, 336, 96, 48), Rect2(288, 336, 912, 48), Rect2(96, 480, 1104, 240)])
+
+[node name="Curse" type="Node2D" parent="."]
+script = ExtResource("3")
+kills = true
+actions = PackedStringArray("move_left")
+trap_id = &"l033_s02_curse"
+
+[node name="Bump" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(944, 336, 32, 24)
+stone = false
+behind_terrain = true
+crush = false
+start_hidden = true
+trigger_rect = Rect2(797, 192, 40, 144)
+hold_triggers = Array[Rect2]([Rect2(917, 288, 283, 48)])
+steps = Array[Dictionary]([{
+"to": Vector2(0, -20),
+"speed": 300
+}, {
+"hold": 0,
+"to": Vector2(0, 0),
+"speed": 300,
+"hide": true
+}])
+trap_id = &"l033_s02_bump"
+
+[node name="Teeth" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(1210, 192)
+count = 6
+wall_dir = -1
+reach = 14
+up_time = -1
+up_at_start = true
+rides_on = NodePath("../Wall")
+fire_with = NodePath("../Wall")
+chain_delay = 0
+retract_with = NodePath("../Wall")
+retract_signal = &"step_started"
+retract_count = 3
+retract_time = 0.07
+trap_id = &"l033_s02_teeth"
+
+[node name="Spikes1" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(624, 324)
+count = 2
+up_time = -1
+pop_time = 0.08
+reveal_on_fire = true
+trigger_rect = Rect2(820, 192, 40, 144)
+armed_by = NodePath("../Wall")
+trap_id = &"l033_s02_spikes1"
+
+[node name="Spikes2" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(384, 324)
+count = 2
+up_time = -1
+pop_time = 0.08
+reveal_on_fire = true
+trigger_rect = Rect2(588, 192, 40, 144)
+armed_by = NodePath("../Spikes1")
+trap_id = &"l033_s02_spikes2"
+
+[node name="Wall" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1224, 192, 48, 144)
+stone = false
+behind_terrain = true
+crush = false
+trigger_rect = Rect2(917, 288, 283, 48)
+steps = Array[Dictionary]([{
+"wait": 0.08,
+"to": Vector2(-216, 0),
+"speed": 450
+}, {
+"to": Vector2(-216, 0),
+"time": 0.75
+}, {
+"wait": 0.22,
+"to": Vector2(-936, 0),
+"speed": 445
+}])
+trap_id = &"l033_s02_wall"
+
+[node name="HunterTeeth" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(72, 384)
+count = 4
+wall_dir = 1
+reach = 14
+up_time = -1
+up_at_start = true
+rides_on = NodePath("../Hunter")
+fire_with = NodePath("../Hunter")
+chain_delay = 0
+trap_id = &"l033_s02_hunterteeth"
+
+[node name="Hunter" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(24, 384, 48, 96)
+stone = false
+behind_terrain = true
+crush = false
+trigger_rect = Rect2(96, 440, 1104, 40)
+zone_require = 1
+steps = Array[Dictionary]([{
+"wait": 1,
+"to": Vector2(1128, 0),
+"speed": 100,
+"transient": true
+}])
+trap_id = &"l033_s02_hunter"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1176, 480)
+script = ExtResource("6")
+
+[node name="Saw" type="Node2D" parent="."]
+script = ExtResource("7")
+center = Vector2(1310, 470)
+radius = 96
+start_hidden = true
+behind_terrain = true
+harmless = true
+trigger_rect = Rect2(930, 384, 40, 96)
+trigger_delay = 0.2
+steps = Array[Dictionary]([{
+"to": Vector2(1216, 470),
+"speed": 300
+}])
+trap_id = &"l033_s02_saw"

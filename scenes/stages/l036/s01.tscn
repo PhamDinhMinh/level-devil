@@ -1,0 +1,166 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/first_input.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l036_s01"
+spawn_point = Vector2(1224, 384)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 384
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 384, 96, 48)])
+
+[node name="Go" type="Node2D" parent="."]
+script = ExtResource("3")
+actions = PackedStringArray("move_left", "move_right")
+trap_id = &"l036_s01_go"
+
+[node name="Plank" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1152, 384, 144, 48)
+stone = false
+behind_terrain = true
+crush = true
+steps = Array[Dictionary]([{
+"to": Vector2(-1056, 0),
+"speed": 80
+}])
+fire_with = NodePath("../Go")
+chain_delay = 0
+trap_id = &"l036_s01_plank"
+
+[node name="Tail" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1296, 384, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+steps = Array[Dictionary]([{
+"to": Vector2(-1056, 0),
+"speed": 80
+}])
+fire_with = NodePath("../Go")
+chain_delay = 0
+switch_with = NodePath("../Shover")
+switch_signal = &"step_started"
+switch_signal_count = 2
+switch_steps = Array[Dictionary]([{
+"shake": 0.5,
+"by": Vector2(0, 400),
+"speed": 500,
+"hide": true
+}])
+trap_id = &"l036_s01_tail"
+
+[node name="Block1" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1056, 336, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+steps = Array[Dictionary]([{
+"shake": 0.5,
+"by": Vector2(0, 400),
+"speed": 500,
+"hide": true
+}])
+fire_with = NodePath("../Go")
+chain_delay = 5.4
+trap_id = &"l036_s01_block1"
+
+[node name="Shover" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(792, 336, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+trigger_rect = Rect2(655, 150, 40, 234)
+steps = Array[Dictionary]([{
+"to": Vector2(-192, 0),
+"speed": 450
+}, {
+"to": Vector2(-192, 0),
+"time": 0.02
+}])
+switch_with = NodePath("../Block3")
+switch_signal = &"step_started"
+switch_steps = Array[Dictionary]([{
+"shake": 0.5,
+"by": Vector2(0, 400),
+"speed": 500,
+"hide": true
+}])
+trap_id = &"l036_s01_shover"
+
+[node name="Block3" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(504, 336, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+steps = Array[Dictionary]([{
+"shake": 0.5,
+"by": Vector2(0, 400),
+"speed": 500,
+"hide": true
+}])
+fire_with = NodePath("../Go")
+chain_delay = 11.1
+trap_id = &"l036_s01_block3"
+
+[node name="Block4" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(288, 336, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+hold_triggers = Array[Rect2]([Rect2(230, 150, 40, 234)])
+hold_in_turn = true
+steps = Array[Dictionary]([{
+"wait": 0.98,
+"to": Vector2(0, 0),
+"time": 0.02
+}, {
+"to": Vector2(0, 0),
+"time": 0.02
+}, {
+"hold": 0,
+"wait": 0.2,
+"to": Vector2(-144, 0),
+"speed": 450
+}])
+fire_with = NodePath("../Teeth")
+chain_delay = 0
+trap_id = &"l036_s01_block4"
+
+[node name="Teeth" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(288, 321)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+pop_time = 0.07
+retract_time = 0.07
+trigger_rect = Rect2(276, 200, 84, 96)
+rides_on = NodePath("../Block4")
+retract_with = NodePath("../Block4")
+retract_signal = &"step_started"
+retract_count = 2
+trap_id = &"l036_s01_teeth"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(48, 384)
+script = ExtResource("6")

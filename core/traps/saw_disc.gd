@@ -13,6 +13,7 @@ var inset := 2.0
 var rideable := false
 var arc := 60.0
 var band := 1.0
+var harmless := false     ## Batch 08: the picture without the danger (SawBlade.harmless).
 var live := true
 var hazard: DiscHazard
 var top: AnimatableBody2D
@@ -138,6 +139,6 @@ func set_radius(v: float) -> void:
 func set_live(on: bool) -> void:
 	live = on
 	visible = on
-	hazard.active = on
+	hazard.active = on and not harmless
 	if _top_cs:
 		_top_cs.set_deferred("disabled", not on)

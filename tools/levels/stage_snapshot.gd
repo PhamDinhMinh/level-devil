@@ -146,6 +146,12 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			var o2 := _local(ow).origin
 			oneways.append({"x": o2.x, "y": o2.y, "w": ow.rect.size.x, "h": 12.0, "k": key})
 			continue
+		if n is HollowGround:                # Batch 08: ground that is only an outline looks like all the other ground
+			for hr in (n as HollowGround).slabs:
+				hr.position += _local(n as Node2D).origin
+				terrain.append({"x": hr.position.x, "y": hr.position.y, "w": hr.size.x, "h": hr.size.y, "top": true, "bot": hr.end.y < 719.5, "n": key, "k": key})
+				solid_rects.append(hr)
+			continue
 		if n is BlockVisual:
 			var bv := n as BlockVisual
 			var o := _local(bv).origin

@@ -17,6 +17,15 @@ extends TrapBase
 ## out together), off by default:
 ##   cut_with         another trap: cut_delay s after it triggers, the running step is dropped where the row is and cut_steps run
 ##                    instead, for the rest of the life (a row that has not been fired yet starts with them)
+##   cut_signal       Batch 08 (035·5 A2): the signal of cut_with to follow instead of `triggered` (MovingBlock: switched = he has
+##                    stood on it), default as before
+## Batch 08 (033·3: teeth that walk to the wall and back for ever), off by default:
+##   loop_from        ≥ 0: after the last of `steps` it goes on with this one (never with cut_steps); such a row is never AFTER
+## Batch 08 (reference L34 S3, docs/research/batch08_l34_measured.md R34-3-2: groups of teeth that come by the clock), off by default:
+##   cycle            > 0: the row never finishes; after its last step it starts again with the first, for the next lap of `cycle` s
+##   step "at"        the step waits until this many seconds after the firing (or after the cut) plus the laps so far. Counted in
+##                    physics frames from that one moment, so several rows keep their distances however long he waits
+##   step "quiet"     no sound with this step (the way back inside the floor)
 ## Every step emits step_started(runner, i) once its hold and wait are over.
 
 signal step_started(runner: SpikeRunner, index: int)
@@ -30,8 +39,11 @@ signal step_started(runner: SpikeRunner, index: int)
 @export var start_hidden := false
 @export var behind_terrain := false
 @export var cut_with: NodePath
+@export var cut_signal := &"triggered"
 @export var cut_delay := 0.0
 @export var cut_steps: Array[Dictionary] = []
+@export var loop_from := -1
+@export var cycle := 0.0
 
 const SUNK := 16.0      ## How far a hidden row is lowered (pt).
 
@@ -43,6 +55,8 @@ var holder: Node2D
 var hazard: Hazard
 var step_index := -1
 var _waiting := -1
+var lap := 0            ## cycle: laps done since the firing or the cut.
+var _clock := 0         ## Physics frame of the firing or the cut ("at" counts from here).
 var is_cut := false     ## cut_with has taken over in this life.
 var _seq: Array[Dictionary] = []
 var _hold_zones: Array[TriggerZone] = []
@@ -84,6 +98,7 @@ func _restore() -> void:
 	step_index = -1
 	_waiting = -1
 	is_cut = false
+	lap = 0
 	_seq = steps
 	holder.position = start
 	holder.rotation_degrees = 0.0
@@ -99,18 +114,30 @@ func _set_sunk(d: float) -> void:
 
 
 func _on_trigger(_player: Player) -> void:
+	_start_clock()
 	_run(0)
+
+
+func _start_clock() -> void:
+	lap = 0
+	_clock = Engine.get_physics_frames()
+
+
+## Seconds left until `at` on the row's own clock, in this lap.
+func _until(at: float) -> float:
+	var gone := float(Engine.get_physics_frames() - _clock) / Engine.physics_ticks_per_second
+	return lap * cycle + at - gone
 
 
 func _connect_chain() -> void:
 	super()
 	var src := get_node_or_null(cut_with) as TrapBase if not cut_with.is_empty() else null
-	if src and not src.triggered.is_connected(_on_cut_source):
-		src.triggered.connect(_on_cut_source)
+	if src and src.has_signal(cut_signal) and not src.is_connected(cut_signal, _on_cut_source):
+		src.connect(cut_signal, _on_cut_source)
 
 
 ## Deferred: the timer that calls it is one of the tweens it stops.
-func _on_cut_source(_t: TrapBase) -> void:
+func _on_cut_source(_t = null, _n = null) -> void:
 	var g := _gen
 	_after(cut_delay, func() -> void: _cut.call_deferred(g))
 
@@ -130,6 +157,7 @@ func _cut(g: int) -> void:
 		fire()
 	else:
 		_set_state(State.TRIGGERED)
+		_start_clock()
 		_run(0)
 
 
@@ -140,7 +168,13 @@ func _on_hold(i: int) -> void:
 
 
 func _run(i: int) -> void:
+	if i >= _seq.size() and cycle > 0.0 and not _seq.is_empty():
+		lap += 1
+		i = 0
 	if i >= _seq.size():
+		if loop_from >= 0 and loop_from < _seq.size() and not is_cut:
+			_run(loop_from)
+			return
 		_set_state(State.AFTER)
 		return
 	step_index = i
@@ -161,8 +195,11 @@ func _act(i: int) -> void:
 	var t := _tween()
 	if float(st.get("wait", 0.0)) > 0.0:
 		t.tween_interval(float(st["wait"]))
+	if st.has("at") and _until(float(st["at"])) > 0.0:
+		t.tween_interval(_until(float(st["at"])))
 	t.tween_callback(func() -> void:
-		_cue("trap")
+		if not st.get("quiet", false):
+			_cue("trap")
 		step_started.emit(self, i))
 	if st.has("out"):
 		var up: bool = st["out"]

@@ -1,0 +1,2439 @@
+{
+ "level": 35,
+ "generated_by": "tools/levels/pencil_export.py",
+ "cards": [
+  {
+   "id": "035·1",
+   "title": "Side Step",
+   "tier": "D5",
+   "line": "R1 his jump over the gap makes two pillars rise, one behind each ledge, too tall to jump · R2 from then on a clock slides them to and fro, one step a second in 0.32 s, whatever he does; each step sweeps one of the two ledges · R3 a pillar pushes and blocks, it does not kill; the gap does, and so does the edge of the picture · R4 the bait: at the last step only the far pillar goes aside, the way to the door seems free, and one second later that ledge falls away · R5 who stays on the near ledge sees the far pillar sink and the ground come back · A1 one beat, after the fourth step, is a feint: both pillars jerk 12 pt and go back; who hops by the rhythm meets the pillar that has stayed at the gap · A2 the pillar that stayed behind sets off after him once he walks to the door, a little slower than he is, and the floor opens once more in front of the door",
+   "stage": 1,
+   "base": {
+    "terrain": [
+     {
+      "x": 552.0,
+      "y": 480.0,
+      "w": 144.0,
+      "h": 240.0,
+      "top": true,
+      "bot": false,
+      "n": "Ledge",
+      "k": "te1a9f7f",
+      "ts": [
+       [
+        552.0,
+        696.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 0.0,
+      "y": 480.0,
+      "w": 192.0,
+      "h": 240.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te9f3992",
+      "ts": [
+       [
+        -1200.0,
+        192.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 240.0,
+      "y": 480.0,
+      "w": 360.0,
+      "h": 240.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tef49556",
+      "ts": [
+       [
+        240.0,
+        600.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 744.0,
+      "y": 480.0,
+      "w": 552.0,
+      "h": 240.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te2d61a5",
+      "ts": [
+       [
+        744.0,
+        2496.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 192.0,
+      "y": 480.0,
+      "w": 48.0,
+      "h": 240.0,
+      "top": true,
+      "bot": false,
+      "n": "DoorPit",
+      "k": "te1f8223",
+      "ts": [
+       [
+        192.0,
+        240.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do82dfe3",
+      "open": false,
+      "x": 108.0,
+      "y": 480.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 1176.0,
+      "y": 480.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 2.50 s (frame 150): fired R1/R2/R3/R4/R5/A1 Far, R1/R2/R3/A1/A2 Near",
+     "rm": [],
+     "add": {
+      "terrain": [
+       {
+        "x": 552.0,
+        "y": 336.0,
+        "w": 48.0,
+        "h": 144.0,
+        "top": true,
+        "bot": false,
+        "n": "Far",
+        "k": "te7f20c7",
+        "ts": [
+         [
+          552.0,
+          600.0
+         ]
+        ],
+        "bs": [
+         [
+          552.0,
+          600.0
+         ]
+        ]
+       },
+       {
+        "x": 840.0,
+        "y": 336.0,
+        "w": 48.0,
+        "h": 144.0,
+        "top": true,
+        "bot": false,
+        "n": "Near",
+        "k": "te6fd732",
+        "ts": [
+         [
+          840.0,
+          888.0
+         ]
+        ],
+        "bs": [
+         [
+          840.0,
+          888.0
+         ]
+        ]
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 626.0,
+      "y": 480.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 7.00 s (frame 420): no new trap",
+     "rm": [],
+     "add": {
+      "terrain": [
+       {
+        "x": 561.5,
+        "y": 336.0,
+        "w": 48.0,
+        "h": 144.0,
+        "top": true,
+        "bot": false,
+        "n": "Far",
+        "k": "te500890",
+        "ts": [
+         [
+          561.5,
+          609.5
+         ]
+        ],
+        "bs": [
+         [
+          561.5,
+          609.5
+         ]
+        ]
+       },
+       {
+        "x": 753.5,
+        "y": 336.0,
+        "w": 48.0,
+        "h": 144.0,
+        "top": true,
+        "bot": false,
+        "n": "Near",
+        "k": "te438f4b",
+        "ts": [
+         [
+          753.5,
+          801.5
+         ]
+        ],
+        "bs": [
+         [
+          753.5,
+          801.5
+         ]
+        ]
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "idle",
+      "x": 629.0,
+      "y": 480.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 657.0,
+      "y": 240.0,
+      "w": 40.0,
+      "h": 240.0,
+      "t": "R1/R2/R3/R4/R5/A1 Far"
+     },
+     {
+      "x": 657.0,
+      "y": 240.0,
+      "w": 40.0,
+      "h": 240.0,
+      "t": "R1/R2/R3/A1/A2 Near"
+     },
+     {
+      "x": 0.0,
+      "y": 240.0,
+      "w": 700.0,
+      "h": 240.0,
+      "t": "R1/R2/R3/A1/A2 Near"
+     },
+     {
+      "x": 284.0,
+      "y": 240.0,
+      "w": 40.0,
+      "h": 240.0,
+      "t": "A2 DoorPit"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M1159.5 460 L1143.5 460 L1127 460 L1111 460 L1094.5 460 L1078.5 460 L1062 460 L1046 460 L1029.5 460 L1013.5 460 L997 460 L981 460 L964.5 460 L948.5 460 L932 460 L915.5 460 L899.5 460 L883 460 L867 460 L850.5 460 L834.5 460 L818 460 L802 460 L785.5 460 L769.5 460 L753 460 L737 443 L720.5 417 L704.5 403 L688 400.5 L671.5 409.5 L655.5 430 L639 460 L625 460 L650.5 460 L667 460 L683 460 L699.5 443 L715.5 417 L732 403 L748 400.5 L764.5 409.5 L780.5 430 L797 460 L808.5 460 L785.5 460 L769.5 460 L753 460 L737 435.5 L720.5 412.5 L708 401 L695 401.5 L678.5 413.5 L662.5 436.5 L646 460 L632 460 L649 460 L665.5 460 L682 460 L698 451 L714.5 422.5 L730.5 405.5 L745 400 L761.5 406 L777.5 423.5 L794 452.5 L808 460 L791 460 L774.5 460 L758 460 L742 451 L725.5 422.5 L709.5 405.5 L695 400 L678.5 406 L662.5 423.5 L646 452.5 L632 460 L649 460 L665.5 460 L682 460 L698 451 L714.5 422.5 L730.5 405.5 L741 400 L757.5 406 L773.5 423.5 L790 452.5 L805.5 460 L791 460 L774.5 460 L758 460 L742 460 L725.5 460 L709.5 460 L693 460 L677 460 L660.5 460 L644.5 460 L628 460 L612 460 L595.5 460 L579.5 460 L563 460 L547 460 L530.5 460 L514 460 L498 460 L481.5 460 L465.5 460 L449 460 L433 460 L416.5 460 L400.5 460 L384 460 L368 460 L351.5 460 L335.5 460 L319 460 L303 460 L286.5 460 L270 460 L254 443 L237.5 417 L221.5 403 L205 400.5 L189 409.5 L172.5 430 L156.5 460 L140 460 L124 460",
+      "t": "solution (bot, 15.67 s)",
+      "lx": 1156.0,
+      "ly": 370.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: In the reference five hops in an even rhythm are enough, and once the pillar has sunk the room is empty. Ours breaks the rhythm once, so that he has to look at the pillars and not count, and the pillar he has forgotten behind him takes part in the last walk.",
+    "R1 RETAINED · R35-1-1: his jump over the gap makes two pillars rise, one behind each ledge, too tall to jump → Far, Near",
+    "R2 RETAINED · R35-1-2, -3, -11: from then on a clock slides them to and fro, one step a second in 0.32 s, whatever he does; each step sweeps one of the two ledges → Far, Near",
+    "R3 RETAINED · R35-1-7, -8, -9, -10: a pillar pushes and blocks, it does not kill; the gap does, and so does the edge of the picture → Far, Near, @terrain",
+    "R4 RETAINED · R35-1-4, -5: the bait: at the last step only the far pillar goes aside, the way to the door seems free, and one second later that ledge falls away → Far, Ledge",
+    "R5 RETAINED · R35-1-6: who stays on the near ledge sees the far pillar sink and the ground come back → Far, Ledge",
+    "A1 ADDED · A35-1-1: one beat, after the fourth step, is a feint: both pillars jerk 12 pt and go back; who hops by the rhythm meets the pillar that has stayed at the gap → Far, Near",
+    "A2 ADDED · A35-1-2: the pillar that stayed behind sets off after him once he walks to the door, a little slower than he is, and the floor opens once more in front of the door → Near, DoorPit",
+    "Fires on the solution run: R1/R2/R3/R4/R5/A1 Far 1.93 s → R1/R2/R3/A1/A2 Near 1.93 s → R4/R5 Ledge 9.93 s → A2 DoorPit 14.48 s",
+    "Par 20 s · bot clear 15.67 s · deaths expected 6–20 · tier D5",
+    "Wrong (must die, suite 19): over the gap and stand",
+    "Wrong (must die, suite 19): one hop back and stand",
+    "Wrong (must die, suite 19): hop at the feint",
+    "Wrong (must die, suite 19): take the free ledge",
+    "Wrong (must die, suite 19): walk to the door without looking",
+    "Wrong (must die, suite 19): stop in front of the last gap",
+    "Decision: UNKNOWN: what a pillar does to a Nib over whom it rises → it cannot happen: they rise when he is over the gap, and he is not at either place before they stand",
+    "Decision: UNKNOWN: whether he can outrun the far pillar → no, it stands in full height before he has crossed the ledge",
+    "Decision: UNKNOWN: whether the rise wants a jump or a place → the place, 35 pt into the gap (reference 35), once a life; walking into the gap sets it off too",
+    "Decision: UNKNOWN: what a pillar does to a Nib outside the pair → there is no way out of the pair until the far one has sunk",
+    "Decision: The gap shuts completely (reference: to its old 48): the last walk looks like an empty floor, and the pillar behind him has a floor to go on",
+    "Decision: The ground that comes back kills whoever is still falling in the gap; without that he would be held between the two walls",
+    "Decision: The feint is the fifth beat: he is on the far ledge, has hopped four times in time, and staying is right; the next real step comes one second later",
+    "Decision: The chase starts by place, but not before the far pillar has sunk; whoever waits on the near ledge has all the time he wants",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l035.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "035·2",
+   "title": "Sweepers",
+   "tier": "D6",
+   "line": "R1 every 2 s a block rises at one end of each middle piece, stands, slides to the other end and sinks; it lifts him, stands in his way and pushes him into the gap, and hurts nobody · R2 in his jump to the second piece the lap that runs becomes the last; 1 s later the blocks rise at the other end and go the other way, for the rest of the life · R3 over the last gap a higher block comes from behind the door and sweeps the door's piece once: back over the gap, and then come again · R4 the bottom and the sides of the picture kill, the door is real · A1 on the third middle piece the block comes back the same way before it sinks · A2 on his second visit a small block comes up behind him and shoves him to the door: this one helps",
+   "stage": 2,
+   "base": {
+    "terrain": [
+     {
+      "x": 1104.0,
+      "y": 432.0,
+      "w": 192.0,
+      "h": 72.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te27dcca",
+      "ts": [
+       [
+        1104.0,
+        2496.0
+       ]
+      ],
+      "bs": [
+       [
+        1104.0,
+        2496.0
+       ]
+      ]
+     },
+     {
+      "x": 816.0,
+      "y": 432.0,
+      "w": 240.0,
+      "h": 72.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tea9602e",
+      "ts": [
+       [
+        816.0,
+        1056.0
+       ]
+      ],
+      "bs": [
+       [
+        816.0,
+        1056.0
+       ]
+      ]
+     },
+     {
+      "x": 504.0,
+      "y": 432.0,
+      "w": 264.0,
+      "h": 72.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teda0196",
+      "ts": [
+       [
+        504.0,
+        768.0
+       ]
+      ],
+      "bs": [
+       [
+        504.0,
+        768.0
+       ]
+      ]
+     },
+     {
+      "x": 240.0,
+      "y": 432.0,
+      "w": 216.0,
+      "h": 72.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te62052a",
+      "ts": [
+       [
+        240.0,
+        456.0
+       ]
+      ],
+      "bs": [
+       [
+        240.0,
+        456.0
+       ]
+      ]
+     },
+     {
+      "x": 0.0,
+      "y": 432.0,
+      "w": 192.0,
+      "h": 72.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te88b16a",
+      "ts": [
+       [
+        -1200.0,
+        192.0
+       ]
+      ],
+      "bs": [
+       [
+        -1200.0,
+        192.0
+       ]
+      ]
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "doa8bf67",
+      "open": false,
+      "x": 72.0,
+      "y": 432.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 1200.0,
+      "y": 432.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 4.80 s (frame 288): fired R1 Clock, R1 Right1, R1 Right2, R1/A1 Right3, R2/A1 Left3, R2 Left1, R2 Left2",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "fl": true,
+      "p": "idle",
+      "x": 722.5,
+      "y": 432.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 8.73 s (frame 524): fired A2 Helper, R3 DoorBlock",
+     "rm": [],
+     "add": {
+      "terrain": [
+       {
+        "x": 816.0,
+        "y": 428.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Left1",
+        "k": "te38e126",
+        "ts": [
+         [
+          816.0,
+          864.0
+         ]
+        ],
+        "bs": [
+         [
+          816.0,
+          864.0
+         ]
+        ]
+       },
+       {
+        "x": 504.0,
+        "y": 430.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Left2",
+        "k": "te375304",
+        "ts": [
+         [
+          504.0,
+          552.0
+         ]
+        ],
+        "bs": [
+         [
+          504.0,
+          552.0
+         ]
+        ]
+       },
+       {
+        "x": 350.0,
+        "y": 384.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Left3",
+        "k": "te8d7a6c",
+        "ts": [
+         [
+          350.0,
+          398.0
+         ]
+        ],
+        "bs": [
+         [
+          350.0,
+          398.0
+         ]
+        ]
+       },
+       {
+        "x": 48.0,
+        "y": 360.0,
+        "w": 48.0,
+        "h": 72.0,
+        "top": true,
+        "bot": false,
+        "n": "DoorBlock",
+        "k": "tef556d2",
+        "ts": [
+         [
+          48.0,
+          96.0
+         ]
+        ],
+        "bs": [
+         [
+          48.0,
+          96.0
+         ]
+        ]
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 129.5,
+      "y": 432.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 0.0,
+      "y": 200.0,
+      "w": 788.0,
+      "h": 520.0,
+      "t": "R2 Left1"
+     },
+     {
+      "x": 0.0,
+      "y": 200.0,
+      "w": 788.0,
+      "h": 520.0,
+      "t": "R2 Left2"
+     },
+     {
+      "x": 0.0,
+      "y": 200.0,
+      "w": 788.0,
+      "h": 520.0,
+      "t": "R2/A1 Left3"
+     },
+     {
+      "x": 0.0,
+      "y": 200.0,
+      "w": 206.0,
+      "h": 520.0,
+      "t": "R3 DoorBlock"
+     },
+     {
+      "x": 240.0,
+      "y": 300.0,
+      "w": 216.0,
+      "h": 136.0,
+      "t": "A2 Helper"
+     },
+     {
+      "x": 0.0,
+      "y": 300.0,
+      "w": 144.0,
+      "h": 136.0,
+      "t": "A2 Helper"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M1200 412 L1183.5 412 L1167.5 412 L1151 412 L1135 412 L1118.5 412 L1102.5 403 L1086 374.5 L1070 357.5 L1053.5 352 L1037.5 358 L1021 364 L1005 378 L988.5 384.5 L972.5 396 L956 412 L939.5 412 L923.5 412 L907 412 L891 412 L874.5 412 L858.5 412 L842 412 L828 412 L825 402 L825 382 L825 364 L825 387 L825 412 L841 387.5 L825 364.5 L808.5 353 L792.5 353.5 L776 365.5 L760 388.5 L743.5 412 L728 412 L722.5 392 L722.5 372 L722.5 407.5 L706 412 L690 412 L673.5 412 L657.5 412 L641 412 L625 412 L608.5 412 L592.5 412 L576 412 L559.5 412 L543.5 412 L527 412 L511 412 L494.5 387.5 L478.5 364.5 L462 353 L446 353.5 L429.5 365.5 L413.5 364 L397 364 L381 367.5 L364.5 382 L348.5 408 L332 412 L315.5 412 L299.5 412 L283 412 L267 412 L233 412 L211 380.5 L194.5 360.5 L178.5 352 L162 355.5 L145.5 370 L129.5 396.5 L129.5 412 L145.5 412 L162 403 L178.5 374.5 L201.5 357.5 L221 352 L237.5 358 L253.5 375.5 L270 404.5 L281.5 412 L271 412 L254.5 412 L238.5 403 L222 374.5 L206 357.5 L189.5 352 L173.5 358 L157 375.5 L141 404.5 L129 412 L111 412 L91 412",
+      "t": "solution (bot, 11.00 s)",
+      "lx": 1180.0,
+      "ly": 322.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: In the reference the turn costs him nothing, for he is pushed the way he wants to go, and behind a passed block he may rest. Ours turns the first piece's lesson against him: the end that was safe there is the wrong one on the next, whoever runs on without looking jumps into a block, and on the last middle piece the block comes home, so nobody rests behind it.",
+    "R1 RETAINED · R35-2-1, -4, -5, -6, -7: every 2 s a block rises at one end of each middle piece, stands, slides to the other end and sinks; it lifts him, stands in his way and pushes him into the gap, and hurts nobody → Clock, Right1, Right2, Right3",
+    "R2 RETAINED · R35-2-2, -3: in his jump to the second piece the lap that runs becomes the last; 1 s later the blocks rise at the other end and go the other way, for the rest of the life → Left1, Left2, Left3",
+    "R3 RETAINED · R35-2-8, -9: over the last gap a higher block comes from behind the door and sweeps the door's piece once: back over the gap, and then come again → DoorBlock",
+    "R4 RETAINED · R35-2-10, -11: the bottom and the sides of the picture kill, the door is real → @terrain, @exit",
+    "A1 ADDED · A35-2-1: on the third middle piece the block comes back the same way before it sinks → Right3, Left3",
+    "A2 ADDED · A35-2-2: on his second visit a small block comes up behind him and shoves him to the door: this one helps → Helper",
+    "Fires on the solution run: R1 Clock 0.97 s → R1 Right1 0.97 s → R1 Right2 0.97 s → R1/A1 Right3 0.97 s → R2/A1 Left3 4.40 s → R2 Left1 4.40 s → R2 Left2 4.40 s → A2 Helper 8.33 s → R3 DoorBlock 8.33 s",
+    "Par 14.5 s · bot clear 11.00 s · deaths expected 6–18 · tier D6",
+    "Wrong (must die, suite 19): hold Left",
+    "Wrong (must die, suite 19): stand on the first piece",
+    "Wrong (must die, suite 19): run on over the second piece",
+    "Wrong (must die, suite 19): rest where the second piece begins to push",
+    "Wrong (must die, suite 19): stay behind the passed block of the third piece",
+    "Wrong (must die, suite 19): wait before the door",
+    "Wrong (must die, suite 19): jump against the high block",
+    "Wrong (must die, suite 19): walk to the door through the high block",
+    "Decision: The turn comes in his jump over the second gap, not 40 pt behind the edge of the piece as measured: with ours at that place a run without a stop got over both pieces between two laps",
+    "Decision: UNKNOWN: the turn's place and delay are measured only together → 1.0 s, as before the first lap",
+    "Decision: The door block stands 0.5 s at the edge, not 0.1: else a jump against it, held on, came down behind it, and he need not go back",
+    "Decision: UNKNOWN: the height of the door block, 72 to 75 → 72: too high for a jump from the floor (57)",
+    "Decision: UNKNOWN: whether the right side of the picture kills → both sides do",
+    "Decision: A block leaves 5 pt between itself and him, so that he falls at the end of the piece instead of hanging on its edge",
+    "Decision: The pause at the end of a lap is a little shorter than measured, so that the lap is 2.0 s: every step takes a frame more",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l035.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "035·3",
+   "title": "The Wall Behind You",
+   "tier": "D6",
+   "line": "R1 as he leaves the start, a wall over the full height starts and follows at 72 pt/s through every block; it only pushes, and kills when it squeezes him against something · R2 the way is a zigzag, three times: up the stair, over its top, down beside the pillar, back towards the wall under the stair, and on along the floor · R3 on stairs 2 and 3 one more step slides out of the top as he jumps for it, and rises: one jump more · R4 the stone in the last way under the stair is only a picture; he walks through it · R5 the door slides 96 pt back under him while he falls to it; he lands behind it and walks in · R6 the edge of the picture kills · A1 the button that comes up at the foot of the last stair works: pressed, the wall goes on at 110 pt/s · A2 a real stone shuts the way under stair 2 for 0.8 s, with the wall coming; then it opens again. The one under stair 3 comes the same way, and does not open",
+   "stage": 3,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 480.0,
+      "w": 1296.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te2ee420",
+      "ts": [
+       [
+        48.0,
+        120.0
+       ],
+       [
+        168.0,
+        432.0
+       ],
+       [
+        480.0,
+        720.0
+       ],
+       [
+        768.0,
+        1032.0
+       ],
+       [
+        1080.0,
+        2496.0
+       ]
+      ],
+      "bs": [
+       [
+        48.0,
+        2496.0
+       ]
+      ]
+     },
+     {
+      "x": 120.0,
+      "y": 432.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te7a947f",
+      "ts": [
+       [
+        120.0,
+        168.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 168.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te2f66e4",
+      "ts": [
+       [
+        168.0,
+        216.0
+       ]
+      ],
+      "bs": [
+       [
+        168.0,
+        216.0
+       ]
+      ]
+     },
+     {
+      "x": 216.0,
+      "y": 336.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te1c7f1a",
+      "ts": [
+       [
+        216.0,
+        264.0
+       ]
+      ],
+      "bs": [
+       [
+        216.0,
+        264.0
+       ]
+      ]
+     },
+     {
+      "x": 264.0,
+      "y": 288.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te47d0c5",
+      "ts": [
+       [
+        264.0,
+        312.0
+       ]
+      ],
+      "bs": [
+       [
+        264.0,
+        312.0
+       ]
+      ]
+     },
+     {
+      "x": 312.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tedcb00f",
+      "ts": [
+       [
+        312.0,
+        360.0
+       ]
+      ],
+      "bs": [
+       [
+        312.0,
+        360.0
+       ]
+      ]
+     },
+     {
+      "x": 360.0,
+      "y": 336.0,
+      "w": 72.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te13a04c",
+      "ts": [
+       [
+        360.0,
+        432.0
+       ]
+      ],
+      "bs": [
+       [
+        360.0,
+        432.0
+       ]
+      ]
+     },
+     {
+      "x": 432.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 336.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te8557da",
+      "ts": [],
+      "bs": [
+       [
+        432.0,
+        480.0
+       ]
+      ]
+     },
+     {
+      "x": 432.0,
+      "y": 432.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te24087c",
+      "ts": [
+       [
+        432.0,
+        480.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 480.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tec7ee12",
+      "ts": [
+       [
+        480.0,
+        528.0
+       ]
+      ],
+      "bs": [
+       [
+        480.0,
+        528.0
+       ]
+      ]
+     },
+     {
+      "x": 528.0,
+      "y": 336.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te1ec95f",
+      "ts": [
+       [
+        528.0,
+        576.0
+       ]
+      ],
+      "bs": [
+       [
+        528.0,
+        576.0
+       ]
+      ]
+     },
+     {
+      "x": 576.0,
+      "y": 288.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted29bd4",
+      "ts": [
+       [
+        576.0,
+        624.0
+       ]
+      ],
+      "bs": [
+       [
+        576.0,
+        624.0
+       ]
+      ]
+     },
+     {
+      "x": 624.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te11e269",
+      "ts": [
+       [
+        624.0,
+        672.0
+       ]
+      ],
+      "bs": [
+       [
+        624.0,
+        672.0
+       ]
+      ]
+     },
+     {
+      "x": 672.0,
+      "y": 336.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te2c276c",
+      "ts": [
+       [
+        672.0,
+        720.0
+       ]
+      ],
+      "bs": [
+       [
+        672.0,
+        720.0
+       ]
+      ]
+     },
+     {
+      "x": 720.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 336.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te2800e5",
+      "ts": [],
+      "bs": [
+       [
+        720.0,
+        768.0
+       ]
+      ]
+     },
+     {
+      "x": 720.0,
+      "y": 432.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te74c152",
+      "ts": [
+       [
+        720.0,
+        768.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 768.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te64e076",
+      "ts": [
+       [
+        768.0,
+        816.0
+       ]
+      ],
+      "bs": [
+       [
+        768.0,
+        816.0
+       ]
+      ]
+     },
+     {
+      "x": 816.0,
+      "y": 336.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tefe760e",
+      "ts": [
+       [
+        816.0,
+        864.0
+       ]
+      ],
+      "bs": [
+       [
+        816.0,
+        864.0
+       ]
+      ]
+     },
+     {
+      "x": 864.0,
+      "y": 288.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te905f14",
+      "ts": [
+       [
+        864.0,
+        912.0
+       ]
+      ],
+      "bs": [
+       [
+        864.0,
+        912.0
+       ]
+      ]
+     },
+     {
+      "x": 912.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te2990e7",
+      "ts": [
+       [
+        912.0,
+        960.0
+       ]
+      ],
+      "bs": [
+       [
+        912.0,
+        960.0
+       ]
+      ]
+     },
+     {
+      "x": 960.0,
+      "y": 336.0,
+      "w": 72.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te1da7f7",
+      "ts": [
+       [
+        960.0,
+        1032.0
+       ]
+      ],
+      "bs": [
+       [
+        960.0,
+        1032.0
+       ]
+      ]
+     },
+     {
+      "x": 1032.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 336.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "tefc7e36",
+      "ts": [],
+      "bs": [
+       [
+        1032.0,
+        1080.0
+       ]
+      ]
+     },
+     {
+      "x": 1032.0,
+      "y": 432.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tec0751d",
+      "ts": [
+       [
+        1032.0,
+        1080.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1080.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te182fa2",
+      "ts": [
+       [
+        1080.0,
+        1128.0
+       ]
+      ],
+      "bs": [
+       [
+        1080.0,
+        1128.0
+       ]
+      ]
+     },
+     {
+      "x": 1128.0,
+      "y": 336.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te7fde32",
+      "ts": [
+       [
+        1128.0,
+        1176.0
+       ]
+      ],
+      "bs": [
+       [
+        1128.0,
+        1176.0
+       ]
+      ]
+     },
+     {
+      "x": 0.0,
+      "y": -48.0,
+      "w": 48.0,
+      "h": 816.0,
+      "top": true,
+      "bot": false,
+      "n": "Wall",
+      "k": "te7452c6",
+      "ts": [],
+      "bs": []
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "dob045c8",
+      "open": false,
+      "x": 1200.0,
+      "y": 480.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 72.0,
+      "y": 480.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 5.63 s (frame 338): fired R1/A1 Wall, R3 Step2, A2 Shutter",
+     "rm": [
+      "te2ee420",
+      "te7452c6"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 624.0,
+        "y": 240.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Step2",
+        "k": "te4c2782",
+        "ts": [
+         [
+          624.0,
+          672.0
+         ]
+        ],
+        "bs": [
+         [
+          624.0,
+          672.0
+         ]
+        ]
+       },
+       {
+        "x": 624.0,
+        "y": 432.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Shutter",
+        "k": "te969093",
+        "ts": [
+         [
+          624.0,
+          672.0
+         ]
+        ],
+        "bs": [
+         [
+          624.0,
+          672.0
+         ]
+        ]
+       },
+       {
+        "x": 0.0,
+        "y": 480.0,
+        "w": 1296.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "tecebba7",
+        "ts": [
+         [
+          -1200.0,
+          120.0
+         ],
+         [
+          168.0,
+          432.0
+         ],
+         [
+          480.0,
+          720.0
+         ],
+         [
+          768.0,
+          1032.0
+         ],
+         [
+          1080.0,
+          2496.0
+         ]
+        ],
+        "bs": [
+         [
+          -1200.0,
+          2496.0
+         ]
+        ]
+       },
+       {
+        "x": 397.2,
+        "y": -48.0,
+        "w": 48.0,
+        "h": 816.0,
+        "top": true,
+        "bot": false,
+        "n": "Wall",
+        "k": "te8c2f9c",
+        "ts": [
+         [
+          397.200042724609,
+          445.200042724609
+         ]
+        ],
+        "bs": [
+         [
+          397.200042724609,
+          445.200042724609
+         ]
+        ]
+       }
+      ]
+     },
+     "nib": {
+      "p": "idle",
+      "x": 612.0,
+      "y": 480.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 9.53 s (frame 572): fired R3 Step3, R4/A2 Stone, A1 Button",
+     "rm": [
+      "te2ee420",
+      "te7452c6"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 624.0,
+        "y": 240.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Step2",
+        "k": "te4c2782",
+        "ts": [
+         [
+          624.0,
+          672.0
+         ]
+        ],
+        "bs": [
+         [
+          624.0,
+          672.0
+         ]
+        ]
+       },
+       {
+        "x": 912.0,
+        "y": 240.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Step3",
+        "k": "te82583a",
+        "ts": [
+         [
+          912.0,
+          960.0
+         ]
+        ],
+        "bs": [
+         [
+          912.0,
+          960.0
+         ]
+        ]
+       },
+       {
+        "x": 0.0,
+        "y": 480.0,
+        "w": 1296.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "tecebba7",
+        "ts": [
+         [
+          -1200.0,
+          120.0
+         ],
+         [
+          168.0,
+          432.0
+         ],
+         [
+          480.0,
+          720.0
+         ],
+         [
+          768.0,
+          1032.0
+         ],
+         [
+          1080.0,
+          2496.0
+         ]
+        ],
+        "bs": [
+         [
+          -1200.0,
+          2496.0
+         ]
+        ]
+       },
+       {
+        "x": 678.0,
+        "y": -48.0,
+        "w": 48.0,
+        "h": 816.0,
+        "top": true,
+        "bot": false,
+        "n": "Wall",
+        "k": "te430df6",
+        "ts": [
+         [
+          678.000061035156,
+          726.000061035156
+         ]
+        ],
+        "bs": [
+         [
+          678.000061035156,
+          726.000061035156
+         ]
+        ]
+       },
+       {
+        "x": 912.0,
+        "y": 432.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Stone",
+        "k": "te5bf298",
+        "ts": [
+         [
+          912.0,
+          960.0
+         ]
+        ],
+        "bs": [
+         [
+          912.0,
+          960.0
+         ]
+        ]
+       }
+      ],
+      "saws": [
+       {
+        "art": [
+         [
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          -6.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa377600",
+        "r": 12.0,
+        "x": 880.0,
+        "y": 474.0,
+        "n": "Button"
+       }
+      ]
+     },
+     "nib": {
+      "p": "fall",
+      "x": 900.0,
+      "y": 420.5
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 108.0,
+      "y": 0.0,
+      "w": 40.0,
+      "h": 480.0,
+      "t": "R1/A1 Wall"
+     },
+     {
+      "x": 548.0,
+      "y": 200.0,
+      "w": 40.0,
+      "h": 160.0,
+      "t": "R3 Step2"
+     },
+     {
+      "x": 836.0,
+      "y": 200.0,
+      "w": 40.0,
+      "h": 160.0,
+      "t": "R3 Step3"
+     },
+     {
+      "x": 480.0,
+      "y": 390.0,
+      "w": 132.0,
+      "h": 90.0,
+      "t": "A2 Shutter"
+     },
+     {
+      "x": 873.0,
+      "y": 470.0,
+      "w": 14.0,
+      "h": 10.0,
+      "t": "A1 Button"
+     },
+     {
+      "x": 1192.0,
+      "y": 200.0,
+      "w": 104.0,
+      "h": 280.0,
+      "t": "R5 Exit"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M88.5 460 L104.5 460 L108 435.5 L108 412.5 L120 401 L136.5 401.5 L152.5 412 L156 387.5 L156 364.5 L168 353 L184.5 353.5 L200.5 364 L204 339.5 L204 316.5 L216 305 L232.5 305.5 L248.5 316 L252 291.5 L252 268.5 L264 257 L280.5 257.5 L296.5 268 L313 268 L329 268.5 L324 297 L324 329 L320 364 L303.5 364 L287.5 367 L295.5 381.5 L300 407.5 L300 444.5 L312 460 L328.5 460 L344.5 460 L361 460 L377 460 L393.5 460 L409.5 460 L420 460 L420 428.5 L420 408.5 L436 400.5 L452.5 403.5 L468 412 L468 380.5 L468 360.5 L484 352 L500.5 356.5 L516 364 L516 332.5 L516 312.5 L532 304 L548.5 307.5 L564 316 L564 284.5 L564 264.5 L580 256 L596.5 259.5 L612 268 L612 236.5 L612 216.5 L628 208 L644.5 211.5 L660.5 220 L677 220 L693.5 221.5 L684 233 L684 256 L684 290.5 L676 316 L659.5 316 L643.5 321.5 L636 339 L628 364 L611.5 364 L595.5 369.5 L611.5 387 L612 416 L612 454.5 L632.5 460 L648.5 460 L665 460 L681 460 L697.5 460 L708 460 L708 428.5 L708 408.5 L724 400.5 L740.5 403.5 L756 412 L756 380.5 L756 360.5 L772 352 L788.5 356.5 L804 364 L804 332.5 L804 312.5 L820 304 L836.5 307.5 L852 316 L852 284.5 L852 264.5 L868 256 L884.5 259.5 L900 268 L900 236.5 L900 216.5 L916 208 L932.5 211.5 L948.5 220 L965 220 L981.5 221.5 L973 233 L972 256 L972 290.5 L964 316 L947.5 316 L931.5 321.5 L924 339 L916 364 L899.5 364 L883.5 369.5 L876 387 L868 416 L851.5 454.5 L860 443 L876 417 L892.5 403 L900 400.5 L900 430 L904 460 L920.5 460 L936.5 460 L953 460 L969 460 L985.5 460 L1001.5 460 L1018 460 L1020 443 L1020 417 L1028 403 L1044.5 400.5 L1060.5 409.5 L1068 395 L1068 369 L1076 355 L1092.5 353 L1108.5 363 L1116 347 L1116 321 L1124 307 L1140.5 304.5 L1156.5 313.5 L1173 316 L1189 316 L1205.5 321.5 L1221.5 339 L1238 368 L1254 406.5 L1270.5 446.5 L1270.5 460 L1254 460 L1238 460 L1221.5 460 L1205.5 460 L1189 460 L1173 460 L1156.5 460 L1140.5 460 L1124 460",
+      "t": "solution (bot, 12.68 s)",
+      "lx": 52.0,
+      "ly": 370.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: In the reference the wall has one speed and the way under the stairs is free. Ours makes him stand still once with the wall coming, at a stone that opens. The next one looks the same and never will; and he who runs over the button instead of round it has half a second left.",
+    "R1 RETAINED · R35-3-1, -2: as he leaves the start, a wall over the full height starts and follows at 72 pt/s through every block; it only pushes, and kills when it squeezes him against something → Wall",
+    "R2 RETAINED · the way is a zigzag, three times: up the stair, over its top, down beside the pillar, back towards the wall under the stair, and on along the floor → @terrain",
+    "R3 RETAINED · R35-3-3, -4: on stairs 2 and 3 one more step slides out of the top as he jumps for it, and rises: one jump more → Step2, Step3",
+    "R4 RETAINED · R35-3-5: the stone in the last way under the stair is only a picture; he walks through it → Stone",
+    "R5 RETAINED · R35-3-7, -8: the door slides 96 pt back under him while he falls to it; he lands behind it and walks in → Exit",
+    "R6 RETAINED · R35-3-9: the edge of the picture kills → @stage.open_sides",
+    "A1 ADDED · A35-3-1: the button that comes up at the foot of the last stair works: pressed, the wall goes on at 110 pt/s → Button, Wall",
+    "A2 ADDED · A35-3-2: a real stone shuts the way under stair 2 for 0.8 s, with the wall coming; then it opens again. The one under stair 3 comes the same way, and does not open → Shutter, Stone",
+    "Fires on the solution run: R1/A1 Wall 0.12 s → R3 Step2 3.63 s → A2 Shutter 5.23 s → R3 Step3 7.50 s → R4/A2 Stone 7.87 s → A1 Button 7.87 s → R5 Exit 11.32 s",
+    "Par 17 s · bot clear 12.68 s · deaths expected 5–15 · tier D6",
+    "Wrong (must die, suite 19): hold Right",
+    "Wrong (must die, suite 19): take the way down for the way on",
+    "Wrong (must die, suite 19): four jumps on the second stair",
+    "Wrong (must die, suite 19): turn back from the closed way",
+    "Wrong (must die, suite 19): wait for the last stone to open",
+    "Wrong (must die, suite 19): step on the button and rest",
+    "Wrong (must die, suite 19): hold Right at the door",
+    "Decision: UNKNOWN: what the bump at the foot of stair 3 does (nobody touched it) → it is a button, and it makes the wall faster; the picture trembles for a moment, so that he sees what he has done",
+    "Decision: UNKNOWN: whether the stone is false from the start → ours comes down out of the block over it while he crosses the top, exactly as the real one of stair 2 did. It never carries or stops anything",
+    "Decision: How the false stone is found: Nib is drawn in front of it, and the wall pushes him who waits before it straight through",
+    "Decision: UNKNOWN: whether the extra step can push him → it is solid and lifts him; there is nothing over it, so it cannot hurt him",
+    "Decision: UNKNOWN: whether the wall starts by place or by his jump → by place, 24 pt from the first step; before that he has all the time he wants",
+    "Decision: The door goes for everyone who falls to it, also for one who drops close to the step",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l035.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "035·4",
+   "title": "Low Ceiling",
+   "tier": "D6",
+   "line": "R1 a few steps in, a switch comes up in front of him, by place · R2 1.11 s later a ceiling as wide as the room comes down, pressed or not, and crushes him at the end · R3 the first switch slows it, 108 to 61 pt/s · R4 0.62 s after that a second one comes up in his way; it makes the ceiling race (288 pt/s), and a jump over it does not help: it goes down by place · R5 one second later a third one comes up behind him; it slows the ceiling once more (43 pt/s). He has to turn round before the second · R6 a block jumps up right before the pit; he jumps it · R7 the door is in the pit; both sides of the picture kill · A1 as he comes over the block a lid shuts the pit, for 1.2 s; who stays beside it or on it gets in, who hangs back has no time left · A2 the third switch does only half of it. The second still stands in his way until a fourth, again behind him and one second later, takes it away (and slows the ceiling to 39 pt/s): he has to turn round twice",
+   "stage": 4,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 480.0,
+      "w": 96.0,
+      "h": 240.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teae334c",
+      "ts": [
+       [
+        -1200.0,
+        96.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 96.0,
+      "y": 576.0,
+      "w": 48.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te576d8a",
+      "ts": [
+       [
+        96.0,
+        144.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 144.0,
+      "y": 480.0,
+      "w": 1152.0,
+      "h": 240.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tee8558c",
+      "ts": [
+       [
+        144.0,
+        2496.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do9c7384",
+      "open": false,
+      "x": 120.0,
+      "y": 576.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 1200.0,
+      "y": 480.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 3.62 s (frame 217): fired R1/R3 First, R2/R3/R4/R5 Ceiling, R4/A2 Second, R5 Third",
+     "rm": [],
+     "add": {
+      "terrain": [
+       {
+        "x": 0.0,
+        "y": -603.3,
+        "w": 1296.0,
+        "h": 720.0,
+        "top": true,
+        "bot": false,
+        "n": "Ceiling",
+        "k": "teca14cc",
+        "ts": [
+         [
+          0.0,
+          1296.0
+         ]
+        ],
+        "bs": [
+         [
+          0.0,
+          1296.0
+         ]
+        ]
+       }
+      ],
+      "saws": [
+       {
+        "art": [
+         [
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          -6.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa8b95df",
+        "r": 12.0,
+        "x": 792.0,
+        "y": 480.0,
+        "n": "First"
+       },
+       {
+        "art": [
+         [
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          -6.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa091711",
+        "r": 12.0,
+        "x": 600.0,
+        "y": 474.0,
+        "n": "Second"
+       },
+       {
+        "art": [
+         [
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          -6.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa462fed",
+        "r": 12.0,
+        "x": 984.0,
+        "y": 480.0,
+        "n": "Third"
+       }
+      ]
+     },
+     "nib": {
+      "p": "idle",
+      "x": 988.5,
+      "y": 480.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 9.73 s (frame 584): fired A2 Fourth, R6 Block, A1 Lid",
+     "rm": [],
+     "add": {
+      "terrain": [
+       {
+        "x": 0.0,
+        "y": -361.5,
+        "w": 1296.0,
+        "h": 720.0,
+        "top": true,
+        "bot": false,
+        "n": "Ceiling",
+        "k": "teb5e7d3",
+        "ts": [
+         [
+          0.0,
+          1296.0
+         ]
+        ],
+        "bs": [
+         [
+          0.0,
+          1296.0
+         ]
+        ]
+       },
+       {
+        "x": 144.0,
+        "y": 432.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Block",
+        "k": "teaf134e",
+        "ts": [
+         [
+          144.0,
+          192.0
+         ]
+        ],
+        "bs": [
+         [
+          144.0,
+          192.0
+         ]
+        ]
+       },
+       {
+        "x": 96.0,
+        "y": 480.0,
+        "w": 48.0,
+        "h": 24.0,
+        "top": true,
+        "bot": false,
+        "n": "Lid",
+        "k": "te18400e",
+        "ts": [
+         [
+          96.0,
+          144.0
+         ]
+        ],
+        "bs": [
+         [
+          96.0,
+          144.0
+         ]
+        ]
+       }
+      ],
+      "saws": [
+       {
+        "art": [
+         [
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          -6.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa8b95df",
+        "r": 12.0,
+        "x": 792.0,
+        "y": 480.0,
+        "n": "First"
+       },
+       {
+        "art": [
+         [
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          -6.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa462fed",
+        "r": 12.0,
+        "x": 984.0,
+        "y": 480.0,
+        "n": "Third"
+       },
+       {
+        "art": [
+         [
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          -6.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "saaf6cb6",
+        "r": 12.0,
+        "x": 1128.0,
+        "y": 480.0,
+        "n": "Fourth"
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "idle",
+      "x": 113.5,
+      "y": 480.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 1028.0,
+      "y": 60.0,
+      "w": 40.0,
+      "h": 420.0,
+      "t": "R1/R3 First"
+     },
+     {
+      "x": 780.0,
+      "y": 60.0,
+      "w": 24.0,
+      "h": 420.0,
+      "t": "R1/R3 First"
+     },
+     {
+      "x": 588.0,
+      "y": 60.0,
+      "w": 24.0,
+      "h": 420.0,
+      "t": "R4/A2 Second"
+     },
+     {
+      "x": 972.0,
+      "y": 60.0,
+      "w": 24.0,
+      "h": 420.0,
+      "t": "R5 Third"
+     },
+     {
+      "x": 1116.0,
+      "y": 60.0,
+      "w": 24.0,
+      "h": 420.0,
+      "t": "A2 Fourth"
+     },
+     {
+      "x": 249.0,
+      "y": 60.0,
+      "w": 40.0,
+      "h": 420.0,
+      "t": "R6 Block"
+     },
+     {
+      "x": 96.0,
+      "y": 60.0,
+      "w": 72.0,
+      "h": 372.0,
+      "t": "A1 Lid"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M1183.5 460 L1167.5 460 L1151 460 L1135 460 L1118.5 460 L1102.5 460 L1086 460 L1070 460 L1053.5 460 L1037.5 460 L1021 460 L1005 460 L988.5 460 L972.5 460 L956 460 L939.5 460 L923.5 460 L907 460 L891 460 L874.5 460 L858.5 460 L842 460 L826 460 L809.5 460 L794 460 L817 460 L833 460 L849.5 460 L865.5 460 L882 460 L898 460 L914.5 460 L930.5 460 L947 460 L963 460 L979.5 460 L1005 460 L1021 460 L1037.5 460 L1053.5 460 L1070 460 L1086 460 L1102.5 460 L1118.5 460 L1130.5 460 L1119.5 460 L1103.5 460 L1087 460 L1071 460 L1054.5 460 L1038 460 L1022 460 L1005.5 460 L989.5 460 L973 460 L957 460 L940.5 460 L924.5 460 L908 460 L892 460 L875.5 460 L859.5 460 L843 460 L827 460 L810.5 460 L794 460 L778 460 L761.5 460 L745.5 460 L729 460 L713 460 L696.5 460 L680.5 460 L664 460 L648 460 L631.5 460 L615.5 460 L599 460 L583 460 L566.5 460 L550 460 L534 460 L517.5 460 L501.5 460 L485 460 L469 460 L452.5 460 L436.5 460 L420 460 L404 460 L387.5 460 L371.5 460 L355 460 L339 460 L322.5 460 L306 460 L290 460 L273.5 460 L257.5 460 L241 460 L225 460 L208.5 460 L204 435.5 L204 412.5 L192 401 L175.5 401.5 L159.5 412 L143 412 L127 412.5 L115 421 L113.5 441 L113.5 460 L113.5 489 L113.5 521 L113.5 556",
+      "t": "solution (bot, 11.45 s)",
+      "lx": 1180.0,
+      "ly": 370.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: In the reference he turns round once and has nearly eight seconds left for a walk of four. Ours asks for the same thought a second time, just when he believes it is done, and the pit shuts before his nose: a good run has a little over a second to spare. The rule never changes: a switch that comes up in his way after the first hurts, one behind him helps.",
+    "R1 RETAINED · R35-4-1: a few steps in, a switch comes up in front of him, by place → First",
+    "R2 RETAINED · R35-4-2, -10: 1.11 s later a ceiling as wide as the room comes down, pressed or not, and crushes him at the end → Ceiling",
+    "R3 RETAINED · R35-4-3: the first switch slows it, 108 to 61 pt/s → First, Ceiling",
+    "R4 RETAINED · R35-4-4, -5, -6: 0.62 s after that a second one comes up in his way; it makes the ceiling race (288 pt/s), and a jump over it does not help: it goes down by place → Second, Ceiling",
+    "R5 RETAINED · R35-4-7, -8: one second later a third one comes up behind him; it slows the ceiling once more (43 pt/s). He has to turn round before the second → Third, Ceiling",
+    "R6 RETAINED · R35-4-11: a block jumps up right before the pit; he jumps it → Block",
+    "R7 RETAINED · R35-4-9: the door is in the pit; both sides of the picture kill → @stage.open_sides",
+    "A1 ADDED · A35-4-1: as he comes over the block a lid shuts the pit, for 1.2 s; who stays beside it or on it gets in, who hangs back has no time left → Lid",
+    "A2 ADDED · A35-4-2: the third switch does only half of it. The second still stands in his way until a fourth, again behind him and one second later, takes it away (and slows the ceiling to 39 pt/s): he has to turn round twice → Fourth, Second",
+    "Fires on the solution run: R1/R3 First 0.52 s → R2/R3/R4/R5 Ceiling 1.62 s → R4/A2 Second 2.22 s → R5 Third 3.22 s → A2 Fourth 4.32 s → R6 Block 8.72 s → A1 Lid 9.33 s",
+    "Par 13 s · bot clear 11.45 s · deaths expected 6–20 · tier D6",
+    "Wrong (must die, suite 19): hold Left",
+    "Wrong (must die, suite 19): jump over the second switch",
+    "Wrong (must die, suite 19): stop on the first switch",
+    "Wrong (must die, suite 19): go for the door after the third",
+    "Wrong (must die, suite 19): walk against the block",
+    "Wrong (must die, suite 19): wait on the block",
+    "Wrong (must die, suite 19): fly on over the pit",
+    "Decision: UNKNOWN: whether the ceiling waits 1.1 s or starts high above → it waits 1.11 s, then comes in at 108 pt/s",
+    "Decision: UNKNOWN: whether the second switch is pressed by place at any height → yes, all four are",
+    "Decision: UNKNOWN: whether the third still helps once the second is down → it does, but he cannot be back in time to live from it",
+    "Decision: UNKNOWN: whether the block comes by place or time → by place (Nib at 301)",
+    "Decision: UNKNOWN: whether the ceiling stops on the block → no, it goes on to the floor; whether the right side kills → yes, like the left",
+    "Decision: The switches go down when his middle is 24 pt from theirs (reference 35, its switches are wider): he all but touches them",
+    "Decision: A2 as a second switch and not as one that must be stood on: every switch of the game goes down when he passes, and one that does not would look broken",
+    "Decision: The ceiling kills when it reaches the head of a standing Nib against the floor (reference: 20 pt later), like every pressing block of the game",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l035.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "035·5",
+   "title": "Pushed to the Door",
+   "tier": "D6",
+   "line": "R1 at his first steps a block comes up in front of him, slides back and shoves him off the open end; 1.75 s after it came up it runs the other way and parks before the first teeth · R2 whoever is in the air near the first teeth brings a hanging block down just behind them; it goes up after 0.9 s and never comes back, so he baits it with a jump on the spot · R3 a pillar drops behind him and pushes him to the second teeth · R4 a block comes up behind the third teeth, slides through them and runs at him: it pushes whoever does not jump back into the second teeth · R5 a block comes up right before the door, half a second later the third teeth run after him; he jumps onto the block · R6 the door is real; he goes in from the top of the block · A1 the pillar does not stay before the second teeth: 0.4 s after its push it goes on one more tile, so the place there is none to rest · A2 the block before the door goes down under his feet in one second, and the teeth he has just jumped come after him: the top is no place to look around",
+   "stage": 5,
+   "base": {
+    "terrain": [
+     {
+      "x": 48.0,
+      "y": 288.0,
+      "w": 1200.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tef6e85a",
+      "ts": [
+       [
+        48.0,
+        1248.0
+       ]
+      ],
+      "bs": [
+       [
+        48.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 48.0,
+      "y": 480.0,
+      "w": 1200.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te23c0c8",
+      "ts": [
+       [
+        48.0,
+        1248.0
+       ]
+      ],
+      "bs": [
+       [
+        48.0,
+        1248.0
+       ]
+      ]
+     }
+    ],
+    "spikes": [
+     {
+      "d": "u",
+      "k": "sp414881",
+      "n": 2,
+      "x": 960.0,
+      "y": 468.0,
+      "nm": "Teeth1"
+     },
+     {
+      "d": "u",
+      "k": "sp082e56",
+      "n": 2,
+      "x": 576.0,
+      "y": 468.0,
+      "nm": "Teeth2"
+     },
+     {
+      "d": "u",
+      "k": "spa80b27",
+      "n": 2,
+      "x": 288.0,
+      "y": 468.0,
+      "nm": "Teeth3"
+     }
+    ],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "doe9d119",
+      "open": false,
+      "x": 72.0,
+      "y": 480.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 1224.0,
+      "y": 480.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 4.37 s (frame 262): fired R1 Shove, R2 Hang, R3/A1 Pillar",
+     "rm": [],
+     "add": {
+      "terrain": [
+       {
+        "x": 1080.0,
+        "y": 432.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Shove",
+        "k": "te4a3111",
+        "ts": [
+         [
+          1080.0,
+          1128.0
+         ]
+        ],
+        "bs": [
+         [
+          1080.0,
+          1128.0
+         ]
+        ]
+       },
+       {
+        "x": 737.0,
+        "y": 384.0,
+        "w": 48.0,
+        "h": 96.0,
+        "top": true,
+        "bot": false,
+        "n": "Pillar",
+        "k": "te5f70cb",
+        "ts": [
+         [
+          737.0,
+          785.0
+         ]
+        ],
+        "bs": [
+         [
+          737.0,
+          785.0
+         ]
+        ]
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "jump",
+      "x": 632.0,
+      "y": 463.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 7.47 s (frame 448): fired R4 Runner, R5/A2 Step",
+     "rm": [
+      "sp082e56"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 1080.0,
+        "y": 432.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Shove",
+        "k": "te4a3111",
+        "ts": [
+         [
+          1080.0,
+          1128.0
+         ]
+        ],
+        "bs": [
+         [
+          1080.0,
+          1128.0
+         ]
+        ]
+       },
+       {
+        "x": 624.0,
+        "y": 384.0,
+        "w": 48.0,
+        "h": 96.0,
+        "top": true,
+        "bot": false,
+        "n": "Pillar",
+        "k": "teb43bdc",
+        "ts": [
+         [
+          624.0,
+          672.0
+         ]
+        ],
+        "bs": [
+         [
+          624.0,
+          672.0
+         ]
+        ]
+       },
+       {
+        "x": 576.0,
+        "y": 432.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Runner",
+        "k": "te69f613",
+        "ts": [
+         [
+          576.0,
+          624.0
+         ]
+        ],
+        "bs": [
+         [
+          576.0,
+          624.0
+         ]
+        ]
+       },
+       {
+        "x": 96.0,
+        "y": 432.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Step",
+        "k": "te3a3c82",
+        "ts": [
+         [
+          96.0,
+          144.0
+         ]
+        ],
+        "bs": [
+         [
+          96.0,
+          144.0
+         ]
+        ]
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "idle",
+      "x": 187.5,
+      "y": 480.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 1161.0,
+      "y": 384.0,
+      "w": 40.0,
+      "h": 96.0,
+      "t": "R1 Shove"
+     },
+     {
+      "x": 912.0,
+      "y": 384.0,
+      "w": 133.0,
+      "h": 96.0,
+      "t": "R2 Hang"
+     },
+     {
+      "x": 682.0,
+      "y": 384.0,
+      "w": 40.0,
+      "h": 96.0,
+      "t": "R3/A1 Pillar"
+     },
+     {
+      "x": 199.0,
+      "y": 384.0,
+      "w": 40.0,
+      "h": 96.0,
+      "t": "R5/A2 Step"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M1207.5 460 L1191.5 460 L1175 451 L1164 422.5 L1168 405.5 L1151.5 400 L1135.5 407.5 L1119 426 L1103 456.5 L1086.5 460 L1071 460 L1055.5 460 L1050 443 L1050 417 L1050 403 L1050 432.5 L1050 460 L1029.5 460 L1013.5 428.5 L997 408.5 L981 400 L964.5 404.5 L948.5 420.5 L932 447.5 L915.5 460 L900 460 L884 460 L867.5 460 L851.5 460 L835 460 L819 460 L802.5 460 L786.5 460 L770 460 L754 460 L737.5 460 L721.5 460 L705 460 L688.5 460 L672.5 460 L656 460 L640 460 L623.5 428.5 L607.5 408.5 L591 400 L575 404.5 L558.5 420.5 L542.5 447.5 L527 460 L510.5 460 L494.5 460 L478 460 L469 451 L452.5 422.5 L436.5 405.5 L422.5 400 L419.5 407.5 L419.5 426 L419.5 456.5 L407 460 L391 460 L374.5 460 L358.5 460 L342 443 L326 417 L309.5 403 L293 401 L277 411 L260.5 432.5 L244.5 460 L229 460 L212.5 460 L196.5 460 L187.5 451 L171 422.5 L155 405.5 L138.5 400 L123 407.5 L110.5 412.5 L94.5 416",
+      "t": "solution (bot, 8.42 s)",
+      "lx": 1204.0,
+      "ly": 370.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 57.0,
+      "y": 398.0,
+      "t": "R6 Exit"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: Nothing solid here hurts him, it only puts him where something else does. In the reference two of these places are safe once he has reached them: between the pillar and the second teeth, and on top of the last block. In ours both give way after a moment, and the running block comes half a second sooner, so that he who simply runs on meets it before the third teeth and not behind them.",
+    "R1 RETAINED · R35-5-1, -2, -3: at his first steps a block comes up in front of him, slides back and shoves him off the open end; 1.75 s after it came up it runs the other way and parks before the first teeth → Shove",
+    "R2 RETAINED · R35-5-4, -5: whoever is in the air near the first teeth brings a hanging block down just behind them; it goes up after 0.9 s and never comes back, so he baits it with a jump on the spot → Hang, Teeth1",
+    "R3 RETAINED · R35-5-6, -7: a pillar drops behind him and pushes him to the second teeth → Pillar, Teeth2",
+    "R4 RETAINED · R35-5-8, -9, -10: a block comes up behind the third teeth, slides through them and runs at him: it pushes whoever does not jump back into the second teeth → Runner",
+    "R5 RETAINED · R35-5-11, -12: a block comes up right before the door, half a second later the third teeth run after him; he jumps onto the block → Step, Teeth3",
+    "R6 RETAINED · R35-5-13: the door is real; he goes in from the top of the block → Exit",
+    "A1 ADDED · A35-5-1: the pillar does not stay before the second teeth: 0.4 s after its push it goes on one more tile, so the place there is none to rest → Pillar",
+    "A2 ADDED · A35-5-2: the block before the door goes down under his feet in one second, and the teeth he has just jumped come after him: the top is no place to look around → Step, Teeth3",
+    "Fires on the solution run: R1 Shove 0.07 s → R2 Hang 0.98 s → R3/A1 Pillar 3.97 s → R4 Runner 4.95 s → R5/A2 Step 7.07 s → R5/A2 Teeth3 7.55 s",
+    "Par 11 s · bot clear 8.42 s · deaths expected 8–25 · tier D6",
+    "Wrong (must die, suite 19): hold Left",
+    "Wrong (must die, suite 19): jump the first teeth without a bait",
+    "Wrong (must die, suite 19): jump again while the block still hangs",
+    "Wrong (must die, suite 19): stand before the second teeth",
+    "Wrong (must die, suite 19): stand behind the second teeth",
+    "Wrong (must die, suite 19): run on and jump the third teeth late",
+    "Wrong (must die, suite 19): walk on to the door",
+    "Wrong (must die, suite 19): stay on top of the last block",
+    "Decision: UNKNOWN: whether the hanging block asks for a man in the air or for the Jump button → in the air, wherever he took off; it does not come for one who walks or stands",
+    "Decision: UNKNOWN: whether the pillar needs the floor → no, it comes by place, at any height",
+    "Decision: UNKNOWN: whether the running block pushes a man on the floor → yes, like the others: back into the second teeth",
+    "Decision: UNKNOWN: whether the last block and the running teeth also come for a man in the air → yes, by place",
+    "Decision: UNKNOWN: whether he gets into the door from the floor → the block always stands there first; its trigger spans the whole height of the corridor",
+    "Decision: The running block comes 1.0 s after the pillar (reference 1.49): with 1.49 whoever ran on without a stop was over the third teeth before it mattered",
+    "Decision: The first block parks 72 pt before the first teeth (reference 49): with less he has no room for a run-up and the jump has a window of 5 frames, now 6 to 7",
+    "Decision: Two teeth of 24 for three of 16: the same width of 48",
+    "Decision: The last block starts down when he has stood on it for a moment, and the teeth set off once it is level with the floor; from the top a step to the left is enough",
+    "Decision: Before the first teeth, on the parked blocks and behind the second teeth after the run he may rest: from each of them the way on stays open",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l035.py: edit the spec (or its \"views\"), never this card."
+   ]
+  }
+ ]
+}

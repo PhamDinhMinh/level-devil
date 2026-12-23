@@ -1,0 +1,181 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/first_input.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l036_s03"
+spawn_point = Vector2(1176, 408)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 408
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 408, 96, 48)])
+
+[node name="Go" type="Node2D" parent="."]
+script = ExtResource("3")
+actions = PackedStringArray("move_left", "move_right")
+trap_id = &"l036_s03_go"
+
+[node name="Way" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1056, 800, 288, 48)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+steps = Array[Dictionary]([{
+"to": Vector2(-1008, 0),
+"speed": 81
+}])
+fire_with = NodePath("../Go")
+chain_delay = 0
+trap_id = &"l036_s03_way"
+
+[node name="Tile6" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1056, 408, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+carrier = NodePath("../Way")
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"time": 0.65
+}, {
+"to": Vector2(0, -48),
+"time": 0.33
+}, {
+"to": Vector2(336, -48),
+"speed": 541
+}, {
+"to": Vector2(336, -48),
+"time": 0.7
+}, {
+"to": Vector2(0, -48),
+"speed": 379
+}, {
+"leave": true,
+"to": Vector2(-420, 372),
+"speed": 648.6,
+"hide": true
+}])
+trigger_rect = Rect2(968, 60, 40, 400)
+trap_id = &"l036_s03_tile6"
+
+[node name="Tile5" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1104, 408, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+carrier = NodePath("../Way")
+steps = Array[Dictionary]([{
+"quiver": 0.4,
+"to": Vector2(0, 5),
+"time": 0.06
+}, {
+"to": Vector2(0, 0),
+"time": 0.14
+}, {
+"quiver": 0.4,
+"leave": true,
+"to": Vector2(0, 360),
+"speed": 300,
+"hide": true,
+"wait": 1.6
+}])
+fire_with = NodePath("../Tile1")
+chain_delay = 1.6
+trap_id = &"l036_s03_tile5"
+
+[node name="Tile4" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1152, 408, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+carrier = NodePath("../Way")
+steps = Array[Dictionary]([{
+"quiver": 0.4,
+"leave": true,
+"to": Vector2(0, 360),
+"speed": 300,
+"hide": true
+}])
+fire_with = NodePath("../Tile1")
+chain_delay = 2.09
+trap_id = &"l036_s03_tile4"
+
+[node name="Tile3" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1200, 408, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+carrier = NodePath("../Way")
+steps = Array[Dictionary]([{
+"quiver": 0.4,
+"leave": true,
+"to": Vector2(0, 360),
+"speed": 600,
+"hide": true
+}])
+trigger_rect = Rect2(656, 60, 40, 400)
+trap_id = &"l036_s03_tile3"
+
+[node name="Tile2" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1248, 408, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+carrier = NodePath("../Way")
+steps = Array[Dictionary]([{
+"quiver": 0.4,
+"leave": true,
+"to": Vector2(0, 360),
+"speed": 300,
+"hide": true
+}])
+fire_with = NodePath("../Tile1")
+chain_delay = 1.84
+trap_id = &"l036_s03_tile2"
+
+[node name="Tile1" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(1296, 408, 48, 48)
+stone = false
+behind_terrain = true
+crush = false
+carrier = NodePath("../Way")
+steps = Array[Dictionary]([{
+"to": Vector2(0, -48),
+"time": 0.65
+}, {
+"to": Vector2(0, -48),
+"time": 0.33
+}, {
+"to": Vector2(-240, -48),
+"speed": 379
+}, {
+"leave": true,
+"to": Vector2(-660, 372),
+"speed": 648.6,
+"hide": true
+}])
+trigger_rect = Rect2(476, 60, 40, 400)
+trap_id = &"l036_s03_tile1"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(48, 408)
+script = ExtResource("5")
