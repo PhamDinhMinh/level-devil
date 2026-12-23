@@ -115,6 +115,9 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 	var embers: Array = []
 	var saws: Array = []
 	var oneways: Array = []
+	var poly_pieces: Array = []          # blocks made of polygons, teeth on slanted faces (entries with "sl")
+	var poly_solids: Array[PackedVector2Array] = _slopes_of(t)
+	var slant_teeth: Array = []
 	var behind: Array = []               # BlockVisuals drawn behind the terrain (z 0)
 	var rest: Array = []                 # [entry, rect, piece] of the axis-aligned terrain pieces, for _edges
 	var covers: Array = []               # [inverse transform, rect] of the pieces drawn in front of a door
@@ -151,6 +154,17 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 				hr.position += _local(n as Node2D).origin
 				terrain.append({"x": hr.position.x, "y": hr.position.y, "w": hr.size.x, "h": hr.size.y, "top": true, "bot": hr.end.y < 719.5, "n": key, "k": key})
 				solid_rects.append(hr)
+			continue
+		if n is BlockVisual and not (n as BlockVisual).polys.is_empty():     # Batch 09: a block made of polygons, as the game paints it
+			var pr := DrawRecorder.new()
+			pr.offset = _local(n as Node2D).origin
+			(n as BlockVisual).paint(pr)
+			var pb := Rect2()
+			for q in (n as BlockVisual).polys:
+				var qb := RectTerrain.poly_box(Transform2D(0.0, pr.offset) * q)
+				pb = qb if not pb.has_area() else pb.merge(qb)
+				poly_solids.append(Transform2D(0.0, pr.offset) * q)
+			poly_pieces.append({"x": pb.position.x, "y": pb.position.y, "w": pb.size.x, "h": pb.size.y, "top": true, "bot": false, "n": key, "k": key, "sl": _sl(pr.ops)})
 			continue
 		if n is BlockVisual:
 			var bv := n as BlockVisual
@@ -198,9 +212,13 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			if sp.modulate.a < 0.05 or sp.self_modulate.a < 0.05:
 				continue
 			var path := sp.texture.resource_path.get_file()
+			var turn := absf(fposmod(rad_to_deg(_local(sp).get_rotation()) + 45.0, 90.0) - 45.0)
+			if path.begins_with("spike") and turn > 1.0:     # Batch 09: a tooth on a slanted face: its steps as one polygon
+				slant_teeth.append(_slant_tooth(sp, key))
+				continue
 			var r := _sprite_rect(sp)
 			if path.begins_with("spike"):
-				spikes.append({"r": r, "d": _spike_dir(sp), "k": key})
+				spikes.append({"r": r, "d": _spike_dir(sp), "k": key, "sp": sp})
 			elif path.begins_with("spring"):
 				springs.append({"x": r.position.x, "y": r.end.y, "pressed": "compressed" in path, "n": key, "k": key})
 			elif path.begins_with("one_way"):
@@ -223,7 +241,7 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 					"w": tp.tile_rect.size.x, "h": tp.tile_rect.size.y, "n": key, "k": key}.merged({"sq": true} if tp.block_look else {}))
 		elif n is SawDisc:
 			var sd := n as SawDisc
-			if sd.live:
+			if sd.live and sd.visible:      # a ghost of a BallRing kills and is not seen
 				var o := _local(sd).origin
 				saws.append({"x": snappedf(o.x, 0.5), "y": snappedf(o.y, 0.5), "r": snappedf(sd.r, 0.5), "k": key,
 					"b": sd.z_index <= 0, "cog": sd.art.cog})   # behind the terrain (half discs in a floor or wall)
@@ -262,8 +280,23 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			var c := (n as HiddenPlatform).platform_rect.get_center() + _local((n as HiddenPlatform).body).origin
 			embers.append({"x": c.x, "y": c.y, "k": key})      # a solid cell that looks like a pickup (016·3)
 	_edges(t, terrain.slice(0, t.solids.size()), rest)
-	terrain = behind + terrain
+	if not t.slopes.is_empty():
+		terrain = _with_slopes(t, terrain, rest)
+	if not poly_solids.is_empty():       # level teeth in or behind a hill: as pieces that the hill is painted over
+		spikes = spikes.filter(func(e: Dictionary) -> bool:
+			if _z(e.sp) > 0 or _inside(e.r, solid_rects) or not poly_solids.any(func(q: PackedVector2Array) -> bool: return not Geometry2D.intersect_polygons(RectTerrain.rect_poly(e.r), q).is_empty()):
+				return true
+			slant_teeth.append(_slant_tooth(e.sp, e.k))
+			return false)
+	for th: Dictionary in slant_teeth:   # a tooth that waits inside the ground is not to be seen
+		var tip: Array = th.sl[0][0]
+		if not poly_solids.any(func(q: PackedVector2Array) -> bool: return tip.all(func(v: Array) -> bool: return Geometry2D.is_point_in_polygon(Vector2(v[0], v[1]), q))):
+			terrain.append_array(_above_ground(th, solid_rects))
+	terrain = behind + terrain + poly_pieces
 	doors = doors.filter(func(d: Dictionary) -> bool: return not _covered(Rect2(d.x - 15.0, d.y - 48.0, 30, 48), covers))
+	if not poly_pieces.is_empty():       # 037·2: a mountain that slides in front of the door
+		doors = doors.filter(func(d: Dictionary) -> bool: return not poly_solids.any(func(q: PackedVector2Array) -> bool:
+			return Geometry2D.clip_polygons(RectTerrain.rect_poly(Rect2(d.x - 15.0, d.y - 48.0, 30, 48)), q).is_empty()))
 	# drop sprites sunk in terrain (hidden rows), then join teeth into rows
 	var rows: Array = []
 	for s in spikes:
@@ -366,6 +399,7 @@ func _inside(r: Rect2, solids: Array[Rect2]) -> bool:
 func _edges(t: RectTerrain, solids: Array, pieces: Array) -> void:
 	var all: Array[Rect2] = []
 	var entries: Array = []
+	var slopes := _slopes_of(t)
 	for e: Dictionary in solids:
 		all.append(RectTerrain.bleed_rect(Rect2(e.x, e.y, e.w, e.h), t.world_size, t.bleed, t.world_top))
 		entries.append(e)
@@ -378,11 +412,86 @@ func _edges(t: RectTerrain, solids: Array, pieces: Array) -> void:
 			p[0]["bs"] = [[p[0].x, p[0].x + p[0].w]]
 	for i in all.size():
 		var e: Dictionary = entries[i]
-		e["ts"] = RectTerrain.exposed(all, i, true).map(func(v: Vector2) -> Array: return [v.x, v.y]) if e.y > t.world_top + 0.5 else []
-		e["bs"] = RectTerrain.exposed(all, i, false).map(func(v: Vector2) -> Array: return [v.x, v.y]) if e.y + e.h < t.world_size.y - 0.5 else []
+		e["ts"] = RectTerrain.exposed(all, i, true, slopes).map(func(v: Vector2) -> Array: return [v.x, v.y]) if e.y > t.world_top + 0.5 else []
+		e["bs"] = RectTerrain.exposed(all, i, false, slopes).map(func(v: Vector2) -> Array: return [v.x, v.y]) if e.y + e.h < t.world_size.y - 0.5 else []
+
+
+## Recorded draw calls as [[points, colour name], ...].
+func _sl(ops: Array) -> Array:
+	var names := {SunsetMint.BODY: "body", SunsetMint.EDGE: "edge", SunsetMint.SURFACE: "surf", SunsetMint.DOT_LIGHT: "#3FC6AF", SunsetMint.DOT_DARK: "#17A08C"}
+	var out := []
+	for op: Array in ops:
+		var pts: PackedVector2Array = op[2] if op.size() > 2 else RectTerrain.rect_poly(op[0])
+		out.append([Array(pts).map(func(v: Vector2) -> Array: return [snappedf(v.x, 0.1), snappedf(v.y, 0.1)]), names.get(op[1], "body")])
+	return out
+
+
+func _slant_tooth(sp: Sprite2D, key: String) -> Dictionary:
+	var sz := sp.texture.get_size()
+	var o := -sz / 2.0 if sp.centered else Vector2.ZERO
+	var rows := int(sz.y)
+	var left := []
+	var right := []
+	for r in rows:                      # the steps of the tooth: one art pixel wide at the tip, the whole width at the foot
+		var w := lerpf(2.0, sz.x, float(r) / maxf(1.0, rows - 1.0))
+		for y: float in [r, r + 1.0]:
+			var ty := sz.y - y if sp.flip_v else y
+			left.push_front(_local(sp) * (o + Vector2((sz.x - w) / 2.0, ty)))
+			right.append(_local(sp) * (o + Vector2((sz.x + w) / 2.0, ty)))
+	var b := Rect2(left[0], Vector2.ZERO)
+	for v: Vector2 in left + right:
+		b = b.expand(v)
+	return {"x": b.position.x, "y": b.position.y, "w": b.size.x, "h": b.size.y, "top": false, "bot": false, "n": key, "k": key,
+		"sl": [[(left + right).map(func(v: Vector2) -> Array: return [snappedf(v.x, 0.1), snappedf(v.y, 0.1)]), "#2B2233"]]}
+
+
+func _slopes_of(t: RectTerrain) -> Array[PackedVector2Array]:
+	var out: Array[PackedVector2Array] = []
+	for poly in t.slopes:
+		out.append(Transform2D(0.0, t.position) * poly)
+	return out
+
+
+## Batch 09: one terrain entry per slope with "sl" = [[points, colour name], ...], what the game paints of it (body, dots, mint top). It
+## comes after everything it makes one mass with (terrain and pieces at rest) and before the pieces that have moved.
+func _with_slopes(t: RectTerrain, terrain: Array, pieces: Array) -> Array:
+	var moved := pieces.filter(func(p: Array) -> bool: return not (p[2] as BlockVisual).is_at_rest()).map(func(p: Array) -> Dictionary: return p[0])
+	var rects: Array[Rect2] = []
+	for r in t.solids:
+		rects.append(RectTerrain.bleed_rect(Rect2(r.position + t.position, r.size), t.world_size, t.bleed, t.world_top))
+	for r in t.slope_bleeds():
+		rects.append(Rect2(r.position + t.position, r.size))
+	for p: Array in pieces:
+		if (p[2] as BlockVisual).is_at_rest() and _z(p[2]) > 0:
+			rects.append(RectTerrain.bleed_rect(p[1], t.world_size, t.bleed, t.world_top))
+	var out: Array = terrain.filter(func(e: Dictionary) -> bool: return not e in moved)
+	for poly in _slopes_of(t):
+		var others: Array[Rect2] = rects.duplicate()
+		var rec := DrawRecorder.new()
+		RectTerrain.paint_slope_bodies(rec, [poly] as Array[PackedVector2Array])
+		RectTerrain.paint_slope_edges(rec, [poly] as Array[PackedVector2Array], others)
+		var sl := _sl(rec.ops)
+		var b := RectTerrain.poly_box(poly)
+		out.append({"x": b.position.x, "y": b.position.y, "w": b.size.x, "h": b.size.y, "top": true, "bot": false, "n": "Terrain", "k": "slope", "sl": sl})
+	return out + moved
 
 
 ## The whole rect lies under one piece drawn in front of it (020·1: the door inside the wall's foot).
+## 037·2: what is still to be seen of a tooth that goes down into level ground with its hill (the ground is painted over it).
+func _above_ground(th: Dictionary, ground: Array[Rect2]) -> Array:
+	var left: Array = [PackedVector2Array(th.sl[0][0].map(func(v: Array) -> Vector2: return Vector2(v[0], v[1])))]
+	for r in ground:
+		var g := RectTerrain.rect_poly(r)
+		var next: Array = []
+		for q: PackedVector2Array in left:
+			next.append_array(Geometry2D.clip_polygons(q, g))
+		left = next
+	var out: Array = []
+	for q: PackedVector2Array in left:
+		out.append(th.merged({"sl": [[Array(q).map(func(v: Vector2) -> Array: return [snappedf(v.x, 0.1), snappedf(v.y, 0.1)]), th.sl[0][1]]]}, true))
+	return out
+
+
 func _covered(r: Rect2, covers: Array) -> bool:
 	for c in covers:
 		var box: Rect2 = (c[1] as Rect2).grow(0.5)

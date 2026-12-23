@@ -8,6 +8,9 @@ const WORLD := Rect2(0, 0, 840, 384)
 
 var stage: Stage
 var solids: Array[Rect2] = []         ## Block the player (terrain, trap floors, springs).
+var slopes: Array[PackedVector2Array] = []   ## Terrain with a sloping top (RectTerrain.slopes).
+var slope_steps: Array[Rect2] = []    ## The slopes as steps SLOPE_STEP wide (middle height each): the route estimate's picture of them.
+var block_polys: Array[PackedVector2Array] = []   ## Moving blocks made of polygons, before they fire. Their tops are floors, now and after a step.
 var floor_only: Array[Rect2] = []     ## One-way platforms (stand on, pass through from below).
 var leaving: Array[Rect2] = []        ## Subset of solids: start places of blocks whose steps end hidden (they go away).
 var springs: Array[Rect2] = []        ## Spring tops (subset of solids) → spring launch.
@@ -37,6 +40,9 @@ func _walk(n: Node, origin: Vector2) -> void:
 			var rt := c as RectTerrain
 			for r in rt.solids:
 				solids.append(Rect2(r.position + o + rt.position, r.size))
+			for poly in rt.slopes:
+				slopes.append(Transform2D(0.0, o + rt.position) * poly)
+				slope_steps.append_array(_steps_of(slopes[-1]))
 		elif c is OneWayPlatform:
 			floor_only.append((c as OneWayPlatform).rect)
 		elif c is Spring:
@@ -55,6 +61,12 @@ func _walk(n: Node, origin: Vector2) -> void:
 			var mb := t as MovingBlock
 			var goes: bool = mb != null and not mb.steps.is_empty() and bool(mb.steps[-1].get("hide", false))
 			goes = goes or t is RotatingBody       # 020·1: a wall that turns away from the door
+			if mb and not mb.polys.is_empty():
+				for poly in mb.solid_polys():
+					block_polys.append(Transform2D(0.0, o) * poly)
+					floor_only.append_array(_steps_of(block_polys[-1]))
+				for poly in mb.after_polys():
+					floor_only.append_array(_steps_of(Transform2D(0.0, o) * poly))
 			for r in t.solid_rects():
 				solids.append(Rect2(r.position + o, r.size))
 				if goes:
@@ -111,10 +123,41 @@ func _walk(n: Node, origin: Vector2) -> void:
 		_walk(c, o)
 
 
+const SLOPE_STEP := 12.0
+
+func _steps_of(poly: PackedVector2Array) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var b := RectTerrain.poly_box(poly)
+	var n := maxi(1, ceili(b.size.x / SLOPE_STEP))
+	for i in n:
+		var x := b.position.x + b.size.x * (i + 0.5) / n
+		var y := RectTerrain.slope_y(poly, x)
+		out.append(Rect2(b.position.x + b.size.x * i / n, y, b.size.x / n, RectTerrain.slope_y(poly, x, false) - y))
+	return out
+
+
+## Where Nib's feet rest over x on a slope: his box stands with its uphill corner on it, so its middle is a little higher than the
+## ground there. NAN = no slope at x.
+func slope_feet(x: float, half := 12.0) -> float:
+	var best := NAN
+	for poly in slopes + block_polys:
+		for e in RectTerrain.slope_edges(poly, true):
+			if x < e[0].x or x > e[1].x:
+				continue
+			for q: float in [maxf(x - half, e[0].x), minf(x + half, e[1].x)]:
+				var y := RectTerrain.edge_y(e[0], e[1], q)
+				best = y if is_nan(best) else minf(best, y)
+	return best
+
+
 ## Does a solid or one-way top support feet at `p` (player collider half-width 9)?
 func supported(p: Vector2) -> bool:
 	for r in solids + floor_only:
 		if absf(r.position.y - p.y) <= 2.0 and p.x + 8.0 > r.position.x and p.x - 8.0 < r.end.x:
+			return true
+	for poly in slopes + block_polys:       # anywhere between the ground under his middle and the height his box rests at
+		var y := RectTerrain.slope_y(poly, p.x)
+		if not is_nan(y) and p.y <= y + 2.0 and p.y >= slope_feet(p.x) - 2.0:
 			return true
 	return false
 
@@ -126,6 +169,13 @@ func blocked(p: Vector2, size := Vector2(18, 33), for_good := false) -> bool:
 	for r in solids:
 		if box.intersects(r) and not (for_good and r in leaving):
 			return true
+	if not (slopes.is_empty() and block_polys.is_empty()):
+		var lift := slope_feet(p.x, size.x / 2.0)      # a door or a start on the slope: only what is above the ground he rests on counts
+		if not is_nan(lift) and p.y > lift and p.y <= lift + size.x:
+			box.size.y = maxf(1.0, box.size.y - (p.y - lift))
+		for poly in slopes + (block_polys if not for_good else ([] as Array[PackedVector2Array])):
+			if not Geometry2D.intersect_polygons(poly, RectTerrain.rect_poly(box)).is_empty():
+				return true
 	return false
 
 
@@ -151,12 +201,12 @@ func surfaces() -> Array[Surface]:
 	var tops: Array = []
 	for r in solids:
 		tops.append([r, r in springs, spring_launch.get(r, 0.0)])
-	for r in floor_only:
+	for r in slope_steps + floor_only:
 		tops.append([r, false, 0.0])
 	for pair in tops:
 		var r: Rect2 = pair[0]
 		var pieces: Array = [[r.position.x, r.end.x]]
-		for o in solids:   # covered from above by another solid touching this top
+		for o in solids + slope_steps:   # covered from above by another solid touching this top
 			# Batch 05 (021·2): a block that goes away in play (a tunnel that digs itself open) covers the top only
 			# until it leaves, so the floor under it is a surface of the route
 			if o != r and not (o in leaving) and o.position.y < r.position.y - 0.5 and o.end.y >= r.position.y - 0.5:
@@ -197,7 +247,7 @@ func headroom(a: Surface) -> float:
 	var x := a.x0
 	while x <= a.x1 + 0.1:
 		var room := INF
-		for o in solids:
+		for o in solids + slope_steps:
 			if o in leaving:
 				continue       # Batch 05 (021·2): a block that goes away is no ceiling for the route
 			if o.end.y <= a.y - 1.0 and x + 8.0 > o.position.x and x - 8.0 < o.end.x:
@@ -211,8 +261,8 @@ func headroom(a: Surface) -> float:
 
 func reachable(from: Vector2, to: Vector2, tuning: PlayerTuning, ceilings := false) -> bool:
 	var surf := surfaces()
-	var start := _on(surf, from)
-	var goal := _on(surf, to)
+	var start := _start_on(surf, from)
+	var goal := _start_on(surf, to)
 	if start < 0 or goal < 0:
 		return false
 	var carried := {}     # surface index → surfaces a block carries its rider to
@@ -314,11 +364,24 @@ static func _on(surf: Array[Surface], p: Vector2) -> int:
 	return -1
 
 
+## The surface feet at p stand on: a level top, else the step of a slope under him.
+func _start_on(surf: Array[Surface], p: Vector2) -> int:
+	var i := _on(surf, p)
+	if i >= 0 or (slopes.is_empty() and block_polys.is_empty()) or not supported(p):
+		return i
+	for j in surf.size():
+		if p.x >= surf[j].x0 and p.x <= surf[j].x1 and absf(surf[j].y - p.y) <= SLOPE_STEP * 2.0:
+			return j
+	return -1
+
+
 ## Order-independent signature of the layout (duplicate detection).
 func layout_hash() -> int:
 	var parts: Array[String] = []
 	for r in solids:
 		parts.append("s%d,%d,%d,%d" % [r.position.x, r.position.y, r.size.x, r.size.y])
+	for poly in slopes + block_polys:
+		parts.append("g%s" % poly)
 	for e in exits:
 		parts.append("e%d,%d" % [e.x, e.y])
 	parts.append("p%d,%d" % [stage.spawn_point.x, stage.spawn_point.y])

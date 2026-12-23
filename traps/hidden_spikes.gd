@@ -45,6 +45,12 @@ extends TrapBase
 ##                 edge of a shelf whose whole surface is thorns (Nib's feet hold until his middle is 10 pt out). Picture unchanged.
 @export var overhang := 0.0
 
+## Batch 09 (reference L37 stage 3: teeth along the slanted faces of a ceiling), off by default:
+##   slant         the two ends of a slanted face, [from, to] left to right: the row stands along it (with `ceiling`: hangs from it), square to it, as
+##                 many teeth as fit, centred. spikes_pos and count are not used. Everything else works as for a level row, also rides_on.
+@export var slant := PackedVector2Array()
+
+var frame: Node2D                    ## slant: carries the row; in it the row is a level floor row.
 var holder: Node2D
 var hazard: Hazard
 var _retract_hits := 0
@@ -53,10 +59,23 @@ var _teeth: Array[Hazard] = []       ## sweep_speed > 0: one hazard per tooth (t
 
 func _build() -> void:
 	def_id = &"hidden_spikes"
+	var root: Node2D = self
+	if slant.size() == 2:
+		var a := slant[1] if ceiling else slant[0]        # seen from outside the face the row runs left to right
+		var b := slant[0] if ceiling else slant[1]
+		frame = Node2D.new()
+		frame.name = "Slant"
+		frame.transform = Transform2D((b - a).angle(), a)
+		add_child(frame)
+		root = frame
+		ceiling = false
+		wall_dir = 0
+		count = maxi(1, int(a.distance_to(b) / 24.0))
+		spikes_pos = Vector2((a.distance_to(b) - count * 24.0) / 2.0, -_depth())
 	holder = Node2D.new()
 	holder.name = "Spikes"
 	holder.z_index = 0          # Behind terrain (z 1) → fully hidden when lowered.
-	add_child(holder)
+	root.add_child(holder)
 	for i in count:
 		var s := Sprite2D.new()
 		s.texture = Spikes.TEX_TALL if tall and wall_dir == 0 and not ceiling else preload("res://art/sprites/props/spike.png")
@@ -75,7 +94,7 @@ func _build() -> void:
 			var hz := Hazard.new()
 			hz.rect = Rect2(spikes_pos + Vector2(i * 24 + 3, 0 if ceiling else 4), Vector2(18, 8))
 			hz.active = false
-			add_child(hz)
+			root.add_child(hz)
 			_teeth.append(hz)
 	hazard = Hazard.new()
 	if wall_dir != 0:
@@ -91,7 +110,7 @@ func _build() -> void:
 	if overhang > 0.0 and wall_dir == 0 and not visual_hazard:
 		hazard.rect = hazard.rect.grow_individual(overhang, 0, overhang, 0)
 	hazard.active = false
-	add_child(hazard)
+	root.add_child(hazard)
 	if trigger_rect.size != Vector2.ZERO:
 		var z := _add_zone(trigger_rect)
 		z.one_shot = true
@@ -195,6 +214,8 @@ func _depth() -> float:
 
 ## Where the row hides: under the floor, or inside the wall for a wall column.
 func _lowered() -> Vector2:
+	if frame:
+		return Vector2(0.0, _depth() + WALL_HIDE_MARGIN)
 	return Vector2(-wall_dir * _depth(), 0.0) if wall_dir != 0 else Vector2(0.0, -_depth() if ceiling else _depth())
 
 
@@ -208,5 +229,5 @@ func is_raised() -> bool:
 
 func _draw() -> void:
 	super()
-	if Game.debug_overlay:
+	if Game.debug_overlay and frame == null:
 		draw_rect(Rect2(spikes_pos, Vector2(count * 24, 12)), UiTheme.C.red, false, 1.5)

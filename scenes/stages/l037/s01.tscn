@@ -1,0 +1,79 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/bouncing_ball.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l037_s01"
+spawn_point = Vector2(1188, 504)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 504
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 216, 216, 504), Rect2(1128, 504, 120, 216), Rect2(1248, 216, 48, 504)])
+slopes = Array[PackedVector2Array]([PackedVector2Array(216, 216, 1128, 504, 1128, 720, 216, 720)])
+
+[node name="Ball1" type="Node2D" parent="."]
+script = ExtResource("3")
+start = Vector2(312, -48)
+velocity = Vector2(0, 360)
+radius = 48
+surface = Array[Vector2]([Vector2(-240, 216), Vector2(216, 216), Vector2(1128, 504), Vector2(1248, 504), Vector2(1248, 216)])
+trigger_rect = Rect2(792, 280, 96, 224)
+trap_id = &"l037_s01_ball1"
+
+[node name="Ball2" type="Node2D" parent="."]
+script = ExtResource("3")
+start = Vector2(312, -48)
+velocity = Vector2(0, 360)
+radius = 48
+surface = Array[Vector2]([Vector2(-240, 216), Vector2(216, 216), Vector2(1128, 504), Vector2(1248, 504), Vector2(1248, 216)])
+fire_with = NodePath("../Ball1")
+chain_delay = 1.8
+trap_id = &"l037_s01_ball2"
+
+[node name="Small" type="Node2D" parent="."]
+script = ExtResource("3")
+start = Vector2(-40, 198)
+velocity = Vector2(240, 0)
+radius = 18
+bounce = 0
+surface = Array[Vector2]([Vector2(-240, 216), Vector2(216, 216), Vector2(1128, 504), Vector2(1248, 504), Vector2(1248, 216)])
+fire_with = NodePath("../Ball2")
+chain_delay = 0.3
+trap_id = &"l037_s01_small"
+
+[node name="Ball3" type="Node2D" parent="."]
+script = ExtResource("3")
+start = Vector2(-180, 168)
+velocity = Vector2(750, 0)
+radius = 48
+gravity = 0
+max_speed = 750
+trigger_rect = Rect2(168, 60, 96, 200)
+trap_id = &"l037_s01_ball3"
+
+[node name="Teeth" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(108, 201)
+count = 2
+tall = true
+visual_hazard = true
+up_time = -1
+pop_time = 0.06
+trigger_rect = Rect2(112, 60, 48, 156)
+armed_by = NodePath("../Ball3")
+trap_id = &"l037_s01_teeth"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(72, 216)
+script = ExtResource("5")
+enter_airborne = true

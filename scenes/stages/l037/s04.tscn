@@ -1,0 +1,141 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l037_s04"
+spawn_point = Vector2(48, 528)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 528
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 528, 1296, 192)])
+
+[node name="HillA" type="Node2D" parent="."]
+script = ExtResource("3")
+polys = Array[PackedVector2Array]([PackedVector2Array(72, 528, 152, 448, 232, 528)])
+stone = false
+crush = false
+carry_x = false
+steps = Array[Dictionary]([{
+"to": Vector2(-72, 0),
+"speed": 480
+}])
+trigger_rect = Rect2(138, 300, 40, 228)
+trap_id = &"l037_s04_hilla"
+
+[node name="TeethA" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(152, 516)
+count = 3
+up_time = -1
+up_at_start = true
+trap_id = &"l037_s04_teetha"
+
+[node name="HillC" type="Node2D" parent="."]
+script = ExtResource("3")
+polys = Array[PackedVector2Array]([PackedVector2Array(552, 528, 632, 448, 712, 528)])
+stone = false
+crush = false
+carry_x = false
+steps = Array[Dictionary]([{
+"polys": Array[PackedVector2Array]([PackedVector2Array(529, 528, 632, 425, 735, 528)]),
+"time": 0.07
+}, {
+"polys": Array[PackedVector2Array]([PackedVector2Array(552, 528, 632, 448, 712, 528)]),
+"wait": 0.18,
+"time": 0.07
+}, {
+"hold": 0,
+"to": Vector2(-248, 0),
+"speed": 300
+}, {
+"wait": 0.43,
+"to": Vector2(192, 0),
+"speed": 300
+}, {
+"to": Vector2(192, 80),
+"speed": 300,
+"hide": true
+}])
+trigger_rect = Rect2(319, 300, 40, 228)
+hold_triggers = Array[Rect2]([Rect2(486, 300, 200, 228)])
+trap_id = &"l037_s04_hillc"
+
+[node name="HillB" type="Node2D" parent="."]
+script = ExtResource("3")
+polys = Array[PackedVector2Array]([PackedVector2Array(304, 528, 384, 448, 464, 528)])
+stone = false
+crush = false
+carry_x = false
+steps = Array[Dictionary]([{
+"to": Vector2(-96, 0),
+"speed": 300
+}])
+fire_with = NodePath("../HillC")
+chain_delay = 0.49
+trap_id = &"l037_s04_hillb"
+
+[node name="TeethB" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(352, 516)
+count = 4
+up_time = -1
+up_at_start = true
+rides_on = NodePath("../Heel")
+trap_id = &"l037_s04_teethb"
+
+[node name="Heel" type="Node2D" parent="."]
+script = ExtResource("3")
+block_rect = Rect2(352, 800, 96, 24)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+steps = Array[Dictionary]([{
+"to": Vector2(296, 0),
+"speed": 300
+}, {
+"to": Vector2(296, 16),
+"time": 0.07
+}])
+fire_with = NodePath("../HillC")
+chain_delay = 0.91
+fire_signal = &"step_started"
+fire_count = 4
+trap_id = &"l037_s04_heel"
+
+[node name="HillD" type="Node2D" parent="."]
+script = ExtResource("3")
+polys = Array[PackedVector2Array]([PackedVector2Array(800, 528, 880, 448, 960, 528)])
+stone = false
+crush = false
+carry_x = false
+steps = Array[Dictionary]([{
+"polys": Array[PackedVector2Array]([PackedVector2Array(560, 528, 880, 208, 1200, 528)]),
+"time": 1.6
+}])
+trigger_rect = Rect2(758, 200, 40, 328)
+trap_id = &"l037_s04_hilld"
+
+[node name="TeethD" type="Node2D" parent="."]
+script = ExtResource("4")
+spikes_pos = Vector2(1224, 516)
+count = 3
+up_time = -1
+trigger_rect = Rect2(1224, 200, 72, 328)
+trap_id = &"l037_s04_teethd"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1204, 528)
+script = ExtResource("5")

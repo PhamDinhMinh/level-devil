@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l037_s01"
+index = 1
+name_key = "stage.l037.s01"
+scene = "res://scenes/stages/l037/s01.tscn"
+spawn = Vector2(1188, 504)
+difficulty = 6
+teaching_goal = "A hill and a door on top of it. Others are on their way too."
+mechanic = &"bouncing_ball"
+tags = PackedStringArray("momentum", "timing", "reading", "backtrack", "patience")
+par_time_s = 12
+expected_deaths = Vector2i(4, 14)
+solution = PackedStringArray("to 470", "dir 0", "wait 124", "jump 20", "grounded", "to 276", "wait 4", "to 360", "dir 0", "wait 45", "to 188", "jump 20", "clear 200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l037_s02"
+index = 2
+name_key = "stage.l037.s02"
+scene = "res://scenes/stages/l037/s02.tscn"
+spawn = Vector2(1176, 480)
+difficulty = 6
+teaching_goal = "One mountain between you and the door. Do not get too attached to it."
+mechanic = &"moving_block"
+tags = PackedStringArray("platform", "timing", "bait", "patience")
+par_time_s = 10.5
+expected_deaths = Vector2i(4, 12)
+solution = PackedStringArray("to 675", "hop", "hop", "wait 14", "dir 0", "wait 190", "dir l", "to 176", "hop", "clear 200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l037_s03"
+index = 3
+name_key = "stage.l037.s03"
+scene = "res://scenes/stages/l037/s03.tscn"
+spawn = Vector2(1188, 576)
+difficulty = 6
+teaching_goal = "Up, over, down, door. The ceiling has the same shape as the mountain. It must be a coincidence."
+mechanic = &"moving_block"
+tags = PackedStringArray("reading", "backtrack", "patience", "bait", "timing")
+par_time_s = 17
+expected_deaths = Vector2i(5, 15)
+solution = PackedStringArray("dir l", "to 1008", "dir 0", "wait 12", "dir r", "to 1150", "dir 0", "wait 185", "dir l", "to 456", "dir 0", "wait 125", "dir l", "clear 400")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l037_s04"
+index = 4
+name_key = "stage.l037.s04"
+scene = "res://scenes/stages/l037/s04.tscn"
+spawn = Vector2(48, 528)
+difficulty = 6
+teaching_goal = "Four hills and a door. Hills stay where they are."
+mechanic = &"moving_block"
+tags = PackedStringArray("momentum", "bait", "reading", "timing")
+par_time_s = 8.5
+expected_deaths = Vector2i(4, 15)
+solution = PackedStringArray("to 122", "jump 20", "grounded", "to 366", "jump 20", "grounded", "dir 0", "wait 20", "dir r", "clear 500")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l037_s05"
+index = 5
+name_key = "stage.l037.s05"
+scene = "res://scenes/stages/l037/s05.tscn"
+spawn = Vector2(1248, 480)
+difficulty = 6
+teaching_goal = "It is a short walk to the door. Both times."
+mechanic = &"moving_exit"
+tags = PackedStringArray("backtrack", "bait", "exit", "pressure")
+par_time_s = 15.5
+expected_deaths = Vector2i(3, 8)
+solution = PackedStringArray("dir l", "to 175", "dir r", "to 330", "hop 12", "to 560", "hop 12", "to 715", "hop 12", "wait 5", "hop 12", "wait 5", "hop 12", "wait 5", "hop 12", "clear 400")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 37
+world = 2
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l037"
+teaching_goal = "No steps, no gaps. Just a hill."
+tags = PackedStringArray("bait", "reading", "vertical", "pressure")

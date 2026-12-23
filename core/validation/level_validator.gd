@@ -15,7 +15,7 @@ const WARNING := "warning"
 const INFO := "info"
 const REPORT_ONLY_MAX := 10
 const STAGES_PER_LEVEL := 5
-const ONE_STAGE_LEVELS: Array[int] = [30]     ## The last level of a world as one long stage (owner, 2026-12-22): reported, no warning.
+const ONE_STAGE_LEVELS: Array[int] = [30, 38]     ## One long stage instead of five (030: owner, 2026-12-22; 038 like its reference): reported, no warning.
 const SIMILARITY_WARN := 0.8
 ## Gameplay HUD footprint in world pt (pause + level chip, stage pips, deaths + restart), measured
 ## on the 20:9 phone with a small margin. A door or the spawned player under it is unreadable.
@@ -28,6 +28,7 @@ const REF_HUD_RECTS: Array[Rect2] = [Rect2(26, 18, 56, 56), Rect2(550, 24, 196, 
 ## The 24 pt collider runs over a 24 pt hole at full speed (suite 24), so a narrower hole would
 ## read as a hole that does not drop Nib.
 const MIN_TRAP_HOLE := 48.0
+const MAX_SLOPE := 1.0          ## Rise per pt of a walkable slope: 45° (Player.SLOPE_ANGLE leaves room above it).
 
 var issues: Array[Dictionary] = []
 var tuning: PlayerTuning = preload("res://player/player_tuning.tres")
@@ -239,6 +240,15 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 			_add(n, sid, "COLLISION_OUT_OF_BOUNDS", WARNING, "solid %s entirely outside the world" % r)
 		if r.size.x <= 0.0 or r.size.y <= 0.0:
 			_add(n, sid, "COLLISION_DEGENERATE", ERROR, "solid %s has no area" % r)
+	for poly in g.slopes:
+		if not RectTerrain.poly_box(poly).intersects(world):
+			_add(n, sid, "COLLISION_OUT_OF_BOUNDS", WARNING, "slope %s entirely outside the world" % poly)
+		if poly.size() < 3 or SunsetMint.area(poly) < 1.0 or Geometry2D.convex_hull(poly).size() - 1 != poly.size():
+			_add(n, sid, "COLLISION_DEGENERATE", ERROR, "slope %s is not a convex polygon with an area" % poly)
+			continue
+		for e in RectTerrain.slope_edges(poly, true):
+			if absf(e[1].y - e[0].y) > MAX_SLOPE * (e[1].x - e[0].x) + 0.01:
+				_add(n, sid, "SLOPE_TOO_STEEP", ERROR, "slope top %s: steeper than %.2f, Nib slides off it" % [e, MAX_SLOPE])
 	for r in g.triggers:
 		if not r.intersects(world):
 			_add(n, sid, "TRIGGER_OUT_OF_BOUNDS", ERROR, "trigger %s outside the world" % r)

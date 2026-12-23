@@ -1,0 +1,132 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l037_s02"
+spawn_point = Vector2(1176, 480)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 480, 72, 240), Rect2(168, 480, 1128, 240)])
+
+[node name="Saw" type="Node2D" parent="."]
+script = ExtResource("3")
+center = Vector2(540, 438)
+radius = 150
+behind_terrain = true
+steps = Array[Dictionary]([{
+"to": Vector2(1500, 438),
+"speed": 750,
+"hide": true
+}])
+fire_with = NodePath("../Left")
+chain_delay = 4
+trap_id = &"l037_s02_saw"
+
+[node name="TeethOut" type="Node2D" parent="."]
+script = ExtResource("4")
+slant = PackedVector2Array(288, 460, 500, 248)
+tall = true
+visual_hazard = true
+up_time = -1
+rides_on = NodePath("../Left")
+retract_with = NodePath("../Left")
+retract_signal = &"step_started"
+retract_count = 3
+fire_with = NodePath("../Left")
+chain_delay = 0
+fire_signal = &"step_started"
+fire_count = 2
+trap_id = &"l037_s02_teethout"
+
+[node name="TeethIn" type="Node2D" parent="."]
+script = ExtResource("4")
+slant = PackedVector2Array(580, 248, 682, 350)
+tall = true
+visual_hazard = true
+up_time = -1
+rides_on = NodePath("../Left")
+retract_with = NodePath("../Left")
+retract_signal = &"step_started"
+retract_count = 3
+fire_with = NodePath("../Left")
+chain_delay = 0
+fire_signal = &"step_started"
+fire_count = 2
+trap_id = &"l037_s02_teethin"
+
+[node name="Tile" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(72, 480, 96, 240)
+stone = false
+behind_terrain = true
+crush = false
+carry_x = false
+steps = Array[Dictionary]([{
+"to": Vector2(-96, 0),
+"speed": 300,
+"hide": true
+}])
+trigger_rect = Rect2(60, 0, 120, 480)
+armed_by = NodePath("../TeethOut")
+trap_id = &"l037_s02_tile"
+
+[node name="Left" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(268, 208, 544, 272)
+stone = false
+behind_terrain = true
+crush = false
+polys = Array[PackedVector2Array]([PackedVector2Array(268, 480, 540, 208, 812, 480)])
+steps = Array[Dictionary]([{
+"to": Vector2(-288, 0),
+"speed": 96
+}, {
+"to": Vector2(-288, 280),
+"speed": 169
+}, {
+"to": Vector2(-288, 780),
+"time": 0.1,
+"hide": true
+}])
+trigger_rect = Rect2(543, 0, 120, 480)
+trap_id = &"l037_s02_left"
+
+[node name="Right" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(268, 208, 544, 272)
+stone = false
+behind_terrain = true
+crush = false
+polys = Array[PackedVector2Array]([PackedVector2Array(268, 480, 540, 208, 812, 480)])
+steps = Array[Dictionary]([{
+"to": Vector2(288, 0),
+"speed": 96
+}, {
+"to": Vector2(288, 280),
+"speed": 169
+}, {
+"to": Vector2(288, 780),
+"time": 0.1,
+"hide": true
+}])
+fire_with = NodePath("../Left")
+chain_delay = 0
+trap_id = &"l037_s02_right"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(48, 480)
+script = ExtResource("6")

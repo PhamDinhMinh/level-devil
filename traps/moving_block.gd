@@ -156,6 +156,17 @@ extends TrapBase
 ## blocks: they carry and push Nib. A step with "leave" ends the common way for the rest of the life.
 @export var carrier: NodePath
 
+## Batch 09 (reference L37: hills that slide, grow and sink, a mountain that comes apart, ceilings that follow the ground), off by default:
+## the block is made of these convex polygons (BEFORE place, stage coords) instead of block_rect, which then becomes their box. They move as one
+## body and are drawn as one mass with each other and with the ground they touch, at rest and on the way. Nib is
+##   carried    standing on it he goes along (carry_x = false: only up and down; a hill then passes under him), or he is lifted by a face that
+##              rises or comes sideways under him, his x unchanged;
+##   pushed     down by an underside, aside by an upright face; crushed if there is no room (crush), also by a slanted face.
+## Step key "polys": the shape changes to these polygons (same pieces, same number of points, BEFORE place; every point goes in a straight
+## line), within the step's "time", or with "speed" at that speed of its fastest point when the block itself stays. Not for polygons: size, pop_in, spiked,
+## follow_gravity, solid_inset, behind_terrain (never needed: what sinks into the ground is gone).
+@export var polys: Array[PackedVector2Array] = []
+
 signal switched(block: MovingBlock)
 signal moved(offset: Vector2)      ## Batch 06: the block's offset has changed (TrapBase.rides_on).
 signal step_started(block: MovingBlock, index: int)
@@ -195,12 +206,19 @@ var pace := 0.0                     ## pace_with: the speed set last in this lif
 var _pace_hits: Array[int] = []
 var _mover: Tween                   ## The tween of the "speed" move that runs now, and the speed it was made with.
 var _mover_speed := 0.0
+var polys_now: Array[PackedVector2Array] = []   ## polys: the shape now, without the offset.
+var _poly_shapes: Array[CollisionShape2D] = []
 var _grow_center := false           ## Batch 05 pop_in(): the size tween keeps the block's centre, not its top edge.
 
 
 func _build() -> void:
 	def_id = &"moving_block"
-	if carry_x:
+	if not polys.is_empty():
+		var box := RectTerrain.poly_box(polys[0])
+		for q in polys:
+			box = box.merge(RectTerrain.poly_box(q))
+		block_rect = box
+	if carry_x and polys.is_empty():
 		var ab := AnimatableBody2D.new()
 		ab.sync_to_physics = false   # moved by the offset setter; the engine still carries riders
 		body = ab
@@ -215,9 +233,20 @@ func _build() -> void:
 	s.size = _solid_size(block_rect.size)
 	shape.shape = s
 	shape.position = block_rect.position + block_rect.size / 2.0
-	body.add_child(shape)
+	if polys.is_empty():
+		body.add_child(shape)
+	else:
+		shape.free()
+		shape = null
+		for q in polys:
+			var cs := CollisionShape2D.new()
+			cs.shape = ConvexPolygonShape2D.new()
+			body.add_child(cs)
+			_poly_shapes.append(cs)
+		add_to_group(RectTerrain.SLOPES)
 	_vis = BlockVisual.new()
 	_vis.rect = block_rect
+	_vis.polys = polys
 	_vis.bleed_bottom = 0.0
 	_vis.stone = stone
 	_vis.nub = nub
@@ -227,7 +256,7 @@ func _build() -> void:
 		_vis.look = BlockVisual.Look.CANNON
 		_vis.facing = cannon
 	body.add_child(_vis)
-	if behind_terrain or nub or cannon != 0:
+	if (behind_terrain or nub or cannon != 0) and polys.is_empty():
 		_vis.z_index = 0        # after add_child: BlockVisual._ready sets z 1
 	if spiked:
 		_build_teeth()
@@ -278,6 +307,8 @@ func _restore() -> void:
 	_mover = null
 	_grow_center = false
 	size_now = block_rect.size
+	if not polys.is_empty():
+		_shape_polys(polys)
 	stood = 0.0
 	gravity_vel = Vector2.ZERO
 	_g_active = false
@@ -303,7 +334,8 @@ func memory_shapes() -> Array[Dictionary]:
 func _set_hidden(h: bool) -> void:
 	_hidden = h
 	body.visible = not h
-	shape.set_deferred("disabled", h or not solid)
+	for cs: CollisionShape2D in ([shape] if shape else _poly_shapes):
+		cs.set_deferred("disabled", h or not solid)
 
 
 func _on_trigger(_player: Player) -> void:
@@ -477,6 +509,8 @@ func _continue(i: int) -> void:
 			# the block is still while it waits or shakes, so its distance is known now
 			var speed := maxf(1.0, float(st["speed"]))
 			dur = maxf(0.01, from.distance_to(to) / speed)
+			if st.has("polys") and from.is_equal_approx(to):
+				dur = maxf(0.01, _farthest(polys_now, st["polys"]) / speed)
 			if not pace_with.is_empty():
 				t.tween_callback(func() -> void:
 					if g != _gen:
@@ -488,6 +522,9 @@ func _continue(i: int) -> void:
 		if st.has("tremble") and stage_node():
 			t.tween_callback(stage_node().tremble.bind(float(st["tremble"]), dur))
 		t.tween_property(self, prop, to, dur)
+		if st.has("polys"):
+			var was := polys_now.duplicate()
+			t.parallel().tween_method(func(k: float) -> void: _morph(was, st["polys"], k), 0.0, 1.0, dur)
 		if st.get("center", false):
 			_grow_center = true
 		if st.has("size"):
@@ -571,6 +608,15 @@ func slide_to(to: Vector2, time: float) -> void:
 
 func _set_offset(v: Vector2) -> void:
 	var d := v - offset
+	if not polys.is_empty():
+		var rider := _poly_player()
+		var stands := rider != null and _is_riding(rider)
+		offset = v
+		moved.emit(v)
+		_place_polys()
+		if rider and d != Vector2.ZERO:
+			_press_polys(rider, d, stands)
+		return
 	var p := _player() if body and d != Vector2.ZERO and (state != State.BEFORE or _ride != Vector2.ZERO) and not _snapping else null
 	var riding := p != null and not _hidden and _is_riding(p)
 	offset = v
@@ -588,6 +634,167 @@ func _set_offset(v: Vector2) -> void:
 		_carry(p, d)
 	else:
 		_push(p, d)
+
+
+## ---- polygons (Batch 09) ----------------------------------------------------------------------------------------------------
+
+## The polygons now, global coords.
+func current_polys() -> Array[PackedVector2Array]:
+	var out: Array[PackedVector2Array] = []
+	for q in polys_now:
+		out.append(Transform2D(0.0, global_position + offset) * q)
+	return out
+
+
+## As RectTerrain.slopes_under (Player._slope_run).
+func slopes_under(box: Rect2) -> Array[Vector2]:
+	if _hidden or not solid:
+		return []
+	return RectTerrain.slopes_in(current_polys(), box)
+
+
+func _poly_player() -> Player:
+	return _player() if body and solid and not _hidden and not _snapping and (state != State.BEFORE or _ride != Vector2.ZERO) else null
+
+
+static func _farthest(a: Array, b: Array) -> float:
+	var far := 0.0
+	for i in mini(a.size(), b.size()):
+		for k in mini(a[i].size(), b[i].size()):
+			far = maxf(far, a[i][k].distance_to(b[i][k]))
+	return far
+
+
+func _morph(from: Array, to: Array, k: float) -> void:
+	var v: Array[PackedVector2Array] = []
+	for i in from.size():
+		var q := PackedVector2Array()
+		for n in from[i].size():
+			q.append(from[i][n].lerp(to[i][n], k))
+		v.append(q)
+	var p := _poly_player()
+	_shape_polys(v)
+	if p:
+		_press_polys(p, Vector2.ZERO, false)
+
+
+func _shape_polys(v: Array[PackedVector2Array]) -> void:
+	polys_now = v.duplicate()
+	for i in _poly_shapes.size():
+		(_poly_shapes[i].shape as ConvexPolygonShape2D).points = v[i]
+	_vis.set_polys(polys_now)
+	_place_polys()
+
+
+## The physics server gets the place at once (see carry_x in _set_offset).
+func _place_polys() -> void:
+	if body == null:
+		return
+	body.position = offset
+	if body.is_inside_tree():
+		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, body.global_transform)
+
+
+## The block has moved by d (or changed its shape) with Nib on it or in its way.
+func _press_polys(p: Player, d: Vector2, riding: bool) -> void:
+	if riding:
+		var go := Vector2(d.x if carry_x else 0.0, d.y)
+		if go.y != 0.0 and not _shift_player(p, Vector2(0.0, go.y), go.y < 0.0) and not p.is_active():
+			return
+		if go.x != 0.0:
+			_shift_player(p, Vector2(go.x, 0.0), false)      # a wall stops him, the block goes on under him
+	var now := current_polys()
+	var f := p.feet_rect()
+	var box := RectTerrain.rect_poly(f.grow(-0.15))
+	if not now.any(func(q: PackedVector2Array) -> bool:
+			return Geometry2D.intersect_polygons(q, box).any(func(c: PackedVector2Array) -> bool: return SunsetMint.area(c) > 0.02)):
+		return
+	if _step >= 0 and _step < _seq_steps.size() and bool(_seq_steps[_step].get("lethal", false)):
+		crushed_count += 1
+		p.die(&"crush")
+		return
+	# the shortest way out: up over its top, down from its underside, or aside before an upright face
+	var mass := _mass_at(now, f)
+	var up := f.end.y - RectTerrain.span_y(mass, f.position.x, f.end.x, true)
+	var down := RectTerrain.span_y(mass, f.position.x, f.end.x, false) - f.position.y
+	var push := Vector2(0.0, -up - 0.1) if up <= down else Vector2(0.0, down + 0.1)
+	if d.x != 0.0:
+		var strip := RectTerrain.rect_poly(Rect2(f.position.x - 2000.0, f.position.y + 0.5, 4000.0 + f.size.x, f.size.y - 1.0))
+		var x := -INF if d.x > 0.0 else INF
+		for q in now:
+			for c in Geometry2D.intersect_polygons(q, strip):
+				var b := RectTerrain.poly_box(c)
+				x = maxf(x, b.end.x) if d.x > 0.0 else minf(x, b.position.x)
+		var side := x - f.position.x + push_gap if d.x > 0.0 else f.end.x - x + push_gap
+		if side > 0.0 and side < 0.5 * absf(push.y):      # no face of it on his height (only his soles touch): ±INF, never a way out
+			push = Vector2(signf(d.x) * side, 0.0)
+	if _shift_player(p, push, true) and push.x != 0.0:
+		p.velocity.x = 0.0
+
+
+## The pieces he is in, with all that lie on or under them without a gap over his width: a piece of the same block apart from them (a roof
+## over a hill) is no part of the way out.
+static func _mass_at(now: Array[PackedVector2Array], f: Rect2) -> Array[PackedVector2Array]:
+	var out: Array[PackedVector2Array] = []
+	var rest := now.filter(func(q: PackedVector2Array) -> bool: return not is_nan(RectTerrain.span_y([q], f.position.x, f.end.x)))
+	var from := f.position.y + 0.15
+	var to := f.end.y - 0.15
+	var grown := true
+	while grown:
+		grown = false
+		for q: PackedVector2Array in rest.duplicate():
+			var a := RectTerrain.span_y([q], f.position.x, f.end.x, true)
+			var b := RectTerrain.span_y([q], f.position.x, f.end.x, false)
+			if out.is_empty() and Geometry2D.intersect_polygons(q, RectTerrain.rect_poly(f.grow(-0.15))).is_empty():
+				continue
+			if not out.is_empty() and (a > to + 0.5 or b < from - 0.5):
+				continue
+			from = a if out.is_empty() else minf(from, a)
+			to = b if out.is_empty() else maxf(to, b)
+			out.append(q)
+			rest.erase(q)
+			grown = true
+	return out
+
+
+## Moves Nib by `by`; something in the way kills him (crush, if `deadly`) or stops him there. false = he did not get all the way.
+func _shift_player(p: Player, by: Vector2, deadly: bool) -> bool:
+	p.add_collision_exception_with(body)
+	var col := p.move_and_collide(by, true)
+	p.remove_collision_exception_with(body)
+	if col == null:
+		p.global_position += by
+		return true
+	if deadly and crush:
+		crushed_count += 1
+		p.die(&"crush")
+		return false
+	p.global_position += col.get_travel()
+	return not deadly
+
+
+## Validator (not in the tree): the polygons before it fires, and every place where they can lie after a step.
+func solid_polys() -> Array[PackedVector2Array]:
+	var out: Array[PackedVector2Array] = []
+	if solid and not start_hidden:
+		for q in polys:
+			out.append(Transform2D(0.0, position) * q)
+	return out
+
+
+func after_polys() -> Array[PackedVector2Array]:
+	var out: Array[PackedVector2Array] = []
+	if polys.is_empty() or not solid:
+		return out
+	var off := Vector2.ZERO
+	var now: Array = polys
+	for st in steps + switch_steps:
+		off = off + st["by"] if st.has("by") else st.get("to", off)
+		now = st.get("polys", now)
+		if not st.get("hide", false):
+			for q: PackedVector2Array in now:
+				out.append(Transform2D(0.0, position + off) * q)
+	return out
 
 
 ## Teeth: Spikes art (24 pt per tooth, 12 pt tall) along the top (pointing up) and under the bottom (pointing
@@ -784,6 +991,11 @@ func _player() -> Player:
 
 ## Rect of the block's solid box now (stage-local; the trap node sits at the stage origin in our scenes).
 func current_rect() -> Rect2:
+	if not polys_now.is_empty():
+		var b := RectTerrain.poly_box(polys_now[0])
+		for q in polys_now:
+			b = b.merge(RectTerrain.poly_box(q))
+		return Rect2(global_position + offset + b.position, b.size)
 	var sz := size_now if size_now != Vector2.ZERO else block_rect.size
 	var r := _sized(sz)
 	if solid_inset > 0.0:
@@ -792,6 +1004,10 @@ func current_rect() -> Rect2:
 
 
 func _is_riding(p: Player) -> bool:
+	if not polys.is_empty():
+		var feet := p.feet_rect()
+		return p.is_on_floor() and current_polys().any(func(q: PackedVector2Array) -> bool:      # each by itself: he may stand below a piece of it
+			return absf(feet.end.y - RectTerrain.span_y([q], feet.position.x + 1.0, feet.end.x - 1.0)) <= 2.0)
 	var r := current_rect()
 	var f := p.feet_rect()
 	return p.is_on_floor() and absf(f.end.y - r.position.y) <= 2.0 and f.end.x > r.position.x + 1.0 and f.position.x < r.end.x - 1.0
@@ -872,7 +1088,7 @@ func _push(p: Player, d: Vector2) -> void:
 
 
 func solid_rects() -> Array[Rect2]:
-	if start_hidden or not solid:
+	if start_hidden or not solid or not polys.is_empty():
 		return []
 	var r := Rect2(block_rect.position + position, block_rect.size)
 	if not r.intersects(Stage.room_of(self)):
@@ -888,7 +1104,7 @@ func after_rects() -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	if not carrier.is_empty():
 		return out     # Batch 08 (036·3): where a carried block's steps leave it depends on where its carrier is by then
-	if not solid or not cancel_with.is_empty():
+	if not solid or not cancel_with.is_empty() or not polys.is_empty():
 		return out     # Batch 05 (021·3): with cancel_with the block may never fire in a life (one of two door shafts)
 	var off := Vector2.ZERO
 	var sz := block_rect.size
@@ -922,7 +1138,7 @@ func _stop_rects(seq: Array[Dictionary]) -> Array[Rect2]:
 ## first one (a row that turns wherever the rider crosses the line).
 func carry_stops() -> Array[Rect2]:
 	var out: Array[Rect2] = []
-	if not solid:
+	if not solid or not polys.is_empty():
 		return out
 	if not start_hidden:
 		out.append(Rect2(block_rect.position + position, block_rect.size))

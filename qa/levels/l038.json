@@ -1,0 +1,1357 @@
+{
+ "level": 38,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l038_s01",
+   "solution": [
+    "dir r",
+    "to 348",
+    "jump 20",
+    "to 620",
+    "dir 0",
+    "grounded",
+    "wait 65",
+    "dir r",
+    "to 728",
+    "dir 0",
+    "wait 55",
+    "to 870",
+    "flag FB",
+    "to 930",
+    "dir 0",
+    "wait 225",
+    "to 962",
+    "dir r",
+    "to 1090",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "to 1140",
+    "jump 2",
+    "dir r",
+    "to 1188",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "to 1200",
+    "jump 2",
+    "dir r",
+    "to 1256",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "to 1284",
+    "jump 2",
+    "dir r",
+    "to 1352",
+    "dir 0",
+    "grounded",
+    "wait 6",
+    "jump 2",
+    "dir r",
+    "flag FC",
+    "to 1512",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "jump 2",
+    "dir r",
+    "to 1594",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "to 1652",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "jump 2",
+    "dir r",
+    "to 1738",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "jump 2",
+    "dir r",
+    "to 1844",
+    "dir 0",
+    "grounded",
+    "wait 10",
+    "to 2002",
+    "wait 15",
+    "to 1856",
+    "dir 0",
+    "wait 75",
+    "dir r",
+    "to 2200",
+    "flag FD",
+    "dir r",
+    "to 2650",
+    "dir 0",
+    "wait 140",
+    "grounded",
+    "wait 10",
+    "to 2282",
+    "dir 0",
+    "grounded",
+    "wait 66",
+    "jump 2",
+    "grounded",
+    "wait 12",
+    "jump 2",
+    "grounded",
+    "wait 45",
+    "jump 2",
+    "wait 4",
+    "grounded",
+    "wait 10",
+    "jump 2",
+    "wait 4",
+    "grounded",
+    "wait 10",
+    "jump 2",
+    "wait 4",
+    "grounded",
+    "wait 10",
+    "jump 2",
+    "wait 4",
+    "grounded",
+    "wait 10",
+    "jump 2",
+    "wait 4",
+    "grounded",
+    "wait 10",
+    "dir r",
+    "to 3138",
+    "flag FE",
+    "dir 0",
+    "grounded",
+    "to 3158",
+    "dir r",
+    "jump 20",
+    "grounded",
+    "dir r",
+    "to 4102",
+    "dir 0",
+    "wait 125",
+    "dir r",
+    "to 4144",
+    "jump 20",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "part A: hold Right",
+     "route": [
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "AFront"
+     ]
+    },
+    {
+     "label": "part A: jump over the teeth much too early",
+     "route": [
+      "dir r",
+      "to 300",
+      "jump 20",
+      "wait 200"
+     ],
+     "fires": [
+      "AFront"
+     ]
+    },
+    {
+     "label": "part A: wait for the teeth in front to stop, then stand behind them",
+     "route": [
+      "dir r",
+      "to 250",
+      "dir 0",
+      "wait 20",
+      "to 338",
+      "jump 20",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "ABehind"
+     ]
+    },
+    {
+     "label": "part A: up the ramp without a stop",
+     "route": [
+      "dir r",
+      "to 348",
+      "jump 20",
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "ABall"
+     ]
+    },
+    {
+     "label": "part A: stop too high on the ramp",
+     "route": [
+      "dir r",
+      "to 348",
+      "jump 20",
+      "to 725",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "ABall"
+     ]
+    },
+    {
+     "label": "part A: go on while the ball is still above him",
+     "route": [
+      "dir r",
+      "to 348",
+      "jump 20",
+      "to 620",
+      "dir 0",
+      "grounded",
+      "wait 25",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "ABall"
+     ]
+    },
+    {
+     "label": "part A: go on up as soon as the ball is gone",
+     "route": [
+      "dir r",
+      "to 348",
+      "jump 20",
+      "to 620",
+      "dir 0",
+      "grounded",
+      "wait 65",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "ATeeth"
+     ]
+    },
+    {
+     "label": "part A: hop up after the ball",
+     "route": [
+      "dir r",
+      "to 348",
+      "jump 20",
+      "to 620",
+      "dir 0",
+      "grounded",
+      "wait 65",
+      "dir r",
+      "hop",
+      "hop",
+      "hop",
+      "hop",
+      "hop",
+      "hop"
+     ],
+     "fires": [
+      "ATeeth"
+     ]
+    },
+    {
+     "label": "part A: out of the picture on the left",
+     "route": [
+      "dir l",
+      "to 112",
+      "jump 20",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "part B: hold Right",
+     "route": [
+      "from FB",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "BRing"
+     ]
+    },
+    {
+     "label": "part B: wait until a gap is on top and drop into it",
+     "route": [
+      "from FB",
+      "to 930",
+      "dir 0",
+      "wait 360",
+      "to 962",
+      "dir r",
+      "to 1080",
+      "dir 0",
+      "wait 60"
+     ],
+     "fires": [
+      "BRing"
+     ]
+    },
+    {
+     "label": "part B: down the middle while the saw that turns is below",
+     "route": [
+      "from FB",
+      "to 930",
+      "dir 0",
+      "wait 150",
+      "to 962",
+      "dir r",
+      "to 1080",
+      "dir 0",
+      "wait 60"
+     ],
+     "fires": [
+      "BRing"
+     ]
+    },
+    {
+     "label": "part B: to the switch",
+     "route": [
+      "from FB",
+      "to 930",
+      "dir 0",
+      "wait 225",
+      "to 962",
+      "dir r",
+      "to 1090",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "wait 90"
+     ],
+     "fires": [
+      "Switch1B",
+      "BFloor"
+     ]
+    },
+    {
+     "label": "part B: off the teeth of the first step",
+     "route": [
+      "from FB",
+      "to 930",
+      "dir 0",
+      "wait 225",
+      "to 962",
+      "dir r",
+      "to 1090",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1140",
+      "jump 2",
+      "dir r",
+      "to 1188",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "wait 40"
+     ],
+     "fires": []
+    },
+    {
+     "label": "part B: rest on the last step",
+     "route": [
+      "from FB",
+      "to 930",
+      "dir 0",
+      "wait 225",
+      "to 962",
+      "dir r",
+      "to 1090",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1140",
+      "jump 2",
+      "dir r",
+      "to 1188",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1200",
+      "jump 2",
+      "dir r",
+      "to 1256",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1284",
+      "jump 2",
+      "dir r",
+      "to 1352",
+      "dir 0",
+      "grounded",
+      "wait 150"
+     ],
+     "fires": [
+      "BLast"
+     ]
+    },
+    {
+     "label": "part C: hold Right",
+     "route": [
+      "from FC",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "part C: over the first teeth, onto the bare tile",
+     "route": [
+      "from FC",
+      "to 1476",
+      "jump 2",
+      "to 1552",
+      "dir 0",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "part C: from teeth to teeth once more",
+     "route": [
+      "from FC",
+      "to 1512",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1594",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1622",
+      "jump 2",
+      "to 1702",
+      "dir 0",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "part C: ride up standing",
+     "route": [
+      "from FC",
+      "to 1512",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1594",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1652",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1738",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1844",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 2002",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "CTeeth"
+     ]
+    },
+    {
+     "label": "part C: turn round only when the teeth are out",
+     "route": [
+      "from FC",
+      "to 1512",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1594",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1652",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1738",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1844",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 2002",
+      "dir 0",
+      "wait 66",
+      "dir l",
+      "wait 120"
+     ],
+     "fires": [
+      "CTeeth"
+     ]
+    },
+    {
+     "label": "part C: turn round and run off the left end of the slab",
+     "route": [
+      "from FC",
+      "to 1512",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1594",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1652",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1738",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1844",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 2002",
+      "dir l",
+      "wait 240"
+     ],
+     "fires": [
+      "CSlab"
+     ]
+    },
+    {
+     "label": "part C: walk on as soon as the slab has stopped",
+     "route": [
+      "from FC",
+      "to 1512",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1594",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1652",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1738",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1844",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 2002",
+      "wait 15",
+      "to 1856",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "CTeeth"
+     ]
+    },
+    {
+     "label": "part C: off the left end and in under the slab",
+     "route": [
+      "from FC",
+      "to 1512",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1594",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1652",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1738",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1844",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 2002",
+      "dir l",
+      "to 1806",
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "CCellar"
+     ]
+    },
+    {
+     "label": "part C: stay on the first tile",
+     "route": [
+      "from FC",
+      "to 1512",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1594",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 1652",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1738",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "dir r",
+      "to 1844",
+      "dir 0",
+      "grounded",
+      "wait 10",
+      "to 2002",
+      "wait 15",
+      "to 1856",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "CFirst"
+     ]
+    },
+    {
+     "label": "part D: hold Right through the barrier",
+     "route": [
+      "from FD",
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "DNoRight"
+     ]
+    },
+    {
+     "label": "part D: walk on after the wall has dropped",
+     "route": [
+      "from FD",
+      "dir r",
+      "to 2650",
+      "dir 0",
+      "wait 45",
+      "dir r",
+      "wait 20"
+     ],
+     "fires": [
+      "DNoRight"
+     ]
+    },
+    {
+     "label": "part D: jump for the switch on the ceiling",
+     "route": [
+      "from FD",
+      "dir r",
+      "to 2650",
+      "dir 0",
+      "wait 140",
+      "grounded",
+      "wait 10",
+      "to 2400",
+      "dir 0",
+      "wait 15",
+      "jump 2",
+      "wait 30"
+     ],
+     "fires": [
+      "DNoJump"
+     ]
+    },
+    {
+     "label": "part D: turn round in the middle corridor",
+     "route": [
+      "from FD",
+      "dir r",
+      "to 2650",
+      "dir 0",
+      "wait 140",
+      "grounded",
+      "wait 10",
+      "to 2500",
+      "dir r",
+      "wait 20"
+     ],
+     "fires": [
+      "DNoRight"
+     ]
+    },
+    {
+     "label": "part D: let the wall do it all",
+     "route": [
+      "from FD",
+      "dir r",
+      "to 2650",
+      "dir 0",
+      "wait 140",
+      "grounded",
+      "wait 10",
+      "to 2282",
+      "dir 0",
+      "grounded",
+      "wait 200"
+     ],
+     "fires": [
+      "DSaw",
+      "DPush"
+     ]
+    },
+    {
+     "label": "part D: jump too early",
+     "route": [
+      "from FD",
+      "dir r",
+      "to 2650",
+      "dir 0",
+      "wait 140",
+      "grounded",
+      "wait 10",
+      "to 2282",
+      "dir 0",
+      "grounded",
+      "wait 48",
+      "jump 2",
+      "wait 100"
+     ],
+     "fires": [
+      "DSaw",
+      "DPush"
+     ]
+    },
+    {
+     "label": "part D: two jumps at once",
+     "route": [
+      "from FD",
+      "dir r",
+      "to 2650",
+      "dir 0",
+      "wait 140",
+      "grounded",
+      "wait 10",
+      "to 2282",
+      "dir 0",
+      "grounded",
+      "wait 66",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "wait 100"
+     ],
+     "fires": [
+      "DTeeth",
+      "DPush"
+     ]
+    },
+    {
+     "label": "part D: one jump and rest",
+     "route": [
+      "from FD",
+      "dir r",
+      "to 2650",
+      "dir 0",
+      "wait 140",
+      "grounded",
+      "wait 10",
+      "to 2282",
+      "dir 0",
+      "grounded",
+      "wait 66",
+      "jump 2",
+      "grounded",
+      "wait 150"
+     ],
+     "fires": [
+      "DTeeth",
+      "DPush"
+     ]
+    },
+    {
+     "label": "part D: rest on the third plank",
+     "route": [
+      "from FD",
+      "dir r",
+      "to 2650",
+      "dir 0",
+      "wait 140",
+      "grounded",
+      "wait 10",
+      "to 2282",
+      "dir 0",
+      "grounded",
+      "wait 66",
+      "jump 2",
+      "grounded",
+      "wait 12",
+      "jump 2",
+      "grounded",
+      "wait 45",
+      "jump 2",
+      "wait 4",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "wait 4",
+      "grounded",
+      "wait 10",
+      "jump 2",
+      "wait 4",
+      "grounded",
+      "wait 10",
+      "wait 120"
+     ],
+     "fires": [
+      "DFootTeeth",
+      "DPlank3"
+     ]
+    },
+    {
+     "label": "part E: off the pillar and into the door",
+     "route": [
+      "from FE",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "EDoor"
+     ]
+    },
+    {
+     "label": "part E: have a look at the tunnel first",
+     "route": [
+      "from FE",
+      "dir 0",
+      "grounded",
+      "to 3158",
+      "dir r",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 3700",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "EShut4"
+     ]
+    },
+    {
+     "label": "part E: turn round in the tunnel",
+     "route": [
+      "from FE",
+      "dir 0",
+      "grounded",
+      "to 3158",
+      "dir r",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 3436",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "EShut0"
+     ]
+    },
+    {
+     "label": "part E: run on",
+     "route": [
+      "from FE",
+      "dir 0",
+      "grounded",
+      "to 3158",
+      "dir r",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "wait 400"
+     ],
+     "fires": [
+      "ETeeth"
+     ]
+    },
+    {
+     "label": "part E: over the hole, never mind the teeth",
+     "route": [
+      "from FE",
+      "dir 0",
+      "grounded",
+      "to 3158",
+      "dir r",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 4102",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "to 4144",
+      "jump 20",
+      "wait 200"
+     ],
+     "fires": [
+      "ETeeth"
+     ]
+    },
+    {
+     "label": "part E: go when the teeth go in",
+     "route": [
+      "from FE",
+      "dir 0",
+      "grounded",
+      "to 3158",
+      "dir r",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 4102",
+      "dir 0",
+      "wait 70",
+      "dir r",
+      "to 4144",
+      "jump 20",
+      "wait 200"
+     ],
+     "fires": [
+      "ETeethAgain"
+     ]
+    },
+    {
+     "label": "part E: wait for the teeth and walk",
+     "route": [
+      "from FE",
+      "dir 0",
+      "grounded",
+      "to 3158",
+      "dir r",
+      "jump 20",
+      "grounded",
+      "dir r",
+      "to 4102",
+      "dir 0",
+      "wait 125",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "EHole"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "part A: R38-P1-1: with his first step to the right the teeth in front of him come towards him, 75 pt/s, and stop in his way",
+     "nodes": [
+      "AFront"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "part A: R38-P1-2: 1.3 s later the teeth behind him shoot after him, 578 pt/s, along the floor to the foot of the ramp and into it",
+     "nodes": [
+      "ABehind"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "part A: R38-P1-3: 50 pt in front of the ramp he crosses a line and a big ball drops through the hole in the ceiling, bounces off the ramp near its top and flies down close over it; who stands on the lower half of the ramp has it pass over his head",
+     "nodes": [
+      "ABall"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "part A: R38-P1-5, -6: no wall on the left, out of the picture is death; one ramp of 45 degrees, its flat top is quiet",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "part A: A38-2: once the ball has been, a step further up the slope brings three teeth out of it 70 pt in front of him, for one second, once a life",
+     "nodes": [
+      "ATeeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R5",
+     "reference": "part B: R38-P2-1, -2: with his first step after the flag a ring of six saws begins to turn, 30 degrees a second, from the same place in every life",
+     "nodes": [
+      "BRing"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "part B: R38-P2-3, -4: the saws do nothing; the two gaps between them kill",
+     "nodes": [
+      "BRing"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "part B: R38-P2-5: the switch low on the left wall is a trap: when he comes near it the floor opens towards it, 600 pt/s",
+     "nodes": [
+      "Switch1B",
+      "BFloor"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "part B: R38-P2-6: the teeth on the pit's floor and on every step carry him",
+     "nodes": [
+      "BTeeth0",
+      "BTeeth1",
+      "BTeeth2",
+      "BTeeth3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "part B: R38-P2-7: the bare piece right behind the teeth of a step kills",
+     "nodes": [
+      "BBare",
+      "BBareLast"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A2",
+     "reference": "part B: A38-P2-1: the last step goes down half a second after he has landed on it",
+     "nodes": [
+      "BLast"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "part B: A38-P2-2: one of the six saws is a real one; it is the only one that turns on itself",
+     "nodes": [
+      "BRing"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R10",
+     "reference": "part C: R38-P3-1: on the top step the teeth carry him, and the bare tile behind them kills; nothing shows it",
+     "nodes": [
+      "CRow1",
+      "CGround",
+      "CRow2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R11",
+     "reference": "part C: R38-P3-9: the pit in front of the block kills",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R12",
+     "reference": "part C: R38-P3-3, -4, -5: once he is past the middle of the block, its top layer goes up with him, 150 pt/s for a second, then 300, and stays up",
+     "nodes": [
+      "CSlab",
+      "CRest"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R13",
+     "reference": "part C: R38-P3-6, -7, -8: just after it gets faster, teeth come out of the whole ceiling for 0.9 s, except over the first tile: he has to go back at once",
+     "nodes": [
+      "CTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R14",
+     "reference": "part C: R38-P3-10: the way under the slab leads nowhere; ours gives way under him",
+     "nodes": [
+      "CCellar",
+      "CFoot",
+      "CStub",
+      "CTop"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A4",
+     "reference": "part C: A38-C-1: the last row before the pit is turned round: the bare tile in front of it is safe, the teeth are real",
+     "nodes": [
+      "CRow3"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A5",
+     "reference": "part C: A38-C-2: 0.8 s after the teeth have gone in, the first tile falls, with him if he is still on it",
+     "nodes": [
+      "CFirst"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R15",
+     "reference": "part D: R38-P4-1: a switch in the floor opens the barrier right behind it",
+     "nodes": [
+      "Switch1D",
+      "DBarrier"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R16",
+     "reference": "part D: R38-P4-2, -3, -4, -5: the piece of wall he has walked under gets teeth, drops behind him after 0.5 s and runs at 450 pt/s; its teeth do nothing, it pushes him, standing, to the end of the floor and into the shaft",
+     "nodes": [
+      "DWall",
+      "DWallTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R17",
+     "reference": "part D: R38-P4-6, -7, R38-P5-8: from half a second after that switch Right kills, pressed or still held, in all three corridors",
+     "nodes": [
+      "DNoRight"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R18",
+     "reference": "part D: R38-P4-9, -10: he falls past a switch in the shaft, and from then on Jump kills too; only Left is free",
+     "nodes": [
+      "Switch2D",
+      "DNoJump"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R19",
+     "reference": "part D: R38-P4-11: the switch on the ceiling is bait: only the jump that kills could reach it",
+     "nodes": [
+      "Switch3D"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R20",
+     "reference": "part D: R38-P4-12, R38-P5-1: the last tile of the middle floor is only a picture",
+     "nodes": [
+      "DTile"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R21",
+     "reference": "part D: R38-P5-2, -3, -4, -9: he falls past a switch; Jump is free again, and a wall as high as the corridor pushes him right at 300 pt/s to the ladder and shuts the way back",
+     "nodes": [
+      "Switch4D",
+      "DPush"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R22",
+     "reference": "part D: R38-P5-5, -6, -7: half a saw comes up in his way, 0.6 s after the switch; one jump clears it, neither early nor late",
+     "nodes": [
+      "DSaw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R23",
+     "reference": "part D: R38-P5-10, -11: a ladder of five thin planks up to the pillar",
+     "nodes": [
+      "DPlank4",
+      "DPlank5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A6",
+     "reference": "part D: A38-D-1: teeth come up behind the saw while he is over it and the wall still pushes; two jumps at once end in them",
+     "nodes": [
+      "DTeeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A7",
+     "reference": "part D: A38-D-2: the third plank gives way half a second after he has landed on it, the two below go with it, and teeth wait at the foot",
+     "nodes": [
+      "DPlank3",
+      "DPlank1",
+      "DPlank2",
+      "DFootTeeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A8",
+     "reference": "part D: A38-D-3: a last switch at the foot of the ladder, which the wall pushes him onto, makes Right free again",
+     "nodes": [
+      "Switch5D"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "R24",
+     "reference": "part E: R38-P6-2, -3: the door below the pillar looks like the end of the level and kills him who goes in; he has to go over it",
+     "nodes": [
+      "EDoor"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R25",
+     "reference": "part E: R38-P6-1: while he comes down behind the pillar the foot of the wall sinks away over its whole length and leaves a tunnel one tile high",
+     "nodes": [
+      "ETunnel"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R26",
+     "reference": "part E: R38-P6-5, -7: as he comes out of the tunnel the teeth rise in front of the second door, for 1.39 s",
+     "nodes": [
+      "ETeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R27",
+     "reference": "part E: R38-P6-6: 0.43 s after the teeth the floor in front of them slides away for good, wherever he is",
+     "nodes": [
+      "EHole"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R28",
+     "reference": "part E: R38-P6-8: the second door is the real one",
+     "nodes": [
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A9",
+     "reference": "part E: A38-E-1: the tunnel shuts again behind him, piece by piece from the left, a little slower than he runs; the reference's run is quiet",
+     "nodes": [
+      "EShut0",
+      "EShut1",
+      "EShut2",
+      "EShut3",
+      "EShut4",
+      "EShut5",
+      "EShut6",
+      "EShut7"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A10",
+     "reference": "part E: A38-E-2: the teeth go in, and after 0.35 s they come once more, for 0.5 s; then they are gone for good",
+     "nodes": [
+      "ETeethAgain"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A11",
+     "reference": "a flag where two parts meet; the reference has none",
+     "nodes": [
+      "FB",
+      "FC",
+      "FD",
+      "FE"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

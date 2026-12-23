@@ -50,6 +50,10 @@ class R2(tuple):
     pass
 
 
+class Poly(tuple):
+    """A convex polygon of points (a slope of the terrain, stage key "slopes")."""
+
+
 class Path(str):
     pass
 
@@ -99,6 +103,50 @@ def ref_props(floor=576.0):
             "main_floor_y": floor}
 
 
+def ramp(x0, y0, x1, y1, bottom=ROOM_H):
+    """Batch 09: a slope from the point (x0, y0) to (x1, y1), left to right, solid down to `bottom` (a stage's "slopes" list)."""
+    pts = [(x0, y0), (x1, y1), (x1, bottom), (x0, bottom)]
+    return Poly(p for i, p in enumerate(pts) if p not in pts[:i])
+
+
+MAX_SLOPE = 1.0       # rise per pt, as LevelValidator.MAX_SLOPE
+
+
+def block_polys(st):
+    """The polygons of the stage's moving blocks ("polys"), at rest and as step targets."""
+    out = []
+    for node in st.get("nodes", []):
+        p = node[2]
+        for shape in [p.get("polys", [])] + [s["polys"] for s in p.get("steps", []) + p.get("switch_steps", []) if "polys" in s]:
+            if [len(q) for q in shape] != [len(q) for q in p.get("polys", [])]:
+                raise ValueError("%s: a step's \"polys\" needs as many polygons and points as the block" % node[1])
+            out += shape
+    return out
+
+
+def slope_errors(st):
+    """What is wrong with the stage's "slopes": points, convexity, steepness of its tops."""
+    errs = []
+    for poly, walk in [(p, True) for p in st.get("slopes", [])] + [(p, False) for p in block_polys(st)]:
+        n = len(poly)
+        if n < 3 or any(len(p) != 2 for p in poly):
+            errs.append("slope %r: want at least 3 points (x, y)" % (tuple(poly),))
+            continue
+        turns = []
+        for i in range(n):
+            (ax, ay), (bx, by), (cx, cy) = poly[i], poly[(i + 1) % n], poly[(i + 2) % n]
+            turns.append((bx - ax) * (cy - by) - (by - ay) * (cx - bx))
+        if not (all(q > 0 for q in turns) or all(q < 0 for q in turns)):
+            errs.append("slope %r: not a convex polygon" % (tuple(poly),))
+            continue
+        mx, my = sum(p[0] for p in poly) / n, sum(p[1] for p in poly) / n
+        for i in range(n):
+            (ax, ay), (bx, by) = sorted((poly[i], poly[(i + 1) % n]))
+            if walk and bx > ax and my > ay + (by - ay) * (mx - ax) / (bx - ax) and abs(by - ay) > MAX_SLOPE * (bx - ax) + 0.01:
+                errs.append("slope %r: top steeper than %.1f (Nib slides off)" % (tuple(poly), MAX_SLOPE))
+    return errs
+
+
 def spikes_up(name, x, base, n):
     """A 15 pt (tall) spike row standing on `base`, n teeth of 24 pt."""
     return ("spikes", name, {"position": v(x, base - 15.0), "count": n, "tall": True, "visual_hazard": True})
@@ -124,6 +172,8 @@ def gd(val):
         return 'NodePath("%s")' % val
     if isinstance(val, V2):
         return "Vector2(%s, %s)" % (num(val[0]), num(val[1]))
+    if isinstance(val, Poly):
+        return "PackedVector2Array(%s)" % ", ".join(num(c) for p in val for c in p)
     if isinstance(val, R2):
         return "Rect2(%s)" % ", ".join(num(c) for c in val)
     if isinstance(val, (int, float)):
@@ -135,6 +185,8 @@ def gd(val):
     if isinstance(val, list):
         if val and all(isinstance(x, R2) for x in val):
             return "Array[Rect2]([%s])" % ", ".join(gd(x) for x in val)
+        if val and all(isinstance(x, Poly) for x in val):
+            return "Array[PackedVector2Array]([%s])" % ", ".join(gd(x) for x in val)
         if val and all(isinstance(x, V2) for x in val):
             return "Array[Vector2]([%s])" % ", ".join(gd(x) for x in val)
         if val and all(isinstance(x, dict) for x in val):
@@ -172,6 +224,8 @@ def build_scene(level, idx, st):
     body.append('[node name="Terrain" type="Node2D" parent="."]')
     body.append('script = ExtResource("2")')
     body.append("solids = %s" % gd(st["solids"]))
+    if st.get("slopes"):
+        body.append("slopes = %s" % gd([Poly(p) for p in st["slopes"]]))
     for node in st["nodes"]:
         kind, name, props = node[0], node[1], dict(node[2])
         position = props.pop("position", None)
@@ -190,6 +244,13 @@ def build_scene(level, idx, st):
                 props["switch_require"] = REQUIRE[props["switch_require"]]
             if "approach_require" in props:
                 props["approach_require"] = REQUIRE[props["approach_require"]]
+            if "polys" in props:                  # Batch 09: plain lists of points are enough in a spec
+                props["polys"] = [Poly(q) for q in props["polys"]]
+            for k in ("steps", "switch_steps"):
+                if any("polys" in s for s in props.get(k, [])):
+                    props[k] = [dict(s, polys=[Poly(q) for q in s["polys"]]) if "polys" in s else s for s in props[k]]
+            if "slant" in props:
+                props["slant"] = Poly(props["slant"])
             for k, names in ENUMS.items():
                 if isinstance(props.get(k), str):
                     props[k] = names[props[k]]
@@ -305,7 +366,7 @@ def load_spec(level):
     mod = importlib.util.module_from_spec(sp)
     mod.__dict__.update({k: globals()[k] for k in ("v", "r", "t", "tr", "Sn", "Path", "Raw", "U")})
     mod.__dict__.update({k: globals()[k] for k in ("V2", "R2", "ground", "walls", "ref_props", "spikes_up",
-                                                     "spikes_down", "ROOM_H", "saw", "flight_rule", "bumper")})
+                                                     "spikes_down", "ROOM_H", "ramp", "saw", "flight_rule", "bumper")})
     sp.loader.exec_module(mod)
     return mod
 
@@ -313,6 +374,8 @@ def load_spec(level):
 # ---- Phase 4.2.1 M1: the spec is the single source ---------------------------------------------
 # Optional stage keys, read here and never written into the .tscn / .tres (so the scenes of the
 # accepted levels stay byte-identical):
+#   "slopes": [ramp(x0, y0, x1, y1, bottom) or [(x, y), ...], ...]   Batch 09: convex ground with a sloping top, beside
+#            "solids" (this one is written into the scene: Terrain.slopes, only when the stage has it)
 #   "map":   [(id, reference text, [node names], status), ...]   R/A mapping (Reference-first, L006+)
 #            id R1.. (RETAINED, or "CHANGED (approved <date>)") / A1.. (ADDED); node names must exist in
 #            the stage; "@terrain", "@exit" or "@stage.<prop>" name a non-node piece; every trap node of
@@ -362,6 +425,7 @@ def check_meta(level, spec):
         sid = "%03d·%d" % (level, i)
         names = {n[1] for n in st["nodes"]}
         traps = {n[1] for n in st["nodes"] if n[0] == "trap"}
+        errs += ["%s %s" % (sid, e) for e in slope_errors(st)]
         for b in _syntax(st["def"]["solution"]):
             errs.append("%s solution: bad line %r" % (sid, b))
         rows = st.get("map")

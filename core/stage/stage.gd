@@ -226,6 +226,8 @@ func _ready() -> void:
 		player.kill_x = Vector2(world_rect().position.x, world_rect().end.x)
 	if not air_keeps_platform_speed:
 		player.platform_on_leave = CharacterBody2D.PLATFORM_ON_LEAVE_DO_NOTHING
+	if get_tree().get_nodes_in_group(RectTerrain.SLOPES).any(is_ancestor_of):
+		player.allow_slopes()
 	player.add_to_group(&"player")
 	add_child(player)
 	player.global_position = spawn_point
@@ -306,9 +308,10 @@ func set_part_edge(glide: bool) -> void:
 	for c in _part_flags():
 		if c.reached:
 			to = maxf(to, c.part_left + view_rect.position.x)
-	if glide and to > _part_to:
-		_part_x = maxf(_part_x, view_at(player.global_position.y, player.global_position.x).position.x)
-		_part_speed = (to - _part_x) / PART_GLIDE
+	var now := maxf(_part_x, view_at(player.global_position.y, player.global_position.x).position.x) if glide else to
+	if to > now:
+		_part_x = now
+		_part_speed = (to - now) / PART_GLIDE
 	else:
 		_part_x = to
 	_part_to = to

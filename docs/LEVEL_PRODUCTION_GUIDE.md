@@ -171,6 +171,29 @@ python3 tools/levels/build_batch01.py 11-15            # write scenes, .tres and
 python3 tools/levels/build_batch01.py 1-10 --check     # nothing written; exit 1 if any output differs from its spec
 ```
 
+**Slopes (Batch 09, reference L37).** Beside `"solids"` a stage may have `"slopes"`: ground with a sloping top, solid like the rects.
+
+```python
+"solids": [r(0, 480, 300, 240), r(888, 300, 408, 420)],
+"slopes": [ramp(300, 480, 888, 300)],                          # foot, head, left to right; solid down to 720 (a fifth value: another bottom)
+"slopes": [[(192, 576), (576, 192), (720, 192), (1104, 576)]],  # or any convex polygon; several side by side make a zigzag
+```
+
+Up to 45° (steeper: the builder and `SLOPE_TOO_STEEP` refuse it). End a slope exactly where the rect beside it begins, at the same height. Nib keeps
+his run speed across the screen up to 17.5°; at 45° he gets on at 0.64 of it going up and 0.71 going down (`PlayerTuning.slope_free_deg`,
+`slope_up_speed`, `slope_down_speed`; measured in reference L37), evenly in between. He stands without sliding and jumps as from level ground. His box rests on its uphill corner, so on 45° his middle is 12 pt above the ground there: put a door or a start
+on level ground. Mint top, dark row, dots and hidden pieces follow by themselves. A stage without the key is built, played and drawn as before.
+
+Ground with slanted faces that moves is a `moving_block` with `polys` (in place of `block_rect`), teeth on a slanted face are `hidden_spikes` with `slant`:
+
+```python
+("trap", "Hill", {"script": "moving_block", "polys": [[(300, 480), (380, 400), (460, 480)]], "stone": False, "crush": False, "carry_x": False,
+    "trigger_rect": r(180, 200, 40, 280), "steps": [{"to": v(480, 0), "speed": 300}, {"polys": [[(240, 480), (380, 340), (520, 480)]], "time": 1.0}]}),
+("trap", "RoofTeeth", {"script": "hidden_spikes", "slant": [(400, 200), (480, 280)], "ceiling": True, "rides_on": Path("../Roof"), "up_at_start": True, "visual_hazard": True}),
+```
+
+Several polygons in `polys` are one body without lines between them. Coordinates are those of the room at rest; a step's `polys` are too, before its `to` is added.
+
 **QA scopes.** `tools/qa_scope.py` picks the run from what changed since the last green full run
 (`tests/output/qa_scope_state.json`): any change outside the level content (engine, generator, validator, runner,
 tests, shared scripts) runs the full regression; a spec / scene / QA-data change runs only those levels.

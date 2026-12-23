@@ -228,7 +228,7 @@ var _hurt_stale := 0
 func _ready() -> void:
 	collision_layer = 1 << 1                    # L2 Player
 	collision_mask = (1 << 0) | (1 << 5)        # L1 World + L6 OneWay
-	floor_snap_length = 6.0
+	floor_snap_length = FLOOR_SNAP
 	floor_constant_speed = true
 	shape = CollisionShape2D.new()
 	shape.shape = RectangleShape2D.new()
@@ -487,7 +487,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = clampf(velocity.y + a * delta * 0.5, -thrust_rise * rule_slow, fall_cap * rule_slow)
 	elif grav_sign > 0:
 		velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
+		var k := _slope_run()
+		velocity.x *= k
 		move_and_slide()
+		velocity.x /= k
 		velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
 	else:
 		velocity.y = maxf(velocity.y - g * delta * 0.5, -fall_cap)
@@ -537,6 +540,37 @@ func _physics_process(delta: float) -> void:
 	if state != State.ACTIVE:
 		return
 	_update_anim(delta)
+
+
+## Batch 09, a stage with slopes (Stage._ready); everywhere else Nib is as he was. 45° ground is a floor with room to spare (Godot's own limit
+## is 45°), and near a slope the floor snap is long enough to follow the edge where level ground goes over into a 45° descent.
+const SLOPE_ANGLE := 50.0
+const SLOPE_SNAP := 12.0
+const FLOOR_SNAP := 6.0
+var slope_stage := false
+
+
+func allow_slopes() -> void:
+	slope_stage = true
+	floor_max_angle = deg_to_rad(SLOPE_ANGLE)
+
+
+## × velocity.x for this frame's move: on a slope move_and_slide spends it along the ground (floor_constant_speed), the tuning says how much of
+## it is left across the screen, up and down. 1 everywhere else: level ground, the air, turned traps (RotatingBody).
+func _slope_run() -> float:
+	if not slope_stage:
+		return 1.0
+	floor_snap_length = FLOOR_SNAP
+	if velocity.y < 0.0 or not is_on_floor():
+		return 1.0
+	var n := get_floor_normal()
+	var share := 1.0
+	for t: Node in get_tree().get_nodes_in_group(RectTerrain.SLOPES):
+		for m: Vector2 in t.call(&"slopes_under", feet_rect().grow(SLOPE_SNAP)):
+			floor_snap_length = SLOPE_SNAP
+			if m.dot(n) > 0.998 and absf(n.x) > 0.01:
+				share = tuning.slope_share(rad_to_deg(acos(-m.y)), velocity.x * n.x < 0.0) / -m.y
+	return share
 
 
 ## ControlRule entry point for cell_hop.

@@ -162,7 +162,8 @@ def turned(t):
 
 def terrain(items):
     turned_items = [t for t in items if t.get("q")]
-    items = [t for t in items if not t.get("q")]
+    slopes = [t for t in items if t.get("sl")]
+    items = [t for t in items if not t.get("q") and not t.get("sl")]
     rs = [(t["x"], t["y"], t["w"], t["h"]) for t in items]
     out = [x for t in turned_items if t.get("bk") for x in turned(t)]     # behind the terrain
     for r in rs:
@@ -171,11 +172,14 @@ def terrain(items):
         out += dots(r, r[1] + TOP_CLEAR if r[1] > 0.5 else -1e9)
     for i, r in enumerate(rs):
         if r[1] > 0.5:
-            for a, b in exposed(rs, i, True):
+            for a, b in (items[i].get("ts") if slopes and "ts" in items[i] else exposed(rs, i, True)):
                 out += draw_top(a, b, r[1])
         if r[1] + r[3] < H - 0.5:
-            for a, b in exposed(rs, i, False):
+            for a, b in (items[i].get("bs") if slopes and "bs" in items[i] else exposed(rs, i, False)):
                 out.append(rect(a, r[1] + r[3] - EDGE_H, b - a, EDGE_H, EDGE))
+    names = {"body": BODY, "edge": EDGE, "surf": SURFACE}
+    for t in slopes:                         # Batch 09: the polygons the game paints
+        out += ['<polygon points="%s" fill="%s"/>' % (" ".join("%.1f,%.1f" % tuple(p) for p in pts), names.get(c, c)) for pts, c in t["sl"]]
     for t in turned_items:
         if not t.get("bk"):
             out += turned(t)
@@ -185,7 +189,7 @@ def terrain(items):
 def floor_y(items):
     best = None
     for t in items:
-        if 360 <= t["y"] < H and t["w"] >= 144:
+        if not t.get("sl") and 360 <= t["y"] < H and t["w"] >= 144:
             if best is None or t["w"] > best[1]:
                 best = (t["y"], t["w"])
     return best[0] if best else 576.0
@@ -341,7 +345,7 @@ def others(st):
                    % (d["x"], d["y"], d["w"], d["h"], d["h"] / 2, INK))
     for t in st.get("tiles", []):
         if any(q["x"] <= t["x"] and q["y"] <= t["y"] and q["x"] + q["w"] >= t["x"] + t["w"]
-               and q["y"] + q["h"] >= t["y"] + t["h"] for q in st.get("terrain", [])):
+               and q["y"] + q["h"] >= t["y"] + t["h"] for q in st.get("terrain", []) if not q.get("sl")):
             continue                 # inside the terrain: the game draws tiles behind it
         if t.get("sq"):              # Teleporter.block_look: concentric squares
             step = min(t["w"], t["h"]) / 8.0

@@ -26,6 +26,12 @@ extends TrapBase
 ##   slope     [low end, high end] of a slanted top (031·4, a SlantRoof): a ball that comes down on it rolls down it and on along the floor
 ##   slope_with  the trap that puts it there; it counts slope_delay s after that trap has triggered
 ##   carries   a MovingExit whose door rides on ball 0 (the ball is neither seen nor felt): the door's middle is where the ball would be.
+## Batch 09 (reference L38, second part: a ring of saws that do nothing, with two gaps that kill), all off by default:
+##   saws        the balls look like the ordinary saws, not like cogs
+##   harmless_balls   these do nothing to him; they are drawn like the others but do not turn on themselves
+##   own_spin    rad/s: every deadly ball turns on itself, so a real saw can be told from a harmless one by looking
+##   ghosts      balls that are not drawn and kill, ghost_radius big and ghost_distance from the centre. The one that has killed him shows
+##               itself in that moment: it is seen until the next life's first change, then it is gone again. A Restart forgets it.
 ## Signal change_started(ring, i): a chain for other traps (fire_signal, fire_count = the n-th change that starts).
 
 signal change_started(ring: BallRing, index: int)
@@ -53,6 +59,14 @@ const DOOR_HALF := 24.0
 @export var roll_gravity := 1300.0       ## pt/s² along the slope.
 @export var carries: NodePath
 @export var gone_y := 800.0
+@export var saws := false
+@export var harmless_balls: Array[int] = []
+@export var own_spin := 0.0
+@export var ghosts: Array[int] = []
+@export var ghost_radius := 28.0
+@export var ghost_distance := 88.0
+
+const TELL_SLOP := 6.0           ## A ghost this near to his hurtbox is the one that has killed him (the ring has moved on a frame).
 
 var balls: Array[SawDisc] = []
 var angle := 0.0                 ## Degrees turned since the life started.
@@ -71,6 +85,7 @@ var _floor: Array[int] = []            ## The floor a ball lies or rolls on.
 var _zone_of: Array[TriggerZone] = []  ## Zone of each change (null = none).
 var _slope_at := -1.0
 var _wait_control := true
+var told := -1                   ## The ghost that killed him last and is still seen (-1 = none).
 
 
 func _build() -> void:
@@ -80,7 +95,10 @@ func _build() -> void:
 		d.name = "Ball%d" % k
 		d.r = ball_radius
 		d.inset = hazard_inset
-		d.art.cog = true
+		d.art.cog = not saws
+		if k in ghosts:
+			d.r = ghost_radius
+		d.harmless = k in harmless_balls
 		d.z_index = 0
 		d.live = carries.is_empty()
 		add_child(d)
@@ -101,6 +119,41 @@ func _build() -> void:
 		_zone_of.append(z)
 		z.player_entered.connect(func(_p: Player) -> void: _ask(i))
 	_connect_sources.call_deferred()
+	if not ghosts.is_empty():
+		_watch.call_deferred()
+
+
+## ghosts: the Stage creates its player after its children are ready.
+func _watch() -> void:
+	var p := stage_player()
+	if p:
+		p.died.connect(_on_died)
+
+
+func _on_died(cause: StringName) -> void:
+	if cause != &"hazard":
+		return
+	var hs := stage_player().hurt_shape
+	var size := (hs.shape as RectangleShape2D).size
+	var box := Rect2(to_local(hs.global_position) - size / 2.0, size)
+	var best := ghost_radius + TELL_SLOP
+	for k in ghosts:
+		var gap := _pos[k].distance_to(_pos[k].clamp(box.position, box.end))
+		if gap < best:
+			best = gap
+			told = k
+	_show_ghosts()
+
+
+func _show_ghosts() -> void:
+	for k in ghosts:
+		balls[k].visible = k == told
+
+
+func forget_memory() -> void:
+	super()
+	told = -1
+	_show_ghosts()
 
 
 func _connect_sources() -> void:
@@ -133,13 +186,15 @@ func _restore() -> void:
 	_vel.clear()
 	_floor.clear()
 	for k in slots.size():
-		_r.append(radius)
+		_r.append(ghost_distance if k in ghosts else radius)
 		_r_move.append({})
 		_mode.append(ON)
 		_pos.append(Vector2.ZERO)
 		_vel.append(Vector2.ZERO)
 		_floor.append(-1)
 		balls[k].set_live(carries.is_empty())
+		balls[k].art.rotation = 0.0
+	_show_ghosts()
 	_place()
 	_sync_zones()
 
@@ -195,6 +250,9 @@ func _ask(i: int) -> void:
 func _begin(i: int) -> void:
 	started[i] = clock
 	_due[i] = -1.0
+	if told >= 0:
+		told = -1
+		_show_ghosts()
 	var c := changes[i]
 	if state == State.BEFORE:
 		trigger_count += 1
@@ -281,6 +339,8 @@ func _place() -> void:
 		if _mode[k] == ON:
 			_pos[k] = center_now + Vector2.from_angle(deg_to_rad(slots[k] + angle)) * _r[k]
 		balls[k].position = _pos[k]
+		if own_spin != 0.0 and not k in harmless_balls:
+			balls[k].art.rotation = clock * own_spin
 	if not carries.is_empty() and not slots.is_empty():
 		var ex := get_node_or_null(carries) as MovingExit
 		if ex and ex.door:

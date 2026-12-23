@@ -6,7 +6,7 @@
 - **Full regression with all four: 715 pass, 0 fail, 1 skip** (one process per suite, suite 19 in level groups). Validator over 36 levels: 0 errors, 0 warnings. Specs of 001–036 clean (`build_batch01.py 1-36 --check`).
 - **On the OPPO (QA app, 2026-12-23, 23:50): bot run 20 / 20 stages with 0 deaths, 57.8–59.7 fps on average, no errors.** A second run with pictures was stopped by the owner after a few stages.
 - **Switches (owner, same night):** the bumps of 033·2 (32 × 20, solid) and 033·5 (48 × 18, solid) did not have the shared look; both are now the one switch, 24 × 12, named `Switch`. All other switches of 033–036 were right already.
-  After it: suites 18, 19 (Level 033), 27, 35 and 43 pass, validator 0 errors; the full regression above is from before this change. The fixed build is installed on the OPPO, but the bot has not run it there.
+  After it: suites 18, 19 (Level 033), 27, 35 and 43 pass, validator 0 errors; the full regression above is from before this change. On the OPPO the bot has cleared the fixed 033–036 (2026-12-24, 20 / 20, 0 deaths).
 - **Nobody has played them by hand.** The numbers in the table below are bot play at fixed 60 fps.
 - Branch `feat/world-02-batch-07`, local commit only. Push and merge on the owner's word. World 02 stays unreleased.
 - Work of the evening ran under two Claude accounts on the home Mac: the first hit its usage limit at 23:00 with eleven agents running, the second finished their work. Nothing is left open in the first session; do not let it go on.

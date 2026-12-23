@@ -1,0 +1,1006 @@
+{
+ "level": 37,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l037_s01",
+   "solution": [
+    "to 470",
+    "dir 0",
+    "wait 124",
+    "jump 20",
+    "grounded",
+    "to 276",
+    "wait 4",
+    "to 360",
+    "dir 0",
+    "wait 45",
+    "to 188",
+    "jump 20",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Left",
+     "route": [
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "Ball1",
+      "Ball2"
+     ]
+    },
+    {
+     "label": "stop where the big ball comes down again",
+     "route": [
+      "to 620",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Ball1"
+     ]
+    },
+    {
+     "label": "stand safe under the arcs",
+     "route": [
+      "to 470",
+      "dir 0",
+      "wait 250"
+     ],
+     "fires": [
+      "Ball1",
+      "Ball2",
+      "Small"
+     ]
+    },
+    {
+     "label": "over the small ball and straight to the door",
+     "route": [
+      "to 470",
+      "dir 0",
+      "wait 124",
+      "jump 20",
+      "grounded",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Ball3"
+     ]
+    },
+    {
+     "label": "back down too far",
+     "route": [
+      "to 470",
+      "dir 0",
+      "wait 124",
+      "jump 20",
+      "grounded",
+      "to 276",
+      "wait 4",
+      "to 640",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Ball3",
+      "Ball1"
+     ]
+    },
+    {
+     "label": "walk to the door after ball 3",
+     "route": [
+      "to 470",
+      "dir 0",
+      "wait 124",
+      "jump 20",
+      "grounded",
+      "to 276",
+      "wait 4",
+      "to 360",
+      "dir 0",
+      "wait 45",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Teeth"
+     ]
+    },
+    {
+     "label": "jump for the door from below the edge",
+     "route": [
+      "to 470",
+      "dir 0",
+      "wait 124",
+      "jump 20",
+      "grounded",
+      "to 276",
+      "wait 4",
+      "to 360",
+      "dir 0",
+      "wait 45",
+      "to 236",
+      "jump 20",
+      "wait 60"
+     ],
+     "fires": [
+      "Teeth"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R37-1-1: a quarter of the way up the ramp (x 900) a ball two and a half Nibs high drops on its top and comes down in long bounces",
+     "nodes": [
+      "Ball1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R37-1-2: 1.80 s after it a second one takes exactly the same way; who runs on without a stop meets it at the top",
+     "nodes": [
+      "Ball2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R37-1-3: just below the edge he crosses a line and a third ball shoots out from behind the door, flat, 750 pt/s, once a life; he has to go back down and let it pass over him",
+     "nodes": [
+      "Ball3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R37-1-4, -5, -7: every ball kills from any side; the big ones swing in the lower part of the ramp for good; every life starts from nothing",
+     "nodes": [
+      "Ball1",
+      "Ball2",
+      "Ball3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R37-1-6: the door is real, also from the air; one even ramp of 17.5 degrees leads up to it",
+     "nodes": [
+      "@terrain",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A37-1-1: 0.3 s after ball 2 a small ball sets off from behind the door; it does not bounce, it rolls all the way down: the safe place under the arcs is on its way, he has to jump it",
+     "nodes": [
+      "Small"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A37-1-2: once ball 3 has been, teeth come up in front of the door one step before he is there, and stay: walking in is death, a jump from the edge of the plateau goes over them",
+     "nodes": [
+      "Teeth"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l037_s02",
+   "solution": [
+    "to 675",
+    "hop",
+    "hop",
+    "wait 14",
+    "dir 0",
+    "wait 190",
+    "dir l",
+    "to 176",
+    "hop",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "walk on over the split without a jump",
+     "route": [
+      "to 675",
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "Left",
+      "Right"
+     ]
+    },
+    {
+     "label": "stop where it comes apart",
+     "route": [
+      "to 675",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Saw",
+      "Right"
+     ]
+    },
+    {
+     "label": "back down to where he came from",
+     "route": [
+      "to 675",
+      "dir r",
+      "to 1150",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Saw"
+     ]
+    },
+    {
+     "label": "over both tops and wait on the way down",
+     "route": [
+      "to 675",
+      "hop",
+      "hop",
+      "wait 50",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "TeethOut"
+     ]
+    },
+    {
+     "label": "across the gap and wait below the top",
+     "route": [
+      "to 675",
+      "hop",
+      "hop",
+      "dir r",
+      "wait 9",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "TeethIn"
+     ]
+    },
+    {
+     "label": "over the top and on, down the other side",
+     "route": [
+      "to 675",
+      "hop",
+      "hop",
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "Left"
+     ]
+    },
+    {
+     "label": "the mountain is gone, run for the door",
+     "route": [
+      "to 675",
+      "hop",
+      "hop",
+      "wait 14",
+      "dir 0",
+      "wait 190",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Tile"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R37-2-1: half way up the mountain comes apart; two of the same size slide away from each other, 96 pt/s for 3 s, and carry whoever stands on them",
+     "nodes": [
+      "Left",
+      "Right"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R37-2-2, -5: in the gap that opens under him turns a saw as high as a house; it has been in the mountain all the time",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R37-2-3: the left mountain comes to rest over the door and hides it; then both sink into the ground, 169 pt/s, and let him down",
+     "nodes": [
+      "Left",
+      "Right"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R37-2-4: 4 s after the split the saw rushes off to the right, 750 pt/s, over the sinking right mountain and the whole floor behind it; only the left one saves him",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R37-2-6: the room is open on both sides; who keeps running over the top and down runs out of the picture, past the hidden door",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A37-2-1: the moment the left mountain begins to sink, teeth come out on both of its flanks; only the very top stays bare: about 100 pt to stand on",
+     "nodes": [
+      "TeethOut",
+      "TeethIn"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A37-2-2: the mountain is gone, the door is free: 24 pt before the last two tiles in front of it they slide away; the hole stays",
+     "nodes": [
+      "Tile"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l037_s03",
+   "solution": [
+    "dir l",
+    "to 1008",
+    "dir 0",
+    "wait 12",
+    "dir r",
+    "to 1150",
+    "dir 0",
+    "wait 185",
+    "dir l",
+    "to 456",
+    "dir 0",
+    "wait 125",
+    "dir l",
+    "clear 400"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Left",
+     "route": [
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "Ceiling"
+     ]
+    },
+    {
+     "label": "stand still at the first warning",
+     "route": [
+      "dir l",
+      "to 1008",
+      "dir 0",
+      "wait 150"
+     ],
+     "fires": [
+      "Ceiling"
+     ]
+    },
+    {
+     "label": "run back out of the picture",
+     "route": [
+      "dir l",
+      "to 1008",
+      "dir 0",
+      "wait 12",
+      "dir r",
+      "wait 150"
+     ],
+     "fires": [
+      "Ceiling"
+     ]
+    },
+    {
+     "label": "up again as soon as it opens",
+     "route": [
+      "dir l",
+      "to 1008",
+      "dir 0",
+      "wait 12",
+      "dir r",
+      "to 1150",
+      "dir 0",
+      "wait 88",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Ceiling"
+     ]
+    },
+    {
+     "label": "stand still on the summit",
+     "route": [
+      "dir l",
+      "to 1008",
+      "dir 0",
+      "wait 12",
+      "dir r",
+      "to 1150",
+      "dir 0",
+      "wait 185",
+      "dir l",
+      "to 650",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Block"
+     ]
+    },
+    {
+     "label": "run on at the third warning",
+     "route": [
+      "dir l",
+      "to 1008",
+      "dir 0",
+      "wait 12",
+      "dir r",
+      "to 1150",
+      "dir 0",
+      "wait 185",
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "Block",
+      "Third",
+      "SlopeTeeth"
+     ]
+    },
+    {
+     "label": "run back at the third warning",
+     "route": [
+      "dir l",
+      "to 1008",
+      "dir 0",
+      "wait 12",
+      "dir r",
+      "to 1150",
+      "dir 0",
+      "wait 185",
+      "dir l",
+      "to 456",
+      "dir 0",
+      "wait 18",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "Block",
+      "Third"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R37-3-1, -2, -4: past the foot of the climb the picture trembles, 0.94 s later the whole ceiling drops 96 at 300 pt/s and closes the tunnel, once a life; the summit is too far, he has to be back on the floor",
+     "nodes": [
+      "Ceiling"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R37-3-7: the teeth on both slanted faces kill at any time, him who jumps on the slope too; the ceiling crushes with its bare edge as well",
+     "nodes": [
+      "FaceTeeth1",
+      "FaceTeeth2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R37-3-5, -6: on the summit the same warning, then a block of its own drops 72 and grows teeth when it has landed; here he has to go on, over the edge",
+     "nodes": [
+      "Block",
+      "BlockTeeth1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R37-3-7, -8: the side of the picture he comes from is open and kills; the door is real",
+     "nodes": [
+      "@terrain",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A37-3-1: 120 down the far side the picture trembles a third time: teeth come out of the ground in front of him, down to the foot, and the block falls on the summit behind him again; he has to stand still, about 2 s",
+     "nodes": [
+      "Third",
+      "SlopeTeeth",
+      "BlockTeeth2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A37-3-2: the ceiling goes up, the picture trembles again, only half as long, and it comes down a second time and lies 0.3 s; who follows it up at once is caught on the climb",
+     "nodes": [
+      "Ceiling"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l037_s04",
+   "solution": [
+    "to 122",
+    "jump 20",
+    "grounded",
+    "to 366",
+    "jump 20",
+    "grounded",
+    "dir 0",
+    "wait 20",
+    "dir r",
+    "clear 500"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Right",
+     "route": [
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "HillA"
+     ]
+    },
+    {
+     "label": "onto the second hill, and rest on its top",
+     "route": [
+      "to 122",
+      "jump 20",
+      "grounded",
+      "to 380",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "HillC",
+      "HillB"
+     ]
+    },
+    {
+     "label": "jump off its foot at the feint",
+     "route": [
+      "to 122",
+      "jump 20",
+      "grounded",
+      "to 312",
+      "jump 20",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "HillC",
+      "HillB"
+     ]
+    },
+    {
+     "label": "stay calm and wait until the third hill is gone",
+     "route": [
+      "to 122",
+      "jump 20",
+      "grounded",
+      "to 366",
+      "jump 20",
+      "grounded",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "HillC",
+      "Heel"
+     ]
+    },
+    {
+     "label": "walk on a little and wait there",
+     "route": [
+      "to 122",
+      "jump 20",
+      "grounded",
+      "to 366",
+      "jump 20",
+      "grounded",
+      "to 650",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "HillC",
+      "Heel"
+     ]
+    },
+    {
+     "label": "jump from the last slope over the door",
+     "route": [
+      "to 122",
+      "jump 20",
+      "grounded",
+      "to 366",
+      "jump 20",
+      "grounded",
+      "dir 0",
+      "wait 20",
+      "to 1120",
+      "jump 20",
+      "dir r",
+      "wait 60"
+     ],
+     "fires": [
+      "HillD",
+      "TeethD"
+     ]
+    },
+    {
+     "label": "jump all the way",
+     "route": [
+      "dir r",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded",
+      "jump 5",
+      "grounded"
+     ],
+     "fires": [
+      "TeethD"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R37-4-1: near the top of the first hill the hill darts back from under him and bares three teeth at its far foot",
+     "nodes": [
+      "HillA",
+      "TeethA"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R37-4-2: with his first step onto the second hill the third one, far ahead, swells for a moment: a feint",
+     "nodes": [
+      "HillC"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R37-4-3: 0.49 s later it is the second hill that slides away under him, over a row of teeth",
+     "nodes": [
+      "HillB",
+      "TeethB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R37-4-4, -6: once he is over the teeth the third hill runs at him, lifts him and passes below him; a hill never kills",
+     "nodes": [
+      "HillC"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R37-4-5: in front of the last hill it grows, from 80 to 320 high, lifts him and half covers the door",
+     "nodes": [
+      "HillD"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R37-4-7, -8, -9: only the teeth and the open sides kill, the door is real, every life starts from nothing",
+     "nodes": [
+      "TeethA",
+      "TeethB",
+      "@terrain",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A37-4-1: the third hill does not sink where it stops: it comes back once, and brings the teeth of the second hill along at its heel",
+     "nodes": [
+      "HillC",
+      "Heel",
+      "TeethB"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A37-4-2: the ground behind the door is no landing place: over it a row of teeth comes up",
+     "nodes": [
+      "TeethD"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l037_s05",
+   "solution": [
+    "dir l",
+    "to 175",
+    "dir r",
+    "to 330",
+    "hop 12",
+    "to 560",
+    "hop 12",
+    "to 715",
+    "hop 12",
+    "wait 5",
+    "hop 12",
+    "wait 5",
+    "hop 12",
+    "wait 5",
+    "hop 12",
+    "clear 400"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "on through the open side after the door that has gone",
+     "route": [
+      "dir l",
+      "wait 500"
+     ],
+     "fires": [
+      "Exit"
+     ]
+    },
+    {
+     "label": "only walk on the way back",
+     "route": [
+      "dir l",
+      "to 175",
+      "dir r",
+      "to 715",
+      "hop 12",
+      "wait 400"
+     ],
+     "fires": [
+      "Ceiling",
+      "Teeth"
+     ]
+    },
+    {
+     "label": "land in the third valley as in the others",
+     "route": [
+      "dir l",
+      "to 175",
+      "dir r",
+      "to 330",
+      "hop 12",
+      "to 560",
+      "hop 12",
+      "to 660",
+      "hop 12",
+      "wait 120"
+     ],
+     "fires": [
+      "Teeth"
+     ]
+    },
+    {
+     "label": "walk through the third valley",
+     "route": [
+      "dir l",
+      "to 175",
+      "dir r",
+      "to 330",
+      "hop 12",
+      "to 560",
+      "hop 12",
+      "wait 120"
+     ],
+     "fires": [
+      "Teeth"
+     ]
+    },
+    {
+     "label": "take the rest of the ceiling for its end",
+     "route": [
+      "dir l",
+      "to 175",
+      "dir r",
+      "to 330",
+      "hop 12",
+      "to 560",
+      "hop 12",
+      "to 715",
+      "hop 12",
+      "to 950",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Ceiling"
+     ]
+    },
+    {
+     "label": "run from the ceiling, back to the first end",
+     "route": [
+      "dir l",
+      "to 175",
+      "dir r",
+      "to 540",
+      "dir l",
+      "to 48",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Ceiling"
+     ]
+    },
+    {
+     "label": "hop on past the second door",
+     "route": [
+      "dir l",
+      "to 175",
+      "dir r",
+      "to 330",
+      "hop 12",
+      "to 560",
+      "hop 12",
+      "to 715",
+      "hop 12",
+      "wait 5",
+      "hop 12",
+      "wait 5",
+      "hop 12",
+      "wait 5",
+      "hop 12",
+      "to 1150",
+      "jump 12",
+      "wait 90"
+     ],
+     "fires": [
+      "Exit"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R37-5-1: five peaks, four valleys, all 45°, under a ceiling of the same shape; on the way out nothing happens at all",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R37-5-2: ten points before the last peak the door shrinks away in 0.2 s, 130 pt from him",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R37-5-3, -5: 0.2 s later it grows again exactly where he started, and that one is real",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R37-5-4: once the door has moved, the whole ceiling comes down at 51 pt/s and shuts the corridor; whoever only walks is too slow, whoever hops is not",
+     "nodes": [
+      "Ceiling"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R37-5-6: both sides of the room are open, and leaving it kills",
+     "nodes": [
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A37-5-1: in the third valley, plain ground on the way out, two teeth come up on the way back: here he may not land, he has to walk down first and jump from the slope",
+     "nodes": [
+      "Teeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A37-5-2: half way down the ceiling stops for a second, as if that were all; then it comes on twice as fast",
+     "nodes": [
+      "Ceiling"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

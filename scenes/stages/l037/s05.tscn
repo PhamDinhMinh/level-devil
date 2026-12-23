@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="5"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l037_s05"
+spawn_point = Vector2(1248, 480)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(1056, 0, 240, 288), Rect2(0, 480, 96, 240), Rect2(744, 504, 48, 216), Rect2(1200, 480, 96, 240)])
+slopes = Array[PackedVector2Array]([PackedVector2Array(96, 480, 168, 408, 168, 720, 96, 720), PackedVector2Array(168, 408, 264, 504, 264, 720, 168, 720), PackedVector2Array(264, 504, 360, 408, 360, 720, 264, 720), PackedVector2Array(360, 408, 504, 552, 504, 720, 360, 720), PackedVector2Array(504, 552, 648, 408, 648, 720, 504, 720), PackedVector2Array(648, 408, 744, 504, 744, 720, 648, 720), PackedVector2Array(792, 504, 888, 408, 888, 720, 792, 720), PackedVector2Array(888, 408, 1008, 528, 1008, 720, 888, 720), PackedVector2Array(1008, 528, 1128, 408, 1128, 720, 1008, 720), PackedVector2Array(1128, 408, 1200, 480, 1200, 720, 1128, 720)])
+
+[node name="Teeth" type="Node2D" parent="."]
+script = ExtResource("3")
+spikes_pos = Vector2(744, 492)
+count = 2
+up_time = -1
+trigger_rect = Rect2(567, 96, 729, 624)
+armed_by = NodePath("../Exit")
+trap_id = &"l037_s05_teeth"
+
+[node name="Ceiling" type="Node2D" parent="."]
+script = ExtResource("4")
+polys = Array[PackedVector2Array]([PackedVector2Array(0, -240, 96, -240, 96, 288, 0, 288), PackedVector2Array(96, -240, 168, -240, 168, 216, 96, 288), PackedVector2Array(168, -240, 264, -240, 264, 312, 168, 216), PackedVector2Array(264, -240, 360, -240, 360, 216, 264, 312), PackedVector2Array(360, -240, 504, -240, 504, 360, 360, 216), PackedVector2Array(504, -240, 648, -240, 648, 216, 504, 360), PackedVector2Array(648, -240, 744, -240, 744, 312, 648, 216), PackedVector2Array(744, -240, 792, -240, 792, 312, 744, 312), PackedVector2Array(792, -240, 888, -240, 888, 216, 792, 312), PackedVector2Array(888, -240, 1008, -240, 1008, 336, 888, 216), PackedVector2Array(1008, -240, 1296, -240, 1296, 48, 1008, 336)])
+stone = false
+trigger_rect = Rect2(535, 96, 761, 624)
+armed_by = NodePath("../Exit")
+steps = Array[Dictionary]([{
+"to": Vector2(0, 96),
+"speed": 51
+}, {
+"wait": 1,
+"to": Vector2(0, 192),
+"speed": 100
+}])
+trap_id = &"l037_s05_ceiling"
+
+[node name="Exit" type="Node2D" parent="."]
+script = ExtResource("5")
+anchors = Array[Vector2]([Vector2(48, 480), Vector2(1248, 480)])
+triggers = Array[Rect2]([Rect2(0, 96, 171, 624)])
+hop_vanish = Array[Vector3]([Vector3(0.2, 0.2, 0.2)])
+trap_id = &"l037_s05_exit"

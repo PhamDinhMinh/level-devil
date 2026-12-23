@@ -38,6 +38,10 @@ extends TrapBase
 ## Batch 08 (Level 033, stage 5: the door stops a step short of him and then comes on), off by default: hop_after[i] >= 0 = that many seconds
 ## after hop i has ended the next hop starts by itself, without a zone. Missing or < 0 = it waits for its zone, as before.
 @export var hop_after: Array[float] = []
+## Batch 09 (reference L37 S5: the door shrinks away and grows again at the other end), off by default: hop_vanish[i] = (out, gap, in): in hop i
+## the door does not travel. It shrinks to its middle in `out` s, is gone for `gap` s and grows at the next anchor in `in` s (hop_times, arcs
+## and wrap do not count for that hop). It cannot be entered before it stands there in full. Missing or ZERO = it travels, as before.
+@export var hop_vanish: Array[Vector3] = []
 
 signal hop_started(exit: MovingExit, index: int)
 
@@ -72,6 +76,7 @@ func _restore() -> void:
 	hopping = false
 	_waiting_hops = 0
 	door.position = anchors[0]
+	_scale_door(1.0)
 	door.enabled = not runs_away
 	door.visible = true
 	_arm_turn()
@@ -155,6 +160,15 @@ func _hop() -> void:
 	var out_x := wrap_x.y if to.x < from.x else wrap_x.x      # away from the target
 	var in_x := wrap_x.x if to.x < from.x else wrap_x.y
 	var t := _tween()
+	var gone: Vector3 = hop_vanish[hop_index] if hop_index < hop_vanish.size() else Vector3.ZERO
+	if gone != Vector3.ZERO:
+		door.enabled = false
+		t.tween_method(_scale_door, 1.0, 0.0, maxf(0.01, gone.x))
+		t.tween_callback(func() -> void: door.position = to)
+		t.tween_interval(gone.y)
+		t.tween_method(_scale_door, 0.0, 1.0, maxf(0.01, gone.z))
+		t.tween_callback(_hop_done)
+		return
 	t.tween_method(func(k: float) -> void:
 		if wrap:
 			var a := absf(out_x - from.x)
@@ -164,21 +178,31 @@ func _hop() -> void:
 		var x := lerpf(from.x, to.x, k)
 		var y := (1.0 - k) * (1.0 - k) * from.y + 2.0 * (1.0 - k) * k * peak + k * k * to.y
 		door.position = Vector2(x, y), 0.0, 1.0, maxf(0.01, dur))
-	t.tween_callback(func() -> void:
-		hop_index += 1
-		hopping = false
-		door.enabled = not runs_away
-		_arm_turn()
-		if hop_index >= max_hops():
-			door.visible = not runs_away
-			_set_state(State.AFTER)
-		elif _waiting_hops > 0:
-			_waiting_hops -= 1
-			_hop()
-		elif hop_index - 1 < hop_after.size() and hop_after[hop_index - 1] >= 0.0:
-			_after(hop_after[hop_index - 1], func() -> void:
-				if not hopping:
-					_hop()))
+	t.tween_callback(_hop_done)
+
+
+func _hop_done() -> void:
+	hop_index += 1
+	hopping = false
+	door.enabled = not runs_away
+	_arm_turn()
+	if hop_index >= max_hops():
+		door.visible = not runs_away
+		_set_state(State.AFTER)
+	elif _waiting_hops > 0:
+		_waiting_hops -= 1
+		_hop()
+	elif hop_index - 1 < hop_after.size() and hop_after[hop_index - 1] >= 0.0:
+		_after(hop_after[hop_index - 1], func() -> void:
+			if not hopping:
+				_hop())
+
+
+## hop_vanish: the picture of the door at k of its size, around its middle.
+func _scale_door(k: float) -> void:
+	door.sprite.visible = k > 0.0
+	door.sprite.scale = Vector2(3, 3) * k
+	door.sprite.position = Vector2(-15.0 * k, -24.0 - 24.0 * k)
 
 
 func _draw() -> void:

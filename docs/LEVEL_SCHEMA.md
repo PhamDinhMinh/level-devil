@@ -56,7 +56,7 @@ The scene root is a `Stage` (`SCHEMA_NOT_STAGE`) with `stage_id` and `spawn_poin
 
 | Node | Class | Notes |
 |---|---|---|
-| Terrain | `RectTerrain` | `solids` in world coordinates. Edge rects bleed outward visually. |
+| Terrain | `RectTerrain` | `solids` in world coordinates. Edge rects bleed outward visually. `slopes` (Batch 09, optional): convex polygons with a sloping top. |
 | Traps | any `TrapBase` from `TrapCatalog` (`TRAP_UNKNOWN`) | Unique `trap_id` (`TRAP_NO_ID`, `TRAP_ID_DUPLICATE`) prefixed with the stage id (`TRAP_ID_PREFIX`) |
 | Exit | `ExitDoor`, or a `MovingExit` trap | At least one (`EXIT_MISSING`) |
 | Interactables | `Spikes`, `Spring`, `OneWayPlatform` | — |
@@ -81,7 +81,7 @@ There is one vocabulary (`GameplayTags`), so the similarity checker compares lik
 | Assets | `ASSET_SCENE_MISSING`, `ASSET_DEPENDENCY` |
 | Spawn | `SPAWN_MISMATCH`, `SPAWN_OUT_OF_BOUNDS`, `SPAWN_NO_GROUND`, `SPAWN_BLOCKED`, `SPAWN_UNDER_HUD`, `SPAWN_HAZARD` |
 | Exit | `EXIT_MISSING`, `EXIT_OUT_OF_BOUNDS`, `EXIT_NO_GROUND`, `EXIT_BLOCKED`, `EXIT_UNREACHABLE`, `EXIT_UNDER_HUD` · warning: `EXIT_TOO_CLOSE`, `CEILING_REACH` (Level 011+; info on 001–010) |
-| Collision | `COLLISION_DEGENERATE`, `TRIGGER_OUT_OF_BOUNDS` · warning: `COLLISION_OUT_OF_BOUNDS` |
+| Collision | `COLLISION_DEGENERATE`, `TRIGGER_OUT_OF_BOUNDS` · `SLOPE_TOO_STEEP` (over 45°) · warning: `COLLISION_OUT_OF_BOUNDS` |
 | Traps | `TRAP_UNKNOWN`, `TRAP_NO_ID`, `TRAP_ID_DUPLICATE`, `TRAP_PARAM`, `TRAP_AUDIO`, `WAVE_SPEED` (legacy stages only), `TELL_TOO_SHORT`, `TRAP_HOLE_NARROW` (baseline stages: a trap hole < 48 pt) · warnings: `TRAP_ID_PREFIX`, `TRAP_TIER`, `CHASE_SLOW` (baseline stages: a chase slower than the run) |
 | Dependencies | `DEP_MISSING`, `DEP_CYCLE`, `MANIFEST_MISSING`, `MANIFEST_DEF` |
 | Similarity | `DUPLICATE_LAYOUT` (same solids, spawn and exit) · warning: `SIMILAR_STAGE` (Jaccard ≥ 0.8 over tags, mechanic and trap types; only for stages with ≥ 3 features) |

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l038_s01"
+index = 1
+name_key = "stage.l038.s01"
+scene = "res://scenes/stages/l038/s01.tscn"
+spawn = Vector2(120, 432)
+difficulty = 7
+teaching_goal = "One long way. Nothing in it is new, and nothing in it is where he left it."
+mechanic = &"checkpoint"
+tags = PackedStringArray("combination", "memory", "bait", "controls", "timing")
+par_time_s = 75
+expected_deaths = Vector2i(40, 150)
+solution = PackedStringArray("dir r", "to 348", "jump 20", "to 620", "dir 0", "grounded", "wait 65", "dir r", "to 728", "dir 0", "wait 55", "to 870", "flag FB", "to 930", "dir 0", "wait 225", "to 962", "dir r", "to 1090", "dir 0", "grounded", "wait 10", "to 1140", "jump 2", "dir r", "to 1188", "dir 0", "grounded", "wait 10", "to 1200", "jump 2", "dir r", "to 1256", "dir 0", "grounded", "wait 10", "to 1284", "jump 2", "dir r", "to 1352", "dir 0", "grounded", "wait 6", "jump 2", "dir r", "flag FC", "to 1512", "dir 0", "grounded", "wait 10", "jump 2", "dir r", "to 1594", "dir 0", "grounded", "wait 10", "to 1652", "dir 0", "grounded", "wait 10", "jump 2", "dir r", "to 1738", "dir 0", "grounded", "wait 10", "jump 2", "dir r", "to 1844", "dir 0", "grounded", "wait 10", "to 2002", "wait 15", "to 1856", "dir 0", "wait 75", "dir r", "to 2200", "flag FD", "dir r", "to 2650", "dir 0", "wait 140", "grounded", "wait 10", "to 2282", "dir 0", "grounded", "wait 66", "jump 2", "grounded", "wait 12", "jump 2", "grounded", "wait 45", "jump 2", "wait 4", "grounded", "wait 10", "jump 2", "wait 4", "grounded", "wait 10", "jump 2", "wait 4", "grounded", "wait 10", "jump 2", "wait 4", "grounded", "wait 10", "jump 2", "wait 4", "grounded", "wait 10", "dir r", "to 3138", "flag FE", "dir 0", "grounded", "to 3158", "dir r", "jump 20", "grounded", "dir r", "to 4102", "dir 0", "wait 125", "dir r", "to 4144", "jump 20", "clear 200")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 38
+world = 2
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1")])
+schema_version = 2
+title_key = "level.l038"
+teaching_goal = "Everything he knows by now, in one go."
+tags = PackedStringArray("combination", "memory", "bait", "controls")

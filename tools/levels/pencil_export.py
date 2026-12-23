@@ -26,7 +26,7 @@ Overrides (spec stage key "views", kept in the spec so a re-export never loses t
             "notes": ["…"],                # extra DEV notes
             "parts": [{"left": 0, "name": "…", …}, …]}   # a room wider than the screen (Stage.room_width): one card for each
                                            # part of 1296 pt from `left`; a part can carry its own frames / dev_on / captions;
-                                           # "match": only the map rows and wrong routes that begin with this text; "why": its own
+                                           # "match": only the map rows, wrong routes and "part ..." decisions that begin with this text; "why": its own
 """
 import concurrent.futures
 import hashlib
@@ -109,7 +109,7 @@ def room(s):
         nib.pop("gf", None)
     return {
         "terrain": [dict({"x": t["x"], "y": t["y"], "w": t["w"], "h": t["h"], "top": t["top"], "bot": t["bot"],
-                          "n": t.get("n", "Terrain"), "k": t["k"]}, **{a: t[a] for a in ("q", "ts", "bs", "bk") if a in t})
+                          "n": t.get("n", "Terrain"), "k": t["k"]}, **{a: t[a] for a in ("q", "sl", "ts", "bs", "bk") if a in t})
                     for t in s["terrain"] if t["y"] < 720],
         "blocks": s["blocks"], "spikes": [dict(x, nm=x["k"]) for x in s["spikes"]],
         "springs": s["springs"], "doors": s["doors"],
@@ -133,10 +133,12 @@ def framed(r, top):
             y0, y1 = e["y"] - top, e["y"] - top + e["h"]
             if y1 <= lo or y0 >= hi:
                 continue
-            c0, c1 = (max(y0, lo), min(y1, hi)) if k == "terrain" and not e.get("q") else (y0, y1)
+            c0, c1 = (max(y0, lo), min(y1, hi)) if k == "terrain" and not e.get("q") and not e.get("sl") else (y0, y1)
             e = dict(e, y=c0, h=c1 - c0)
             if "q" in e:
                 e["q"] = [[a, b - top] for a, b in e["q"]]
+            if "sl" in e:
+                e["sl"] = [[[[a, b - top] for a, b in pts], c] for pts, c in e["sl"]]
             rows.append(e)
         out[k] = rows
     for k in ("spikes", "springs", "doors", "embers", "saws", "oneways"):
@@ -174,13 +176,15 @@ def part_of(snap, left):
             x0, x1 = e["x"], e["x"] + e["w"]
             if x1 <= lo or x0 >= hi:
                 continue
-            c0, c1 = (max(x0, lo), min(x1, hi)) if cut and not e.get("q") else (x0, x1)
+            c0, c1 = (max(x0, lo), min(x1, hi)) if cut and not e.get("q") and not e.get("sl") else (x0, x1)
             e = dict(e, x=c0 - left, w=c1 - c0)
             for a in ("ts", "bs"):
                 if a in e:
                     e[a] = [[max(p, lo) - left, min(q, hi) - left] for p, q in e[a] if q > lo and p < hi]
             if "q" in e:
                 e["q"] = [[a - left, b] for a, b in e["q"]]
+            if "sl" in e:
+                e["sl"] = [[[[a - left, b] for a, b in pts], c] for pts, c in e["sl"]]
             out.append(e)
         return out
 
@@ -220,7 +224,7 @@ def parts_of(idx, st, snap):
         own = dict({k: v for k, v in views.items() if k != "parts"}, **{k: v for k, v in p.items() if k not in ("left", "name", "match", "why")})
         m = p.get("match", "")
         st = dict(whole, map=[r for r in whole["map"] if r[1].startswith(m)], wrong=[w for w in whole.get("wrong", []) if w[0].startswith(m)],
-                  why=p.get("why", whole.get("why")))
+                  why=p.get("why", whole.get("why")), decisions=[t for t in whole.get("decisions", []) if t.startswith(m) or not t.startswith("part ")])
         own_traps = {n for r in st["map"] for n in r[2]}
         cut = dict(snap, fires=[f for f in snap["fires"] if f[1] in own_traps]) if m else snap
         out.append((dict(st, name="%s, %s" % (st.get("name", "Stage %d" % idx), p["name"]), views=own), part_of(cut, float(p["left"])), "abcdefghijklmnop"[i]))
@@ -420,6 +424,12 @@ R21_FLIP = (
     "r.children=[c[0],{type:'frame',name:'Room (shown upside down)',x:0,y:H,width:1600,height:H,layout:'none',flipY:true,children:c.slice(1,o)}].concat(c.slice(o));"
     "return r;};})();")
 
+# Batch 09: a slope of the terrain (RectTerrain.slopes): the polygons the game paints. Only added to levels that have one.
+R21_SLOPE = (
+    "(function(){var T=R21.terr,C=R21.C,DX=R21.DX;R21.terr=function(A,r){if(!r.sl){T(A,r);return;}"
+    "r.sl.forEach(function(s){var g='M'+s[0].map(function(p){return p[0]+' '+p[1];}).join(' L')+' Z',b=R21.bb(g);"
+    "A.push({type:'path',name:'Terrain (slope)',x:b[0]+DX,y:b[1],width:b[2],height:b[3],viewBox:b,geometry:g,fill:C[s[1]]});});};})();")
+
 # Level 001-015 keep the plain R2.1 renderer; only their switches (saw entries with "art", since 2026-12-23) need this much.
 R21_ART = (
     "(function(){var S=R21.saw,C=R21.C,DX=R21.DX;R21.saw=function(A,s){if(!s.art){S(A,s);return;}"
@@ -431,7 +441,7 @@ def snippet(level, sps):
     named = "".join("R21.C['%s']='%s';" % (c, c) for c in sorted(set(re.findall(r'"(#[0-9A-F]{6})"\]', body))))   # the flag of a Checkpoint
     return ("eval(Get(\"%s\").content);%svar SPS=%s;var DEST=typeof DEST_ID!==\"undefined\"?DEST_ID:\"__DEST__\";"
             "SPS.forEach(function(sp){Print(sp.id,R21.card(DEST,sp));});\n" % (R21_NODE, (R21_EXT if level > 15 else R21_ART if '"art":' in body else "")
-                                                                   + (R21_FLIP if any(sp.get("flipped") for sp in sps) else "") + named, body))
+                                                                   + (R21_SLOPE if '"sl":' in body else "") + (R21_FLIP if any(sp.get("flipped") for sp in sps) else "") + named, body))
 
 
 def main(argv):

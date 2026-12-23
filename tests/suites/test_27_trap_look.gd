@@ -83,9 +83,14 @@ func _paint(s: Stage, merged: bool) -> Image:
 		t.bleed = terrain.bleed
 		t.world_top = terrain.world_top
 		var solids := terrain.solids.duplicate()
+		var slopes := terrain.slopes.duplicate()
 		for v in pieces:
-			solids.append(Rect2(v.rect.position + _offset(s, v), v.rect.size))
+			if v.polys.is_empty():
+				solids.append(Rect2(v.rect.position + _offset(s, v), v.rect.size))
+			for q in v.polys:
+				slopes.append(Transform2D(0.0, _offset(s, v)) * q)
 		t.solids = solids
+		t.slopes = slopes
 		t.paint_sunset(rec)
 		t.free()
 	else:
@@ -199,6 +204,21 @@ func _carrier_rects(s: Stage, h: HiddenSpikes) -> Array[Rect2]:
 	return out
 
 
+## Batch 09: both ends of a slanted row lie on one slanted edge of the terrain or of a block made of polygons.
+func _on_slant(s: Stage, h: HiddenSpikes) -> bool:
+	var all: Array[PackedVector2Array] = (s.get_node("Terrain") as RectTerrain).slopes.duplicate()
+	for t in s.traps():
+		if t is MovingBlock:
+			all.append_array((t as MovingBlock).polys)
+	for q in all:
+		for top: bool in [true, false]:
+			for e: Array in RectTerrain.slope_edges(q, top):
+				if h.slant[0].x >= e[0].x - 0.5 and h.slant[1].x <= e[1].x + 0.5 and absf(RectTerrain.edge_y(e[0], e[1], h.slant[0].x) - h.slant[0].y) < 0.5 \
+						and absf(RectTerrain.edge_y(e[0], e[1], h.slant[1].x) - h.slant[1].y) < 0.5:
+					return true
+	return false
+
+
 func _on_top(rs: Array[Rect2], x0: float, x1: float, y: float) -> bool:
 	for r in rs:
 		if absf(r.position.y - y) < 0.5 and r.position.x <= x0 + 0.5 and r.end.x >= x1 - 0.5:
@@ -250,6 +270,8 @@ func test_spike_rows_sit_flush_like_static_rows() -> void:
 				# Phase 4.2: a ceiling row (006·2 Turn, 006·4 Hush) hangs flush under a ceiling at rest
 				var cp: Vector2 = c.spikes_pos
 				check(_under(rs, cp.x, cp.x + c.count * 24.0, cp.y), "%s %s hangs flush under a ceiling" % [tag, c.name])
+			elif c is HiddenSpikes and not (c as HiddenSpikes).slant.is_empty():
+				check(_on_slant(s, c), "%s %s stands along a slanted face" % [tag, c.name])
 			elif c is HiddenSpikes and (c as HiddenSpikes).wall_dir != 0:
 				# Phase 4.2 (009·5): a wall column hides in, and comes out flush with, a wall face
 				var hp: Vector2 = c.spikes_pos

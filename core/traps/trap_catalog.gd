@@ -98,6 +98,9 @@ const TRAPS := {
 	# Batch 8, reference L34 S1: bare ground that kills, beside thorns that carry.
 	&"cursed_ground": {"script": "res://traps/cursed_ground.gd", "library": 0, "min_tier": 3,
 		"tags": ["floor", "hidden", "reading", "bait"]},
+	# Batch 9, reference L37 S1: balls that bounce down a ramp.
+	&"bouncing_ball": {"script": "res://traps/bouncing_ball.gd", "library": 0, "min_tier": 2,
+		"tags": ["reactive", "momentum", "timing", "reading"]},
 }
 
 ## Engine features that implement library entries without their own script.

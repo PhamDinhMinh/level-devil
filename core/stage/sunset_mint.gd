@@ -133,6 +133,35 @@ static func draw_bottom_edge(ci: Object, x0: float, x1: float, bottom: float) ->
 	ci.draw_rect(Rect2(x0, bottom - EDGE_H, x1 - x0, EDGE_H), EDGE)
 
 
+## ---- slopes (Batch 09, RectTerrain.slopes) ----
+## The strip between y0 and y1 pt under the line a–b, measured straight down: at a joint it meets the rows of the level ground beside it.
+static func slope_band(a: Vector2, b: Vector2, y0: float, y1: float) -> PackedVector2Array:
+	return PackedVector2Array([a + Vector2(0, y0), b + Vector2(0, y0), b + Vector2(0, y1), a + Vector2(0, y1)])
+
+
+## A sloping walkable top from a to b (left to right): the rows of draw_top, following the line. [[polygon, Color], ...]
+static func slope_top(a: Vector2, b: Vector2) -> Array:
+	var out := [[slope_band(a, b, 0.0, SURFACE_H), SURFACE], [slope_band(a, b, SURFACE_H, SURFACE_H + EDGE_H), EDGE]]
+	for n in notch_rects(a.x, b.x, 0.0):
+		var p := Vector2(n.position.x, RectTerrain.edge_y(a, b, n.position.x))
+		var q := Vector2(n.end.x, RectTerrain.edge_y(a, b, n.end.x))
+		out.append([slope_band(p, q, SURFACE_H, SURFACE_H + NOTCH), SURFACE])
+	return out
+
+
+static func area(q: PackedVector2Array) -> float:
+	var s := 0.0
+	for i in q.size():
+		s += q[i].cross(q[(i + 1) % q.size()])
+	return absf(s) / 2.0
+
+
+## A flat polygon; slivers left over from cutting are skipped (they cannot be triangulated).
+static func draw_poly(ci: Object, q: PackedVector2Array, c: Color) -> void:
+	if q.size() >= 3 and area(q) >= 0.05:
+		ci.draw_colored_polygon(q, c)
+
+
 ## One terrain-look block with an exposed top (moving / falling pieces, BlockVisual).
 static func draw_block(ci: Object, r: Rect2) -> void:
 	draw_body(ci, r, r.position.y + TOP_CLEAR)
