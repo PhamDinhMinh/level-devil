@@ -8,7 +8,7 @@ moved between machines by hand (USB disk, AirDrop or local network): never by a 
 
 | Place | Path | Size | Content |
 |---|---|---|---|
-| Office Mac (durable) | `~/qaplay-runs/batch03/` | ≈ 44 GB | every Batch 03 capture: `frames.bin.gz` (always), `frames.bin` (decompressed copy, some runs), `meta.json`, `log.txt`, contact sheets; `_analysis/` = scratch analysis files of L11–L14 (not needed to continue) |
+| Office Mac (durable) | `~/qaplay-runs/batch03/` | ≈ 5 GB (was ≈ 44 GB until 2026-12-23) | every Batch 03 capture: `frames.bin.gz` (always; the decompressed `frames.bin` copies and the L11 `.r` / `.g` intermediates were removed on 2026-12-23 on the owner's word, each copy compared byte for byte first), `meta.json`, `log.txt`, contact sheets; `_analysis/` = scratch analysis files of L11–L14 (not needed to continue) |
 | Office Mac (transfer file) | `~/qaplay-runs/batch03_transfer.tar` | 3.39 GB (3 385 656 832 B) | the same folder **without** the decompressed `frames.bin` copies and the L11 decode intermediates. SHA-256 in `batch03_transfer.tar.sha256`: `41ce39b8513380ae458f3a355301fcb80a98549807c2f62337ed1ea4995a012d` |
 | Phone (OPPO) | `/data/local/tmp/qp/frames.bin` | 8.7 GB | raw copy of `owner_rec2` (same T0, 15 448 frames), already pulled. Nothing on the phone is unique |
 | Phone | `/sdcard/DCIM/Screenshots/Record_2026-10-14-*.mp4` | small | old screen records from October, not Batch 03 |
