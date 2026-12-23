@@ -28,25 +28,28 @@ kills = true
 actions = PackedStringArray("move_left")
 trap_id = &"l033_s02_curse"
 
-[node name="Bump" type="Node2D" parent="."]
+[node name="Switch" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(944, 336, 32, 24)
+block_rect = Rect2(917, 336, 24, 12)
 stone = false
 behind_terrain = true
 crush = false
+solid = false
+nub = true
+nub_base = Vector2(0, 1)
 start_hidden = true
+hold_in_turn = true
 trigger_rect = Rect2(797, 192, 40, 144)
 hold_triggers = Array[Rect2]([Rect2(917, 288, 283, 48)])
 steps = Array[Dictionary]([{
-"to": Vector2(0, -20),
-"speed": 300
+"to": Vector2(0, -12),
+"time": 0.07
 }, {
 "hold": 0,
-"to": Vector2(0, 0),
-"speed": 300,
-"hide": true
+"to": Vector2(0, -6),
+"time": 0.05
 }])
-trap_id = &"l033_s02_bump"
+trap_id = &"l033_s02_switch"
 
 [node name="Teeth" type="Node2D" parent="."]
 script = ExtResource("5")

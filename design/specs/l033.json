@@ -356,7 +356,7 @@
    "id": "033·2",
    "title": "Do Not Look Back",
    "tier": "D6",
-   "line": "R1 the button for the way back kills at once, at any place; being pushed that way does nothing · R2 a bump jumps up in front of him and sinks again when he is near · R3 at that moment a toothed wall shoots out of the end of the corridor and stops short of him · R4 its teeth go in, and it pushes him back all the way, unhurt · R5 spikes come up in his way; he can jump while he is pushed · R6 the wall stops at the edge of the hole, he falls in, and the way up is shut · R7 a big saw rolls over the door; it is only a picture, he walks into the door in it · A1 a second row of spikes, which comes up only when he is over the first · A2 below, a toothed wall comes slowly after him: he cannot stand before the saw for as long as he likes",
+   "line": "R1 the button for the way back kills at once, at any place; being pushed that way does nothing · R2 a switch comes up in front of him and goes down when he reaches it · R3 at that moment a toothed wall shoots out of the end of the corridor and stops short of him · R4 its teeth go in, and it pushes him back all the way, unhurt · R5 spikes come up in his way; he can jump while he is pushed · R6 the wall stops at the edge of the hole, he falls in, and the way up is shut · R7 a big saw rolls over the door; it is only a picture, he walks into the door in it · A1 a second row of spikes, which comes up only when he is over the first · A2 below, a toothed wall comes slowly after him: he cannot stand before the saw for as long as he likes",
    "stage": 2,
    "base": {
     "terrain": [
@@ -520,7 +520,7 @@
     },
     {
      "name": "Triggered view",
-     "cap": "2 · 3.02 s (frame 181): fired R2 Bump, R3 Teeth, R3/R4/R6 Wall, R5 Spikes1",
+     "cap": "2 · 3.02 s (frame 181): fired R2 Switch, R3 Teeth, R3/R4/R6 Wall, R5 Spikes1",
      "rm": [
       "te81f6c7"
      ],
@@ -557,6 +557,33 @@
         "x": 624.0,
         "y": 324.0,
         "nm": "Spikes1"
+       }
+      ],
+      "saws": [
+       {
+        "art": [
+         [
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          -6.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "saf2053e",
+        "r": 12.0,
+        "x": 929.0,
+        "y": 336.0,
+        "n": "Switch"
        }
       ]
      },
@@ -655,6 +682,31 @@
         "x": 1255.0,
         "y": 470.0,
         "n": "Saw"
+       },
+       {
+        "art": [
+         [
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          -6.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "saf2053e",
+        "r": 12.0,
+        "x": 929.0,
+        "y": 336.0,
+        "n": "Switch"
        }
       ]
      },
@@ -673,14 +725,14 @@
       "y": 192.0,
       "w": 40.0,
       "h": 144.0,
-      "t": "R2 Bump"
+      "t": "R2 Switch"
      },
      {
       "x": 917.0,
       "y": 288.0,
       "w": 283.0,
       "h": 48.0,
-      "t": "R2 Bump"
+      "t": "R2 Switch"
      },
      {
       "x": 820.0,
@@ -731,7 +783,7 @@
    "notes": [
     "Why harder: In the reference one jump is enough while he is pushed, and below he may stand before the saw as long as he likes. Ours asks for a second jump right after the first, and what comes from behind down there is slower than he is, but it does not stop.",
     "R1 RETAINED · R33-2-1, -2, -3: the button for the way back kills at once, at any place; being pushed that way does nothing → Curse",
-    "R2 RETAINED · R33-2-4, -5: a bump jumps up in front of him and sinks again when he is near → Bump",
+    "R2 RETAINED · R33-2-4, -5: a switch comes up in front of him and goes down when he reaches it → Switch",
     "R3 RETAINED · R33-2-6: at that moment a toothed wall shoots out of the end of the corridor and stops short of him → Wall, Teeth",
     "R4 RETAINED · R33-2-7: its teeth go in, and it pushes him back all the way, unhurt → Wall",
     "R5 RETAINED · R33-2-8, -9, -10: spikes come up in his way; he can jump while he is pushed → Spikes1",
@@ -739,7 +791,7 @@
     "R7 RETAINED · R33-2-12, -13: a big saw rolls over the door; it is only a picture, he walks into the door in it → Saw, @exit",
     "A1 ADDED · A33-2-1: a second row of spikes, which comes up only when he is over the first → Spikes2",
     "A2 ADDED · A33-2-2: below, a toothed wall comes slowly after him: he cannot stand before the saw for as long as he likes → Hunter, HunterTeeth",
-    "Fires on the solution run: R2 Bump 0.28 s → R3 Teeth 0.78 s → R3/R4/R6 Wall 0.78 s → R5 Spikes1 2.62 s → A1 Spikes2 3.15 s → A2 HunterTeeth 4.32 s → A2 Hunter 4.32 s → R7 Saw 7.30 s",
+    "Fires on the solution run: R2 Switch 0.28 s → R3 Teeth 0.78 s → R3/R4/R6 Wall 0.78 s → R5 Spikes1 2.62 s → A1 Spikes2 3.15 s → A2 HunterTeeth 4.32 s → A2 Hunter 4.32 s → R7 Saw 7.30 s",
     "Par 11 s · bot clear 8.60 s · deaths expected 5–15 · tier D6",
     "Wrong (must die, suite 19): press the way back",
     "Wrong (must die, suite 19): hold Right",
@@ -748,7 +800,7 @@
     "Wrong (must die, suite 19): one jump and rest",
     "Wrong (must die, suite 19): flee from the saw",
     "Wrong (must die, suite 19): wait for the saw to go away",
-    "Decision: UNKNOWN: whether the bump blocks or hurts → it is solid ground while it is up, hurts nobody, and sinks wholly",
+    "Decision: UNKNOWN: what the bump of the reference is → the one switch of the game (owner, 2026-12-23): it goes down as he reaches it, and the wall comes; it blocks and hurts nobody",
     "Decision: UNKNOWN: whether the teeth of the wall kill → yes, while they are out; the flat wall only pushes",
     "Decision: UNKNOWN: whether the forbidden button also kills in the air and while he is pushed → yes, always",
     "Decision: The door stands at the very end of the corridor: one who jumps through it could not turn back to it",
@@ -1783,7 +1835,7 @@
    "id": "033·5",
    "title": "Hands Off",
    "tier": "D6",
-   "line": "R1 left and Right kill the moment they go down, from the first moment of a life, on the floor and in the air; being pushed does nothing · R2 the first press of Jump is free, the second kills · R3 nothing moves until he jumps; the jump starts one clock, and everything after it goes by that clock · R4 the bump over his head draws in as he jumps · R5 a toothed block comes up at one end of the platform and pushes him off the other; its teeth do nothing · R6 he falls among short teeth on a piece that has just grown out of the lower platform: they do nothing · R7 a big saw takes him back over the whole lower platform, through a long row of teeth: neither does anything · R8 the ledge comes out of the wall just before he falls on it, the saw backs off, the ledge draws its teeth in and lifts him to the top · R9 the door itself drives to him · A1 the door stops a step short of him and stands there for a second and a half: whoever walks in presses a button · A2 before it, while he stands on top, a second saw rushes at him, stops a hair's breadth away and goes",
+   "line": "R1 left and Right kill the moment they go down, from the first moment of a life, on the floor and in the air; being pushed does nothing · R2 the first press of Jump is free, the second kills · R3 nothing moves until he jumps; the jump starts one clock, and everything after it goes by that clock · R4 the switch over his head goes in as he jumps · R5 a toothed block comes up at one end of the platform and pushes him off the other; its teeth do nothing · R6 he falls among short teeth on a piece that has just grown out of the lower platform: they do nothing · R7 a big saw takes him back over the whole lower platform, through a long row of teeth: neither does anything · R8 the ledge comes out of the wall just before he falls on it, the saw backs off, the ledge draws its teeth in and lifts him to the top · R9 the door itself drives to him · A1 the door stops a step short of him and stands there for a second and a half: whoever walks in presses a button · A2 before it, while he stands on top, a second saw rushes at him, stops a hair's breadth away and goes",
    "stage": 5,
    "base": {
     "terrain": [
@@ -1853,7 +1905,7 @@
       "top": true,
       "bot": false,
       "n": "Terrain",
-      "k": "tece3538",
+      "k": "te963014",
       "ts": [
        [
         240.0,
@@ -1863,10 +1915,6 @@
       "bs": [
        [
         240.0,
-        624.0
-       ],
-       [
-        672.0,
         1056.0
        ]
       ]
@@ -1914,23 +1962,6 @@
         1056.0
        ]
       ]
-     },
-     {
-      "x": 624.0,
-      "y": 240.0,
-      "w": 48.0,
-      "h": 18.0,
-      "top": true,
-      "bot": false,
-      "n": "Bump",
-      "k": "tef8d8a5",
-      "ts": [],
-      "bs": [
-       [
-        624.0,
-        672.0
-       ]
-      ]
      }
     ],
     "spikes": [
@@ -1958,13 +1989,39 @@
     "springs": [],
     "tiles": [],
     "domes": [],
-    "saws": [],
+    "saws": [
+     {
+      "art": [
+       [
+        -12.0,
+        -6.0,
+        24.0,
+        9.0,
+        "body"
+       ],
+       [
+        -9.0,
+        3.0,
+        18.0,
+        3.0,
+        "edge"
+       ]
+      ],
+      "b": true,
+      "cog": false,
+      "k": "sab81395",
+      "r": 12.0,
+      "x": 648.0,
+      "y": 246.0,
+      "n": "Switch"
+     }
+    ],
     "oneways": []
    },
    "states": [
     {
      "name": "Player view",
-     "cap": "1 · Player view at rest (frame 0): the door is right over his head, on the top platform; a small bump between them",
+     "cap": "1 · Player view at rest (frame 0): the door is right over his head, on the top platform; a switch between them",
      "rm": [],
      "add": {},
      "nib": {
@@ -1977,34 +2034,11 @@
      "name": "Triggered view",
      "cap": "2 · 8.00 s (frame 480): one jump later the big saw takes him back; nothing of it hurts",
      "rm": [
-      "tece3538",
-      "tef19ed3",
-      "tef8d8a5"
+      "sab81395",
+      "tef19ed3"
      ],
      "add": {
       "terrain": [
-       {
-        "x": 624.0,
-        "y": 228.0,
-        "w": 48.0,
-        "h": 18.0,
-        "top": true,
-        "bot": false,
-        "n": "Bump",
-        "k": "te69551b",
-        "ts": [
-         [
-          624.0,
-          672.0
-         ]
-        ],
-        "bs": [
-         [
-          624.0,
-          672.0
-         ]
-        ]
-       },
        {
         "x": 1008.0,
         "y": 288.0,
@@ -2048,28 +2082,6 @@
           1104.0
          ]
         ]
-       },
-       {
-        "x": 240.0,
-        "y": 192.0,
-        "w": 816.0,
-        "h": 48.0,
-        "top": true,
-        "bot": false,
-        "n": "Terrain",
-        "k": "te963014",
-        "ts": [
-         [
-          240.0,
-          1056.0
-         ]
-        ],
-        "bs": [
-         [
-          240.0,
-          1056.0
-         ]
-        ]
        }
       ],
       "spikes": [
@@ -2107,6 +2119,31 @@
         "x": 864.0,
         "y": 452.0,
         "n": "Saw"
+       },
+       {
+        "art": [
+         [
+          -12.0,
+          -6.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          3.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "saec34c0",
+        "r": 12.0,
+        "x": 648.0,
+        "y": 240.0,
+        "n": "Switch"
        }
       ]
      },
@@ -2120,36 +2157,13 @@
      "name": "Late view",
      "cap": "3 · 13.53 s (frame 812): on top; the second saw has stopped a hair's breadth away",
      "rm": [
+      "sab81395",
       "sp771860",
-      "tece3538",
       "tef19ed3",
-      "tef8d8a5",
       "tefd402a"
      ],
      "add": {
       "terrain": [
-       {
-        "x": 624.0,
-        "y": 228.0,
-        "w": 48.0,
-        "h": 18.0,
-        "top": true,
-        "bot": false,
-        "n": "Bump",
-        "k": "te69551b",
-        "ts": [
-         [
-          624.0,
-          672.0
-         ]
-        ],
-        "bs": [
-         [
-          624.0,
-          672.0
-         ]
-        ]
-       },
        {
         "x": 1008.0,
         "y": 288.0,
@@ -2215,28 +2229,6 @@
           240.0
          ]
         ]
-       },
-       {
-        "x": 240.0,
-        "y": 192.0,
-        "w": 816.0,
-        "h": 48.0,
-        "top": true,
-        "bot": false,
-        "n": "Terrain",
-        "k": "te963014",
-        "ts": [
-         [
-          240.0,
-          1056.0
-         ]
-        ],
-        "bs": [
-         [
-          240.0,
-          1056.0
-         ]
-        ]
        }
       ],
       "spikes": [
@@ -2283,6 +2275,31 @@
         "x": 269.0,
         "y": 138.0,
         "n": "Saw2"
+       },
+       {
+        "art": [
+         [
+          -12.0,
+          -6.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          3.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "saec34c0",
+        "r": 12.0,
+        "x": 648.0,
+        "y": 240.0,
+        "n": "Switch"
        }
       ]
      },
@@ -2298,7 +2315,7 @@
     "zones": [],
     "sol": [
      {
-      "g": "M648 316 L648 278.5 L648 262 L648 288 L648 316 L666.5 316 L691.5 316 L716.5 316 L741.5 316 L766.5 316 L791.5 316 L816.5 316 L841.5 316 L866.5 316 L891.5 316 L916.5 316 L941.5 316 L966.5 316 L991.5 316 L1016.5 316 L1032 316 L1068 316 L1068 339 L1068 368 L1068 406.5 L1068 446.5 L1068 460 L1044 460 L1014 460 L984 460 L954 460 L924 460 L894 460 L864 460 L834 460 L804 460 L774 460 L744 460 L714 460 L684 460 L654 460 L624 460 L594 460 L564 460 L534 460 L504 460 L474 460 L444 460 L414 460 L384 460 L354 460 L324 460 L294 460 L264 460 L234 460 L204 465.5 L204 483 L204 512 L204 550.5 L204 531.5 L204 506.5 L204 481.5 L204 456.5 L204 431.5 L204 406.5 L204 381.5 L204 356.5 L204 331.5 L204 306.5 L204 281.5 L204 256.5 L204 231.5 L204 206.5 L204 181.5",
+      "g": "M648 316 L648 278.5 L648 261.5 L648 282 L648 312.5 L666.5 316 L691.5 316 L716.5 316 L741.5 316 L766.5 316 L791.5 316 L816.5 316 L841.5 316 L866.5 316 L891.5 316 L916.5 316 L941.5 316 L966.5 316 L991.5 316 L1016.5 316 L1032 316 L1068 316 L1068 339 L1068 368 L1068 406.5 L1068 446.5 L1068 460 L1044 460 L1014 460 L984 460 L954 460 L924 460 L894 460 L864 460 L834 460 L804 460 L774 460 L744 460 L714 460 L684 460 L654 460 L624 460 L594 460 L564 460 L534 460 L504 460 L474 460 L444 460 L414 460 L384 460 L354 460 L324 460 L294 460 L264 460 L234 460 L204 465.5 L204 483 L204 512 L204 550.5 L204 531.5 L204 506.5 L204 481.5 L204 456.5 L204 431.5 L204 406.5 L204 381.5 L204 356.5 L204 331.5 L204 306.5 L204 281.5 L204 256.5 L204 231.5 L204 206.5 L204 181.5",
       "t": "solution (bot, 16.75 s)",
       "lx": 628.0,
       "ly": 226.0
@@ -2306,9 +2323,9 @@
     ],
     "labels": [
      {
-      "x": 624.0,
-      "y": 206.0,
-      "t": "R4 Bump"
+      "x": 648.0,
+      "y": 212.0,
+      "t": "R4 Switch"
      },
      {
       "x": 1008.0,
@@ -2337,7 +2354,7 @@
     "R1 RETAINED · R33-5-1: Left and Right kill the moment they go down, from the first moment of a life, on the floor and in the air; being pushed does nothing → Curse",
     "R2 RETAINED · R33-5-2: the first press of Jump is free, the second kills → Once",
     "R3 RETAINED · R33-5-3, -5: nothing moves until he jumps; the jump starts one clock, and everything after it goes by that clock → Clock",
-    "R4 RETAINED · R33-5-4: the bump over his head draws in as he jumps → Bump",
+    "R4 RETAINED · R33-5-4: the switch over his head goes in as he jumps → Switch",
     "R5 RETAINED · R33-5-6: a toothed block comes up at one end of the platform and pushes him off the other; its teeth do nothing → Block, BlockTeeth",
     "R6 RETAINED · R33-5-6: he falls among short teeth on a piece that has just grown out of the lower platform: they do nothing → Piece, ShortTeeth",
     "R7 RETAINED · R33-5-6: a big saw takes him back over the whole lower platform, through a long row of teeth: neither does anything → Saw, LongTeeth",
@@ -2345,7 +2362,7 @@
     "R9 RETAINED · the door itself drives to him → Exit",
     "A1 ADDED · A33-5-1: the door stops a step short of him and stands there for a second and a half: whoever walks in presses a button → Exit",
     "A2 ADDED · A33-5-2: before it, while he stands on top, a second saw rushes at him, stops a hair's breadth away and goes → Saw2",
-    "Fires on the solution run: R4 Bump 0.50 s → R3 Clock 0.50 s → R5 Block 2.00 s → R6 Piece 5.75 s → R6 ShortTeeth 6.10 s → R7 Saw 7.05 s → R7 LongTeeth 7.82 s → R8 Ledge 9.02 s → A2 Saw2 11.08 s → R9/A1 Exit 14.17 s",
+    "Fires on the solution run: R3 Clock 0.50 s → R4 Switch 0.65 s → R5 Block 2.00 s → R6 Piece 5.75 s → R6 ShortTeeth 6.10 s → R7 Saw 7.05 s → R7 LongTeeth 7.82 s → R8 Ledge 9.02 s → A2 Saw2 11.08 s → R9/A1 Exit 14.17 s",
     "Par 23 s · bot clear 16.75 s · deaths expected 3–10 · tier D6",
     "Wrong (must die, suite 19): walk to the right at once",
     "Wrong (must die, suite 19): walk away from the block",

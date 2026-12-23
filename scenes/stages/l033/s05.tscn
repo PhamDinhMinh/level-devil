@@ -42,19 +42,22 @@ actions = PackedStringArray("jump")
 fresh_only = true
 trap_id = &"l033_s05_clock"
 
-[node name="Bump" type="Node2D" parent="."]
+[node name="Switch" type="Node2D" parent="."]
 script = ExtResource("4")
-block_rect = Rect2(624, 240, 48, 18)
+block_rect = Rect2(636, 240, 24, 12)
 stone = false
 behind_terrain = true
 crush = false
+solid = false
+nub = true
+nub_base = Vector2(0, -1)
 steps = Array[Dictionary]([{
-"to": Vector2(0, -12),
-"time": 0.03
+"to": Vector2(0, -6),
+"time": 0.05
 }])
 fire_with = NodePath("../Clock")
-chain_delay = 0
-trap_id = &"l033_s05_bump"
+chain_delay = 0.15
+trap_id = &"l033_s05_switch"
 
 [node name="BlockTeeth" type="Node2D" parent="."]
 script = ExtResource("5")

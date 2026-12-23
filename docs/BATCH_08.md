@@ -81,7 +81,7 @@ Why harder: In the reference one jump is enough while he is pushed, and below he
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
 | R1 | R33-2-1, -2, -3: the button for the way back kills at once, at any place; being pushed that way does nothing | Curse | RETAINED |
-| R2 | R33-2-4, -5: a bump jumps up in front of him and sinks again when he is near | Bump | RETAINED |
+| R2 | R33-2-4, -5: a switch comes up in front of him and goes down when he reaches it | Switch | RETAINED |
 | R3 | R33-2-6: at that moment a toothed wall shoots out of the end of the corridor and stops short of him | Wall, Teeth | RETAINED |
 | R4 | R33-2-7: its teeth go in, and it pushes him back all the way, unhurt | Wall | RETAINED |
 | R5 | R33-2-8, -9, -10: spikes come up in his way; he can jump while he is pushed | Spikes1 | RETAINED |
@@ -132,7 +132,7 @@ Why harder: The reference is over once the ride is; after the last lift nothing 
 | R1 | R33-5-1: Left and Right kill the moment they go down, from the first moment of a life, on the floor and in the air; being pushed does nothing | Curse | RETAINED |
 | R2 | R33-5-2: the first press of Jump is free, the second kills | Once | RETAINED |
 | R3 | R33-5-3, -5: nothing moves until he jumps; the jump starts one clock, and everything after it goes by that clock | Clock | RETAINED |
-| R4 | R33-5-4: the bump over his head draws in as he jumps | Bump | RETAINED |
+| R4 | R33-5-4: the switch over his head goes in as he jumps | Switch | RETAINED |
 | R5 | R33-5-6: a toothed block comes up at one end of the platform and pushes him off the other; its teeth do nothing | Block, BlockTeeth | RETAINED |
 | R6 | R33-5-6: he falls among short teeth on a piece that has just grown out of the lower platform: they do nothing | Piece, ShortTeeth | RETAINED |
 | R7 | R33-5-6: a big saw takes him back over the whole lower platform, through a long row of teeth: neither does anything | Saw, LongTeeth | RETAINED |
@@ -657,7 +657,7 @@ Solution: `to 905 · dir 0 · wait 45 · to 800 · dir 0 · wait 45 · to 728 ·
 <!-- generated:begin evidence -->
 Test run: `tests/output/batch08_in_parts.json` · 2026-12-23T23:44:08 · Godot 4.7.2-stable (official) · 716 tests · 26448 checks · 0 failed · 1 skipped · 2980.2 s · scope batch (in parts)
 
-Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
+Device replay (state-based, `qa_app.py play`): 20/20 stages cleared first try, 0 time stretch, avg FPS 57.8–59.7 (device_play_33-36.json)
 
 Validator: 0 errors · 0 warnings · 0 info (report-only)
 <!-- generated:end evidence -->
@@ -669,8 +669,26 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 
 | Stage | Probes | Pause: cleared / died / stuck | Run: died / blocked / cleared | Findings |
 |---|---|---|---|---|
-
-Not probed yet: 033, 034, 035, 036
+| 033·1 | 5 | 2 / 3 / 0 | 5 / 0 / 0 | – |
+| 033·2 | 4 | 2 / 2 / 0 | 3 / 0 / 1 | BYPASS run-on after step 8 'grounded' clears; skipped: wait 20 |
+| 033·3 | 14 | 10 / 4 / 0 | 6 / 7 / 1 | BYPASS run-on after step 32 'grounded' clears; skipped: wait 20 |
+| 033·4 | 8 | 4 / 4 / 0 | 8 / 0 / 0 | – |
+| 033·5 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
+| 034·1 | 23 | 19 / 4 / 0 | 19 / 4 / 0 | – |
+| 034·2 | 13 | 4 / 8 / 1 | 11 / 2 / 0 | pause-stuck after step 0 'to 388' |
+| 034·3 | 11 | 1 / 10 / 0 | 10 / 1 / 0 | – |
+| 034·4 | 8 | 2 / 6 / 0 | 8 / 0 / 0 | – |
+| 034·5 | 12 | 10 / 2 / 0 | 12 / 0 / 0 | – |
+| 035·1 | 14 | 3 / 11 / 0 | 14 / 0 / 0 | – |
+| 035·2 | 13 | 5 / 8 / 0 | 13 / 0 / 0 | – |
+| 035·3 | 27 | 1 / 26 / 0 | 27 / 0 / 0 | – |
+| 035·4 | 5 | 1 / 4 / 0 | 5 / 0 / 0 | – |
+| 035·5 | 15 | 8 / 7 / 0 | 15 / 0 / 0 | – |
+| 036·1 | 13 | 2 / 11 / 0 | 13 / 0 / 0 | – |
+| 036·2 | 15 | 6 / 9 / 0 | 7 / 8 / 0 | – |
+| 036·3 | 5 | 1 / 4 / 0 | 5 / 0 / 0 | – |
+| 036·4 | 5 | 2 / 2 / 1 | 5 / 0 / 0 | pause-stuck after step 9 'to 264' |
+| 036·5 | 28 | 5 / 23 / 0 | 27 / 0 / 1 | BYPASS run-on after step 62 'to 270' clears; skipped: wait 20 |
 <!-- generated:end feasibility -->
 
 ## Decisions (hand-written)

@@ -324,9 +324,9 @@
     },
     {
      "id": "R2",
-     "reference": "R33-2-4, -5: a bump jumps up in front of him and sinks again when he is near",
+     "reference": "R33-2-4, -5: a switch comes up in front of him and goes down when he reaches it",
      "nodes": [
-      "Bump"
+      "Switch"
      ],
      "status": "RETAINED"
     },
@@ -1109,9 +1109,9 @@
     },
     {
      "id": "R4",
-     "reference": "R33-5-4: the bump over his head draws in as he jumps",
+     "reference": "R33-5-4: the switch over his head goes in as he jumps",
      "nodes": [
-      "Bump"
+      "Switch"
      ],
      "status": "RETAINED"
     },

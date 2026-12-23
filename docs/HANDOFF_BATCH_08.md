@@ -4,7 +4,10 @@
 
 - **All four levels are built, 5 / 5 stages each, as drafts.** The owner played the reference (L33 to L36), Claude recorded, measured, designed and built without a stop at the design gate (owner's order of 2026-12-23).
 - **Full regression with all four: 715 pass, 0 fail, 1 skip** (one process per suite, suite 19 in level groups). Validator over 36 levels: 0 errors, 0 warnings. Specs of 001–036 clean (`build_batch01.py 1-36 --check`).
-- **Nobody has played them by hand, and they have not been on the phone yet.** Every number below is bot play at fixed 60 fps.
+- **On the OPPO (QA app, 2026-12-23, 23:50): bot run 20 / 20 stages with 0 deaths, 57.8–59.7 fps on average, no errors.** A second run with pictures was stopped by the owner after a few stages.
+- **Switches (owner, same night):** the bumps of 033·2 (32 × 20, solid) and 033·5 (48 × 18, solid) did not have the shared look; both are now the one switch, 24 × 12, named `Switch`. All other switches of 033–036 were right already.
+  After it: suites 18, 19 (Level 033), 27, 35 and 43 pass, validator 0 errors; the full regression above is from before this change. The fixed build is installed on the OPPO, but the bot has not run it there.
+- **Nobody has played them by hand.** The numbers in the table below are bot play at fixed 60 fps.
 - Branch `feat/world-02-batch-07`, local commit only. Push and merge on the owner's word. World 02 stays unreleased.
 - Work of the evening ran under two Claude accounts on the home Mac: the first hit its usage limit at 23:00 with eleven agents running, the second finished their work. Nothing is left open in the first session; do not let it go on.
 
@@ -56,9 +59,9 @@ Suites 43 to 46. Suite 27 now knows teeth on hollow ground, on a block, on the d
 
 ## Still to do
 
-1. OPPO: back up the saves of the QA app, install the new build, bot run of 033 to 036, look at the captures. Needs the phone on and in the Wi-Fi.
+1. OPPO: look at the stages in motion; the run with pictures was stopped (a few in `~/qaplay-runs/batch08_bot_20261223/`).
 2. The owner's hand play (table above).
-3. Feasibility probe of 033 to 036 (`feasibility_probe.gd`) is not run yet.
+3. Feasibility probe: run, no softlock. Its two "stuck" points (034·2 after `to 388`, 036·4 after `to 264`) are the bot jumping straight up after the pause; with the direction held both clear, after any wait.
 4. Cards: pictures are ready (`design/review/batch07/l033` … `l035`, `design/review/batch08/l036`; the tool files them by level number). **Not in Pencil**: on 2026-12-23 the Pencil plan of the
    owner's account had reached its limit for tool use; do not work round it. Scripts `design/specs/l033.pencil.js` … `l036.pencil.js` for `design/level-devil-030-060.pen`; the owner saves first (Cmd+S).
 5. Push, and merge to `main`, on the owner's word.
