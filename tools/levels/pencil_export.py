@@ -25,7 +25,8 @@ Overrides (spec stage key "views", kept in the spec so a re-export never loses t
             "captions": ["…", "…", "…"],   # replace the generated captions
             "notes": ["…"],                # extra DEV notes
             "parts": [{"left": 0, "name": "…", …}, …]}   # a room wider than the screen (Stage.room_width): one card for each
-                                           # part of 1296 pt from `left`; a part can carry its own frames / dev_on / captions
+                                           # part of 1296 pt from `left`; a part can carry its own frames / dev_on / captions;
+                                           # "match": only the map rows and wrong routes that begin with this text; "why": its own
 """
 import concurrent.futures
 import hashlib
@@ -108,7 +109,7 @@ def room(s):
         nib.pop("gf", None)
     return {
         "terrain": [dict({"x": t["x"], "y": t["y"], "w": t["w"], "h": t["h"], "top": t["top"], "bot": t["bot"],
-                          "n": t.get("n", "Terrain"), "k": t["k"]}, **{a: t[a] for a in ("q", "ts", "bs") if a in t})
+                          "n": t.get("n", "Terrain"), "k": t["k"]}, **{a: t[a] for a in ("q", "ts", "bs", "bk") if a in t})
                     for t in s["terrain"] if t["y"] < 720],
         "blocks": s["blocks"], "spikes": [dict(x, nm=x["k"]) for x in s["spikes"]],
         "springs": s["springs"], "doors": s["doors"],
@@ -214,10 +215,15 @@ def parts_of(idx, st, snap):
     views = st.get("views", {})
     if not views.get("parts"):
         return [(st, snap, "")]
-    out = []
+    out, whole = [], st
     for i, p in enumerate(views["parts"]):
-        own = dict({k: v for k, v in views.items() if k != "parts"}, **{k: v for k, v in p.items() if k not in ("left", "name")})
-        out.append((dict(st, name="%s, %s" % (st.get("name", "Stage %d" % idx), p["name"]), views=own), part_of(snap, float(p["left"])), "abcdef"[i]))
+        own = dict({k: v for k, v in views.items() if k != "parts"}, **{k: v for k, v in p.items() if k not in ("left", "name", "match", "why")})
+        m = p.get("match", "")
+        st = dict(whole, map=[r for r in whole["map"] if r[1].startswith(m)], wrong=[w for w in whole.get("wrong", []) if w[0].startswith(m)],
+                  why=p.get("why", whole.get("why")))
+        own_traps = {n for r in st["map"] for n in r[2]}
+        cut = dict(snap, fires=[f for f in snap["fires"] if f[1] in own_traps]) if m else snap
+        out.append((dict(st, name="%s, %s" % (st.get("name", "Stage %d" % idx), p["name"]), views=own), part_of(cut, float(p["left"])), "abcdefghijklmnop"[i]))
     return out
 
 

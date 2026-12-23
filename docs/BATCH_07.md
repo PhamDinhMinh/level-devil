@@ -317,7 +317,7 @@ Solution: `to 318 · jump 2 · grounded · to 404 · jump 2 · to 424 · to 150 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-23T16:18:23 · Godot 4.7.2-stable (official) · 660 tests · 23353 checks · 0 failed · 1 skipped · 346.5 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-23T17:26:00 · Godot 4.7.2-stable (official) · 660 tests · 23353 checks · 0 failed · 1 skipped · 172.2 s · scope batch
 
 Device replay (state-based, `qa_app.py play`): 10/10 stages cleared first try, 0 time stretch, avg FPS 58.5–59.8 (device_play_31.json, device_play_32.json)
 

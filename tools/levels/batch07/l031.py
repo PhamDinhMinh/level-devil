@@ -229,6 +229,9 @@ STAGE3 = {
         ("wait outside the rings", S3_OUT + S3_IN + ["to 356", "dir 0", "wait 60", "to 110", "dir 0", "wait 200"], ["EdgeLeft"]),
         ("wait in the middle", S3_OUT + ["to 456", "dir 0", "wait 400"], []),
     ],
+    "views": {"frames": [231, 405], "captions": ["1 · Player view at rest (frame 0): the door stands on the floor at the far side",
+        "2 · 3.85 s (frame 231): past the middle the door has left its place and rides over the top; the outer ring grows",
+        "3 · 6.75 s (frame 405): it has come down to him and turns round, and the outer ring with it"]},
     "why": "In the reference the door comes round for ever and he may wait beside its way for as long as he likes; ours turns back over his head, and beside its way there are teeth.",
     "decisions": [
         "UNKNOWN: whether he can get in while the door comes up through the floor → yes, at the floor, on both sides",
@@ -337,6 +340,9 @@ STAGE5 = {
         ("wait, then hold Right", ["jump 2", "wait 60", "dir r", "wait 900"], ["Moon"]),
         ("hold Left", ["dir l", "wait 300"], ["Moon"]),
     ],
+    "views": {"frames": [150, 560], "captions": ["1 · Player view at rest (frame 0): a ledge, three rows of balls and the door; no ring to be seen",
+        "2 · 2.50 s (frame 150): his first press has bound him to the ring; he circles, Left / Right slide it",
+        "3 · 9.33 s (frame 560): the last ball before the door; the circling turns round here once more"]},
     "why": "With the reference's spacing one press at the right moment, held to the end, gets him to the door (5 of 36 moments tried); in ours no single press does.",
     "decisions": [
         "The balls stand at our own places, chosen so that no single held button wins",

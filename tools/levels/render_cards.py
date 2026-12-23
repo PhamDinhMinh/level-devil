@@ -145,9 +145,26 @@ def draw_top(x0, x1, top):
     return out
 
 
+def turned(t):
+    """A turned piece (RotatingBody): its four corners, the surface and the edge along its own top side (as R21_EXT)."""
+    q = t["q"]
+
+    def along(a, b, d):
+        n = math.hypot(b[0] - a[0], b[1] - a[1]) or 1.0
+        return (a[0] + (b[0] - a[0]) * d / n, a[1] + (b[1] - a[1]) * d / n)
+
+    def poly(ps, fill):
+        return '<polygon points="%s" fill="%s"/>' % (" ".join("%.1f,%.1f" % (p[0], p[1]) for p in ps), fill)
+    a9, b9 = along(q[0], q[3], SURFACE_H), along(q[1], q[2], SURFACE_H)
+    a12, b12 = along(q[0], q[3], SURFACE_H + EDGE_H), along(q[1], q[2], SURFACE_H + EDGE_H)
+    return [poly(q, BODY), poly([a9, b9, b12, a12], EDGE), poly([q[0], q[1], b9, a9], SURFACE)]
+
+
 def terrain(items):
+    turned_items = [t for t in items if t.get("q")]
+    items = [t for t in items if not t.get("q")]
     rs = [(t["x"], t["y"], t["w"], t["h"]) for t in items]
-    out = []
+    out = [x for t in turned_items if t.get("bk") for x in turned(t)]     # behind the terrain
     for r in rs:
         v = (r[0], r[1], r[2], min(r[3], DOT_MAX_Y - r[1]))
         out.append(rect(*v, BODY))
@@ -159,6 +176,9 @@ def terrain(items):
         if r[1] + r[3] < H - 0.5:
             for a, b in exposed(rs, i, False):
                 out.append(rect(a, r[1] + r[3] - EDGE_H, b - a, EDGE_H, EDGE))
+    for t in turned_items:
+        if not t.get("bk"):
+            out += turned(t)
     return out
 
 

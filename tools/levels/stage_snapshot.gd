@@ -160,8 +160,12 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 					var w: Vector2 = xf * c
 					box = box.expand(w)
 					q.append([snappedf(w.x, 0.1), snappedf(w.y, 0.1)])
-				terrain.append({"x": box.position.x, "y": box.position.y, "w": box.size.x, "h": box.size.y, "top": true, "bot": false,
-					"n": key, "k": key, "q": q})
+				var te := {"x": box.position.x, "y": box.position.y, "w": box.size.x, "h": box.size.y, "top": true, "bot": false,
+					"n": key, "k": key, "q": q}
+				if _z(bv) <= 0:              # it waits behind the terrain (031·4)
+					behind.append(te.merged({"bk": true}))
+				else:
+					terrain.append(te)
 				continue
 			if bv.look == BlockVisual.Look.LINE:
 				oneways.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": 12.0, "k": key}.merged({"b": true} if bv.z_index <= 0 else {}))
@@ -193,6 +197,8 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			elif path.begins_with("one_way"):
 				oneways.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "k": key})
 			elif path.begins_with("door"):
+				if _z(sp) <= 0 and _inside(r, solid_rects):
+					continue            # a door that waits behind the ground (032·1)
 				doors.append({"x": r.get_center().x, "y": r.end.y, "open": "open" in path,
 					"fake": owner_trap is FakeExit, "k": key})
 		elif n is BodyDome:
@@ -217,6 +223,10 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			var bo := _local(ba).origin
 			saws.append({"x": snappedf(bo.x, 0.5), "y": snappedf(bo.y, 0.5), "r": snappedf(ba.r, 0.5), "k": key,
 				"b": ba.z_index <= 0, "cog": false, "ball": true})
+		elif n is OrbitRing.RingLook:
+			var ro := _local(n as Node2D).origin
+			for rr: float in [OrbitRing.LOOK_R, 12.0]:     # two discs, as RingLook._draw
+				saws.append({"x": snappedf(ro.x, 0.5), "y": snappedf(ro.y, 0.5), "r": rr, "k": key, "b": true, "cog": false, "ball": true})
 		elif n is Shells.ShellArt:
 			var sa := n as Shells.ShellArt
 			var so := _local(sa).origin
@@ -284,6 +294,18 @@ func _top_name(n: Node) -> String:
 	while q.get_parent() and q.get_parent() != _stage:
 		q = q.get_parent()
 	return String(q.name)
+
+
+## The layer a piece is really drawn on (z_index adds up along the parents); the terrain is on 1.
+func _z(n: CanvasItem) -> int:
+	var z := 0
+	var q: Node = n
+	while q is CanvasItem and q != _stage:
+		z += (q as CanvasItem).z_index
+		if not (q as CanvasItem).z_as_relative:
+			break
+		q = q.get_parent()
+	return z
 
 
 func _trap_of(n: Node) -> TrapBase:

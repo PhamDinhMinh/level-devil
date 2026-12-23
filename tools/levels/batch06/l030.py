@@ -486,8 +486,19 @@ def join():
             "def": {"difficulty": 7, "naive_dies": True, "mechanic": "checkpoint", "solution": solution, "par": 130.0, "deaths": (50, 180),
                     "goal": "One long way in five parts. Every part has its own lie, and the last one is the way back.",
                     "tags": ["combination", "memory", "bait", "fake", "timing", "controls"]},
-            "why": " ".join(p["why"] for p in PARTS),
+            "why": " ".join(p["why"] for p in PARTS), "views": cards(),
             "decisions": ["Owner, 2026-12-22: the five stages of the second draft are joined to one long stage, with a real flag at every join"] + STAGE5["decisions"]}
+
+
+# The cards: the room cut into views of one screen (left edge, the two moments of the run, part). See pencil_export.py, "parts".
+CARDS = [(0, 93, 251, 1), (1296, 460, 705, 1), (2592, 1101, 1229, 2), (3888, 1446, 1807, 2), (5184, 2048, 2128, 3), (6480, 2341, 2620, 3),
+         (7776, 3159, 3253, 4), (9072, 3495, 3978, 4), (10368, 4246, 6351, 5), (11520, 4826, 5491, 5), (12528, 4928, 5216, 5)]
+
+
+def cards():
+    return {"notes": ["The cards draw five stage pips as for every level; the game shows one here (the HUD counts the stages of the level)."],
+            "parts": [{"left": x, "name": "part %d (x %d–%d)" % (n, x, x + 1296), "frames": [a, b], "match": "part %d" % n, "why": PARTS[n - 1]["why"]}
+                      for x, a, b, n in CARDS]}
 
 
 S1["gate"], S2["gate"], S3["gate"], S4["gate"] = {"fire_count": 2}, {}, {"fire_count": 2}, {"chain_delay": 1.0}
