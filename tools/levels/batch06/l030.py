@@ -154,13 +154,26 @@ S1["why"] = "Every rule he learned in twenty-nine levels is turned round once, a
 
 
 # ---- 030·2 ------------------------------------------------------------------------------------------------------------------------
+CHASE = 254.0      # he runs 244
+
+
+def later_saw(name, wait):
+    """The saws after the first two. Whoever runs never sees them; without them he could jump back over the first two at the start and then walk the whole part
+    in peace. They come again and again until he has reached the wall, and are gone then."""
+    return saw(name, v(0, F), 44, behind_terrain=True, start_hidden=True, fire_with=Path("../Chaser"), vanish_with=Path("../Wall"), vanish_signal=Sn("triggered"),
+               again_rect=r(48, 300, 1650, 276), steps=[{"wait": wait, "roll": 1, "speed": CHASE, "until_x": 2124.0, "fall": False}, {"radius": 0.0, "time": 0.12}])
+
+
 S2 = {
     "spawn": v(168, F), "kill_y": KILL_Y, "props": dict(ref_props(F), room_width=W1),
     "solids": [r(0, 0, 48, 720), r(2544, 0, 48, 720), r(48, F, 512, 144), r(640, F, 480, 144), r(1216, F, 1184, 144), r(2472, F, 72, 144),
                r(1296, 0, 216, 492)],
     "nodes": [
         saw("Chaser", v(0, F), 44, behind_terrain=True, start_hidden=True, trigger_rect=r(196, 440, 20, 136), steps=[
-            {"roll": 1, "speed": 250.0, "until_x": 2124.0, "fall": False}, {"radius": 0.0, "time": 0.12}]),
+            {"roll": 1, "speed": CHASE, "until_x": 2124.0, "fall": False}, {"radius": 0.0, "time": 0.12}]),
+        saw("Second", v(0, F), 44, behind_terrain=True, start_hidden=True, fire_with=Path("../Chaser"), steps=[
+            {"wait": 1.0, "roll": 1, "speed": CHASE, "until_x": 2124.0, "fall": False}, {"radius": 0.0, "time": 0.12}]),
+        *[later_saw("Later%d" % k, 1.0 + 1.4 * k) for k in range(1, 6)],
         pop("First", 432, 2, r(330, 440, 20, 136), up_time=-1.0),
         block("StepUp", r(960, F, 48, 144), start_hidden=True, trigger_rect=r(850, 440, 20, 136), steps=[{"to": v(0, -48), "speed": 700.0}]),
         spikes_down("Low", 1296, 492.0, 9),
@@ -169,13 +182,15 @@ S2 = {
         pop("Twin1", 1824, 2, r(1730, 440, 20, 136), up_time=-1.0),
         pop("Twin2", 1960, 2, None, fire_with=Path("../Twin1"), chain_delay=0.45, up_time=-1.0),
         block("Wall", r(2160, F, 48, 144), start_hidden=True, trigger_rect=r(2040, 440, 20, 136), steps=[
-            {"to": v(0, -143), "speed": 900.0}, {"wait": 1.5, "to": v(0, 0), "speed": 500.0, "hide": True}]),
+            {"to": v(0, -143), "speed": 900.0}, {"wait": 2.3, "to": v(0, 0), "speed": 500.0, "hide": True}]),
+        pop("After", 2264, 2, r(2215, 440, 20, 136), up_time=-1.0),
         trap("Lid", "fake_floor", {"tile_rect": r(2400, F, 72, 144), "reveal_after_first": False}),
         trap("Door", "moving_exit", {"anchors": [v(2508, F), v(3300, F)], "triggers": [r(2408, 380, 60, 150)], "hop_time": 1.2, "arc_height": 130.0, "runs_away": True}),
     ],
 }
 SOL2 = jump(415, "r") + jump(550, "r") + jump(905, "r") + jump(1108, "r") + jump(1620, "r") + jump(1808, "r") + jump(1934, "r") \
-    + ["to 2120", "dir 0", "wait 10", "jump 2", "dir l", "grounded", "dir 0", "wait 45"] + jump(2388, "r") + ["dir r"]
+    + ["to 2120", "dir 0", "wait 6", "jump 2", "dir l", "grounded", "dir 0", "wait 5", "jump 2", "dir l", "grounded", "dir 0", "wait 80"] \
+    + jump(1945, "r") + jump(2246, "r") + jump(2388, "r") + ["dir r"]
 S2["def"] = {"difficulty": 7, "naive_dies": True, "mechanic": "saw_blade", "solution": SOL2, "par": 16.0, "deaths": (10, 30), "goal": "Something is behind him the whole way, and there is no time to look at what is in front.", "tags": ["chase", "fake", "memory", "timing"]}
 S2["name"] = "No Time to Look"
 S2["map"] = [
@@ -185,7 +200,10 @@ S2["map"] = [
     ("A4", "a door in the middle of the run that is none", ["Door1", "Door1Teeth"], "ADDED"),
     ("A5", "two rows of teeth with one place to land between them", ["Twin1", "Twin2"], "ADDED"),
     ("A6", "a wall shuts the way: he has to turn round and jump over the saw", ["Wall"], "ADDED"),
-    ("A7", "once nothing is behind him any more, the last piece of floor is not there", ["Lid", "Door"], "ADDED"),
+    ("A7", "a second saw a second behind the first: whoever rests after the jump is caught, he has to jump again at once", ["Second"], "ADDED"),
+    ("A8", "the wall behind him sends more saws until he has reached the end: jumping back over the first two at the start does not end the chase",
+     ["Later%d" % k for k in range(1, 6)], "ADDED"),
+    ("A9", "the wall is gone and nothing is behind him any more: teeth come up where he runs on, and right after them the last piece of floor is not there", ["After", "Lid", "Door"], "ADDED"),
 ]
 S2["wrong"] = [
     ("stop and look", ["to 400", "dir 0", "wait 150"], ["Chaser"]),
@@ -195,6 +213,9 @@ S2["wrong"] = [
     ("run into the door", SOL2[:16] + ["dir r", "wait 200"], ["Door1"]),
     ("run on after the first of the two rows", SOL2[:24] + ["dir r", "wait 60"], ["Twin2"]),
     ("wait at the wall", SOL2[:28] + ["to 2120", "dir 0", "wait 120"], ["Chaser", "Wall"]),
+    ("jump back over the saws at the start", ["to 280", "dir 0", "wait 20", "jump 2", "dir l", "grounded", "dir 0", "jump 2", "dir l", "grounded", "dir 0", "wait 200"], ["Later1"]),
+    ("rest after the jump over the saw", SOL2[:SOL2.index("wait 5")] + ["wait 90"], ["Second"]),
+    ("run on when the wall is gone", SOL2[:SOL2.index("to 2246")] + ["dir r", "wait 200"], ["After"]),
     ("run to the door", SOL2[:SOL2.index("to 2388")] + ["dir r", "wait 200"], ["Lid"]),
 ]
 S2["why"] = "The lies are those of the stage before, but now there is no time to test them."
@@ -389,7 +410,7 @@ STAGE5 = {
 # ---- the one stage ----------------------------------------------------------------------------------------------------------------
 PARTS = [S1, S2, S3, S4, STAGE5]
 ABS = {"block_rect", "trigger_rect", "platform_rect", "tile_rect", "spikes_pos", "door_pos", "feet", "anchors", "triggers", "origins", "center", "patrol_a", "patrol_b",
-       "start", "position"}
+       "start", "position", "again_rect"}
 REL = {"dir", "size", "blast", "move_offset", "to"}
 
 

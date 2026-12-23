@@ -211,7 +211,7 @@ start_hidden = true
 trigger_rect = Rect2(2788, 440, 20, 136)
 steps = Array[Dictionary]([{
 "roll": 1,
-"speed": 250,
+"speed": 254,
 "until_x": 4716,
 "fall": false
 }, {
@@ -219,6 +219,135 @@ steps = Array[Dictionary]([{
 "time": 0.12
 }])
 trap_id = &"l030_s01_chaser_2"
+
+[node name="Second_2" type="Node2D" parent="."]
+script = ExtResource("12")
+center = Vector2(2592, 576)
+radius = 44
+behind_terrain = true
+start_hidden = true
+fire_with = NodePath("../Chaser_2")
+steps = Array[Dictionary]([{
+"wait": 1,
+"roll": 1,
+"speed": 254,
+"until_x": 4716,
+"fall": false
+}, {
+"radius": 0,
+"time": 0.12
+}])
+trap_id = &"l030_s01_second_2"
+
+[node name="Later1_2" type="Node2D" parent="."]
+script = ExtResource("12")
+center = Vector2(2592, 576)
+radius = 44
+behind_terrain = true
+start_hidden = true
+fire_with = NodePath("../Chaser_2")
+vanish_with = NodePath("../Wall_2")
+vanish_signal = &"triggered"
+again_rect = Rect2(2640, 300, 1650, 276)
+steps = Array[Dictionary]([{
+"wait": 2.4,
+"roll": 1,
+"speed": 254,
+"until_x": 4716,
+"fall": false
+}, {
+"radius": 0,
+"time": 0.12
+}])
+trap_id = &"l030_s01_later1_2"
+
+[node name="Later2_2" type="Node2D" parent="."]
+script = ExtResource("12")
+center = Vector2(2592, 576)
+radius = 44
+behind_terrain = true
+start_hidden = true
+fire_with = NodePath("../Chaser_2")
+vanish_with = NodePath("../Wall_2")
+vanish_signal = &"triggered"
+again_rect = Rect2(2640, 300, 1650, 276)
+steps = Array[Dictionary]([{
+"wait": 3.8,
+"roll": 1,
+"speed": 254,
+"until_x": 4716,
+"fall": false
+}, {
+"radius": 0,
+"time": 0.12
+}])
+trap_id = &"l030_s01_later2_2"
+
+[node name="Later3_2" type="Node2D" parent="."]
+script = ExtResource("12")
+center = Vector2(2592, 576)
+radius = 44
+behind_terrain = true
+start_hidden = true
+fire_with = NodePath("../Chaser_2")
+vanish_with = NodePath("../Wall_2")
+vanish_signal = &"triggered"
+again_rect = Rect2(2640, 300, 1650, 276)
+steps = Array[Dictionary]([{
+"wait": 5.2,
+"roll": 1,
+"speed": 254,
+"until_x": 4716,
+"fall": false
+}, {
+"radius": 0,
+"time": 0.12
+}])
+trap_id = &"l030_s01_later3_2"
+
+[node name="Later4_2" type="Node2D" parent="."]
+script = ExtResource("12")
+center = Vector2(2592, 576)
+radius = 44
+behind_terrain = true
+start_hidden = true
+fire_with = NodePath("../Chaser_2")
+vanish_with = NodePath("../Wall_2")
+vanish_signal = &"triggered"
+again_rect = Rect2(2640, 300, 1650, 276)
+steps = Array[Dictionary]([{
+"wait": 6.6,
+"roll": 1,
+"speed": 254,
+"until_x": 4716,
+"fall": false
+}, {
+"radius": 0,
+"time": 0.12
+}])
+trap_id = &"l030_s01_later4_2"
+
+[node name="Later5_2" type="Node2D" parent="."]
+script = ExtResource("12")
+center = Vector2(2592, 576)
+radius = 44
+behind_terrain = true
+start_hidden = true
+fire_with = NodePath("../Chaser_2")
+vanish_with = NodePath("../Wall_2")
+vanish_signal = &"triggered"
+again_rect = Rect2(2640, 300, 1650, 276)
+steps = Array[Dictionary]([{
+"wait": 8,
+"roll": 1,
+"speed": 254,
+"until_x": 4716,
+"fall": false
+}, {
+"radius": 0,
+"time": 0.12
+}])
+trap_id = &"l030_s01_later5_2"
 
 [node name="First_2" type="Node2D" parent="."]
 script = ExtResource("6")
@@ -304,12 +433,21 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, -143),
 "speed": 900
 }, {
-"wait": 1.5,
+"wait": 2.3,
 "to": Vector2(0, 0),
 "speed": 500,
 "hide": true
 }])
 trap_id = &"l030_s01_wall_2"
+
+[node name="After_2" type="Node2D" parent="."]
+script = ExtResource("6")
+spikes_pos = Vector2(4856, 564)
+count = 2
+pop_time = 0.06
+up_time = -1
+trigger_rect = Rect2(4807, 440, 20, 136)
+trap_id = &"l030_s01_after_2"
 
 [node name="Lid_2" type="Node2D" parent="."]
 script = ExtResource("5")

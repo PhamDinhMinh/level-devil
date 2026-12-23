@@ -2,8 +2,10 @@
 
 ## State 2026-12-23 (read this first)
 
-- **Level 030: G14 approved for now by the owner. Next: make part 2 (the saw chase) harder; the owner found it too easy.** No change is made yet; ideas in the
-  [report](BATCH_06_DESIGN_GATE_REPORT.md) §7.3. Spec: `S2` / `SOL2` in `tools/levels/batch06/l030.py`. After it: the checks, the owner's hand play, the phone bot run, the cards.
+- **Level 030: G14 approved for now by the owner. Next: make part 2 (the saw chase) harder; the owner found it too easy.** **Done the same day at the office**
+  ([report](BATCH_06_DESIGN_GATE_REPORT.md) §7.4): the chase cannot be switched off any more, a second saw at the wall, teeth after it. Full regression 648 pass, 0 fail, 1 skip.
+  **Left: install on the OPPO, the owner's hand play of part 2, the phone bot run, then the cards.** The QA app on the phone carries the home Mac's debug key: an install
+  from the office Mac needs the owner's word (remove the app, put its saves back) or the home Mac's `debug.keystore`.
 - Level 030 is not on `main`. For work at the office: branch `feat/world-02-batch-06`. `export_presets.cfg` (git-ignored) and this Mac's `debug.keystore` are needed there
   to build and install the QA app; carry them over by hand, never commit them.
 

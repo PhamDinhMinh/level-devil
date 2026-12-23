@@ -10,7 +10,7 @@ Rules live in one place and are linked, not repeated: [CLAUDE.md](../CLAUDE.md) 
 [templates/GATE_CHECKLISTS.md](templates/GATE_CHECKLISTS.md).
 
 **Scope now: Level 026, 027 and 028 (G14 approved 2026-12-22) and Level 029 (5 / 5 stages, G14 approved for now 2026-12-22).**
-Level 030 is a third draft (one long stage in five parts, our own design; G14 approved for now 2026-12-23, part 2 is to be made harder).
+Level 030 is a third draft (one long stage in five parts, our own design; G14 approved for now 2026-12-23, part 2 made harder the same day, not played yet).
 
 **Depends on Batch 05** (`feat/world-02-batch-05`): its engine parts, the World 02 set-up and the QA tools. Merge order: Batch 04, 05, 06.
 
@@ -59,7 +59,7 @@ Captures stay on the home Mac (`~/qaplay-runs/`), never in git or a cloud drive.
 | 029·3 | It Comes Back | D6 | 10.0 | 6–20 | 9.52 | – | 5 | 2 | 8 |
 | 029·4 | Five Floors | D6 | 20.0 | 6–18 | 15.27 | 16 | 8 | 2 | 10 |
 | 029·5 | The Wall Turns | D6 | 20.0 | 8–26 | 14.70 | 12 | 7 | 2 | 11 |
-| 030·1 | The Way Back | D7 | 130.0 | 50–180 | 106.35 | 6 | 0 | 43 | 40 |
+| 030·1 | The Way Back | D7 | 130.0 | 50–180 | 107.85 | 6 | 0 | 45 | 43 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
@@ -390,36 +390,38 @@ Why harder: Every rule he learned in twenty-nine levels is turned round once, an
 | A11 | part 2: a door in the middle of the run that is none | Door1_2, Door1Teeth_2 | ADDED |
 | A12 | part 2: two rows of teeth with one place to land between them | Twin1_2, Twin2_2 | ADDED |
 | A13 | part 2: a wall shuts the way: he has to turn round and jump over the saw | Wall_2 | ADDED |
-| A14 | part 2: once nothing is behind him any more, the last piece of floor is not there | Lid_2, Door_2 | ADDED |
-| A15 | part 2 ends with a door that has run away and a wall that opens; behind it a real flag, and the wall shuts | Gate_2, F3, Shut_3 | ADDED |
-| A16 | part 3: a ledge that goes as soon as he stands on it | Gone_3 | ADDED |
-| A17 | part 3: a ledge that is not there; under it something holds him, but not for long | Air_3, Net_3 | ADDED |
-| A18 | part 3: on the next ledge Left and Right change places, without a word | Swap_3 | ADDED |
-| A19 | part 3: bullets at the height of his head: safe while he stands, deadly when he jumps at the wrong moment | Cannon_3, Gun_3 | ADDED |
-| A20 | part 3: the last ledge moves away under his jump | Dodger_3 | ADDED |
-| A21 | part 3: a flag that keeps nothing: it gives him his hands back, in the middle of a run | Flag_3, Back_3 | ADDED |
-| A22 | part 3: the door jumps back to the edge of the hole, his hands change again, and teeth come up between them | Door_3, Again_3, Late_3 | ADDED |
-| A23 | part 3 ends with a door that has run away and a wall that opens; behind it a real flag, and the wall shuts | Gate_3, F4, Shut_4 | ADDED |
-| A24 | part 4: he flies from the first step; every opening has teeth on both lips | Jet_4 | ADDED |
-| A25 | part 4: the first opening drops when he comes near, the second one rises, the third one only looks as if it would | G1Up_4, G1Low_4, G1UpTeeth_4, G1LowTeeth_4, G2Up_4, G2Low_4, G2UpTeeth_4, G2LowTeeth_4, G3Up_4, G3Low_4, G3UpTeeth_4, G3LowTeeth_4 | ADDED |
-| A26 | part 4: a flag that keeps nothing and takes the smoke away; teeth right behind it | Flag_4, Out_4, Island_4 | ADDED |
-| A27 | part 4: the smoke comes back over the next hole; the opening there closes to a slit | On_4, G4Up_4, G4Low_4, G4UpTeeth_4, G4LowTeeth_4 | ADDED |
-| A28 | part 4: a saw goes up and down behind the slit | Saw_4 | ADDED |
-| A29 | part 4: the door sinks and comes up on the other side of all that, as he has learned by now; whoever flies back to it is bitten: this time the way out is the wall, which opens a moment later | Door_4, DoorTeeth_4 | ADDED |
-| A30 | part 4 ends with a door that has run away and a wall that opens; behind it a real flag, and the wall shuts | Gate_4, F5, Shut_5 | ADDED |
-| A31 | part 5: one room of almost three screens, seen by a camera that goes with him; a flag where he turns round is the only place that is kept | @stage.room_width, Calm_5, Turn_5 | ADDED |
-| A32 | part 5: first room: four fields of teeth change places with a clock | Clock_5, TeethA_5, TeethB_5, TeethC_5, TeethD_5 | ADDED |
-| A33 | part 5: second room: a cannon shoots along the floor; on the way there he meets the bullets and jumps them at a run | Cannon_5, Gun_5 | ADDED |
-| A34 | part 5: third room: small spikes run at him, the last two faster than the others | Marchers_5, March1_5, March2_5, March3_5 | ADDED |
-| A35 | part 5: he is almost at the door when it leaps over his head, back to where he started | Door_5 | ADDED |
-| A36 | part 5: the floor of the third room falls away and he has a jet pack until he is across | Floor_5, JetOn_5, JetOff_5 | ADDED |
-| A37 | part 5: two saws cross his way up and down, and the pillar between them drops when he wants to pass under it | SawLow_5, SawHigh_5, Column_5, ColumnTeeth_5 | ADDED |
-| A38 | part 5: the cannon has risen: where he had to jump the bullets he now has to stand, and a piece of the floor is gone | Base2_5, GunBack_5, Quiet_5, Bridge_5 | ADDED |
-| A39 | part 5: the clock is a quarter faster on the way back | Clock_5 | ADDED |
-| A40 | part 5: the harmless step he crossed first of all grows teeth under him | StepTeeth_5 | ADDED |
-| A41 | part 5: a door in the second room that is none, in his way both times | Door1_5, Door1Teeth_5 | ADDED |
-| A42 | part 5: at the last moment the real door leaps over him once more; the step sinks, one tooth comes up where he would run | Step_5, Last_5 | ADDED |
-| A43 | every part starts with the ordinary controls | Base | ADDED |
+| A14 | part 2: a second saw a second behind the first: whoever rests after the jump is caught, he has to jump again at once | Second_2 | ADDED |
+| A15 | part 2: the wall behind him sends more saws until he has reached the end: jumping back over the first two at the start does not end the chase | Later1_2, Later2_2, Later3_2, Later4_2, Later5_2 | ADDED |
+| A16 | part 2: the wall is gone and nothing is behind him any more: teeth come up where he runs on, and right after them the last piece of floor is not there | After_2, Lid_2, Door_2 | ADDED |
+| A17 | part 2 ends with a door that has run away and a wall that opens; behind it a real flag, and the wall shuts | Gate_2, F3, Shut_3 | ADDED |
+| A18 | part 3: a ledge that goes as soon as he stands on it | Gone_3 | ADDED |
+| A19 | part 3: a ledge that is not there; under it something holds him, but not for long | Air_3, Net_3 | ADDED |
+| A20 | part 3: on the next ledge Left and Right change places, without a word | Swap_3 | ADDED |
+| A21 | part 3: bullets at the height of his head: safe while he stands, deadly when he jumps at the wrong moment | Cannon_3, Gun_3 | ADDED |
+| A22 | part 3: the last ledge moves away under his jump | Dodger_3 | ADDED |
+| A23 | part 3: a flag that keeps nothing: it gives him his hands back, in the middle of a run | Flag_3, Back_3 | ADDED |
+| A24 | part 3: the door jumps back to the edge of the hole, his hands change again, and teeth come up between them | Door_3, Again_3, Late_3 | ADDED |
+| A25 | part 3 ends with a door that has run away and a wall that opens; behind it a real flag, and the wall shuts | Gate_3, F4, Shut_4 | ADDED |
+| A26 | part 4: he flies from the first step; every opening has teeth on both lips | Jet_4 | ADDED |
+| A27 | part 4: the first opening drops when he comes near, the second one rises, the third one only looks as if it would | G1Up_4, G1Low_4, G1UpTeeth_4, G1LowTeeth_4, G2Up_4, G2Low_4, G2UpTeeth_4, G2LowTeeth_4, G3Up_4, G3Low_4, G3UpTeeth_4, G3LowTeeth_4 | ADDED |
+| A28 | part 4: a flag that keeps nothing and takes the smoke away; teeth right behind it | Flag_4, Out_4, Island_4 | ADDED |
+| A29 | part 4: the smoke comes back over the next hole; the opening there closes to a slit | On_4, G4Up_4, G4Low_4, G4UpTeeth_4, G4LowTeeth_4 | ADDED |
+| A30 | part 4: a saw goes up and down behind the slit | Saw_4 | ADDED |
+| A31 | part 4: the door sinks and comes up on the other side of all that, as he has learned by now; whoever flies back to it is bitten: this time the way out is the wall, which opens a moment later | Door_4, DoorTeeth_4 | ADDED |
+| A32 | part 4 ends with a door that has run away and a wall that opens; behind it a real flag, and the wall shuts | Gate_4, F5, Shut_5 | ADDED |
+| A33 | part 5: one room of almost three screens, seen by a camera that goes with him; a flag where he turns round is the only place that is kept | @stage.room_width, Calm_5, Turn_5 | ADDED |
+| A34 | part 5: first room: four fields of teeth change places with a clock | Clock_5, TeethA_5, TeethB_5, TeethC_5, TeethD_5 | ADDED |
+| A35 | part 5: second room: a cannon shoots along the floor; on the way there he meets the bullets and jumps them at a run | Cannon_5, Gun_5 | ADDED |
+| A36 | part 5: third room: small spikes run at him, the last two faster than the others | Marchers_5, March1_5, March2_5, March3_5 | ADDED |
+| A37 | part 5: he is almost at the door when it leaps over his head, back to where he started | Door_5 | ADDED |
+| A38 | part 5: the floor of the third room falls away and he has a jet pack until he is across | Floor_5, JetOn_5, JetOff_5 | ADDED |
+| A39 | part 5: two saws cross his way up and down, and the pillar between them drops when he wants to pass under it | SawLow_5, SawHigh_5, Column_5, ColumnTeeth_5 | ADDED |
+| A40 | part 5: the cannon has risen: where he had to jump the bullets he now has to stand, and a piece of the floor is gone | Base2_5, GunBack_5, Quiet_5, Bridge_5 | ADDED |
+| A41 | part 5: the clock is a quarter faster on the way back | Clock_5 | ADDED |
+| A42 | part 5: the harmless step he crossed first of all grows teeth under him | StepTeeth_5 | ADDED |
+| A43 | part 5: a door in the second room that is none, in his way both times | Door1_5, Door1Teeth_5 | ADDED |
+| A44 | part 5: at the last moment the real door leaps over him once more; the step sinks, one tooth comes up where he would run | Step_5, Last_5 | ADDED |
+| A45 | every part starts with the ordinary controls | Base | ADDED |
 <!-- generated:end mapping -->
 
 ## Solutions and wrong routes
@@ -713,7 +715,7 @@ Solution: `dir r · to 1118 · jump 2 · wait 20 · dir 0 · wait 30 · grounded
 
 #### 030·1 · The Way Back
 
-Solution: `dir r · to 400 · jump 2 · dir r · grounded · to 690 · to 885 · jump 2 · dir r · grounded · to 1118 · jump 2 · dir r · grounded · to 1352 · jump 2 · dir r · grounded · to 1616 · jump 2 · dir r · grounded · to 1925 · dir l · wait 24 · dir 0 · wait 30 · to 1862 · jump 2 · dir r · grounded · to 2350 · dir 0 · wait 20 · to 2222 · jump 2 · dir l · grounded · to 2040 · dir 0 · wait 60 · to 2025 · jump 2 · dir l · grounded · dir 0 · wait 20 · to 2095 · to 2100 · jump 2 · dir r · grounded · dir r · flag F2 · dir 0 · wait 8 · to 3007 · jump 2 · dir r · grounded · to 3142 · jump 2 · dir r · grounded · to 3497 · jump 2 · dir r · grounded · to 3700 · jump 2 · dir r · grounded · to 4212 · jump 2 · dir r · grounded · to 4400 · jump 2 · dir r · grounded · to 4526 · jump 2 · dir r · grounded · to 4712 · dir 0 · wait 10 · jump 2 · dir l · grounded · dir 0 · wait 45 · to 4980 · jump 2 · dir r · grounded · dir r · flag F3 · dir 0 · wait 8 · to 5654 · jump 2 · dir r · grounded · to 5830 · jump 2 · dir r · grounded · to 5999 · jump 2 · dir r · grounded · to 6184 · jump 2 · dir r · grounded · to 6274 · dir 0 · wait 42 · to 6342 · jump 2 · dir r · grounded · dir 0 · wait 48 · to 6518 · jump 2 · dir r · grounded · dir 0 · wait 18 · to 6700 · jump 2 · dir r · grounded · dir 0 · wait 12 · to 6884 · jump 2 · dir r · grounded · dir 0 · to 7314 · dir 0 · wait 66 · to 7340 · jump 2 · dir r · grounded · to 7484 · dir 0 · to 7546 · dir 0 · wait 60 · to 7492 · jump 2 · dir l · grounded · to 7304 · dir 0 · wait 18 · to 7240 · jump 2 · dir l · grounded · to 7114 · dir 0 · wait 30 · to 7146 · jump 2 · dir r · grounded · dir 0 · wait 20 · to 7340 · jump 2 · dir r · grounded · dir r · flag F4 · dir 0 · wait 8 · to 8076 · fly 8196 330 · fly 8336 480 · fly 8476 480 · fly 8636 300 · fly 8776 350 · fly 8936 350 · fly 9076 420 · dir r · grounded · to 9234 · jump 2 · dir r · grounded · to 9350 · jump 2 · dir r · grounded · to 9511 · dir 0 · wait 200 · to 9566 · fly 9726 390 · fly 9906 390 · fly 10106 420 · dir r · grounded · to 10186 · dir 0 · wait 70 · dir r · flag F5 · dir 0 · wait 8 · to 10573 · jump 2 · dir r · grounded · to 10718 · dir 0 · tick 1 · to 10848 · dir 0 · wait 28 · jump 2 · dir r · grounded · to 10992 · dir 0 · wait 28 · jump 2 · dir r · grounded · to 11136 · dir 0 · wait 45 · jump 2 · dir r · grounded · to 11434 · jump 2 · dir r · grounded · to 11728 · jump 2 · dir r · grounded · to 11960 · jump 2 · dir r · grounded · to 12195 · jump 2 · dir r · grounded · to 12440 · jump 2 · dir r · grounded · to 12938 · jump 2 · dir r · grounded · to 13073 · jump 2 · dir r · grounded · to 13198 · jump 2 · dir r · grounded · to 13558 · dir 0 · flag Turn_5 · wait 60 · fly 13428 420 · fly 13268 560 · fly 13068 630 · fly 12598 500 · dir l · grounded · jump 2 · dir l · grounded · to 12268 · dir 0 · to 12058 · dir 0 · wait 25 · to 12030 · jump 2 · dir l · grounded · dir 0 · to 11888 · dir 0 · wait 55 · to 11830 · jump 2 · dir l · grounded · dir 0 · to 11578 · dir 0 · wait 50 · to 11554 · jump 2 · dir l · grounded · to 11358 · dir 0 · tick +19 · wait 40 · jump 2 · dir l · grounded · to 11214 · dir 0 · wait 16 · jump 2 · dir l · grounded · to 11070 · dir 0 · wait 20 · jump 2 · dir l · grounded · to 10926 · dir 0 · wait 20 · jump 2 · dir l · grounded · to 10688 · jump 2 · dir l · grounded · to 10538 · dir 0 · wait 60 · to 10626 · jump 2 · dir r · grounded · dir r · clear 200`
+Solution: `dir r · to 400 · jump 2 · dir r · grounded · to 690 · to 885 · jump 2 · dir r · grounded · to 1118 · jump 2 · dir r · grounded · to 1352 · jump 2 · dir r · grounded · to 1616 · jump 2 · dir r · grounded · to 1925 · dir l · wait 24 · dir 0 · wait 30 · to 1862 · jump 2 · dir r · grounded · to 2350 · dir 0 · wait 20 · to 2222 · jump 2 · dir l · grounded · to 2040 · dir 0 · wait 60 · to 2025 · jump 2 · dir l · grounded · dir 0 · wait 20 · to 2095 · to 2100 · jump 2 · dir r · grounded · dir r · flag F2 · dir 0 · wait 8 · to 3007 · jump 2 · dir r · grounded · to 3142 · jump 2 · dir r · grounded · to 3497 · jump 2 · dir r · grounded · to 3700 · jump 2 · dir r · grounded · to 4212 · jump 2 · dir r · grounded · to 4400 · jump 2 · dir r · grounded · to 4526 · jump 2 · dir r · grounded · to 4712 · dir 0 · wait 6 · jump 2 · dir l · grounded · dir 0 · wait 5 · jump 2 · dir l · grounded · dir 0 · wait 80 · to 4537 · jump 2 · dir r · grounded · to 4838 · jump 2 · dir r · grounded · to 4980 · jump 2 · dir r · grounded · dir r · flag F3 · dir 0 · wait 8 · to 5654 · jump 2 · dir r · grounded · to 5830 · jump 2 · dir r · grounded · to 5999 · jump 2 · dir r · grounded · to 6184 · jump 2 · dir r · grounded · to 6274 · dir 0 · wait 42 · to 6342 · jump 2 · dir r · grounded · dir 0 · wait 48 · to 6518 · jump 2 · dir r · grounded · dir 0 · wait 18 · to 6700 · jump 2 · dir r · grounded · dir 0 · wait 12 · to 6884 · jump 2 · dir r · grounded · dir 0 · to 7314 · dir 0 · wait 66 · to 7340 · jump 2 · dir r · grounded · to 7484 · dir 0 · to 7546 · dir 0 · wait 60 · to 7492 · jump 2 · dir l · grounded · to 7304 · dir 0 · wait 18 · to 7240 · jump 2 · dir l · grounded · to 7114 · dir 0 · wait 30 · to 7146 · jump 2 · dir r · grounded · dir 0 · wait 20 · to 7340 · jump 2 · dir r · grounded · dir r · flag F4 · dir 0 · wait 8 · to 8076 · fly 8196 330 · fly 8336 480 · fly 8476 480 · fly 8636 300 · fly 8776 350 · fly 8936 350 · fly 9076 420 · dir r · grounded · to 9234 · jump 2 · dir r · grounded · to 9350 · jump 2 · dir r · grounded · to 9511 · dir 0 · wait 200 · to 9566 · fly 9726 390 · fly 9906 390 · fly 10106 420 · dir r · grounded · to 10186 · dir 0 · wait 70 · dir r · flag F5 · dir 0 · wait 8 · to 10573 · jump 2 · dir r · grounded · to 10718 · dir 0 · tick 1 · to 10848 · dir 0 · wait 28 · jump 2 · dir r · grounded · to 10992 · dir 0 · wait 28 · jump 2 · dir r · grounded · to 11136 · dir 0 · wait 45 · jump 2 · dir r · grounded · to 11434 · jump 2 · dir r · grounded · to 11728 · jump 2 · dir r · grounded · to 11960 · jump 2 · dir r · grounded · to 12195 · jump 2 · dir r · grounded · to 12440 · jump 2 · dir r · grounded · to 12938 · jump 2 · dir r · grounded · to 13073 · jump 2 · dir r · grounded · to 13198 · jump 2 · dir r · grounded · to 13558 · dir 0 · flag Turn_5 · wait 60 · fly 13428 420 · fly 13268 560 · fly 13068 630 · fly 12598 500 · dir l · grounded · jump 2 · dir l · grounded · to 12268 · dir 0 · to 12058 · dir 0 · wait 25 · to 12030 · jump 2 · dir l · grounded · dir 0 · to 11888 · dir 0 · wait 55 · to 11830 · jump 2 · dir l · grounded · dir 0 · to 11578 · dir 0 · wait 50 · to 11554 · jump 2 · dir l · grounded · to 11358 · dir 0 · tick +19 · wait 40 · jump 2 · dir l · grounded · to 11214 · dir 0 · wait 16 · jump 2 · dir l · grounded · to 11070 · dir 0 · wait 20 · jump 2 · dir l · grounded · to 10926 · dir 0 · wait 20 · jump 2 · dir l · grounded · to 10688 · jump 2 · dir l · grounded · to 10538 · dir 0 · wait 60 · to 10626 · jump 2 · dir r · grounded · dir r · clear 200`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
@@ -733,6 +735,9 @@ Solution: `dir r · to 400 · jump 2 · dir r · grounded · to 690 · to 885 ·
 | part 2: run into the door | Door1_2 |
 | part 2: run on after the first of the two rows | Twin2_2 |
 | part 2: wait at the wall | Chaser_2, Wall_2 |
+| part 2: jump back over the saws at the start | Later1_2 |
+| part 2: rest after the jump over the saw | Second_2 |
+| part 2: run on when the wall is gone | After_2 |
 | part 2: run to the door | Lid_2 |
 | part 3: rest on the second ledge | Gone_3 |
 | part 3: rest where he was caught | Air_3, Net_3 |
@@ -762,9 +767,9 @@ Solution: `dir r · to 400 · jump 2 · dir r · grounded · to 690 · to 885 ·
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-22T22:23:26 · Godot 4.7.2-stable (official) · 649 tests · 22503 checks · 0 failed · 1 skipped · 135.5 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-23T13:24:28 · Godot 4.7.2-stable (official) · 649 tests · 22537 checks · 0 failed · 1 skipped · 218.7 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 5/5 stages cleared first try, 0 time stretch, avg FPS 58.5–59.8 (device_play_30.json)
+Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 
 Validator: 0 errors · 0 warnings · 7 info (report-only)
 
@@ -786,9 +791,27 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 
 | Stage | Probes | Pause: cleared / died / stuck | Run: died / blocked / cleared | Findings |
 |---|---|---|---|---|
-| 030·1 | 134 | 48 / 86 / 0 | 110 / 22 / 2 | – |
-
-Not probed yet: 026, 027, 028, 029
+| 026·1 | 16 | 13 / 3 / 0 | 16 / 0 / 0 | – |
+| 026·2 | 14 | 9 / 5 / 0 | 14 / 0 / 0 | – |
+| 026·3 | 11 | 2 / 9 / 0 | 10 / 1 / 0 | – |
+| 026·4 | 6 | 2 / 4 / 0 | 6 / 0 / 0 | – |
+| 026·5 | 14 | 12 / 2 / 0 | 14 / 0 / 0 | – |
+| 027·1 | 15 | 13 / 2 / 0 | 14 / 1 / 0 | – |
+| 027·2 | 19 | 14 / 5 / 0 | 19 / 0 / 0 | – |
+| 027·3 | 16 | 8 / 8 / 0 | 10 / 6 / 0 | – |
+| 027·4 | 21 | 10 / 11 / 0 | 19 / 2 / 0 | – |
+| 027·5 | 14 | 13 / 1 / 0 | 14 / 0 / 0 | – |
+| 028·1 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
+| 028·2 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
+| 028·3 | 1 | 1 / 0 / 0 | 0 / 1 / 0 | – |
+| 028·4 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
+| 028·5 | 1 | 1 / 0 / 0 | 1 / 0 / 0 | – |
+| 029·1 | 10 | 4 / 6 / 0 | 10 / 0 / 0 | – |
+| 029·2 | 11 | 4 / 1 / 6 | 5 / 6 / 0 | pause-stuck after step 15 'to 930', 17 'grounded', 19 'grounded', 21 'grounded', 23 'grounded', 25 'grounded' |
+| 029·3 | 4 | 1 / 3 / 0 | 4 / 0 / 0 | – |
+| 029·4 | 12 | 5 / 7 / 0 | 11 / 1 / 0 | – |
+| 029·5 | 15 | 1 / 14 / 0 | 15 / 0 / 0 | – |
+| 030·1 | 139 | 50 / 89 / 0 | 115 / 22 / 2 | – |
 <!-- generated:end feasibility -->
 
 ## Decisions (hand-written)
@@ -801,6 +824,7 @@ Not probed yet: 026, 027, 028, 029
   the last of them, made harder.
 - 2026-12-22: owner: join the five stages to one long stage, with a real flag at every join. The second draft is commit `6bff3ac`.
 - 2026-12-23: owner: Level 030 approved for now; part 2 is too easy and will be changed at the office (report §7.3).
+- 2026-12-23: part 2 made harder: saws keep coming, a second saw at the wall, teeth after it (report §7.4).
 - Design Gate report with the choices to review: [BATCH_06_DESIGN_GATE_REPORT.md](BATCH_06_DESIGN_GATE_REPORT.md).
 
 ## Handoff (hand-written)

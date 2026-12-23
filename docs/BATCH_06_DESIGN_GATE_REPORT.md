@@ -185,7 +185,8 @@ nothing, a step nobody can see. Spec: `tools/levels/batch06/l030.py`.
 |---|---|---|
 | 1 | one stage of three screens, 34 s | too easy, not surprising enough; more stages, more false traps |
 | 2 | five stages, 102 s together | "looks good"; join them to one long stage |
-| 3 (this one) | one stage of more than ten screens (13,824 pt), 106 s without a mistake | approved for now (2026-12-23); part 2 is too easy |
+| 3 | one stage of more than ten screens (13,824 pt), 106 s without a mistake | approved for now (2026-12-23); part 2 is too easy |
+| 3, part 2 harder (this one, 2026-12-23) | the same stage, 108 s; what changed: §7.4 | not played yet |
 
 Each part ends the same way: the door runs away, the wall behind it opens, a real flag stands right after the wall, and the wall shuts again. A death starts at the
 last real flag. The five marks at the top of the screen count the parts.
@@ -193,7 +194,7 @@ last real flag. The five marks at the top of the screen count the parts.
 | Part | Idea | What lies to him | How it ends |
 |---|---|---|---|
 | 1 The Opposite | every rule is turned round once | a hole he can walk over with a hole behind it he cannot see; teeth that do nothing, then the same teeth, real; a false flag, a false door | the door jumps back; when he has followed it, it leaps over him |
-| 2 No Time to Look | a saw is behind him all the way, a little faster than he runs | harmless teeth under a low ceiling; a false door; a wall that makes him jump back over the saw | the door leaves while he is in the air over the last false floor |
+| 2 No Time to Look | saws are behind him all the way, a little faster than he runs | harmless teeth under a low ceiling; a false door; a wall that makes him jump back over two saws, one second apart; teeth where he runs on afterwards | the door leaves while he is in the air over the last false floor |
 | 3 Wrong Way Round | Left and Right change places without a word | a ledge that is not there; bullets that only hit him when he jumps; a false flag gives him his hands back, the door takes them again | the door jumps back, then leaps over him |
 | 4 Smoke | he flies | openings that drop or rise when he comes near, one that does not; a false flag takes the smoke away | the door comes up behind him as in parts 1 and 3, but this time it bites: the way on is the wall, which opens a second later |
 | 5 There and Back | the first draft, harder; its own flag where he turns round | on the way back the cannon has risen, a false door, no floor | the real door leaps over him once more; this one is the exit |
@@ -205,16 +206,16 @@ last real flag. The five marks at the top of the screen count the parts.
 - **Restart** (the button and the pause menu) goes back to the very start of part 1, not to the last flag.
 - Tier, par (130 s) and expected deaths (50–180) are estimates, to be corrected after the hand play.
 
-### 7.2 Checks
+### 7.2 Checks (2026-12-23, with the change of §7.4)
 
 | Check | Result |
 |---|---|
 | Full regression | 648 pass, 0 fail, 1 skip |
-| Bot, headless | the whole way in one go, 0 deaths, 106.4 s |
-| Take-off windows | 46 take-offs, narrowest 6 frames (part 3, on the way out past the bullets), all others 7 or more; floor 6 |
-| Wrong routes | 40, each dies |
-| Dead ends, bypasses | 134 probes: none |
-| Phone | installed on the OPPO CPH1933 (QA app, saves unchanged); **the bot run on the phone is still to be done**: the phone was in use |
+| Bot, headless | the whole way in one go, 0 deaths, 107.9 s |
+| Take-off windows | 48 take-offs, narrowest 6 frames (part 3, on the way out past the bullets), all others 7 or more; floor 6 |
+| Wrong routes | 43, each dies |
+| Dead ends, bypasses | 139 probes: none |
+| Phone | the QA app on the OPPO CPH1933 still holds the stage without the change of §7.4; **install and bot run are still to be done** |
 
 Take-offs, wrong routes and probes are tried from the flag of their part, as a player would. The whole way is also played in one go.
 
@@ -223,9 +224,27 @@ cut-off lower end (now all of a moving block is drawn); the hills in the backgro
 
 ### 7.3 Still owed
 
-1. **G14 approved for now by the owner on 2026-12-23** ("tạm thời duyệt"). **One open remark: part 2 is too easy ("phần 2 quá dễ").** The owner wants to change it at
-   the office. Nothing is changed yet. Ideas, not tested: a second saw about 1 s behind the first, so that he has to jump twice at the wall; teeth that come out
-   between the wall and the last false floor, where he thinks he is safe. Both need a new solution for part 2, map rows, wrong routes and the full checks.
+1. **G14 approved for now by the owner on 2026-12-23** ("tạm thời duyệt"). **One open remark: part 2 is too easy ("phần 2 quá dễ").** Changed the same day, §7.4. Owed: the owner's hand play, and the bot run on the phone.
 2. The cards in Pencil: board 74 still shows the three cards of the first draft. They are redrawn once part 2 is changed and accepted.
 3. Before World 02 is released: the map, the level card and the Level Complete screen draw five marks for every level. For Level 030 they stand for its parts, and all
    five light up only when the level is cleared.
+
+### 7.4 Part 2 made harder (2026-12-23)
+
+Why it was too easy, measured in the third draft:
+
+- **The chase could be switched off.** The natural reaction to a saw coming out of the wall, turning round and jumping over it, worked at the very start. After it nothing
+  was behind him any more and he could rest before every trap (15 of 64 tried variants cleared the part that way).
+- The saw ran 250 pt/s, he runs 244: over the whole chase it came only about 55 pt closer.
+- At the wall one jump was enough, then he could rest. From the wall to the last false floor there were almost 200 pt with nothing in them.
+
+| Change | Pieces | What it does |
+|---|---|---|
+| more saws | `Later1` … `Later5` | the wall sends saws until he has reached the end of the run. Whoever keeps running sees only the first two. 192 variants of "jump back at the start, then walk": none clears any more |
+| a second saw at the wall | `Second` | one second behind the first: he has to jump again right after landing, into the gap between the two rows of teeth |
+| teeth after the wall | `After` | they come up where he runs on, right before the false floor: two jumps in a row |
+| speed | `Chaser` and the others | 254 pt/s instead of 250 |
+| the wall | `Wall` | stands 2.3 s instead of 1.5, until the second saw is gone |
+
+Take-offs of part 2: narrowest 7 frames. At the wall the first jump may come up to 10 frames after he stopped (12 is too late); the second one then has about 7 to 17 frames,
+more when the first was early. Three wrong routes are new: jump back at the start, rest after the first saw, run on when the wall is gone.

@@ -91,12 +91,25 @@
     "grounded",
     "to 4712",
     "dir 0",
-    "wait 10",
+    "wait 6",
     "jump 2",
     "dir l",
     "grounded",
     "dir 0",
-    "wait 45",
+    "wait 5",
+    "jump 2",
+    "dir l",
+    "grounded",
+    "dir 0",
+    "wait 80",
+    "to 4537",
+    "jump 2",
+    "dir r",
+    "grounded",
+    "to 4838",
+    "jump 2",
+    "dir r",
+    "grounded",
     "to 4980",
     "jump 2",
     "dir r",
@@ -765,6 +778,128 @@
      ]
     },
     {
+     "label": "part 2: jump back over the saws at the start",
+     "route": [
+      "from F2",
+      "to 2872",
+      "dir 0",
+      "wait 20",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "dir 0",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Later1_2"
+     ]
+    },
+    {
+     "label": "part 2: rest after the jump over the saw",
+     "route": [
+      "from F2",
+      "to 3007",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 3142",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 3497",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 3700",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 4212",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 4400",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 4526",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 4712",
+      "dir 0",
+      "wait 6",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "dir 0",
+      "wait 90"
+     ],
+     "fires": [
+      "Second_2"
+     ]
+    },
+    {
+     "label": "part 2: run on when the wall is gone",
+     "route": [
+      "from F2",
+      "to 3007",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 3142",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 3497",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 3700",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 4212",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 4400",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 4526",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 4712",
+      "dir 0",
+      "wait 6",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "dir 0",
+      "wait 5",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "dir 0",
+      "wait 80",
+      "to 4537",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "After_2"
+     ]
+    },
+    {
      "label": "part 2: run to the door",
      "route": [
       "from F2",
@@ -798,12 +933,25 @@
       "grounded",
       "to 4712",
       "dir 0",
-      "wait 10",
+      "wait 6",
       "jump 2",
       "dir l",
       "grounded",
       "dir 0",
-      "wait 45",
+      "wait 5",
+      "jump 2",
+      "dir l",
+      "grounded",
+      "dir 0",
+      "wait 80",
+      "to 4537",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "to 4838",
+      "jump 2",
+      "dir r",
+      "grounded",
       "dir r",
       "wait 200"
      ],
@@ -1716,15 +1864,36 @@
     },
     {
      "id": "A14",
-     "reference": "part 2: once nothing is behind him any more, the last piece of floor is not there",
+     "reference": "part 2: a second saw a second behind the first: whoever rests after the jump is caught, he has to jump again at once",
      "nodes": [
+      "Second_2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A15",
+     "reference": "part 2: the wall behind him sends more saws until he has reached the end: jumping back over the first two at the start does not end the chase",
+     "nodes": [
+      "Later1_2",
+      "Later2_2",
+      "Later3_2",
+      "Later4_2",
+      "Later5_2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A16",
+     "reference": "part 2: the wall is gone and nothing is behind him any more: teeth come up where he runs on, and right after them the last piece of floor is not there",
+     "nodes": [
+      "After_2",
       "Lid_2",
       "Door_2"
      ],
      "status": "ADDED"
     },
     {
-     "id": "A15",
+     "id": "A17",
      "reference": "part 2 ends with a door that has run away and a wall that opens; behind it a real flag, and the wall shuts",
      "nodes": [
       "Gate_2",
@@ -1734,7 +1903,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A16",
+     "id": "A18",
      "reference": "part 3: a ledge that goes as soon as he stands on it",
      "nodes": [
       "Gone_3"
@@ -1742,7 +1911,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A17",
+     "id": "A19",
      "reference": "part 3: a ledge that is not there; under it something holds him, but not for long",
      "nodes": [
       "Air_3",
@@ -1751,7 +1920,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A18",
+     "id": "A20",
      "reference": "part 3: on the next ledge Left and Right change places, without a word",
      "nodes": [
       "Swap_3"
@@ -1759,7 +1928,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A19",
+     "id": "A21",
      "reference": "part 3: bullets at the height of his head: safe while he stands, deadly when he jumps at the wrong moment",
      "nodes": [
       "Cannon_3",
@@ -1768,7 +1937,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A20",
+     "id": "A22",
      "reference": "part 3: the last ledge moves away under his jump",
      "nodes": [
       "Dodger_3"
@@ -1776,7 +1945,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A21",
+     "id": "A23",
      "reference": "part 3: a flag that keeps nothing: it gives him his hands back, in the middle of a run",
      "nodes": [
       "Flag_3",
@@ -1785,7 +1954,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A22",
+     "id": "A24",
      "reference": "part 3: the door jumps back to the edge of the hole, his hands change again, and teeth come up between them",
      "nodes": [
       "Door_3",
@@ -1795,7 +1964,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A23",
+     "id": "A25",
      "reference": "part 3 ends with a door that has run away and a wall that opens; behind it a real flag, and the wall shuts",
      "nodes": [
       "Gate_3",
@@ -1805,7 +1974,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A24",
+     "id": "A26",
      "reference": "part 4: he flies from the first step; every opening has teeth on both lips",
      "nodes": [
       "Jet_4"
@@ -1813,7 +1982,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A25",
+     "id": "A27",
      "reference": "part 4: the first opening drops when he comes near, the second one rises, the third one only looks as if it would",
      "nodes": [
       "G1Up_4",
@@ -1832,7 +2001,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A26",
+     "id": "A28",
      "reference": "part 4: a flag that keeps nothing and takes the smoke away; teeth right behind it",
      "nodes": [
       "Flag_4",
@@ -1842,7 +2011,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A27",
+     "id": "A29",
      "reference": "part 4: the smoke comes back over the next hole; the opening there closes to a slit",
      "nodes": [
       "On_4",
@@ -1854,7 +2023,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A28",
+     "id": "A30",
      "reference": "part 4: a saw goes up and down behind the slit",
      "nodes": [
       "Saw_4"
@@ -1862,7 +2031,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A29",
+     "id": "A31",
      "reference": "part 4: the door sinks and comes up on the other side of all that, as he has learned by now; whoever flies back to it is bitten: this time the way out is the wall, which opens a moment later",
      "nodes": [
       "Door_4",
@@ -1871,7 +2040,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A30",
+     "id": "A32",
      "reference": "part 4 ends with a door that has run away and a wall that opens; behind it a real flag, and the wall shuts",
      "nodes": [
       "Gate_4",
@@ -1881,7 +2050,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A31",
+     "id": "A33",
      "reference": "part 5: one room of almost three screens, seen by a camera that goes with him; a flag where he turns round is the only place that is kept",
      "nodes": [
       "@stage.room_width",
@@ -1891,7 +2060,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A32",
+     "id": "A34",
      "reference": "part 5: first room: four fields of teeth change places with a clock",
      "nodes": [
       "Clock_5",
@@ -1903,7 +2072,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A33",
+     "id": "A35",
      "reference": "part 5: second room: a cannon shoots along the floor; on the way there he meets the bullets and jumps them at a run",
      "nodes": [
       "Cannon_5",
@@ -1912,7 +2081,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A34",
+     "id": "A36",
      "reference": "part 5: third room: small spikes run at him, the last two faster than the others",
      "nodes": [
       "Marchers_5",
@@ -1923,7 +2092,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A35",
+     "id": "A37",
      "reference": "part 5: he is almost at the door when it leaps over his head, back to where he started",
      "nodes": [
       "Door_5"
@@ -1931,7 +2100,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A36",
+     "id": "A38",
      "reference": "part 5: the floor of the third room falls away and he has a jet pack until he is across",
      "nodes": [
       "Floor_5",
@@ -1941,7 +2110,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A37",
+     "id": "A39",
      "reference": "part 5: two saws cross his way up and down, and the pillar between them drops when he wants to pass under it",
      "nodes": [
       "SawLow_5",
@@ -1952,7 +2121,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A38",
+     "id": "A40",
      "reference": "part 5: the cannon has risen: where he had to jump the bullets he now has to stand, and a piece of the floor is gone",
      "nodes": [
       "Base2_5",
@@ -1963,7 +2132,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A39",
+     "id": "A41",
      "reference": "part 5: the clock is a quarter faster on the way back",
      "nodes": [
       "Clock_5"
@@ -1971,7 +2140,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A40",
+     "id": "A42",
      "reference": "part 5: the harmless step he crossed first of all grows teeth under him",
      "nodes": [
       "StepTeeth_5"
@@ -1979,7 +2148,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A41",
+     "id": "A43",
      "reference": "part 5: a door in the second room that is none, in his way both times",
      "nodes": [
       "Door1_5",
@@ -1988,7 +2157,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A42",
+     "id": "A44",
      "reference": "part 5: at the last moment the real door leaps over him once more; the step sinks, one tooth comes up where he would run",
      "nodes": [
       "Step_5",
@@ -1997,7 +2166,7 @@
      "status": "ADDED"
     },
     {
-     "id": "A43",
+     "id": "A45",
      "reference": "every part starts with the ordinary controls",
      "nodes": [
       "Base"
