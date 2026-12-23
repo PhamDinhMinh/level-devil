@@ -215,7 +215,7 @@ last real flag. The five marks at the top of the screen count the parts.
 | Take-off windows | 48 take-offs, narrowest 6 frames (part 3, on the way out past the bullets), all others 7 or more; floor 6 |
 | Wrong routes | 43, each dies |
 | Dead ends, bypasses | 139 probes: none |
-| Phone | the QA app on the OPPO CPH1933 still holds the stage without the change of §7.4; **install and bot run are still to be done** |
+| Phone | OPPO CPH1933, QA app with the change of §7.4 (2026-12-23): the whole way twice, 0 deaths, 59.4 and 59.3 fps; part 2 looked at on pictures |
 
 Take-offs, wrong routes and probes are tried from the flag of their part, as a player would. The whole way is also played in one go.
 
@@ -224,7 +224,7 @@ cut-off lower end (now all of a moving block is drawn); the hills in the backgro
 
 ### 7.3 Still owed
 
-1. **G14 approved for now by the owner on 2026-12-23** ("tạm thời duyệt"). **One open remark: part 2 is too easy ("phần 2 quá dễ").** Changed the same day, §7.4. Owed: the owner's hand play, and the bot run on the phone.
+1. **G14 approved for now by the owner on 2026-12-23** ("tạm thời duyệt"). **One open remark: part 2 is too easy ("phần 2 quá dễ").** Changed the same day, §7.4. Owed: the owner's hand play.
 2. The cards in Pencil: board 74 still shows the three cards of the first draft. They are redrawn once part 2 is changed and accepted.
 3. Before World 02 is released: the map, the level card and the Level Complete screen draw five marks for every level. For Level 030 they stand for its parts, and all
    five light up only when the level is cleared.
