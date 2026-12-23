@@ -39,6 +39,13 @@ A report is a `.md` file written directly in the local repository, never an Arti
 - QA data, QA hooks and autoplay stay out of the release export (`qa_app.py check-release APK`).
 - Workflow and commands: `docs/LEVEL_PRODUCTION_GUIDE.md` §11.
 
+## Switches (công tắc): one design for every level (owner; do not ask again)
+
+- Model: 014·3. **32 × 12 on a floor or ceiling, 12 × 32 on a wall**; `nub=True`, `solid=False`, `crush=False`, `nub_base` toward its terrain; pressed it sinks 6, half stays out.
+  A hidden one slides out of the terrain. Never take size or look from the reference game.
+- Before a new level is shown: compare its switches, out and pressed, with [button_standard.png](docs/screenshots/button_standard.png). Suite 35 checks every level from 022 on.
+- Other shared pieces likewise: cannons and bullets as in Level 023, teleport squares 40 × 40 (only 026·5 keeps 36 × 36).
+
 ## Current state (update at each checkpoint)
 
 - **On `main` (2026-12-22): Level 001–029.** 001–015 frozen. G14 approved for 016–028, 029 approved for now. World 02 stays unreleased (Coming Soon).

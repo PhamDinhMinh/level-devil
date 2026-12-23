@@ -269,6 +269,7 @@ func test_bump_run_scale_slows_only_after_the_bump_and_until_the_landing() -> vo
 ## a ceiling and a wall alike (owner, 2026-12-22: no two sizes in one level); a pressed one that stays keeps half of itself out.
 func test_buttons_have_the_size_of_the_earlier_levels() -> void:
 	var seen := 0
+	var named := RegEx.create_from_string("(?i)^(button|btn|switch)\\d*$")
 	for lv in range(22, WorldRegistry.total_levels() + 1):
 		var def := WorldRegistry.level_def(lv)
 		if def == null:
@@ -277,10 +278,14 @@ func test_buttons_have_the_size_of_the_earlier_levels() -> void:
 			var s: Stage = (load(def.stages[i].scene) as PackedScene).instantiate()
 			for n in s.get_children():
 				var b := n as MovingBlock
-				if b == null or not b.nub:
+				if b == null:
+					continue
+				var tag := "%03d·%d %s" % [lv, i + 1, b.name]
+				if not b.nub:      # a switch drawn as anything else would slip past the size check
+					check(named.search(b.name) == null, tag + " is a switch, so it has the shared switch look (nub)")
 					continue
 				seen += 1
-				var tag := "%03d·%d %s" % [lv, i + 1, b.name]
+				check(not b.solid and not b.crush and not b.stone, tag + " never blocks or crushes")
 				var wall := b.nub_base.x != 0.0
 				check(b.block_rect.size == (Vector2(12, 32) if wall else Vector2(32, 12)), tag + " is 32 along its terrain, 12 out", b.block_rect.size)
 				for st: Dictionary in b.steps + b.switch_steps:

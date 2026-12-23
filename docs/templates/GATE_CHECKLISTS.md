@@ -45,6 +45,7 @@ or a test result. A box without evidence is not ticked.
   - no memory marks;
   - no exit markers, timer cues or added tells;
   - no automatic button-icon swap.
+- [ ] Switches look like 014·3, out and pressed: 32 × 12, on a wall 12 × 32 ([picture](../screenshots/button_standard.png), rule in `CLAUDE.md`).
 - [ ] The Pencil boards are drawn:
   - our own layout on the 48 pt module, in the REF frame;
   - the official Nib components;
