@@ -10,7 +10,7 @@ Rules live in one place and are linked, not repeated: [CLAUDE.md](../CLAUDE.md) 
 [templates/GATE_CHECKLISTS.md](templates/GATE_CHECKLISTS.md).
 
 **Scope now: Level 026, 027 and 028 (G14 approved 2026-12-22) and Level 029 (5 / 5 stages, G14 approved for now 2026-12-22).**
-Level 030 is a third draft (one long stage in five parts, our own design; G14 approved for now 2026-12-23, part 2 made harder the same day, not played yet).
+Level 030 is a third draft (one long stage in five parts, our own design; G14 approved for now 2026-12-23, part 2 made harder the same day, accepted for now by the owner).
 
 **Depends on Batch 05** (`feat/world-02-batch-05`): its engine parts, the World 02 set-up and the QA tools. Merge order: Batch 04, 05, 06.
 

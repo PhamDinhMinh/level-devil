@@ -4,7 +4,7 @@
 
 - **Level 030: G14 approved for now by the owner. Next: make part 2 (the saw chase) harder; the owner found it too easy.** **Done the same day at the office**
   ([report](BATCH_06_DESIGN_GATE_REPORT.md) §7.4): the chase cannot be switched off any more, a second saw at the wall, teeth after it. Full regression 648 pass, 0 fail, 1 skip.
-  Installed on the OPPO the same day, bot run on the phone 2 / 2 with 0 deaths. **Left: the owner's hand play of part 2, then the cards.**
+  Installed on the OPPO the same day, bot run on the phone 2 / 2 with 0 deaths. **Part 2 accepted for now by the owner the same day. Left: the cards of board 74. Next: Level 031, 032, …**
 - **The QA app on the OPPO now carries the office Mac's debug key** (2026-12-23, with the owner's word: the old one was removed, its 6 files put back and compared; this is
   newer than the note of 2026-12-22 below). An install from the home Mac will fail the same way until both use one `debug.keystore`.
 - Level 030 is not on `main`. For work at the office: branch `feat/world-02-batch-06`. `export_presets.cfg` (git-ignored) and this Mac's `debug.keystore` are needed there

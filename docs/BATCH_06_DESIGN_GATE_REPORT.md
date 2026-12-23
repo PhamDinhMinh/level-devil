@@ -186,7 +186,7 @@ nothing, a step nobody can see. Spec: `tools/levels/batch06/l030.py`.
 | 1 | one stage of three screens, 34 s | too easy, not surprising enough; more stages, more false traps |
 | 2 | five stages, 102 s together | "looks good"; join them to one long stage |
 | 3 | one stage of more than ten screens (13,824 pt), 106 s without a mistake | approved for now (2026-12-23); part 2 is too easy |
-| 3, part 2 harder (this one, 2026-12-23) | the same stage, 108 s; what changed: §7.4 | not played yet |
+| 3, part 2 harder (this one, 2026-12-23) | the same stage, 108 s; what changed: §7.4 | accepted for now (2026-12-23) |
 
 Each part ends the same way: the door runs away, the wall behind it opens, a real flag stands right after the wall, and the wall shuts again. A death starts at the
 last real flag. The five marks at the top of the screen count the parts.
@@ -224,7 +224,7 @@ cut-off lower end (now all of a moving block is drawn); the hills in the backgro
 
 ### 7.3 Still owed
 
-1. **G14 approved for now by the owner on 2026-12-23** ("tạm thời duyệt"). **One open remark: part 2 is too easy ("phần 2 quá dễ").** Changed the same day, §7.4. Owed: the owner's hand play.
+1. **G14 approved for now by the owner on 2026-12-23** ("tạm thời duyệt"). **One open remark: part 2 is too easy ("phần 2 quá dễ").** Changed the same day, §7.4. **Accepted for now by the owner on 2026-12-23** ("tạm vậy rồi").
 2. The cards in Pencil: board 74 still shows the three cards of the first draft. They are redrawn once part 2 is changed and accepted.
 3. Before World 02 is released: the map, the level card and the Level Complete screen draw five marks for every level. For Level 030 they stand for its parts, and all
    five light up only when the level is cleared.
