@@ -15,10 +15,12 @@
   of board 74 show the first draft of 030. Then the owner saves (Cmd+S) and the `.pen` is committed on its own.
 - **Evening, home Mac:** licence screen in Settings, store export tool, closeout report of Batch 04–06, World 01 QA started; no level changed. The new QA APK is built there and **not
   installed**: the app on the phone carries the other Mac's key. The build of 16:35 on the phone has all levels up to 032; bot run again, 10 / 10, 0 deaths, 58.8–59.7 fps.
+- **Night, home Mac:** one switch look for the whole game ([report](BATCH_07_DESIGN_GATE_REPORT.md), last section), installed on the OPPO and accepted by the owner. The owner then asked to go faster: from Level 033 on
+  record, measure, design and build in one go, no stop at the design gate. Reference L33 is being recorded in `~/qaplay-runs/batch08/` (home Mac).
 - Branch `feat/world-02-batch-07`, pushed on the owner's word (2026-12-23). Merge to `main` only on the owner's word. World 02 stays unreleased.
 
 ## Where things are
 
 - Research: [batch07_l31_measured.md](research/batch07_l31_measured.md), [batch07_l32_measured.md](research/batch07_l32_measured.md). Captures: `~/qaplay-runs/batch07/` (reference), `~/qaplay-runs/batch07_draft/` (our bot run), on the office Mac only.
-- The QA app on the OPPO carries the office Mac's debug key: an install from the home Mac is refused until both use one `debug.keystore`.
+- The QA app on the OPPO carries the **home** Mac's debug key since 2026-12-23 21:54 (uninstalled, installed again, saves put back and compared: equal). An install from the office Mac is refused until both use one `debug.keystore`.
 - Still owed from Batch 06: the cards of board 74 (Level 030), see above.

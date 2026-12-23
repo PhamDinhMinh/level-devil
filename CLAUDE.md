@@ -53,6 +53,7 @@ A report is a `.md` file written directly in the local repository, never an Arti
 - **On `main` (2026-12-22): Level 001–029.** 001–015 frozen. G14 approved for 016–028, 029 approved for now. World 02 stays unreleased (Coming Soon).
 - **On `feat/world-02-batch-07` only:** Level 030 (one long stage in five parts), 031 and 032, all approved for now (owner, 2026-12-23). Merge on the owner's word.
   Read [HANDOFF_BATCH_07.md](docs/HANDOFF_BATCH_07.md) first; for 030 [HANDOFF_BATCH_06.md](docs/HANDOFF_BATCH_06.md).
+- **From Level 033 (owner, 2026-12-23): no stop at the design gate.** The owner plays the reference, Claude records, measures, designs and builds in one go, then reports once.
 - **Closeout** of Batch 04, 05, 06: [BATCH_04_06_CLOSEOUT_REPORT.md](docs/BATCH_04_06_CLOSEOUT_REPORT.md). 04 and 05 can be closed; 06 waits for 030.
 - **Owed:** the cards of 030, 031, 032 in Pencil (`design/level-devil-030-060.pen`; board 74 shows the first draft of 030) and, with the switch look of 2026-12-23, of 014-017, 019, 021-024, 028, 029 (`design/level-devil.pen`): the scripts `design/specs/lNNN.pencil.js` are ready; the owner's hand play of 031·3–5 and 032;
   the owner's decision on 031·5 (upper balls under the pause and restart buttons).
@@ -60,5 +61,5 @@ A report is a `.md` file written directly in the local repository, never an Arti
 - **Store (Phase 6):** `python3 -I tools/android/store_export.py build` makes and checks the clean APK (W01-027 … W01-029); licence screen in Settings (W01-030). AAB and signing open
   ([backlog](docs/WORLD_01_POLISH_BACKLOG.md)).
 - Owner's rules: the squares of 026·5 stay 36 × 36 (2026-12-22); L21's cell movement is a rule of 021·1–4 only (2026-12-20). Cards: 001–029 in `design/level-devil.pen`, 030–060 in the second file.
-- The two Macs have different debug keys; the QA app on the OPPO carries the office Mac's. `batch_report.py` rewrites device results from local files: run it on the Mac that holds them.
+- The two Macs have different debug keys; the QA app on the OPPO carries the home Mac's since 2026-12-23. `batch_report.py` rewrites device results from local files: run it on the Mac that holds them.
 - History: `docs/HANDOFF_BATCH_04.md`, `docs/HANDOFF_BATCH_05.md`, `docs/SESSION_CONTINUITY_NOTES.md`. Captures: `~/qaplay-runs/` (local only). Reply to the owner in Vietnamese.

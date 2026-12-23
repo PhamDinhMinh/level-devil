@@ -7,9 +7,9 @@ Started 2026-12-23. Scope: [roadmap](DEVELOPMENT_ROADMAP.md) row 4.5 and the "ev
 
 | Required | State |
 |---|---|
-| Full regression, fixed step | **660 pass, 0 fail, 1 skip** (661 tests, 155.9 s, 2026-12-23, home Mac, branch `feat/world-02-batch-07`); specs of 001–032 clean |
-| Full real-time suite, Level 001–020 | running since 2026-12-23 evening, in parallel parts on the Mac |
-| 20-minute soak | running since 2026-12-23 evening, on the Mac |
+| Full regression, fixed step | **661 pass, 0 fail, 1 skip** (662 tests, 159.2 s, 2026-12-23, home Mac, branch `feat/world-02-batch-07`); specs of 001–032 clean |
+| Full real-time suite, Level 001–020 | **partly done** (2026-12-23, home Mac, code of `dfb5b88`). Bot suite 19 for every level 001–020: 65 pass, 0 fail, 7 skip, in six parallel parts. The other suites: 287 pass, 0 fail, then the 89 min limit ended the part inside `23_physics_lab` (1 timeout, `test_variant_obstacles_ps2`; 360 tests not run, suites 23 (rest) to 42). Open: those suites in real time, in smaller parts |
+| 20-minute soak | **pass** (2026-12-23, home Mac, 1216 s) |
 | 100+ deaths on the phone | open, needs the OPPO |
 | Performance and memory on the phone | per batch done (001–020: 100 / 100, 0 deaths, average per level 58.8–59.6 fps on 2026-12-19, and again 100 / 100 on 2026-12-21); the world-level run is open |
 | World report | open, after the rows above |

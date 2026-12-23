@@ -97,3 +97,6 @@ keep size, place and gameplay, only the drawing changed); from Level 022 on they
 
 031·4 also changed in play: button 1 stands 24 pt from the end of its island instead of 8, and its zone is 66 pt high instead of 106 (just more than a jump: 24 tries to jump over it, none
 did). Farther in (28 to 36 pt) the falling balls missed whoever walked straight on; at 24 pt standing still under the wheel kills in 47 of 48 tries, as before; button 2 goes down when Nib touches it. Way out after each press: tried at 30 moments of the wheels' turn, 30 of 30 for both.
+
+Old against new, frame by frame: 022–024 (about 970 routes) and 028, 029, 032 (1160 routes) play exactly as before. New build on the OPPO, bot: 022–024, 028, 029, 031, 032, 35 / 35 stages, 0 deaths.
+**Look accepted by the owner on the OPPO on 2026-12-23** ("Tôi nhìn thấy oke rồi không cần chơi đâu").
