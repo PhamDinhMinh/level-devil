@@ -227,7 +227,7 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 				if _z(sp) <= 0 and _inside(r, solid_rects):
 					continue            # a door that waits behind the ground (032·1)
 				doors.append({"x": r.get_center().x, "y": r.end.y, "open": "open" in path,
-					"fake": owner_trap is FakeExit, "k": key})
+					"fake": owner_trap is FakeExit, "k": key}.merged({"hangs": true} if sp.flip_v else {}))
 		elif n is BodyDome:
 			var d := n as BodyDome
 			var r := Rect2(d.dome_rect.position + _local(d).origin, d.dome_rect.size)
@@ -241,10 +241,19 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 					"w": tp.tile_rect.size.x, "h": tp.tile_rect.size.y, "n": key, "k": key}.merged({"sq": true} if tp.block_look else {}))
 		elif n is SawDisc:
 			var sd := n as SawDisc
-			if sd.live and sd.visible:      # a ghost of a BallRing kills and is not seen
+			if sd.live and sd.visible and sd.art.claws:
+				var cr := DrawRecorder.new()
+				sd.art.paint_claws(cr)
+				saws.append(_polys(_local(sd.art), sd.r, cr.ops, key, sd.z_index <= 0))
+			elif sd.live and sd.visible:      # a ghost of a BallRing kills and is not seen
 				var o := _local(sd).origin
 				saws.append({"x": snappedf(o.x, 0.5), "y": snappedf(o.y, 0.5), "r": snappedf(sd.r, 0.5), "k": key,
 					"b": sd.z_index <= 0, "cog": sd.art.cog})   # behind the terrain (half discs in a floor or wall)
+		elif n is ClawWall.ClawArt:          # Batch 11: claws at a side of the room
+			var ca := n as ClawWall.ClawArt
+			var wr := DrawRecorder.new()
+			ca.paint(wr)
+			saws.append(_polys(_local(ca), ca.rect.size.x / 2.0, wr.ops, key, false))
 		elif n is BallBody.BallArt:
 			var ba := n as BallBody.BallArt
 			var bo := _local(ba).origin
@@ -340,6 +349,15 @@ func _art(at: Vector2, r: float, ops: Array, key: String, is_behind: bool) -> Di
 		var q: Rect2 = op[0]
 		out.append([q.position.x, q.position.y, q.size.x, q.size.y, names.get(op[1], "body")])
 	return {"x": snappedf(at.x, 0.5), "y": snappedf(at.y, 0.5), "r": snappedf(r, 0.5), "k": key, "b": is_behind, "cog": false, "art": out}
+
+
+## A piece of flat polygons (claws): a saw entry with "pl" = [[points around its origin, colour], ...].
+func _polys(xf: Transform2D, r: float, ops: Array, key: String, is_behind: bool) -> Dictionary:
+	var out := []
+	for op: Array in ops:
+		var pts: PackedVector2Array = op[2] if op.size() > 2 else RectTerrain.rect_poly(op[0])
+		out.append([Array(pts).map(func(v: Vector2) -> Array: return [snappedf(xf.basis_xform(v).x, 0.1), snappedf(xf.basis_xform(v).y, 0.1)]), "#" + (op[1] as Color).to_html(false).to_upper()])
+	return {"x": snappedf(xf.origin.x, 0.5), "y": snappedf(xf.origin.y, 0.5), "r": snappedf(r, 0.5), "k": key, "b": is_behind, "cog": false, "pl": out}
 
 
 ## The stage child a node belongs to ("PitSp" for a tooth sprite of a static Spikes row).

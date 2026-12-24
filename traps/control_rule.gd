@@ -168,6 +168,13 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var beat_stops: Array[float] = []
 @export var beat_pull := 0.0
 @export var beat_pull_air := 0.8
+## Batch 11 (reference L41: Nib runs by himself, docs/research/batch11_l41_measured.md): Player.runner and its numbers. Off ("") by default.
+@export var runner := &""                 ## What Jump does: "jump", "turn", "swap" (see Player.runner).
+@export_range(-1, 1) var runner_start := 1
+@export var runner_spot := false
+@export var runner_ends := Vector2.ZERO
+@export var runner_slab := Vector2.ZERO
+@export var runner_hop := 0.0
 
 var toggle_count := 0
 var remap_count := 0
@@ -240,6 +247,8 @@ func _apply_base() -> void:
 	if phys_auto_run or _player_ref.rule_auto_run:
 		_player_ref.set_auto_run(phys_auto_run)
 	_player_ref.rule_bump_run = bump_run_scale
+	if runner != &"" or _player_ref.runner != &"":
+		_player_ref.set_runner(runner, runner_start, runner_spot, runner_ends, runner_slab, runner_hop)
 	if beat_pull > 0.0:
 		_player_ref.clear_pull()
 	if thrust > 0.0 or _player_ref.thrust_accel > 0.0:
@@ -345,7 +354,7 @@ func dynamic_reach() -> bool:
 
 
 func _changes_physics() -> bool:
-	return beat_pull > 0.0 or thrust > 0.0 or fire_thrust >= 0 or fire_slow > 0.0 or not beat_speeds.is_empty() or cell_hop or auto_jump > 0.0 or phys_auto_run or phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
+	return runner != &"" or beat_pull > 0.0 or thrust > 0.0 or fire_thrust >= 0 or fire_slow > 0.0 or not beat_speeds.is_empty() or cell_hop or auto_jump > 0.0 or phys_auto_run or phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
 		or fire_run_speed > 0.0 or fire_run_scale > 0.0 or fire_gravity > 0.0 or fire_max_fall > 0.0
 
 

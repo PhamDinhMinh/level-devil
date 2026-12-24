@@ -1,0 +1,4659 @@
+{
+ "level": 41,
+ "generated_by": "tools/levels/pencil_export.py",
+ "cards": [
+  {
+   "id": "041·1",
+   "title": "Here Comes the Road",
+   "tier": "D7",
+   "line": "R1 nothing happens before the first button; then he runs on the spot, the world comes to him, and only Jump does anything · R2 an honest block, 450 pt/s. Blocks do not kill, they shove him back, and lost ground stays lost · R3 the same block, but it lifts just before him: who jumps hits it · R4 this one lifts early and comes down again before him: now he has to jump · R5 the teeth suddenly go faster · R6 the half saw stops in front of him for 0.58 s and then comes on · R7 the tooth goes by at double speed and comes back from behind · R8 the door comes on the road, and a block grows under it at the last moment · R9 claws wait behind him · A1 two seconds before the door another one comes that looks the same: it kills. Over it, and into the next · A2 half-way the claws take a step of 40 pt towards him: a mistake costs more from then on",
+   "stage": 1,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 336.0,
+      "w": 1296.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te4f44a9",
+      "ts": [
+       [
+        -1200.0,
+        -175.0
+       ],
+       [
+        -127.0,
+        2496.0
+       ]
+      ],
+      "bs": [
+       [
+        -1200.0,
+        2496.0
+       ]
+      ]
+     },
+     {
+      "x": -175.0,
+      "y": 288.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Block1",
+      "k": "te03c05f",
+      "ts": [
+       [
+        -175.0,
+        -127.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": -175.0,
+      "y": 288.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Block2",
+      "k": "teb682c6",
+      "ts": [
+       [
+        -175.0,
+        -127.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": -175.0,
+      "y": 288.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Block3",
+      "k": "te6e0c43",
+      "ts": [
+       [
+        -175.0,
+        -127.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": -175.0,
+      "y": 340.0,
+      "w": 48.0,
+      "h": 40.0,
+      "top": true,
+      "bot": false,
+      "n": "FalseCart",
+      "k": "te92cb7a",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -175.0,
+      "y": 336.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "DoorBlock",
+      "k": "teedfd26",
+      "ts": [],
+      "bs": [
+       [
+        -175.0,
+        -127.0
+       ]
+      ]
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [
+     {
+      "b": true,
+      "cog": false,
+      "k": "saf8e96e",
+      "r": 24.0,
+      "x": -151.0,
+      "y": 334.0,
+      "n": "Saw"
+     },
+     {
+      "b": false,
+      "cog": false,
+      "k": "sae93eb2",
+      "pl": [
+       [
+        [
+         [
+          1231.2,
+          192.0
+         ],
+         [
+          1296.0,
+          192.0
+         ],
+         [
+          1296.0,
+          444.0
+         ],
+         [
+          1231.2,
+          444.0
+         ]
+        ],
+        "#2B2233"
+       ],
+       [
+        [
+         [
+          1247.4,
+          241.8
+         ],
+         [
+          1229.4,
+          244.0
+         ],
+         [
+          1211.8,
+          243.8
+         ],
+         [
+          1194.9,
+          241.3
+         ],
+         [
+          1179.1,
+          236.9
+         ],
+         [
+          1164.4,
+          230.5
+         ],
+         [
+          1151.2,
+          222.6
+         ],
+         [
+          1166.6,
+          222.0
+         ],
+         [
+          1181.3,
+          219.4
+         ],
+         [
+          1194.9,
+          214.9
+         ],
+         [
+          1207.4,
+          208.8
+         ],
+         [
+          1218.5,
+          201.2
+         ],
+         [
+          1228.0,
+          192.6
+         ]
+        ],
+        "#2B2233"
+       ],
+       [
+        [
+         [
+          1231.6,
+          293.4
+         ],
+         [
+          1221.0,
+          286.2
+         ],
+         [
+          1208.9,
+          280.3
+         ],
+         [
+          1195.7,
+          276.1
+         ],
+         [
+          1181.5,
+          273.6
+         ],
+         [
+          1166.6,
+          273.1
+         ],
+         [
+          1151.3,
+          274.7
+         ],
+         [
+          1163.2,
+          265.0
+         ],
+         [
+          1176.8,
+          256.6
+         ],
+         [
+          1191.9,
+          249.9
+         ],
+         [
+          1208.2,
+          245.0
+         ],
+         [
+          1225.6,
+          242.3
+         ],
+         [
+          1243.7,
+          241.8
+         ]
+        ],
+        "#2B2233"
+       ],
+       [
+        [
+         [
+          1246.9,
+          342.8
+         ],
+         [
+          1228.8,
+          344.6
+         ],
+         [
+          1211.3,
+          344.1
+         ],
+         [
+          1194.5,
+          341.3
+         ],
+         [
+          1178.7,
+          336.5
+         ],
+         [
+          1164.2,
+          329.9
+         ],
+         [
+          1151.1,
+          321.7
+         ],
+         [
+          1166.5,
+          321.4
+         ],
+         [
+          1181.2,
+          319.0
+         ],
+         [
+          1195.0,
+          314.8
+         ],
+         [
+          1207.6,
+          309.0
+         ],
+         [
+          1218.8,
+          301.7
+         ],
+         [
+          1228.5,
+          293.2
+         ]
+        ],
+        "#2B2233"
+       ],
+       [
+        [
+         [
+          1225.7,
+          392.0
+         ],
+         [
+          1217.1,
+          382.5
+         ],
+         [
+          1206.8,
+          374.0
+         ],
+         [
+          1194.9,
+          366.7
+         ],
+         [
+          1181.7,
+          361.0
+         ],
+         [
+          1167.3,
+          357.0
+         ],
+         [
+          1152.1,
+          354.9
+         ],
+         [
+          1166.0,
+          348.3
+         ],
+         [
+          1181.1,
+          343.4
+         ],
+         [
+          1197.4,
+          340.4
+         ],
+         [
+          1214.4,
+          339.5
+         ],
+         [
+          1231.9,
+          341.0
+         ],
+         [
+          1249.6,
+          344.8
+         ]
+        ],
+        "#2B2233"
+       ],
+       [
+        [
+         [
+          1245.9,
+          444.0
+         ],
+         [
+          1227.8,
+          445.0
+         ],
+         [
+          1210.3,
+          443.8
+         ],
+         [
+          1193.6,
+          440.4
+         ],
+         [
+          1178.0,
+          434.9
+         ],
+         [
+          1163.7,
+          427.7
+         ],
+         [
+          1151.0,
+          419.0
+         ],
+         [
+          1166.4,
+          419.3
+         ],
+         [
+          1181.2,
+          417.6
+         ],
+         [
+          1195.2,
+          413.9
+         ],
+         [
+          1208.0,
+          408.6
+         ],
+         [
+          1219.5,
+          401.7
+         ],
+         [
+          1229.5,
+          393.6
+         ]
+        ],
+        "#2B2233"
+       ]
+      ],
+      "r": 66.0,
+      "x": 0.0,
+      "y": 0.0,
+      "n": "Claws"
+     }
+    ],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "fl": true,
+      "p": "idle",
+      "x": 1031.0,
+      "y": 336.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 8.40 s (frame 504): fired R2 Block1, R1 Start, R3 Block2, R4 Block3, R5 Teeth, R6 Saw",
+     "rm": [
+      "sae93eb2",
+      "saf8e96e",
+      "te03c05f",
+      "te4f44a9",
+      "te6e0c43",
+      "teb682c6",
+      "teedfd26"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 0.0,
+        "y": 336.0,
+        "w": 1296.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "tefb7033",
+        "ts": [
+         [
+          -1200.0,
+          2496.0
+         ]
+        ],
+        "bs": [
+         [
+          -1200.0,
+          2496.0
+         ]
+        ]
+       },
+       {
+        "x": -175.0,
+        "y": 336.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "DoorBlock",
+        "k": "te6215dc",
+        "ts": [
+         [
+          -175.0,
+          -127.0
+         ]
+        ],
+        "bs": [
+         [
+          -175.0,
+          -127.0
+         ]
+        ]
+       }
+      ],
+      "spikes": [
+       {
+        "d": "u",
+        "k": "sp4f148b",
+        "n": 2,
+        "x": 1172.0,
+        "y": 324.0,
+        "nm": "Teeth"
+       },
+       {
+        "d": "u",
+        "k": "sp4d9881",
+        "n": 1,
+        "x": -151.0,
+        "y": 324.0,
+        "nm": "Tooth"
+       }
+      ],
+      "doors": [
+       {
+        "fake": true,
+        "k": "do8390cb",
+        "open": false,
+        "x": -151.0,
+        "y": 336.0,
+        "n": "FalseDoor"
+       },
+       {
+        "fake": false,
+        "k": "dobef0c8",
+        "open": false,
+        "x": -151.0,
+        "y": 336.0,
+        "n": "Exit"
+       }
+      ],
+      "saws": [
+       {
+        "b": true,
+        "cog": false,
+        "k": "sac4cb65",
+        "r": 24.0,
+        "x": 50.5,
+        "y": 334.0,
+        "n": "Saw"
+       },
+       {
+        "b": false,
+        "cog": false,
+        "k": "sa0dde8b",
+        "pl": [
+         [
+          [
+           [
+            1231.2,
+            192.0
+           ],
+           [
+            1296.0,
+            192.0
+           ],
+           [
+            1296.0,
+            444.0
+           ],
+           [
+            1231.2,
+            444.0
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            1244.1,
+            242.9
+           ],
+           [
+            1226.0,
+            242.7
+           ],
+           [
+            1208.6,
+            240.2
+           ],
+           [
+            1192.2,
+            235.6
+           ],
+           [
+            1177.0,
+            229.2
+           ],
+           [
+            1163.3,
+            221.0
+           ],
+           [
+            1151.2,
+            211.4
+           ],
+           [
+            1166.6,
+            212.8
+           ],
+           [
+            1181.5,
+            212.1
+           ],
+           [
+            1195.6,
+            209.4
+           ],
+           [
+            1208.7,
+            204.9
+           ],
+           [
+            1220.7,
+            198.9
+           ],
+           [
+            1231.2,
+            191.5
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            1229.8,
+            292.9
+           ],
+           [
+            1219.7,
+            284.9
+           ],
+           [
+            1208.1,
+            278.2
+           ],
+           [
+            1195.2,
+            273.0
+           ],
+           [
+            1181.3,
+            269.5
+           ],
+           [
+            1166.4,
+            267.9
+           ],
+           [
+            1151.0,
+            268.4
+           ],
+           [
+            1163.6,
+            259.5
+           ],
+           [
+            1177.8,
+            252.2
+           ],
+           [
+            1193.3,
+            246.6
+           ],
+           [
+            1210.0,
+            242.9
+           ],
+           [
+            1227.5,
+            241.5
+           ],
+           [
+            1245.6,
+            242.3
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            1249.6,
+            341.6
+           ],
+           [
+            1231.8,
+            345.4
+           ],
+           [
+            1214.3,
+            346.8
+           ],
+           [
+            1197.3,
+            345.9
+           ],
+           [
+            1181.1,
+            342.9
+           ],
+           [
+            1165.9,
+            337.9
+           ],
+           [
+            1152.0,
+            331.2
+           ],
+           [
+            1167.3,
+            329.2
+           ],
+           [
+            1181.7,
+            325.3
+           ],
+           [
+            1194.9,
+            319.6
+           ],
+           [
+            1206.8,
+            312.3
+           ],
+           [
+            1217.1,
+            303.9
+           ],
+           [
+            1225.8,
+            294.4
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            1228.2,
+            393.1
+           ],
+           [
+            1218.6,
+            384.5
+           ],
+           [
+            1207.5,
+            377.1
+           ],
+           [
+            1195.0,
+            371.0
+           ],
+           [
+            1181.2,
+            366.7
+           ],
+           [
+            1166.6,
+            364.1
+           ],
+           [
+            1151.1,
+            363.6
+           ],
+           [
+            1164.3,
+            355.6
+           ],
+           [
+            1178.9,
+            349.2
+           ],
+           [
+            1194.8,
+            344.6
+           ],
+           [
+            1211.6,
+            342.0
+           ],
+           [
+            1229.2,
+            341.7
+           ],
+           [
+            1247.2,
+            343.7
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            1243.7,
+            444.6
+           ],
+           [
+            1225.6,
+            444.1
+           ],
+           [
+            1208.2,
+            441.4
+           ],
+           [
+            1191.9,
+            436.5
+           ],
+           [
+            1176.8,
+            429.8
+           ],
+           [
+            1163.2,
+            421.4
+           ],
+           [
+            1151.3,
+            411.7
+           ],
+           [
+            1166.6,
+            413.3
+           ],
+           [
+            1181.5,
+            412.8
+           ],
+           [
+            1195.7,
+            410.3
+           ],
+           [
+            1208.9,
+            406.1
+           ],
+           [
+            1221.0,
+            400.2
+           ],
+           [
+            1231.6,
+            393.0
+           ]
+          ],
+          "#2B2233"
+         ]
+        ],
+        "r": 66.0,
+        "x": 0.0,
+        "y": 0.0,
+        "n": "Claws"
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "fall",
+      "x": 1048.0,
+      "y": 328.5
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 14.50 s (frame 870): fired R9/A2 Claws, R7 Tooth, A1 FalseCart",
+     "rm": [
+      "sae93eb2",
+      "saf8e96e",
+      "te03c05f",
+      "te4f44a9",
+      "te6e0c43",
+      "te92cb7a",
+      "teb682c6",
+      "teedfd26"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 455.0,
+        "y": 340.0,
+        "w": 48.0,
+        "h": 40.0,
+        "top": true,
+        "bot": false,
+        "n": "FalseCart",
+        "k": "te04c20b",
+        "ts": [
+         [
+          455.0,
+          503.0
+         ]
+        ],
+        "bs": [
+         [
+          455.0,
+          503.0
+         ]
+        ]
+       },
+       {
+        "x": 0.0,
+        "y": 336.0,
+        "w": 1296.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "tefb7033",
+        "ts": [
+         [
+          -1200.0,
+          2496.0
+         ]
+        ],
+        "bs": [
+         [
+          -1200.0,
+          2496.0
+         ]
+        ]
+       },
+       {
+        "x": -175.0,
+        "y": 336.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "DoorBlock",
+        "k": "te6215dc",
+        "ts": [
+         [
+          -175.0,
+          -127.0
+         ]
+        ],
+        "bs": [
+         [
+          -175.0,
+          -127.0
+         ]
+        ]
+       }
+      ],
+      "spikes": [
+       {
+        "d": "u",
+        "k": "spadf97a",
+        "n": 2,
+        "x": 1396.0,
+        "y": 324.0,
+        "nm": "Teeth"
+       },
+       {
+        "d": "u",
+        "k": "spfbee8e",
+        "n": 1,
+        "x": 643.0,
+        "y": 324.0,
+        "nm": "Tooth"
+       }
+      ],
+      "doors": [
+       {
+        "fake": true,
+        "k": "do51b55e",
+        "open": false,
+        "x": 479.0,
+        "y": 336.0,
+        "n": "FalseDoor"
+       },
+       {
+        "fake": false,
+        "k": "dobef0c8",
+        "open": false,
+        "x": -151.0,
+        "y": 336.0,
+        "n": "Exit"
+       }
+      ],
+      "saws": [
+       {
+        "b": false,
+        "cog": false,
+        "k": "sae3d484",
+        "pl": [
+         [
+          [
+           [
+            1231.2,
+            192.0
+           ],
+           [
+            1336.0,
+            192.0
+           ],
+           [
+            1336.0,
+            444.0
+           ],
+           [
+            1231.2,
+            444.0
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            1247.4,
+            241.8
+           ],
+           [
+            1229.4,
+            244.0
+           ],
+           [
+            1211.8,
+            243.8
+           ],
+           [
+            1194.9,
+            241.3
+           ],
+           [
+            1179.1,
+            236.9
+           ],
+           [
+            1164.4,
+            230.5
+           ],
+           [
+            1151.2,
+            222.6
+           ],
+           [
+            1166.6,
+            222.0
+           ],
+           [
+            1181.3,
+            219.4
+           ],
+           [
+            1194.9,
+            214.9
+           ],
+           [
+            1207.4,
+            208.8
+           ],
+           [
+            1218.5,
+            201.2
+           ],
+           [
+            1228.0,
+            192.6
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            1231.6,
+            293.4
+           ],
+           [
+            1221.0,
+            286.2
+           ],
+           [
+            1208.9,
+            280.3
+           ],
+           [
+            1195.7,
+            276.1
+           ],
+           [
+            1181.5,
+            273.6
+           ],
+           [
+            1166.6,
+            273.1
+           ],
+           [
+            1151.3,
+            274.7
+           ],
+           [
+            1163.2,
+            265.0
+           ],
+           [
+            1176.8,
+            256.6
+           ],
+           [
+            1191.9,
+            249.9
+           ],
+           [
+            1208.2,
+            245.0
+           ],
+           [
+            1225.6,
+            242.3
+           ],
+           [
+            1243.7,
+            241.8
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            1246.9,
+            342.8
+           ],
+           [
+            1228.8,
+            344.6
+           ],
+           [
+            1211.3,
+            344.1
+           ],
+           [
+            1194.5,
+            341.3
+           ],
+           [
+            1178.7,
+            336.5
+           ],
+           [
+            1164.2,
+            329.9
+           ],
+           [
+            1151.1,
+            321.7
+           ],
+           [
+            1166.5,
+            321.4
+           ],
+           [
+            1181.2,
+            319.0
+           ],
+           [
+            1195.0,
+            314.8
+           ],
+           [
+            1207.6,
+            309.0
+           ],
+           [
+            1218.8,
+            301.7
+           ],
+           [
+            1228.5,
+            293.2
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            1225.7,
+            392.0
+           ],
+           [
+            1217.1,
+            382.5
+           ],
+           [
+            1206.8,
+            374.0
+           ],
+           [
+            1194.9,
+            366.7
+           ],
+           [
+            1181.7,
+            361.0
+           ],
+           [
+            1167.3,
+            357.0
+           ],
+           [
+            1152.1,
+            354.9
+           ],
+           [
+            1166.0,
+            348.3
+           ],
+           [
+            1181.1,
+            343.4
+           ],
+           [
+            1197.4,
+            340.4
+           ],
+           [
+            1214.4,
+            339.5
+           ],
+           [
+            1231.9,
+            341.0
+           ],
+           [
+            1249.6,
+            344.8
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            1245.9,
+            444.0
+           ],
+           [
+            1227.8,
+            445.0
+           ],
+           [
+            1210.3,
+            443.8
+           ],
+           [
+            1193.6,
+            440.4
+           ],
+           [
+            1178.0,
+            434.9
+           ],
+           [
+            1163.7,
+            427.7
+           ],
+           [
+            1151.0,
+            419.0
+           ],
+           [
+            1166.4,
+            419.3
+           ],
+           [
+            1181.2,
+            417.6
+           ],
+           [
+            1195.2,
+            413.9
+           ],
+           [
+            1208.0,
+            408.6
+           ],
+           [
+            1219.5,
+            401.7
+           ],
+           [
+            1229.5,
+            393.6
+           ]
+          ],
+          "#2B2233"
+         ]
+        ],
+        "r": 66.0,
+        "x": -40.0,
+        "y": 0.0,
+        "n": "Claws"
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "idle",
+      "x": 1048.0,
+      "y": 336.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 1374.0,
+      "y": 296.0,
+      "w": 30.0,
+      "h": 40.0,
+      "t": "A1 FalseDoor"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M1031 291.5 L1031 268.5 L1031 257 L1031 269.5 L1031 292.5 L1031 316 L1031 291.5 L1031 268.5 L1031 257 L1031 268 L1031 297 L1031 316 L1033 278.5 L1048 261.5 L1048 279.5 L1048 308.5 L1048 278.5 L1048 261.5 L1048 279.5 L1048 308.5 L1048 284.5 L1048 264.5 L1048 300.5 L1048 316 L1048 299 L1048 273 L1048 259 L1048 286 L1048 316 L1048 291.5 L1048 268.5 L1048 257 L1048 269.5 L1048 292.5 L1048 316 L1048 291.5 L1048 268.5 L1048 257 L1048 269.5 L1048 292.5 L1048 316 L1048 299 L1048 273 L1048 259",
+      "t": "solution (bot, 17.98 s)",
+      "lx": 1011.0,
+      "ly": 226.0
+     }
+    ],
+    "labels": [
+     {
+      "x": -175.0,
+      "y": 254.0,
+      "t": "R2 Block1"
+     },
+     {
+      "x": -175.0,
+      "y": 254.0,
+      "t": "R3 Block2"
+     },
+     {
+      "x": -175.0,
+      "y": 254.0,
+      "t": "R4 Block3"
+     },
+     {
+      "x": -151.0,
+      "y": 300.0,
+      "t": "R6 Saw"
+     },
+     {
+      "x": -175.0,
+      "y": 302.0,
+      "t": "R8 DoorBlock"
+     },
+     {
+      "x": 0.0,
+      "y": 64,
+      "t": "R9 Claws"
+     },
+     {
+      "x": 0.0,
+      "y": 64,
+      "t": "A2 Claws"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: In the reference the last three seconds are quiet and the door may be believed. Ours sends a false one first and brings the claws nearer half-way.",
+    "R1 RETAINED · R41-1-1, -2: nothing happens before the first button; then he runs on the spot, the world comes to him, and only Jump does anything → Runner, Start",
+    "R2 RETAINED · R41-1-4, -11: an honest block, 450 pt/s. Blocks do not kill, they shove him back, and lost ground stays lost → Block1",
+    "R3 RETAINED · R41-1-5: the same block, but it lifts just before him: who jumps hits it → Block2",
+    "R4 RETAINED · R41-1-6: this one lifts early and comes down again before him: now he has to jump → Block3",
+    "R5 RETAINED · R41-1-7: the teeth suddenly go faster → Teeth",
+    "R6 RETAINED · R41-1-8: the half saw stops in front of him for 0.58 s and then comes on → Saw",
+    "R7 RETAINED · R41-1-9: the tooth goes by at double speed and comes back from behind → Tooth",
+    "R8 RETAINED · R41-1-10: the door comes on the road, and a block grows under it at the last moment → DoorBlock, Exit",
+    "R9 RETAINED · R41-1-12: claws wait behind him → Claws",
+    "A1 ADDED · A41-1-1: two seconds before the door another one comes that looks the same: it kills. Over it, and into the next → FalseDoor, FalseCart",
+    "A2 ADDED · A41-1-2: half-way the claws take a step of 40 pt towards him: a mistake costs more from then on → Claws",
+    "Fires on the solution run: R2 Block1 0.00 s → R1 Start 0.00 s → R3 Block2 2.00 s → R4 Block3 4.00 s → R5 Teeth 6.00 s → R6 Saw 8.00 s → R9/A2 Claws 8.98 s → R7 Tooth 10.98 s → A1 FalseCart 13.08 s → R8 DoorBlock 14.98 s",
+    "Par 19 s · bot clear 17.98 s · deaths expected 8–20 · tier D7",
+    "Wrong (must die, suite 19): jump at every block",
+    "Wrong (must die, suite 19): no button after the second block",
+    "Wrong (must die, suite 19): late for the teeth",
+    "Wrong (must die, suite 19): jump when the saw stops",
+    "Wrong (must die, suite 19): forget the tooth",
+    "Wrong (must die, suite 19): wait for the door",
+    "Wrong (must die, suite 19): over the first door and wait for the second",
+    "Decision: UNKNOWN: whether the changes go by place or by time -> both are the same at these speeds; ours are places on the way of each thing",
+    "Decision: The false door kills 40 of its 48 pt, so that a jump over it has 7 frames of room",
+    "Decision: Claws, wheel and saws are ours, in the ink of everything that kills",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l041.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "041·2",
+   "title": "Upside, Downside",
+   "tier": "D7",
+   "line": "R1 the first Jump is only a small hop and starts a film that never changes; he runs on the spot and everything comes at 750 pt/s, once a second · R2 jump turns gravity over · R3 blocks from the floor and from the ceiling in turn; they shove him back and do not kill · R4 the sixth comes on the ceiling and slides down to the floor: stay where you are · R5 claws behind him · R6 the next ones are twice as high · R7 the twelfth goes down to the floor and up again: turn as usual, do not believe it · R8 the fifteenth grows a second block on the ceiling, a ghost: he goes through it · R9 the door comes on the floor and turns over to the ceiling half-way · R10 a claw wheel comes out from behind along the floor · A1 in the pause a fourteenth: it does what the twelfth did, but it stays down · A2 between the ghost and the door teeth hang from the ceiling: down once more, and up again before the wheel is there",
+   "stage": 2,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1296.0,
+      "h": 240.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "tecad11a",
+      "ts": [],
+      "bs": [
+       [
+        -1200.0,
+        -228.0
+       ],
+       [
+        -180.0,
+        2496.0
+       ]
+      ]
+     },
+     {
+      "x": 0.0,
+      "y": 432.0,
+      "w": 1296.0,
+      "h": 288.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te1df4d4",
+      "ts": [
+       [
+        -1200.0,
+        -228.0
+       ],
+       [
+        -180.0,
+        2496.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": -228.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Block1",
+      "k": "te7eef7b",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -228.0,
+      "y": 240.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Block2",
+      "k": "te503caa",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -228.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Block3",
+      "k": "te15d795",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -228.0,
+      "y": 240.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Block4",
+      "k": "te7f53f3",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -228.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Block5",
+      "k": "teb99b20",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -228.0,
+      "y": 240.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Block6",
+      "k": "teff3af4",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -228.0,
+      "y": 336.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Block7",
+      "k": "ted6ab54",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -228.0,
+      "y": 240.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Block8",
+      "k": "te9d9033",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -228.0,
+      "y": 336.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Block9",
+      "k": "te32c703",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -228.0,
+      "y": 240.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Block10",
+      "k": "ted01610",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -228.0,
+      "y": 336.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Block11",
+      "k": "teab44e5",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -228.0,
+      "y": 240.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Block12",
+      "k": "te822b41",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -228.0,
+      "y": 240.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Block14",
+      "k": "teaef153",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -228.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Block15",
+      "k": "tedfd134",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -228.0,
+      "y": 192.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Ghost",
+      "k": "te19e13f",
+      "ts": [],
+      "bs": []
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "dof1c796",
+      "open": false,
+      "x": -152.0,
+      "y": 432.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [
+     {
+      "b": false,
+      "cog": false,
+      "k": "sa6abbc3",
+      "pl": [
+       [
+        [
+         [
+          1250.6,
+          240.0
+         ],
+         [
+          1296.0,
+          240.0
+         ],
+         [
+          1296.0,
+          432.0
+         ],
+         [
+          1250.6,
+          432.0
+         ]
+        ],
+        "#2B2233"
+       ],
+       [
+        [
+         [
+          1264.3,
+          287.4
+         ],
+         [
+          1250.5,
+          288.2
+         ],
+         [
+          1237.2,
+          287.1
+         ],
+         [
+          1224.7,
+          284.4
+         ],
+         [
+          1213.1,
+          280.1
+         ],
+         [
+          1202.7,
+          274.5
+         ],
+         [
+          1193.5,
+          267.8
+         ],
+         [
+          1204.8,
+          266.4
+         ],
+         [
+          1215.2,
+          263.4
+         ],
+         [
+          1224.7,
+          259.2
+         ],
+         [
+          1233.0,
+          253.8
+         ],
+         [
+          1240.1,
+          247.5
+         ],
+         [
+          1245.9,
+          240.6
+         ]
+        ],
+        "#2B2233"
+       ],
+       [
+        [
+         [
+          1249.3,
+          336.5
+         ],
+         [
+          1242.6,
+          330.5
+         ],
+         [
+          1234.7,
+          325.3
+         ],
+         [
+          1225.7,
+          321.2
+         ],
+         [
+          1215.7,
+          318.3
+         ],
+         [
+          1205.0,
+          316.9
+         ],
+         [
+          1193.6,
+          317.1
+         ],
+         [
+          1201.7,
+          309.1
+         ],
+         [
+          1211.2,
+          302.1
+         ],
+         [
+          1222.1,
+          296.2
+         ],
+         [
+          1234.1,
+          291.7
+         ],
+         [
+          1247.1,
+          288.7
+         ],
+         [
+          1260.9,
+          287.5
+         ]
+        ],
+        "#2B2233"
+       ],
+       [
+        [
+         [
+          1263.9,
+          383.6
+         ],
+         [
+          1250.0,
+          384.1
+         ],
+         [
+          1236.8,
+          382.8
+         ],
+         [
+          1224.3,
+          379.8
+         ],
+         [
+          1212.8,
+          375.3
+         ],
+         [
+          1202.5,
+          369.5
+         ],
+         [
+          1193.5,
+          362.6
+         ],
+         [
+          1204.7,
+          361.4
+         ],
+         [
+          1215.2,
+          358.6
+         ],
+         [
+          1224.8,
+          354.6
+         ],
+         [
+          1233.2,
+          349.3
+         ],
+         [
+          1240.4,
+          343.2
+         ],
+         [
+          1246.3,
+          336.4
+         ]
+        ],
+        "#2B2233"
+       ],
+       [
+        [
+         [
+          1243.7,
+          430.5
+         ],
+         [
+          1238.6,
+          423.0
+         ],
+         [
+          1232.2,
+          416.1
+         ],
+         [
+          1224.4,
+          410.0
+         ],
+         [
+          1215.3,
+          404.9
+         ],
+         [
+          1205.2,
+          400.9
+         ],
+         [
+          1194.2,
+          398.4
+         ],
+         [
+          1203.9,
+          392.6
+         ],
+         [
+          1214.8,
+          388.1
+         ],
+         [
+          1226.7,
+          384.9
+         ],
+         [
+          1239.4,
+          383.3
+         ],
+         [
+          1252.8,
+          383.5
+         ],
+         [
+          1266.5,
+          385.5
+         ]
+        ],
+        "#2B2233"
+       ]
+      ],
+      "r": 44.5,
+      "x": 0.0,
+      "y": 0.0,
+      "n": "Claws"
+     }
+    ],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "fl": true,
+      "p": "idle",
+      "x": 1032.0,
+      "y": 432.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 12.00 s (frame 720): fired R3 Block1, R1 Start, R3 Block2, R3 Block3, R3 Block4, R3 Block5, R4 Block6, R6 Block7, R6 Block8, R6 Block9, R6 Block10, R6 Block11, R7 Block12",
+     "rm": [
+      "te15d795",
+      "te32c703",
+      "te503caa",
+      "te7eef7b",
+      "te7f53f3",
+      "te822b41",
+      "te9d9033",
+      "teab44e5",
+      "teaef153",
+      "teb99b20",
+      "ted01610",
+      "ted6ab54",
+      "tedfd134",
+      "teff3af4"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 1272.0,
+        "y": 336.0,
+        "w": 48.0,
+        "h": 96.0,
+        "top": true,
+        "bot": false,
+        "n": "Block11",
+        "k": "te7eeb9f",
+        "ts": [
+         [
+          1271.99987792969,
+          1319.99987792969
+         ]
+        ],
+        "bs": [
+         [
+          1271.99987792969,
+          1319.99987792969
+         ]
+        ]
+       },
+       {
+        "x": 506.0,
+        "y": 336.0,
+        "w": 48.0,
+        "h": 96.0,
+        "top": true,
+        "bot": false,
+        "n": "Block12",
+        "k": "te176cc1",
+        "ts": [
+         [
+          506.0,
+          554.0
+         ]
+        ],
+        "bs": [
+         [
+          506.0,
+          554.0
+         ]
+        ]
+       },
+       {
+        "x": -228.0,
+        "y": 240.0,
+        "w": 48.0,
+        "h": 96.0,
+        "top": true,
+        "bot": false,
+        "n": "Block14",
+        "k": "tef3488f",
+        "ts": [],
+        "bs": [
+         [
+          -228.0,
+          -180.0
+         ]
+        ]
+       },
+       {
+        "x": -228.0,
+        "y": 384.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Block15",
+        "k": "te775e01",
+        "ts": [
+         [
+          -228.0,
+          -180.0
+         ]
+        ],
+        "bs": []
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "gf": true,
+      "p": "idle",
+      "x": 1032.0,
+      "y": 240.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 17.20 s (frame 1032): fired A1 Block14, R8 Block15, R8 Ghost, A2 Hanging, R9 Exit, R10 Wheel",
+     "rm": [
+      "dof1c796",
+      "sa6abbc3",
+      "te15d795",
+      "te19e13f",
+      "te1df4d4",
+      "te32c703",
+      "te503caa",
+      "te7eef7b",
+      "te7f53f3",
+      "te822b41",
+      "te9d9033",
+      "teab44e5",
+      "teaef153",
+      "teb99b20",
+      "tecad11a",
+      "ted01610",
+      "ted6ab54",
+      "tedfd134",
+      "teff3af4"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1296.0,
+        "h": 240.0,
+        "top": false,
+        "bot": true,
+        "n": "Terrain",
+        "k": "ted24e5f",
+        "ts": [],
+        "bs": [
+         [
+          -1200.0,
+          2496.0
+         ]
+        ]
+       },
+       {
+        "x": 0.0,
+        "y": 432.0,
+        "w": 1296.0,
+        "h": 288.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te9248cd",
+        "ts": [
+         [
+          -1200.0,
+          2496.0
+         ]
+        ],
+        "bs": []
+       }
+      ],
+      "spikes": [
+       {
+        "d": "d",
+        "k": "sp559672",
+        "n": 2,
+        "x": 1410.0,
+        "y": 240.0,
+        "nm": "Hanging"
+       }
+      ],
+      "doors": [
+       {
+        "fake": false,
+        "hangs": true,
+        "k": "do783feb",
+        "open": false,
+        "x": 576.0,
+        "y": 288.0,
+        "n": "Exit"
+       }
+      ],
+      "saws": [
+       {
+        "b": true,
+        "cog": false,
+        "k": "sac4cc7f",
+        "pl": [
+         [
+          [
+           [
+            -33.4,
+            10.7
+           ],
+           [
+            -35.1,
+            1.6
+           ],
+           [
+            -34.3,
+            -7.5
+           ],
+           [
+            -31.2,
+            -16.1
+           ],
+           [
+            -25.9,
+            -23.6
+           ],
+           [
+            -18.9,
+            -29.5
+           ],
+           [
+            -10.7,
+            -33.4
+           ],
+           [
+            -1.6,
+            -35.1
+           ],
+           [
+            7.5,
+            -34.3
+           ],
+           [
+            16.1,
+            -31.2
+           ],
+           [
+            23.6,
+            -25.9
+           ],
+           [
+            29.5,
+            -18.9
+           ],
+           [
+            33.4,
+            -10.7
+           ],
+           [
+            35.1,
+            -1.6
+           ],
+           [
+            34.3,
+            7.5
+           ],
+           [
+            31.2,
+            16.1
+           ],
+           [
+            25.9,
+            23.6
+           ],
+           [
+            18.9,
+            29.5
+           ],
+           [
+            10.7,
+            33.4
+           ],
+           [
+            1.6,
+            35.1
+           ],
+           [
+            -7.5,
+            34.3
+           ],
+           [
+            -16.1,
+            31.2
+           ],
+           [
+            -23.6,
+            25.9
+           ],
+           [
+            -29.5,
+            18.9
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            -23.6,
+            18.6
+           ],
+           [
+            -33.1,
+            19.6
+           ],
+           [
+            -42.3,
+            19.3
+           ],
+           [
+            -51.2,
+            17.5
+           ],
+           [
+            -59.4,
+            14.5
+           ],
+           [
+            -66.9,
+            10.4
+           ],
+           [
+            -73.4,
+            5.4
+           ],
+           [
+            -65.4,
+            7.3
+           ],
+           [
+            -57.4,
+            7.8
+           ],
+           [
+            -49.7,
+            7.1
+           ],
+           [
+            -42.5,
+            5.2
+           ],
+           [
+            -35.8,
+            2.3
+           ],
+           [
+            -30.0,
+            -1.5
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            -29.8,
+            -3.5
+           ],
+           [
+            -37.3,
+            -9.5
+           ],
+           [
+            -43.6,
+            -16.3
+           ],
+           [
+            -48.6,
+            -23.8
+           ],
+           [
+            -52.3,
+            -31.8
+           ],
+           [
+            -54.7,
+            -39.9
+           ],
+           [
+            -55.8,
+            -48.1
+           ],
+           [
+            -51.4,
+            -41.1
+           ],
+           [
+            -46.1,
+            -35.1
+           ],
+           [
+            -40.2,
+            -30.1
+           ],
+           [
+            -33.7,
+            -26.3
+           ],
+           [
+            -27.0,
+            -23.7
+           ],
+           [
+            -20.1,
+            -22.2
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            -18.6,
+            -23.6
+           ],
+           [
+            -19.6,
+            -33.1
+           ],
+           [
+            -19.3,
+            -42.3
+           ],
+           [
+            -17.5,
+            -51.2
+           ],
+           [
+            -14.5,
+            -59.4
+           ],
+           [
+            -10.4,
+            -66.9
+           ],
+           [
+            -5.4,
+            -73.4
+           ],
+           [
+            -7.3,
+            -65.4
+           ],
+           [
+            -7.8,
+            -57.4
+           ],
+           [
+            -7.1,
+            -49.7
+           ],
+           [
+            -5.2,
+            -42.5
+           ],
+           [
+            -2.3,
+            -35.8
+           ],
+           [
+            1.5,
+            -30.0
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            3.5,
+            -29.8
+           ],
+           [
+            9.5,
+            -37.3
+           ],
+           [
+            16.3,
+            -43.6
+           ],
+           [
+            23.8,
+            -48.6
+           ],
+           [
+            31.8,
+            -52.3
+           ],
+           [
+            39.9,
+            -54.7
+           ],
+           [
+            48.1,
+            -55.8
+           ],
+           [
+            41.1,
+            -51.4
+           ],
+           [
+            35.1,
+            -46.1
+           ],
+           [
+            30.1,
+            -40.2
+           ],
+           [
+            26.3,
+            -33.7
+           ],
+           [
+            23.7,
+            -27.0
+           ],
+           [
+            22.2,
+            -20.1
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            23.6,
+            -18.6
+           ],
+           [
+            33.1,
+            -19.6
+           ],
+           [
+            42.3,
+            -19.3
+           ],
+           [
+            51.2,
+            -17.5
+           ],
+           [
+            59.4,
+            -14.5
+           ],
+           [
+            66.9,
+            -10.4
+           ],
+           [
+            73.4,
+            -5.4
+           ],
+           [
+            65.4,
+            -7.3
+           ],
+           [
+            57.4,
+            -7.8
+           ],
+           [
+            49.7,
+            -7.1
+           ],
+           [
+            42.5,
+            -5.2
+           ],
+           [
+            35.8,
+            -2.3
+           ],
+           [
+            30.0,
+            1.5
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            29.8,
+            3.5
+           ],
+           [
+            37.3,
+            9.5
+           ],
+           [
+            43.6,
+            16.3
+           ],
+           [
+            48.6,
+            23.8
+           ],
+           [
+            52.3,
+            31.8
+           ],
+           [
+            54.7,
+            39.9
+           ],
+           [
+            55.8,
+            48.1
+           ],
+           [
+            51.4,
+            41.1
+           ],
+           [
+            46.1,
+            35.1
+           ],
+           [
+            40.2,
+            30.1
+           ],
+           [
+            33.7,
+            26.3
+           ],
+           [
+            27.0,
+            23.7
+           ],
+           [
+            20.1,
+            22.2
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            18.6,
+            23.6
+           ],
+           [
+            19.6,
+            33.1
+           ],
+           [
+            19.3,
+            42.3
+           ],
+           [
+            17.5,
+            51.2
+           ],
+           [
+            14.5,
+            59.4
+           ],
+           [
+            10.4,
+            66.9
+           ],
+           [
+            5.4,
+            73.4
+           ],
+           [
+            7.3,
+            65.4
+           ],
+           [
+            7.8,
+            57.4
+           ],
+           [
+            7.1,
+            49.7
+           ],
+           [
+            5.2,
+            42.5
+           ],
+           [
+            2.3,
+            35.8
+           ],
+           [
+            -1.5,
+            30.0
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            -3.5,
+            29.8
+           ],
+           [
+            -9.5,
+            37.3
+           ],
+           [
+            -16.3,
+            43.6
+           ],
+           [
+            -23.8,
+            48.6
+           ],
+           [
+            -31.8,
+            52.3
+           ],
+           [
+            -39.9,
+            54.7
+           ],
+           [
+            -48.1,
+            55.8
+           ],
+           [
+            -41.1,
+            51.4
+           ],
+           [
+            -35.1,
+            46.1
+           ],
+           [
+            -30.1,
+            40.2
+           ],
+           [
+            -26.3,
+            33.7
+           ],
+           [
+            -23.7,
+            27.0
+           ],
+           [
+            -22.2,
+            20.1
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            -14.9,
+            4.7
+           ],
+           [
+            -15.6,
+            0.7
+           ],
+           [
+            -15.2,
+            -3.3
+           ],
+           [
+            -13.9,
+            -7.2
+           ],
+           [
+            -11.5,
+            -10.5
+           ],
+           [
+            -8.4,
+            -13.1
+           ],
+           [
+            -4.7,
+            -14.9
+           ],
+           [
+            -0.7,
+            -15.6
+           ],
+           [
+            3.3,
+            -15.2
+           ],
+           [
+            7.2,
+            -13.9
+           ],
+           [
+            10.5,
+            -11.5
+           ],
+           [
+            13.1,
+            -8.4
+           ],
+           [
+            14.9,
+            -4.7
+           ],
+           [
+            15.6,
+            -0.7
+           ],
+           [
+            15.2,
+            3.3
+           ],
+           [
+            13.9,
+            7.2
+           ],
+           [
+            11.5,
+            10.5
+           ],
+           [
+            8.4,
+            13.1
+           ],
+           [
+            4.7,
+            14.9
+           ],
+           [
+            0.7,
+            15.6
+           ],
+           [
+            -3.3,
+            15.2
+           ],
+           [
+            -7.2,
+            13.9
+           ],
+           [
+            -10.5,
+            11.5
+           ],
+           [
+            -13.1,
+            8.4
+           ]
+          ],
+          "#C9C2D1"
+         ]
+        ],
+        "r": 78.0,
+        "x": 1193.5,
+        "y": 432.0,
+        "n": "Wheel"
+       },
+       {
+        "b": false,
+        "cog": false,
+        "k": "sa6a01eb",
+        "pl": [
+         [
+          [
+           [
+            1250.6,
+            240.0
+           ],
+           [
+            1296.0,
+            240.0
+           ],
+           [
+            1296.0,
+            432.0
+           ],
+           [
+            1250.6,
+            432.0
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            1264.9,
+            287.2
+           ],
+           [
+            1251.1,
+            288.3
+           ],
+           [
+            1237.8,
+            287.5
+           ],
+           [
+            1225.2,
+            285.1
+           ],
+           [
+            1213.5,
+            281.1
+           ],
+           [
+            1203.0,
+            275.8
+           ],
+           [
+            1193.7,
+            269.3
+           ],
+           [
+            1204.8,
+            267.6
+           ],
+           [
+            1215.2,
+            264.4
+           ],
+           [
+            1224.6,
+            259.9
+           ],
+           [
+            1232.8,
+            254.3
+           ],
+           [
+            1239.7,
+            247.9
+           ],
+           [
+            1245.3,
+            240.8
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            1244.1,
+            334.7
+           ],
+           [
+            1238.9,
+            327.3
+           ],
+           [
+            1232.3,
+            320.5
+           ],
+           [
+            1224.4,
+            314.5
+           ],
+           [
+            1215.3,
+            309.5
+           ],
+           [
+            1205.1,
+            305.7
+           ],
+           [
+            1194.0,
+            303.4
+           ],
+           [
+            1203.7,
+            297.4
+           ],
+           [
+            1214.5,
+            292.7
+           ],
+           [
+            1226.4,
+            289.3
+           ],
+           [
+            1239.1,
+            287.6
+           ],
+           [
+            1252.4,
+            287.5
+           ],
+           [
+            1266.1,
+            289.3
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            1261.9,
+            384.2
+           ],
+           [
+            1248.1,
+            383.6
+           ],
+           [
+            1235.0,
+            381.2
+           ],
+           [
+            1222.8,
+            377.2
+           ],
+           [
+            1211.7,
+            371.8
+           ],
+           [
+            1201.9,
+            365.3
+           ],
+           [
+            1193.5,
+            357.7
+           ],
+           [
+            1204.8,
+            357.4
+           ],
+           [
+            1215.5,
+            355.5
+           ],
+           [
+            1225.3,
+            352.2
+           ],
+           [
+            1234.2,
+            347.6
+           ],
+           [
+            1241.8,
+            342.1
+           ],
+           [
+            1248.2,
+            335.8
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            1248.5,
+            432.3
+           ],
+           [
+            1242.0,
+            426.0
+           ],
+           [
+            1234.3,
+            420.6
+           ],
+           [
+            1225.4,
+            416.1
+           ],
+           [
+            1215.5,
+            412.9
+           ],
+           [
+            1204.8,
+            411.1
+           ],
+           [
+            1193.5,
+            410.9
+           ],
+           [
+            1201.9,
+            403.2
+           ],
+           [
+            1211.6,
+            396.6
+           ],
+           [
+            1222.7,
+            391.1
+           ],
+           [
+            1234.8,
+            387.0
+           ],
+           [
+            1247.9,
+            384.4
+           ],
+           [
+            1261.7,
+            383.7
+           ]
+          ],
+          "#2B2233"
+         ]
+        ],
+        "r": 44.5,
+        "x": 0.0,
+        "y": 0.0,
+        "n": "Claws"
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "gf": true,
+      "p": "jump",
+      "x": 1032.0,
+      "y": 266.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [],
+    "sol": [
+     {
+      "g": "M1032 401 L1032 412 L1032 372 L1032 355.5 L1032 325.5 L1032 286 L1032 246 L1032 220 L1032 256.5 L1032 266.5 L1032 290 L1032 326 L1032 366 L1032 406 L1032 375.5 L1032 365.5 L1032 342 L1032 306 L1032 266 L1032 226 L1032 256.5 L1032 266.5 L1032 290 L1032 326 L1032 366 L1032 406 L1032 375.5 L1032 365.5 L1032 342 L1032 306 L1032 266 L1032 226 L1032 256.5 L1032 266.5 L1032 290 L1032 326 L1032 366 L1032 406 L1032 375.5 L1032 365.5 L1032 342 L1032 306 L1032 266 L1032 226 L1032 256.5 L1032 266.5 L1032 290 L1032 326 L1032 366 L1032 406 L1032 375.5 L1032 365.5 L1032 342 L1032 306 L1032 266 L1032 226 L1032 256.5 L1032 266.5 L1032 290 L1032 326 L1032 366 L1032 406 L1032 375.5 L1032 365.5 L1032 342 L1032 306 L1032 266 L1032 226 L1032 260 L1032 276.5 L1032 306.5 L1032 346 L1032 386 L1032 412 L1032 372 L1032 355.5 L1032 325.5 L1032 286 L1032 246 L1032 220",
+      "t": "solution (bot, 18.17 s)",
+      "lx": 1012.0,
+      "ly": 322.0
+     }
+    ],
+    "labels": [
+     {
+      "x": -228.0,
+      "y": 350.0,
+      "t": "R3 Block1"
+     },
+     {
+      "x": -228.0,
+      "y": 206.0,
+      "t": "R4 Block6"
+     },
+     {
+      "x": 0.0,
+      "y": 64,
+      "t": "R5 Claws"
+     },
+     {
+      "x": -228.0,
+      "y": 302.0,
+      "t": "R6 Block7"
+     },
+     {
+      "x": -228.0,
+      "y": 206.0,
+      "t": "R7 Block12"
+     },
+     {
+      "x": -228.0,
+      "y": 350.0,
+      "t": "R8 Block15"
+     },
+     {
+      "x": -167.0,
+      "y": 350.0,
+      "t": "R9 Exit"
+     },
+     {
+      "x": -228.0,
+      "y": 206.0,
+      "t": "A1 Block14"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: In the reference the three seconds after the twelfth block are a rest and the ceiling is safe to the end. Ours uses the rest to turn the lesson of the twelfth round, and takes the ceiling away for a moment.",
+    "R1 RETAINED · R41-2-1, -2, -3: the first Jump is only a small hop and starts a film that never changes; he runs on the spot and everything comes at 750 pt/s, once a second → Runner, Start",
+    "R2 RETAINED · R41-2-4: Jump turns gravity over → Runner",
+    "R3 RETAINED · R41-2-5: blocks from the floor and from the ceiling in turn; they shove him back and do not kill → Block1, Block2, Block3, Block4, Block5",
+    "R4 RETAINED · R41-2-7: the sixth comes on the ceiling and slides down to the floor: stay where you are → Block6",
+    "R5 RETAINED · R41-2-6: claws behind him → Claws",
+    "R6 RETAINED · the next ones are twice as high → Block7, Block8, Block9, Block10, Block11",
+    "R7 RETAINED · R41-2-8: the twelfth goes down to the floor and up again: turn as usual, do not believe it → Block12",
+    "R8 RETAINED · R41-2-9: the fifteenth grows a second block on the ceiling, a ghost: he goes through it → Block15, Ghost",
+    "R9 RETAINED · R41-2-10, -12: the door comes on the floor and turns over to the ceiling half-way → Exit",
+    "R10 RETAINED · R41-2-11: a claw wheel comes out from behind along the floor → Wheel",
+    "A1 ADDED · A41-2-1: in the pause a fourteenth: it does what the twelfth did, but it stays down → Block14",
+    "A2 ADDED · A41-2-2: between the ghost and the door teeth hang from the ceiling: down once more, and up again before the wheel is there → Hanging",
+    "Fires on the solution run: R3 Block1 0.00 s → R1 Start 0.00 s → R3 Block2 0.98 s → R3 Block3 2.00 s → R3 Block4 3.00 s → R3 Block5 4.00 s → R4 Block6 5.00 s → R6 Block7 6.00 s → R6 Block8 7.00 s → R6 Block9 8.00 s → R6 Block10 8.98 s → R6 Block11 9.98 s → R7 Block12 10.98 s → A1 Block14 12.98 s → R8 Block15 13.98 s → R8 Ghost 13.98 s → A2 Hanging 14.98 s → R9 Exit 16.07 s → R10 Wheel 16.80 s",
+    "Par 19 s · bot clear 18.17 s · deaths expected 6–18 · tier D7",
+    "Wrong (must die, suite 19): keep the beat",
+    "Wrong (must die, suite 19): believe the twelfth",
+    "Wrong (must die, suite 19): the fourteenth goes up again too",
+    "Wrong (must die, suite 19): stay up for the door",
+    "Wrong (must die, suite 19): meet the door on the floor",
+    "Decision: UNKNOWN: whether he can turn over in the air -> no, only from where he runs",
+    "Decision: UNKNOWN: whether the floor half of the fifteenth is solid -> it is, like every other block",
+    "Decision: UNKNOWN: whether door and wheel go by the clock -> they do",
+    "Decision: The hop of the first button is 14 pt, as measured",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l041.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "041·3",
+   "title": "Turn! Turn!",
+   "tier": "D7",
+   "line": "R1 he runs by himself and never stops except at a wall; Jump turns him round, there is no jumping · R2 just before the door teeth come up, and one more cell towards him every quarter of a second · R3 at the other end a switch comes out: a trap. Who steps on it has teeth from the whole ceiling · R4 then teeth from both ends, one cell a second, until only two cells in the middle are free · R5 the next time he gets near it the door slides into the wall and comes out at the other end · R6 on the way there teeth come out of that end and do not stop · R7 this time the switch at the end is the way out: all teeth are gone · R8 a half saw comes up behind him, a little faster than he is · A1 when the teeth have gone back, the middle, which was the only safe place, is the only dangerous one · A2 on the last run teeth come up once more before the door and go again: turn away from them, towards the saw, and back",
+   "stage": 3,
+   "base": {
+    "terrain": [
+     {
+      "x": 384.0,
+      "y": 224.0,
+      "w": 576.0,
+      "h": 16.0,
+      "top": true,
+      "bot": false,
+      "n": "Slab",
+      "k": "te468596",
+      "ts": [],
+      "bs": [
+       [
+        384.0,
+        960.0
+       ]
+      ]
+     },
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1296.0,
+      "h": 240.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "tece4129",
+      "ts": [],
+      "bs": [
+       [
+        336.0,
+        960.0
+       ]
+      ]
+     },
+     {
+      "x": 0.0,
+      "y": 240.0,
+      "w": 336.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tee2792a",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 960.0,
+      "y": 240.0,
+      "w": 336.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te17c0b6",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 0.0,
+      "y": 288.0,
+      "w": 1296.0,
+      "h": 432.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te14902e",
+      "ts": [
+       [
+        336.0,
+        960.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "dofd611c",
+      "open": false,
+      "x": 360.0,
+      "y": 288.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "fl": true,
+      "p": "idle",
+      "x": 934.0,
+      "y": 288.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 8.83 s (frame 530): fired R2 Near1, R2 Near2, R2 Near3, R2 Near4, R2 Near5, R2 Near6, R4 Left1, R4 Left2, R4 Left3, R4 Left4, R4 Left5, R4 Right1, R4 Right2, R4 Right3, R4 Right4, R4 Right5, R2 Line1, R3 BadSwitch, R3 Over",
+     "rm": [],
+     "add": {
+      "spikes": [
+       {
+        "d": "u",
+        "k": "sp03ed4b",
+        "n": 2,
+        "x": 384.0,
+        "y": 276.0,
+        "nm": "Left1"
+       },
+       {
+        "d": "u",
+        "k": "sp59671b",
+        "n": 2,
+        "x": 432.0,
+        "y": 276.0,
+        "nm": "Left2"
+       },
+       {
+        "d": "u",
+        "k": "sp5482e6",
+        "n": 2,
+        "x": 480.0,
+        "y": 276.0,
+        "nm": "Left3"
+       },
+       {
+        "d": "u",
+        "k": "sp22da1c",
+        "n": 2,
+        "x": 912.0,
+        "y": 276.0,
+        "nm": "Right1"
+       },
+       {
+        "d": "u",
+        "k": "sp9a3a27",
+        "n": 2,
+        "x": 864.0,
+        "y": 276.0,
+        "nm": "Right2"
+       },
+       {
+        "d": "u",
+        "k": "spc357f3",
+        "n": 2,
+        "x": 816.0,
+        "y": 276.0,
+        "nm": "Right3"
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 706.5,
+      "y": 288.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 14.50 s (frame 870): fired A1 Middle, R5 Exit, R5 DoorLine, R6 Far1, R6 Far2, R6 Far3, R6 Far4, R6 Far5, R6 Far6, R6 Far7, R6 Far8, R6 Far9, R6 Far10, R6 Far11, R6 Line2, R7 GoodSwitch",
+     "rm": [
+      "dofd611c"
+     ],
+     "add": {
+      "spikes": [
+       {
+        "d": "u",
+        "k": "sp30137e",
+        "n": 2,
+        "x": 864.0,
+        "y": 276.0,
+        "nm": "Far1"
+       },
+       {
+        "d": "u",
+        "k": "sp779104",
+        "n": 2,
+        "x": 816.0,
+        "y": 276.0,
+        "nm": "Far2"
+       },
+       {
+        "d": "u",
+        "k": "sp6cb86f",
+        "n": 2,
+        "x": 768.0,
+        "y": 276.0,
+        "nm": "Far3"
+       },
+       {
+        "d": "u",
+        "k": "spc2cb93",
+        "n": 2,
+        "x": 720.0,
+        "y": 276.0,
+        "nm": "Far4"
+       },
+       {
+        "d": "u",
+        "k": "sp6a43c0",
+        "n": 2,
+        "x": 672.0,
+        "y": 276.0,
+        "nm": "Far5"
+       },
+       {
+        "d": "u",
+        "k": "sp1474c1",
+        "n": 2,
+        "x": 624.0,
+        "y": 276.0,
+        "nm": "Far6"
+       }
+      ],
+      "doors": [
+       {
+        "fake": false,
+        "k": "do794c91",
+        "open": false,
+        "x": 936.0,
+        "y": 288.0,
+        "n": "Exit"
+       }
+      ],
+      "saws": [
+       {
+        "art": [
+         [
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          -6.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sadfd7bf",
+        "r": 12.0,
+        "x": 360.0,
+        "y": 282.0,
+        "n": "GoodSwitch"
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "run",
+      "x": 421.5,
+      "y": 288.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 927.0,
+      "y": 270.0,
+      "w": 21.0,
+      "h": 16.0,
+      "t": "R3 BadSwitch"
+     },
+     {
+      "x": 927.0,
+      "y": 270.0,
+      "w": 21.0,
+      "h": 16.0,
+      "t": "R3 Ceiling"
+     },
+     {
+      "x": 348.0,
+      "y": 270.0,
+      "w": 24.0,
+      "h": 16.0,
+      "t": "R7 GoodSwitch"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M917.5 268 L901.5 268 L885 268 L869 268 L852.5 268 L836.5 268 L820 268 L804 268 L787.5 268 L771.5 268 L755 268 L739 268 L722.5 268 L706.5 268 L690 268 L673.5 268 L657.5 268 L641 268 L625 268 L608.5 268 L592.5 268 L576 268 L560 268 L543.5 268 L527.5 268 L551.5 268 L568 268 L584.5 268 L600.5 268 L617 268 L633 268 L649.5 268 L665.5 268 L682 268 L698 268 L714.5 268 L730.5 268 L747 268 L763 268 L779.5 268 L795.5 268 L812 268 L828.5 268 L844.5 268 L861 268 L877 268 L893.5 268 L877 268 L861 268 L844.5 268 L828.5 268 L812 268 L795.5 268 L779.5 268 L763 268 L747 268 L730.5 268 L714.5 268 L698 268 L682 268 L665.5 268 L649.5 268 L665.5 268 L682 268 L657.5 268 L673.5 268 L690 268 L665.5 268 L649.5 268 L665.5 268 L682 268 L657.5 268 L673.5 268 L690 268 L665.5 268 L649.5 268 L665.5 268 L682 268 L657.5 268 L673.5 268 L690 268 L665.5 268 L649.5 268 L665.5 268 L682 268 L657.5 268 L673.5 268 L690 268 L665.5 268 L649.5 268 L665.5 268 L682 268 L657.5 268 L673.5 268 L690 268 L665.5 268 L649.5 268 L665.5 268 L682 268 L657.5 268 L673.5 268 L690 268 L665.5 268 L649.5 268 L665.5 268 L682 268 L698 268 L714.5 268 L730.5 268 L747 268 L763 268 L779.5 268 L795.5 268 L812 268 L828.5 268 L844.5 268 L861 268 L877 268 L893.5 268 L869 268 L852.5 268 L836.5 268 L820 268 L804 268 L787.5 268 L771.5 268 L755 268 L739 268 L722.5 268 L706.5 268 L690 268 L673.5 268 L657.5 268 L641 268 L625 268 L608.5 268 L592.5 268 L576 268 L560 268 L543.5 268 L527.5 268 L511 268 L495 268 L478.5 268 L462.5 268 L446 268 L429.5 268 L454 268 L470.5 268 L486.5 268 L503 268 L519 268 L535.5 268 L551.5 268 L568 268 L584.5 268 L600.5 268 L617 268 L633 268 L649.5 268 L665.5 268 L682 268 L698 268 L714.5 268 L730.5 268 L747 268 L763 268 L739 268 L722.5 268 L706.5 268 L690 268 L673.5 268 L657.5 268 L641 268 L625 268 L608.5 268 L592.5 268 L576 268 L560 268 L543.5 268 L527.5 268 L511 268 L495 268 L478.5 268 L462.5 268 L446 268 L429.5 268 L413.5 268 L397 268 L381 268 L397 268 L413.5 268 L429.5 268 L446 268 L462.5 268 L478.5 268 L495 268 L511 268 L527.5 268 L543.5 268 L560 268 L576 268 L592.5 268 L608.5 268 L625 268 L641 268 L657.5 268 L673.5 268 L690 268 L706.5 268 L722.5 268 L698 268 L682 268 L665.5 268 L682 268 L698 268 L714.5 268 L730.5 268 L747 268 L763 268 L779.5 268 L795.5 268 L812 268 L828.5 268 L844.5 268 L861 268 L877 268 L893.5 268 L909.5 268",
+      "t": "solution (bot, 17.77 s)",
+      "lx": 914.0,
+      "ly": 178.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: In the reference nothing happens any more once the teeth have gone back, and the last run is a straight one. Ours takes the resting place away and asks for two turns with the saw behind him.",
+    "R1 RETAINED · R41-3-1, -2, -3: he runs by himself and never stops except at a wall; Jump turns him round, there is no jumping → Runner",
+    "R2 RETAINED · R41-3-4: just before the door teeth come up, and one more cell towards him every quarter of a second → Line1, Near1, Near2, Near3, Near4, Near5, Near6",
+    "R3 RETAINED · R41-3-5: at the other end a switch comes out: a trap. Who steps on it has teeth from the whole ceiling → BadSwitch, Ceiling, Slab, Over",
+    "R4 RETAINED · R41-3-6: then teeth from both ends, one cell a second, until only two cells in the middle are free → Left1, Left2, Left3, Left4, Left5, Right1, Right2, Right3, Right4, Right5",
+    "R5 RETAINED · R41-3-8: the next time he gets near it the door slides into the wall and comes out at the other end → DoorLine, Exit",
+    "R6 RETAINED · R41-3-9: on the way there teeth come out of that end and do not stop → Line2, Far1, Far2, Far3, Far4, Far5, Far6, Far7, Far8, Far9, Far10, Far11",
+    "R7 RETAINED · R41-3-10: this time the switch at the end is the way out: all teeth are gone → GoodSwitch, Pressed",
+    "R8 RETAINED · R41-3-11: a half saw comes up behind him, a little faster than he is → Saw",
+    "A1 ADDED · A41-3-1: when the teeth have gone back, the middle, which was the only safe place, is the only dangerous one → Middle",
+    "A2 ADDED · A41-3-2: on the last run teeth come up once more before the door and go again: turn away from them, towards the saw, and back → Line3, Last",
+    "Fires on the solution run: R2 Near1 1.67 s → R2 Near2 1.67 s → R2 Near3 1.67 s → R2 Near4 1.67 s → R2 Near5 1.67 s → R2 Near6 1.67 s → R4 Left1 1.67 s → R4 Left2 1.67 s → R4 Left3 1.67 s → R4 Left4 1.67 s → R4 Left5 1.67 s → R4 Right1 1.67 s → R4 Right2 1.67 s → R4 Right3 1.67 s → R4 Right4 1.67 s → R4 Right5 1.67 s → R2 Line1 1.67 s → R3 BadSwitch 2.88 s → R3 Over 3.58 s → A1 Middle 9.47 s → R5 Exit 11.55 s → R5 DoorLine 11.55 s → R6 Far1 13.02 s → R6 Far2 13.02 s → R6 Far3 13.02 s → R6 Far4 13.02 s → R6 Far5 13.02 s → R6 Far6 13.02 s → R6 Far7 13.02 s → R6 Far8 13.02 s → R6 Far9 13.02 s → R6 Far10 13.02 s → R6 Far11 13.02 s → R6 Line2 13.02 s → R7 GoodSwitch 13.70 s → R7 Pressed 14.68 s → R8 Saw 15.67 s → A2 Last 16.12 s → A2 Line3 16.12 s",
+    "Par 22 s · bot clear 17.77 s · deaths expected 10–25 · tier D7",
+    "Wrong (must die, suite 19): run for the door",
+    "Wrong (must die, suite 19): back to the switch",
+    "Wrong (must die, suite 19): round again too early",
+    "Wrong (must die, suite 19): stop turning in the middle",
+    "Wrong (must die, suite 19): stay in the middle",
+    "Wrong (must die, suite 19): after the door",
+    "Wrong (must die, suite 19): away from the teeth and round again",
+    "Wrong (must die, suite 19): straight to the door",
+    "Wrong (must die, suite 19): wait for the last teeth too long",
+    "Decision: UNKNOWN: what sets off the saw -> 1.0 s after the switch, so who turns at once has the longer lead",
+    "Decision: UNKNOWN: whether the door would also run off during the first teeth -> its line counts only after the teeth in the middle",
+    "Decision: Not copied: in three lives of the reference the button stopped working after two turns, a fault of its input",
+    "Decision: Both switches are the switch of all levels (24 × 12, half of it stays out when pressed)",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l041.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "041·4",
+   "title": "Both Sides of It",
+   "tier": "D7",
+   "line": "R1 left or Right sets him off; he runs to and fro by himself and turns near the walls · R2 jump puts him on the other side of the slab · R3 first run, one tooth on top · R4 everything changes whenever he turns; second run, top, underneath, top · R5 third run, the same places with more teeth, and the last ones change sides just before he is there · R6 fourth run, two saws come towards him, one on top, one underneath 240 pt behind it, and suddenly speed up · R7 fifth run, the door rises and runs away from him, slower than he is · R8 a third saw sweeps the slab at the end · A1 past the saws the side that saved him has teeth: down once more · A2 a tooth underneath keeps him on top while the door runs; then the door changes sides itself, and he has to follow it",
+   "stage": 4,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 192.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tea9c55c",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1104.0,
+      "y": 0.0,
+      "w": 192.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted6da5d",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 192.0,
+      "y": 288.0,
+      "w": 912.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te40c4b4",
+      "ts": [
+       [
+        192.0,
+        1104.0
+       ]
+      ],
+      "bs": [
+       [
+        192.0,
+        1104.0
+       ]
+      ]
+     }
+    ],
+    "spikes": [
+     {
+      "d": "u",
+      "k": "sp5fb3dd",
+      "n": 1,
+      "x": 636.0,
+      "y": 276.0,
+      "nm": "One"
+     }
+    ],
+    "blocks": [],
+    "embers": [],
+    "doors": [],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 264.0,
+      "y": 288.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 9.33 s (frame 560): fired R4 Two1, R4 Two2, R4 Two3, R4 Turn1, R3 One, R5 Three1, R5 Three2, R5 Three3, R5 Turn2, R5 Three4, R5 Change",
+     "rm": [
+      "sp5fb3dd"
+     ],
+     "add": {
+      "spikes": [
+       {
+        "d": "d",
+        "k": "sp7b58ff",
+        "n": 2,
+        "x": 624.0,
+        "y": 336.0,
+        "nm": "Three2"
+       },
+       {
+        "d": "d",
+        "k": "sp0cb17b",
+        "n": 2,
+        "x": 864.0,
+        "y": 336.0,
+        "nm": "Three4"
+       },
+       {
+        "d": "u",
+        "k": "spae0b5b",
+        "n": 2,
+        "x": 384.0,
+        "y": 276.0,
+        "nm": "Three1"
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 906.5,
+      "y": 288.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 12.00 s (frame 720): fired R6 Saw1, R6 Turn3, R6 Saw2",
+     "rm": [
+      "sp5fb3dd"
+     ],
+     "add": {
+      "saws": [
+       {
+        "b": true,
+        "cog": false,
+        "k": "sa771048",
+        "r": 25.0,
+        "x": 685.5,
+        "y": 285.0,
+        "n": "Saw1"
+       },
+       {
+        "b": true,
+        "cog": false,
+        "k": "saf1a469",
+        "r": 25.0,
+        "x": 445.5,
+        "y": 336.0,
+        "n": "Saw2"
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "gf": true,
+      "p": "run",
+      "x": 557.0,
+      "y": 336.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [],
+    "sol": [
+     {
+      "g": "M280.5 268 L296.5 268 L313 268 L329 268 L345.5 268 L361.5 268 L378 268 L394 268 L410.5 268 L426.5 268 L443 268 L459 268 L475.5 268 L491.5 268 L508 268 L524.5 316 L540.5 316 L557 316 L573 316 L589.5 316 L605.5 316 L622 316 L638 316 L654.5 316 L670.5 316 L687 316 L703 316 L719.5 316 L735.5 316 L752 316 L768.5 316 L784.5 316 L801 316 L817 316 L833.5 316 L849.5 316 L866 316 L882 316 L898.5 316 L914.5 316 L931 316 L947 316 L963.5 316 L979.5 316 L996 316 L1012.5 316 L1028.5 316 L1045 316 L1020.5 316 L1004 316 L988 316 L971.5 316 L955.5 316 L939 316 L923 316 L906.5 316 L890.5 316 L874 316 L857.5 316 L841.5 316 L825 316 L809 316 L792.5 316 L776.5 316 L760 316 L744 268 L727.5 268 L711.5 268 L695 268 L679 268 L662.5 268 L646.5 268 L630 268 L613.5 268 L597.5 268 L581 268 L565 268 L548.5 268 L532.5 268 L516 268 L500 268 L483.5 316 L467.5 316 L451 316 L435 316 L418.5 316 L402.5 316 L386 316 L369.5 316 L353.5 316 L337 316 L321 316 L304.5 316 L288.5 316 L272 316 L256 316 L239.5 316 L256 316 L272 316 L288.5 316 L304.5 316 L321 316 L337 316 L353.5 316 L369.5 316 L386 316 L402.5 316 L418.5 316 L435 316 L451 316 L467.5 316 L483.5 316 L500 316 L516 316 L532.5 316 L548.5 268 L565 268 L581 268 L597.5 268 L613.5 268 L630 268 L646.5 268 L662.5 268 L679 268 L695 268 L711.5 268 L727.5 268 L744 268 L760 268 L776.5 268 L792.5 268 L809 268 L825 268 L841.5 268 L857.5 268 L874 268 L890.5 268 L906.5 268 L923 268 L939 268 L955.5 268 L971.5 268 L988 268 L1004 268 L1020.5 268 L1036.5 268 L1053 268 L1028.5 268 L1012.5 316 L996 316 L979.5 316 L963.5 316 L947 316 L931 316 L914.5 316 L898.5 316 L882 316 L866 316 L849.5 316 L833.5 316 L817 316 L801 316 L784.5 316 L768.5 316 L752 316 L735.5 316 L719.5 316 L703 316 L687 316 L670.5 316 L654.5 316 L638 316 L622 316 L605.5 316 L589.5 316 L573 316 L557 316 L540.5 316 L524.5 268 L508 268 L491.5 268 L475.5 268 L459 268 L443 268 L426.5 316 L410.5 316 L394 316 L378 316 L361.5 316 L345.5 316 L329 316 L313 316 L296.5 316 L280.5 316 L264 316 L247.5 316 L264 316 L280.5 316 L296.5 316 L313 268 L329 268 L345.5 268 L361.5 268 L378 268 L394 268 L410.5 268 L426.5 268 L443 268 L459 268 L475.5 268 L491.5 268 L508 268 L524.5 268 L540.5 268 L557 268 L573 268 L589.5 268 L605.5 268 L622 268 L638 268 L654.5 268 L670.5 268 L687 268 L703 268 L719.5 268 L735.5 316 L752 316 L768.5 316 L784.5 316",
+      "t": "solution (bot, 15.88 s)",
+      "lx": 244.0,
+      "ly": 178.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 636.0,
+      "y": 242.0,
+      "t": "R3 One"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: In the reference the fourth run is over once the saws are past, and the door stays on its side. Ours has one more pair of teeth and a door that has learnt his trick.",
+    "R1 RETAINED · R41-4-1, -2: Left or Right sets him off; he runs to and fro by himself and turns near the walls → Runner",
+    "R2 RETAINED · R41-4-3: Jump puts him on the other side of the slab → Runner, @terrain",
+    "R3 RETAINED · R41-4-4: first run, one tooth on top → One",
+    "R4 RETAINED · R41-4-5, -6: everything changes whenever he turns; second run, top, underneath, top → Turn1, Two1, Two2, Two3",
+    "R5 RETAINED · R41-4-7, -8: third run, the same places with more teeth, and the last ones change sides just before he is there → Turn2, Three1, Three2, Change, Three3, Three4",
+    "R6 RETAINED · R41-4-9, -10, -11: fourth run, two saws come towards him, one on top, one underneath 240 pt behind it, and suddenly speed up → Turn3, Saw1, Saw2",
+    "R7 RETAINED · R41-4-12, -13, -14: fifth run, the door rises and runs away from him, slower than he is → Turn4, Exit",
+    "R8 RETAINED · R41-4-15: a third saw sweeps the slab at the end → Fetch1, Fetch2",
+    "A1 ADDED · A41-4-1: past the saws the side that saved him has teeth: down once more → Late, Four",
+    "A2 ADDED · A41-4-2: a tooth underneath keeps him on top while the door runs; then the door changes sides itself, and he has to follow it → Under, Exit",
+    "Fires on the solution run: R4 Two1 3.28 s → R4 Two2 3.28 s → R4 Two3 3.28 s → R4 Turn1 3.28 s → R3 One 3.28 s → R5 Three1 6.63 s → R5 Three2 6.63 s → R5 Three3 6.63 s → R5 Turn2 6.63 s → R5 Three4 8.50 s → R5 Change 8.50 s → R6 Saw1 9.98 s → R6 Turn3 9.98 s → R6 Saw2 11.32 s → A1 Four 12.32 s → A1 Late 12.32 s → R7/A2 Exit 13.33 s → A2 Under 13.33 s → R7 Turn4 13.33 s",
+    "Par 17 s · bot clear 15.88 s · deaths expected 8–20 · tier D7",
+    "Wrong (must die, suite 19): no button",
+    "Wrong (must die, suite 19): stay up on the second run",
+    "Wrong (must die, suite 19): stay underneath on the second run",
+    "Wrong (must die, suite 19): the same rhythm again",
+    "Wrong (must die, suite 19): on top for the saws",
+    "Wrong (must die, suite 19): underneath for the saws",
+    "Wrong (must die, suite 19): stay up after the saws",
+    "Wrong (must die, suite 19): stay underneath for the door",
+    "Wrong (must die, suite 19): stay on top for the door",
+    "Decision: UNKNOWN: whether the last row of the third run always goes underneath or to the side where he is not -> always underneath",
+    "Decision: UNKNOWN: what happens to him who misses the door -> it runs into the wall, and a saw on each side comes for him",
+    "Decision: Both halves of a change of side count: 4 frames he is still here, 4 frames already there; a press during it counts right after it",
+    "Decision: Not copied: a turn that falls into a change of side is made twice in the reference",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l041.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "041·5",
+   "title": "Seven Runs",
+   "tier": "D7",
+   "line": "R1 he runs by himself and the walls turn him round; Left and Right do nothing · R2 one tooth; every set goes away just before the wall · R3 two teeth, and the second slips 48 pt away just when he wants to jump it · R4 two teeth, and the second rushes at him · R5 three half saws, and the middle one leaps into the air: run under it, do not jump · R6 three blocks with teeth between them; a block stops him, he runs on the spot · R7 a spring board, and a claw wheel behind it, far too big for a jump: the board throws him over · R8 at last the door, with a board in front and teeth behind: this board throws him too far, he has to jump over it · A1 the first tooth does not stay behind: once he is over it, it comes after him, faster than he is · A2 where the board throws him down a tooth comes up while he is in the air",
+   "stage": 5,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 192.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tea9c55c",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1104.0,
+      "y": 0.0,
+      "w": 192.0,
+      "h": 720.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted6da5d",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 192.0,
+      "y": 336.0,
+      "w": 912.0,
+      "h": 384.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te33ade3",
+      "ts": [
+       [
+        192.0,
+        1104.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "fl": true,
+      "p": "idle",
+      "x": 1032.0,
+      "y": 336.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 15.83 s (frame 950): fired R2/A1 Tooth1, R2 Run1, R2 End1, R3 Tooth2a, R3 Tooth2b, R3 Run2, R3 End2, R4 Tooth3a, R4 Tooth3b, R4 Run3, R4 End3, R5 Saw1, R5 Saw2, R5 Saw3, R5 Run4, R5 End4, R6 Block1, R6 Block2, R6 Block3, R6 Gap1, R6 Gap2, R6 Run5",
+     "rm": [],
+     "add": {
+      "terrain": [
+       {
+        "x": 720.0,
+        "y": 288.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Block1",
+        "k": "te2a84a8",
+        "ts": [
+         [
+          720.0,
+          768.0
+         ]
+        ],
+        "bs": [
+         [
+          720.0,
+          768.0
+         ]
+        ]
+       },
+       {
+        "x": 624.0,
+        "y": 288.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Block2",
+        "k": "te845a3a",
+        "ts": [
+         [
+          624.0,
+          672.0
+         ]
+        ],
+        "bs": [
+         [
+          624.0,
+          672.0
+         ]
+        ]
+       },
+       {
+        "x": 528.0,
+        "y": 288.0,
+        "w": 48.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Block3",
+        "k": "te1758f8",
+        "ts": [
+         [
+          528.0,
+          576.0
+         ]
+        ],
+        "bs": [
+         [
+          528.0,
+          576.0
+         ]
+        ]
+       }
+      ],
+      "spikes": [
+       {
+        "d": "u",
+        "k": "sp93ff23",
+        "n": 2,
+        "x": 672.0,
+        "y": 324.0,
+        "nm": "Gap1"
+       },
+       {
+        "d": "u",
+        "k": "sp7edf12",
+        "n": 2,
+        "x": 576.0,
+        "y": 324.0,
+        "nm": "Gap2"
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "jump",
+      "x": 730.0,
+      "y": 256.5
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 20.25 s (frame 1215): fired R6 End5, R7 Run6, R7 Wheel, R7 Rise, R7 Board1",
+     "rm": [],
+     "add": {
+      "saws": [
+       {
+        "art": [
+         [
+          -5.0,
+          6.0,
+          10.0,
+          3.0,
+          "edge"
+         ],
+         [
+          -24.0,
+          0.0,
+          48.0,
+          6.0,
+          "body"
+         ],
+         [
+          -24.0,
+          0.0,
+          48.0,
+          3.0,
+          "surf"
+         ]
+        ],
+        "b": false,
+        "cog": false,
+        "k": "sa0c2d37",
+        "r": 24.0,
+        "x": 696.0,
+        "y": 327.0,
+        "n": "Board1"
+       },
+       {
+        "b": true,
+        "cog": false,
+        "k": "sae3c95b",
+        "pl": [
+         [
+          [
+           [
+            6.1,
+            -32.3
+           ],
+           [
+            14.3,
+            -29.6
+           ],
+           [
+            21.4,
+            -24.9
+           ],
+           [
+            27.2,
+            -18.5
+           ],
+           [
+            31.0,
+            -10.8
+           ],
+           [
+            32.8,
+            -2.4
+           ],
+           [
+            32.3,
+            6.1
+           ],
+           [
+            29.6,
+            14.3
+           ],
+           [
+            24.9,
+            21.4
+           ],
+           [
+            18.5,
+            27.2
+           ],
+           [
+            10.8,
+            31.0
+           ],
+           [
+            2.4,
+            32.8
+           ],
+           [
+            -6.1,
+            32.3
+           ],
+           [
+            -14.3,
+            29.6
+           ],
+           [
+            -21.4,
+            24.9
+           ],
+           [
+            -27.2,
+            18.5
+           ],
+           [
+            -31.0,
+            10.8
+           ],
+           [
+            -32.8,
+            2.4
+           ],
+           [
+            -32.3,
+            -6.1
+           ],
+           [
+            -29.6,
+            -14.3
+           ],
+           [
+            -24.9,
+            -21.4
+           ],
+           [
+            -18.5,
+            -27.2
+           ],
+           [
+            -10.8,
+            -31.0
+           ],
+           [
+            -2.4,
+            -32.8
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            -4.8,
+            -27.7
+           ],
+           [
+            -1.4,
+            -36.0
+           ],
+           [
+            3.0,
+            -43.4
+           ],
+           [
+            8.4,
+            -49.9
+           ],
+           [
+            14.5,
+            -55.4
+           ],
+           [
+            21.2,
+            -59.7
+           ],
+           [
+            28.3,
+            -62.9
+           ],
+           [
+            23.1,
+            -57.1
+           ],
+           [
+            19.1,
+            -50.7
+           ],
+           [
+            16.3,
+            -44.1
+           ],
+           [
+            14.6,
+            -37.3
+           ],
+           [
+            14.1,
+            -30.5
+           ],
+           [
+            14.6,
+            -24.0
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            16.2,
+            -22.9
+           ],
+           [
+            24.4,
+            -26.4
+           ],
+           [
+            32.8,
+            -28.6
+           ],
+           [
+            41.2,
+            -29.4
+           ],
+           [
+            49.4,
+            -28.9
+           ],
+           [
+            57.2,
+            -27.2
+           ],
+           [
+            64.4,
+            -24.5
+           ],
+           [
+            56.7,
+            -24.0
+           ],
+           [
+            49.4,
+            -22.3
+           ],
+           [
+            42.7,
+            -19.6
+           ],
+           [
+            36.7,
+            -16.0
+           ],
+           [
+            31.5,
+            -11.6
+           ],
+           [
+            27.3,
+            -6.6
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            27.7,
+            -4.8
+           ],
+           [
+            36.0,
+            -1.4
+           ],
+           [
+            43.4,
+            3.0
+           ],
+           [
+            49.9,
+            8.4
+           ],
+           [
+            55.4,
+            14.5
+           ],
+           [
+            59.7,
+            21.2
+           ],
+           [
+            62.9,
+            28.3
+           ],
+           [
+            57.1,
+            23.1
+           ],
+           [
+            50.7,
+            19.1
+           ],
+           [
+            44.1,
+            16.3
+           ],
+           [
+            37.3,
+            14.6
+           ],
+           [
+            30.5,
+            14.1
+           ],
+           [
+            24.0,
+            14.6
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            22.9,
+            16.2
+           ],
+           [
+            26.4,
+            24.4
+           ],
+           [
+            28.6,
+            32.8
+           ],
+           [
+            29.4,
+            41.2
+           ],
+           [
+            28.9,
+            49.4
+           ],
+           [
+            27.2,
+            57.2
+           ],
+           [
+            24.5,
+            64.4
+           ],
+           [
+            24.0,
+            56.7
+           ],
+           [
+            22.3,
+            49.4
+           ],
+           [
+            19.6,
+            42.7
+           ],
+           [
+            16.0,
+            36.7
+           ],
+           [
+            11.6,
+            31.5
+           ],
+           [
+            6.6,
+            27.3
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            4.8,
+            27.7
+           ],
+           [
+            1.4,
+            36.0
+           ],
+           [
+            -3.0,
+            43.4
+           ],
+           [
+            -8.4,
+            49.9
+           ],
+           [
+            -14.5,
+            55.4
+           ],
+           [
+            -21.2,
+            59.7
+           ],
+           [
+            -28.3,
+            62.9
+           ],
+           [
+            -23.1,
+            57.1
+           ],
+           [
+            -19.1,
+            50.7
+           ],
+           [
+            -16.3,
+            44.1
+           ],
+           [
+            -14.6,
+            37.3
+           ],
+           [
+            -14.1,
+            30.5
+           ],
+           [
+            -14.6,
+            24.0
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            -16.2,
+            22.9
+           ],
+           [
+            -24.4,
+            26.4
+           ],
+           [
+            -32.8,
+            28.6
+           ],
+           [
+            -41.2,
+            29.4
+           ],
+           [
+            -49.4,
+            28.9
+           ],
+           [
+            -57.2,
+            27.2
+           ],
+           [
+            -64.4,
+            24.5
+           ],
+           [
+            -56.7,
+            24.0
+           ],
+           [
+            -49.4,
+            22.3
+           ],
+           [
+            -42.7,
+            19.6
+           ],
+           [
+            -36.7,
+            16.0
+           ],
+           [
+            -31.5,
+            11.6
+           ],
+           [
+            -27.3,
+            6.6
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            -27.7,
+            4.8
+           ],
+           [
+            -36.0,
+            1.4
+           ],
+           [
+            -43.4,
+            -3.0
+           ],
+           [
+            -49.9,
+            -8.4
+           ],
+           [
+            -55.4,
+            -14.5
+           ],
+           [
+            -59.7,
+            -21.2
+           ],
+           [
+            -62.9,
+            -28.3
+           ],
+           [
+            -57.1,
+            -23.1
+           ],
+           [
+            -50.7,
+            -19.1
+           ],
+           [
+            -44.1,
+            -16.3
+           ],
+           [
+            -37.3,
+            -14.6
+           ],
+           [
+            -30.5,
+            -14.1
+           ],
+           [
+            -24.0,
+            -14.6
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            -22.9,
+            -16.2
+           ],
+           [
+            -26.4,
+            -24.4
+           ],
+           [
+            -28.6,
+            -32.8
+           ],
+           [
+            -29.4,
+            -41.2
+           ],
+           [
+            -28.9,
+            -49.4
+           ],
+           [
+            -27.2,
+            -57.2
+           ],
+           [
+            -24.5,
+            -64.4
+           ],
+           [
+            -24.0,
+            -56.7
+           ],
+           [
+            -22.3,
+            -49.4
+           ],
+           [
+            -19.6,
+            -42.7
+           ],
+           [
+            -16.0,
+            -36.7
+           ],
+           [
+            -11.6,
+            -31.5
+           ],
+           [
+            -6.6,
+            -27.3
+           ]
+          ],
+          "#2B2233"
+         ],
+         [
+          [
+           [
+            2.7,
+            -14.3
+           ],
+           [
+            6.3,
+            -13.2
+           ],
+           [
+            9.5,
+            -11.1
+           ],
+           [
+            12.1,
+            -8.2
+           ],
+           [
+            13.8,
+            -4.8
+           ],
+           [
+            14.6,
+            -1.1
+           ],
+           [
+            14.3,
+            2.7
+           ],
+           [
+            13.2,
+            6.3
+           ],
+           [
+            11.1,
+            9.5
+           ],
+           [
+            8.2,
+            12.1
+           ],
+           [
+            4.8,
+            13.8
+           ],
+           [
+            1.1,
+            14.6
+           ],
+           [
+            -2.7,
+            14.3
+           ],
+           [
+            -6.3,
+            13.2
+           ],
+           [
+            -9.5,
+            11.1
+           ],
+           [
+            -12.1,
+            8.2
+           ],
+           [
+            -13.8,
+            4.8
+           ],
+           [
+            -14.6,
+            1.1
+           ],
+           [
+            -14.3,
+            -2.7
+           ],
+           [
+            -13.2,
+            -6.3
+           ],
+           [
+            -11.1,
+            -9.5
+           ],
+           [
+            -8.2,
+            -12.1
+           ],
+           [
+            -4.8,
+            -13.8
+           ],
+           [
+            -1.1,
+            -14.6
+           ]
+          ],
+          "#C9C2D1"
+         ]
+        ],
+        "r": 73.0,
+        "x": 782.0,
+        "y": 336.0,
+        "n": "Wheel"
+       }
+      ]
+     },
+     "nib": {
+      "p": "jump",
+      "x": 753.0,
+      "y": 145.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [],
+    "sol": [
+     {
+      "g": "M1015.5 316 L999.5 316 L983 316 L967 316 L950.5 316 L934.5 316 L918 316 L902 316 L885.5 316 L869.5 316 L853 316 L837 316 L820.5 316 L804.5 316 L788 316 L771.5 316 L755.5 316 L739 316 L723 316 L706.5 316 L690.5 307 L674 278.5 L658 261.5 L641.5 256 L625.5 262 L609 279.5 L593 308.5 L576.5 316 L560.5 316 L544 316 L527.5 316 L511.5 307 L495 278.5 L479 261.5 L462.5 256 L446.5 262 L430 279.5 L414 308.5 L397.5 316 L381.5 316 L365 316 L349 316 L332.5 316 L316.5 316 L300 316 L283.5 316 L267.5 316 L251 316 L235 316 L218.5 316 L204 316 L220.5 316 L236.5 316 L253 316 L269 316 L285.5 316 L301.5 316 L318 316 L334 316 L350.5 316 L366.5 316 L383 316 L399 316 L415.5 316 L431.5 316 L448 316 L464.5 299 L480.5 273 L497 259 L513 256.5 L529.5 265.5 L545.5 286 L562 316 L578 316 L594.5 316 L610.5 316 L627 316 L643 316 L659.5 316 L675.5 316 L692 316 L708.5 316 L724.5 316 L741 316 L757 316 L773.5 316 L789.5 316 L806 284.5 L822 264.5 L838.5 256 L854.5 259.5 L871 274 L887 300.5 L903.5 316 L919.5 316 L936 316 L952.5 316 L968.5 316 L985 316 L1001 316 L1017.5 316 L1033.5 316 L1050 316 L1066 316 L1082.5 316 L1071.5 316 L1055.5 316 L1039 316 L1023 316 L1006.5 316 L990.5 316 L974 316 L958 316 L941.5 316 L925.5 316 L909 284.5 L892.5 264.5 L876.5 256 L860 259.5 L844 274 L827.5 300.5 L811.5 316 L795 316 L779 316 L762.5 316 L746.5 316 L730 316 L714 316 L697.5 316 L681.5 316 L665 316 L648.5 284.5 L632.5 264.5 L616 256 L600 259.5 L583.5 274 L567.5 300.5 L551 316 L535 316 L518.5 316 L502.5 316 L486 316 L470 316 L453.5 316 L437.5 316 L421 316 L404.5 316 L388.5 316 L372 316 L356 316 L339.5 316 L323.5 316 L307 316 L291 316 L274.5 316 L258.5 316 L242 316 L226 316 L209.5 316 L228.5 316 L244.5 316 L261 316 L277 316 L293.5 316 L309.5 316 L326 316 L342.5 316 L358.5 316 L375 316 L391 316 L407.5 316 L423.5 291.5 L440 268.5 L456 257 L472.5 257.5 L488.5 269.5 L505 292.5 L521 316 L537.5 316 L553.5 316 L570 316 L586.5 316 L602.5 316 L619 316 L635 316 L651.5 316 L667.5 316 L684 316 L700 316 L716.5 316 L732.5 316 L749 316 L765 316 L781.5 316 L797.5 299 L814 273 L830.5 259 L846.5 256.5 L863 265.5 L879 286 L895.5 316 L911.5 316 L928 316 L944 316 L960.5 316 L976.5 316 L993 316 L1009 316 L1025.5 316 L1041.5 316 L1058 316 L1074.5 316 L1090.5 316 L1080 316 L1063.5 316 L1047.5 316 L1031 316 L1014.5 316 L998.5 316 L982 316 L966 316 L949.5 316 L933.5 316 L917 316 L901 316 L884.5 316 L868.5 316 L852 316 L836 307 L819.5 278.5 L803.5 261.5 L787 256 L770.5 262 L754.5 268 L738 251 L722 225 L705.5 211 L689.5 208.5 L673 217.5 L657 238 L640.5 268 L624.5 259 L608 230.5 L592 213.5 L575.5 208 L559.5 214 L543 231.5 L526.5 260.5 L510.5 268.5 L494 277 L478 297 L461.5 316 L445.5 316 L429 316 L413 316 L396.5 316 L380.5 316 L364 316 L348 316 L331.5 316 L315.5 316 L299 316 L282.5 316 L266.5 316 L250 316 L234 316 L217.5 316 L204 316 L220.5 316 L236.5 316 L253 316 L269 316 L285.5 316 L301.5 316 L318 316 L334 316 L350.5 316 L366.5 316 L383 316 L399 316 L415.5 316 L431.5 316 L448 316 L464.5 316 L480.5 316 L497 316 L513 316 L529.5 316 L545.5 316 L562 316 L578 316 L594.5 316 L610.5 316 L627 316 L643 316 L659.5 316 L675.5 284 L692 229 L708.5 185.5 L724.5 153.5 L741 132.5 L757 124 L773.5 126.5 L789.5 140.5 L806 166 L822 203 L838.5 243 L854.5 283 L871 316 L887 316 L903.5 316 L919.5 307 L936 278.5 L952.5 261.5 L968.5 256 L985 262 L1001 279.5 L1017.5 308.5 L1033.5 316 L1050 316 L1066 316 L1082.5 316 L1071.5 316 L1055.5 316 L1039 316 L1023 316 L1006.5 316 L990.5 316 L974 316 L958 316 L941.5 316 L925.5 316 L909 316 L892.5 316 L876.5 316 L860 316 L844 316 L827.5 316 L811.5 316 L795 316 L779 316 L762.5 316 L746.5 316 L730 316 L714 316 L697.5 316 L681.5 316 L665 316 L648.5 316 L632.5 316 L616 316 L600 316 L583.5 316 L567.5 316 L551 316 L535 316 L518.5 316 L502.5 316 L486 316 L470 316 L453.5 299 L437.5 273 L421 259 L404.5 256.5 L388.5 265.5 L372 286 L356 316 L339.5 316",
+      "t": "solution (bot, 25.10 s)",
+      "lx": 1012.0,
+      "ly": 226.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: In the reference the first run is over with one jump and the flight over the wheel ends in peace. Ours has a tooth that bites after him and one more where he comes down.",
+    "R1 RETAINED · R41-5-1, -2, -3: he runs by himself and the walls turn him round; Left and Right do nothing → Runner",
+    "R2 RETAINED · R41-5-5, -6: one tooth; every set goes away just before the wall → Run1, Tooth1, End1",
+    "R3 RETAINED · R41-5-7, -8: two teeth, and the second slips 48 pt away just when he wants to jump it → Run2, Tooth2a, Tooth2b, End2",
+    "R4 RETAINED · R41-5-9, -10: two teeth, and the second rushes at him → Run3, Tooth3a, Tooth3b, End3",
+    "R5 RETAINED · R41-5-11, -12: three half saws, and the middle one leaps into the air: run under it, do not jump → Run4, Saw1, Saw2, Saw3, End4",
+    "R6 RETAINED · R41-5-4, -13: three blocks with teeth between them; a block stops him, he runs on the spot → Run5, Block1, Block2, Block3, Gap1, Gap2, End5",
+    "R7 RETAINED · R41-5-14, -15, -16: a spring board, and a claw wheel behind it, far too big for a jump: the board throws him over → Run6, Board1, Rise, Wheel, End6",
+    "R8 RETAINED · R41-5-17, -18, -19: at last the door, with a board in front and teeth behind: this board throws him too far, he has to jump over it → Run7, Exit, Near, Board2, Behind",
+    "A1 ADDED · A41-5-1: the first tooth does not stay behind: once he is over it, it comes after him, faster than he is → Tooth1",
+    "A2 ADDED · A41-5-2: where the board throws him down a tooth comes up while he is in the air → Fly, Landing",
+    "Fires on the solution run: R2/A1 Tooth1 0.35 s → R2 Run1 0.35 s → R2 End1 3.35 s → R3 Tooth2a 3.70 s → R3 Tooth2b 3.70 s → R3 Run2 3.70 s → R3 End2 7.00 s → R4 Tooth3a 7.37 s → R4 Tooth3b 7.37 s → R4 Run3 7.37 s → R4 End3 10.65 s → R5 Saw1 11.02 s → R5 Saw2 11.02 s → R5 Saw3 11.02 s → R5 Run4 11.02 s → R5 End4 14.30 s → R6 Block1 14.73 s → R6 Block2 14.73 s → R6 Block3 14.73 s → R6 Gap1 14.73 s → R6 Gap2 14.73 s → R6 Run5 14.73 s → R6 End5 17.95 s → R7 Run6 18.52 s → R7 Wheel 19.43 s → R7 Rise 19.43 s → R7 Board1 19.90 s → A2 Landing 20.45 s → A2 Fly 20.45 s → R7 End6 21.60 s → R8 Exit 22.08 s → R8 Run7 22.08 s → R8 Behind 23.87 s → R8 Near 23.87 s",
+    "Par 26 s · bot clear 25.10 s · deaths expected 20–45 · tier D7",
+    "Wrong (must die, suite 19): no button",
+    "Wrong (must die, suite 19): one jump on the first run",
+    "Wrong (must die, suite 19): jump where the second tooth was",
+    "Wrong (must die, suite 19): wait for the far tooth",
+    "Wrong (must die, suite 19): jump the middle saw",
+    "Wrong (must die, suite 19): run into the block",
+    "Wrong (must die, suite 19): rest on the block",
+    "Wrong (must die, suite 19): jump over the board",
+    "Wrong (must die, suite 19): no button after the flight",
+    "Wrong (must die, suite 19): trust the second board",
+    "Decision: UNKNOWN: whether the lines are places or times -> places, each on its own run",
+    "Decision: The spring board is the one of Level 023",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l041.py: edit the spec (or its \"views\"), never this card."
+   ]
+  }
+ ]
+}

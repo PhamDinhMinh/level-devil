@@ -198,6 +198,31 @@ var pull_air := 1.0
 var pull_count := 0             ## Turns this life, both ways (tests).
 var _pull_drift := false        ## In the air since a turn.
 signal pull_turned(up: bool)
+## Batch 11 the runner (ControlRule.runner; reference L41, docs/research/batch11_l41_measured.md): Nib runs by himself and the player has one
+## button left. Off ("") by default, so P-S2 and every other level are unchanged. While on he stands, looking along runner_start, until the
+## first button of a life; from then on Left and Right do nothing.
+##   runner          what Jump does while he runs: "jump" = jumps as always (or the gravity flip, with gravity_flip), "turn" = he turns
+##                   round on the spot, no jump, "swap" = he goes over to the other side of the slab he runs on, in SWAP_FRAMES
+##   runner_start    the way he sets off (±1)
+##   runner_spot     he runs on the spot: the world comes to him. What shoves him away leaves him where it let go
+##   runner_ends     (left, right) he turns round by himself there. ZERO = he does not: at a wall he runs on the spot
+##   runner_slab     "swap": (top, underside) of the slab, stage y
+##   runner_hop      > 0: a first button that is Jump is only a hop of that many pt (L41 S2), no turn of gravity
+## The first button may be Jump too, except with "swap" (measured). A press during a swap counts right after it.
+const SWAP_FRAMES := 8
+var runner := &""
+var runner_start := 1
+var runner_spot := false
+var runner_ends := Vector2.ZERO
+var runner_slab := Vector2.ZERO
+var runner_hop := 0.0
+var runner_dir := 0             ## The way he runs (0 = he still stands).
+var runner_turns := 0           ## Turns at an end this life (the number of his run, 0 = the first).
+var swap_count := 0             ## Changes of side this life (tests).
+var _swap_f := 0
+var _swap_next := false
+var runner_hop_done := false    ## The first button of the life is behind him.
+signal runner_turned(turns: int)
 ## Phase 4.3 Stage.kill_top_y (open top): Nib dies (cause fall) once his whole body is above this y. -INF = off.
 var kill_top_y := -INF
 ## Batch 03 gravity-flip mode (ControlRule.gravity_flip; reference L13, docs/research/batch03_l13_measured.md §B).
@@ -385,6 +410,8 @@ func _physics_process(delta: float) -> void:
 			_auto_dir = 1 if axis > 0.0 else -1
 		elif _auto_dir != 0:
 			axis = float(_auto_dir)
+	if runner != &"":
+		axis = _runner_axis()
 	if x_lock_frames > 0:
 		# W01-002: a ControlRule flip impulse owns velocity.x for a few frames (push_x).
 		x_lock_frames -= 1
@@ -441,6 +468,10 @@ func _physics_process(delta: float) -> void:
 		jump_remapped.emit()
 	var grounded_ok := _coyote > 0.0 if tuning.coyote_frames < 0 else _air_frames <= tuning.coyote_frames
 	var press_ok := _buffer > 0.0 if tuning.buffer_frames < 0 else _press_age <= tuning.buffer_frames
+	if runner != &"" and press_ok and _runner_press(jump_pressed):
+		_buffer = 0.0
+		_press_age = NO_PRESS
+		press_ok = false
 	thrusting = thrust_accel > 0.0 and input_enabled and jump_mode == JumpMode.NORMAL and Input.is_action_pressed("jump")
 	if thrust_accel > 0.0:
 		if jump_pressed and jump_mode == JumpMode.NORMAL:
@@ -548,6 +579,8 @@ func _physics_process(delta: float) -> void:
 		facing = _step_dir if _step_left > 0.0 else flight_dir
 	elif flight and flight_dir != 0 and not (flight_ground_start and absf(axis) > 0.01 and on_floor):
 		facing = flight_dir
+	if runner != &"":
+		_runner_after()
 	if wrap_rect.has_area():
 		_wrap()
 	if global_position.y > kill_y:
@@ -764,6 +797,101 @@ func set_slow(k := 1.0) -> void:
 func set_auto_run(on: bool) -> void:
 	rule_auto_run = on
 	_auto_dir = 0
+
+
+## ControlRule.runner (see runner). what "" = off.
+func set_runner(what: StringName, start := 1, spot := false, ends := Vector2.ZERO, slab := Vector2.ZERO, hop := 0.0) -> void:
+	runner = what
+	runner_start = start
+	runner_spot = spot
+	runner_ends = ends
+	runner_slab = slab
+	runner_hop = hop
+	_stand_runner()
+
+
+func _stand_runner() -> void:
+	runner_dir = 0
+	runner_turns = 0
+	runner_hop_done = false
+	swap_count = 0
+	_swap_next = false
+	if _swap_f > 0:
+		_swap_f = 0
+		_fit_shapes()
+	if runner != &"":
+		facing = runner_start
+
+
+## Which way he runs in this frame. The first button of the life sets him off.
+func _runner_axis() -> float:
+	if not input_enabled:
+		return 0.0
+	if runner_dir == 0:
+		var go := Input.is_action_pressed("move_left") or Input.is_action_pressed("move_right")
+		if not go and (runner == &"swap" or not Input.is_action_pressed("jump")):
+			return 0.0
+		runner_dir = runner_start
+		if go:
+			runner_hop_done = true
+	return 0.0 if runner_spot else float(runner_dir)
+
+
+## Jump while he is a runner. True = the press has been used here.
+func _runner_press(fresh: bool) -> bool:
+	match runner:
+		&"turn":
+			if runner_hop_done:
+				runner_dir = -runner_dir
+				velocity.x = -velocity.x
+				facing = runner_dir
+				last_jump_frame = Engine.get_physics_frames()
+				Audio.play("jump")
+			runner_hop_done = true
+			return true
+		&"swap":
+			if runner_dir == 0:
+				return true
+			if fresh and _swap_f > 0:
+				_swap_next = true
+			elif is_on_floor():
+				_swap_f = SWAP_FRAMES
+				Audio.play("jump")
+				last_jump_frame = Engine.get_physics_frames()
+			return true
+	if runner_hop > 0.0 and not runner_hop_done:
+		runner_hop_done = true
+		_do_jump(-sqrt(2.0 * (flip_gravity if gravity_flip and flip_gravity > 0.0 else tuning.gravity) * runner_hop), false)
+		return true
+	return false
+
+
+## The ends of his run, and the change of side: he shrinks into the slab and grows out of its other face, running on all the time.
+func _runner_after() -> void:
+	if runner_ends != Vector2.ZERO and runner_dir != 0:
+		if (runner_dir < 0 and global_position.x <= runner_ends.x) or (runner_dir > 0 and global_position.x >= runner_ends.y):
+			runner_dir = -runner_dir
+			velocity.x = runner_dir * absf(velocity.x)
+			runner_turns += 1
+			runner_turned.emit(runner_turns)
+	if runner_dir != 0:
+		facing = runner_dir
+	else:
+		facing = runner_start
+	if _swap_f <= 0:
+		return
+	_swap_f -= 1
+	if _swap_f == SWAP_FRAMES / 2:
+		_set_grav_sign(-grav_sign)
+		global_position.y = runner_slab.x if grav_sign > 0 else runner_slab.y
+		velocity.y = 0.0
+		swap_count += 1
+		_hurt_stale = STALE_HURT_FRAMES
+	sprite.scale = ART_SCALE * body_scale * Vector2(1.0, maxf(0.05, absf(_swap_f - SWAP_FRAMES / 2.0) / (SWAP_FRAMES / 2.0)))
+	if _swap_f == 0 and _swap_next:
+		_swap_next = false
+		_swap_f = SWAP_FRAMES
+		Audio.play("jump")
 
 
 ## Room wrap: the feet point (x) and the body (y) past an edge come in at the other edge, speed kept.
@@ -1122,6 +1250,7 @@ func _check_hazards() -> void:
 
 ## A direct query at the current transforms: does `a` overlap the hurtbox now?
 func _hurts_now(a: Area2D) -> bool:
+	a.force_update_transform()      # a trap put back in this very frame is still at its old place for the physics server
 	var q := PhysicsShapeQueryParameters2D.new()
 	q.shape = hurt_shape.shape
 	q.transform = hurt_shape.global_transform
@@ -1149,7 +1278,7 @@ func _update_anim(delta: float) -> void:
 		a = "jump" if velocity.y * grav_sign < 0.0 else "fall"
 	elif _land_timer > 0.0:
 		a = "land"
-	elif absf(velocity.x) > 8.0:
+	elif absf(velocity.x) > 8.0 or runner_dir != 0:
 		a = "walk" if cell_hop else "run"
 	if sprite.animation != a:
 		sprite.play(a)
@@ -1414,6 +1543,7 @@ func _clear_motion() -> void:
 	flap_count = 0
 	flight_dir = 0
 	_auto_dir = 0
+	_stand_runner()
 	_auto_clock = 0
 	auto_count = 0
 	_end_hop()

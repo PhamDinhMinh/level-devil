@@ -1,0 +1,2049 @@
+{
+ "level": 41,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l041_s01",
+   "solution": [
+    "jump 3",
+    "wait 137",
+    "jump 3",
+    "wait 247",
+    "jump 3",
+    "wait 85",
+    "jump 3",
+    "wait 162",
+    "jump 3",
+    "wait 83",
+    "jump 3",
+    "wait 100",
+    "jump 3",
+    "wait 97",
+    "jump 3",
+    "wait 106",
+    "jump 3",
+    "clear 100"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "jump at every block",
+     "route": [
+      "jump 3",
+      "wait 137",
+      "jump 3",
+      "wait 119",
+      "jump 3",
+      "wait 200",
+      "jump 3",
+      "wait 400"
+     ],
+     "fires": [
+      "Block2"
+     ]
+    },
+    {
+     "label": "no button after the second block",
+     "route": [
+      "jump 3",
+      "wait 137",
+      "jump 3",
+      "wait 500"
+     ],
+     "fires": [
+      "Block3"
+     ]
+    },
+    {
+     "label": "late for the teeth",
+     "route": [
+      "jump 3",
+      "wait 137",
+      "jump 3",
+      "wait 247",
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Teeth"
+     ]
+    },
+    {
+     "label": "jump when the saw stops",
+     "route": [
+      "jump 3",
+      "wait 137",
+      "jump 3",
+      "wait 247",
+      "jump 3",
+      "wait 85",
+      "jump 3",
+      "wait 109",
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Saw"
+     ]
+    },
+    {
+     "label": "forget the tooth",
+     "route": [
+      "jump 3",
+      "wait 137",
+      "jump 3",
+      "wait 247",
+      "jump 3",
+      "wait 85",
+      "jump 3",
+      "wait 162",
+      "jump 3",
+      "wait 83",
+      "jump 3",
+      "wait 300"
+     ],
+     "fires": [
+      "Tooth"
+     ]
+    },
+    {
+     "label": "wait for the door",
+     "route": [
+      "jump 3",
+      "wait 137",
+      "jump 3",
+      "wait 247",
+      "jump 3",
+      "wait 85",
+      "jump 3",
+      "wait 162",
+      "jump 3",
+      "wait 83",
+      "jump 3",
+      "wait 100",
+      "jump 3",
+      "wait 300"
+     ],
+     "fires": [
+      "FalseDoor"
+     ]
+    },
+    {
+     "label": "over the first door and wait for the second",
+     "route": [
+      "jump 3",
+      "wait 137",
+      "jump 3",
+      "wait 247",
+      "jump 3",
+      "wait 85",
+      "jump 3",
+      "wait 162",
+      "jump 3",
+      "wait 83",
+      "jump 3",
+      "wait 100",
+      "jump 3",
+      "wait 97",
+      "jump 3",
+      "wait 300"
+     ],
+     "fires": [
+      "DoorBlock"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R41-1-1, -2: nothing happens before the first button; then he runs on the spot, the world comes to him, and only Jump does anything",
+     "nodes": [
+      "Runner",
+      "Start"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R41-1-4, -11: an honest block, 450 pt/s. Blocks do not kill, they shove him back, and lost ground stays lost",
+     "nodes": [
+      "Block1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R41-1-5: the same block, but it lifts just before him: who jumps hits it",
+     "nodes": [
+      "Block2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R41-1-6: this one lifts early and comes down again before him: now he has to jump",
+     "nodes": [
+      "Block3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R41-1-7: the teeth suddenly go faster",
+     "nodes": [
+      "Teeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R41-1-8: the half saw stops in front of him for 0.58 s and then comes on",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R41-1-9: the tooth goes by at double speed and comes back from behind",
+     "nodes": [
+      "Tooth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R41-1-10: the door comes on the road, and a block grows under it at the last moment",
+     "nodes": [
+      "DoorBlock",
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "R41-1-12: claws wait behind him",
+     "nodes": [
+      "Claws"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A41-1-1: two seconds before the door another one comes that looks the same: it kills. Over it, and into the next",
+     "nodes": [
+      "FalseDoor",
+      "FalseCart"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A41-1-2: half-way the claws take a step of 40 pt towards him: a mistake costs more from then on",
+     "nodes": [
+      "Claws"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l041_s02",
+   "solution": [
+    "jump 3",
+    "wait 73",
+    "jump 3",
+    "wait 55",
+    "jump 3",
+    "wait 57",
+    "jump 3",
+    "wait 57",
+    "jump 3",
+    "wait 57",
+    "jump 3",
+    "wait 177",
+    "jump 3",
+    "wait 57",
+    "jump 3",
+    "wait 57",
+    "jump 3",
+    "wait 57",
+    "jump 3",
+    "wait 57",
+    "jump 3",
+    "wait 105",
+    "jump 3",
+    "wait 115",
+    "jump 3",
+    "wait 49",
+    "jump 3",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "keep the beat",
+     "route": [
+      "jump 3",
+      "wait 73",
+      "jump 3",
+      "wait 55",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 500"
+     ],
+     "fires": [
+      "Block6",
+      "Block7"
+     ]
+    },
+    {
+     "label": "believe the twelfth",
+     "route": [
+      "jump 3",
+      "wait 73",
+      "jump 3",
+      "wait 55",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 177",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 300"
+     ],
+     "fires": [
+      "Block12"
+     ]
+    },
+    {
+     "label": "the fourteenth goes up again too",
+     "route": [
+      "jump 3",
+      "wait 73",
+      "jump 3",
+      "wait 55",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 177",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 300"
+     ],
+     "fires": [
+      "Block14"
+     ]
+    },
+    {
+     "label": "stay up for the door",
+     "route": [
+      "jump 3",
+      "wait 73",
+      "jump 3",
+      "wait 55",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 177",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 105",
+      "jump 3",
+      "wait 300"
+     ],
+     "fires": [
+      "Hanging"
+     ]
+    },
+    {
+     "label": "meet the door on the floor",
+     "route": [
+      "jump 3",
+      "wait 73",
+      "jump 3",
+      "wait 55",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 177",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 57",
+      "jump 3",
+      "wait 105",
+      "jump 3",
+      "wait 115",
+      "jump 3",
+      "wait 300"
+     ],
+     "fires": [
+      "Wheel"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R41-2-1, -2, -3: the first Jump is only a small hop and starts a film that never changes; he runs on the spot and everything comes at 750 pt/s, once a second",
+     "nodes": [
+      "Runner",
+      "Start"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R41-2-4: Jump turns gravity over",
+     "nodes": [
+      "Runner"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R41-2-5: blocks from the floor and from the ceiling in turn; they shove him back and do not kill",
+     "nodes": [
+      "Block1",
+      "Block2",
+      "Block3",
+      "Block4",
+      "Block5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R41-2-7: the sixth comes on the ceiling and slides down to the floor: stay where you are",
+     "nodes": [
+      "Block6"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R41-2-6: claws behind him",
+     "nodes": [
+      "Claws"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "the next ones are twice as high",
+     "nodes": [
+      "Block7",
+      "Block8",
+      "Block9",
+      "Block10",
+      "Block11"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R41-2-8: the twelfth goes down to the floor and up again: turn as usual, do not believe it",
+     "nodes": [
+      "Block12"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R41-2-9: the fifteenth grows a second block on the ceiling, a ghost: he goes through it",
+     "nodes": [
+      "Block15",
+      "Ghost"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "R41-2-10, -12: the door comes on the floor and turns over to the ceiling half-way",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R10",
+     "reference": "R41-2-11: a claw wheel comes out from behind along the floor",
+     "nodes": [
+      "Wheel"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A41-2-1: in the pause a fourteenth: it does what the twelfth did, but it stays down",
+     "nodes": [
+      "Block14"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A41-2-2: between the ghost and the door teeth hang from the ceiling: down once more, and up again before the wheel is there",
+     "nodes": [
+      "Hanging"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l041_s03",
+   "solution": [
+    "jump 3",
+    "to 528",
+    "jump 3",
+    "to 886",
+    "jump 3",
+    "to 655",
+    "jump 3",
+    "to 690",
+    "jump 3",
+    "to 655",
+    "jump 3",
+    "to 690",
+    "jump 3",
+    "to 655",
+    "jump 3",
+    "to 690",
+    "jump 3",
+    "to 655",
+    "jump 3",
+    "to 690",
+    "jump 3",
+    "to 655",
+    "jump 3",
+    "to 690",
+    "jump 3",
+    "to 655",
+    "jump 3",
+    "to 690",
+    "jump 3",
+    "to 655",
+    "jump 3",
+    "to 690",
+    "jump 3",
+    "to 655",
+    "jump 3",
+    "to 690",
+    "jump 3",
+    "to 655",
+    "jump 3",
+    "to 690",
+    "jump 3",
+    "to 655",
+    "jump 3",
+    "to 690",
+    "jump 3",
+    "to 655",
+    "jump 3",
+    "to 690",
+    "jump 3",
+    "to 655",
+    "jump 3",
+    "to 690",
+    "jump 3",
+    "to 655",
+    "jump 3",
+    "to 900",
+    "jump 3",
+    "to 430",
+    "jump 3",
+    "to 769",
+    "jump 3",
+    "to 378",
+    "jump 3",
+    "to 720",
+    "jump 3",
+    "to 670",
+    "jump 3",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "run for the door",
+     "route": [
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Near2"
+     ]
+    },
+    {
+     "label": "back to the switch",
+     "route": [
+      "jump 3",
+      "to 528",
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Ceiling"
+     ]
+    },
+    {
+     "label": "round again too early",
+     "route": [
+      "jump 3",
+      "to 528",
+      "jump 3",
+      "to 760",
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Near6"
+     ]
+    },
+    {
+     "label": "stop turning in the middle",
+     "route": [
+      "jump 3",
+      "to 528",
+      "jump 3",
+      "to 886",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "wait 100"
+     ],
+     "fires": [
+      "Left5",
+      "Right5"
+     ]
+    },
+    {
+     "label": "stay in the middle",
+     "route": [
+      "jump 3",
+      "to 528",
+      "jump 3",
+      "to 886",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "wait 100"
+     ],
+     "fires": [
+      "Middle"
+     ]
+    },
+    {
+     "label": "after the door",
+     "route": [
+      "jump 3",
+      "to 528",
+      "jump 3",
+      "to 886",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 900",
+      "jump 3",
+      "to 430",
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Far2"
+     ]
+    },
+    {
+     "label": "away from the teeth and round again",
+     "route": [
+      "jump 3",
+      "to 528",
+      "jump 3",
+      "to 886",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 900",
+      "jump 3",
+      "to 430",
+      "jump 3",
+      "to 769",
+      "jump 3",
+      "to 480",
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Far5"
+     ]
+    },
+    {
+     "label": "straight to the door",
+     "route": [
+      "jump 3",
+      "to 528",
+      "jump 3",
+      "to 886",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 900",
+      "jump 3",
+      "to 430",
+      "jump 3",
+      "to 769",
+      "jump 3",
+      "to 378",
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Last"
+     ]
+    },
+    {
+     "label": "wait for the last teeth too long",
+     "route": [
+      "jump 3",
+      "to 528",
+      "jump 3",
+      "to 886",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 690",
+      "jump 3",
+      "to 655",
+      "jump 3",
+      "to 900",
+      "jump 3",
+      "to 430",
+      "jump 3",
+      "to 769",
+      "jump 3",
+      "to 378",
+      "jump 3",
+      "to 720",
+      "jump 3",
+      "to 560",
+      "wait 200"
+     ],
+     "fires": [
+      "Saw"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R41-3-1, -2, -3: he runs by himself and never stops except at a wall; Jump turns him round, there is no jumping",
+     "nodes": [
+      "Runner"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R41-3-4: just before the door teeth come up, and one more cell towards him every quarter of a second",
+     "nodes": [
+      "Line1",
+      "Near1",
+      "Near2",
+      "Near3",
+      "Near4",
+      "Near5",
+      "Near6"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R41-3-5: at the other end a switch comes out: a trap. Who steps on it has teeth from the whole ceiling",
+     "nodes": [
+      "BadSwitch",
+      "Ceiling",
+      "Slab",
+      "Over"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R41-3-6: then teeth from both ends, one cell a second, until only two cells in the middle are free",
+     "nodes": [
+      "Left1",
+      "Left2",
+      "Left3",
+      "Left4",
+      "Left5",
+      "Right1",
+      "Right2",
+      "Right3",
+      "Right4",
+      "Right5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R41-3-8: the next time he gets near it the door slides into the wall and comes out at the other end",
+     "nodes": [
+      "DoorLine",
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R41-3-9: on the way there teeth come out of that end and do not stop",
+     "nodes": [
+      "Line2",
+      "Far1",
+      "Far2",
+      "Far3",
+      "Far4",
+      "Far5",
+      "Far6",
+      "Far7",
+      "Far8",
+      "Far9",
+      "Far10",
+      "Far11"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R41-3-10: this time the switch at the end is the way out: all teeth are gone",
+     "nodes": [
+      "GoodSwitch",
+      "Pressed"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R41-3-11: a half saw comes up behind him, a little faster than he is",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A41-3-1: when the teeth have gone back, the middle, which was the only safe place, is the only dangerous one",
+     "nodes": [
+      "Middle"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A41-3-2: on the last run teeth come up once more before the door and go again: turn away from them, towards the saw, and back",
+     "nodes": [
+      "Line3",
+      "Last"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l041_s04",
+   "solution": [
+    "dir r",
+    "wait 2",
+    "dir 0",
+    "to 500",
+    "jump 3",
+    "to 1040",
+    "wait 9",
+    "to 780",
+    "jump 3",
+    "to 520",
+    "jump 3",
+    "to 256",
+    "wait 9",
+    "to 520",
+    "jump 3",
+    "to 1040",
+    "wait 9",
+    "jump 3",
+    "to 560",
+    "jump 3",
+    "to 460",
+    "jump 3",
+    "to 256",
+    "wait 9",
+    "to 290",
+    "jump 3",
+    "to 700",
+    "jump 3",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "no button",
+     "route": [
+      "dir r",
+      "wait 2",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": []
+    },
+    {
+     "label": "stay up on the second run",
+     "route": [
+      "dir r",
+      "wait 2",
+      "dir 0",
+      "to 500",
+      "jump 3",
+      "to 1040",
+      "jump 3",
+      "wait 300"
+     ],
+     "fires": [
+      "Two1"
+     ]
+    },
+    {
+     "label": "stay underneath on the second run",
+     "route": [
+      "dir r",
+      "wait 2",
+      "dir 0",
+      "to 500",
+      "jump 3",
+      "to 1040",
+      "wait 9",
+      "wait 300"
+     ],
+     "fires": [
+      "Two2"
+     ]
+    },
+    {
+     "label": "the same rhythm again",
+     "route": [
+      "dir r",
+      "wait 2",
+      "dir 0",
+      "to 500",
+      "jump 3",
+      "to 1040",
+      "wait 9",
+      "to 780",
+      "jump 3",
+      "to 520",
+      "jump 3",
+      "to 256",
+      "wait 9",
+      "to 520",
+      "jump 3",
+      "to 780",
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Three4"
+     ]
+    },
+    {
+     "label": "on top for the saws",
+     "route": [
+      "dir r",
+      "wait 2",
+      "dir 0",
+      "to 500",
+      "jump 3",
+      "to 1040",
+      "wait 9",
+      "to 780",
+      "jump 3",
+      "to 520",
+      "jump 3",
+      "to 256",
+      "wait 9",
+      "to 520",
+      "jump 3",
+      "to 1040",
+      "wait 9",
+      "wait 300"
+     ],
+     "fires": [
+      "Saw1"
+     ]
+    },
+    {
+     "label": "underneath for the saws",
+     "route": [
+      "dir r",
+      "wait 2",
+      "dir 0",
+      "to 500",
+      "jump 3",
+      "to 1040",
+      "wait 9",
+      "to 780",
+      "jump 3",
+      "to 520",
+      "jump 3",
+      "to 256",
+      "wait 9",
+      "to 520",
+      "jump 3",
+      "to 1040",
+      "wait 9",
+      "jump 3",
+      "wait 300"
+     ],
+     "fires": [
+      "Saw2"
+     ]
+    },
+    {
+     "label": "stay up after the saws",
+     "route": [
+      "dir r",
+      "wait 2",
+      "dir 0",
+      "to 500",
+      "jump 3",
+      "to 1040",
+      "wait 9",
+      "to 780",
+      "jump 3",
+      "to 520",
+      "jump 3",
+      "to 256",
+      "wait 9",
+      "to 520",
+      "jump 3",
+      "to 1040",
+      "wait 9",
+      "jump 3",
+      "to 560",
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Four"
+     ]
+    },
+    {
+     "label": "stay underneath for the door",
+     "route": [
+      "dir r",
+      "wait 2",
+      "dir 0",
+      "to 500",
+      "jump 3",
+      "to 1040",
+      "wait 9",
+      "to 780",
+      "jump 3",
+      "to 520",
+      "jump 3",
+      "to 256",
+      "wait 9",
+      "to 520",
+      "jump 3",
+      "to 1040",
+      "wait 9",
+      "jump 3",
+      "to 560",
+      "jump 3",
+      "to 460",
+      "jump 3",
+      "to 256",
+      "wait 9",
+      "wait 200"
+     ],
+     "fires": [
+      "Under"
+     ]
+    },
+    {
+     "label": "stay on top for the door",
+     "route": [
+      "dir r",
+      "wait 2",
+      "dir 0",
+      "to 500",
+      "jump 3",
+      "to 1040",
+      "wait 9",
+      "to 780",
+      "jump 3",
+      "to 520",
+      "jump 3",
+      "to 256",
+      "wait 9",
+      "to 520",
+      "jump 3",
+      "to 1040",
+      "wait 9",
+      "jump 3",
+      "to 560",
+      "jump 3",
+      "to 460",
+      "jump 3",
+      "to 256",
+      "wait 9",
+      "to 290",
+      "jump 3",
+      "wait 500"
+     ],
+     "fires": [
+      "Fetch1"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R41-4-1, -2: Left or Right sets him off; he runs to and fro by himself and turns near the walls",
+     "nodes": [
+      "Runner"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R41-4-3: Jump puts him on the other side of the slab",
+     "nodes": [
+      "Runner",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R41-4-4: first run, one tooth on top",
+     "nodes": [
+      "One"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R41-4-5, -6: everything changes whenever he turns; second run, top, underneath, top",
+     "nodes": [
+      "Turn1",
+      "Two1",
+      "Two2",
+      "Two3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R41-4-7, -8: third run, the same places with more teeth, and the last ones change sides just before he is there",
+     "nodes": [
+      "Turn2",
+      "Three1",
+      "Three2",
+      "Change",
+      "Three3",
+      "Three4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R41-4-9, -10, -11: fourth run, two saws come towards him, one on top, one underneath 240 pt behind it, and suddenly speed up",
+     "nodes": [
+      "Turn3",
+      "Saw1",
+      "Saw2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R41-4-12, -13, -14: fifth run, the door rises and runs away from him, slower than he is",
+     "nodes": [
+      "Turn4",
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R41-4-15: a third saw sweeps the slab at the end",
+     "nodes": [
+      "Fetch1",
+      "Fetch2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A41-4-1: past the saws the side that saved him has teeth: down once more",
+     "nodes": [
+      "Late",
+      "Four"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A41-4-2: a tooth underneath keeps him on top while the door runs; then the door changes sides itself, and he has to follow it",
+     "nodes": [
+      "Under",
+      "Exit"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l041_s05",
+   "solution": [
+    "dir l",
+    "wait 2",
+    "dir 0",
+    "to 700",
+    "jump 3",
+    "to 520",
+    "jump 3",
+    "to 215",
+    "wait 9",
+    "to 450",
+    "jump 3",
+    "to 785",
+    "jump 3",
+    "to 1080",
+    "wait 9",
+    "to 930",
+    "jump 3",
+    "to 670",
+    "jump 3",
+    "to 215",
+    "wait 9",
+    "to 405",
+    "jump 3",
+    "to 783",
+    "jump 3",
+    "to 1080",
+    "wait 9",
+    "to 846",
+    "jump 3",
+    "grounded",
+    "wait 3",
+    "jump 3",
+    "grounded",
+    "wait 2",
+    "jump 3",
+    "grounded",
+    "to 215",
+    "wait 9",
+    "to 910",
+    "jump 3",
+    "to 1080",
+    "wait 9",
+    "to 466",
+    "jump 3",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "no button",
+     "route": [
+      "dir l",
+      "wait 2",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Tooth1"
+     ]
+    },
+    {
+     "label": "one jump on the first run",
+     "route": [
+      "dir l",
+      "wait 2",
+      "dir 0",
+      "to 700",
+      "jump 3",
+      "wait 300"
+     ],
+     "fires": [
+      "Tooth1"
+     ]
+    },
+    {
+     "label": "jump where the second tooth was",
+     "route": [
+      "dir l",
+      "wait 2",
+      "dir 0",
+      "to 700",
+      "jump 3",
+      "to 520",
+      "jump 3",
+      "to 215",
+      "wait 9",
+      "to 450",
+      "jump 3",
+      "to 735",
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Tooth2b"
+     ]
+    },
+    {
+     "label": "wait for the far tooth",
+     "route": [
+      "dir l",
+      "wait 2",
+      "dir 0",
+      "to 700",
+      "jump 3",
+      "to 520",
+      "jump 3",
+      "to 215",
+      "wait 9",
+      "to 450",
+      "jump 3",
+      "to 785",
+      "jump 3",
+      "to 1080",
+      "wait 9",
+      "to 930",
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Tooth3b"
+     ]
+    },
+    {
+     "label": "jump the middle saw",
+     "route": [
+      "dir l",
+      "wait 2",
+      "dir 0",
+      "to 700",
+      "jump 3",
+      "to 520",
+      "jump 3",
+      "to 215",
+      "wait 9",
+      "to 450",
+      "jump 3",
+      "to 785",
+      "jump 3",
+      "to 1080",
+      "wait 9",
+      "to 930",
+      "jump 3",
+      "to 670",
+      "jump 3",
+      "to 215",
+      "wait 9",
+      "to 405",
+      "jump 3",
+      "to 595",
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Saw2"
+     ]
+    },
+    {
+     "label": "run into the block",
+     "route": [
+      "dir l",
+      "wait 2",
+      "dir 0",
+      "to 700",
+      "jump 3",
+      "to 520",
+      "jump 3",
+      "to 215",
+      "wait 9",
+      "to 450",
+      "jump 3",
+      "to 785",
+      "jump 3",
+      "to 1080",
+      "wait 9",
+      "to 930",
+      "jump 3",
+      "to 670",
+      "jump 3",
+      "to 215",
+      "wait 9",
+      "to 405",
+      "jump 3",
+      "to 783",
+      "jump 3",
+      "to 1080",
+      "wait 9",
+      "wait 60",
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Block1",
+      "Gap1"
+     ]
+    },
+    {
+     "label": "rest on the block",
+     "route": [
+      "dir l",
+      "wait 2",
+      "dir 0",
+      "to 700",
+      "jump 3",
+      "to 520",
+      "jump 3",
+      "to 215",
+      "wait 9",
+      "to 450",
+      "jump 3",
+      "to 785",
+      "jump 3",
+      "to 1080",
+      "wait 9",
+      "to 930",
+      "jump 3",
+      "to 670",
+      "jump 3",
+      "to 215",
+      "wait 9",
+      "to 405",
+      "jump 3",
+      "to 783",
+      "jump 3",
+      "to 1080",
+      "wait 9",
+      "to 846",
+      "jump 3",
+      "grounded",
+      "wait 14",
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Gap2"
+     ]
+    },
+    {
+     "label": "jump over the board",
+     "route": [
+      "dir l",
+      "wait 2",
+      "dir 0",
+      "to 700",
+      "jump 3",
+      "to 520",
+      "jump 3",
+      "to 215",
+      "wait 9",
+      "to 450",
+      "jump 3",
+      "to 785",
+      "jump 3",
+      "to 1080",
+      "wait 9",
+      "to 930",
+      "jump 3",
+      "to 670",
+      "jump 3",
+      "to 215",
+      "wait 9",
+      "to 405",
+      "jump 3",
+      "to 783",
+      "jump 3",
+      "to 1080",
+      "wait 9",
+      "to 846",
+      "jump 3",
+      "grounded",
+      "wait 3",
+      "jump 3",
+      "grounded",
+      "wait 2",
+      "jump 3",
+      "grounded",
+      "to 215",
+      "wait 9",
+      "to 640",
+      "jump 3",
+      "wait 200"
+     ],
+     "fires": [
+      "Wheel"
+     ]
+    },
+    {
+     "label": "no button after the flight",
+     "route": [
+      "dir l",
+      "wait 2",
+      "dir 0",
+      "to 700",
+      "jump 3",
+      "to 520",
+      "jump 3",
+      "to 215",
+      "wait 9",
+      "to 450",
+      "jump 3",
+      "to 785",
+      "jump 3",
+      "to 1080",
+      "wait 9",
+      "to 930",
+      "jump 3",
+      "to 670",
+      "jump 3",
+      "to 215",
+      "wait 9",
+      "to 405",
+      "jump 3",
+      "to 783",
+      "jump 3",
+      "to 1080",
+      "wait 9",
+      "to 846",
+      "jump 3",
+      "grounded",
+      "wait 3",
+      "jump 3",
+      "grounded",
+      "wait 2",
+      "jump 3",
+      "grounded",
+      "to 215",
+      "wait 9",
+      "wait 300"
+     ],
+     "fires": [
+      "Landing"
+     ]
+    },
+    {
+     "label": "trust the second board",
+     "route": [
+      "dir l",
+      "wait 2",
+      "dir 0",
+      "to 700",
+      "jump 3",
+      "to 520",
+      "jump 3",
+      "to 215",
+      "wait 9",
+      "to 450",
+      "jump 3",
+      "to 785",
+      "jump 3",
+      "to 1080",
+      "wait 9",
+      "to 930",
+      "jump 3",
+      "to 670",
+      "jump 3",
+      "to 215",
+      "wait 9",
+      "to 405",
+      "jump 3",
+      "to 783",
+      "jump 3",
+      "to 1080",
+      "wait 9",
+      "to 846",
+      "jump 3",
+      "grounded",
+      "wait 3",
+      "jump 3",
+      "grounded",
+      "wait 2",
+      "jump 3",
+      "grounded",
+      "to 215",
+      "wait 9",
+      "to 910",
+      "jump 3",
+      "to 1080",
+      "wait 9",
+      "wait 300"
+     ],
+     "fires": [
+      "Behind"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R41-5-1, -2, -3: he runs by himself and the walls turn him round; Left and Right do nothing",
+     "nodes": [
+      "Runner"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R41-5-5, -6: one tooth; every set goes away just before the wall",
+     "nodes": [
+      "Run1",
+      "Tooth1",
+      "End1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R41-5-7, -8: two teeth, and the second slips 48 pt away just when he wants to jump it",
+     "nodes": [
+      "Run2",
+      "Tooth2a",
+      "Tooth2b",
+      "End2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R41-5-9, -10: two teeth, and the second rushes at him",
+     "nodes": [
+      "Run3",
+      "Tooth3a",
+      "Tooth3b",
+      "End3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R41-5-11, -12: three half saws, and the middle one leaps into the air: run under it, do not jump",
+     "nodes": [
+      "Run4",
+      "Saw1",
+      "Saw2",
+      "Saw3",
+      "End4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R41-5-4, -13: three blocks with teeth between them; a block stops him, he runs on the spot",
+     "nodes": [
+      "Run5",
+      "Block1",
+      "Block2",
+      "Block3",
+      "Gap1",
+      "Gap2",
+      "End5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R41-5-14, -15, -16: a spring board, and a claw wheel behind it, far too big for a jump: the board throws him over",
+     "nodes": [
+      "Run6",
+      "Board1",
+      "Rise",
+      "Wheel",
+      "End6"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R41-5-17, -18, -19: at last the door, with a board in front and teeth behind: this board throws him too far, he has to jump over it",
+     "nodes": [
+      "Run7",
+      "Exit",
+      "Near",
+      "Board2",
+      "Behind"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A41-5-1: the first tooth does not stay behind: once he is over it, it comes after him, faster than he is",
+     "nodes": [
+      "Tooth1"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A41-5-2: where the board throws him down a tooth comes up while he is in the air",
+     "nodes": [
+      "Fly",
+      "Landing"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

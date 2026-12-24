@@ -74,6 +74,11 @@ const TRAPS := {
 		"tags": ["ceiling", "drop", "chase", "timed", "bait"]},
 	&"echo_nib": {"script": "res://traps/echo_nib.gd", "library": 0, "min_tier": 3,
 		"tags": ["controls", "copies"]},
+	# Batch 11 engine components (reference L41). The runner himself is a ControlRule mode.
+	&"claw_wall": {"script": "res://traps/claw_wall.gd", "library": 0, "min_tier": 3,
+		"tags": ["claws", "wall", "chain"]},
+	&"lap_line": {"script": "res://traps/lap_line.gd", "library": 0, "min_tier": 2,
+		"tags": ["trigger", "chain", "harmless"]},
 	&"spike_runner": {"script": "res://traps/spike_runner.gd", "library": 0, "min_tier": 3,
 		"tags": ["spikes", "sequence", "chase", "timed"]},
 	# Batch 6 engine components (Phase 4.5, reference L27): a clock and the pieces that move with it.

@@ -152,6 +152,9 @@ const METAL := Color("#C9C2D1")
 @export var vanish_time := 0.06
 @export var cog := false
 @export var harmless := false
+## Batch 11 (reference L41 S2, S5), off by default: claws = a hub with curved claws instead of the saw's teeth; idle_spin = rad/s it turns on the spot.
+@export var claws := false
+@export var idle_spin := 0.0
 @export var push_at := 0.0
 
 var disc: SawDisc
@@ -212,6 +215,7 @@ func _build() -> void:
 	disc.band = kill_band
 	disc.harmless = harmless
 	disc.art.cog = cog
+	disc.art.claws = claws
 	add_child(disc)
 	if not ride.is_empty():
 		process_physics_priority = 2      # after its body has moved
@@ -357,6 +361,8 @@ func _physics_process(delta: float) -> void:
 		_take_along(p)
 	if disc.visible and spin != 0.0 and absf(_vx) > 1.0:
 		disc.art.rotation += spin * delta * signf(_vx)
+	elif disc.visible and idle_spin != 0.0:
+		disc.art.rotation += idle_spin * delta
 	_check_jump_over(p)
 
 

@@ -21,6 +21,14 @@ func draw_colored_polygon(pts: PackedVector2Array, c: Color) -> void:
 	ops.append([RectTerrain.poly_box(q), c, q])
 
 
+## Only the wheel of claws (Batch 11) is recorded with round parts.
+func draw_circle(at: Vector2, radius: float, c: Color, _filled := true, _width := -1.0, _aa := false) -> void:
+	var q := PackedVector2Array()
+	for i in 24:
+		q.append(at + Vector2.from_angle(TAU * i / 24.0) * radius)
+	draw_colored_polygon(q, c)
+
+
 ## Polylines (collapse cracks) are a tell, not terrain; recorded as their bounding box so a test
 ## that expects none sees them.
 func draw_polyline(pts: PackedVector2Array, c: Color, _width := -1.0, _aa := false) -> void:

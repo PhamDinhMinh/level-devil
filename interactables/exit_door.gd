@@ -13,6 +13,8 @@ const HALF_W := 15.0
 
 @export var enabled := true
 @export var enter_airborne := false
+## Batch 11 (reference L41 S2, S4): the door hangs upside down from an underside; its position is then the middle of its top, on that underside.
+var ceiling := false
 var sprite: Sprite2D
 var visitor: Player        ## Batch 10: the Nib who came in last (a stage may have several, any of them will do).
 
@@ -31,13 +33,22 @@ func reset() -> void:
 	set_open(false)
 
 
+## The picture at k of its size, around its foot line.
+func show_at(k: float, hangs: bool) -> void:
+	ceiling = hangs
+	sprite.flip_v = hangs
+	sprite.visible = k > 0.0
+	sprite.scale = Vector2(3, 3) * k
+	sprite.position = Vector2(-15.0 * k, 0.0 if hangs else -48.0 * k)
+
+
 func set_open(open: bool) -> void:
 	sprite.texture = TEX_OPEN if open else TEX
 
 
 func overlaps(p: Player) -> bool:
 	var feet := p.global_position
-	return absf(feet.x - global_position.x) <= HALF_W and absf(feet.y - global_position.y) <= 6.0
+	return absf(feet.x - global_position.x) <= HALF_W and absf(feet.y - global_position.y) <= 6.0 and p.is_flipped() == ceiling
 
 
 ## enter_airborne: the collider overlaps the door picture (≥ 50 % horizontally, any part of its height).

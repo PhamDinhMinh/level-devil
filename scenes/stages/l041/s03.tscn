@@ -1,0 +1,853 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
+[ext_resource type="Script" path="res://traps/lap_line.gd" id="4"]
+[ext_resource type="Script" path="res://traps/spike_runner.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="6"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="7"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="8"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l041_s03"
+spawn_point = Vector2(934, 288)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 288
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 1296, 240), Rect2(0, 240, 336, 48), Rect2(960, 240, 336, 48), Rect2(0, 288, 1296, 432)])
+
+[node name="Runner" type="Node2D" parent="."]
+script = ExtResource("3")
+show_cue = false
+support_only = true
+runner = &"turn"
+runner_start = -1
+trap_id = &"l041_s03_runner"
+
+[node name="Line1" type="Node2D" parent="."]
+script = ExtResource("4")
+line = 531
+dir = -1
+lap = -1
+support_only = true
+trap_id = &"l041_s03_line1"
+
+[node name="Near1" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(408, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 0.03,
+"out": true,
+"time": 0.05
+}, {
+"at": 1.95,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_near1"
+
+[node name="Near2" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(456, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 0.28,
+"out": true,
+"time": 0.05
+}, {
+"at": 1.95,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_near2"
+
+[node name="Near3" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(504, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 0.53,
+"out": true,
+"time": 0.05
+}, {
+"at": 1.95,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_near3"
+
+[node name="Near4" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(552, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 0.78,
+"out": true,
+"time": 0.05
+}, {
+"at": 1.95,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_near4"
+
+[node name="Near5" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(600, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 1.03,
+"out": true,
+"time": 0.05
+}, {
+"at": 1.95,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_near5"
+
+[node name="Near6" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(648, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 1.28,
+"out": true,
+"time": 0.05
+}, {
+"at": 1.95,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_near6"
+
+[node name="BadSwitch" type="Node2D" parent="."]
+script = ExtResource("6")
+block_rect = Rect2(924, 288, 24, 12)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+nub = true
+nub_base = Vector2(0, 1)
+start_hidden = true
+hold_in_turn = true
+hold_triggers = Array[Rect2]([Rect2(927, 270, 21, 16)])
+steps = Array[Dictionary]([{
+"to": Vector2(0, -12),
+"time": 0.05
+}, {
+"hold": 0,
+"to": Vector2(0, -6),
+"time": 0.03
+}])
+switch_with = NodePath("../Near1")
+switch_signal = &"step_started"
+switch_signal_count = 2
+switch_steps = Array[Dictionary]([{
+"to": Vector2(0, 0),
+"time": 0.05,
+"hide": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 1.22
+trap_id = &"l041_s03_badswitch"
+
+[node name="Over" type="Node2D" parent="."]
+script = ExtResource("4")
+line = -999
+dir = 0
+lap = -1
+support_only = true
+fire_with = NodePath("../Line1")
+chain_delay = 1.93
+trap_id = &"l041_s03_over"
+
+[node name="Slab" type="Node2D" parent="."]
+script = ExtResource("6")
+block_rect = Rect2(384, 224, 576, 16)
+stone = false
+behind_terrain = true
+crush = false
+steps = Array[Dictionary]([{
+"to": Vector2(0, 8),
+"time": 0.05
+}])
+fire_with = NodePath("../Ceiling")
+chain_delay = 0.06
+trap_id = &"l041_s03_slab"
+
+[node name="Ceiling" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(672, 254)
+count = 24
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"angle": 180,
+"time": 0.01,
+"quiet": true
+}, {
+"out": true,
+"time": 0.05
+}])
+trigger_rect = Rect2(927, 270, 21, 16)
+armed_by = NodePath("../BadSwitch")
+cancel_with = NodePath("../Over")
+trigger_delay = 0.1
+trap_id = &"l041_s03_ceiling"
+
+[node name="Left1" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(408, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 2.52,
+"out": true,
+"time": 0.05
+}, {
+"at": 7.35,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_left1"
+
+[node name="Left2" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(456, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 3.52,
+"out": true,
+"time": 0.05
+}, {
+"at": 7.25,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_left2"
+
+[node name="Left3" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(504, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 4.52,
+"out": true,
+"time": 0.05
+}, {
+"at": 7.15,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_left3"
+
+[node name="Left4" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(552, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 5.52,
+"out": true,
+"time": 0.05
+}, {
+"at": 7.05,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_left4"
+
+[node name="Left5" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(600, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 6.52,
+"out": true,
+"time": 0.05
+}, {
+"at": 6.95,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_left5"
+
+[node name="Right1" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(936, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 2.52,
+"out": true,
+"time": 0.05
+}, {
+"at": 7.35,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_right1"
+
+[node name="Right2" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(888, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 3.52,
+"out": true,
+"time": 0.05
+}, {
+"at": 7.25,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_right2"
+
+[node name="Right3" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(840, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 4.52,
+"out": true,
+"time": 0.05
+}, {
+"at": 7.15,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_right3"
+
+[node name="Right4" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(792, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 5.52,
+"out": true,
+"time": 0.05
+}, {
+"at": 7.05,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_right4"
+
+[node name="Right5" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(744, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 6.52,
+"out": true,
+"time": 0.05
+}, {
+"at": 6.95,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 0
+trap_id = &"l041_s03_right5"
+
+[node name="Middle" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(672, 282)
+count = 4
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"out": true,
+"time": 0.05
+}, {
+"wait": 0.5,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line1")
+chain_delay = 7.8
+trap_id = &"l041_s03_middle"
+
+[node name="DoorLine" type="Node2D" parent="."]
+script = ExtResource("4")
+line = 443
+dir = -1
+lap = -1
+support_only = true
+armed_by = NodePath("../Middle")
+trap_id = &"l041_s03_doorline"
+
+[node name="Exit" type="Node2D" parent="."]
+script = ExtResource("7")
+anchors = Array[Vector2]([Vector2(360, 288), Vector2(936, 288)])
+triggers = []
+hop_wrap = [true]
+wrap_x = Vector2(312, 984)
+hop_times = [0.8]
+fire_with = NodePath("../DoorLine")
+chain_delay = 0
+trap_id = &"l041_s03_exit"
+
+[node name="Line2" type="Node2D" parent="."]
+script = ExtResource("4")
+line = 767
+dir = 1
+lap = -1
+support_only = true
+armed_by = NodePath("../DoorLine")
+trap_id = &"l041_s03_line2"
+
+[node name="Far1" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(888, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 0.03,
+"out": true,
+"time": 0.05
+}, {
+"at": 60,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line2")
+chain_delay = 0
+cut_with = NodePath("../Pressed")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s03_far1"
+
+[node name="Far2" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(840, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 0.28,
+"out": true,
+"time": 0.05
+}, {
+"at": 60,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line2")
+chain_delay = 0
+cut_with = NodePath("../Pressed")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s03_far2"
+
+[node name="Far3" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(792, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 0.53,
+"out": true,
+"time": 0.05
+}, {
+"at": 60,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line2")
+chain_delay = 0
+cut_with = NodePath("../Pressed")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s03_far3"
+
+[node name="Far4" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(744, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 0.78,
+"out": true,
+"time": 0.05
+}, {
+"at": 60,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line2")
+chain_delay = 0
+cut_with = NodePath("../Pressed")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s03_far4"
+
+[node name="Far5" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(696, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 1.03,
+"out": true,
+"time": 0.05
+}, {
+"at": 60,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line2")
+chain_delay = 0
+cut_with = NodePath("../Pressed")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s03_far5"
+
+[node name="Far6" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(648, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 1.28,
+"out": true,
+"time": 0.05
+}, {
+"at": 60,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line2")
+chain_delay = 0
+cut_with = NodePath("../Pressed")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s03_far6"
+
+[node name="Far7" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(600, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 1.53,
+"out": true,
+"time": 0.05
+}, {
+"at": 60,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line2")
+chain_delay = 0
+cut_with = NodePath("../Pressed")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s03_far7"
+
+[node name="Far8" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(552, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 1.78,
+"out": true,
+"time": 0.05
+}, {
+"at": 60,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line2")
+chain_delay = 0
+cut_with = NodePath("../Pressed")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s03_far8"
+
+[node name="Far9" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(504, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 2.03,
+"out": true,
+"time": 0.05
+}, {
+"at": 60,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line2")
+chain_delay = 0
+cut_with = NodePath("../Pressed")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s03_far9"
+
+[node name="Far10" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(456, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 2.28,
+"out": true,
+"time": 0.05
+}, {
+"at": 60,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line2")
+chain_delay = 0
+cut_with = NodePath("../Pressed")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s03_far10"
+
+[node name="Far11" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(408, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"at": 2.53,
+"out": true,
+"time": 0.05
+}, {
+"at": 60,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line2")
+chain_delay = 0
+cut_with = NodePath("../Pressed")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s03_far11"
+
+[node name="GoodSwitch" type="Node2D" parent="."]
+script = ExtResource("6")
+block_rect = Rect2(348, 288, 24, 12)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+nub = true
+nub_base = Vector2(0, 1)
+start_hidden = true
+hold_in_turn = true
+hold_triggers = Array[Rect2]([Rect2(348, 270, 24, 16)])
+steps = Array[Dictionary]([{
+"to": Vector2(0, -12),
+"time": 0.05
+}, {
+"hold": 0,
+"to": Vector2(0, -6),
+"time": 0.03
+}])
+fire_with = NodePath("../Line2")
+chain_delay = 0.7
+trap_id = &"l041_s03_goodswitch"
+
+[node name="Pressed" type="Node2D" parent="."]
+script = ExtResource("4")
+line = -999
+dir = 0
+lap = -1
+support_only = true
+fire_with = NodePath("../GoodSwitch")
+chain_delay = 0
+fire_signal = &"step_started"
+fire_count = 2
+trap_id = &"l041_s03_pressed"
+
+[node name="Saw" type="Node2D" parent="."]
+script = ExtResource("8")
+center = Vector2(363, 328)
+radius = 36
+behind_terrain = true
+start_hidden = true
+steps = Array[Dictionary]([{
+"to": Vector2(363, 288),
+"time": 0.4
+}, {
+"to": Vector2(888, 288),
+"speed": 300
+}])
+fire_with = NodePath("../GoodSwitch")
+chain_delay = 1
+fire_signal = &"step_started"
+fire_count = 2
+trap_id = &"l041_s03_saw"
+
+[node name="Line3" type="Node2D" parent="."]
+script = ExtResource("4")
+line = 718
+dir = 1
+lap = -1
+support_only = true
+armed_by = NodePath("../Saw")
+trap_id = &"l041_s03_line3"
+
+[node name="Last" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(840, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"out": true,
+"time": 0.05
+}, {
+"wait": 0.45,
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+fire_with = NodePath("../Line3")
+chain_delay = 0
+trap_id = &"l041_s03_last"

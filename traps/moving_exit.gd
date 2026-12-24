@@ -43,6 +43,12 @@ extends TrapBase
 ## and wrap do not count for that hop). It cannot be entered before it stands there in full. Missing or ZERO = it travels, as before.
 @export var hop_vanish: Array[Vector3] = []
 
+## Batch 11 (reference L41 S2, S4), off by default: hop_flip[i] = in hop i the door travels in a straight line, shrinks to nothing on the first half
+## and grows on the second, upside down: it hangs from an underside then (or stands again, if it hung). It cannot be entered during that hop.
+## With `turned` it hangs from the start.
+@export var hop_flip: Array[bool] = []
+@export var turned := false
+
 signal hop_started(exit: MovingExit, index: int)
 
 var door: ExitDoor
@@ -77,6 +83,7 @@ func _restore() -> void:
 	_waiting_hops = 0
 	door.position = anchors[0]
 	_scale_door(1.0)
+	door.show_at(1.0, turned)
 	door.enabled = not runs_away
 	door.visible = true
 	_arm_turn()
@@ -154,7 +161,11 @@ func _hop() -> void:
 	var arc := hop_arcs[hop_index] if hop_index < hop_arcs.size() else arc_height
 	var dur := hop_times[hop_index] if hop_index < hop_times.size() and hop_times[hop_index] >= 0.0 else hop_time
 	var peak := (minf(from.y, to.y) - arc) if arc >= 0.0 else (maxf(from.y, to.y) - arc)
-	if hop_linear:
+	var flip := hop_index < hop_flip.size() and hop_flip[hop_index]
+	var hung := door.ceiling
+	if flip:
+		door.enabled = false
+	if hop_linear or flip:
 		peak = (from.y + to.y) / 2.0     # a quadratic Bézier with the mid control point is the straight line
 	var wrap := hop_wrap.size() > hop_index and hop_wrap[hop_index]
 	var out_x := wrap_x.y if to.x < from.x else wrap_x.x      # away from the target
@@ -177,7 +188,9 @@ func _hop() -> void:
 			return
 		var x := lerpf(from.x, to.x, k)
 		var y := (1.0 - k) * (1.0 - k) * from.y + 2.0 * (1.0 - k) * k * peak + k * k * to.y
-		door.position = Vector2(x, y), 0.0, 1.0, maxf(0.01, dur))
+		door.position = Vector2(x, y)
+		if flip:
+			door.show_at(absf(1.0 - 2.0 * k), hung != (k >= 0.5)), 0.0, 1.0, maxf(0.01, dur))
 	t.tween_callback(_hop_done)
 
 

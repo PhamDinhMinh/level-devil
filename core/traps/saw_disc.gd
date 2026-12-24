@@ -59,7 +59,16 @@ class DiscHazard extends Hazard:
 ## Flat saw look: ink teeth, a metal ring, an ink hub (Phase 3 brand: flat colours, no shading).
 class DiscArt extends Node2D:
 	var r := 24.0
+	var claws := false            ## Batch 11: a hub with curved claws.
 	var cog := false              ## Phase 4.4: a cog peg in the terrain colour (square teeth, no metal ring).
+
+	## The wheel of claws; `ci`: a CanvasItem or a DrawRecorder (cards).
+	func paint_claws(ci) -> void:
+		var ink: Color = UiTheme.C.gp_hazard
+		ci.draw_circle(Vector2.ZERO, r * 0.45, ink)
+		for i in 8:
+			ClawWall.draw_claw(ci, Vector2.from_angle(TAU * i / 8.0) * r * 0.36, TAU * i / 8.0, r * 0.62, r * 0.27, 0.9, ink)
+		ci.draw_circle(Vector2.ZERO, r * 0.2, SawBlade.METAL)
 
 	func _draw() -> void:
 		var ink: Color = UiTheme.C.gp_hazard
@@ -68,6 +77,9 @@ class DiscArt extends Node2D:
 			return
 		if r < 3.0:
 			draw_circle(Vector2.ZERO, maxf(r, 0.5), ink)
+			return
+		if claws:
+			paint_claws(self)
 			return
 		var tooth := minf(clampf(r * 0.22, 3.0, 9.0), r * 0.4)
 		var n := maxi(8, int(round(TAU * r / 14.0)))

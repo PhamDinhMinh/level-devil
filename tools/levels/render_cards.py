@@ -282,6 +282,9 @@ def saws(items):
         if s.get("art"):                     # a cannon (BlockVisual.draw_cannon) or a launch pad (LaunchPad.PadArt)
             out += [rect(x + a[0], y + a[1], a[2], a[3], {"body": BODY, "edge": EDGE, "surf": SURFACE}.get(a[4], a[4])) for a in s["art"]]
             continue
+        if s.get("pl"):                      # Batch 11: claws (ClawWall, SawDisc.claws), the polygons the game paints
+            out += ['<polygon points="%s" fill="%s"/>' % (" ".join("%.1f,%.1f" % (x + p[0], y + p[1]) for p in pts), c) for pts, c in s["pl"]]
+            continue
         if s.get("bomb"):                    # Shells: a bomb (nose down at 0°) or a bullet, as ShellArt draws it
             g = shell_shapes(r, s["bomb"], s.get("look", 0))
             out.append('<g transform="translate(%.1f %.1f) rotate(%.1f)">%s</g>' % (x, y, s.get("a", 0), g))
@@ -329,7 +332,8 @@ def oneways(items):
 
 
 def doors(items):
-    return [image(SPRITES["door_open" if d.get("open") else "door"], d["x"] - 15, d["y"] - 48, 30, 48)
+    return [image(SPRITES["door_open" if d.get("open") else "door"], d["x"] - 15, d["y"] - 48, 30, 48,
+                  ' transform="matrix(1 0 0 -1 0 %.1f)"' % (2 * d["y"] - 48) if d.get("hangs") else "")
             for d in items]
 
 

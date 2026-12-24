@@ -1,0 +1,371 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="3"]
+[ext_resource type="Script" path="res://traps/lap_line.gd" id="4"]
+[ext_resource type="Script" path="res://traps/spike_runner.gd" id="5"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="6"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="7"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l041_s04"
+spawn_point = Vector2(264, 288)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 336
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 192, 720), Rect2(1104, 0, 192, 720), Rect2(192, 288, 912, 48)])
+
+[node name="Runner" type="Node2D" parent="."]
+script = ExtResource("3")
+show_cue = false
+support_only = true
+runner = &"swap"
+runner_start = 1
+runner_ends = Vector2(243, 1053)
+runner_slab = Vector2(288, 336)
+trap_id = &"l041_s04_runner"
+
+[node name="Turn1" type="Node2D" parent="."]
+script = ExtResource("4")
+line = 1049
+dir = -1
+lap = 1
+support_only = true
+trap_id = &"l041_s04_turn1"
+
+[node name="Turn2" type="Node2D" parent="."]
+script = ExtResource("4")
+line = 247
+dir = 1
+lap = 2
+support_only = true
+trap_id = &"l041_s04_turn2"
+
+[node name="Turn3" type="Node2D" parent="."]
+script = ExtResource("4")
+line = 1049
+dir = -1
+lap = 3
+support_only = true
+trap_id = &"l041_s04_turn3"
+
+[node name="Turn4" type="Node2D" parent="."]
+script = ExtResource("4")
+line = 247
+dir = 1
+lap = 4
+support_only = true
+trap_id = &"l041_s04_turn4"
+
+[node name="One" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(648, 282)
+count = 1
+start_hidden = false
+behind_terrain = true
+steps = []
+cut_with = NodePath("../Turn1")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s04_one"
+
+[node name="Two1" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(888, 282)
+count = 1
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"out": true,
+"time": 0.05
+}])
+fire_with = NodePath("../Turn1")
+chain_delay = 0
+cut_with = NodePath("../Turn2")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s04_two1"
+
+[node name="Two2" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(648, 342)
+count = 1
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"angle": 180,
+"time": 0.01,
+"quiet": true
+}, {
+"out": true,
+"time": 0.05
+}])
+fire_with = NodePath("../Turn1")
+chain_delay = 0
+cut_with = NodePath("../Turn2")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s04_two2"
+
+[node name="Two3" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(408, 282)
+count = 1
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"out": true,
+"time": 0.05
+}])
+fire_with = NodePath("../Turn1")
+chain_delay = 0
+cut_with = NodePath("../Turn2")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s04_two3"
+
+[node name="Three1" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(408, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"out": true,
+"time": 0.05
+}])
+fire_with = NodePath("../Turn2")
+chain_delay = 0
+cut_with = NodePath("../Turn3")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s04_three1"
+
+[node name="Three2" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(648, 342)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"angle": 180,
+"time": 0.01,
+"quiet": true
+}, {
+"out": true,
+"time": 0.05
+}])
+fire_with = NodePath("../Turn2")
+chain_delay = 0
+cut_with = NodePath("../Turn3")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s04_three2"
+
+[node name="Change" type="Node2D" parent="."]
+script = ExtResource("4")
+line = 701
+dir = 1
+lap = 2
+support_only = true
+trap_id = &"l041_s04_change"
+
+[node name="Three3" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(888, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"out": true,
+"time": 0.05
+}])
+fire_with = NodePath("../Turn2")
+chain_delay = 0
+cut_with = NodePath("../Change")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s04_three3"
+
+[node name="Three4" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(888, 342)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"angle": 180,
+"time": 0.01,
+"quiet": true
+}, {
+"out": true,
+"time": 0.05
+}])
+fire_with = NodePath("../Change")
+chain_delay = 0
+cut_with = NodePath("../Turn3")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s04_three4"
+
+[node name="Saw1" type="Node2D" parent="."]
+script = ExtResource("6")
+center = Vector2(168, 285)
+radius = 25
+behind_terrain = true
+start_hidden = true
+steps = Array[Dictionary]([{
+"to": Vector2(430, 285),
+"speed": 178
+}, {
+"to": Vector2(1140, 285),
+"speed": 479,
+"hide": true
+}])
+fire_with = NodePath("../Turn3")
+chain_delay = 0
+trap_id = &"l041_s04_saw1"
+
+[node name="Saw2" type="Node2D" parent="."]
+script = ExtResource("6")
+center = Vector2(168, 336)
+radius = 25
+behind_terrain = true
+start_hidden = true
+steps = Array[Dictionary]([{
+"to": Vector2(190, 336),
+"speed": 178
+}, {
+"to": Vector2(1140, 336),
+"speed": 479,
+"hide": true
+}])
+fire_with = NodePath("../Turn3")
+chain_delay = 1.348
+trap_id = &"l041_s04_saw2"
+
+[node name="Late" type="Node2D" parent="."]
+script = ExtResource("4")
+line = 480
+dir = -1
+lap = 3
+support_only = true
+trap_id = &"l041_s04_late"
+
+[node name="Four" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(360, 282)
+count = 2
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"out": true,
+"time": 0.05
+}])
+fire_with = NodePath("../Late")
+chain_delay = 0
+cut_with = NodePath("../Turn4")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s04_four"
+
+[node name="Exit" type="Node2D" parent="."]
+script = ExtResource("7")
+anchors = Array[Vector2]([Vector2(456, 336), Vector2(456, 288), Vector2(690, 288), Vector2(726, 336), Vector2(1140, 336)])
+triggers = []
+hop_linear = true
+hop_times = [0.13, 1.3, 0.2, 2.3]
+hop_after = [0.09, 0, 0]
+hop_open = [false, true, false, true]
+hop_flip = [false, false, true, false]
+fire_with = NodePath("../Turn4")
+chain_delay = 0
+trap_id = &"l041_s04_exit"
+
+[node name="Under" type="Node2D" parent="."]
+script = ExtResource("5")
+start = Vector2(516, 342)
+count = 1
+start_hidden = true
+behind_terrain = true
+steps = Array[Dictionary]([{
+"angle": 180,
+"time": 0.01,
+"quiet": true
+}, {
+"out": true,
+"time": 0.05
+}])
+fire_with = NodePath("../Turn4")
+chain_delay = 0
+cut_with = NodePath("../Fetch1")
+cut_steps = Array[Dictionary]([{
+"out": false,
+"time": 0.05,
+"quiet": true
+}])
+trap_id = &"l041_s04_under"
+
+[node name="Fetch1" type="Node2D" parent="."]
+script = ExtResource("6")
+center = Vector2(1130, 285)
+radius = 25
+behind_terrain = true
+start_hidden = true
+steps = Array[Dictionary]([{
+"to": Vector2(150, 285),
+"speed": 465,
+"hide": true
+}])
+fire_with = NodePath("../Turn4")
+chain_delay = 3.6
+trap_id = &"l041_s04_fetch1"
+
+[node name="Fetch2" type="Node2D" parent="."]
+script = ExtResource("6")
+center = Vector2(1130, 336)
+radius = 25
+behind_terrain = true
+start_hidden = true
+steps = Array[Dictionary]([{
+"to": Vector2(150, 336),
+"speed": 465,
+"hide": true
+}])
+fire_with = NodePath("../Turn4")
+chain_delay = 3.6
+trap_id = &"l041_s04_fetch2"

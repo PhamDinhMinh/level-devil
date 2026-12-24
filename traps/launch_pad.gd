@@ -13,6 +13,11 @@ extends TrapBase
 ##   single_use  pads that fold away 0.2 s after their first launch
 ## The plate pops up for 0.2 s after a launch. The trap fires on the first launch; `bounced(trap, i)` on every one.
 
+## Batch 11 (reference L41 S5), off by default:
+##   rise_with   the pads are not there until that trap triggers; then they stand on their floor at once
+##   sink_with   they are gone again once that trap triggers
+@export var rise_with: NodePath
+@export var sink_with: NodePath
 signal bounced(trap: LaunchPad, index: int)
 
 const PLATE_H := 6.0
@@ -33,6 +38,7 @@ var plates: Array[PadArt] = []
 var bounce_count := 0
 var _cool: Array[float] = []
 var _used: Array[bool] = []
+var present := true             ## The pads are there.
 
 
 ## One pad: the plate at its height `up`, the stem and, in the air, the two side blocks.
@@ -89,6 +95,27 @@ func _build() -> void:
 				b.add_child(cs)
 
 
+func _connect_chain() -> void:
+	super()
+	for pair: Array in [[rise_with, true], [sink_with, false]]:
+		var src := get_node_or_null(pair[0]) as TrapBase if not (pair[0] as NodePath).is_empty() else null
+		if src and not src.triggered.is_connected(_on_present.bind(pair[1])):
+			src.triggered.connect(_on_present.bind(pair[1]))
+
+
+func _on_present(_t: TrapBase, on: bool) -> void:
+	_set_present(on)
+	if on:
+		_cue("trap")
+
+
+func _set_present(on: bool) -> void:
+	present = on
+	for i in pads.size():
+		plates[i].visible = on and not _used[i]
+		_set_base(i, on and not _used[i])
+
+
 func _restore() -> void:
 	bounce_count = 0
 	for i in pads.size():
@@ -98,6 +125,7 @@ func _restore() -> void:
 		plates[i].visible = true
 		_set_base(i, true)
 		plates[i].queue_redraw()
+	_set_present(rise_with.is_empty())
 
 
 func _set_base(i: int, on: bool) -> void:
@@ -123,7 +151,7 @@ func _physics_process(delta: float) -> void:
 					plates[i].visible = false
 					_set_base(i, false)
 			continue
-		if not enabled or _used[i] or p == null or not p.is_active():
+		if not enabled or not present or _used[i] or p == null or not p.is_active():
 			continue
 		var r := plate_rect(i)
 		var f := p.feet_rect()

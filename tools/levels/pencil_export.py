@@ -437,6 +437,14 @@ R21_SLOPE = (
     "r.sl.forEach(function(s){var g='M'+s[0].map(function(p){return p[0]+' '+p[1];}).join(' L')+' Z',b=R21.bb(g);"
     "A.push({type:'path',name:'Terrain (slope)',x:b[0]+DX,y:b[1],width:b[2],height:b[3],viewBox:b,geometry:g,fill:C[s[1]]});});};})();")
 
+# Batch 11: claws (saw entries with "pl": the polygons the game paints) and a door that hangs upside down. Only added to levels that have one.
+R21_CLAWS = (
+    "(function(){var S=R21.saw,O=R21.door,DX=R21.DX;R21.saw=function(A,s){if(!s.pl){S(A,s);return;}"
+    "s.pl.forEach(function(q){var g='M'+q[0].map(function(p){return (s.x+p[0]).toFixed(1)+' '+(s.y+p[1]).toFixed(1);}).join(' L')+' Z',b=R21.bb(g);"
+    "A.push({type:'path',name:s.k+' (claws)',x:b[0]+DX,y:b[1],width:b[2],height:b[3],viewBox:b,geometry:g,fill:q[1]});});};"
+    # Pencil mirrors a node about its top left corner, as for Nib (R21_EXT)
+    "R21.door=function(A,d){O(A,d);if(d.hangs){var n=A[A.length-1];n.flipY=true;n.y+=n.height;n.name+=', hanging';}};})();")
+
 # Batch 10: a stage with several Nibs (EchoNib). Only added to levels that have one.
 R21_ECHO = "(function(){var N=R21.nib;R21.nib=function(A,p){(p.more||[]).forEach(function(q){N(A,q);});N(A,p);};})();"
 
@@ -451,7 +459,7 @@ def snippet(level, sps):
     named = "".join("R21.C['%s']='%s';" % (c, c) for c in sorted(set(re.findall(r'"(#[0-9A-F]{6})"\]', body))))   # the flag of a Checkpoint
     return ("eval(Get(\"%s\").content);%svar SPS=%s;var DEST=typeof DEST_ID!==\"undefined\"?DEST_ID:\"__DEST__\";"
             "SPS.forEach(function(sp){Print(sp.id,R21.card(DEST,sp));});\n" % (R21_NODE, (R21_EXT if level > 15 else R21_ART if '"art":' in body else "")
-                                                                   + (R21_SLOPE if '"sl":' in body else "") + (R21_ECHO if '"more":' in body else "") + (R21_FLIP if any(sp.get("flipped") for sp in sps) else "") + named, body))
+                                                                   + (R21_SLOPE if '"sl":' in body else "") + (R21_CLAWS if '"pl":' in body or '"hangs":' in body else "") + (R21_ECHO if '"more":' in body else "") + (R21_FLIP if any(sp.get("flipped") for sp in sps) else "") + named, body))
 
 
 def main(argv):

@@ -50,16 +50,17 @@ A report is a `.md` file written directly in the local repository, never an Arti
 
 ## Current state (update at each checkpoint)
 
-- **On `main` (2026-12-22): Level 001–029.** 001–015 frozen. G14 approved for 016–028, 029 approved for now. World 02 stays unreleased (Coming Soon).
+- **On `main` (2026-12-22): Level 001–029.** 001–015 frozen. G14 approved for 016–028, 029 approved for now. World 02 and 03 stay unreleased (Coming Soon).
 - **On `feat/world-02-batch-07` only:** Level 030 (one long stage in five parts), 031 and 032, all approved for now (owner, 2026-12-23). Merge on the owner's word.
   Read [HANDOFF_BATCH_07.md](docs/HANDOFF_BATCH_07.md) first; for 030 [HANDOFF_BATCH_06.md](docs/HANDOFF_BATCH_06.md).
 - **From Level 033 (owner, 2026-12-23): no stop at the design gate.** The owner plays the reference, Claude records, measures, designs and builds in one go, then reports once.
 - **Level 033–036 (Batch 08) are built as drafts, 5 / 5 stages each** (2026-12-23), on the same branch: read [HANDOFF_BATCH_08.md](docs/HANDOFF_BATCH_08.md). OPPO bot run 20 / 20. Open: the owner's hand play.
 - **Level 037 (5 / 5 stages) and 038 (one long stage in five parts, no flags: the owner took them out on 2026-12-24, a death starts it from the beginning; Batch 09) are built as drafts** (2026-12-24), same branch, pushed: read [HANDOFF_BATCH_09.md](docs/HANDOFF_BATCH_09.md). New: slopes in the terrain. OPPO bot run 033–038 26 / 26. Open: the owner's hand play.
-- **Level 039 (gravity by the clock) and 040 (several Nibs on one set of buttons; Batch 10) are built as drafts, 5 / 5 stages each** (2026-12-24), same branch: read [HANDOFF_BATCH_10.md](docs/HANDOFF_BATCH_10.md). Open: the owner's hand play. Next: reference Level 41 (nothing recorded yet).
+- **Level 039 (gravity by the clock) and 040 (several Nibs on one set of buttons; Batch 10) are built as drafts, 5 / 5 stages each** (2026-12-24), same branch: read [HANDOFF_BATCH_10.md](docs/HANDOFF_BATCH_10.md). Open: the owner's hand play.
+- **Level 041 (Nib runs by himself, one button; Batch 11, the first level of World 03) is built as a draft, 5 / 5 stages** (2026-12-24), same branch: read [HANDOFF_BATCH_11.md](docs/HANDOFF_BATCH_11.md). OPPO bot run 5 / 5. Open: the owner's hand play. Next: reference Level 42 (nothing recorded yet).
 - **Closeout** of Batch 04, 05, 06: [BATCH_04_06_CLOSEOUT_REPORT.md](docs/BATCH_04_06_CLOSEOUT_REPORT.md). 04 and 05 can be closed; 06 waits for 030.
-- **Pencil is up to date (2026-12-24):** 030–040 on boards 74 to 78 of `design/level-devil-030-060.pen`; the 25 cards with the new switch look redrawn in `design/level-devil.pen`.
-- **Owed:** the owner's hand play of 031·3–5, 032 and 033–040;
+- **Pencil is up to date (2026-12-24):** 030–041 on boards 74 to 79 of `design/level-devil-030-060.pen`; the 25 cards with the new switch look redrawn in `design/level-devil.pen`.
+- **Owed:** the owner's hand play of 031·3–5, 032 and 033–041;
   the owner's decision on 031·5 (upper balls under the pause and restart buttons).
 - **World 01 QA (Phase 4.5)** started 2026-12-23: [WORLD_01_QA_STATUS.md](docs/WORLD_01_QA_STATUS.md).
 - **Store (Phase 6):** `python3 -I tools/android/store_export.py build` makes and checks the clean APK (W01-027 … W01-029); licence screen in Settings (W01-030). AAB and signing open

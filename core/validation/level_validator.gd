@@ -211,6 +211,13 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 			_add(n, sid, "EXIT_UNDER_HUD", ERROR, "the HUD covers the exit door at %s" % e)
 		if not world.has_point(e - Vector2(0, 1)):
 			_add(n, sid, "EXIT_OUT_OF_BOUNDS", ERROR, "exit %s outside the world" % e)
+		elif e in g.hung_exits:           # Batch 11: he has to hang there too; the static model has no walking under a slab
+			if not g.hangs_from(e):
+				_add(n, sid, "EXIT_NO_GROUND", ERROR, "exit %s does not hang from an underside" % e)
+			elif g.blocked(e + Vector2(0, 33), Vector2(18, 33), true):
+				_add(n, sid, "EXIT_BLOCKED", ERROR, "exit %s is inside a solid" % e)
+			else:
+				_add(n, sid, "EXIT_UNREACHABLE", INFO if not sd.solution.is_empty() else ERROR, "exit %s hangs upside down; dynamic: bot-verified (suite 19 plays the solution)" % e)
 		elif not g.supported(e) and not e in g.air_exits:
 			_add(n, sid, "EXIT_NO_GROUND", ERROR, "exit %s is not standing on a surface" % e)
 		elif g.blocked(e, Vector2(18, 33), true):

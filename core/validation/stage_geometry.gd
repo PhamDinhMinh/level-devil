@@ -19,7 +19,10 @@ var hazards: Array[Rect2] = []        ## Always-live hazards (static Spikes).
 var warps: Array = []                  ## [tile Rect2, exit feet Vector2] of every teleport tile position.
 var exits: Array[Vector2] = []        ## Door feet points the player must reach (final anchors).
 var air_exits: Array[Vector2] = []    ## Those of `exits` that take Nib from the air (ExitDoor.enter_airborne): they may hang.
+var hung_exits: Array[Vector2] = []   ## Those of `exits` that hang upside down from an underside in the end (MovingExit.hop_flip, Batch 11).
+var ridden_exits: Array[Vector2] = [] ## Those of `exits` that a block carries into the room from outside (041·1): the place where it is first in the room.
 var puppet_exits: Array[Vector2] = []  ## PuppetDoor feet (the door comes to Nib; no route check).
+var s_width := 1296.0
 var traps: Array[TrapBase] = []
 var triggers: Array[Rect2] = []
 var jump_scale_max := 1.0          ## Strongest jump a ControlRule can grant here (L005 spring lines).
@@ -28,6 +31,7 @@ var carries: Array = []               ## [Rect2 from, Rect2 to]: a block carries
 
 static func from_stage(s: Stage) -> StageGeometry:
 	var g := StageGeometry.new()
+	g.s_width = s.width()
 	g.stage = s
 	g._walk(s, Vector2.ZERO)
 	return g
@@ -103,6 +107,16 @@ func _walk(n: Node, origin: Vector2) -> void:
 				if last >= 1 and last - 1 < me.hop_open.size() and me.hop_open[last - 1] and me.anchors[last - 1].x >= 0.0:
 					last -= 1
 				exits.append(me.anchors[last] + me.position + o)
+				if me.turned != (me.hop_flip.slice(0, last).count(true) % 2 == 1):
+					hung_exits.append(exits[-1])
+				var under := me.get_node_or_null(me.rides_on) as MovingBlock if not me.rides_on.is_empty() else null
+				if under and (exits[-1].x < 0.0 or exits[-1].x >= s_width):
+					for st: Dictionary in under.steps:
+						var to: float = exits[-1].x + (st.to as Vector2).x if st.has("to") else exits[-1].x
+						if (exits[-1].x < 0.0) == (to >= 0.0):      # its way goes through the room
+							exits[-1].x = 24.0 if exits[-1].x < 0.0 else s_width - 24.0
+							ridden_exits.append(exits[-1])
+							break
 				if me.door_enter_airborne:
 					air_exits.append(exits[-1])
 				if me.pedestal != Vector2.ZERO:      # 019·4: the door brings its own floor
@@ -160,6 +174,11 @@ func supported(p: Vector2) -> bool:
 		if not is_nan(y) and p.y <= y + 2.0 and p.y >= slope_feet(p.x) - 2.0:
 			return true
 	return false
+
+
+## A solid's underside over point p (a door that hangs there).
+func hangs_from(p: Vector2) -> bool:
+	return solids.any(func(r: Rect2) -> bool: return absf(r.end.y - p.y) <= 2.0 and p.x + 8.0 > r.position.x and p.x - 8.0 < r.end.x)
 
 
 ## Player collider at feet p overlaps a solid (blocked spawn / stuck exit).
