@@ -233,7 +233,7 @@ Solution: `dir 0 · wait 28 · to 1028 · jump 2 · grounded · to 904 · dir 0 
 
 #### 031·4 · Let Them Fall
 
-Solution: `wait 98 · to 238 · dir 0 · wait 12 · to 604 · dir 0 · wait 10 · to 1180 · dir l · wait 12 · grounded · to 870 · dir 0 · wait 44 · to 830 · jump 2 · grounded · to 646 · jump 2 · grounded · to 436 · dir 0 · wait 20 · dir l · clear 300`
+Solution: `wait 98 · to 238 · dir 0 · wait 12 · to 604 · dir 0 · wait 10 · to 1180 · dir l · wait 12 · grounded · to 876 · dir 0 · wait 44 · to 822 · jump 2 · grounded · to 646 · jump 2 · grounded · to 436 · dir 0 · wait 20 · dir l · clear 300`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
@@ -317,7 +317,7 @@ Solution: `to 318 · jump 2 · grounded · to 404 · jump 2 · to 424 · to 150 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-23T17:26:00 · Godot 4.7.2-stable (official) · 660 tests · 23353 checks · 0 failed · 1 skipped · 172.2 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-24T10:28:38 · Godot 4.7.2-stable (official) · 785 tests · 29105 checks · 0 failed · 1 skipped · 242.2 s · scope batch
 
 Device replay (state-based, `qa_app.py play`): 10/10 stages cleared first try, 0 time stretch, avg FPS 58.5–59.8 (device_play_31.json, device_play_32.json)
 

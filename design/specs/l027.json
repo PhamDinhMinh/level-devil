@@ -6,7 +6,7 @@
    "id": "027·1",
    "title": "Two Sets of Teeth",
    "tier": "D5",
-   "line": "R1 r27-1-1, -2: two sets of teeth change places every 1.20 s; a life always starts with the same set up · R2 r27-1-3, -4: one set sinks, the floor is bare for a tenth of a second, the other one rises; the picture trembles with it · R3 r27-1-7, -8: 6 s after he has left the upper corridor a saw comes out of the wall and grows until nothing gets past it · A1 the place where he comes down from the alcove belongs to a set too: no waiting there · A2 so does the doorstep: the last run needs its moment as well",
+   "line": "R1 two sets of teeth change places every 1.20 s; a life always starts with the same set up · R2 one set sinks, the floor is bare for a tenth of a second, the other one rises; the picture trembles with it · R3 6 s after he has left the upper corridor a saw comes out of the wall and grows until nothing gets past it · A1 the place where he comes down from the alcove belongs to a set too: no waiting there · A2 so does the doorstep: the last run needs its moment as well",
    "stage": 1,
    "base": {
     "terrain": [
@@ -338,7 +338,7 @@
    "id": "027·2",
    "title": "Fast, Slow",
    "tier": "D6",
-   "line": "R1 r27-2-1, -2: after the first tick he runs two and a half times as fast, after the next one at less than half his speed, and so on, in the air too · R2 r27-2-3, -4: he slides far when he lets go of the fast one; the height of the jump never changes · R3 a row of teeth that a slow jump cannot clear · R4 a saw comes out of the second floor as he falls to it, and patrols · R5 a hole opens in the third floor, right over the pit · R6 a pit that only a fast jump clears · R7 both edges of the screen kill · A1 teeth come up on the last stretch, right where the fast jump over the pit runs out · A2 the pier at the right edge, where he would wait for the fast beat, goes down 2 s after he has landed on it",
+   "line": "R1 after the first tick he runs two and a half times as fast, after the next one at less than half his speed, and so on, in the air too · R2 he slides far when he lets go of the fast one; the height of the jump never changes · R3 a row of teeth that a slow jump cannot clear · R4 a saw comes out of the second floor as he falls to it, and patrols · R5 a hole opens in the third floor, right over the pit · R6 a pit that only a fast jump clears · R7 both edges of the screen kill · A1 teeth come up on the last stretch, right where the fast jump over the pit runs out · A2 the pier at the right edge, where he would wait for the fast beat, goes down 2 s after he has landed on it",
    "stage": 2,
    "base": {
     "terrain": [
@@ -868,7 +868,7 @@
    "id": "027·3",
    "title": "Every Other Floor",
    "tier": "D5",
-   "line": "R1 r27-3-1, -2: every second cell of all three floors slides away for 1.2 s and comes back for 1.2 s; a life starts with whole floors · R2 the second step was safe until he has nearly reached it; from then on it goes with the floors · R3 a piece of the roof drops as a wall in front of him while the piece beside it opens: the way on is over it · R4 whoever stands on a hole falls out of the room · R5 the picture trembles with every change · A1 one of the safe cells grows teeth when he has rested there for more than one breath · A2 the last two resting places, the end of the roof and the last step, give way about half a second after he has landed on them",
+   "line": "R1 every second cell of all three floors slides away for 1.2 s and comes back for 1.2 s; a life starts with whole floors · R2 the second step was safe until he has nearly reached it; from then on it goes with the floors · R3 a piece of the roof drops as a wall in front of him while the piece beside it opens: the way on is over it · R4 whoever stands on a hole falls out of the room · R5 the picture trembles with every change · A1 one of the safe cells grows teeth when he has rested there for more than one breath · A2 the last two resting places, the end of the roof and the last step, give way about half a second after he has landed on them",
    "stage": 3,
    "base": {
     "terrain": [
@@ -2266,7 +2266,7 @@
    "id": "027·4",
    "title": "Pits and Pillars",
    "tier": "D6",
-   "line": "R1 r27-4-1, -2: every pit grows teeth for one beat and is bare for the next; the picture trembles with it · R2 the third pillar slides away from under the jump · R3 a pit and the pillar behind it change roles once he is on his way: the pit is safe, the pillar has the teeth · R4 half a second later a pillar rises in the widest pit · R5 the end of the last pit opens in front of the door · A1 the second pillar is safe for one beat only: the next time the teeth come up, they come up there too · A2 the pillar that came to help goes down again 2.2 s after he has landed on it",
+   "line": "R1 every pit grows teeth for one beat and is bare for the next; the picture trembles with it · R2 the third pillar slides away from under the jump · R3 a pit and the pillar behind it change roles once he is on his way: the pit is safe, the pillar has the teeth · R4 half a second later a pillar rises in the widest pit · R5 the end of the last pit opens in front of the door · A1 the second pillar is safe for one beat only: the next time the teeth come up, they come up there too · A2 the pillar that came to help goes down again 2.2 s after he has landed on it",
    "stage": 4,
    "base": {
     "terrain": [
@@ -2943,7 +2943,7 @@
    "id": "027·5",
    "title": "Left Is Right",
    "tier": "D7",
-   "line": "R1 r27-5-1, -3: Left and Right swap on every tick, at once, for a held button and in the air too; the jump is never touched · R2 the only sign: the things in the room tremble a little, the buttons do not · R3 the edge of the screen kills · R4 seven gaps, each good for one jump that no tick may cut in two · R5 r27-5-7, -8, -9, -10: his landing on the fifth block starts thirteen bombs that sweep the way from left to right · A1 the third block goes down 2.5 s after he has landed on it: two ticks to understand, not more · A2 the door steps aside, toward the deadly edge, when he lands on the last block",
+   "line": "R1 left and Right swap on every tick, at once, for a held button and in the air too; the jump is never touched · R2 the only sign: the things in the room tremble a little, the buttons do not · R3 the edge of the screen kills · R4 seven gaps, each good for one jump that no tick may cut in two · R5 his landing on the fifth block starts thirteen bombs that sweep the way from left to right · A1 the third block goes down 2.5 s after he has landed on it: two ticks to understand, not more · A2 the door steps aside, toward the deadly edge, when he lands on the last block",
    "stage": 5,
    "base": {
     "terrain": [

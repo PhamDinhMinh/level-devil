@@ -6,7 +6,7 @@
    "id": "026·1",
    "title": "The Ceiling Has Holes",
    "tier": "D5",
-   "line": "R1 a shaft opens in front of him; it leads up and out of the screen · R2 a second shaft opens · R3 the second shaft gets twice as wide under the jump · R4 r26-1-4, -5, -9: the door runs off to the right, cannot be caught, and comes back in from the left, behind the spawn · R5 the slab goes on to the screen's edge, and the edge kills · R6 on the way back a third shaft opens · R7 the first shaft steps over to where he wants to land · A1 the island between the two shafts does not wait: it goes 0.6 s after he has landed on it · A2 the place where he was born opens just before he reaches the door beside it",
+   "line": "R1 a shaft opens in front of him; it leads up and out of the screen · R2 a second shaft opens · R3 the second shaft gets twice as wide under the jump · R4 the door runs off to the right, cannot be caught, and comes back in from the left, behind the spawn · R5 the slab goes on to the screen's edge, and the edge kills · R6 on the way back a third shaft opens · R7 the first shaft steps over to where he wants to land · A1 the island between the two shafts does not wait: it goes 0.6 s after he has landed on it · A2 the place where he was born opens just before he reaches the door beside it",
    "stage": 1,
    "base": {
     "terrain": [
@@ -607,7 +607,7 @@
    "id": "026·2",
    "title": "The Closed Row Is Open",
    "tier": "D5",
-   "line": "R1 four groups of teeth pop out at once, one of them right in front of him · R2 r26-2-2, -3: two groups close over the landing place; they open again for whoever goes up to them · R3 the group he has jumped over comes after him along the second lane · R4 r26-2-5, -6: a group hides as he comes and is back behind him, with two more in front · R5 only the pockets between the groups are safe · R6 1.95 s later a group sweeps the whole lane from the door's side · A1 the very first group follows too, to the end of its lane: no waiting in front of the closed row · A2 the first landing place of the last lane grows teeth 0.6 s after he has come down on it",
+   "line": "R1 four groups of teeth pop out at once, one of them right in front of him · R2 two groups close over the landing place; they open again for whoever goes up to them · R3 the group he has jumped over comes after him along the second lane · R4 a group hides as he comes and is back behind him, with two more in front · R5 only the pockets between the groups are safe · R6 1.95 s later a group sweeps the whole lane from the door's side · A1 the very first group follows too, to the end of its lane: no waiting in front of the closed row · A2 the first landing place of the last lane grows teeth 0.6 s after he has come down on it",
    "stage": 2,
    "base": {
     "terrain": [
@@ -927,7 +927,7 @@
    "id": "026·3",
    "title": "Upstairs, Downstairs",
    "tier": "D6",
-   "line": "R1 a saw comes out of every step, one each half second from his first jump · R2 r26-3-3, -4: a saw patrols the long floor and stops dead when he jumps over it · R3 r26-3-5, -6: half a second later it grows to three times its size and rolls after him · R4 a small saw comes out right in front of the runner · R5 r26-3-8, -9: a big saw comes in slowly on a pole, looks harmless, and is thrown at the door 1.4 s after he has reached the last floor · R6 the pit and the edges kill · A1 the row of stair saws goes on: a fifth one on the long floor itself · A2 a tooth comes up on the last run to the door, with the thrown saw behind him",
+   "line": "R1 a saw comes out of every step, one each half second from his first jump · R2 a saw patrols the long floor and stops dead when he jumps over it · R3 half a second later it grows to three times its size and rolls after him · R4 a small saw comes out right in front of the runner · R5 a big saw comes in slowly on a pole, looks harmless, and is thrown at the door 1.4 s after he has reached the last floor · R6 the pit and the edges kill · A1 the row of stair saws goes on: a fifth one on the long floor itself · A2 a tooth comes up on the last run to the door, with the thrown saw behind him",
    "stage": 3,
    "base": {
     "terrain": [
@@ -1762,7 +1762,7 @@
    "id": "026·5",
    "title": "Stepping Stones",
    "tier": "D5",
-   "line": "R1 the first pillar slips away to the left as soon as he has jumped · R2 r26-5-2, -3, -4: a square comes out of the wall; it takes him apart and puts him together on the next block · R3 the second pillar dodges and comes back: a bluff · R4 the same square travels on to the second pillar · R5 it moves on to the third one and does nothing there · R6 the real one comes in late, on the other side · R7 the door and its pillar run away to the left under him · A1 the third pillar moves too, and it does not come back: the bluff was the second one · A2 the third pillar does not wait for ever: it leaves about a second after the real square has come",
+   "line": "R1 the first pillar slips away to the left as soon as he has jumped · R2 a square comes out of the wall; it takes him apart and puts him together on the next block · R3 the second pillar dodges and comes back: a bluff · R4 the same square travels on to the second pillar · R5 it moves on to the third one and does nothing there · R6 the real one comes in late, on the other side · R7 the door and its pillar run away to the left under him · A1 the third pillar moves too, and it does not come back: the bluff was the second one · A2 the third pillar does not wait for ever: it leaves about a second after the real square has come",
    "stage": 5,
    "base": {
     "terrain": [
