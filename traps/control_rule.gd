@@ -79,6 +79,9 @@ extends TrapBase
 ##   beat_reverse       every tick swaps Left and Right (S5); a life starts with them the right way round
 ##   beat_speeds        [run speed after every odd tick, after every even one] (S2); before the first tick the base rule holds
 ##   beat_stops         the same for the time he needs to stop once the button is let go (s): the long slide of the fast beat
+##   beat_pull          Batch 10 (reference L39, docs/research/batch10_l39_measured.md): every odd tick turns gravity over, every even one
+##                      turns it back: Nib is pulled up at beat_pull pt/s² (Player.pull_accel). 0 = off, the default. beat_pull_air = the
+##                      share of his run speed in the air after a turn
 ## Every life starts from the base rule: reset() re-applies it.
 
 enum FireReverse { KEEP, SET_NORMAL, SET_REVERSED, TOGGLE }
@@ -163,6 +166,8 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var beat_reverse := false
 @export var beat_speeds: Array[float] = []
 @export var beat_stops: Array[float] = []
+@export var beat_pull := 0.0
+@export var beat_pull_air := 0.8
 
 var toggle_count := 0
 var remap_count := 0
@@ -235,6 +240,8 @@ func _apply_base() -> void:
 	if phys_auto_run or _player_ref.rule_auto_run:
 		_player_ref.set_auto_run(phys_auto_run)
 	_player_ref.rule_bump_run = bump_run_scale
+	if beat_pull > 0.0:
+		_player_ref.clear_pull()
 	if thrust > 0.0 or _player_ref.thrust_accel > 0.0:
 		_player_ref.set_thrust(thrust, thrust_rise, thrust_glide)
 	if _player_ref.rule_slow != 1.0:
@@ -279,6 +286,8 @@ func _on_beat(_b: Beat, n: int) -> void:
 		pr.set_physics_rule(beat_speeds[i], pr.rule_gravity, pr.rule_max_fall, pr.rule_jump_velocity)
 	if i < beat_stops.size():
 		_player_ref.set_stop_time(beat_stops[i])
+	if beat_pull > 0.0 and _player_ref.is_active():
+		_player_ref.set_pull(beat_pull if i == 0 else 0.0, beat_pull_air)
 
 
 func _on_auto_step(_t: TrapBase) -> void:
@@ -336,7 +345,7 @@ func dynamic_reach() -> bool:
 
 
 func _changes_physics() -> bool:
-	return thrust > 0.0 or fire_thrust >= 0 or fire_slow > 0.0 or not beat_speeds.is_empty() or cell_hop or auto_jump > 0.0 or phys_auto_run or phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
+	return beat_pull > 0.0 or thrust > 0.0 or fire_thrust >= 0 or fire_slow > 0.0 or not beat_speeds.is_empty() or cell_hop or auto_jump > 0.0 or phys_auto_run or phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
 		or fire_run_speed > 0.0 or fire_run_scale > 0.0 or fire_gravity > 0.0 or fire_max_fall > 0.0
 
 

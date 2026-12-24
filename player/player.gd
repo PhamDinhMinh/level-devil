@@ -185,6 +185,19 @@ var thrust_glide := 0.0
 var thrusting := false          ## Jump pushes him up in this frame.
 var rule_slow := 1.0
 var _puffs: ThrustPuffs
+## Batch 10 the pull (ControlRule.beat_pull; reference L39, docs/research/batch10_l39_measured.md): gravity itself turns over, by the level's
+## clock and not by Nib. Off by default, so P-S2 and every other level are unchanged. While pull_accel > 0:
+##   he is pulled up at that many pt/s², from the floor too and without a speed limit, until something is over his head; there he hangs and
+##   walks along at his usual speed. He stays upright, Jump does nothing;
+##   the turn takes the speed out of a fall, but a jump under way keeps its speed and goes on up with it (L39 S3);
+##   the turn back takes the speed out of the rise and he drops as always.
+## pull_air: share of his run speed in the air from the first turn until he stands or hangs again.
+const PULL_TOUCH := 20.0        ## pt/s he presses against what he hangs from: enough to feel it in every frame.
+var pull_accel := 0.0
+var pull_air := 1.0
+var pull_count := 0             ## Turns this life, both ways (tests).
+var _pull_drift := false        ## In the air since a turn.
+signal pull_turned(up: bool)
 ## Phase 4.3 Stage.kill_top_y (open top): Nib dies (cause fall) once his whole body is above this y. -INF = off.
 var kill_top_y := -INF
 ## Batch 03 gravity-flip mode (ControlRule.gravity_flip; reference L13, docs/research/batch03_l13_measured.md §B).
@@ -378,7 +391,7 @@ func _physics_process(delta: float) -> void:
 		axis = 0.0
 	else:
 		# Horizontal: accelerate toward target, decelerate faster (spec accel 0.06 s / decel 0.04 s).
-		var run := (rule_run_speed if rule_run_speed > 0.0 else tuning.run_speed) * form_run * rule_slow * (rule_bump_run if head_bumped else 1.0)
+		var run := (rule_run_speed if rule_run_speed > 0.0 else tuning.run_speed) * form_run * rule_slow * (rule_bump_run if head_bumped else 1.0) * (pull_air if _pull_drift and not is_hanging() else 1.0)
 		var target := axis * run
 		if flight and flight_ground_start and flight_dir == 0:
 			if absf(axis) > 0.01 and is_on_floor():
@@ -435,6 +448,9 @@ func _physics_process(delta: float) -> void:
 			if on_floor:
 				Audio.play("jump")
 				jumped.emit()
+	elif pull_accel > 0.0:
+		_buffer = 0.0              # nothing to jump from, and no jump saved up for the turn back
+		_press_age = NO_PRESS
 	elif gravity_flip and press_ok:
 		var flip_ok := grounded_ok if flip_grace_frames < 0 else _air_frames <= flip_grace_frames
 		if flip_jump and grounded_ok:
@@ -459,7 +475,7 @@ func _physics_process(delta: float) -> void:
 		if _auto_clock % maxi(1, roundi(auto_period / delta)) == 0 and auto_rise > 0.0 and is_on_floor():
 			_auto_jump()
 	# Variable jump height: releasing while rising multiplies vy once.
-	if _jumping and not _cut_done and velocity.y * grav_sign < 0.0 and not (input_enabled and Input.is_action_pressed("jump")):
+	if _jumping and not _cut_done and pull_accel <= 0.0 and velocity.y * grav_sign < 0.0 and not (input_enabled and Input.is_action_pressed("jump")):
 		velocity.y *= tuning.jump_cut
 		_cut_done = true
 	# Gravity split around the move (exact for constant acceleration → apex = v²/2g).
@@ -485,6 +501,12 @@ func _physics_process(delta: float) -> void:
 		velocity.y = clampf(velocity.y + a * delta * 0.5, -thrust_rise * rule_slow, fall_cap * rule_slow)
 		move_and_slide()
 		velocity.y = clampf(velocity.y + a * delta * 0.5, -thrust_rise * rule_slow, fall_cap * rule_slow)
+	elif pull_accel > 0.0:
+		velocity.y -= pull_accel * delta * 0.5
+		if is_on_ceiling():
+			velocity.y = minf(velocity.y, -PULL_TOUCH)
+		move_and_slide()
+		velocity.y -= pull_accel * delta * 0.5
 	elif grav_sign > 0:
 		velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
 		var k := _slope_run()
@@ -502,6 +524,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0.0
 	if is_on_floor():
 		head_bumped = false
+		_pull_drift = _pull_drift and pull_accel > 0.0
 	elif is_on_ceiling():
 		head_bumped = true
 	on_floor = has_footing()
@@ -696,6 +719,37 @@ func set_thrust(accel := 0.0, rise := 0.0, glide := 0.0) -> void:
 		_puffs.name = "ThrustPuffs"
 		_puffs.player = self
 		add_child(_puffs)
+
+
+## ControlRule.beat_pull (see pull_accel): a turn of gravity. accel 0 = back to normal.
+func set_pull(accel := 0.0, air := 1.0) -> void:
+	var up := accel > 0.0
+	if up == (pull_accel > 0.0):
+		pull_accel = accel
+		return
+	pull_accel = accel
+	pull_air = air
+	_pull_drift = true
+	pull_count += 1
+	velocity.y = minf(velocity.y, 0.0) if up else maxf(velocity.y, 0.0)
+	_coyote = 0.0
+	_air_frames = NO_PRESS
+	_buffer = 0.0
+	_press_age = NO_PRESS
+	pull_turned.emit(up)
+
+
+## A new life: gravity is normal and nothing is left of the turns before it.
+func clear_pull() -> void:
+	pull_accel = 0.0
+	pull_air = 1.0
+	pull_count = 0
+	_pull_drift = false
+
+
+## Pulled up against something over his head.
+func is_hanging() -> bool:
+	return pull_accel > 0.0 and is_on_ceiling()
 
 
 ## ControlRule.fire_slow: Nib moves at this share of every speed from now on, whatever speed he has.
@@ -1091,7 +1145,7 @@ func _update_anim(delta: float) -> void:
 	var a := "idle"
 	if is_hopping():
 		pass                       # cell movement: Nib stays upright
-	elif not has_footing():
+	elif not has_footing() and not is_hanging():
 		a = "jump" if velocity.y * grav_sign < 0.0 else "fall"
 	elif _land_timer > 0.0:
 		a = "land"
@@ -1323,6 +1377,7 @@ func _begin_sequence() -> int:
 
 func _clear_motion() -> void:
 	velocity = Vector2.ZERO
+	clear_pull()
 	thrusting = false
 	if _puffs:
 		_puffs.clear()

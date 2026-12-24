@@ -1,0 +1,1031 @@
+{
+ "level": 39,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l039_s01",
+   "solution": [
+    "to 830",
+    "dir 0",
+    "tick 1",
+    "wait 20",
+    "dir l",
+    "to 510",
+    "dir 0",
+    "tick 2",
+    "dir l",
+    "to 96",
+    "dir 0",
+    "tick 4",
+    "grounded",
+    "dir r",
+    "to 592",
+    "dir l",
+    "to 575",
+    "dir 0",
+    "tick 6",
+    "grounded",
+    "to 615",
+    "dir 0",
+    "tick 7",
+    "wait 24",
+    "dir r",
+    "to 1015",
+    "dir 0",
+    "tick 8",
+    "dir r",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "run on without a stop",
+     "route": [
+      "dir l",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "jump over the teeth",
+     "route": [
+      "to 812",
+      "jump 30",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "walk on along the ceiling",
+     "route": [
+      "to 830",
+      "dir 0",
+      "tick 1",
+      "wait 20",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Barbs"
+     ]
+    },
+    {
+     "label": "over the lower row in one go",
+     "route": [
+      "to 830",
+      "dir 0",
+      "tick 1",
+      "wait 20",
+      "dir l",
+      "to 510",
+      "dir 0",
+      "tick 2",
+      "dir l",
+      "to 96",
+      "dir 0",
+      "tick 4",
+      "grounded",
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "Lower"
+     ]
+    },
+    {
+     "label": "hang first, then set off",
+     "route": [
+      "to 830",
+      "dir 0",
+      "tick 1",
+      "wait 20",
+      "dir l",
+      "to 510",
+      "dir 0",
+      "tick 2",
+      "dir l",
+      "to 96",
+      "dir 0",
+      "tick 4",
+      "grounded",
+      "dir r",
+      "to 592",
+      "dir l",
+      "to 575",
+      "dir 0",
+      "tick 6",
+      "grounded",
+      "to 615",
+      "dir 0",
+      "tick 7",
+      "wait 72",
+      "dir r",
+      "to 1015",
+      "dir 0",
+      "wait 120"
+     ],
+     "fires": [
+      "Lower"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R39-1-1, -1a, -1b: 2.0 s after he appears gravity turns over, and every 2.0 s from then on; up is weak (219 pt/s²), down is as always",
+     "nodes": [
+      "Clock",
+      "Pull"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R39-1-2: the picture trembles for 0.2 s with every turn, never before it",
+     "nodes": [
+      "Clock"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "two floors, a row of teeth of 240 on each: twice as wide as a jump, he has to hang under the ceiling and walk over it there",
+     "nodes": [
+      "Upper",
+      "Lower"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R39-1-3: downstairs the whole row runs along with him, 144 pt at 225 pt/s, once he passes the line 40 before its middle: he has to turn back and go again",
+     "nodes": [
+      "Lower"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R39-1-5, -6: the door is real, straight below the start, also from the air",
+     "nodes": [
+      "@terrain",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A39-1-1: upstairs teeth come out of the ceiling just behind the row, before him who goes on walking along it: he has to stop as soon as he is over",
+     "nodes": [
+      "Barbs"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A39-1-2: on the second go the lower row runs once more, 96 pt: who only sets off when he hangs still falls into its end",
+     "nodes": [
+      "Lower"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l039_s02",
+   "solution": [
+    "dir l",
+    "tick 1",
+    "to 606",
+    "dir 0",
+    "tick 2",
+    "dir l",
+    "to 318",
+    "dir 0",
+    "tick 3",
+    "tick 4",
+    "dir l",
+    "to 76",
+    "dir 0",
+    "grounded",
+    "dir r",
+    "to 160",
+    "dir 0",
+    "tick 5",
+    "wait 50",
+    "dir l",
+    "to 76",
+    "dir 0",
+    "tick 6",
+    "wait 45",
+    "dir r",
+    "clear 120"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "stand still in the open",
+     "route": [
+      "to 800",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "OpenA1"
+     ]
+    },
+    {
+     "label": "let go under the second tile",
+     "route": [
+      "dir l",
+      "tick 1",
+      "to 606",
+      "dir 0",
+      "tick 2",
+      "wait 100"
+     ],
+     "fires": [
+      "Bed"
+     ]
+    },
+    {
+     "label": "run for the door through the passage",
+     "route": [
+      "dir l",
+      "tick 1",
+      "to 606",
+      "dir 0",
+      "tick 2",
+      "dir l",
+      "to 318",
+      "dir 0",
+      "tick 3",
+      "tick 4",
+      "dir l",
+      "to 76",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Roof",
+      "Last"
+     ]
+    },
+    {
+     "label": "drop through the gap already running",
+     "route": [
+      "dir l",
+      "tick 1",
+      "to 606",
+      "dir 0",
+      "tick 2",
+      "dir l",
+      "to 300",
+      "dir 0",
+      "tick 3",
+      "tick 4",
+      "dir l",
+      "to 82",
+      "dir r",
+      "wait 260"
+     ],
+     "fires": [
+      "Roof",
+      "Last"
+     ]
+    },
+    {
+     "label": "wait below the piece that stays",
+     "route": [
+      "dir l",
+      "tick 1",
+      "to 606",
+      "dir 0",
+      "tick 2",
+      "dir l",
+      "to 318",
+      "dir 0",
+      "tick 3",
+      "tick 4",
+      "dir l",
+      "to 76",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 112",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Barbs"
+     ]
+    },
+    {
+     "label": "the roof runs: back below the piece that stays",
+     "route": [
+      "dir l",
+      "tick 1",
+      "to 606",
+      "dir 0",
+      "tick 2",
+      "dir l",
+      "to 318",
+      "dir 0",
+      "tick 3",
+      "tick 4",
+      "dir l",
+      "to 76",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 140",
+      "dir l",
+      "to 118",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Barbs",
+      "Roof"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R39-2-1, -2, -8: the clock again, stronger (285 pt/s²); the top is open wherever the ceiling is: who has nothing over his head is gone",
+     "nodes": [
+      "Clock",
+      "Pull"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R39-2-3, -4, -5: the ceiling opens in three parts, each when he comes near it, in 1.5 s; one tile of each stays, and only that can hold him",
+     "nodes": [
+      "OpenA1",
+      "OpenA2",
+      "OpenB1",
+      "OpenB2",
+      "OpenC1",
+      "OpenC2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R39-2-6: down in the passage, on the way to the door, its roof runs away before him, 300 pt/s, just when it goes up again",
+     "nodes": [
+      "Roof"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R39-2-7: a second after that the last tile slides into the corner over the gap; he has to go up after it (ours: the second tile goes with the roof)",
+     "nodes": [
+      "Last",
+      "Second"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R39-2-11: from the corner to the door in one single 'down', with 0.3 s to spare",
+     "nodes": [
+      "@terrain",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A39-2-1: while he hangs under the second tile, teeth come up on the floor below him: he has to drop to the side",
+     "nodes": [
+      "Bed"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A39-2-2: the one piece of the passage's roof that stays grows teeth underneath once he has walked below it: waiting there, or fleeing back, is death",
+     "nodes": [
+      "Barbs"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l039_s03",
+   "solution": [
+    "wait 20",
+    "dir l",
+    "to 258",
+    "dir 0",
+    "tick 1",
+    "wait 58",
+    "dir r",
+    "tick 2",
+    "dir r",
+    "to 1036",
+    "dir 0",
+    "tick 3",
+    "wait 52",
+    "dir l",
+    "to 350",
+    "dir 0",
+    "tick 5",
+    "wait 40",
+    "dir r",
+    "to 370",
+    "dir 0",
+    "tick 6",
+    "dir r",
+    "to 890",
+    "dir 0",
+    "tick 7",
+    "wait 10",
+    "dir l",
+    "to 720",
+    "dir 0",
+    "tick 8",
+    "wait 4",
+    "dir l",
+    "to 612",
+    "dir 0",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "press the first switch and stay at the wall",
+     "route": [
+      "wait 20",
+      "dir l",
+      "to 258",
+      "dir 0",
+      "tick 1",
+      "wait 200"
+     ],
+     "fires": [
+      "Switch1"
+     ]
+    },
+    {
+     "label": "run to the pit first",
+     "route": [
+      "wait 20",
+      "dir l",
+      "to 300",
+      "dir r",
+      "to 590",
+      "dir 0",
+      "wait 400"
+     ],
+     "fires": [
+      "First"
+     ]
+    },
+    {
+     "label": "leave the second switch too late",
+     "route": [
+      "wait 20",
+      "dir l",
+      "to 258",
+      "dir 0",
+      "tick 1",
+      "wait 58",
+      "dir r",
+      "tick 2",
+      "dir r",
+      "to 1036",
+      "dir 0",
+      "tick 3",
+      "wait 62",
+      "dir l",
+      "wait 120"
+     ],
+     "fires": [
+      "Switch2",
+      "Barbs"
+     ]
+    },
+    {
+     "label": "after the third switch straight on to the fourth",
+     "route": [
+      "wait 20",
+      "dir l",
+      "to 258",
+      "dir 0",
+      "tick 1",
+      "wait 58",
+      "dir r",
+      "tick 2",
+      "dir r",
+      "to 1036",
+      "dir 0",
+      "tick 3",
+      "wait 52",
+      "dir l",
+      "to 350",
+      "dir 0",
+      "tick 5",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Switch3"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R39-3-1, -2, -3: the clock, 262 pt/s²; no ceiling: who floats up from the floor is out of the top just before it turns back",
+     "nodes": [
+      "Clock",
+      "Pull"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R39-3-4, -5, -6: the only thing up there is a sliding platform, 240 wide, 121 pt/s from wall to wall, doubling back once a lap; it starts with his first step",
+     "nodes": [
+      "First",
+      "Platform"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R39-3-7, -8, -10: four switches, one after the other: wall, other wall, floor, floor; each comes out when the one before is pressed",
+     "nodes": [
+      "Switch1",
+      "Switch2",
+      "Switch3",
+      "Switch4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R39-3-9: each takes one bar off the door's shaft, the lowest first",
+     "nodes": [
+      "Bar1",
+      "Bar2",
+      "Bar3",
+      "Bar4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R39-3-11: the door at the bottom of the shaft is real",
+     "nodes": [
+      "@terrain",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A39-3-1: with the second switch teeth grow under the near end of the platform, for good",
+     "nodes": [
+      "Barbs"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A39-3-2: with the third switch the platform gets faster, 200 pt/s",
+     "nodes": [
+      "Platform"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l039_s04",
+   "solution": [
+    "dir r",
+    "to 990",
+    "dir 0",
+    "wait 15",
+    "dir l",
+    "to 504",
+    "dir 0",
+    "tick 2",
+    "wait 12",
+    "dir l",
+    "to 280",
+    "dir 0",
+    "tick 3",
+    "wait 62",
+    "dir r",
+    "tick 4",
+    "grounded",
+    "dir l",
+    "to 290",
+    "dir r",
+    "to 496",
+    "dir 0",
+    "tick 6",
+    "wait 12",
+    "dir r",
+    "to 928",
+    "dir 0",
+    "tick 8",
+    "wait 12",
+    "dir r",
+    "to 984",
+    "dir 0",
+    "wait 60",
+    "jump 20",
+    "tick +5",
+    "wait 62",
+    "dir l",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "straight to the door",
+     "route": [
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "Pillar"
+     ]
+    },
+    {
+     "label": "after the door along the platform",
+     "route": [
+      "dir r",
+      "to 990",
+      "dir 0",
+      "wait 15",
+      "dir l",
+      "to 504",
+      "dir 0",
+      "tick 2",
+      "wait 12",
+      "dir l",
+      "to 280",
+      "dir 0",
+      "tick 3",
+      "wait 62",
+      "dir r",
+      "tick 4",
+      "grounded",
+      "wait 60",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Exit",
+      "Gear"
+     ]
+    },
+    {
+     "label": "up under the teeth",
+     "route": [
+      "dir r",
+      "to 990",
+      "dir 0",
+      "wait 15",
+      "dir l",
+      "to 700",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "TeethL"
+     ]
+    },
+    {
+     "label": "up beside the door without a jump",
+     "route": [
+      "dir r",
+      "to 990",
+      "dir 0",
+      "wait 15",
+      "dir l",
+      "to 504",
+      "dir 0",
+      "tick 2",
+      "wait 12",
+      "dir l",
+      "to 280",
+      "dir 0",
+      "tick 3",
+      "wait 62",
+      "dir r",
+      "tick 4",
+      "grounded",
+      "dir l",
+      "to 290",
+      "dir r",
+      "to 496",
+      "dir 0",
+      "tick 6",
+      "wait 12",
+      "dir r",
+      "to 928",
+      "dir 0",
+      "tick 8",
+      "wait 12",
+      "dir r",
+      "to 984",
+      "dir 0",
+      "tick +5",
+      "wait 75",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Stubs"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R39-4-2, -3: the clock, 210 pt/s²; on top of the platform every 'up' ends out of the picture, from the floor below it does not",
+     "nodes": [
+      "Clock",
+      "Pull"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R39-4-1: the slab over the platform leaves with his first step",
+     "nodes": [
+      "First",
+      "Slab"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R39-4-4: a pillar comes up out of the platform one cell before him and goes down again 1.75 s later",
+     "nodes": [
+      "Pillar"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R39-4-5: teeth grow under the whole platform when he goes below it, all but one gap",
+     "nodes": [
+      "TeethL",
+      "TeethR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R39-4-6, -7: the gap jumps from one end to the other and back, always to the end he is walking to",
+     "nodes": [
+      "Shift",
+      "Back"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R39-4-8, -9: when he comes up beside the door it runs to the other end, 300 pt/s, faster than he can",
+     "nodes": [
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A39-4-1: once the door has run the clock gets quicker, 1.7 s: from the floor he only just comes up to the platform, a jump at the turn helps",
+     "nodes": [
+      "Clock",
+      "Gear"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A39-4-2: when he comes up beside it again it takes five more steps, and teeth stand where it stood",
+     "nodes": [
+      "Exit",
+      "Stubs"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l039_s05",
+   "solution": [
+    "tick 1",
+    "wait 52",
+    "dir r",
+    "tick 2",
+    "to 368",
+    "wait 6",
+    "dir 0",
+    "tick 3",
+    "wait 30",
+    "dir r",
+    "tick 4",
+    "to 984",
+    "dir 0",
+    "tick 5",
+    "wait 8",
+    "dir r",
+    "to 1190",
+    "dir 0",
+    "tick 6",
+    "grounded",
+    "to 1230",
+    "dir 0",
+    "tick 8",
+    "grounded",
+    "dir l",
+    "to 1178",
+    "dir 0",
+    "tick 9",
+    "wait 75",
+    "dir r",
+    "clear 100"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "run off",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "out before he has touched the roof",
+     "route": [
+      "tick 1",
+      "dir r",
+      "wait 300"
+     ],
+     "fires": []
+    },
+    {
+     "label": "trust the square in the middle",
+     "route": [
+      "tick 1",
+      "wait 52",
+      "dir r",
+      "tick 2",
+      "to 368",
+      "wait 6",
+      "dir 0",
+      "tick 3",
+      "wait 30",
+      "dir r",
+      "to 690",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": []
+    },
+    {
+     "label": "rest on the far steps",
+     "route": [
+      "tick 1",
+      "wait 52",
+      "dir r",
+      "tick 2",
+      "to 368",
+      "wait 6",
+      "dir 0",
+      "tick 3",
+      "wait 30",
+      "dir r",
+      "tick 4",
+      "to 868",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "L288"
+     ]
+    },
+    {
+     "label": "past the shelf on its far side",
+     "route": [
+      "tick 1",
+      "wait 52",
+      "dir r",
+      "tick 2",
+      "to 368",
+      "wait 6",
+      "dir 0",
+      "tick 3",
+      "wait 30",
+      "dir r",
+      "tick 4",
+      "to 984",
+      "dir 0",
+      "tick 5",
+      "wait 8",
+      "dir r",
+      "to 1152",
+      "dir l",
+      "to 1140",
+      "dir 0",
+      "wait 15",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "Shelf",
+      "Exit"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R39-5-1, -6: the clock, 210 pt/s²; no floor and no ceiling: out of the picture is out, at the top, the bottom and the sides",
+     "nodes": [
+      "Clock",
+      "Pull"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R39-5-2: the square in the middle is only painted",
+     "nodes": [
+      "Square"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R39-5-3: so is the stub beside the start",
+     "nodes": [
+      "Stub"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R39-5-7: thin steps, open from below: he rises through them and lands on them",
+     "nodes": [
+      "Low",
+      "R480",
+      "R432",
+      "R384",
+      "R336",
+      "R288",
+      "L480",
+      "Porch"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R39-5-4: when he rises to the door its shelf slides one place over, onto his head",
+     "nodes": [
+      "Shelf",
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A39-5-1: the steps behind the middle give way half a second after he has landed: no resting there",
+     "nodes": [
+      "L288",
+      "L336",
+      "L384",
+      "L432"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A39-5-2: when he comes up on the free side of the shelf it slides back over him, once",
+     "nodes": [
+      "Shelf",
+      "Exit"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}
