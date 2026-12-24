@@ -34,11 +34,11 @@ R and A rules, solutions and wrong routes per stage: [BATCH_08.md](BATCH_08.md).
 | 034·5 | the first jump is 6 frames wide, the project's minimum | place of `Front` |
 | 035·1 | leaving the near ledge too early kills in the returning ground | spec, 035·1 |
 | 035·2 | the turn of the blocks in the jump over gap 2, and the retreat at the door | spec, 035·2 |
-| 035·3 | speed of the wall after the button, 110 pt/s | `S3_FAST` |
+| 035·3 | speed of the wall after the button, 100 pt/s (owner's hand play, 2026-12-24: 110 too fast, 90 a bit easy) | `S3_FAST` |
 | 035·4 | reserve against the ceiling, about 1.2 s | `S4_LAST` |
 | 035·5 | the jump over the first teeth, 6.9 frames | place of the parked block |
 | 036·1 | whoever leaves the last block a few frames early is squeezed at the door's floor | spec, 036·1 |
-| 036·3 | whether the false tremble can be told from the real one on the phone | `quiver`, the 5 pt dip |
+| 036·3 | whether the dip of the last tile reads as "wait" and the end can be judged by the distance to the door | the 5 pt dip, `S3_WARN` |
 | 036·4 | a death at the ledge costs about 21 s; the progress strip lies over the pillars | speed of the lift |
 | 036·5 | the middle pillar comes up under a walker in 0.15 s: read only afterwards; long stage (25 s) | A1 of the spec |
 
@@ -48,7 +48,7 @@ R and A rules, solutions and wrong routes per stage: [BATCH_08.md](BATCH_08.md).
 - 034·4: rows of two teeth (48 pt, the width of the reference rows); three of ours would leave 4 frames for a jump.
 - 035·2: the turn comes in the jump over gap 2 and the door block stands 0.5 s (measured 0.1): both closed a way round a trap.
 - 035·5: the running block comes after 1.0 s instead of 1.49: with the reference's value whoever simply ran on had passed the trap.
-- 036·3: tiles tremble before they fall, against the rule of no tells, because the question of the stage is which warning is real.
+- 036·3: nothing shows that a tile is about to fall (the tremble was taken out on 2026-12-24, see the hand play below); only the last tile dips once for nothing.
 - 036·5: pillars wait 15 pt deep (12 showed as a missing speck in the floor), and the floor teeth are 12 pt like those of the pillars. Both found by suite 27 while merging.
 
 ## Engine added (all off by default, [catalogue](TRAP_CATALOG.md))
@@ -67,3 +67,14 @@ Suites 43 to 46. Suite 27 now knows teeth on hollow ground, on a block, on the d
 5. Push, and merge to `main`, on the owner's word.
 
 Captures of the reference: `~/qaplay-runs/batch08/`, home Mac only, never in git.
+
+## Owner's hand play (2026-12-24, evening, OPPO, home Mac)
+
+- 033·1 to 034·2: played on in order up to 034·3; no remarks so far.
+- 034·3: "oke", but they asked for the bot to clear it for them: the design stays, it may be too hard for the hand.
+- 034·4 to 035·2: played on; no remarks.
+- 035·3: "a little slower at the end, I cannot get through": the wall after the button 110 → 90 pt/s. Cleared by hand at 90, then "a bit easy now" (taken to mean this stage): 100 pt/s.
+- 035·4 to 036·2: played on; no remarks.
+- 036·3: "when it is about to fall it shows a white line between the blocks and gives the falling part away": the tremble (`quiver`, ±2 pt) is out of the stage, times unchanged. No other stage used it; the step key is still in `moving_block.gd`.
+- 036·4, 036·5: played on; no remarks. 037 too; at 038 they asked for the bot, then stopped (22:01). Level 038 was not cleared on the phone in that session.
+- **Not on the phone yet:** 035·3 at 100 pt/s and 036·3 without the tremble. `adb install` over Wi-Fi hung at 21:59; the phone still has the build of 21:43 (035·3 at 90 pt/s, 036·3 with the tremble). To do: `qa_app.py build`, `install`, compare the md5 of the APK, `play 35 3`, `play 36 3`, then `open 38 1`.

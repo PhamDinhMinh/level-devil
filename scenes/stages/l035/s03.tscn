@@ -37,7 +37,7 @@ switch_signal = &"step_started"
 switch_signal_count = 2
 switch_steps = Array[Dictionary]([{
 "to": Vector2(1344, 0),
-"speed": 110
+"speed": 100
 }])
 trap_id = &"l035_s03_wall"
 

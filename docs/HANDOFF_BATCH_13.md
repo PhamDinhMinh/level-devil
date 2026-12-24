@@ -55,3 +55,8 @@ R and A rules, solutions and wrong routes: [BATCH_13.md](BATCH_13.md).
 
 Cards: Pencil board 81 (`fUYLq`, level frame `Rxqhm`) in `design/level-devil-030-060.pen`, and as pictures in `design/review/batch09/l043` (the folder number comes from the level number).
 Captures of the reference: `~/qaplay-runs/batch13/`, home Mac only (`MacBook-Pro-cua-MAC-2`), never in git.
+
+## Owner's hand play (2026-12-24, evening, OPPO, home Mac)
+
+- 043·1: the owner could not see how it is done and asked for a demonstration. On their word the gap in the middle now stands open for 1.8 s (was 1.3) and shuts in 0.7 s (was 0.5).
+  After that they still asked for the bot to clear it. Next candidate if they come back to it: the throw by the last spring.

@@ -1025,7 +1025,7 @@
     },
     {
      "id": "A1",
-     "reference": "A35-3-1: the button that comes up at the foot of the last stair works: pressed, the wall goes on at 110 pt/s",
+     "reference": "A35-3-1: the button that comes up at the foot of the last stair works: pressed, the wall goes on at 100 pt/s",
      "nodes": [
       "Button",
       "Wall"

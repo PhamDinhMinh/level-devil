@@ -51,7 +51,7 @@ Why harder: The reference lets every opening stand still once it has moved, and 
 | R5 | R43-1-6: a second one comes towards him over slab 3; the teeth of slab 2 hang over it | SpringB, TwoL, TwoR, Fringe | RETAINED |
 | R6 | the shaft on the other side is a dead end | Claws | RETAINED |
 | R7 | R43-1-9: the spring on the small block brings teeth out of the underside of slab 3, all but one place | Block, SpringC1, SpringC2, ThreeL, ThreeR | RETAINED |
-| A1 | A43-1-1: the new gap wanders back as soon as he comes for it (Left, hold 0), and shuts for good 1.3 s later: he has to call it, not too early and not too late | @stage.solution | ADDED |
+| A1 | A43-1-1: the new gap wanders back as soon as he comes for it (Left, hold 0), and begins to shut for good 1.8 s later, slowly: he has to call it, not too early and not too late | @stage.solution | ADDED |
 | A4 | A43-1-4: whatever he can stand on holds one landing: a step of the stairs has teeth after 0.5 s, slab 2 1.2 s after its ceiling, slab 3 after 2.8 s | TreadL1, TreadL2, TreadL3, TreadL4, TreadL5, TreadL6, TreadR1, TreadR2, TreadR3, TreadR4, TreadR5, TreadR6, TwoTeeth, TwoTeethL | ADDED |
 | A2 | A43-1-2: slab 3 has no way down; the switch on the ledge opens one for 2.5 s, the ledge is good for one landing, and then all of slab 3 has teeth | Switch, OnlyOnce, Hatch, ThreeTeeth, ThreeTeethL, HatchTeeth | ADDED |
 | A3 | A43-1-3: the door and its shelf leave when he comes, and stand 264 higher: only the spring that killed him in the reference brings him there, and its block holds once | Exit, Shelf, Shelf2 | ADDED |
@@ -211,9 +211,9 @@ Solution: `glide 1194 · up 70 · glide 1062 · up -290 · glide 588 · up -915 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-24T20:44:28 · Godot 4.7.2-stable (official) · 952 tests · 34335 checks · 0 failed · 1 skipped · 270.3 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-24T22:01:54 · Godot 4.7.2-stable (official) · 952 tests · 34335 checks · 0 failed · 1 skipped · 281.6 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 5/5 stages cleared first try, 0 time stretch, avg FPS 58.5–59.8 (device_play_43-45.json)
+Device replay (state-based, `qa_app.py play`): 5/5 stages cleared first try, 0 time stretch, avg FPS 58.5–59.8 (device_play_43-45.json, device_play_43_s1.json)
 
 Validator: 0 errors · 0 warnings · 1 info (report-only)
 

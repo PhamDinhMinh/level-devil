@@ -867,7 +867,7 @@
      ]
     },
     {
-     "label": "step back from the first trembling",
+     "label": "step back when the last tile sinks",
      "route": [
       "dir l",
       "wait 6",
@@ -896,7 +896,7 @@
      ]
     },
     {
-     "label": "jump off at the first trembling",
+     "label": "jump off when the last tile sinks",
      "route": [
       "dir l",
       "wait 6",
@@ -1014,7 +1014,7 @@
     },
     {
      "id": "A2",
-     "reference": "A36-3-2: every tile trembles before it falls; the last one does so once for nothing, sinks a little, catches itself and holds, while the tile behind it goes",
+     "reference": "A36-3-2: the last tile sinks a little under him, catches itself and holds, while the tile behind it goes",
      "nodes": [
       "Tile5",
       "Tile4"

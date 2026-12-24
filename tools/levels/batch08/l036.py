@@ -257,7 +257,7 @@ S3_X = 1056          # left edge of the front tile at rest; the tiles are 6 (fro
 S3_V = 81.0          # the plank
 S3_WAY = 1008.0      # until its front tile (then number 5) stands at the door's block: 12.4 s
 S3_SHOT = 460.0      # a tile that shoots, seen from the room; the steps are relative to the plank
-S3_WARN = 0.4        # every fall is announced by so long a tremble
+S3_WARN = 0.4        # so long a tile hangs on after its signal; nothing shows it (it trembled until the owner's hand play of 2026-12-24)
 S3_P = [1020, 708, 528]   # the three places: his centre passes them
 
 
@@ -269,8 +269,8 @@ def S3_at(c):
     return {"trigger_rect": left_of(c, 60, 400)}
 
 
-def S3_fall(speed, **kw):
-    return dict({"quiver": S3_WARN, "leave": True, "to": v(0, 360), "speed": speed, "hide": True}, **kw)
+def S3_fall(speed, wait=0.0):
+    return {"wait": wait + S3_WARN, "leave": True, "to": v(0, 360), "speed": speed, "hide": True}
 
 
 def S3_rise():
@@ -298,7 +298,7 @@ STAGE3 = {
         block("Way", r(S3_X, 800, 288, 48), solid=False, steps=[{"to": v(-S3_WAY, 0), "speed": S3_V}], **follow("Go")),
         S3_tile(6, S3_rise() + [{"to": v(336, -48), "speed": S3_SHOT + S3_V}, {"to": v(336, -48), "time": 0.7}, {"to": v(0, -48), "speed": S3_SHOT - S3_V}, S3_away(0)],
                 **S3_at(S3_P[0])),
-        S3_tile(5, [{"quiver": S3_WARN, "to": v(0, 5), "time": 0.06}, {"to": v(0, 0), "time": 0.14}, S3_fall(300.0, wait=4.2 - S3_WARN - 1.6 - 0.6)], **follow("Tile1", 1.6)),
+        S3_tile(5, [{"wait": S3_WARN, "to": v(0, 5), "time": 0.06}, {"to": v(0, 0), "time": 0.14}, S3_fall(300.0, wait=4.2 - S3_WARN - 1.6 - 0.6)], **follow("Tile1", 1.6)),
         S3_tile(4, [S3_fall(300.0)], **follow("Tile1", 2.49 - S3_WARN)),
         S3_tile(3, [S3_fall(600.0)], **S3_at(S3_P[1])),
         S3_tile(2, [S3_fall(300.0)], **follow("Tile1", 2.24 - S3_WARN)),
@@ -318,7 +318,7 @@ STAGE3 = {
         ("R5", "R36-3-8, -9: the same place starts a clock that takes the rest one by one, at last the tile he rides on; it runs on whatever he does", ["Tile2", "Tile4", "Tile5"], "RETAINED"),
         ("R6", "R36-3-10, -11: the door is real, and only the fall kills", ["@exit", "@terrain"], "RETAINED"),
         ("A1", "A36-3-1: the front tile stops behind the plank, travels along for 0.7 s and comes back once, at the same height", ["Tile6"], "ADDED"),
-        ("A2", "A36-3-2: every tile trembles before it falls; the last one does so once for nothing, sinks a little, catches itself and holds, while the tile behind it goes", ["Tile5", "Tile4"], "ADDED"),
+        ("A2", "A36-3-2: the last tile sinks a little under him, catches itself and holds, while the tile behind it goes", ["Tile5", "Tile4"], "ADDED"),
     ],
     "wrong": [
         ("one step, then stand", f("dir l|wait 6|dir 0|wait 400"), ["Go", "Tile6"]),
@@ -326,14 +326,14 @@ STAGE3 = {
         ("one jump and rest", S3_J1 + f("wait 200"), ["Tile6"]),
         ("rest on the middle tile", S3_J1 + f("wait 74|jump 20|grounded|wait 250"), ["Tile3"]),
         ("do not look behind", S3_FRONT + f("wait 400"), ["Tile1"]),
-        ("step back from the first trembling", S3_J3 + f("wait 2|dir r|wait 8|dir 0|wait 160"), ["Tile1", "Tile5", "Tile4"]),
-        ("jump off at the first trembling", S3_J3 + f("wait 14|dir l|jump 20|wait 90"), ["Tile1", "Tile5"]),
+        ("step back when the last tile sinks", S3_J3 + f("wait 2|dir r|wait 8|dir 0|wait 160"), ["Tile1", "Tile5", "Tile4"]),
+        ("jump off when the last tile sinks", S3_J3 + f("wait 14|dir l|jump 20|wait 90"), ["Tile1", "Tile5"]),
         ("stay on the last tile", S3_LAST + f("wait 300"), ["Tile5"]),
     ],
-    "why": "In the reference the front tile flies away for good, and nothing tells that a tile is about to fall. Ours comes back, so the first jump needs a second; and now every tile gives notice, but the one he must not leave gives it twice.",
+    "why": "In the reference the front tile flies away for good. Ours comes back, so the first jump needs a second; and the tile he must not leave gives way a little under his feet long before it falls.",
     "decisions": [
-        "The order asks for a visible warning, against the general rule of no tells before a trap: here the warning is the trap (step key quiver, this stage only)",
-        "The middle tile drops at once in the reference → ours trembles 0.4 s first like all the others, so that the tremble is learnt before it lies",
+        "CHANGED (owner's hand play, 2026-12-24): the tiles trembled before they fell; the tremble opened a light line beside the very tile that was about to go and gave it away. No tile shows anything now; the times are the same",
+        "The middle tile drops at once in the reference → ours 0.4 s after he has passed the place, like all the others",
         "Both flying tiles go down in a slant once they are past the plank's front, under the door: in the reference one who rides the rear tile gets as far as the door and saves himself the clock",
         "The third place lies further from the door (reference 346 pt before its block, ours 432) and the last tile holds 4.2 s instead of 3.75: tried with 372 pt and 3.75 s, a rider of the rear tile could jump off it near the plank's front, land and be in the door before the clock was up",
         "UNKNOWN: whether a first step away from the door starts the plank too → yes, either direction does; a jump on the spot does not",

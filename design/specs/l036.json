@@ -1158,7 +1158,7 @@
    "id": "036·3",
    "title": "Losing Ground",
    "tier": "D6",
-   "line": "R1 the plank sets off with his first step, goes at 81 pt/s and never waits; it carries him · R2 the front tile rises as he passes a first place, is seen for a second and shoots back along the plank; it pushes or carries, it does not kill · R3 at a second place the tile in the rear half drops out; two pairs with a hole between them are left · R4 at a third place the rear tile rises and shoots forward a second later · R5 the same place starts a clock that takes the rest one by one, at last the tile he rides on; it runs on whatever he does · R6 the door is real, and only the fall kills · A1 the front tile stops behind the plank, travels along for 0.7 s and comes back once, at the same height · A2 every tile trembles before it falls; the last one does so once for nothing, sinks a little, catches itself and holds, while the tile behind it goes",
+   "line": "R1 the plank sets off with his first step, goes at 81 pt/s and never waits; it carries him · R2 the front tile rises as he passes a first place, is seen for a second and shoots back along the plank; it pushes or carries, it does not kill · R3 at a second place the tile in the rear half drops out; two pairs with a hole between them are left · R4 at a third place the rear tile rises and shoots forward a second later · R5 the same place starts a clock that takes the rest one by one, at last the tile he rides on; it runs on whatever he does · R6 the door is real, and only the fall kills · A1 the front tile stops behind the plank, travels along for 0.7 s and comes back once, at the same height · A2 the last tile sinks a little under him, catches itself and holds, while the tile behind it goes",
    "stage": 3,
    "base": {
     "terrain": [
@@ -1660,7 +1660,7 @@
     ]
    },
    "notes": [
-    "Why harder: In the reference the front tile flies away for good, and nothing tells that a tile is about to fall. Ours comes back, so the first jump needs a second; and now every tile gives notice, but the one he must not leave gives it twice.",
+    "Why harder: In the reference the front tile flies away for good. Ours comes back, so the first jump needs a second; and the tile he must not leave gives way a little under his feet long before it falls.",
     "R1 RETAINED · R36-3-1, -2: the plank sets off with his first step, goes at 81 pt/s and never waits; it carries him → Go, Way, @terrain",
     "R2 RETAINED · R36-3-3, -4: the front tile rises as he passes a first place, is seen for a second and shoots back along the plank; it pushes or carries, it does not kill → Tile6",
     "R3 RETAINED · R36-3-5: at a second place the tile in the rear half drops out; two pairs with a hole between them are left → Tile3",
@@ -1668,7 +1668,7 @@
     "R5 RETAINED · R36-3-8, -9: the same place starts a clock that takes the rest one by one, at last the tile he rides on; it runs on whatever he does → Tile2, Tile4, Tile5",
     "R6 RETAINED · R36-3-10, -11: the door is real, and only the fall kills → @exit, @terrain",
     "A1 ADDED · A36-3-1: the front tile stops behind the plank, travels along for 0.7 s and comes back once, at the same height → Tile6",
-    "A2 ADDED · A36-3-2: every tile trembles before it falls; the last one does so once for nothing, sinks a little, catches itself and holds, while the tile behind it goes → Tile5, Tile4",
+    "A2 ADDED · A36-3-2: the last tile sinks a little under him, catches itself and holds, while the tile behind it goes → Tile5, Tile4",
     "Fires on the solution run: R1 Way 0.00 s → R1 Go 0.00 s → R2/A1 Tile6 1.55 s → R3 Tile3 5.05 s → R4 Tile1 7.17 s → R5/A2 Tile5 8.77 s → R5 Tile2 9.00 s → R5/A2 Tile4 9.25 s",
     "Par 16 s · bot clear 12.07 s · deaths expected 8–25 · tier D6",
     "Wrong (must die, suite 19): one step, then stand",
@@ -1676,11 +1676,11 @@
     "Wrong (must die, suite 19): one jump and rest",
     "Wrong (must die, suite 19): rest on the middle tile",
     "Wrong (must die, suite 19): do not look behind",
-    "Wrong (must die, suite 19): step back from the first trembling",
-    "Wrong (must die, suite 19): jump off at the first trembling",
+    "Wrong (must die, suite 19): step back when the last tile sinks",
+    "Wrong (must die, suite 19): jump off when the last tile sinks",
     "Wrong (must die, suite 19): stay on the last tile",
-    "Decision: The order asks for a visible warning, against the general rule of no tells before a trap: here the warning is the trap (step key quiver, this stage only)",
-    "Decision: The middle tile drops at once in the reference → ours trembles 0.4 s first like all the others, so that the tremble is learnt before it lies",
+    "Decision: CHANGED (owner's hand play, 2026-12-24): the tiles trembled before they fell; the tremble opened a light line beside the very tile that was about to go and gave it away. No tile shows anything now; the times are the same",
+    "Decision: The middle tile drops at once in the reference → ours 0.4 s after he has passed the place, like all the others",
     "Decision: Both flying tiles go down in a slant once they are past the plank's front, under the door: in the reference one who rides the rear tile gets as far as the door and saves himself the clock",
     "Decision: The third place lies further from the door (reference 346 pt before its block, ours 432) and the last tile holds 4.2 s instead of 3.75: tried with 372 pt and 3.75 s, a rider of the rear tile could jump off it near the plank's front, land and be in the door before the clock was up",
     "Decision: UNKNOWN: whether a first step away from the door starts the plank too → yes, either direction does; a jump on the spot does not",

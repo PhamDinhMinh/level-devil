@@ -257,7 +257,7 @@ Why harder: In the reference the wall has one speed and the way under the stairs
 | R4 | R35-3-5: the stone in the last way under the stair is only a picture; he walks through it | Stone | RETAINED |
 | R5 | R35-3-7, -8: the door slides 96 pt back under him while he falls to it; he lands behind it and walks in | Exit | RETAINED |
 | R6 | R35-3-9: the edge of the picture kills | @stage.open_sides | RETAINED |
-| A1 | A35-3-1: the button that comes up at the foot of the last stair works: pressed, the wall goes on at 110 pt/s | Button, Wall | ADDED |
+| A1 | A35-3-1: the button that comes up at the foot of the last stair works: pressed, the wall goes on at 100 pt/s | Button, Wall | ADDED |
 | A2 | A35-3-2: a real stone shuts the way under stair 2 for 0.8 s, with the wall coming; then it opens again. The one under stair 3 comes the same way, and does not open | Shutter, Stone | ADDED |
 
 #### 035·4 · Low Ceiling
@@ -322,7 +322,7 @@ Why harder: In the reference the gap behind him stays open for the rest of the l
 
 #### 036·3 · Losing Ground
 
-Why harder: In the reference the front tile flies away for good, and nothing tells that a tile is about to fall. Ours comes back, so the first jump needs a second; and now every tile gives notice, but the one he must not leave gives it twice.
+Why harder: In the reference the front tile flies away for good. Ours comes back, so the first jump needs a second; and the tile he must not leave gives way a little under his feet long before it falls.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
@@ -333,7 +333,7 @@ Why harder: In the reference the front tile flies away for good, and nothing tel
 | R5 | R36-3-8, -9: the same place starts a clock that takes the rest one by one, at last the tile he rides on; it runs on whatever he does | Tile2, Tile4, Tile5 | RETAINED |
 | R6 | R36-3-10, -11: the door is real, and only the fall kills | @exit, @terrain | RETAINED |
 | A1 | A36-3-1: the front tile stops behind the plank, travels along for 0.7 s and comes back once, at the same height | Tile6 | ADDED |
-| A2 | A36-3-2: every tile trembles before it falls; the last one does so once for nothing, sinks a little, catches itself and holds, while the tile behind it goes | Tile5, Tile4 | ADDED |
+| A2 | A36-3-2: the last tile sinks a little under him, catches itself and holds, while the tile behind it goes | Tile5, Tile4 | ADDED |
 
 #### 036·4 · Three Stops
 
@@ -619,8 +619,8 @@ Solution: `dir l · wait 6 · dir 0 · wait 150 · jump 20 · grounded · wait 7
 | one jump and rest | Tile6 |
 | rest on the middle tile | Tile3 |
 | do not look behind | Tile1 |
-| step back from the first trembling | Tile1, Tile5, Tile4 |
-| jump off at the first trembling | Tile1, Tile5 |
+| step back when the last tile sinks | Tile1, Tile5, Tile4 |
+| jump off when the last tile sinks | Tile1, Tile5 |
 | stay on the last tile | Tile5 |
 
 #### 036·4 · Three Stops
@@ -655,9 +655,9 @@ Solution: `to 905 · dir 0 · wait 45 · to 800 · dir 0 · wait 45 · to 728 ·
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/batch08_in_parts.json` · 2026-12-23T23:44:08 · Godot 4.7.2-stable (official) · 716 tests · 26448 checks · 0 failed · 1 skipped · 2980.2 s · scope batch (in parts)
+Test run: `tests/output/scope_batch.json` · 2026-12-24T22:01:54 · Godot 4.7.2-stable (official) · 952 tests · 34335 checks · 0 failed · 1 skipped · 281.6 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 20/20 stages cleared first try, 0 time stretch, avg FPS 57.8–59.7 (device_play_33-36.json)
+Device replay (state-based, `qa_app.py play`): 20/20 stages cleared first try, 0 time stretch, avg FPS 57.4–59.7 (device_play_33-38.json, device_play_34_s3.json)
 
 Validator: 0 errors · 0 warnings · 0 info (report-only)
 <!-- generated:end evidence -->

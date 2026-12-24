@@ -668,7 +668,7 @@
    "id": "035·3",
    "title": "The Wall Behind You",
    "tier": "D6",
-   "line": "R1 as he leaves the start, a wall over the full height starts and follows at 72 pt/s through every block; it only pushes, and kills when it squeezes him against something · R2 the way is a zigzag, three times: up the stair, over its top, down beside the pillar, back towards the wall under the stair, and on along the floor · R3 on stairs 2 and 3 one more step slides out of the top as he jumps for it, and rises: one jump more · R4 the stone in the last way under the stair is only a picture; he walks through it · R5 the door slides 96 pt back under him while he falls to it; he lands behind it and walks in · R6 the edge of the picture kills · A1 the button that comes up at the foot of the last stair works: pressed, the wall goes on at 110 pt/s · A2 a real stone shuts the way under stair 2 for 0.8 s, with the wall coming; then it opens again. The one under stair 3 comes the same way, and does not open",
+   "line": "R1 as he leaves the start, a wall over the full height starts and follows at 72 pt/s through every block; it only pushes, and kills when it squeezes him against something · R2 the way is a zigzag, three times: up the stair, over its top, down beside the pillar, back towards the wall under the stair, and on along the floor · R3 on stairs 2 and 3 one more step slides out of the top as he jumps for it, and rises: one jump more · R4 the stone in the last way under the stair is only a picture; he walks through it · R5 the door slides 96 pt back under him while he falls to it; he lands behind it and walks in · R6 the edge of the picture kills · A1 the button that comes up at the foot of the last stair works: pressed, the wall goes on at 100 pt/s · A2 a real stone shuts the way under stair 2 for 0.8 s, with the wall coming; then it opens again. The one under stair 3 comes the same way, and does not open",
    "stage": 3,
    "base": {
     "terrain": [
@@ -1603,7 +1603,7 @@
     "R4 RETAINED · R35-3-5: the stone in the last way under the stair is only a picture; he walks through it → Stone",
     "R5 RETAINED · R35-3-7, -8: the door slides 96 pt back under him while he falls to it; he lands behind it and walks in → Exit",
     "R6 RETAINED · R35-3-9: the edge of the picture kills → @stage.open_sides",
-    "A1 ADDED · A35-3-1: the button that comes up at the foot of the last stair works: pressed, the wall goes on at 110 pt/s → Button, Wall",
+    "A1 ADDED · A35-3-1: the button that comes up at the foot of the last stair works: pressed, the wall goes on at 100 pt/s → Button, Wall",
     "A2 ADDED · A35-3-2: a real stone shuts the way under stair 2 for 0.8 s, with the wall coming; then it opens again. The one under stair 3 comes the same way, and does not open → Shutter, Stone",
     "Fires on the solution run: R1/A1 Wall 0.12 s → R3 Step2 3.63 s → A2 Shutter 5.23 s → R3 Step3 7.50 s → R4/A2 Stone 7.87 s → A1 Button 7.87 s → R5 Exit 11.32 s",
     "Par 17 s · bot clear 12.68 s · deaths expected 5–15 · tier D6",

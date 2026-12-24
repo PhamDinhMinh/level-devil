@@ -255,7 +255,7 @@ STAGE2 = {
 # ---- 035·3 ----
 S3_F = 480.0        # the floor: 48 thick, nothing under it. Every step is 48 high and one jump; the ways under the steps are 48 high too
 S3_WALL = 72.0      # pt/s, measured
-S3_FAST = 110.0     # A1: once the button is pressed
+S3_FAST = 100.0     # A1: once the button is pressed (owner's hand play, 2026-12-24: 110 too fast, 90 a bit easy)
 S3_SHUT = 0.8       # A2: so long the way under stair 2 is closed
 
 
@@ -310,7 +310,7 @@ STAGE3 = {
         ("R4", "R35-3-5: the stone in the last way under the stair is only a picture; he walks through it", ["Stone"], "RETAINED"),
         ("R5", "R35-3-7, -8: the door slides 96 pt back under him while he falls to it; he lands behind it and walks in", ["Exit"], "RETAINED"),
         ("R6", "R35-3-9: the edge of the picture kills", ["@stage.open_sides"], "RETAINED"),
-        ("A1", "A35-3-1: the button that comes up at the foot of the last stair works: pressed, the wall goes on at 110 pt/s", ["Button", "Wall"], "ADDED"),
+        ("A1", "A35-3-1: the button that comes up at the foot of the last stair works: pressed, the wall goes on at 100 pt/s", ["Button", "Wall"], "ADDED"),
         ("A2", "A35-3-2: a real stone shuts the way under stair 2 for 0.8 s, with the wall coming; then it opens again. The one under stair 3 comes the same way, and does not open", ["Shutter", "Stone"], "ADDED"),
     ],
     "wrong": [

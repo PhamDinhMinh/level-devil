@@ -212,7 +212,7 @@
     },
     {
      "id": "A1",
-     "reference": "A43-1-1: the new gap wanders back as soon as he comes for it (Left, hold 0), and shuts for good 1.3 s later: he has to call it, not too early and not too late",
+     "reference": "A43-1-1: the new gap wanders back as soon as he comes for it (Left, hold 0), and begins to shut for good 1.8 s later, slowly: he has to call it, not too early and not too late",
      "nodes": [
       "@stage.solution"
      ],

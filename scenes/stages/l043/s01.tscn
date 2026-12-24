@@ -211,10 +211,10 @@ behind_terrain = true
 crush = true
 steps = Array[Dictionary]([{
 "to": Vector2(-144, 0),
-"speed": 300
+"speed": 200
 }])
 fire_with = NodePath("../Left")
-chain_delay = 1.3
+chain_delay = 1.8
 fire_signal = &"step_started"
 fire_count = 2
 trap_id = &"l043_s01_lid"
