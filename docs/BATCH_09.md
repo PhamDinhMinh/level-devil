@@ -36,7 +36,7 @@ Captures stay on the home Mac (`~/qaplay-runs/batch09/`), never in git or a clou
 | 037·3 | Mind Your Head | D6 | 17.0 | 5–15 | 13.10 | – | 4 | 2 | 7 |
 | 037·4 | Rolling Hills | D6 | 8.5 | 4–15 | 6.48 | 13 | 6 | 2 | 7 |
 | 037·5 | There Goes the Door | D6 | 15.5 | 3–8 | 11.87 | 14 | 5 | 2 | 7 |
-| 038·1 | All at Once | D7 | 75.0 | 40–150 | 40.83 | 6 | 28 | 11 | 40 |
+| 038·1 | All at Once | D7 | 75.0 | 60–250 | 40.83 | 6 | 28 | 10 | 40 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
@@ -123,7 +123,7 @@ Why harder: In the reference the ramp is his once the ball has gone by. Ours tak
 | R3 | part A: R38-P1-3: 50 pt in front of the ramp he crosses a line and a big ball drops through the hole in the ceiling, bounces off the ramp near its top and flies down close over it; who stands on the lower half of the ramp has it pass over his head | ABall | RETAINED |
 | R4 | part A: R38-P1-5, -6: no wall on the left, out of the picture is death; one ramp of 45 degrees, its flat top is quiet | @terrain | RETAINED |
 | A1 | part A: A38-2: once the ball has been, a step further up the slope brings three teeth out of it 70 pt in front of him, for one second, once a life | ATeeth | ADDED |
-| R5 | part B: R38-P2-1, -2: with his first step after the flag a ring of six saws begins to turn, 30 degrees a second, from the same place in every life | BRing | RETAINED |
+| R5 | part B: R38-P2-1, -2: with his first step off the flat top a ring of six saws begins to turn, 30 degrees a second, from the same place in every life | BRing | RETAINED |
 | R6 | part B: R38-P2-3, -4: the saws do nothing; the two gaps between them kill | BRing | RETAINED |
 | R7 | part B: R38-P2-5: the switch low on the left wall is a trap: when he comes near it the floor opens towards it, 600 pt/s | Switch1B, BFloor | RETAINED |
 | R8 | part B: R38-P2-6: the teeth on the pit's floor and on every step carry him | BTeeth0, BTeeth1, BTeeth2, BTeeth3 | RETAINED |
@@ -156,7 +156,6 @@ Why harder: In the reference the ramp is his once the ball has gone by. Ours tak
 | R28 | part E: R38-P6-8: the second door is the real one | @exit | RETAINED |
 | A9 | part E: A38-E-1: the tunnel shuts again behind him, piece by piece from the left, a little slower than he runs; the reference's run is quiet | EShut0, EShut1, EShut2, EShut3, EShut4, EShut5, EShut6, EShut7 | ADDED |
 | A10 | part E: A38-E-2: the teeth go in, and after 0.35 s they come once more, for 0.5 s; then they are gone for good | ETeethAgain | ADDED |
-| A11 | a flag where two parts meet; the reference has none | FB, FC, FD, FE | ADDED |
 <!-- generated:end mapping -->
 
 ## Solutions and wrong routes
@@ -234,7 +233,7 @@ Solution: `dir l · to 175 · dir r · to 330 · hop 12 · to 560 · hop 12 · t
 
 #### 038·1 · All at Once
 
-Solution: `dir r · to 348 · jump 20 · to 620 · dir 0 · grounded · wait 65 · dir r · to 728 · dir 0 · wait 55 · to 870 · flag FB · to 930 · dir 0 · wait 225 · to 962 · dir r · to 1090 · dir 0 · grounded · wait 10 · to 1140 · jump 2 · dir r · to 1188 · dir 0 · grounded · wait 10 · to 1200 · jump 2 · dir r · to 1256 · dir 0 · grounded · wait 10 · to 1284 · jump 2 · dir r · to 1352 · dir 0 · grounded · wait 6 · jump 2 · dir r · flag FC · to 1512 · dir 0 · grounded · wait 10 · jump 2 · dir r · to 1594 · dir 0 · grounded · wait 10 · to 1652 · dir 0 · grounded · wait 10 · jump 2 · dir r · to 1738 · dir 0 · grounded · wait 10 · jump 2 · dir r · to 1844 · dir 0 · grounded · wait 10 · to 2002 · wait 15 · to 1856 · dir 0 · wait 75 · dir r · to 2200 · flag FD · dir r · to 2650 · dir 0 · wait 140 · grounded · wait 10 · to 2282 · dir 0 · grounded · wait 66 · jump 2 · grounded · wait 12 · jump 2 · grounded · wait 45 · jump 2 · wait 4 · grounded · wait 10 · jump 2 · wait 4 · grounded · wait 10 · jump 2 · wait 4 · grounded · wait 10 · jump 2 · wait 4 · grounded · wait 10 · jump 2 · wait 4 · grounded · wait 10 · dir r · to 3138 · flag FE · dir 0 · grounded · to 3158 · dir r · jump 20 · grounded · dir r · to 4102 · dir 0 · wait 125 · dir r · to 4144 · jump 20 · clear 200`
+Solution: `dir r · to 348 · jump 20 · to 620 · dir 0 · grounded · wait 65 · dir r · to 728 · dir 0 · wait 55 · to 870 · to 930 · dir 0 · wait 225 · to 962 · dir r · to 1090 · dir 0 · grounded · wait 10 · to 1140 · jump 2 · dir r · to 1188 · dir 0 · grounded · wait 10 · to 1200 · jump 2 · dir r · to 1256 · dir 0 · grounded · wait 10 · to 1284 · jump 2 · dir r · to 1352 · dir 0 · grounded · wait 6 · jump 2 · dir r · to 1512 · dir 0 · grounded · wait 10 · jump 2 · dir r · to 1594 · dir 0 · grounded · wait 10 · to 1652 · dir 0 · grounded · wait 10 · jump 2 · dir r · to 1738 · dir 0 · grounded · wait 10 · jump 2 · dir r · to 1844 · dir 0 · grounded · wait 10 · to 2002 · wait 15 · to 1856 · dir 0 · wait 75 · dir r · to 2200 · dir r · to 2650 · dir 0 · wait 140 · grounded · wait 10 · to 2282 · dir 0 · grounded · wait 66 · jump 2 · grounded · wait 12 · jump 2 · grounded · wait 45 · jump 2 · wait 4 · grounded · wait 10 · jump 2 · wait 4 · grounded · wait 10 · jump 2 · wait 4 · grounded · wait 10 · jump 2 · wait 4 · grounded · wait 10 · jump 2 · wait 4 · grounded · wait 10 · dir r · to 3138 · dir 0 · grounded · to 3158 · dir r · jump 20 · grounded · dir r · to 4102 · dir 0 · wait 125 · dir r · to 4144 · jump 20 · clear 200`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
@@ -283,9 +282,9 @@ Solution: `dir r · to 348 · jump 20 · to 620 · dir 0 · grounded · wait 65 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/batch09_in_parts.json` · 2026-12-24T02:02:44 · Godot 4.7.2-stable (official) · 767 tests · 28145 checks · 0 failed · 1 skipped · 3182.9 s · scope batch (in parts)
+Test run: `tests/output/scope_batch.json` · 2026-12-24T09:02:32 · Godot 4.7.2-stable (official) · 768 tests · 27940 checks · 0 failed · 1 skipped · 200.0 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 6/6 stages cleared first try, 0 time stretch, avg FPS 59.2–59.6 (device_play_33-38.json)
+Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 
 Validator: 0 errors · 0 warnings · 2 info (report-only)
 
@@ -307,7 +306,7 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 | 037·3 | 4 | 3 / 1 / 0 | 4 / 0 / 0 | – |
 | 037·4 | 5 | 2 / 3 / 0 | 4 / 0 / 1 | BYPASS run-on after step 5 'grounded' clears; skipped: wait 20 |
 | 037·5 | 10 | 4 / 6 / 0 | 7 / 0 / 3 | BYPASS run-on after step 8 'hop 12' clears; skipped: wait 5, hop 12, wait 5, hop 12, wait 5, hop 12<br>BYPASS run-on after step 10 'hop 12' clears; skipped: wait 5, hop 12, wait 5, hop 12<br>BYPASS run-on after step 12 'hop 12' clears; skipped: wait 5, hop 12 |
-| 038·1 | 41 | 30 / 10 / 1 | 32 / 5 / 4 | pause-stuck after step 130 'to 4144'<br>BYPASS run-on after step 114 'grounded' clears; skipped: wait 10 |
+| 038·1 | 41 | 30 / 10 / 1 | 36 / 5 / 0 | pause-stuck after step 126 'to 4144' |
 <!-- generated:end feasibility -->
 
 ## Decisions (hand-written)
@@ -316,4 +315,4 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 
 ## Handoff (hand-written)
 
-See [HANDOFF_BATCH_09.md](HANDOFF_BATCH_09.md).
+See [HANDOFF_BATCH_09.md](HANDOFF_BATCH_09.md). The device replay of 2026-12-24 (033–038, 26 / 26) lies on the home Mac and shows 038 still with its flags.

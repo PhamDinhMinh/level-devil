@@ -113,18 +113,19 @@ func test_another_death_does_not_show_a_ghost() -> void:
 	check(not r.balls[2].visible and not r.balls[3].visible, "nothing shown")
 
 
-## Part B of the stage itself: every life at its flag starts the ring with his first step, from the same place.
+## Part B of the stage itself: in every life his first step off the flat top starts the ring, from the same place. The stage has no flags (owner,
+## 2026-12-24): each death sends him back to the very beginning; the test puts him on the flat top again.
 func test_ring_of_part_b_starts_the_same_in_every_life() -> void:
 	var s := (load("res://scenes/stages/l038/s01.tscn") as PackedScene).instantiate() as Stage
 	world.add_child(s)
 	await frames(4)
-	var flag := s.get_node("FB") as Checkpoint
 	var ring := s.get_node("BRing") as BallRing
-	s.start_from(flag)
+	check(s.traps().all(func(t: TrapBase) -> bool: return not t is Checkpoint), "no flag anywhere")
 	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 120)
 	for life in 2:
+		s.player.global_position = Vector2(900, 119)
 		await frames(20)
-		near(ring.angle, 0.0, 0.001, "life %d: it rests while he stands at the flag" % (life + 1))
+		near(ring.angle, 0.0, 0.001, "life %d: it rests while he stands on the flat top" % (life + 1))
 		hold_dir(1)
 		await until(func() -> bool: return ring.angle != 0.0, 30)
 		check(s.player.global_position.x < 924.0, "life %d: and starts with his first step (x %.0f)" % [life + 1, s.player.global_position.x])
@@ -133,4 +134,4 @@ func test_ring_of_part_b_starts_the_same_in_every_life() -> void:
 		check(ring.told in ring.ghosts, "life %d: which shows itself" % (life + 1))
 		release_all()
 		await _back(s)
-		near(s.player.global_position.x, 900.0, 1.0, "he comes back at the flag")
+		near(s.player.global_position.x, s.spawn_point.x, 1.0, "he comes back at the very beginning")

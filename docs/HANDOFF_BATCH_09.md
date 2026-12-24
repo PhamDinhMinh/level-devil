@@ -2,6 +2,9 @@
 
 ## State 2026-12-24 (read this first)
 
+- **Morning, office Mac: the flags of 038 are gone (owner: "too easy with them").** A death anywhere starts the level from the beginning. With it the false door of part E moved 12 pt (below). Full regression after it: 767 pass, 0 fail, 1 skip;
+  specs of 001–038 clean; feasibility probe of 038: no way round a trap, no softlock (the one "stuck", `to 4144`, is the bot letting go of Right; it clears after any wait). The cards of 038 are redrawn.
+  **Not on the phone yet:** the QA app on the OPPO still has 038 with flags, and its key is the home Mac's, so the build has to come from there. The numbers below this line are from the version with flags.
 - **037 "Uphill From Here": 5 / 5 stages. 038 "All at Once": one long stage in five parts, 4512 wide.** The owner played the reference, Claude recorded, measured, designed and built without a stop at the design gate.
 - **Regression: 766 pass, 0 fail, 1 skip** (the long session of suite 13, skipped by default), 767 tests in 85 separate runs, 28145 checks. Validator: 38 levels, 182 stages, 0 errors, 0 warnings. `build_batch01.py 1-38 --check` clean.
   The last edit (one bookkeeping line in `block_visual.gd` for polygon pieces, `shown`) came after the full run; the 23 runs it can touch were repeated after it.
@@ -17,15 +20,15 @@
 | 037 Uphill From Here | Slopes. What rolls comes down them, and what fits a mountain fits over his head | [L37](research/batch09_l37_measured.md) |
 | 038 All at Once | Everything of Levels 033–037 behind each other, in one go | [L38](research/batch09_l38_measured.md) |
 
-The five parts of 038·1, a real flag between two of them:
+The five parts of 038·1. **No flags since 2026-12-24 (owner: with them it was too easy): a death anywhere starts the whole way again, as in the reference.**
 
-| Part | x | What is there | Flag at its start |
-|---|---|---|---|
-| A | 0–960 | teeth from both sides, the 45° ramp, the ball, teeth on the slope | (start) |
-| B | 960–1440 | the ring of saws whose gaps kill, stairs with harmless teeth and deadly bare tiles | FB (900, 120) |
-| C | 1440–2208 | real teeth after harmless ones, the lift under the toothed ceiling | FC (1464, 432) |
-| D | 2208–3168 | three corridors with forbidden buttons, the pushing walls, the half saw, the ladder | FD (2232, 144) |
-| E | 3168–4512 | the false door, the tunnel that shuts behind him, the last room | FE (3144, 288) |
+| Part | x | What is there |
+|---|---|---|
+| A | 0–960 | teeth from both sides, the 45° ramp, the ball, teeth on the slope |
+| B | 960–1440 | the ring of saws whose gaps kill, stairs with harmless teeth and deadly bare tiles |
+| C | 1440–2208 | real teeth after harmless ones, the lift under the toothed ceiling |
+| D | 2208–3168 | three corridors with forbidden buttons, the pushing walls, the half saw, the ladder |
+| E | 3168–4512 | the false door, the tunnel that shuts behind him, the last room |
 
 R and A rules, solutions and wrong routes: [BATCH_09.md](BATCH_09.md).
 
@@ -46,11 +49,13 @@ R and A rules, solutions and wrong routes: [BATCH_09.md](BATCH_09.md).
 
 ## Choices made without asking
 
-- **038 has flags where two parts meet**, as the owner wanted it for Level 030. The reference has none: every one of its 44 deaths started from the beginning. To take them out: empty `FLAGS` in the spec (and the `from F…` of the wrong routes).
+- **038 has no flags** (owner, 2026-12-24). The first draft had one where two parts meet, as Level 030 still has; the reference has none, every one of its 44 deaths started from the beginning. One clean run takes about 41 s.
+  Every wrong route of a later part is now played from the start of the level; the HUD shows one mark instead of five.
 - 038·1 is one stage instead of five, like its reference; the validator knows it (`ONE_STAGE_LEVELS`).
 - 038 A: the teeth behind him start after 1.3 s instead of 1.05, and a jerk of the front teeth was dropped: both together left 4–7 frames for the first jump of a long stage; now 11–14.
-- 038 B: in the reference the killer in the gaps of the ring is never drawn. Ours shows itself as a saw when it kills, and is still there when he comes back at the flag.
+- 038 B: in the reference the killer in the gaps of the ring is never drawn. Ours shows itself as a saw when it kills, and is still there in the next life until the ring starts.
 - 038 D: one more switch at the foot of the ladder makes Right free again; a plank of the ladder takes the two below it along, otherwise he could never climb past the gap.
+- 038 E: the false door moved from 3240 to 3252 (2026-12-24): running straight off the pillar had flown over it in 14 of 24 tries; now it kills every time, and the jump over it is as easy as before.
 - 038 E: the tunnel shuts behind him instead of a chasing saw or wall; the second door does not hop, over the hole nobody could answer it.
 - 037·1: the balls wear our cog look, not the plain disc of the reference.
 - Rooms of 037 are mirrored with their own distances; 038 goes to the right like the reference.
@@ -63,7 +68,7 @@ R and A rules, solutions and wrong routes: [BATCH_09.md](BATCH_09.md).
 - `rides_on` needs `Path("../Name")`; a plain name fails without a message.
 - Suites 47 (slopes), 48 (037), 49 (038). Found while building and fixed: Nib thrown to (nan, nan) when only his soles touched a moving hill.
 - **Camera of a stage in parts** (`Stage.set_part_edge`): a flag whose part begins left of what the screen already shows made the picture run away to the right for good, and Nib was off the screen from FB on.
-  The bot does not look at the screen, so all its runs passed; found in the phone pictures. Fixed; test `49_batch09_l38_view` follows him through all four flags and fails with the old code. Level 030 was never affected (its parts begin ahead of him).
+  The bot does not look at the screen, so all its runs passed; found in the phone pictures. Fixed; test `49_batch09_l38_view` puts the four flags of the first draft back into the room and follows him through them (it failed with the old code). Level 030 was never affected (its parts begin ahead of him).
 - **Moving hills and ceilings are drawn in two layers** (`block_visual.gd`): only the part that touches other terrain is painted anew each frame. Before, 037·5 ran at 38 fps on the OPPO and 037·3 at 52. Suite `48_batch09_layers` compares the picture with the whole repaint.
 - 037·2: the tiles before the door lie behind the mountain, and the sunken mountain leaves the picture together with its teeth (before: a stray mint line inside the mountain, teeth in the open hole).
 - `pencil_export.py`: a card of one part shows only the decisions of that part.

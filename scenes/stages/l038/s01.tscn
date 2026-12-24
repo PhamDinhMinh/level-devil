@@ -1,20 +1,19 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
 [ext_resource type="Script" path="res://traps/spike_runner.gd" id="3"]
 [ext_resource type="Script" path="res://traps/bouncing_ball.gd" id="4"]
-[ext_resource type="Script" path="res://traps/checkpoint.gd" id="5"]
-[ext_resource type="Script" path="res://traps/ball_ring.gd" id="6"]
-[ext_resource type="Script" path="res://traps/moving_block.gd" id="7"]
-[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="8"]
-[ext_resource type="Script" path="res://traps/cursed_ground.gd" id="9"]
-[ext_resource type="Script" path="res://traps/first_input.gd" id="10"]
-[ext_resource type="Script" path="res://traps/fake_floor.gd" id="11"]
-[ext_resource type="Script" path="res://traps/saw_blade.gd" id="12"]
-[ext_resource type="Script" path="res://traps/hidden_platform.gd" id="13"]
-[ext_resource type="Script" path="res://traps/fake_exit.gd" id="14"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="15"]
+[ext_resource type="Script" path="res://traps/ball_ring.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="6"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="7"]
+[ext_resource type="Script" path="res://traps/cursed_ground.gd" id="8"]
+[ext_resource type="Script" path="res://traps/first_input.gd" id="9"]
+[ext_resource type="Script" path="res://traps/fake_floor.gd" id="10"]
+[ext_resource type="Script" path="res://traps/saw_blade.gd" id="11"]
+[ext_resource type="Script" path="res://traps/hidden_platform.gd" id="12"]
+[ext_resource type="Script" path="res://traps/fake_exit.gd" id="13"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="14"]
 
 [node name="Stage01" type="Node2D"]
 script = ExtResource("1")
@@ -103,15 +102,8 @@ fire_with = NodePath("../ABall")
 chain_delay = 0
 trap_id = &"l038_s01_ateeth"
 
-[node name="FB" type="Node2D" parent="."]
-script = ExtResource("5")
-trigger_rect = Rect2(888, 48, 24, 72)
-feet = Vector2(900, 120)
-part_left = 0
-trap_id = &"l038_s01_fb"
-
 [node name="BRing" type="Node2D" parent="."]
-script = ExtResource("6")
+script = ExtResource("5")
 center = Vector2(1080, 300)
 radius = 96
 ball_radius = 20
@@ -130,7 +122,7 @@ changes = Array[Dictionary]([{
 trap_id = &"l038_s01_bring"
 
 [node name="Switch1B" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(960, 540, 12, 24)
 stone = false
 behind_terrain = true
@@ -146,7 +138,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_switch1b"
 
 [node name="BFloor" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(960, 576, 144, 144)
 stone = false
 behind_terrain = true
@@ -163,7 +155,7 @@ chain_delay = 0
 trap_id = &"l038_s01_bfloor"
 
 [node name="BTeeth0" type="Node2D" parent="."]
-script = ExtResource("8")
+script = ExtResource("7")
 spikes_pos = Vector2(1104, 561)
 count = 3
 tall = true
@@ -174,7 +166,7 @@ harmless = true
 trap_id = &"l038_s01_bteeth0"
 
 [node name="BTeeth1" type="Node2D" parent="."]
-script = ExtResource("8")
+script = ExtResource("7")
 spikes_pos = Vector2(1176, 513)
 count = 2
 tall = true
@@ -185,7 +177,7 @@ harmless = true
 trap_id = &"l038_s01_bteeth1"
 
 [node name="BTeeth2" type="Node2D" parent="."]
-script = ExtResource("8")
+script = ExtResource("7")
 spikes_pos = Vector2(1260, 465)
 count = 2
 tall = true
@@ -196,12 +188,12 @@ harmless = true
 trap_id = &"l038_s01_bteeth2"
 
 [node name="BBare" type="Node2D" parent="."]
-script = ExtResource("9")
+script = ExtResource("8")
 strips = Array[Rect2]([Rect2(1224, 528, 36, 8), Rect2(1308, 480, 36, 8)])
 trap_id = &"l038_s01_bbare"
 
 [node name="BLast" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(1344, 432, 84, 288)
 stone = false
 behind_terrain = true
@@ -220,7 +212,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_blast"
 
 [node name="BTeeth3" type="Node2D" parent="."]
-script = ExtResource("8")
+script = ExtResource("7")
 spikes_pos = Vector2(1344, 417)
 count = 2
 tall = true
@@ -232,20 +224,13 @@ rides_on = NodePath("../BLast")
 trap_id = &"l038_s01_bteeth3"
 
 [node name="BBareLast" type="Node2D" parent="."]
-script = ExtResource("9")
+script = ExtResource("8")
 strips = Array[Rect2]([Rect2(1392, 432, 36, 8)])
 rides_on = NodePath("../BLast")
 trap_id = &"l038_s01_bbarelast"
 
-[node name="FC" type="Node2D" parent="."]
-script = ExtResource("5")
-trigger_rect = Rect2(1452, 360, 24, 72)
-feet = Vector2(1464, 432)
-part_left = 960
-trap_id = &"l038_s01_fc"
-
 [node name="CRow1" type="Node2D" parent="."]
-script = ExtResource("8")
+script = ExtResource("7")
 spikes_pos = Vector2(1488, 417)
 count = 2
 tall = true
@@ -256,12 +241,12 @@ harmless = true
 trap_id = &"l038_s01_crow1"
 
 [node name="CGround" type="Node2D" parent="."]
-script = ExtResource("9")
+script = ExtResource("8")
 strips = Array[Rect2]([Rect2(1536, 432, 48, 8)])
 trap_id = &"l038_s01_cground"
 
 [node name="CRow2" type="Node2D" parent="."]
-script = ExtResource("8")
+script = ExtResource("7")
 spikes_pos = Vector2(1584, 417)
 count = 2
 tall = true
@@ -273,7 +258,7 @@ rides_on = NodePath("../CTop")
 trap_id = &"l038_s01_crow2"
 
 [node name="CRow3" type="Node2D" parent="."]
-script = ExtResource("8")
+script = ExtResource("7")
 spikes_pos = Vector2(1680, 417)
 count = 2
 tall = true
@@ -285,7 +270,7 @@ rides_on = NodePath("../CTop")
 trap_id = &"l038_s01_crow3"
 
 [node name="CSlab" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(1824, 432, 336, 48)
 stone = false
 behind_terrain = true
@@ -306,7 +291,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_cslab"
 
 [node name="CFirst" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(1824, 144, 48, 48)
 stone = false
 behind_terrain = true
@@ -326,7 +311,7 @@ chain_delay = 1.52
 trap_id = &"l038_s01_cfirst"
 
 [node name="CRest" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(1872, 144, 288, 48)
 stone = false
 behind_terrain = true
@@ -341,7 +326,7 @@ chain_delay = 1.52
 trap_id = &"l038_s01_crest"
 
 [node name="CTeeth" type="Node2D" parent="."]
-script = ExtResource("8")
+script = ExtResource("7")
 spikes_pos = Vector2(1872, 102)
 count = 12
 ceiling = true
@@ -355,7 +340,7 @@ chain_delay = 1.1
 trap_id = &"l038_s01_cteeth"
 
 [node name="CStub" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(1728, 432, 48, 288)
 stone = false
 behind_terrain = true
@@ -370,7 +355,7 @@ chain_delay = 1.2
 trap_id = &"l038_s01_cstub"
 
 [node name="CTop" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(1584, 432, 144, 288)
 stone = false
 behind_terrain = true
@@ -385,7 +370,7 @@ chain_delay = 1.9
 trap_id = &"l038_s01_ctop"
 
 [node name="CFoot" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(1824, 480, 48, 240)
 stone = false
 behind_terrain = true
@@ -400,7 +385,7 @@ chain_delay = 0.3
 trap_id = &"l038_s01_cfoot"
 
 [node name="CCellar" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(1872, 480, 288, 240)
 stone = false
 behind_terrain = true
@@ -415,15 +400,8 @@ steps = Array[Dictionary]([{
 }])
 trap_id = &"l038_s01_ccellar"
 
-[node name="FD" type="Node2D" parent="."]
-script = ExtResource("5")
-trigger_rect = Rect2(2220, 72, 24, 72)
-feet = Vector2(2232, 144)
-part_left = 1440
-trap_id = &"l038_s01_fd"
-
 [node name="DNoRight" type="Node2D" parent="."]
-script = ExtResource("10")
+script = ExtResource("9")
 kills = true
 actions = PackedStringArray("move_right")
 start_with = NodePath("../DWall")
@@ -434,7 +412,7 @@ stop_with = NodePath("../Switch5D")
 trap_id = &"l038_s01_dnoright"
 
 [node name="DNoJump" type="Node2D" parent="."]
-script = ExtResource("10")
+script = ExtResource("9")
 kills = true
 actions = PackedStringArray("jump")
 start_with = NodePath("../Switch2D")
@@ -442,7 +420,7 @@ stop_with = NodePath("../Switch4D")
 trap_id = &"l038_s01_dnojump"
 
 [node name="Switch1D" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(2604, 132, 24, 12)
 stone = false
 behind_terrain = true
@@ -458,7 +436,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_switch1d"
 
 [node name="DBarrier" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(2640, 48, 48, 96)
 stone = false
 behind_terrain = true
@@ -473,7 +451,7 @@ chain_delay = 0
 trap_id = &"l038_s01_dbarrier"
 
 [node name="DWallTeeth" type="Node2D" parent="."]
-script = ExtResource("8")
+script = ExtResource("7")
 spikes_pos = Vector2(2352, 0)
 count = 4
 wall_dir = 1
@@ -487,7 +465,7 @@ chain_delay = 0.15
 trap_id = &"l038_s01_dwallteeth"
 
 [node name="DWall" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(2304, 0, 48, 96)
 stone = false
 behind_terrain = true
@@ -509,7 +487,7 @@ chain_delay = 0
 trap_id = &"l038_s01_dwall"
 
 [node name="Switch2D" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(2916, 276, 12, 24)
 stone = false
 behind_terrain = true
@@ -525,7 +503,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_switch2d"
 
 [node name="Switch3D" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(2388, 240, 24, 12)
 stone = false
 behind_terrain = true
@@ -541,13 +519,13 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_switch3d"
 
 [node name="DTile" type="Node2D" parent="."]
-script = ExtResource("11")
+script = ExtResource("10")
 tile_rect = Rect2(2256, 336, 48, 48)
 reveal_after_first = false
 trap_id = &"l038_s01_dtile"
 
 [node name="Switch4D" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(2256, 468, 12, 24)
 stone = false
 behind_terrain = true
@@ -563,7 +541,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_switch4d"
 
 [node name="DPush" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(2208, 432, 48, 96)
 stone = false
 behind_terrain = true
@@ -578,7 +556,7 @@ chain_delay = 0
 trap_id = &"l038_s01_dpush"
 
 [node name="DSaw" type="Node2D" parent="."]
-script = ExtResource("12")
+script = ExtResource("11")
 center = Vector2(2688, 528)
 radius = 30
 start_hidden = true
@@ -592,7 +570,7 @@ chain_delay = 0.6
 trap_id = &"l038_s01_dsaw"
 
 [node name="DTeeth" type="Node2D" parent="."]
-script = ExtResource("8")
+script = ExtResource("7")
 spikes_pos = Vector2(2880, 513)
 count = 2
 tall = true
@@ -604,7 +582,7 @@ chain_delay = 1.52
 trap_id = &"l038_s01_dteeth"
 
 [node name="Switch5D" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(3084, 516, 24, 12)
 stone = false
 behind_terrain = true
@@ -620,7 +598,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_switch5d"
 
 [node name="DPlank1" type="Node2D" parent="."]
-script = ExtResource("13")
+script = ExtResource("12")
 platform_rect = Rect2(3072, 480, 48, 6)
 one_way = true
 line_look = true
@@ -632,7 +610,7 @@ chain_delay = 0.5
 trap_id = &"l038_s01_dplank1"
 
 [node name="DPlank2" type="Node2D" parent="."]
-script = ExtResource("13")
+script = ExtResource("12")
 platform_rect = Rect2(3072, 432, 48, 6)
 one_way = true
 line_look = true
@@ -644,7 +622,7 @@ chain_delay = 0.5
 trap_id = &"l038_s01_dplank2"
 
 [node name="DPlank3" type="Node2D" parent="."]
-script = ExtResource("13")
+script = ExtResource("12")
 platform_rect = Rect2(3072, 384, 48, 6)
 one_way = true
 line_look = true
@@ -657,7 +635,7 @@ trigger_delay = 0.5
 trap_id = &"l038_s01_dplank3"
 
 [node name="DPlank4" type="Node2D" parent="."]
-script = ExtResource("13")
+script = ExtResource("12")
 platform_rect = Rect2(3072, 336, 48, 6)
 one_way = true
 line_look = true
@@ -665,7 +643,7 @@ reveal = 2
 trap_id = &"l038_s01_dplank4"
 
 [node name="DPlank5" type="Node2D" parent="."]
-script = ExtResource("13")
+script = ExtResource("12")
 platform_rect = Rect2(3072, 288, 48, 6)
 one_way = true
 line_look = true
@@ -673,7 +651,7 @@ reveal = 2
 trap_id = &"l038_s01_dplank5"
 
 [node name="DFootTeeth" type="Node2D" parent="."]
-script = ExtResource("8")
+script = ExtResource("7")
 spikes_pos = Vector2(3072, 513)
 count = 2
 tall = true
@@ -684,22 +662,15 @@ fire_with = NodePath("../DPlank3")
 chain_delay = 0.5
 trap_id = &"l038_s01_dfootteeth"
 
-[node name="FE" type="Node2D" parent="."]
-script = ExtResource("5")
-trigger_rect = Rect2(3132, 216, 24, 72)
-feet = Vector2(3144, 288)
-part_left = 2208
-trap_id = &"l038_s01_fe"
-
 [node name="EDoor" type="Node2D" parent="."]
-script = ExtResource("14")
-door_pos = Vector2(3240, 432)
-trigger_rect = Rect2(3234, 400, 12, 32)
+script = ExtResource("13")
+door_pos = Vector2(3252, 432)
+trigger_rect = Rect2(3246, 400, 12, 32)
 kills = true
 trap_id = &"l038_s01_edoor"
 
 [node name="ETunnel" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(3312, 384, 768, 48)
 stone = false
 behind_terrain = true
@@ -713,7 +684,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_etunnel"
 
 [node name="EShut0" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(3312, 432, 96, 48)
 stone = false
 behind_terrain = true
@@ -730,7 +701,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_eshut0"
 
 [node name="EShut1" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(3408, 432, 96, 48)
 stone = false
 behind_terrain = true
@@ -747,7 +718,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_eshut1"
 
 [node name="EShut2" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(3504, 432, 96, 48)
 stone = false
 behind_terrain = true
@@ -764,7 +735,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_eshut2"
 
 [node name="EShut3" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(3600, 432, 96, 48)
 stone = false
 behind_terrain = true
@@ -781,7 +752,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_eshut3"
 
 [node name="EShut4" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(3696, 432, 96, 48)
 stone = false
 behind_terrain = true
@@ -798,7 +769,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_eshut4"
 
 [node name="EShut5" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(3792, 432, 96, 48)
 stone = false
 behind_terrain = true
@@ -815,7 +786,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_eshut5"
 
 [node name="EShut6" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(3888, 432, 96, 48)
 stone = false
 behind_terrain = true
@@ -832,7 +803,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_eshut6"
 
 [node name="EShut7" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(3984, 432, 72, 48)
 stone = false
 behind_terrain = true
@@ -849,7 +820,7 @@ steps = Array[Dictionary]([{
 trap_id = &"l038_s01_eshut7"
 
 [node name="ETeeth" type="Node2D" parent="."]
-script = ExtResource("8")
+script = ExtResource("7")
 spikes_pos = Vector2(4200, 417)
 count = 8
 tall = true
@@ -864,7 +835,7 @@ retract_count = 3
 trap_id = &"l038_s01_eteeth"
 
 [node name="EHole" type="Node2D" parent="."]
-script = ExtResource("7")
+script = ExtResource("6")
 block_rect = Rect2(4152, 432, 48, 288)
 stone = false
 behind_terrain = true
@@ -887,7 +858,7 @@ chain_delay = 0.43
 trap_id = &"l038_s01_ehole"
 
 [node name="ETeethAgain" type="Node2D" parent="."]
-script = ExtResource("8")
+script = ExtResource("7")
 spikes_pos = Vector2(4200, 417)
 count = 8
 tall = true
@@ -903,4 +874,4 @@ trap_id = &"l038_s01_eteethagain"
 
 [node name="Exit" type="Node2D" parent="."]
 position = Vector2(4416, 432)
-script = ExtResource("15")
+script = ExtResource("14")

@@ -81,7 +81,7 @@ def forbidden(name, *actions, **kw):
 
 # ---- part A (x 0-960) ----
 A_T = 432.0                      # the floor
-A_FOOT, A_HEAD, A_TOP = 528.0, 840.0, 120.0      # the ramp, 45 degrees, and the flat top with the flag
+A_FOOT, A_HEAD, A_TOP = 528.0, 840.0, 120.0      # the ramp, 45 degrees, and the flat top
 A_REST, A_STOP = 492.0, 384.0    # the middle of the front row: at the start, where it stops
 A_BALL = 478.0                   # the ball's line
 A_BITE = 696.0                   # the line of the teeth on the slope
@@ -136,7 +136,7 @@ PART_A = {
     ],
     "why": "In the reference the ramp is his once the ball has gone by. Ours takes back the relief behind the ball with one more thing to look out for.",
     "decisions": [
-        "UNKNOWN: whether the front teeth start with the button or on a line -> a line one step right of the start (x 124): a step or a jump to the right starts them, Left and standing do not; and nothing here wakes up for him who comes back to life at the flag",
+        "UNKNOWN: whether the front teeth start with the button or on a line -> a line one step right of the start (x 124): a step or a jump to the right starts them, Left and standing do not",
         "UNKNOWN: whether the teeth behind have a timer of their own -> after the others, 1.3 s instead of the measured 1.05: with 1.05 nobody who had stopped for a third of a second in front of the first teeth got through",
         "UNKNOWN: the ball's line -> x 478, let go at rest 140 above the picture, gravity 240, 0.68 of the speed into the ground is kept: the measured path",
         "The ball is the lethal ball of Level 037, the cog in the terrain colour",
@@ -191,7 +191,7 @@ PART_B = {
     ],
     "solution": B_SOLUTION,
     "map": [
-        ("R1", "R38-P2-1, -2: with his first step after the flag a ring of six saws begins to turn, 30 degrees a second, from the same place in every life", ["BRing"], "RETAINED"),
+        ("R1", "R38-P2-1, -2: with his first step off the flat top a ring of six saws begins to turn, 30 degrees a second, from the same place in every life", ["BRing"], "RETAINED"),
         ("R2", "R38-P2-3, -4: the saws do nothing; the two gaps between them kill", ["BRing"], "RETAINED"),
         ("R3", "R38-P2-5: the switch low on the left wall is a trap: when he comes near it the floor opens towards it, 600 pt/s", ["Switch1B", "BFloor"], "RETAINED"),
         ("R4", "R38-P2-6: the teeth on the pit's floor and on every step carry him", ["BTeeth0", "BTeeth1", "BTeeth2", "BTeeth3"], "RETAINED"),
@@ -210,7 +210,7 @@ PART_B = {
     "why": "In the reference the saws are all alike and all harmless, so once he knows it only the gaps count, and the stair lets him rest on every row of teeth. "
            "Ours keeps one real saw among the false ones, which he can tell by looking, and takes the last step away from him who rests on it.",
     "decisions": [
-        "Part B, UNKNOWN: whether the ring starts by place or by button → by place, the first step to the right of the flag; the same in every life, also when he comes from part A without a death",
+        "Part B, UNKNOWN: whether the ring starts by place or by button → by place, just past the flat top of the ramp; the same in every life",
         "Part B, UNKNOWN: what the killer in a gap is → a disc in the middle of the gap (radius 28, 88 from the ring's centre; theirs fits 35 at 120), so nobody slips through a gap by luck. It is not drawn; in the moment it kills him it shows itself as a saw, "
         "is still there when he comes back, and goes with his next step: one death tells him what the gap is",
         "Part B, UNKNOWN: whether the drawn saws turn on themselves → ours do not, except the real one: a saw that turns is a saw",
@@ -442,7 +442,7 @@ E_LAST = f("dir r|to 4144|jump 20")
 PART_E = {
     "solids": [r(3168, E_FLOOR, E_HOLE - 3168, 288), r(E_IN, 0, E_OUT - E_IN, E_ROOF), r(E_BED, E_FLOOR, 4512 - E_BED, 288), r(4464, 0, 48, E_FLOOR)], "slopes": [],
     "nodes": [
-        false_door("EDoor", 3240, E_FLOOR),
+        false_door("EDoor", 3252, E_FLOOR),
         block("ETunnel", r(E_IN, E_ROOF, E_OUT - E_IN, 48), trigger_rect=r(3190, 272, 114, 154), steps=[{"to": v(0, 48), "speed": V, "hide": True}]),
     ] + [E_shut(i) for i in range(8)] + [
         trap("ETeeth", "hidden_spikes", {"spikes_pos": v(E_BED, E_FLOOR - 15), "count": 8, "tall": True, "visual_hazard": True, "up_time": -1.0, "pop_time": 0.05, "retract_time": 0.07,
@@ -475,6 +475,7 @@ PART_E = {
     "why": "In the reference the way through the tunnel is a rest, and once the teeth are in, the door is his. Ours closes the tunnel behind him, so that he comes into the last room at a run and has to stop there at once, "
            "and the teeth come a second time for him who was only waiting for them to go.",
     "decisions": [
+        "The first door stands at 3252, not at 3240 (2026-12-24): there whoever just ran off the pillar flew over it in 14 of 24 tries, by a pixel; now he dies in it every time, and the jump clears it from every place on the pillar",
         "UNKNOWN: whether the first door kills or the button → the door; nothing is forbidden in part E",
         "UNKNOWN: whether he may land in front of the first door and jump it from there → yes, from beside the pillar",
         "UNKNOWN: whether the teeth come again when he crosses the line again → no: once, a second time by the clock (ours), then never",
@@ -487,14 +488,8 @@ PART_E = {
 
 
 # ---- the one stage ----------------------------------------------------------------------------------------------------------------
-# A flag stands where two parts meet. A death after it starts at the flag; every part starts with the ordinary controls and its own beginning.
+# No flags (owner, 2026-12-24: with them it was too easy): a death anywhere starts the whole way again, as in the reference.
 PARTS = [("A", PART_A), ("B", PART_B), ("C", PART_C), ("D", PART_D), ("E", PART_E)]
-FLAGS = {"B": (900, 120, 0), "C": (1464, 432, 960), "D": (2232, 144, 1440), "E": (3144, 288, 2208)}      # feet x, y, and where the picture may begin from then on
-
-
-def flag(p):
-    x, y, left = FLAGS[p]
-    return trap("F" + p, "checkpoint", {"trigger_rect": r(x - 12, y - 72, 24, 72), "feet": v(x, y), "part_left": float(left)})
 
 
 def join():
@@ -502,25 +497,22 @@ def join():
     for p, q in PARTS:
         solids += q["solids"]
         slopes += q["slopes"]
-        if p != "A":
-            nodes.append(flag(p))
-            sol += ["flag F" + p]
         nodes += q["nodes"]
+        before = list(sol)      # the way to this part: every wrong route starts at the beginning, like the player
         sol += q["solution"]
         for i, text, names, status in q["map"]:      # numbered through: R1 ... and A1 ...
             seen[i[0]] += 1
             rows.append(("%s%d" % (i[0], seen[i[0]]), "part %s: %s" % (p, text), names, status))
-        wrong += [("part %s: %s" % (p, a), ([] if p == "A" else ["from F" + p]) + b, c) for a, b, c in q["wrong"]]
+        wrong += [("part %s: %s" % (p, a), before + b, c) for a, b, c in q["wrong"]]
         why.append(q["why"])
         for t in q["decisions"]:
             t = t[len("Part %s" % p):].lstrip(",: ") if t.startswith("Part %s" % p) else t
             dec.append("part %s: %s" % (p, t))
-    rows.append(("A%d" % (seen["A"] + 1), "a flag where two parts meet; the reference has none", ["F" + p for p in FLAGS], "ADDED"))
     out = {"spawn": PART_A["spawn"], "kill_y": KILL_Y, "props": props(432, room_width=ROOM, open_sides=True), "solids": solids, "nodes": nodes,
-           "def": d(mechanic="checkpoint", solution=sol, par=75.0, deaths=(40, 150), difficulty=7,
+           "def": d(mechanic="moving_block", solution=sol, par=75.0, deaths=(60, 250), difficulty=7,
                     goal="One long way. Nothing in it is new, and nothing in it is where he left it.", tags=["combination", "memory", "bait", "controls", "timing"]),
            "name": "All at Once", "map": rows, "wrong": wrong, "why": " ".join(why),
-           "decisions": ["One long stage as in the reference, with a real flag where two parts meet, as the owner wanted it for Level 030; the reference has none"] + dec}
+           "decisions": ["One long stage without a flag, as in the reference: every death starts it from the beginning (owner, 2026-12-24; the first draft had a flag where two parts meet)"] + dec}
     if slopes:
         out["slopes"] = slopes
     out["views"] = cards()
@@ -534,7 +526,7 @@ CARDS = [("A", 0, 196, 262, "the ramp"), ("B", 560, 600, 775, "the ring and the 
 
 def cards():
     why = dict(PARTS)
-    return {"notes": ["The cards draw five stage pips as for every level; in the game they are the five parts of this one stage."],
+    return {"notes": ["The cards draw five stage pips as for every level; in the game this is one stage without flags."],
             "parts": [{"left": x, "name": "part %s: %s" % (p, n), "frames": [a, b], "match": "part %s" % p, "why": why[p]["why"]} for p, x, a, b, n in CARDS]}
 
 
