@@ -362,6 +362,8 @@ def others(st):
 def nib(n):
     if not n:
         return []
+    if n.get("more"):                  # Batch 10: several Nibs
+        return [g for m in n["more"] for g in nib(m)] + nib({k: v for k, v in n.items() if k != "more"})
     frame = FRAMES.index(POSE.get(n.get("p"), "idle1"))
     sx = n.get("sx", 1) * 3
     sy = n.get("sy", 1) * 3

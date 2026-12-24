@@ -167,6 +167,10 @@ extends TrapBase
 ## follow_gravity, solid_inset, behind_terrain (never needed: what sinks into the ground is gone).
 @export var polys: Array[PackedVector2Array] = []
 
+## Batch 10 (reference L40 S2, S3: a wall that is only painted, with more Nibs standing in it), off by default: drawn in front of everything, Nib
+## too. Use it with solid = false.
+@export var in_front := false
+
 signal switched(block: MovingBlock)
 signal moved(offset: Vector2)      ## Batch 06: the block's offset has changed (TrapBase.rides_on).
 signal step_started(block: MovingBlock, index: int)
@@ -233,6 +237,7 @@ func _build() -> void:
 	s.size = _solid_size(block_rect.size)
 	shape.shape = s
 	shape.position = block_rect.position + block_rect.size / 2.0
+	shape.disabled = not solid      # at once: a wall that is only painted must not push whoever stands in it in the first frame
 	if polys.is_empty():
 		body.add_child(shape)
 	else:
@@ -241,6 +246,7 @@ func _build() -> void:
 		for q in polys:
 			var cs := CollisionShape2D.new()
 			cs.shape = ConvexPolygonShape2D.new()
+			cs.disabled = not solid
 			body.add_child(cs)
 			_poly_shapes.append(cs)
 		add_to_group(RectTerrain.SLOPES)
@@ -258,6 +264,8 @@ func _build() -> void:
 	body.add_child(_vis)
 	if (behind_terrain or nub or cannon != 0) and polys.is_empty():
 		_vis.z_index = 0        # after add_child: BlockVisual._ready sets z 1
+	if in_front:
+		_vis.z_index = 3
 	if spiked:
 		_build_teeth()
 	if side_gravity_dir != 0:
@@ -617,8 +625,8 @@ func _set_offset(v: Vector2) -> void:
 		if rider and d != Vector2.ZERO:
 			_press_polys(rider, d, stands)
 		return
-	var p := _player() if body and d != Vector2.ZERO and (state != State.BEFORE or _ride != Vector2.ZERO) and not _snapping else null
-	var riding := p != null and not _hidden and _is_riding(p)
+	var near: Array[Player] = _players() if body and d != Vector2.ZERO and (state != State.BEFORE or _ride != Vector2.ZERO) and not _snapping else ([] as Array[Player])
+	var riders := near.filter(func(p: Player) -> bool: return not _hidden and _is_riding(p))
 	offset = v
 	moved.emit(v)
 	if body == null:
@@ -628,12 +636,15 @@ func _set_offset(v: Vector2) -> void:
 		# carry_x off: the static body takes its place in the physics server at once (a node's transform reaches the
 		# server only at the next transform flush), so a reset or a step never leaves a stale box under a respawned Nib
 		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, body.global_transform)
-	if p == null or _hidden or not solid:
+	if _hidden or not solid:
 		return                      # a non-solid block never pushes, carries or crushes
-	if riding:
-		_carry(p, d)
-	else:
-		_push(p, d)
+	for p in near:
+		if not p.is_active():
+			return                  # one of several has just been crushed: they are all done
+		if p in riders:
+			_carry(p, d)
+		else:
+			_push(p, d)
 
 
 ## ---- polygons (Batch 09) ----------------------------------------------------------------------------------------------------
@@ -987,6 +998,12 @@ func _gravity_step(delta: float) -> void:
 func _player() -> Player:
 	var p := stage_player()
 	return p if p and p.is_active() else null
+
+
+## Every Nib of the stage that is alive (Batch 10: there may be several).
+func _players() -> Array[Player]:
+	var st := stage_node()
+	return st.nibs().filter(func(p: Player) -> bool: return p and p.is_active()) if st else ([] as Array[Player])
 
 
 ## Rect of the block's solid box now (stage-local; the trap node sits at the stage origin in our scenes).

@@ -14,6 +14,7 @@ const HALF_W := 15.0
 @export var enabled := true
 @export var enter_airborne := false
 var sprite: Sprite2D
+var visitor: Player        ## Batch 10: the Nib who came in last (a stage may have several, any of them will do).
 
 
 func _ready() -> void:
@@ -50,5 +51,11 @@ func _physics_process(_d: float) -> void:
 	if not enabled or not visible:
 		return
 	var p := get_tree().get_first_node_in_group(&"player") as Player
-	if p and p.is_active() and ((p.is_on_floor() and overlaps(p)) or (enter_airborne and overlaps_body(p))):
-		reached.emit(self)
+	if p == null:
+		return
+	var st := p.get_parent() as Stage
+	for q: Player in (st.nibs() if st else [p]):
+		if q.is_active() and ((q.is_on_floor() and overlaps(q)) or (enter_airborne and overlaps_body(q))):
+			visitor = q
+			reached.emit(self)
+			return

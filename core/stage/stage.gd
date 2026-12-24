@@ -17,6 +17,9 @@ signal part_changed(part: int)               ## Level 030: he came into the next
 const PLAYER_SCENE := preload("res://player/player.tscn")
 const FLASH_TIME := 0.05
 const BURST_AND_SCATTER := 0.32
+## Batch 10 (R40-4-2): the other Nibs burst this long after the first one, and one after the other.
+const ECHO_BURST := 0.25
+const ECHO_NEXT := 0.035
 const WORLD := Vector2(840, 384)
 ## R1.3: the approved official physics baseline for all 200 levels (P-S2, approved 2026-12-14;
 ## docs/PHYSICS_TUNING.md). A stage uses it once it is normalised to the 48 pt module
@@ -88,6 +91,7 @@ const ROOM := Vector2(1296, 720)
 const REF_VIEW := Rect2(8, 0, 1280, 720)
 
 var player: Player
+var echoes: Array[EchoNib] = []      ## Batch 10: further Nibs on the same buttons (reference L40); none in every other stage.
 var camera: Camera2D
 var respawn_times_ms: Array[float] = []   ## Wall-clock, hit → control returned.
 var respawn_frames: Array[int] = []        ## Same span in physics frames (game time = frames / 60).
@@ -157,6 +161,8 @@ func start_from(cp: Checkpoint) -> void:
 				break
 	reset_stage()
 	player.reset_to(start_point())
+	for e in echoes:
+		e.nib.reset_to(e.feet)
 
 
 ## Width of the reference room (room_width, or one screen).
@@ -215,31 +221,50 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_apply_view)
 	_apply_view()
 	player = PLAYER_SCENE.instantiate()
-	if baseline_physics:
-		player.tuning = BASELINE_TUNING
-	player.kill_y = kill_y
-	player.kill_top_y = kill_top_y
-	if wrap_room:
-		player.wrap_rect = world_rect()
-		player.kill_y = INF
-	if open_sides:
-		player.kill_x = Vector2(world_rect().position.x, world_rect().end.x)
-	if not air_keeps_platform_speed:
-		player.platform_on_leave = CharacterBody2D.PLATFORM_ON_LEAVE_DO_NOTHING
-	if get_tree().get_nodes_in_group(RectTerrain.SLOPES).any(is_ancestor_of):
-		player.allow_slopes()
 	player.add_to_group(&"player")
-	add_child(player)
-	player.global_position = spawn_point
-	player.z_index = 2
+	_add_nib(player, spawn_point)
+	for t in traps():
+		if t is EchoNib and t.enabled:
+			var e := t as EchoNib
+			e.nib = PLAYER_SCENE.instantiate()
+			echoes.append(e)
+			_add_nib(e.nib, e.feet)
+			e.follow()
 	if scrolls():
 		_follow()
-	player.died.connect(_on_player_died)
 	for d in exits():
 		d.reached.connect(_on_exit_reached)
 	Game.debug_overlay_changed.connect(func(_on: bool) -> void: queue_redraw())
 	# Visual Trap Consistency: terrain-look trap pieces are drawn as part of the terrain at rest.
 	BlockVisual.link_stage(self)
+
+
+func _add_nib(p: Player, feet: Vector2) -> void:
+	if baseline_physics:
+		p.tuning = BASELINE_TUNING
+	p.kill_y = kill_y
+	p.kill_top_y = kill_top_y
+	if wrap_room:
+		p.wrap_rect = world_rect()
+		p.kill_y = INF
+	if open_sides:
+		p.kill_x = Vector2(world_rect().position.x, world_rect().end.x)
+	if not air_keeps_platform_speed:
+		p.platform_on_leave = CharacterBody2D.PLATFORM_ON_LEAVE_DO_NOTHING
+	if get_tree().get_nodes_in_group(RectTerrain.SLOPES).any(is_ancestor_of):
+		p.allow_slopes()
+	add_child(p)
+	p.global_position = feet
+	p.z_index = 2
+	p.died.connect(_on_player_died.bind(p))
+
+
+## Every Nib of the stage, the first one first.
+func nibs() -> Array[Player]:
+	var out: Array[Player] = [player]
+	for e in echoes:
+		out.append(e.nib)
+	return out
 
 
 ## All ExitDoor nodes in the stage (including the one inside MovingExit). Fake doors are not ExitDoors.
@@ -361,10 +386,16 @@ func restart() -> void:
 		t.forget_memory()
 	reset_stage()
 	player.reset_to(spawn_point)
+	for e in echoes:
+		e.nib.reset_to(e.feet)
 	Game.release_all_inputs()
 
 
-func _on_player_died(cause: StringName) -> void:
+## `who` is the Nib it happened to. Of several (reference L40) the others stop at once where they are and burst a moment later.
+func _on_player_died(cause: StringName, who: Player) -> void:
+	var others := nibs().filter(func(p: Player) -> bool: return p != who)
+	for p: Player in others:
+		p.halt()
 	var seq := _seq
 	var t0 := Time.get_ticks_usec()
 	var f0 := Engine.get_physics_frames()
@@ -372,23 +403,21 @@ func _on_player_died(cause: StringName) -> void:
 	player_died.emit(self, cause)
 	Audio.play("death")
 	Game.vibrate(40)
-	player.show_death_flash(Settings.get_value("gameplay/flash_effects"))
+	who.show_death_flash(Settings.get_value("gameplay/flash_effects"))
 	await get_tree().create_timer(FLASH_TIME, false, true).timeout
 	if seq != _seq:
 		return
-	var burst := DeathBurst.new()
-	burst.setup(Player.frame_texture(_frame_name()), player.facing, Settings.get_value("gameplay/reduced_motion"))
-	burst.position = player.position
-	if view_flipped:
-		burst.fall = -burst.fall
-	add_child(burst)
-	player.hide_body()
+	_burst(who)
+	for i in others.size():
+		get_tree().create_timer(ECHO_BURST + i * ECHO_NEXT, false, true).timeout.connect(func() -> void:
+			if seq == _seq:
+				_burst(others[i]))
 	# R2.0: the reference shakes the whole frame ~0.6 s at up to ~6 px of its 720 px view (measured).
 	if view_rect.has_area():
 		shake(REF_SHAKE_AMP, REF_SHAKE_TIME)
 	else:
 		shake(4.0, 0.12)
-	await get_tree().create_timer(BURST_AND_SCATTER, false, true).timeout
+	await get_tree().create_timer(BURST_AND_SCATTER + (0.0 if others.is_empty() else ECHO_BURST + (others.size() - 1) * ECHO_NEXT), false, true).timeout
 	if seq != _seq:
 		return
 	if not Settings.get_value("gameplay/auto_retry"):
@@ -412,7 +441,19 @@ func _on_player_died(cause: StringName) -> void:
 		respawn_times_ms.append(ms)
 		respawn_frames.append(Engine.get_physics_frames() - f0)
 		respawned.emit(self, ms))
+	for e in echoes:
+		e.nib.respawn_at(e.feet)
 	Audio.play("respawn")
+
+
+func _burst(p: Player) -> void:
+	var burst := DeathBurst.new()
+	burst.setup(Player.frame_texture(_frame_name()), p.facing, Settings.get_value("gameplay/reduced_motion"))
+	burst.position = p.position
+	if view_flipped:
+		burst.fall = -burst.fall
+	add_child(burst)
+	p.hide_body()
 
 
 func _frame_name() -> String:
@@ -430,13 +471,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_exit_reached(door: ExitDoor) -> void:
-	if _clearing or not player.is_active():
+	var who := door.visitor if door.visitor else player
+	if _clearing or not who.is_active():
 		return
+	for p in nibs():
+		if p != who:
+			p.halt()
 	_clearing = true
 	var seq := _seq
 	door.set_open(true)
 	Audio.play("door")
-	player.enter_door(door.global_position, func() -> void:
+	who.enter_door(door.global_position, func() -> void:
 		if seq == _seq:
 			cleared.emit(self))
 

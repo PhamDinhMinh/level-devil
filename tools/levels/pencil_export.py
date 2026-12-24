@@ -95,9 +95,8 @@ def pick_views(snap, views):
     return [snaps[0], half[-1], bursts[-1]]
 
 
-def room(s):
-    """A snapshot → the R21 state lists (world coords; R21 adds its 152 pt margin)."""
-    nib = dict(s["nib"])
+def nib_of(n):
+    nib = dict(n)
     nib.pop("alive", None)
     if nib.get("sx") == 1:
         nib.pop("sx")
@@ -107,6 +106,14 @@ def room(s):
         nib.pop("fl", None)
     if not nib.get("gf"):
         nib.pop("gf", None)
+    return nib
+
+
+def room(s):
+    """A snapshot → the R21 state lists (world coords; R21 adds its 152 pt margin)."""
+    nib = nib_of(s["nib"])
+    if s.get("echoes"):                # Batch 10: the other Nibs of the stage (EchoNib)
+        nib["more"] = [nib_of(e) for e in s["echoes"]]
     return {
         "terrain": [dict({"x": t["x"], "y": t["y"], "w": t["w"], "h": t["h"], "top": t["top"], "bot": t["bot"],
                           "n": t.get("n", "Terrain"), "k": t["k"]}, **{a: t[a] for a in ("q", "sl", "ts", "bs", "bk") if a in t})
@@ -430,6 +437,9 @@ R21_SLOPE = (
     "r.sl.forEach(function(s){var g='M'+s[0].map(function(p){return p[0]+' '+p[1];}).join(' L')+' Z',b=R21.bb(g);"
     "A.push({type:'path',name:'Terrain (slope)',x:b[0]+DX,y:b[1],width:b[2],height:b[3],viewBox:b,geometry:g,fill:C[s[1]]});});};})();")
 
+# Batch 10: a stage with several Nibs (EchoNib). Only added to levels that have one.
+R21_ECHO = "(function(){var N=R21.nib;R21.nib=function(A,p){(p.more||[]).forEach(function(q){N(A,q);});N(A,p);};})();"
+
 # Level 001-015 keep the plain R2.1 renderer; only their switches (saw entries with "art", since 2026-12-23) need this much.
 R21_ART = (
     "(function(){var S=R21.saw,C=R21.C,DX=R21.DX;R21.saw=function(A,s){if(!s.art){S(A,s);return;}"
@@ -441,7 +451,7 @@ def snippet(level, sps):
     named = "".join("R21.C['%s']='%s';" % (c, c) for c in sorted(set(re.findall(r'"(#[0-9A-F]{6})"\]', body))))   # the flag of a Checkpoint
     return ("eval(Get(\"%s\").content);%svar SPS=%s;var DEST=typeof DEST_ID!==\"undefined\"?DEST_ID:\"__DEST__\";"
             "SPS.forEach(function(sp){Print(sp.id,R21.card(DEST,sp));});\n" % (R21_NODE, (R21_EXT if level > 15 else R21_ART if '"art":' in body else "")
-                                                                   + (R21_SLOPE if '"sl":' in body else "") + (R21_FLIP if any(sp.get("flipped") for sp in sps) else "") + named, body))
+                                                                   + (R21_SLOPE if '"sl":' in body else "") + (R21_ECHO if '"more":' in body else "") + (R21_FLIP if any(sp.get("flipped") for sp in sps) else "") + named, body))
 
 
 def main(argv):

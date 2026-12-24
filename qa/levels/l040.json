@@ -1,0 +1,1934 @@
+{
+ "level": 40,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l040_s01",
+   "solution": [
+    "dir l",
+    "to 838",
+    "jump 10",
+    "to 563",
+    "dir r",
+    "to 600",
+    "dir 0",
+    "wait 65",
+    "dir l",
+    "to 546",
+    "jump 10",
+    "to 322",
+    "dir r",
+    "to 455",
+    "jump 10",
+    "to 640",
+    "jump 10",
+    "to 720",
+    "dir 0",
+    "wait 110",
+    "dir l",
+    "to 702",
+    "jump 10",
+    "to 546",
+    "jump 10",
+    "to 268",
+    "jump 10",
+    "clear 100"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Left",
+     "route": [
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "TeethA"
+     ]
+    },
+    {
+     "label": "over the first teeth and on",
+     "route": [
+      "dir l",
+      "to 838",
+      "jump 10",
+      "wait 200"
+     ],
+     "fires": [
+      "TeethB"
+     ]
+    },
+    {
+     "label": "jump the second row at once",
+     "route": [
+      "dir l",
+      "to 838",
+      "jump 10",
+      "to 546",
+      "jump 10",
+      "wait 200"
+     ],
+     "fires": [
+      "TeethC"
+     ]
+    },
+    {
+     "label": "wait for the saws behind the second row",
+     "route": [
+      "dir l",
+      "to 838",
+      "jump 10",
+      "to 563",
+      "dir r",
+      "to 600",
+      "dir 0",
+      "wait 65",
+      "dir l",
+      "to 546",
+      "jump 10",
+      "to 322",
+      "dir r",
+      "to 430",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Saw1"
+     ]
+    },
+    {
+     "label": "flee too far",
+     "route": [
+      "dir l",
+      "to 838",
+      "jump 10",
+      "to 563",
+      "dir r",
+      "to 600",
+      "dir 0",
+      "wait 65",
+      "dir l",
+      "to 546",
+      "jump 10",
+      "to 322",
+      "dir r",
+      "to 455",
+      "jump 10",
+      "to 640",
+      "jump 10",
+      "to 830",
+      "dir 0",
+      "wait 100"
+     ],
+     "fires": [
+      "Behind"
+     ]
+    },
+    {
+     "label": "stop short of the block",
+     "route": [
+      "dir l",
+      "to 838",
+      "jump 10",
+      "to 563",
+      "dir r",
+      "to 600",
+      "dir 0",
+      "wait 65",
+      "dir l",
+      "to 546",
+      "jump 10",
+      "to 322",
+      "dir r",
+      "to 455",
+      "jump 10",
+      "to 560",
+      "dir 0",
+      "wait 250"
+     ],
+     "fires": [
+      "Saw1"
+     ]
+    },
+    {
+     "label": "after the saws without a jump",
+     "route": [
+      "dir l",
+      "to 838",
+      "jump 10",
+      "to 563",
+      "dir r",
+      "to 600",
+      "dir 0",
+      "wait 65",
+      "dir l",
+      "to 546",
+      "jump 10",
+      "to 322",
+      "dir r",
+      "to 455",
+      "jump 10",
+      "to 640",
+      "jump 10",
+      "to 720",
+      "dir 0",
+      "wait 110",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "TeethE"
+     ]
+    },
+    {
+     "label": "run for the door",
+     "route": [
+      "dir l",
+      "to 838",
+      "jump 10",
+      "to 563",
+      "dir r",
+      "to 600",
+      "dir 0",
+      "wait 65",
+      "dir l",
+      "to 546",
+      "jump 10",
+      "to 322",
+      "dir r",
+      "to 455",
+      "jump 10",
+      "to 640",
+      "jump 10",
+      "to 720",
+      "dir 0",
+      "wait 110",
+      "dir l",
+      "to 702",
+      "jump 10",
+      "to 546",
+      "jump 10",
+      "wait 200"
+     ],
+     "fires": [
+      "TeethD"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R40-1-1: four Nibs on one set of buttons, one in each corridor; three of them stand in the wall at the start and come out of it with his first steps",
+     "nodes": [
+      "Nib1",
+      "Nib2",
+      "Nib4",
+      "Wall1",
+      "Wall2",
+      "Wall4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R40-1-2, -10: one dies, all die; only the one in the third corridor has a door, and he is enough",
+     "nodes": [
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R40-1-3, -4: teeth come up in front of him; once he is over them they go and come up again 288 pt further",
+     "nodes": [
+      "TeethA",
+      "TeethB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R40-1-5: just where he wants to jump those, teeth hang down in the corridor above for one second, once",
+     "nodes": [
+      "TeethC"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R40-1-6: near the end four saws come out of the wall in the slabs, 225 pt/s, drive everybody back 504 pt, stand 1.15 s and go home at 450",
+     "nodes": [
+      "Saw1",
+      "Saw2",
+      "Saw3",
+      "Saw4"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R40-1-7: 1.4 s after them a block rises in the lowest corridor behind the fourth Nib: he is held there and gets out of step",
+     "nodes": [
+      "Block"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R40-1-8: the last teeth are the fourth Nib's own",
+     "nodes": [
+      "TeethD"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A40-1-1: fleeing from the saws he may not go too far: teeth come up behind him in his own corridor",
+     "nodes": [
+      "Behind"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A40-1-2: when the saws go home, teeth stand in the uppermost corridor right above the block: the first and the fourth Nib have to jump together",
+     "nodes": [
+      "TeethE"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l040_s02",
+   "solution": [
+    "dir r",
+    "to 838",
+    "jump 8",
+    "to 924",
+    "dir 0",
+    "wait 25",
+    "jump 2",
+    "dir r",
+    "to 1018",
+    "dir 0",
+    "wait 25",
+    "jump 2",
+    "dir r",
+    "to 1114",
+    "dir 0",
+    "wait 25",
+    "jump 2",
+    "dir r",
+    "to 1180",
+    "dir 0",
+    "wait 40",
+    "dir l",
+    "wait 4",
+    "dir 0",
+    "wait 30",
+    "jump 2",
+    "dir l",
+    "to 1080",
+    "dir 0",
+    "grounded",
+    "wait 12",
+    "jump 2",
+    "dir l",
+    "to 982",
+    "dir 0",
+    "grounded",
+    "wait 12",
+    "jump 2",
+    "dir l",
+    "to 385",
+    "dir 0",
+    "wait 40",
+    "dir r",
+    "to 730",
+    "dir 0",
+    "wait 20",
+    "to 795",
+    "dir 0",
+    "wait 12",
+    "jump 2",
+    "dir r",
+    "to 902",
+    "dir 0",
+    "grounded",
+    "wait 20",
+    "jump 2",
+    "dir r",
+    "to 994",
+    "dir 0",
+    "grounded",
+    "wait 20",
+    "jump 2",
+    "dir r",
+    "to 1090",
+    "dir 0",
+    "grounded",
+    "wait 20",
+    "jump 2",
+    "dir r",
+    "clear 60"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Right",
+     "route": [
+      "dir r",
+      "wait 400"
+     ],
+     "fires": [
+      "Behind"
+     ]
+    },
+    {
+     "label": "a hop too short",
+     "route": [
+      "dir r",
+      "to 838",
+      "jump 8",
+      "to 924",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1018",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1114",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1180",
+      "dir 0",
+      "wait 40",
+      "dir l",
+      "wait 4",
+      "dir 0",
+      "wait 30",
+      "jump 2",
+      "dir l",
+      "to 1125",
+      "dir 0",
+      "wait 100"
+     ],
+     "fires": [
+      "Behind"
+     ]
+    },
+    {
+     "label": "run on along the lowest floor",
+     "route": [
+      "dir r",
+      "to 838",
+      "jump 8",
+      "to 924",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1018",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1114",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1180",
+      "dir 0",
+      "wait 40",
+      "dir l",
+      "wait 4",
+      "dir 0",
+      "wait 30",
+      "jump 2",
+      "dir l",
+      "to 1080",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "jump 2",
+      "dir l",
+      "to 982",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "jump 2",
+      "dir l",
+      "to 385",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Pit"
+     ]
+    },
+    {
+     "label": "one jump for all four",
+     "route": [
+      "dir r",
+      "to 838",
+      "jump 8",
+      "to 924",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1018",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1114",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1180",
+      "dir 0",
+      "wait 40",
+      "dir l",
+      "wait 4",
+      "dir 0",
+      "wait 30",
+      "jump 2",
+      "dir l",
+      "to 1080",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "jump 2",
+      "dir l",
+      "to 982",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "jump 2",
+      "dir l",
+      "to 385",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "to 730",
+      "dir 0",
+      "wait 20",
+      "to 795",
+      "dir 0",
+      "wait 12",
+      "jump 2",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Pit"
+     ]
+    },
+    {
+     "label": "rest before the pit",
+     "route": [
+      "dir r",
+      "to 838",
+      "jump 8",
+      "to 924",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1018",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1114",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1180",
+      "dir 0",
+      "wait 40",
+      "dir l",
+      "wait 4",
+      "dir 0",
+      "wait 30",
+      "jump 2",
+      "dir l",
+      "to 1080",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "jump 2",
+      "dir l",
+      "to 982",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "jump 2",
+      "dir l",
+      "to 385",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "to 730",
+      "dir 0",
+      "wait 20",
+      "to 795",
+      "dir 0",
+      "wait 12",
+      "wait 500"
+     ],
+     "fires": [
+      "Wheel"
+     ]
+    },
+    {
+     "label": "two over, then a hop as short as the pit was",
+     "route": [
+      "dir r",
+      "to 838",
+      "jump 8",
+      "to 924",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1018",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1114",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1180",
+      "dir 0",
+      "wait 40",
+      "dir l",
+      "wait 4",
+      "dir 0",
+      "wait 30",
+      "jump 2",
+      "dir l",
+      "to 1080",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "jump 2",
+      "dir l",
+      "to 982",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "jump 2",
+      "dir l",
+      "to 385",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "to 730",
+      "dir 0",
+      "wait 20",
+      "to 795",
+      "dir 0",
+      "wait 12",
+      "jump 2",
+      "dir r",
+      "to 902",
+      "dir 0",
+      "grounded",
+      "wait 20",
+      "jump 2",
+      "dir r",
+      "to 994",
+      "dir 0",
+      "grounded",
+      "wait 20",
+      "jump 2",
+      "dir r",
+      "to 1050",
+      "dir 0",
+      "wait 100"
+     ],
+     "fires": [
+      "Wide"
+     ]
+    },
+    {
+     "label": "three over, then run for the door",
+     "route": [
+      "dir r",
+      "to 838",
+      "jump 8",
+      "to 924",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1018",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1114",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1180",
+      "dir 0",
+      "wait 40",
+      "dir l",
+      "wait 4",
+      "dir 0",
+      "wait 30",
+      "jump 2",
+      "dir l",
+      "to 1080",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "jump 2",
+      "dir l",
+      "to 982",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "jump 2",
+      "dir l",
+      "to 385",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "to 730",
+      "dir 0",
+      "wait 20",
+      "to 795",
+      "dir 0",
+      "wait 12",
+      "jump 2",
+      "dir r",
+      "to 902",
+      "dir 0",
+      "grounded",
+      "wait 20",
+      "jump 2",
+      "dir r",
+      "to 994",
+      "dir 0",
+      "grounded",
+      "wait 20",
+      "jump 2",
+      "dir r",
+      "to 1090",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Pit"
+     ]
+    },
+    {
+     "label": "two over, then a rest",
+     "route": [
+      "dir r",
+      "to 838",
+      "jump 8",
+      "to 924",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1018",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1114",
+      "dir 0",
+      "wait 25",
+      "jump 2",
+      "dir r",
+      "to 1180",
+      "dir 0",
+      "wait 40",
+      "dir l",
+      "wait 4",
+      "dir 0",
+      "wait 30",
+      "jump 2",
+      "dir l",
+      "to 1080",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "jump 2",
+      "dir l",
+      "to 982",
+      "dir 0",
+      "grounded",
+      "wait 12",
+      "jump 2",
+      "dir l",
+      "to 385",
+      "dir 0",
+      "wait 40",
+      "dir r",
+      "to 730",
+      "dir 0",
+      "wait 20",
+      "to 795",
+      "dir 0",
+      "wait 12",
+      "jump 2",
+      "dir r",
+      "to 902",
+      "dir 0",
+      "grounded",
+      "wait 20",
+      "jump 2",
+      "dir r",
+      "to 994",
+      "dir 0",
+      "grounded",
+      "wait 20",
+      "wait 400"
+     ],
+     "fires": [
+      "Wheel",
+      "Wide"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R40-2-1, -2: four Nibs in a row, 96 pt apart; three of them stand in a wall that is only painted",
+     "nodes": [
+      "Second",
+      "Third",
+      "Fourth",
+      "Wall"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R40-2-3: teeth come up behind the last of them: no way back",
+     "nodes": [
+      "Behind"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R40-2-9: blocks, holes and rows of teeth repeat every 96 pt, so all four are always over the same thing",
+     "nodes": [
+      "Row1",
+      "Row2",
+      "Row3",
+      "Row4",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R40-2-4, -5: the switch at the far end is reached by the fourth one first; it tears the floor away under all of them, 1200 pt/s",
+     "nodes": [
+      "Switch",
+      "Floor"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R40-2-6: a tile sinks in front of the first one: a pit with teeth, to be jumped once for each of the four",
+     "nodes": [
+      "Pit",
+      "PitTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R40-2-7: 2.0 s after the switch a big wheel comes out of the wall behind them, 150 pt/s",
+     "nodes": [
+      "Wheel"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R40-2-8, -10: one dies, all die; the first in the door wins for all",
+     "nodes": [
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A40-2-1: with two of them over the pit it gets half as wide again",
+     "nodes": [
+      "Wide",
+      "WideTooth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A40-2-2: and the wheel gets quicker with it, 200 pt/s: it reaches the last one if he takes his time",
+     "nodes": [
+      "Wheel"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l040_s03",
+   "solution": [
+    "dir r",
+    "to 790",
+    "jump 2",
+    "to 1010",
+    "jump 2",
+    "to 1121",
+    "dir 0",
+    "grounded",
+    "dir l",
+    "to 1002",
+    "jump 2",
+    "to 780",
+    "dir r",
+    "to 804",
+    "dir 0",
+    "wait 100",
+    "dir r",
+    "to 1172",
+    "dir l",
+    "to 700",
+    "jump 2",
+    "dir l",
+    "clear 60"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "no jump for his own teeth",
+     "route": [
+      "dir r",
+      "to 790",
+      "jump 2",
+      "wait 200"
+     ],
+     "fires": [
+      "Teeth1"
+     ]
+    },
+    {
+     "label": "far into the first shaft",
+     "route": [
+      "dir r",
+      "to 790",
+      "jump 2",
+      "to 1010",
+      "jump 2",
+      "wait 100"
+     ],
+     "fires": [
+      "Foot"
+     ]
+    },
+    {
+     "label": "no jump for the other one's teeth",
+     "route": [
+      "dir r",
+      "to 790",
+      "jump 2",
+      "to 1010",
+      "jump 2",
+      "to 1121",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "wait 150"
+     ],
+     "fires": [
+      "Teeth2"
+     ]
+    },
+    {
+     "label": "into the corner",
+     "route": [
+      "dir r",
+      "to 790",
+      "jump 2",
+      "to 1010",
+      "jump 2",
+      "to 1121",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 1002",
+      "jump 2",
+      "wait 250"
+     ],
+     "fires": [
+      "Corner"
+     ]
+    },
+    {
+     "label": "out to meet the saws",
+     "route": [
+      "dir r",
+      "to 790",
+      "jump 2",
+      "to 1010",
+      "jump 2",
+      "to 1121",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 1002",
+      "jump 2",
+      "to 780",
+      "dir r",
+      "wait 150"
+     ],
+     "fires": [
+      "SawL",
+      "SawR"
+     ]
+    },
+    {
+     "label": "a rest on the third ledge: the blocks are home first",
+     "route": [
+      "dir r",
+      "to 790",
+      "jump 2",
+      "to 1010",
+      "jump 2",
+      "to 1121",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 1002",
+      "jump 2",
+      "to 780",
+      "dir r",
+      "to 804",
+      "dir 0",
+      "wait 260",
+      "dir r",
+      "to 1172",
+      "dir l",
+      "wait 150",
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "Late1",
+      "Late2"
+     ]
+    },
+    {
+     "label": "wait below the door",
+     "route": [
+      "dir r",
+      "to 790",
+      "jump 2",
+      "to 1010",
+      "jump 2",
+      "to 1121",
+      "dir 0",
+      "grounded",
+      "dir l",
+      "to 1002",
+      "jump 2",
+      "to 780",
+      "dir r",
+      "to 804",
+      "dir 0",
+      "wait 100",
+      "dir r",
+      "to 1172",
+      "dir l",
+      "wait 400"
+     ],
+     "fires": [
+      "Late1",
+      "Late2"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R40-3-1, -2, -3: two Nibs, the one to be seen walks the opposite way of the buttons, the hidden one the right way",
+     "nodes": [
+      "Steer",
+      "Other",
+      "Front"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R40-3-4, -5: two blocks walk along the lowest corridor to the walls and back, 84 pt/s, and lock the door for good after 10.7 s",
+     "nodes": [
+      "BlockL",
+      "BlockR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R40-3-6: teeth on the first ledge, on his side only",
+     "nodes": [
+      "Teeth1"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R40-3-7: teeth on the second ledge, on the other one's side only",
+     "nodes": [
+      "Teeth2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R40-3-8: on the third ledge a saw comes at each of them from outside, 0.61 s after it has come up, and stops short of the column",
+     "nodes": [
+      "SawL",
+      "SawR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R40-3-9, -10: whoever lands in the corridor shuts the shaft behind him, and a slow saw sets off from each wall",
+     "nodes": [
+      "SlabL",
+      "SlabR",
+      "Late1",
+      "Late2"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R40-3-12, -13: one dies, both die; one in the door is enough",
+     "nodes": [
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A40-3-1: at the foot of the first shaft, beside the wall, teeth wait for the other one",
+     "nodes": [
+      "Foot"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A40-3-2: the corner at the column is not safe: teeth come up there on his side while the saws roll",
+     "nodes": [
+      "Corner"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l040_s04",
+   "solution": [
+    "dir l",
+    "wait 120",
+    "jump 13",
+    "dir 0",
+    "wait 430",
+    "dir l",
+    "wait 25",
+    "dir 0",
+    "wait 110",
+    "who Sprinter",
+    "dir l",
+    "to 560",
+    "jump 8",
+    "to 440",
+    "dir 0",
+    "wait 60",
+    "who Runner",
+    "dir l",
+    "to 540",
+    "jump 8",
+    "to 420",
+    "dir 0",
+    "wait 60",
+    "who 0",
+    "dir l",
+    "to 552",
+    "jump 8",
+    "to 470",
+    "dir 0",
+    "wait 70",
+    "dir l",
+    "jump 8",
+    "wait 16",
+    "dir 0",
+    "wait 60",
+    "who Jumper",
+    "dir l",
+    "to 540",
+    "jump 8",
+    "to 480",
+    "dir 0",
+    "wait 60",
+    "dir l",
+    "jump 8",
+    "wait 18",
+    "dir 0",
+    "wait 60",
+    "dir l",
+    "jump 8",
+    "wait 26",
+    "dir 0",
+    "wait 30",
+    "who Walker",
+    "dir l",
+    "to 130",
+    "wait 60",
+    "dir r",
+    "to 658",
+    "wait 10",
+    "dir 0",
+    "jump 8",
+    "wait 62",
+    "who Sprinter",
+    "dir r",
+    "jump 8",
+    "to 950",
+    "jump 8",
+    "clear 60"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Left",
+     "route": [
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "Slow"
+     ]
+    },
+    {
+     "label": "over the first pillar without a stop",
+     "route": [
+      "dir l",
+      "wait 120",
+      "jump 22",
+      "wait 200"
+     ],
+     "fires": [
+      "Slow"
+     ]
+    },
+    {
+     "label": "walk on after the saw",
+     "route": [
+      "dir l",
+      "wait 120",
+      "jump 13",
+      "dir 0",
+      "wait 430",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Slow"
+     ]
+    },
+    {
+     "label": "over the block at once",
+     "route": [
+      "dir l",
+      "wait 120",
+      "jump 13",
+      "dir 0",
+      "wait 430",
+      "dir l",
+      "wait 25",
+      "dir 0",
+      "wait 110",
+      "who Sprinter",
+      "dir l",
+      "to 560",
+      "jump 8",
+      "to 440",
+      "dir 0",
+      "wait 60",
+      "who Runner",
+      "dir l",
+      "to 540",
+      "jump 8",
+      "to 420",
+      "dir 0",
+      "wait 60",
+      "who 0",
+      "dir l",
+      "to 552",
+      "jump 8",
+      "to 470",
+      "dir 0",
+      "wait 70",
+      "dir l",
+      "jump 8",
+      "wait 16",
+      "dir 0",
+      "wait 60",
+      "who Jumper",
+      "dir l",
+      "to 540",
+      "jump 8",
+      "to 480",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "jump 8",
+      "wait 18",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "jump 8",
+      "wait 26",
+      "dir 0",
+      "wait 30",
+      "who Walker",
+      "dir l",
+      "to 130",
+      "wait 60",
+      "dir r",
+      "to 658",
+      "wait 10",
+      "dir 0",
+      "dir r",
+      "jump 8",
+      "wait 100"
+     ],
+     "fires": [
+      "Fast"
+     ]
+    },
+    {
+     "label": "rest on the block",
+     "route": [
+      "dir l",
+      "wait 120",
+      "jump 13",
+      "dir 0",
+      "wait 430",
+      "dir l",
+      "wait 25",
+      "dir 0",
+      "wait 110",
+      "who Sprinter",
+      "dir l",
+      "to 560",
+      "jump 8",
+      "to 440",
+      "dir 0",
+      "wait 60",
+      "who Runner",
+      "dir l",
+      "to 540",
+      "jump 8",
+      "to 420",
+      "dir 0",
+      "wait 60",
+      "who 0",
+      "dir l",
+      "to 552",
+      "jump 8",
+      "to 470",
+      "dir 0",
+      "wait 70",
+      "dir l",
+      "jump 8",
+      "wait 16",
+      "dir 0",
+      "wait 60",
+      "who Jumper",
+      "dir l",
+      "to 540",
+      "jump 8",
+      "to 480",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "jump 8",
+      "wait 18",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "jump 8",
+      "wait 26",
+      "dir 0",
+      "wait 30",
+      "who Walker",
+      "dir l",
+      "to 130",
+      "wait 60",
+      "dir r",
+      "to 658",
+      "wait 10",
+      "dir 0",
+      "jump 8",
+      "wait 62",
+      "dir r",
+      "jump 8",
+      "wait 9",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Crown"
+     ]
+    },
+    {
+     "label": "walk to the door",
+     "route": [
+      "dir l",
+      "wait 120",
+      "jump 13",
+      "dir 0",
+      "wait 430",
+      "dir l",
+      "wait 25",
+      "dir 0",
+      "wait 110",
+      "who Sprinter",
+      "dir l",
+      "to 560",
+      "jump 8",
+      "to 440",
+      "dir 0",
+      "wait 60",
+      "who Runner",
+      "dir l",
+      "to 540",
+      "jump 8",
+      "to 420",
+      "dir 0",
+      "wait 60",
+      "who 0",
+      "dir l",
+      "to 552",
+      "jump 8",
+      "to 470",
+      "dir 0",
+      "wait 70",
+      "dir l",
+      "jump 8",
+      "wait 16",
+      "dir 0",
+      "wait 60",
+      "who Jumper",
+      "dir l",
+      "to 540",
+      "jump 8",
+      "to 480",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "jump 8",
+      "wait 18",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "jump 8",
+      "wait 26",
+      "dir 0",
+      "wait 30",
+      "who Walker",
+      "dir l",
+      "to 130",
+      "wait 60",
+      "dir r",
+      "to 658",
+      "wait 10",
+      "dir 0",
+      "jump 8",
+      "wait 62",
+      "dir r",
+      "jump 8",
+      "wait 200"
+     ],
+     "fires": [
+      "Shaft"
+     ]
+    },
+    {
+     "label": "jump as late as over one cell",
+     "route": [
+      "dir l",
+      "wait 120",
+      "jump 13",
+      "dir 0",
+      "wait 430",
+      "dir l",
+      "wait 25",
+      "dir 0",
+      "wait 110",
+      "who Sprinter",
+      "dir l",
+      "to 560",
+      "jump 8",
+      "to 440",
+      "dir 0",
+      "wait 60",
+      "who Runner",
+      "dir l",
+      "to 540",
+      "jump 8",
+      "to 420",
+      "dir 0",
+      "wait 60",
+      "who 0",
+      "dir l",
+      "to 552",
+      "jump 8",
+      "to 470",
+      "dir 0",
+      "wait 70",
+      "dir l",
+      "jump 8",
+      "wait 16",
+      "dir 0",
+      "wait 60",
+      "who Jumper",
+      "dir l",
+      "to 540",
+      "jump 8",
+      "to 480",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "jump 8",
+      "wait 18",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "jump 8",
+      "wait 26",
+      "dir 0",
+      "wait 30",
+      "who Walker",
+      "dir l",
+      "to 130",
+      "wait 60",
+      "dir r",
+      "to 658",
+      "wait 10",
+      "dir 0",
+      "jump 8",
+      "wait 62",
+      "who Sprinter",
+      "dir r",
+      "jump 8",
+      "to 1036",
+      "jump 8",
+      "wait 100"
+     ],
+     "fires": [
+      "Near"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R40-4-1: six Nibs on one spot, each with his own speed, jump and fall",
+     "nodes": [
+      "Sprinter",
+      "Runner",
+      "Feather",
+      "Jumper",
+      "Walker"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R40-4-3: a saw stands at the second pillar from the start: whoever walks up to it is gone",
+     "nodes": [
+      "Parked"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R40-4-4: a slow one comes out of the wall behind them, 71 pt/s, through the pillars, and stops at the second one",
+     "nodes": [
+      "Slow"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R40-4-5, -6: the jump at the block brings a fast saw out of the floor; it runs up to the block and is gone after a second, once",
+     "nodes": [
+      "Fast"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R40-4-7: the floor before the door opens under the first who comes",
+     "nodes": [
+      "Shaft"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R40-4-2, -8: one dies, all die; the first in the door is enough",
+     "nodes": [
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A40-4-1: 2.5 s after that jump teeth come out of the block: nobody may rest on it",
+     "nodes": [
+      "Crown"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A40-4-2: the tile before the shaft goes too, one cell earlier: two cells, and only the two fastest get over",
+     "nodes": [
+      "Near"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l040_s05",
+   "solution": [
+    "dir l",
+    "to 112",
+    "dir 0",
+    "wait 20",
+    "dir r",
+    "to 160",
+    "dir 0",
+    "wait 40",
+    "to 200",
+    "dir 0",
+    "wait 45",
+    "dir l",
+    "to 110",
+    "dir 0",
+    "grounded",
+    "wait 50",
+    "jump 2",
+    "dir r",
+    "to 160",
+    "wait 8",
+    "dir 0",
+    "wait 60",
+    "to 226",
+    "dir 0",
+    "wait 125",
+    "dir l",
+    "to 200",
+    "clear 100"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "step off on the free side",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Ledge1"
+     ]
+    },
+    {
+     "label": "down along the wall",
+     "route": [
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Saw"
+     ]
+    },
+    {
+     "label": "past the block and down",
+     "route": [
+      "dir l",
+      "to 112",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "to 160",
+      "dir 0",
+      "wait 40",
+      "to 200",
+      "dir 0",
+      "wait 45",
+      "wait 400"
+     ],
+     "fires": [
+      "Bed"
+     ]
+    },
+    {
+     "label": "after the switch down where the block was",
+     "route": [
+      "dir l",
+      "to 112",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "to 160",
+      "dir 0",
+      "wait 40",
+      "to 200",
+      "dir 0",
+      "wait 45",
+      "dir l",
+      "to 110",
+      "dir 0",
+      "grounded",
+      "wait 50",
+      "jump 2",
+      "dir r",
+      "to 160",
+      "wait 8",
+      "dir 0",
+      "dir l",
+      "to 110",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Side"
+     ]
+    },
+    {
+     "label": "after the switch onto the block",
+     "route": [
+      "dir l",
+      "to 112",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "to 160",
+      "dir 0",
+      "wait 40",
+      "to 200",
+      "dir 0",
+      "wait 45",
+      "dir l",
+      "to 110",
+      "dir 0",
+      "grounded",
+      "wait 50",
+      "jump 2",
+      "dir r",
+      "to 160",
+      "wait 8",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Spike1"
+     ]
+    },
+    {
+     "label": "down on the right side, then a rest",
+     "route": [
+      "dir l",
+      "to 112",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "to 160",
+      "dir 0",
+      "wait 40",
+      "to 200",
+      "dir 0",
+      "wait 45",
+      "dir l",
+      "to 110",
+      "dir 0",
+      "grounded",
+      "wait 50",
+      "jump 2",
+      "dir r",
+      "to 160",
+      "wait 8",
+      "dir 0",
+      "wait 60",
+      "to 226",
+      "dir 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Late"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R40-5-0: five Nibs, five equal shafts, all alike to the frame",
+     "nodes": [
+      "Nib2",
+      "Nib3",
+      "Nib4",
+      "Nib5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R40-5-1: they float down, 90 pt/s, and jump three times as high as usual",
+     "nodes": [
+      "Air"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R40-5-2: as soon as he has stepped off, the ledge with teeth changes sides",
+     "nodes": [
+      "Ledge1",
+      "Ledge2",
+      "Ledge3",
+      "Ledge4",
+      "Ledge5",
+      "LedgeTeeth1",
+      "LedgeTeeth2",
+      "LedgeTeeth3",
+      "LedgeTeeth4",
+      "LedgeTeeth5",
+      "Swap1",
+      "Swap2",
+      "Swap3",
+      "Swap4",
+      "Swap5",
+      "SwapTeeth1",
+      "SwapTeeth2",
+      "SwapTeeth3",
+      "SwapTeeth4",
+      "SwapTeeth5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R40-5-3, -7: under the start block of the door's shaft a switch grows out behind his back; his head presses it from below, and the teeth of the last shaft are gone",
+     "nodes": [
+      "Button"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R40-5-4: in one shaft only a saw looks out of the wall, once",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R40-5-5, -8: a block comes out of the wall under him; 1.5 s after the switch it slides to the middle",
+     "nodes": [
+      "Low1",
+      "Low2",
+      "Low3",
+      "Low4",
+      "Low5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R40-5-9: half a second later it has a spike",
+     "nodes": [
+      "Spike1",
+      "Spike2",
+      "Spike3",
+      "Spike4",
+      "Spike5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R40-5-6: 0.77 s after the block teeth cover the whole floor of the last shaft",
+     "nodes": [
+      "Bed"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R9",
+     "reference": "R40-5-11: only the first shaft has a door, in a pit in its floor, and it is enough",
+     "nodes": [
+      "@exit",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A40-5-1: the side the block came from is shut in the second shaft: teeth on the floor there, when it slides",
+     "nodes": [
+      "Side"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A40-5-2: 4.0 s after the switch teeth cover the floor of the third shaft: no second try",
+     "nodes": [
+      "Late"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

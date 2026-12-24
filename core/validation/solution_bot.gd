@@ -25,6 +25,7 @@ extends RefCounted
 ##                 held direction stays. A player hears the rhythm too, so a script does not count frames from the start
 ##                 tick +N (Level 030): the N-th tick since the clock got quicker (Beat.quick_with)
 ##   flag NAME     go on until that flag (Checkpoint node of a long stage, Level 030) is reached; the held direction stays
+##   who NAME      Batch 10: from here on `to`, `grounded`, `hop`, `aim`, `stay`, `dir` mean that Nib (an EchoNib node); `who 0` = the first one again
 ##   from NAME     only as the first line: start the life at that flag, as after a death there (routes of a later part)
 ##   clear [M]     wait until the stage reports cleared (max M frames, default 300)
 ##
@@ -47,6 +48,7 @@ const AIM_SLOP := 4.0
 const AIM_MAX_FRAMES := 120
 
 var _saw_pause := false   ## The last _frame() waited through a pause.
+var _who: Player      ## The Nib the commands speak of (`who`); null = the stage's first.
 var _raw := false     ## true after `press`: _dir is a button, not a movement direction.
 
 
@@ -93,7 +95,7 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 			"hop", "grounded", "clear", "tick":
 				if c.args.size() > 1 or (c.args.size() == 1 and not String(c.args[0]).is_valid_int()):
 					errors.append("'%s' takes an optional frame count" % c.op)
-			"flag", "from":
+			"flag", "from", "who":
 				if c.args.size() != 1:
 					errors.append("'%s' needs the name of a flag" % c.op)
 			"launched":
@@ -121,7 +123,8 @@ func _frame() -> void:
 
 func _apply_dir() -> void:
 	var b := _dir
-	if not _raw and stage.player and stage.player.reverse_x:
+	var p := _who if _who else stage.player
+	if not _raw and p and p.reverse_x:
 		b = -b
 	_set_buttons(b)
 
@@ -328,6 +331,11 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 			"flag":
 				var flag := stage.get_node_or_null(NodePath(String(c.args[0]))) as Checkpoint
 				ok = flag != null and await _wait_until(func() -> bool: return flag.reached, MAX_TO_FRAMES)
+			"who":
+				var echo := stage.get_node_or_null(NodePath(String(c.args[0]))) as EchoNib
+				ok = echo != null or c.args[0] == "0"
+				_who = echo.nib if echo else null
+				p = _who if _who else stage.player
 			"from":
 				var home := stage.get_node_or_null(NodePath(String(c.args[0]))) as Checkpoint
 				ok = home != null

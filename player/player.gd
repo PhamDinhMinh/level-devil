@@ -1287,6 +1287,17 @@ func die(cause: StringName) -> void:
 	died.emit(cause)
 
 
+## Batch 10: another Nib of the stage has died or is in the door: he stops where he is, also in the air, and obeys no more. No death of his own.
+func halt() -> void:
+	if state == State.DEAD:
+		return
+	_begin_sequence()
+	state = State.DEAD
+	velocity = Vector2.ZERO
+	_anim_lock = ""
+	sprite.pause()
+
+
 func show_death_flash(flash_enabled: bool) -> void:
 	sprite.visible = true
 	if flash_enabled:

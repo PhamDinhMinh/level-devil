@@ -72,6 +72,8 @@ const TRAPS := {
 		"tags": ["spring", "launch", "vertical", "harmless"]},
 	&"shells": {"script": "res://traps/shells.gd", "library": 0, "min_tier": 3,
 		"tags": ["ceiling", "drop", "chase", "timed", "bait"]},
+	&"echo_nib": {"script": "res://traps/echo_nib.gd", "library": 0, "min_tier": 3,
+		"tags": ["controls", "copies"]},
 	&"spike_runner": {"script": "res://traps/spike_runner.gd", "library": 0, "min_tier": 3,
 		"tags": ["spikes", "sequence", "chase", "timed"]},
 	# Batch 6 engine components (Phase 4.5, reference L27): a clock and the pieces that move with it.

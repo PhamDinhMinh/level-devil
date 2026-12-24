@@ -304,20 +304,32 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			continue
 		rows.append(s)
 	var p := _stage.player
+	var nib := _nib(p)
+	var shot := {"frame": frame, "why": why, "fired": fired, "terrain": terrain, "blocks": blocks,
+		"spikes": _join_rows(rows), "springs": springs, "doors": doors, "domes": domes, "tiles": tiles,
+		"embers": embers, "saws": saws, "oneways": oneways, "nib": nib}
+	if not _stage.echoes.is_empty():     # Batch 10: the other Nibs
+		shot["echoes"] = _stage.echoes.filter(func(e: EchoNib) -> bool: return not _painted_over(e.nib)).map(func(e: EchoNib) -> Dictionary: return _nib(e.nib))
+	if _stage.scrolls():                 # Batch 06: where the camera stands in a room taller than the screen
+		shot["view_top"] = snappedf(_stage.view_at(p.global_position.y).position.y, 1.0)
+	return shot
+
+
+## Behind a wall that is only painted (MovingBlock.in_front).
+func _painted_over(p: Player) -> bool:
+	return _stage.traps().any(func(t: TrapBase) -> bool:
+		return t is MovingBlock and (t as MovingBlock).in_front and (t as MovingBlock).body.visible and (t as MovingBlock).current_rect().encloses(p.feet_rect().grow(-4.0)))
+
+
+func _nib(p: Player) -> Dictionary:
 	var pose := "idle"
 	if not p.is_on_floor():
 		pose = "jump" if p.velocity.y < 0.0 else "fall"
 	elif absf(p.velocity.x) > 10.0:
 		pose = "run"
-	var nib := {"x": snappedf(p.global_position.x, 0.5), "y": snappedf(p.global_position.y, 0.5), "p": pose,
+	return {"x": snappedf(p.global_position.x, 0.5), "y": snappedf(p.global_position.y, 0.5), "p": pose,
 		"sx": snappedf(p.body_scale.x, 0.01), "sy": snappedf(p.body_scale.y, 0.01), "fl": p.facing < 0,
 		"alive": p.is_active(), "gf": p.is_flipped()}
-	var shot := {"frame": frame, "why": why, "fired": fired, "terrain": terrain, "blocks": blocks,
-		"spikes": _join_rows(rows), "springs": springs, "doors": doors, "domes": domes, "tiles": tiles,
-		"embers": embers, "saws": saws, "oneways": oneways, "nib": nib}
-	if _stage.scrolls():                 # Batch 06: where the camera stands in a room taller than the screen
-		shot["view_top"] = snappedf(_stage.view_at(p.global_position.y).position.y, 1.0)
-	return shot
 
 
 ## A piece drawn from plain rects ([Rect2, Color] around its origin): a saw entry with "art" = [x, y, w, h, colour name].
