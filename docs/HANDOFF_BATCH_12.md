@@ -6,7 +6,7 @@
 - **Regression: 815 pass, 0 fail, 1 skip** (the long session of suite 13, skipped by default). Validator: 42 levels, 202 stages, 0 errors, 0 warnings.** `build_batch01.py 1-42 --check` clean. Details: section "Evidence" of [BATCH_12.md](BATCH_12.md).
 - **On the OPPO (QA app, 2026-12-24): bot run of 042, 5 / 5 stages with 0 deaths, 58.6–59.7 fps on average.** The six save files were unchanged by the install. Pictures of 042·1 and 042·5: `~/qaplay-runs/batch12_bot_20261224/` (home Mac only).**
 - **Nobody has played it by hand.** All numbers are bot play at fixed 60 fps.
-- Branch `feat/world-02-batch-07`, **not pushed**. Push and merge to `main` only on the owner's word.
+- Branch `feat/world-02-batch-07`, pushed on 2026-12-24 on the owner's word (accepted for now, hand play to come). Merge to `main` only on the owner's word.
 
 ## What the level asks
 
@@ -52,7 +52,7 @@ R and A rules, solutions and wrong routes: [BATCH_12.md](BATCH_12.md).
 ## Still to do
 
 1. The owner's hand play (table above), together with 031·3–5, 032 and 033–041.
-2. Push and merge to `main` on the owner's word.
+2. Merge to `main` on the owner's word.
 3. Next: reference Level 43 (nothing recorded yet).
 
 Cards: Pencil board 80 (`UM09G`, level frame `FSsz7`) in `design/level-devil-030-060.pen`, and as pictures in `design/review/batch09/l042` (the folder number comes from the level number).
