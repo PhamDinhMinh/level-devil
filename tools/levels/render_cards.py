@@ -333,7 +333,8 @@ def oneways(items):
 
 def doors(items):
     return [image(SPRITES["door_open" if d.get("open") else "door"], d["x"] - 15, d["y"] - 48, 30, 48,
-                  ' transform="matrix(1 0 0 -1 0 %.1f)"' % (2 * d["y"] - 48) if d.get("hangs") else "")
+                  ' transform="matrix(1 0 0 -1 0 %.1f)"' % (2 * d["y"] - 48) if d.get("hangs") else
+                  ' transform="rotate(%.1f %.1f %.1f)"' % (d["tn"], d["x"], d["y"]) if d.get("tn") else "")
             for d in items]
 
 
@@ -375,6 +376,8 @@ def nib(n):
     fy = -1 if n.get("gf") else 1
     # feet point (6, 14) of the 12 × 16 cell at Nib's position; flipped gravity hangs him from the ceiling
     tf = "translate(%.1f %.1f) scale(%.2f %.2f) translate(-6 -14)" % (n["x"], n["y"], sx * fx, sy * fy)
+    if n.get("tn"):                    # Batch 14: turned round the middle of his body
+        tf = "rotate(%.1f %.1f %.1f) " % (n["tn"], n["x"], n["y"] - 18) + tf
     return ['<g transform="%s"><svg x="0" y="0" width="12" height="16" viewBox="%d 0 12 16">%s</svg></g>'
             % (tf, frame * 12, image(SHEET, 0, 0, 156, 16))]
 

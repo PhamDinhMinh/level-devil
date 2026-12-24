@@ -1,0 +1,75 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/pong_paddle.gd" id="5"]
+[ext_resource type="Script" path="res://traps/pong_saw.gd" id="6"]
+[ext_resource type="Script" path="res://traps/pong_door.gd" id="7"]
+[ext_resource type="Script" path="res://traps/pong_ride.gd" id="8"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l044_s01"
+spawn_point = Vector2(648, 342)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 0, 1200, 72), Rect2(48, 576, 1200, 144)])
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1104, 348)
+script = ExtResource("3")
+enabled = false
+enter_airborne = true
+
+[node name="TeethL" type="Node2D" parent="."]
+position = Vector2(48, 72)
+script = ExtResource("4")
+count = 21
+direction = 3
+
+[node name="TeethR" type="Node2D" parent="."]
+position = Vector2(1236, 72)
+script = ExtResource("4")
+count = 21
+direction = 2
+
+[node name="PaddleL" type="Node2D" parent="."]
+script = ExtResource("5")
+side = -1
+middle_x = 144
+trap_id = &"l044_s01_paddlel"
+
+[node name="PaddleR" type="Node2D" parent="."]
+script = ExtResource("5")
+side = 1
+middle_x = 1152
+trap_id = &"l044_s01_paddler"
+
+[node name="MidSaw" type="Node2D" parent="."]
+script = ExtResource("6")
+line_x = 648
+radius = 28
+trap_id = &"l044_s01_midsaw"
+
+[node name="LyingDoor" type="Node2D" parent="."]
+script = ExtResource("7")
+exit_path = NodePath("../Exit")
+trap_id = &"l044_s01_lyingdoor"
+
+[node name="Ball" type="Node2D" parent="."]
+script = ExtResource("8")
+paddle_l = NodePath("../PaddleL")
+paddle_r = NodePath("../PaddleR")
+saw = NodePath("../MidSaw")
+door = NodePath("../LyingDoor")
+field = Rect2(48, 72, 1200, 504)
+speeds = [220, 240, 260, 280, 300, 320]
+trap_id = &"l044_s01_ball"

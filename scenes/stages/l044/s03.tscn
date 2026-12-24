@@ -1,0 +1,124 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/ship_ride.gd" id="3"]
+[ext_resource type="Script" path="res://traps/cog_field.gd" id="4"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l044_s03"
+spawn_point = Vector2(648, 362)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 584
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 1296, 104), Rect2(0, 584, 1296, 136), Rect2(0, 104, 240, 480), Rect2(1056, 104, 240, 480)])
+
+[node name="Ship" type="Node2D" parent="."]
+script = ExtResource("3")
+field = Rect2(240, 104, 816, 480)
+trap_id = &"l044_s03_ship"
+
+[node name="Field" type="Node2D" parent="."]
+script = ExtResource("4")
+ship = NodePath("../Ship")
+door = NodePath("../Exit")
+field = Rect2(240, 104, 816, 480)
+cogs = Array[Dictionary]([{
+"at": Vector2(960, 170),
+"vel": Vector2(45, -47),
+"r": 18
+}, {
+"at": Vector2(330, 180),
+"vel": Vector2(0, -22),
+"r": 18
+}, {
+"at": Vector2(960, 520),
+"vel": Vector2(-62, -44),
+"r": 18
+}, {
+"at": Vector2(330, 520),
+"vel": Vector2(-20, 40),
+"r": 18
+}])
+ears = 1
+hunt_speed = 70
+silence = 3
+big = 0
+big_r = 50
+grow_after = 3
+grow_time = 1
+big_speed = 48
+big_turn = 60
+pieces = 2
+piece_speed = 85
+spread = 90
+door_out = 180
+door_speed = 62
+door_fear = 190
+door_hops = 1
+hop_near = 80
+trap_id = &"l044_s03_field"
+
+[node name="TeethLeft" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(240, 104)
+count = 20
+up_time = -1
+visual_hazard = true
+fire_with = NodePath("../Field")
+chain_delay = 0
+fire_signal = &"shut_sides"
+fire_count = 1
+wall_dir = 1
+trap_id = &"l044_s03_teethleft"
+
+[node name="TeethRight" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(1044, 104)
+count = 20
+up_time = -1
+visual_hazard = true
+fire_with = NodePath("../Field")
+chain_delay = 0
+fire_signal = &"shut_sides"
+fire_count = 1
+wall_dir = -1
+trap_id = &"l044_s03_teethright"
+
+[node name="TeethTop" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(240, 104)
+count = 34
+up_time = -1
+visual_hazard = true
+fire_with = NodePath("../Field")
+chain_delay = 0
+fire_signal = &"shut_ends"
+fire_count = 1
+ceiling = true
+trap_id = &"l044_s03_teethtop"
+
+[node name="TeethBottom" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(240, 572)
+count = 34
+up_time = -1
+visual_hazard = true
+fire_with = NodePath("../Field")
+chain_delay = 0
+fire_signal = &"shut_ends"
+fire_count = 1
+trap_id = &"l044_s03_teethbottom"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(960, 194)
+script = ExtResource("6")
+enter_airborne = true

@@ -380,7 +380,7 @@ def load_spec(level):
 #            id R1.. (RETAINED, or "CHANGED (approved <date>)") / A1.. (ADDED); node names must exist in
 #            the stage; "@terrain", "@exit" or "@stage.<prop>" name a non-node piece; every trap node of
 #            the stage must be listed by some row
-#   "wrong": [(label, [bot lines], [traps that must fire]), ...]  each route must die (suite 19)
+#   "wrong": [(label, [bot lines], [traps that must fire]), ...]  each route must die (suite 19); a 4th value "falls" (Batch 16): it does not die, it ends lower than it got, not cleared
 #   "why":   "why ours is harder" (one or two sentences)
 #   "decisions": ["owner decision or finding → change", ...]
 #   "views": {...}   Pencil card overrides (tools/levels/pencil_export.py)
@@ -395,7 +395,8 @@ SPECIAL = ("@terrain", "@exit", "@stage.", "@spawn")
 def _syntax(lines):
     """The SolutionBot grammar (core/validation/solution_bot.gd check_syntax)."""
     bad = []
-    nargs = {"to": 1, "dir": 1, "press": 1, "wait": 1, "jump": 1, "aim": 1, "stay": 2, "alt": 1, "fly": 2, "hover": 3, "flag": 1, "from": 1, "who": 1, "see": 3}
+    nargs = {"to": 1, "dir": 1, "press": 1, "wait": 1, "jump": 1, "aim": 1, "stay": 2, "alt": 1, "fly": 2, "hover": 3, "flag": 1, "from": 1, "who": 1, "see": 3, "close": 2, "down": 1, "up": 1,
+             "glide": 1, "rim": 1, "hang": 3, "turn": 1, "led": 1}
     opt = {"hop", "grounded", "clear", "tick"}
     for raw in lines:
         line = raw.split("#")[0].strip()
@@ -408,13 +409,22 @@ def _syntax(lines):
             elif op == "see":            # Batch 12: see NAME X r|l (a Walker passes X)
                 if a[2] not in ("r", "l") or not a[1].replace(".", "", 1).lstrip("-").isdigit():
                     bad.append(raw)
+            elif op == "close":          # Batch 15: close NAME D (a SkipPiece is that near)
+                if not a[1].replace(".", "", 1).lstrip("-").isdigit():
+                    bad.append(raw)
             elif op not in ("dir", "press", "flag", "from", "who"):
                 try:
                     [float(q) for q in a]
                 except ValueError:
                     bad.append(raw)
-        elif op in opt or op == "launched":
-            if len(a) > (0 if op == "launched" else 1):
+        elif op == "meet":               # Batch 14: meet OFF [X] (044·1)
+            if len(a) not in (1, 2) or not all(q.replace(".", "", 1).lstrip("-").isdigit() for q in a):
+                bad.append(raw)
+        elif op == "ship":                   # Batch 14: ship X Y [slop [speed]] (ShipRide)
+            if not 2 <= len(a) <= 4 or not all(q.lstrip("-").replace(".", "", 1).isdigit() for q in a):
+                bad.append(raw)
+        elif op in opt or op in ("launched", "traded"):
+            if len(a) > (0 if op in ("launched", "traded") else 1):
                 bad.append(raw)
         else:
             bad.append(raw)
@@ -472,12 +482,12 @@ def check_meta(level, spec):
         if level >= MAP_FROM and not st.get("wrong"):
             errs.append("%s: no \"wrong\" route (every stage from Level %03d keeps its skip checks)" % (sid, MAP_FROM))
         for w in st.get("wrong", []):
-            if len(w) not in (2, 3) or not w[1]:
-                errs.append("%s wrong %r: want (label, [bot lines], [fired traps])" % (sid, w))
+            if len(w) not in (2, 3, 4) or not w[1] or (len(w) == 4 and w[3] != "falls"):
+                errs.append("%s wrong %r: want (label, [bot lines], [fired traps]) and, for a fall, \"falls\"" % (sid, w))
                 continue
             for b in _syntax(w[1]):
                 errs.append("%s wrong %r: bad line %r" % (sid, w[0], b))
-            for n in (w[2] if len(w) == 3 else []):
+            for n in (w[2] if len(w) > 2 else []):
                 if n not in traps:
                     errs.append("%s wrong %r: fired trap %r not a trap node" % (sid, w[0], n))
     return errs
@@ -492,7 +502,7 @@ def build_qa(level, spec):
             "id": "l%03d_s%02d" % (level, i),
             "solution": list(sd["solution"]),
             "naive_dies": bool(sd["naive_dies"]),
-            "wrong": [{"label": w[0], "route": list(w[1]), "fires": list(w[2]) if len(w) > 2 else []}
+            "wrong": [{"label": w[0], "route": list(w[1]), "fires": list(w[2]) if len(w) > 2 else [], **({"ends": w[3]} if len(w) > 3 else {})}
                       for w in st.get("wrong", [])],
             "map": [{"id": m[0], "reference": m[1], "nodes": list(m[2]), "status": m[3]}
                     for m in st.get("map", [])],

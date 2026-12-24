@@ -1,0 +1,1747 @@
+{
+ "level": 43,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l043_s01",
+   "solution": [
+    "glide 470",
+    "down -579",
+    "to 396",
+    "glide 640",
+    "down -379",
+    "glide 1170",
+    "down -109",
+    "glide 660",
+    "grounded 300",
+    "glide 312",
+    "down 336",
+    "to 1050",
+    "glide 846",
+    "launched",
+    "dir r",
+    "wait 7",
+    "dir 0",
+    "wait 40",
+    "glide 1222",
+    "clear 600"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "run right",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "TreadR3"
+     ]
+    },
+    {
+     "label": "the way of the reference: to the new gap and down",
+     "route": [
+      "glide 470",
+      "down -714",
+      "glide 264",
+      "wait 300"
+     ],
+     "fires": [
+      "Left"
+     ]
+    },
+    {
+     "label": "call it back too early",
+     "route": [
+      "glide 470",
+      "down -664",
+      "to 396",
+      "glide 640",
+      "wait 300"
+     ],
+     "fires": [
+      "Lid"
+     ]
+    },
+    {
+     "label": "straight on down",
+     "route": [
+      "glide 470",
+      "down -579",
+      "to 396",
+      "glide 640",
+      "wait 400"
+     ],
+     "fires": [
+      "SpringA",
+      "Under"
+     ]
+    },
+    {
+     "label": "rest on the ledge",
+     "route": [
+      "glide 470",
+      "down -579",
+      "to 396",
+      "glide 640",
+      "down -379",
+      "glide 1170",
+      "down -109",
+      "glide 660",
+      "grounded 300",
+      "wait 200"
+     ],
+     "fires": [
+      "OnlyOnce"
+     ]
+    },
+    {
+     "label": "straight to the door",
+     "route": [
+      "glide 470",
+      "down -579",
+      "to 396",
+      "glide 640",
+      "down -379",
+      "glide 1170",
+      "down -109",
+      "glide 660",
+      "grounded 300",
+      "glide 312",
+      "down 336",
+      "glide 1222",
+      "wait 400"
+     ],
+     "fires": [
+      "Exit"
+     ]
+    },
+    {
+     "label": "hold right from the spring",
+     "route": [
+      "glide 470",
+      "down -579",
+      "to 396",
+      "glide 640",
+      "down -379",
+      "glide 1170",
+      "down -109",
+      "glide 660",
+      "grounded 300",
+      "glide 312",
+      "down 336",
+      "to 1050",
+      "glide 846",
+      "launched",
+      "dir r",
+      "wait 300"
+     ],
+     "fires": [
+      "ThreeR"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R43-1-1: a jump is 240 high; from the start block it ends at the top of the room (the reference: out of the picture, dead)",
+     "nodes": [
+      "Top",
+      "Light"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R43-1-2: below the neck the floor slides and the gap stands at the other end",
+     "nodes": [
+      "Left",
+      "LeftTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R43-1-3, -4: the floor is whole again above him, and 1.07 s later its underside has teeth",
+     "nodes": [
+      "Lid",
+      "LidTeeth",
+      "Under",
+      "UnderLid"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R43-1-5, -7: a spring under the gap throws him into those teeth, and then slides to the end where he goes down",
+     "nodes": [
+      "SpringA"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R43-1-6: a second one comes towards him over slab 3; the teeth of slab 2 hang over it",
+     "nodes": [
+      "SpringB",
+      "TwoL",
+      "TwoR",
+      "Fringe"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "the shaft on the other side is a dead end",
+     "nodes": [
+      "Claws"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R43-1-9: the spring on the small block brings teeth out of the underside of slab 3, all but one place",
+     "nodes": [
+      "Block",
+      "SpringC1",
+      "SpringC2",
+      "ThreeL",
+      "ThreeR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A43-1-1: the new gap wanders back as soon as he comes for it (Left, hold 0), and shuts for good 1.3 s later: he has to call it, not too early and not too late",
+     "nodes": [
+      "@stage.solution"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "A43-1-4: whatever he can stand on holds one landing: a step of the stairs has teeth after 0.5 s, slab 2 1.2 s after its ceiling, slab 3 after 2.8 s",
+     "nodes": [
+      "TreadL1",
+      "TreadL2",
+      "TreadL3",
+      "TreadL4",
+      "TreadL5",
+      "TreadL6",
+      "TreadR1",
+      "TreadR2",
+      "TreadR3",
+      "TreadR4",
+      "TreadR5",
+      "TreadR6",
+      "TwoTeeth",
+      "TwoTeethL"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A43-1-2: slab 3 has no way down; the switch on the ledge opens one for 2.5 s, the ledge is good for one landing, and then all of slab 3 has teeth",
+     "nodes": [
+      "Switch",
+      "OnlyOnce",
+      "Hatch",
+      "ThreeTeeth",
+      "ThreeTeethL",
+      "HatchTeeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "A43-1-3: the door and its shelf leave when he comes, and stand 264 higher: only the spring that killed him in the reference brings him there, and its block holds once",
+     "nodes": [
+      "Exit",
+      "Shelf",
+      "Shelf2"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l043_s02",
+   "solution": [
+    "wait 30",
+    "glide 116",
+    "down -738",
+    "glide 236",
+    "down -489",
+    "glide 363",
+    "down -243",
+    "glide 543",
+    "down -134",
+    "glide 1076",
+    "down 87",
+    "glide 1016",
+    "down 130",
+    "glide 940",
+    "up -1000",
+    "down -752",
+    "glide 1008",
+    "down -715",
+    "glide 1090",
+    "down -642",
+    "glide 753",
+    "down -536",
+    "glide 693",
+    "down -485",
+    "glide 753",
+    "down -433",
+    "glide 880",
+    "down -321",
+    "glide 956",
+    "down -262",
+    "glide 1030",
+    "down -208",
+    "glide 1106",
+    "down 9",
+    "glide 1030",
+    "down 41",
+    "glide 956",
+    "down 88",
+    "glide 896",
+    "down 132",
+    "glide 820",
+    "down 264",
+    "glide 588",
+    "down 350",
+    "glide 528",
+    "clear 900"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "the reference's way: pick a gap, hang still, trust the row",
+     "route": [
+      "wait 30",
+      "glide 1046",
+      "down -524",
+      "glide 828",
+      "wait 200"
+     ],
+     "fires": [
+      "Turn2"
+     ]
+    },
+    {
+     "label": "through the wide gap",
+     "route": [
+      "wait 30",
+      "glide 558",
+      "down -747",
+      "glide 693",
+      "down -487",
+      "glide 836",
+      "down 7",
+      "wait 200"
+     ],
+     "fires": [
+      "Fill3"
+     ]
+    },
+    {
+     "label": "close beside a saw of the fourth row",
+     "route": [
+      "wait 30",
+      "glide 116",
+      "down -738",
+      "glide 236",
+      "down -489",
+      "glide 363",
+      "down -243",
+      "glide 543",
+      "down -134",
+      "glide 360",
+      "wait 300"
+     ],
+     "fires": [
+      "Grow4"
+     ]
+    },
+    {
+     "label": "under the first row while it stands",
+     "route": [
+      "wait 30",
+      "glide 116",
+      "down -738",
+      "glide 236",
+      "down -489",
+      "glide 363",
+      "down -243",
+      "glide 543",
+      "down -134",
+      "glide 1076",
+      "down 87",
+      "glide 1016",
+      "down 130",
+      "glide 940",
+      "up -1000",
+      "down -606",
+      "wait 200"
+     ],
+     "fires": [
+      "Go1"
+     ]
+    },
+    {
+     "label": "along with the second row as before",
+     "route": [
+      "wait 30",
+      "glide 116",
+      "down -738",
+      "glide 236",
+      "down -489",
+      "glide 363",
+      "down -243",
+      "glide 543",
+      "down -134",
+      "glide 1076",
+      "down 87",
+      "glide 1016",
+      "down 130",
+      "glide 940",
+      "up -1000",
+      "down -752",
+      "glide 1008",
+      "down -715",
+      "glide 1083",
+      "down -583",
+      "glide 948",
+      "down -517",
+      "glide 888",
+      "down -474",
+      "glide 828",
+      "wait 200"
+     ],
+     "fires": [
+      "Turn2b"
+     ]
+    },
+    {
+     "label": "wait for the third row where it was",
+     "route": [
+      "wait 30",
+      "glide 558",
+      "down -747",
+      "glide 693",
+      "down -487",
+      "glide 836",
+      "down -391",
+      "glide 273",
+      "down -166",
+      "glide 393",
+      "down 86",
+      "glide 333",
+      "down 128",
+      "glide 266",
+      "up -1000",
+      "down -749",
+      "glide 333",
+      "down -709",
+      "glide 416",
+      "down -588",
+      "glide 318",
+      "down -549",
+      "glide 243",
+      "down -481",
+      "glide 303",
+      "down -426",
+      "glide 798",
+      "wait 200"
+     ],
+     "fires": [
+      "Rise3"
+     ]
+    },
+    {
+     "label": "through the last row and take a rest",
+     "route": [
+      "wait 30",
+      "glide 138",
+      "down -710",
+      "glide 978",
+      "down -139",
+      "glide 1060",
+      "down 107",
+      "glide 963",
+      "up -1000",
+      "down -733",
+      "glide 1090",
+      "down -631",
+      "glide 708",
+      "down -463",
+      "glide 828",
+      "down -344",
+      "glide 948",
+      "down -256",
+      "glide 1068",
+      "down 33",
+      "glide 956",
+      "down 98",
+      "glide 880",
+      "down 437",
+      "wait 200"
+     ],
+     "fires": [
+      "Chase4"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R43-2-1, -2: rows of saws that slide, every second one the other way; he sinks through them from a small block at the top",
+     "nodes": [
+      "Row1",
+      "Row2",
+      "Row3",
+      "Row4",
+      "Light",
+      "Start",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R43-2-3: the door runs off to the other wall as he comes down to it, too fast to be caught",
+     "nodes": [
+      "DoorLine",
+      "Exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R43-2-4: in that moment all saws grow to twice their size",
+     "nodes": [
+      "DoorLine",
+      "Row1",
+      "Row2",
+      "Row3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R43-2-5: the room is a loop: out at the bottom, in at the top, the same life",
+     "nodes": [
+      "Loop"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A43-2-1: the second row turns round half a second before he is in it",
+     "nodes": [
+      "Turn2",
+      "Row2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A43-2-2: two wide gaps in the third row, and a saw grows in each of them as he comes near",
+     "nodes": [
+      "Fill3",
+      "Row3"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "A43-2-3: the fourth row does not wait for the door: it grows while he is between its saws",
+     "nodes": [
+      "Grow4",
+      "Row4"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "A43-2-4: second lap: the first row stops for him and goes on, quicker, when he is in it",
+     "nodes": [
+      "Stop1",
+      "Go1",
+      "Row1"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A5",
+     "reference": "A43-2-5: second lap: the second row keeps its direction this time until he is half through, and turns then",
+     "nodes": [
+      "Turn2b",
+      "Row2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A6",
+     "reference": "A43-2-6: second lap: the third row comes up to meet him and sinks along with him for a while",
+     "nodes": [
+      "Rise3",
+      "Row3"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A7",
+     "reference": "A43-2-7: second lap: the fourth row, already passed, comes down after him and overtakes him",
+     "nodes": [
+      "Chase4",
+      "Row4"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A8",
+     "reference": "A43-2-8: the door does not wait at the wall: it is one of a fifth row, saws on both sides, and turns round just before he is down",
+     "nodes": [
+      "Turn5",
+      "Row5"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l043_s03",
+   "solution": [
+    "glide 800",
+    "down 144",
+    "wait 12",
+    "dir r",
+    "wait 140",
+    "launched",
+    "up 8",
+    "glide 900",
+    "down 72",
+    "dir l",
+    "wait 260",
+    "dir 0",
+    "wait 180",
+    "glide 560",
+    "down 320",
+    "glide 300",
+    "down 472",
+    "dir r",
+    "clear 400"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "straight back over the column, as in the reference",
+     "route": [
+      "glide 800",
+      "down 144",
+      "wait 12",
+      "dir r",
+      "wait 140",
+      "launched",
+      "up 8",
+      "dir l",
+      "wait 400"
+     ],
+     "fires": [
+      "Spring",
+      "Back"
+     ]
+    },
+    {
+     "label": "stay in the middle when the column comes",
+     "route": [
+      "glide 800",
+      "down 144",
+      "wait 300"
+     ],
+     "fires": [
+      "Disc4"
+     ]
+    },
+    {
+     "label": "wait until the column moves by itself",
+     "route": [
+      "glide 800",
+      "down 144",
+      "wait 12",
+      "dir r",
+      "wait 140",
+      "launched",
+      "up 8",
+      "glide 900",
+      "wait 170",
+      "dir l",
+      "wait 400"
+     ],
+     "fires": [
+      "Back"
+     ]
+    },
+    {
+     "label": "off to the new door at once",
+     "route": [
+      "glide 800",
+      "down 144",
+      "wait 12",
+      "dir r",
+      "wait 140",
+      "launched",
+      "up 8",
+      "glide 900",
+      "down 72",
+      "dir l",
+      "wait 260",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 400"
+     ],
+     "fires": [
+      "Exit",
+      "Wake"
+     ]
+    },
+    {
+     "label": "hug the left wall",
+     "route": [
+      "glide 800",
+      "down 144",
+      "wait 12",
+      "dir r",
+      "wait 140",
+      "launched",
+      "up 8",
+      "glide 900",
+      "down 72",
+      "dir l",
+      "wait 260",
+      "dir 0",
+      "wait 500"
+     ],
+     "fires": [
+      "Exit",
+      "Wake"
+     ]
+    },
+    {
+     "label": "wait for the two at the far wall",
+     "route": [
+      "glide 800",
+      "down 144",
+      "wait 12",
+      "dir r",
+      "wait 140",
+      "launched",
+      "up 8",
+      "glide 900",
+      "down 72",
+      "dir l",
+      "wait 260",
+      "dir 0",
+      "wait 170",
+      "dir r",
+      "wait 500"
+     ],
+     "fires": [
+      "Twin"
+     ]
+    },
+    {
+     "label": "rest in the middle, where two shots went past",
+     "route": [
+      "glide 800",
+      "down 144",
+      "wait 12",
+      "dir r",
+      "wait 140",
+      "launched",
+      "up 8",
+      "glide 900",
+      "down 72",
+      "dir l",
+      "wait 260",
+      "dir 0",
+      "wait 180",
+      "glide 560",
+      "wait 500"
+     ],
+     "fires": [
+      "Twin"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R43-3-0: he hardly weighs anything: he sinks slowly and steers in the air; the ledge he starts from is gone once the column comes",
+     "nodes": [
+      "Light",
+      "Start",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R43-3-1, -2: at a certain height a column of discs comes out of the far wall, quicker than he is, and stops just in front of the near wall",
+     "nodes": [
+      "Disc1",
+      "Disc2",
+      "Disc3",
+      "Disc4",
+      "Disc5"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R43-3-3, -4, -5: a ledge with a spring comes out of the wall under him, throws him over the column and goes back",
+     "nodes": [
+      "Ledge",
+      "PadUp",
+      "Spring",
+      "PadDown"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R43-3-6: the column follows him at his own speed as soon as he goes for the door, or after four seconds",
+     "nodes": [
+      "Back"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A43-3-1: another disc stays behind than the reference's: the hole is one lower, and he has to sink in front of the line until he is as low as it. Straight back is too high, waiting for the column too low",
+     "nodes": [
+      "Back",
+      "Disc4"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A43-3-2: the first door throws him out and goes: it stands again low at the other side, its block with it",
+     "nodes": [
+      "Exit",
+      "Step1",
+      "Step2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "A43-3-3: the disc that stayed behind becomes a hunter: at a wall it looks for his height, then it shoots straight across. In the time it takes he sinks out of its way, if he is far enough from it",
+     "nodes": [
+      "Wake",
+      "Disc4"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "A43-3-4: from its second shot on there are two, one below the other: near them he is still too high, far from them already too low. The third shot is nearly three times as quick: now only far away is right",
+     "nodes": [
+      "Twin"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l043_s04",
+   "solution": [
+    "to 617",
+    "dir 0",
+    "down -4000",
+    "dir l",
+    "down -3450",
+    "dir r",
+    "down -2420",
+    "dir l",
+    "down -1110",
+    "dir r",
+    "wait 12",
+    "dir 0",
+    "wait 20",
+    "dir r",
+    "wait 6",
+    "dir 0",
+    "wait 20",
+    "dir r",
+    "wait 6",
+    "dir 0",
+    "wait 20",
+    "dir r",
+    "wait 6",
+    "dir 0",
+    "wait 20",
+    "dir r",
+    "wait 6",
+    "dir 0",
+    "wait 20",
+    "dir r",
+    "wait 6",
+    "dir 0",
+    "wait 20",
+    "dir r",
+    "wait 6",
+    "dir 0",
+    "wait 20",
+    "dir r",
+    "wait 6",
+    "dir 0",
+    "grounded 300",
+    "down 372",
+    "dir l",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "the first direction, held",
+     "route": [
+      "dir l",
+      "clear 900"
+     ],
+     "fires": []
+    },
+    {
+     "label": "lean on the bare side",
+     "route": [
+      "to 617",
+      "dir 0",
+      "down -4000",
+      "dir l",
+      "down -3500",
+      "dir r",
+      "clear 900"
+     ],
+     "fires": [
+      "Bite1"
+     ]
+    },
+    {
+     "label": "the shaft beside the island, the way of the reference",
+     "route": [
+      "to 617",
+      "dir 0",
+      "down -4000",
+      "dir l",
+      "down -3450",
+      "dir r",
+      "down -2420",
+      "dir l",
+      "down -1700",
+      "glide 300",
+      "clear 900"
+     ],
+     "fires": [
+      "Lid"
+     ]
+    },
+    {
+     "label": "hold on through the fourth leg",
+     "route": [
+      "to 617",
+      "dir 0",
+      "down -4000",
+      "dir l",
+      "down -3450",
+      "dir r",
+      "down -2420",
+      "dir l",
+      "down -1110",
+      "dir r",
+      "clear 900"
+     ],
+     "fires": [
+      "Squeeze1"
+     ]
+    },
+    {
+     "label": "straight down onto the floor",
+     "route": [
+      "to 617",
+      "dir 0",
+      "down -4000",
+      "dir l",
+      "down -3450",
+      "dir r",
+      "down -2420",
+      "dir l",
+      "down -1110",
+      "dir r",
+      "wait 12",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "down -200",
+      "glide 560",
+      "clear 900"
+     ],
+     "fires": [
+      "Welcome"
+     ]
+    },
+    {
+     "label": "the last door, the real one in the reference",
+     "route": [
+      "to 617",
+      "dir 0",
+      "down -4000",
+      "dir l",
+      "down -3450",
+      "dir r",
+      "down -2420",
+      "dir l",
+      "down -1110",
+      "dir r",
+      "wait 12",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "grounded 300",
+      "dir r",
+      "clear 900"
+     ],
+     "fires": [
+      "SlabL"
+     ]
+    },
+    {
+     "label": "the place where the first door stood",
+     "route": [
+      "to 617",
+      "dir 0",
+      "down -4000",
+      "dir l",
+      "down -3450",
+      "dir r",
+      "down -2420",
+      "dir l",
+      "down -1110",
+      "dir r",
+      "wait 12",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "grounded 300",
+      "down 250",
+      "glide 504",
+      "clear 900"
+     ],
+     "fires": [
+      "SlabL"
+     ]
+    },
+    {
+     "label": "the right door, as it was before its last step",
+     "route": [
+      "to 617",
+      "dir 0",
+      "down -4000",
+      "dir l",
+      "down -3450",
+      "dir r",
+      "down -2420",
+      "dir l",
+      "down -1110",
+      "dir r",
+      "wait 12",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "wait 20",
+      "dir r",
+      "wait 6",
+      "dir 0",
+      "grounded 300",
+      "down 250",
+      "glide 550",
+      "clear 900"
+     ],
+     "fires": [
+      "Exit"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R43-4-1 and the measured fall: he falls at 429, steers at 450 and glides on for a quarter of a second; the corridor falls as fast as he does",
+     "nodes": [
+      "Light",
+      "@terrain",
+      "@spawn"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R43-4-2: every step that looks up carries teeth",
+     "nodes": [
+      "StepL04",
+      "StepR04",
+      "StepL05",
+      "StepR05",
+      "StepL06",
+      "StepR06",
+      "StepL07",
+      "StepR07",
+      "StepL08",
+      "StepR08",
+      "StepL09",
+      "StepR09",
+      "StepL10",
+      "StepR10",
+      "StepL11",
+      "StepR11",
+      "StepL12",
+      "StepR12",
+      "StepR13",
+      "StepR14",
+      "StepR15",
+      "StepR16",
+      "StepR17",
+      "StepR18",
+      "StepR19",
+      "StepR20",
+      "StepR21",
+      "StepL25",
+      "StepL26",
+      "StepL27",
+      "StepL28",
+      "StepL29",
+      "StepL30",
+      "StepL31",
+      "StepL32",
+      "StepL33",
+      "StepL34",
+      "StepL35",
+      "StepL36",
+      "StepL37",
+      "StepL38",
+      "StepL39",
+      "StepL40",
+      "StepL41",
+      "StepL42",
+      "StepL43",
+      "StepL44",
+      "StepR48",
+      "StepR49",
+      "StepR50",
+      "StepR51",
+      "StepR52",
+      "StepR53",
+      "StepR54",
+      "StepR55",
+      "StepR56",
+      "StepR57",
+      "StepR58",
+      "StepR59",
+      "StepR60",
+      "StepR61",
+      "StepR62",
+      "StepR63",
+      "StepR64",
+      "StepR65",
+      "StepL74",
+      "StepR74",
+      "StepL76",
+      "StepL78",
+      "StepL80",
+      "StepL82",
+      "StepL84",
+      "StepL86",
+      "StepL88",
+      "StepL90"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R43-4-3: the island at the end of the third leg, a shaft on one side of it, a pocket with a toothed floor on the other",
+     "nodes": [
+      "Island",
+      "Pocket",
+      "PocketTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R43-4-4, -5, -7: one door stands there from the beginning, six more grow beside it; one is real, and it takes him in the air",
+     "nodes": [
+      "Exit",
+      "Door1",
+      "Door2",
+      "Door3",
+      "Door4",
+      "Door5",
+      "Door6"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R43-4-6: the others are air, and so is the ground under the row",
+     "nodes": [
+      "Ground"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A43-4-1: the bare side of the corridor, the one to lean on, grows teeth on eight steps of the second leg",
+     "nodes": [
+      "Bite1",
+      "Bite2",
+      "Bite3",
+      "Bite4",
+      "Bite5",
+      "Bite6",
+      "Bite7",
+      "Bite8"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A43-4-2: at the island the two ways change parts in front of him: a toothed lid shuts the shaft, the floor of the pocket slides away",
+     "nodes": [
+      "Lid",
+      "LidTeeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "A43-4-3: the fourth leg falls twice as steep as the others, and while he is in it, it comes one cell nearer with teeth: neither side is left to lean on",
+     "nodes": [
+      "Squeeze1",
+      "SqueezeTeeth1",
+      "Squeeze2",
+      "SqueezeTeeth2",
+      "Squeeze3",
+      "SqueezeTeeth3",
+      "Squeeze4",
+      "SqueezeTeeth4",
+      "Squeeze5",
+      "SqueezeTeeth5",
+      "Squeeze6",
+      "SqueezeTeeth6",
+      "Squeeze7",
+      "SqueezeTeeth7"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "A43-4-4: a floor at last, and the half he comes down on grows teeth",
+     "nodes": [
+      "Welcome"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A5",
+     "reference": "A43-4-5: the seven doors change places five times under his feet; then the floor opens and he has to know where the first one is",
+     "nodes": [
+      "SlabL",
+      "SlabR"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A6",
+     "reference": "A43-4-6: when he is nearly there the right door changes places once more, with its neighbour",
+     "nodes": [
+      "Exit",
+      "Door6"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l043_s05",
+   "solution": [
+    "glide 1194",
+    "up 70",
+    "glide 1062",
+    "up -290",
+    "glide 588",
+    "up -915",
+    "glide 120",
+    "up -1300",
+    "glide 270",
+    "up -1530",
+    "glide 432",
+    "up -1790",
+    "glide 900",
+    "down -1700",
+    "glide 1100",
+    "down -1215",
+    "glide 624",
+    "down -300",
+    "glide 700",
+    "down -10",
+    "glide 680",
+    "down 400",
+    "glide 1032",
+    "up 200",
+    "wait 30",
+    "glide 760",
+    "down 565",
+    "glide 648",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "let go of the block and wait",
+     "route": [
+      "jump 4",
+      "wait 400"
+     ],
+     "fires": [
+      "LidL"
+     ]
+    },
+    {
+     "label": "hug the wall beside the comb",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "BarbsR"
+     ]
+    },
+    {
+     "label": "keep to the open middle",
+     "route": [
+      "glide 1194",
+      "up 70",
+      "glide 648",
+      "wait 400"
+     ],
+     "fires": [
+      "ShelfL"
+     ]
+    },
+    {
+     "label": "the way that clears the reference: round the disc and in at the door",
+     "route": [
+      "glide 1194",
+      "up 70",
+      "glide 1062",
+      "up -290",
+      "glide 588",
+      "up -915",
+      "glide 120",
+      "up -1300",
+      "glide 270",
+      "up -1530",
+      "glide 432",
+      "up -1790",
+      "glide 800",
+      "up -2060",
+      "glide 648",
+      "wait 400"
+     ],
+     "fires": [
+      "Disc",
+      "Over"
+     ]
+    },
+    {
+     "label": "back through the hole he came by",
+     "route": [
+      "glide 1194",
+      "up 70",
+      "glide 1062",
+      "up -290",
+      "glide 588",
+      "up -915",
+      "glide 120",
+      "up -1300",
+      "glide 270",
+      "up -1530",
+      "glide 432",
+      "up -1790",
+      "wait 60",
+      "down -1900",
+      "wait 200"
+     ],
+     "fires": [
+      "SwapBack"
+     ]
+    },
+    {
+     "label": "straight down the middle",
+     "route": [
+      "glide 1194",
+      "up 70",
+      "glide 1062",
+      "up -290",
+      "glide 588",
+      "up -915",
+      "glide 120",
+      "up -1300",
+      "glide 270",
+      "up -1530",
+      "glide 432",
+      "up -1790",
+      "glide 900",
+      "down -1700",
+      "glide 1100",
+      "down -1215",
+      "glide 624",
+      "wait 400"
+     ],
+     "fires": [
+      "Disc2"
+     ]
+    },
+    {
+     "label": "wait for it to turn again",
+     "route": [
+      "glide 1194",
+      "up 70",
+      "glide 1062",
+      "up -290",
+      "glide 588",
+      "up -915",
+      "glide 120",
+      "up -1300",
+      "glide 270",
+      "up -1530",
+      "glide 432",
+      "up -1790",
+      "glide 900",
+      "down -1700",
+      "glide 1100",
+      "down -1215",
+      "glide 624",
+      "down -300",
+      "glide 700",
+      "down -10",
+      "glide 680",
+      "down 400",
+      "wait 400"
+     ],
+     "fires": [
+      "Again"
+     ]
+    },
+    {
+     "label": "hold left to the door",
+     "route": [
+      "glide 1194",
+      "up 70",
+      "glide 1062",
+      "up -290",
+      "glide 588",
+      "up -915",
+      "glide 120",
+      "up -1300",
+      "glide 270",
+      "up -1530",
+      "glide 432",
+      "up -1790",
+      "glide 900",
+      "down -1700",
+      "glide 1100",
+      "down -1215",
+      "glide 624",
+      "down -300",
+      "glide 700",
+      "down -10",
+      "glide 680",
+      "down 400",
+      "glide 1032",
+      "up 200",
+      "dir l",
+      "wait 300"
+     ],
+     "fires": [
+      "Down",
+      "BlockR"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R43-5-1: one button, or the edge of his block, and he rises, by himself and all the way",
+     "nodes": [
+      "Light",
+      "Start",
+      "@spawn"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R43-5-2: the picture goes on without him: whoever hangs under something for most of a second is left below it and dead",
+     "nodes": [
+      "@stage.view_drive"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R43-5-3: the straight way through the comb shuts when he is in it",
+     "nodes": [
+      "LidL",
+      "LidR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R43-5-4: the shelves leave the middle open until he is near, then they change places: the sides are open",
+     "nodes": [
+      "ShelfL",
+      "ShelfR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R43-5-6: the hole of the thick block steps aside, 72 pt (48 in the reference)",
+     "nodes": [
+      "ThickL",
+      "ThickR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R43-5-7: the long slab grows after him and leaves only the far end open",
+     "nodes": [
+      "Long"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R7",
+     "reference": "R43-5-8: the next slab shuts one end and opens a hole at the other",
+     "nodes": [
+      "Swap"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R8",
+     "reference": "R43-5-9: a disc grows in front of the door that hangs at the top",
+     "nodes": [
+      "Disc"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A43-5-1: the walls beside the comb grow teeth: the reference's safe habit, hugging the wall, ends here; on the way back the wall beside the long slab does the same",
+     "nodes": [
+      "BarbsL",
+      "BarbsR",
+      "BarbsE"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A43-5-2: a hand before the door gravity turns over, and the door lets go and falls past him to where he came from",
+     "nodes": [
+      "Over",
+      "Exit"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "A43-5-3: every slab has carried teeth on its back from the start; on the way up they were none of his business",
+     "nodes": [
+      "CombTopL",
+      "CombTopR",
+      "ShelfTopL",
+      "ShelfTopR",
+      "ThickTopL",
+      "ThickTopR",
+      "LongTop",
+      "SwapTop",
+      "SwapEnd"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "A43-5-4: on the way back every opening is somewhere else: the slabs move once more when he comes from above, the shelves back out of the middle, and the sides of the comb are shut",
+     "nodes": [
+      "ShelvesBack",
+      "ThickBack",
+      "LongBack",
+      "SwapBack",
+      "SideL",
+      "SideR",
+      "SideTopL",
+      "SideTopR"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A5",
+     "reference": "A43-5-5: a row of saws that never stops, to be passed upwards and once more downwards (a quotation of stage 2)",
+     "nodes": [
+      "Belt1",
+      "Belt2",
+      "Belt3",
+      "Belt4",
+      "Belt5"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A6",
+     "reference": "A43-5-6: who has learned to keep still in the middle on the way down meets the disc again, over the mouth of the comb",
+     "nodes": [
+      "Disc2"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A7",
+     "reference": "A43-5-7: over the door gravity changes its mind once more, the way back up is shut, and the way out is a pocket of the comb, the place of his very first death: there a switch has come out",
+     "nodes": [
+      "Again",
+      "ShutL",
+      "ShutR",
+      "Switch",
+      "Down"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A8",
+     "reference": "A43-5-8: the switch also brings teeth out of the floor and out of his old block: the door has to be sailed into, under the block",
+     "nodes": [
+      "FloorL",
+      "FloorR",
+      "BlockL",
+      "BlockR"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

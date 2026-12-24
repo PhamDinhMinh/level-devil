@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l043_s01"
+index = 1
+name_key = "stage.l043.s01"
+scene = "res://scenes/stages/l043/s01.tscn"
+spawn = Vector2(648, -1008)
+difficulty = 7
+teaching_goal = "Every way down is open until you take it."
+mechanic = &"moving_block"
+tags = PackedStringArray("bait", "timing", "vertical", "reading")
+par_time_s = 23
+expected_deaths = Vector2i(12, 25)
+solution = PackedStringArray("glide 470", "down -579", "to 396", "glide 640", "down -379", "glide 1170", "down -109", "glide 660", "grounded 300", "glide 312", "down 336", "to 1050", "glide 846", "launched", "dir r", "wait 7", "dir 0", "wait 40", "glide 1222", "clear 600")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l043_s02"
+index = 2
+name_key = "stage.l043.s02"
+scene = "res://scenes/stages/l043/s02.tscn"
+spawn = Vector2(648, -980)
+difficulty = 7
+teaching_goal = "Four rows, one beat. Learn it, they are counting on that."
+mechanic = &"saw_blade"
+tags = PackedStringArray("saw", "rhythm", "vertical", "timing", "combination")
+par_time_s = 42
+expected_deaths = Vector2i(12, 25)
+solution = PackedStringArray("wait 30", "glide 116", "down -738", "glide 236", "down -489", "glide 363", "down -243", "glide 543", "down -134", "glide 1076", "down 87", "glide 1016", "down 130", "glide 940", "up -1000", "down -752", "glide 1008", "down -715", "glide 1090", "down -642", "glide 753", "down -536", "glide 693", "down -485", "glide 753", "down -433", "glide 880", "down -321", "glide 956", "down -262", "glide 1030", "down -208", "glide 1106", "down 9", "glide 1030", "down 41", "glide 956", "down 88", "glide 896", "down 132", "glide 820", "down 264", "glide 588", "down 350", "glide 528", "clear 900")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l043_s03"
+index = 3
+name_key = "stage.l043.s03"
+scene = "res://scenes/stages/l043/s03.tscn"
+spawn = Vector2(1224, 24)
+difficulty = 7
+teaching_goal = "It only wants to be where he is. So does the door, until he gets there."
+mechanic = &"saw_blade"
+tags = PackedStringArray("saw", "chase", "vertical", "timing", "reading")
+par_time_s = 38
+expected_deaths = Vector2i(12, 30)
+solution = PackedStringArray("glide 800", "down 144", "wait 12", "dir r", "wait 140", "launched", "up 8", "glide 900", "down 72", "dir l", "wait 260", "dir 0", "wait 180", "glide 560", "down 320", "glide 300", "down 472", "dir r", "clear 400")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l043_s04"
+index = 4
+name_key = "stage.l043.s04"
+scene = "res://scenes/stages/l043/s04.tscn"
+spawn = Vector2(648, -4416)
+difficulty = 7
+teaching_goal = "Seven doors, and he has been shown the right one. Once."
+mechanic = &"control_rule"
+tags = PackedStringArray("controls", "reading", "bait", "timing", "vertical")
+par_time_s = 22
+expected_deaths = Vector2i(15, 30)
+solution = PackedStringArray("to 617", "dir 0", "down -4000", "dir l", "down -3450", "dir r", "down -2420", "dir l", "down -1110", "dir r", "wait 12", "dir 0", "wait 20", "dir r", "wait 6", "dir 0", "wait 20", "dir r", "wait 6", "dir 0", "wait 20", "dir r", "wait 6", "dir 0", "wait 20", "dir r", "wait 6", "dir 0", "wait 20", "dir r", "wait 6", "dir 0", "wait 20", "dir r", "wait 6", "dir 0", "wait 20", "dir r", "wait 6", "dir 0", "grounded 300", "down 372", "dir l", "clear 300")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l043_s05"
+index = 5
+name_key = "stage.l043.s05"
+scene = "res://scenes/stages/l043/s05.tscn"
+spawn = Vector2(648, 504)
+difficulty = 7
+teaching_goal = "The way out is up. Then the way out changes its mind."
+mechanic = &"control_rule"
+tags = PackedStringArray("vertical", "timing", "reading", "backtrack", "combination")
+par_time_s = 36
+expected_deaths = Vector2i(20, 45)
+solution = PackedStringArray("glide 1194", "up 70", "glide 1062", "up -290", "glide 588", "up -915", "glide 120", "up -1300", "glide 270", "up -1530", "glide 432", "up -1790", "glide 900", "down -1700", "glide 1100", "down -1215", "glide 624", "down -300", "glide 700", "down -10", "glide 680", "down 400", "glide 1032", "up 200", "wait 30", "glide 760", "down 565", "glide 648", "clear 200")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 43
+world = 3
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l043"
+teaching_goal = "Falling is easy. It only takes longer than you think."
+tags = PackedStringArray("vertical", "timing", "reading")

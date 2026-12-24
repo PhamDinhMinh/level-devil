@@ -371,7 +371,7 @@ def build_sp(level, idx, st, snap, spec):
     notes.append("Par %g s · bot clear %s · deaths expected %d–%d · tier D%d" % (
         sd["par"], secs(snap["result"]["frames"]), sd["deaths"][0], sd["deaths"][1], sd["difficulty"]))
     for w in st.get("wrong", []):
-        notes.append("Wrong (must die, suite 19): " + w[0])
+        notes.append("Wrong (must %s, suite 19): " % ("fall back" if len(w) > 3 else "die") + w[0])
     for d in st.get("decisions", []):
         notes.append("Decision: " + d)
     notes += views.get("notes", [])
@@ -448,6 +448,13 @@ R21_CLAWS = (
 # Batch 10: a stage with several Nibs (EchoNib). Only added to levels that have one.
 R21_ECHO = "(function(){var N=R21.nib;R21.nib=function(A,p){(p.more||[]).forEach(function(q){N(A,q);});N(A,p);};})();"
 
+# Batch 14: Nib on a ride and a door on it, turned by "tn" degrees clockwise (Pencil turns a node anticlockwise about its top left corner, so
+# the picture goes into a frame of 1 x 1 that stands on the turning point). Only added to levels that have one.
+R21_TURN = (
+    "(function(){var W=function(F,h){return function(A,p){F(A,p);if(!p.tn)return;var n=A.pop(),x=p.x+R21.DX,y=p.y-h;n.x-=x;n.y-=y;"
+    "A.push({type:'frame',name:n.name+' (turned)',layout:'none',x:x,y:y,width:1,height:1,rotation:-p.tn,children:[n]});};};"
+    "R21.nib=W(R21.nib,18);R21.door=W(R21.door,0);})();")
+
 # Level 001-015 keep the plain R2.1 renderer; only their switches (saw entries with "art", since 2026-12-23) need this much.
 R21_ART = (
     "(function(){var S=R21.saw,C=R21.C,DX=R21.DX;R21.saw=function(A,s){if(!s.art){S(A,s);return;}"
@@ -459,7 +466,7 @@ def snippet(level, sps):
     named = "".join("R21.C['%s']='%s';" % (c, c) for c in sorted(set(re.findall(r'"(#[0-9A-F]{6})"\]', body))))   # the flag of a Checkpoint
     return ("eval(Get(\"%s\").content);%svar SPS=%s;var DEST=typeof DEST_ID!==\"undefined\"?DEST_ID:\"__DEST__\";"
             "SPS.forEach(function(sp){Print(sp.id,R21.card(DEST,sp));});\n" % (R21_NODE, (R21_EXT if level > 15 else R21_ART if '"art":' in body else "")
-                                                                   + (R21_SLOPE if '"sl":' in body else "") + (R21_CLAWS if '"pl":' in body or '"hangs":' in body else "") + (R21_ECHO if '"more":' in body else "") + (R21_FLIP if any(sp.get("flipped") for sp in sps) else "") + named, body))
+                                                                   + (R21_SLOPE if '"sl":' in body else "") + (R21_CLAWS if '"pl":' in body or '"hangs":' in body else "") + (R21_TURN if '"tn":' in body else "") + (R21_ECHO if '"more":' in body else "") + (R21_FLIP if any(sp.get("flipped") for sp in sps) else "") + named, body))
 
 
 def main(argv):

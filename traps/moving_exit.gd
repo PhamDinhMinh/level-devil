@@ -49,6 +49,10 @@ extends TrapBase
 @export var hop_flip: Array[bool] = []
 @export var turned := false
 
+## Batch 13 (Level 043, stage 3: the door throws him out), off by default: hop_throw[i] > 0 = in the moment hop i starts Nib is thrown up at
+## that speed (pt/s), as by a spring.
+@export var hop_throw: Array[float] = []
+
 signal hop_started(exit: MovingExit, index: int)
 
 var door: ExitDoor
@@ -155,6 +159,9 @@ func _hop() -> void:
 	hopping = true
 	door.enabled = not runs_away and hop_index < hop_open.size() and hop_open[hop_index]
 	_cue("trap")
+	if hop_index < hop_throw.size() and hop_throw[hop_index] > 0.0 and stage_player():
+		Audio.play("spring")
+		stage_player().launch(-hop_throw[hop_index])
 	hop_started.emit(self, hop_index)
 	var from: Vector2 = anchors[hop_index]
 	var to: Vector2 = anchors[hop_index + 1]

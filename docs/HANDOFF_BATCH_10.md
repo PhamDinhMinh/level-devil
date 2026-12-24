@@ -4,7 +4,7 @@
 
 - **039 "Every Two Seconds": 5 / 5 stages. 040 "All Together Now": 5 / 5 stages.** The owner played the reference, Claude recorded, measured, designed and built without a stop at the design gate.
 - **Regression: 784 pass, 0 fail, 1 skip** (the long session of suite 13, skipped by default). Validator: 40 levels, 192 stages, 0 errors, 0 warnings. `build_batch01.py 1-40 --check` clean. Details: section "Evidence" of [BATCH_10.md](BATCH_10.md).
-- **On the OPPO (QA app, 2026-12-24): bot run of 039 and 040, 10 / 10 stages with 0 deaths, 58.6–59.7 fps on average.** The six save files were unchanged by the install. Pictures: `~/qaplay-runs/batch10_bot_20261224/` (home Mac only).
+- **On the OPPO (QA app, 2026-12-24): bot run of 039 and 040, 10 / 10 stages with 0 deaths, 58.6–59.7 fps on average.** The six save files were unchanged by the install. Pictures: `~/qaplay-runs/batch10_bot_20261224/` (office Mac only).
 - **Nobody has played them by hand.** All numbers are bot play at fixed 60 fps.
 - Branch `feat/world-02-batch-07`. Push and merge to `main` only on the owner's word. World 02 stays unreleased.
 
@@ -51,4 +51,4 @@ R and A rules, solutions and wrong routes: [BATCH_10.md](BATCH_10.md).
 
 Cards: Pencil board 78 (`LbWxq`; level frames 039 `TTXfc`, 040 `m9MwY`) in `design/level-devil-030-060.pen`, and as pictures in `design/review/batch08/l039`, `l040` (the folder number comes from the level number).
 The Pencil card of 039·4 shows a short mint line inside the platform (view 2): an invisible helper block, on the card only, not in the game.
-Captures of the reference: `~/qaplay-runs/batch10/`, home Mac only, never in git. The last piece holds only the map: **nothing of Level 41 has been recorded yet.**
+Captures of the reference: `~/qaplay-runs/batch10/`, office Mac only, never in git. The last piece holds only the map: **nothing of Level 41 has been recorded yet.**

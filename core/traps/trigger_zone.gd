@@ -16,7 +16,7 @@ extends Area2D
 ##   on_exit    fire when the player LEAVES the zone instead of entering it (a first move)
 ## Phase 4.3 (gravity flip, reference L13): GROUNDED is "standing", on a floor or, flipped, on an underside.
 ##   FLOOR      inside and standing on a floor with normal gravity
-##   CEILING    inside and standing on an underside with the gravity flipped (Player.on_ceiling())
+##   CEILING    inside and standing on an underside with the gravity flipped (Player.on_ceiling()), or hanging under it by ControlRule.phys_rise
 
 signal player_entered(player: Player)
 
@@ -100,7 +100,7 @@ func conditions_met(p: Player) -> bool:
 			if not p.is_on_floor() or p.is_flipped():
 				return false
 		Require.CEILING:
-			if not p.on_ceiling():
+			if not p.on_ceiling() and not (p.rise_accel > 0.0 and p.is_hanging()):
 				return false
 	if max_speed >= 0.0 and absf(p.velocity.x) >= max_speed:
 		return false

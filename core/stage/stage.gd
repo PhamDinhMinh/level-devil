@@ -86,6 +86,16 @@ const BASELINE_TUNING := preload("res://player/player_tuning_ps2.tres")
 ## the camera then follows Nib sideways as room_top does up and down, and stops at both ends. 0 (default) = one screen wide.
 @export var room_width := 0.0
 
+## Batch 13 (reference L43, docs/research/batch13_l43_measured.md): how the picture of a tall room (room_top) follows a Nib who sinks or rises
+## for a long time. Both 0 (default) = he is in its middle, as before.
+##   view_ahead   pt he is off the middle, so that more of what comes is seen: above it while he sinks, below it while he rises
+##                (Player.rise_accel, a pull or a flip). When he turns over, it glides across at VIEW_GLIDE pt/s; it does not swing with a jump
+##   view_drive   pt/s, negative = up, positive = down: once the picture has begun to move with him, it goes on by itself at least that fast
+##                and never back, up to the end of the room. Whoever it leaves behind, out of the picture, dies (cause fall). It stops as soon as
+##                gravity turns him the other way (ControlRule.fire_rise), and the picture follows him again
+@export var view_ahead := 0.0
+@export var view_drive := 0.0
+
 ## R3 reference room (27 × 15 modules); with view_rect = REF_VIEW the camera shows its central 1280 pt.
 const ROOM := Vector2(1296, 720)
 const REF_VIEW := Rect2(8, 0, 1280, 720)
@@ -109,6 +119,12 @@ var _part_x := 0.0          ## The screen shows nothing to the left of this x (C
 var _part_to := 0.0
 var _part_speed := 0.0
 const PART_GLIDE := 0.5
+const VIEW_GLIDE := 300.0
+const LOOK_SNAP := 4        ## The first frames of a life: view_ahead is there at once (the rules of the stage have just been set).
+var _look := 0.0            ## view_ahead now, with its sign.
+var _look_snap := LOOK_SNAP
+var _driving := false       ## view_drive has begun in this life.
+var _drive_y := 0.0         ## Middle of the picture it has reached.
 
 
 func _enter_tree() -> void:
@@ -188,7 +204,43 @@ func view_at(y: float, x := 0.0) -> Rect2:
 	var half := view_rect.size.y / 2.0
 	var left := clampf(x - view_rect.size.x / 2.0, view_rect.position.x, view_rect.position.x + width() - ROOM.x)
 	left = maxf(left, _part_x)
-	return Rect2(left, clampf(y - 18.0, room_top + half, view_rect.end.y - half) - half, view_rect.size.x, view_rect.size.y)
+	var mid := clampf(y - 18.0 + (_look if player else view_ahead), room_top + half, view_rect.end.y - half)
+	if _driving:
+		mid = minf(mid, _drive_y) if view_drive < 0.0 else maxf(mid, _drive_y)
+	return Rect2(left, mid - half, view_rect.size.x, view_rect.size.y)
+
+
+## Which way he goes without touching anything: +1 down, −1 up.
+func _drift() -> float:
+	return -1.0 if player.rise_accel > 0.0 or player.pull_accel > 0.0 or player.is_flipped() else 1.0
+
+
+func _move_view(delta: float) -> void:
+	var drift := _drift()
+	var to := view_ahead * drift
+	_look = to if _look_snap > 0 else move_toward(_look, to, VIEW_GLIDE * delta)
+	_look_snap = maxi(0, _look_snap - 1)
+	if view_drive == 0.0 or not player.is_active():
+		return
+	var at := player.global_position.y
+	if drift * view_drive < 0.0:
+		if _driving:                 # he goes the other way now: the picture follows him again, gliding over to him
+			_look = _drive_y - at + 18.0
+			_driving = false
+		return
+	if not _driving:
+		var mid := view_at(at).get_center().y
+		if _look_snap <= 0 and (mid - view_at(start_point().y).get_center().y) * view_drive > 0.0:
+			_drive_y = mid
+			_driving = true
+		return
+	var half := view_rect.size.y / 2.0
+	_drive_y = clampf(_drive_y + view_drive * delta, room_top + half, view_rect.end.y - half)
+	var v := view_at(at)
+	_drive_y = v.get_center().y
+	var body := player.feet_rect()
+	if body.position.y > v.end.y or body.end.y < v.position.y:
+		player.die(&"fall")
 
 
 func _ready() -> void:
@@ -313,6 +365,8 @@ func reset_stage() -> void:
 	waiting_for_retry = false
 	_shake_t = 0.0
 	_tremble_t = 0.0
+	_look_snap = LOOK_SNAP
+	_driving = false
 	camera.offset = Vector2.ZERO
 	for c in get_children():
 		if c is DeathBurst:   # restart during the burst: no particles left flying
@@ -449,7 +503,7 @@ func _on_player_died(cause: StringName, who: Player) -> void:
 func _burst(p: Player) -> void:
 	var burst := DeathBurst.new()
 	burst.setup(Player.frame_texture(_frame_name()), p.facing, Settings.get_value("gameplay/reduced_motion"))
-	burst.position = p.position
+	burst.position = p.position + Vector2(0, 18) + Vector2(0, -18).rotated(p.rotation)      # turned over (045·1) his middle is under his feet
 	if view_flipped:
 		burst.fall = -burst.fall
 	add_child(burst)
@@ -571,6 +625,8 @@ func _follow() -> void:
 
 func _physics_process(delta: float) -> void:
 	if scrolls():
+		if view_ahead != 0.0 or view_drive != 0.0:
+			_move_view(delta)
 		_part_x = move_toward(_part_x, _part_to, _part_speed * delta)
 		_follow()
 	if _shake_t > 0.0 or _tremble_t > 0.0:

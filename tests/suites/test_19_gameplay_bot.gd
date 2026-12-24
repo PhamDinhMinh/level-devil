@@ -154,9 +154,18 @@ func test_spec_wrong_routes_die() -> void:
 			var pair := await _fresh(sd)
 			var s: Stage = pair[0]
 			var bot: SolutionBot = pair[1]
-			await bot.run(PackedStringArray(w.route))
-			check(bot.deaths >= 1 and not bot.cleared, "%s: wrong route '%s' dies" % [sd.id, w.label],
-				{"deaths": bot.deaths, "cleared": bot.cleared})
+			if w.get("ends", "dies") == "falls":      # Batch 16: a mistake there costs height, not a life
+				var top := [INF]
+				var see := func() -> void: top[0] = minf(top[0], s.player.global_position.y)
+				get_tree().physics_frame.connect(see)
+				await bot.run(PackedStringArray(w.route))
+				get_tree().physics_frame.disconnect(see)
+				check(bot.deaths == 0 and not bot.cleared and s.player.global_position.y > top[0] + 90.0,
+					"%s: wrong route '%s' falls back" % [sd.id, w.label], {"top": top[0], "now": s.player.global_position.y, "deaths": bot.deaths, "cleared": bot.cleared})
+			else:
+				await bot.run(PackedStringArray(w.route))
+				check(bot.deaths >= 1 and not bot.cleared, "%s: wrong route '%s' dies" % [sd.id, w.label],
+					{"deaths": bot.deaths, "cleared": bot.cleared})
 			for t: String in w.get("fires", []):
 				check((s.get_node(t) as TrapBase).trigger_count > 0, "%s: '%s' fires %s" % [sd.id, w.label, t])
 			check(await _wait_control(s), "%s: control returns after '%s'" % [sd.id, w.label])
@@ -298,7 +307,10 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 			# R3 stages: the additive estimator (calibrated on the Phase 4.1 stages) over-counts designs
 			# that layer several features; their tier comes from the R2.1 tier table, so allow 2 tiers
 			# and check the hard rule instead: every measured window meets the tier floor.
-			check(absi(est.tier - sd.difficulty) <= 2, "%s: declared D%d within 2 tiers of estimate D%d (R3)" % [sd.id, sd.difficulty, est.tier], est.why)
+			# Batch 16: a stage in which nothing can hurt is paid for in height; the estimator counts dangerous traps only and
+			# has nothing to go by there, so its figure stays a metric (the window floor below still holds).
+			if (pair2[0] as Stage).traps().any(func(t: Node) -> bool: return (t as TrapBase).can_hurt()):
+				check(absi(est.tier - sd.difficulty) <= 2, "%s: declared D%d within 2 tiers of estimate D%d (R3)" % [sd.id, sd.difficulty, est.tier], est.why)
 			if narrowest >= 0:
 				var floor_f: int = R3_TIER_FLOOR_F.get(sd.difficulty, 5)
 				check(narrowest >= floor_f, "%s: narrowest window %d f meets the D%d floor %d f" % [sd.id, narrowest, sd.difficulty, floor_f])

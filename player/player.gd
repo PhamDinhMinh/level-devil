@@ -198,6 +198,17 @@ var pull_air := 1.0
 var pull_count := 0             ## Turns this life, both ways (tests).
 var _pull_drift := false        ## In the air since a turn.
 signal pull_turned(up: bool)
+## Batch 13 rising (ControlRule.phys_rise / fire_rise; reference L43 S5): he is so light that he goes up instead of down. Off by default, so P-S2
+## and every other level are unchanged. It is the pull above with three differences:
+##   rise_accel      > 0 = on: pt/s² upwards
+##   rise_max        > 0: his top speed on the way up, pt/s (the pull has none)
+##   rise_holds      true: standing he stays and walks as always, until he leaves the ground: by Jump (which only lets go, it is no jump) or over
+##                   an edge. false: he is lifted off the floor at once
+## The turn does not touch his speed: a sinking Nib slows down first and then goes up, and the other way round.
+var rise_accel := 0.0
+var rise_max := 0.0
+var rise_holds := true
+var _rise_stood := false        ## He has stood since the life or the turn began.
 ## Batch 11 the runner (ControlRule.runner; reference L41, docs/research/batch11_l41_measured.md): Nib runs by himself and the player has one
 ## button left. Off ("") by default, so P-S2 and every other level are unchanged. While on he stands, looking along runner_start, until the
 ## first button of a life; from then on Left and Right do nothing.
@@ -261,6 +272,14 @@ var orbit: OrbitRing
 ## While this counts down, a reported overlap kills only if the hazard really overlaps him now.
 const STALE_HURT_FRAMES := 2
 var _hurt_stale := 0
+
+
+## Batch 14 (reference L44, docs/research/batch14_l44_measured.md) a ride: something else moves Nib, the buttons mean what the ride says, and
+## none of the usual movement runs. null (default) = off. The trap that is the ride sets it once when the stage is ready; a death or a
+## Restart does not take it away but calls ride_reset. It has to have
+##   ride_step(nib: Player, delta: float)   moves him (global_position, sprite) and reads the buttons (only while nib.input_enabled)
+##   ride_reset(nib: Player)                everything as at the start of a life, his picture upright
+var ride: Object = null
 
 
 func _ready() -> void:
@@ -387,6 +406,10 @@ func has_footing() -> bool:
 func _physics_process(delta: float) -> void:
 	if state != State.ACTIVE:
 		return
+	if ride != null:
+		ride.ride_step(self, delta)
+		_after_ride()
+		return
 	if side_dir != 0:
 		_side_step(delta)
 		return
@@ -468,6 +491,8 @@ func _physics_process(delta: float) -> void:
 		jump_remapped.emit()
 	var grounded_ok := _coyote > 0.0 if tuning.coyote_frames < 0 else _air_frames <= tuning.coyote_frames
 	var press_ok := _buffer > 0.0 if tuning.buffer_frames < 0 else _press_age <= tuning.buffer_frames
+	if rise_accel > 0.0 and pull_accel <= 0.0:
+		_rise_check(press_ok and grounded_ok)
 	if runner != &"" and press_ok and _runner_press(jump_pressed):
 		_buffer = 0.0
 		_press_age = NO_PRESS
@@ -533,11 +558,12 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		velocity.y = clampf(velocity.y + a * delta * 0.5, -thrust_rise * rule_slow, fall_cap * rule_slow)
 	elif pull_accel > 0.0:
-		velocity.y -= pull_accel * delta * 0.5
+		var top := -rise_max if rise_accel > 0.0 and rise_max > 0.0 else -INF
+		velocity.y = maxf(velocity.y - pull_accel * delta * 0.5, top)
 		if is_on_ceiling():
 			velocity.y = minf(velocity.y, -PULL_TOUCH)
 		move_and_slide()
-		velocity.y -= pull_accel * delta * 0.5
+		velocity.y = maxf(velocity.y - pull_accel * delta * 0.5, top)
 	elif grav_sign > 0:
 		velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
 		var k := _slope_run()
@@ -772,8 +798,51 @@ func set_pull(accel := 0.0, air := 1.0) -> void:
 	pull_turned.emit(up)
 
 
+## ControlRule.phys_rise / fire_rise (see rise_accel). accel 0 = he sinks (or falls) again.
+func set_rise(accel := 0.0, top := 0.0, holds := true) -> void:
+	var was := rise_accel > 0.0
+	rise_accel = accel
+	rise_max = top
+	rise_holds = holds
+	if accel <= 0.0:
+		if was and pull_accel > 0.0:
+			_turn_rise(false)
+	elif pull_accel > 0.0:
+		pull_accel = accel
+	else:
+		_rise_stood = has_footing()       # the turn itself comes with his next frame (_rise_check)
+
+
+## Standing under the rule: has he left the ground, or let go of it with Jump?
+func _rise_check(let_go: bool) -> void:
+	if has_footing():
+		_rise_stood = true
+	elif _rise_stood or _air_frames > RISE_SPAWN_FRAMES:
+		let_go = true                 # over an edge; or he never had ground under him in this life
+	if let_go or (not rise_holds and (_rise_stood or _air_frames > RISE_SPAWN_FRAMES)):
+		_turn_rise(true)
+
+
+const RISE_SPAWN_FRAMES := 3        ## A life starts on the ground, but the first frames do not know it yet.
+
+
+func _turn_rise(up: bool) -> void:
+	pull_accel = rise_accel if up else 0.0
+	pull_air = 1.0
+	pull_count += 1
+	_coyote = 0.0
+	_air_frames = NO_PRESS
+	_buffer = 0.0
+	_press_age = NO_PRESS
+	if up and is_on_floor():
+		Audio.play("jump")
+		_was_on_floor = false
+	pull_turned.emit(up)
+
+
 ## A new life: gravity is normal and nothing is left of the turns before it.
 func clear_pull() -> void:
+	_rise_stood = false
 	pull_accel = 0.0
 	pull_air = 1.0
 	pull_count = 0
@@ -1069,6 +1138,19 @@ func _side_step(delta: float) -> void:
 
 
 ## One physics frame on an OrbitRing: it puts him on its circle; walls and floors do not count, hazards, kill lines and the door do.
+## Batch 14 (reference L44): what every ride has in common after its step: out of the room he dies, and what touches him kills him.
+func _after_ride() -> void:
+	if state != State.ACTIVE:
+		return
+	if global_position.y > kill_y or feet_rect().end.y < kill_top_y:
+		die(&"fall")
+		return
+	if kill_x != Vector2.ZERO and (global_position.x < kill_x.x or global_position.x > kill_x.y):
+		die(&"fall")
+		return
+	_check_hazards()
+
+
 func _orbit_step(delta: float) -> void:
 	var axis := Input.get_axis("move_left", "move_right") if input_enabled else 0.0
 	var dir := 0 if absf(axis) <= 0.01 else (1 if (axis > 0.0) != reverse_x else -1)
@@ -1517,6 +1599,8 @@ func _begin_sequence() -> int:
 
 func _clear_motion() -> void:
 	velocity = Vector2.ZERO
+	if ride != null:
+		ride.ride_reset(self)
 	clear_pull()
 	thrusting = false
 	if _puffs:

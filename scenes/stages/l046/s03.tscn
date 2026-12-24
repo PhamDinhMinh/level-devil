@@ -1,0 +1,183 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/fly_spring.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="4"]
+[ext_resource type="Script" path="res://traps/turning_niche.gd" id="5"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l046_s03"
+spawn_point = Vector2(560, 576)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+room_top = -1240
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, -1240, 384, 1960), Rect2(912, -1240, 384, 1960), Rect2(384, 576, 528, 144), Rect2(384, 300, 56, 48), Rect2(384, 48, 96, 48), Rect2(816, 48, 96, 48)])
+
+[node name="LongFloor" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(432, 558)
+seat = 0
+once = true
+launch = -1330
+look_speed = 330
+trap_id = &"l046_s03_longfloor"
+
+[node name="LongBlock" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(600, 268)
+seat = 1
+once = true
+launch = -1130
+look_speed = 330
+trap_id = &"l046_s03_longblock"
+
+[node name="ShortFloor" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(864, 558)
+seat = 0
+once = true
+trap_id = &"l046_s03_shortfloor"
+
+[node name="Short1" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(800, 436)
+seat = 1
+once = true
+trap_id = &"l046_s03_short1"
+
+[node name="Short2" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(888, 314)
+seat = 1
+once = true
+trap_id = &"l046_s03_short2"
+
+[node name="Short3" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(752, 192)
+seat = 1
+once = true
+trap_id = &"l046_s03_short3"
+
+[node name="LedgeL" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(408, 30)
+seat = 0
+once = true
+trap_id = &"l046_s03_ledgel"
+
+[node name="LedgeR" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(888, 30)
+seat = 0
+once = true
+trap_id = &"l046_s03_ledger"
+
+[node name="Quick" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(668, 558)
+seat = 0
+once = false
+launch = -1760
+opens_with = Array[NodePath]([NodePath("../LedgeL"), NodePath("../LedgeR")])
+trap_id = &"l046_s03_quick"
+
+[node name="Row1" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(360, -110)
+seat = 2
+once = true
+drift = 45
+span = Vector2(348, 948)
+row = &"row"
+trap_id = &"l046_s03_row1"
+
+[node name="Row2" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(510, -110)
+seat = 2
+once = true
+drift = 45
+span = Vector2(348, 948)
+row = &"row"
+trap_id = &"l046_s03_row2"
+
+[node name="Row3" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(660, -110)
+seat = 2
+once = true
+drift = 45
+span = Vector2(348, 948)
+row = &"row"
+trap_id = &"l046_s03_row3"
+
+[node name="Row4" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(810, -110)
+seat = 2
+once = true
+drift = 45
+span = Vector2(348, 948)
+row = &"row"
+trap_id = &"l046_s03_row4"
+
+[node name="Turner" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(456, -250)
+seat = 1
+once = false
+turn_to = 1
+trap_id = &"l046_s03_turner"
+
+[node name="Long" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(804, -340)
+seat = 2
+once = true
+launch = -1180
+look_speed = 330
+trap_id = &"l046_s03_long"
+
+[node name="Middle" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(648, -600)
+seat = 2
+once = true
+trap_id = &"l046_s03_middle"
+
+[node name="Right" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(780, -730)
+seat = 2
+once = true
+trap_id = &"l046_s03_right"
+
+[node name="Left" type="Node2D" parent="."]
+script = ExtResource("3")
+top = Vector2(516, -730)
+seat = 2
+once = true
+trap_id = &"l046_s03_left"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(672, -870)
+script = ExtResource("4")
+enter_airborne = true
+
+[node name="Niche" type="Node2D" parent="."]
+script = ExtResource("5")
+foot = Vector2(648, -870)
+head = -1240
+door = NodePath("../Exit")
+open_side = 1
+hold = 3
+trap_id = &"l046_s03_niche"

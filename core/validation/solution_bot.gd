@@ -21,6 +21,13 @@ extends RefCounted
 ##                 Jump button held or let go so that his feet come to height Y and stay there
 ##   alt Y         the same height rule until his feet reach Y; Left / Right stay as they are
 ##   hover X Y N   hang in the air near (X, Y) for N frames, letting go of Left / Right early enough to glide onto X
+##   down Y        Batch 13 (reference L43): wait until his feet are at height Y or lower; the held direction stays
+##   up Y          the same on the way up: until his feet are at Y or higher
+##   led X         Batch 15 (reference L45 S1, traps/takeover.gd): wait until the thing that obeys now has come to x from the side it is on;
+##                 the held button stays (`press`: it walks the way the button says)
+##   glide X       Batch 13: come to rest at X (within one frame's way), on the ground or in the air, under a rule with a long glide
+##                 (ControlRule.phys_stop_time): the button is let go early enough; a way shorter than one glide is begun with a step back
+##   rim A         Batch 14 (reference L44 S2, rim_ride.gd): go on until he is at that angle of his ring (0 = the top, clockwise); the held direction stays
 ##   tick [N]      wait for the stage's Beat (Batch 06, reference L27): until its N-th tick of this life, or the next one; the
 ##                 held direction stays. A player hears the rhythm too, so a script does not count frames from the start
 ##                 tick +N (Level 030): the N-th tick since the clock got quicker (Beat.quick_with)
@@ -28,6 +35,15 @@ extends RefCounted
 ##   who NAME      Batch 10: from here on `to`, `grounded`, `hop`, `aim`, `stay`, `dir` mean that Nib (an EchoNib node); `who 0` = the first one again
 ##   see NAME X r|l  Batch 12: wait until that Walker comes past x going right / left (a player watches it, he does not count frames); the
 ##                 held direction stays
+##   meet OFF [X]  Batch 14 (pong_ride, ball_ride): move the paddles so that Nib meets the one he flies to OFF pt under its middle (negative =
+##                 above it; ball_ride: to the right / left of it), until he has met it, or only until his feet have passed X
+##   ship X Y [S [V]]   Batch 14 (ShipRide): fly there, his middle within S pt (24) of it, at V pt/s at most (170). Outside a joined field = over that edge
+##   hang X Y N    ShipRide: fly there, come to rest and stay about there for N frames
+##   turn DEG      ShipRide: turn until he leans that far (0 = upright, + = to the right)
+##   traded        Batch 15 (Level 045·2): wait until the door has changed places by itself (TradingPlaces, his own jumps do not count): a player
+##                 sees that it is gone and stops; the held direction stays
+##   close NAME D  Batch 15: wait until that SkipPiece (045·5) is D pt or less from Nib's middle, on its way to him (a player watches it come);
+##                 the held direction stays
 ##   from NAME     only as the first line: start the life at that flag, as after a death there (routes of a later part)
 ##   clear [M]     wait until the stage reports cleared (max M frames, default 300)
 ##
@@ -39,6 +55,7 @@ extends RefCounted
 ## death or timeout. offsets shifts the X of `to` commands: {line_index: dx} (timing windows).
 
 const MAX_TO_FRAMES := 900
+const ShipRide := preload("res://traps/ship_ride.gd")
 
 var tree: SceneTree
 var stage: Stage
@@ -48,6 +65,7 @@ var at := 0              ## Index of the command that is running.
 var _dir := 0
 const AIM_SLOP := 4.0
 const AIM_MAX_FRAMES := 120
+const GLIDE_MAX_FRAMES := 400
 
 var _saw_pause := false   ## The last _frame() waited through a pause.
 var _who: Player      ## The Nib the commands speak of (`who`); null = the stage's first.
@@ -76,7 +94,7 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 	var errors := PackedStringArray()
 	for c in parse(lines):
 		match c.op:
-			"to", "wait", "jump", "aim":
+			"to", "wait", "jump", "aim", "down", "up", "glide", "rim", "led":
 				if c.args.size() != 1 or not String(c.args[0]).is_valid_float():
 					errors.append("'%s' needs one number" % c.op)
 			"stay":
@@ -97,13 +115,23 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 			"hop", "grounded", "clear", "tick":
 				if c.args.size() > 1 or (c.args.size() == 1 and not String(c.args[0]).is_valid_int()):
 					errors.append("'%s' takes an optional frame count" % c.op)
+			"close":
+				if c.args.size() != 2 or not String(c.args[1]).is_valid_float():
+					errors.append("'close' needs the name of a piece and a distance")
 			"see":
 				if c.args.size() != 3 or not String(c.args[1]).is_valid_float() or not c.args[2] in ["r", "l"]:
 					errors.append("'see' needs the name of a walker, a place and r or l")
+			"meet":
+				if not c.args.size() in [1, 2] or not Array(c.args).all(func(a: String) -> bool: return a.is_valid_float()):
+					errors.append("'meet' needs a place on the paddle, and may have an x")
+			"ship", "hang", "turn":
+				var nums: Array = Array(c.args).filter(func(a: String) -> bool: return a.is_valid_float())
+				if nums.size() != c.args.size() or not c.args.size() in {"ship": [2, 3, 4], "hang": [3], "turn": [1]}[c.op]:
+					errors.append("'%s' needs numbers: ship X Y [slop [speed]], hang X Y frames, turn degrees" % c.op)
 			"flag", "from", "who":
 				if c.args.size() != 1:
 					errors.append("'%s' needs the name of a flag" % c.op)
-			"launched":
+			"launched", "traded":
 				pass
 			_:
 				errors.append("unknown command '%s'" % c.op)
@@ -127,6 +155,9 @@ func _frame() -> void:
 
 
 func _apply_dir() -> void:
+	if not is_instance_valid(stage):       # on the phone the next stage may already be there while a last `wait` runs out
+		_set_buttons(0)
+		return
 	var b := _dir
 	var p := _who if _who else stage.player
 	if not _raw and p and p.reverse_x:
@@ -189,6 +220,25 @@ func _glide_dir(x: float) -> int:
 		return 0
 	var to := 1 if off > 0.0 else -1
 	return 0 if vx * to > 0.0 and (rest - x) * to >= 0.0 else to      # let go in time; a glide a little too far is no reason to turn
+
+
+## `glide`: the way to hold in this frame so that he comes to rest at x; 2 = he rests there.
+func _settle_dir(x: float) -> int:
+	var p := _who if _who else stage.player
+	var run := (p.rule_run_speed if p.rule_run_speed > 0.0 else p.tuning.run_speed) * p.rule_slow
+	var stop := p.rule_stop_time if p.rule_stop_time > 0.0 else p.tuning.decel_time
+	var step := run / Engine.physics_ticks_per_second
+	var vx := p.velocity.x
+	var off := x - p.global_position.x
+	if absf(vx) < 1.0 and absf(off) <= maxf(AIM_SLOP, step):
+		return 2
+	var to := 1 if off > 0.0 else -1
+	var glide := run * stop / 2.0 - step / 2.0          # his way from full speed to standing
+	if vx * to > run * 0.99:                           # on his way there
+		return to if absf(off) > glide + step / 2.0 else 0
+	if absf(off) >= glide + step:
+		return to
+	return 0 if absf(vx) >= 1.0 else -to
 
 
 func _let_go() -> void:
@@ -272,6 +322,31 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 				var wx := float(c.args[1])
 				var wd := 1 if c.args[2] == "r" else -1
 				ok = w != null and await _wait_until(func() -> bool: return w.way == wd and (w.at.x - wx) * wd >= 0.0, MAX_TO_FRAMES)
+			"traded":
+				var rule: TrapBase = null
+				for t in stage.traps():
+					if t.def_id == &"trading_places":
+						rule = t
+				var n: int = rule.door_trades if rule else 0
+				ok = rule != null and await _wait_until(func() -> bool: return rule.door_trades > n, MAX_TO_FRAMES)
+			"close":
+				var piece := stage.get_node_or_null(String(c.args[0]))
+				var near_by := float(c.args[1]) + float(offsets.get(i, 0.0))
+				ok = piece != null and piece.has_method(&"ahead") and await _wait_until(func() -> bool: return piece.ahead(p) <= near_by, MAX_TO_FRAMES)
+			"down", "up":
+				var dy := float(c.args[0]) + float(offsets.get(i, 0.0))
+				var way := 1.0 if c.op == "down" else -1.0
+				ok = await _wait_until(func() -> bool: return (p.global_position.y - dy) * way >= 0.0, MAX_TO_FRAMES)
+			"rim":
+				var ring := p.ride
+				ok = ring != null and ring.has_method("at_angle") and await _wait_until(func() -> bool: return ring.at_angle(float(c.args[0]) + float(offsets.get(i, 0.0))), MAX_TO_FRAMES)
+			"ship", "hang", "turn":
+				ok = await _sail(c, float(offsets.get(i, 0.0)))
+			"led":
+				var lx := float(c.args[0]) + float(offsets.get(i, 0.0))
+				var heads := stage.get_children().filter(func(n: Node) -> bool: return n.has_method(&"led_x"))
+				var from := signf(lx - float(heads[0].led_x())) if heads else 0.0
+				ok = not heads.is_empty() and await _wait_until(func() -> bool: return (lx - float(heads[0].led_x())) * from <= 0.0, MAX_TO_FRAMES)
 			"launched":
 				ok = await _wait_until(func() -> bool: return p.velocity.y < -500.0, 90)
 			"aim":
@@ -293,6 +368,20 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 					_dir = 0 if absf(dx) <= AIM_SLOP else (1 if dx > 0.0 else -1)
 					await _frame()
 				ok = done or cleared
+			"glide":
+				_raw = false
+				ok = false
+				for k in GLIDE_MAX_FRAMES:
+					if cleared or not _alive():
+						break
+					_dir = _settle_dir(float(c.args[0]) + float(offsets.get(i, 0.0)))
+					if _dir == 2:
+						_dir = 0
+						ok = true
+						break
+					await _frame()
+				_dir = 0
+				ok = ok or cleared
 			"stay":
 				var sx := float(c.args[0])
 				_raw = false
@@ -338,6 +427,9 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 				if bt and c.args.size() > 0 and String(c.args[0]).begins_with("+"):
 					goal += bt.quick_from()
 				ok = bt != null and await _wait_until(func() -> bool: return bt.count >= goal, MAX_TO_FRAMES)
+			"meet":
+				ok = p.ride != null and p.ride.has_method(&"meet_dir") and await _meet(p.ride, float(c.args[0]) + float(offsets.get(i, 0.0)),
+						float(c.args[1]) if c.args.size() > 1 else NAN)
 			"flag":
 				var flag := stage.get_node_or_null(NodePath(String(c.args[0]))) as Checkpoint
 				ok = flag != null and await _wait_until(func() -> bool: return flag.reached, MAX_TO_FRAMES)
@@ -370,6 +462,65 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 	if not result.ok and result.reason == "":
 		result.reason = "died" if deaths > 0 else "script ended without clearing"
 	return result
+
+
+## `meet` (pong_ride, ball_ride): true once he has met the paddle, passed `until` or is in the door.
+func _meet(ball: Object, off: float, until: float) -> bool:
+	var p := stage.player
+	var many: int = ball.hits
+	var goes: int = ball.way
+	_raw = true
+	for k in MAX_TO_FRAMES:
+		if cleared or ball.hits != many or (not is_nan(until) and (p.global_position.x - until) * goes >= 0.0):
+			return true
+		if not _alive() or not p.is_active():
+			return _alive()
+		_dir = ball.meet_dir(off)
+		await _frame()
+	return false
+
+
+## The commands of a ShipRide. Its pilot says which buttons; a thumb that has changed stays for THUMB frames.
+func _sail(c: Dictionary, shift: float) -> bool:
+	var ship := stage.player.ride as ShipRide
+	if ship == null:
+		return false
+	_raw = false
+	var a: Array = Array(c.args).map(func(s: String) -> float: return float(s))
+	var goal := [Vector2(a[0] + shift, a[1]) if a.size() > 1 else Vector2.ZERO]
+	var frames := int(a[2]) if c.op == "hang" else MAX_TO_FRAMES
+	var slop: float = a[2] if c.op == "ship" and a.size() > 2 else 24.0
+	var fast: float = a[3] if a.size() > 3 else 170.0
+	var there: bool = c.op == "hang"
+	var held := [THUMB, THUMB]
+	var now := Vector2i.ZERO
+	var go := func(_s: TrapBase, side: Vector2) -> void: goal[0] -= side * ship.field.size
+	ship.wrapped.connect(go)
+	for k in frames:
+		if cleared or not _alive():
+			break
+		if c.op == "turn":
+			if ship.turn_to(a[0] + shift) == 0:
+				there = true
+				break
+			now.x = ship.turn_to(a[0] + shift)
+		else:
+			if c.op == "ship" and ship.middle().distance_to(goal[0]) <= slop:
+				there = true
+				break
+			var want := ship.pilot(goal[0], fast, c.op == "hang")
+			for q in 2:
+				held[q] += 1
+				if want[q] != now[q] and held[q] >= THUMB:
+					now[q] = want[q]
+					held[q] = 0
+		_dir = now.x
+		_press_jump(now.y == 1)
+		await _frame()
+	ship.wrapped.disconnect(go)
+	_dir = 0
+	_press_jump(false)
+	return (there and _alive()) or cleared
 
 
 ## The stage's clock (null = none).

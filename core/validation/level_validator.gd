@@ -189,7 +189,9 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 	if not world.has_point(sp - Vector2(0, 1)):
 		_add(n, sid, "SPAWN_OUT_OF_BOUNDS", ERROR, "spawn %s outside the %s world" % [sp, world.size])
 	if not g.supported(sp):
-		_add(n, sid, "SPAWN_NO_GROUND", ERROR, "nothing to stand on at spawn %s" % sp)
+		# Batch 14: under a ride (Player.ride) Nib needs no ground
+		var ride := g.traps.any(func(t: TrapBase) -> bool: return t.has_method(&"ride_step") and t.has_method(&"ride_reset"))
+		_add(n, sid, "SPAWN_NO_GROUND", INFO if ride else ERROR, "nothing to stand on at spawn %s%s" % [sp, " (a ride holds him)" if ride else ""])
 	if g.blocked(sp):
 		_add(n, sid, "SPAWN_BLOCKED", ERROR, "player collider overlaps a solid at spawn")
 	var embers := g.traps.any(func(t: TrapBase) -> bool: return t is Pickup)

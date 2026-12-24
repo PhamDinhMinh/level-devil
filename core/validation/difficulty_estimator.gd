@@ -98,6 +98,10 @@ static func control_changes(traps: Array) -> int:
 	for t in traps:
 		if t is OrbitRing:
 			n += 1 + (t as OrbitRing).turn_lines.size()
+		if t.has_method("ride_step"):      # Batch 14: a ride (Player.ride): the buttons mean something else
+			n += 1
+		if TrapCatalog.id_of(t) == &"trading_places":      # Batch 15: Jump does something else in this room
+			n += 1
 		var c := t as ControlRule
 		if c == null:
 			continue
@@ -126,7 +130,11 @@ static func reads_player(traps: Array) -> int:
 			or (tb.zone_require == TriggerZone.Require.LANDED and not wide) or tb.zone_max_speed > 0.0
 		if "stage2_trigger" in tb and (tb.get("stage2_trigger") as Rect2).has_area():
 			reads = true
-		if reads:
+		if tb.has_method("reads_him") and tb.call("reads_him"):      # Batch 14: a throw aimed by how he runs in that moment
+			reads = true
+		if tb.has_method(&"reads_presses"):      # Batch 15: a SkipPiece answers every press of a button
+			reads = true
+		if reads or TrapCatalog.id_of(tb) == &"trading_places":      # Batch 15: his jump press, and the way he looks
 			n += 1
 	return n
 
@@ -138,7 +146,7 @@ static func pursuers(traps: Array) -> int:
 	var chain := {}
 	for t in traps:
 		var tb := t as TrapBase
-		if tb is CollapseWave or (tb is SlidingHazard and (tb as SlidingHazard).linear):
+		if tb is CollapseWave or (tb is SlidingHazard and (tb as SlidingHazard).linear) or TrapCatalog.id_of(tb) == &"placed_danger":
 			n += 1
 		if tb is HiddenSpikes and not tb.fire_with.is_empty():
 			chain[tb.fire_with] = int(chain.get(tb.fire_with, 0)) + 1

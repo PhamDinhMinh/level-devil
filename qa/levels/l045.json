@@ -1,0 +1,1428 @@
+{
+ "level": 45,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l045_s01",
+   "solution": [
+    "dir r",
+    "to 512",
+    "jump 6",
+    "to 726",
+    "jump 6",
+    "wait 20",
+    "press 0",
+    "wait 40",
+    "press l",
+    "led 620",
+    "jump 6",
+    "led 252",
+    "jump 6",
+    "led 168",
+    "press 0",
+    "wait 20",
+    "press r",
+    "wait 6",
+    "led 518",
+    "jump 6",
+    "led 990",
+    "press 0",
+    "wait 10",
+    "press l",
+    "led 660",
+    "press 0",
+    "wait 190",
+    "press l",
+    "led 612",
+    "jump 6",
+    "led 340",
+    "jump 6",
+    "led 144",
+    "press 0",
+    "grounded 200",
+    "wait 55",
+    "press r",
+    "to 610",
+    "jump 6",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "run right",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "Pit"
+     ]
+    },
+    {
+     "label": "stop short of the teeth",
+     "route": [
+      "dir r",
+      "to 512",
+      "jump 6",
+      "wait 200"
+     ],
+     "fires": [
+      "Baton"
+     ]
+    },
+    {
+     "label": "the way of the reference: the teeth to the switch, then to the right",
+     "route": [
+      "dir r",
+      "to 512",
+      "jump 6",
+      "to 726",
+      "jump 6",
+      "wait 20",
+      "press 0",
+      "wait 40",
+      "press l",
+      "led 620",
+      "jump 6",
+      "led 236",
+      "wait 6",
+      "press r",
+      "led 518",
+      "jump 6",
+      "wait 200"
+     ],
+     "fires": [
+      "EdgeL"
+     ]
+    },
+    {
+     "label": "the teeth to the door, it is so near",
+     "route": [
+      "dir r",
+      "to 512",
+      "jump 6",
+      "to 726",
+      "jump 6",
+      "wait 20",
+      "press 0",
+      "wait 40",
+      "press r",
+      "wait 100"
+     ],
+     "fires": [
+      "Baton"
+     ]
+    },
+    {
+     "label": "the teeth into the pit",
+     "route": [
+      "dir r",
+      "to 512",
+      "jump 6",
+      "to 726",
+      "jump 6",
+      "wait 20",
+      "press 0",
+      "wait 40",
+      "press l",
+      "wait 200"
+     ],
+     "fires": [
+      "Baton"
+     ]
+    },
+    {
+     "label": "the door back to the switch without looking",
+     "route": [
+      "dir r",
+      "to 512",
+      "jump 6",
+      "to 726",
+      "jump 6",
+      "wait 20",
+      "press 0",
+      "wait 40",
+      "press l",
+      "led 620",
+      "jump 6",
+      "led 252",
+      "jump 6",
+      "led 168",
+      "press 0",
+      "wait 20",
+      "press r",
+      "wait 6",
+      "led 518",
+      "jump 6",
+      "led 990",
+      "press 0",
+      "wait 10",
+      "press l",
+      "led 612",
+      "jump 6",
+      "wait 200"
+     ],
+     "fires": [
+      "EdgeR"
+     ]
+    },
+    {
+     "label": "fetch him with the door, as in the reference",
+     "route": [
+      "dir r",
+      "to 512",
+      "jump 6",
+      "to 726",
+      "jump 6",
+      "wait 20",
+      "press 0",
+      "wait 40",
+      "press l",
+      "led 620",
+      "jump 6",
+      "led 252",
+      "jump 6",
+      "led 168",
+      "press 0",
+      "wait 20",
+      "press r",
+      "wait 6",
+      "led 518",
+      "jump 6",
+      "led 990",
+      "press 0",
+      "wait 10",
+      "press l",
+      "led 660",
+      "press 0",
+      "wait 190",
+      "press l",
+      "led 612",
+      "jump 6",
+      "led 340",
+      "jump 6",
+      "led 144",
+      "press 0",
+      "grounded 200",
+      "wait 55",
+      "press r",
+      "wait 200"
+     ],
+     "fires": [
+      "EdgeR"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R45-1-1: the plain room; a pit opens in front of him and a row of teeth comes up behind it",
+     "nodes": [
+      "Baton",
+      "Pit",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R45-1-2: over the teeth he is thrown against the ceiling and hangs there; the buttons move the teeth",
+     "nodes": [
+      "Baton"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R45-1-3: a switch turns up where he began; what obeys hands the buttons to what it touches: teeth, switch, door",
+     "nodes": [
+      "Baton"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R45-1-5: the door on the switch brings him down, and it is still the door that obeys",
+     "nodes": [
+      "Baton"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A45-1-1: teeth that nobody leads go on by themselves, up and down between the wall and the pit (the reference takes them away): the switch has to get away from them, the door over them, twice",
+     "nodes": [
+      "Baton"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A45-1-2: once he is down he obeys again as well, the other way round: the door and he run towards each other over the same pit, with one Jump for both",
+     "nodes": [
+      "Baton"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "A45-1-3: the edge of the pit breaks off behind whoever jumps from it: 48 wide for him, 72 for the teeth, 96 for all the others",
+     "nodes": [
+      "EdgeL",
+      "EdgeR"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "A45-1-4: teeth and door: the door breaks and that is the end (in the reference the teeth walk through it)",
+     "nodes": [
+      "Baton"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l045_s02",
+   "solution": [
+    "to 460",
+    "jump 6",
+    "to 680",
+    "dir 0",
+    "wait 12",
+    "jump 6",
+    "wait 20",
+    "dir l",
+    "traded",
+    "wait 3",
+    "dir 0",
+    "wait 14",
+    "dir r",
+    "jump 6",
+    "dir 0",
+    "wait 16",
+    "dir l",
+    "traded",
+    "wait 3",
+    "dir 0",
+    "wait 14",
+    "dir r",
+    "jump 6",
+    "dir 0",
+    "wait 16",
+    "dir l",
+    "traded",
+    "wait 3",
+    "dir 0",
+    "wait 14",
+    "jump 6",
+    "grounded",
+    "wait 4",
+    "jump 6",
+    "grounded",
+    "wait 4",
+    "jump 6",
+    "grounded",
+    "wait 4",
+    "jump 6",
+    "grounded",
+    "wait 4",
+    "dir r",
+    "clear"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "run to the door",
+     "route": [
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "Teeth"
+     ]
+    },
+    {
+     "label": "past the teeth and on to the door",
+     "route": [
+      "to 460",
+      "jump 6",
+      "wait 100"
+     ],
+     "fires": [
+      "Teeth",
+      "Places"
+     ]
+    },
+    {
+     "label": "in the door's place he runs on",
+     "route": [
+      "to 460",
+      "jump 6",
+      "to 680",
+      "jump 6",
+      "wait 60"
+     ],
+     "fires": [
+      "MoreTeeth",
+      "Places"
+     ]
+    },
+    {
+     "label": "the way that clears the reference: stop there, turn, walk back to the door",
+     "route": [
+      "to 460",
+      "jump 6",
+      "to 680",
+      "dir 0",
+      "wait 12",
+      "jump 6",
+      "wait 20",
+      "dir l",
+      "wait 90"
+     ],
+     "fires": [
+      "MoreTeeth",
+      "Places"
+     ]
+    },
+    {
+     "label": "free for the first time, and he stands and looks",
+     "route": [
+      "to 460",
+      "jump 6",
+      "to 680",
+      "dir 0",
+      "wait 12",
+      "jump 6",
+      "wait 20",
+      "dir l",
+      "traded",
+      "wait 3",
+      "dir 0",
+      "wait 14",
+      "dir r",
+      "jump 6",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Saw"
+     ]
+    },
+    {
+     "label": "the second time the door goes he runs on",
+     "route": [
+      "to 460",
+      "jump 6",
+      "to 680",
+      "dir 0",
+      "wait 12",
+      "jump 6",
+      "wait 20",
+      "dir l",
+      "traded",
+      "wait 3",
+      "dir 0",
+      "wait 14",
+      "dir r",
+      "jump 6",
+      "dir 0",
+      "wait 16",
+      "dir l",
+      "traded",
+      "wait 60"
+     ],
+     "fires": [
+      "Saw"
+     ]
+    },
+    {
+     "label": "the last time the door goes he runs on",
+     "route": [
+      "to 460",
+      "jump 6",
+      "to 680",
+      "dir 0",
+      "wait 12",
+      "jump 6",
+      "wait 20",
+      "dir l",
+      "traded",
+      "wait 3",
+      "dir 0",
+      "wait 14",
+      "dir r",
+      "jump 6",
+      "dir 0",
+      "wait 16",
+      "dir l",
+      "traded",
+      "wait 3",
+      "dir 0",
+      "wait 14",
+      "dir r",
+      "jump 6",
+      "dir 0",
+      "wait 16",
+      "dir l",
+      "traded",
+      "wait 60"
+     ],
+     "fires": [
+      "Saw",
+      "Places"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R45-2-7, -8: the plain room, Nib at the left, the door at the right; nothing can be seen before it comes, and every life begins like this",
+     "nodes": [
+      "@terrain",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R45-2-1, -2: he is suddenly where the door was and the door is where he came from. His speed goes on",
+     "nodes": [
+      "Places"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R45-2-1, -6: a danger stands where he arrives, in the direction he is running",
+     "nodes": [
+      "MoreTeeth",
+      "Saw"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R45-2-3, -4: teeth too high to jump over, and they come after him",
+     "nodes": [
+      "Teeth",
+      "MoreTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R45-2-5: right before the door places change once more, and the teeth stand where it stood",
+     "nodes": [
+      "Places",
+      "Teeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A45-2-1: no line in the floor does it, he does: Jump changes him with the next thing in front of him. It is the only way past the teeth, and it leaves them behind him",
+     "nodes": [
+      "Places",
+      "Teeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A45-2-2: the door does not let him in with a danger behind his back, it changes places with that danger. The way out is to change places with the door, from the left or from the right",
+     "nodes": [
+      "Places",
+      "MoreTeeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "A45-2-3: when the way is free for the first time a saw rolls out of the wall behind him, twice as fast as the teeth",
+     "nodes": [
+      "Saw"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "A45-2-4: when it is free the second time the door changes with the farthest danger: all three stand between them, and he has to go through the row",
+     "nodes": [
+      "Places"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l045_s03",
+   "solution": [
+    "to 236",
+    "dir 0",
+    "wait 57",
+    "dir r",
+    "wait 69",
+    "jump 3",
+    "grounded",
+    "dir 0",
+    "wait 57",
+    "dir r",
+    "wait 5",
+    "jump 3",
+    "grounded",
+    "dir 0",
+    "wait 57",
+    "dir r",
+    "wait 17",
+    "jump 3",
+    "grounded",
+    "wait 9",
+    "jump 3",
+    "grounded",
+    "dir 0",
+    "wait 50",
+    "dir r",
+    "to 1080",
+    "jump 3",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "trust the first picture: hold right",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "LongSlab"
+     ]
+    },
+    {
+     "label": "look for as long as he likes",
+     "route": [
+      "to 236",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Saw5"
+     ]
+    },
+    {
+     "label": "the way of the reference, blind: left, up the steps, then hold right",
+     "route": [
+      "to 164",
+      "jump 3",
+      "dir 0",
+      "grounded",
+      "jump 3",
+      "dir l",
+      "grounded",
+      "jump 3",
+      "dir 0",
+      "grounded",
+      "dir r",
+      "to 80",
+      "jump 3",
+      "grounded",
+      "wait 200"
+     ],
+     "fires": [
+      "RoadA",
+      "TeethA"
+     ]
+    },
+    {
+     "label": "off the first belt too late",
+     "route": [
+      "to 236",
+      "dir 0",
+      "wait 57",
+      "dir r",
+      "wait 90"
+     ],
+     "fires": [
+      "LongSlab"
+     ]
+    },
+    {
+     "label": "the second belt with the timing of the first: one jump and on",
+     "route": [
+      "to 236",
+      "dir 0",
+      "wait 57",
+      "dir r",
+      "wait 69",
+      "jump 3",
+      "grounded",
+      "dir 0",
+      "wait 57",
+      "dir r",
+      "wait 5",
+      "jump 3",
+      "grounded",
+      "dir 0",
+      "wait 57",
+      "dir r",
+      "wait 17",
+      "jump 3",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "BeltB1"
+     ]
+    },
+    {
+     "label": "trust the light that comes by itself",
+     "route": [
+      "to 236",
+      "dir 0",
+      "wait 57",
+      "dir r",
+      "wait 69",
+      "jump 3",
+      "grounded",
+      "dir 0",
+      "wait 57",
+      "dir r",
+      "wait 5",
+      "jump 3",
+      "grounded",
+      "dir 0",
+      "wait 57",
+      "dir r",
+      "wait 17",
+      "jump 3",
+      "grounded",
+      "wait 9",
+      "jump 3",
+      "grounded",
+      "dir 0",
+      "wait 50",
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "LastSlab"
+     ]
+    },
+    {
+     "label": "three long looks on the way",
+     "route": [
+      "to 236",
+      "dir 0",
+      "wait 90",
+      "dir r",
+      "wait 69",
+      "jump 3",
+      "grounded",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Saw5"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R45-3-1: the plain room is shown until his first step, then only Nib and the door are left",
+     "nodes": [
+      "Dark"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R45-3-2: the flat floor of the picture is not there: a pit with teeth right of the start",
+     "nodes": [
+      "@terrain",
+      "LongSlab"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "the way that leads to the left first, up over steps and along a roof with a gap in it",
+     "nodes": [
+      "StepLow",
+      "StepHigh",
+      "RoadA",
+      "RoadB",
+      "TeethA",
+      "TeethB"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "whenever he stands still for 0.2 s the room can be seen again, and it is true; what moves in it moves only while he cannot see it: a belt that comes towards him",
+     "nodes": [
+      "BeltA1",
+      "BeltA2",
+      "BeltA3"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "looking has a price: a wall of saws comes from the left, and only while it is light. The first look of a life is free",
+     "nodes": [
+      "Saw1",
+      "Saw2",
+      "Saw3",
+      "Saw4",
+      "Saw5",
+      "Saw6"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "the second belt runs with him: his jumps are short on it",
+     "nodes": [
+      "First1",
+      "First2",
+      "First3",
+      "First4",
+      "First5",
+      "BeltB1",
+      "BeltB2",
+      "BeltB3",
+      "BeltB4"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "before the door the light comes back although he runs, and it shows the plain floor of the beginning: the last pit is not in that picture",
+     "nodes": [
+      "LastSlab"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l045_s04",
+   "solution": [
+    "dir r",
+    "wait 200",
+    "to 842",
+    "dir l",
+    "wait 5",
+    "dir 0",
+    "wait 96",
+    "to 798",
+    "jump 13",
+    "to 716",
+    "dir 0",
+    "grounded",
+    "wait 82",
+    "to 932",
+    "wait 8",
+    "dir l",
+    "wait 5",
+    "dir 0",
+    "wait 95",
+    "dir r",
+    "to 1185",
+    "wait 20",
+    "dir l",
+    "wait 5",
+    "dir 0",
+    "wait 130",
+    "dir l",
+    "jump 13",
+    "to 1084",
+    "dir r",
+    "wait 4",
+    "dir 0",
+    "wait 95",
+    "dir l",
+    "clear 120"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "over the low place and on",
+     "route": [
+      "dir r",
+      "to 440",
+      "jump 30",
+      "wait 200"
+     ],
+     "fires": [
+      "SlabRight"
+     ]
+    },
+    {
+     "label": "tall in the open",
+     "route": [
+      "to 310",
+      "dir l",
+      "to 230",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "SlabRight"
+     ]
+    },
+    {
+     "label": "lie flat under the first row",
+     "route": [
+      "dir r",
+      "wait 200",
+      "to 822",
+      "dir 0",
+      "wait 200"
+     ],
+     "fires": [
+      "Second"
+     ]
+    },
+    {
+     "label": "reference: walk from one gap to the next",
+     "route": [
+      "dir r",
+      "wait 200",
+      "to 842",
+      "dir l",
+      "wait 5",
+      "dir 0",
+      "wait 96",
+      "dir l",
+      "wait 200"
+     ],
+     "fires": [
+      "Second"
+     ]
+    },
+    {
+     "label": "stay where the first gap was",
+     "route": [
+      "dir r",
+      "wait 200",
+      "to 842",
+      "dir l",
+      "wait 5",
+      "dir 0",
+      "wait 96",
+      "wait 200"
+     ],
+     "fires": [
+      "Second"
+     ]
+    },
+    {
+     "label": "rest after the third row",
+     "route": [
+      "dir r",
+      "wait 200",
+      "to 842",
+      "dir l",
+      "wait 5",
+      "dir 0",
+      "wait 96",
+      "to 798",
+      "jump 13",
+      "to 716",
+      "dir 0",
+      "grounded",
+      "wait 82",
+      "to 932",
+      "wait 8",
+      "dir l",
+      "wait 5",
+      "dir 0",
+      "wait 95",
+      "wait 200"
+     ],
+     "fires": [
+      "Claw10"
+     ]
+    },
+    {
+     "label": "walk straight to the door",
+     "route": [
+      "dir r",
+      "wait 200",
+      "to 842",
+      "dir l",
+      "wait 5",
+      "dir 0",
+      "wait 96",
+      "to 798",
+      "jump 13",
+      "to 716",
+      "dir 0",
+      "grounded",
+      "wait 82",
+      "to 932",
+      "wait 8",
+      "dir l",
+      "wait 5",
+      "dir 0",
+      "wait 95",
+      "dir r",
+      "to 1185",
+      "wait 20",
+      "dir l",
+      "wait 5",
+      "dir 0",
+      "wait 130",
+      "dir l",
+      "jump 13",
+      "wait 90"
+     ],
+     "fires": [
+      "Guard"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R45-4-1, -2, -3: the plain room; the ceiling jumps up and has teeth, he is drawn out tall and needs the one gap in them",
+     "nodes": [
+      "@terrain",
+      "First",
+      "Ceiling",
+      "TeethLeft",
+      "TeethRight"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R45-4-4: flat and wide; the floor opens and only some of it is left",
+     "nodes": [
+      "Second",
+      "Crack1",
+      "Crack2",
+      "Crack3",
+      "CrackTeeth1",
+      "CrackTeeth2",
+      "CrackTeeth3"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R45-4-5, -6: shut in between two walls, thin, and rows of discs with one gap come down",
+     "nodes": [
+      "Curtain",
+      "Row1_1",
+      "Row1_2",
+      "Row1_3",
+      "Row1_4",
+      "Row1_5",
+      "Row1_6",
+      "Row1_7",
+      "Row1_8",
+      "Row1_9",
+      "Row1_10",
+      "Row1_11",
+      "Row1_12",
+      "Row1_13",
+      "Row1_14",
+      "Row1_15",
+      "Row1_16",
+      "Row1_17",
+      "Row1_18",
+      "Row1_19",
+      "Row2_1",
+      "Row2_2",
+      "Row2_3",
+      "Row2_4",
+      "Row2_5",
+      "Row2_6",
+      "Row2_7",
+      "Row2_8",
+      "Row2_9",
+      "Row2_10",
+      "Row2_11",
+      "Row2_12",
+      "Row2_13",
+      "Row2_14",
+      "Row2_15",
+      "Row2_16",
+      "Row2_17",
+      "Row2_18",
+      "Row2_19",
+      "Row3_1",
+      "Row3_2",
+      "Row3_3",
+      "Row3_4",
+      "Row3_5",
+      "Row3_6",
+      "Row3_7",
+      "Row3_8",
+      "Row3_9",
+      "Row3_10",
+      "Row3_11",
+      "Row3_12",
+      "Row3_13",
+      "Row3_14",
+      "Row3_15",
+      "Row3_16",
+      "Row3_17",
+      "Row3_18",
+      "Row3_19"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R45-4-7, -8: small, through a slit to the door, and claws grow out of the floor behind him",
+     "nodes": [
+      "Slit",
+      "Claw1",
+      "Claw2",
+      "Claw3",
+      "Claw4",
+      "Claw5",
+      "Claw6",
+      "Claw7",
+      "Claw8",
+      "Claw9",
+      "Claw10",
+      "Claw11"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A45-4-1: nobody changes his shape for him: to the left he is tall and thin, to the right flat and wide, and he keeps the shape of his last step",
+     "nodes": [
+      "Size"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A45-4-2: the ceiling comes down, and there are two ways out: tall under the gap over the corner he came from, or flat in the low place on the right",
+     "nodes": [
+      "SlabLeft",
+      "SlabRight",
+      "PitLid",
+      "SlabGone"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "A45-4-3: three rows, and the way between their gaps goes over holes: to the right he lies across them, to the left he is thin and has to jump",
+     "nodes": [
+      "Row3_1",
+      "Row3_2",
+      "Row3_3",
+      "Row3_4",
+      "Row3_5",
+      "Row3_6",
+      "Row3_7",
+      "Row3_8",
+      "Row3_9",
+      "Row3_10",
+      "Row3_11",
+      "Row3_12",
+      "Row3_13",
+      "Row3_14",
+      "Row3_15",
+      "Row3_16",
+      "Row3_17",
+      "Row3_18",
+      "Row3_19"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "A45-4-4: the floor under the door goes up, and the door can only be reached from behind: under it flat, back over it tall",
+     "nodes": [
+      "Step",
+      "Exit"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A5",
+     "reference": "A45-4-5: a saw goes to and fro at the height of a tall man's chest, over the last few steps: lie down in front of the door, let it pass, get up behind it",
+     "nodes": [
+      "Guard"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l045_s05",
+   "solution": [
+    "dir r",
+    "to 650",
+    "dir 0",
+    "close First -52",
+    "dir r",
+    "to 938",
+    "dir 0",
+    "close FromRight 90",
+    "jump 3",
+    "close FromLeft 90",
+    "jump 3",
+    "close Fourth 80",
+    "jump 3",
+    "close Fourth -80",
+    "dir l",
+    "to 888",
+    "dir 0",
+    "close Late 90",
+    "jump 3",
+    "close Later 90",
+    "jump 3",
+    "clear 400"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "straight to the far wall and down along it, as in the reference",
+     "route": [
+      "dir r",
+      "wait 1200"
+     ],
+     "fires": [
+      "First"
+     ]
+    },
+    {
+     "label": "a press for the wall, as for the first row",
+     "route": [
+      "dir r",
+      "to 480",
+      "dir 0",
+      "close First 65",
+      "jump 3",
+      "close WallA 80",
+      "jump 3",
+      "wait 400"
+     ],
+     "fires": [
+      "First",
+      "WallA"
+     ]
+    },
+    {
+     "label": "through the wall and then no press at all",
+     "route": [
+      "dir r",
+      "to 650",
+      "dir 0",
+      "close First -52",
+      "dir r",
+      "to 938",
+      "dir 0",
+      "wait 600"
+     ],
+     "fires": [
+      "WallA",
+      "FromRight"
+     ]
+    },
+    {
+     "label": "the big one presses as early as the small one",
+     "route": [
+      "dir r",
+      "to 650",
+      "dir 0",
+      "close First -52",
+      "dir r",
+      "to 938",
+      "dir 0",
+      "close FromRight 90",
+      "jump 3",
+      "close FromLeft 90",
+      "jump 3",
+      "close Fourth 130",
+      "jump 3",
+      "wait 300"
+     ],
+     "fires": [
+      "Big",
+      "Fourth"
+     ]
+    },
+    {
+     "label": "stay where the first wall was open",
+     "route": [
+      "dir r",
+      "to 650",
+      "dir 0",
+      "close First -52",
+      "dir r",
+      "to 938",
+      "dir 0",
+      "close FromRight 90",
+      "jump 3",
+      "close FromLeft 90",
+      "jump 3",
+      "close Fourth 80",
+      "jump 3",
+      "close Fourth -80",
+      "wait 600"
+     ],
+     "fires": [
+      "LastA"
+     ]
+    },
+    {
+     "label": "hang over the door and touch nothing",
+     "route": [
+      "dir r",
+      "to 650",
+      "dir 0",
+      "close First -52",
+      "dir r",
+      "to 938",
+      "dir 0",
+      "close FromRight 90",
+      "jump 3",
+      "close FromLeft 90",
+      "jump 3",
+      "close Fourth 80",
+      "jump 3",
+      "close Fourth -80",
+      "dir l",
+      "to 888",
+      "dir 0",
+      "wait 600"
+     ],
+     "fires": [
+      "Late"
+     ]
+    },
+    {
+     "label": "a press too many in front of the door",
+     "route": [
+      "dir r",
+      "to 650",
+      "dir 0",
+      "close First -52",
+      "dir r",
+      "to 938",
+      "dir 0",
+      "close FromRight 90",
+      "jump 3",
+      "close FromLeft 90",
+      "jump 3",
+      "close Fourth 80",
+      "jump 3",
+      "close Fourth -80",
+      "dir l",
+      "to 888",
+      "dir 0",
+      "close Late 90",
+      "jump 3",
+      "wait 10",
+      "jump 3",
+      "wait 400"
+     ],
+     "fires": [
+      "Late",
+      "Later"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R45-5-1: a tall open room, a small ledge high up, the door low at the other side on a pillar; he hardly weighs anything, Jump does nothing in the air",
+     "nodes": [
+      "Light",
+      "Exit",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R45-5-2, -3: a row of round things rises through the whole room and stands somewhere else all of a sudden",
+     "nodes": [
+      "First"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R45-5-4: a single one comes across, and it too stands somewhere else all of a sudden",
+     "nodes": [
+      "FromRight"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R45-5-5: the door and its pillar are suddenly somewhere else, and back again; who comes down beside it dies",
+     "nodes": [
+      "Hop",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A45-5-1: the game does not skip by the clock but whenever he presses a button: everything except him is a second further on, the door at its next place. The first row goes past through its gap, or a press takes it over him",
+     "nodes": [
+      "First",
+      "Hop"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A45-5-2: a wall of two rows is thicker than one second: a press leaves him in it. It has two gaps, and every press on the way there brings it a second nearer",
+     "nodes": [
+      "WallA",
+      "WallB"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "A45-5-3: one from each side, always as high as he is, so there is no sinking out of their way: a press each, or one for both in the middle",
+     "nodes": [
+      "FromLeft",
+      "FromRight"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "A45-5-4, out of stage 4 for three seconds: he is twice his size, just as a row without a gap comes from above: the press has to be later than the others",
+     "nodes": [
+      "Deep",
+      "Big",
+      "Fourth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A5",
+     "reference": "A45-5-5: the last wall has its gaps over two of the door's places, and while he waits in one two more come that ask for a press. The door goes on with every one of them: count, or put it right with quick presses",
+     "nodes": [
+      "LastA",
+      "LastB",
+      "Late",
+      "Later"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

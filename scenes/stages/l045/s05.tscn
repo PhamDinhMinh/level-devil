@@ -1,0 +1,173 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="3"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="4"]
+[ext_resource type="Script" path="res://traps/skip_piece.gd" id="5"]
+[ext_resource type="Script" path="res://traps/body_dome.gd" id="6"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="7"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l045_s05"
+spawn_point = Vector2(76, 130)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 600
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 130, 56, 30), Rect2(48, 600, 1200, 120)])
+
+[node name="Teeth" type="Node2D" parent="."]
+position = Vector2(48, 585)
+script = ExtResource("3")
+count = 50
+tall = true
+visual_hazard = true
+
+[node name="Light" type="Node2D" parent="."]
+script = ExtResource("4")
+show_cue = false
+phys_run_speed = 260
+phys_gravity = 640
+phys_max_fall = 25
+phys_jump_velocity = -250
+phys_stop_time = 0.17
+trap_id = &"l045_s05_light"
+
+[node name="First" type="Node2D" parent="."]
+script = ExtResource("5")
+line_y = 138
+first = Vector2(72, 628)
+count = 25
+holes = [12, 13]
+move = Vector2(0, -120)
+gone = 860
+trap_id = &"l045_s05_first"
+
+[node name="WallA" type="Node2D" parent="."]
+script = ExtResource("5")
+line_y = 215
+first = Vector2(72, 628)
+count = 25
+holes = [5, 6, 18, 19]
+move = Vector2(0, -120)
+gone = 860
+trap_id = &"l045_s05_walla"
+
+[node name="WallB" type="Node2D" parent="."]
+script = ExtResource("5")
+line_y = 215
+first = Vector2(96, 688)
+count = 24
+holes = [4, 5, 6, 17, 18, 19]
+move = Vector2(0, -120)
+gone = 860
+trap_id = &"l045_s05_wallb"
+
+[node name="FromLeft" type="Node2D" parent="."]
+script = ExtResource("5")
+line_y = 275
+first = Vector2(20, 257)
+count = 1
+move = Vector2(200, 0)
+gone = 1400
+level = 60
+trap_id = &"l045_s05_fromleft"
+
+[node name="FromRight" type="Node2D" parent="."]
+script = ExtResource("5")
+line_y = 275
+first = Vector2(1276, 257)
+count = 1
+move = Vector2(-200, 0)
+gone = 1400
+level = 60
+trap_id = &"l045_s05_fromright"
+
+[node name="Deep" type="Node2D" parent="."]
+script = ExtResource("5")
+line_y = 332
+support_only = true
+trap_id = &"l045_s05_deep"
+
+[node name="Big" type="Node2D" parent="."]
+script = ExtResource("6")
+dome_rect = Rect2(60, 600, 0, 0)
+custom_scale = Vector2(2, 2)
+delay = 0
+grow_time = 0.4
+revert_after = 3
+rearm_on_exit = false
+fire_with = NodePath("../Deep")
+chain_delay = 0
+trap_id = &"l045_s05_big"
+
+[node name="Fourth" type="Node2D" parent="."]
+script = ExtResource("5")
+line_y = 345
+first = Vector2(72, -30)
+count = 25
+holes = []
+move = Vector2(0, 160)
+gone = 860
+trap_id = &"l045_s05_fourth"
+
+[node name="LastA" type="Node2D" parent="."]
+script = ExtResource("5")
+line_y = 375
+first = Vector2(72, -30)
+count = 25
+holes = [10, 11, 16, 17]
+move = Vector2(0, 120)
+gone = 860
+trap_id = &"l045_s05_lasta"
+
+[node name="LastB" type="Node2D" parent="."]
+script = ExtResource("5")
+line_y = 375
+first = Vector2(96, -90)
+count = 24
+holes = [9, 10, 11, 15, 16, 17]
+move = Vector2(0, 120)
+gone = 860
+trap_id = &"l045_s05_lastb"
+
+[node name="Late" type="Node2D" parent="."]
+script = ExtResource("5")
+line_y = 425
+first = Vector2(1276, 407)
+count = 1
+move = Vector2(-260, 0)
+gone = 1400
+level = 60
+trap_id = &"l045_s05_late"
+
+[node name="Later" type="Node2D" parent="."]
+script = ExtResource("5")
+line_y = 425
+first = Vector2(20, 407)
+count = 1
+move = Vector2(200, 0)
+gone = 1400
+level = 60
+trap_id = &"l045_s05_later"
+
+[node name="Exit" type="Node2D" parent="."]
+script = ExtResource("7")
+anchors = Array[Vector2]([Vector2(864, 552)])
+triggers = []
+door_enter_airborne = true
+trap_id = &"l045_s05_exit"
+
+[node name="Hop" type="Node2D" parent="."]
+script = ExtResource("5")
+carries = NodePath("../Exit")
+places = Array[Vector2]([Vector2(864, 552), Vector2(576, 552), Vector2(864, 552), Vector2(1152, 552)])
+pillar = Vector2(48, 48)
+support_only = true
+trap_id = &"l045_s05_hop"

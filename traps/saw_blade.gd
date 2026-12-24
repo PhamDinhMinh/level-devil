@@ -92,6 +92,10 @@ extends TrapBase
 ##   harmless         looks like every other saw and does nothing to him
 ##   push_at          with harmless, > 0: while the saw moves sideways, a Nib in front of its centre and nearer to it than this many pt is
 ##                    taken along at that distance, at the saw's speed. A saw that backs away from him leaves him where he is; a wall stops him.
+## Batch 13 (Level 043, stage 3: the hunter), both step keys off by default:
+##   "after": int     the step waits until the trap hold_traps[int] has triggered in this life (a hold zone, "hold", cannot follow a trap)
+##   "level": float   for this many s the saw goes up or down to Nib's height (his middle, "level_off" pt lower) at "level_speed" pt/s
+##                    (default 160); x stays. Then the next step starts from the height it has reached ("by" = straight on from there)
 ## Rideable top (rideable): a one-way cap, the chord of a ride_arc° arc on top of the disc (60° = one
 ## radius wide); Nib stands on it and is carried (engine platform velocity).
 
@@ -118,6 +122,7 @@ const METAL := Color("#C9C2D1")
 @export var steps: Array[Dictionary] = []
 @export var hold_triggers: Array[Rect2] = []
 @export var hold_require: TriggerZone.Require = TriggerZone.Require.ANY
+@export var hold_traps: Array[NodePath] = []      ## Batch 13: the traps a step's "after" waits for.
 @export var despawn_y := 800.0
 @export var rideable := false
 @export var ride_arc := 60.0
@@ -411,6 +416,8 @@ func _run_step(delta: float) -> void:
 		var h := int(st.get("hold", -1))
 		if h >= 0 and h < _hold_hit.size() and not _hold_hit[h]:
 			return
+		if st.has("after") and not _has_triggered(int(st["after"])):
+			return
 		_phase = 1
 		_t = 0.0
 	if _phase == 1:
@@ -462,6 +469,12 @@ func _run_step(delta: float) -> void:
 		_next()
 
 
+## hold_traps[i] has triggered in this life.
+func _has_triggered(i: int) -> bool:
+	var t := get_node_or_null(hold_traps[i]) as TrapBase if i >= 0 and i < hold_traps.size() else null
+	return t != null and t.state != State.BEFORE
+
+
 func _begin_act(st: Dictionary) -> void:
 	_phase = 2
 	_t = 0.0
@@ -511,6 +524,13 @@ func _act_move(st: Dictionary, delta: float) -> bool:
 		if _rise_k >= 1.0 and not st.has("z"):
 			disc.z_index = 1
 		return _rise_k >= 1.0 and not st.has("to") and not st.has("by") and not st.has("roll")
+	if st.has("level"):
+		_t += delta
+		var p := _player()
+		if p:
+			var y := to_local(p.global_position).y + BODY_OFFSET.y + float(st.get("level_off", 0.0))
+			pos.y = move_toward(pos.y, y, float(st.get("level_speed", 160.0)) * delta)
+		return _t >= float(st["level"]) - 0.0001
 	if st.has("to") or st.has("by"):
 		var to := _to
 		pos = to if _move_speed == INF else pos.move_toward(to, _move_speed * delta)

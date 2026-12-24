@@ -1,0 +1,109 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/rungs.gd" id="3"]
+[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/pusher.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l046_s02"
+spawn_point = Vector2(640, 576)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+room_top = -600
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, -600, 48, 1320), Rect2(1248, -600, 48, 1320), Rect2(48, 576, 1200, 144), Rect2(264, 384, 376, 48), Rect2(48, 96, 864, 48), Rect2(48, 48, 96, 48), Rect2(48, 0, 48, 48), Rect2(168, -48, 888, 48), Rect2(48, -240, 912, 96)])
+
+[node name="Ladder" type="Node2D" parent="."]
+script = ExtResource("3")
+mode = 2
+lines = Array[Rect2]([Rect2(60, 528, 72, 6), Rect2(60, 480, 72, 6), Rect2(60, 432, 72, 6)])
+shift = Vector2(96, 0)
+back = 1.2
+trap_id = &"l046_s02_ladder"
+
+[node name="Shy" type="Node2D" parent="."]
+script = ExtResource("3")
+mode = 0
+lines = Array[Rect2]([Rect2(644, 336, 100, 6), Rect2(752, 288, 80, 6), Rect2(832, 240, 72, 6), Rect2(944, 192, 112, 6), Rect2(944, 144, 72, 6)])
+steady_with = NodePath("../SwitchStay")
+trap_id = &"l046_s02_shy"
+
+[node name="Restless" type="Node2D" parent="."]
+script = ExtResource("3")
+mode = 1
+lines = Array[Rect2]([Rect2(1104, 528, 48, 6), Rect2(1200, 480, 48, 6), Rect2(1104, 432, 48, 6), Rect2(1200, 384, 48, 6), Rect2(1104, 336, 48, 6), Rect2(1200, 288, 48, 6), Rect2(1104, 240, 48, 6)])
+trap_id = &"l046_s02_restless"
+
+[node name="Landing" type="StaticBody2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(1008, 96, 72, 6)
+
+[node name="SwitchStay" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(828, 84, 24, 12)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(816, 40, 48, 60)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 6),
+"time": 0.03
+}])
+trap_id = &"l046_s02_switchstay"
+
+[node name="PusherA" type="Node2D" parent="."]
+script = ExtResource("6")
+floor_y = 96
+x_from = 300
+x_to = 912
+line = 680
+line_dir = -1
+band = Vector2(30, 100)
+trap_id = &"l046_s02_pushera"
+
+[node name="PusherB" type="Node2D" parent="."]
+script = ExtResource("6")
+floor_y = -48
+x_from = 260
+x_to = 1056
+line = 440
+line_dir = 1
+band = Vector2(-120, -40)
+lift = 192
+trap_id = &"l046_s02_pusherb"
+
+[node name="PusherC" type="Node2D" parent="."]
+script = ExtResource("6")
+floor_y = -240
+x_from = 240
+x_to = 960
+line = 700
+line_dir = -1
+band = Vector2(-320, -236)
+trap_id = &"l046_s02_pusherc"
+
+[node name="PusherD" type="Node2D" parent="."]
+script = ExtResource("6")
+floor_y = -240
+x_from = 240
+x_to = 960
+fire_with = NodePath("../PusherC")
+chain_delay = 0.6
+trap_id = &"l046_s02_pusherd"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(132, -240)
+script = ExtResource("7")

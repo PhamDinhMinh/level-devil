@@ -82,6 +82,13 @@ extends TrapBase
 ##   beat_pull          Batch 10 (reference L39, docs/research/batch10_l39_measured.md): every odd tick turns gravity over, every even one
 ##                      turns it back: Nib is pulled up at beat_pull pt/s² (Player.pull_accel). 0 = off, the default. beat_pull_air = the
 ##                      share of his run speed in the air after a turn
+##   phys_stop_time     Batch 13 (reference L43, docs/research/batch13_l43_measured.md): how long he glides on once Left / Right is let go (s, from a
+##                      full run to standing, on the ground and in the air). 0 = off (P-S2: 0.09)
+##   phys_rise          Batch 13 (reference L43 S5): he goes up instead of down, at this many pt/s² (Player.rise_accel). 0 = off, the default.
+##                      phys_rise_max = his top speed up (pt/s, 0 = none); rise_holds: he stands until he lets go with Jump or walks over an edge
+##   fire_rise          on fire -1 keep (the default), 1 he goes up from now on with this rule's phys_rise numbers, 0 he sinks again (with the
+##                      phys_* of the base rule, or fire_gravity / fire_max_fall of this one). His speed is not touched by the turn
+##   fire_stop_time     > 0: phys_stop_time from now on
 ## Every life starts from the base rule: reset() re-applies it.
 
 enum FireReverse { KEEP, SET_NORMAL, SET_REVERSED, TOGGLE }
@@ -176,6 +183,14 @@ const CAP_H := 5.0          ## end caps: 12 × 5 ink frame with a 10 × 3 colour
 @export var runner_slab := Vector2.ZERO
 @export var runner_hop := 0.0
 
+## Batch 13 (reference L43: Nib hardly weighs anything). All off by default.
+@export var phys_stop_time := 0.0
+@export var phys_rise := 0.0
+@export var phys_rise_max := 0.0
+@export var rise_holds := true
+@export_range(-1, 1) var fire_rise := -1
+@export var fire_stop_time := 0.0
+
 var toggle_count := 0
 var remap_count := 0
 var move_remap_count := 0    ## Batch 05: Left / Right presses routed to remap_targets (tests).
@@ -242,8 +257,11 @@ func _apply_base() -> void:
 	if gravity_flip or _player_ref.gravity_flip:
 		_set_gravity_flip(gravity_flip)
 	_player_ref.set_physics_rule(phys_run_speed, phys_gravity, phys_max_fall, phys_jump_velocity)
-	if not beat_stops.is_empty():
-		_player_ref.set_stop_time(0.0)
+	if not beat_stops.is_empty() or phys_stop_time > 0.0 or _player_ref.rule_stop_time > 0.0:
+		_player_ref.set_stop_time(phys_stop_time)
+	if phys_rise > 0.0 or _player_ref.rise_accel > 0.0:
+		_player_ref.clear_pull()
+		_player_ref.set_rise(phys_rise, phys_rise_max, rise_holds)
 	if phys_auto_run or _player_ref.rule_auto_run:
 		_player_ref.set_auto_run(phys_auto_run)
 	_player_ref.rule_bump_run = bump_run_scale
@@ -354,7 +372,7 @@ func dynamic_reach() -> bool:
 
 
 func _changes_physics() -> bool:
-	return runner != &"" or beat_pull > 0.0 or thrust > 0.0 or fire_thrust >= 0 or fire_slow > 0.0 or not beat_speeds.is_empty() or cell_hop or auto_jump > 0.0 or phys_auto_run or phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
+	return runner != &"" or phys_rise > 0.0 or fire_rise >= 0 or beat_pull > 0.0 or thrust > 0.0 or fire_thrust >= 0 or fire_slow > 0.0 or not beat_speeds.is_empty() or cell_hop or auto_jump > 0.0 or phys_auto_run or phys_run_speed > 0.0 or phys_gravity > 0.0 or phys_max_fall > 0.0 or phys_jump_velocity < 0.0 \
 		or fire_run_speed > 0.0 or fire_run_scale > 0.0 or fire_gravity > 0.0 or fire_max_fall > 0.0
 
 
@@ -434,6 +452,10 @@ func _on_trigger(_player: Player) -> void:
 	if fire_thrust >= 0:
 		_player_ref.set_thrust(thrust if fire_thrust == 1 else 0.0, thrust_rise, thrust_glide)
 		_player_ref.set_physics_rule(phys_run_speed, phys_gravity, phys_max_fall, phys_jump_velocity)
+	if fire_rise >= 0:
+		_player_ref.set_rise(phys_rise if fire_rise == 1 else 0.0, phys_rise_max, rise_holds)
+	if fire_stop_time > 0.0:
+		_player_ref.set_stop_time(fire_stop_time)
 	if fire_slow > 0.0:
 		_player_ref.set_slow(fire_slow)
 	if fire_shake > 0.0 and _stage_ref:

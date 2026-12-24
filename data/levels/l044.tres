@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l044_s01"
+index = 1
+name_key = "stage.l044.s01"
+scene = "res://scenes/stages/l044/s01.tscn"
+spawn = Vector2(648, 342)
+difficulty = 7
+teaching_goal = "Keep the ball in play. You are the ball."
+mechanic = &"pong_ride"
+tags = PackedStringArray("reading", "timing", "controls", "reactive")
+par_time_s = 26
+expected_deaths = Vector2i(10, 22)
+solution = PackedStringArray("press r", "wait 4", "press 0", "meet 6", "meet -48", "meet 48", "meet -10", "meet -38", "meet -48 641", "meet 48")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l044_s02"
+index = 2
+name_key = "stage.l044.s02"
+scene = "res://scenes/stages/l044/s02.tscn"
+spawn = Vector2(648, 142)
+difficulty = 7
+teaching_goal = "Whatever you are doing, stop doing it."
+mechanic = &"rim_ride"
+tags = PackedStringArray("reactive", "timing", "reading", "saw")
+par_time_s = 28
+expected_deaths = Vector2i(12, 25)
+solution = PackedStringArray("press r", "wait 235", "press 0", "wait 40", "press r", "wait 38", "press 0", "wait 39", "press r", "wait 39", "press 0", "wait 109", "press r", "wait 40", "press 0", "wait 56", "press r", "wait 40", "press 0", "wait 56", "press r", "wait 38", "press 0", "wait 40", "press r", "wait 20", "press 0", "wait 37", "press r", "wait 20", "press 0", "wait 37", "press r", "wait 20", "press 0", "wait 37", "press r", "wait 30", "press 0", "wait 123", "press l", "rim 30", "press 0", "wait 54", "press l", "rim 353", "press r", "rim 135", "press 0", "clear 200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l044_s03"
+index = 3
+name_key = "stage.l044.s03"
+scene = "res://scenes/stages/l044/s03.tscn"
+spawn = Vector2(648, 362)
+difficulty = 7
+teaching_goal = "Push, and be gone: somebody always hears the engine."
+mechanic = &"ship_ride"
+tags = PackedStringArray("controls", "momentum", "reactive", "exit", "chase", "bait")
+par_time_s = 29
+expected_deaths = Vector2i(12, 30)
+solution = PackedStringArray("ship 775 189 30 150", "hang 845 366 60", "ship -460 288 30 150", "ship 317 179 30 240", "hang 641 242 60", "ship 936 203 30 190", "ship 752 282 30 190", "clear 300")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l044_s04"
+index = 4
+name_key = "stage.l044.s04"
+scene = "res://scenes/stages/l044/s04.tscn"
+spawn = Vector2(1190, 528)
+difficulty = 7
+teaching_goal = "Two switches. Each one opens the other one's way."
+mechanic = &"ship_ride"
+tags = PackedStringArray("controls", "momentum", "chase", "reactive", "exit", "relocate", "crush")
+par_time_s = 40
+expected_deaths = Vector2i(20, 40)
+solution = PackedStringArray("wait 30", "ship 1060 330 40 120", "hang 1012 286 70", "ship 1030 140 40 100", "ship 780 120 40", "hang 570 250 90", "hang 570 440 150", "hang 680 470 80", "wait 80", "hang 560 440 50", "ship 545 320 40 130", "hang 450 250 60", "hang 392 226 70", "ship 330 120 30 120", "hang 170 120 60", "ship 168 260 30 80", "hang 220 440 100", "hang 250 470 60", "wait 100")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l044_s05"
+index = 5
+name_key = "stage.l044.s05"
+scene = "res://scenes/stages/l044/s05.tscn"
+spawn = Vector2(648, 492)
+difficulty = 7
+teaching_goal = "Something is behind the wall. Something is also in it."
+mechanic = &"ball_ride"
+tags = PackedStringArray("controls", "reactive", "reading", "timing")
+par_time_s = 23
+expected_deaths = Vector2i(20, 45)
+solution = PackedStringArray("press r", "wait 4", "press 0", "meet 45", "meet -50", "meet 45", "meet 20", "meet 40", "meet 40", "meet -35", "meet -35", "clear 300")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 44
+world = 3
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l044"
+teaching_goal = "Three buttons. Find out what they do today."
+tags = PackedStringArray("timing", "reading")

@@ -289,8 +289,9 @@ func _autoplay_r3() -> void:
 					"x": snappedf(r.stage.player.global_position.x, 0.1), "y": snappedf(r.stage.player.global_position.y, 0.1)})
 			var on_clear := func(_s: Stage) -> void:
 				_qa_event({"ev": "clear", "stage": tag, "frame": Engine.get_physics_frames() - f0})
-			r.stage.player_died.connect(on_death)
-			r.stage.cleared.connect(on_clear)
+			var st := r.stage
+			st.player_died.connect(on_death)
+			st.cleared.connect(on_clear)
 			var sol := QaSpec.solution(def.stages[i - 1])   # the .tres copy is empty in a binary export
 			_qa_event({"ev": "start", "stage": tag, "frame": 0, "lines": sol.size()})
 			var bot := SolutionBot.new(get_tree(), r.stage)
@@ -299,8 +300,9 @@ func _autoplay_r3() -> void:
 				res = await bot.run(sol)
 			res["deaths"] = bot.deaths
 			_r3_on = false
-			r.stage.player_died.disconnect(on_death)
-			r.stage.cleared.disconnect(on_clear)
+			if is_instance_valid(st):         # the next stage may already stand here
+				st.player_died.disconnect(on_death)
+				st.cleared.disconnect(on_clear)
 			var row := _r3_row(lv, i, res)
 			out.append(row)
 			print("PERF_R3 " + JSON.stringify(row))

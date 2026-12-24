@@ -1,0 +1,88 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/brick_row.gd" id="5"]
+[ext_resource type="Script" path="res://traps/pong_paddle.gd" id="6"]
+[ext_resource type="Script" path="res://traps/brick_door.gd" id="7"]
+[ext_resource type="Script" path="res://traps/ball_ride.gd" id="8"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l044_s05"
+spawn_point = Vector2(648, 492)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 240, 720), Rect2(1056, 0, 240, 720), Rect2(240, 0, 816, 72), Rect2(240, 576, 816, 144)])
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(648, 120)
+script = ExtResource("3")
+enabled = false
+enter_airborne = true
+
+[node name="Teeth" type="Node2D" parent="."]
+position = Vector2(240, 561)
+script = ExtResource("4")
+count = 34
+tall = true
+visual_hazard = true
+
+[node name="RowTop" type="Node2D" parent="."]
+script = ExtResource("5")
+ride = NodePath("../Ball")
+area = Rect2(240, 132, 816, 40)
+count = 4
+gives = 2
+trap_id = &"l044_s05_rowtop"
+
+[node name="RowMid" type="Node2D" parent="."]
+script = ExtResource("5")
+ride = NodePath("../Ball")
+area = Rect2(240, 172, 816, 40)
+count = 5
+gives = 1
+shrinks = true
+trap_id = &"l044_s05_rowmid"
+
+[node name="RowLow" type="Node2D" parent="."]
+script = ExtResource("5")
+ride = NodePath("../Ball")
+area = Rect2(240, 212, 816, 40)
+count = 6
+gives = 0
+trap_id = &"l044_s05_rowlow"
+
+[node name="Pad" type="Node2D" parent="."]
+script = ExtResource("6")
+lies = true
+middle_x = 648
+rest_y = 504
+long = 144
+short = 108
+trap_id = &"l044_s05_pad"
+
+[node name="Runaway" type="Node2D" parent="."]
+script = ExtResource("7")
+exit_path = NodePath("../Exit")
+row = NodePath("../RowTop")
+trap_id = &"l044_s05_runaway"
+
+[node name="Ball" type="Node2D" parent="."]
+script = ExtResource("8")
+paddle = NodePath("../Pad")
+field = Rect2(240, 72, 816, 504)
+blocks = Array[NodePath]([NodePath("../RowTop"), NodePath("../RowMid"), NodePath("../RowLow")])
+speeds = [340]
+serve_angle = 40
+max_angle = 55
+paddle_speed = 330
+trap_id = &"l044_s05_ball"

@@ -4,7 +4,7 @@
 
 - **Morning, office Mac: the flags of 038 are gone (owner: "too easy with them").** A death anywhere starts the level from the beginning. With it the false door of part E moved 12 pt (below). Full regression after it: 767 pass, 0 fail, 1 skip;
   specs of 001–038 clean; feasibility probe of 038: no way round a trap, no softlock (the one "stuck", `to 4144`, is the bot letting go of Right; it clears after any wait). The cards of 038 are redrawn.
-  **Not on the phone yet:** the QA app on the OPPO still has 038 with flags, and its key is the home Mac's, so the build has to come from there. The numbers below this line are from the version with flags.
+  **On the OPPO since 2026-12-24, 18:29** (built on the home Mac, all levels up to 042): bot run of 038 without flags 1 / 1, 0 deaths, 59.0 fps. The numbers below this line are from the version with flags.
 - **037 "Uphill From Here": 5 / 5 stages. 038 "All at Once": one long stage in five parts, 4512 wide.** The owner played the reference, Claude recorded, measured, designed and built without a stop at the design gate.
 - **Regression: 766 pass, 0 fail, 1 skip** (the long session of suite 13, skipped by default), 767 tests in 85 separate runs, 28145 checks. Validator: 38 levels, 182 stages, 0 errors, 0 warnings. `build_batch01.py 1-38 --check` clean.
   The last edit (one bookkeeping line in `block_visual.gd` for polygon pieces, `shown`) came after the full run; the 23 runs it can touch were repeated after it.

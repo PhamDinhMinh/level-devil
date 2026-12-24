@@ -1,0 +1,181 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/launch_pad.gd" id="3"]
+[ext_resource type="Script" path="res://traps/square_loop.gd" id="4"]
+[ext_resource type="Script" path="res://traps/side_rungs.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="6"]
+[ext_resource type="Script" path="res://traps/tower_side.gd" id="7"]
+[ext_resource type="Script" path="res://traps/square_over.gd" id="8"]
+[ext_resource type="Script" path="res://traps/side_spring.gd" id="9"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="10"]
+[ext_resource type="Script" path="res://traps/shy_slab.gd" id="11"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l046_s04"
+spawn_point = Vector2(720, -672)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+room_top = -1080
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, -1080, 48, 1800), Rect2(1248, -1080, 48, 1800), Rect2(48, 576, 1200, 144), Rect2(480, -48, 144, 576), Rect2(480, -528, 144, 384), Rect2(480, -672, 144, 48), Rect2(672, -48, 144, 576), Rect2(672, -528, 144, 384), Rect2(672, -672, 144, 48), Rect2(480, -816, 48, 144), Rect2(768, -816, 48, 144)])
+
+[node name="FloorSprings" type="Node2D" parent="."]
+script = ExtResource("3")
+pads = Array[Vector2]([Vector2(360, 567), Vector2(936, 567)])
+trap_id = &"l046_s04_floorsprings"
+
+[node name="Squares" type="Node2D" parent="."]
+script = ExtResource("4")
+high = 8
+up_low = 246
+down_low = 484
+up_exit = Vector2(896, -224)
+down_exit = Vector2(372, 446)
+trap_id = &"l046_s04_squares"
+
+[node name="Rungs" type="Node2D" parent="."]
+script = ExtResource("5")
+lines = Array[Rect2]([Rect2(432, 432, 48, 6), Rect2(432, 384, 48, 6), Rect2(432, 336, 48, 6), Rect2(432, 288, 48, 6), Rect2(432, 240, 48, 6), Rect2(432, 192, 48, 6), Rect2(432, 144, 48, 6), Rect2(432, 96, 48, 6), Rect2(432, -48, 48, 6), Rect2(432, -528, 48, 6), Rect2(816, 432, 48, 6), Rect2(816, 384, 48, 6), Rect2(816, 336, 48, 6), Rect2(816, 288, 48, 6), Rect2(816, 240, 48, 6), Rect2(816, 192, 48, 6), Rect2(816, 144, 48, 6), Rect2(816, 96, 48, 6), Rect2(816, 48, 48, 6), Rect2(816, 0, 48, 6), Rect2(816, -48, 48, 6), Rect2(816, -528, 48, 6)])
+trap_id = &"l046_s04_rungs"
+
+[node name="Low1" type="Node2D" parent="."]
+script = ExtResource("6")
+block_rect = Rect2(480, -144, 144, 96)
+stone = false
+behind_terrain = false
+crush = false
+carry_x = false
+steps = Array[Dictionary]([{
+"to": Vector2(71, 0),
+"size": Vector2(2, 96),
+"time": 0.16,
+"hide": true
+}])
+support_only = true
+trigger_rect = Rect2(424, -118, 60, 72)
+extra_triggers = Array[Rect2]([Rect2(812, -118, 60, 72)])
+trap_id = &"l046_s04_low1"
+
+[node name="Low2" type="Node2D" parent="."]
+script = ExtResource("6")
+block_rect = Rect2(672, -144, 144, 96)
+stone = false
+behind_terrain = false
+crush = false
+carry_x = false
+steps = Array[Dictionary]([{
+"to": Vector2(-71, 0),
+"size": Vector2(2, 96),
+"time": 0.16,
+"hide": true
+}])
+support_only = true
+fire_with = NodePath("../Low1")
+chain_delay = 0
+trap_id = &"l046_s04_low2"
+
+[node name="LeftRungs" type="Node2D" parent="."]
+script = ExtResource("5")
+lines = Array[Rect2]([Rect2(432, -96, 48, 6), Rect2(432, -144, 48, 6), Rect2(432, -192, 48, 6), Rect2(432, -240, 48, 6), Rect2(432, -288, 48, 6), Rect2(432, -336, 48, 6), Rect2(432, -384, 48, 6), Rect2(432, -432, 48, 6), Rect2(432, -480, 48, 6)])
+trap_id = &"l046_s04_leftrungs"
+
+[node name="Side" type="Node2D" parent="."]
+script = ExtResource("7")
+lowest = -96
+number = 9
+ceiling = -528
+trap_id = &"l046_s04_side"
+
+[node name="RightRungs" type="Node2D" parent="."]
+script = ExtResource("5")
+lines = Array[Rect2]([Rect2(816, -96, 48, 6), Rect2(816, -144, 48, 6), Rect2(816, -192, 48, 6)])
+mode = 1
+still = 0.6
+trap_id = &"l046_s04_rightrungs"
+
+[node name="Spring" type="Node2D" parent="."]
+script = ExtResource("3")
+pads = Array[Vector2]([Vector2(840, -249)])
+bases = [0]
+trap_id = &"l046_s04_spring"
+
+[node name="Over" type="Node2D" parent="."]
+script = ExtResource("8")
+band = Vector2(-724, -64)
+speed = 90
+tile_rect = Rect2(820, -492, 40, 40)
+block_look = true
+exit_feet = Vector2(648, -384)
+trap_id = &"l046_s04_over"
+
+[node name="Outside" type="Node2D" parent="."]
+script = ExtResource("9")
+pads = Array[Vector2]([Vector2(948, -404)])
+bases = [0]
+home = Vector2(-164, 0)
+waits_for = NodePath("../Spring")
+trap_id = &"l046_s04_outside"
+
+[node name="High1" type="Node2D" parent="."]
+script = ExtResource("6")
+block_rect = Rect2(480, -624, 144, 96)
+stone = false
+behind_terrain = false
+crush = false
+carry_x = false
+steps = Array[Dictionary]([{
+"to": Vector2(71, 0),
+"size": Vector2(2, 96),
+"time": 0.16,
+"hide": true
+}])
+support_only = true
+trigger_rect = Rect2(424, -598, 60, 72)
+extra_triggers = Array[Rect2]([Rect2(812, -598, 60, 72)])
+trap_id = &"l046_s04_high1"
+
+[node name="High2" type="Node2D" parent="."]
+script = ExtResource("6")
+block_rect = Rect2(672, -624, 144, 96)
+stone = false
+behind_terrain = false
+crush = false
+carry_x = false
+steps = Array[Dictionary]([{
+"to": Vector2(-71, 0),
+"size": Vector2(2, 96),
+"time": 0.16,
+"hide": true
+}])
+support_only = true
+fire_with = NodePath("../High1")
+chain_delay = 0
+trap_id = &"l046_s04_high2"
+
+[node name="TopRungs" type="Node2D" parent="."]
+script = ExtResource("5")
+lines = Array[Rect2]([Rect2(432, -576, 48, 6), Rect2(432, -624, 48, 6), Rect2(432, -672, 48, 6), Rect2(432, -720, 48, 6), Rect2(432, -768, 48, 6), Rect2(816, -576, 48, 6), Rect2(816, -624, 48, 6), Rect2(816, -672, 48, 6), Rect2(816, -720, 48, 6), Rect2(816, -768, 48, 6)])
+mode = 2
+band = Vector2(-614, -514)
+lag = 3.6
+trap_id = &"l046_s04_toprungs"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(648, -768)
+script = ExtResource("10")
+
+[node name="Slab" type="Node2D" parent="."]
+script = ExtResource("11")
+top = -768
+rim_y = -816
+under_y = -754
+door = NodePath("../Exit")
+trap_id = &"l046_s04_slab"

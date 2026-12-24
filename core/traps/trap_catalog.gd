@@ -82,6 +82,42 @@ const TRAPS := {
 	# Batch 12 engine component (reference L42).
 	&"walker": {"script": "res://traps/walker.gd", "library": 0, "min_tier": 2,
 		"tags": ["block", "carry", "pushable", "chain", "harmless"]},
+	# Batch 16 engine components (Level 046 stage 3): springs that know each other, a door niche that turns away.
+	&"fly_spring": {"script": "res://traps/fly_spring.gd", "library": 0, "min_tier": 2,
+		"tags": ["spring", "launch", "vertical", "sequence", "harmless"]},
+	&"turning_niche": {"script": "res://traps/turning_niche.gd", "library": 0, "min_tier": 3,
+		"tags": ["exit", "relocate", "reactive", "timed"]},
+	# Batch 13 engine components (reference L43 S2): rows of saws, the height that sets them off, the room that is a loop.
+	&"saw_row": {"script": "res://traps/saw_row.gd", "library": 0, "min_tier": 3,
+		"tags": ["saw", "rhythm", "timed", "chain"]},
+	&"fall_line": {"script": "res://traps/fall_line.gd", "library": 0, "min_tier": 2,
+		"tags": ["trigger", "chain", "harmless"]},
+	&"room_loop": {"script": "res://traps/room_loop.gd", "library": 0, "min_tier": 2,
+		"tags": ["vertical", "harmless"]},
+	# Batch 15 engine component (reference L45 S5): what leaps a second ahead with every press of a button.
+	&"skip_piece": {"script": "res://traps/skip_piece.gd", "library": 0, "min_tier": 3,
+		"tags": ["saw", "reactive", "controls", "timing", "reading"]},
+	# Batch 16 engine components (reference L46 S2): lines that answer what he does, a pillar that pushes and carries.
+	&"rungs": {"script": "res://traps/rungs.gd", "library": 0, "min_tier": 3,
+		"tags": ["platform", "reactive", "vertical", "harmless"]},
+	&"pusher": {"script": "res://traps/pusher.gd", "library": 0, "min_tier": 3,
+		"tags": ["push", "carry", "reactive", "timed"]},
+	# Batch 16 engine components (reference L46 S4): squares that go round a tower, a side that pushes, rungs that come and go, its springs and its door.
+	&"square_loop": {"script": "res://traps/square_loop.gd", "library": 0, "min_tier": 3,
+		"tags": ["teleport", "vertical", "timed", "reading"]},
+	&"square_over": {"script": "res://traps/square_over.gd", "library": 0, "min_tier": 3,
+		"tags": ["teleport", "chase", "reactive"]},
+	&"tower_side": {"script": "res://traps/tower_side.gd", "library": 0, "min_tier": 3,
+		"tags": ["push", "reactive", "timed", "keep_moving"]},
+	&"side_rungs": {"script": "res://traps/side_rungs.gd", "library": 0, "min_tier": 2,
+		"tags": ["platform", "reactive", "vertical", "harmless"]},
+	&"side_spring": {"script": "res://traps/side_spring.gd", "library": 0, "min_tier": 2,
+		"tags": ["spring", "launch", "vertical", "harmless"]},
+	&"shy_slab": {"script": "res://traps/shy_slab.gd", "library": 0, "min_tier": 3,
+		"tags": ["exit", "relocate", "reactive"]},
+	# Batch 16 engine component (reference L46 S1): a floor whose gap goes to where he is going to land, or runs a small programme.
+	&"answering_floor": {"script": "res://traps/answering_floor.gd", "library": 0, "min_tier": 3,
+		"tags": ["floor", "pit", "relocate", "reactive"]},
 	&"spike_runner": {"script": "res://traps/spike_runner.gd", "library": 0, "min_tier": 3,
 		"tags": ["spikes", "sequence", "chase", "timed"]},
 	# Batch 6 engine components (Phase 4.5, reference L27): a clock and the pieces that move with it.
@@ -102,6 +138,9 @@ const TRAPS := {
 		"tags": ["reactive", "saw", "timed", "timing", "reading"]},
 	&"orbit_ring": {"script": "res://traps/orbit_ring.gd", "library": 0, "min_tier": 3,
 		"tags": ["controls", "timing", "harmless"]},
+	# Batch 15, reference L45 S1: the buttons change hands.
+	&"takeover": {"script": "res://traps/takeover.gd", "library": 0, "min_tier": 4,
+		"tags": ["controls", "puppet", "spikes", "exit", "sequence"]},
 	# Batch 8, reference L33 S3: ground that is only an outline.
 	&"hollow_ground": {"script": "res://traps/hollow_ground.gd", "library": 0, "min_tier": 3,
 		"tags": ["controls", "floor", "reading", "harmless"]},
@@ -111,6 +150,48 @@ const TRAPS := {
 	# Batch 9, reference L37 S1: balls that bounce down a ramp.
 	&"bouncing_ball": {"script": "res://traps/bouncing_ball.gd", "library": 0, "min_tier": 2,
 		"tags": ["reactive", "momentum", "timing", "reading"]},
+	# Batch 14, reference L44 S1: Nib is the ball of a two-paddle game (Player.ride), with its paddles, its saw and its door.
+	&"pong_ride": {"script": "res://traps/pong_ride.gd", "library": 0, "min_tier": 4,
+		"tags": ["controls", "reactive", "timing", "reading"]},
+	&"ball_ride": {"script": "res://traps/ball_ride.gd", "library": 0, "min_tier": 4,
+		"tags": ["controls", "reactive", "timing", "reading"]},
+	# Level 044 S5: the wall of bricks over ball_ride, and the door that runs from every hole in it.
+	&"brick_row": {"script": "res://traps/brick_row.gd", "library": 0, "min_tier": 4,
+		"tags": ["saw", "reactive", "drop", "reading"]},
+	&"brick_door": {"script": "res://traps/brick_door.gd", "library": 0, "min_tier": 4,
+		"tags": ["exit", "relocate", "reactive", "spikes"]},
+	&"pong_paddle": {"script": "res://traps/pong_paddle.gd", "library": 0, "min_tier": 4,
+		"tags": ["spikes", "reactive", "size"]},
+	&"pong_saw": {"script": "res://traps/pong_saw.gd", "library": 0, "min_tier": 4,
+		"tags": ["saw", "reactive", "relocate"]},
+	&"pong_door": {"script": "res://traps/pong_door.gd", "library": 0, "min_tier": 4,
+		"tags": ["exit", "relocate", "reactive"]},
+	# Batch 14, reference L44 S2: the ring he runs round, what flies out of its middle, and its door.
+	&"rim_ride": {"script": "res://traps/rim_ride.gd", "library": 0, "min_tier": 3,
+		"tags": ["controls", "timing", "harmless"]},
+	&"rim_thrower": {"script": "res://traps/rim_thrower.gd", "library": 0, "min_tier": 3,
+		"tags": ["reactive", "saw", "timed", "reading"]},
+	&"rim_door": {"script": "res://traps/rim_door.gd", "library": 0, "min_tier": 3,
+		"tags": ["exit", "relocate", "reactive"]},
+	# Batch 14, reference L44 S3 and S4: Nib is a ship.
+	&"ship_ride": {"script": "res://traps/ship_ride.gd", "library": 0, "min_tier": 3,
+		"tags": ["controls", "momentum", "harmless"]},
+	&"cog_field": {"script": "res://traps/cog_field.gd", "library": 0, "min_tier": 4,
+		"tags": ["reactive", "exit", "relocate", "chase", "reading"]},
+	# Batch 14, 044·4 (ours): a cannon that follows him along its wall.
+	&"tracking_gun": {"script": "res://traps/tracking_gun.gd", "library": 0, "min_tier": 3,
+		"tags": ["reactive", "chase", "timing"]},
+	# Batch 15, Level 045·2 (reference L45 S2): places are traded.
+	&"trading_places": {"script": "res://traps/trading_places.gd", "library": 0, "min_tier": 4,
+		"tags": ["reactive", "relocate", "reading", "harmless"]},
+	&"placed_danger": {"script": "res://traps/placed_danger.gd", "library": 0, "min_tier": 3,
+		"tags": ["spikes", "saw", "chase", "relocate"]},
+	# Batch 15, reference L45 S3: the room is seen only while he stands still.
+	&"dark_room": {"script": "res://traps/dark_room.gd", "library": 0, "min_tier": 3,
+		"tags": ["hidden", "reading", "chain", "harmless"]},
+	# Batch 15, reference L45 S4: the way he goes is the shape he has.
+	&"size_rule": {"script": "res://traps/size_rule.gd", "library": 0, "min_tier": 4,
+		"tags": ["controls", "harmless", "reading"]},
 }
 
 ## Engine features that implement library entries without their own script.

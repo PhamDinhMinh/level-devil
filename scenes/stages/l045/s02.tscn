@@ -1,0 +1,56 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="3"]
+[ext_resource type="Script" path="res://traps/placed_danger.gd" id="4"]
+[ext_resource type="Script" path="res://traps/trading_places.gd" id="5"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l045_s02"
+spawn_point = Vector2(200, 480)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 1296, 288), Rect2(0, 288, 48, 192), Rect2(1248, 288, 48, 192), Rect2(0, 480, 1296, 240)])
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(940, 480)
+script = ExtResource("3")
+
+[node name="Teeth" type="Node2D" parent="."]
+position = Vector2(-200, 480)
+script = ExtResource("4")
+comes = 0
+speed = 60
+near = 570
+ahead = 220
+trap_id = &"l045_s02_teeth"
+
+[node name="MoreTeeth" type="Node2D" parent="."]
+position = Vector2(-200, 480)
+script = ExtResource("4")
+comes = 1
+speed = 60
+ahead = 170
+trap_id = &"l045_s02_moreteeth"
+
+[node name="Saw" type="Node2D" parent="."]
+position = Vector2(-200, 480)
+script = ExtResource("4")
+look = 1
+comes = 2
+speed = 130
+trap_id = &"l045_s02_saw"
+
+[node name="Places" type="Node2D" parent="."]
+script = ExtResource("5")
+door = NodePath("../Exit")
+dangers = Array[NodePath]([NodePath("../Teeth"), NodePath("../MoreTeeth"), NodePath("../Saw")])
+trap_id = &"l045_s02_places"

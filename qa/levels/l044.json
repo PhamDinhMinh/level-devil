@@ -1,0 +1,1159 @@
+{
+ "level": 44,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l044_s01",
+   "solution": [
+    "press r",
+    "wait 4",
+    "press 0",
+    "meet 6",
+    "meet -48",
+    "meet 48",
+    "meet -10",
+    "meet -38",
+    "meet -48 641",
+    "meet 48"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "serve and wait",
+     "route": [
+      "press r",
+      "wait 4",
+      "press 0",
+      "wait 900"
+     ],
+     "fires": [
+      "Ball"
+     ]
+    },
+    {
+     "label": "hold one button",
+     "route": [
+      "press l",
+      "wait 1200"
+     ],
+     "fires": [
+      "Ball"
+     ]
+    },
+    {
+     "label": "the way of the reference: any place on the paddle will do",
+     "route": [
+      "press r",
+      "wait 4",
+      "press 0",
+      "meet 0",
+      "meet 0",
+      "meet 0",
+      "meet 0"
+     ],
+     "fires": [
+      "PaddleR"
+     ]
+    },
+    {
+     "label": "the end of the paddle that is about to go",
+     "route": [
+      "press r",
+      "wait 4",
+      "press 0",
+      "meet 0",
+      "meet -90",
+      "wait 200"
+     ],
+     "fires": [
+      "Ball"
+     ]
+    },
+    {
+     "label": "back through the middle the way he came",
+     "route": [
+      "press r",
+      "wait 4",
+      "press 0",
+      "meet 0",
+      "meet 36",
+      "meet -48",
+      "wait 200"
+     ],
+     "fires": [
+      "MidSaw"
+     ]
+    },
+    {
+     "label": "straight at the door",
+     "route": [
+      "press r",
+      "wait 4",
+      "press 0",
+      "meet 6",
+      "meet -48",
+      "meet 48",
+      "meet -10",
+      "meet -38",
+      "meet 0"
+     ],
+     "fires": [
+      "LyingDoor"
+     ]
+    },
+    {
+     "label": "late for the door, on the teeth",
+     "route": [
+      "press r",
+      "wait 4",
+      "press 0",
+      "meet 6",
+      "meet -48",
+      "meet 48",
+      "meet -10",
+      "meet -38",
+      "meet -48 641",
+      "meet 0"
+     ],
+     "fires": [
+      "LyingDoor"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R44-1-1: he hangs in the middle of the field until the first button, then he is the ball",
+     "nodes": [
+      "Ball"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R44-1-2: Left and Right move both paddles, one up and the other down, at 200 pt/s; Jump does nothing",
+     "nodes": [
+      "PaddleL",
+      "PaddleR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R44-1-3, -9: straight lines, floor, ceiling and the fronts of the paddles throw him back; whoever gets past a paddle ends in the teeth of the wall",
+     "nodes": [
+      "Ball",
+      "TeethL",
+      "TeethR",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R44-1-6: on his way to the second hit both paddles lose a quarter of their length",
+     "nodes": [
+      "PaddleL",
+      "PaddleR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R44-1-7: a third of a paddle grows teeth",
+     "nodes": [
+      "PaddleL",
+      "PaddleR"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R6",
+     "reference": "R44-1-8, -10: in the end the door lies sideways on the front of a paddle and goes up and down with it",
+     "nodes": [
+      "LyingDoor",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "The spot decides the way: the upper third of a paddle sends him up, the lower third down, the middle straight on; the first button decides the side of the serve. In the reference every life flies the same path (R44-1-4)",
+     "nodes": [
+      "Ball"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "The teeth come out on both paddles, exactly where he touched them last: never the same third twice running",
+     "nodes": [
+      "PaddleL",
+      "PaddleR"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "From the second hit on a saw sits in the middle of the field at the height at which he last came through: over it or under it, but not the same way again",
+     "nodes": [
+      "MidSaw"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "The door hangs where he touched last, on whichever side that was. As he comes through the middle towards it, it slides to the end he is not aiming at, once, and his teeth are back where it hung. It only goes where it can still be met",
+     "nodes": [
+      "LyingDoor"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A5",
+     "reference": "Every hit makes him faster, 220 to 320 pt/s across",
+     "nodes": [
+      "Ball"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l044_s02",
+   "solution": [
+    "press r",
+    "wait 235",
+    "press 0",
+    "wait 40",
+    "press r",
+    "wait 38",
+    "press 0",
+    "wait 39",
+    "press r",
+    "wait 39",
+    "press 0",
+    "wait 109",
+    "press r",
+    "wait 40",
+    "press 0",
+    "wait 56",
+    "press r",
+    "wait 40",
+    "press 0",
+    "wait 56",
+    "press r",
+    "wait 38",
+    "press 0",
+    "wait 40",
+    "press r",
+    "wait 20",
+    "press 0",
+    "wait 37",
+    "press r",
+    "wait 20",
+    "press 0",
+    "wait 37",
+    "press r",
+    "wait 20",
+    "press 0",
+    "wait 37",
+    "press r",
+    "wait 30",
+    "press 0",
+    "wait 123",
+    "press l",
+    "rim 30",
+    "press 0",
+    "wait 54",
+    "press l",
+    "rim 353",
+    "press r",
+    "rim 135",
+    "press 0",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "one step, then he looks what happens",
+     "route": [
+      "press r",
+      "wait 6",
+      "press 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Chasers"
+     ]
+    },
+    {
+     "label": "round and round: the way that clears the reference",
+     "route": [
+      "press r",
+      "wait 900"
+     ],
+     "fires": [
+      "Leaders"
+     ]
+    },
+    {
+     "label": "he sets off as the two come",
+     "route": [
+      "press r",
+      "wait 235",
+      "press 0",
+      "wait 40",
+      "press r",
+      "wait 38",
+      "press 0",
+      "wait 39",
+      "press r",
+      "wait 39",
+      "press 0",
+      "wait 50",
+      "press r",
+      "wait 200"
+     ],
+     "fires": [
+      "Forks"
+     ]
+    },
+    {
+     "label": "he stays where the two have spared him",
+     "route": [
+      "press r",
+      "wait 235",
+      "press 0",
+      "wait 40",
+      "press r",
+      "wait 38",
+      "press 0",
+      "wait 39",
+      "press r",
+      "wait 39",
+      "press 0",
+      "wait 400"
+     ],
+     "fires": [
+      "After"
+     ]
+    },
+    {
+     "label": "a whole round while the wheels come",
+     "route": [
+      "press r",
+      "wait 235",
+      "press 0",
+      "wait 40",
+      "press r",
+      "wait 38",
+      "press 0",
+      "wait 39",
+      "press r",
+      "wait 39",
+      "press 0",
+      "wait 109",
+      "press r",
+      "wait 40",
+      "press 0",
+      "wait 56",
+      "press r",
+      "wait 40",
+      "press 0",
+      "wait 56",
+      "press r",
+      "wait 38",
+      "press 0",
+      "wait 40",
+      "press r",
+      "wait 600"
+     ],
+     "fires": [
+      "Wheels"
+     ]
+    },
+    {
+     "label": "he goes on into his own heap",
+     "route": [
+      "press r",
+      "wait 235",
+      "press 0",
+      "wait 40",
+      "press r",
+      "wait 38",
+      "press 0",
+      "wait 39",
+      "press r",
+      "wait 39",
+      "press 0",
+      "wait 109",
+      "press r",
+      "wait 40",
+      "press 0",
+      "wait 56",
+      "press r",
+      "wait 40",
+      "press 0",
+      "wait 56",
+      "press r",
+      "wait 38",
+      "press 0",
+      "wait 40",
+      "press r",
+      "wait 20",
+      "press 0",
+      "wait 37",
+      "press r",
+      "wait 20",
+      "press 0",
+      "wait 37",
+      "press r",
+      "wait 20",
+      "press 0",
+      "wait 37",
+      "press r",
+      "wait 30",
+      "press 0",
+      "wait 123",
+      "press r",
+      "wait 400"
+     ],
+     "fires": [
+      "Wheels",
+      "Door"
+     ]
+    },
+    {
+     "label": "he waits at a holder until the door comes to him",
+     "route": [
+      "press r",
+      "wait 235",
+      "press 0",
+      "wait 40",
+      "press r",
+      "wait 38",
+      "press 0",
+      "wait 39",
+      "press r",
+      "wait 39",
+      "press 0",
+      "wait 109",
+      "press r",
+      "wait 40",
+      "press 0",
+      "wait 56",
+      "press r",
+      "wait 40",
+      "press 0",
+      "wait 56",
+      "press r",
+      "wait 38",
+      "press 0",
+      "wait 40",
+      "press r",
+      "wait 20",
+      "press 0",
+      "wait 37",
+      "press r",
+      "wait 20",
+      "press 0",
+      "wait 37",
+      "press r",
+      "wait 20",
+      "press 0",
+      "wait 37",
+      "press r",
+      "wait 30",
+      "press 0",
+      "wait 60",
+      "press r",
+      "rim 135",
+      "press 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Door",
+      "Hurry"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R44-2-1, -2, -3: he runs round a ring nobody has explained, his feet to the middle, one round in 4 s; Left is anticlockwise everywhere, he stands at once, Jump does nothing, and nothing begins before he runs",
+     "nodes": [
+      "Ring",
+      "@terrain",
+      "@spawn"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R44-2-4, -5: small ones fly out of the middle to the place where he is at that moment: whoever runs on is gone when they come",
+     "nodes": [
+      "Chasers"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R44-2-6: big wheels come slowly and stay at the rim, in his way (there: at four fixed places; ours: see A3)",
+     "nodes": [
+      "Wheels"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R44-2-9: at the end the door comes out of the middle and stands on his ring",
+     "nodes": [
+      "Exit",
+      "Door"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "the cogs think ahead: they fly to where he will be if he goes on as he does. Running round and round, which clears the whole reference up to the wheels, runs into the first one; standing still does not help either, then it flies to where he stands. Every time he has to change his mind",
+     "nodes": [
+      "Leaders"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "two cogs at once, to both sides of him: now standing still is right, and half a second later a small one comes for whoever still stands. Left or right, both are free",
+     "nodes": [
+      "Forks",
+      "After"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "the wheels fly to where he is, not to fixed places: he puts up his own walls. Always a step on in one direction and they stand in a heap; a round in between and he sits in a cell. Then they roll, against the way he ran last, and small ones fly at whoever waits",
+     "nodes": [
+      "Wheels",
+      "Hurry"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "two holders, and the door goes to the one he is farther away from; when he comes near it leaves once more, through the middle, to the other side",
+     "nodes": [
+      "Door"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l044_s03",
+   "solution": [
+    "ship 775 189 30 150",
+    "hang 845 366 60",
+    "ship -460 288 30 150",
+    "ship 317 179 30 240",
+    "hang 641 242 60",
+    "ship 936 203 30 190",
+    "ship 752 282 30 190",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hang still at the left and let the door come (this clears the reference)",
+     "route": [
+      "hang 325 282 1200"
+     ],
+     "fires": [
+      "Field"
+     ]
+    },
+    {
+     "label": "turn on the spot and look round",
+     "route": [
+      "press r",
+      "wait 1200"
+     ],
+     "fires": [
+      "Field"
+     ]
+    },
+    {
+     "label": "straight up over the edge, and again",
+     "route": [
+      "ship 700 -100 30 240",
+      "ship 700 -400 30 240"
+     ],
+     "fires": [
+      "TeethTop"
+     ]
+    },
+    {
+     "label": "after the door over the right edge, and later out there again",
+     "route": [
+      "ship 560 540 30 110",
+      "ship 1608 417 30 190",
+      "ship 800 417 30 190",
+      "ship 1300 449 30 240"
+     ],
+     "fires": [
+      "TeethRight"
+     ]
+    },
+    {
+     "label": "rest in front of the large cog",
+     "route": [
+      "ship 400 300 30 190",
+      "ship 400 420 30 110",
+      "hang 330 344 600"
+     ],
+     "fires": [
+      "Field"
+     ]
+    },
+    {
+     "label": "break it, then wait for the door on the other side",
+     "route": [
+      "ship 560 540 30 110",
+      "ship 940 417 30 190",
+      "hang 1000 417 600"
+     ],
+     "fires": [
+      "Field"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R44-3-1…4: he is a ship: Left / Right turn him, Jump pushes him the way his head points, he brakes slowly by himself, the edges join",
+     "nodes": [
+      "Ship"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R44-3-5…7: four cogs near the corners drift off with his first button; after some seconds one of them grows large",
+     "nodes": [
+      "Field"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R44-3-8: a small door flies about in the field, turning, and takes him out of the air",
+     "nodes": [
+      "Field",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "Every push is heard: the nearest small cog turns to the place he pushed at. Three seconds of silence, and it comes to look",
+     "nodes": [
+      "Field"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "The door does not come by itself: it is in the large cog, which follows him. He has to lead it into a small one, and that breaks both",
+     "nodes": [
+      "Field"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "An edge lets him through once: when he is through, teeth close it and the one opposite",
+     "nodes": [
+      "TeethLeft",
+      "TeethRight",
+      "TeethTop",
+      "TeethBottom"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "The door runs from him, along the edges into a corner; the first time he is on it, it dashes out over the nearest edge and in on the other side",
+     "nodes": [
+      "Field",
+      "@exit"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l044_s04",
+   "solution": [
+    "wait 30",
+    "ship 1060 330 40 120",
+    "hang 1012 286 70",
+    "ship 1030 140 40 100",
+    "ship 780 120 40",
+    "hang 570 250 90",
+    "hang 570 440 150",
+    "hang 680 470 80",
+    "wait 80",
+    "hang 560 440 50",
+    "ship 545 320 40 130",
+    "hang 450 250 60",
+    "hang 392 226 70",
+    "ship 330 120 30 120",
+    "hang 170 120 60",
+    "ship 168 260 30 80",
+    "hang 220 440 100",
+    "hang 250 470 60",
+    "wait 100"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "straight up into the teeth under the shelf",
+     "route": [
+      "wait 5",
+      "jump 200",
+      "wait 100"
+     ],
+     "fires": []
+    },
+    {
+     "label": "stay on the shelf after the switch",
+     "route": [
+      "wait 30",
+      "ship 1060 330 40 120",
+      "ship 1060 220 30 100",
+      "hang 1180 215 80",
+      "turn 0",
+      "wait 300"
+     ],
+     "fires": [
+      "Shelf"
+     ]
+    },
+    {
+     "label": "take off from the switch and hang there",
+     "route": [
+      "wait 30",
+      "ship 1060 330 40 120",
+      "hang 1012 286 70",
+      "ship 1030 140 40 100",
+      "ship 780 120 40",
+      "hang 570 250 90",
+      "hang 570 440 150",
+      "hang 680 470 80",
+      "wait 80",
+      "hang 690 440 400"
+     ],
+     "fires": [
+      "Wall"
+     ]
+    },
+    {
+     "label": "fly steadily along the roof",
+     "route": [
+      "wait 30",
+      "ship 1060 330 40 120",
+      "hang 1012 286 70",
+      "ship 1030 140 40 100",
+      "ship 780 120 40",
+      "hang 570 250 90",
+      "hang 570 440 150",
+      "hang 680 470 80",
+      "wait 80",
+      "hang 560 440 50",
+      "ship 545 320 40 130",
+      "ship 545 130 30 100",
+      "ship 170 120 30",
+      "wait 100"
+     ],
+     "fires": [
+      "Gun"
+     ]
+    },
+    {
+     "label": "the way that clears the reference: over the top, then straight down on the door",
+     "route": [
+      "wait 30",
+      "ship 1060 330 40 120",
+      "hang 1012 286 70",
+      "ship 1030 140 40 100",
+      "ship 780 120 40",
+      "hang 570 250 90",
+      "hang 570 440 150",
+      "hang 680 470 80",
+      "wait 80",
+      "hang 560 440 50",
+      "ship 545 320 40 130",
+      "hang 450 250 60",
+      "hang 392 226 70",
+      "ship 330 120 30 120",
+      "hang 170 120 60",
+      "hang 170 120 60",
+      "ship 150 500 14 200",
+      "wait 200"
+     ],
+     "fires": [
+      "DoorTeeth"
+     ]
+    },
+    {
+     "label": "through the gate, but too late",
+     "route": [
+      "wait 30",
+      "ship 1060 330 40 120",
+      "ship 1060 220 30 100",
+      "hang 1180 215 80",
+      "turn 0",
+      "wait 25",
+      "ship 1050 210 30 110",
+      "hang 1012 286 70",
+      "ship 1030 140 40 100",
+      "ship 780 120 40",
+      "hang 570 250 90",
+      "hang 570 440 330",
+      "ship 330 455 40",
+      "wait 200"
+     ],
+     "fires": [
+      "Gate"
+     ]
+    },
+    {
+     "label": "through the gate and straight on to the door",
+     "route": [
+      "wait 30",
+      "ship 1060 330 40 120",
+      "ship 1060 220 30 100",
+      "hang 1180 215 80",
+      "turn 0",
+      "wait 25",
+      "ship 1050 210 30 110",
+      "hang 1012 286 70",
+      "ship 1030 140 40 100",
+      "ship 780 120 40",
+      "hang 570 270 90",
+      "ship 570 390 24 90",
+      "ship 540 450 30 90",
+      "ship 330 455 40",
+      "ship 110 480 20 170",
+      "wait 200"
+     ],
+     "fires": [
+      "DoorTeeth"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R44-4-1 to -4: he is a lander. Left / Right turn him, Jump pushes him towards his head, left alone he sinks slowly. Rock never hurts him, however he meets it; single teeth do",
+     "nodes": [
+      "Ship",
+      "@terrain",
+      "ToothIsland",
+      "ToothSlab",
+      "ToothSlab2",
+      "ToothRoof",
+      "ToothPocket",
+      "ToothRock",
+      "ToothCeiling",
+      "ToothShaftLeft",
+      "ToothShaftRight"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R44-4-5, -6: the switch on the floor of the chamber steps aside when he comes down to it; pressed, it opens the roof of the door's shaft",
+     "nodes": [
+      "SwitchLow",
+      "Hatch"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R44-4-7: a second later the way out of the chamber is only half as wide",
+     "nodes": [
+      "Plug"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R4",
+     "reference": "R44-4-8: a wall crosses the chamber and shoves him into a column of teeth (reference: 3 s after the press; ours: as soon as he takes off)",
+     "nodes": [
+      "Wall",
+      "GateTeeth"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R5",
+     "reference": "R44-4-9: high on the side of the start a slab lifts him out of the room (reference: whoever flies there; ours: the shelf with the second switch)",
+     "nodes": [
+      "Shelf"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "A44-4-1: a second switch on the shelf over the start opens a gate at the foot of the shaft: over the top or through the chamber, both lead to the door",
+     "nodes": [
+      "SwitchHigh",
+      "Gate"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "A44-4-2: above and below the island there is a pass; the one he comes to first closes, the other one stays open",
+     "nodes": [
+      "PassHigh",
+      "PassLow"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "A44-4-3: a cannon on the far wall slides after him and fires at the height he is going to have. Under the edge of the roof it cannot see him",
+     "nodes": [
+      "Gun"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "A44-4-4: the door steps to the other side of its shaft just before he is there, and teeth come up where it stood, whichever way he came in",
+     "nodes": [
+      "Exit",
+      "DoorTeeth"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A5",
+     "reference": "A44-4-5: straight up from the start hang two teeth under the shelf",
+     "nodes": [
+      "ShelfTeeth"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  },
+  {
+   "id": "l044_s05",
+   "solution": [
+    "press r",
+    "wait 4",
+    "press 0",
+    "meet 45",
+    "meet -50",
+    "meet 45",
+    "meet 20",
+    "meet 40",
+    "meet 40",
+    "meet -35",
+    "meet -35",
+    "clear 300"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "the way of the reference: just be under him, with the middle of the paddle",
+     "route": [
+      "press r",
+      "wait 4",
+      "press 0",
+      "meet 0",
+      "meet 0",
+      "meet 0",
+      "meet 0",
+      "meet 0",
+      "meet 0",
+      "wait 300"
+     ],
+     "fires": [
+      "RowMid"
+     ]
+    },
+    {
+     "label": "starts him and looks on",
+     "route": [
+      "press r",
+      "wait 4",
+      "press 0",
+      "wait 400"
+     ],
+     "fires": [
+      "Ball"
+     ]
+    },
+    {
+     "label": "keeps the first button held",
+     "route": [
+      "press r",
+      "wait 700"
+     ],
+     "fires": [
+      "Ball"
+     ]
+    },
+    {
+     "label": "sends him back up the way he came, into the saw",
+     "route": [
+      "press r",
+      "wait 4",
+      "press 0",
+      "meet 45",
+      "meet -50",
+      "meet 45",
+      "meet -30",
+      "wait 300"
+     ],
+     "fires": [
+      "RowLow",
+      "RowMid"
+     ]
+    },
+    {
+     "label": "the left half is open: over the wall straight to where the door hung",
+     "route": [
+      "press r",
+      "wait 4",
+      "press 0",
+      "meet 45",
+      "meet -50",
+      "meet 45",
+      "meet 5",
+      "meet -10",
+      "meet -25",
+      "meet -40",
+      "wait 300"
+     ],
+     "fires": [
+      "RowTop",
+      "Runaway"
+     ]
+    },
+    {
+     "label": "the right half is open, and back into the last saw",
+     "route": [
+      "press r",
+      "wait 4",
+      "press 0",
+      "meet 45",
+      "meet -50",
+      "meet 45",
+      "meet 20",
+      "meet 40",
+      "meet 40",
+      "meet 40",
+      "meet 0",
+      "wait 400"
+     ],
+     "fires": [
+      "RowMid",
+      "Runaway"
+     ]
+    },
+    {
+     "label": "always to the same side",
+     "route": [
+      "press r",
+      "wait 4",
+      "press 0",
+      "meet 45",
+      "meet 45",
+      "meet 45",
+      "meet 45",
+      "meet 45",
+      "meet 45",
+      "wait 300"
+     ],
+     "fires": [
+      "RowMid"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "R1",
+     "reference": "R44-5-1, -2: he stands on a flat paddle over teeth; the first Left or Right sends him off, then the two buttons move the paddle",
+     "nodes": [
+      "Ball",
+      "Pad",
+      "Teeth",
+      "@terrain"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R2",
+     "reference": "R44-5-5, -9: three rows of bricks, a brick he touches is out of the wall and throws him back; the door hangs upside down on the ceiling behind it",
+     "nodes": [
+      "RowTop",
+      "RowMid",
+      "RowLow",
+      "@exit"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "R3",
+     "reference": "R44-5-6: with the first brick of the middle row the paddle gets a quarter shorter",
+     "nodes": [
+      "RowMid",
+      "Pad"
+     ],
+     "status": "RETAINED"
+    },
+    {
+     "id": "A1",
+     "reference": "He can aim: the spot on the paddle decides his way (straight up from its middle, 55 degrees from its ends), and the first button says to which side he starts. In the reference his path is the same in every life (R44-5-1, -4)",
+     "nodes": [
+      "Ball",
+      "Pad"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A2",
+     "reference": "Lowest row: a brick that is hit is not gone, it comes down slowly. Hit it again, or it breaks a piece off the paddle",
+     "nodes": [
+      "RowLow",
+      "Pad"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A3",
+     "reference": "Middle row: a saw comes out of the hole after him and goes to where he comes down, 0.7 s behind him. Who sends him back the way he came sends him into it; a paddle that stays loses a piece",
+     "nodes": [
+      "RowMid"
+     ],
+     "status": "ADDED"
+    },
+    {
+     "id": "A4",
+     "reference": "Top row: the door runs from the hole. The first one sends it to the end of the other side, and teeth stay where it hung; a hole on that side too sends it back to the middle, where it stays",
+     "nodes": [
+      "RowTop",
+      "Runaway"
+     ],
+     "status": "ADDED"
+    }
+   ]
+  }
+ ]
+}

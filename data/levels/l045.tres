@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l045_s01"
+index = 1
+name_key = "stage.l045.s01"
+scene = "res://scenes/stages/l045/s01.tscn"
+spawn = Vector2(200, 480)
+difficulty = 7
+teaching_goal = "Everybody here does what you say. That is not the same as helping."
+mechanic = &"takeover"
+tags = PackedStringArray("controls", "puppet", "reading", "timing")
+par_time_s = 26
+expected_deaths = Vector2i(12, 25)
+solution = PackedStringArray("dir r", "to 512", "jump 6", "to 726", "jump 6", "wait 20", "press 0", "wait 40", "press l", "led 620", "jump 6", "led 252", "jump 6", "led 168", "press 0", "wait 20", "press r", "wait 6", "led 518", "jump 6", "led 990", "press 0", "wait 10", "press l", "led 660", "press 0", "wait 190", "press l", "led 612", "jump 6", "led 340", "jump 6", "led 144", "press 0", "grounded 200", "wait 55", "press r", "to 610", "jump 6", "clear 200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l045_s02"
+index = 2
+name_key = "stage.l045.s02"
+scene = "res://scenes/stages/l045/s02.tscn"
+spawn = Vector2(200, 480)
+difficulty = 7
+teaching_goal = "Nothing stands in your way that could not stand in your place."
+mechanic = &"trading_places"
+tags = PackedStringArray("reading", "reactive", "chase")
+par_time_s = 14
+expected_deaths = Vector2i(12, 25)
+solution = PackedStringArray("to 460", "jump 6", "to 680", "dir 0", "wait 12", "jump 6", "wait 20", "dir l", "traded", "wait 3", "dir 0", "wait 14", "dir r", "jump 6", "dir 0", "wait 16", "dir l", "traded", "wait 3", "dir 0", "wait 14", "dir r", "jump 6", "dir 0", "wait 16", "dir l", "traded", "wait 3", "dir 0", "wait 14", "jump 6", "grounded", "wait 4", "jump 6", "grounded", "wait 4", "jump 6", "grounded", "wait 4", "jump 6", "grounded", "wait 4", "dir r", "clear")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l045_s03"
+index = 3
+name_key = "stage.l045.s03"
+scene = "res://scenes/stages/l045/s03.tscn"
+spawn = Vector2(200, 480)
+difficulty = 7
+teaching_goal = "Stand still and you can see the room. So can the saws."
+mechanic = &"dark_room"
+tags = PackedStringArray("hidden", "reading", "timing", "chase")
+par_time_s = 12
+expected_deaths = Vector2i(12, 28)
+solution = PackedStringArray("to 236", "dir 0", "wait 57", "dir r", "wait 69", "jump 3", "grounded", "dir 0", "wait 57", "dir r", "wait 5", "jump 3", "grounded", "dir 0", "wait 57", "dir r", "wait 17", "jump 3", "grounded", "wait 9", "jump 3", "grounded", "dir 0", "wait 50", "dir r", "to 1080", "jump 3", "clear 200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l045_s04"
+index = 4
+name_key = "stage.l045.s04"
+scene = "res://scenes/stages/l045/s04.tscn"
+spawn = Vector2(200, 480)
+difficulty = 7
+teaching_goal = "You are the right size. You are only going the wrong way."
+mechanic = &"size_rule"
+tags = PackedStringArray("reading", "timing", "controls")
+par_time_s = 23
+expected_deaths = Vector2i(15, 30)
+solution = PackedStringArray("dir r", "wait 200", "to 842", "dir l", "wait 5", "dir 0", "wait 96", "to 798", "jump 13", "to 716", "dir 0", "grounded", "wait 82", "to 932", "wait 8", "dir l", "wait 5", "dir 0", "wait 95", "dir r", "to 1185", "wait 20", "dir l", "wait 5", "dir 0", "wait 130", "dir l", "jump 13", "to 1084", "dir r", "wait 4", "dir 0", "wait 95", "dir l", "clear 120")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l045_s05"
+index = 5
+name_key = "stage.l045.s05"
+scene = "res://scenes/stages/l045/s05.tscn"
+spawn = Vector2(76, 130)
+difficulty = 7
+teaching_goal = "The game drops a second whenever you touch it. You will want to touch it."
+mechanic = &"skip_piece"
+tags = PackedStringArray("saw", "controls", "timing", "reading", "exit")
+par_time_s = 20
+expected_deaths = Vector2i(20, 45)
+solution = PackedStringArray("dir r", "to 650", "dir 0", "close First -52", "dir r", "to 938", "dir 0", "close FromRight 90", "jump 3", "close FromLeft 90", "jump 3", "close Fourth 80", "jump 3", "close Fourth -80", "dir l", "to 888", "dir 0", "close Late 90", "jump 3", "close Later 90", "jump 3", "clear 400")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 45
+world = 3
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l045"
+teaching_goal = "Something is broken here. It may be you."
+tags = PackedStringArray("timing", "reading")

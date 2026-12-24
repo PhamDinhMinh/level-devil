@@ -5,7 +5,7 @@
 - **041 "No Brakes": 5 / 5 stages.** The owner played the reference, Claude recorded, measured, designed and built without a stop at the design gate.
 - **It is the first level of World 03** (levels 41–60 in `data/worlds/`). World 03 is unreleased, like World 02.
 - **Regression: 798 pass, 0 fail, 1 skip** (the long session of suite 13, skipped by default). Validator: 41 levels, 197 stages, 0 errors, 0 warnings. `build_batch01.py 1-41 --check` clean. Details: section "Evidence" of [BATCH_11.md](BATCH_11.md).
-- **On the OPPO (QA app, 2026-12-24): bot run of 041, 5 / 5 stages with 0 deaths, 58.3–59.7 fps on average.** The six save files were unchanged by the install. Pictures: `~/qaplay-runs/batch11_bot_20261224/` (home Mac only).
+- **On the OPPO (QA app, 2026-12-24): bot run of 041, 5 / 5 stages with 0 deaths, 58.3–59.7 fps on average.** The six save files were unchanged by the install. Pictures: `~/qaplay-runs/batch11_bot_20261224/` (office Mac only).
 - **Nobody has played it by hand.** All numbers are bot play at fixed 60 fps.
 - Branch `feat/world-02-batch-07`. Push and merge to `main` only on the owner's word.
 
@@ -57,4 +57,4 @@ R and A rules, solutions and wrong routes: [BATCH_11.md](BATCH_11.md).
 3. Next: reference Level 42 (nothing recorded yet).
 
 Cards: Pencil board 79 (`nViZ5`, level frame `jfi5h`) in `design/level-devil-030-060.pen`, and as pictures in `design/review/batch09/l041` (the folder number comes from the level number).
-Captures of the reference: `~/qaplay-runs/batch11/`, home Mac only, never in git.
+Captures of the reference: `~/qaplay-runs/batch11/`, office Mac only, never in git.

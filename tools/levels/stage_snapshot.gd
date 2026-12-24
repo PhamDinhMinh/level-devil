@@ -17,6 +17,7 @@ extends Node
 ## Pieces sunk inside terrain (a lowered hidden spike row) are dropped: the player cannot see them.
 
 const SUN_HEX := "#FFF1C4"   ## The raised flag: a colour the card renderers have no name for.
+const PLACED_DANGER := preload("res://traps/placed_danger.gd")
 const BURST_GAP := 30       ## fires closer than this belong to one burst
 const BURST_SETTLE := 24    ## snapshot this many frames after a burst starts
 
@@ -223,9 +224,16 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 				springs.append({"x": r.position.x, "y": r.end.y, "pressed": "compressed" in path, "n": key, "k": key})
 			elif path.begins_with("one_way"):
 				oneways.append({"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y, "k": key})
+			elif path.begins_with("door") and absf(absf(wrapf(_local(sp).get_rotation(), -PI, PI)) - PI / 2.0) < 0.1:
+				saws.append(_turned_picture(sp, key))      # Batch 14: a door that lies on its side (044·1)
 			elif path.begins_with("door"):
 				if _z(sp) <= 0 and _inside(r, solid_rects):
 					continue            # a door that waits behind the ground (032·1)
+				var turned := _turned(sp)
+				if not turned.is_empty():
+					var foot := _local(sp) * (sp.texture.get_size() * Vector2(0.5, 1.0))      # also of a door that turns round its middle (044·3)
+					doors.append({"x": snappedf(foot.x, 0.5), "y": snappedf(foot.y, 0.5), "open": "open" in path, "fake": false, "k": key}.merged(turned))
+					continue
 				doors.append({"x": r.get_center().x, "y": r.end.y, "open": "open" in path,
 					"fake": owner_trap is FakeExit, "k": key}.merged({"hangs": true} if sp.flip_v else {}))
 		elif n is BodyDome and not (n as BodyDome).dome_rect.has_area():
@@ -262,6 +270,15 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 				var pr := DrawRecorder.new()
 				wa.paint(pr)
 				saws.append(_polys(_local(wa), wa.box.x / 2.0, pr.ops, key, false))
+		elif n.has_method("paint_card"):     # Batch 14: a piece of a ride that paints itself from flat polygons
+			var rr := DrawRecorder.new()
+			n.call("paint_card", rr)
+			saws.append(_polys(_local(n as Node2D), 1.0, rr.ops, key, true))
+		elif n.name == &"Teeth" and n.get_parent().get_script() == PLACED_DANGER:      # Batch 15: tall teeth that change places
+			if (n as Node2D).is_visible_in_tree():
+				var tr := DrawRecorder.new()
+				n.paint(tr)
+				saws.append(_polys(_local(n as Node2D), n.count * 12.0, tr.ops, key, true))
 		elif n is BallBody.BallArt:
 			var ba := n as BallBody.BallArt
 			var bo := _local(ba).origin
@@ -344,9 +361,17 @@ func _nib(p: Player) -> Dictionary:
 		pose = "jump" if p.velocity.y < 0.0 else "fall"
 	elif absf(p.velocity.x) > 10.0:
 		pose = "run"
+	if p.ride != null:
+		pose = "run" if p.sprite.animation == &"run" else "idle"
 	return {"x": snappedf(p.global_position.x, 0.5), "y": snappedf(p.global_position.y, 0.5), "p": pose,
 		"sx": snappedf(p.body_scale.x, 0.01), "sy": snappedf(p.body_scale.y, 0.01), "fl": p.facing < 0,
-		"alive": p.is_active(), "gf": p.is_flipped()}
+		"alive": p.is_active(), "gf": p.is_flipped() or absf(p.rotation) > PI / 2.0}.merged(_turned(p.sprite) if absf(p.rotation) <= PI / 2.0 else {})      # turned over (Batch 15, Takeover): he hangs
+
+
+## Batch 14: a picture that is turned (Nib on a ride: round the middle of his body; a door: round its foot): "tn" degrees clockwise.
+func _turned(n: Node2D) -> Dictionary:
+	var a := roundf(rad_to_deg(wrapf(_local(n).get_rotation(), -PI, PI)))
+	return {"tn": a} if absf(a) >= 1.0 else {}
 
 
 ## A piece drawn from plain rects ([Rect2, Color] around its origin): a saw entry with "art" = [x, y, w, h, colour name].
@@ -366,6 +391,25 @@ func _polys(xf: Transform2D, r: float, ops: Array, key: String, is_behind: bool)
 		var pts: PackedVector2Array = op[2] if op.size() > 2 else RectTerrain.rect_poly(op[0])
 		out.append([Array(pts).map(func(v: Vector2) -> Array: return [snappedf(xf.basis_xform(v).x, 0.1), snappedf(xf.basis_xform(v).y, 0.1)]), "#" + (op[1] as Color).to_html(false).to_upper()])
 	return {"x": snappedf(xf.origin.x, 0.5), "y": snappedf(xf.origin.y, 0.5), "r": snappedf(r, 0.5), "k": key, "b": is_behind, "cog": false, "pl": out}
+
+
+## A sprite that is turned: its picture as flat polygons, one for each run of one colour in a row of art pixels.
+func _turned_picture(sp: Sprite2D, key: String) -> Dictionary:
+	var img := sp.texture.get_image()
+	var sz := img.get_size()
+	var o := -Vector2(sz) / 2.0 if sp.centered else Vector2.ZERO
+	var ops := []
+	for y in sz.y:
+		var x := 0
+		while x < sz.x:
+			var c := img.get_pixel(sz.x - 1 - x if sp.flip_h else x, sz.y - 1 - y if sp.flip_v else y)
+			var n := 1
+			while x + n < sz.x and img.get_pixel(sz.x - 1 - x - n if sp.flip_h else x + n, sz.y - 1 - y if sp.flip_v else y) == c:
+				n += 1
+			if c.a > 0.5:
+				ops.append([Rect2(o + Vector2(x, y), Vector2(n, 1)), c])
+			x += n
+	return _polys(_local(sp), sz.y * sp.scale.y / 2.0, ops, key, true)
 
 
 ## The stage child a node belongs to ("PitSp" for a tooth sprite of a static Spikes row).
