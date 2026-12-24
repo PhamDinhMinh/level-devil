@@ -57,10 +57,11 @@ A report is a `.md` file written directly in the local repository, never an Arti
 - **Level 033–036 (Batch 08) are built as drafts, 5 / 5 stages each** (2026-12-23), on the same branch: read [HANDOFF_BATCH_08.md](docs/HANDOFF_BATCH_08.md). OPPO bot run 20 / 20. Open: the owner's hand play.
 - **Level 037 (5 / 5 stages) and 038 (one long stage in five parts, no flags: the owner took them out on 2026-12-24, a death starts it from the beginning; Batch 09) are built as drafts** (2026-12-24), same branch, pushed: read [HANDOFF_BATCH_09.md](docs/HANDOFF_BATCH_09.md). New: slopes in the terrain. OPPO bot run 033–038 26 / 26. Open: the owner's hand play.
 - **Level 039 (gravity by the clock) and 040 (several Nibs on one set of buttons; Batch 10) are built as drafts, 5 / 5 stages each** (2026-12-24), same branch: read [HANDOFF_BATCH_10.md](docs/HANDOFF_BATCH_10.md). Open: the owner's hand play.
-- **Level 041 (Nib runs by himself, one button; Batch 11, the first level of World 03) is built as a draft, 5 / 5 stages** (2026-12-24), same branch: read [HANDOFF_BATCH_11.md](docs/HANDOFF_BATCH_11.md). OPPO bot run 5 / 5. Open: the owner's hand play. Next: reference Level 42 (nothing recorded yet).
+- **Level 041 (Nib runs by himself, one button; Batch 11, the first level of World 03) is built as a draft, 5 / 5 stages** (2026-12-24), same branch: read [HANDOFF_BATCH_11.md](docs/HANDOFF_BATCH_11.md). OPPO bot run 5 / 5. Open: the owner's hand play.
+- **Level 042 (a small block that walks through the room: step, clock, lift, and in the last stage it kills; Batch 12) is built as a draft, 5 / 5 stages** (2026-12-24), same branch, not pushed: read [HANDOFF_BATCH_12.md](docs/HANDOFF_BATCH_12.md). OPPO bot run 5 / 5. Open: the owner's hand play. Next: reference Level 43 (nothing recorded yet).
 - **Closeout** of Batch 04, 05, 06: [BATCH_04_06_CLOSEOUT_REPORT.md](docs/BATCH_04_06_CLOSEOUT_REPORT.md). 04 and 05 can be closed; 06 waits for 030.
-- **Pencil is up to date (2026-12-24):** 030–041 on boards 74 to 79 of `design/level-devil-030-060.pen`; the 25 cards with the new switch look redrawn in `design/level-devil.pen`.
-- **Owed:** the owner's hand play of 031·3–5, 032 and 033–041;
+- **Pencil is up to date (2026-12-24):** 030–042 on boards 74 to 80 of `design/level-devil-030-060.pen`; the 25 cards with the new switch look redrawn in `design/level-devil.pen`.
+- **Owed:** the owner's hand play of 031·3–5, 032 and 033–042;
   the owner's decision on 031·5 (upper balls under the pause and restart buttons).
 - **World 01 QA (Phase 4.5)** started 2026-12-23: [WORLD_01_QA_STATUS.md](docs/WORLD_01_QA_STATUS.md).
 - **Store (Phase 6):** `python3 -I tools/android/store_export.py build` makes and checks the clean APK (W01-027 … W01-029); licence screen in Settings (W01-030). AAB and signing open

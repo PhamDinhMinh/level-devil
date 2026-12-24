@@ -235,7 +235,9 @@ func _validate_scene(n: int, sid: String, sd: StageDef, st: Stage) -> void:
 			else:
 				_add(n, sid, "EXIT_UNREACHABLE", ERROR, "no jump path from spawn to exit %s (static estimate)" % e)
 		elif not g.reachable(sp, e, tn, true):
-			_add(n, sid, "CEILING_REACH", INFO if n <= REPORT_ONLY_MAX else WARNING,
+			# Batch 12 (042·1): the way up is a walker's head, which the static model does not know; the bot plays it
+			var bot_way := not sd.solution.is_empty() and g.traps.any(func(t: TrapBase) -> bool: return t is Walker and t.dynamic_reach())
+			_add(n, sid, "CEILING_REACH", INFO if n <= REPORT_ONLY_MAX or bot_way else WARNING,
 					"with ceilings no jump path reaches exit %s (head bonk; dynamic pieces ignored) → bot / Design Gate check" % e)
 	if sp.distance_to(g.exits[0] if g.exits.size() > 0 else sp + Vector2(999, 0)) < 48.0:
 		# Batch 06 (reference L28 S3, S4): a door that only comes to the start at the end of the stage is meant to

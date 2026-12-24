@@ -59,6 +59,8 @@ var _inside := false
 
 func _build() -> void:
 	def_id = &"body_dome"
+	if not dome_rect.has_area():      # Batch 12 (042·4): no dome to be seen or entered, another trap fires it
+		return
 	_zone = _add_zone(dome_rect, "Dome")
 	_zone.one_shot = true
 	_zone.body_exited.connect(func(b: Node2D) -> void:
@@ -129,7 +131,7 @@ func _revert(pl: Player) -> void:
 
 ## Ready for another use in the same life once Nib has left the dome.
 func _done() -> void:
-	if not rearm_on_exit:
+	if not rearm_on_exit or _zone == null:
 		_set_state(State.AFTER)
 		return
 	_set_state(State.BEFORE)
@@ -153,6 +155,8 @@ func floor_only_rects() -> Array[Rect2]:
 
 
 func trigger_rects() -> Array[Rect2]:
+	if not dome_rect.has_area():
+		return []
 	return [Rect2(dome_rect.position + position, dome_rect.size)]
 
 

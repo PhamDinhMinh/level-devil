@@ -228,6 +228,8 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 					continue            # a door that waits behind the ground (032·1)
 				doors.append({"x": r.get_center().x, "y": r.end.y, "open": "open" in path,
 					"fake": owner_trap is FakeExit, "k": key}.merged({"hangs": true} if sp.flip_v else {}))
+		elif n is BodyDome and not (n as BodyDome).dome_rect.has_area():
+			continue                    # Batch 12: fired by another trap, nothing to be seen
 		elif n is BodyDome:
 			var d := n as BodyDome
 			var r := Rect2(d.dome_rect.position + _local(d).origin, d.dome_rect.size)
@@ -254,6 +256,12 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			var wr := DrawRecorder.new()
 			ca.paint(wr)
 			saws.append(_polys(_local(ca), ca.rect.size.x / 2.0, wr.ops, key, false))
+		elif n is Walker.WalkerArt:          # Batch 12: the small one that walks
+			var wa := n as Walker.WalkerArt
+			if wa.is_visible_in_tree():
+				var pr := DrawRecorder.new()
+				wa.paint(pr)
+				saws.append(_polys(_local(wa), wa.box.x / 2.0, pr.ops, key, false))
 		elif n is BallBody.BallArt:
 			var ba := n as BallBody.BallArt
 			var bo := _local(ba).origin

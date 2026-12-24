@@ -26,6 +26,8 @@ extends RefCounted
 ##                 tick +N (Level 030): the N-th tick since the clock got quicker (Beat.quick_with)
 ##   flag NAME     go on until that flag (Checkpoint node of a long stage, Level 030) is reached; the held direction stays
 ##   who NAME      Batch 10: from here on `to`, `grounded`, `hop`, `aim`, `stay`, `dir` mean that Nib (an EchoNib node); `who 0` = the first one again
+##   see NAME X r|l  Batch 12: wait until that Walker comes past x going right / left (a player watches it, he does not count frames); the
+##                 held direction stays
 ##   from NAME     only as the first line: start the life at that flag, as after a death there (routes of a later part)
 ##   clear [M]     wait until the stage reports cleared (max M frames, default 300)
 ##
@@ -95,6 +97,9 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 			"hop", "grounded", "clear", "tick":
 				if c.args.size() > 1 or (c.args.size() == 1 and not String(c.args[0]).is_valid_int()):
 					errors.append("'%s' takes an optional frame count" % c.op)
+			"see":
+				if c.args.size() != 3 or not String(c.args[1]).is_valid_float() or not c.args[2] in ["r", "l"]:
+					errors.append("'see' needs the name of a walker, a place and r or l")
 			"flag", "from", "who":
 				if c.args.size() != 1:
 					errors.append("'%s' needs the name of a flag" % c.op)
@@ -262,6 +267,11 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 			"grounded":
 				await _frame()
 				ok = await _wait_until(func() -> bool: return p.is_on_floor(), int(c.args[0]) if c.args.size() > 0 else 240)
+			"see":
+				var w := stage.get_node_or_null(String(c.args[0])) as Walker
+				var wx := float(c.args[1])
+				var wd := 1 if c.args[2] == "r" else -1
+				ok = w != null and await _wait_until(func() -> bool: return w.way == wd and (w.at.x - wx) * wd >= 0.0, MAX_TO_FRAMES)
 			"launched":
 				ok = await _wait_until(func() -> bool: return p.velocity.y < -500.0, 90)
 			"aim":

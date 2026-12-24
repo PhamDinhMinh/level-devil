@@ -1,0 +1,290 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/lap_line.gd" id="3"]
+[ext_resource type="Script" path="res://traps/walker.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/moving_exit.gd" id="6"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l042_s03"
+spawn_point = Vector2(1175, 192)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 288
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 96, 192), Rect2(0, 192, 240, 48), Rect2(1200, 0, 96, 192), Rect2(1056, 192, 240, 48), Rect2(0, 288, 144, 48), Rect2(0, 336, 96, 384), Rect2(1200, 336, 96, 384)])
+
+[node name="Start" type="Node2D" parent="."]
+script = ExtResource("3")
+line = 1111
+dir = -1
+support_only = true
+trap_id = &"l042_s03_start"
+
+[node name="Fast" type="Node2D" parent="."]
+script = ExtResource("3")
+line = 681
+dir = -1
+support_only = true
+trap_id = &"l042_s03_fast"
+
+[node name="Home" type="Node2D" parent="."]
+script = ExtResource("3")
+line = 470
+dir = -1
+support_only = true
+trap_id = &"l042_s03_home"
+
+[node name="W1" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(1253, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w1"
+
+[node name="W2" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(1161, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w2"
+
+[node name="W3" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(1069, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w3"
+
+[node name="W4" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(977, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w4"
+
+[node name="W5" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(885, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w5"
+
+[node name="W6" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(793, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w6"
+
+[node name="W7" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(701, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w7"
+
+[node name="W8" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(609, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w8"
+
+[node name="W9" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(517, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w9"
+
+[node name="W10" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(425, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = true
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w10"
+
+[node name="W11" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(333, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w11"
+
+[node name="W12" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(241, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w12"
+
+[node name="W13" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(149, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w13"
+
+[node name="W14" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(57, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w14"
+
+[node name="W15" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(-35, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w15"
+
+[node name="W16" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(-127, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w16"
+
+[node name="W17" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(-219, 246, 42, 42)
+dir = 1
+speed = 66
+push_against = -1
+hollow = false
+pace_with = Array[NodePath]([NodePath("../Fast"), NodePath("../Home")])
+pace_speeds = [126, -126]
+fire_with = NodePath("../Start")
+chain_delay = 0
+trap_id = &"l042_s03_w17"
+
+[node name="Slab" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(144, 288, 1152, 48)
+stone = false
+behind_terrain = false
+crush = false
+carry_x = false
+steps = Array[Dictionary]([{
+"to": Vector2(-575, 0),
+"size": Vector2(2, 48),
+"time": 3.84,
+"hide": true,
+"wait": 0.49
+}])
+trigger_rect = Rect2(150, 276, 1140, 12)
+zone_require = 1
+trap_id = &"l042_s03_slab"
+
+[node name="Exit" type="Node2D" parent="."]
+script = ExtResource("6")
+anchors = Array[Vector2]([Vector2(216, 192)])
+triggers = []
+door_enter_airborne = true
+trap_id = &"l042_s03_exit"

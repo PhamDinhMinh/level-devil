@@ -1,0 +1,169 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/lap_line.gd" id="3"]
+[ext_resource type="Script" path="res://traps/walker.gd" id="4"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="5"]
+[ext_resource type="Script" path="res://traps/control_rule.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
+
+[node name="Stage05" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l042_s05"
+spawn_point = Vector2(121, 144)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 528
+open_sides = true
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 96, 96), Rect2(96, 48, 432, 48), Rect2(1248, 0, 48, 288), Rect2(1248, 336, 48, 192), Rect2(0, 144, 48, 336), Rect2(48, 144, 1104, 48), Rect2(144, 336, 1104, 48), Rect2(0, 528, 1296, 192)])
+
+[node name="Start1" type="Node2D" parent="."]
+script = ExtResource("3")
+line = 134
+dir = 1
+support_only = true
+band = Vector2(90, 150)
+trap_id = &"l042_s05_start1"
+
+[node name="Upper" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(1109, 102, 42, 42)
+dir = -1
+speed = 144
+kills = true
+fire_with = NodePath("../Start1")
+chain_delay = 0
+trap_id = &"l042_s05_upper"
+
+[node name="Lid" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(528, 48, 720, 48)
+stone = false
+behind_terrain = false
+crush = false
+trigger_rect = Rect2(530, 96, 622, 48)
+zone_require = 3
+steps = Array[Dictionary]([{
+"to": Vector2(0, -200),
+"speed": 600,
+"hide": true
+}])
+trap_id = &"l042_s05_lid"
+
+[node name="Middle" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(150, 294, 42, 42)
+dir = 1
+speed = 144
+kills = true
+copies = true
+copy_until = 1001
+trigger_rect = Rect2(144, 306, 1104, 30)
+zone_require = 1
+pace_with = Array[NodePath]([NodePath("../Past")])
+pace_speeds = [-200]
+trap_id = &"l042_s05_middle"
+
+[node name="Past" type="Node2D" parent="."]
+script = ExtResource("3")
+line = 900
+dir = -1
+support_only = true
+band = Vector2(190, 340)
+trap_id = &"l042_s05_past"
+
+[node name="Lower" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(1062, 486, 42, 42)
+dir = -1
+speed = 72
+kills = true
+trigger_rect = Rect2(48, 498, 1200, 30)
+zone_require = 1
+trap_id = &"l042_s05_lower"
+
+[node name="Late" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(-45, 486, 42, 42)
+dir = 1
+speed = 144
+kills = true
+pace_with = Array[NodePath]([NodePath("../Knock")])
+pace_speeds = [-240]
+fire_with = NodePath("../Lower")
+chain_delay = 1.07
+trap_id = &"l042_s05_late"
+
+[node name="Plank" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(144, 372, 960, 12)
+stone = false
+behind_terrain = true
+crush = true
+hold_in_turn = true
+hold_triggers = Array[Rect2]([Rect2(150, 440, 950, 32)])
+hold_require = 1
+steps = Array[Dictionary]([{
+"to": Vector2(0, 102),
+"speed": 160
+}, {
+"hold": 0,
+"to": Vector2(0, 6),
+"speed": 10.5
+}])
+fire_with = NodePath("../Lower")
+chain_delay = 1.6
+trap_id = &"l042_s05_plank"
+
+[node name="Knock" type="Node2D" parent="."]
+script = ExtResource("6")
+apply_base = false
+show_cue = false
+support_only = true
+trigger_rect = Rect2(156, 484, 936, 44)
+zone_require = 3
+armed_by = NodePath("../Plank")
+trap_id = &"l042_s05_knock"
+
+[node name="CoverA" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(0, 96, 96, 48)
+stone = false
+behind_terrain = false
+crush = false
+solid = false
+in_front = true
+steps = []
+trap_id = &"l042_s05_covera"
+
+[node name="CoverB" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(1248, 288, 48, 48)
+stone = false
+behind_terrain = false
+crush = false
+solid = false
+in_front = true
+steps = []
+trap_id = &"l042_s05_coverb"
+
+[node name="CoverC" type="Node2D" parent="."]
+script = ExtResource("5")
+block_rect = Rect2(0, 480, 48, 48)
+stone = false
+behind_terrain = false
+crush = false
+solid = false
+in_front = true
+steps = []
+trap_id = &"l042_s05_coverc"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1175, 528)
+script = ExtResource("7")

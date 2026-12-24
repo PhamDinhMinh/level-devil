@@ -7,7 +7,7 @@ extends Node
 ## Prints the player's feet position every N frames (--every, default 10) and the result; "flipped" marks a
 ## reversed gravity (then the position is the top of the body); --dbg=1 adds the velocity and the floor normal;
 ## --events=1 prints every trap that fires and every shell that launches, lands or goes off, with its frame and place.
-## --saws=1 adds each visible saw blade's centre and radius. Without --solution the StageDef's own solution is used.
+## --walkers=1 adds every Walker's place (and size). --saws=1 adds each visible saw blade's centre and radius. Without --solution the StageDef's own solution is used.
 
 var _embers := 0   ## Embers collected in the current life.
 
@@ -81,6 +81,10 @@ func _tick(s: Stage, every: int) -> void:
 				var b := sb as SawBlade
 				if b.disc.visible:
 					extra += " %s=(%.0f, %.0f r%.0f)" % [b.name, b.disc_center().x, b.disc_center().y, b.radius_now]
+		if OS.get_cmdline_user_args().has("--walkers=1"):
+			for w: Walker in s.find_children("*", "Walker", true, false):
+				if not w.gone and absf(w.at.x - p.global_position.x) < 260.0:
+					extra += " %s=(%.0f, %.0f%s)" % [w.name, w.at.x, w.at.y + w._lift, "" if w.size == w.rect.size else ", %.0f" % w.size.y]
 		for sh in s.find_children("*", "Shells", true, false):      # homing missiles: always worth seeing
 			for one in (sh as Shells).shells:
 				if one.phase == Shells.Phase.CHASE or one.phase == Shells.Phase.HANG:

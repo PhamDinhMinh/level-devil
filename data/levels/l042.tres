@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="Stage_1"]
+script = ExtResource("2_stage")
+id = &"l042_s01"
+index = 1
+name_key = "stage.l042.s01"
+scene = "res://scenes/stages/l042/s01.tscn"
+spawn = Vector2(741, 480)
+difficulty = 7
+teaching_goal = "He is a step. He also has plans."
+mechanic = &"walker"
+tags = PackedStringArray("companion", "switch", "timing", "pushable")
+par_time_s = 22
+expected_deaths = Vector2i(8, 20)
+solution = PackedStringArray("to 118", "dir 0", "wait 10", "jump 12", "grounded", "dir r", "jump 14", "to 1128", "jump 14", "to 1180", "dir l", "wait 4", "jump 14", "to 355", "dir 0", "jump 14", "grounded", "wait 60", "dir l", "clear")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_2"]
+script = ExtResource("2_stage")
+id = &"l042_s02"
+index = 2
+name_key = "stage.l042.s02"
+scene = "res://scenes/stages/l042/s02.tscn"
+spawn = Vector2(455, 528)
+difficulty = 7
+teaching_goal = "He is in no hurry. You are."
+mechanic = &"walker"
+tags = PackedStringArray("companion", "switch", "timing", "vertical")
+par_time_s = 20
+expected_deaths = Vector2i(8, 20)
+solution = PackedStringArray("wait 5", "jump 14", "grounded", "jump 14", "grounded", "jump 14", "grounded", "jump 14", "grounded", "to 230", "to 500", "grounded", "to 835", "jump 14", "to 975", "dir l", "wait 2", "grounded", "to 463", "dir 0", "jump 14", "grounded", "jump 14", "grounded", "jump 14", "grounded", "jump 14", "grounded", "jump 14", "grounded", "jump 14", "grounded", "to 230", "to 463", "dir 0", "wait 20", "jump 14", "grounded", "jump 14", "grounded", "to 500", "dir 0", "grounded", "dir l", "jump 14", "to 408", "dir 0", "wait 25", "dir l", "clear")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l042_s03"
+index = 3
+name_key = "stage.l042.s03"
+scene = "res://scenes/stages/l042/s03.tscn"
+spawn = Vector2(1175, 192)
+difficulty = 7
+teaching_goal = "Step on them. They do not mind."
+mechanic = &"walker"
+tags = PackedStringArray("companion", "precision_jump", "timing", "chase")
+par_time_s = 8
+expected_deaths = Vector2i(8, 25)
+solution = PackedStringArray("to 1060", "jump 14", "aim 956", "dir l", "jump 14", "aim 890", "dir l", "jump 14", "aim 832", "dir l", "jump 14", "aim 775", "dir l", "jump 14", "aim 715", "dir l", "jump 14", "grounded", "wait 4", "jump 14", "grounded", "to 469", "dir 0", "wait 85", "dir l", "jump 14", "clear")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_4"]
+script = ExtResource("2_stage")
+id = &"l042_s04"
+index = 4
+name_key = "stage.l042.s04"
+scene = "res://scenes/stages/l042/s04.tscn"
+spawn = Vector2(932, 528)
+difficulty = 7
+teaching_goal = "He grows with every button. So does the trouble."
+mechanic = &"walker"
+tags = PackedStringArray("companion", "switch", "vertical", "body")
+par_time_s = 40
+expected_deaths = Vector2i(15, 35)
+solution = PackedStringArray("to 720", "jump 14", "grounded", "dir 0", "see Lift 470 l", "dir l", "jump 14", "grounded", "to 372", "to 418", "dir 0", "see Lift 500 r", "dir r", "jump 14", "aim 540", "dir 0", "see Lift 765 r", "to 828", "dir 0", "jump 14", "grounded", "jump 14", "dir r", "grounded", "to 922", "to 880", "dir 0", "see Lift 745 l", "to 780", "grounded", "dir 0", "see Lift 535 l", "to 462", "dir 0", "jump 14", "grounded", "dir l", "jump 14", "to 374", "to 420", "dir 0", "see Lift 550 r", "to 460", "grounded", "dir 0", "see Lift 740 r", "to 836", "dir 0", "jump 14", "grounded", "jump 14", "dir r", "grounded", "to 922", "to 880", "dir 0", "see Lift 640 r", "see Lift 730 l", "dir l", "wait 25", "grounded", "dir 0", "see Lift 620 l", "to 462", "dir 0", "jump 14", "grounded", "dir l", "jump 14", "to 374", "to 500", "grounded", "dir 0", "see Lift 640 r", "to 834", "dir 0", "jump 14", "grounded", "dir r", "jump 14", "grounded", "to 922", "to 470", "jump 14", "grounded", "jump 14", "dir l", "clear")
+naive_dies = false
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l042_s05"
+index = 5
+name_key = "stage.l042.s05"
+scene = "res://scenes/stages/l042/s05.tscn"
+spawn = Vector2(121, 144)
+difficulty = 7
+teaching_goal = "You know him by now."
+mechanic = &"walker"
+tags = PackedStringArray("companion", "visible_hazard", "timing", "reading")
+par_time_s = 35
+expected_deaths = Vector2i(20, 45)
+solution = PackedStringArray("to 540", "jump 6", "to 690", "jump 14", "grounded", "to 1165", "dir 0", "grounded", "dir r", "wait 6", "dir 0", "wait 326", "to 1125", "jump 14", "grounded", "to 125", "dir 0", "grounded", "to 420", "dir 0", "wait 70", "jump 4", "to 124", "dir 0", "wait 3", "jump 4", "dir r", "wait 14", "grounded", "to 1118", "dir 0", "grounded", "dir r", "clear")
+naive_dies = true
+
+[resource]
+script = ExtResource("1_level")
+number = 42
+world = 3
+has_chest = false
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
+schema_version = 2
+title_key = "level.l042"
+teaching_goal = "Somebody small is coming along. He means no harm."
+tags = PackedStringArray("companion", "switch", "timing", "reading")

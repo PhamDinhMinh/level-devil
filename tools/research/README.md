@@ -45,6 +45,7 @@ Disk: 240 s ≈ 3.8 GB raw / 60–370 MB gz. Do not run Godot while a capture is
 | `coltop.py RUN X1,X2 Y0 Y1` | per-frame bottom y of objects on given columns. |
 | `px.py PNG x,y …` | read pixel colours from a PNG (snap or sheet). |
 | `nib_motion.py RUN --from --to [--json OUT]` | Nib's walk speeds and vertical moves, classified (Batch 05). A jump whose apex is held for 3 samples can be tagged rise or cell-hop: check on the frames. |
+| `rowseg.py RUN Y X0 X1 FROM TO [EVERY]` | per-frame segments of the ground colour along one screen row, with Nib's box and the lit buttons (Batch 12: a thing in the colour of the ground that moves over open air). |
 | `batch04_l20/` | ad-hoc measurement scripts written for the L20 stage analyses (plank angles, square angle, row edges, terrain fits); kept for reference, not maintained. |
 
 Owner-play session (Batch 04 L20): `python3 -I tools/research/recorder.py l20_owner 240 15` (background), owner plays,

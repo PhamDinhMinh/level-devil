@@ -15,6 +15,7 @@ const STRUCTURE := [
 	"wrap",     # Phase 4.3 (reference L15): a wrap-around room (Stage.wrap_room)
 	"switch",   # Phase 4.3 (reference L14 / L15): Nib presses a switch or button that changes the room
 	"auto_run", # Batch 11 (reference L41): Nib runs by himself, one button is left
+	"companion", # Batch 12 (reference L42): a small block that walks through the room; step, clock, presser of buttons
 	"tier_exception",   # a trap used below its min tier under the catalog's exception_tier rule
 ]
 

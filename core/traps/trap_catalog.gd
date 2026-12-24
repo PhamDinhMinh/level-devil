@@ -79,6 +79,9 @@ const TRAPS := {
 		"tags": ["claws", "wall", "chain"]},
 	&"lap_line": {"script": "res://traps/lap_line.gd", "library": 0, "min_tier": 2,
 		"tags": ["trigger", "chain", "harmless"]},
+	# Batch 12 engine component (reference L42).
+	&"walker": {"script": "res://traps/walker.gd", "library": 0, "min_tier": 2,
+		"tags": ["block", "carry", "pushable", "chain", "harmless"]},
 	&"spike_runner": {"script": "res://traps/spike_runner.gd", "library": 0, "min_tier": 3,
 		"tags": ["spikes", "sequence", "chase", "timed"]},
 	# Batch 6 engine components (Phase 4.5, reference L27): a clock and the pieces that move with it.

@@ -5,12 +5,14 @@ extends TrapBase
 ##   line    x of his feet point (stage coords)
 ##   dir     the way he passes it (±1; 0 = either way)
 ##   lap     only on his run number `lap` (0 = the first, Player.runner_turns); −1 = on any
+##   band    Batch 12: only while his feet are between these two heights (y from, y to); ZERO = at any height
 ## With armed_by it counts only once that trap has triggered. Fires once a life. Fired by a chain it is a relay: many traps can follow one
 ## emission of a signal through its `triggered`.
 
 @export var line := 648.0
 @export_range(-1, 1) var dir := 0
 @export var lap := -1
+@export var band := Vector2.ZERO
 
 var _last := NAN
 
@@ -36,6 +38,8 @@ func _physics_process(_d: float) -> void:
 		return
 	var way := 1 if x > was else (-1 if x < was else 0)
 	if way == 0 or (dir != 0 and way != dir):
+		return
+	if band != Vector2.ZERO and (to_local(p.global_position).y < band.x or to_local(p.global_position).y > band.y):
 		return
 	if (was - line) * way < 0.0 and (x - line) * way >= 0.0:
 		fire(p)

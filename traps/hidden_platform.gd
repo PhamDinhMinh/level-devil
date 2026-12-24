@@ -48,6 +48,9 @@ enum Action { NONE, VANISH, MOVE, APPEAR }
 ## Batch 08 (reference L33 S4: a ladder that comes with the slab below), off by default:
 ##   appear_with  not there (not drawn, not solid) until that trap has triggered; then an ordinary platform with its own action
 @export var appear_with: NodePath
+## Batch 12 (reference L42 S4: a step slides back when the next one comes out), off by default:
+##   back_with    after a MOVE it slides back to its first place, in the same time, when that trap has triggered
+@export var back_with: NodePath
 @export var fake := false
 @export var linear := false
 @export var behind := false
@@ -103,12 +106,22 @@ func _build() -> void:
 		_add_zone(trigger_rect)
 	if not appear_with.is_empty():
 		_connect_appear.call_deferred()
+	if not back_with.is_empty():
+		_connect_back.call_deferred()
 
 
 func _connect_appear() -> void:
 	var src := get_node_or_null(appear_with) as TrapBase
 	if src:
 		src.triggered.connect(func(_t: TrapBase) -> void: _set_present(true))
+
+
+func _connect_back() -> void:
+	var src := get_node_or_null(back_with) as TrapBase
+	if src:
+		src.triggered.connect(func(_t: TrapBase) -> void:
+			if state != State.BEFORE:
+				_tween().tween_property(body, "position", Vector2.ZERO, maxf(0.01, move_time)))
 
 
 func _restore() -> void:
