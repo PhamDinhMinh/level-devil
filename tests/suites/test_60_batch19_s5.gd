@@ -109,3 +109,18 @@ func test_a_death_keeps_the_end_seen_and_restart_forgets_it() -> void:
 	s.restart()
 	await frames(2)
 	check(not t.fooled and t.act == TheEnd.Act.DOOR and (s.get_node("Exit") as ExitDoor).visible, "Restart: the first door again")
+
+
+func test_the_h_leaves_room_wherever_he_stands_on_the_floor() -> void:
+	for x: float in [62.0, 500.0, 632.0, 1000.0, 1234.0]:
+		var s := await _open()
+		var t := s.get_node("Letters") as TheEnd
+		t.act = TheEnd.Act.H
+		t.f = 0
+		t._put_door(false)
+		t._steps[0].collision_layer = 1
+		s.player.reset_to(Vector2(x, 528))
+		await until(func() -> bool: return t.act == TheEnd.Act.MARK or not causes.is_empty(), 300)
+		check(causes.is_empty() and t.act == TheEnd.Act.MARK, "standing still at %.0f (%s)" % [x, _where(s)])
+		s.queue_free()
+		await frames(2)

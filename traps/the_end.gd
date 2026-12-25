@@ -336,9 +336,7 @@ func _house(p: Player, delta: float) -> void:
 		from = at[H]
 		_legs.collision_layer = 0
 	if f <= OVER:
-		aim = clampf(p.global_position.x, 108.0, 1188.0)
-		if aim > 444.0 and aim < 684.0:                    # not on the step
-			aim = 444.0 if aim < 564.0 else 684.0
+		aim = p.global_position.x             # always exactly him: whoever stands still on the floor is safe anywhere
 		at[H] = from.lerp(Vector2(aim - 60.0, HANG - 24.0), smoothstep(0.0, 1.0, float(f) / OVER))
 	elif f > OVER + HOLD and at[H].y < FLOOR - TALL:
 		if _drop(H, p, FLOOR - TALL, delta):
