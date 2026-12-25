@@ -18,7 +18,7 @@ main_floor_y = 528
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 672), Rect2(1248, 48, 48, 672), Rect2(48, 528, 240, 192), Rect2(960, 528, 288, 192)])
+solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 672), Rect2(1248, 48, 48, 672), Rect2(48, 528, 240, 192), Rect2(288, 684, 672, 36), Rect2(960, 528, 288, 192)])
 
 [node name="Exit" type="Node2D" parent="."]
 position = Vector2(1200, 528)

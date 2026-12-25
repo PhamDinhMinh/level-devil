@@ -45,7 +45,7 @@ spawn = Vector2(120, 528)
 difficulty = 6
 teaching_goal = "Do not hurry the evening."
 mechanic = &"day_clock"
-tags = PackedStringArray("reading", "patience", "variation")
+tags = PackedStringArray("reading", "patience", "timing")
 par_time_s = 20
 expected_deaths = Vector2i(6, 12)
 solution = PackedStringArray("dir l", "wait 84", "dir r", "wait 234", "jump 1", "wait 39", "dir l", "wait 58", "jump 1", "wait 12", "dir r", "wait 32", "clear 200")
@@ -80,7 +80,7 @@ mechanic = &"sun_door"
 tags = PackedStringArray("finale", "chase", "reading")
 par_time_s = 35
 expected_deaths = Vector2i(12, 20)
-solution = PackedStringArray("dir r", "wait 113", "jump 1", "wait 78", "dir 0", "wait 18", "dir r", "wait 35", "dir l", "wait 3", "dir r", "wait 1", "dir l", "wait 80", "jump 1", "wait 51", "dir 0", "wait 10", "dir r", "wait 8", "dir 0", "wait 173", "dir l", "wait 6", "dir 0", "wait 73", "dir r", "wait 4", "dir 0", "wait 152", "dir l", "wait 18", "dir 0", "wait 112", "dir l", "wait 30", "dir r", "wait 1", "dir l", "wait 3", "dir r", "wait 64", "jump 1", "wait 52", "dir 0", "wait 10", "dir l", "wait 51", "clear 200")
+solution = PackedStringArray("dir r", "wait 113", "jump 1", "wait 78", "dir 0", "wait 18", "dir r", "wait 35", "dir l", "wait 3", "dir r", "wait 1", "dir l", "wait 80", "jump 1", "wait 51", "dir 0", "wait 10", "dir r", "wait 8", "dir 0", "wait 173", "dir l", "wait 6", "dir 0", "wait 73", "dir r", "wait 4", "dir 0", "wait 152", "dir l", "wait 18", "dir 0", "wait 90", "dir l", "wait 55", "jump 1", "wait 11", "dir 0", "wait 8", "dir r", "wait 8", "jump 1", "wait 19", "dir l", "wait 7", "jump 1", "wait 19", "dir r", "wait 5", "jump 1", "wait 24", "jump 1", "wait 22", "jump 1", "wait 27", "clear 200")
 naive_dies = true
 
 [resource]

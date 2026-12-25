@@ -102,6 +102,8 @@ static func control_changes(traps: Array) -> int:
 			n += 1
 		if TrapCatalog.id_of(t) == &"trading_places":      # Batch 15: Jump does something else in this room
 			n += 1
+		if t is DayClock:      # Level 047·3: Left and Right also move the time of day, and turn round at the door
+			n += 1
 		if t is Wind and (t as Wind).lift != 0.0:      # Batch 18 (Level 047): a column of air stands in for gravity, his jump means something else there
 			n += 1
 		var c := t as ControlRule

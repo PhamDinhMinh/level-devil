@@ -59,7 +59,7 @@ STAGE1 = {
 # A pit of 672 and clouds in it, painted like those of every backdrop. Low way: A, B, C and off its right swing onto the bank; high way: B, D, E, the wall.
 STAGE2 = {
     "spawn": v(120, F), "kill_y": KILL_Y, "props": props(),
-    "solids": SHELL + [r(48, F, 240, 192), r(960, F, 288, 192)],
+    "solids": SHELL + [r(48, F, 240, 192), r(288, 684, 672, 36), r(960, F, 288, 192)],
     "nodes": [
         ("exit", "Exit", {"position": v(1200, F), "enter_airborne": True}),
         spikes_up("PitTeeth", 288, 684, 28),
@@ -85,14 +85,14 @@ STAGE2 = {
 # Time runs with his feet. By day the bridge, by night the stars, the teeth and the door.
 STAGE3 = {
     "spawn": v(120, F), "kill_y": KILL_Y, "props": props(),
-    "solids": SHELL + [r(48, F, 528, 192), r(840, F, 408, 192), r(1056, 480, 48, 48)],
+    "solids": SHELL + [r(48, F, 528, 192), r(576, 684, 264, 36), r(840, F, 408, 192), r(1056, 480, 48, 48)],
     "nodes": [
         ("exit", "Exit", {"position": v(1176, F)}),
         spikes_up("PitTeeth", 576, 684, 11),
         trap("Day", "day_clock", {"bridge": r(576, F, 264, 12), "stars": [r(648, 486, 48, 8), r(744, 504, 48, 8)], "teeth": [r(936, F, 48, 15)],
                                   "late_teeth": [r(1104, F, 24, 15)], "door": Path("../Exit")}),
     ],
-    "def": d(mechanic="day_clock", tags=["reading", "patience", "variation"], par=20.0, deaths=(6, 12), goal="Do not hurry the evening.",
+    "def": d(mechanic="day_clock", tags=["reading", "patience", "timing"], par=20.0, deaths=(6, 12), goal="Do not hurry the evening.",
              solution=f("dir l|wait 84|dir r|wait 234|jump 1|wait 39|dir l|wait 58|jump 1|wait 12|dir r|wait 32|clear 200")),
     "name": "Sundown",
     "map": [
@@ -141,7 +141,7 @@ STAGE5 = {
                                  "night_teeth": [r(240, F, 48, 15), r(432, F, 48, 15), r(816, F, 48, 15), r(1008, F, 48, 15)]}),
     ],
     "def": d(difficulty=7, mechanic="sun_door", tags=["finale", "chase", "reading"], par=35.0, deaths=(12, 20), goal="There is no door in this room.",
-             solution=f("dir r|wait 113|jump 1|wait 78|dir 0|wait 18|dir r|wait 35|dir l|wait 3|dir r|wait 1|dir l|wait 80|jump 1|wait 51|dir 0|wait 10|dir r|wait 8|dir 0|wait 173|dir l|wait 6|dir 0|wait 73|dir r|wait 4|dir 0|wait 152|dir l|wait 18|dir 0|wait 112|dir l|wait 30|dir r|wait 1|dir l|wait 3|dir r|wait 64|jump 1|wait 52|dir 0|wait 10|dir l|wait 51|clear 200")),
+             solution=f("dir r|wait 113|jump 1|wait 78|dir 0|wait 18|dir r|wait 35|dir l|wait 3|dir r|wait 1|dir l|wait 80|jump 1|wait 51|dir 0|wait 10|dir r|wait 8|dir 0|wait 173|dir l|wait 6|dir 0|wait 73|dir r|wait 4|dir 0|wait 152|dir l|wait 18|dir 0|wait 90|dir l|wait 55|jump 1|wait 11|dir 0|wait 8|dir r|wait 8|jump 1|wait 19|dir l|wait 7|jump 1|wait 19|dir r|wait 5|jump 1|wait 24|jump 1|wait 22|jump 1|wait 27|clear 200")),
     "name": "Catch the Sun",
     "map": [
         ("O1", "the sun goes along over him, burns the bridge under him and comes down when he stops or turns round, the answer of the first stage", ["Sun", "PitTeeth"], "OWN"),
