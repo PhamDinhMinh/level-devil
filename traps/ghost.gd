@@ -82,6 +82,8 @@ var _vy := 0.0                       ## a leap (COME, POST)
 var _from := Vector2.ZERO
 var _to := Vector2.ZERO
 var _leap := -1.0                    ## < 0 = no leap
+var going := 0                       ## which way it went in the last frame (TriggerZone.require_dir)
+var _was := Vector2.ZERO
 var stays := false                   ## WAIT: it stays where his life ended (`stay`)
 var _way := 0.0                      ## HUNT: the way it runs, 0 = it makes up its mind
 var _near := false                   ## COME: it has caught up with him; it follows again when he is more than a few steps away
@@ -190,6 +192,8 @@ func _frames_n() -> int:
 
 func _physics_process(delta: float) -> void:
 	moved = false
+	going = int(signf(feet.x - _was.x))
+	_was = feet
 	if phase == Phase.DONE:
 		return
 	var p := stage_player()

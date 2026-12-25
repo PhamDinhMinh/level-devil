@@ -425,6 +425,18 @@ not; nothing is ever saved).
 |---|---|---|---|
 | `ghost` | `traps/ghost.gd` | a transparent Nib (the official sprite, alpha 0.45) that appears at the spawn `lag` s after control returns and replays one of his last lives frame by frame (`life` 1 = the last, 2 = the one before; `reverse`: from the death back to the spawn; `speed`; `max_time`). `touch` NONE / KILLS (a 20 × 32 hurt box) / SOLID; `presses`: every TriggerZone takes it for a Nib; `hunted`: a `hunting_slab` goes for it; `end` VANISH / STAY; `fade` 0.2 s. Its trap state stays BEFORE | with `touch` KILLS |
 | `hunting_slab` | `traps/hunting_slab.gd` | a stone slab under the ceiling that follows its target's x at `follow_speed` within `range_x` and falls (`fall_gravity`) once the target has stood still `still_time` with the slab over it; whoever is under it is crushed; landed it lies as a step for the life. Target: the ghost named in `hunts` while that one is in the room, else the first Nib. `shatters_on_ghost`: a slab that lands on the ghost is gone; `waits_for_lying`: it waits while another slab lies or falls over the spot | yes, crush |
+| `held_piece` | `traps/held_piece.gd` | a piece of the terrain (`rect`) that is there or away as long as Nib, or a ghost with `presses`, has his feet in `plate`; `nub` = the picture of its switch (24 × 12). `held_away` false: holding keeps it at home (a bridge); true: holding sends it away (a gate). `away`, `go_time`; it holds nobody from the moment it goes, and holds again when it is back and nobody stands in it; `linger` s after the last one has left | no (the pit under a bridge does) |
+| `family_door` | `traps/family_door.gd` | the stage's `door`, shut to a stranger; one of the ghosts in `family` (`after` = WAIT) beside it opens it. When he comes within `near`, the nearest ghost goes in and takes the door along to `other`; the others hunt him; within `near_other` of the door there the one inside comes out at him, then it is an ordinary door. Whoever stands in `clamp` (switch picture `nub`), a former life too, holds the door where it is | through its ghosts |
+
+Added for the rework of 049 (2026-12-25), all off by default:
+
+- `ghost`, `after`: what it does when his old life is over. TURN: it stands `turn_wait` s where he died, runs his way back at `back_speed`, then comes along the steps of his present life at
+  `trail_speed`, leaving out every rest. FOLLOW: it leaps to him and stands `beside` pt from him. WAIT: it leaps to `post`; with a `lure` it steps to `post_to` once he is in it, stands there
+  `post_time` s and is gone; without one a `family_door` tells it what to do. `stay`: a life that ended with his feet there goes on standing there. `cut_x`: it leaves his old life once he stands past this
+  x. `pick`: it takes the life in which he stood longest in this rect. `skip_rest`: longer rests of the recording are cut to this. `awake_alpha`: how well it is seen from then on.
+- `hunting_slab`: `over` (how far off its middle a target still counts), `lead` (> 0: it does not wait for a stop, it falls that far ahead of a runner).
+- A TriggerZone with a direction asks a pressing ghost which way it goes, like Nib. The LifeRecorder keeps 8 lives when a ghost of the stage has `pick`, else as before.
+- Spec key `lives`: a list of routes, each but the last ends in a death; joined by the bot line `life` into `solution`. `SolutionBot.spent` counts these deaths, `deaths` only the others.
 
 Door: `ExitDoor.shut_while` (NodePaths of ghosts) + `open_delay`: the door takes nobody and is drawn dark while any named ghost is in the room or still
 to come this life, and opens `open_delay` s after the last one has faded. Bot: `ghost_gone` waits until no ghost of the stage is pending; `fired NAME[,NAME]`

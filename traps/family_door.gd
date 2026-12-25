@@ -67,6 +67,7 @@ func _restore() -> void:
 	_nub_vis.position.y = 0.0
 	for v in _jaws:
 		v.position.y = 24.0
+		v.visible = false
 
 
 func _ghosts() -> Array[Ghost]:
@@ -95,6 +96,7 @@ func _physics_process(delta: float) -> void:
 	clamped = pressed and act <= Act.OPEN
 	for v in _jaws:
 		v.position.y = move_toward(v.position.y, 0.0 if clamped else 24.0, 200.0 * delta)
+		v.visible = v.position.y < 24.0
 	var d := absf(p.global_position.x - exit.position.x)
 	match act:
 		Act.SHUT, Act.OPEN:

@@ -21,3 +21,8 @@ func meets(require: int) -> bool:
 		TriggerZone.Require.AIRBORNE:
 			return not grounded
 	return false
+
+
+## Rework of Level 049: a zone that asks for a direction asks the ghost for it, too.
+func goes(dir: int) -> bool:
+	return ghost != null and int(ghost.get(&"going")) == dir
