@@ -106,4 +106,26 @@ STAGE3 = {
 }
 
 
-STAGES = [STAGE1, STAGE2, STAGE3]
+# ---- 047·4 Change of Scenery ---------------------------------------------------------------------------------------------------------------------
+STAGE4 = {
+    "spawn": v(120, F), "kill_y": KILL_Y, "props": props(),
+    "solids": SHELL + [r(48, F, 216, 192), r(984, F, 264, 192)],
+    "nodes": [
+        ("exit", "Exit", {"position": v(1176, F), "enter_airborne": True}),
+        trap("Scene", "scene_change", {"ground": v(264, 984), "gap": v(744, 840), "door": Path("../Exit")}),
+    ],
+    "def": d(mechanic="scene_change", tags=["reading", "timing", "combination"], par=20.0, deaths=(8, 14), goal="Admire the hills.",
+             solution=f("dir r|clear")),
+    "name": "Change of Scenery",
+    "map": [
+        ("O1", "half-way the floor turns to paint and the painted hills are ground; they run at him like waves, with teeth in their troughs", ["Scene"], "OWN"),
+        ("O2", "his first jump makes the floor ground again, with a hole in it; from then on every jump of his changes the two over", ["Scene"], "OWN"),
+        ("O3", "the door turns to paint before him; the real one rides away on the hills", ["Scene", "@exit"], "OWN"),
+    ],
+    "why": "Whatever he does to save himself, a jump, changes what he is going to land on.",
+    "decisions": ["What is not ground is always seen in the picture behind it, so a landing can be read before it is jumped"],
+    "wrong": [("hold right", f("dir r|clear 300"), ["Scene"])],
+}
+
+
+STAGES = [STAGE1, STAGE2, STAGE3, STAGE4]

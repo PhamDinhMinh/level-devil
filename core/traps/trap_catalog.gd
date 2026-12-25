@@ -201,6 +201,8 @@ const TRAPS := {
 		"tags": ["floor", "timed", "reactive", "chase"]},
 	&"day_clock": {"script": "res://traps/day_clock.gd", "library": 0, "min_tier": 3,
 		"tags": ["timed", "reactive", "relocate"]},
+	&"scene_change": {"script": "res://traps/scene_change.gd", "library": 0, "min_tier": 3,
+		"tags": ["floor", "fake", "reactive", "relocate"]},
 	&"false_clear": {"script": "res://traps/false_clear.gd", "library": 0, "min_tier": 3,
 		"tags": ["fake", "exit", "relocate"]},
 	&"stone_lives": {"script": "res://traps/stone_lives.gd", "library": 0, "min_tier": 3,

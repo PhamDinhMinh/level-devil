@@ -276,6 +276,53 @@
      "status": "OWN"
     }
    ]
+  },
+  {
+   "id": "l047_s04",
+   "solution": [
+    "dir r",
+    "clear"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold right",
+     "route": [
+      "dir r",
+      "clear 300"
+     ],
+     "fires": [
+      "Scene"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "O1",
+     "reference": "half-way the floor turns to paint and the painted hills are ground; they run at him like waves, with teeth in their troughs",
+     "nodes": [
+      "Scene"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O2",
+     "reference": "his first jump makes the floor ground again, with a hole in it; from then on every jump of his changes the two over",
+     "nodes": [
+      "Scene"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O3",
+     "reference": "the door turns to paint before him; the real one rides away on the hills",
+     "nodes": [
+      "Scene",
+      "@exit"
+     ],
+     "status": "OWN"
+    }
+   ]
   }
  ]
 }
