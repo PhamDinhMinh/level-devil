@@ -144,153 +144,149 @@
    "id": "l048_s03",
    "solution": [
     "dir r",
-    "to 172",
+    "to 284",
     "jump 2",
     "grounded",
+    "to 420",
     "jump 2",
     "grounded",
-    "to 370",
+    "to 564",
     "jump 2",
     "grounded",
-    "to 512",
+    "to 708",
     "jump 2",
     "grounded",
-    "to 656",
+    "to 852",
     "jump 2",
     "grounded",
-    "to 800",
+    "to 990",
     "jump 2",
     "grounded",
-    "to 946",
+    "wait 2",
     "jump 2",
     "grounded",
-    "to 1196",
+    "wait 2",
+    "jump 2",
+    "grounded",
+    "to 1160",
+    "to 1138",
+    "jump 2",
+    "grounded",
+    "to 996",
+    "jump 2",
+    "grounded",
+    "to 856",
+    "jump 2",
+    "grounded",
+    "to 622",
     "dir 0",
     "clear"
    ],
-   "naive_dies": false,
+   "naive_dies": true,
    "wrong": [
     {
-     "label": "L2 → the painted slab",
+     "label": "hold right",
      "route": [
       "dir r",
-      "to 172",
-      "jump 2",
-      "grounded",
-      "jump 2",
-      "grounded",
+      "clear 300"
+     ],
+     "fires": []
+    },
+    {
+     "label": "back over the stones he has used",
+     "route": [
+      "dir r",
+      "to 284",
       "jump 2",
       "grounded",
       "to 420",
       "jump 2",
       "grounded",
-      "to 612",
+      "to 564",
       "jump 2",
       "grounded",
-      "wait 60"
+      "to 708",
+      "jump 2",
+      "grounded",
+      "to 852",
+      "jump 2",
+      "grounded",
+      "to 990",
+      "jump 2",
+      "grounded",
+      "wait 2",
+      "jump 2",
+      "grounded",
+      "wait 2",
+      "jump 2",
+      "grounded",
+      "to 1160",
+      "to 1012",
+      "jump 2",
+      "dir l",
+      "clear 200"
      ],
-     "fires": []
+     "fires": [
+      "Waters"
+     ]
     },
     {
-     "label": "up the stair and straight on",
+     "label": "into the water beside the door",
      "route": [
       "dir r",
-      "to 172",
+      "to 284",
       "jump 2",
       "grounded",
+      "to 420",
       "jump 2",
       "grounded",
+      "to 564",
+      "jump 2",
+      "grounded",
+      "to 708",
+      "jump 2",
+      "grounded",
+      "to 852",
+      "jump 2",
+      "grounded",
+      "to 990",
+      "jump 2",
+      "grounded",
+      "wait 2",
+      "jump 2",
+      "grounded",
+      "wait 2",
+      "jump 2",
+      "grounded",
+      "to 1160",
+      "to 1138",
+      "jump 2",
+      "grounded",
+      "to 996",
+      "jump 2",
+      "grounded",
+      "to 856",
+      "jump 2",
+      "grounded",
+      "to 735",
+      "dir 0",
+      "wait 5",
+      "jump 2",
       "dir r",
-      "wait 120"
+      "clear 200"
      ],
-     "fires": []
-    },
-    {
-     "label": "912 → the painted lip, a hop",
-     "route": [
-      "dir r",
-      "to 172",
-      "jump 2",
-      "grounded",
-      "jump 2",
-      "grounded",
-      "to 370",
-      "jump 2",
-      "grounded",
-      "to 512",
-      "jump 2",
-      "grounded",
-      "to 656",
-      "jump 2",
-      "grounded",
-      "to 800",
-      "jump 2",
-      "grounded",
-      "to 920",
-      "jump 2",
-      "grounded",
-      "wait 60"
-     ],
-     "fires": []
-    },
-    {
-     "label": "768 → a hop short of the last stone",
-     "route": [
-      "dir r",
-      "to 172",
-      "jump 2",
-      "grounded",
-      "jump 2",
-      "grounded",
-      "to 370",
-      "jump 2",
-      "grounded",
-      "to 512",
-      "jump 2",
-      "grounded",
-      "to 656",
-      "jump 2",
-      "grounded",
-      "to 770",
-      "jump 2",
-      "grounded",
-      "wait 60"
-     ],
-     "fires": []
+     "fires": [
+      "Waters"
+     ]
     }
    ],
    "map": [
     {
      "id": "O1",
-     "reference": "R48-3-1: the pool draws, mirrored about its surface at half strength, every solid as it really is: a painted piece has no reflection, an unseen one has",
+     "reference": "a stone without a picture in the water holds nothing, a picture without a stone holds; what he has used is a lie from then on; the door leaps into the pool, and where it stands there is no water",
      "nodes": [
-      "Pool"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O2",
-     "reference": "R48-3-2: the water kills whoever goes 24 pt under; the quays and the stones hold (the last stone is 72 wide: the jump to the shore keeps its frames)",
-     "nodes": [
-      "Pool",
-      "@terrain"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O3",
-     "reference": "R48-3-3: a stone that is never drawn above the water holds, right where whoever walks off the stair comes down; its reflection stands in the pool",
-     "nodes": [
-      "U1"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O4",
-     "reference": "R48-3-4: a slab in a row of slabs and the first piece of the far shore are painted: they hold nothing, and the water under them shows water",
-     "nodes": [
-      "L3",
-      "Lip"
+      "Waters",
+      "@exit"
      ],
      "status": "OWN"
     }

@@ -44,12 +44,12 @@ scene = "res://scenes/stages/l048/s03.tscn"
 spawn = Vector2(96, 432)
 difficulty = 6
 teaching_goal = "The water does not lie."
-mechanic = &"mirage_pool"
-tags = PackedStringArray("reading", "disguise", "precision_jump", "patience")
-par_time_s = 13
-expected_deaths = Vector2i(8, 18)
-solution = PackedStringArray("dir r", "to 172", "jump 2", "grounded", "jump 2", "grounded", "to 370", "jump 2", "grounded", "to 512", "jump 2", "grounded", "to 656", "jump 2", "grounded", "to 800", "jump 2", "grounded", "to 946", "jump 2", "grounded", "to 1196", "dir 0", "clear")
-naive_dies = false
+mechanic = &"still_waters"
+tags = PackedStringArray("reading", "backtrack")
+par_time_s = 20
+expected_deaths = Vector2i(6, 12)
+solution = PackedStringArray("dir r", "to 284", "jump 2", "grounded", "to 420", "jump 2", "grounded", "to 564", "jump 2", "grounded", "to 708", "jump 2", "grounded", "to 852", "jump 2", "grounded", "to 990", "jump 2", "grounded", "wait 2", "jump 2", "grounded", "wait 2", "jump 2", "grounded", "to 1160", "to 1138", "jump 2", "grounded", "to 996", "jump 2", "grounded", "to 856", "jump 2", "grounded", "to 622", "dir 0", "clear")
+naive_dies = true
 
 [sub_resource type="Resource" id="Stage_4"]
 script = ExtResource("2_stage")

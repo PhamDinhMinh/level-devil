@@ -128,50 +128,26 @@ STAGE2 = {
 }
 
 
-# ---- 048·3 Still Waters (disguise, D6) --------------------------------------------------------------------------------------------------------------
-# The oasis: stones in the water, slabs over it, a painted slab, an unseen stone, a painted shore lip. The water reflects every piece as it really is.
-S3_STAIR = f("dir r|to 172|jump 2|grounded|jump 2|grounded")                                  # the two steps at the quay's end (bump and hop)
-S3_WATER = S3_STAIR + f("to 370|jump 2|grounded|to 512|jump 2|grounded|to 656|jump 2|grounded|to 800|jump 2|grounded|to 946|jump 2|grounded")   # off the stair onto the unseen stone, then stone to stone
-S3_DOOR = f("to 1196|dir 0|clear")
-S3_SOLUTION = S3_WATER + S3_DOOR
-S3_UP = S3_STAIR + f("jump 2|grounded")                                                       # and onto the first slab
-S3_SLABS = S3_UP + f("to 420|jump 2|grounded")                                                # L1 → L2 (48)
+# ---- 048·3 Still Waters (the pool shows what holds; what he has used is a lie) --------------------------------------------------------------------
+S3_OUT = f("dir r|to 284|jump 2|grounded|to 420|jump 2|grounded|to 564|jump 2|grounded|to 708|jump 2|grounded|to 852|jump 2|grounded|to 990|jump 2|grounded|wait 2|jump 2|grounded|wait 2|jump 2|grounded|to 1160")
+S3_HIGH = f("to 1138|jump 2|grounded|to 996|jump 2|grounded|to 856|jump 2|grounded|to 622|dir 0|clear")
+S3_LOW = f("to 1012|jump 2|grounded|to 868|jump 2|grounded|to 726|jump 2|to 622|dir 0|clear")
 
 STAGE3 = {
     "spawn": v(96, 432), "kill_y": KILL_Y, "props": props(432),
-    "solids": WALLS + [r(48, 432, 240, 288), r(192, 384, 48, 48), r(240, 336, 48, 96), r(336, 312, 96, 12), r(480, 312, 144, 12), r(864, 312, 144, 12),
-                       r(480, 432, 48, 48), r(624, 432, 48, 48), r(768, 432, 48, 48), r(912, 432, 72, 48), r(1056, 432, 192, 288)],
+    "solids": SHELL + [r(48, 432, 240, 288), r(288, 672, 732, 48), r(1020, 432, 228, 288), r(1092, 384, 48, 48), r(1140, 336, 108, 96)],
     "nodes": [
-        unseen("U1", r(336, 432, 48, 48)),
-        painted("L3", r(672, 312, 144, 12)),
-        painted("Lip", r(1008, 432, 48, 48)),
-        pool("Pool", r(288, 480, 768, 240)),
-        ("exit", "Exit", {"position": v(1200, 432)}),
+        trap("Waters", "still_waters", {"pool": r(288, 480, 732, 192), "stones": [r(300 + 72 * i, 432, 48, 48) for i in range(10)] + [r(1000, 312, 60, 12), r(860, 312, 60, 12), r(716, 312, 60, 12)],
+                                        "unseen": [1, 7, 11], "lies": [0, 2, 4], "door": Path("../Exit"), "door_x": 1148.0, "door_y": 336.0, "sinks_to": v(612, 672)}),
+        ("exit", "Exit", {"position": v(1200, 336)}),
     ],
-    "def": d(solution=S3_SOLUTION, naive_dies=False, par=13.0, deaths=(8, 18), goal="The water does not lie.", mechanic="mirage_pool",
-             tags=["reading", "disguise", "precision_jump", "patience"]),
+    "def": d(tags=["reading", "backtrack"], mechanic="still_waters", par=20.0, deaths=(6, 12), goal="The water does not lie.", solution=S3_OUT + S3_HIGH),
     "name": "Still Waters",
-    "map": [
-        ("O1", "R48-3-1: the pool draws, mirrored about its surface at half strength, every solid as it really is: a painted piece has no reflection, an unseen one has", ["Pool"], "OWN"),
-        ("O2", "R48-3-2: the water kills whoever goes 24 pt under; the quays and the stones hold (the last stone is 72 wide: the jump to the shore keeps its frames)", ["Pool", "@terrain"], "OWN"),
-        ("O3", "R48-3-3: a stone that is never drawn above the water holds, right where whoever walks off the stair comes down; its reflection stands in the pool", ["U1"], "OWN"),
-        ("O4", "R48-3-4: a slab in a row of slabs and the first piece of the far shore are painted: they hold nothing, and the water under them shows water", ["L3", "Lip"], "OWN"),
-    ],
-    "wrong": [
-        ("L2 → the painted slab", S3_SLABS + f("to 612|jump 2|grounded|wait 60"), []),
-        ("up the stair and straight on", S3_STAIR + f("dir r|wait 120"), []),
-        ("912 → the painted lip, a hop", S3_WATER[:-3] + f("to 920|jump 2|grounded|wait 60"), []),
-        ("768 → a hop short of the last stone", S3_WATER[:-6] + f("to 770|jump 2|grounded|wait 60"), []),
-    ],
-    "views": {"frames": [130, 230]},
-    "why": "The lies are the honest-looking ones: a slab in a row of slabs, the first piece of the shore. The truth is drawn, but upside down, at half strength and "
-           "48 pt lower than where he is looking; the stage never says so.",
-    "decisions": [
-        "The reflection is always sharp (owner question 1: not only while he stands still); the water is a death (question 5)",
-        "The pool draws itself once per life: nothing in the stage changes, so nothing is redrawn per frame",
-        "The slabs hang at y 312, 120 over the stones (design: 384, 48 over them): a slab 48 over a stone is exactly where a jumping Nib's head goes; the stair at the quay's end has two steps and is the foot of both ways",
-        "The upper way (stair, L1, L2, off L2's end onto the stone at 624) is the second way over the first half; from the painted slab on there is only the water's account",
-    ],
+    "map": [("O1", "a stone without a picture in the water holds nothing, a picture without a stone holds; what he has used is a lie from then on; the door leaps into the pool, and where it "
+                   "stands there is no water", ["Waters", "@exit"], "OWN")],
+    "wrong": [("hold right", f("dir r|clear 300"), []),
+              ("back over the stones he has used", S3_OUT + f("to 1012|jump 2|dir l|clear 200"), ["Waters"]),
+              ("into the water beside the door", S3_OUT + S3_HIGH[:-3] + f("to 735|dir 0|wait 5|jump 2|dir r|clear 200"), ["Waters"])],
 }
 
 
