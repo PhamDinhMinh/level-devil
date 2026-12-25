@@ -169,122 +169,85 @@
   {
    "id": "l049_s03",
    "solution": [
+    "wait 180",
     "dir r",
-    "to 930",
-    "hop",
-    "jump 3",
+    "to 2000",
+    "life",
+    "dir r",
+    "to 832",
+    "jump 8",
     "grounded",
-    "jump 3",
+    "dir l",
+    "to 936",
+    "dir 0",
+    "wait 50",
+    "dir r",
+    "jump 12",
+    "to 996",
+    "dir l",
     "grounded",
     "dir 0",
-    "wait 48",
+    "wait 110",
     "dir r",
-    "jump 4",
-    "grounded",
-    "to 1200",
+    "to 1190",
     "clear"
    ],
    "naive_dies": true,
+   "lives": 2,
    "wrong": [
     {
      "label": "hold right",
      "route": [
       "dir r",
-      "wait 400"
-     ],
-     "fires": []
-    },
-    {
-     "label": "run onto the door platform",
-     "route": [
-      "dir r",
-      "to 930",
-      "hop",
-      "jump 3",
-      "grounded",
-      "jump 3",
-      "grounded",
-      "jump 4",
-      "grounded",
-      "dir 0",
-      "wait 60"
+      "clear 300"
      ],
      "fires": [
-      "PlatformTeeth"
+      "Bridge"
      ]
     },
     {
-     "label": "a jump from the ledge's end to the door platform: 144 pt, he comes down on the stairs",
+     "label": "the next life, not long enough",
      "route": [
-      "dir l",
-      "to 350",
-      "jump 4",
-      "grounded",
-      "wait 3",
-      "jump 4",
-      "grounded",
-      "wait 3",
-      "jump 4",
-      "grounded",
-      "wait 3",
       "dir r",
-      "jump 4",
-      "grounded",
-      "to 686",
-      "hop",
-      "to 1000",
-      "hop",
-      "dir r",
-      "to 1170",
-      "dir 0",
-      "wait 90"
+      "clear 300"
      ],
      "fires": [
-      "SwU1",
-      "U1",
-      "SwU2",
-      "U2"
+      "Bridge"
      ],
-     "ends": "falls"
+     "ends": "after"
     }
    ],
    "map": [
     {
      "id": "O1",
-     "reference": "R49-3-1: the ghost passes through him and presses every switch he pressed last life, at double speed: behind him for the first second, ahead of him from then on",
+     "reference": "he is born on the switch that holds the floor over the pit: the floor goes when he leaves it",
+     "nodes": [
+      "Bridge"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O2",
+     "reference": "the ghost of the life in which he stood there longest stands there again and holds the floor, as long as he did",
      "nodes": [
       "Ghost"
      ],
      "status": "OWN"
     },
     {
-     "id": "O2",
-     "reference": "R49-3-2, -3: four gates, two on each lane, each opened for 2 s by the switch 120 pt before it, once per life; a gate the ghost opened 2 s before he arrives is shut for the rest of the life",
-     "nodes": [
-      "SwL1",
-      "L1",
-      "SwL2",
-      "L2",
-      "SwU1",
-      "U1",
-      "SwU2",
-      "U2"
-     ],
-     "status": "OWN"
-    },
-    {
      "id": "O3",
-     "reference": "R49-3-4: teeth on the door platform that pop when he reaches the top step, up 0.5 s, then armed again: a stop or a hop",
+     "reference": "once he is across, it leaves its place (the floor behind him goes), leaps after him and waits beside the second switch; when he is on the last piece of floor it steps on it",
      "nodes": [
-      "PlatformTeeth"
+      "Ghost",
+      "Plank"
      ],
      "status": "OWN"
     },
     {
      "id": "O4",
-     "reference": "R49-3-5: the hole in the ledge between the second upper switch and its gate lets him change lane: down onto the lower lane, or up a ladder of three one-way rungs out of a spent lower lane (then back to the second upper switch); the left stairs are the other way up",
+     "reference": "the second switch takes the last piece of floor away for whoever runs over it, too",
      "nodes": [
-      "@terrain"
+      "Plank"
      ],
      "status": "OWN"
     }

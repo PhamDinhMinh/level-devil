@@ -117,6 +117,7 @@ def floor_with_pit(a, b):
 
 
 F = 528.0
+SHELL = [r(0, 0, 1296, 48), r(0, 48, 48, 672), r(1248, 48, 48, 672)]
 
 
 def held(name, rect, plate_x, floor, away, **kw):
@@ -193,58 +194,39 @@ STAGE2 = {
 }
 
 
-# ---- 049·3 Burnt Bridges (disguise) -------------------------------------------------------------------------------------------------------
-# The ghost looks exactly like the ones before and does not kill. It presses every switch he pressed, at double speed: from the second second on
-# it is ahead of him, and a gate whose switch it has pressed more than 2 s before he arrives is shut again, for the rest of the life.
-S3_ROOF = r(96, 96, 912, 96)           # the upper gates rise into it
-S3_END = "jump 3|grounded|jump 3|grounded|dir 0|wait 48|dir r|jump 4|grounded|to 1200|clear"      # up the right stairs, the teeth, the door
-S3_LOW = f("dir r|to 930|hop", S3_END)
-S3_UP = f(CLIMB, "to 686|hop|to 1000|grounded|dir r|to 1030", S3_END)
-
-
-def gate(name, x, y, h, up, sw, delay=0.0):
-    """A wall 48 wide on its lane that goes out of the way (sinks `up` < 0 … rises `up` > 0) in 0.2 s when its switch fires, stays away 2.0 s and
-    comes back in 0.2 s. One shot per life. It crushes whoever stands in its line when it comes back (the proposal said push: a push had nowhere
-    to put him)."""
-    return block(name, r(x, y, 48, h), crush=True, steps=[{"to": v(0, up), "time": 0.2}, {"wait": 2.0, "to": v(0, 0), "time": 0.2}], **follow(sw, delay))
-
+# ---- 049·3 Burnt Bridges ------------------------------------------------------------------------------------------------------------------
+# He is born on the switch that holds the floor over the pit. Whoever leaves it takes the floor away, so a life has to be spent standing there: its
+# ghost holds the floor for the next one. Once he is across, the ghost has had enough of that: it leaps after him, waits beside the second switch
+# until he is on the last piece of floor, and steps on it.
+S3_LIVES = [f("wait 180|dir r|to 2000"),
+            f("dir r|to 832|jump 8|grounded|dir l|to 936|dir 0|wait 50|dir r|jump 12|to 996|dir l|grounded|dir 0|wait 110|dir r|to 1190|clear")]
 
 STAGE3 = {
-    "spawn": SPAWN, "kill_y": KILL_Y, "props": props(FLOOR),
-    "solids": room() + CORNER + [S3_ROOF] + floor_with_pit(960, 1008) + [r(336, 384, 360, 48), r(744, 384, 264, 48)] + stairs(1008, FLOOR, (48, 96, 144)) + [r(1152, 384, 96, 192)],
+    "spawn": v(120, F), "kill_y": KILL_Y, "props": props(F),
+    "solids": SHELL + [r(48, F, 384, 192), r(816, F, 144, 192), r(1104, F, 144, 192)],
     "nodes": [
-        BRIDGE,
-        switch("SwL1", 480, FLOOR), gate("L1", 600, 432, 144, 144, "SwL1"),
-        switch("SwL2", 720, FLOOR), gate("L2", 840, 432, 144, 144, "SwL2"),
-        switch("SwU1", 432, 384), gate("U1", 552, 288, 96, -192, "SwU1"),
-        switch("SwU2", 672, 384), gate("U2", 792, 288, 96, -192, "SwU2"),
-        ("oneway", "Ladder1", {"rect": r(696, 528, 48, 12)}), ("oneway", "Ladder2", {"rect": r(696, 480, 48, 12)}), ("oneway", "Ladder3", {"rect": r(696, 432, 48, 12)}),
-        trap("PlatformTeeth", "hidden_spikes", {"spikes_pos": v(1152, 372), "count": 2, "trigger_rect": r(1100, 384, 12, 48), "pop_time": 0.08, "up_time": 0.5, "visual_hazard": True}),
-        ghost(touch=0, presses=True, speed=2.0),
-        ("exit", "Exit", {"position": v(1200, 384)}),
+        held("Bridge", r(432, F, 384, 192), 120, F, v(0, 260), go_time=0.35, linger=0.3),
+        held("Plank", r(960, F, 144, 192), 880, F, v(0, 260), held_away=True, go_time=0.3, linger=0.35),
+        ghost(after=3, presses=True, lag=0.2, pick=r(96, 432, 48, 96), cut_x=822.0, post=v(842, F), post_to=v(880, F), lure=r(992, 380, 112, 148)),
+        ("exit", "Exit", {"position": v(1190, F)}),
     ],
-    "def": d(difficulty=6, solution=S3_LOW, par=9.0, deaths=(10, 20), goal="He knows the way. He will not keep it open for you.",
-             tags=["memory", "switch", "disguise", "two_tier", "reading"]),
+    "def": d(difficulty=5, lives=S3_LIVES, par=16.0, deaths=(6, 12), goal="Somebody has to stay behind. Somebody does not want to.", mechanic="held_piece",
+             tags=["memory", "switch", "patience", "bait", "reading"]),
     "name": "Burnt Bridges",
     "map": [
-        ("O1", "R49-3-1: the ghost passes through him and presses every switch he pressed last life, at double speed: behind him for the first second, ahead of him from then on", ["Ghost"], "OWN"),
-        ("O2", "R49-3-2, -3: four gates, two on each lane, each opened for 2 s by the switch 120 pt before it, once per life; a gate the ghost opened 2 s before he arrives is shut for the rest of the life",
-         ["SwL1", "L1", "SwL2", "L2", "SwU1", "U1", "SwU2", "U2"], "OWN"),
-        ("O3", "R49-3-4: teeth on the door platform that pop when he reaches the top step, up 0.5 s, then armed again: a stop or a hop", ["PlatformTeeth"], "OWN"),
-        ("O4", "R49-3-5: the hole in the ledge between the second upper switch and its gate lets him change lane: down onto the lower lane, or up a ladder of three one-way rungs out of a spent lower lane (then back to the second upper switch); the left stairs are the other way up", ["@terrain"], "OWN"),
+        ("O1", "he is born on the switch that holds the floor over the pit: the floor goes when he leaves it", ["Bridge"], "OWN"),
+        ("O2", "the ghost of the life in which he stood there longest stands there again and holds the floor, as long as he did", ["Ghost"], "OWN"),
+        ("O3", "once he is across, it leaves its place (the floor behind him goes), leaps after him and waits beside the second switch; when he is on the last piece of floor it steps on it", ["Ghost", "Plank"], "OWN"),
+        ("O4", "the second switch takes the last piece of floor away for whoever runs over it, too", ["Plank"], "OWN"),
     ],
     "wrong": [
-        ("hold right", f("dir r|wait 400")),
-        ("run onto the door platform", f("dir r|to 930|hop|jump 3|grounded|jump 3|grounded|jump 4|grounded|dir 0|wait 60"), ["PlatformTeeth"]),
-        ("a jump from the ledge's end to the door platform: 144 pt, he comes down on the stairs", f(CLIMB, "to 686|hop|to 1000|hop|dir r|to 1170|dir 0|wait 90"), ["SwU1", "U1", "SwU2", "U2"], "falls"),
+        ("hold right", f("dir r|clear 300"), ["Bridge"]),
+        ("the next life, not long enough", f("dir r|clear 300"), ["Bridge"], "after"),
     ],
-    "why": "He expects the ghost to kill and runs from a thing that cannot hurt him; what it does he sees only at a shut gate, 2 s too late. The gates that bite are exactly the ones nearest his last death, so the farther he got, the more of his way is taken from him.",
-    "decisions": [
-        "The upper gates rise into a roof over the ledge (the ledge is 48 thick with the lower lane under it: nothing can sink into it); the lower gates sink into the floor. Both are walls of the terrain look",
-        "A gate that comes back while he stands in its line crushes him (the proposal said push; there is no room to push him to). In play the gate is open 2 s and 0.5 s from its switch",
-        "The naive run presses L1 at ≈ 1.35 s and L2 at ≈ 2.3 s and dies in the pit; its ghost at double speed presses them at ≈ 1.2 and ≈ 1.65 s: both gates are still open when the lower solution arrives (suite 61 measures it)",
-        "A spent lower lane is a box between two shut gates: the ladder under the hole is its way out (the proposal left the life to the pit or Restart; between L1 and L2 neither could be reached). A spent upper lane drops through the hole onto the lower one. Only the lower lane past L2 with a spent upper lane is given up (Restart)",
-    ],
+    "why": "Everything he learns about the ghost is right until he is across: it stays where he stood, it holds what he held. Then it does the one thing he never did.",
+    "decisions": ["The ghost takes the life in which he stood longest on the first switch, not the last one: whoever dies at the second pit does not have to stand there again",
+                  "Two ways past the ghost at the second switch: jump out over the last floor and back (it presses, stands there 1.2 s and is gone, the floor comes back), or jump off the falling floor to the door",
+                  "Every life can be ended: both pits stay open to him"],
 }
 
 

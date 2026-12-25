@@ -41,14 +41,14 @@ id = &"l049_s03"
 index = 3
 name_key = "stage.l049.s03"
 scene = "res://scenes/stages/l049/s03.tscn"
-spawn = Vector2(380, 576)
-difficulty = 6
-teaching_goal = "He knows the way. He will not keep it open for you."
-mechanic = &"ghost"
-tags = PackedStringArray("memory", "switch", "disguise", "two_tier", "reading")
-par_time_s = 9
-expected_deaths = Vector2i(10, 20)
-solution = PackedStringArray("dir r", "to 930", "hop", "jump 3", "grounded", "jump 3", "grounded", "dir 0", "wait 48", "dir r", "jump 4", "grounded", "to 1200", "clear")
+spawn = Vector2(120, 528)
+difficulty = 5
+teaching_goal = "Somebody has to stay behind. Somebody does not want to."
+mechanic = &"held_piece"
+tags = PackedStringArray("memory", "switch", "patience", "bait", "reading")
+par_time_s = 16
+expected_deaths = Vector2i(6, 12)
+solution = PackedStringArray("wait 180", "dir r", "to 2000", "life", "dir r", "to 832", "jump 8", "grounded", "dir l", "to 936", "dir 0", "wait 50", "dir r", "jump 12", "to 996", "dir l", "grounded", "dir 0", "wait 110", "dir r", "to 1190", "clear")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_4"]

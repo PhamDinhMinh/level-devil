@@ -372,7 +372,8 @@ func _travel(goal: Vector2, delta: float, steady := true) -> bool:
 		return true
 	var way := signf(dx)
 	var floor_ahead := _ground(feet.x + way * 14.0)
-	if absf(dx) > 5.0 and absf(floor_ahead - feet.y) < 3.0:
+	var far := after == After.WAIT and absf(dx) > REACH
+	if not far and absf(dx) > 5.0 and absf(floor_ahead - feet.y) < 3.0:
 		feet.x += clampf(dx, -260.0 * delta, 260.0 * delta)
 		_run += 1
 		art.texture = _frames[Player.FRAMES.find("run%d" % (1 + _run / 6 % 2))]
@@ -381,7 +382,7 @@ func _travel(goal: Vector2, delta: float, steady := true) -> bool:
 		_put()
 		return false
 	var to := goal
-	if absf(dx) > REACH:
+	if absf(dx) > REACH and after != After.WAIT:      # WAIT: all the way in one go
 		var x := feet.x + way * REACH
 		to = Vector2(x, _ground(x))
 		if to.y == INF:                  # nothing there: right across to him
@@ -465,7 +466,7 @@ func _nib_hurt(p: Player) -> Rect2:
 
 
 func can_hurt() -> bool:
-	return touch == Touch.KILLS or after == After.TURN
+	return touch == Touch.KILLS or after in [After.TURN, After.WAIT]      # WAIT: it takes the floor from under him
 
 
 func pursues() -> bool:
