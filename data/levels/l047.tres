@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelDef" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="LevelDef" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
 [ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
@@ -32,7 +32,23 @@ mechanic = &"cloud_ride"
 tags = PackedStringArray("reading", "keep_moving", "repeat")
 par_time_s = 20
 expected_deaths = Vector2i(6, 12)
-solution = PackedStringArray("dir r", "to 284", "jump 22", "grounded", "to 460", "jump 22", "grounded", "clear")
+solution = PackedStringArray("dir r", "wait 40", "jump 1", "wait 43", "jump 1", "wait 18", "dir 0", "wait 4", "dir r", "wait 17", "dir 0", "wait 28", "dir r", "jump 1", "wait 46", "jump 1", "dir 0", "wait 33", "dir r", "wait 6", "jump 1", "wait 56", "dir 0", "wait 56", "dir l", "wait 15", "dir 0", "wait 9", "dir r", "wait 24", "dir l", "wait 28", "dir 0", "wait 56", "dir r", "wait 9", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 6", "dir 0", "wait 43", "dir r", "wait 9", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 1", "dir r", "wait 1", "dir l", "wait 11", "jump 1", "wait 28", "clear 200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_3"]
+script = ExtResource("2_stage")
+id = &"l047_s03"
+index = 3
+name_key = "stage.l047.s03"
+scene = "res://scenes/stages/l047/s03.tscn"
+spawn = Vector2(120, 528)
+difficulty = 6
+teaching_goal = "Do not hurry the evening."
+mechanic = &"day_clock"
+tags = PackedStringArray("reading", "patience", "variation")
+par_time_s = 20
+expected_deaths = Vector2i(6, 12)
+solution = PackedStringArray("dir r", "clear")
 naive_dies = true
 
 [resource]
@@ -40,7 +56,7 @@ script = ExtResource("1_level")
 number = 47
 world = 3
 has_chest = false
-stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2")])
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3")])
 schema_version = 2
 title_key = "level.l047"
 teaching_goal = "What a lovely picture."

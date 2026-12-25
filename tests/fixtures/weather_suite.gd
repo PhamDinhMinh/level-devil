@@ -25,8 +25,34 @@ func alive(s: Stage) -> void:
 	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 240)
 
 
+## What the driver did, as a bot route (tape()): the fixed solutions of the spec come from here.
+var _tape: Array = []
+
+
+func tape() -> String:
+	var out: Array[String] = []
+	var dir := 0
+	var wait := 0
+	for e: Array in _tape:
+		if e[0] != dir or e[1]:
+			if wait > 0:
+				out.append("wait %d" % wait)
+			wait = 0
+		if e[0] != dir:
+			dir = e[0]
+			out.append("dir %s" % ["l", "0", "r"][dir + 1])
+		if e[1]:
+			out.append("jump 1")
+		else:
+			wait += 1
+	if wait > 0:
+		out.append("wait %d" % maxi(1, wait - 3))
+	return "|".join(out) + "|clear 200"
+
+
 func drive(s: Stage, step: Callable, most: int, lives := 1) -> int:
 	var held := 0
+	_tape.clear()
 	for i in most:
 		if cleared or causes.size() >= lives:
 			hold_dir(0)
@@ -39,6 +65,7 @@ func drive(s: Stage, step: Callable, most: int, lives := 1) -> int:
 			if held > 22:
 				release("jump")
 				held = 0
+		_tape.append([int(Input.is_action_pressed("move_right")) - int(Input.is_action_pressed("move_left")), held == 1])
 		await frames(1)
 	hold_dir(0)
 	release("jump")

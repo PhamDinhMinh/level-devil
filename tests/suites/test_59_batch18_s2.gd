@@ -73,6 +73,7 @@ func test_clears_by_the_low_way_and_over_the_wall() -> void:
 		check(cleared, "%s: cleared (died of %s after %d f at %s, storm %s at %s, door %s at %s, clouds %s)" % [way, causes, n, s.player.global_position,
 			CloudRide.Storm.keys()[c.act], c.s, CloudRide.Door.keys()[c.dstate], c.dc, trail])
 		metric("l047_s2_%s_s" % ("low" if way == LOW else "high"), snappedf(n / 60.0, 0.01))
+		metric("l047_s2_%s_tape" % ("low" if way == LOW else "high"), tape())
 		s.queue_free()
 		await frames(2)
 

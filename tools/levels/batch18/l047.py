@@ -68,7 +68,7 @@ STAGE2 = {
                                       "roam": v(760, 906), "roam_y": 480.0, "floor_y": F, "pit_y": 684.0}),
     ],
     "def": d(difficulty=5, mechanic="cloud_ride", tags=["reading", "keep_moving", "repeat"], par=20.0, deaths=(6, 12), goal="They look so soft.",
-             solution=f("dir r|to 284|jump 22|grounded|to 460|jump 22|grounded|clear")),
+             solution=f("dir r|wait 40|jump 1|wait 43|jump 1|wait 18|dir 0|wait 4|dir r|wait 17|dir 0|wait 28|dir r|jump 1|wait 46|jump 1|dir 0|wait 33|dir r|wait 6|jump 1|wait 56|dir 0|wait 56|dir l|wait 15|dir 0|wait 9|dir r|wait 24|dir l|wait 28|dir 0|wait 56|dir r|wait 9|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 6|dir 0|wait 43|dir r|wait 9|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 1|dir r|wait 1|dir l|wait 11|jump 1|wait 28|clear 200")),
     "name": "Cloud Nine",
     "map": [
         ("O1", "the clouds of the picture hold him; each rains itself away 0.8 s after he has landed on it and forms again 2 s later; the one cloud that does not drift is only painted", ["Clouds", "PitTeeth"], "OWN"),
@@ -81,4 +81,29 @@ STAGE2 = {
 }
 
 
-STAGES = [STAGE1, STAGE2]
+# ---- 047·3 Sundown -------------------------------------------------------------------------------------------------------------------------------
+# Time runs with his feet. By day the bridge, by night the stars, the teeth and the door.
+STAGE3 = {
+    "spawn": v(120, F), "kill_y": KILL_Y, "props": props(),
+    "solids": SHELL + [r(48, F, 528, 192), r(840, F, 408, 192), r(1056, 480, 48, 48)],
+    "nodes": [
+        ("exit", "Exit", {"position": v(1176, F)}),
+        spikes_up("PitTeeth", 576, 684, 11),
+        trap("Day", "day_clock", {"bridge": r(576, F, 264, 12), "stars": [r(648, 486, 48, 8), r(744, 504, 48, 8)], "teeth": [r(936, F, 48, 15)],
+                                  "late_teeth": [r(1104, F, 24, 15)], "door": Path("../Exit")}),
+    ],
+    "def": d(mechanic="day_clock", tags=["reading", "patience", "variation"], par=20.0, deaths=(6, 12), goal="Do not hurry the evening.",
+             solution=f("dir r|clear")),
+    "name": "Sundown",
+    "map": [
+        ("O1", "right is later, left is earlier, and pushing against a wall counts too: the sun goes down under his feet on the bridge, which is there by day only", ["Day", "PitTeeth"], "OWN"),
+        ("O2", "by night stars stand over the pit, teeth are awake, and only then there is a door", ["Day", "@exit"], "OWN"),
+        ("O3", "one step from the door the sun jumps up again and from now on goes the other way: left is later", ["Day", "@terrain"], "OWN"),
+    ],
+    "why": "Every step he takes changes the room he is walking through, and at the door the rule he has just learnt turns round.",
+    "decisions": ["The day is a circle: whoever pushes the wrong way after the cheat comes to the night before, slowly and without teeth"],
+    "wrong": [("hold right", f("dir r|clear 300"), ["Day"])],
+}
+
+
+STAGES = [STAGE1, STAGE2, STAGE3]
