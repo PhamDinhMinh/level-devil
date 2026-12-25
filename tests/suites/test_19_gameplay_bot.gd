@@ -162,6 +162,14 @@ func test_spec_wrong_routes_die() -> void:
 				get_tree().physics_frame.disconnect(see)
 				check(bot.deaths == 0 and not bot.cleared and s.player.global_position.y > top[0] + 90.0,
 					"%s: wrong route '%s' falls back" % [sd.id, w.label], {"top": top[0], "now": s.player.global_position.y, "deaths": bot.deaths, "cleared": bot.cleared})
+			elif w.get("ends", "dies") == "after":      # Batch 20 (Level 049): the life after a naive death, no Restart: the ghost of that death is in the room
+				await bot.run_naive(_exit_x(s), 600)
+				check(bot.deaths >= 1, "%s: '%s': the naive run before it dies" % [sd.id, w.label])
+				check(await _wait_control(s), "%s: '%s': control returns after the naive death" % [sd.id, w.label])
+				bot = SolutionBot.new(get_tree(), s)
+				await bot.run(PackedStringArray(w.route))
+				check(bot.deaths >= 1 and not bot.cleared, "%s: wrong route '%s' dies in the life after a death" % [sd.id, w.label],
+					{"deaths": bot.deaths, "cleared": bot.cleared})
 			else:
 				await bot.run(PackedStringArray(w.route))
 				check(bot.deaths >= 1 and not bot.cleared, "%s: wrong route '%s' dies" % [sd.id, w.label],

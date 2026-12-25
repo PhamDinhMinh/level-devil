@@ -381,7 +381,8 @@ def load_spec(level):
 #            with no reference at all, LEVEL["own_design"] = True); node names must exist in
 #            the stage; "@terrain", "@exit" or "@stage.<prop>" name a non-node piece; every trap node of
 #            the stage must be listed by some row
-#   "wrong": [(label, [bot lines], [traps that must fire]), ...]  each route must die (suite 19); a 4th value "falls" (Batch 16): it does not die, it ends lower than it got, not cleared
+#   "wrong": [(label, [bot lines], [traps that must fire]), ...]  each route must die (suite 19); a 4th value "falls" (Batch 16): it does not die, it ends lower than it got, not cleared;
+#            "after" (Batch 20, Level 049): the route is played in the life after a naive death, without a Restart (the ghost of that death is in the room), and must die
 #   "why":   "why ours is harder" (one or two sentences)
 #   "decisions": ["owner decision or finding → change", ...]
 #   "views": {...}   Pencil card overrides (tools/levels/pencil_export.py)
@@ -397,8 +398,8 @@ def _syntax(lines):
     """The SolutionBot grammar (core/validation/solution_bot.gd check_syntax)."""
     bad = []
     nargs = {"to": 1, "dir": 1, "press": 1, "wait": 1, "jump": 1, "aim": 1, "stay": 2, "alt": 1, "fly": 2, "hover": 3, "flag": 1, "from": 1, "who": 1, "see": 3, "close": 2, "down": 1, "up": 1,
-             "glide": 1, "rim": 1, "hang": 3, "turn": 1, "led": 1}
-    opt = {"hop", "grounded", "clear", "tick"}
+             "glide": 1, "rim": 1, "hang": 3, "turn": 1, "led": 1, "fired": 1}      # Batch 20 (Level 049): fired NAME[,NAME]
+    opt = {"hop", "grounded", "clear", "tick", "ghost_gone"}      # Batch 20 (Level 049): ghost_gone takes nothing
     for raw in lines:
         line = raw.split("#")[0].strip()
         if not line:
@@ -413,7 +414,7 @@ def _syntax(lines):
             elif op == "close":          # Batch 15: close NAME D (a SkipPiece is that near)
                 if not a[1].replace(".", "", 1).lstrip("-").isdigit():
                     bad.append(raw)
-            elif op not in ("dir", "press", "flag", "from", "who"):
+            elif op not in ("dir", "press", "flag", "from", "who", "fired"):
                 try:
                     [float(q) for q in a]
                 except ValueError:
@@ -487,8 +488,8 @@ def check_meta(level, spec):
         if level >= MAP_FROM and not st.get("wrong"):
             errs.append("%s: no \"wrong\" route (every stage from Level %03d keeps its skip checks)" % (sid, MAP_FROM))
         for w in st.get("wrong", []):
-            if len(w) not in (2, 3, 4) or not w[1] or (len(w) == 4 and w[3] != "falls"):
-                errs.append("%s wrong %r: want (label, [bot lines], [fired traps]) and, for a fall, \"falls\"" % (sid, w))
+            if len(w) not in (2, 3, 4) or not w[1] or (len(w) == 4 and w[3] not in ("falls", "after")):
+                errs.append("%s wrong %r: want (label, [bot lines], [fired traps]) and, for a fall, \"falls\" (or \"after\": played after a naive death)" % (sid, w))
                 continue
             for b in _syntax(w[1]):
                 errs.append("%s wrong %r: bad line %r" % (sid, w[0], b))

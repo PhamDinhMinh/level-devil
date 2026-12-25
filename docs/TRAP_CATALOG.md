@@ -402,3 +402,20 @@ Tests: `tests/suites/test_57_batch16_s1.gd` … `_s5.gd`. Full parameter lists: 
 | `side_rungs` | `traps/side_rungs.gd` | many one-way rungs in one node: `FIXED`, `CRUMBLE` (go `still` s after he has come on them), `ACROSS` (only out on the side where he is not, `lag` s late) | no |
 | `side_spring` | `traps/side_spring.gd` | a `launch_pad` kept in a tower that comes out for `stay` s when he bounces on `waits_for` | no |
 | `shy_slab` | `traps/shy_slab.gd` | a slab with the door on it: away from him when he comes over the rim, to the other end whenever he jumps | no |
+
+### Batch 20, Level 049 "Déjà Vu" (our own design, no reference: the room remembers his last life; docs/research/batch17_l049_design.md)
+
+Tests: `tests/suites/test_61_batch20_s1.gd` … `_s5.gd`. Full parameter lists: the headers of the scripts. The core piece `core/stage/life_recorder.gd`
+(LifeRecorder) is made by the Stage only when a `ghost` is in it: it records Nib's feet, facing, sprite frame and footing every physics frame from the
+moment control comes back to his death (at most 60 s; a life that ends in the door is dropped; the pause menu's Restart forgets every life, a death does
+not; nothing is ever saved).
+
+| id | Script | What it does | Kills |
+|---|---|---|---|
+| `ghost` | `traps/ghost.gd` | a transparent Nib (the official sprite, alpha 0.45) that appears at the spawn `lag` s after control returns and replays one of his last lives frame by frame (`life` 1 = the last, 2 = the one before; `reverse`: from the death back to the spawn; `speed`; `max_time`). `touch` NONE / KILLS (a 20 × 32 hurt box) / SOLID; `presses`: every TriggerZone takes it for a Nib; `hunted`: a `hunting_slab` goes for it; `end` VANISH / STAY; `fade` 0.2 s. Its trap state stays BEFORE | with `touch` KILLS |
+| `hunting_slab` | `traps/hunting_slab.gd` | a stone slab under the ceiling that follows its target's x at `follow_speed` within `range_x` and falls (`fall_gravity`) once the target has stood still `still_time` with the slab over it; whoever is under it is crushed; landed it lies as a step for the life. Target: the ghost named in `hunts` while that one is in the room, else the first Nib. `shatters_on_ghost`: a slab that lands on the ghost is gone; `waits_for_lying`: it waits while another slab lies or falls over the spot | yes, crush |
+
+Door: `ExitDoor.shut_while` (NodePaths of ghosts) + `open_delay`: the door takes nobody and is drawn dark while any named ghost is in the room or still
+to come this life, and opens `open_delay` s after the last one has faded. Bot: `ghost_gone` waits until no ghost of the stage is pending; `fired NAME[,NAME]`
+waits until one of the named traps triggers from now on. Spec: a wrong route may end in `"after"`: it is played in the life after a naive death, without
+a Restart (the ghost of that death is in the room), and must die (suite 19).

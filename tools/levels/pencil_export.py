@@ -371,7 +371,7 @@ def build_sp(level, idx, st, snap, spec):
     notes.append("Par %g s · bot clear %s · deaths expected %d–%d · tier D%d" % (
         sd["par"], secs(snap["result"]["frames"]), sd["deaths"][0], sd["deaths"][1], sd["difficulty"]))
     for w in st.get("wrong", []):
-        notes.append("Wrong (must %s, suite 19): " % ("fall back" if len(w) > 3 else "die") + w[0])
+        notes.append("Wrong (must %s, suite 19): " % ({"falls": "fall back", "after": "die in the life after a death"}.get(w[3], "die") if len(w) > 3 else "die") + w[0])      # Batch 20: "after" routes
     for d in st.get("decisions", []):
         notes.append("Decision: " + d)
     notes += views.get("notes", [])

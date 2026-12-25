@@ -1,0 +1,197 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="3"]
+[ext_resource type="Script" path="res://traps/moving_block.gd" id="4"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="5"]
+[ext_resource type="Script" path="res://traps/ghost.gd" id="6"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="7"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l049_s03"
+spawn_point = Vector2(380, 576)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 1296, 96), Rect2(0, 96, 48, 624), Rect2(1248, 96, 48, 624), Rect2(240, 528, 96, 48), Rect2(144, 480, 96, 96), Rect2(48, 432, 96, 144), Rect2(96, 96, 912, 96), Rect2(48, 576, 912, 144), Rect2(1008, 576, 240, 144), Rect2(336, 384, 360, 48), Rect2(744, 384, 264, 48), Rect2(1008, 528, 48, 48), Rect2(1056, 480, 48, 96), Rect2(1104, 432, 48, 144), Rect2(1152, 384, 96, 192)])
+
+[node name="Bridge" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(96, 384, 240, 12)
+
+[node name="SwL1" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(468, 564, 24, 12)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(468, 540, 24, 36)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 6),
+"time": 0.03
+}])
+trap_id = &"l049_s03_swl1"
+
+[node name="L1" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(600, 432, 48, 144)
+stone = false
+behind_terrain = true
+crush = true
+steps = Array[Dictionary]([{
+"to": Vector2(0, 144),
+"time": 0.2
+}, {
+"wait": 2,
+"to": Vector2(0, 0),
+"time": 0.2
+}])
+fire_with = NodePath("../SwL1")
+chain_delay = 0
+trap_id = &"l049_s03_l1"
+
+[node name="SwL2" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(708, 564, 24, 12)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(708, 540, 24, 36)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 6),
+"time": 0.03
+}])
+trap_id = &"l049_s03_swl2"
+
+[node name="L2" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(840, 432, 48, 144)
+stone = false
+behind_terrain = true
+crush = true
+steps = Array[Dictionary]([{
+"to": Vector2(0, 144),
+"time": 0.2
+}, {
+"wait": 2,
+"to": Vector2(0, 0),
+"time": 0.2
+}])
+fire_with = NodePath("../SwL2")
+chain_delay = 0
+trap_id = &"l049_s03_l2"
+
+[node name="SwU1" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(420, 372, 24, 12)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(420, 348, 24, 36)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 6),
+"time": 0.03
+}])
+trap_id = &"l049_s03_swu1"
+
+[node name="U1" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(552, 288, 48, 96)
+stone = false
+behind_terrain = true
+crush = true
+steps = Array[Dictionary]([{
+"to": Vector2(0, -192),
+"time": 0.2
+}, {
+"wait": 2,
+"to": Vector2(0, 0),
+"time": 0.2
+}])
+fire_with = NodePath("../SwU1")
+chain_delay = 0
+trap_id = &"l049_s03_u1"
+
+[node name="SwU2" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(660, 372, 24, 12)
+stone = false
+behind_terrain = true
+crush = false
+solid = false
+nub = true
+nub_base = Vector2(0, 1)
+trigger_rect = Rect2(660, 348, 24, 36)
+steps = Array[Dictionary]([{
+"to": Vector2(0, 6),
+"time": 0.03
+}])
+trap_id = &"l049_s03_swu2"
+
+[node name="U2" type="Node2D" parent="."]
+script = ExtResource("4")
+block_rect = Rect2(792, 288, 48, 96)
+stone = false
+behind_terrain = true
+crush = true
+steps = Array[Dictionary]([{
+"to": Vector2(0, -192),
+"time": 0.2
+}, {
+"wait": 2,
+"to": Vector2(0, 0),
+"time": 0.2
+}])
+fire_with = NodePath("../SwU2")
+chain_delay = 0
+trap_id = &"l049_s03_u2"
+
+[node name="Ladder1" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(696, 528, 48, 12)
+
+[node name="Ladder2" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(696, 480, 48, 12)
+
+[node name="Ladder3" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(696, 432, 48, 12)
+
+[node name="PlatformTeeth" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(1152, 372)
+count = 2
+trigger_rect = Rect2(1100, 384, 12, 48)
+pop_time = 0.08
+up_time = 0.5
+visual_hazard = true
+trap_id = &"l049_s03_platformteeth"
+
+[node name="Ghost" type="Node2D" parent="."]
+script = ExtResource("6")
+lag = 0.5
+touch = 0
+presses = true
+speed = 2
+trap_id = &"l049_s03_ghost"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1200, 384)
+script = ExtResource("7")

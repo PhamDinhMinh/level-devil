@@ -166,7 +166,8 @@ def sec_routes(levels, specs, report):
             if wr:
                 L += ["| Wrong route (must die, suite 19) | Traps that must fire |", "|---|---|"]
                 for w in wr:
-                    L.append("| %s | %s |" % (cell(w[0]), cell(", ".join(w[2]) or "–")))
+                    kind = {"falls": " (falls back)", "after": " (in the life after a death)"}.get(w[3], "") if len(w) > 3 else ""      # Batch 16 / 20
+                    L.append("| %s%s | %s |" % (cell(w[0]), kind, cell(", ".join(w[2]) if len(w) > 2 else "") or "–"))      # a route may name no trap
                 L.append("")
     return L[:-1]
 

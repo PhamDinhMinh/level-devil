@@ -15,6 +15,12 @@ const HALF_W := 15.0
 @export var enter_airborne := false
 ## Batch 11 (reference L41 S2, S4): the door hangs upside down from an underside; its position is then the middle of its top, on that underside.
 var ceiling := false
+## Batch 20 (Level 049·5): the door is shut (takes nobody, drawn dark) while any of these ghosts (traps/ghost.gd) is in the room or still to come
+## this life, and opens open_delay s after the last one has faded. Empty = an ordinary door.
+@export var shut_while: Array[NodePath] = []
+@export var open_delay := 0.3
+const SHUT_TINT := Color(0.45, 0.45, 0.5, 1.0)
+var _open_wait := 0
 var sprite: Sprite2D
 var visitor: Player        ## Batch 10: the Nib who came in last (a stage may have several, any of them will do).
 
@@ -31,6 +37,9 @@ func _ready() -> void:
 
 func reset() -> void:
 	set_open(false)
+	_open_wait = 0
+	if sprite:
+		sprite.self_modulate = Color.WHITE
 
 
 ## The picture at k of its size, around its foot line.
@@ -58,10 +67,38 @@ func overlaps_body(p: Player) -> bool:
 		and f.position.y < global_position.y and f.end.y > global_position.y - 48.0
 
 
+## Batch 20: true while the door takes nobody because a ghost is (or is still to be) in the room.
+func is_shut() -> bool:
+	if shut_while.is_empty():
+		return false
+	for np in shut_while:
+		var g := get_node_or_null(np)
+		if g and g.has_method(&"pending") and g.pending():
+			return true
+	return _open_wait > 0
+
+
 func _physics_process(_d: float) -> void:
 	if not enabled or not visible:
 		return
-	var p := get_tree().get_first_node_in_group(&"player") as Player
+	if not shut_while.is_empty():
+		var any := false
+		for np in shut_while:
+			var g := get_node_or_null(np)
+			any = any or (g != null and g.has_method(&"pending") and g.pending())
+		if any:
+			_open_wait = int(round(open_delay * 60.0))
+		elif _open_wait > 0:
+			_open_wait -= 1
+		var shut := any or _open_wait > 0
+		sprite.self_modulate = SHUT_TINT if shut else Color.WHITE
+		if shut:
+			return
+	# Batch 20: the door asks its own Stage for the Nibs (a test may hold a stage that is being freed, whose player is still in the group).
+	var own: Node = get_parent()
+	while own and not (own is Stage):
+		own = own.get_parent()
+	var p := (own as Stage).player if own else get_tree().get_first_node_in_group(&"player") as Player
 	if p == null:
 		return
 	var st := p.get_parent() as Stage
