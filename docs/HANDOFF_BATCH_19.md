@@ -15,7 +15,7 @@
 | 048·4 Pick a Door | `five_doors` | five doors, five dangers, the answer to one is wrong for the next: teeth, a door that falls over and jumps when he jumps, a shot, one that runs off with the floor, one that hunts him. Then the real one behind his back: gone when he turns to it, it comes when he stands with his back to it | green |
 | 048·5 The End | `the_end` | a door, THE END, then the letters come down: an E (a step), the T (a stamp), the D (rolls and leaps over the step), the N (three stabs, from the second on where he runs to), the second E, the H with the door under its bar: stand still and let it down round him. THE END? and the question mark falls on whoever stands still | green |
 
-Checked: suites 18, 19 and 27 for Level 048 and suite 60 (s1 to s5), 0 fail; spec check clean. Not run: the full regression.
+Checked: suites 18, 19 and 27 for Level 048 and suite 60 (s1 to s5), 0 fail; all five stages in a row through the level runner with the HUD (a throw-away test); spec check clean. Not run: the full regression.
 
 ## Open
 

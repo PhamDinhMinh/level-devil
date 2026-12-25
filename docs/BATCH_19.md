@@ -11,166 +11,132 @@ Rules live in one place and are linked, not repeated: [CLAUDE.md](../CLAUDE.md) 
 
 ## Research notes (hand-written)
 
-There is no reference: the reference game ends with its Level 46. Level 048 is one of the four levels the owner asked for on 2026-12-25 ("no original
-game for these: think of them yourself"), designed as a proposal ([batch17_l048_design.md](research/batch17_l048_design.md)), gathered with the other
-three in [BATCH_17_DESIGN_GATE_REPORT.md](BATCH_17_DESIGN_GATE_REPORT.md), approved by the owner the same day and built without a further stop. The
-spec's `map` rows are **O** rows (OWN, `LEVEL["own_design"]`): the level's own rules, R48-k-n in the proposal.
+There is no reference: the reference game ends with its Level 46. The first version of this level (pieces that are there or not by distance,
+[batch17_l048_design.md](research/batch17_l048_design.md)) was played by the owner on 2026-12-25 and not accepted. This is the rework:
+[proposal](BATCH_17_20_REWORK_PROPOSAL.md), [build brief](BATCH_17_20_REWORK_BUILD.md). 048·1 is the trial stage the owner approved.
 
 | Level | Design | Spec | Tests |
 |---|---|---|---|
-| 048 | [batch17_l048_design.md](research/batch17_l048_design.md) (§6: what the build changed) | `tools/levels/batch19/l048.py` | suites 18, 19, 27, 60 |
+| 048 | [BATCH_17_20_REWORK_BUILD.md](BATCH_17_20_REWORK_BUILD.md) §2, §3 | `tools/levels/batch19/l048.py` | suites 18, 19, 27, 60 |
 
-The idea: what he sees depends on how far away he is. FAR pieces are there until his middle comes within 48 pt, NEAR pieces only while he is within 96,
-SLIDE pictures stand 96 pt from the truth until he is near; the water of the oasis shows every piece as he will find it. Three public rules, no clock,
-nothing random, nothing to learn by heart.
+The idea: not a piece of the room is a lie, the game itself is: a clear that is none, a reflection that is him, water that tells the truth, a door that is
+only behind his back, an end that falls down on him.
 
 ## Overview
 
 <!-- generated:begin overview -->
 | Level | Name | Reference | Goal |
 |---|---|---|---|
-| 048 | Seeing Things | our own design (no reference) | Everything here is real. As long as you keep your distance. |
+| 048 | Seeing Things | our own design (no reference) | Do not believe the clear, the door, the picture or the end. |
 
 | Stage | Name | Tier | Par (s) | Deaths exp. | Bot clear (s) | Narrowest window (f) | R | A / O | Wrong routes |
 |---|---|---|---|---|---|---|---|---|---|
-| 048·1 | Keep Your Distance | D5 | 10.0 | 8–15 | 4.80 | 10 | 0 | 4 | 5 |
-| 048·2 | Look Closer | D6 | 14.0 | 8–18 | 4.93 | 8 | 0 | 5 | 5 |
-| 048·3 | Still Waters | D6 | 13.0 | 8–18 | 5.10 | 10 | 0 | 4 | 4 |
-| 048·4 | Door to Door | D7 | 10.0 | 12–25 | 3.65 | 8 | 0 | 5 | 4 |
-| 048·5 | The Far Shore | D7 | 16.0 | 20–40 | 5.23 | 7 | 0 | 4 | 5 |
+| 048·1 | Stage Clear! | D6 | 20.0 | 6–12 | – | – | 0 | 3 | 1 |
+| 048·2 | The One Below | D6 | 15.0 | 6–12 | – | – | 0 | 1 | 3 |
+| 048·3 | Still Waters | D6 | 20.0 | 6–12 | – | – | 0 | 1 | 3 |
+| 048·4 | Pick a Door | D6 | 25.0 | 8–12 | – | – | 0 | 1 | 4 |
+| 048·5 | The End | D5 | 40.0 | 12–20 | – | – | 0 | 1 | 1 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
 
 <!-- generated:begin mapping -->
-#### 048·1 · Keep Your Distance
-
-Why harder: Three pictures of the same kind, two of them harmless or on his own side, so he learns 'I will see it go in time'; the third goes exactly when he has left the floor. The honest answer, always the long jump, looks like over-caution.
+#### 048·1 · Stage Clear!
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
-| O1 | R48-1-1, -2: a FAR piece is there while his middle is more than 48 pt away and gone, in one frame, within it; the wall W1 goes as he walks at it | W1 | OWN |
-| O2 | R48-1-3: a floor lie on his side of the first pit: it goes 48 before the real edge, harmless, and the pit is 96 where it looked 48 | F1 | OWN |
-| O3 | R48-1-4: the same lie across the second pit: it goes the moment he leaves the edge, under his hop | F2 | OWN |
-| O4 | R48-1-5: the second way over each pit is a slab, two rungs up; the second slab's far half is a FAR piece: it goes 48 before his feet, over the pit; whoever runs on drops into the pit, whoever jumps from its edge comes down on the far floor | U2, @terrain | OWN |
+| O1 | the first clear is a lie: the next stage falls apart under him and he comes out of the ceiling of this one | Clear, @exit | OWN |
+| O2 | a tile of the floor goes in front of him | Tile | OWN |
+| O3 | before the real door the screen goes dark by itself, and teeth come up in the dark | DarkTeeth | OWN |
 
-#### 048·2 · Look Closer
-
-Why harder: Everything NEAR is honest to a walker and lethal to a runner; the one FAR piece sits at the landing spot that three NEAR stones have taught him to trust, and the stage repeats 'jump long' at the one place where the stones made him hop short three times in a row.
+#### 048·2 · The One Below
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
-| O1 | R48-2-1, -2: a NEAR piece is there only while his middle is within 96 pt; the first teeth show themselves two steps from the spawn, 96 ahead | T1 | OWN |
-| O2 | R48-2-3: the stone over the impossible gap shows itself 24 pt before the edge; the gaps are 72 and 72 | N1 | OWN |
-| O3 | R48-2-4: two more stones, each seen from the one before; the natural landing after the last is a FAR piece that goes at take-off | N2, N3, F2 | OWN |
-| O4 | R48-2-5: teeth at his landing on the far floor, seen as he lands | T2 | OWN |
-| O5 | R48-2-6: the slab, two rungs up, is the second way; its FAR part leaves a 48 hole over the gap | U, @terrain | OWN |
+| O1 | the one in the water is real, the one on the bank is his picture; a gap in both halves changes the two over instead of killing; before the door they change over by themselves, so he has to come there as the wrong one | Halves, @exit | OWN |
 
 #### 048·3 · Still Waters
 
-Why harder: The lies are the honest-looking ones: a slab in a row of slabs, the first piece of the shore. The truth is drawn, but upside down, at half strength and 48 pt lower than where he is looking; the stage never says so.
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| O1 | a stone without a picture in the water holds nothing, a picture without a stone holds; what he has used is a lie from then on; the door leaps into the pool, and where it stands there is no water | Waters, @exit | OWN |
+
+#### 048·4 · Pick a Door
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
-| O1 | R48-3-1: the pool draws, mirrored about its surface at half strength, every solid as it really is: a painted piece has no reflection, an unseen one has | Pool | OWN |
-| O2 | R48-3-2: the water kills whoever goes 24 pt under; the quays and the stones hold (the last stone is 72 wide: the jump to the shore keeps its frames) | Pool, @terrain | OWN |
-| O3 | R48-3-3: a stone that is never drawn above the water holds, right where whoever walks off the stair comes down; its reflection stands in the pool | U1 | OWN |
-| O4 | R48-3-4: a slab in a row of slabs and the first piece of the far shore are painted: they hold nothing, and the water under them shows water | L3, Lip | OWN |
+| O1 | each door turns into another danger as he comes to it, and the answer to one is wrong for the next; the real one comes up behind his back, is gone when he turns to it and walks up to him while he stands with his back to it | Doors, @exit | OWN |
 
-#### 048·4 · Door to Door
-
-Why harder: The stage turns the first three round: there, coming close showed the truth and the truth was better than the picture. Here the one thing he wants most, the door, goes when he comes near, and the real door is where the picture shows a dead end of teeth; the pit lies the other way round, 'the floor is further on than you see', so whoever learnt 'jump long' lands exactly in it.
+#### 048·5 · The End
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
-| O1 | R48-4-1, -2: a SLIDE piece is solid at its true place and drawn 96 pt away while he is far; from the spawn the pit seems to lie at 960–1056, from 96 pt on it is at 1056–1152 | P | OWN |
-| O2 | R48-4-3: the door in plain view is a FAR piece: a door in every respect until he comes within 48; then it is gone, and it never kills | FarDoor, D1 | OWN |
-| O3 | R48-4-4: the real door stands on the shelf and exists only within 96 pt of his middle: from the floor it is never seen | NearDoor, D2 | OWN |
-| O4 | R48-4-5: on the shelf a FAR tooth row beside a real one: from the floor one row of 96; the first half goes as he comes, the second stays | TeethA, TeethB | OWN |
-| O5 | R48-4-6: NEAR teeth on the floor where the pit seemed to be: they show, with the true floor under them, 96 ahead of whoever runs right under the shelf; two one-way rungs lead up to the shelf | TeethC, @terrain | OWN |
-
-#### 048·5 · The Far Shore
-
-Why harder: Every picture a runner reads from the quay is wrong in a different way (a stone goes, one stands elsewhere, one holds nothing, two are not there yet, one is never shown) and the one true account is written upside down in the water. A runner can die seven times before he reads anything.
-
-| ID | Reference logic / addition | Nodes | Status |
-|---|---|---|---|
-| O1 | R48-5-1: every rule of the level in one room: FAR (a slab, a stone, teeth, a door), NEAR (a stone, teeth, a door), one SLIDE stone, painted and unseen pieces | L2, S3, TeethL5, S4, TeethQ, S5, L4, S7, S2 | OWN |
-| O2 | R48-3-1 again: the pool reflects FAR as absent, NEAR as present, SLIDE at its true place, the unseen stone, no painted piece | Pool | OWN |
-| O3 | R48-5-2: the teeth on the quay, 72 pt in from its edge, show from the last stone and from the upper slab's end | TeethQ | OWN |
-| O4 | R48-5-3: the door in plain view goes as he comes to it; the real one shows 32 pt further on | FarDoor, NearDoor, D1, D2 | OWN |
+| O1 | the first door ends the game; the letters of THE END come down into the room: a step, a stamp, a roller, a tooth, and the H with the door under its bar, which he has to let fall round him; then THE END? once more | Letters, @exit | OWN |
 <!-- generated:end mapping -->
 
 ## Solutions and wrong routes
 
 <!-- generated:begin routes -->
-#### 048·1 · Keep Your Distance
+#### 048·1 · Stage Clear!
 
-Solution: `dir r · to 290 · jump 2 · grounded · to 658 · jump 2 · grounded · to 1018 · jump 2 · grounded · to 1196 · dir 0 · clear`
-
-| Wrong route (must die, suite 19) | Traps that must fire |
-|---|---|
-| run and hop the 48 of pit 1 where it is drawn | F1 |
-| stop in fright when F1 goes and jump from a stand | F1 |
-| hop the 48 of pit 2 from where it is drawn | F2 |
-| run along the second slab without looking | U2 |
-| jump from the step on top of the wall (falls back) | W1 |
-
-#### 048·2 · Look Closer
-
-Solution: `dir r · to 200 · jump 2 · grounded · to 356 · jump 2 · grounded · to 490 · jump 2 · grounded · to 710 · jump 2 · grounded · to 840 · jump 2 · grounded · to 972 · jump 2 · grounded · to 1112 · jump 2 · grounded · to 1222 · dir 0 · clear`
+Solution: `dir r · to 324 · jump 22 · grounded · to 584 · jump 22 · grounded · to 1130 · wait 70 · to 1500 · wait 60 · grounded · dir r · to 935 · dir 0 · wait 40 · dir r · to 1014 · jump 22 · clear 400`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
-| hold Right | T1 |
-| run at the gap and jump before the stone has shown | – |
-| from the last stone a hop onto the landing | F2 |
-| the long jump, and keep holding Right | T2 |
-| run along the slab | U |
+| hold right | – |
+
+#### 048·2 · The One Below
+
+Solution: `dir r · to 176 · jump 2 · grounded · to 326 · jump 2 · grounded · to 470 · jump 2 · grounded · to 738 · jump 2 · grounded · to 872 · jump 2 · grounded · to 1190 · clear`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| hold right: teeth that stand only in the water | – |
+| hop the teeth of the bank: into the hole of the water | – |
+| come to the line as the real one | Halves |
 
 #### 048·3 · Still Waters
 
-Solution: `dir r · to 172 · jump 2 · grounded · jump 2 · grounded · to 370 · jump 2 · grounded · to 512 · jump 2 · grounded · to 656 · jump 2 · grounded · to 800 · jump 2 · grounded · to 946 · jump 2 · grounded · to 1196 · dir 0 · clear`
+Solution: `dir r · to 284 · jump 2 · grounded · to 420 · jump 2 · grounded · to 564 · jump 2 · grounded · to 708 · jump 2 · grounded · to 852 · jump 2 · grounded · to 990 · jump 2 · grounded · wait 2 · jump 2 · grounded · wait 2 · jump 2 · grounded · to 1160 · to 1138 · jump 2 · grounded · to 996 · jump 2 · grounded · to 856 · jump 2 · grounded · to 622 · dir 0 · clear`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
-| L2 → the painted slab | – |
-| up the stair and straight on | – |
-| 912 → the painted lip, a hop | – |
-| 768 → a hop short of the last stone | – |
+| hold right | – |
+| back over the stones he has used | Waters |
+| into the water beside the door | Waters |
 
-#### 048·4 · Door to Door
+#### 048·4 · Pick a Door
 
-Solution: `dir r · to 484 · dir 0 · wait 3 · jump 2 · wait 20 · grounded · jump 2 · dir r · wait 12 · dir 0 · grounded · to 560 · jump 2 · grounded · to 676 · jump 2 · grounded · to 792 · dir 0 · clear`
-
-| Wrong route (must die, suite 19) | Traps that must fire |
-|---|---|
-| run right and jump the pit where it is drawn from afar | TeethC, P |
-| run right under the shelf, the teeth show, no hop | TeethC |
-| from the shelf, both tooth rows in one jump | TeethA |
-| walk onto the first row trusting nothing, then on into the second | TeethA |
-
-#### 048·5 · The Far Shore
-
-Solution: `dir r · to 124 · jump 2 · grounded · jump 2 · grounded · to 318 · jump 2 · grounded · to 464 · jump 2 · grounded · to 596 · jump 2 · grounded · to 724 · jump 2 · grounded · to 872 · jump 2 · grounded · to 1098 · jump 2 · grounded · to 1230 · dir 0 · clear`
+Solution: `dir r · to 236 · jump 2 · grounded · to 372 · dir 0 · wait 55 · to 520 · jump 2 · grounded · to 848 · jump 2 · grounded · to 1000 · dir l · to 952 · jump 2 · grounded · to 600 · dir 0 · clear 600`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
-| up the stair and straight on | – |
-| from the sixth stone a hop onto the painted seventh | – |
-| on the slabs: hop the 48 at the FAR slab, and stop (falls back) | L2 |
-| on the slabs: walk onto the painted one and stand | – |
-| on the slabs: run on to the shore without looking | TeethL5, TeethQ |
+| hold right | Doors |
+| jump at the second as at the first | Doors |
+| stop at the third as at the second | Doors |
+| run after the fourth | Doors |
+
+#### 048·5 · The End
+
+Solution: `dir r · to 425 · dir 0 · wait 60 · to 462 · to 330 · dir 0 · wait 19 · to 410 · dir 0 · wait 35 · to 486 · dir 0 · wait 560 · to 400 · dir 0 · wait 60 · to 310 · dir 0 · wait 60 · to 400 · dir 0 · wait 60 · wait 70 · to 320 · dir 0 · wait 40 · dir r · clear 200`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| hold right | Letters |
 <!-- generated:end routes -->
 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-25T15:18:45 · Godot 4.7.2-stable (official) · 1068 tests · 36250 checks · 0 failed · 1 skipped · 337.4 s · scope batch
+Test run: none found (run `python3 tools/qa_scope.py batch`).
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 
-Validator: 0 errors · 0 warnings · 0 info (report-only)
+Validator: 0 errors · 0 warnings · 1 info (report-only)
+
+| Stage | Code | Severity | Message |
+|---|---|---|---|
+| l048_s02 | EXIT_UNREACHABLE | info | no static jump path to exit (1200.0, 312.0); dynamic: bot-verified (Halves: suite 19 plays the solution) |
 <!-- generated:end evidence -->
 
 ## Feasibility probes (report only)
