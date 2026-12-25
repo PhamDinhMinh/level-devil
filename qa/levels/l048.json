@@ -399,187 +399,55 @@
    "id": "l048_s05",
    "solution": [
     "dir r",
-    "to 124",
-    "jump 2",
-    "grounded",
-    "jump 2",
-    "grounded",
-    "to 318",
-    "jump 2",
-    "grounded",
-    "to 464",
-    "jump 2",
-    "grounded",
-    "to 596",
-    "jump 2",
-    "grounded",
-    "to 724",
-    "jump 2",
-    "grounded",
-    "to 872",
-    "jump 2",
-    "grounded",
-    "to 1098",
-    "jump 2",
-    "grounded",
-    "to 1230",
+    "to 425",
     "dir 0",
-    "clear"
+    "wait 60",
+    "to 462",
+    "to 330",
+    "dir 0",
+    "wait 19",
+    "to 410",
+    "dir 0",
+    "wait 35",
+    "to 486",
+    "dir 0",
+    "wait 560",
+    "to 400",
+    "dir 0",
+    "wait 60",
+    "to 310",
+    "dir 0",
+    "wait 60",
+    "to 400",
+    "dir 0",
+    "wait 60",
+    "wait 70",
+    "to 320",
+    "dir 0",
+    "wait 40",
+    "dir r",
+    "clear 200"
    ],
-   "naive_dies": false,
+   "naive_dies": true,
    "wrong": [
     {
-     "label": "up the stair and straight on",
+     "label": "hold right",
      "route": [
       "dir r",
-      "to 124",
-      "jump 2",
-      "grounded",
-      "jump 2",
-      "grounded",
-      "dir r",
-      "wait 120"
-     ],
-     "fires": []
-    },
-    {
-     "label": "from the sixth stone a hop onto the painted seventh",
-     "route": [
-      "dir r",
-      "to 124",
-      "jump 2",
-      "grounded",
-      "jump 2",
-      "grounded",
-      "to 318",
-      "jump 2",
-      "grounded",
-      "to 464",
-      "jump 2",
-      "grounded",
-      "to 596",
-      "jump 2",
-      "grounded",
-      "to 724",
-      "jump 2",
-      "grounded",
-      "to 840",
-      "jump 2",
-      "grounded",
-      "wait 60"
-     ],
-     "fires": []
-    },
-    {
-     "label": "on the slabs: hop the 48 at the FAR slab, and stop",
-     "route": [
-      "dir r",
-      "to 124",
-      "jump 2",
-      "grounded",
-      "jump 2",
-      "grounded",
-      "jump 2",
-      "grounded",
-      "to 440",
-      "jump 2",
-      "wait 32",
-      "dir 0",
-      "grounded",
-      "wait 60"
+      "clear 300"
      ],
      "fires": [
-      "L2"
-     ],
-     "ends": "falls"
-    },
-    {
-     "label": "on the slabs: walk onto the painted one and stand",
-     "route": [
-      "dir r",
-      "to 124",
-      "jump 2",
-      "grounded",
-      "jump 2",
-      "grounded",
-      "jump 2",
-      "grounded",
-      "to 474",
-      "jump 2",
-      "grounded",
-      "to 784",
-      "dir 0",
-      "wait 90"
-     ],
-     "fires": []
-    },
-    {
-     "label": "on the slabs: run on to the shore without looking",
-     "route": [
-      "dir r",
-      "to 124",
-      "jump 2",
-      "grounded",
-      "jump 2",
-      "grounded",
-      "jump 2",
-      "grounded",
-      "to 474",
-      "jump 2",
-      "grounded",
-      "to 716",
-      "jump 2",
-      "grounded",
-      "dir r",
-      "wait 120"
-     ],
-     "fires": [
-      "TeethL5",
-      "TeethQ"
+      "Letters"
      ]
     }
    ],
    "map": [
     {
      "id": "O1",
-     "reference": "R48-5-1: every rule of the level in one room: FAR (a slab, a stone, teeth, a door), NEAR (a stone, teeth, a door), one SLIDE stone, painted and unseen pieces",
+     "reference": "the first door ends the game; the letters of THE END come down into the room: a step, a stamp, a roller, a tooth, and the H with the door under its bar, which he has to let fall round him; then THE END? once more",
      "nodes": [
-      "L2",
-      "S3",
-      "TeethL5",
-      "S4",
-      "TeethQ",
-      "S5",
-      "L4",
-      "S7",
-      "S2"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O2",
-     "reference": "R48-3-1 again: the pool reflects FAR as absent, NEAR as present, SLIDE at its true place, the unseen stone, no painted piece",
-     "nodes": [
-      "Pool"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O3",
-     "reference": "R48-5-2: the teeth on the quay, 72 pt in from its edge, show from the last stone and from the upper slab's end",
-     "nodes": [
-      "TeethQ"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O4",
-     "reference": "R48-5-3: the door in plain view goes as he comes to it; the real one shows 32 pt further on",
-     "nodes": [
-      "FarDoor",
-      "NearDoor",
-      "D1",
-      "D2"
+      "Letters",
+      "@exit"
      ],
      "status": "OWN"
     }

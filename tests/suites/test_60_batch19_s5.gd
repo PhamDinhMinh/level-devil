@@ -1,9 +1,10 @@
 extends TestSuite
-## Level 048·5 "The Far Shore" (docs/research/batch17_l048_design.md): every kind at once. The pool's account of every piece; the upper way and where
-## it joins the lower; the luck of a jump at the FAR stone (the unseen one catches it); the two doors at the shore.
+## Level 048·5 "The End": the letters come down into the room; the H has to be let down round him; then the question mark.
 
-const Mir := preload("res://traps/mirage.gd")
-const Pool := preload("res://traps/mirage_pool.gd")
+const SCENE := "res://scenes/stages/l048/s05.tscn"
+
+var cleared := false
+var causes: Array[StringName] = []
 
 
 func after_each() -> void:
@@ -11,113 +12,100 @@ func after_each() -> void:
 	await super()
 
 
-func _stage() -> Array:
-	var s: Stage = await add_stage(WorldRegistry.level_def(48).stages[4].scene)
+func _open() -> Stage:
+	cleared = false
+	causes.clear()
+	var s: Stage = await add_stage(SCENE)
+	s.cleared.connect(func(_s: Stage) -> void: cleared = true)
+	s.player_died.connect(func(_s: Stage, c: StringName) -> void: causes.append(c))
 	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 120)
-	return [s, SolutionBot.new(get_tree(), s)]
+	return s
 
 
-func _sol() -> PackedStringArray:
-	return QaSpec.solution(WorldRegistry.level_def(48).stages[4])
+## Watches the letters. `side` = where he hides from the D: -1 left of the step, +1 right of it.
+func _drive(s: Stage, side: int, still_at_mark := false, most := 60 * 60) -> void:
+	var t := s.get_node("Letters") as TheEnd
+	var p := s.player
+	var held := 0
+	for i in most:
+		if cleared or not causes.is_empty():
+			break
+		var x := p.global_position.x
+		var go := false
+		match t.act:
+			TheEnd.Act.DOOR:
+				hold_dir(1)
+			TheEnd.Act.E:
+				hold_dir(-1 if t.vy > 0.0 else (1 if x < 462.0 else 0))
+			TheEnd.Act.T, TheEnd.Act.N:
+				var lead := t.act == TheEnd.Act.N and t.stabs > 0
+				if t.f <= TheEnd.OVER:
+					hold_dir((1 if x < 300.0 else -1) if lead and t.f > 14 else (0 if x < 330.0 else -1))
+					go = x > 600.0 and x < 642.0          # over the step, away from the second E
+				elif t.at[TheEnd.T if t.act == TheEnd.Act.T else TheEnd.N].y > 400.0 and t.vy < 0.0:
+					hold_dir(0)
+				else:
+					hold_dir(-1 if x < t.aim and x > 130.0 else 1)
+					if absf(x - t.aim) > 78.0:
+						hold_dir(0)
+			TheEnd.Act.D:
+				var to := 490.0 if side < 0 else 638.0
+				hold_dir(0 if absf(x - to) < 5.0 else (1 if x < to else -1))
+				go = side > 0 and x > 470.0 and x < 516.0
+			TheEnd.Act.H:
+				hold_dir(-1 if x > 400.0 and t.f < 20 else 0)
+			TheEnd.Act.MARK:
+				hold_dir(0 if still_at_mark else -1)
+			TheEnd.Act.OUT:
+				hold_dir((1 if x < t.aim else -1) if absf(x - t.aim) > 6.0 else 0)
+			_:
+				hold_dir(0)
+		if go and p.is_on_floor():
+			press("jump")
+			held = 0
+		held += 1
+		if held > 4:
+			release("jump")
+		await frames(1)
+	release_all()
 
 
-func _lines(txt: String) -> PackedStringArray:
-	return PackedStringArray(txt.split("|"))
+func _where(s: Stage) -> String:
+	var t := s.get_node("Letters") as TheEnd
+	return "died of %s at %s in %s, f %d, stabs %d, aim %.0f" % [causes, s.player.global_position, TheEnd.Act.keys()[t.act], t.f, t.stabs, t.aim]
 
 
-func _reflected(p: Pool, r: Rect2) -> bool:
-	var sy := p.surface()
-	var m := Rect2(r.position.x, 2.0 * sy - r.end.y, r.size.x, r.size.y)
-	return p.reflections().any(func(q: Rect2) -> bool: return q.intersection(m).get_area() >= m.get_area() * 0.9)
+func test_holding_right_dies_soon() -> void:
+	var s := await _open()
+	hold_dir(1)
+	var n := await until(func() -> bool: return not causes.is_empty(), 240)
+	check(n >= 0 and n <= 180, "THE END, and then dead (%d f, %s)" % [n, _where(s)])
 
 
-func test_048_5_the_water_tells_the_truth_of_every_kind() -> void:
-	var pair := await _stage()
-	var s: Stage = pair[0]
-	var p := s.get_node("Pool") as Pool
-	check(_reflected(p, Rect2(312, 432, 48, 48)), "the first stone (real) is reflected")
-	check(_reflected(p, Rect2(408, 432, 72, 48)), "the unseen second stone is reflected")
-	check(not _reflected(p, Rect2(504, 432, 48, 48)), "the FAR third stone is not")
-	check(_reflected(p, Rect2(576, 432, 72, 48)), "the NEAR fourth stone is")
-	check(_reflected(p, Rect2(696, 432, 72, 48)), "the SLIDE fifth stone is reflected at its true place")
-	check(not _reflected(p, Rect2(792, 432, 72, 48)), "and not where it is drawn from afar")
-	check(_reflected(p, Rect2(816, 432, 72, 48)), "the sixth (real) is")
-	check(not _reflected(p, Rect2(936, 432, 48, 48)), "the painted seventh is not")
-	check(_reflected(p, Rect2(984, 432, 72, 48)), "the eighth (real) is")
-	check(not _reflected(p, Rect2(528, 312, 48, 12)), "the FAR slab is not")
-	check(not _reflected(p, Rect2(720, 312, 96, 12)), "the painted slab is not")
-	check(_reflected(p, Rect2(576, 312, 144, 12)) and _reflected(p, Rect2(816, 312, 192, 12)), "the real slabs are")
+func test_cleared_by_watching_from_either_side_of_the_step() -> void:
+	for side in [-1, 1]:
+		var s := await _open()
+		await _drive(s, side)
+		check(cleared, "side %d: cleared (%s)" % [side, _where(s)])
+		s.queue_free()
+		await frames(2)
 
 
-func test_048_5_the_upper_way_clears_and_joins_the_lower() -> void:
-	var pair := await _stage()
-	var s: Stage = pair[0]
-	var bot: SolutionBot = pair[1]
-	var l2 := s.get_node("L2") as Mir
-	var teeth := s.get_node("TeethL5") as Mir
-	var r := await bot.run(_lines("dir r|to 124|jump 2|grounded|jump 2|grounded|jump 2|grounded|to 474|jump 2|grounded|to 716|jump 2|grounded|dir r|wait 20|grounded|to 1098|jump 2|grounded|to 1230|dir 0|clear"))
-	check(r.ok, "stair, slabs, over the FAR slab's hole and the painted slab, through the FAR teeth, off the end onto the quay, over its teeth, the real door", r)
-	check(l2.trigger_count > 0 and teeth.trigger_count > 0, "the FAR slab and the FAR teeth went on the way")
-	# the join: off the third slab's end, let go, onto the SLIDE stone below (the first stage is freed first: a door looks for the stage's Nib)
-	s.queue_free()
+func test_standing_still_saves_from_the_h_and_kills_under_the_mark() -> void:
+	var s := await _open()
+	var t := s.get_node("Letters") as TheEnd
+	await _drive(s, -1, true)
+	check(not cleared and t.act == TheEnd.Act.MARK, "the question mark (%s)" % _where(s))
+
+
+func test_a_death_keeps_the_end_seen_and_restart_forgets_it() -> void:
+	var s := await _open()
+	var t := s.get_node("Letters") as TheEnd
+	hold_dir(1)
+	await until(func() -> bool: return not causes.is_empty(), 240)
+	hold_dir(0)
+	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 200)
+	check(t.fooled and t.act == TheEnd.Act.E and not (s.get_node("Exit") as ExitDoor).visible, "the letters hang there, no door")
+	s.restart()
 	await frames(2)
-	var pair2 := await _stage()
-	var s2: Stage = pair2[0]
-	var bot2: SolutionBot = pair2[1]
-	r = await bot2.run(_lines("dir r|to 124|jump 2|grounded|jump 2|grounded|jump 2|grounded|to 474|jump 2|grounded|to 714|wait 4|dir 0|grounded|wait 4"))
-	check(r.failed_at < 0 and bot2.deaths == 0 and absf(s2.player.global_position.y - 432.0) < 2.0 and s2.player.global_position.x > 696.0 and s2.player.global_position.x < 768.0,
-		"off the third slab onto the fifth stone (its true place)", s2.player.global_position)
-	var sol := _sol()
-	r = await SolutionBot.new(get_tree(), s2).run(_lines("to 756|jump 2|grounded|to 876|jump 2|grounded") + sol.slice(sol.find("to 1098")))
-	check(r.ok, "and on along the water to the door", r)
-
-
-## A running jump from the first stone at the FAR third: the unseen second stone catches it from nearly every take-off, 8 of 9 (the design's accepted discovery).
-func test_048_5_a_jump_at_the_far_stone_lands_on_the_unseen_one() -> void:
-	var caught := 0
-	var tries := 0
-	for x in range(300, 352, 6):
-		var pair := await _stage()
-		var s: Stage = pair[0]
-		var bot: SolutionBot = pair[1]
-		var r := await bot.run(_lines("dir r|to 124|jump 2|grounded|jump 2|grounded|to %d|jump 2|grounded|dir 0|wait 10" % x))
-		tries += 1
-		if bot.deaths == 0 and absf(s.player.global_position.y - 432.0) < 2.0 and s.player.global_position.x >= 396.0 and s.player.global_position.x <= 492.0:
-			caught += 1
-		s.queue_free()
-		await frames(2)
-	metric("048_5_far_stone_jump_caught", "%d / %d" % [caught, tries])
-	check(caught >= tries - 1, "the unseen stone catches the jump at the FAR one: a discovery, not a death (%d / %d)" % [caught, tries])
-
-
-func test_048_5_the_two_doors_at_the_shore() -> void:
-	var pair := await _stage()
-	var s: Stage = pair[0]
-	var bot: SolutionBot = pair[1]
-	var d1 := s.get_node("D1") as ExitDoor
-	var d2 := s.get_node("D2") as ExitDoor
-	check(d1.visible and not d2.visible, "from the spawn: the false door is seen, the real one is not")
-	var when_shown := [Vector2.ZERO, true]
-	(s.get_node("NearDoor") as Mir).changed.connect(func() -> void:
-		if d2.visible and when_shown[0] == Vector2.ZERO:
-			when_shown[0] = s.player.global_position
-			when_shown[1] = d1.visible)
-	var r := await bot.run(_sol())
-	check(r.ok, "the solution ends in the real door", r)
-	check(when_shown[0].x > 1100.0 and when_shown[0].x < 1140.0, "the real door showed as he came past the quay's teeth (x ≈ 1121)", when_shown[0])
-	check(not when_shown[1] or when_shown[0].x < 1137.0, "the false door was gone by then, or went within the next 16 pt", when_shown)
-	check(not d1.visible, "the false door is gone at the end")
-
-
-func test_048_5_from_every_stone_the_door_is_reached() -> void:
-	var sol := _sol()
-	for start: Array in [["the first stone", "to 318"], ["the unseen second", "to 464"], ["the fourth", "to 596"], ["the fifth", "to 724"], ["the sixth", "to 872"], ["the quay", "to 1098"]]:
-		var pair := await _stage()
-		var s: Stage = pair[0]
-		var bot: SolutionBot = pair[1]
-		await bot.run(sol.slice(0, sol.find(start[1])) + PackedStringArray(["dir 0", "wait 6"]))
-		check(bot.deaths == 0, "%s: reached alive" % start[0])
-		var r := await SolutionBot.new(get_tree(), s).run(sol.slice(sol.find(start[1])))
-		check(r.ok, "%s: from here the door is reached" % start[0], r)
-		s.queue_free()
-		await frames(2)
+	check(not t.fooled and t.act == TheEnd.Act.DOOR and (s.get_node("Exit") as ExitDoor).visible, "Restart: the first door again")

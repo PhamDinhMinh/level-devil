@@ -1,22 +1,17 @@
-# Level 048 · Seeing Things (D6–D7). Batch 19 — our own design (the reference game ends at its Level 46), approved by the owner 2026-12-25 and built the same
-# day without a stop at the design gate. Design: docs/research/batch17_l048_design.md (authoritative; its §6 says what was changed in the build).
-# The level's idea: what he sees depends on how far away he is. FAR pieces are there until he comes within 48 pt; NEAR pieces only while he is within 96;
-# SLIDE pictures stand 96 pt from the truth until he is near. The water of the oasis shows every piece as he will find it. Three public rules, no clock.
+# Level 048 · Seeing Things. Batch 19, the rework of 2026-12-25 (docs/BATCH_17_20_REWORK_BUILD.md §2, §3): not a piece of the room is a lie, the game itself is:
+# a clear that is none, a reflection that is him, water that tells the truth, a door behind his back, an end that falls down. Our own design, no reference.
 # Helpers injected by build_batch01.py: ground, walls, ref_props, spikes_up, spikes_down, v, r, Path, Sn, saw.
 
 LEVEL = {
     "name": "Seeing Things",
     "reference": "our own design (no reference)",
-    "goal": "Everything here is real. As long as you keep your distance.",
-    "tags": ["reading", "precision_jump"],
+    "goal": "Do not believe the clear, the door, the picture or the end.",
+    "tags": ["reading"],
     "world": 3,
     "own_design": True,
 }
 
 KILL_Y = 760.0
-FAR, NEAR, SLIDE = 0, 1, 2            # Mirage.Kind
-TERRAIN, SLAB, TEETH = 0, 1, 2        # Mirage.Look
-WALLS = [r(0, 0, 48, 720), r(1248, 0, 48, 720)]
 
 
 def props(floor, **kw):
@@ -27,46 +22,8 @@ def trap(name, script, p):
     return ("trap", name, dict(p, script=script))
 
 
-def mirage(name, kind, rects, look=TERRAIN, **kw):
-    """Pieces of one kind (traps/mirage.gd): their true rects; a FAR piece goes within 48, a NEAR one is there within 96."""
-    return trap(name, "mirage", dict({"kind": kind, "pieces": list(rects), "look": look}, **kw))
-
-
-def slide(name, rect, offset, **kw):
-    """A SLIDE picture: solid at `rect`, drawn `offset` away while he is 288 or more from it, true from 96 on."""
-    return trap(name, "mirage", dict({"kind": SLIDE, "pieces": [rect], "offset": offset}, **kw))
-
-
-def mirage_door(name, kind, exit_name):
-    """A door that is a mirage: FAR goes when he comes within 48 of it, NEAR is there only within 96."""
-    return trap(name, "mirage", {"kind": kind, "pieces": [], "door": Path("../" + exit_name)})
-
-
-def teeth_rect(x, floor, n):
-    return r(x, floor - 15, 24 * n, 15)
-
-
-def real_teeth(name, x, floor, n):
-    """A 15 pt tooth row that is out from the start of every life (hidden_spikes, up_at_start)."""
-    return trap(name, "hidden_spikes", {"spikes_pos": v(x, floor - 15), "count": n, "tall": True, "visual_hazard": True, "up_time": -1.0, "up_at_start": True})
-
-
-def painted(name, rect):
-    """Drawn like the terrain beside it, holds nothing (hidden_platform fake)."""
-    return trap(name, "hidden_platform", {"platform_rect": rect, "reveal": 2, "fake": True, "carry": False})
-
-
-def unseen(name, rect):
-    """Solid, never drawn (hidden_platform reveal NEVER); the water shows it."""
-    return trap(name, "hidden_platform", {"platform_rect": rect, "reveal": 0, "carry": False})
-
-
-def pool(name, rect, **kw):
-    return trap(name, "mirage_pool", dict({"rect": rect}, **kw))
-
-
 def d(**kw):
-    return dict({"difficulty": 6, "naive_dies": True, "mechanic": "mirage"}, **kw)
+    return dict({"difficulty": 6, "naive_dies": True, "mechanic": "false_clear"}, **kw)
 
 
 def f(*lines):
@@ -171,63 +128,26 @@ STAGE4 = {
 }
 
 
-# ---- 048·5 The Far Shore (combine, spike, D7) ---------------------------------------------------------------------------------------------------------
-# The oasis again, every kind at once, two routes over the water, two doors. The water shows the truth of every piece.
-S5_STAIR = f("dir r|to 124|jump 2|grounded|jump 2|grounded")                                  # the two steps at the quay's end
-S5_LOWER = S5_STAIR + f("to 318|jump 2|grounded|to 464|jump 2|grounded|to 596|jump 2|grounded|to 724|jump 2|grounded|to 872|jump 2|grounded")   # off the stair onto 1; 2 (unseen), 4 (NEAR), 5 (true place), 6, 8 (over the painted 7), the quay
-S5_SHORE = f("to 1098|jump 2|grounded|to 1230|dir 0|clear")                                # along the quay, over the NEAR teeth; the FAR door goes, the NEAR door shows
-S5_SOLUTION = S5_LOWER + S5_SHORE
-S5_UP_L3 = S5_STAIR + f("jump 2|grounded|to 474|jump 2|grounded")                            # onto L1; the FAR slab goes at its edge: the long jump onto L3
-S5_UPPER = S5_UP_L3 + f("to 716|jump 2|grounded|dir r|wait 20|grounded") + S5_SHORE       # over the painted slab onto L5, through the FAR teeth, off its end onto the quay, over the shore teeth
+# ---- 048·5 The End (the letters come down into the room) --------------------------------------------------------------------------------------------
+S5_SOLUTION = f("dir r|to 425|dir 0|wait 60",                                              # THE END
+                "to 462|to 330|dir 0|wait 19|to 410|dir 0|wait 35",                          # the E, the T
+                "to 486|dir 0|wait 560",                                                       # the D, behind the step
+                "to 400|dir 0|wait 60|to 310|dir 0|wait 60|to 400|dir 0|wait 60",             # the N
+                "wait 70|to 320|dir 0|wait 40|dir r|clear 200")                                      # the H, the question mark
 
 STAGE5 = {
-    "spawn": v(96, 432), "kill_y": KILL_Y, "props": props(432),
-    "solids": WALLS + [r(48, 432, 192, 288), r(144, 384, 48, 48), r(192, 336, 48, 96), r(288, 312, 192, 12), r(576, 312, 144, 12), r(816, 312, 192, 12),
-                       r(312, 432, 48, 48), r(816, 432, 72, 48), r(984, 432, 72, 48), r(1056, 432, 192, 288)],
+    "spawn": v(120, 528), "kill_y": KILL_Y, "props": props(528),
+    "solids": SHELL + [r(48, 528, 1200, 192)],
     "nodes": [
-        mirage("L2", FAR, [r(528, 312, 48, 12)], look=SLAB),
-        painted("L4", r(720, 312, 96, 12)),
-        mirage("TeethL5", FAR, [teeth_rect(912, 312, 2)], look=TEETH),
-        unseen("S2", r(408, 432, 72, 48)),
-        mirage("S3", FAR, [r(504, 432, 48, 48)]),
-        mirage("S4", NEAR, [r(576, 432, 72, 48)]),
-        slide("S5", r(696, 432, 72, 48), v(96, 0)),
-        painted("S7", r(936, 432, 48, 48)),
-        mirage("TeethQ", NEAR, [teeth_rect(1128, 432, 2)], look=TEETH),
-        mirage_door("FarDoor", FAR, "D1"),
-        mirage_door("NearDoor", NEAR, "D2"),
-        pool("Pool", r(240, 480, 816, 240)),
-        ("exit", "D1", {"position": v(1200, 432)}),
-        ("exit", "D2", {"position": v(1232, 432)}),
+        ("exit", "Exit", {"position": v(432, 528)}),
+        trap("Letters", "the_end", {"door": Path("../Exit")}),
     ],
-    "def": d(difficulty=7, solution=S5_SOLUTION, naive_dies=False, par=16.0, deaths=(20, 40), goal="Read the water. Then jump.",
-             tags=["reading", "combination", "finale", "two_tier", "fake_exit"]),
-    "name": "The Far Shore",
-    "map": [
-        ("O1", "R48-5-1: every rule of the level in one room: FAR (a slab, a stone, teeth, a door), NEAR (a stone, teeth, a door), one SLIDE stone, painted and unseen pieces", ["L2", "S3", "TeethL5", "S4", "TeethQ", "S5", "L4", "S7", "S2"], "OWN"),
-        ("O2", "R48-3-1 again: the pool reflects FAR as absent, NEAR as present, SLIDE at its true place, the unseen stone, no painted piece", ["Pool"], "OWN"),
-        ("O3", "R48-5-2: the teeth on the quay, 72 pt in from its edge, show from the last stone and from the upper slab's end", ["TeethQ"], "OWN"),
-        ("O4", "R48-5-3: the door in plain view goes as he comes to it; the real one shows 32 pt further on", ["FarDoor", "NearDoor", "D1", "D2"], "OWN"),
-    ],
-    "wrong": [
-        ("up the stair and straight on", S5_STAIR + f("dir r|wait 120"), []),
-        ("from the sixth stone a hop onto the painted seventh", S5_LOWER[:-3] + f("to 840|jump 2|grounded|wait 60"), []),
-        ("on the slabs: hop the 48 at the FAR slab, and stop", S5_UP_L3[:-3] + f("to 440|jump 2|wait 32|dir 0|grounded|wait 60"), ["L2"], "falls"),
-        ("on the slabs: walk onto the painted one and stand", S5_UP_L3 + f("to 784|dir 0|wait 90"), []),
-        ("on the slabs: run on to the shore without looking", S5_UP_L3 + f("to 716|jump 2|grounded|dir r|wait 120"), ["TeethL5", "TeethQ"]),
-    ],
-    "views": {"frames": [110, 220]},
-    "why": "Every picture a runner reads from the quay is wrong in a different way (a stone goes, one stands elsewhere, one holds nothing, two are not there yet, one "
-           "is never shown) and the one true account is written upside down in the water. A runner can die seven times before he reads anything.",
-    "decisions": [
-        "One screen, as proposed (owner question 4); the water is a death (question 5)",
-        "The slabs hang at y 312, 120 over the stones (design: 384), reached by a two-step stair at the quay's end; the lower way walks off the stair onto the first stone",
-        "The two doors stand at 1200 and 1232 (design: 1140 and 1236; the right wall is at 1248, the quay's teeth at 1128–1176): the false one goes at middle x 1137, the real one shows at 1121",
-        "The stones that are both a landing and a take-off (the unseen second, the NEAR fourth, the SLIDE fifth, the sixth, the eighth) are 72 wide and the eighth meets the quay; the ninth stone of the design is left out (design: nine 48 pt stones): with 48 pt stones every landing fell on the next stone's far edge and the take-off window closed below 5 frames. The quay's teeth stand 72 pt in from its edge so that whoever comes off the upper slabs lands before them",
-        "A running jump from the first stone at the FAR third lands on the unseen second stone from eight of nine take-offs tried: the discovery the design accepted (its §4 risk 4); the"
-        " wrong route 'jump at the third stone' of the design is therefore not in the list, the water keeps every other lie",
-        "The upper route feeds the lower at the third slab's end (the stone below) and at the last slab's end (over the teeth onto the quay): both played in suite 60",
-    ],
+    "def": d(difficulty=5, tags=["reading", "finale", "chase"], mechanic="the_end", par=40.0, deaths=(12, 20), goal="Thank you for playing.",
+             solution=S5_SOLUTION),
+    "name": "The End",
+    "map": [("O1", "the first door ends the game; the letters of THE END come down into the room: a step, a stamp, a roller, a tooth, and the H with the door under its bar, which he has to let "
+                   "fall round him; then THE END? once more", ["Letters", "@exit"], "OWN")],
+    "wrong": [("hold right", f("dir r|clear 300"), ["Letters"])],
 }
 
 
