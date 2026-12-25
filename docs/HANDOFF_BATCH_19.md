@@ -1,72 +1,30 @@
-# Batch 19 handoff: Level 048 "Seeing Things" (draft, our own design, built in one go)
+# Batch 19 handoff: Level 048 "Seeing Things", the rework
 
-## State 2026-12-25 (read this first)
+## State 2026-12-25, 17:25 (read this first)
 
-- **048 "Seeing Things": 5 / 5 stages.** Our own design (the reference game ends at its Level 46): proposed in
-  [batch17_l048_design.md](research/batch17_l048_design.md), approved by the owner on 2026-12-25 with the other three Batch 17 levels
-  ([BATCH_17_DESIGN_GATE_REPORT.md](BATCH_17_DESIGN_GATE_REPORT.md)), built the same day without a further stop.
-- Design rule from the owner's remark on Level 44: nothing to learn by heart, at least two ways at an important place. Here every lie follows one of three public
-  rules (FAR 48, NEAR 96, SLIDE 288 → 96) and the water of the oasis shows the truth of every piece.
-- Checks: see the evidence section of [BATCH_19.md](BATCH_19.md) (suites 18, 19, 27 for the level; suite 60; the full regression at the end of this handoff).
-- **Not on the OPPO yet**, nobody has played it by hand. All numbers are bot play at fixed 60 fps.
-- Built in a worktree of `feat/world-02-batch-07`; merged by the coordinator with Batch 17, 18 and 20. Push and merge to `main` only on the owner's word.
+- The first version (pieces that are there or not by distance) was not accepted: "no surprise at all, too easy". This is the rework after
+  [BATCH_17_20_REWORK_BUILD.md](BATCH_17_20_REWORK_BUILD.md) §2 and §3. Spec `tools/levels/batch19/l048.py`, suites `test_60_batch19_s1` to `s5`.
+- **All five stages stand in the game** and can be cleared by a driver that watches. 048·1 is the trial stage the owner approved; 048·2 to 048·5 are new, **nobody has played them by
+  hand and they have not been on the phone**. The number of deaths in the spec is an aim, not a measurement.
 
-## What the level asks
-
-What he sees depends on how far away he is. Goal text: "Everything here is real. As long as you keep your distance."
-
-| Stage | Tier | What is there, and when | The two ways |
+| Stage | Trap | What happens | State |
 |---|---|---|---|
-| 048·1 Keep Your Distance | D5 | FAR pieces: a wall he walks into (it goes), a floor lie on his own side of a pit (goes 48 before the edge, harmless), the same lie across the next pit (goes as he leaves the floor) | over each pit: the long jump from the real edge, or two rungs up and along a slab (the second slab's far half is a lie too: jump down from its real edge) |
-| 048·2 Look Closer | D6 | NEAR pieces: teeth that show 96 ahead, stones over an impossible-looking gap seen from the edge, one FAR piece at the natural landing after three NEAR stones, NEAR teeth at the landing | the stones, or the slab from two rungs at the floor's start (its FAR part leaves a 48 hole) |
-| 048·3 Still Waters | D6 | the oasis: the pool reflects every solid as it really is; a painted slab, a painted shore lip, an unseen stone; the water kills 24 pt under | the stones (the water's account), or the slabs over the first half, down onto the third stone |
-| 048·4 Door to Door | D7 | the pit is drawn 96 pt left of where it is (SLIDE); the door in plain view goes within 48 and never kills; the real door is on the shelf, seen only within 96; a FAR tooth row beside a real one; NEAR teeth where the pit seemed to be | up the rungs and over the two tooth rows, or the trip to the false door and back |
-| 048·5 The Far Shore | D7 | every kind at once over the water: FAR slab, stone, teeth and door; NEAR stone, teeth and door; a SLIDE stone; painted and unseen pieces; the pool tells the truth of each | the stones (read the water) or the slabs (two joins down onto the stones) |
+| 048·1 Stage Clear! | `false_clear` | the first clear is a lie, the next stage falls apart, he comes out of the ceiling of the old one; then the dark with teeth in it | as approved |
+| 048·2 The One Below | `two_halves` | a bank and its picture in the water; he is the one in the water. Its teeth kill, the bank's do not. A gap in both halves does not kill, it changes the two over (the water goes up). Before the door they change over by themselves: he has to come there as the wrong one | green |
+| 048·3 Still Waters | `still_waters` | the pool shows which stone holds; a stone he has used is a lie from then on; the door leaps over him into the pool; the way back over the stones he has not used up or over the slabs; where the door stands there is no water | green |
+| 048·4 Pick a Door | `five_doors` | five doors, five dangers, the answer to one is wrong for the next: teeth, a door that falls over and jumps when he jumps, a shot, one that runs off with the floor, one that hunts him. Then the real one behind his back: gone when he turns to it, it comes when he stands with his back to it | green |
+| 048·5 The End | `the_end` | a door, THE END, then the letters come down: an E (a step), the T (a stamp), the D (rolls and leaps over the step), the N (three stabs, from the second on where he runs to), the second E, the H with the door under its bar: stand still and let it down round him. THE END? and the question mark falls on whoever stands still | green |
 
-O rules, solutions and wrong routes: [BATCH_19.md](BATCH_19.md).
+Checked: suites 18, 19 and 27 for Level 048 and suite 60 (s1 to s5), 0 fail; spec check clean. Not run: the full regression.
 
-## For the owner's hand play: the places to feel first
+## Open
 
-| Stage | What to judge | If it is wrong |
-|---|---|---|
-| 048·1 | whether the one-frame vanish of the far floor across pit 2 reads as "it was never there" and not as a glitch; the first lie (the wall) as the harmless lesson | `hysteresis`, the FAR `radius` (48) in `traps/mirage.gd`; a 0.1 s fade is the owner's question 2 |
-| 048·2 | whether a walker sees the stone over the gap in time (it shows 24 pt before the edge) and whether the teeth at the far landing (16 frames after it) are fair on touch | the NEAR `radius` (96) or the place of `T2` (1152) |
-| 048·3 | whether the reflection is read as the truth, and seen at all on the phone (half-strength teal in the water); the first gap: nobody sees the unseen stone, everybody lands on it from the stair | `alpha`, `tint`, `water` of `mirage_pool`; `U1` |
-| 048·4 | whether "the door goes when you come" is funny or mean, and whether the pit's sliding picture is seen as a lie (it slides over 192 pt of his walk) | `far` / `near` of the SLIDE; the owner's question 3 (a door that kills instead) |
-| 048·5 | 20–40 deaths meant as the spike: whether a runner dies seven times before he reads the water; the FAR stone's jump that the unseen stone catches (a discovery) | widths of the stones in the spec; `S2` |
-| all | the look: a FAR piece is the terrain itself until it goes; a NEAR piece appears joined to the terrain; the SLIDE picture is its own block while it slides (a seam against the floor is possible) | the owner's look check on the OPPO before play, as with the switches |
+1. Difficulty: 048·5 is declared D5 (the estimate reads D3 from one trap and no jump), the others D6. The owner's hand decides.
+2. The false next stage of 048·1 is now a copy of 048·2 (picture only; the water there has not been seen on the phone).
+3. Pictures: single moments of ·2 to ·5 were painted without a renderer and looked right (no hills, no dark screen, no HUD in them). Still to be seen on the phone: the water half and the mirrored Nib of ·2, the picture in the water of ·3, the doors
+   of ·4, the size of the letters and the white THE END on the dark screen of ·5 (is it over the HUD?).
+4. `docs/BATCH_19.md` still has the generated sections of the old version: `python3 tools/levels/batch_report.py 48 --doc docs/BATCH_19.md`.
+5. Traps `mirage`, `mirage_pool` are used by no level any more; their entries in the trap list and suite 27 go with them (the coordinator).
+6. A new trap was not needed in the bot or the validator: nothing shared changed besides four entries in `core/traps/trap_catalog.gd`.
+7. The owner's hand play, the OPPO bot run, the Pencil cards, the full regression after the merge.
 
-## Choices made without asking
-
-- The proposal's own answers to its five questions (the owner approved the proposal without answering them).
-- 048·1 is D5 (the proposal said D6): one trap kind and three jumps; the estimator and the 6-frame floor agree.
-- Slabs hang at y 432 (one-screen rooms) or 312 (the oasis, 120 over the stones) and are reached by two one-way rungs or a two-step stair, not by solid steps and
-  slabs 48 over the floor: a slab 48 over a floor is exactly where a jumping Nib's head goes, and a solid step closes the floor.
-- The stones of the oasis that are both a landing and a take-off are 72 pt wide; the design's ninth stone of 048·5 is left out and the eighth meets the quay.
-  With 48 pt stones every landing fell on the next stone's far edge and the bot's take-off window closed below 5 frames.
-- 048·4 has one ladder of rungs (at the shelf's left end); the design's second ladder at the right end would have put a rung over the hop at the teeth.
-- The rooms keep the wall columns 0–48 and 1248–1296 of every World 03 room; doors moved inward where the design put them in the wall.
-- The pool draws itself once per life (nothing in a stage changes what it reflects); its water is `#6FCBE4`, the reflection `#1E6F8A` at 50 %.
-
-## Engine added (all off by default, [catalogue](TRAP_CATALOG.md))
-
-- New traps `mirage` (FAR / NEAR / SLIDE, looks TERRAIN / SLAB / TEETH, `door`), `mirage_pool`.
-- `ExitDoor.set_mirage_hidden(on)`: a door that is not there (not drawn, takes nobody) while a mirage says so.
-- Bot commands `shown NAME`, `gone NAME` (also in `build_batch01.py`). Suite 60 (s1 to s5): the three kinds on a fixture (radii, hysteresis, one frame, no piece
-  ever solid inside Nib, the door, the reset), and on every stage the second way, the joins, and that the door is reached from every standing place.
-- Nothing in `player/player.gd`, `core/stage/stage.gd` or the validator changed: the pieces give the static estimate their true rects (`solid_rects`) and
-  `dynamic_reach()`.
-
-## Still to do
-
-1. The coordinator: merge, the full regression, the OPPO bot run (the look of the three kinds and of the pool on the phone), the Pencil cards.
-2. The owner's hand play (table above).
-3. Merge to `main` on the owner's word.
-
-Cards: `design/review/batch10/l048` (pictures, the folder number comes from the level number); the Pencil cards of Batch 17 go to a new board of
-`design/level-devil-030-060.pen` with the other three levels (the coordinator).
-
-## Regression (2026-12-25, on the final files, in the worktree of Level 048 alone)
-
-`python3 -I tools/qa_scope.py batch`: **982 pass, 0 fail, 1 skip** (`13_soak`), 0 timeout, 0 not run; the spec check is clean for 47 levels. Suite 60: 31 pass, 0 fail.
-The merge with Level 046, 047 and 049 needs its own full regression.

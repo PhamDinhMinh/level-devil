@@ -6,6 +6,8 @@ extends TrapBase
 ## into the teeth that come up in it. The room has to be `room_width` 2592: the second screen is the stage that is not there.
 ##   door         the stage's ExitDoor; shut until he has been fooled once (a death keeps that, Restart forgets it)
 ##   next_solids  the terrain of the false stage (stage coords, second screen); next_spawn = where he stands in it; next_door = the door painted there
+##   next_surface > 0: the false stage is a copy of the start of 048·2 (TwoHalves): water below that height, `next_lower` and `next_lower_teeth` mirrored in it, the
+##                door too, and the other Nib. All of it is only drawn. next_rows = tooth rows on the upper ground
 ##   breaks_at    past this x it comes apart, from behind him forwards
 ##   lands_at     where he falls out of the ceiling
 ##   dark_x       past this x the screen goes dark for the second time; teeth (`HiddenSpikes`) hang on this trap's `went_dark` signal
@@ -24,6 +26,10 @@ const IN := 0.2
 @export var next_spawn := Vector2(1416, 528)
 @export var next_door := Vector2(2472, 432)
 @export var next_teeth := Rect2()        ## a row of teeth painted there: left end, base, width
+@export var next_surface := 0.0
+@export var next_lower: Array[Rect2] = []
+@export var next_rows: Array[Rect2] = []
+@export var next_lower_teeth: Array[Rect2] = []
 @export var breaks_at := 1600.0
 @export var lands_at := Vector2(624, 100)
 @export var dark_x := 900.0
@@ -35,6 +41,8 @@ var f := 0
 var _terrain: RectTerrain
 var _next_door: Sprite2D
 var _teeth: Node2D
+var _halves: Node2D
+var _other: AnimatedSprite2D
 var _bits: Node2D
 var _pieces: Array[Dictionary] = []
 var _layer: CanvasLayer
@@ -80,13 +88,62 @@ func _make_next() -> void:
 	add_child(_next_door)
 	_teeth = Node2D.new()
 	add_child(_teeth)
-	for i in int(next_teeth.size.x / 24.0):
+	for row: Rect2 in [next_teeth] + next_rows:
+		_add_row(_teeth, row)
+	if next_surface > 0.0:
+		_make_halves()
+
+
+func _add_row(to: Node2D, row: Rect2) -> void:
+	for i in int(row.size.x / 24.0):
 		var s := Sprite2D.new()
 		s.texture = Spikes.TEX_TALL
 		s.centered = false
 		s.scale = Vector2(3, 3)
-		s.position = next_teeth.position + Vector2(i * 24.0, -15.0)
-		_teeth.add_child(s)
+		s.position = row.position + Vector2(i * 24.0, -15.0)
+		to.add_child(s)
+
+
+func _mirror() -> Transform2D:
+	return Transform2D(Vector2(1, 0), Vector2(0, -1), Vector2(0, 2.0 * next_surface))
+
+
+## The lower half of 048·2, as a picture.
+func _make_halves() -> void:
+	_halves = Node2D.new()
+	add_child(_halves)
+	var water := Node2D.new()
+	water.z_index = -2
+	water.draw.connect(func() -> void:
+		water.draw_rect(Rect2(SECOND_SCREEN.position.x - 8.0, next_surface, 2496, 1200), TwoHalves.WATER))
+	_halves.add_child(water)
+	var low := Node2D.new()
+	low.transform = _mirror()
+	_halves.add_child(low)
+	var ground := RectTerrain.new()
+	ground.solids = next_lower
+	ground.world_size = Vector2(2592, 720)
+	ground.side_walls = false
+	low.add_child(ground)
+	(ground.get_node("Body") as StaticBody2D).collision_layer = 0
+	for row in next_lower_teeth:
+		_add_row(low, row)
+	_next_door.reparent(low, false)
+	_other = AnimatedSprite2D.new()
+	_other.z_index = 2
+	add_child(_other)
+
+
+func _show_other(p: Player) -> void:
+	_other.visible = act == Act.AWAY and p.sprite.visible and p.visible
+	if _other.visible:
+		_other.sprite_frames = p.sprite.sprite_frames
+		_other.animation = p.sprite.animation
+		_other.frame = p.sprite.frame
+		_other.flip_h = p.sprite.flip_h
+		_other.centered = p.sprite.centered
+		_other.offset = p.sprite.offset
+		_other.transform = _mirror() * (p.transform * p.sprite.transform)
 
 
 func _door() -> ExitDoor:
@@ -144,6 +201,8 @@ func _whole(on: bool) -> void:
 	_terrain.visible = on
 	_next_door.visible = on
 	_teeth.visible = on
+	if _halves:
+		_halves.visible = on
 	for cs in _terrain.get_node("Body").get_children():
 		cs.set_deferred("disabled", not on)
 
@@ -153,6 +212,8 @@ func _physics_process(delta: float) -> void:
 	if p == null:
 		return
 	f += 1
+	if _other:
+		_show_other(p)
 	match act:
 		Act.FIRST:
 			var d := _door()
@@ -231,7 +292,10 @@ func _break(p: Player) -> void:
 		st.shake(5.0, 0.6)
 	_whole(false)
 	_pieces.clear()
-	for r in next_solids:
+	var all := next_solids.duplicate()
+	for q in next_lower:
+		all.append(Rect2(q.position.x, 2.0 * next_surface - q.end.y, q.size.x, q.size.y))
+	for r: Rect2 in all:
 		var y := r.position.y
 		while y < r.end.y - 1.0:
 			var x := r.position.x

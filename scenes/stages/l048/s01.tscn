@@ -1,69 +1,69 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
-[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="3"]
-[ext_resource type="Script" path="res://traps/mirage.gd" id="4"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="5"]
+[ext_resource type="Script" path="res://traps/false_clear.gd" id="6"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="7"]
 
 [node name="Stage01" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l048_s01"
-spawn_point = Vector2(96, 576)
+spawn_point = Vector2(120, 528)
 kill_y = 760
 view_rect = Rect2(8, 0, 1280, 720)
 baseline_physics = true
 art_style = &"sunset_mint"
-main_floor_y = 576
+main_floor_y = 528
+room_width = 2592
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 624, 144), Rect2(336, 528, 48, 48), Rect2(636, 432, 132, 12), Rect2(768, 576, 264, 144), Rect2(924, 432, 84, 12), Rect2(1128, 576, 120, 144)])
-
-[node name="Rung1" type="StaticBody2D" parent="."]
-script = ExtResource("3")
-rect = Rect2(480, 528, 48, 12)
-
-[node name="Rung2" type="StaticBody2D" parent="."]
-script = ExtResource("3")
-rect = Rect2(540, 480, 48, 12)
-
-[node name="Rung3" type="StaticBody2D" parent="."]
-script = ExtResource("3")
-rect = Rect2(768, 528, 48, 12)
-
-[node name="Rung4" type="StaticBody2D" parent="."]
-script = ExtResource("3")
-rect = Rect2(828, 480, 48, 12)
-
-[node name="W1" type="Node2D" parent="."]
-script = ExtResource("4")
-kind = 0
-pieces = Array[Rect2]([Rect2(432, 480, 48, 96)])
-look = 0
-trap_id = &"l048_s01_w1"
-
-[node name="F1" type="Node2D" parent="."]
-script = ExtResource("4")
-kind = 0
-pieces = Array[Rect2]([Rect2(672, 576, 48, 144)])
-look = 0
-trap_id = &"l048_s01_f1"
-
-[node name="U2" type="Node2D" parent="."]
-script = ExtResource("4")
-kind = 0
-pieces = Array[Rect2]([Rect2(1008, 432, 120, 12)])
-look = 1
-trap_id = &"l048_s01_u2"
-
-[node name="F2" type="Node2D" parent="."]
-script = ExtResource("4")
-kind = 0
-pieces = Array[Rect2]([Rect2(1080, 576, 48, 144)])
-look = 0
-trap_id = &"l048_s01_f2"
+solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 672), Rect2(1248, 48, 48, 672), Rect2(48, 528, 288, 192), Rect2(336, 624, 96, 96), Rect2(432, 528, 168, 192), Rect2(696, 528, 552, 192)])
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(1200, 576)
+position = Vector2(1176, 528)
+script = ExtResource("3")
+
+[node name="PitTeeth" type="Node2D" parent="."]
+position = Vector2(336, 609)
+script = ExtResource("4")
+count = 4
+tall = true
+visual_hazard = true
+
+[node name="Tile" type="Node2D" parent="."]
 script = ExtResource("5")
+segment_rect = Rect2(600, 528, 96, 192)
+trigger_rect = Rect2(570, 432, 24, 96)
+shake_time = 0
+trap_id = &"l048_s01_tile"
+
+[node name="Clear" type="Node2D" parent="."]
+script = ExtResource("6")
+door = NodePath("../Exit")
+next_solids = Array[Rect2]([Rect2(1296, 0, 1296, 48), Rect2(1296, 48, 48, 672), Rect2(2544, 48, 48, 672), Rect2(1344, 672, 1200, 48), Rect2(1344, 312, 384, 48), Rect2(1944, 312, 240, 48), Rect2(2268, 312, 276, 48)])
+next_spawn = Vector2(1392, 312)
+next_door = Vector2(2496, 312)
+next_surface = 360
+next_lower = Array[Rect2]([Rect2(1344, 312, 288, 48), Rect2(1716, 312, 60, 48), Rect2(1944, 312, 240, 48), Rect2(2268, 312, 276, 48)])
+next_rows = Array[Rect2]([Rect2(1608, 312, 72, 15), Rect2(2052, 312, 48, 15), Rect2(2412, 312, 48, 15)])
+next_lower_teeth = Array[Rect2]([Rect2(1488, 312, 48, 15), Rect2(2076, 312, 48, 15)])
+breaks_at = 1554
+lands_at = Vector2(800, 100)
+dark_x = 930
+trap_id = &"l048_s01_clear"
+
+[node name="DarkTeeth" type="Node2D" parent="."]
+script = ExtResource("7")
+spikes_pos = Vector2(1056, 513)
+count = 2
+tall = true
+up_time = -1
+visual_hazard = true
+fire_with = NodePath("../Clear")
+fire_signal = &"went_dark"
+chain_delay = 0.3
+trap_id = &"l048_s01_darkteeth"
