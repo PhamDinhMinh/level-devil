@@ -114,7 +114,7 @@ Solution: `dir r · to 290 · jump 2 · grounded · to 658 · jump 2 · grounded
 | stop in fright when F1 goes and jump from a stand | F1 |
 | hop the 48 of pit 2 from where it is drawn | F2 |
 | run along the second slab without looking | U2 |
-| jump from the step on top of the wall | W1 |
+| jump from the step on top of the wall (falls back) | W1 |
 
 #### 048·2 · Look Closer
 
@@ -158,7 +158,7 @@ Solution: `dir r · to 124 · jump 2 · grounded · jump 2 · grounded · to 318
 |---|---|
 | up the stair and straight on | – |
 | from the sixth stone a hop onto the painted seventh | – |
-| on the slabs: hop the 48 at the FAR slab, and stop | L2 |
+| on the slabs: hop the 48 at the FAR slab, and stop (falls back) | L2 |
 | on the slabs: walk onto the painted one and stand | – |
 | on the slabs: run on to the shore without looking | TeethL5, TeethQ |
 <!-- generated:end routes -->
@@ -166,7 +166,7 @@ Solution: `dir r · to 124 · jump 2 · grounded · jump 2 · grounded · to 318
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-25T14:42:12 · Godot 4.7.2-stable (official) · 983 tests · 34821 checks · 0 failed · 1 skipped · 508.2 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-25T15:18:45 · Godot 4.7.2-stable (official) · 1068 tests · 36250 checks · 0 failed · 1 skipped · 337.4 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 

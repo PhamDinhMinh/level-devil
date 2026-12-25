@@ -210,6 +210,9 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 				solid_rects.append(r)
 		elif n is Sprite2D and (n as Sprite2D).texture:
 			var sp := n as Sprite2D
+			var bed := sp.get_parent().get_parent() as SandBed      # Batch 17: teeth in a bed are behind the sand until its surface is below their tips
+			if bed and sp.get_parent().name == &"Teeth" and bed.level <= sp.position.y:
+				continue
 			if sp.modulate.a < 0.05 or sp.self_modulate.a < 0.05:
 				continue
 			var path := sp.texture.resource_path.get_file()

@@ -159,7 +159,7 @@ Solution: `dir r · to 615 · hop · to 900 · dir 0 · tick 6 · dir r · to 11
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-25T14:20:31 · Godot 4.7.2-stable (official) · 981 tests · 34864 checks · 0 failed · 1 skipped · 977.0 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-25T15:18:45 · Godot 4.7.2-stable (official) · 1068 tests · 36250 checks · 0 failed · 1 skipped · 337.4 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 

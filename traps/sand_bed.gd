@@ -5,6 +5,8 @@ extends TrapBase
 ## a bottom, teeth, a hole, a door, a post) is never shown until the sand is gone. One look for every piece: a flat ochre fill with sparse
 ## darker grains, flush with the stone beside it, no edge line.
 ##   rect          the sand at rest: its top is the surface, its bottom the end of the sand (a stone bottom or the room's bottom)
+##   look_to       y the sand is painted down to (−1 = the rect's bottom): a bed with a bottom or teeth is painted down over the stone
+##                 under it, so nothing shows where it ends (R46-0-1), until it has drained empty. Picture only
 ##   cap           depth (pt under the surface) of a stone bottom under the sand: he stops there, alive, stuck (−1 = none)
 ##   teeth_at      depth of the tips of a row of teeth standing in the sand (−1 = none): his feet reaching them = death. Drawn under the sand,
 ##                 bare once the surface is below them
@@ -40,6 +42,7 @@ const GRAIN := Color("#B07D2A")
 const EDGE_REACH := 14.0            ## pt beside his feet point where a flush edge counts as a way out
 
 @export var rect := Rect2(240, 480, 192, 240)
+@export var look_to := -1.0
 @export var cap := -1.0
 @export var teeth_at := -1.0
 @export var through := false
@@ -423,7 +426,8 @@ func _draw() -> void:
 
 ## The sand as it is now, on `ci` (this node, or a DrawRecorder for the cards and the visual tests).
 func paint(ci: Object) -> void:
-	var body := Rect2(rect.position.x, level, rect.size.x, rect.end.y - level)
+	var end := maxf(rect.end.y, look_to) if rect.end.y - level > 0.5 else rect.end.y
+	var body := Rect2(rect.position.x, level, rect.size.x, end - level)
 	if body.size.y > 0.5:
 		ci.draw_rect(body, SAND)
 		for g in _grains(body):

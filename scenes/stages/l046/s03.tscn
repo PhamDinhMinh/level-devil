@@ -49,6 +49,7 @@ trap_id = &"l046_s03_spout"
 script = ExtResource("7")
 rect = Rect2(240, 480, 816, 144)
 teeth_at = 129
+look_to = 636
 flow = 60
 flow_center = 648
 level_rate = 24

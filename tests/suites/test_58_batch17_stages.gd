@@ -339,3 +339,33 @@ func test_a_landing_in_the_stream_must_be_left_at_once() -> void:
 	var t := await until(func() -> bool: return s.deaths > 0, 60)
 	check(t >= 0 and t <= 25, "standing in the stream: buried in about a third of a second", t)
 	eq(cause[0], &"buried", "cause buried")
+
+
+## 046·3: the floor line under the basin has a break where the post stands; the sand covers it until the basin is empty.
+func test_the_basin_does_not_show_where_the_post_is() -> void:
+	var s: Stage = await add_stage(WorldRegistry.level_def(46).stages[2].scene)
+	var b := s.get_node("Basin") as SandBed
+	var fill := func() -> Rect2:
+		var rec := DrawRecorder.new()
+		b.paint(rec)
+		return rec.ops[0][0] if not rec.ops.is_empty() else Rect2()
+	eq((fill.call() as Rect2).end.y, 636.0, "painted 12 pt over the floor line at 624")
+	b.level = b.rect.end.y
+	eq(fill.call(), Rect2(), "empty: nothing is painted, the floor is bare")
+
+
+## R46-0-1: the three beds of 046·1 look the same at rest, whatever holds them up: each is one ochre fill from the surface to the edge of the room.
+func test_the_three_beds_of_stage_one_look_equally_deep() -> void:
+	var s: Stage = await add_stage(WorldRegistry.level_def(46).stages[0].scene)
+	for n: String in ["BedA", "BedB", "BedC"]:
+		var b := s.get_node(n) as SandBed
+		var rec := DrawRecorder.new()
+		b.paint(rec)
+		var fill := Rect2()
+		for op: Array in rec.ops:
+			if (op[0] as Rect2).get_area() > fill.get_area():
+				fill = op[0]
+		eq(fill, Rect2(b.rect.position.x, 480.0, b.rect.size.x, 240.0), "%s is painted from 480 down to 720" % n)
+		check(b.z_index >= (s.get_node("Terrain") as Node2D).z_index and b.get_index() > s.get_node("Terrain").get_index(), "%s is drawn over the stone under it" % n)
+		if b._teeth:
+			check(b._teeth.z_index < b.z_index, "%s: its teeth are behind the sand" % n)

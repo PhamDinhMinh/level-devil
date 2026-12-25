@@ -154,14 +154,14 @@ Solution: `dir r · to 492 · grounded · dir 0 · wait 2 · jump 8 · dir r · 
 | lets go of the buttons over the dip | – |
 | runs on and jumps the pit as the first front arrives | Front1 |
 | over the dip and the pit before the dust, then stands blind and holds nothing | Front1 |
-| rides the column into the second front without holding | Front2 |
+| rides the column into the second front without holding (falls back) | Front2 |
 | leaves the column too low, onto the teeth | – |
 <!-- generated:end routes -->
 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-25T14:20:47 · Godot 4.7.2-stable (official) · 978 tests · 34706 checks · 0 failed · 1 skipped · 982.6 s · scope batch
+Test run: `tests/output/scope_batch.json` · 2026-12-25T15:18:45 · Godot 4.7.2-stable (official) · 1068 tests · 36250 checks · 0 failed · 1 skipped · 337.4 s · scope batch
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 

@@ -89,3 +89,11 @@ Rules, solutions, wrong routes and the evidence: [BATCH_17.md](BATCH_17.md).
 1. The coordinator: merge, full regression on the main branch, bot run on the OPPO (QA app), Pencil cards into a new frame of
    `design/level-devil-030-060.pen` from `design/specs/l046.pencil.js`.
 2. The owner's hand play (table above), and his word on the sand look.
+
+## After the merge (2026-12-25, the coordinator)
+
+- Level 046 to 049 and 050 were merged together; the full regression over 50 levels was green (1065 pass, 0 fail, 1 skip) before the fix below.
+- **Fixed, picture only:** in 046·1 the first bed was painted 30 deep, the last 45 and the middle one 240, so the eye could tell which had a bottom. That broke
+  R46-0-1. All three are now painted down to the edge of the room (`look_to` of `sand_bed`). In 046·3 the floor line under the basin showed a break where the post stands; the sand now covers it.
+  The cards drew the teeth over the sand; the game never did.
+- **For the hand play:** in 046·5 the second hole can be seen from the lower chamber from the first frame. That follows from the approved geometry and was left as it is.

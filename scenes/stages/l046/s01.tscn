@@ -48,6 +48,7 @@ visual_hazard = true
 script = ExtResource("6")
 rect = Rect2(240, 480, 192, 30)
 cap = 30
+look_to = 720
 trap_id = &"l046_s01_beda"
 
 [node name="Shelf" type="Node2D" parent="."]
@@ -67,5 +68,6 @@ trap_id = &"l046_s01_bedb"
 script = ExtResource("6")
 rect = Rect2(1152, 480, 144, 45)
 teeth_at = 30
+look_to = 720
 grain_seed = 7
 trap_id = &"l046_s01_bedc"
