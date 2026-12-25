@@ -199,6 +199,8 @@ const TRAPS := {
 		"tags": ["pit", "relocate", "reactive"]},
 	&"worm_pair": {"script": "res://traps/worm_pair.gd", "library": 0, "min_tier": 3,
 		"tags": ["chase", "exit", "fake", "reactive"]},
+	&"worm_swallow": {"script": "res://traps/worm_swallow.gd", "library": 0, "min_tier": 3,
+		"tags": ["exit", "fake", "relocate", "chase", "reactive"]},
 	&"falling_sun": {"script": "res://traps/falling_sun.gd", "library": 0, "min_tier": 3,
 		"tags": ["falling", "chase", "reactive"]},
 	&"false_clear": {"script": "res://traps/false_clear.gd", "library": 0, "min_tier": 3,

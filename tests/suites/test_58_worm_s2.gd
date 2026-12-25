@@ -54,7 +54,6 @@ func test_a_rider_who_watches_clears_it() -> void:
 			WormFerry.Phase.keys()[w.phase], w.wx, w.way, w.turned, w.thrown, w.bucked, w.tail_awake])
 		check(w.tail_awake, "the bank has swum off with him")
 		eq(w.thrown > 0, fast, "thrown over its head only when ridden fast")
-		print("ROUTE ", hands())
 		metric("s2_%s_s" % ("fast" if fast else "slow"), snappedf(n / 60.0, 0.01))
 		s.queue_free()
 		await frames(2)

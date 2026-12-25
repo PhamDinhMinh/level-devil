@@ -122,60 +122,21 @@ STAGE3 = {
 }
 
 
-# ---- 046·4 Lie Low (invert, D7) ------------------------------------------------------------------------------------------------------------
-# Sinking is the shelter: a sand layer is the floor of a low corridor with teeth above it, a broom of saws sweeps the corridor by the clock,
-# faster than he is; the only cover is to go through the floor over one of three safe landings of the lower room, which is in plain sight.
-S4_L = 432.0
-S4_LOW = 672.0
-S4_A = f("dir r|to 500|dir 0|through|grounded|dir r|to 566|dir r|hop 20|hop 20|dir 0|grounded|dir r|to 880|dir r|jump 8|grounded|to 1180|clear 200")   # stop over A, the lower way
-S4_B = f("dir r|to 150|dir 0|wait 240|dir r|to 700|dir 0|through|grounded|dir r|to 760|dir r|hop 20|dir 0|grounded|dir r|to 880|dir r|jump 8|grounded|to 1180|clear 200")   # let the broom pass, sink over the river
-
-
-def s4_saw(name, x):
-    return saw(name, v(x, 408), 12, patrol_a=v(x - 792, 408), patrol_b=v(x, 408), patrol_dir=-1, patrol_speed=200.0, start_on_control=True)
-
-
+# ---- 046·4 Swallowed ------------------------------------------------------------------------------------------------------------------------
+# Two screens: the bed of sand, and (x 1296 on) its belly.
 STAGE4 = {
-    "spawn": v(120, S4_L), "kill_y": KILL_Y, "props": props(S4_LOW),
-    "solids": [r(0, 0, 1296, 48), r(0, 48, 48, 672), r(1248, 48, 48, 672),
-               r(48, 48, 144, 252), r(48, S4_L, 144, 288), r(192, 48, 912, 324), r(1104, S4_L, 144, 24),
-               r(384, S4_L, 48, 24), r(720, S4_L, 48, 24),               # the two islands
-               r(192, S4_LOW, 384, 48), r(816, S4_LOW, 432, 48)],       # the lower floor: teeth 192–480 and 912–960 stand on it, the river is 576–816
+    "spawn": v(96, F), "kill_y": KILL_Y, "props": props(F, room_width=2592.0),
+    "solids": SHELL + [r(48, F, 144, 192)],
     "nodes": [
-        ("exit", "Exit", {"position": v(1200, S4_LOW)}),
-        spikes_down("CeilingTeeth", 192, 372, 38),
-        spikes_up("TeethL", 192, S4_LOW, 12),
-        spikes_up("TeethR", 912, S4_LOW, 2),
-        s4_saw("Broom1", 1056), s4_saw("Broom2", 1080), s4_saw("Broom3", 1104),
-        sand("Layer", r(192, S4_L, 912, 24), through=True, grain_seed=41),
-        sand("LowerR", r(576, S4_LOW, 240, 48), flow=120.0, grain_seed=43),
+        ("exit", "Exit", {"position": v(1416, 576)}),
+        trap("Worm", "worm_swallow", {"sand": r(192, F, 1056, 192), "perches": [r(624, 480, 96, 48), r(720, 432, 96, 96)], "gapes": [570.0, 870.0], "bait_x": 480.0, "door": Path("../Exit"),
+                                      "meals": [r(1680, 240, 48, 48), r(1968, 240, 48, 48), r(2016, 528, 48, 48), r(1728, 528, 48, 48)]}),
     ],
-    "def": d(difficulty=7, solution=S4_A, par=12.0, deaths=(12, 25), goal="Down is the only way to hide.",
-             tags=["reading", "timing", "inversion", "low_ceiling", "saw", "stop_and_look"]),
-    "name": "Lie Low",
-    "map": [
-        ("O1", "R46-4-1: a sand layer as the floor of a low corridor, teeth above: no hop; walked, it holds; a stand lets him through in 0.67 s", ["Layer", "CeilingTeeth"], "OWN"),
-        ("O2", "R46-4-3: the broom, by the clock from control, 200 pt/s from the far end: it kills whoever is not through the floor; a walker in sand slows down and is caught", ["Broom1", "Broom2", "Broom3"], "OWN"),
-        ("O3", "R46-4-2: two stone islands in the layer reset his depth and give no cover", ["@terrain"], "OWN"),
-        ("O4", "R46-4-4: the lower room is in plain sight: three places where falling is safe (a stone, a river that carries him on, the stone by the door), the rest teeth", ["@terrain"], "OWN"),
-        ("O5", "R46-4-5: the lower way: two hops in the river with its flow, a stone, a running jump over 48 of teeth, the door", ["LowerR", "@exit"], "OWN"),
-    ],
-    "wrong": [
-        ("hold right", f("dir r|wait 600"), ["Layer"]),
-        ("hop in the corridor", f("dir r|to 300|hop 3|wait 120"), ["Layer"]),
-        ("stop over the teeth to think", f("dir r|to 300|dir 0|wait 200"), ["Layer"]),
-        ("stop on an island when the broom comes", f("dir r|to 408|dir 0|wait 300"), ["Layer"]),
-        ("walk on with the broom behind", f("dir r|to 150|dir 0|wait 240|dir r|wait 500"), ["Layer"]),
-        ("jump short of the lower teeth", S4_A[:11] + f("dir r|to 840|dir r|jump 8|grounded|wait 60"), ["Layer", "LowerR"]),
-    ],
-    "why": "Three stages of 'never stand still', and now standing still is the move; and it must be done over one of three places while a clock runs that he can see but not stop.",
-    "decisions": [
-        "The broom runs at 200 pt/s from 1080 the moment he has control (the proposal's 300 and 0.5 s head start left no walker time to sink over the first stone after the island reset him)",
-        "The islands stand at 384–432 and 720–768 (the proposal: 480–528 and 816–864): the first before the stretch over the first stone, so that a stop at 500 has sand under it that has not been reset the moment before; the second so that no stretch between resets is longer than the 366 pt a walker holds before the layer lets him through",
-        "The end ledge (1104–1248) is stone 24 thick: whoever walks the whole layer stands over the door with no way down but back onto the layer",
-        "Two ways at the broom, both played: sink over the first stone before it comes (the solution), or wait on the start block until it has turned (4.3 s), walk behind it and sink over the river; the stone by the door is the third safe landing, but the broom comes back from 1080 before a walker behind it gets there, so in practice it is for nobody",
-        "The lower teeth are static rows (honest), the river below flows toward the stone before them; the row before the door is 48 wide (the proposal's 96 cannot be jumped: a running jump carries 105 and the whole body must clear the row), a window of about 9 frames",
-    ],
+    "def": w(solution=f("dir r|to 353|dir l|wait 3|dir 0|wait 56|dir r|to 590|jump 23|grounded|dir r|to 676|dir 0|wait 20|dir l|to 658|jump 23|dir 0|wait 45|dir r|to 1650|jump 23|grounded|to 1935|jump 23|grounded|to 2350|dir 0|grounded|dir l|to 2090|jump 23|grounded|to 1800|jump 23|clear 400"), mechanic="worm_swallow", tags=["bait", "keep_moving", "reactive"], par=24.0, deaths=(6, 12), goal="It has your door."),
+    "name": "Swallowed",
+    "map": [("O1", "it eats the door; while he stands on a stone it waits beside him with its mouth open to the sky: from the side it kills, from above it is the way", ["Worm"], "OWN"),
+            ("O2", "its belly: every landing makes it gulp and the wall behind him comes nearer; the door is swallowed deeper just before he has it", ["Worm", "@exit"], "OWN")],
+    "wrong": [("hold right", f("dir r|clear 300"), ["Worm"])],
 }
 
 

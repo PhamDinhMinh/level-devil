@@ -54,7 +54,6 @@ func test_both_ways_to_the_door() -> void:
 		var n := await drive(s, _climber(s, bump), 60 * 40)
 		check(cleared, "%s: cleared (died of %s after %d f at %s; rams %d bumps %d, a %s %.0f, b %s %.0f)" % ["bump" if bump else "race", causes, n, s.player.global_position, w.rams, w.bumps,
 			WormPair.Phase.keys()[w.a.phase], w.a.x, WormPair.Phase.keys()[w.b.phase], w.b.x])
-		print("ROUTE ", hands())
 		metric("s3_%s_s" % ("bump" if bump else "race"), snappedf(n / 60.0, 0.01))
 		s.queue_free()
 		await frames(2)

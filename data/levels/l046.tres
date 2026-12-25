@@ -57,14 +57,14 @@ id = &"l046_s04"
 index = 4
 name_key = "stage.l046.s04"
 scene = "res://scenes/stages/l046/s04.tscn"
-spawn = Vector2(120, 432)
-difficulty = 7
-teaching_goal = "Down is the only way to hide."
-mechanic = &"sand_bed"
-tags = PackedStringArray("reading", "timing", "inversion", "low_ceiling", "saw", "stop_and_look")
-par_time_s = 12
-expected_deaths = Vector2i(12, 25)
-solution = PackedStringArray("dir r", "to 500", "dir 0", "through", "grounded", "dir r", "to 566", "dir r", "hop 20", "hop 20", "dir 0", "grounded", "dir r", "to 880", "dir r", "jump 8", "grounded", "to 1180", "clear 200")
+spawn = Vector2(96, 528)
+difficulty = 4
+teaching_goal = "It has your door."
+mechanic = &"worm_swallow"
+tags = PackedStringArray("bait", "keep_moving", "reactive")
+par_time_s = 24
+expected_deaths = Vector2i(6, 12)
+solution = PackedStringArray("dir r", "to 353", "dir l", "wait 3", "dir 0", "wait 56", "dir r", "to 590", "jump 23", "grounded", "dir r", "to 676", "dir 0", "wait 20", "dir l", "to 658", "jump 23", "dir 0", "wait 45", "dir r", "to 1650", "jump 23", "grounded", "to 1935", "jump 23", "grounded", "to 2350", "dir 0", "grounded", "dir l", "to 2090", "jump 23", "grounded", "to 1800", "jump 23", "clear 400")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_5"]

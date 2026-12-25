@@ -185,24 +185,41 @@
    "id": "l046_s04",
    "solution": [
     "dir r",
-    "to 500",
+    "to 353",
+    "dir l",
+    "wait 3",
     "dir 0",
-    "through",
+    "wait 56",
+    "dir r",
+    "to 590",
+    "jump 23",
     "grounded",
     "dir r",
-    "to 566",
+    "to 676",
+    "dir 0",
+    "wait 20",
+    "dir l",
+    "to 658",
+    "jump 23",
+    "dir 0",
+    "wait 45",
     "dir r",
-    "hop 20",
-    "hop 20",
+    "to 1650",
+    "jump 23",
+    "grounded",
+    "to 1935",
+    "jump 23",
+    "grounded",
+    "to 2350",
     "dir 0",
     "grounded",
-    "dir r",
-    "to 880",
-    "dir r",
-    "jump 8",
+    "dir l",
+    "to 2090",
+    "jump 23",
     "grounded",
-    "to 1180",
-    "clear 200"
+    "to 1800",
+    "jump 23",
+    "clear 400"
    ],
    "naive_dies": true,
    "wrong": [
@@ -210,130 +227,27 @@
      "label": "hold right",
      "route": [
       "dir r",
-      "wait 600"
+      "clear 300"
      ],
      "fires": [
-      "Layer"
-     ]
-    },
-    {
-     "label": "hop in the corridor",
-     "route": [
-      "dir r",
-      "to 300",
-      "hop 3",
-      "wait 120"
-     ],
-     "fires": [
-      "Layer"
-     ]
-    },
-    {
-     "label": "stop over the teeth to think",
-     "route": [
-      "dir r",
-      "to 300",
-      "dir 0",
-      "wait 200"
-     ],
-     "fires": [
-      "Layer"
-     ]
-    },
-    {
-     "label": "stop on an island when the broom comes",
-     "route": [
-      "dir r",
-      "to 408",
-      "dir 0",
-      "wait 300"
-     ],
-     "fires": [
-      "Layer"
-     ]
-    },
-    {
-     "label": "walk on with the broom behind",
-     "route": [
-      "dir r",
-      "to 150",
-      "dir 0",
-      "wait 240",
-      "dir r",
-      "wait 500"
-     ],
-     "fires": [
-      "Layer"
-     ]
-    },
-    {
-     "label": "jump short of the lower teeth",
-     "route": [
-      "dir r",
-      "to 500",
-      "dir 0",
-      "through",
-      "grounded",
-      "dir r",
-      "to 566",
-      "dir r",
-      "hop 20",
-      "hop 20",
-      "dir 0",
-      "dir r",
-      "to 840",
-      "dir r",
-      "jump 8",
-      "grounded",
-      "wait 60"
-     ],
-     "fires": [
-      "Layer",
-      "LowerR"
+      "Worm"
      ]
     }
    ],
    "map": [
     {
      "id": "O1",
-     "reference": "R46-4-1: a sand layer as the floor of a low corridor, teeth above: no hop; walked, it holds; a stand lets him through in 0.67 s",
+     "reference": "it eats the door; while he stands on a stone it waits beside him with its mouth open to the sky: from the side it kills, from above it is the way",
      "nodes": [
-      "Layer",
-      "CeilingTeeth"
+      "Worm"
      ],
      "status": "OWN"
     },
     {
      "id": "O2",
-     "reference": "R46-4-3: the broom, by the clock from control, 200 pt/s from the far end: it kills whoever is not through the floor; a walker in sand slows down and is caught",
+     "reference": "its belly: every landing makes it gulp and the wall behind him comes nearer; the door is swallowed deeper just before he has it",
      "nodes": [
-      "Broom1",
-      "Broom2",
-      "Broom3"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O3",
-     "reference": "R46-4-2: two stone islands in the layer reset his depth and give no cover",
-     "nodes": [
-      "@terrain"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O4",
-     "reference": "R46-4-4: the lower room is in plain sight: three places where falling is safe (a stone, a river that carries him on, the stone by the door), the rest teeth",
-     "nodes": [
-      "@terrain"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O5",
-     "reference": "R46-4-5: the lower way: two hops in the river with its flow, a stone, a running jump over 48 of teeth, the door",
-     "nodes": [
-      "LowerR",
+      "Worm",
       "@exit"
      ],
      "status": "OWN"
