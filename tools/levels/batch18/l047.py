@@ -85,19 +85,19 @@ STAGE2 = {
 # Time runs with his feet. By day the bridge, by night the stars, the teeth and the door.
 STAGE3 = {
     "spawn": v(120, F), "kill_y": KILL_Y, "props": props(),
-    "solids": SHELL + [r(48, F, 528, 192), r(576, 684, 264, 36), r(840, F, 408, 192), r(1056, 480, 48, 48)],
+    "solids": SHELL + [r(48, F, 528, 192), r(576, 684, 264, 36), r(840, F, 408, 192), r(432, 480, 48, 48), r(1056, 480, 48, 48)],
     "nodes": [
         ("exit", "Exit", {"position": v(1176, F)}),
         spikes_up("PitTeeth", 576, 684, 11),
-        trap("Day", "day_clock", {"bridge": r(576, F, 264, 12), "stars": [r(648, 486, 48, 8), r(744, 504, 48, 8)], "teeth": [r(936, F, 48, 15)],
+        trap("Day", "day_clock", {"bridge": r(576, F, 264, 12), "stars": [r(648, 486, 48, 8), r(744, 504, 48, 8)], "night_len": 800.0, "teeth": [r(408, F, 24, 15), r(960, F, 48, 15)],
                                   "late_teeth": [r(1104, F, 24, 15)], "door": Path("../Exit")}),
     ],
     "def": d(mechanic="day_clock", tags=["reading", "patience", "timing"], par=20.0, deaths=(6, 12), goal="Do not hurry the evening.",
-             solution=f("dir l|wait 84|dir r|wait 234|jump 1|wait 39|dir l|wait 58|jump 1|wait 12|dir r|wait 32|clear 200")),
+             solution=f("dir l|wait 84|dir r|wait 80|jump 1|wait 137|jump 1|wait 26|jump 1|wait 39|dir l|wait 58|jump 1|wait 12|dir r|wait 32|clear 200")),
     "name": "Sundown",
     "map": [
         ("O1", "right is later, left is earlier, and pushing against a wall counts too: the sun goes down under his feet on the bridge, which is there by day only", ["Day", "PitTeeth"], "OWN"),
-        ("O2", "by night stars stand over the pit, teeth are awake, and only then there is a door", ["Day", "@exit"], "OWN"),
+        ("O2", "by night stars stand over the pit, teeth are awake (one row at the foot of the stone he waits at), and only then there is a door", ["Day", "@exit"], "OWN"),
         ("O3", "one step from the door the sun jumps up again and from now on goes the other way: left is later", ["Day", "@terrain"], "OWN"),
     ],
     "why": "Every step he takes changes the room he is walking through, and at the door the rule he has just learnt turns round.",

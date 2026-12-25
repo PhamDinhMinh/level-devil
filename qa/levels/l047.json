@@ -234,7 +234,11 @@
     "dir l",
     "wait 84",
     "dir r",
-    "wait 234",
+    "wait 80",
+    "jump 1",
+    "wait 137",
+    "jump 1",
+    "wait 26",
     "jump 1",
     "wait 39",
     "dir l",
@@ -270,7 +274,7 @@
     },
     {
      "id": "O2",
-     "reference": "by night stars stand over the pit, teeth are awake, and only then there is a door",
+     "reference": "by night stars stand over the pit, teeth are awake (one row at the foot of the stone he waits at), and only then there is a door",
      "nodes": [
       "Day",
       "@exit"

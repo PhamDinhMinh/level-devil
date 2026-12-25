@@ -48,7 +48,7 @@ mechanic = &"day_clock"
 tags = PackedStringArray("reading", "patience", "timing")
 par_time_s = 20
 expected_deaths = Vector2i(6, 12)
-solution = PackedStringArray("dir l", "wait 84", "dir r", "wait 234", "jump 1", "wait 39", "dir l", "wait 58", "jump 1", "wait 12", "dir r", "wait 32", "clear 200")
+solution = PackedStringArray("dir l", "wait 84", "dir r", "wait 80", "jump 1", "wait 137", "jump 1", "wait 26", "jump 1", "wait 39", "dir l", "wait 58", "jump 1", "wait 12", "dir r", "wait 32", "clear 200")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_4"]

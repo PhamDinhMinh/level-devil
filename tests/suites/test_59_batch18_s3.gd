@@ -27,28 +27,23 @@ func _driver(c: DayClock, by_day: bool, slow_end: bool) -> Callable:
 			hold_dir(-1)
 			mem.pushed = c.t < 130.0
 			return
-		if not by_day and x < 576.0 and x > 520.0 and not c.night and not mem.pushed:
-			hold_dir(0)
-			mem.pushed = true
-			return
-		if not by_day and mem.pushed and not c.night:
-			mem["back"] = mem.get("back", 0) + 1
-			hold_dir(1 if x < 560.0 and x > 60.0 else -1)
-			return
 		hold_dir(1)
 		if p.is_on_floor():
-			if (c.night and ((x > 566.0 and x < 580.0) or (x > 684.0 and x < 704.0) or (x > 780.0 and x < 804.0))) or (c.night and x > 916.0 and x < 936.0) or (x > 1010.0 and x < 1050.0):
+			if x > 384.0 and x < 424.0 and (by_day or c.t > c.day_len - 40.0):
+				press("jump")
+			elif (c.night and ((x > 566.0 and x < 580.0) or (x > 684.0 and x < 704.0) or (x > 780.0 and x < 804.0))) or (c.night and x > 926.0 and x < 950.0) or (x > 1010.0 and x < 1050.0):
 				press("jump")
 
 
-func test_clears_by_day_and_waits_for_the_night_again() -> void:
-	for slow in [false, true]:
+func test_clears_by_day_by_night_and_with_the_slow_end() -> void:
+	for way: Array in [["quick", true, false], ["slow", true, true], ["stars", false, false]]:
+		var slow: bool = way[2]
 		var s := await open_stage(3)
 		var c := s.get_node("Day") as DayClock
-		var n := await drive(s, _driver(c, true, slow), 60 * 40)
-		check(cleared, "%s end: cleared (died of %s after %d f at %s, time %.0f, night %s, cheated %s)" % ["slow" if slow else "quick", causes, n, s.player.global_position, c.t, c.night, c.cheated])
-		metric("l047_s3_%s_s" % ("slow" if slow else "quick"), snappedf(n / 60.0, 0.01))
-		metric("l047_s3_%s_tape" % ("slow" if slow else "quick"), tape())
+		var n := await drive(s, _driver(c, way[1], slow), 60 * 40)
+		check(cleared, "%s: cleared (died of %s after %d f at %s, time %.0f, night %s, cheated %s)" % [way[0], causes, n, s.player.global_position, c.t, c.night, c.cheated])
+		metric("l047_s3_%s_s" % (way[0]), snappedf(n / 60.0, 0.01))
+		metric("l047_s3_%s_tape" % (way[0]), tape())
 		s.queue_free()
 		await frames(2)
 
