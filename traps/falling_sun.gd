@@ -251,6 +251,11 @@ func _draw() -> void:
 			draw_rect(Rect2(r.position + Vector2(r.size.x - 3.0, 0), Vector2(3.0, r.size.y)), WOOD_DARK)
 
 
+## It drops, hops and turns by where he stands (difficulty estimate).
+func reads_him() -> bool:
+	return true
+
+
 func solid_rects() -> Array[Rect2]:
 	return planks
 

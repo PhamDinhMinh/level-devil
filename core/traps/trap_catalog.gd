@@ -197,6 +197,8 @@ const TRAPS := {
 		"tags": ["fake", "exit", "chase", "reactive"]},
 	&"falling_sun": {"script": "res://traps/falling_sun.gd", "library": 0, "min_tier": 3,
 		"tags": ["falling", "chase", "reactive"]},
+	&"cloud_ride": {"script": "res://traps/cloud_ride.gd", "library": 0, "min_tier": 3,
+		"tags": ["floor", "timed", "reactive", "chase"]},
 	&"false_clear": {"script": "res://traps/false_clear.gd", "library": 0, "min_tier": 3,
 		"tags": ["fake", "exit", "relocate"]},
 	&"stone_lives": {"script": "res://traps/stone_lives.gd", "library": 0, "min_tier": 3,

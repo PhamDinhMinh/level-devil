@@ -1,78 +1,104 @@
-extends TestSuite
-## Level 047·2 "Hold On": three gusts from three identical ledge edges, the low way with the ball the fourth gust rolls (traps/bouncing_ball.gd wind_push).
+extends WeatherSuite
+## 047·2 "Cloud Nine": the clouds of the picture hold him and rain themselves away; the one he left hunts him and breaks the wall; the door flies off.
 
-func after_each() -> void:
-	release_all()
-	await super()
-
-
-func _stage() -> Stage:
-	var s: Stage = await add_stage(WorldRegistry.level_def(47).stages[1].scene)
-	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 120)
-	return s
+const LOW := [0, 1, 2]
+const HIGH := [0, 1, 3, 4]
 
 
-func test_the_first_edge_catches_every_jump_from_before_the_line() -> void:
-	# whoever jumps for the gap from anywhere in the last 48 pt before the line starts the gust in the air and falls short, or lands back on the ledge
-	runner.timeout_frames = 60 * 60 * 10
-	var caught := 0
-	for x0 in range(288, 337, 8):
-		var s := await _stage()
-		var g := s.get_node("Gust1") as Wind
-		var bot := SolutionBot.new(get_tree(), s)
-		await bot.run(PackedStringArray(("dir r|to %d|jump 8|grounded|wait 90" % x0).split("|")))
-		check(g.trigger_count > 0, "take-off at %d: the gust fires (the zone is 144 high)" % x0)
-		var over := bot.deaths == 0 and s.player.global_position.x > 432.0 and s.player.global_position.y < 440.0
-		check(not over, "take-off at %d: he does not reach the second ledge" % x0, {"x": s.player.global_position.x, "deaths": bot.deaths})
-		if not over:
-			caught += 1
+func _driver(c: CloudRide, way: Array) -> Callable:
+	return func(p: Player) -> void:
+		var x := p.global_position.x
+		var y := p.global_position.y
+		if c.dstate != CloudRide.Door.REST:          # after the door
+			var fits := c.dc.x > 850.0 and c.dstate == CloudRide.Door.ROAM and absf(c.dc.y - 480.0) < 2.0
+			if not p.is_on_floor() or y < 500.0:
+				hold_dir(int(signf(c.dc.x - x)) if absf(c.dc.x - x) > 5.0 else 0)
+				if x > 1060.0 and y < 345.0:
+					hold_dir(-1)
+			elif (c.act == CloudRide.Storm.CHARGE or c.act == CloudRide.Storm.BOLT and c.f < 8) and absf(c.s.x - x) < 34.0 and not (fits and x < 990.0):
+				hold_dir(1 if c.s.x < 1010.0 else -1)
+			elif x > 1128.0 and not c.broken:
+				hold_dir(-1 if x > 1141.0 else 0)
+			else:
+				hold_dir(-1 if fits or x > 985.0 else 0)
+				if fits and x < 968.0:
+					press("jump")
+			return
+		if y < 340.0 and x > 1060.0:
+			hold_dir(1)
+			return
+		if x > 948.0 and y > 500.0:                  # the bank: let it break the wall
+			if c.broken:
+				hold_dir(1)
+			elif c.act in [CloudRide.Storm.CHARGE, CloudRide.Storm.BOLT] and c.s.x > 1000.0:
+				hold_dir(-1 if x > c.s.x - 60.0 else 0)
+			else:
+				hold_dir(1 if x < 1066.0 else 0)
+			return
+		if not p.is_on_floor():
+			var to := c.x.size()
+			for k in way.size():
+				if x < c.x[way[k]] + c.clouds[way[k]].size.x - 20.0:
+					to = way[k]
+					break
+			hold_dir(1 if to == c.x.size() or x < c.x[to] + 24.0 else 0)
+			return
+		var on := c.under(p)
+		var edge := 288.0 if on < 0 else c.x[on] + c.clouds[on].size.x
+		var i := way.find(on) + 1
+		var gap := (960.0 if way == LOW else 1080.0) - edge if i >= way.size() else c.x[way[i]] - edge
+		hold_dir(1)
+		if on == 3 and way == LOW:                    # down onto the one under it
+			return
+		if x > edge - 6.0:
+			var most := 122.0 if on == 2 else (84.0 if way == HIGH and on > 0 else 98.0)
+			if gap < most or (on >= 0 and c.wet[on] > 0.72):
+				press("jump")
+			else:
+				hold_dir(0)
+
+
+func test_clears_by_the_low_way_and_over_the_wall() -> void:
+	for way: Array in [LOW, HIGH]:
+		var s := await open_stage(2)
+		var c := s.get_node("Clouds") as CloudRide
+		var trail := []
+		var see := func() -> void:
+			var u := c.under(s.player)
+			if u >= 0 and (trail.is_empty() or trail[-1][0] != u):
+				trail.append([u, roundf(s.player.global_position.x), roundf(c.x[u]), snappedf(c.t, 0.01)])
+		get_tree().physics_frame.connect(see)
+		var n := await drive(s, _driver(c, way), 60 * 40)
+		get_tree().physics_frame.disconnect(see)
+		check(cleared, "%s: cleared (died of %s after %d f at %s, storm %s at %s, door %s at %s, clouds %s)" % [way, causes, n, s.player.global_position,
+			CloudRide.Storm.keys()[c.act], c.s, CloudRide.Door.keys()[c.dstate], c.dc, trail])
+		metric("l047_s2_%s_s" % ("low" if way == LOW else "high"), snappedf(n / 60.0, 0.01))
 		s.queue_free()
 		await frames(2)
-	metric("s2_early_jumps_caught", caught)
 
 
-func test_the_gusts_fire_once_a_life_and_are_still_between() -> void:
-	var s := await _stage()
-	var g1 := s.get_node("Gust1") as Wind
-	var bot := SolutionBot.new(get_tree(), s)
-	await bot.run(PackedStringArray("dir r|to 318|dir 0|wait 72|dir l|to 250|dir r|to 318|dir 0|wait 10".split("|")))
-	eq(g1.trigger_count, 1, "the first edge fires once (back and forth over it does not fire it again)")
-	eq(g1.now, 0.0, "the room is still again after its second")
-	eq(g1.grain_count(), 0, "no grains in still air")
-	s.reset_stage()
-	await frames(2)
-	eq(g1.state, TrapBase.State.BEFORE, "a new life: armed again")
+func test_rest_and_reset() -> void:
+	var s := await open_stage(2)
+	var c := s.get_node("Clouds") as CloudRide
+	await frames(90)
+	check(c.x[0] == c.clouds[0].position.x and c.act == CloudRide.Storm.NONE, "nothing moves before he does")
+	var s2 := await naive(2)
+	await alive(s2)
+	c = s2.get_node("Clouds") as CloudRide
+	check(not c.going and c.act == CloudRide.Storm.NONE and not c.broken and c.gone.all(func(g: float) -> bool: return g == 0.0), "after a death all is as it was")
+	near((s2.get_node("Exit") as Node2D).position.x, 1200.0, 0.1, "the door stands on the ground")
 
 
-func test_the_low_way_clears_waiting_in_the_stones_lee() -> void:
-	var s := await _stage()
-	var p := s.player
-	var ball := s.get_node("Ball") as BouncingBall
-	var g4 := s.get_node("Gust4") as Wind
-	eq(g4.lees(), [Rect2(744, 528, 96, 48)] as Array[Rect2], "the stone casts the gust's one lee, in front of it")
-	var bot := SolutionBot.new(get_tree(), s)
-	var r := await bot.run(PackedStringArray("dir l|to 72|grounded|dir r|to 324|jump 8|grounded|to 564|jump 8|grounded|dir r|to 800|dir 0|wait 90|dir l|to 752|dir r|wait 5|jump 8|grounded|jump 8|grounded|to 1080|jump 8|grounded|dir 0|wait 2|jump 8|dir r|grounded|dir l|to 1170|jump 8|grounded|to 1056|clear 200".split("|")))
-	check(r.ok and bot.deaths == 0, "down the shaft, two tooth strips, the lee of the stone while the gust blows and the ball comes, over the stone and the ball, the stairs, the door", r)
-	check(g4.trigger_count > 0, "landing east of the teeth started the gust against him")
-	near(ball.pos.x, 912.0, 1.0, "the ball rolled with the gust and stopped against the stone")
-	check(absf(ball.vel.x) < 1.0, "it rests again", ball.vel.x)
-	check(ball.rolled > 150.0, "it rolled a long way", ball.rolled)
-	metric("s2_ball_rolled_pt", snappedf(ball.rolled, 1.0))
-
-
-func test_the_ball_rolls_only_with_grains_and_rolls_out_in_still_air() -> void:
-	var s := await _stage()
-	var ball := s.get_node("Ball") as BouncingBall
-	await frames(60)
-	near(ball.pos.x, 1080.0, 0.1, "at rest from frame 0, nothing blows")
-	eq(ball.state, TrapBase.State.BEFORE, "it is no trap that fires")
-	var g1 := s.get_node("Gust1") as Wind
-	g1.fire()
-	await seconds(0.5)
-	check(ball.vel.x < -100.0, "a gust against the room rolls it left", ball.vel.x)
-	await seconds(1.5)
-	eq(ball.vel.x, 0.0, "after the second it rolls out in still air (300 pt/s²)")
-	check(ball.pos.x < 1080.0 - 100.0 and ball.pos.x >= 912.0, "and rests between the stone and where it stood", ball.pos.x)
-	s.reset_stage()
-	await frames(2)
-	near(ball.pos.x, 1080.0, 0.1, "reset: back where it was")
+func test_the_painted_cloud_holds_nobody_and_a_real_one_rains_away() -> void:
+	var s := await open_stage(2)
+	var c := s.get_node("Clouds") as CloudRide
+	s.player.global_position = Vector2(c.painted[0].get_center().x, 440)
+	var n := await until(func() -> bool: return s.player.global_position.y > 540.0, 60)
+	check(n >= 0, "he falls through the painted one")
+	await until(func() -> bool: return causes.size() > 0, 60)
+	await alive(s)
+	s.player.global_position = Vector2(c.clouds[2].get_center().x, c.clouds[2].position.y - 4)
+	await frames(12)
+	eq(c.under(s.player), 2, "a real one holds him")
+	n = await until(func() -> bool: return c.gone[2] > 0.0, 90)
+	near(n / 60.0, 0.8, 0.25, "and has rained away soon")

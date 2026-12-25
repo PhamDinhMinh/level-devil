@@ -6,134 +6,44 @@
    "id": "l047_s01",
    "solution": [
     "dir r",
-    "to 338",
-    "jump 2",
+    "to 302",
+    "dir l",
+    "to 296",
+    "dir 0",
+    "wait 28",
+    "dir r",
+    "to 915",
     "dir 0",
     "grounded",
+    "wait 330",
     "dir r",
-    "to 452",
-    "jump 8",
+    "jump 22",
     "grounded",
-    "to 650",
-    "jump 8",
-    "grounded",
-    "to 706",
+    "to 996",
     "dir 0",
-    "wait 3",
-    "jump 10",
+    "wait 90",
     "dir r",
-    "grounded",
-    "to 1040",
-    "jump 2",
-    "dir 0",
-    "grounded",
-    "dir r",
-    "to 1130",
-    "clear"
+    "clear 400"
    ],
    "naive_dies": true,
    "wrong": [
     {
-     "label": "a running jump at the first pit",
+     "label": "hold right",
      "route": [
       "dir r",
-      "to 338",
-      "jump 8",
-      "grounded",
-      "wait 40"
+      "clear 300"
      ],
-     "fires": []
-    },
-    {
-     "label": "stands at the edge of the first pit and holds nothing",
-     "route": [
-      "dir r",
-      "to 300",
-      "dir 0",
-      "wait 150"
-     ],
-     "fires": []
-    },
-    {
-     "label": "a running jump at the last pit, as at the teeth",
-     "route": [
-      "dir r",
-      "to 338",
-      "jump 2",
-      "dir 0",
-      "grounded",
-      "dir r",
-      "to 452",
-      "jump 8",
-      "grounded",
-      "to 650",
-      "jump 8",
-      "grounded",
-      "to 706",
-      "dir 0",
-      "wait 3",
-      "jump 10",
-      "dir r",
-      "grounded",
-      "to 1040",
-      "jump 8",
-      "grounded",
-      "wait 60"
-     ],
-     "fires": []
-    },
-    {
-     "label": "a stand at the edge of the last pit",
-     "route": [
-      "dir r",
-      "to 338",
-      "jump 2",
-      "dir 0",
-      "grounded",
-      "dir r",
-      "to 452",
-      "jump 8",
-      "grounded",
-      "to 650",
-      "jump 8",
-      "grounded",
-      "to 706",
-      "dir 0",
-      "wait 3",
-      "jump 10",
-      "dir r",
-      "grounded",
-      "to 1030",
-      "dir 0",
-      "wait 150"
-     ],
-     "fires": []
+     "fires": [
+      "Sun"
+     ]
     }
    ],
    "map": [
     {
      "id": "O1",
-     "reference": "R47-1-1, -2: one wind over the whole room from the first frame, to the right, with its grains from the first frame; in the air it is added whole to his speed (a run carries 145, a stand 39), on the ground a Nib who holds nothing slides at 36 pt/s",
+     "reference": "the sun of the picture falls, hops at him, rolls after him, burns the bridge, sets in the pit and rises before the door",
      "nodes": [
-      "Wind"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O2",
-     "reference": "R47-1-3: the wall casts a lee of twice its height: no grains, no slide, plain jumps; the grains begin again where it ends",
-     "nodes": [
-      "Wind",
-      "@terrain"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O3",
-     "reference": "R47-1-4: two pits of one module, a tooth row of two and a slit at the right wall; the wind decides which jump fits which",
-     "nodes": [
-      "Teeth",
-      "@terrain"
+      "Sun"
      ],
      "status": "OWN"
     }
@@ -143,369 +53,21 @@
    "id": "l047_s02",
    "solution": [
     "dir r",
-    "to 318",
-    "dir 0",
-    "wait 72",
-    "dir r",
-    "to 326",
-    "jump 8",
+    "to 284",
+    "jump 22",
     "grounded",
-    "to 566",
-    "jump 8",
+    "to 460",
+    "jump 22",
     "grounded",
-    "to 800",
-    "jump 8",
-    "grounded",
-    "to 1050",
     "clear"
    ],
    "naive_dies": true,
    "wrong": [
     {
-     "label": "jumps at the first edge into the gust",
+     "label": "hold right",
      "route": [
       "dir r",
-      "to 328",
-      "jump 8",
-      "grounded",
-      "wait 60"
-     ],
-     "fires": [
-      "Gust1"
-     ]
-    },
-    {
-     "label": "holds right while the first gust presses him back",
-     "route": [
-      "dir r",
-      "to 328",
-      "wait 120"
-     ],
-     "fires": [
-      "Gust1"
-     ]
-    },
-    {
-     "label": "holds his place through the third gust and jumps the 144 in still air: the ground, and the ball",
-     "route": [
-      "dir r",
-      "to 318",
-      "dir 0",
-      "wait 72",
-      "dir r",
-      "to 326",
-      "jump 8",
-      "grounded",
-      "to 566",
-      "jump 8",
-      "grounded",
-      "to 790",
-      "stay 790 70",
-      "dir r",
-      "to 812",
-      "jump 8",
-      "grounded",
-      "dir 0",
-      "wait 200"
-     ],
-     "fires": [
-      "Gust3",
-      "Gust4"
-     ]
-    },
-    {
-     "label": "the low way, and on past the stone onto the resting ball",
-     "route": [
-      "dir l",
-      "to 72",
-      "grounded",
-      "dir r",
-      "to 324",
-      "jump 8",
-      "grounded",
-      "to 564",
-      "jump 8",
-      "grounded",
-      "to 800",
-      "dir 0",
-      "wait 100",
-      "dir l",
-      "to 752",
-      "dir r",
-      "wait 5",
-      "jump 8",
-      "grounded",
-      "to 1000",
-      "dir 0",
-      "wait 120"
-     ],
-     "fires": [
-      "Gust4"
-     ]
-    }
-   ],
-   "map": [
-    {
-     "id": "O1",
-     "reference": "R47-2-1: the last module of each ledge starts a gust of one second over the whole room, once a life: against him on the first ledge, with him on the second, with him and only half a second on the third; nothing is drawn or heard before it blows",
-     "nodes": [
-      "Gust1",
-      "Gust2",
-      "Gust3"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O2",
-     "reference": "R47-2-3, -4: gaps of 96, 96 and 144 with a tooth strip of 48 under each of the first two; in still air a plain jump crosses 96 and never 144",
-     "nodes": [
-      "Teeth1",
-      "Teeth2",
-      "@terrain"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O3",
-     "reference": "R47-2-2: the low way: down the shaft, two tooth strips in still air; whoever lands on the clean ground east of the teeth starts a gust against him that rolls the ball at him; a stone in the way stops the ball and casts the one lee of the gust; two stairs lead back up to the door's ledge",
-     "nodes": [
-      "Gust4",
-      "Ball",
-      "@terrain"
-     ],
-     "status": "OWN"
-    }
-   ]
-  },
-  {
-   "id": "l047_s03",
-   "solution": [
-    "dir r",
-    "to 620",
-    "jump 8",
-    "grounded",
-    "to 812",
-    "jump 8",
-    "wait 13",
-    "dir 0",
-    "up 336",
-    "dir l",
-    "to 820",
-    "dir 0",
-    "grounded",
-    "wait 64",
-    "dir r",
-    "to 870",
-    "dir 0",
-    "up 90",
-    "dir r",
-    "to 984",
-    "dir 0",
-    "grounded",
-    "to 1000",
-    "jump 4",
-    "grounded",
-    "dir r",
-    "to 1190",
-    "clear"
-   ],
-   "naive_dies": true,
-   "wrong": [
-    {
-     "label": "the bait ledge, and a jump to the next one through the downdraft",
-     "route": [
-      "dir r",
-      "to 290",
-      "dir 0",
-      "up 300",
-      "dir r",
-      "to 400",
-      "dir 0",
-      "grounded",
-      "to 520",
-      "jump 8",
-      "grounded",
-      "dir 0",
-      "wait 60"
-     ],
-     "fires": []
-    },
-    {
-     "label": "walks into the last column",
-     "route": [
-      "dir r",
-      "to 620",
-      "jump 8",
-      "grounded",
-      "to 880",
-      "wait 60"
-     ],
-     "fires": [
-      "ColB"
-     ]
-    },
-    {
-     "label": "a jump into the last column, and no steering",
-     "route": [
-      "dir r",
-      "to 620",
-      "jump 8",
-      "grounded",
-      "to 812",
-      "jump 8",
-      "wait 13",
-      "dir 0",
-      "wait 300"
-     ],
-     "fires": [
-      "ColB"
-     ]
-    },
-    {
-     "label": "into the last column too late in its breath",
-     "route": [
-      "dir r",
-      "to 620",
-      "jump 8",
-      "grounded",
-      "to 812",
-      "jump 8",
-      "wait 13",
-      "dir 0",
-      "up 336",
-      "dir l",
-      "to 820",
-      "dir 0",
-      "grounded",
-      "wait 120",
-      "dir r",
-      "to 870",
-      "dir 0",
-      "wait 200"
-     ],
-     "fires": [
-      "ColB"
-     ]
-    }
-   ],
-   "map": [
-    {
-     "id": "O1",
-     "reference": "R47-3-1: a column of rising grains lifts him at 1800 pt/s² to 300 pt/s; he steers out sideways at any height and bobs at its top",
-     "nodes": [
-      "ColA"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O2",
-     "reference": "R47-3-2: the column over the bait gap presses down: a jump in it is 30 high and 52 long and the fall is a slam (cap 2000) onto the two teeth where it comes down; under its foot the air is still and the teeth are jumped from the right place",
-     "nodes": [
-      "ColD",
-      "TeethD"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O3",
-     "reference": "R47-3-3: the last column does nothing until he is inside it for the first time; then it breathes, 1.5 s up and 1.0 s down, for ever in that life, over its own teeth: it is entered by a jump, a walker meets the teeth",
-     "nodes": [
-      "ColB",
-      "TeethB"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O4",
-     "reference": "R47-3-5: the door at the top is entered on the ground only, from the step the column puts him on",
-     "nodes": [
-      "@exit",
-      "@terrain"
-     ],
-     "status": "OWN"
-    }
-   ]
-  },
-  {
-   "id": "l047_s04",
-   "solution": [
-    "dir r",
-    "to 270",
-    "jump 8",
-    "grounded",
-    "to 500",
-    "jump 8",
-    "grounded",
-    "dir 0",
-    "wait 2",
-    "jump 8",
-    "dir r",
-    "grounded",
-    "to 900",
-    "jump 8",
-    "grounded",
-    "to 1190",
-    "clear"
-   ],
-   "naive_dies": true,
-   "wrong": [
-    {
-     "label": "a standing jump at the first pit",
-     "route": [
-      "dir r",
-      "to 262",
-      "dir 0",
-      "wait 3",
-      "jump 8",
-      "grounded",
-      "wait 60"
-     ],
-     "fires": []
-    },
-    {
-     "label": "stops in the lee behind the ball and holds nothing",
-     "route": [
-      "dir r",
-      "to 270",
-      "jump 8",
-      "grounded",
-      "to 500",
-      "jump 8",
-      "grounded",
-      "dir 0",
-      "wait 2",
-      "jump 8",
-      "dir r",
-      "grounded",
-      "to 760",
-      "dir 0",
-      "wait 150"
-     ],
-     "fires": []
-    },
-    {
-     "label": "stops before the last pit and jumps it against the turned wind",
-     "route": [
-      "dir r",
-      "to 270",
-      "jump 8",
-      "grounded",
-      "to 500",
-      "jump 8",
-      "grounded",
-      "dir 0",
-      "wait 2",
-      "jump 8",
-      "dir r",
-      "grounded",
-      "to 860",
-      "dir 0",
-      "wait 24",
-      "dir r",
-      "to 900",
-      "jump 8",
-      "grounded",
-      "wait 60"
+      "clear 300"
      ],
      "fires": []
     }
@@ -513,274 +75,27 @@
    "map": [
     {
      "id": "O1",
-     "reference": "R47-4-1: whenever Nib is on the ground with neither Left nor Right pressed for 0.3 s, the wind turns round; every time, not once; a jump on the spot is standing too",
+     "reference": "the clouds of the picture hold him; each rains itself away 0.8 s after he has landed on it and forms again 2 s later; the one cloud that does not drift is only painted",
      "nodes": [
-      "Wind"
+      "Clouds",
+      "PitTeeth"
      ],
      "status": "OWN"
     },
     {
      "id": "O2",
-     "reference": "R47-4-2: the lee of the one wall is on its downwind side and moves with every turn; the ball rolls with the wind where there is wind and rests in the lee or against the wall",
+     "reference": "the first cloud he leaves grows dark, comes after him and strikes where he stands still; its lightning breaks the wall before the door",
      "nodes": [
-      "Wind",
-      "Ball"
+      "Clouds"
      ],
      "status": "OWN"
     },
     {
      "id": "O3",
-     "reference": "R47-4-3, -4: a pit of 96 that a stand does not cross, a pit of 144 that needs the tailwind, a wall of 72 passed from the step, a niche over the door",
+     "reference": "a cloud under the door takes it up as he comes near and carries it past him, back over the pit, where it swings to the bank and away",
      "nodes": [
-      "@terrain"
-     ],
-     "status": "OWN"
-    }
-   ]
-  },
-  {
-   "id": "l047_s05",
-   "solution": [
-    "dir r",
-    "to 492",
-    "grounded",
-    "dir 0",
-    "wait 2",
-    "jump 8",
-    "dir r",
-    "grounded",
-    "to 850",
-    "dir 0",
-    "wait 440",
-    "to 850",
-    "dir r",
-    "wait 1",
-    "jump 8",
-    "grounded",
-    "dir 0",
-    "wait 2",
-    "jump 8",
-    "dir r",
-    "grounded",
-    "dir r",
-    "to 1270",
-    "jump 8",
-    "grounded",
-    "to 1590",
-    "stay 1590 160",
-    "dir r",
-    "to 1656",
-    "stay 1656 46",
-    "dir r",
-    "to 1720",
-    "grounded",
-    "to 1840",
-    "clear"
-   ],
-   "naive_dies": false,
-   "wrong": [
-    {
-     "label": "stands at the dip's edge and holds nothing",
-     "route": [
-      "dir r",
-      "to 470",
-      "dir 0",
-      "wait 90"
-     ],
-     "fires": []
-    },
-    {
-     "label": "lets go of the buttons over the dip",
-     "route": [
-      "dir r",
-      "to 492",
-      "dir 0",
-      "wait 60"
-     ],
-     "fires": []
-    },
-    {
-     "label": "runs on and jumps the pit as the first front arrives",
-     "route": [
-      "dir r",
-      "to 492",
-      "grounded",
-      "dir 0",
-      "wait 2",
-      "jump 8",
-      "dir r",
-      "grounded",
-      "to 850",
-      "dir r",
-      "wait 1",
-      "jump 8",
-      "grounded",
-      "dir 0",
-      "wait 2",
-      "jump 8",
-      "dir r",
-      "grounded",
-      "to 1270",
-      "jump 8",
-      "grounded",
-      "wait 60"
-     ],
-     "fires": [
-      "Front1"
-     ]
-    },
-    {
-     "label": "over the dip and the pit before the dust, then stands blind and holds nothing",
-     "route": [
-      "dir r",
-      "to 464",
-      "jump 8",
-      "grounded",
-      "to 850",
-      "dir r",
-      "wait 1",
-      "jump 8",
-      "grounded",
-      "dir 0",
-      "wait 2",
-      "jump 8",
-      "dir r",
-      "grounded",
-      "to 1270",
-      "jump 8",
-      "grounded",
-      "dir 0",
-      "wait 240"
-     ],
-     "fires": [
-      "Front1"
-     ]
-    },
-    {
-     "label": "rides the column into the second front without holding",
-     "route": [
-      "dir r",
-      "to 492",
-      "grounded",
-      "dir 0",
-      "wait 2",
-      "jump 8",
-      "dir r",
-      "grounded",
-      "to 850",
-      "dir 0",
-      "wait 440",
-      "to 850",
-      "dir r",
-      "wait 1",
-      "jump 8",
-      "grounded",
-      "dir 0",
-      "wait 2",
-      "jump 8",
-      "dir r",
-      "grounded",
-      "dir r",
-      "to 1270",
-      "jump 8",
-      "grounded",
-      "to 1656",
-      "stay 1656 50",
-      "dir 0",
-      "wait 70",
-      "dir l",
-      "to 1500",
-      "dir 0"
-     ],
-     "fires": [
-      "Front2"
-     ],
-     "ends": "falls"
-    },
-    {
-     "label": "leaves the column too low, onto the teeth",
-     "route": [
-      "dir r",
-      "to 492",
-      "grounded",
-      "dir 0",
-      "wait 2",
-      "jump 8",
-      "dir r",
-      "grounded",
-      "to 850",
-      "dir 0",
-      "wait 440",
-      "to 850",
-      "dir r",
-      "wait 1",
-      "jump 8",
-      "grounded",
-      "dir 0",
-      "wait 2",
-      "jump 8",
-      "dir r",
-      "grounded",
-      "dir r",
-      "to 1270",
-      "jump 8",
-      "grounded",
-      "to 1590",
-      "stay 1590 160",
-      "dir r",
-      "to 1656",
-      "stay 1656 20",
-      "dir r",
-      "wait 60"
-     ],
-     "fires": []
-    }
-   ],
-   "map": [
-    {
-     "id": "O1",
-     "reference": "part A: R47-5-1: a steady tailwind over a room half as wide again: the 144 of the dip is jumped with it, or the dip is taken by its steps",
-     "nodes": [
-      "Wind",
-      "DipTeeth",
-      "@terrain"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O2",
-     "reference": "part A: R47-5-2, -4: a wall of dust released by his place at 480 comes in at the far wall and crosses the room at 150 pt/s, 180 wide: inside it the wind is against him and the picture is hidden, only he is drawn; the lee of the wall holds against it too",
-     "nodes": [
-      "Front1",
-      "Wind",
-      "@terrain"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O3",
-     "reference": "part B: R47-5-3: a second front, released at 1200, the same again",
-     "nodes": [
-      "Front2"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O4",
-     "reference": "part B: R47-5-5: a column lifts him to the door's ledge; inside a front he is pushed out of it unless he holds against the push, blind",
-     "nodes": [
-      "ColC",
-      "Teeth",
+      "Clouds",
       "@exit"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O5",
-     "reference": "part B: R47-5-6: a death inside a band shows the room",
-     "nodes": [
-      "Front1",
-      "Front2"
      ],
      "status": "OWN"
     }
