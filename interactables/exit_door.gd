@@ -17,6 +17,8 @@ const HALF_W := 15.0
 var ceiling := false
 var sprite: Sprite2D
 var visitor: Player        ## Batch 10: the Nib who came in last (a stage may have several, any of them will do).
+## Batch 19 (Level 048): a mirage door (traps/mirage.gd `door`) is not there while hidden: not drawn, takes nobody. Set by the Mirage every frame it changes.
+var mirage_hidden := false
 
 
 func _ready() -> void:
@@ -70,3 +72,10 @@ func _physics_process(_d: float) -> void:
 			visitor = q
 			reached.emit(self)
 			return
+
+
+## Batch 19 (Level 048): hidden by a Mirage: not drawn, not enterable; back as it was when the mirage lets it.
+func set_mirage_hidden(on: bool) -> void:
+	mirage_hidden = on
+	visible = not on
+	enabled = not on

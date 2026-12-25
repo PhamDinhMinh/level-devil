@@ -437,3 +437,25 @@ No change to physics, camera, HUD or `PlayerTuning`. No switches, no clock, no `
 4. **048·5 as the spike stage** with 20–40 deaths, one screen wide: agreed, or two screens (`room_width` 2592) with a
    longer crossing?
 5. **The water:** a death (proposed), or a fall that costs time, climbing out at a quay as in 046?
+
+## 6. Built (2026-12-25)
+
+Approved by the owner on 2026-12-25 as written; built the same day (spec `tools/levels/batch19/l048.py`, suite 60, [BATCH_19.md](../BATCH_19.md),
+[HANDOFF_BATCH_19.md](../HANDOFF_BATCH_19.md)). The five open questions of §5 keep the proposal's answers. What the build changed against §2, and why:
+
+| Where | Proposal | Built | Why |
+|---|---|---|---|
+| every room | floors from x 0 to 1296 | wall columns 0–48 and 1248–1296 (every World 03 room has them); doors moved inward where they stood in the wall (048·2 door 1224, 048·5 doors 1200 and 1232) | one look for the world |
+| 048·1, ·2, ·4 slabs and steps | solid steps on the floor and slabs 48 over it (y 480) | slabs at y 432, reached by two one-way rungs (48 up each, the second 60 pt right of the first, the slab 48 pt right of the second) | a slab 48 over a floor is exactly where a jumping Nib's head goes: the long jump over the pit bumped it; a solid step closes the floor (048·4's found way runs along the floor under the shelf) |
+| 048·1 pits and slab holes | pit 1 at 624–720, pit 2 at 960–1056; the second slab's FAR part 48 wide over the pit | pit 1 at 672–768, pit 2 at 1032–1128; the second slab's FAR part covers 24 pt of the floor's end and the whole pit (120 pt); the way on from the slab is a jump down from its real edge onto the far floor | a walker who falls through a slab at 432 drifts 81 pt and came down on the far floor's edge; with the hole starting 24 pt before the pit he comes down in the pit |
+| 048·1 tier | D6 | D5 | one trap kind and three jumps: the estimator says D3, and the rule allows two tiers; the 6-frame floor holds (narrowest 10 f) |
+| 048·2 slab | one step at the floor's end, slab at 480, FAR part at 912–960 | two rungs at the floor's start (576, 636), slab at 432 from 732, FAR part at 960–1008 | the step blocked the floor; from the new hole a walker comes down in the gap, not on the last stone |
+| 048·3, ·5 slabs | at y 384, 48 over the quays and stones, from one step | at y 312, 120 over them, from a two-step stair at the quay's end (192–288); the lower way walks off the stair onto the first stone | a slab 48 over a stone is where the jumps between the stones put his head |
+| 048·3 stones | unseen stone 360–408, stones 504 / 648 / 792 / 936, lip 1032–1080, pool 288–1032 | unseen stone 336–384 (where whoever walks off the stair comes down), stones 480 / 624 / 768 and 912–984 (72 wide), lip 1008–1056, pool 288–1056 | the stair's drop lands at 354; a 72 pt last stone keeps the jump to the shore at 10 frames |
+| 048·4 right ladder | a second ladder at the shelf's right end, the NEAR door seen from its upper step | left out; the found way comes back the whole way and up the one ladder | a rung at the right end would have stood over the hop at the NEAR teeth and cut it |
+| 048·4 teeth C | on the floor at 912–960 | on the SLIDE floor's true place, 960–1008: they show, with the true floor under them, as he comes within 96 | the floor at 912–960 is the take-off of the pit jump |
+| 048·5 stones | nine stones of 48 pt | eight: 312 (48), unseen 408–480 (72), FAR 504–552, NEAR 576–648 (72), SLIDE 696–768 (72), 816–888 (72), painted 936–984, 984–1056 (72, it meets the quay); the quay's teeth at 1128–1176 | with 48 pt stones every landing fell on the next stone's far edge and the take-off window closed below 5 frames; the teeth stand 72 pt in from the quay's edge so that whoever comes off the slabs lands before them |
+| 048·5 wrong route "jump at the FAR stone" | the bot's route dies from a stand | left out of the spec: a running jump at it lands on the unseen stone from 8 of the 9 take-offs tried (suite 60) | §4 risk 4, accepted as the discovery |
+| 048·5 wrong route "L3 → L4" | the painted slab drops him into the water | he must stop over its far part (`to 784|dir 0`); a walker who holds Right comes down on the sixth stone's edge or in the water between | the 120 pt fall drifts 74 pt |
+
+Measured by the bot (fixed 60 fps; the windows are suite 19's take-off sweep): see the overview table of [BATCH_19.md](../BATCH_19.md).

@@ -133,6 +133,9 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 					errors.append("'%s' needs the name of a flag" % c.op)
 			"launched", "traded":
 				pass
+			"shown", "gone":      # Batch 19 (Level 048): wait until every piece of a Mirage is there / none is
+				if c.args.size() != 1:
+					errors.append("'%s' needs the name of a mirage" % c.op)
 			_:
 				errors.append("unknown command '%s'" % c.op)
 	return errors
@@ -445,6 +448,10 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 					stage.start_from(home)
 			"clear":
 				ok = await _wait_until(func() -> bool: return cleared, int(c.args[0]) if c.args.size() > 0 else 300)
+			"shown", "gone":      # Batch 19 (Level 048): a Mirage's pieces are all there / none is there
+				var mir := stage.get_node_or_null(NodePath(String(c.args[0]))) as Mirage
+				var want_shown: bool = c.op == "shown"
+				ok = mir != null and await _wait_until(func() -> bool: return mir.all_shown() if want_shown else mir.none_shown(), MAX_TO_FRAMES)
 		if cleared:
 			break
 		if not ok:

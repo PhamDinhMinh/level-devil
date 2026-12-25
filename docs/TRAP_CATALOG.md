@@ -402,3 +402,10 @@ Tests: `tests/suites/test_57_batch16_s1.gd` … `_s5.gd`. Full parameter lists: 
 | `side_rungs` | `traps/side_rungs.gd` | many one-way rungs in one node: `FIXED`, `CRUMBLE` (go `still` s after he has come on them), `ACROSS` (only out on the side where he is not, `lag` s late) | no |
 | `side_spring` | `traps/side_spring.gd` | a `launch_pad` kept in a tower that comes out for `stay` s when he bounces on `waits_for` | no |
 | `shy_slab` | `traps/shy_slab.gd` | a slab with the door on it: away from him when he comes over the rim, to the other end whenever he jumps | no |
+
+### Batch 19, Level 048 "Seeing Things" (our own design, no reference: what is there depends on how far away he is; the water of the oasis shows the truth)
+
+| Trap | Script | What it does | Kills |
+|---|---|---|---|
+| `mirage` | `traps/mirage.gd` | pieces of one kind, their state a pure function of Nib's middle, worked out every frame before he moves and at the spawn on every reset. `kind` FAR: there (drawn, solid, teeth lethal) while he is more than `radius` (48) away, gone in one frame within it, back past `radius` + `hysteresis` (12); NEAR: there only within `radius` (96), gone past 108; SLIDE: solid at its true place, drawn `offset` away while he is `far` (288) or more from it, true from `near` (96) on. `look` TERRAIN / SLAB (a BlockVisual, joined to the terrain at rest) or TEETH (a 15 pt row with a hazard, never solid); `door`: an ExitDoor that is the piece (`ExitDoor.set_mirage_hidden`). Fires at the first change of a life. Bot: `shown NAME`, `gone NAME` | TEETH yes; a FAR floor drops him |
+| `mirage_pool` | `traps/mirage_pool.gd` | the water: `rect`, surface at its top (or `surface_y`); kills whoever is `kill_depth` (24) under; draws, mirrored about the surface at `alpha` 0.5 in `tint`, every solid as he will find it there: terrain, NEAR and SLIDE pieces at their true places (no FAR piece), an unseen `hidden_platform` (reveal NEVER), no painted one (`fake`), the teeth of `hidden_spikes` that are up from the start and of mirage TEETH. Drawn once per life | yes (the water) |

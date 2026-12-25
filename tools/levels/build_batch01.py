@@ -397,7 +397,8 @@ def _syntax(lines):
     """The SolutionBot grammar (core/validation/solution_bot.gd check_syntax)."""
     bad = []
     nargs = {"to": 1, "dir": 1, "press": 1, "wait": 1, "jump": 1, "aim": 1, "stay": 2, "alt": 1, "fly": 2, "hover": 3, "flag": 1, "from": 1, "who": 1, "see": 3, "close": 2, "down": 1, "up": 1,
-             "glide": 1, "rim": 1, "hang": 3, "turn": 1, "led": 1}
+             "glide": 1, "rim": 1, "hang": 3, "turn": 1, "led": 1,
+             "shown": 1, "gone": 1}          # Batch 19 (Level 048): shown NAME / gone NAME (a Mirage's pieces)
     opt = {"hop", "grounded", "clear", "tick"}
     for raw in lines:
         line = raw.split("#")[0].strip()
@@ -413,7 +414,7 @@ def _syntax(lines):
             elif op == "close":          # Batch 15: close NAME D (a SkipPiece is that near)
                 if not a[1].replace(".", "", 1).lstrip("-").isdigit():
                     bad.append(raw)
-            elif op not in ("dir", "press", "flag", "from", "who"):
+            elif op not in ("dir", "press", "flag", "from", "who", "shown", "gone"):
                 try:
                     [float(q) for q in a]
                 except ValueError:
