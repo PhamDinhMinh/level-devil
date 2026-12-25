@@ -57,14 +57,14 @@ id = &"l048_s04"
 index = 4
 name_key = "stage.l048.s04"
 scene = "res://scenes/stages/l048/s04.tscn"
-spawn = Vector2(96, 576)
-difficulty = 7
-teaching_goal = "The door you can see is the one you cannot reach."
-mechanic = &"mirage"
-tags = PackedStringArray("reading", "inversion", "fake_exit", "backtrack")
-par_time_s = 10
-expected_deaths = Vector2i(12, 25)
-solution = PackedStringArray("dir r", "to 484", "dir 0", "wait 3", "jump 2", "wait 20", "grounded", "jump 2", "dir r", "wait 12", "dir 0", "grounded", "to 560", "jump 2", "grounded", "to 676", "jump 2", "grounded", "to 792", "dir 0", "clear")
+spawn = Vector2(120, 528)
+difficulty = 6
+teaching_goal = "One of them is real. It is not one of them."
+mechanic = &"five_doors"
+tags = PackedStringArray("reading", "fake_exit", "backtrack")
+par_time_s = 25
+expected_deaths = Vector2i(8, 12)
+solution = PackedStringArray("dir r", "to 236", "jump 2", "grounded", "to 372", "dir 0", "wait 55", "to 520", "jump 2", "grounded", "to 848", "jump 2", "grounded", "to 1000", "dir l", "to 952", "jump 2", "grounded", "to 600", "dir 0", "clear 600")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_5"]

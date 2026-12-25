@@ -151,54 +151,23 @@ STAGE3 = {
 }
 
 
-# ---- 048·4 Door to Door (invert, D7) ----------------------------------------------------------------------------------------------------------------
-# The pit is drawn 96 pt left of where it is (SLIDE); a FAR tooth row beside a real one on the shelf; a FAR door in plain view and a NEAR door on the shelf.
-S4_SHELF = f("dir r|to 484|dir 0|wait 3|jump 2|wait 20|grounded|jump 2|dir r|wait 12|dir 0|grounded|to 560|jump 2|grounded")   # the rungs: straight up, up and over, onto the shelf
-S4_A = S4_SHELF + f("to 676|jump 2|grounded|to 792|dir 0|clear")                 # the FAR teeth are gone since 624; hop the real row; the NEAR door has shown
-S4_B = f("dir r|to 920|jump 2|grounded|to 1046|jump 2|grounded|to 1158|dir l|wait 1|jump 2|grounded|to 1030|jump 2|grounded") + S4_SHELF[1:] + f("to 676|jump 2|grounded|to 792|dir 0|clear")   # the found way: under the shelf, over the teeth and the pit; the door goes; back over the pit and the teeth, and up the rungs after all
-S4_SOLUTION = S4_A
-
+# ---- 048·4 Pick a Door (five doors, five answers, and the real one behind his back) -----------------------------------------------------------------
 STAGE4 = {
-    "spawn": v(96, 576), "kill_y": KILL_Y, "props": props(576),
-    "solids": WALLS + [r(48, 576, 912, 144), r(1152, 576, 96, 144), r(636, 432, 180, 12)],
+    "spawn": v(120, 528), "kill_y": KILL_Y, "props": props(528),
+    "solids": SHELL + [r(48, 528, 804, 192), r(948, 528, 300, 192)],
     "nodes": [
-        ("oneway", "Rung1", {"rect": r(480, 528, 48, 12)}),
-        ("oneway", "Rung2", {"rect": r(540, 480, 48, 12)}),
-        slide("P", r(960, 576, 96, 144), v(96, 0)),
-        mirage("TeethA", FAR, [teeth_rect(672, 432, 2)], look=TEETH),
-        real_teeth("TeethB", 720, 432, 2),
-        mirage("TeethC", NEAR, [teeth_rect(960, 576, 2)], look=TEETH),
-        mirage_door("FarDoor", FAR, "D1"),
-        mirage_door("NearDoor", NEAR, "D2"),
-        ("exit", "D1", {"position": v(1200, 576)}),
-        ("exit", "D2", {"position": v(792, 432)}),
+        ("exit", "Exit", {"position": v(1200, 528)}),
+        trap("Doors", "five_doors", {"door": Path("../Exit")}),
     ],
-    "def": d(difficulty=7, solution=S4_SOLUTION, par=10.0, deaths=(12, 25), goal="The door you can see is the one you cannot reach.",
-             tags=["reading", "inversion", "fake_exit", "backtrack"]),
-    "name": "Door to Door",
-    "map": [
-        ("O1", "R48-4-1, -2: a SLIDE piece is solid at its true place and drawn 96 pt away while he is far; from the spawn the pit seems to lie at 960–1056, from 96 pt on it is at 1056–1152", ["P"], "OWN"),
-        ("O2", "R48-4-3: the door in plain view is a FAR piece: a door in every respect until he comes within 48; then it is gone, and it never kills", ["FarDoor", "D1"], "OWN"),
-        ("O3", "R48-4-4: the real door stands on the shelf and exists only within 96 pt of his middle: from the floor it is never seen", ["NearDoor", "D2"], "OWN"),
-        ("O4", "R48-4-5: on the shelf a FAR tooth row beside a real one: from the floor one row of 96; the first half goes as he comes, the second stays", ["TeethA", "TeethB"], "OWN"),
-        ("O5", "R48-4-6: NEAR teeth on the floor where the pit seemed to be: they show, with the true floor under them, 96 ahead of whoever runs right under the shelf; two one-way rungs lead up to the shelf", ["TeethC", "@terrain"], "OWN"),
-    ],
-    "wrong": [
-        ("run right and jump the pit where it is drawn from afar", f("dir r|to 946|jump 2|grounded|dir r|wait 60"), ["TeethC", "P"]),
-        ("run right under the shelf, the teeth show, no hop", f("dir r|wait 200"), ["TeethC"]),
-        ("from the shelf, both tooth rows in one jump", S4_SHELF + f("to 648|jump 2|grounded|wait 60"), ["TeethA"]),
-        ("walk onto the first row trusting nothing, then on into the second", S4_SHELF + f("to 700|dir 0|wait 10|dir r|wait 60"), ["TeethA"]),
-    ],
-    "views": {"frames": [90, 170]},
-    "why": "The stage turns the first three round: there, coming close showed the truth and the truth was better than the picture. Here the one thing he wants most, "
-           "the door, goes when he comes near, and the real door is where the picture shows a dead end of teeth; the pit lies the other way round, 'the floor is "
-           "further on than you see', so whoever learnt 'jump long' lands exactly in it.",
-    "decisions": [
-        "The mirage door recedes and never kills (owner question 3); it comes back once he is 60 pt away, so the room is never a trap for the one who has understood it",
-        "SLIDE: fully displaced from 288 pt, true from 96 pt; the picture at rest is one more piece of the terrain, joined to its neighbours",
-        "Two real ways to the real door, both played by the bot: straight up the rungs and over the two tooth rows, or the trip to the false door and back the whole way (the design's second ladder at the shelf's right end would have put a rung over the teeth' hop and is left out)",
-        "The shelf is a 12 pt slab at y 432 over a floor he can run along, and the ladders are one-way rungs (design: solid steps and a block from 432 to the floor): a block would have closed the floor and the found way with it",
-    ],
+    "def": d(tags=["reading", "fake_exit", "backtrack"], mechanic="five_doors", par=25.0, deaths=(8, 12), goal="One of them is real. It is not one of them.",
+             solution=f("dir r|to 236|jump 2|grounded|to 372|dir 0|wait 55|to 520|jump 2|grounded|to 848|jump 2|grounded|to 1000|dir l|to 952|jump 2|grounded|to 600|dir 0|clear 600")),
+    "name": "Pick a Door",
+    "map": [("O1", "each door turns into another danger as he comes to it, and the answer to one is wrong for the next; the real one comes up behind his back, is gone when he turns to it "
+                   "and walks up to him while he stands with his back to it", ["Doors", "@exit"], "OWN")],
+    "wrong": [("hold right", f("dir r|clear 300"), ["Doors"]),
+              ("jump at the second as at the first", f("dir r|to 236|jump 2|grounded|to 380|jump 2|clear 120"), ["Doors"]),
+              ("stop at the third as at the second", f("dir r|to 236|jump 2|grounded|to 372|dir 0|wait 55|to 520|dir 0|clear 200"), ["Doors"]),
+              ("run after the fourth", f("dir r|to 236|jump 2|grounded|to 372|dir 0|wait 55|to 520|jump 2|grounded|dir r|clear 300"), ["Doors"])],
 }
 
 

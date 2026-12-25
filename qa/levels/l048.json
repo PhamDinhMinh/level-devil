@@ -296,152 +296,100 @@
    "id": "l048_s04",
    "solution": [
     "dir r",
-    "to 484",
+    "to 236",
+    "jump 2",
+    "grounded",
+    "to 372",
     "dir 0",
-    "wait 3",
+    "wait 55",
+    "to 520",
     "jump 2",
-    "wait 20",
     "grounded",
+    "to 848",
     "jump 2",
-    "dir r",
-    "wait 12",
+    "grounded",
+    "to 1000",
+    "dir l",
+    "to 952",
+    "jump 2",
+    "grounded",
+    "to 600",
     "dir 0",
-    "grounded",
-    "to 560",
-    "jump 2",
-    "grounded",
-    "to 676",
-    "jump 2",
-    "grounded",
-    "to 792",
-    "dir 0",
-    "clear"
+    "clear 600"
    ],
    "naive_dies": true,
    "wrong": [
     {
-     "label": "run right and jump the pit where it is drawn from afar",
+     "label": "hold right",
      "route": [
       "dir r",
-      "to 946",
-      "jump 2",
-      "grounded",
-      "dir r",
-      "wait 60"
+      "clear 300"
      ],
      "fires": [
-      "TeethC",
-      "P"
+      "Doors"
      ]
     },
     {
-     "label": "run right under the shelf, the teeth show, no hop",
+     "label": "jump at the second as at the first",
      "route": [
       "dir r",
-      "wait 200"
+      "to 236",
+      "jump 2",
+      "grounded",
+      "to 380",
+      "jump 2",
+      "clear 120"
      ],
      "fires": [
-      "TeethC"
+      "Doors"
      ]
     },
     {
-     "label": "from the shelf, both tooth rows in one jump",
+     "label": "stop at the third as at the second",
      "route": [
       "dir r",
-      "to 484",
+      "to 236",
+      "jump 2",
+      "grounded",
+      "to 372",
       "dir 0",
-      "wait 3",
-      "jump 2",
-      "wait 20",
-      "grounded",
-      "jump 2",
-      "dir r",
-      "wait 12",
+      "wait 55",
+      "to 520",
       "dir 0",
-      "grounded",
-      "to 560",
-      "jump 2",
-      "grounded",
-      "to 648",
-      "jump 2",
-      "grounded",
-      "wait 60"
+      "clear 200"
      ],
      "fires": [
-      "TeethA"
+      "Doors"
      ]
     },
     {
-     "label": "walk onto the first row trusting nothing, then on into the second",
+     "label": "run after the fourth",
      "route": [
       "dir r",
-      "to 484",
-      "dir 0",
-      "wait 3",
+      "to 236",
       "jump 2",
-      "wait 20",
       "grounded",
+      "to 372",
+      "dir 0",
+      "wait 55",
+      "to 520",
       "jump 2",
+      "grounded",
       "dir r",
-      "wait 12",
-      "dir 0",
-      "grounded",
-      "to 560",
-      "jump 2",
-      "grounded",
-      "to 700",
-      "dir 0",
-      "wait 10",
-      "dir r",
-      "wait 60"
+      "clear 300"
      ],
      "fires": [
-      "TeethA"
+      "Doors"
      ]
     }
    ],
    "map": [
     {
      "id": "O1",
-     "reference": "R48-4-1, -2: a SLIDE piece is solid at its true place and drawn 96 pt away while he is far; from the spawn the pit seems to lie at 960–1056, from 96 pt on it is at 1056–1152",
+     "reference": "each door turns into another danger as he comes to it, and the answer to one is wrong for the next; the real one comes up behind his back, is gone when he turns to it and walks up to him while he stands with his back to it",
      "nodes": [
-      "P"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O2",
-     "reference": "R48-4-3: the door in plain view is a FAR piece: a door in every respect until he comes within 48; then it is gone, and it never kills",
-     "nodes": [
-      "FarDoor",
-      "D1"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O3",
-     "reference": "R48-4-4: the real door stands on the shelf and exists only within 96 pt of his middle: from the floor it is never seen",
-     "nodes": [
-      "NearDoor",
-      "D2"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O4",
-     "reference": "R48-4-5: on the shelf a FAR tooth row beside a real one: from the floor one row of 96; the first half goes as he comes, the second stays",
-     "nodes": [
-      "TeethA",
-      "TeethB"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O5",
-     "reference": "R48-4-6: NEAR teeth on the floor where the pit seemed to be: they show, with the true floor under them, 96 ahead of whoever runs right under the shelf; two one-way rungs lead up to the shelf",
-     "nodes": [
-      "TeethC",
-      "@terrain"
+      "Doors",
+      "@exit"
      ],
      "status": "OWN"
     }
