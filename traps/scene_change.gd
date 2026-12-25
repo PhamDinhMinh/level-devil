@@ -193,6 +193,9 @@ func paint_picture(ci: Object) -> void:
 			var y := roundf(wave(x + COL / 2.0) / 3.0) * 3.0
 			ci.draw_rect(Rect2(x, y, COL, 760.0 - y), col)
 			x += COL
+		ci.draw_rect(Rect2(gap.x, 624, gap.y - gap.x, 136), SunsetMint.BODY)
+		ci.draw_rect(Rect2(gap.x, 624, gap.y - gap.x, SunsetMint.SURFACE_H), SunsetMint.SURFACE)
+		ci.draw_rect(Rect2(gap.x, 624 + SunsetMint.SURFACE_H, gap.y - gap.x, SunsetMint.EDGE_H), SunsetMint.EDGE)
 		_teeth(ci, gap.x, gap.y, 609.0)
 	else:
 		ci.draw_rect(Rect2(ground.x, floor_y, gap.x - ground.x, 240), col)
@@ -206,7 +209,7 @@ func _teeth(ci: Object, x0: float, x1: float, y: float) -> void:
 	while x < x1 - 1.0:
 		for row in 5:
 			var w: float = Spikes.ROWS_TALL[row] * 3.0
-			ci.draw_rect(Rect2(x + 12.0 - w / 2.0, y + row * 3.0, w, 3), Color("#C9C2D1") if row else SunsetMint.SURFACE)
+			ci.draw_rect(Rect2(x + 12.0 - w / 2.0, y + row * 3.0, w, 3), SunsetMint.INK)
 		x += 24.0
 
 

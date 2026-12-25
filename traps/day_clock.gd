@@ -41,6 +41,7 @@ var _stars: Array[StaticBody2D] = []
 var _door: ExitDoor
 var _back: Node2D
 var _front: Node2D
+var _veil: Node2D
 
 
 func _build() -> void:
@@ -54,6 +55,10 @@ func _build() -> void:
 	ridges.z_index = -7
 	ridges.draw.connect(func() -> void: paint_ridges(ridges))
 	add_child(ridges)
+	_veil = Node2D.new()            # the dusk lies over the hills too
+	_veil.z_index = -6
+	_veil.draw.connect(func() -> void: paint_veil(_veil))
+	add_child(_veil)
 	_front = Node2D.new()
 	_front.z_index = 0
 	_front.draw.connect(func() -> void: paint_front(_front))
@@ -143,6 +148,7 @@ func _physics_process(delta: float) -> void:
 	_set_things()
 	_back.queue_redraw()
 	_front.queue_redraw()
+	_veil.queue_redraw()
 
 
 ## 0 by day, 1 by night; it gets dark a little before the sun is gone, so he can see it coming.
@@ -163,6 +169,9 @@ func paint_sky(ci: Object) -> void:
 	ci.draw_rect(Rect2(SKY_X - 48.0, SKY_Y - 48.0, 96, 96), SunsetMint.SKY)
 	if shown < day_len:
 		FallingSun.paint_disc(ci, sun())
+
+
+func paint_veil(ci: Object) -> void:
 	var k := dark()
 	if k > 0.0:
 		var col := DUSK
@@ -205,7 +214,7 @@ func paint_front(ci: Object) -> void:
 				var w: float = Spikes.ROWS_TALL[row] * 3.0
 				var y := r.position.y - roundf(15.0 * k / 3.0) * 3.0 + row * 3.0
 				if y < r.position.y:
-					ci.draw_rect(Rect2(r.position.x + 24.0 * i + 12.0 - w / 2.0, y, w, 3), Color("#C9C2D1") if row else SunsetMint.SURFACE)
+					ci.draw_rect(Rect2(r.position.x + 24.0 * i + 12.0 - w / 2.0, y, w, 3), SunsetMint.INK)
 
 
 func reads_him() -> bool:

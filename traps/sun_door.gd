@@ -327,7 +327,7 @@ func paint_front(ci: Object) -> void:
 				var w: float = Spikes.ROWS_TALL[row] * 3.0
 				var y := r.position.y - roundf(5.0 * up_t / 0.25) * 3.0 + row * 3.0
 				if y < r.position.y:
-					ci.draw_rect(Rect2(r.position.x + 24.0 * i + 12.0 - w / 2.0, y, w, 3), Color("#C9C2D1") if row else SunsetMint.SURFACE)
+					ci.draw_rect(Rect2(r.position.x + 24.0 * i + 12.0 - w / 2.0, y, w, 3), SunsetMint.INK)
 
 
 func reads_him() -> bool:
