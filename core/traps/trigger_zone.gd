@@ -73,7 +73,7 @@ func _on_body_entered(b: Node2D) -> void:
 
 func _fire(b: Node2D) -> void:
 	if b is GhostBody:      # Batch 20 (Level 049·3): a ghost that presses counts as a Nib; the zone fires with no player
-		if not armed or _grace > 0 or not (b as GhostBody).is_pressing() or not (b as GhostBody).meets(require):
+		if not armed or _grace > 0 or not (b as GhostBody).is_pressing() or not (b as GhostBody).meets(require) or (require_dir != 0 and not (b as GhostBody).goes(require_dir)):
 			return
 		if one_shot:
 			armed = false
