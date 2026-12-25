@@ -19,6 +19,8 @@ extends TrapBase
 ##                     comes along the steps of his present life at `trail_speed`, deadly: it leaves out every rest, so it gets nearer whenever he stops
 ##              FOLLOW it gets up, runs and leaps to him and stands `beside` pt from him, wherever he goes (harmless; a slab that hunts it comes along)
 ##              WAIT   it leaps to `post` and waits there; once he is in `lure` it steps to `post_to` (onto a switch), stands there `post_time` s and is gone
+##              WAIT without a `lure`: it stays at `post` until somebody (traps/family_door.gd) calls hunt(), hide_in() or come_out(). A life that ended with
+##              his feet in `stay` stays there instead: it goes on holding what he held
 ##   cut_x      WAIT: it leaves his old life at once when he stands on the ground past this x
 ##   pick       of the lives the room remembers it takes the one in which he stood longest in this rect (empty = the `life`-th last one)
 ##   skip_rest  s: a rest in the recording longer than this is cut down to it (0 = off)
@@ -31,9 +33,9 @@ signal woke(g: Ghost)                ## `after`: his old life is over and it doe
 
 enum Touch { NONE, KILLS, SOLID }
 enum End { VANISH, STAY }
-enum Phase { WAIT, SHOW, FADE, DONE, TURN, BACK, TRAIL, COME, POST, PRESS }
+enum Phase { WAIT, SHOW, FADE, DONE, TURN, BACK, TRAIL, COME, POST, PRESS, AWAY, HUNT }
 enum After { NOTHING, TURN, FOLLOW, WAIT }
-const MOVING := [Phase.SHOW, Phase.TURN, Phase.BACK, Phase.TRAIL, Phase.COME, Phase.POST, Phase.PRESS]
+const MOVING := [Phase.SHOW, Phase.TURN, Phase.BACK, Phase.TRAIL, Phase.COME, Phase.POST, Phase.PRESS, Phase.HUNT]
 
 const HURT := Vector2(20, 32)        ## 2 pt inside Nib's 24 × 36
 const SPAWN_FRAMES := 4              ## frames per spawn picture before the replay
@@ -58,6 +60,7 @@ const SPAWN_FRAMES := 4              ## frames per spawn picture before the repl
 @export var post_to := Vector2.ZERO
 @export var lure := Rect2()
 @export var post_time := 1.2
+@export var stay := Rect2()
 @export var cut_x := INF
 @export var pick := Rect2()
 @export var skip_rest := 0.0
@@ -79,6 +82,8 @@ var _vy := 0.0                       ## a leap (COME, POST)
 var _from := Vector2.ZERO
 var _to := Vector2.ZERO
 var _leap := -1.0                    ## < 0 = no leap
+var stays := false                   ## WAIT: it stays where his life ended (`stay`)
+var _way := 0.0                      ## HUNT: the way it runs, 0 = it makes up its mind
 var _near := false                   ## COME: it has caught up with him; it follows again when he is more than a few steps away
 var _run := 0                        ## frame of its own walk
 var _t := 0                          ## Frames since control came back in this life
@@ -140,6 +145,8 @@ func _restore() -> void:
 	_leap = -1.0
 	_run = 0
 	_near = false
+	_way = 0.0
+	stays = false
 	moved = false
 	grounded = false
 	art.visible = false
@@ -222,6 +229,7 @@ func _physics_process(delta: float) -> void:
 						_wake(Phase.COME)
 						_wait = turn_wait
 					After.WAIT:
+						stays = stay.has_point(feet - Vector2(0, 1))
 						_wake(Phase.POST)
 					_:
 						_begin_fade()
@@ -274,7 +282,7 @@ func _physics_process(delta: float) -> void:
 				else:
 					_near = false
 		Phase.POST:
-			if _travel(post, delta):
+			if stays or _travel(post, delta):
 				_stand(p)
 				if lure.has_point(p.global_position - Vector2(0, 1)):
 					phase = Phase.PRESS
@@ -285,6 +293,70 @@ func _physics_process(delta: float) -> void:
 				_wait -= delta
 				if _wait <= 0.0:
 					_begin_fade()
+
+
+		Phase.HUNT:
+			_wait -= delta
+			if _wait > 0.0:
+				_stand(p)
+			else:
+				_chase(p, delta)
+			_bite(p)
+
+
+## `traps/family_door.gd`: it waits at its post, ready to be called.
+func is_waiting() -> bool:
+	return phase == Phase.POST and not stays and feet.distance_to(post) < 8.0
+
+
+## It has stood there long enough: after `wait` s it runs at him, deadly. It runs on past him and needs a moment to turn.
+func hunt(wait := 0.35) -> void:
+	phase = Phase.HUNT
+	_wait = wait
+	_way = 0.0
+
+
+## It goes into a door: not in the room until come_out().
+func hide_in() -> void:
+	phase = Phase.AWAY
+	art.visible = false
+	_set_body(false)
+
+
+func come_out(at: Vector2, wait := 0.35) -> void:
+	feet = at
+	_leap = -1.0
+	_put()
+	art.visible = true
+	_set_body(true)
+	hunt(wait)
+
+
+func _chase(p: Player, delta: float) -> void:
+	if _leap >= 0.0:
+		_travel(_to, delta)
+		return
+	var dx := p.global_position.x - feet.x
+	if _way == 0.0:
+		_way = signf(dx) if dx != 0.0 else 1.0
+	elif dx * _way < -90.0:                      # past him: it stops and turns
+		_way = 0.0
+		_wait = 0.4
+		return
+	var goal := feet + Vector2(_way * 40.0, 0)
+	if feet.x + _way * 14.0 < 66.0 or feet.x + _way * 14.0 > 1230.0:      # the wall of the room
+		_way = 0.0
+		_wait = 0.4
+	elif absf(_ground(goal.x - _way * 26.0) - feet.y) < 3.0:
+		_travel(goal, delta)
+	else:                                        # a hole: over it, as far as he can
+		for k in range(4, 9):
+			var x := feet.x + _way * 24.0 * k
+			if absf(_ground(x) - feet.y) < 3.0:
+				_from = feet
+				_to = Vector2(x + _way * 12.0, feet.y)
+				_leap = 0.0
+				break
 
 
 ## The life it runs: the `life`-th last one, or the one in which he stood longest in `pick`.
@@ -473,7 +545,7 @@ func _nib_hurt(p: Player) -> Rect2:
 
 
 func can_hurt() -> bool:
-	return touch == Touch.KILLS or after in [After.TURN, After.WAIT]      # WAIT: it takes the floor from under him
+	return touch == Touch.KILLS or after in [After.TURN, After.WAIT]      # WAIT: it takes the floor from under him, or comes for him
 
 
 func pursues() -> bool:

@@ -1,113 +1,119 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
-[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="3"]
-[ext_resource type="Script" path="res://traps/hidden_platform.gd" id="4"]
-[ext_resource type="Script" path="res://traps/beat.gd" id="5"]
-[ext_resource type="Script" path="res://traps/beat_spikes.gd" id="6"]
-[ext_resource type="Script" path="res://traps/ghost.gd" id="7"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="8"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="3"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="4"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="5"]
+[ext_resource type="Script" path="res://traps/ghost.gd" id="6"]
+[ext_resource type="Script" path="res://traps/family_door.gd" id="7"]
 
 [node name="Stage05" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l049_s05"
-spawn_point = Vector2(380, 576)
+spawn_point = Vector2(240, 528)
 kill_y = 760
 view_rect = Rect2(8, 0, 1280, 720)
 baseline_physics = true
 art_style = &"sunset_mint"
-main_floor_y = 576
+main_floor_y = 528
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 1296, 96), Rect2(0, 96, 48, 624), Rect2(1248, 96, 48, 624), Rect2(240, 528, 96, 48), Rect2(144, 480, 96, 96), Rect2(48, 432, 96, 144), Rect2(48, 576, 576, 144), Rect2(720, 576, 528, 144)])
-
-[node name="Ledge1a" type="StaticBody2D" parent="."]
-script = ExtResource("3")
-rect = Rect2(144, 432, 576, 12)
-
-[node name="Rung1" type="StaticBody2D" parent="."]
-script = ExtResource("3")
-rect = Rect2(384, 384, 96, 12)
-
-[node name="Rung2" type="StaticBody2D" parent="."]
-script = ExtResource("3")
-rect = Rect2(432, 336, 96, 12)
-
-[node name="Ledge1Gap" type="Node2D" parent="."]
-script = ExtResource("4")
-platform_rect = Rect2(720, 432, 96, 12)
-reveal = 2
-action = 1
-blink_count = 0
-wobble_time = 0
-trigger_delay = 0.3
-trigger_rect = Rect2(720, 430, 96, 14)
-zone_require = 1
-one_way = true
-line_look = true
-trap_id = &"l049_s05_ledge1gap"
-
-[node name="Ledge1b" type="StaticBody2D" parent="."]
-script = ExtResource("3")
-rect = Rect2(816, 432, 96, 12)
-
-[node name="Ledge2a" type="StaticBody2D" parent="."]
-script = ExtResource("3")
-rect = Rect2(480, 288, 432, 12)
-
-[node name="Ledge2Strip" type="Node2D" parent="."]
-script = ExtResource("4")
-platform_rect = Rect2(912, 288, 96, 12)
-reveal = 2
-action = 1
-blink_count = 0
-wobble_time = 0
-trigger_delay = 0.2
-trigger_rect = Rect2(840, 240, 168, 50)
-zone_require = 0
-one_way = true
-line_look = true
-trap_id = &"l049_s05_ledge2strip"
-
-[node name="Ledge2b" type="StaticBody2D" parent="."]
-script = ExtResource("3")
-rect = Rect2(1008, 288, 48, 12)
-
-[node name="Beat" type="Node2D" parent="."]
-script = ExtResource("5")
-first = 1.28
-period = 0.6
-trap_id = &"l049_s05_beat"
-
-[node name="Teeth" type="Node2D" parent="."]
-script = ExtResource("6")
-spikes_pos = Vector2(960, 564)
-count = 2
-beat = NodePath("../Beat")
-phase = 1
-visual_hazard = true
-trap_id = &"l049_s05_teeth"
-
-[node name="GhostA" type="Node2D" parent="."]
-script = ExtResource("7")
-lag = 0.5
-touch = 1
-max_time = 30
-trap_id = &"l049_s05_ghosta"
-
-[node name="GhostB" type="Node2D" parent="."]
-script = ExtResource("7")
-lag = 0.5
-touch = 1
-reverse = true
-life = 2
-max_time = 30
-trap_id = &"l049_s05_ghostb"
+solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 672), Rect2(1248, 48, 48, 672), Rect2(48, 528, 432, 192), Rect2(576, 528, 672, 192)])
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(1212, 576)
-script = ExtResource("8")
-shut_while = Array[NodePath]([NodePath("../GhostA"), NodePath("../GhostB")])
-open_delay = 0.3
+position = Vector2(1190, 528)
+script = ExtResource("3")
+
+[node name="Tile" type="Node2D" parent="."]
+script = ExtResource("4")
+segment_rect = Rect2(480, 528, 96, 192)
+trigger_rect = Rect2(488, 432, 24, 96)
+shake_time = 0
+trap_id = &"l049_s05_tile"
+
+[node name="SwitchTeeth" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(776, 516)
+count = 2
+trigger_rect = Rect2(784, 480, 32, 48)
+trigger_delay = 0.45
+up_time = 0.5
+visual_hazard = true
+trap_id = &"l049_s05_switchteeth"
+
+[node name="BackTeeth" type="Node2D" parent="."]
+script = ExtResource("5")
+spikes_pos = Vector2(648, 516)
+count = 2
+trigger_rect = Rect2(706, 432, 24, 96)
+zone_dir = -1
+trigger_delay = 0.06
+up_time = -1
+visual_hazard = true
+trap_id = &"l049_s05_backteeth"
+
+[node name="Ghost1" type="Node2D" parent="."]
+script = ExtResource("6")
+lag = 0.3
+life = 1
+after = 3
+presses = true
+skip_rest = 0.6
+post = Vector2(1156, 528)
+stay = Rect2(780, 480, 40, 48)
+trap_id = &"l049_s05_ghost1"
+
+[node name="Ghost2" type="Node2D" parent="."]
+script = ExtResource("6")
+lag = 0.3
+life = 2
+after = 3
+presses = true
+skip_rest = 0.6
+post = Vector2(1132, 528)
+stay = Rect2(780, 480, 40, 48)
+trap_id = &"l049_s05_ghost2"
+
+[node name="Ghost3" type="Node2D" parent="."]
+script = ExtResource("6")
+lag = 0.3
+life = 3
+after = 3
+presses = true
+skip_rest = 0.6
+post = Vector2(1108, 528)
+stay = Rect2(780, 480, 40, 48)
+trap_id = &"l049_s05_ghost3"
+
+[node name="Ghost4" type="Node2D" parent="."]
+script = ExtResource("6")
+lag = 0.3
+life = 4
+after = 3
+presses = true
+skip_rest = 0.6
+post = Vector2(1084, 528)
+stay = Rect2(780, 480, 40, 48)
+trap_id = &"l049_s05_ghost4"
+
+[node name="Ghost5" type="Node2D" parent="."]
+script = ExtResource("6")
+lag = 0.3
+life = 5
+after = 3
+presses = true
+skip_rest = 0.6
+post = Vector2(1060, 528)
+stay = Rect2(780, 480, 40, 48)
+trap_id = &"l049_s05_ghost5"
+
+[node name="Family" type="Node2D" parent="."]
+script = ExtResource("7")
+door = NodePath("../Exit")
+family = Array[NodePath]([NodePath("../Ghost1"), NodePath("../Ghost2"), NodePath("../Ghost3"), NodePath("../Ghost4"), NodePath("../Ghost5")])
+other = Vector2(84, 528)
+clamp = Rect2(780, 480, 40, 48)
+nub = Rect2(788, 516, 24, 12)
+trap_id = &"l049_s05_family"

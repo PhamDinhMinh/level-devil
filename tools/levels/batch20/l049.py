@@ -268,58 +268,44 @@ STAGE4 = {
 }
 
 
-# ---- 049·5 Family Reunion (combine, spike) ------------------------------------------------------------------------------------------------
-# Two ghosts: the last life forwards (049·1) and the one before backwards (049·2), each on its own lane and time; the door is shut while a ghost
-# is in the room. Three lanes 144 apart, one-way lines, with the pieces of the level on them.
-S5_FLOOR = f("dir r|to 615|hop|to 900|dir 0|tick 6|dir r|to 1170|dir 0|ghost_gone|dir r|clear")
-S5_UP = f(CLIMB, "to 376|jump 4|grounded|jump 4|grounded|jump 4|grounded|to 900|hop|to 1040|hop|dir 0|ghost_gone|to 1212|clear")
+# ---- 049·5 Family Reunion ------------------------------------------------------------------------------------------------------------------
+# The door is shut to a stranger. His former lives run ahead of him, line up beside it, and it opens. When he comes, the first of them goes in and takes
+# the door along to where he started; the others run at him. The one in the door comes out again before he is there. A life that ended on the
+# switch in the middle goes on standing there: then nobody can carry the door off.
+S5_LIVES = [f("dir r|to 2000"),
+            f("dir r|to 456|jump 22|grounded|to 1030|dir l|to 742|jump 22|grounded|to 588|jump 22|grounded|to 254|jump 22|grounded|to 84|clear")]
+S5_CLAMP = [f("dir r|to 456|jump 22|grounded|to 800|dir 0|wait 90"), f("dir r|to 2000"), f("wait 300|dir r|to 456|jump 22|grounded|to 742|jump 22|grounded|to 1190|clear")]
+S5_FAMILY = 5
 
 STAGE5 = {
-    "spawn": SPAWN, "kill_y": KILL_Y, "props": props(FLOOR),
-    "solids": room() + CORNER + floor_with_pit(624, 720),
+    "spawn": v(240, F), "kill_y": KILL_Y, "props": props(F),
+    "solids": SHELL + [r(48, F, 432, 192), r(576, F, 672, 192)],
     "nodes": [
-        ("oneway", "Ledge1a", {"rect": r(144, 432, 576, 12)}),
-        ("oneway", "Rung1", {"rect": r(384, 384, 96, 12)}),
-        ("oneway", "Rung2", {"rect": r(432, 336, 96, 12)}),
-        vanish("Ledge1Gap", r(720, 432, 96, 12), one_way=True),
-        ("oneway", "Ledge1b", {"rect": r(816, 432, 96, 12)}),
-        ("oneway", "Ledge2a", {"rect": r(480, 288, 432, 12)}),
-        vanish("Ledge2Strip", r(912, 288, 96, 12), delay=0.2, zone=r(840, 240, 168, 50), one_way=True, require="any"),
-        ("oneway", "Ledge2b", {"rect": r(1008, 288, 48, 12)}),
-        beat(),
-        beat_teeth("Teeth", 960, FLOOR, 2),
-        ghost("GhostA", touch=1),
-        ghost("GhostB", touch=1, reverse=True, life=2),
-        ("exit", "Exit", {"position": v(1212, FLOOR), "shut_while": [Path("../GhostA"), Path("../GhostB")], "open_delay": 0.3}),
+        ("exit", "Exit", {"position": v(1190, F)}),
+        trap("Tile", "collapsing_floor", {"segment_rect": r(480, F, 96, 192), "trigger_rect": r(488, 432, 24, 96), "shake_time": 0.0}),
+        trap("SwitchTeeth", "hidden_spikes", {"spikes_pos": v(776, F - 12), "count": 2, "trigger_rect": r(784, 480, 32, 48), "trigger_delay": 0.45, "up_time": 0.5, "visual_hazard": True}),
+        trap("BackTeeth", "hidden_spikes", {"spikes_pos": v(648, F - 12), "count": 2, "trigger_rect": r(706, 432, 24, 96), "zone_dir": -1, "trigger_delay": 0.06, "up_time": -1.0, "visual_hazard": True}),
+    ] + [ghost("Ghost%d" % (i + 1), life=i + 1, after=3, presses=True, lag=0.3, skip_rest=0.6, post=v(1156 - 24 * i, F), stay=r(780, 480, 40, 48)) for i in range(S5_FAMILY)] + [
+        trap("Family", "family_door", {"door": Path("../Exit"), "family": [Path("../Ghost%d" % (i + 1)) for i in range(S5_FAMILY)], "other": v(84, F),
+                                       "clamp": r(780, 480, 40, 48), "nub": r(788, F - 12, 24, 12)}),
     ],
-    "def": d(difficulty=7, solution=S5_FLOOR, par=12.0, deaths=(20, 40), goal="Everyone you were is here. The door waits for all of them.",
-             tags=["memory", "timing", "combination", "finale", "two_tier", "patience"]),
+    "def": d(difficulty=7, lives=S5_LIVES, par=22.0, deaths=(12, 20), goal="They have all come. They have waited for you.", mechanic="family_door",
+             tags=["memory", "combination", "finale", "chain", "direction_reversal", "keep_moving"]),
     "name": "Family Reunion",
     "map": [
-        ("O1", "R49-5-1: the ghost of the last life, forwards, kills on touch, 0.5 s behind him (the rule of 049·1)", ["GhostA"], "OWN"),
-        ("O2", "R49-5-2: the ghost of the life before last, backwards, kills on touch (the rule of 049·2); life 2 has only the first, life 3 on has both", ["GhostB"], "OWN"),
-        ("O3", "R49-5-3: the door is shut while a ghost is in the room or still to come, and opens 0.3 s after the last one has faded; life 1 open from the start", ["@exit"], "OWN"),
-        ("O4", "R49-5-5: three lanes 144 apart: the floor with the pit and the beat teeth; the middle lane with a piece that goes 0.3 s after his feet, ending over the beat teeth; the top lane, reached over two one-way rungs, with a strip that opens 0.2 s after its zone, ending over the plain floor by the door",
-         ["Beat", "Teeth", "Ledge1Gap", "Ledge2Strip"], "OWN"),
+        ("O1", "the door is shut as long as nobody he knows stands beside it; his last five lives run ahead, spring what they sprang, and line up there: it opens", ["Family"] + ["Ghost%d" % (i + 1) for i in range(S5_FAMILY)], "OWN"),
+        ("O2", "when he comes near, the first of them goes in and the door is gone with it, to the wall behind the place he started from; the others run at him", ["Family"], "OWN"),
+        ("O3", "before he is there, the one in the door comes out at him", ["Family"], "OWN"),
+        ("O4", "a life that ended on the switch goes on standing on it: the door is held and nobody takes it", ["Family", "SwitchTeeth"], "OWN"),
+        ("O5", "a tile that goes, and teeth on the way back only", ["Tile", "BackTeeth"], "OWN"),
     ],
     "wrong": [
-        ("hold right", f("dir r|wait 300")),
-        ("walk over the middle lane's piece", f(CLIMB, "to 700|dir 0|wait 10|dir r|to 790|dir 0|wait 60"), ["Ledge1Gap"], "falls"),
-        ("wait at the spawn after a death", f("wait 90"), [], "after"),
-        ("the floor again, slower", f("dir r|to 500|dir 0|wait 60|dir r|to 615|hop|wait 60"), [], "after"),
+        ("hold right", f("dir r|clear 300"), ["Tile"]),
+        ("stand on the switch", f("dir r|to 456|jump 22|grounded|to 800|dir 0|clear 200"), ["SwitchTeeth"]),
     ],
-    "why": "His two best attempts are in the room with him and the door waits for the longer of them: every good attempt makes the next one longer. In life 2 he reaches the door and it does not open.",
-    "decisions": [
-        "The lanes are one-way lines 12 pt thick (not 48 pt slabs): with 48 pt ledges the lane under one would be 96 high and a jump there would bump; now every lane has 132 pt of head room",
-        "The proposal's landing teeth under the top lane's end were tried and dropped: a run off a 288 pt edge comes down about 145 pt out (the fall cap of 600 pt/s), where the door stands, and a jump even further; with the wall at 1248 nothing could tell a drop from a jump there. The top lane's hazard is its strip; its end is a drop onto the plain floor. The middle lane's end at 912 drops onto the beat teeth",
-        "Recordings are replayed for at most 30 s in this stage (proposal R49-5-4): a ghost of a longer life fades at 30 s wherever it is; the door waits that long at most",
-        "The top lane's strip is a hidden_platform with a look-ahead zone (the collapsing_floor piece is 48 thick and would not look like a line)",
-    ],
+    "why": "Everything he has made in this stage is glad to see him. The more often he died, the more of them there are.",
+    "decisions": ["Two ways: run back after the door, or die on the switch once and let that life hold it",
+                  "At most five lives are in the room; the others are forgotten"],
 }
-
-for _g in ("GhostA", "GhostB"):
-    for _n in STAGE5["nodes"]:
-        if _n[1] == _g:
-            _n[2]["max_time"] = 30.0
 
 STAGES = [STAGE1, STAGE2, STAGE3, STAGE4, STAGE5]

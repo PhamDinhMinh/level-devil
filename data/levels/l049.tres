@@ -73,14 +73,14 @@ id = &"l049_s05"
 index = 5
 name_key = "stage.l049.s05"
 scene = "res://scenes/stages/l049/s05.tscn"
-spawn = Vector2(380, 576)
+spawn = Vector2(240, 528)
 difficulty = 7
-teaching_goal = "Everyone you were is here. The door waits for all of them."
-mechanic = &"ghost"
-tags = PackedStringArray("memory", "timing", "combination", "finale", "two_tier", "patience")
-par_time_s = 12
-expected_deaths = Vector2i(20, 40)
-solution = PackedStringArray("dir r", "to 615", "hop", "to 900", "dir 0", "tick 6", "dir r", "to 1170", "dir 0", "ghost_gone", "dir r", "clear")
+teaching_goal = "They have all come. They have waited for you."
+mechanic = &"family_door"
+tags = PackedStringArray("memory", "combination", "finale", "chain", "direction_reversal", "keep_moving")
+par_time_s = 22
+expected_deaths = Vector2i(12, 20)
+solution = PackedStringArray("dir r", "to 2000", "life", "dir r", "to 456", "jump 22", "grounded", "to 1030", "dir l", "to 742", "jump 22", "grounded", "to 588", "jump 22", "grounded", "to 254", "jump 22", "grounded", "to 84", "clear")
 naive_dies = true
 
 [resource]

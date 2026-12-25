@@ -383,115 +383,100 @@
    "id": "l049_s05",
    "solution": [
     "dir r",
-    "to 615",
-    "hop",
-    "to 900",
-    "dir 0",
-    "tick 6",
+    "to 2000",
+    "life",
     "dir r",
-    "to 1170",
-    "dir 0",
-    "ghost_gone",
-    "dir r",
+    "to 456",
+    "jump 22",
+    "grounded",
+    "to 1030",
+    "dir l",
+    "to 742",
+    "jump 22",
+    "grounded",
+    "to 588",
+    "jump 22",
+    "grounded",
+    "to 254",
+    "jump 22",
+    "grounded",
+    "to 84",
     "clear"
    ],
    "naive_dies": true,
+   "lives": 2,
    "wrong": [
     {
      "label": "hold right",
      "route": [
       "dir r",
-      "wait 300"
-     ],
-     "fires": []
-    },
-    {
-     "label": "walk over the middle lane's piece",
-     "route": [
-      "dir l",
-      "to 350",
-      "jump 4",
-      "grounded",
-      "wait 3",
-      "jump 4",
-      "grounded",
-      "wait 3",
-      "jump 4",
-      "grounded",
-      "wait 3",
-      "dir r",
-      "jump 4",
-      "grounded",
-      "to 700",
-      "dir 0",
-      "wait 10",
-      "dir r",
-      "to 790",
-      "dir 0",
-      "wait 60"
+      "clear 300"
      ],
      "fires": [
-      "Ledge1Gap"
-     ],
-     "ends": "falls"
+      "Tile"
+     ]
     },
     {
-     "label": "wait at the spawn after a death",
-     "route": [
-      "wait 90"
-     ],
-     "fires": [],
-     "ends": "after"
-    },
-    {
-     "label": "the floor again, slower",
+     "label": "stand on the switch",
      "route": [
       "dir r",
-      "to 500",
+      "to 456",
+      "jump 22",
+      "grounded",
+      "to 800",
       "dir 0",
-      "wait 60",
-      "dir r",
-      "to 615",
-      "hop",
-      "wait 60"
+      "clear 200"
      ],
-     "fires": [],
-     "ends": "after"
+     "fires": [
+      "SwitchTeeth"
+     ]
     }
    ],
    "map": [
     {
      "id": "O1",
-     "reference": "R49-5-1: the ghost of the last life, forwards, kills on touch, 0.5 s behind him (the rule of 049·1)",
+     "reference": "the door is shut as long as nobody he knows stands beside it; his last five lives run ahead, spring what they sprang, and line up there: it opens",
      "nodes": [
-      "GhostA"
+      "Family",
+      "Ghost1",
+      "Ghost2",
+      "Ghost3",
+      "Ghost4",
+      "Ghost5"
      ],
      "status": "OWN"
     },
     {
      "id": "O2",
-     "reference": "R49-5-2: the ghost of the life before last, backwards, kills on touch (the rule of 049·2); life 2 has only the first, life 3 on has both",
+     "reference": "when he comes near, the first of them goes in and the door is gone with it, to the wall behind the place he started from; the others run at him",
      "nodes": [
-      "GhostB"
+      "Family"
      ],
      "status": "OWN"
     },
     {
      "id": "O3",
-     "reference": "R49-5-3: the door is shut while a ghost is in the room or still to come, and opens 0.3 s after the last one has faded; life 1 open from the start",
+     "reference": "before he is there, the one in the door comes out at him",
      "nodes": [
-      "@exit"
+      "Family"
      ],
      "status": "OWN"
     },
     {
      "id": "O4",
-     "reference": "R49-5-5: three lanes 144 apart: the floor with the pit and the beat teeth; the middle lane with a piece that goes 0.3 s after his feet, ending over the beat teeth; the top lane, reached over two one-way rungs, with a strip that opens 0.2 s after its zone, ending over the plain floor by the door",
+     "reference": "a life that ended on the switch goes on standing on it: the door is held and nobody takes it",
      "nodes": [
-      "Beat",
-      "Teeth",
-      "Ledge1Gap",
-      "Ledge2Strip"
+      "Family",
+      "SwitchTeeth"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O5",
+     "reference": "a tile that goes, and teeth on the way back only",
+     "nodes": [
+      "Tile",
+      "BackTeeth"
      ],
      "status": "OWN"
     }
