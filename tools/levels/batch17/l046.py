@@ -1,11 +1,9 @@
-# Level 046 · Sinking Feeling (D6–D7). Batch 17 — our own design (the reference game ends with its Level 46; owner, 2026-12-25: "think of them
-# yourself"), approved 2026-12-25 and built the same day without a stop at the design gate. Design: docs/research/batch17_l046_design.md
-# (authoritative; rule ids R46-0-n for the level, R46-k-n for stage k). World 03 "Lost Desert". Engine: traps/sand_bed.gd, traps/spout.gd,
-# traps/sand_door.gd; Player.set_sand. Helpers injected by build_batch01.py: ground, walls, ref_props, spikes_up, spikes_down, v, r, Path, Sn, saw.
+# Level 046 · Something Down There (D4). Batch 17, the rework of 2026-12-25: our own design (no reference), after docs/BATCH_17_20_REWORK_PROPOSAL.md §3 and
+# docs/BATCH_17_20_REWORK_BUILD.md §3. The first version ("Sinking Feeling", quicksand) was not accepted by the owner: no surprise, too easy.
 #
-# The level's idea: sand is a new material of the ground. Whatever stands still on it goes under (36 pt/s), walking slows it (12 pt/s), a jump
-# gets him out (from a depth of 24 at most), and what the sand hides (its depth, a bottom, teeth, a door, a hole) is never shown until the sand
-# is gone. One look for every sand piece.
+# The level's idea: a worm lives in the ground. It is deaf to footsteps and hears every landing, and what it does always answers what he does. Every stage takes the
+# rule of the one before and turns it over: a door on its tongue, its back a ferry, two of them, the way through its mouth, and in the end the floor itself.
+# Traps: sand_worm (·1), worm_ferry (·2), worm_pair (·3), worm_swallow (·4), worm_floor (·5); one look: core/traps/worm_art.gd. Tests: suites 58_worm_s1 to s5.
 
 LEVEL = {
     "name": "Something Down There",
@@ -27,43 +25,11 @@ def trap(name, script, p):
     return ("trap", name, dict(p, script=script))
 
 
-def d(**kw):
-    return dict({"difficulty": 6, "naive_dies": True, "mechanic": "sand_bed"}, **kw)
-
-
 def f(*lines):
     """Bot lines written in one string, | between them."""
     return [x for s in lines for x in s.split("|") if x]
 
 
-def sand(name, rect, **kw):
-    """A bed of sand (traps/sand_bed.gd): rect's top is the surface, its bottom the end of the sand."""
-    return trap(name, "sand_bed", dict({"rect": rect}, **kw))
-
-
-def spout(name, mouth, bed, **kw):
-    return trap(name, "spout", dict({"mouth": mouth, "bed": Path("../" + bed)}, **kw))
-
-
-def sand_door(name, bed, **kw):
-    """The stage's Exit standing in a bed of sand (traps/sand_door.gd)."""
-    return trap(name, "sand_door", dict({"door": Path("../Exit"), "bed": Path("../" + bed)}, **kw))
-
-
-def line(name, x, way=0, band=None, **kw):
-    """Fires when Nib passes x (with his feet between the two heights of `band`)."""
-    p = {"line": float(x), "dir": way, "support_only": True}
-    if band:
-        p["band"] = v(*band)
-    return trap(name, "lap_line", dict(p, **kw))
-
-
-def hops(n, k=3):
-    return "|".join(["hop %d" % k] * n)
-
-
-# ==== THE REWORK (docs/BATCH_17_20_REWORK_BUILD.md §3, approved 2026-12-25): "Something Down There". A worm lives in the ground; it is deaf to footsteps and hears
-# every landing. Stages 1 and up are replaced one after the other; a stage under the old headline "046.k" further down is still the old quicksand one.
 F = 528.0
 SHELL = [r(0, 0, 1296, 48), r(0, 48, 48, 672), r(1248, 48, 48, 672)]
 
@@ -82,8 +48,10 @@ STAGE1 = {
     ],
     "def": w(solution=f("dir r|to 300|jump 22|grounded|dir l|to 200|dir 0|wait 60|dir r|to 868|jump 22|dir r|to 950|dir 0|grounded|wait 6|grounded|wait 40|dir r|grounded|to 1060|dir 0|wait 40|dir l|wait 45|grounded|jump 22|dir l|to 670|dir 0|wait 50|dir l|wait 46|dir 0|wait 48|dir l|clear 500"), par=20.0, deaths=(6, 12), goal="The door is right there."),
     "name": "Bait",
+    "why": "The door is the trap, the boulder is the key, and the real door is taken away from him when he reaches for it.",
     "map": [("O1", "the door stands on the tongue of something in the sand; it hears landings; the boulder makes it spit the real door out", ["Worm", "@exit"], "OWN")],
     "wrong": [("hold right", f("dir r|clear 300"), ["Worm"])],
+    "views": {"frames": [470, 560]},
 }
 
 
@@ -98,10 +66,14 @@ STAGE2 = {
     ],
     "def": w(solution=f("dir r|to 300|jump 23|wait 16|dir l|wait 18|dir r|wait 18|dir l|wait 18|dir r|wait 13|dir 0|wait 3|dir l|wait 2|dir r|wait 19|jump 23|clear 300"), mechanic="worm_ferry", tags=["keep_moving", "reactive"], par=16.0, deaths=(6, 12), goal="Somebody will catch you."),
     "name": "Free Ride",
+    "why": "What catches him is alive: no place on its back is good for long, and the bank he has reached is part of it.",
     "map": [("O1", "the pit is far too wide; whoever leaps is caught by the back of the worm: a ferry that dives when he stands still, runs when he walks to its head, bucks when he lands on it and turns "
                    "round before the bank", ["Ferry"], "OWN"),
             ("O2", "the far bank is its other end and swims back over the pit with him", ["Ferry", "@exit"], "OWN")],
-    "wrong": [("hold right", f("dir r|clear 300"), [])],
+    "wrong": [("hold right", f("dir r|clear 300"), []),
+              ("leap and stand still on its back", f("dir r|to 300|jump 23|grounded|dir 0|clear 300"), ["Ferry"]),
+              ("leap and run on over its head", f("dir r|to 300|jump 23|grounded|clear 300"), ["Ferry"])],
+    "views": {"frames": [110, 205]},
 }
 
 
@@ -115,10 +87,13 @@ STAGE3 = {
     ],
     "def": w(solution=f("dir r|wait 90|dir l|wait 50|dir 0|wait 200|dir r|to 850|dir 0|jump 23|wait 4|dir l|wait 28|dir 0|wait 35|dir r|wait 2|jump 23|wait 20|jump 23|clear 300"), mechanic="worm_pair", tags=["reading", "timing"], par=20.0, deaths=(6, 12), goal="Let them meet."),
     "name": "Two Mouths",
+    "why": "The lesson of stage 1 (call it, then go round it) kills: the second one goes for the way round.",
     "map": [("O1", "two worms hear every landing: the second one goes where he runs to; called half-way between them they ram each other and their heads are the step to the ledge, until one is trodden "
                    "on; every third time one hangs back", ["Pair"], "OWN"),
             ("O2", "the door stands on the lair of the second one: bait while it is at home, a door while it is away or knocked out under the stone", ["Pair", "@exit"], "OWN")],
-    "wrong": [("hold right", f("dir r|clear 300"), ["Pair"])],
+    "wrong": [("hold right", f("dir r|clear 300"), ["Pair"]),
+              ("step down and stand still", f("dir r|to 160|dir 0|clear 400"), ["Pair"])],
+    "views": {"frames": [585, 640]},
 }
 
 
@@ -134,9 +109,13 @@ STAGE4 = {
     ],
     "def": w(solution=f("dir r|to 353|dir l|wait 3|dir 0|wait 56|dir r|to 590|jump 23|grounded|dir r|to 676|dir 0|wait 20|dir l|to 658|jump 23|dir 0|wait 45|dir r|to 1650|jump 23|grounded|to 1935|jump 23|grounded|to 2350|dir 0|grounded|dir l|to 2090|jump 23|grounded|to 1800|jump 23|clear 400"), mechanic="worm_swallow", tags=["bait", "keep_moving", "reactive"], par=24.0, deaths=(6, 12), goal="It has your door."),
     "name": "Swallowed",
+    "why": "Three stages long its mouth is death; now it is the only way on, from one side only.",
     "map": [("O1", "it eats the door; while he stands on a stone it waits beside him with its mouth open to the sky: from the side it kills, from above it is the way", ["Worm"], "OWN"),
             ("O2", "its belly: every landing makes it gulp and the wall behind him comes nearer; the door is swallowed deeper just before he has it", ["Worm", "@exit"], "OWN")],
-    "wrong": [("hold right", f("dir r|clear 300"), ["Worm"])],
+    "wrong": [("hold right", f("dir r|clear 300"), ["Worm"]),
+              ("back off, then run into the open mouth", f("dir r|to 353|dir l|wait 3|dir 0|wait 56|dir r|to 590|jump 23|grounded|dir 0|wait 40|dir l|clear 300"), ["Worm"])],
+    "views": {"parts": [{"left": 0, "name": "part A: its mouth", "frames": [86, 250]},
+                        {"left": 1296, "name": "part B: its belly", "frames": [340, 560]}]},
 }
 
 
@@ -151,9 +130,12 @@ STAGE5 = {
     ],
     "def": w(solution=f("dir r|to 408|dir 0|wait 42|dir r|to 735|jump 23|grounded|to 880|jump 23|grounded|to 1024|jump 23|dir l|wait 72|dir 0|wait 40|dir l|to 238|dir 0|wait 100|dir l|to 196|jump 23|to 125|dir 0|clear 300"), mechanic="worm_floor", tags=["reading", "reactive", "combination"], par=30.0, deaths=(12, 20), goal="Solid ground at last."),
     "name": "The Floor Wakes",
+    "why": "There is no sand and no worm to be seen, and every rule of the four stages before is in the floor.",
     "map": [("O1", "the whole floor is its back: a mouth opens before him, the block he stands on rises to the teeth, the one he lands on dives, it tilts to stairs", ["Floor"], "OWN"),
             ("O2", "at the door it throws him off and turns round: the door is at the other end, too high for a jump, and only standing still lifts him there", ["Floor", "@exit"], "OWN")],
-    "wrong": [("hold right", f("dir r|clear 300"), ["Floor"])],
+    "wrong": [("hold right", f("dir r|clear 300"), ["Floor"]),
+              ("stand still before the mouth", f("dir r|to 408|dir 0|wait 60|dir l|wait 20|dir 0|clear 400"), ["Floor"])],
+    "views": {"frames": [108, 650]},
 }
 
 

@@ -329,6 +329,12 @@ func paint_front(ci) -> void:
 		WormArt.mouth(ci, wx, sand.position.y, up, gap, phase == Phase.STUN)
 
 
+## Everything it paints, in one go (the cards: tools/levels/stage_snapshot.gd).
+func card_paint(ci) -> void:
+	paint(ci)
+	paint_front(ci)
+
+
 func solid_rects() -> Array[Rect2]:
 	return [sand, stone]
 

@@ -246,6 +246,12 @@ func paint(ci) -> void:
 	WormArt.hump(ci, wx + LONG / 2.0, bed.position.y, 0.6)
 
 
+## Everything it paints, in one go (the cards: tools/levels/stage_snapshot.gd).
+func card_paint(ci) -> void:
+	WormArt.sand(ci, bed)
+	paint(ci)
+
+
 func solid_rects() -> Array[Rect2]:
 	return [bed, tail]
 
