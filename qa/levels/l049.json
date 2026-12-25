@@ -257,94 +257,121 @@
    "id": "l049_s04",
    "solution": [
     "dir r",
-    "to 665",
-    "hop",
-    "to 1020",
+    "to 2000",
+    "life",
+    "to 430",
     "dir 0",
-    "ghost_gone",
-    "fired SlabB,SlabC",
-    "wait 4",
-    "dir l",
-    "to 900",
+    "wait 160",
     "dir r",
-    "to 950",
-    "hop",
-    "hop",
-    "to 1180",
+    "to 492",
+    "jump 22",
+    "grounded",
+    "jump 22",
+    "grounded",
+    "to 940",
+    "dir 0",
+    "wait 26",
+    "dir l",
+    "to 815",
+    "dir 0",
+    "wait 70",
+    "dir r",
+    "to 850",
+    "jump 22",
+    "grounded",
+    "jump 22",
+    "grounded",
+    "dir l",
+    "to 1002",
+    "dir 0",
+    "wait 40",
+    "dir r",
+    "to 1015",
+    "jump 22",
+    "grounded",
+    "to 1212",
     "clear"
    ],
    "naive_dies": true,
+   "lives": 2,
    "wrong": [
     {
      "label": "hold right",
      "route": [
       "dir r",
-      "wait 300"
-     ],
-     "fires": []
-    },
-    {
-     "label": "a look at the pit",
-     "route": [
-      "dir r",
-      "to 500",
-      "dir 0",
-      "wait 90"
+      "clear 300"
      ],
      "fires": [
       "SlabA"
      ]
     },
     {
-     "label": "stand at the wall and stay",
+     "label": "run for the door",
      "route": [
       "dir r",
-      "to 665",
-      "hop",
-      "to 1030",
+      "to 575",
       "dir 0",
-      "wait 90"
+      "fired SlabA",
+      "dir l",
+      "to 500",
+      "dir 0",
+      "wait 50",
+      "dir r",
+      "to 505",
+      "jump 22",
+      "grounded",
+      "jump 22",
+      "grounded",
+      "to 938",
+      "dir 0",
+      "fired SlabB",
+      "dir l",
+      "to 872",
+      "dir 0",
+      "wait 50",
+      "dir r",
+      "to 878",
+      "jump 22",
+      "grounded",
+      "jump 22",
+      "grounded",
+      "dir r",
+      "clear 200"
      ],
      "fires": [
       "SlabC"
      ]
-    },
-    {
-     "label": "stand still while the ghost lives, and go on standing when it is gone",
-     "route": [
-      "dir r",
-      "to 500",
-      "dir 0",
-      "wait 300"
-     ],
-     "fires": [
-      "SlabA"
-     ],
-     "ends": "after"
     }
    ],
    "map": [
     {
      "id": "O1",
-     "reference": "R49-4-1, -4: the ghost passes through him; while it is in the room the slabs go for it, not for him; from the moment it is gone (and in life 1) they go for him",
+     "reference": "a slab under the ceiling goes along with its target and falls once it stands still: it is the end of whoever is under it and a step up the wall afterwards; the target is the ghost when there is one, else he",
+     "nodes": [
+      "SlabA",
+      "SlabB"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O2",
+     "reference": "when his old life is over the ghost gets up, comes after him and stands beside him: now the slab that wants it wants his place too, and he has to lead it to the wall",
      "nodes": [
       "Ghost"
      ],
      "status": "OWN"
     },
     {
-     "id": "O2",
-     "reference": "R49-4-2, -3: three stone slabs under the ceiling follow their target's x at 220 pt/s within their range and fall (288 pt in 0.6 s) once it has stood still 0.25 s under them; a slab lies as a step, never rises again, shatters when it lands on the ghost, and waits while another lies under the spot",
+     "id": "O3",
+     "reference": "the slab before the door does not want the ghost and does not wait for a stop: it falls where a runner is about to be",
      "nodes": [
-      "SlabA",
-      "SlabB",
       "SlabC"
      ],
      "status": "OWN"
     },
     {
-     "id": "O3",
-     "reference": "R49-4-5: the wall before the door is 72 high: a lying slab beside it is the step he needs",
+     "id": "O4",
+     "reference": "teeth in the corner: the way out of a life in which a slab lies in the wrong place",
      "nodes": [
       "@terrain"
      ],

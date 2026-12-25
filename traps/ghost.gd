@@ -79,6 +79,7 @@ var _vy := 0.0                       ## a leap (COME, POST)
 var _from := Vector2.ZERO
 var _to := Vector2.ZERO
 var _leap := -1.0                    ## < 0 = no leap
+var _near := false                   ## COME: it has caught up with him; it follows again when he is more than a few steps away
 var _run := 0                        ## frame of its own walk
 var _t := 0                          ## Frames since control came back in this life
 var _fade_left := 0.0
@@ -138,6 +139,7 @@ func _restore() -> void:
 	_wait = 0.0
 	_leap = -1.0
 	_run = 0
+	_near = false
 	moved = false
 	grounded = false
 	art.visible = false
@@ -262,10 +264,15 @@ func _physics_process(delta: float) -> void:
 			_wait -= delta
 			if _wait > 0.0:
 				_stand(p)
+			elif _near and absf(feet.x - p.global_position.x) <= beside + 26.0 and absf(feet.y - p.global_position.y) < 6.0:
+				_stand(p)                                    # near enough: he can walk past it
 			else:
 				var side := -1.0 if feet.x <= p.global_position.x else 1.0
 				if _travel(Vector2(p.global_position.x + side * beside, p.global_position.y), delta, p.is_on_floor()):
 					_stand(p)
+					_near = true
+				else:
+					_near = false
 		Phase.POST:
 			if _travel(post, delta):
 				_stand(p)

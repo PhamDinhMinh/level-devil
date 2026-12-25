@@ -10,7 +10,7 @@ The first version of this level (the obedient ghost) was not accepted by the own
 | 049·1 Right Behind You | done as a design: driver both ways, lives, surprises, Restart tested; not played by hand, not on the phone |
 | 049·2 Stepping Stones | done: the approved trial stage (Level 051·4), three fixed lives, driver test |
 | 049·3 Burnt Bridges | done as a design: driver both ways, lives, surprises, Restart tested; not played by hand, not on the phone |
-| 049·4 Not You | **old version still in place**; rework not in yet |
+| 049·4 Not You | done as a design: driver with the ghost as bait, one-life route, surprises tested; not played by hand, not on the phone |
 | 049·5 Family Reunion | **old version still in place**; rework not in yet |
 
 ## Design decided for the open stages

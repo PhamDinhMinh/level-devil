@@ -1,191 +1,144 @@
 extends TestSuite
-## Level 049·4 "Not You" (docs/research/batch17_l049_design.md R49-4): slabs under the ceiling hunt whoever stands still: him in life 1, the ghost in
-## life 2 on until it is gone. One lying slab is the step over the wall; a slab that lands on the ghost shatters.
+## Level 049·4 "Not You" (docs/BATCH_17_20_REWORK_BUILD.md §3): the slabs go for the ghost of his last life, then the ghost comes to stand beside him and they come with it.
+## Life 1 is played by the solution (suite 19); here the ghost is the bait for both slabs.
 
-const SlabT := preload("res://traps/hunting_slab.gd")
-const GhostT := preload("res://traps/ghost.gd")
-const SCENE := "res://scenes/stages/l049/s04.tscn"
+const S := "res://scenes/stages/l049/s0%d.tscn"
+
+var cleared := false
+var causes: Array[StringName] = []
 
 
-func before_each() -> void:
+func after_each() -> void:
 	release_all()
 	await super()
 
 
-func _fixture(nodes: Array) -> Stage:
-	var s := Stage.new()
-	s.spawn_point = Vector2(300, 576)
-	s.kill_y = 760.0
-	s.baseline_physics = true
-	s.view_rect = Stage.REF_VIEW
-	var t := RectTerrain.new()
-	t.solids = [Rect2(0, 0, 1296, 240), Rect2(0, 240, 48, 480), Rect2(1248, 240, 48, 480), Rect2(48, 576, 1200, 144)] as Array[Rect2]
-	s.add_child(t)
-	for n in nodes:
-		s.add_child(n)
-	world.add_child(s)
-	await frames(3)
+func _open(i: int) -> Stage:
+	cleared = false
+	causes.clear()
+	var s: Stage = await add_stage(S % i)
+	s.cleared.connect(func(_s: Stage) -> void: cleared = true)
+	s.player_died.connect(func(_s: Stage, c: StringName) -> void: causes.append(c))
+	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 120)
 	return s
 
 
-func _slab(p := {}) -> HuntingSlab:
-	var n := SlabT.new()
-	n.name = "Slab"
-	n.rect = Rect2(264, 240, 72, 48)
-	n.range_x = Vector2(96, 1200)
-	for k: String in p:
-		n.set(k, p[k])
-	return n
+func _jump() -> void:
+	press("jump")
 
 
-func _control(s: Stage) -> bool:
-	return await until(func() -> bool: return s.player.is_active() and s.player.input_enabled and not s.player.has_running_sequence(), 400) >= 0
+## Calls `step` every frame until the stage is cleared, he dies, or `most` frames have gone. The driver holds a direction and may ask for a jump.
+func _drive(s: Stage, step: Callable, most: int, lives := 1) -> int:
+	var held := 0
+	for i in most:
+		if cleared or causes.size() >= lives:
+			hold_dir(0)
+			release("jump")
+			return i
+		if s.player.is_active():
+			step.call(s.player)
+		if Input.is_action_pressed("jump"):
+			held += 1
+			if held > 22:
+				release("jump")
+				held = 0
+		await frames(1)
+	return most
 
 
-func _level() -> Stage:
-	return await add_stage(SCENE)
-
-
-func _solution() -> PackedStringArray:
-	return WorldRegistry.level_def(49).stages[3].solution
-
-
-func test_a_slab_follows_him_and_falls_on_whoever_stands_still_under_it() -> void:
-	var n := _slab()
-	var s := await _fixture([n])
+func _naive(i: int, most_s: float) -> Stage:
+	var s := await _open(i)
 	hold_dir(1)
-	await until(func() -> bool: return s.player.global_position.x >= 700.0, 200)
-	check(n.cx > 300.0 and n.cx < s.player.global_position.x, "it follows him, slower than he runs (slab %.0f, Nib %.0f)" % [n.cx, s.player.global_position.x])
+	var n := await until(func() -> bool: return causes.size() > 0, int(most_s * 60.0))
+	check(n >= 0, "stage %d: holding right dies within %.1f s" % [i, most_s])
+	metric("l049_s%d_naive_s" % i, snappedf(n / 60.0, 0.01))
 	hold_dir(0)
-	var died := [0]
-	s.player_died.connect(func(_s: Stage, c: StringName) -> void: if c == &"crush": died[0] += 1)
-	var fired := await until(func() -> bool: return n.dropping, 90)
-	check(fired >= 0 and fired >= 14, "it falls once he has stood 0.25 s under it (%d f after he stopped)" % fired)
-	var hit := await until(func() -> bool: return died[0] > 0, 60)
-	check(hit >= 0 and hit >= 28, "whoever stays is crushed, about 0.56 s into the fall (%d f)" % hit)
-	check(await _control(s), "control returns")
-	check(not n.dropping and not n.lying and is_equal_approx(n.body.position.y, 0.0), "a death puts the slab back under the ceiling")
-	s.queue_free()
+	return s
 
 
-func test_a_slab_that_he_steps_out_from_under_lies_as_a_step_and_never_rises() -> void:
-	var n := _slab()
-	var s := await _fixture([n])
-	hold_dir(1)
-	await until(func() -> bool: return s.player.global_position.x >= 600.0, 200)
-	hold_dir(0)
-	await until(func() -> bool: return n.dropping, 90)
-	hold_dir(-1)
-	await frames(20)
-	hold_dir(0)
-	var landed := await until(func() -> bool: return n.lying, 60)
-	check(landed >= 0 and s.player.is_active(), "he stepped aside: it lies, he lives")
-	near(n.current_rect().end.y, 576.0, 0.5, "on the floor")
-	eq(n.state, TrapBase.State.AFTER, "and is done for the life")
-	hold_dir(1)
-	await frames(30)
-	await until(func() -> bool: return s.player.is_on_floor(), 60)
-	jump(8)
-	await until(func() -> bool: return s.player.is_on_floor() and s.player.global_position.y < 560.0, 90)
-	near(s.player.global_position.y, 528.0, 1.0, "it is a 48 pt step he stands on")
-	hold_dir(0)
-	s.queue_free()
+func test_holding_right_dies_soon() -> void:
+	await _naive(4, 3.0)
 
 
-func test_a_slab_hunts_the_ghost_and_shatters_on_it_and_hunts_him_once_the_ghost_is_gone() -> void:
-	var g := GhostT.new()
-	g.name = "Ghost"
-	g.hunted = true
-	var n := _slab({"hunts": NodePath("../Ghost")})
-	var s := await _fixture([g, n])
-	# life 1: he stands at x 600 and is crushed there
-	hold_dir(1)
-	await until(func() -> bool: return s.player.global_position.x >= 600.0, 200)
-	hold_dir(0)
-	await until(func() -> bool: return not s.player.is_active(), 120)
-	check(await _control(s), "life 1 ends under the slab, control returns")
-	# life 2: he goes the other way and stands still at once; the slab goes for the ghost, not for him
-	hold_dir(-1)
-	await frames(30)
-	hold_dir(0)
-	await until(func() -> bool: return g.is_showing(), 60)
-	await frames(40)
-	check(s.player.is_active() and not n.dropping, "he stands still 0.67 s and nothing falls on him while the ghost lives")
-	var fell := await until(func() -> bool: return n.dropping, 200)
-	check(fell >= 0 and absf(n.cx - 600.0) < 40.0, "the slab falls where the ghost stops (x %.0f)" % n.cx)
-	await until(func() -> bool: return n.gone or n.lying, 60)
-	check(n.gone and not n.body.visible, "it lands on the ghost and shatters")
-	check(s.player.is_active(), "he is alive")
-	s.queue_free()
-	# and a slab that is left hunts him from the moment the ghost is gone
-	g = GhostT.new()
-	g.name = "Ghost"
-	g.hunted = true
-	n = _slab({"hunts": NodePath("../Ghost")})
-	s = await _fixture([g, n])
-	hold_dir(1)
-	await frames(50)
-	hold_dir(0)
-	s.player.die(&"test")                      # a life with no stop: the ghost never calls the slab
-	check(await _control(s), "control returns")
-	await until(func() -> bool: return g.phase == Ghost.Phase.DONE, 200)
-	check(not n.dropping and not n.lying, "the ghost of a life without a stop wastes no slab")
-	var died := [0]
-	s.player_died.connect(func(_s: Stage, c: StringName) -> void: if c == &"crush": died[0] += 1)
-	var t := await until(func() -> bool: return died[0] > 0, 120)
-	check(t >= 0, "now it goes for him, who has been standing still since the ghost ended")
-	s.queue_free()
-
-
-func test_two_slabs_never_land_on_one_spot() -> void:
-	var a := _slab({"range_x": Vector2(96, 1200)})
-	a.name = "A"
-	var b := _slab({"range_x": Vector2(96, 1200), "rect": Rect2(900, 240, 72, 48)})
-	b.name = "B"
-	var s := await _fixture([a, b])
-	hold_dir(1)
-	await until(func() -> bool: return s.player.global_position.x >= 600.0, 200)
-	hold_dir(0)
-	await until(func() -> bool: return a.dropping or b.dropping, 90)
-	hold_dir(-1)                                            # and he keeps walking: a stop would call the other one
-	await until(func() -> bool: return a.lying or b.lying, 60)
-	await frames(30)
-	hold_dir(0)
-	check((a.lying != b.lying) and not (a.dropping or b.dropping), "one lies, the other waits")
-	s.queue_free()
-
-
-func test_the_solution_clears_after_a_life_whose_ghost_wastes_a_slab() -> void:
-	var s := await _level()
+## He waits until the ghost has had its slab, climbs, lures the ghost to the second wall, lets the slab fall on it, climbs, and stops for the last one.
+func _driver(s: Stage) -> Callable:
+	var g := s.get_node("Ghost") as Ghost
+	var a := s.get_node("SlabA") as HuntingSlab
 	var b := s.get_node("SlabB") as HuntingSlab
 	var c := s.get_node("SlabC") as HuntingSlab
+	var mem := {"wall": false}
+	return func(p: Player) -> void:
+		var x := p.global_position.x
+		var y := p.global_position.y
+		var floor_ := p.is_on_floor()
+		if causes.is_empty():
+			hold_dir(1)
+			return
+		if y > 485.0:                                     # below
+			hold_dir(1 if x < 430.0 or a.lying else 0)
+			if floor_ and a.lying and (y < 560.0 or (x > a.cx - 80.0 and x < a.cx - 48.0)) and not Input.is_action_pressed("jump"):
+				_jump()
+			return
+		if y > 390.0 and x < 990.0 and not c.dropping and not c.lying:                    # the first ledge
+			if b.lying:
+				hold_dir(1)
+				if floor_ and (y < 440.0 or (x > b.cx - 80.0 and x < b.cx - 48.0)) and not Input.is_action_pressed("jump"):
+					_jump()
+			elif b.dropping:
+				hold_dir(-1 if x > b.cx - 80.0 else 0)
+			elif not mem.wall:
+				hold_dir(1 if x < 940.0 else 0)
+				mem.wall = x > 930.0 and x - g.feet.x < 46.0
+			elif g.feet.x > x + 20.0 and x < 900.0:
+				hold_dir(0)
+			else:
+				hold_dir(-1)
+			return
+		if c.lying:
+			hold_dir(1)
+			if floor_ and x < c.cx - 36.0 and x > c.cx - 76.0:
+				_jump()
+		else:
+			hold_dir(-1 if x > 1000.0 and c.dropping else (0 if c.dropping else 1))
+
+
+func test_the_ghost_is_the_bait_for_both_slabs() -> void:
+	var s := await _open(4)
+	var g := s.get_node("Ghost") as Ghost
+	var b := s.get_node("SlabB") as HuntingSlab
+	var hit := [INF]
+	b.triggered.connect(func(_t: TrapBase) -> void: hit[0] = absf(b.cx - g.feet.x))
+	var n := await _drive(s, _driver(s), 60 * 40, 2)
+	check(cleared and causes.size() == 1, "cleared in the second life", [causes, n, s.player.global_position, b.cx, b.lying])
+	check(hit[0] <= 26.0, "the second slab fell on the ghost, not on him", hit[0])
+
+
+func test_the_ghost_wastes_the_first_slab_and_comes_to_stand_beside_him() -> void:
+	var s := await _open(4)
+	var g := s.get_node("Ghost") as Ghost
+	var a := s.get_node("SlabA") as HuntingSlab
+	hold_dir(1)
+	await until(func() -> bool: return causes.size() == 1, 300)
+	eq(causes[0], &"crush", "in life 1 the slab is for him")
+	hold_dir(0)
+	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 200)
+	check(await until(func() -> bool: return a.lying, 300) >= 0 and causes.size() == 1, "he stands still; the slab falls on the ghost")
+	check(a.body.visible and a.cx > 540.0, "and lies at the foot of the wall, whole", a.cx)
+	check(await until(func() -> bool: return absf(g.feet.x - s.player.global_position.x) < 40.0, 400) >= 0, "the ghost gets up and comes to him", g.feet)
+	await frames(60)
+	near(absf(g.feet.x - s.player.global_position.x), g.beside, 6.0, "and stays beside him")
+	eq(causes.size(), 1, "it does him no harm")
+
+
+func test_a_life_that_cannot_be_won_can_be_ended() -> void:
+	var s := await _open(4)
+	hold_dir(-1)
+	check(await until(func() -> bool: return causes.size() == 1, 300) >= 0, "the teeth in the corner")
+
+
+## Life 1, no ghost: he is the bait himself and steps out from under each slab.
+func test_whoever_steps_aside_in_time_clears_it_in_one_life() -> void:
+	var s := await _open(4)
 	var bot := SolutionBot.new(get_tree(), s)
-	await bot.run(PackedStringArray("dir r|to 665|hop|to 900|dir 0|wait 120".split("|")))     # a stop at 900: crushed there
-	check(bot.deaths == 1, "life 1: he stands still at 900 and is crushed")
-	check(await _control(s), "control returns")
-	var again := SolutionBot.new(get_tree(), s)
-	var r := await again.run(_solution())
-	check(r.ok and again.deaths == 0, "life 2: the solution clears while its ghost calls a slab down on itself", r)
-	check(b.gone != c.gone, "one of the two slabs shattered on the ghost (B %s, C %s)" % [b.gone, c.gone])
-	s.queue_free()
-
-
-func test_standing_still_anywhere_in_range_ends_within_ten_seconds() -> void:
-	var s := await _level()
-	runner.timeout_frames = maxi(runner.timeout_frames, 60 * 60)
-	for x in [300.0, 500.0, 900.0, 1030.0]:
-		var bot := SolutionBot.new(get_tree(), s)
-		var route := ["dir r", "to %d" % int(x), "dir 0", "wait 600"]
-		if x > 672.0:
-			route = ["dir r", "to 665", "hop", "to %d" % int(x), "dir 0", "wait 600"]
-		var f0 := Engine.get_physics_frames()
-		var died := [-1]
-		var see := func(_s: Stage, _c: StringName) -> void: if died[0] < 0: died[0] = Engine.get_physics_frames() - f0
-		s.player_died.connect(see)
-		await bot.run(PackedStringArray(route))
-		s.player_died.disconnect(see)
-		check(died[0] >= 0 and died[0] < 600, "standing at x %.0f: a slab ends it within 10 s (%d f)" % [x, died[0]])
-		check(await _control(s), "control returns")
-		s.restart()
-		await _control(s)
-	s.queue_free()
+	var r := await bot.run(PackedStringArray(("dir r|to 575|dir 0|fired SlabA|dir l|to 500|dir 0|wait 50|dir r|to 505|jump 22|grounded|jump 22|grounded|to 938|dir 0|fired SlabB|dir l|to 872|dir 0|wait 50|dir r|to 878|jump 22|grounded|jump 22|grounded|dir l|to 1002|dir 0|wait 40|dir r|to 1015|jump 22|grounded|to 1212|clear").split("|")))
+	check(r.ok and s.deaths == 0, "cleared without a death", r)

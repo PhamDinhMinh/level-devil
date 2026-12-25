@@ -230,43 +230,41 @@ STAGE3 = {
 }
 
 
-# ---- 049·4 Not You (invert) ---------------------------------------------------------------------------------------------------------------
-# Three slabs under the ceiling hunt whoever stands still; in life 2 on they hunt the ghost, not him, until it is gone. He needs one lying slab
-# as a step over the wall before the door, so once in every life he has to call one down and step out from under it.
-S4_SOLUTION = f("dir r|to 665|hop|to 1020|dir 0|ghost_gone|fired SlabB,SlabC|wait 4|dir l|to 900|dir r|to 950|hop|hop|to 1180|clear")
+# ---- 049·4 Not You ------------------------------------------------------------------------------------------------------------------------
+# Two walls 96 high, a slab under the ceiling for each. A slab falls on whoever stands still under it: on him, or, when there is one, on the ghost.
+# The first one is wasted on the ghost and is a step. Then the ghost gets up and comes to stand beside him, and the second slab comes with it. The
+# last slab wants him, and it does not wait until he stops.
+S4_ALONE = f("dir r|to 575|dir 0|fired SlabA|dir l|to 500|dir 0|wait 50|dir r|to 505|jump 22|grounded|jump 22|grounded|to 938|dir 0|fired SlabB|dir l|to 872|dir 0|wait 50|dir r|to 878|jump 22|grounded|jump 22|grounded|dir l|to 1002|dir 0|wait 40|dir r|to 1015|jump 22|grounded|to 1212|clear")
+S4_LIVES = [f("dir r|to 2000"),
+            f("to 430|dir 0|wait 160|dir r|to 492|jump 22|grounded|jump 22|grounded|to 940|dir 0|wait 26|dir l|to 815|dir 0|wait 70|dir r|to 850|jump 22|grounded|jump 22|grounded|dir l|to 1002|dir 0|wait 40|dir r|to 1015|jump 22|grounded|to 1212|clear")]
 
 STAGE4 = {
-    "spawn": SPAWN, "kill_y": KILL_Y, "props": props(FLOOR),
-    "solids": room(240) + floor_with_pit(672, 768) + [r(1056, 504, 48, 72)],
+    "spawn": v(240, 576), "kill_y": KILL_Y, "props": props(576.0),
+    "solids": [r(0, 0, 1296, 200), r(0, 200, 48, 520), r(1248, 200, 48, 520), r(48, 576, 552, 144), r(600, 480, 384, 240), r(984, 384, 264, 336)],
     "nodes": [
-        ghost(touch=0, hunted=True),
-        trap("SlabA", "hunting_slab", {"rect": r(60, 240, 72, 48), "range_x": v(96, 528), "hunts": Path("../Ghost")}),
-        trap("SlabB", "hunting_slab", {"rect": r(492, 240, 72, 48), "range_x": v(528, 1032), "hunts": Path("../Ghost")}),
-        trap("SlabC", "hunting_slab", {"rect": r(780, 240, 72, 48), "range_x": v(816, 1056), "hunts": Path("../Ghost")}),
-        ("exit", "Exit", {"position": v(1180, FLOOR)}),
+        spikes_up("CornerTeeth", 48, 576, 2),
+        ghost(after=2, hunted=True, lag=0.3, skip_rest=1.0),
+        trap("SlabA", "hunting_slab", {"rect": r(300, 200, 72, 48), "range_x": v(150, 564), "land_y": 576.0, "hunts": Path("../Ghost"), "shatters_on_ghost": False, "over": 26.0}),
+        trap("SlabB", "hunting_slab", {"rect": r(704, 200, 72, 48), "range_x": v(740, 948), "land_y": 480.0, "hunts": Path("../Ghost"), "shatters_on_ghost": False, "over": 26.0}),
+        trap("SlabC", "hunting_slab", {"rect": r(1080, 200, 72, 48), "range_x": v(1086, 1150), "land_y": 384.0, "lead": 84.0, "follow_speed": 400.0}),
+        ("exit", "Exit", {"position": v(1212, 384)}),
     ],
-    "def": d(difficulty=6, solution=S4_SOLUTION, par=9.0, deaths=(12, 25), goal="They are not after you. Not yet.",
-             tags=["memory", "stop_and_look", "keep_moving", "inversion", "timing"]),
+    "def": d(difficulty=6, lives=S4_LIVES, par=16.0, deaths=(6, 12), goal="They are not after you. Not yet.", mechanic="hunting_slab",
+             tags=["memory", "stop_and_look", "keep_moving", "inversion", "bait"]),
     "name": "Not You",
     "map": [
-        ("O1", "R49-4-1, -4: the ghost passes through him; while it is in the room the slabs go for it, not for him; from the moment it is gone (and in life 1) they go for him", ["Ghost"], "OWN"),
-        ("O2", "R49-4-2, -3: three stone slabs under the ceiling follow their target's x at 220 pt/s within their range and fall (288 pt in 0.6 s) once it has stood still 0.25 s under them; a slab lies as a step, never rises again, shatters when it lands on the ghost, and waits while another lies under the spot",
-         ["SlabA", "SlabB", "SlabC"], "OWN"),
-        ("O3", "R49-4-5: the wall before the door is 72 high: a lying slab beside it is the step he needs", ["@terrain"], "OWN"),
+        ("O1", "a slab under the ceiling goes along with its target and falls once it stands still: it is the end of whoever is under it and a step up the wall afterwards; the target is the ghost when there is one, else he", ["SlabA", "SlabB"], "OWN"),
+        ("O2", "when his old life is over the ghost gets up, comes after him and stands beside him: now the slab that wants it wants his place too, and he has to lead it to the wall", ["Ghost"], "OWN"),
+        ("O3", "the slab before the door does not want the ghost and does not wait for a stop: it falls where a runner is about to be", ["SlabC"], "OWN"),
+        ("O4", "teeth in the corner: the way out of a life in which a slab lies in the wrong place", ["@terrain"], "OWN"),
     ],
     "wrong": [
-        ("hold right", f("dir r|wait 300")),
-        ("a look at the pit", f("dir r|to 500|dir 0|wait 90"), ["SlabA"]),
-        ("stand at the wall and stay", f("dir r|to 665|hop|to 1030|dir 0|wait 90"), ["SlabC"]),
-        ("stand still while the ghost lives, and go on standing when it is gone", f("dir r|to 500|dir 0|wait 300"), ["SlabA"], "after"),
+        ("hold right", f("dir r|clear 300"), ["SlabA"]),
+        ("run for the door", S4_ALONE[:S4_ALONE.index("to 1002") - 1] + f("dir r|clear 200"), ["SlabC"]),
     ],
-    "why": "He is safe while the ghost lives and unsafe the moment it dies, and he knows that moment only roughly. The better his last life, the more slabs it wastes now. 'Do not stand still' and 'stand still to get a step' are both true, at different times.",
-    "decisions": [
-        "Proposal kept: a slab that lands on the ghost shatters; a life whose ghost wasted B and C has no step and is given up (the pit, or Restart)",
-        "A slab also waits while another one is still falling over the spot, so two slabs never land on one place",
-        "In the life after a death he waits by the wall until the ghost is gone before he stands still to call a slab (the bot: `ghost_gone`): while the ghost lives a stop calls nothing, and the first slab the ghost calls is the one it wastes",
-        "The slabs are honest stone movers (BlockVisual.stone): no disguise, so no VTC painter; they move only to follow, a visible motion",
-    ],
+    "why": "The ghost is his shield for as long as it is somewhere else. It has nowhere else to go.",
+    "decisions": ["Cleared in life 1 by whoever steps out from under each slab in time; from life 2 on the ghost is the bait (suite 61 plays life 1 alone, the spec key `lives` the other)",
+                  "A slab that lands on the ghost stays whole (the first version shattered it): the death of one life is the step of the next"],
 }
 
 

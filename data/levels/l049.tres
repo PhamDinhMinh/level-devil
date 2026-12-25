@@ -57,14 +57,14 @@ id = &"l049_s04"
 index = 4
 name_key = "stage.l049.s04"
 scene = "res://scenes/stages/l049/s04.tscn"
-spawn = Vector2(380, 576)
+spawn = Vector2(240, 576)
 difficulty = 6
 teaching_goal = "They are not after you. Not yet."
-mechanic = &"ghost"
-tags = PackedStringArray("memory", "stop_and_look", "keep_moving", "inversion", "timing")
-par_time_s = 9
-expected_deaths = Vector2i(12, 25)
-solution = PackedStringArray("dir r", "to 665", "hop", "to 1020", "dir 0", "ghost_gone", "fired SlabB,SlabC", "wait 4", "dir l", "to 900", "dir r", "to 950", "hop", "hop", "to 1180", "clear")
+mechanic = &"hunting_slab"
+tags = PackedStringArray("memory", "stop_and_look", "keep_moving", "inversion", "bait")
+par_time_s = 16
+expected_deaths = Vector2i(6, 12)
+solution = PackedStringArray("dir r", "to 2000", "life", "to 430", "dir 0", "wait 160", "dir r", "to 492", "jump 22", "grounded", "jump 22", "grounded", "to 940", "dir 0", "wait 26", "dir l", "to 815", "dir 0", "wait 70", "dir r", "to 850", "jump 22", "grounded", "jump 22", "grounded", "dir l", "to 1002", "dir 0", "wait 40", "dir r", "to 1015", "jump 22", "grounded", "to 1212", "clear")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_5"]
