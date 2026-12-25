@@ -35,10 +35,14 @@ def f(*lines):
 SHELL = [r(0, 0, 1296, 48), r(0, 48, 48, 672), r(1248, 48, 48, 672)]
 
 
-def stones_room(dx=0.0):
-    """The room of the stage that is not there."""
-    return [r(dx, 0, 1296, 48), r(dx, 48, 48, 672), r(dx + 1248, 48, 48, 672), r(dx + 48, 528, 552, 192), r(dx + 432, 432, 48, 96),
-            r(dx + 600, 576.0, 192, 144), r(dx + 792, 528, 456, 192), r(dx + 1056, 432, 192, 96)]
+# The ground of 048·2, upper and lower half; 048·1 shows its start as the stage that is not there.
+HALVES_UP = [r(48, 312, 384, 48), r(648, 312, 240, 48), r(972, 312, 276, 48)]
+HALVES_DOWN = [r(48, 312, 288, 48), r(420, 312, 60, 48), r(648, 312, 240, 48), r(972, 312, 276, 48)]
+
+
+def there(rects):
+    """The same on the second screen."""
+    return [r(q[0] + 1296, *q[1:]) for q in rects]
 
 
 STAGE1 = {
@@ -48,8 +52,9 @@ STAGE1 = {
         ("exit", "Exit", {"position": v(1176, 528)}),
         spikes_up("PitTeeth", 336, 624, 4),
         trap("Tile", "collapsing_floor", {"segment_rect": r(600, 528, 96, 192), "trigger_rect": r(570, 432, 24, 96), "shake_time": 0.0}),
-        trap("Clear", "false_clear", {"door": Path("../Exit"), "next_solids": stones_room(1296.0), "next_spawn": v(1416, 528), "next_door": v(2484, 432), "next_teeth": r(1896, 576.0, 192, 15),
-                                      "breaks_at": 1590.0, "lands_at": v(800, 100), "dark_x": 930.0}),
+        trap("Clear", "false_clear", {"door": Path("../Exit"), "next_solids": there(SHELL + [r(48, 672, 1200, 48)] + HALVES_UP), "next_spawn": v(1392, 312), "next_door": v(2496, 312),
+                                      "next_surface": 360.0, "next_lower": there(HALVES_DOWN), "next_rows": there([r(312, 312, 72, 15), r(756, 312, 48, 15), r(1116, 312, 48, 15)]),
+                                      "next_lower_teeth": there([r(192, 312, 48, 15), r(780, 312, 48, 15)]), "breaks_at": 1554.0, "lands_at": v(800, 100), "dark_x": 930.0}),
         trap("DarkTeeth", "hidden_spikes", {"spikes_pos": v(1056, 513), "count": 2, "tall": True, "up_time": -1.0, "visual_hazard": True, "fire_with": Path("../Clear"),
                                             "fire_signal": Sn("went_dark"), "chain_delay": 0.3}),
     ],
@@ -63,9 +68,6 @@ STAGE1 = {
 
 
 # ---- 048·2 The One Below (he is the one in the water) ---------------------------------------------------------------------------------------------
-HALVES_UP = [r(48, 312, 384, 48), r(648, 312, 240, 48), r(972, 312, 276, 48)]
-HALVES_DOWN = [r(48, 312, 288, 48), r(420, 312, 60, 48), r(648, 312, 240, 48), r(972, 312, 276, 48)]
-
 STAGE2 = {
     "spawn": v(96, 312), "kill_y": KILL_Y, "props": props(312),
     "solids": SHELL + [r(48, 672, 1200, 48)],

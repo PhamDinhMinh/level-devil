@@ -20,12 +20,11 @@ Checked: suites 18, 19 and 27 for Level 048 and suite 60 (s1 to s5), 0 fail; spe
 ## Open
 
 1. Difficulty: 048·5 is declared D5 (the estimate reads D3 from one trap and no jump), the others D6. The owner's hand decides.
-2. The false next stage of 048·1 still shows the room of 049·2 (`stones_room`). The brief wants a copy of the start of 048·2: `FalseClear` needs the two halves drawn there
-   (strips from 312 to 360 and mirrored, water below 360), `breaks_at` about 1554. Its play stays as it is.
+2. The false next stage of 048·1 is now a copy of 048·2 (picture only; the water there has not been seen on the phone).
 3. Pictures: single moments of ·2 to ·5 were painted without a renderer and looked right (no hills, no dark screen, no HUD in them). Still to be seen on the phone: the water half and the mirrored Nib of ·2, the picture in the water of ·3, the doors
    of ·4, the size of the letters and the white THE END on the dark screen of ·5 (is it over the HUD?).
 4. `docs/BATCH_19.md` still has the generated sections of the old version: `python3 tools/levels/batch_report.py 48 --doc docs/BATCH_19.md`.
 5. Traps `mirage`, `mirage_pool` are used by no level any more; their entries in the trap list and suite 27 go with them (the coordinator).
-6. `docs/TRAP_CATALOG.md` has no rows for `two_halves`, `still_waters`, `five_doors`, `the_end` yet (their script headers describe them).
+6. A new trap was not needed in the bot or the validator: nothing shared changed besides four entries in `core/traps/trap_catalog.gd`.
 7. The owner's hand play, the OPPO bot run, the Pencil cards, the full regression after the merge.
 
