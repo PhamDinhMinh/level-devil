@@ -37,6 +37,8 @@ static func estimate(sd: StageDef, trap_ids: Array, window_frames: int, chained 
 		var op := line.strip_edges().get_slice(" ", 0)
 		if op == "hop" or op == "jump":
 			jumps += 1
+		elif op == "life":      # Batch 20: a stage of several lives: the last one is the way
+			jumps = 0
 	if jumps >= 4:
 		score += 1
 		why.append("%d jumps" % jumps)

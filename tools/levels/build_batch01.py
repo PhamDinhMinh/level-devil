@@ -368,6 +368,10 @@ def load_spec(level):
     mod.__dict__.update({k: globals()[k] for k in ("V2", "R2", "ground", "walls", "ref_props", "spikes_up",
                                                      "spikes_down", "ROOM_H", "ramp", "saw", "flight_rule", "bumper")})
     sp.loader.exec_module(mod)
+    for st in mod.STAGES:
+        sd = st["def"]
+        if "lives" in sd:
+            sd["solution"] = [x for i, life in enumerate(sd["lives"]) for x in (["life"] if i else []) + list(life)]
     return mod
 
 
@@ -383,6 +387,9 @@ def load_spec(level):
 #            the stage must be listed by some row
 #   "wrong": [(label, [bot lines], [traps that must fire]), ...]  each route must die (suite 19); a 4th value "falls" (Batch 16): it does not die, it ends lower than it got, not cleared;
 #            "after" (Batch 20, Level 049): the route is played in the life after a naive death, without a Restart (the ghost of that death is in the room), and must die
+#   def "lives": [[bot lines], ...]   Batch 20 (Level 049), instead of "solution": a stage that cannot be cleared without dying. Each list is one
+#            life, each but the last ends in a death. They become the stage's solution, joined by the bot line `life`, so whatever plays a
+#            solution (suite 19, the soak, the device play, the cards) plays the lives in their order
 #   "why":   "why ours is harder" (one or two sentences)
 #   "decisions": ["owner decision or finding → change", ...]
 #   "views": {...}   Pencil card overrides (tools/levels/pencil_export.py)
@@ -403,7 +410,7 @@ def _syntax(lines):
              "still": 1,                     # Batch 18 (Level 047): still N = no Left / Right for N frames
              "shown": 1, "gone": 1,          # Batch 19 (Level 048): shown NAME / gone NAME (a Mirage's pieces)
              "fired": 1}                     # Batch 20 (Level 049): fired NAME[,NAME]
-    opt = {"hop", "grounded", "clear", "tick", "ghost_gone"}      # Batch 20 (Level 049): ghost_gone takes nothing
+    opt = {"hop", "grounded", "clear", "tick", "ghost_gone", "life"}      # Batch 20 (Level 049): ghost_gone takes nothing
     for raw in lines:
         line = raw.split("#")[0].strip()
         if not line:
@@ -433,7 +440,7 @@ def _syntax(lines):
             if not 2 <= len(a) <= 4 or not all(q.lstrip("-").replace(".", "", 1).isdigit() for q in a):
                 bad.append(raw)
         elif op in opt or op in ("launched", "traded", "through"):      # Batch 17 (Level 046): through
-            if len(a) > (0 if op in ("launched", "traded", "through") else 1):
+            if len(a) > (0 if op in ("launched", "traded", "through", "life") else 1):
                 bad.append(raw)
         else:
             bad.append(raw)
@@ -450,6 +457,8 @@ def check_meta(level, spec):
         errs += ["%s %s" % (sid, e) for e in slope_errors(st)]
         for b in _syntax(st["def"]["solution"]):
             errs.append("%s solution: bad line %r" % (sid, b))
+        if "lives" in st["def"] and (len(st["def"]["lives"]) < 2 or not all(st["def"]["lives"])):
+            errs.append("%s lives: want two or more routes (a stage that is cleared in one life has a \"solution\")" % sid)
         rows = st.get("map")
         if rows is None:
             if level >= MAP_FROM:
@@ -515,6 +524,7 @@ def build_qa(level, spec):
             "id": "l%03d_s%02d" % (level, i),
             "solution": list(sd["solution"]),
             "naive_dies": bool(sd["naive_dies"]),
+            **({"lives": len(sd["lives"])} if "lives" in sd else {}),
             "wrong": [{"label": w[0], "route": list(w[1]), "fires": list(w[2]) if len(w) > 2 else [], **({"ends": w[3]} if len(w) > 3 else {})}
                       for w in st.get("wrong", [])],
             "map": [{"id": m[0], "reference": m[1], "nodes": list(m[2]), "status": m[3]}

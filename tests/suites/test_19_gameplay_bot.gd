@@ -110,6 +110,10 @@ func test_death_resets_traps_then_solution_clears() -> void:
 		for t in s.traps():
 			eq(t.state, TrapBase.State.BEFORE, "%s: %s reset after death" % [sd.id, t.trap_id])
 			eq(t.live_tween_count(), 0, "%s: %s has no tween left" % [sd.id, t.trap_id])
+		if sd.solution.has("life"):      # Batch 20: a stage of several lives; the forced death is one too many, so it begins from a Restart
+			bot.release_all()
+			s.restart()
+			await _wait_control(s)
 		var bot2 := SolutionBot.new(get_tree(), s)
 		var r := await bot2.run(sd.solution)
 		check(r.ok, "%s: solution clears after a death (traps fully reset)" % sd.id, r)
@@ -276,6 +280,8 @@ func test_timing_windows_and_difficulty_estimate() -> void:
 			var through: bool = i + 2 < cmds.size() and cmds[i + 1].op == "dir" and cmds[i + 2].op in ["hop", "jump"]
 			if cmds[i].op != "to" or not (cmds[i + 1].op in ["hop", "jump"] or through):
 				continue
+			if cmds.slice(i).any(func(c: Dictionary) -> bool: return c.op == "life"):
+				continue      # Batch 20: only the last life has to be exact; the ones before it are there to die
 			nth += 1
 			if nth % share.y != share.x:
 				continue
@@ -400,6 +406,23 @@ func test_templates_are_playable() -> void:
 			check(not n.cleared, "template %s cannot be cleared by holding run" % t, n)
 		else:
 			check(n.died, "template %s trolls a naive run" % t, n)
+
+
+## Batch 20 (spec key "lives"): a route of several lives in one visit. The deaths before a `life` line are meant, any other one ends the run.
+func test_bot_plays_several_lives_in_order() -> void:
+	eq(SolutionBot.check_syntax(PackedStringArray(["life", "life 2"])).size(), 1, "life takes nothing")
+	var s := await flat_stage([Rect2(0, 288, 400, 96), Rect2(480, 288, 360, 96)] as Array[Rect2])
+	var bot := SolutionBot.new(get_tree(), s)
+	var r := await bot.run(PackedStringArray("dir r|to 2000|hop|life|dir r|to 300|dir l|wait 5|dir r|to 2000|life|to 200|dir 0".split("|")))
+	eq(bot.spent, 2, "two lives were meant to end")
+	eq(bot.deaths, 0, "and no other one did")
+	eq(int(r.failed_at), -1, "every line of the last life was played")
+	check(s.player.global_position.x >= 200.0 and s.player.global_position.x < 400.0, "it ends where the last life's lines end", s.player.global_position)
+	eq(s.deaths, 2, "the stage has counted both deaths")
+	s = await flat_stage([Rect2(0, 288, 400, 96), Rect2(480, 288, 360, 96)] as Array[Rect2])
+	bot = SolutionBot.new(get_tree(), s)
+	r = await bot.run(PackedStringArray("dir r|to 2000|life|dir r|to 2000|to 100".split("|")))
+	check(r.died and not r.ok and bot.deaths == 1 and int(r.failed_at) == 4, "a death in the last life is a death", r)
 
 
 func test_bot_never_hangs_on_a_broken_route() -> void:
