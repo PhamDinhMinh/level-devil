@@ -430,3 +430,15 @@ Door: `ExitDoor.shut_while` (NodePaths of ghosts) + `open_delay`: the door takes
 to come this life, and opens `open_delay` s after the last one has faded. Bot: `ghost_gone` waits until no ghost of the stage is pending; `fired NAME[,NAME]`
 waits until one of the named traps triggers from now on. Spec: a wrong route may end in `"after"`: it is played in the life after a naive death, without
 a Restart (the ghost of that death is in the room), and must die (suite 19).
+
+### Batch 18, Level 047 "Dust Devil" (our own design, no reference; docs/research/batch17_l047_design.md): air that moves, and a wall of dust
+
+Tests: `tests/suites/test_59_batch18_s1.gd` … `_s5.gd`. Full parameter lists: the headers of the scripts. Player hooks: `Player.set_wind`, `set_wind_band`, `move_axis`.
+
+| id | Script | What it does | Kills |
+|---|---|---|---|
+| `wind` | `traps/wind.gd` | a rectangle of moving air: `drift` pt/s added to Nib (whole in the air, `ground_share` 0.4 on the ground: a Nib who holds nothing slides), ramped at `ramp` 1200 pt/s²; `lift` > 0 an updraft (gravity replaced, towards `rise_max` 300), < 0 a downdraft (more gravity, `fall_max`); `start` ON / ZONE / FIRED, `duration`, `turn_with`, `turn_on_still` (the drift turns whenever his hands leave Left and Right for that long), `cycle_up` / `cycle_down` (a column that breathes), `shadows` (walls that cast a lee of `shadow_factor` × their height downwind). Grains drawn only while it blows, from a fixed seed; none in a lee. Takes hold of Nib with his first press of a life | no, it carries him into what does |
+| `sand_front` | `traps/sand_front.gd` | a band of dust `width` wide that crosses the room at `speed` from `enter_x` once Nib passes `trigger_rect`; inside it `drift` stands in place of the room's wind and the picture is hidden (only Nib is drawn); the lees of `lee_from` hold against it; a death inside shows the room; AFTER once past `exit_x` | no, it pushes him into what does |
+| `bouncing_ball` + `shown_at_start`, `wind_push` | `traps/bouncing_ball.gd` | the lethal cog in the room from frame 0, resting; it rolls toward the drift of the wind it stands in at `wind_accel`, rolls out at `roll_friction` in still air or a lee, and stops against a wall of its surface | yes |
+
+Bot: `still N` = no Left, no Right for N frames (a wind that turns on his standing).

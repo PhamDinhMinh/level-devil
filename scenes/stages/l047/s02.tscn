@@ -1,0 +1,94 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/wind.gd" id="3"]
+[ext_resource type="Script" path="res://traps/bouncing_ball.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="6"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l047_s02"
+spawn_point = Vector2(168, 432)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 1296, 96), Rect2(0, 96, 48, 624), Rect2(1248, 96, 48, 624), Rect2(48, 576, 1200, 144), Rect2(96, 432, 240, 24), Rect2(432, 432, 144, 24), Rect2(672, 432, 144, 24), Rect2(960, 432, 144, 24), Rect2(840, 528, 48, 48), Rect2(1104, 528, 48, 48), Rect2(1152, 480, 96, 96)])
+
+[node name="Gust1" type="Node2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(48, 96, 1200, 480)
+drift = -150
+start = 1
+trigger_rect = Rect2(312, 288, 24, 144)
+duration = 1
+zone_require = 0
+trap_id = &"l047_s02_gust1"
+
+[node name="Gust2" type="Node2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(48, 96, 1200, 480)
+drift = 150
+start = 1
+trigger_rect = Rect2(552, 288, 24, 144)
+duration = 1
+zone_require = 0
+trap_id = &"l047_s02_gust2"
+
+[node name="Gust3" type="Node2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(48, 96, 1200, 480)
+drift = 150
+start = 1
+trigger_rect = Rect2(792, 288, 24, 144)
+duration = 0.5
+zone_require = 0
+trap_id = &"l047_s02_gust3"
+
+[node name="Gust4" type="Node2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(48, 96, 1200, 480)
+drift = -180
+start = 1
+trigger_rect = Rect2(672, 528, 384, 48)
+duration = 1.4
+zone_require = 1
+shadows = Array[Rect2]([Rect2(840, 528, 48, 48)])
+trap_id = &"l047_s02_gust4"
+
+[node name="Ball" type="Node2D" parent="."]
+script = ExtResource("4")
+start = Vector2(1080, 552)
+velocity = Vector2(0, 0)
+radius = 24
+gravity = 480
+max_speed = 360
+bounce = 0
+surface = Array[Vector2]([Vector2(1104, 400), Vector2(1104, 576), Vector2(888, 576), Vector2(888, 528)])
+shown_at_start = true
+wind_push = true
+trap_id = &"l047_s02_ball"
+
+[node name="Teeth1" type="Node2D" parent="."]
+position = Vector2(360, 561)
+script = ExtResource("5")
+count = 2
+tall = true
+visual_hazard = true
+
+[node name="Teeth2" type="Node2D" parent="."]
+position = Vector2(600, 561)
+script = ExtResource("5")
+count = 2
+tall = true
+visual_hazard = true
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1056, 432)
+script = ExtResource("6")

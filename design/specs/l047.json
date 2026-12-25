@@ -1,0 +1,1765 @@
+{
+ "level": 47,
+ "generated_by": "tools/levels/pencil_export.py",
+ "cards": [
+  {
+   "id": "047·1",
+   "title": "Tailwind",
+   "tier": "D6",
+   "line": "O1 one wind over the whole room from the first frame, to the right, with its grains from the first frame; in the air it is added whole to his speed (a run carries 145, a stand 39), on the ground a Nib who holds nothing slides at 36 pt/s · O2 the wall casts a lee of twice its height: no grains, no slide, plain jumps; the grains begin again where it ends · O3 two pits of one module, a tooth row of two and a slit at the right wall; the wind decides which jump fits which",
+   "stage": 1,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1296.0,
+      "h": 144.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "teb2c1ce",
+      "ts": [],
+      "bs": [
+       [
+        48.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 0.0,
+      "y": 144.0,
+      "w": 48.0,
+      "h": 576.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teadc747",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 144.0,
+      "w": 48.0,
+      "h": 576.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te47b9ae",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 576.0,
+      "w": 288.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tefa13f1",
+      "ts": [
+       [
+        48.0,
+        336.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 384.0,
+      "y": 576.0,
+      "w": 192.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tec2fe02",
+      "ts": [
+       [
+        384.0,
+        576.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 576.0,
+      "y": 576.0,
+      "w": 144.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te1a7129",
+      "ts": [
+       [
+        576.0,
+        672.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 672.0,
+      "y": 528.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tedf42b0",
+      "ts": [
+       [
+        672.0,
+        720.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 720.0,
+      "y": 480.0,
+      "w": 48.0,
+      "h": 240.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tebdf363",
+      "ts": [
+       [
+        720.0,
+        768.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 768.0,
+      "y": 576.0,
+      "w": 288.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teb3b1d2",
+      "ts": [
+       [
+        768.0,
+        1056.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1104.0,
+      "y": 576.0,
+      "w": 72.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te946f08",
+      "ts": [
+       [
+        1104.0,
+        1176.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [
+     {
+      "d": "u",
+      "k": "sp19f5e2",
+      "n": 4,
+      "x": 480.0,
+      "y": 561.0,
+      "nm": "Teeth"
+     }
+    ],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "dob08f14",
+      "open": false,
+      "x": 1140.0,
+      "y": 576.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 120.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 0.00 s (frame 0): no new trap",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 120.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 0.00 s (frame 0): no new trap",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 120.0,
+      "y": 576.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [],
+    "sol": [
+     {
+      "g": "M138 556 L156.5 556 L175.5 556 L194 556 L212.5 556 L231.5 556 L250 556 L268.5 556 L287.5 556 L306 556 L324.5 556 L343.5 556 L360 524.5 L367.5 504.5 L373.5 496 L385.5 514 L391.5 540.5 L404 556 L422.5 556 L441.5 556 L460 556 L481.5 524.5 L503.5 504.5 L526 496 L548 499.5 L570.5 514 L592.5 540.5 L613 556 L632 556 L650.5 556 L660 531.5 L660 508.5 L676.5 497 L699 497.5 L708 508 L701.5 483.5 L707.5 460.5 L721.5 449 L744 449.5 L766 460 L785 460.5 L807 469 L828 489 L844 521 L860.5 556 L876.5 556 L893 556 L909 556 L925.5 556 L941.5 556 L958 556 L976 556 L994.5 556 L1013.5 556 L1032 556 L1050.5 547 L1065.5 518.5 L1071.5 501.5 L1077.5 496 L1083.5 502 L1089.5 519.5 L1095.5 548.5 L1111 556",
+      "t": "solution (bot, 4.70 s)",
+      "lx": 100.0,
+      "ly": 466.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 480.0,
+      "y": 527.0,
+      "t": "O3 Teeth"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: Nothing is hidden and nothing starts; the whole stage is three jump lengths that are not his, one of them while he does nothing at all. Every death shows a jump that went where the grains were going.",
+    "O1 OWN · R47-1-1, -2: one wind over the whole room from the first frame, to the right, with its grains from the first frame; in the air it is added whole to his speed (a run carries 145, a stand 39), on the ground a Nib who holds nothing slides at 36 pt/s → Wind",
+    "O2 OWN · R47-1-3: the wall casts a lee of twice its height: no grains, no slide, plain jumps; the grains begin again where it ends → Wind, @terrain",
+    "O3 OWN · R47-1-4: two pits of one module, a tooth row of two and a slit at the right wall; the wind decides which jump fits which → Teeth, @terrain",
+    "Par 12 s · bot clear 4.70 s · deaths expected 8–16 · tier D6",
+    "Wrong (must die, suite 19): a running jump at the first pit",
+    "Wrong (must die, suite 19): stands at the edge of the first pit and holds nothing",
+    "Wrong (must die, suite 19): a running jump at the last pit, as at the teeth",
+    "Wrong (must die, suite 19): a stand at the edge of the last pit",
+    "Decision: Our own design: no reference stage. The wind is on from frame 0, so there is no before and no tell; the grains are the one reading layer",
+    "Decision: Ground share 0.4 (owner's question 4, taken as proposed): a Nib who holds nothing slides at 36 pt/s, the ground is not his either",
+    "Decision: The wall is passed by a jump from the step up its face: the wind carries him onto its top. A running jump from the step does not clear it (he reaches the face before he has risen 48); the design's 'feet at 108' counted the apex, not the moment at the wall. Measured with the bot, kept: the rule is seen, not learnt",
+    "Decision: Island E is 72 wide (the design: 96) so that a running jump at pit D reaches the slit and only the short jump lands",
+    "Decision: No wind loop sound yet: the audio kit has no loop (backlog); the gust cue 'trap' comes with the first grains of a started wind, a wind from frame 0 is silent",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l047.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "047·2",
+   "title": "Hold On",
+   "tier": "D6",
+   "line": "O1 the last module of each ledge starts a gust of one second over the whole room, once a life: against him on the first ledge, with him on the second, with him and only half a second on the third; nothing is drawn or heard before it blows · O2 gaps of 96, 96 and 144 with a tooth strip of 48 under each of the first two; in still air a plain jump crosses 96 and never 144 · O3 the low way: down the shaft, two tooth strips in still air; whoever lands on the clean ground east of the teeth starts a gust against him that rolls the ball at him; a stone in the way stops the ball and casts the one lee of the gust; two stairs lead back up to the door's ledge",
+   "stage": 2,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1296.0,
+      "h": 96.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te7e3258",
+      "ts": [],
+      "bs": [
+       [
+        48.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 0.0,
+      "y": 96.0,
+      "w": 48.0,
+      "h": 624.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te14a647",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 96.0,
+      "w": 48.0,
+      "h": 624.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te00e314",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 576.0,
+      "w": 1200.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teeac1a4",
+      "ts": [
+       [
+        48.0,
+        840.0
+       ],
+       [
+        888.0,
+        1104.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 96.0,
+      "y": 432.0,
+      "w": 240.0,
+      "h": 24.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te518009",
+      "ts": [
+       [
+        96.0,
+        336.0
+       ]
+      ],
+      "bs": [
+       [
+        96.0,
+        336.0
+       ]
+      ]
+     },
+     {
+      "x": 432.0,
+      "y": 432.0,
+      "w": 144.0,
+      "h": 24.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te9611a8",
+      "ts": [
+       [
+        432.0,
+        576.0
+       ]
+      ],
+      "bs": [
+       [
+        432.0,
+        576.0
+       ]
+      ]
+     },
+     {
+      "x": 672.0,
+      "y": 432.0,
+      "w": 144.0,
+      "h": 24.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te8767d8",
+      "ts": [
+       [
+        672.0,
+        816.0
+       ]
+      ],
+      "bs": [
+       [
+        672.0,
+        816.0
+       ]
+      ]
+     },
+     {
+      "x": 960.0,
+      "y": 432.0,
+      "w": 144.0,
+      "h": 24.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te8dce80",
+      "ts": [
+       [
+        960.0,
+        1104.0
+       ]
+      ],
+      "bs": [
+       [
+        960.0,
+        1104.0
+       ]
+      ]
+     },
+     {
+      "x": 840.0,
+      "y": 528.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tec3e859",
+      "ts": [
+       [
+        840.0,
+        888.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1104.0,
+      "y": 528.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te8715e9",
+      "ts": [
+       [
+        1104.0,
+        1152.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1152.0,
+      "y": 480.0,
+      "w": 96.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tee79bc3",
+      "ts": [
+       [
+        1152.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [
+     {
+      "d": "u",
+      "k": "sp461b1f",
+      "n": 2,
+      "x": 360.0,
+      "y": 561.0,
+      "nm": "Teeth1"
+     },
+     {
+      "d": "u",
+      "k": "sp84a7a1",
+      "n": 2,
+      "x": 600.0,
+      "y": 561.0,
+      "nm": "Teeth2"
+     }
+    ],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "doff92c0",
+      "open": false,
+      "x": 1056.0,
+      "y": 432.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [
+     {
+      "b": false,
+      "cog": true,
+      "k": "safb4c43",
+      "r": 24.0,
+      "x": 1080.0,
+      "y": 552.0,
+      "n": "Ball"
+     }
+    ],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 168.0,
+      "y": 432.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 3.35 s (frame 201): fired O1 Gust1, O1 Gust2",
+     "rm": [
+      "safb4c43"
+     ],
+     "add": {
+      "saws": [
+       {
+        "b": false,
+        "cog": true,
+        "k": "saaafc11",
+        "r": 24.0,
+        "x": 968.5,
+        "y": 552.0,
+        "n": "Ball"
+       }
+      ]
+     },
+     "nib": {
+      "p": "fall",
+      "x": 689.0,
+      "y": 381.5
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 4.03 s (frame 242): fired O1 Gust3",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "fall",
+      "x": 979.0,
+      "y": 390.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 312.0,
+      "y": 288.0,
+      "w": 24.0,
+      "h": 144.0,
+      "t": "O1 Gust1"
+     },
+     {
+      "x": 552.0,
+      "y": 288.0,
+      "w": 24.0,
+      "h": 144.0,
+      "t": "O1 Gust2"
+     },
+     {
+      "x": 792.0,
+      "y": 288.0,
+      "w": 24.0,
+      "h": 144.0,
+      "t": "O1 Gust3"
+     },
+     {
+      "x": 672.0,
+      "y": 528.0,
+      "w": 384.0,
+      "h": 48.0,
+      "t": "O3 Gust4"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M184.5 412 L200.5 412 L217 412 L233 412 L249.5 412 L265.5 412 L282 412 L298 412 L314 412 L325.5 412 L313 412 L301 412 L289 412 L277 412 L297 412 L313 412 L329.5 412 L346 387.5 L362 364.5 L378.5 353 L394.5 353.5 L411 365.5 L427 388.5 L443.5 412 L459.5 412 L476 412 L492 412 L508.5 412 L524.5 412 L541 412 L558 412 L577 403 L603.5 374.5 L630 357.5 L656 352 L682.5 358 L708.5 375.5 L735 404.5 L756.5 412 L777 412 L797.5 412 L823 395 L859 369 L895.5 355 L931.5 352.5 L964.5 361.5 L992 382 L1018.5 412 L1037.5 412",
+      "t": "solution (bot, 4.53 s)",
+      "lx": 148.0,
+      "ly": 322.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 360.0,
+      "y": 527.0,
+      "t": "O2 Teeth1"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: Three identical edges, three gusts of one second, and the correct answer is wait, either, never wait. The low way looks like the coward's way and has the only hazard that moves.",
+    "O1 OWN · R47-2-1: the last module of each ledge starts a gust of one second over the whole room, once a life: against him on the first ledge, with him on the second, with him and only half a second on the third; nothing is drawn or heard before it blows → Gust1, Gust2, Gust3",
+    "O2 OWN · R47-2-3, -4: gaps of 96, 96 and 144 with a tooth strip of 48 under each of the first two; in still air a plain jump crosses 96 and never 144 → Teeth1, Teeth2, @terrain",
+    "O3 OWN · R47-2-2: the low way: down the shaft, two tooth strips in still air; whoever lands on the clean ground east of the teeth starts a gust against him that rolls the ball at him; a stone in the way stops the ball and casts the one lee of the gust; two stairs lead back up to the door's ledge → Gust4, Ball, @terrain",
+    "Fires on the solution run: O1 Gust1 0.57 s → O1 Gust2 2.95 s → O1 Gust3 3.63 s",
+    "Par 12 s · bot clear 4.53 s · deaths expected 10–20 · tier D6",
+    "Wrong (must die, suite 19): jumps at the first edge into the gust",
+    "Wrong (must die, suite 19): holds right while the first gust presses him back",
+    "Wrong (must die, suite 19): holds his place through the third gust and jumps the 144 in still air: the ground, and the ball",
+    "Wrong (must die, suite 19): the low way, and on past the stone onto the resting ball",
+    "Decision: The zones are 144 high: a jump from before the line starts the gust just as a step does, so the first lesson cannot be skipped by jumping early",
+    "Decision: Each gust fires once a life (the stage never loops); the room is still and silent between gusts",
+    "Decision: Gusts that overlap add up (the second is still blowing when the third starts): 047·2 is designed with that, he lands further along the fourth ledge",
+    "Decision: The ball: the cog of every lethal ball, at rest from frame 0; it moves only with grains (wind_push), rolls out at 300 pt/s² in still air and stops against the stone",
+    "Decision: The stone (not in the design): a hop over a ball that rolls at him was a window of 4 frames in the probe; now he waits in the stone's lee, the ball stops at the stone, and he hops over it from the stone's top. The gust still pushes a stander east of the stone onto the ball",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l047.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "047·3",
+   "title": "Hot Air",
+   "tier": "D7",
+   "line": "O1 a column of rising grains lifts him at 1800 pt/s² to 300 pt/s; he steers out sideways at any height and bobs at its top · O2 the column over the bait gap presses down: a jump in it is 30 high and 52 long and the fall is a slam (cap 2000) onto the two teeth where it comes down; under its foot the air is still and the teeth are jumped from the right place · O3 the last column does nothing until he is inside it for the first time; then it breathes, 1.5 s up and 1.0 s down, for ever in that life, over its own teeth: it is entered by a jump, a walker meets the teeth · O4 the door at the top is entered on the ground only, from the step the column puts him on",
+   "stage": 3,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": -480.0,
+      "w": 48.0,
+      "h": 1200.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tec23c4a",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": -480.0,
+      "w": 48.0,
+      "h": 1200.0,
+      "top": false,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teb3bf17",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": -480.0,
+      "w": 1200.0,
+      "h": 48.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "tef108a2",
+      "ts": [],
+      "bs": [
+       [
+        48.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 48.0,
+      "y": 576.0,
+      "w": 1200.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tee5257c",
+      "ts": [
+       [
+        48.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 336.0,
+      "y": 336.0,
+      "w": 192.0,
+      "h": 24.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te85092b",
+      "ts": [
+       [
+        336.0,
+        528.0
+       ]
+      ],
+      "bs": [
+       [
+        336.0,
+        528.0
+       ]
+      ]
+     },
+     {
+      "x": 384.0,
+      "y": 144.0,
+      "w": 144.0,
+      "h": 24.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teeffd54",
+      "ts": [
+       [
+        384.0,
+        528.0
+       ]
+      ],
+      "bs": [
+       [
+        384.0,
+        528.0
+       ]
+      ]
+     },
+     {
+      "x": 624.0,
+      "y": 336.0,
+      "w": 240.0,
+      "h": 24.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te63533e",
+      "ts": [
+       [
+        624.0,
+        864.0
+       ]
+      ],
+      "bs": [
+       [
+        624.0,
+        864.0
+       ]
+      ]
+     },
+     {
+      "x": 960.0,
+      "y": 0.0,
+      "w": 48.0,
+      "h": 24.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "tefe4889",
+      "ts": [
+       [
+        960.0,
+        1008.0
+       ]
+      ],
+      "bs": [
+       [
+        960.0,
+        1008.0
+       ]
+      ]
+     },
+     {
+      "x": 1056.0,
+      "y": 48.0,
+      "w": 192.0,
+      "h": 24.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tedef24c",
+      "ts": [
+       [
+        1056.0,
+        1248.0
+       ]
+      ],
+      "bs": [
+       [
+        1056.0,
+        1248.0
+       ]
+      ]
+     }
+    ],
+    "spikes": [
+     {
+      "d": "u",
+      "k": "spfe373e",
+      "n": 5,
+      "x": 840.0,
+      "y": 561.0,
+      "nm": "TeethB"
+     },
+     {
+      "d": "u",
+      "k": "sp7ae980",
+      "n": 2,
+      "x": 648.0,
+      "y": 561.0,
+      "nm": "TeethD"
+     }
+    ],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "docd148f",
+      "open": false,
+      "x": 1200.0,
+      "y": 48.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 120.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 3.23 s (frame 194): fired O3 ColB",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "jump",
+      "x": 906.5,
+      "y": 453.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 3.23 s (frame 194): no new trap",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "jump",
+      "x": 906.5,
+      "y": 453.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 816.0,
+      "y": -192.0,
+      "w": 144.0,
+      "h": 768.0,
+      "t": "O3 ColB"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M136.5 556 L152.5 556 L169 556 L185 556 L201.5 556 L217.5 556 L234 556 L250 555 L266.5 547 L282.5 531 L299 511 L315 491 L331.5 471 L347.5 452.5 L364 444 L380.5 447 L396.5 461.5 L413 487.5 L429 525 L445.5 556 L461.5 556 L478 556 L494 556 L510.5 556 L526.5 556 L543 556 L559 556 L575.5 556 L591.5 556 L608 556 L624.5 556 L640.5 524.5 L657 504.5 L673 496 L689.5 499.5 L705.5 514 L722 540.5 L738 556 L754.5 556 L770.5 556 L787 556 L803 556 L819.5 556 L835.5 524.5 L852 503 L868.5 483 L884.5 463 L901 443 L909.5 423 L910 403 L910 383 L910 363 L910 343 L910 323 L901.5 303 L885.5 283 L869 263 L853 243 L836.5 223 L820.5 209 L808.5 206 L807.5 215 L807.5 235.5 L807.5 267.5 L807.5 307 L819.5 316 L835.5 316 L852 315 L868.5 307 L880 291 L881.5 271 L881.5 251 L881.5 231 L881.5 211 L881.5 191 L881.5 171 L881.5 151 L881.5 131 L881.5 111 L881.5 91 L881.5 71 L893.5 51 L910 31 L926 11 L942.5 -9 L952 -29 L968.5 -47.5 L984.5 -56 L993.5 -53 L993.5 -38.5 L997.5 -20 L1014 -37 L1030 -63 L1046.5 -77 L1062.5 -79.5 L1079 -70.5 L1095 -50 L1111.5 -18 L1128 21.5 L1144 28 L1160.5 28 L1176.5 28",
+      "t": "solution (bot, 8.23 s)",
+      "lx": 100.0,
+      "ly": 466.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: Three columns of the same grains, one honest, one that falls, one that changes its mind on a clock he started himself. The bait ledge is the first thing the honest column hands him.",
+    "O1 OWN · R47-3-1: a column of rising grains lifts him at 1800 pt/s² to 300 pt/s; he steers out sideways at any height and bobs at its top → ColA",
+    "O2 OWN · R47-3-2: the column over the bait gap presses down: a jump in it is 30 high and 52 long and the fall is a slam (cap 2000) onto the two teeth where it comes down; under its foot the air is still and the teeth are jumped from the right place → ColD, TeethD",
+    "O3 OWN · R47-3-3: the last column does nothing until he is inside it for the first time; then it breathes, 1.5 s up and 1.0 s down, for ever in that life, over its own teeth: it is entered by a jump, a walker meets the teeth → ColB, TeethB",
+    "O4 OWN · R47-3-5: the door at the top is entered on the ground only, from the step the column puts him on → @exit, @terrain",
+    "Fires on the solution run: O3 ColB 2.83 s",
+    "Par 14 s · bot clear 8.23 s · deaths expected 12–24 · tier D7",
+    "Wrong (must die, suite 19): the bait ledge, and a jump to the next one through the downdraft",
+    "Wrong (must die, suite 19): walks into the last column",
+    "Wrong (must die, suite 19): a jump into the last column, and no steering",
+    "Wrong (must die, suite 19): into the last column too late in its breath",
+    "Decision: The breathing column is quiet until entered (the designer's proposal): its first motion is the moment it starts lifting him, no tell before it",
+    "Decision: Up-grains and down-grains are the same line; only the motion differs",
+    "Decision: The high way (ride the first column, leave it onto the high ledge, over the downdraft's head onto the second ledge) is the second way and is played in suite 59",
+    "Decision: The breath never restarts: the wait on the second ledge is read off the grains, not learnt; the bot waits a fixed count because the clock is fixed",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l047.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "047·4",
+   "title": "Don't Stop",
+   "tier": "D7",
+   "line": "O1 whenever Nib is on the ground with neither Left nor Right pressed for 0.3 s, the wind turns round; every time, not once; a jump on the spot is standing too · O2 the lee of the one wall is on its downwind side and moves with every turn; the ball rolls with the wind where there is wind and rests in the lee or against the wall · O3 a pit of 96 that a stand does not cross, a pit of 144 that needs the tailwind, a wall of 72 passed from the step, a niche over the door",
+   "stage": 4,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1296.0,
+      "h": 144.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "teb2c1ce",
+      "ts": [],
+      "bs": [
+       [
+        48.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 0.0,
+      "y": 144.0,
+      "w": 48.0,
+      "h": 576.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teadc747",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 144.0,
+      "w": 48.0,
+      "h": 576.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te47b9ae",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 576.0,
+      "w": 240.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te1686de",
+      "ts": [
+       [
+        48.0,
+        288.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 384.0,
+      "y": 576.0,
+      "w": 240.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted662f0",
+      "ts": [
+       [
+        384.0,
+        576.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 576.0,
+      "y": 528.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te221ac7",
+      "ts": [
+       [
+        576.0,
+        624.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 624.0,
+      "y": 504.0,
+      "w": 48.0,
+      "h": 216.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teac49d2",
+      "ts": [
+       [
+        624.0,
+        672.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 672.0,
+      "y": 576.0,
+      "w": 240.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te2f258e",
+      "ts": [
+       [
+        672.0,
+        912.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1056.0,
+      "y": 576.0,
+      "w": 192.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tea895f2",
+      "ts": [
+       [
+        1056.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1104.0,
+      "y": 432.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te49f79a",
+      "ts": [
+       [
+        1104.0,
+        1248.0
+       ]
+      ],
+      "bs": [
+       [
+        1104.0,
+        1248.0
+       ]
+      ]
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do5478ce",
+      "open": false,
+      "x": 1200.0,
+      "y": 576.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [
+     {
+      "b": false,
+      "cog": true,
+      "k": "saaf5b80",
+      "r": 24.0,
+      "x": 696.0,
+      "y": 552.0,
+      "n": "Ball"
+     }
+    ],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 120.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 0.00 s (frame 0): no new trap",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 120.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 0.00 s (frame 0): no new trap",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 120.0,
+      "y": 576.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [],
+    "sol": [
+     {
+      "g": "M139.5 556 L159.5 556 L180 556 L200 556 L220.5 556 L240.5 556 L261 556 L281 547 L307.5 518.5 L333.5 501.5 L360 496 L386 502 L412.5 519.5 L438.5 548.5 L460.5 556 L481 556 L501 556 L524.5 531.5 L550.5 508.5 L577 497 L603 497.5 L612 508 L617 470.5 L635 453.5 L661.5 448 L687.5 454 L714 471.5 L740 501 L759 539.5 L775 556 L791.5 556 L807.5 556 L825 556 L845 556 L865.5 556 L886 556 L906 556 L931 524.5 L957 504.5 L983.5 496 L1009.5 499.5 L1036 514 L1062 540.5 L1085.5 556 L1105.5 556 L1126 556 L1146 556 L1166.5 556 L1186.5 556",
+      "t": "solution (bot, 3.65 s)",
+      "lx": 100.0,
+      "ly": 466.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: Every lesson of the two stages before was 'stand and wait'. Here standing is the lever that moves the whole weather, and the first time it is pulled by accident. The grains show the turn as it happens, and both ways are open in every life.",
+    "O1 OWN · R47-4-1: whenever Nib is on the ground with neither Left nor Right pressed for 0.3 s, the wind turns round; every time, not once; a jump on the spot is standing too → Wind",
+    "O2 OWN · R47-4-2: the lee of the one wall is on its downwind side and moves with every turn; the ball rolls with the wind where there is wind and rests in the lee or against the wall → Wind, Ball",
+    "O3 OWN · R47-4-3, -4: a pit of 96 that a stand does not cross, a pit of 144 that needs the tailwind, a wall of 72 passed from the step, a niche over the door → @terrain",
+    "Par 10 s · bot clear 3.65 s · deaths expected 12–28 · tier D7",
+    "Wrong (must die, suite 19): a standing jump at the first pit",
+    "Wrong (must die, suite 19): stops in the lee behind the ball and holds nothing",
+    "Wrong (must die, suite 19): stops before the last pit and jumps it against the turned wind",
+    "Decision: 0.3 s of standing turns the wind (the proposal); a change of direction (a release of one to three frames) never does: measured in suite 59",
+    "Decision: The second way: stop on the step (the wind turns, the step is in the lee now), stop again (it turns back), then the same jump over the wall and pit 2 with the tailwind; played in suite 59. A stop anywhere else costs the same two stops, or the turned wind",
+    "Decision: The step is reached through the wall's face: a running jump with the wind flies into the wall and drops him onto the step; from there a jump up the face clears it and the wind carries him past the ball",
+    "Decision: The ball rests against the wall in the lee (the design had it in the open lee, 96 further: a hop over a ball of 48 in still air has a window of a few pt, so the ball is what a stander in the lee is pushed onto when the wind turns, not a thing to hop). It never goes right: the pit beyond is for Nib alone",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l047.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "047·5a",
+   "title": "Dust to Dust, part A: start, dip, the wall and its lee",
+   "tier": "D7",
+   "line": "O1 part A: R47-5-1: a steady tailwind over a room half as wide again: the 144 of the dip is jumped with it, or the dip is taken by its steps · O2 part A: R47-5-2, -4: a wall of dust released by his place at 480 comes in at the far wall and crosses the room at 150 pt/s, 180 wide: inside it the wind is against him and the picture is hidden, only he is drawn; the lee of the wall holds against it too",
+   "stage": 5,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1456.0,
+      "h": 144.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te759694",
+      "ts": [],
+      "bs": [
+       [
+        48.0,
+        1456.0
+       ]
+      ]
+     },
+     {
+      "x": 0.0,
+      "y": 144.0,
+      "w": 48.0,
+      "h": 576.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teadc747",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 576.0,
+      "w": 432.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teab0c98",
+      "ts": [
+       [
+        48.0,
+        480.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 480.0,
+      "y": 672.0,
+      "w": 144.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te4d91a4",
+      "ts": [
+       [
+        480.0,
+        552.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 552.0,
+      "y": 624.0,
+      "w": 72.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tecceaaa",
+      "ts": [
+       [
+        552.0,
+        624.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 624.0,
+      "y": 576.0,
+      "w": 288.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tec9242a",
+      "ts": [
+       [
+        624.0,
+        864.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 864.0,
+      "y": 528.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te6d515d",
+      "ts": [
+       [
+        864.0,
+        912.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 912.0,
+      "y": 504.0,
+      "w": 48.0,
+      "h": 216.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te5e8a47",
+      "ts": [
+       [
+        912.0,
+        960.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 960.0,
+      "y": 576.0,
+      "w": 336.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teb82893",
+      "ts": [
+       [
+        960.0,
+        1296.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1392.0,
+      "y": 576.0,
+      "w": 64.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te8a938d",
+      "ts": [
+       [
+        1392.0,
+        1456.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [
+     {
+      "d": "u",
+      "k": "spa87aa9",
+      "n": 3,
+      "x": 480.0,
+      "y": 657.0,
+      "nm": "DipTeeth"
+     }
+    ],
+    "blocks": [],
+    "embers": [],
+    "doors": [],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 120.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 1.62 s (frame 97): fired O2 Front1",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "jump",
+      "x": 568.5,
+      "y": 586.5
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 11.80 s (frame 708): no new trap",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "jump",
+      "x": 1321.0,
+      "y": 528.5
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 480.0,
+      "y": 144.0,
+      "w": 12.0,
+      "h": 576.0,
+      "t": "O2 Front1"
+     },
+     {
+      "x": 1200.0,
+      "y": 144.0,
+      "w": 12.0,
+      "h": 576.0,
+      "t": "Front2"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M138.5 556 L158 556 L177.5 556 L197 556 L216.5 556 L236 556 L255.5 556 L275 556 L294.5 556 L314 556 L333.5 556 L353 556 L372.5 556 L391.5 556 L411 556 L430.5 556 L450 556 L469.5 556 L489 556 L511 559 L535 573.5 L553.5 599.5 L565 604 L566.5 572.5 L578.5 552.5 L603 544 L627 547.5 L650 556 L669.5 556 L689 556 L708.5 556 L728 556 L747.5 556 L767 556 L786.5 556 L806 556 L825.5 556 L845 556 L852 531.5 L852 508.5 L870 497.5 L894.5 497.5 L900 508 L904 470.5 L920 453.5 L944.5 448 L968.5 454 L993 471.5 L1017 501 L1035.5 539.5 L1051.5 556 L1068 556 L1084 556 L1100.5 556 L1119 556 L1138.5 556 L1158 556 L1177.5 556 L1197 556 L1216.5 556 L1236 556 L1255.5 556 L1275 556 L1296.5 531.5",
+      "t": "solution (bot, 17.38 s)",
+      "lx": 100.0,
+      "ly": 466.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: It is the first stage again with two clocks he started himself and cannot see: each front is released by his own place and meets him where his own speed takes him, and for 1.2 s takes away both his jump length and his eyes. The lee is the one honest shelter, and most players have stopped trusting shelters after the stage before.",
+    "O1 OWN · part A: R47-5-1: a steady tailwind over a room half as wide again: the 144 of the dip is jumped with it, or the dip is taken by its steps → Wind, DipTeeth, @terrain",
+    "O2 OWN · part A: R47-5-2, -4: a wall of dust released by his place at 480 comes in at the far wall and crosses the room at 150 pt/s, 180 wide: inside it the wind is against him and the picture is hidden, only he is drawn; the lee of the wall holds against it too → Front1, Wind, @terrain",
+    "Fires on the solution run: O2 Front1 1.22 s",
+    "Par 28 s · bot clear 17.38 s · deaths expected 20–40 · tier D7",
+    "Decision: The blind band stays (owner's question 3, taken as proposed): short and moving, near 045·3 and not the same. 150 pt/s and 180 wide (the design: 200 and 240, the same 1.2 s of blindness): with the step and the wall in the way a runner was never first at the pit, so the first way (jump before the dust) did not exist",
+    "Decision: The fronts are released by place (480 and 1200), the same for everyone: a runner meets the first at the pit, a dip-taker at the lee, a waiter where he waits",
+    "Decision: The expert's way: jump the 144 with the tailwind (about 6 frames: the stage's one precise action), be at the pit before the first front and ride the column through the second holding against it; played in suite 59. The bot solution takes the dip and the lee",
+    "Decision: The dip: a runner off the edge lands on its step and climbs out (the slow way); whoever stands at the edge and holds nothing slides in onto the teeth. The naive run (hold Right) ends pressed against the step's face in the dip, alive: naive_dies is false, the troll is that the room does not let him run",
+    "Decision: The steady wind ends at the column: over the column, the teeth and the door's ledge the air is still, so a rider is not blown off the column onto the teeth (the fronts blow there all the same)",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l047.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "047·5b",
+   "title": "Dust to Dust, part B: the pit, the column, the door",
+   "tier": "D7",
+   "line": "O3 part B: R47-5-3: a second front, released at 1200, the same again · O4 part B: R47-5-5: a column lifts him to the door's ledge; inside a front he is pushed out of it unless he holds against the push, blind · O5 part B: R47-5-6: a death inside a band shows the room",
+   "stage": 5,
+   "base": {
+    "terrain": [
+     {
+      "x": -160.0,
+      "y": 0.0,
+      "w": 1456.0,
+      "h": 144.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "teda6179",
+      "ts": [],
+      "bs": [
+       [
+        -160.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 1248.0,
+      "y": 144.0,
+      "w": 48.0,
+      "h": 576.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te47b9ae",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": -160.0,
+      "y": 672.0,
+      "w": 136.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te6aee61",
+      "ts": [
+       [
+        -160.0,
+        -96.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": -96.0,
+      "y": 624.0,
+      "w": 72.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tebd4430",
+      "ts": [
+       [
+        -96.0,
+        -24.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": -24.0,
+      "y": 576.0,
+      "w": 288.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te219eb6",
+      "ts": [
+       [
+        -24.0,
+        216.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 216.0,
+      "y": 528.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te0f9dce",
+      "ts": [
+       [
+        216.0,
+        264.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 264.0,
+      "y": 504.0,
+      "w": 48.0,
+      "h": 216.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tee5ac61",
+      "ts": [
+       [
+        264.0,
+        312.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 312.0,
+      "y": 576.0,
+      "w": 336.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tee041fa",
+      "ts": [
+       [
+        312.0,
+        648.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 744.0,
+      "y": 576.0,
+      "w": 504.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tef07b68",
+      "ts": [
+       [
+        744.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1032.0,
+      "y": 384.0,
+      "w": 216.0,
+      "h": 24.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te832865",
+      "ts": [
+       [
+        1032.0,
+        1248.0
+       ]
+      ],
+      "bs": [
+       [
+        1032.0,
+        1248.0
+       ]
+      ]
+     }
+    ],
+    "spikes": [
+     {
+      "d": "u",
+      "k": "spf55167",
+      "n": 3,
+      "x": -168.0,
+      "y": 657.0,
+      "nm": "DipTeeth"
+     },
+     {
+      "d": "u",
+      "k": "sp9fb2ba",
+      "n": 9,
+      "x": 1032.0,
+      "y": 561.0,
+      "nm": "Teeth"
+     }
+    ],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do81f2be",
+      "open": false,
+      "x": 1200.0,
+      "y": 384.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": -528.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 1.62 s (frame 97): fired O5 Front1",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "jump",
+      "x": -79.5,
+      "y": 586.5
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 11.80 s (frame 708): fired O3/O5 Front2",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "jump",
+      "x": 673.0,
+      "y": 528.5
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": -160.0,
+      "y": 144.0,
+      "w": 4.0,
+      "h": 576.0,
+      "t": "O5 Front1"
+     },
+     {
+      "x": 552.0,
+      "y": 144.0,
+      "w": 12.0,
+      "h": 576.0,
+      "t": "O3/O5 Front2"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M2 556 L21.5 556 L41 556 L60.5 556 L80 556 L99.5 556 L119 556 L138.5 556 L158 556 L177.5 556 L197 556 L204 531.5 L204 508.5 L222 497.5 L246.5 497.5 L252 508 L256 470.5 L272 453.5 L296.5 448 L320.5 454 L345 471.5 L369 501 L387.5 539.5 L403.5 556 L420 556 L436 556 L452.5 556 L471 556 L490.5 556 L510 556 L529.5 556 L549 556 L568.5 556 L588 556 L607.5 556 L627 556 L648.5 531.5 L673 508.5 L697.5 497 L721.5 497.5 L746 509.5 L770 532.5 L793 556 L812.5 556 L832 556 L851.5 556 L871 556 L890.5 556 L910 556 L929.5 556 L948 556 L938 556 L963.5 556 L983 556 L1000 553.5 L1014 543.5 L1002.5 526 L1008.5 506 L1010 486 L1002.5 466 L1008.5 446 L1010 426 L1002.5 406 L1008.5 386 L1010 366 L1002.5 346 L1008.5 326 L1024.5 306 L1041 287.5 L1057 279 L1073.5 282 L1089.5 296.5 L1106 322.5 L1122 360 L1138.5 364 L1154.5 364 L1171 364 L1187 364",
+      "t": "solution (bot, 17.38 s)",
+      "lx": 60.0,
+      "ly": 466.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: It is the first stage again with two clocks he started himself and cannot see: each front is released by his own place and meets him where his own speed takes him, and for 1.2 s takes away both his jump length and his eyes. The lee is the one honest shelter, and most players have stopped trusting shelters after the stage before.",
+    "O3 OWN · part B: R47-5-3: a second front, released at 1200, the same again → Front2",
+    "O4 OWN · part B: R47-5-5: a column lifts him to the door's ledge; inside a front he is pushed out of it unless he holds against the push, blind → ColC, Teeth, @exit",
+    "O5 OWN · part B: R47-5-6: a death inside a band shows the room → Front1, Front2",
+    "Fires on the solution run: O5 Front1 1.22 s → O3/O5 Front2 11.40 s",
+    "Par 28 s · bot clear 17.38 s · deaths expected 20–40 · tier D7",
+    "Decision: The blind band stays (owner's question 3, taken as proposed): short and moving, near 045·3 and not the same. 150 pt/s and 180 wide (the design: 200 and 240, the same 1.2 s of blindness): with the step and the wall in the way a runner was never first at the pit, so the first way (jump before the dust) did not exist",
+    "Decision: The fronts are released by place (480 and 1200), the same for everyone: a runner meets the first at the pit, a dip-taker at the lee, a waiter where he waits",
+    "Decision: The expert's way: jump the 144 with the tailwind (about 6 frames: the stage's one precise action), be at the pit before the first front and ride the column through the second holding against it; played in suite 59. The bot solution takes the dip and the lee",
+    "Decision: The dip: a runner off the edge lands on its step and climbs out (the slow way); whoever stands at the edge and holds nothing slides in onto the teeth. The naive run (hold Right) ends pressed against the step's face in the dip, alive: naive_dies is false, the troll is that the room does not let him run",
+    "Decision: The steady wind ends at the column: over the column, the teeth and the door's ledge the air is still, so a rider is not blown off the column onto the teeth (the fronts blow there all the same)",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l047.py: edit the spec (or its \"views\"), never this card."
+   ]
+  }
+ ]
+}

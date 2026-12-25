@@ -204,6 +204,11 @@ const TRAPS := {
 		"tags": ["copies", "chase", "reactive", "memory", "timing"]},
 	&"hunting_slab": {"script": "res://traps/hunting_slab.gd", "library": 0, "min_tier": 4,
 		"tags": ["ceiling", "drop", "crush", "chase", "reactive", "stop_and_look"]},
+	# Batch 18 (Level 047 "Dust Devil", our own design): moving air, and a wall of dust that crosses the room.
+	&"wind": {"script": "res://traps/wind.gd", "library": 0, "min_tier": 3,
+		"tags": ["wind", "pressure", "timed", "environmental"]},
+	&"sand_front": {"script": "res://traps/sand_front.gd", "library": 0, "min_tier": 4,
+		"tags": ["wind", "chase", "pressure", "hidden", "timed", "environmental"]},
 }
 
 ## Engine features that implement library entries without their own script.

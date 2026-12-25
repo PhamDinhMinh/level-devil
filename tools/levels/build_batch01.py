@@ -400,6 +400,7 @@ def _syntax(lines):
     nargs = {"to": 1, "dir": 1, "press": 1, "wait": 1, "jump": 1, "aim": 1, "stay": 2, "alt": 1, "fly": 2, "hover": 3, "flag": 1, "from": 1, "who": 1, "see": 3, "close": 2, "down": 1, "up": 1,
              "glide": 1, "rim": 1, "hang": 3, "turn": 1, "led": 1,
              "sunk": 1, "level": 2,          # Batch 17 (Level 046): sunk N, level NAME Y
+             "still": 1,                     # Batch 18 (Level 047): still N = no Left / Right for N frames
              "fired": 1}                     # Batch 20 (Level 049): fired NAME[,NAME]
     opt = {"hop", "grounded", "clear", "tick", "ghost_gone"}      # Batch 20 (Level 049): ghost_gone takes nothing
     for raw in lines:

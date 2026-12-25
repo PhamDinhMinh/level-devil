@@ -150,6 +150,9 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 			"ghost_gone":                 # Batch 20 (Level 049): wait until no ghost is left in the room
 				if c.args.size() > 0:
 					errors.append("'ghost_gone' takes no argument")
+			"still":          # Batch 18 (Level 047): no Left, no Right for N frames (a wind that turns on his standing)
+				if c.args.size() != 1 or not String(c.args[0]).is_valid_int():
+					errors.append("'still' needs a frame count")
 			_:
 				errors.append("unknown command '%s'" % c.op)
 	return errors
@@ -491,6 +494,13 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 			"ghost_gone":                 # Batch 20 (Level 049): every Ghost of the stage has faded (or none was due this life)
 				var ghosts := stage.traps().filter(func(t: TrapBase) -> bool: return t is Ghost)
 				ok = await _wait_until(func() -> bool: return not ghosts.any(func(g: Ghost) -> bool: return g.pending()), 60 * 31)
+			"still":          # Batch 18: hands off Left and Right for N frames (Jump is not held either)
+				_raw = false
+				_dir = 0
+				_apply_dir()
+				for k in int(c.args[0]):
+					await _frame()
+				ok = _alive() or cleared
 		if cleared:
 			break
 		if not ok:
