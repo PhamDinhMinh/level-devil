@@ -401,6 +401,7 @@ def _syntax(lines):
              "glide": 1, "rim": 1, "hang": 3, "turn": 1, "led": 1,
              "sunk": 1, "level": 2,          # Batch 17 (Level 046): sunk N, level NAME Y
              "still": 1,                     # Batch 18 (Level 047): still N = no Left / Right for N frames
+             "shown": 1, "gone": 1,          # Batch 19 (Level 048): shown NAME / gone NAME (a Mirage's pieces)
              "fired": 1}                     # Batch 20 (Level 049): fired NAME[,NAME]
     opt = {"hop", "grounded", "clear", "tick", "ghost_gone"}      # Batch 20 (Level 049): ghost_gone takes nothing
     for raw in lines:
@@ -420,7 +421,7 @@ def _syntax(lines):
             elif op == "level":          # Batch 17 (Level 046): level NAME Y
                 if not a[1].replace(".", "", 1).lstrip("-").isdigit():
                     bad.append(raw)
-            elif op not in ("dir", "press", "flag", "from", "who", "fired"):
+            elif op not in ("dir", "press", "flag", "from", "who", "fired", "shown", "gone"):
                 try:
                     [float(q) for q in a]
                 except ValueError:

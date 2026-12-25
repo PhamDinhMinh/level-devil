@@ -1,0 +1,861 @@
+{
+ "level": 48,
+ "generated_by": "tools/levels/build_batch01.py",
+ "stages": [
+  {
+   "id": "l048_s01",
+   "solution": [
+    "dir r",
+    "to 290",
+    "jump 2",
+    "grounded",
+    "to 658",
+    "jump 2",
+    "grounded",
+    "to 1018",
+    "jump 2",
+    "grounded",
+    "to 1196",
+    "dir 0",
+    "clear"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "run and hop the 48 of pit 1 where it is drawn",
+     "route": [
+      "dir r",
+      "to 290",
+      "jump 2",
+      "grounded",
+      "to 700",
+      "jump 2",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "F1"
+     ]
+    },
+    {
+     "label": "stop in fright when F1 goes and jump from a stand",
+     "route": [
+      "dir r",
+      "to 290",
+      "jump 2",
+      "grounded",
+      "to 644",
+      "dir 0",
+      "wait 8",
+      "jump 2",
+      "dir r",
+      "wait 60"
+     ],
+     "fires": [
+      "F1"
+     ]
+    },
+    {
+     "label": "hop the 48 of pit 2 from where it is drawn",
+     "route": [
+      "dir r",
+      "to 290",
+      "jump 2",
+      "grounded",
+      "to 658",
+      "jump 2",
+      "grounded",
+      "to 1060",
+      "jump 2",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "F2"
+     ]
+    },
+    {
+     "label": "run along the second slab without looking",
+     "route": [
+      "dir r",
+      "to 290",
+      "jump 2",
+      "grounded",
+      "to 658",
+      "jump 2",
+      "grounded",
+      "to 772",
+      "dir 0",
+      "wait 3",
+      "jump 2",
+      "wait 20",
+      "grounded",
+      "jump 2",
+      "dir r",
+      "wait 12",
+      "dir 0",
+      "grounded",
+      "to 844",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "wait 90"
+     ],
+     "fires": [
+      "U2"
+     ]
+    },
+    {
+     "label": "jump from the step on top of the wall",
+     "route": [
+      "dir r",
+      "to 320",
+      "jump 2",
+      "grounded",
+      "dir 0",
+      "wait 6",
+      "jump 2",
+      "dir r",
+      "grounded",
+      "wait 16",
+      "dir 0",
+      "wait 30"
+     ],
+     "fires": [
+      "W1"
+     ],
+     "ends": "falls"
+    }
+   ],
+   "map": [
+    {
+     "id": "O1",
+     "reference": "R48-1-1, -2: a FAR piece is there while his middle is more than 48 pt away and gone, in one frame, within it; the wall W1 goes as he walks at it",
+     "nodes": [
+      "W1"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O2",
+     "reference": "R48-1-3: a floor lie on his side of the first pit: it goes 48 before the real edge, harmless, and the pit is 96 where it looked 48",
+     "nodes": [
+      "F1"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O3",
+     "reference": "R48-1-4: the same lie across the second pit: it goes the moment he leaves the edge, under his hop",
+     "nodes": [
+      "F2"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O4",
+     "reference": "R48-1-5: the second way over each pit is a slab, two rungs up; the second slab's far half is a FAR piece: it goes 48 before his feet, over the pit; whoever runs on drops into the pit, whoever jumps from its edge comes down on the far floor",
+     "nodes": [
+      "U2",
+      "@terrain"
+     ],
+     "status": "OWN"
+    }
+   ]
+  },
+  {
+   "id": "l048_s02",
+   "solution": [
+    "dir r",
+    "to 200",
+    "jump 2",
+    "grounded",
+    "to 356",
+    "jump 2",
+    "grounded",
+    "to 490",
+    "jump 2",
+    "grounded",
+    "to 710",
+    "jump 2",
+    "grounded",
+    "to 840",
+    "jump 2",
+    "grounded",
+    "to 972",
+    "jump 2",
+    "grounded",
+    "to 1112",
+    "jump 2",
+    "grounded",
+    "to 1222",
+    "dir 0",
+    "clear"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold Right",
+     "route": [
+      "dir r",
+      "wait 150"
+     ],
+     "fires": [
+      "T1"
+     ]
+    },
+    {
+     "label": "run at the gap and jump before the stone has shown",
+     "route": [
+      "dir r",
+      "to 200",
+      "jump 2",
+      "grounded",
+      "to 320",
+      "jump 2",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "from the last stone a hop onto the landing",
+     "route": [
+      "dir r",
+      "to 200",
+      "jump 2",
+      "grounded",
+      "to 356",
+      "jump 2",
+      "grounded",
+      "to 490",
+      "jump 2",
+      "grounded",
+      "to 710",
+      "jump 2",
+      "grounded",
+      "to 832",
+      "jump 2",
+      "grounded",
+      "to 950",
+      "jump 2",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "F2"
+     ]
+    },
+    {
+     "label": "the long jump, and keep holding Right",
+     "route": [
+      "dir r",
+      "to 200",
+      "jump 2",
+      "grounded",
+      "to 356",
+      "jump 2",
+      "grounded",
+      "to 490",
+      "jump 2",
+      "grounded",
+      "to 710",
+      "jump 2",
+      "grounded",
+      "to 840",
+      "jump 2",
+      "grounded",
+      "to 972",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "wait 60"
+     ],
+     "fires": [
+      "T2"
+     ]
+    },
+    {
+     "label": "run along the slab",
+     "route": [
+      "dir r",
+      "to 200",
+      "jump 2",
+      "grounded",
+      "to 356",
+      "jump 2",
+      "grounded",
+      "to 490",
+      "jump 2",
+      "grounded",
+      "to 580",
+      "dir 0",
+      "wait 3",
+      "jump 2",
+      "wait 20",
+      "grounded",
+      "jump 2",
+      "dir r",
+      "wait 12",
+      "dir 0",
+      "grounded",
+      "to 652",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "U"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "O1",
+     "reference": "R48-2-1, -2: a NEAR piece is there only while his middle is within 96 pt; the first teeth show themselves two steps from the spawn, 96 ahead",
+     "nodes": [
+      "T1"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O2",
+     "reference": "R48-2-3: the stone over the impossible gap shows itself 24 pt before the edge; the gaps are 72 and 72",
+     "nodes": [
+      "N1"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O3",
+     "reference": "R48-2-4: two more stones, each seen from the one before; the natural landing after the last is a FAR piece that goes at take-off",
+     "nodes": [
+      "N2",
+      "N3",
+      "F2"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O4",
+     "reference": "R48-2-5: teeth at his landing on the far floor, seen as he lands",
+     "nodes": [
+      "T2"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O5",
+     "reference": "R48-2-6: the slab, two rungs up, is the second way; its FAR part leaves a 48 hole over the gap",
+     "nodes": [
+      "U",
+      "@terrain"
+     ],
+     "status": "OWN"
+    }
+   ]
+  },
+  {
+   "id": "l048_s03",
+   "solution": [
+    "dir r",
+    "to 172",
+    "jump 2",
+    "grounded",
+    "jump 2",
+    "grounded",
+    "to 370",
+    "jump 2",
+    "grounded",
+    "to 512",
+    "jump 2",
+    "grounded",
+    "to 656",
+    "jump 2",
+    "grounded",
+    "to 800",
+    "jump 2",
+    "grounded",
+    "to 946",
+    "jump 2",
+    "grounded",
+    "to 1196",
+    "dir 0",
+    "clear"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "L2 → the painted slab",
+     "route": [
+      "dir r",
+      "to 172",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "to 420",
+      "jump 2",
+      "grounded",
+      "to 612",
+      "jump 2",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "up the stair and straight on",
+     "route": [
+      "dir r",
+      "to 172",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": []
+    },
+    {
+     "label": "912 → the painted lip, a hop",
+     "route": [
+      "dir r",
+      "to 172",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "to 370",
+      "jump 2",
+      "grounded",
+      "to 512",
+      "jump 2",
+      "grounded",
+      "to 656",
+      "jump 2",
+      "grounded",
+      "to 800",
+      "jump 2",
+      "grounded",
+      "to 920",
+      "jump 2",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "768 → a hop short of the last stone",
+     "route": [
+      "dir r",
+      "to 172",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "to 370",
+      "jump 2",
+      "grounded",
+      "to 512",
+      "jump 2",
+      "grounded",
+      "to 656",
+      "jump 2",
+      "grounded",
+      "to 770",
+      "jump 2",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": []
+    }
+   ],
+   "map": [
+    {
+     "id": "O1",
+     "reference": "R48-3-1: the pool draws, mirrored about its surface at half strength, every solid as it really is: a painted piece has no reflection, an unseen one has",
+     "nodes": [
+      "Pool"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O2",
+     "reference": "R48-3-2: the water kills whoever goes 24 pt under; the quays and the stones hold (the last stone is 72 wide: the jump to the shore keeps its frames)",
+     "nodes": [
+      "Pool",
+      "@terrain"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O3",
+     "reference": "R48-3-3: a stone that is never drawn above the water holds, right where whoever walks off the stair comes down; its reflection stands in the pool",
+     "nodes": [
+      "U1"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O4",
+     "reference": "R48-3-4: a slab in a row of slabs and the first piece of the far shore are painted: they hold nothing, and the water under them shows water",
+     "nodes": [
+      "L3",
+      "Lip"
+     ],
+     "status": "OWN"
+    }
+   ]
+  },
+  {
+   "id": "l048_s04",
+   "solution": [
+    "dir r",
+    "to 484",
+    "dir 0",
+    "wait 3",
+    "jump 2",
+    "wait 20",
+    "grounded",
+    "jump 2",
+    "dir r",
+    "wait 12",
+    "dir 0",
+    "grounded",
+    "to 560",
+    "jump 2",
+    "grounded",
+    "to 676",
+    "jump 2",
+    "grounded",
+    "to 792",
+    "dir 0",
+    "clear"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "run right and jump the pit where it is drawn from afar",
+     "route": [
+      "dir r",
+      "to 946",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "wait 60"
+     ],
+     "fires": [
+      "TeethC",
+      "P"
+     ]
+    },
+    {
+     "label": "run right under the shelf, the teeth show, no hop",
+     "route": [
+      "dir r",
+      "wait 200"
+     ],
+     "fires": [
+      "TeethC"
+     ]
+    },
+    {
+     "label": "from the shelf, both tooth rows in one jump",
+     "route": [
+      "dir r",
+      "to 484",
+      "dir 0",
+      "wait 3",
+      "jump 2",
+      "wait 20",
+      "grounded",
+      "jump 2",
+      "dir r",
+      "wait 12",
+      "dir 0",
+      "grounded",
+      "to 560",
+      "jump 2",
+      "grounded",
+      "to 648",
+      "jump 2",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "TeethA"
+     ]
+    },
+    {
+     "label": "walk onto the first row trusting nothing, then on into the second",
+     "route": [
+      "dir r",
+      "to 484",
+      "dir 0",
+      "wait 3",
+      "jump 2",
+      "wait 20",
+      "grounded",
+      "jump 2",
+      "dir r",
+      "wait 12",
+      "dir 0",
+      "grounded",
+      "to 560",
+      "jump 2",
+      "grounded",
+      "to 700",
+      "dir 0",
+      "wait 10",
+      "dir r",
+      "wait 60"
+     ],
+     "fires": [
+      "TeethA"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "O1",
+     "reference": "R48-4-1, -2: a SLIDE piece is solid at its true place and drawn 96 pt away while he is far; from the spawn the pit seems to lie at 960–1056, from 96 pt on it is at 1056–1152",
+     "nodes": [
+      "P"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O2",
+     "reference": "R48-4-3: the door in plain view is a FAR piece: a door in every respect until he comes within 48; then it is gone, and it never kills",
+     "nodes": [
+      "FarDoor",
+      "D1"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O3",
+     "reference": "R48-4-4: the real door stands on the shelf and exists only within 96 pt of his middle: from the floor it is never seen",
+     "nodes": [
+      "NearDoor",
+      "D2"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O4",
+     "reference": "R48-4-5: on the shelf a FAR tooth row beside a real one: from the floor one row of 96; the first half goes as he comes, the second stays",
+     "nodes": [
+      "TeethA",
+      "TeethB"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O5",
+     "reference": "R48-4-6: NEAR teeth on the floor where the pit seemed to be: they show, with the true floor under them, 96 ahead of whoever runs right under the shelf; two one-way rungs lead up to the shelf",
+     "nodes": [
+      "TeethC",
+      "@terrain"
+     ],
+     "status": "OWN"
+    }
+   ]
+  },
+  {
+   "id": "l048_s05",
+   "solution": [
+    "dir r",
+    "to 124",
+    "jump 2",
+    "grounded",
+    "jump 2",
+    "grounded",
+    "to 318",
+    "jump 2",
+    "grounded",
+    "to 464",
+    "jump 2",
+    "grounded",
+    "to 596",
+    "jump 2",
+    "grounded",
+    "to 724",
+    "jump 2",
+    "grounded",
+    "to 872",
+    "jump 2",
+    "grounded",
+    "to 1098",
+    "jump 2",
+    "grounded",
+    "to 1230",
+    "dir 0",
+    "clear"
+   ],
+   "naive_dies": false,
+   "wrong": [
+    {
+     "label": "up the stair and straight on",
+     "route": [
+      "dir r",
+      "to 124",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": []
+    },
+    {
+     "label": "from the sixth stone a hop onto the painted seventh",
+     "route": [
+      "dir r",
+      "to 124",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "to 318",
+      "jump 2",
+      "grounded",
+      "to 464",
+      "jump 2",
+      "grounded",
+      "to 596",
+      "jump 2",
+      "grounded",
+      "to 724",
+      "jump 2",
+      "grounded",
+      "to 840",
+      "jump 2",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": []
+    },
+    {
+     "label": "on the slabs: hop the 48 at the FAR slab, and stop",
+     "route": [
+      "dir r",
+      "to 124",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "to 440",
+      "jump 2",
+      "wait 32",
+      "dir 0",
+      "grounded",
+      "wait 60"
+     ],
+     "fires": [
+      "L2"
+     ],
+     "ends": "falls"
+    },
+    {
+     "label": "on the slabs: walk onto the painted one and stand",
+     "route": [
+      "dir r",
+      "to 124",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "to 474",
+      "jump 2",
+      "grounded",
+      "to 784",
+      "dir 0",
+      "wait 90"
+     ],
+     "fires": []
+    },
+    {
+     "label": "on the slabs: run on to the shore without looking",
+     "route": [
+      "dir r",
+      "to 124",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "jump 2",
+      "grounded",
+      "to 474",
+      "jump 2",
+      "grounded",
+      "to 716",
+      "jump 2",
+      "grounded",
+      "dir r",
+      "wait 120"
+     ],
+     "fires": [
+      "TeethL5",
+      "TeethQ"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "O1",
+     "reference": "R48-5-1: every rule of the level in one room: FAR (a slab, a stone, teeth, a door), NEAR (a stone, teeth, a door), one SLIDE stone, painted and unseen pieces",
+     "nodes": [
+      "L2",
+      "S3",
+      "TeethL5",
+      "S4",
+      "TeethQ",
+      "S5",
+      "L4",
+      "S7",
+      "S2"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O2",
+     "reference": "R48-3-1 again: the pool reflects FAR as absent, NEAR as present, SLIDE at its true place, the unseen stone, no painted piece",
+     "nodes": [
+      "Pool"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O3",
+     "reference": "R48-5-2: the teeth on the quay, 72 pt in from its edge, show from the last stone and from the upper slab's end",
+     "nodes": [
+      "TeethQ"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O4",
+     "reference": "R48-5-3: the door in plain view goes as he comes to it; the real one shows 32 pt further on",
+     "nodes": [
+      "FarDoor",
+      "NearDoor",
+      "D1",
+      "D2"
+     ],
+     "status": "OWN"
+    }
+   ]
+  }
+ ]
+}

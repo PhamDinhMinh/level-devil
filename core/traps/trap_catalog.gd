@@ -209,6 +209,11 @@ const TRAPS := {
 		"tags": ["wind", "pressure", "timed", "environmental"]},
 	&"sand_front": {"script": "res://traps/sand_front.gd", "library": 0, "min_tier": 4,
 		"tags": ["wind", "chase", "pressure", "hidden", "timed", "environmental"]},
+	# Batch 19 (Level 048, our own design): what is there depends on how far away he is, and the water that shows the truth.
+	&"mirage": {"script": "res://traps/mirage.gd", "library": 0, "min_tier": 3,
+		"tags": ["hidden", "proximity", "reactive", "reading", "fake"]},
+	&"mirage_pool": {"script": "res://traps/mirage_pool.gd", "library": 0, "min_tier": 2,
+		"tags": ["pit", "reading"]},
 }
 
 ## Engine features that implement library entries without their own script.

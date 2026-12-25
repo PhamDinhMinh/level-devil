@@ -153,6 +153,9 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 			"still":          # Batch 18 (Level 047): no Left, no Right for N frames (a wind that turns on his standing)
 				if c.args.size() != 1 or not String(c.args[0]).is_valid_int():
 					errors.append("'still' needs a frame count")
+			"shown", "gone":      # Batch 19 (Level 048): wait until every piece of a Mirage is there / none is
+				if c.args.size() != 1:
+					errors.append("'%s' needs the name of a mirage" % c.op)
 			_:
 				errors.append("unknown command '%s'" % c.op)
 	return errors
@@ -501,6 +504,10 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 				for k in int(c.args[0]):
 					await _frame()
 				ok = _alive() or cleared
+			"shown", "gone":      # Batch 19 (Level 048): a Mirage's pieces are all there / none is there
+				var mir := stage.get_node_or_null(NodePath(String(c.args[0]))) as Mirage
+				var want_shown: bool = c.op == "shown"
+				ok = mir != null and await _wait_until(func() -> bool: return mir.all_shown() if want_shown else mir.none_shown(), MAX_TO_FRAMES)
 		if cleared:
 			break
 		if not ok:
