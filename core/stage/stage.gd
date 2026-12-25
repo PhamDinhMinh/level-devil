@@ -296,7 +296,7 @@ func _ready() -> void:
 				recorder.name = "LifeRecorder"
 				recorder.stage = self
 				add_child(recorder)
-			recorder.keep = maxi(recorder.keep, (t as Ghost).life)
+			recorder.keep = maxi(recorder.keep, 8 if (t as Ghost).pick.has_area() else (t as Ghost).life)
 	for d in exits():
 		d.reached.connect(_on_exit_reached)
 	Game.debug_overlay_changed.connect(func(_on: bool) -> void: queue_redraw())

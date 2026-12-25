@@ -298,7 +298,7 @@ func _autoplay_r3() -> void:
 			var res := {"cleared": false, "reason": "no solution (qa/levels missing)"}
 			if not sol.is_empty():
 				res = await bot.run(sol)
-			res["deaths"] = bot.deaths
+			res["deaths"] = bot.deaths      # the ones that were not meant (a stage of several lives: bot.spent, Batch 20)
 			_r3_on = false
 			if is_instance_valid(st):         # the next stage may already stand here
 				st.player_died.disconnect(on_death)
@@ -306,7 +306,7 @@ func _autoplay_r3() -> void:
 			var row := _r3_row(lv, i, res)
 			out.append(row)
 			print("PERF_R3 " + JSON.stringify(row))
-			_qa_event({"ev": "result", "stage": tag, "cleared": res.get("cleared", false), "deaths": res.get("deaths", 0),
+			_qa_event({"ev": "result", "stage": tag, "cleared": res.get("cleared", false), "deaths": res.get("deaths", 0), "spent": bot.spent,
 				"frames": res.get("frames", 0), "reason": res.get("reason", ""), "failed_at": res.get("failed_at", -1),
 				"avg_fps": snappedf(row.avg_fps, 0.1)})
 			if not res.get("cleared", false):

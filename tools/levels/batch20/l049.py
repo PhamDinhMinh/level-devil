@@ -116,242 +116,196 @@ def floor_with_pit(a, b):
     return [r(48, FLOOR, a - 48, 144), r(b, FLOOR, 1248 - b, 144)]
 
 
-# ---- 049·1 Right Behind You (introduce) --------------------------------------------------------------------------------------------------
-# The ghost kills on touch and runs his last life 0.5 s behind him. Whoever waits where he waited last life dies; whoever is slower on the old
-# path dies. Two timed pieces on the floor (the beat teeth, the strip) are where everybody waits.
-S1_LOW = f("dir r|to 665|hop|to 800|dir 0|tick 4|dir r|to 1100|hop|clear")
-S1_UP = f(CLIMB, "to 812|hop|to 1130|hop|clear")
+F = 528.0
+SHELL = [r(0, 0, 1296, 48), r(0, 48, 48, 672), r(1248, 48, 48, 672)]
+
+
+def held(name, rect, plate_x, floor, away, **kw):
+    """A bridge or a gate that depends on who stands on its switch (middle plate_x on `floor`)."""
+    return trap(name, "held_piece", dict({"rect": rect, "plate": r(plate_x - 20, floor - 48, 40, 48), "nub": r(plate_x - 12, floor - 12, 24, 12), "away": away}, **kw))
+
+
+# ---- 049·1 Right Behind You ----------------------------------------------------------------------------------------------------------------
+# The ghost of his last life runs ahead and sets off what killed him. Where he died it turns round and comes for him; from the spawn on it comes
+# along his own steps. The gate before the door is open only while somebody stands on the switch before it: the thing behind him has to do that.
+S1_LIVES = [f("dir r|to 2000"),
+            f("dir r|to 244|jump 8|grounded|dir 0|wait 150|dir r|to 348|jump 22|grounded|to 648|jump 22|grounded|to 1190|clear 600")]
 
 STAGE1 = {
-    "spawn": SPAWN, "kill_y": KILL_Y, "props": props(FLOOR),
-    "solids": room() + CORNER + [r(48, FLOOR, 624, 144), r(768, FLOOR, 336, 144), r(1200, FLOOR, 48, 144), r(336, 384, 480, 48), r(912, 384, 192, 48)],
+    "spawn": v(120, F), "kill_y": KILL_Y, "props": props(F),
+    "solids": [r(0, 0, 1296, 48), r(0, 48, 48, 672), r(1248, 48, 48, 672), r(960, 48, 288, 312), r(48, F, 336, 192), r(480, F, 768, 192)],
     "nodes": [
-        BRIDGE,
-        beat(),
-        beat_teeth("Teeth", 864, FLOOR, 2),
-        trap("Strip", "collapsing_floor", {"segment_rect": r(1104, FLOOR, 96, 144), "trigger_rect": r(1030, 432, 170, 144), "shake_time": 0.2}),
-        vanish("LedgeGap", r(816, 384, 96, 48)),
-        vanish("LedgeEnd", r(1104, 384, 96, 48)),
-        ghost(touch=1),
-        ("exit", "Exit", {"position": v(1224, FLOOR)}),
+        ("oneway", "Line", {"rect": r(252, 480, 108, 12)}),
+        trap("Tile", "collapsing_floor", {"segment_rect": r(384, F, 96, 192), "trigger_rect": r(392, 432, 24, 96), "shake_time": 0.0}),
+        trap("Teeth", "hidden_spikes", {"spikes_pos": v(672, F - 12), "count": 2, "trigger_rect": r(640, 432, 32, 96), "trigger_delay": 0.08, "up_time": -1.0, "visual_hazard": True}),
+        held("Gate", r(1056, 360, 48, 168), 880, F, v(0, 168), held_away=True, go_time=0.12, linger=0.35),
+        ghost(after=1, presses=True, lag=0.4, skip_rest=0.6),
+        ("exit", "Exit", {"position": v(1190, F)}),
     ],
-    "def": d(difficulty=6, solution=S1_LOW, par=9.0, deaths=(8, 15), goal="Whatever you did last time, do not do it where you did it.",
-             tags=["memory", "timing", "keep_moving", "first_contact", "two_tier"]),
+    "def": d(difficulty=6, lives=S1_LIVES, par=16.0, deaths=(6, 12), goal="He knows the way. He also knows where you are.",
+             tags=["memory", "timing", "keep_moving", "switch", "first_contact"]),
     "name": "Right Behind You",
     "map": [
-        ("O1", "R49-0: after his first death a transparent Nib runs his last life again, from the spawn, 0.5 s after control returns; Restart forgets it, a death does not", ["Ghost"], "OWN"),
-        ("O2", "R49-1-1: this ghost kills on touch: whoever waits where he waited, or is slower than he was on the old path, meets it", ["Ghost"], "OWN"),
-        ("O3", "R49-1-2: teeth on the floor by the level's clock, up 0.6 s, down 0.6 s: the place everybody waits", ["Beat", "Teeth"], "OWN"),
-        ("O4", "R49-1-3: a strip of the floor before the door opens 0.2 s after a look-ahead zone or a step: a runner finds it gone and jumps the 96 from before it", ["Strip"], "OWN"),
-        ("O5", "R49-1-4, -5: the ledge is the second way; two pieces of it go 0.3 s after his feet touch them: over the teeth, and at its end over the strip", ["LedgeGap", "LedgeEnd"], "OWN"),
+        ("O1", "his last life runs ahead of him and sets off what killed him; where he died it turns round and comes back at him, deadly; from the spawn it follows his own steps and gets nearer whenever he stops", ["Ghost"], "OWN"),
+        ("O2", "a tile of the floor goes under his feet, teeth come up in front of him: what the ghost has set off is over when he comes", ["Tile", "Teeth"], "OWN"),
+        ("O3", "the gate before the door is open only while somebody stands on the switch before it: it shuts in front of whoever runs on from the switch; the one behind him opens it", ["Gate"], "OWN"),
     ],
     "wrong": [
-        ("hold right", f("dir r|wait 300")),
-        ("walk onto the strip", f("dir r|to 665|hop|to 800|dir 0|tick 4|dir r|to 1150|dir 0|wait 90"), ["Strip"]),
-        ("stand on the ledge's end", S1_UP[:-3] + f("to 1150|dir 0|wait 120"), ["LedgeEnd", "Strip"]),
-        ("wait at the spawn after a death", f("wait 90"), [], "after"),
-        ("the same way as last life, with a look round", f("dir r|to 500|dir 0|wait 60|dir r|to 665|hop|wait 60"), [], "after"),
+        ("hold right", f("dir r|clear 300"), ["Tile"]),
+        ("the teeth behind the gap", f("dir r|to 372|jump 22|grounded|clear 200"), ["Teeth"]),
+        ("follow the ghost", f("wait 40|dir r|to 330|dir 0|clear 300"), [], "after"),
     ],
-    "why": "The ghost does not block and looks like decoration for one life; it kills whoever becomes careful after a death, which is everybody. The two timed pieces stand on the floor where the ghost also runs.",
-    "decisions": [
-        "Declared D6 (the proposal said D5): the estimator sees a reactive copy and timed teeth; the window floor of D6 (5 f) holds",
-        "Proposal kept: one look for every ghost (alpha 0.45, no tint); standing at the spawn 0.5 s meets it and dies; Restart forgets the ghosts, a death does not; nothing is saved",
-        "Suite 19 plays every solution twice: in life 1 (no ghost) and in the life after the naive death (the naive ghost in the room); both clear",
-    ],
+    "why": "A ghost that goes ahead and springs the traps is a gift, until it turns round. Then the thing he runs from is the only one who can open the gate.",
+    "decisions": ["Owner's word of 2026-12-25 after the first version: no surprise, too easy. New design, approved as an idea with the proposal; the stage itself has not been played by hand yet",
+                  "In life 1 there is no ghost and the gate stays shut: the stage needs a death (spec key `lives`)"],
 }
 
 
-# ---- 049·2 Rewind (repeat) ----------------------------------------------------------------------------------------------------------------
-# The ghost runs his last life backwards, from where he died to the spawn. Repeating the last life meets it head-on at its middle; the other lane
-# (144 apart) is safe from it. Teeth that pop under whoever lands at the end of the ledge: a drop off the end dies, a running jump clears them.
-S2_UP = f(CLIMB, "to 650|hop|hop|to 1040|hop|to 1215|clear")
-S2_LOW = f("dir r|to 520|hop|to 860|dir 0|tick 4|dir r|clear")
+# ---- 049·2 Stepping Stones (approved trial stage) ------------------------------------------------------------------------------------------
+# Every death leaves a stone Nib, solid, 48 high: a step up the wall, a stone in the pit. Past the pit they wake.
+def stones_room(dx=0.0):
+    """The ground of the stage; 048·1 shows the same room shape as a stage that is not there."""
+    return [r(dx, 0, 1296, 48), r(dx, 48, 48, 672), r(dx + 1248, 48, 48, 672), r(dx + 48, F, 552, 192), r(dx + 432, 432, 48, 96),
+            r(dx + 600, F + 48, 192, 144), r(dx + 792, F, 456, 192), r(dx + 1056, 432, 192, 96)]
+
+
+S2_WAY = "dir r|to 325|jump 22|grounded|jump 22|grounded|to 586|jump 22"       # onto the stone at the wall, onto the wall, into the pit
+S2_LIVES = [f("dir r|to 2000"), f(S2_WAY, "to 2000"),
+            f(S2_WAY, "grounded|jump 22|grounded|to 1030|dir 0|wait 36|dir l|to 975|dir 0|wait 18|dir r|jump 22|grounded|jump 22|grounded|to 1188|clear")]
+
 
 STAGE2 = {
-    "spawn": SPAWN, "kill_y": KILL_Y, "props": props(FLOOR),
-    "solids": room() + CORNER + floor_with_pit(528, 624) + [r(336, 384, 336, 48), r(720, 384, 48, 48), r(864, 384, 192, 48)],
+    "spawn": v(120, F), "kill_y": KILL_Y, "props": props(F),
+    "solids": stones_room(),
     "nodes": [
-        BRIDGE,
-        beat(),
-        beat_teeth("Teeth", 912, FLOOR, 2),
-        vanish("LedgeGap", r(768, 384, 96, 48)),
-        landing_teeth("Landing", 1056, FLOOR, 4, 384),
-        ghost(touch=1, reverse=True),
-        ("exit", "Exit", {"position": v(1212, FLOOR)}),
+        ("exit", "Exit", {"position": v(1188, 432)}),
+        spikes_up("PitTeeth", 600, F + 48, 8),
+        trap("FootTeeth", "hidden_spikes", {"spikes_pos": v(384, F - 15), "count": 2, "tall": True, "trigger_rect": r(406, F - 30, 26, 30), "trigger_delay": 0.35, "up_time": -1.0, "visual_hazard": True}),
+        trap("Stones", "stone_lives", {"wake_x": 840.0, "ledges": [r(432, 340, 48, 93), r(1040, 340, 208, 93)]}),
     ],
-    "def": d(difficulty=6, solution=S2_UP, par=10.0, deaths=(10, 20), goal="It comes back the way you went.",
-             tags=["memory", "timing", "repeat", "two_tier", "precision_jump"]),
-    "name": "Rewind",
-    "map": [
-        ("O1", "R49-2-1: the ghost kills on touch and replays backwards: it appears where he died and runs his life back to the spawn, where it fades; a fall is a rise", ["Ghost"], "OWN"),
-        ("O2", "R49-2-2: beat teeth on the floor lane", ["Beat", "Teeth"], "OWN"),
-        ("O3", "R49-2-3: a piece of the ledge goes 0.3 s after his feet touch it; under it the plain floor (a fall, then the lower lane)", ["LedgeGap"], "OWN"),
-        ("O4", "R49-2-4, -5: teeth under the ledge's end that pop under whoever lands: a drop off the end dies, a running jump lands past them at the door; a runner on the floor never lands and is safe",
-         ["Landing"], "OWN"),
-        ("O5", "the hole in the ledge lets him change lane once on the way down; nobody comes up there", ["@terrain"], "OWN"),
-    ],
-    "wrong": [
-        ("hold right", f("dir r|wait 300")),
-        ("drop off the ledge's end", S2_UP[:-3] + f("to 1100|dir 0|wait 60"), ["Landing"]),
-        ("a hop on the floor before the door", f("dir r|to 520|hop|to 860|dir 0|tick 4|dir r|to 1000|hop|dir 0|wait 60"), ["Landing"]),
-        ("wait at the spawn after a death", f("wait 200"), [], "after"),
-        ("the floor again after the death on the floor", f("dir r|to 450|dir 0|wait 150"), [], "after"),
-    ],
-    "why": "The ghost is the mirror image in time of his best attempt: the farther he got, the longer and the more exact the thing that comes back at him. He must alternate the lanes and keep the times in his head.",
-    "decisions": [
-        "Landing teeth 1056–1152 (four teeth; the proposal said five) that bite 24 pt further at both ends: a run off the end comes down about 106 pt out, on their last tooth; the running jump (a 192 pt drop, about 170 pt out) clears them from a 40 pt band",
-        "The reversed ghost starts with the death's last frames played backwards (the fall is a rise out of the pit): no tell, it has already appeared",
-    ],
+    "def": d(difficulty=6, lives=S2_LIVES, par=30.0, deaths=(5, 20), goal="Nothing is wasted here.", mechanic="stone_lives", tags=["memory", "reading", "vertical"]),
+    "name": "Stepping Stones",
+    "map": [("O1", "every death leaves a stone Nib: a step up the wall, a stone in the pit; past the pit they wake and leap after him, and one of them is the step to the door", ["Stones"], "OWN"),
+            ("O2", "teeth at the foot of the wall for whoever stands there", ["FootTeeth"], "OWN")],
+    "wrong": [("hold right", f("dir r|clear 300"), ["FootTeeth"])],
+    "why": "The wall is too high and the pit too wide for anybody who will not die. When he has understood that, what he has built gets up and comes after him.",
+    "decisions": ["Played by the owner as a trial stage (Level 051·4) and approved on 2026-12-25; geometry, trap and numbers unchanged; only the two teeth at the foot are drawn 15 pt high like the ones in the pit (one tooth size in a stage)",
+                  "It cannot be cleared without dying: the spec key `lives`"],
 }
 
 
-# ---- 049·3 Burnt Bridges (disguise) -------------------------------------------------------------------------------------------------------
-# The ghost looks exactly like the ones before and does not kill. It presses every switch he pressed, at double speed: from the second second on
-# it is ahead of him, and a gate whose switch it has pressed more than 2 s before he arrives is shut again, for the rest of the life.
-S3_ROOF = r(96, 96, 912, 96)           # the upper gates rise into it
-S3_END = "jump 3|grounded|jump 3|grounded|dir 0|wait 48|dir r|jump 4|grounded|to 1200|clear"      # up the right stairs, the teeth, the door
-S3_LOW = f("dir r|to 930|hop", S3_END)
-S3_UP = f(CLIMB, "to 686|hop|to 1000|grounded|dir r|to 1030", S3_END)
-
-
-def gate(name, x, y, h, up, sw, delay=0.0):
-    """A wall 48 wide on its lane that goes out of the way (sinks `up` < 0 … rises `up` > 0) in 0.2 s when its switch fires, stays away 2.0 s and
-    comes back in 0.2 s. One shot per life. It crushes whoever stands in its line when it comes back (the proposal said push: a push had nowhere
-    to put him)."""
-    return block(name, r(x, y, 48, h), crush=True, steps=[{"to": v(0, up), "time": 0.2}, {"wait": 2.0, "to": v(0, 0), "time": 0.2}], **follow(sw, delay))
-
+# ---- 049·3 Burnt Bridges ------------------------------------------------------------------------------------------------------------------
+# He is born on the switch that holds the floor over the pit. Whoever leaves it takes the floor away, so a life has to be spent standing there: its
+# ghost holds the floor for the next one. Once he is across, the ghost has had enough of that: it leaps after him, waits beside the second switch
+# until he is on the last piece of floor, and steps on it.
+S3_LIVES = [f("wait 180|dir r|to 2000"),
+            f("dir r|to 832|jump 8|grounded|dir l|to 936|dir 0|wait 50|dir r|jump 12|to 996|dir l|grounded|dir 0|wait 110|dir r|to 1190|clear")]
 
 STAGE3 = {
-    "spawn": SPAWN, "kill_y": KILL_Y, "props": props(FLOOR),
-    "solids": room() + CORNER + [S3_ROOF] + floor_with_pit(960, 1008) + [r(336, 384, 360, 48), r(744, 384, 264, 48)] + stairs(1008, FLOOR, (48, 96, 144)) + [r(1152, 384, 96, 192)],
+    "spawn": v(120, F), "kill_y": KILL_Y, "props": props(F),
+    "solids": SHELL + [r(48, F, 384, 192), r(816, F, 144, 192), r(1104, F, 144, 192)],
     "nodes": [
-        BRIDGE,
-        switch("SwL1", 480, FLOOR), gate("L1", 600, 432, 144, 144, "SwL1"),
-        switch("SwL2", 720, FLOOR), gate("L2", 840, 432, 144, 144, "SwL2"),
-        switch("SwU1", 432, 384), gate("U1", 552, 288, 96, -192, "SwU1"),
-        switch("SwU2", 672, 384), gate("U2", 792, 288, 96, -192, "SwU2"),
-        ("oneway", "Ladder1", {"rect": r(696, 528, 48, 12)}), ("oneway", "Ladder2", {"rect": r(696, 480, 48, 12)}), ("oneway", "Ladder3", {"rect": r(696, 432, 48, 12)}),
-        trap("PlatformTeeth", "hidden_spikes", {"spikes_pos": v(1152, 372), "count": 2, "trigger_rect": r(1100, 384, 12, 48), "pop_time": 0.08, "up_time": 0.5, "visual_hazard": True}),
-        ghost(touch=0, presses=True, speed=2.0),
-        ("exit", "Exit", {"position": v(1200, 384)}),
+        held("Bridge", r(432, F, 384, 192), 120, F, v(0, 260), go_time=0.35, linger=0.3),
+        held("Plank", r(960, F, 144, 192), 880, F, v(0, 260), held_away=True, go_time=0.3, linger=0.35),
+        ghost(after=3, presses=True, lag=0.2, pick=r(96, 432, 48, 96), cut_x=822.0, post=v(842, F), post_to=v(880, F), lure=r(992, 380, 112, 148)),
+        ("exit", "Exit", {"position": v(1190, F)}),
     ],
-    "def": d(difficulty=6, solution=S3_LOW, par=9.0, deaths=(10, 20), goal="He knows the way. He will not keep it open for you.",
-             tags=["memory", "switch", "disguise", "two_tier", "reading"]),
+    "def": d(difficulty=5, lives=S3_LIVES, par=16.0, deaths=(6, 12), goal="Somebody has to stay behind. Somebody does not want to.", mechanic="held_piece",
+             tags=["memory", "switch", "patience", "bait", "reading"]),
     "name": "Burnt Bridges",
     "map": [
-        ("O1", "R49-3-1: the ghost passes through him and presses every switch he pressed last life, at double speed: behind him for the first second, ahead of him from then on", ["Ghost"], "OWN"),
-        ("O2", "R49-3-2, -3: four gates, two on each lane, each opened for 2 s by the switch 120 pt before it, once per life; a gate the ghost opened 2 s before he arrives is shut for the rest of the life",
-         ["SwL1", "L1", "SwL2", "L2", "SwU1", "U1", "SwU2", "U2"], "OWN"),
-        ("O3", "R49-3-4: teeth on the door platform that pop when he reaches the top step, up 0.5 s, then armed again: a stop or a hop", ["PlatformTeeth"], "OWN"),
-        ("O4", "R49-3-5: the hole in the ledge between the second upper switch and its gate lets him change lane: down onto the lower lane, or up a ladder of three one-way rungs out of a spent lower lane (then back to the second upper switch); the left stairs are the other way up", ["@terrain"], "OWN"),
+        ("O1", "he is born on the switch that holds the floor over the pit: the floor goes when he leaves it", ["Bridge"], "OWN"),
+        ("O2", "the ghost of the life in which he stood there longest stands there again and holds the floor, as long as he did", ["Ghost"], "OWN"),
+        ("O3", "once he is across, it leaves its place (the floor behind him goes), leaps after him and waits beside the second switch; when he is on the last piece of floor it steps on it", ["Ghost", "Plank"], "OWN"),
+        ("O4", "the second switch takes the last piece of floor away for whoever runs over it, too", ["Plank"], "OWN"),
     ],
     "wrong": [
-        ("hold right", f("dir r|wait 400")),
-        ("run onto the door platform", f("dir r|to 930|hop|jump 3|grounded|jump 3|grounded|jump 4|grounded|dir 0|wait 60"), ["PlatformTeeth"]),
-        ("a jump from the ledge's end to the door platform: 144 pt, he comes down on the stairs", f(CLIMB, "to 686|hop|to 1000|hop|dir r|to 1170|dir 0|wait 90"), ["SwU1", "U1", "SwU2", "U2"], "falls"),
+        ("hold right", f("dir r|clear 300"), ["Bridge"]),
+        ("the next life, not long enough", f("dir r|clear 300"), ["Bridge"], "after"),
     ],
-    "why": "He expects the ghost to kill and runs from a thing that cannot hurt him; what it does he sees only at a shut gate, 2 s too late. The gates that bite are exactly the ones nearest his last death, so the farther he got, the more of his way is taken from him.",
-    "decisions": [
-        "The upper gates rise into a roof over the ledge (the ledge is 48 thick with the lower lane under it: nothing can sink into it); the lower gates sink into the floor. Both are walls of the terrain look",
-        "A gate that comes back while he stands in its line crushes him (the proposal said push; there is no room to push him to). In play the gate is open 2 s and 0.5 s from its switch",
-        "The naive run presses L1 at ≈ 1.35 s and L2 at ≈ 2.3 s and dies in the pit; its ghost at double speed presses them at ≈ 1.2 and ≈ 1.65 s: both gates are still open when the lower solution arrives (suite 61 measures it)",
-        "A spent lower lane is a box between two shut gates: the ladder under the hole is its way out (the proposal left the life to the pit or Restart; between L1 and L2 neither could be reached). A spent upper lane drops through the hole onto the lower one. Only the lower lane past L2 with a spent upper lane is given up (Restart)",
-    ],
+    "why": "Everything he learns about the ghost is right until he is across: it stays where he stood, it holds what he held. Then it does the one thing he never did.",
+    "decisions": ["The ghost takes the life in which he stood longest on the first switch, not the last one: whoever dies at the second pit does not have to stand there again",
+                  "Two ways past the ghost at the second switch: jump out over the last floor and back (it presses, stands there 1.2 s and is gone, the floor comes back), or jump off the falling floor to the door",
+                  "Every life can be ended: both pits stay open to him"],
 }
 
 
-# ---- 049·4 Not You (invert) ---------------------------------------------------------------------------------------------------------------
-# Three slabs under the ceiling hunt whoever stands still; in life 2 on they hunt the ghost, not him, until it is gone. He needs one lying slab
-# as a step over the wall before the door, so once in every life he has to call one down and step out from under it.
-S4_SOLUTION = f("dir r|to 665|hop|to 1020|dir 0|ghost_gone|fired SlabB,SlabC|wait 4|dir l|to 900|dir r|to 950|hop|hop|to 1180|clear")
+# ---- 049·4 Not You ------------------------------------------------------------------------------------------------------------------------
+# Two walls 96 high, a slab under the ceiling for each. A slab falls on whoever stands still under it: on him, or, when there is one, on the ghost.
+# The first one is wasted on the ghost and is a step. Then the ghost gets up and comes to stand beside him, and the second slab comes with it. The
+# last slab wants him, and it does not wait until he stops.
+S4_ALONE = f("dir r|to 575|dir 0|fired SlabA|dir l|to 500|dir 0|wait 50|dir r|to 505|jump 22|grounded|jump 22|grounded|to 938|dir 0|fired SlabB|dir l|to 872|dir 0|wait 50|dir r|to 878|jump 22|grounded|jump 22|grounded|dir l|to 1002|dir 0|wait 40|dir r|to 1015|jump 22|grounded|to 1212|clear")
+S4_LIVES = [f("dir r|to 2000"),
+            f("to 430|dir 0|wait 160|dir r|to 492|jump 22|grounded|jump 22|grounded|to 940|dir 0|wait 26|dir l|to 815|dir 0|wait 70|dir r|to 850|jump 22|grounded|jump 22|grounded|dir l|to 1002|dir 0|wait 40|dir r|to 1015|jump 22|grounded|to 1212|clear")]
 
 STAGE4 = {
-    "spawn": SPAWN, "kill_y": KILL_Y, "props": props(FLOOR),
-    "solids": room(240) + floor_with_pit(672, 768) + [r(1056, 504, 48, 72)],
+    "spawn": v(240, 576), "kill_y": KILL_Y, "props": props(576.0),
+    "solids": [r(0, 0, 1296, 200), r(0, 200, 48, 520), r(1248, 200, 48, 520), r(48, 576, 552, 144), r(600, 480, 384, 240), r(984, 384, 264, 336)],
     "nodes": [
-        ghost(touch=0, hunted=True),
-        trap("SlabA", "hunting_slab", {"rect": r(60, 240, 72, 48), "range_x": v(96, 528), "hunts": Path("../Ghost")}),
-        trap("SlabB", "hunting_slab", {"rect": r(492, 240, 72, 48), "range_x": v(528, 1032), "hunts": Path("../Ghost")}),
-        trap("SlabC", "hunting_slab", {"rect": r(780, 240, 72, 48), "range_x": v(816, 1056), "hunts": Path("../Ghost")}),
-        ("exit", "Exit", {"position": v(1180, FLOOR)}),
+        spikes_up("CornerTeeth", 48, 576, 2),
+        ghost(after=2, hunted=True, lag=0.3, skip_rest=1.0),
+        trap("SlabA", "hunting_slab", {"rect": r(300, 200, 72, 48), "range_x": v(150, 564), "land_y": 576.0, "hunts": Path("../Ghost"), "shatters_on_ghost": False, "over": 26.0}),
+        trap("SlabB", "hunting_slab", {"rect": r(704, 200, 72, 48), "range_x": v(740, 948), "land_y": 480.0, "hunts": Path("../Ghost"), "shatters_on_ghost": False, "over": 26.0}),
+        trap("SlabC", "hunting_slab", {"rect": r(1080, 200, 72, 48), "range_x": v(1086, 1150), "land_y": 384.0, "lead": 84.0, "follow_speed": 400.0}),
+        ("exit", "Exit", {"position": v(1212, 384)}),
     ],
-    "def": d(difficulty=6, solution=S4_SOLUTION, par=9.0, deaths=(12, 25), goal="They are not after you. Not yet.",
-             tags=["memory", "stop_and_look", "keep_moving", "inversion", "timing"]),
+    "def": d(difficulty=6, lives=S4_LIVES, par=16.0, deaths=(6, 12), goal="They are not after you. Not yet.", mechanic="hunting_slab",
+             tags=["memory", "stop_and_look", "keep_moving", "inversion", "bait"]),
     "name": "Not You",
     "map": [
-        ("O1", "R49-4-1, -4: the ghost passes through him; while it is in the room the slabs go for it, not for him; from the moment it is gone (and in life 1) they go for him", ["Ghost"], "OWN"),
-        ("O2", "R49-4-2, -3: three stone slabs under the ceiling follow their target's x at 220 pt/s within their range and fall (288 pt in 0.6 s) once it has stood still 0.25 s under them; a slab lies as a step, never rises again, shatters when it lands on the ghost, and waits while another lies under the spot",
-         ["SlabA", "SlabB", "SlabC"], "OWN"),
-        ("O3", "R49-4-5: the wall before the door is 72 high: a lying slab beside it is the step he needs", ["@terrain"], "OWN"),
+        ("O1", "a slab under the ceiling goes along with its target and falls once it stands still: it is the end of whoever is under it and a step up the wall afterwards; the target is the ghost when there is one, else he", ["SlabA", "SlabB"], "OWN"),
+        ("O2", "when his old life is over the ghost gets up, comes after him and stands beside him: now the slab that wants it wants his place too, and he has to lead it to the wall", ["Ghost"], "OWN"),
+        ("O3", "the slab before the door does not want the ghost and does not wait for a stop: it falls where a runner is about to be", ["SlabC"], "OWN"),
+        ("O4", "teeth in the corner: the way out of a life in which a slab lies in the wrong place", ["@terrain"], "OWN"),
     ],
     "wrong": [
-        ("hold right", f("dir r|wait 300")),
-        ("a look at the pit", f("dir r|to 500|dir 0|wait 90"), ["SlabA"]),
-        ("stand at the wall and stay", f("dir r|to 665|hop|to 1030|dir 0|wait 90"), ["SlabC"]),
-        ("stand still while the ghost lives, and go on standing when it is gone", f("dir r|to 500|dir 0|wait 300"), ["SlabA"], "after"),
+        ("hold right", f("dir r|clear 300"), ["SlabA"]),
+        ("run for the door", S4_ALONE[:S4_ALONE.index("to 1002") - 1] + f("dir r|clear 200"), ["SlabC"]),
     ],
-    "why": "He is safe while the ghost lives and unsafe the moment it dies, and he knows that moment only roughly. The better his last life, the more slabs it wastes now. 'Do not stand still' and 'stand still to get a step' are both true, at different times.",
-    "decisions": [
-        "Proposal kept: a slab that lands on the ghost shatters; a life whose ghost wasted B and C has no step and is given up (the pit, or Restart)",
-        "A slab also waits while another one is still falling over the spot, so two slabs never land on one place",
-        "In the life after a death he waits by the wall until the ghost is gone before he stands still to call a slab (the bot: `ghost_gone`): while the ghost lives a stop calls nothing, and the first slab the ghost calls is the one it wastes",
-        "The slabs are honest stone movers (BlockVisual.stone): no disguise, so no VTC painter; they move only to follow, a visible motion",
-    ],
+    "why": "The ghost is his shield for as long as it is somewhere else. It has nowhere else to go.",
+    "decisions": ["Cleared in life 1 by whoever steps out from under each slab in time; from life 2 on the ghost is the bait (suite 61 plays life 1 alone, the spec key `lives` the other)",
+                  "A slab that lands on the ghost stays whole (the first version shattered it): the death of one life is the step of the next"],
 }
 
 
-# ---- 049·5 Family Reunion (combine, spike) ------------------------------------------------------------------------------------------------
-# Two ghosts: the last life forwards (049·1) and the one before backwards (049·2), each on its own lane and time; the door is shut while a ghost
-# is in the room. Three lanes 144 apart, one-way lines, with the pieces of the level on them.
-S5_FLOOR = f("dir r|to 615|hop|to 900|dir 0|tick 6|dir r|to 1170|dir 0|ghost_gone|dir r|clear")
-S5_UP = f(CLIMB, "to 376|jump 4|grounded|jump 4|grounded|jump 4|grounded|to 900|hop|to 1040|hop|dir 0|ghost_gone|to 1212|clear")
+# ---- 049·5 Family Reunion ------------------------------------------------------------------------------------------------------------------
+# The door is shut to a stranger. His former lives run ahead of him, line up beside it, and it opens. When he comes, the first of them goes in and takes
+# the door along to where he started; the others run at him. The one in the door comes out again before he is there. A life that ended on the
+# switch in the middle goes on standing there: then nobody can carry the door off.
+S5_LIVES = [f("dir r|to 2000"),
+            f("dir r|to 456|jump 22|grounded|to 1030|dir l|to 742|jump 22|grounded|to 588|jump 22|grounded|to 254|jump 22|grounded|to 84|clear")]
+S5_CLAMP = [f("dir r|to 456|jump 22|grounded|to 800|dir 0|wait 90"), f("dir r|to 2000"), f("wait 300|dir r|to 456|jump 22|grounded|to 742|jump 22|grounded|to 1190|clear")]
+S5_FAMILY = 5
 
 STAGE5 = {
-    "spawn": SPAWN, "kill_y": KILL_Y, "props": props(FLOOR),
-    "solids": room() + CORNER + floor_with_pit(624, 720),
+    "spawn": v(240, F), "kill_y": KILL_Y, "props": props(F),
+    "solids": SHELL + [r(48, F, 432, 192), r(576, F, 672, 192)],
     "nodes": [
-        ("oneway", "Ledge1a", {"rect": r(144, 432, 576, 12)}),
-        ("oneway", "Rung1", {"rect": r(384, 384, 96, 12)}),
-        ("oneway", "Rung2", {"rect": r(432, 336, 96, 12)}),
-        vanish("Ledge1Gap", r(720, 432, 96, 12), one_way=True),
-        ("oneway", "Ledge1b", {"rect": r(816, 432, 96, 12)}),
-        ("oneway", "Ledge2a", {"rect": r(480, 288, 432, 12)}),
-        vanish("Ledge2Strip", r(912, 288, 96, 12), delay=0.2, zone=r(840, 240, 168, 50), one_way=True, require="any"),
-        ("oneway", "Ledge2b", {"rect": r(1008, 288, 48, 12)}),
-        beat(),
-        beat_teeth("Teeth", 960, FLOOR, 2),
-        ghost("GhostA", touch=1),
-        ghost("GhostB", touch=1, reverse=True, life=2),
-        ("exit", "Exit", {"position": v(1212, FLOOR), "shut_while": [Path("../GhostA"), Path("../GhostB")], "open_delay": 0.3}),
+        ("exit", "Exit", {"position": v(1190, F)}),
+        trap("Tile", "collapsing_floor", {"segment_rect": r(480, F, 96, 192), "trigger_rect": r(488, 432, 24, 96), "shake_time": 0.0}),
+        trap("SwitchTeeth", "hidden_spikes", {"spikes_pos": v(776, F - 12), "count": 2, "trigger_rect": r(784, 480, 32, 48), "trigger_delay": 0.45, "up_time": 0.5, "visual_hazard": True}),
+        trap("BackTeeth", "hidden_spikes", {"spikes_pos": v(648, F - 12), "count": 2, "trigger_rect": r(706, 432, 24, 96), "zone_dir": -1, "trigger_delay": 0.06, "up_time": -1.0, "visual_hazard": True}),
+    ] + [ghost("Ghost%d" % (i + 1), life=i + 1, after=3, presses=True, lag=0.3, skip_rest=0.6, post=v(1156 - 24 * i, F), stay=r(780, 480, 40, 48)) for i in range(S5_FAMILY)] + [
+        trap("Family", "family_door", {"door": Path("../Exit"), "family": [Path("../Ghost%d" % (i + 1)) for i in range(S5_FAMILY)], "other": v(84, F),
+                                       "clamp": r(780, 480, 40, 48), "nub": r(788, F - 12, 24, 12)}),
     ],
-    "def": d(difficulty=7, solution=S5_FLOOR, par=12.0, deaths=(20, 40), goal="Everyone you were is here. The door waits for all of them.",
-             tags=["memory", "timing", "combination", "finale", "two_tier", "patience"]),
+    "def": d(difficulty=7, lives=S5_LIVES, par=22.0, deaths=(12, 20), goal="They have all come. They have waited for you.", mechanic="family_door",
+             tags=["memory", "combination", "finale", "chain", "direction_reversal", "keep_moving"]),
     "name": "Family Reunion",
     "map": [
-        ("O1", "R49-5-1: the ghost of the last life, forwards, kills on touch, 0.5 s behind him (the rule of 049·1)", ["GhostA"], "OWN"),
-        ("O2", "R49-5-2: the ghost of the life before last, backwards, kills on touch (the rule of 049·2); life 2 has only the first, life 3 on has both", ["GhostB"], "OWN"),
-        ("O3", "R49-5-3: the door is shut while a ghost is in the room or still to come, and opens 0.3 s after the last one has faded; life 1 open from the start", ["@exit"], "OWN"),
-        ("O4", "R49-5-5: three lanes 144 apart: the floor with the pit and the beat teeth; the middle lane with a piece that goes 0.3 s after his feet, ending over the beat teeth; the top lane, reached over two one-way rungs, with a strip that opens 0.2 s after its zone, ending over the plain floor by the door",
-         ["Beat", "Teeth", "Ledge1Gap", "Ledge2Strip"], "OWN"),
+        ("O1", "the door is shut as long as nobody he knows stands beside it; his last five lives run ahead, spring what they sprang, and line up there: it opens", ["Family"] + ["Ghost%d" % (i + 1) for i in range(S5_FAMILY)], "OWN"),
+        ("O2", "when he comes near, the first of them goes in and the door is gone with it, to the wall behind the place he started from; the others run at him", ["Family"], "OWN"),
+        ("O3", "before he is there, the one in the door comes out at him", ["Family"], "OWN"),
+        ("O4", "a life that ended on the switch goes on standing on it: the door is held and nobody takes it", ["Family", "SwitchTeeth"], "OWN"),
+        ("O5", "a tile that goes, and teeth on the way back only", ["Tile", "BackTeeth"], "OWN"),
     ],
     "wrong": [
-        ("hold right", f("dir r|wait 300")),
-        ("walk over the middle lane's piece", f(CLIMB, "to 700|dir 0|wait 10|dir r|to 790|dir 0|wait 60"), ["Ledge1Gap"], "falls"),
-        ("wait at the spawn after a death", f("wait 90"), [], "after"),
-        ("the floor again, slower", f("dir r|to 500|dir 0|wait 60|dir r|to 615|hop|wait 60"), [], "after"),
+        ("hold right", f("dir r|clear 300"), ["Tile"]),
+        ("stand on the switch", f("dir r|to 456|jump 22|grounded|to 800|dir 0|clear 200"), ["SwitchTeeth"]),
     ],
-    "why": "His two best attempts are in the room with him and the door waits for the longer of them: every good attempt makes the next one longer. In life 2 he reaches the door and it does not open.",
-    "decisions": [
-        "The lanes are one-way lines 12 pt thick (not 48 pt slabs): with 48 pt ledges the lane under one would be 96 high and a jump there would bump; now every lane has 132 pt of head room",
-        "The proposal's landing teeth under the top lane's end were tried and dropped: a run off a 288 pt edge comes down about 145 pt out (the fall cap of 600 pt/s), where the door stands, and a jump even further; with the wall at 1248 nothing could tell a drop from a jump there. The top lane's hazard is its strip; its end is a drop onto the plain floor. The middle lane's end at 912 drops onto the beat teeth",
-        "Recordings are replayed for at most 30 s in this stage (proposal R49-5-4): a ghost of a longer life fades at 30 s wherever it is; the door waits that long at most",
-        "The top lane's strip is a hidden_platform with a look-ahead zone (the collapsing_floor piece is 48 thick and would not look like a line)",
-    ],
+    "why": "Everything he has made in this stage is glad to see him. The more often he died, the more of them there are.",
+    "decisions": ["Two ways: run back after the door, or die on the switch once and let that life hold it",
+                  "At most five lives are in the room; the others are forgotten"],
 }
-
-for _g in ("GhostA", "GhostB"):
-    for _n in STAGE5["nodes"]:
-        if _n[1] == _g:
-            _n[2]["max_time"] = 30.0
 
 STAGES = [STAGE1, STAGE2, STAGE3, STAGE4, STAGE5]

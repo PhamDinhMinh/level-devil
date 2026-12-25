@@ -44,6 +44,9 @@ extends RefCounted
 ##                 sees that it is gone and stops; the held direction stays
 ##   close NAME D  Batch 15: wait until that SkipPiece (045·5) is D pt or less from Nib's middle, on its way to him (a player watches it come);
 ##                 the held direction stays
+##   life          Batch 20 (spec key "lives", Level 049): the life played so far was meant to end here. A death before this line skips to it; it waits
+##                 for that death and for control to come back, and the next lines are the next life. A route with n of them plays n + 1 lives in
+##                 one visit: `spent` counts the deaths that were meant, `deaths` only the one that was not
 ##   from NAME     only as the first line: start the life at that flag, as after a death there (routes of a later part)
 ##   clear [M]     wait until the stage reports cleared (max M frames, default 300)
 ##
@@ -52,7 +55,7 @@ extends RefCounted
 ## the drawn rule lines. `press` holds the button itself and ignores the rule.
 ##
 ## run() returns {ok, cleared, died, frames, failed_at, reason}. The run stops at the first
-## death or timeout. offsets shifts the X of `to` commands: {line_index: dx} (timing windows).
+## death (that no later `life` line was waiting for) or timeout. offsets shifts the X of `to` commands: {line_index: dx} (timing windows).
 
 const MAX_TO_FRAMES := 900
 const ShipRide := preload("res://traps/ship_ride.gd")
@@ -61,6 +64,7 @@ var tree: SceneTree
 var stage: Stage
 var cleared := false
 var deaths := 0
+var spent := 0           ## Deaths a `life` line was waiting for (a stage of several lives).
 var at := 0              ## Index of the command that is running.
 var _dir := 0
 const AIM_SLOP := 4.0
@@ -136,6 +140,9 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 					errors.append("'fired' needs the name of a trap (or several, with commas)")
 			"launched", "traded":
 				pass
+			"life":                       # Batch 20 (Level 049): this life was meant to end; the next lines are the next one
+				if c.args.size() > 0:
+					errors.append("'life' takes nothing")
 			# Batch 17 (Level 046, quicksand): sunk N (his depth in the sand reaches N pt), level NAME Y (bed NAME's surface passes y),
 			# through (a sand shelf has let him fall out)
 			"sunk":
@@ -296,7 +303,10 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 	var cmds := parse(lines)
 	var p := stage.player
 	var result := {"ok": false, "cleared": false, "died": false, "frames": 0, "failed_at": -1, "reason": ""}
+	var skip_to := 0
 	for i in cmds.size():
+		if i < skip_to:
+			continue
 		var c: Dictionary = cmds[i]
 		at = i
 		var ok := true
@@ -466,6 +476,8 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 				ok = home != null
 				if home:
 					stage.start_from(home)
+			"life":
+				ok = await _next_life()
 			"clear":
 				ok = await _wait_until(func() -> bool: return cleared, int(c.args[0]) if c.args.size() > 0 else 300)
 			# Batch 17 (Level 046, quicksand)
@@ -510,6 +522,13 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 				ok = mir != null and await _wait_until(func() -> bool: return mir.all_shown() if want_shown else mir.none_shown(), MAX_TO_FRAMES)
 		if cleared:
 			break
+		if not ok and deaths > 0:      # he died before the end of this life's lines: on to the next life, if the route has one
+			for k in range(i + 1, cmds.size()):
+				if cmds[k].op == "life":
+					skip_to = k
+					break
+			if skip_to > i:
+				continue
 		if not ok:
 			result.failed_at = i
 			result.reason = "died" if deaths > 0 else "timeout on '%s'" % " ".join([c.op] + Array(c.args))
@@ -525,6 +544,22 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 	if not result.ok and result.reason == "":
 		result.reason = "died" if deaths > 0 else "script ended without clearing"
 	return result
+
+
+## `life`: waits for the death this life was meant to end in, then for control to come back.
+const LIFE_FRAMES := 600
+func _next_life() -> bool:
+	for k in LIFE_FRAMES:
+		if deaths > 0 or cleared:
+			break
+		await _frame()
+	release_all()
+	if deaths == 0 or cleared:
+		return cleared
+	spent += 1
+	deaths = 0
+	var p := stage.player
+	return await _wait_until(func() -> bool: return p.is_active() and p.input_enabled and not p.has_running_sequence(), LIFE_FRAMES)
 
 
 ## `meet` (pong_ride, ball_ride): true once he has met the paddle, passed `until` or is in the door.

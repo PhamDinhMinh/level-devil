@@ -11,6 +11,9 @@ extends TrapBase
 ##   land_y         the floor it lands on; landed it lies as a solid step (a 72 × 48 slab: 48 up) and never rises again this life
 ##   shatters_on_ghost   a slab that lands on the ghost is gone for the life (no step from it)
 ##   waits_for_lying     it does not drop while another slab lies under the target spot
+## Rework of 2026-12-25:
+##   over           |dx| within which it is over its target (wider for one that has to reach somebody pressed against a wall)
+##   lead           > 0: it does not wait for a stop: as soon as he stands on its floor within its range it falls that far ahead of the way he goes
 ## Honest stone look (BlockVisual.stone): a visible mover, no VTC painter needed. It is TRIGGERED when it drops, AFTER when it lies or is gone.
 
 const OVER := 12.0
@@ -25,6 +28,8 @@ const PRIORITY := LifeRecorder.PRIORITY + 1     ## after Nib, the ghost and the 
 @export var hunts: NodePath
 @export var shatters_on_ghost := true
 @export var waits_for_lying := true
+@export var over := OVER
+@export var lead := 0.0
 
 var body: AnimatableBody2D
 var shape: CollisionShape2D
@@ -100,16 +105,24 @@ func _physics_process(delta: float) -> void:
 	if dropping:
 		_fall(delta)
 		return
+	if lead > 0.0:
+		var p := stage_player()
+		if p and p.is_active():
+			cx = move_toward(cx, clampf(p.global_position.x + lead, range_x.x, range_x.y), follow_speed * delta)
+			body.position.x = cx - rect.get_center().x
+			if p.is_on_floor() and absf(p.global_position.y - land_y) < 6.0 and p.global_position.x > range_x.x - lead and absf(cx - p.global_position.x - lead) <= over:
+				fire(p)
+		return
 	var t := _target()
 	if t.is_empty():
 		still_frames = 0
 		return
 	var tx: float = t[0]
-	var inside := tx >= range_x.x and tx <= range_x.y
+	var inside := tx >= range_x.x - over * float(over > OVER) and tx <= range_x.y + over * float(over > OVER)
 	cx = move_toward(cx, clampf(tx, range_x.x, range_x.y), follow_speed * delta)
 	body.position.x = cx - rect.get_center().x
 	still_frames = still_frames + 1 if (t[1] and inside) else 0
-	if still_frames >= int(round(still_time * 60.0)) and absf(cx - tx) <= OVER and not (waits_for_lying and _lying_under(tx)):
+	if still_frames >= int(round(still_time * 60.0)) and absf(cx - tx) <= over and not (waits_for_lying and _lying_under(tx)):
 		fire(null)
 
 
@@ -161,7 +174,7 @@ func pursues() -> bool:
 
 
 func reads_a_stop() -> bool:
-	return true
+	return lead <= 0.0
 
 
 func solid_rects() -> Array[Rect2]:

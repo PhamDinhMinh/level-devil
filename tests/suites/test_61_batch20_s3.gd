@@ -1,106 +1,138 @@
 extends TestSuite
-## Level 049·3 "Burnt Bridges" (docs/research/batch17_l049_design.md R49-3): the ghost does not kill; it presses every switch he pressed, at double
-## speed. A gate it opened more than 2 s before he arrives is shut again for the life: the far part of his old lane is spent.
+## Level 049·3 "Burnt Bridges" (docs/BATCH_17_20_REWORK_BUILD.md §3): the floor over the pit is there as long as somebody stands where he was born; the ghost of the life in
+## which he stood there longest does it for him, until he is across: then it comes after him and steps on the switch that takes the last floor away.
 
-const SCENE := "res://scenes/stages/l049/s03.tscn"
-const CLIMB := "dir l|to 350|jump 4|grounded|wait 3|jump 4|grounded|wait 3|jump 4|grounded|wait 3|dir r|jump 4|grounded"
-const UP := CLIMB + "|to 686|hop|to 1000|grounded|dir r|to 1030|jump 3|grounded|jump 3|grounded|dir 0|wait 48|dir r|jump 4|grounded|to 1200|clear"
-const SLOW := "dir r|to 440|dir 0|wait 200|dir r|to 676|dir 0|wait 200|dir r|wait 100"      # the switches pressed late (at ≈ 3.8 s and ≈ 8.3 s), the pit
-const OUT := "to 720|dir 0|wait 2|jump 4|grounded|wait 2|jump 4|grounded|wait 2|jump 4|grounded|wait 2|dir l|jump 8|grounded|dir r|to 686|hop|to 1000|grounded|dir r|to 1030|jump 3|grounded|jump 3|grounded|dir 0|wait 48|dir r|jump 4|grounded|to 1200|clear"
+const S := "res://scenes/stages/l049/s0%d.tscn"
+
+var cleared := false
+var causes: Array[StringName] = []
 
 
-func before_each() -> void:
+func after_each() -> void:
 	release_all()
 	await super()
 
 
-func _level() -> Stage:
-	return await add_stage(SCENE)
+func _open(i: int) -> Stage:
+	cleared = false
+	causes.clear()
+	var s: Stage = await add_stage(S % i)
+	s.cleared.connect(func(_s: Stage) -> void: cleared = true)
+	s.player_died.connect(func(_s: Stage, c: StringName) -> void: causes.append(c))
+	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 120)
+	return s
 
 
-func _control(s: Stage) -> bool:
-	return await until(func() -> bool: return s.player.is_active() and s.player.input_enabled and not s.player.has_running_sequence(), 400) >= 0
+func _jump() -> void:
+	press("jump")
 
 
-func _solution() -> PackedStringArray:
-	return WorldRegistry.level_def(49).stages[2].solution
+## Calls `step` every frame until the stage is cleared, he dies, or `most` frames have gone. The driver holds a direction and may ask for a jump.
+func _drive(s: Stage, step: Callable, most: int, lives := 1) -> int:
+	var held := 0
+	for i in most:
+		if cleared or causes.size() >= lives:
+			hold_dir(0)
+			release("jump")
+			return i
+		if s.player.is_active():
+			step.call(s.player)
+		if Input.is_action_pressed("jump"):
+			held += 1
+			if held > 22:
+				release("jump")
+				held = 0
+		await frames(1)
+	return most
 
 
-func test_the_upper_lane_clears_in_life_one_and_after_the_naive_death() -> void:
-	for after_death in [false, true]:
-		var s := await _level()
-		var bot := SolutionBot.new(get_tree(), s)
-		if after_death:
-			await bot.run_naive(1200.0, 600)
-			check(bot.deaths == 1, "the naive run dies in the pit")
-			check(await _control(s), "control returns")
-			bot = SolutionBot.new(get_tree(), s)
-		var r := await bot.run(PackedStringArray(UP.split("|")))
-		check(r.ok and bot.deaths == 0, "the upper lane clears (%s)" % ["life 1", "with the naive ghost"][int(after_death)], r)
+func _naive(i: int, most_s: float) -> Stage:
+	var s := await _open(i)
+	hold_dir(1)
+	var n := await until(func() -> bool: return causes.size() > 0, int(most_s * 60.0))
+	check(n >= 0, "stage %d: holding right dies within %.1f s" % [i, most_s])
+	metric("l049_s%d_naive_s" % i, snappedf(n / 60.0, 0.01))
+	hold_dir(0)
+	return s
+
+
+func test_holding_right_dies_soon() -> void:
+	await _naive(3, 3.0)
+
+
+## Life 1: he stands `rest` frames, then goes. Then he crosses; at the last floor `feint` = out over it and back, otherwise he runs and jumps off it as it falls.
+func _driver(s: Stage, rest: int, feint: bool) -> Callable:
+	var g := s.get_node("Ghost") as Ghost
+	var plank := s.get_node("Plank") as HeldPiece
+	var mem := {"t": 0, "out": false}
+	return func(p: Player) -> void:
+		var x := p.global_position.x
+		var floor_ := p.is_on_floor()
+		if causes.is_empty():
+			mem.t += 1
+			hold_dir(1 if mem.t > rest else 0)
+			return
+		if x < 820.0 or not floor_ and x < 930.0 and not mem.out:
+			hold_dir(1)
+			return
+		if x < 850.0:                                   # over the switch
+			hold_dir(1)
+			if floor_:
+				_jump()
+			return
+		if g.pending() and g.phase in [Ghost.Phase.SHOW, Ghost.Phase.POST] and g.feet.x < 800.0:
+			hold_dir(1 if x < 930.0 else 0)             # he waits for it
+			return
+		if feint:
+			if g.phase == Ghost.Phase.POST:
+				if x >= 996.0:
+					mem.out = true
+				hold_dir(-1 if mem.out else 1)
+				if floor_ and x > 936.0 and not mem.out:
+					_jump()
+			elif not g.pending() and plank.home and not plank.shape.disabled:
+				hold_dir(1)
+			else:
+				hold_dir(-1 if not floor_ and x > 940.0 else 0)
+			return
+		hold_dir(1)
+		if x > 1000.0 and p.velocity.y >= 0.0 and not plank.home:      # it falls: off it, while his feet still remember it
+			_jump()
+
+
+func test_both_ways_over_the_last_floor_clear() -> void:
+	for feint in [true, false]:
+		var s := await _open(3)
+		var n := await _drive(s, _driver(s, 190, feint), 60 * 40, 2)
+		check(cleared and causes.size() == 1, "%s: cleared in the second life" % ["a jump off the falling floor", "out and back"][int(feint)], [causes, n, s.player.global_position])
 		s.queue_free()
 		await frames(2)
 
 
-func test_the_ghost_presses_his_switches_at_double_speed_and_does_not_kill() -> void:
-	var s := await _level()
+func test_the_ghost_leaves_when_he_left_and_the_patient_life_is_kept() -> void:
+	var s := await _open(3)
 	var g := s.get_node("Ghost") as Ghost
-	var sw1 := s.get_node("SwL1") as TrapBase
-	var sw2 := s.get_node("SwL2") as TrapBase
-	var bot := SolutionBot.new(get_tree(), s)
-	var f0 := [Engine.get_physics_frames()]
-	var t1 := [-1]
-	var t2 := [-1]
-	sw1.triggered.connect(func(_t: TrapBase) -> void: t1[0] = Engine.get_physics_frames() - f0[0])
-	sw2.triggered.connect(func(_t: TrapBase) -> void: t2[0] = Engine.get_physics_frames() - f0[0])
-	await bot.run_naive(1200.0, 600)
-	check(bot.deaths == 1 and t1[0] > 0 and t2[0] > t1[0], "the naive run presses both lower switches and dies in the pit (%d, %d f)" % [t1[0], t2[0]])
-	var life := [t1[0], t2[0]]
-	check(await _control(s), "control returns")
-	f0[0] = Engine.get_physics_frames()
-	t1[0] = -1
-	t2[0] = -1
-	var died := [0]
-	s.player_died.connect(func(_s: Stage, _c: StringName) -> void: died[0] += 1)
-	await frames(40)                                            # he stands at the spawn: the ghost forms on him and passes through
-	check(g.is_showing() and died[0] == 0, "the ghost passes through him: no death")
-	await until(func() -> bool: return t2[0] >= 0, 240)
-	var ok1: bool = t1[0] >= 0 and absi(int(t1[0]) - (30 + int(life[0]) / 2)) <= 3
-	var ok2: bool = t2[0] >= 0 and absi(int(t2[0]) - (30 + int(life[1]) / 2)) <= 3
-	check(ok1 and ok2, "it presses them at 0.5 s + half his own time (%d, %d f; he took %d, %d)" % [t1[0], t2[0], life[0], life[1]])
-	eq(died[0], 0, "still no death")
-	s.queue_free()
-
-
-## A slow first life spends the far gate of its lane: in life 2 the ghost opens L2 two seconds and more before he gets there and it is shut again.
-func test_a_slow_life_spends_the_far_gate_and_the_other_lane_is_still_open() -> void:
-	var s := await _level()
-	var l2 := s.get_node("L2") as MovingBlock
-	var u1 := s.get_node("U1") as TrapBase
-	var bot := SolutionBot.new(get_tree(), s)
-	await bot.run(PackedStringArray(SLOW.split("|")))
-	check(bot.deaths == 1, "life 1: both switches pressed late, death in the pit")
-	check(await _control(s), "control returns")
-	var again := SolutionBot.new(get_tree(), s)
-	var r := await again.run(PackedStringArray(SLOW.split("|")))
-	check(not r.ok and again.deaths == 0 and s.player.global_position.x < 850.0, "life 2 at the same pace: the ghost opened L2 two seconds before him, he stands before the shut gate (x %.0f)" % s.player.global_position.x, r)
-	eq(l2.state, TrapBase.State.AFTER, "L2 has run its one shot this life (opened by the ghost, closed again)")
-	eq(u1.state, TrapBase.State.BEFORE, "the upper lane's gates are untouched")
-	var out := SolutionBot.new(get_tree(), s)
-	var r2 := await out.run(PackedStringArray(OUT.split("|")))
-	check(r2.ok and out.deaths == 0, "up the ladder under the hole, back to the second upper switch and over the upper lane: the life is still won", r2)
-	s.queue_free()
-
-
-func test_the_platform_teeth_pop_at_the_top_step_and_a_hop_or_a_wait_passes_them() -> void:
-	var s := await _level()
-	var teeth := s.get_node("PlatformTeeth") as HiddenSpikes
-	var bot := SolutionBot.new(get_tree(), s)
-	await bot.run(PackedStringArray("dir r|to 930|hop|jump 3|grounded|jump 3|grounded|jump 4|grounded|dir 0|wait 60".split("|")))
-	check(bot.deaths == 1 and teeth.trigger_count >= 1, "straight onto the platform: the teeth")
-	check(await _control(s), "control returns")
+	for rest in [20, 190, 5]:                       # short, long, short again
+		var before := causes.size()
+		hold_dir(0)
+		await frames(rest)
+		hold_dir(1)
+		await until(func() -> bool: return causes.size() > before or cleared or s.player.global_position.x > 820.0, 400)
+		if causes.size() == before:
+			break
+		hold_dir(0)
+		await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 200)
+	eq(causes.size(), 2, "a life after a short one ends in the pit, the life after a long one does not")
+	check(s.player.global_position.x > 820.0, "he is across", s.player.global_position)
+	hold_dir(1)
+	await until(func() -> bool: return causes.size() == 3, 300)        # over the switch: the last floor goes under him
+	check(causes[-1] == &"fall", "whoever runs over the second switch loses the last floor")
+	hold_dir(0)
+	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 200)
+	hold_dir(1)
+	check(await until(func() -> bool: return s.player.global_position.x > 820.0, 300) >= 0, "after a third death the patient life still holds the floor for him")
+	await until(func() -> bool: return g.phase == Ghost.Phase.POST and g.feet.x > 830.0 or causes.size() == 4, 200)
+	check(not (s.get_node("Bridge") as HeldPiece).home or causes.size() == 4, "and the floor behind him goes when it leaves its place")
 	s.restart()
-	await _control(s)
-	var again := SolutionBot.new(get_tree(), s)
-	var r := await again.run(_solution())
-	check(r.ok and again.deaths == 0, "a wait on the top step, then the door", r)
-	s.queue_free()
+	await frames(3)
+	check(not g.pending(), "Restart forgets every life")

@@ -94,6 +94,13 @@ func _tick(s: Stage, every: int) -> void:
 			for sb in s.find_children("*", "SandBed", true, false):
 				var b := sb as SandBed
 				extra += " %s=(lv %.0f%s d%.1f%s)" % [b.name, b.level, " IN" if b.inside else "", b.depth, "" if b.support.collision_layer != 0 else " off"]
+		if OS.get_cmdline_user_args().has("--dead=1"):      # Batch 20 (Level 049): the ghosts and the stone Nibs
+			for t in s.traps():
+				if t is Ghost and (t as Ghost).art.visible:
+					extra += " %s=(%.0f, %.0f %s)" % [t.name, (t as Ghost).feet.x, (t as Ghost).feet.y, (t as Ghost).moment()]
+				if t is StoneLives:
+					for q in (t as StoneLives).stones:
+						extra += " stone=(%.0f, %.0f%s)" % [q.feet.x, q.feet.y, "" if q.t < 0.0 else " to %.0f" % q.to.x]
 		if OS.get_cmdline_user_args().has("--dbg=1"):
 			extra += " v=(%.0f, %.0f) up=(%.0f, %.0f) rot=%.2f" % [p.velocity.x, p.velocity.y, p.up_direction.x, p.up_direction.y, p.global_rotation]
 			if p.is_on_floor():
