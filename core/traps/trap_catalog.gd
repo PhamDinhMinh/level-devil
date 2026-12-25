@@ -192,6 +192,11 @@ const TRAPS := {
 	# Batch 15, reference L45 S4: the way he goes is the shape he has.
 	&"size_rule": {"script": "res://traps/size_rule.gd", "library": 0, "min_tier": 4,
 		"tags": ["controls", "harmless", "reading"]},
+	# Batch 18 (Level 047 "Dust Devil", our own design): moving air, and a wall of dust that crosses the room.
+	&"wind": {"script": "res://traps/wind.gd", "library": 0, "min_tier": 3,
+		"tags": ["wind", "pressure", "timed", "environmental"]},
+	&"sand_front": {"script": "res://traps/sand_front.gd", "library": 0, "min_tier": 4,
+		"tags": ["wind", "chase", "pressure", "hidden", "timed", "environmental"]},
 }
 
 ## Engine features that implement library entries without their own script.

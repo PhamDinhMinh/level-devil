@@ -349,3 +349,30 @@ does it, so Level 001–046 play exactly as before (the regression and the frame
    "the ground is not yours either"), or wind only in the air (0)?
 5. **Tiers and the name.** Stage 1 at D6 with 8–16 deaths as the gentlest stage of the level, or raise it (a gust at pit D)? Level name
    *Dust Devil* (an echo of the game's name) or *Second Wind*?
+
+## 6. Built (2026-12-25, Batch 18; spec `tools/levels/batch18/l047.py`, suite 59)
+
+Approved by the owner on 2026-12-25 with every "proposal" of §5 taken as the decision; 047·1 renamed **Tailwind** ("Carried Away" is Level 036).
+Built and probed with the bot the same day. What differs from the proposal, and why (every number below is a bot measurement at fixed 60 fps):
+
+| Where | Proposal | Built | Why |
+|---|---|---|---|
+| wind on a new life | the slide from the first frame | the wind takes hold with his first press of Left, Right or Jump; before it he stands where the respawn put him | a life has to begin on the spawn point (suite 27); the rule is one sentence and the same in every life |
+| 047·4 turn rule | "on the ground without Left / Right 0.3 s, a jump on the spot counts" | his hands alone: 0.3 s without Left or Right, on the ground or in a jump on the spot | a jump leaves the ground; reading the hands keeps the stated rule true |
+| 047·1 island E | 96 wide | 72 wide (1104–1176), the slit 1176–1248 | a running jump at pit D must reach the slit; only the short jump lands |
+| 047·1 the wall from the step | "feet at 108 > 96, a running jump from the step" | a jump up the wall's face from the step (the wind carries him onto the top), or the same holding Right | the running jump reaches the face before it has risen 48 (the design counted the apex) |
+| 047·2 teeth under the gaps | 96 wide (the whole gap) | 48 wide, centred (360–408, 600–648) | a 96 tooth row cannot be jumped in still air: 96 + 24 of collider − 6 of inset > 105 |
+| 047·2 stairs | three of 48 | two: 1104–1152 top 528, 1152–1248 top 480; from the second a hop onto the fourth ledge | the third stair's 96 gap to the ledge was a marginal landing |
+| 047·2 low way | hop the ball as it comes at him (≈ 8 f) | a stone (840–888, 48 high) on the ground: the fourth gust's one lee is in front of it, the ball stops against it, he hops over it from the stone's top after the gust | the head-on hop measured 4 frames (both ride the same wind, the closing speed is his own air speed); the stone keeps the ball as a threat for whoever stands east of it or jumps during the gust, and makes the wait readable |
+| 047·3 the last column | 96 wide over clean ground, entered at a walk | 120 wide (840–960) over five teeth (840–960); entered by a jump from before the teeth (the zone begins at 816); a walker meets the teeth | the ground under the column had to kill a rider who falls back, and a column entered at a walk from clean ground let him drop back onto clean ground |
+| 047·3 the downdraft | fall cap 900, teeth 528–624 (96) | fall cap 2000 (a slam), two teeth at 648–696 where a jump from the bait ledge comes down (654–667 measured for take-offs 505–528); the low way jumps them from 584–636 (≈ 13 f) | a 96 tooth row is not jumpable; with the 900 cap the bait jumper came down beyond any teeth the low way could jump |
+| 047·3 the breath | entered from the ground, wait read off the grains | the same; the bot waits 64 frames and leaves the column at y 90 so it is on the step before the down-phase | the column's top and the step: a rider who waits for y 0 is caught by the down-phase 15 frames later |
+| 047·4 the ball | resting at 768 in the lee, to be hopped | resting against the wall at 696 in the lee; the jump over the wall carries him past it; a stander in the lee is pushed onto it when the wind turns | a hop over a 48 ball in still air is a window of a few pt; against the wall it is the price of a stop, as the stage means |
+| 047·5 fronts | 200 pt/s, 240 wide | 150 pt/s, 180 wide (the same 1.2 s of blindness) | with the step and the wall in the way a runner was never first at the pit, so way 1 (jump before the dust) did not exist |
+| 047·5 steady wind | the whole room | x 48–1632: over the column, the teeth and the door's ledge the air is still (the fronts blow there) | the room wind blew a rider sideways out of the 48 pt column onto the teeth |
+| 047·5 the dip | teeth 528–576, two steps 576–624 | teeth 480–552 under the edge, one step 552–624 (top 624); a runner off the edge lands on the step and climbs out, a stander who holds nothing slides onto the teeth | the runner's landing (≈ 550) decided where the step must be |
+| 047·5 naive run | dies | stuck in the dip, alive (`naive_dies` false) | the troll of the dip is that the room does not let him run |
+
+Measured on the bot (suites 19 and 59, fixed 60 fps): 047·1 clear 4.70 s, narrowest take-off 8 f; 047·2 4.53 s, 11 f (the low way clears, the ball rolls 169 pt and stops at the stone, seven early jumps at the first edge all caught); 047·3 8.23 s, 10 f (the high way clears without the wait; the bait jump comes down at 654; the bob above the first column tops at −196); 047·4 3.65 s, 14 f (the second way with two stops clears, the wind turns twice and not once more); 047·5 17.38 s by the dip and the lee, 18 f; the expert's way (the 144 with the wind, the pit before the first front, the column before the second) 7.65 s, and the 144 jump's window is 9 f (suite 59 sweeps it). Standing jump with +90: 38.7 pt; running jump: 148.5 pt. Estimator against the declared tiers: D4 / D6, D4 / D6, D5 / D7, D5 / D7, D6 / D7 (within the two tiers suite 19 allows for R3 stages). The tables: `docs/BATCH_18.md`. The lee's height is the wall's height: a jump out of a lee meets the wind (047·5: the step and the wall are passed after the front, not during it).
+
+Not built (backlog): the wind loop sound (the audio kit has no loop; a started gust plays the trap cue with its first grains, a wind from frame 0 is silent); a wind that turns when he enters a lee (question 2, the owner chose the hands).

@@ -274,6 +274,45 @@ const STALE_HURT_FRAMES := 2
 var _hurt_stale := 0
 
 
+## Batch 18 (Level 047 "Dust Devil", docs/research/batch17_l047_design.md §1.1): wind. The winds that hold him (traps/wind.gd, traps/sand_front.gd)
+## set these every physics frame before his step (process_physics_priority < 0); his step uses them once and clears them. No wind = as everywhere.
+##   wind_drift     pt/s added to his horizontal motion this frame (the trap gives the ground share itself); several winds add up
+##   wind_lift      > 0: an updraft of this pt/s² in place of gravity, towards a rise of wind_rise_max pt/s (a jump that is faster keeps its speed
+##                  and comes back down to the rise); < 0: this much more gravity, and wind_fall_max is the fall cap (a downdraft)
+##   wind_band      a sand front holds him: its drift stands in place of every other wind's this frame (set_wind_band)
+##   move_axis      his Left / Right axis of this frame after the rules (0 while input is off): what a wind that turns on his standing reads
+##   wind_frames    frames with a wind on him this life (tests)
+var wind_drift := 0.0
+var wind_lift := 0.0
+var wind_rise_max := 300.0
+var wind_fall_max := 900.0
+var wind_band := false
+var move_axis := 0.0
+var wind_frames := 0
+
+
+## A wind holds him this frame: drift pt/s (already shared for the ground), lift pt/s² (0 = none, see wind_lift).
+func set_wind(drift := 0.0, lift := 0.0, rise_max := 300.0, fall_max := 900.0) -> void:
+	if not wind_band:
+		wind_drift += drift
+	if lift != 0.0:
+		wind_lift = lift
+		wind_rise_max = rise_max
+		wind_fall_max = fall_max
+
+
+## A sand front holds him this frame: its drift alone counts (the room's wind is cut off inside the band).
+func set_wind_band(drift: float) -> void:
+	wind_drift = drift
+	wind_band = true
+
+
+func _clear_wind() -> void:
+	wind_drift = 0.0
+	wind_lift = 0.0
+	wind_band = false
+
+
 ## Batch 14 (reference L44, docs/research/batch14_l44_measured.md) a ride: something else moves Nib, the buttons mean what the ride says, and
 ## none of the usual movement runs. null (default) = off. The trap that is the ride sets it once when the stage is ready; a death or a
 ## Restart does not take it away but calls ride_reset. It has to have
@@ -435,6 +474,7 @@ func _physics_process(delta: float) -> void:
 			axis = float(_auto_dir)
 	if runner != &"":
 		axis = _runner_axis()
+	move_axis = axis          # Batch 18: what a wind reads of his hands this frame
 	if x_lock_frames > 0:
 		# W01-002: a ControlRule flip impulse owns velocity.x for a few frames (push_x).
 		x_lock_frames -= 1
@@ -565,16 +605,28 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		velocity.y = maxf(velocity.y - pull_accel * delta * 0.5, top)
 	elif grav_sign > 0:
-		velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
+		if wind_lift < 0.0:                        # Batch 18: a downdraft is more gravity and a higher fall cap
+			g -= wind_lift
+			fall_cap = wind_fall_max
+		velocity.y = _wind_fall(velocity.y, g, fall_cap, delta)
 		var k := _slope_run()
-		velocity.x *= k
+		var own := velocity.x
+		velocity.x = (own + wind_drift) * k
 		move_and_slide()
-		velocity.x /= k
-		velocity.y = minf(velocity.y + g * delta * 0.5, fall_cap)
+		if wind_drift != 0.0:
+			# his own speed is his: the wind only carried him this frame (into a wall it carried him nowhere)
+			velocity.x = 0.0 if is_on_wall() and signf(own + wind_drift) != signf(velocity.x) else own
+			wind_frames += 1
+		else:
+			velocity.x /= k
+		velocity.y = _wind_fall(velocity.y, g, fall_cap, delta)
+		if wind_lift != 0.0:
+			wind_frames += 1
 	else:
 		velocity.y = maxf(velocity.y - g * delta * 0.5, -fall_cap)
 		move_and_slide()
 		velocity.y = maxf(velocity.y - g * delta * 0.5, -fall_cap)
+	_clear_wind()             # Batch 18: the winds set it again before the next step
 	if is_on_floor() and velocity.y * grav_sign > 0.0:
 		velocity.y = 0.0
 	if is_on_ceiling() and velocity.y * grav_sign < 0.0:
@@ -622,6 +674,16 @@ func _physics_process(delta: float) -> void:
 	if state != State.ACTIVE:
 		return
 	_update_anim(delta)
+
+
+## Batch 18: half a step of gravity (g, cap) or, in an updraft (wind_lift > 0), of the lift: towards −wind_rise_max; a rise faster than that (his
+## own jump) falls back to it under g. Exact for a constant acceleration, as the plain fall is.
+func _wind_fall(vy: float, g: float, cap: float, delta: float) -> float:
+	if wind_lift <= 0.0:
+		return minf(vy + g * delta * 0.5, cap)
+	if vy > -wind_rise_max:
+		return maxf(vy - wind_lift * delta * 0.5, -wind_rise_max)
+	return minf(vy + g * delta * 0.5, -wind_rise_max)
 
 
 ## Batch 09, a stage with slopes (Stage._ready); everywhere else Nib is as he was. 45° ground is a floor with room to spare (Godot's own limit
@@ -1599,6 +1661,9 @@ func _begin_sequence() -> int:
 
 func _clear_motion() -> void:
 	velocity = Vector2.ZERO
+	_clear_wind()
+	wind_frames = 0
+	move_axis = 0.0
 	if ride != null:
 		ride.ride_reset(self)
 	clear_pull()

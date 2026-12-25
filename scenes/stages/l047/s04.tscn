@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/wind.gd" id="3"]
+[ext_resource type="Script" path="res://traps/bouncing_ball.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l047_s04"
+spawn_point = Vector2(120, 576)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 1296, 144), Rect2(0, 144, 48, 576), Rect2(1248, 144, 48, 576), Rect2(48, 576, 240, 144), Rect2(384, 576, 240, 144), Rect2(576, 528, 48, 48), Rect2(624, 504, 48, 216), Rect2(672, 576, 240, 144), Rect2(1056, 576, 192, 144), Rect2(1104, 432, 144, 48)])
+
+[node name="Wind" type="Node2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(48, 144, 1200, 432)
+drift = 150
+shadows = Array[Rect2]([Rect2(624, 504, 48, 72)])
+turn_on_still = 0.3
+trap_id = &"l047_s04_wind"
+
+[node name="Ball" type="Node2D" parent="."]
+script = ExtResource("4")
+start = Vector2(696, 552)
+velocity = Vector2(0, 0)
+radius = 24
+gravity = 480
+max_speed = 360
+bounce = 0
+surface = Array[Vector2]([Vector2(672, 504), Vector2(672, 576), Vector2(912, 576), Vector2(912, 760)])
+shown_at_start = true
+wind_push = true
+trap_id = &"l047_s04_ball"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1200, 576)
+script = ExtResource("5")

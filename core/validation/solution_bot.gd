@@ -133,6 +133,9 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 					errors.append("'%s' needs the name of a flag" % c.op)
 			"launched", "traded":
 				pass
+			"still":          # Batch 18 (Level 047): no Left, no Right for N frames (a wind that turns on his standing)
+				if c.args.size() != 1 or not String(c.args[0]).is_valid_int():
+					errors.append("'still' needs a frame count")
 			_:
 				errors.append("unknown command '%s'" % c.op)
 	return errors
@@ -445,6 +448,13 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 					stage.start_from(home)
 			"clear":
 				ok = await _wait_until(func() -> bool: return cleared, int(c.args[0]) if c.args.size() > 0 else 300)
+			"still":          # Batch 18: hands off Left and Right for N frames (Jump is not held either)
+				_raw = false
+				_dir = 0
+				_apply_dir()
+				for k in int(c.args[0]):
+					await _frame()
+				ok = _alive() or cleared
 		if cleared:
 			break
 		if not ok:
