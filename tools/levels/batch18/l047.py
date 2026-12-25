@@ -93,7 +93,7 @@ STAGE3 = {
                                   "late_teeth": [r(1104, F, 24, 15)], "door": Path("../Exit")}),
     ],
     "def": d(mechanic="day_clock", tags=["reading", "patience", "variation"], par=20.0, deaths=(6, 12), goal="Do not hurry the evening.",
-             solution=f("dir r|clear")),
+             solution=f("dir l|wait 84|dir r|wait 234|jump 1|wait 39|dir l|wait 58|jump 1|wait 12|dir r|wait 32|clear 200")),
     "name": "Sundown",
     "map": [
         ("O1", "right is later, left is earlier, and pushing against a wall counts too: the sun goes down under his feet on the bridge, which is there by day only", ["Day", "PitTeeth"], "OWN"),
@@ -115,7 +115,7 @@ STAGE4 = {
         trap("Scene", "scene_change", {"ground": v(264, 984), "gap": v(744, 840), "door": Path("../Exit")}),
     ],
     "def": d(mechanic="scene_change", tags=["reading", "timing", "combination"], par=20.0, deaths=(8, 14), goal="Admire the hills.",
-             solution=f("dir r|clear")),
+             solution=f("dir r|wait 71|jump 1|wait 69|jump 1|wait 47|jump 1|wait 47|dir l|jump 1|wait 27|dir 0|jump 1|wait 24|dir l|wait 12|dir 0|jump 1|wait 22|dir l|wait 12|dir 0|jump 1|wait 22|dir l|wait 11|dir 0|jump 1|wait 22|dir l|wait 11|dir 0|jump 1|wait 22|dir l|wait 11|dir 0|jump 1|wait 22|dir l|wait 12|dir 0|jump 1|wait 22|dir l|wait 11|dir 0|jump 1|wait 22|dir l|wait 6|dir r|wait 21|dir 0|jump 1|wait 32|dir r|jump 1|wait 54|clear 200")),
     "name": "Change of Scenery",
     "map": [
         ("O1", "half-way the floor turns to paint and the painted hills are ground; they run at him like waves, with teeth in their troughs", ["Scene"], "OWN"),
@@ -128,4 +128,30 @@ STAGE4 = {
 }
 
 
-STAGES = [STAGE1, STAGE2, STAGE3, STAGE4]
+# ---- 047·5 Catch the Sun -------------------------------------------------------------------------------------------------------------------------
+STAGE5 = {
+    "spawn": v(120, F), "kill_y": KILL_Y, "props": props(),
+    "solids": SHELL + [r(48, F, 552, 192), r(600, 600, 96, 120), r(696, F, 552, 192)],
+    "nodes": [
+        spikes_up("PitTeeth", 600, 600, 4),
+        ("exit", "Exit", {"position": v(453.6, 136), "enter_airborne": True}),
+        trap("Clouds", "cloud_ride", {"clouds": [r(110, 480, 112, 18), r(230, 432, 112, 18), r(120, 384, 112, 18), r(236, 336, 112, 18), r(330, 288, 96, 18)], "drift": 12.0,
+                                      "rain_time": 1.0, "fire_with": Path("../Sun"), "fire_signal": Sn("clouds_come")}),
+        trap("Sun", "sun_door", {"planks": [r(600, F, 48, 12), r(648, F, 48, 12)], "door": Path("../Exit"),
+                                 "night_teeth": [r(240, F, 48, 15), r(432, F, 48, 15), r(816, F, 48, 15), r(1008, F, 48, 15)]}),
+    ],
+    "def": d(difficulty=7, mechanic="sun_door", tags=["finale", "chase", "reading"], par=35.0, deaths=(12, 20), goal="There is no door in this room.",
+             solution=f("dir r|wait 113|jump 1|wait 78|dir 0|wait 18|dir r|wait 35|dir l|wait 3|dir r|wait 1|dir l|wait 80|jump 1|wait 51|dir 0|wait 10|dir r|wait 8|dir 0|wait 173|dir l|wait 6|dir 0|wait 73|dir r|wait 4|dir 0|wait 152|dir l|wait 18|dir 0|wait 112|dir l|wait 30|dir r|wait 1|dir l|wait 3|dir r|wait 64|jump 1|wait 52|dir 0|wait 10|dir l|wait 51|clear 200")),
+    "name": "Catch the Sun",
+    "map": [
+        ("O1", "the sun goes along over him, burns the bridge under him and comes down when he stops or turns round, the answer of the first stage", ["Sun", "PitTeeth"], "OWN"),
+        ("O2", "the door is in the sun; in the pit it sticks and shows it, and sets as he comes near: night, teeth, and it comes up in front of him", ["Sun", "@exit"], "OWN"),
+        ("O3", "the second time it is tired: called down and led into the pit it stays there a while, or the clouds carry him up to it", ["Sun", "Clouds"], "OWN"),
+    ],
+    "why": "There is nothing to walk to. He has to be hunted by the door, and to know everything the four stages before have told him.",
+    "decisions": ["The first capture is always lost, so nobody clears it by the rule of the first stage alone"],
+    "wrong": [("hold right", f("dir r|clear 300"), ["Sun"])],
+}
+
+
+STAGES = [STAGE1, STAGE2, STAGE3, STAGE4, STAGE5]

@@ -231,8 +231,19 @@
   {
    "id": "l047_s03",
    "solution": [
+    "dir l",
+    "wait 84",
     "dir r",
-    "clear"
+    "wait 234",
+    "jump 1",
+    "wait 39",
+    "dir l",
+    "wait 58",
+    "jump 1",
+    "wait 12",
+    "dir r",
+    "wait 32",
+    "clear 200"
    ],
    "naive_dies": true,
    "wrong": [
@@ -281,7 +292,65 @@
    "id": "l047_s04",
    "solution": [
     "dir r",
-    "clear"
+    "wait 71",
+    "jump 1",
+    "wait 69",
+    "jump 1",
+    "wait 47",
+    "jump 1",
+    "wait 47",
+    "dir l",
+    "jump 1",
+    "wait 27",
+    "dir 0",
+    "jump 1",
+    "wait 24",
+    "dir l",
+    "wait 12",
+    "dir 0",
+    "jump 1",
+    "wait 22",
+    "dir l",
+    "wait 12",
+    "dir 0",
+    "jump 1",
+    "wait 22",
+    "dir l",
+    "wait 11",
+    "dir 0",
+    "jump 1",
+    "wait 22",
+    "dir l",
+    "wait 11",
+    "dir 0",
+    "jump 1",
+    "wait 22",
+    "dir l",
+    "wait 11",
+    "dir 0",
+    "jump 1",
+    "wait 22",
+    "dir l",
+    "wait 12",
+    "dir 0",
+    "jump 1",
+    "wait 22",
+    "dir l",
+    "wait 11",
+    "dir 0",
+    "jump 1",
+    "wait 22",
+    "dir l",
+    "wait 6",
+    "dir r",
+    "wait 21",
+    "dir 0",
+    "jump 1",
+    "wait 32",
+    "dir r",
+    "jump 1",
+    "wait 54",
+    "clear 200"
    ],
    "naive_dies": true,
    "wrong": [
@@ -319,6 +388,102 @@
      "nodes": [
       "Scene",
       "@exit"
+     ],
+     "status": "OWN"
+    }
+   ]
+  },
+  {
+   "id": "l047_s05",
+   "solution": [
+    "dir r",
+    "wait 113",
+    "jump 1",
+    "wait 78",
+    "dir 0",
+    "wait 18",
+    "dir r",
+    "wait 35",
+    "dir l",
+    "wait 3",
+    "dir r",
+    "wait 1",
+    "dir l",
+    "wait 80",
+    "jump 1",
+    "wait 51",
+    "dir 0",
+    "wait 10",
+    "dir r",
+    "wait 8",
+    "dir 0",
+    "wait 173",
+    "dir l",
+    "wait 6",
+    "dir 0",
+    "wait 73",
+    "dir r",
+    "wait 4",
+    "dir 0",
+    "wait 152",
+    "dir l",
+    "wait 18",
+    "dir 0",
+    "wait 112",
+    "dir l",
+    "wait 30",
+    "dir r",
+    "wait 1",
+    "dir l",
+    "wait 3",
+    "dir r",
+    "wait 64",
+    "jump 1",
+    "wait 52",
+    "dir 0",
+    "wait 10",
+    "dir l",
+    "wait 51",
+    "clear 200"
+   ],
+   "naive_dies": true,
+   "wrong": [
+    {
+     "label": "hold right",
+     "route": [
+      "dir r",
+      "clear 300"
+     ],
+     "fires": [
+      "Sun"
+     ]
+    }
+   ],
+   "map": [
+    {
+     "id": "O1",
+     "reference": "the sun goes along over him, burns the bridge under him and comes down when he stops or turns round, the answer of the first stage",
+     "nodes": [
+      "Sun",
+      "PitTeeth"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O2",
+     "reference": "the door is in the sun; in the pit it sticks and shows it, and sets as he comes near: night, teeth, and it comes up in front of him",
+     "nodes": [
+      "Sun",
+      "@exit"
+     ],
+     "status": "OWN"
+    },
+    {
+     "id": "O3",
+     "reference": "the second time it is tired: called down and led into the pit it stays there a while, or the clouds carry him up to it",
+     "nodes": [
+      "Sun",
+      "Clouds"
      ],
      "status": "OWN"
     }

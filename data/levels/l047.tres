@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelDef" load_steps=7 format=3]
+[gd_resource type="Resource" script_class="LevelDef" load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://core/defs/level_def.gd" id="1_level"]
 [ext_resource type="Script" path="res://core/defs/stage_def.gd" id="2_stage"]
@@ -48,7 +48,7 @@ mechanic = &"day_clock"
 tags = PackedStringArray("reading", "patience", "variation")
 par_time_s = 20
 expected_deaths = Vector2i(6, 12)
-solution = PackedStringArray("dir r", "clear")
+solution = PackedStringArray("dir l", "wait 84", "dir r", "wait 234", "jump 1", "wait 39", "dir l", "wait 58", "jump 1", "wait 12", "dir r", "wait 32", "clear 200")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_4"]
@@ -64,7 +64,23 @@ mechanic = &"scene_change"
 tags = PackedStringArray("reading", "timing", "combination")
 par_time_s = 20
 expected_deaths = Vector2i(8, 14)
-solution = PackedStringArray("dir r", "clear")
+solution = PackedStringArray("dir r", "wait 71", "jump 1", "wait 69", "jump 1", "wait 47", "jump 1", "wait 47", "dir l", "jump 1", "wait 27", "dir 0", "jump 1", "wait 24", "dir l", "wait 12", "dir 0", "jump 1", "wait 22", "dir l", "wait 12", "dir 0", "jump 1", "wait 22", "dir l", "wait 11", "dir 0", "jump 1", "wait 22", "dir l", "wait 11", "dir 0", "jump 1", "wait 22", "dir l", "wait 11", "dir 0", "jump 1", "wait 22", "dir l", "wait 12", "dir 0", "jump 1", "wait 22", "dir l", "wait 11", "dir 0", "jump 1", "wait 22", "dir l", "wait 6", "dir r", "wait 21", "dir 0", "jump 1", "wait 32", "dir r", "jump 1", "wait 54", "clear 200")
+naive_dies = true
+
+[sub_resource type="Resource" id="Stage_5"]
+script = ExtResource("2_stage")
+id = &"l047_s05"
+index = 5
+name_key = "stage.l047.s05"
+scene = "res://scenes/stages/l047/s05.tscn"
+spawn = Vector2(120, 528)
+difficulty = 7
+teaching_goal = "There is no door in this room."
+mechanic = &"sun_door"
+tags = PackedStringArray("finale", "chase", "reading")
+par_time_s = 35
+expected_deaths = Vector2i(12, 20)
+solution = PackedStringArray("dir r", "wait 113", "jump 1", "wait 78", "dir 0", "wait 18", "dir r", "wait 35", "dir l", "wait 3", "dir r", "wait 1", "dir l", "wait 80", "jump 1", "wait 51", "dir 0", "wait 10", "dir r", "wait 8", "dir 0", "wait 173", "dir l", "wait 6", "dir 0", "wait 73", "dir r", "wait 4", "dir 0", "wait 152", "dir l", "wait 18", "dir 0", "wait 112", "dir l", "wait 30", "dir r", "wait 1", "dir l", "wait 3", "dir r", "wait 64", "jump 1", "wait 52", "dir 0", "wait 10", "dir l", "wait 51", "clear 200")
 naive_dies = true
 
 [resource]
@@ -72,7 +88,7 @@ script = ExtResource("1_level")
 number = 47
 world = 3
 has_chest = false
-stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4")])
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_1"), SubResource("Stage_2"), SubResource("Stage_3"), SubResource("Stage_4"), SubResource("Stage_5")])
 schema_version = 2
 title_key = "level.l047"
 teaching_goal = "What a lovely picture."

@@ -273,7 +273,7 @@ func _door_step(p: Player, delta: float) -> void:
 func _place() -> void:
 	for i in _bodies.size():
 		_bodies[i].position = Vector2(x[i] + clouds[i].size.x / 2.0, clouds[i].position.y)
-		_bodies[i].collision_layer = (1 << 5) if gone[i] <= 0.0 and here > 0.0 else 0
+		_bodies[i].collision_layer = (1 << 5) if gone[i] <= 0.0 and here >= 1.0 else 0
 	if _dbody:
 		_dbody.position = dc
 		_dbody.collision_layer = (1 << 5) if dstate != Door.REST else 0
