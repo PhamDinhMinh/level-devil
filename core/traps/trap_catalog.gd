@@ -201,6 +201,8 @@ const TRAPS := {
 		"tags": ["fake", "exit", "relocate"]},
 	&"stone_lives": {"script": "res://traps/stone_lives.gd", "library": 0, "min_tier": 3,
 		"tags": ["chase", "reactive"]},
+	&"held_piece": {"script": "res://traps/held_piece.gd", "library": 0, "min_tier": 3,
+		"tags": ["floor", "relocate", "reactive", "harmless"]},
 	&"sand_bed": {"script": "res://traps/sand_bed.gd", "library": 0, "min_tier": 3,
 		"tags": ["floor", "pressure", "reactive", "keep_moving", "timed", "hidden"]},
 	&"spout": {"script": "res://traps/spout.gd", "library": 0, "min_tier": 2,

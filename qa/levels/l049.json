@@ -6,91 +6,58 @@
    "id": "l049_s01",
    "solution": [
     "dir r",
-    "to 665",
-    "hop",
-    "to 800",
-    "dir 0",
-    "tick 4",
+    "to 2000",
+    "life",
     "dir r",
-    "to 1100",
-    "hop",
-    "clear"
+    "to 244",
+    "jump 8",
+    "grounded",
+    "dir 0",
+    "wait 150",
+    "dir r",
+    "to 348",
+    "jump 22",
+    "grounded",
+    "to 648",
+    "jump 22",
+    "grounded",
+    "to 1190",
+    "clear 600"
    ],
    "naive_dies": true,
+   "lives": 2,
    "wrong": [
     {
      "label": "hold right",
      "route": [
       "dir r",
-      "wait 300"
-     ],
-     "fires": []
-    },
-    {
-     "label": "walk onto the strip",
-     "route": [
-      "dir r",
-      "to 665",
-      "hop",
-      "to 800",
-      "dir 0",
-      "tick 4",
-      "dir r",
-      "to 1150",
-      "dir 0",
-      "wait 90"
+      "clear 300"
      ],
      "fires": [
-      "Strip"
+      "Tile"
      ]
     },
     {
-     "label": "stand on the ledge's end",
+     "label": "the teeth behind the gap",
      "route": [
-      "dir l",
-      "to 350",
-      "jump 4",
-      "grounded",
-      "wait 3",
-      "jump 4",
-      "grounded",
-      "wait 3",
-      "jump 4",
-      "grounded",
-      "wait 3",
       "dir r",
-      "jump 4",
+      "to 372",
+      "jump 22",
       "grounded",
-      "to 812",
-      "hop",
-      "to 1150",
-      "dir 0",
-      "wait 120"
+      "clear 200"
      ],
      "fires": [
-      "LedgeEnd",
-      "Strip"
+      "Teeth"
      ]
     },
     {
-     "label": "wait at the spawn after a death",
+     "label": "follow the ghost",
      "route": [
-      "wait 90"
-     ],
-     "fires": [],
-     "ends": "after"
-    },
-    {
-     "label": "the same way as last life, with a look round",
-     "route": [
+      "wait 40",
       "dir r",
-      "to 500",
+      "to 330",
       "dir 0",
-      "wait 60",
-      "dir r",
-      "to 665",
-      "hop",
-      "wait 60"
+      "clear 300"
      ],
      "fires": [],
      "ends": "after"
@@ -99,7 +66,7 @@
    "map": [
     {
      "id": "O1",
-     "reference": "R49-0: after his first death a transparent Nib runs his last life again, from the spawn, 0.5 s after control returns; Restart forgets it, a death does not",
+     "reference": "his last life runs ahead of him and sets off what killed him; where he died it turns round and comes back at him, deadly; from the spawn it follows his own steps and gets nearer whenever he stops",
      "nodes": [
       "Ghost"
      ],
@@ -107,35 +74,18 @@
     },
     {
      "id": "O2",
-     "reference": "R49-1-1: this ghost kills on touch: whoever waits where he waited, or is slower than he was on the old path, meets it",
+     "reference": "a tile of the floor goes under his feet, teeth come up in front of him: what the ghost has set off is over when he comes",
      "nodes": [
-      "Ghost"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O3",
-     "reference": "R49-1-2: teeth on the floor by the level's clock, up 0.6 s, down 0.6 s: the place everybody waits",
-     "nodes": [
-      "Beat",
+      "Tile",
       "Teeth"
      ],
      "status": "OWN"
     },
     {
-     "id": "O4",
-     "reference": "R49-1-3: a strip of the floor before the door opens 0.2 s after a look-ahead zone or a step: a runner finds it gone and jumps the 96 from before it",
+     "id": "O3",
+     "reference": "the gate before the door is open only while somebody stands on the switch before it: it shuts in front of whoever runs on from the switch; the one behind him opens it",
      "nodes": [
-      "Strip"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O5",
-     "reference": "R49-1-4, -5: the ledge is the second way; two pieces of it go 0.3 s after his feet touch them: over the teeth, and at its end over the strip",
-     "nodes": [
-      "LedgeGap",
-      "LedgeEnd"
+      "Gate"
      ],
      "status": "OWN"
     }

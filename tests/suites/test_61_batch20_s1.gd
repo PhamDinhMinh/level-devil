@@ -1,238 +1,135 @@
 extends TestSuite
-## Batch 20, Level 049 "Déjà Vu" (docs/research/batch17_l049_design.md R49-0, R49-1): the room remembers his last life. The core piece
-## (core/stage/life_recorder.gd) and the ghost (traps/ghost.gd) on a fixture, then stage 049·1 "Right Behind You": both ways clear in life 1 and in
-## the life after the naive death, the ghost kills whoever waits where he waited, Restart forgets it, a death does not.
+## Level 049·1 "Right Behind You" (docs/BATCH_17_20_REWORK_BUILD.md §3): the ghost of his last life sets off what killed him, turns round where he died, comes back at
+## him, then follows his own steps; the gate is open only while somebody stands on its switch. Drivers watch and answer; nothing is counted out.
 
-const GhostT := preload("res://traps/ghost.gd")
-const SCENE := "res://scenes/stages/l049/s01.tscn"
-const UP := "dir l|to 350|jump 4|grounded|wait 3|jump 4|grounded|wait 3|jump 4|grounded|wait 3|dir r|jump 4|grounded|to 812|hop|to 1130|hop|clear"
+const S := "res://scenes/stages/l049/s0%d.tscn"
+
+var cleared := false
+var causes: Array[StringName] = []
 
 
-func before_each() -> void:
+func after_each() -> void:
 	release_all()
 	await super()
 
 
-func _fixture(ghosts: Array, spawn := Vector2(300, 576)) -> Stage:
-	var s := Stage.new()
-	s.spawn_point = spawn
-	s.kill_y = 760.0
-	s.baseline_physics = true
-	s.view_rect = Stage.REF_VIEW
-	var t := RectTerrain.new()
-	t.solids = [Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 1200, 144)] as Array[Rect2]
-	s.add_child(t)
-	for g in ghosts:
-		s.add_child(g)
-	world.add_child(s)
-	await frames(3)
+func _open(i: int) -> Stage:
+	cleared = false
+	causes.clear()
+	var s: Stage = await add_stage(S % i)
+	s.cleared.connect(func(_s: Stage) -> void: cleared = true)
+	s.player_died.connect(func(_s: Stage, c: StringName) -> void: causes.append(c))
+	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 120)
 	return s
 
 
-func _ghost(p := {}) -> Ghost:
-	var g := GhostT.new()
-	g.name = "Ghost"
-	for k: String in p:
-		g.set(k, p[k])
-	return g
+func _jump() -> void:
+	press("jump")
 
 
-func _control(s: Stage) -> bool:
-	return await until(func() -> bool: return s.player.is_active() and s.player.input_enabled and not s.player.has_running_sequence(), 400) >= 0
+## Calls `step` every frame until the stage is cleared, he dies, or `most` frames have gone. The driver holds a direction and may ask for a jump.
+func _drive(s: Stage, step: Callable, most: int, lives := 1) -> int:
+	var held := 0
+	for i in most:
+		if cleared or causes.size() >= lives:
+			hold_dir(0)
+			release("jump")
+			return i
+		if s.player.is_active():
+			step.call(s.player)
+		if Input.is_action_pressed("jump"):
+			held += 1
+			if held > 22:
+				release("jump")
+				held = 0
+		await frames(1)
+	return most
 
 
-func _level() -> Stage:
-	return await add_stage(SCENE)
-
-
-func _solution() -> PackedStringArray:
-	return WorldRegistry.level_def(49).stages[0].solution
-
-
-## ---- the recorder and the ghost on a fixture ------------------------------------------------------------------------------------------
-
-func test_a_stage_without_a_ghost_has_no_recorder_and_one_with_records_only_deaths() -> void:
-	var plain := await _fixture([])
-	eq(plain.recorder, null, "no ghost trap: no recorder")
-	plain.queue_free()
-	var s := await _fixture([_ghost({"touch": Ghost.Touch.KILLS})])
-	check(s.recorder != null, "a ghost trap: the stage has a LifeRecorder")
-	var g := s.get_node("Ghost") as Ghost
-	eq(s.recorder.lives.size(), 0, "life 1: nothing remembered yet")
-	check(not g.pending(), "life 1: no ghost")
+func _naive(i: int, most_s: float) -> Stage:
+	var s := await _open(i)
 	hold_dir(1)
-	await frames(60)
+	var n := await until(func() -> bool: return causes.size() > 0, int(most_s * 60.0))
+	check(n >= 0, "stage %d: holding right dies within %.1f s" % [i, most_s])
+	metric("l049_s%d_naive_s" % i, snappedf(n / 60.0, 0.01))
 	hold_dir(0)
-	await frames(20)
-	check(not g.art.visible, "life 1: nothing is drawn")
-	var frames_alive := s.recorder._x.size()
-	s.player.die(&"test")
-	check(await _control(s), "control returns")
-	eq(s.recorder.lives.size(), 1, "the life that ended in a death is kept")
-	check(int(s.recorder.lives[0].n) >= frames_alive and int(s.recorder.lives[0].n) >= 80, "the whole life is in it (%d frames)" % int(s.recorder.lives[0].n))
-	check(g.pending(), "life 2: a ghost is due")
-	s.queue_free()
+	return s
 
 
-func test_the_ghost_appears_after_the_lag_and_replays_the_recorded_feet() -> void:
-	var s := await _fixture([_ghost({"touch": Ghost.Touch.NONE})])
+func test_holding_right_dies_soon() -> void:
+	await _naive(1, 3.0)
+
+
+## Life 1: as he likes, into the tile. Then: `high` waits on the line for the ghost to pass below, otherwise he meets it on the floor and jumps over it.
+func _driver(s: Stage, high: bool) -> Callable:
 	var g := s.get_node("Ghost") as Ghost
+	var passed := [false]
+	return func(p: Player) -> void:
+		var x := p.global_position.x
+		if not g.pending():
+			hold_dir(1)
+			return
+		var floor_ := p.is_on_floor()
+		if g.phase == Ghost.Phase.TRAIL or (g.phase == Ghost.Phase.BACK and g.feet.x < x - 30.0):
+			passed[0] = true
+		if not passed[0]:
+			if high:
+				if x < 244.0:
+					hold_dir(1)
+				elif p.global_position.y > 500.0:
+					hold_dir(1)
+					if floor_:
+						_jump()
+				else:
+					hold_dir(0)
+			else:
+				hold_dir(1 if x < 190.0 else 0)
+				if floor_ and g.phase == Ghost.Phase.BACK and g.feet.y < 530.0 and g.feet.x > x and g.feet.x - x < 110.0:
+					_jump()
+			return
+		hold_dir(1)
+		if floor_ and ((x > (340.0 if p.global_position.y < 500.0 else 362.0) and x < 390.0) or (x > 640.0 and x < 662.0)):
+			_jump()
+
+
+func test_both_ways_past_the_ghost_clear() -> void:
+	for high in [true, false]:
+		var s := await _open(1)
+		var n := await _drive(s, _driver(s, high), 60 * 30, 2)
+		check(cleared and causes.size() == 1, "%s: cleared in the second life" % ["over it", "from the line"][int(high)], [causes, n, s.player.global_position])
+		s.queue_free()
+		await frames(2)
+
+
+func test_the_ghost_springs_the_tile_turns_and_kills_whoever_follows_it() -> void:
+	var s := await _open(1)
+	var g := s.get_node("Ghost") as Ghost
+	var tile := s.get_node("Tile") as TrapBase
 	hold_dir(1)
-	await frames(45)
+	await until(func() -> bool: return causes.size() == 1, 300)
 	hold_dir(0)
-	await frames(15)
-	s.player.die(&"test")
-	check(await _control(s), "control returns")
-	var life: Dictionary = s.recorder.life(1)
-	var shown := await until(func() -> bool: return g.is_showing(), 60)
-	check(shown >= 0, "the ghost shows itself")
-	near(float(shown), 30.0, 2.0, "about 0.5 s (30 f) after control came back")
-	near(g.feet.x, float(life.x[0]), 0.01, "its first frame is where the life began (the spawn)")
-	await frames(20)
-	near(g.feet.x, float(life.x[20]), 0.01, "20 frames later it stands where he stood 20 frames into that life")
-	check(g.art.visible and is_equal_approx(g.art.modulate.a, 0.45), "drawn with the official sprite at alpha 0.45")
-	var ended := await until(func() -> bool: return g.phase == Ghost.Phase.DONE, 300)
-	check(ended >= 0, "it ends when the recording ends")
-	check(not g.art.visible, "and is gone (VANISH)")
-	check(not g.pending(), "no ghost is pending any more")
-	eq(g.state, TrapBase.State.BEFORE, "its trap state never left BEFORE")
-	s.queue_free()
-
-
-func test_a_deadly_ghost_kills_whoever_stands_where_he_stood_and_restart_forgets_it() -> void:
-	var s := await _fixture([_ghost({"touch": Ghost.Touch.KILLS})])
-	var g := s.get_node("Ghost") as Ghost
-	await frames(40)                      # he stands at the spawn for 0.67 s
-	s.player.die(&"test")
-	check(await _control(s), "control returns")
-	var died := [0]
-	s.player_died.connect(func(_s: Stage, c: StringName) -> void: if c == &"ghost": died[0] += 1)
-	var t := await until(func() -> bool: return died[0] > 0, 120)
-	check(t >= 0 and t <= 34, "standing at the spawn, he is killed by the ghost when it forms on him (%d f)" % t)
-	eq(g.kills, 1, "the ghost counts its kill")
-	check(await _control(s), "control returns again")
-	check(g.pending(), "a death keeps the ghost (the last life is now the one he just lost)")
+	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 200)
+	eq(tile.state, TrapBase.State.BEFORE, "the tile is whole again")
+	check(await until(func() -> bool: return tile.state != TrapBase.State.BEFORE, 200) >= 0, "the ghost takes it away; he has not moved")
+	eq(causes.size(), 1, "and it does him no harm on its way")
+	check(await until(func() -> bool: return g.phase == Ghost.Phase.TURN, 200) >= 0, "where he died it stops")
+	var n := await until(func() -> bool: return causes.size() == 2, 300)
+	check(n > 20 and causes[-1] == &"ghost", "then it comes back and gets him where he stands", [n, causes])
 	s.restart()
 	await frames(3)
-	check(not g.pending() and s.recorder.lives.is_empty(), "Restart forgets every life")
-	await frames(60)
-	check(not g.art.visible, "and no ghost comes")
-	s.queue_free()
+	check(not g.pending(), "Restart forgets it")
 
 
-func test_a_ghost_that_runs_leaves_a_moving_nib_alone_and_a_reversed_one_comes_back_from_the_death() -> void:
-	var s := await _fixture([_ghost({"touch": Ghost.Touch.KILLS, "reverse": true})])
-	var g := s.get_node("Ghost") as Ghost
+func test_the_gate_shuts_before_him_and_opens_for_the_one_behind() -> void:
+	var s := await _open(1)
+	var gate := s.get_node("Gate") as HeldPiece
+	check(gate.home and not gate.held, "the gate is shut at rest")
+	s.player.global_position = Vector2(800, 528)
 	hold_dir(1)
-	await frames(90)
-	hold_dir(0)
-	var x_death := s.player.global_position.x
-	s.player.die(&"test")
-	check(await _control(s), "control returns")
-	hold_dir(1)                            # he runs the same way: the reversed ghost comes towards him
-	var died := [0]
-	s.player_died.connect(func(_s: Stage, c: StringName) -> void: if c == &"ghost": died[0] += 1)
-	var shown := await until(func() -> bool: return g.is_showing(), 60)
-	check(shown >= 0, "it shows itself")
-	near(g.feet.x, x_death, 1.0, "the reversed ghost appears where he died")
-	await until(func() -> bool: return died[0] > 0 or g.phase == Ghost.Phase.DONE, 200)
-	hold_dir(0)
-	eq(died[0], 1, "repeating the life meets it head-on")
-	s.queue_free()
-
-
-func test_a_recording_is_capped_at_sixty_seconds() -> void:
-	var s := await _fixture([_ghost({"touch": Ghost.Touch.NONE})])
-	runner.timeout_frames = maxi(runner.timeout_frames, 60 * 80)
-	await frames(3700)
-	eq(s.recorder._x.size(), LifeRecorder.MAX_FRAMES, "no more than 3600 frames are kept while he lives")
-	s.player.die(&"test")
-	check(await _control(s), "control returns")
-	eq(int(s.recorder.life(1).n), LifeRecorder.MAX_FRAMES, "the life is kept at 60 s")
-	check(s.recorder.bytes() <= 72 * 1024, "at most 72 KB are held (%d)" % s.recorder.bytes())
-	s.queue_free()
-
-
-func test_a_ghost_fires_a_zone_only_when_it_presses() -> void:
-	for presses in [false, true]:
-		var s := await _fixture([_ghost({"touch": Ghost.Touch.NONE, "presses": presses})])
-		var sp := HiddenSpikes.new()
-		sp.name = "Teeth"
-		sp.spikes_pos = Vector2(900, 564)
-		sp.count = 2
-		sp.trigger_rect = Rect2(500, 520, 48, 56)
-		s.add_child(sp)
-		await frames(2)
-		hold_dir(1)
-		await until(func() -> bool: return s.player.global_position.x > 600.0, 200)
-		hold_dir(0)
-		check(sp.trigger_count == 1, "he fired the zone himself")
-		s.player.die(&"test")
-		check(await _control(s), "control returns")
-		eq(sp.state, TrapBase.State.BEFORE, "the zone's trap is reset")
-		var n0 := sp.trigger_count
-		var fired := await until(func() -> bool: return sp.trigger_count > n0, 150)
-		if presses:
-			check(fired >= 0, "a pressing ghost fires the zone as a Nib would")
-		else:
-			check(fired < 0, "a ghost that does not press is not a Nib for the zone")
-		s.queue_free()
-
-
-## ---- 049·1 Right Behind You ---------------------------------------------------------------------------------------------------------------
-
-func test_the_ledge_is_the_second_way_in_life_one_and_after_the_naive_death() -> void:
-	for after_death in [false, true]:
-		var s := await _level()
-		var bot := SolutionBot.new(get_tree(), s)
-		if after_death:
-			await bot.run_naive(1224.0, 600)
-			check(bot.deaths == 1, "the naive run dies in the pit")
-			check(await _control(s), "control returns")
-			bot = SolutionBot.new(get_tree(), s)
-		var r := await bot.run(PackedStringArray(UP.split("|")))
-		check(r.ok and bot.deaths == 0, "the ledge way clears (%s)" % ["life 1", "with the naive ghost"][int(after_death)], r)
-		s.queue_free()
-		await frames(2)
-
-
-func test_the_lower_way_dies_if_he_waits_on_the_old_path_and_clears_if_he_does_not() -> void:
-	var s := await _level()
-	var bot := SolutionBot.new(get_tree(), s)
-	# life 1: the lower way with a stop before the pit (a careful first life)
-	var r := await bot.run(PackedStringArray("dir r|to 500|dir 0|wait 70|dir r|to 665|hop|to 800|dir 0|tick 6|dir r|to 1100|hop|clear".split("|")))
-	check(r.ok, "a careful lower way clears life 1", r)
-	s.queue_free()
-	s = await _level()
-	bot = SolutionBot.new(get_tree(), s)
-	await bot.run(PackedStringArray("dir r|to 500|dir 0|wait 70|dir r|wait 75".split("|")))      # a death after a stop at 500 (one death: the wait ends inside the respawn)
-	check(bot.deaths == 1, "life 1 ends in the pit after a stop at x 500")
-	check(await _control(s), "control returns")
-	var g := s.get_node("Ghost") as Ghost
-	var again := SolutionBot.new(get_tree(), s)
-	var r2 := await again.run(PackedStringArray("dir r|to 500|dir 0|wait 70|dir r|wait 75".split("|")))
-	check(again.deaths == 1 and g.kills == 1, "the same stop at 500 in life 2 meets the ghost", r2)
-	check(await _control(s), "control returns")
-	var third := SolutionBot.new(get_tree(), s)
-	var r3 := await third.run(_solution())
-	check(r3.ok and third.deaths == 0, "the solution, which never stops before the pit, clears with that ghost in the room", r3)
-	s.queue_free()
-
-
-func test_the_beat_teeth_are_up_and_down_for_the_same_time() -> void:
-	var s := await _level()
-	var teeth := s.get_node("Teeth") as BeatSpikes
-	s.player.input_enabled = false
-	var changes: Array[int] = []
-	var was := teeth.is_up
-	for i in 300:
-		await frames(1)
-		if teeth.is_up != was:
-			was = teeth.is_up
-			changes.append(i)
-	check(changes.size() >= 4, "the row changes several times in 5 s (%d)" % changes.size())
-	var ok := true
-	for k in range(1, changes.size()):
-		ok = ok and absi(changes[k] - changes[k - 1] - 36) <= 1
-	check(ok, "every phase lasts 0.6 s (36 f): %s" % str(changes))
-	s.queue_free()
+	check(await until(func() -> bool: return not gate.home, 60) >= 0, "his foot on the switch opens it")
+	var n := await until(func() -> bool: return gate.home, 120)
+	check(n >= 0 and s.player.global_position.x < 1040.0, "it is shut again before he is there", s.player.global_position.x)
+	await frames(120)
+	check(not cleared and s.player.global_position.x < 1050.0, "alone he does not get in")
+	hold_dir(-1)
+	check(await until(func() -> bool: return causes.size() == 1, 400) >= 0, "a life without a ghost can be ended: back over the tile")
