@@ -106,8 +106,6 @@ static func control_changes(traps: Array) -> int:
 			n += 1
 		if t is DayClock:      # Level 047·3: Left and Right also move the time of day, and turn round at the door
 			n += 1
-		if t is Wind and (t as Wind).lift != 0.0:      # Batch 18 (Level 047): a column of air stands in for gravity, his jump means something else there
-			n += 1
 		var c := t as ControlRule
 		if c == null:
 			continue
@@ -157,8 +155,6 @@ static func pursuers(traps: Array) -> int:
 		if tb is CollapseWave or (tb is SlidingHazard and (tb as SlidingHazard).linear) or TrapCatalog.id_of(tb) == &"placed_danger":
 			n += 1
 		if tb.has_method(&"pursues") and tb.call("pursues"):      # Batch 20 (Level 049): a slab that follows him under the ceiling
-			n += 1
-		if tb is SandFront:      # Batch 18 (Level 047): a wall of dust that crosses the room at its own speed
 			n += 1
 		if tb is HiddenSpikes and not tb.fire_with.is_empty():
 			chain[tb.fire_with] = int(chain.get(tb.fire_with, 0)) + 1

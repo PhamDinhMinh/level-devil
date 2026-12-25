@@ -20,7 +20,7 @@ All five are drafts for the owner's hand (·1 is approved).
 1. On the OPPO: the bot run, then the owner's hand play. What to look at first: 046·2 (does the ride last long enough? the shortest bot run takes 3.9 s); 046·3 (is it found that the two can be made to
    ram each other?); 046·4 (does he jump into the mouth by himself?); 046·5 (is standing still found as the way up?).
 2. The Pencil cards from `design/specs/l046.pencil.js` (review pictures: `design/review/batch10/l046/`).
-3. The old traps `sand_bed`, `sand_door`, `spout`, `Player.set_sand` and their bot commands have no level and no suite any more: the coordinator takes them out.
+3. The old traps (`sand_bed`, `sand_door`, `spout`, `Player.set_sand`) are out since the merge.
 
 ## Tools
 

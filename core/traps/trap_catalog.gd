@@ -192,7 +192,6 @@ const TRAPS := {
 	# Batch 15, reference L45 S4: the way he goes is the shape he has.
 	&"size_rule": {"script": "res://traps/size_rule.gd", "library": 0, "min_tier": 4,
 		"tags": ["controls", "harmless", "reading"]},
-	# Batch 17 (Level 046 "Sinking Feeling", our own design): quicksand, a stream of sand, a door that stands on sand.
 	&"sand_worm": {"script": "res://traps/sand_worm.gd", "library": 0, "min_tier": 3,
 		"tags": ["fake", "exit", "chase", "reactive"]},
 	&"worm_ferry": {"script": "res://traps/worm_ferry.gd", "library": 0, "min_tier": 3,
@@ -229,27 +228,11 @@ const TRAPS := {
 		"tags": ["exit", "relocate", "chase", "reactive", "switch"]},
 	&"held_piece": {"script": "res://traps/held_piece.gd", "library": 0, "min_tier": 3,
 		"tags": ["floor", "relocate", "reactive", "switch"]},
-	&"sand_bed": {"script": "res://traps/sand_bed.gd", "library": 0, "min_tier": 3,
-		"tags": ["floor", "pressure", "reactive", "keep_moving", "timed", "hidden"]},
-	&"spout": {"script": "res://traps/spout.gd", "library": 0, "min_tier": 2,
-		"tags": ["timed", "pressure"]},
-	&"sand_door": {"script": "res://traps/sand_door.gd", "library": 0, "min_tier": 3,
-		"tags": ["exit", "relocate", "hidden", "harmless"]},
 	# Batch 20 (Level 049 "Déjà Vu", our own design): the ghost of his last life, and the slab that hunts it.
 	&"ghost": {"script": "res://traps/ghost.gd", "library": 0, "min_tier": 4,
 		"tags": ["copies", "chase", "reactive", "memory", "timing"]},
 	&"hunting_slab": {"script": "res://traps/hunting_slab.gd", "library": 0, "min_tier": 4,
 		"tags": ["ceiling", "drop", "crush", "chase", "reactive", "stop_and_look"]},
-	# Batch 18 (Level 047 "Dust Devil", our own design): moving air, and a wall of dust that crosses the room.
-	&"wind": {"script": "res://traps/wind.gd", "library": 0, "min_tier": 3,
-		"tags": ["wind", "pressure", "timed", "environmental"]},
-	&"sand_front": {"script": "res://traps/sand_front.gd", "library": 0, "min_tier": 4,
-		"tags": ["wind", "chase", "pressure", "hidden", "timed", "environmental"]},
-	# Batch 19 (Level 048, our own design): what is there depends on how far away he is, and the water that shows the truth.
-	&"mirage": {"script": "res://traps/mirage.gd", "library": 0, "min_tier": 3,
-		"tags": ["hidden", "proximity", "reactive", "reading", "fake"]},
-	&"mirage_pool": {"script": "res://traps/mirage_pool.gd", "library": 0, "min_tier": 2,
-		"tags": ["pit", "reading"]},
 }
 
 ## Engine features that implement library entries without their own script.

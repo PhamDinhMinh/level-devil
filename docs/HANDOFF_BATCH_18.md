@@ -22,6 +22,6 @@
 2. The OPPO (frame rate of 047·4: the hills are painted anew every frame) and the owner's hand.
 3. Tune by hand play: `rain_time` 0.8, `storm_speed` 190 (047·2); `door_near` 64, `teeth_time` 0.25 (047·3); `SPEED` 96, `AMP` 60 (047·4); `stuck_time` 2.4, `hang_y` 200 (047·5).
 4. Pencil cards from `design/specs/l047.*` (exported); the review pictures in `design/review/batch10/l047` still show the old version.
-5. The coordinator takes out what no level uses any more: `wind`, `sand_front`, `bouncing_ball.wind_push`.
+5. The old traps (`wind`, `sand_front`, `bouncing_ball.wind_push`) are out since the merge.
 
 Fixed bot routes of 047·2–5 were recorded from the drivers (`tape()` in `tests/fixtures/weather_suite.gd`; the metric `l047_sN_*_tape` of each suite prints them): after a change of numbers, record again.

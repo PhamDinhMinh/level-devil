@@ -143,26 +143,6 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 			"life":                       # Batch 20 (Level 049): this life was meant to end; the next lines are the next one
 				if c.args.size() > 0:
 					errors.append("'life' takes nothing")
-			# Batch 17 (Level 046, quicksand): sunk N (his depth in the sand reaches N pt), level NAME Y (bed NAME's surface passes y),
-			# through (a sand shelf has let him fall out)
-			"sunk":
-				if c.args.size() != 1 or not String(c.args[0]).is_valid_float():
-					errors.append("'sunk' needs a depth")
-			"level":
-				if c.args.size() != 2 or not String(c.args[1]).is_valid_float():
-					errors.append("'level' needs the name of a sand bed and a height")
-			"through":
-				if c.args.size() > 0:
-					errors.append("'through' takes nothing")
-			"ghost_gone":                 # Batch 20 (Level 049): wait until no ghost is left in the room
-				if c.args.size() > 0:
-					errors.append("'ghost_gone' takes no argument")
-			"still":          # Batch 18 (Level 047): no Left, no Right for N frames (a wind that turns on his standing)
-				if c.args.size() != 1 or not String(c.args[0]).is_valid_int():
-					errors.append("'still' needs a frame count")
-			"shown", "gone":      # Batch 19 (Level 048): wait until every piece of a Mirage is there / none is
-				if c.args.size() != 1:
-					errors.append("'%s' needs the name of a mirage" % c.op)
 			_:
 				errors.append("unknown command '%s'" % c.op)
 	return errors
@@ -480,18 +460,6 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 				ok = await _next_life()
 			"clear":
 				ok = await _wait_until(func() -> bool: return cleared, int(c.args[0]) if c.args.size() > 0 else 300)
-			# Batch 17 (Level 046, quicksand)
-			"sunk":
-				var sd := float(c.args[0])
-				ok = await _wait_until(func() -> bool: return p.sand_depth >= sd, MAX_TO_FRAMES)
-			"level":
-				var bed := stage.get_node_or_null(String(c.args[0]))
-				var ly := float(c.args[1])
-				var from := signf(ly - float(bed.level)) if bed and "level" in bed else 0.0
-				ok = bed != null and "level" in bed and await _wait_until(func() -> bool: return (ly - float(bed.level)) * from <= 0.0, MAX_TO_FRAMES)
-			"through":
-				var falls: int = p.sand_falls
-				ok = await _wait_until(func() -> bool: return p.sand_falls > falls, MAX_TO_FRAMES)
 			"fired":                      # Batch 20 (Level 049): one of the named traps triggers from now on (a slab that starts to fall over him)
 				var names := String(c.args[0]).split(",")
 				var watched: Array = []
@@ -506,20 +474,6 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 						if (watched[k] as TrapBase).trigger_count > int(counts[k]):
 							return true
 					return false, MAX_TO_FRAMES)
-			"ghost_gone":                 # Batch 20 (Level 049): every Ghost of the stage has faded (or none was due this life)
-				var ghosts := stage.traps().filter(func(t: TrapBase) -> bool: return t is Ghost)
-				ok = await _wait_until(func() -> bool: return not ghosts.any(func(g: Ghost) -> bool: return g.pending()), 60 * 31)
-			"still":          # Batch 18: hands off Left and Right for N frames (Jump is not held either)
-				_raw = false
-				_dir = 0
-				_apply_dir()
-				for k in int(c.args[0]):
-					await _frame()
-				ok = _alive() or cleared
-			"shown", "gone":      # Batch 19 (Level 048): a Mirage's pieces are all there / none is there
-				var mir := stage.get_node_or_null(NodePath(String(c.args[0]))) as Mirage
-				var want_shown: bool = c.op == "shown"
-				ok = mir != null and await _wait_until(func() -> bool: return mir.all_shown() if want_shown else mir.none_shown(), MAX_TO_FRAMES)
 		if cleared:
 			break
 		if not ok and deaths > 0:      # he died before the end of this life's lines: on to the next life, if the route has one

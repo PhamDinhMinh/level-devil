@@ -210,9 +210,6 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 				solid_rects.append(r)
 		elif n is Sprite2D and (n as Sprite2D).texture:
 			var sp := n as Sprite2D
-			var bed := sp.get_parent().get_parent() as SandBed      # Batch 17: teeth in a bed are behind the sand until its surface is below their tips
-			if bed and sp.get_parent().name == &"Teeth" and bed.level <= sp.position.y:
-				continue
 			if sp.modulate.a < 0.05 or sp.self_modulate.a < 0.05:
 				continue
 			var path := sp.texture.resource_path.get_file()
@@ -304,16 +301,6 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			n.call(&"card_paint", wb)
 			if not wb.ops.is_empty():
 				saws.append(_polys(_local(n as Node2D), _stage.width(), wb.ops, key, false))
-		elif n is SandBed:              # Batch 17: the sand as the game paints it now (its surface moves), flat polygons
-			var sb := DrawRecorder.new()
-			(n as SandBed).paint(sb)
-			if not sb.ops.is_empty():
-				saws.append(_polys(_local(n as Node2D), (n as SandBed).rect.size.x / 2.0, sb.ops, key, false))
-		elif n is Spout:                # Batch 17: the pipe mouth and its column of sand
-			var so := DrawRecorder.new()
-			(n as Spout).paint(so)
-			if not so.ops.is_empty():
-				saws.append(_polys(_local(n as Node2D), (n as Spout).mouth.size.x, so.ops, key, false))
 		elif n is Checkpoint:
 			var cp := n as Checkpoint
 			var fr := DrawRecorder.new()

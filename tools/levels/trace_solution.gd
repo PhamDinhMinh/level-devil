@@ -90,10 +90,6 @@ func _tick(s: Stage, every: int) -> void:
 			for one in (sh as Shells).shells:
 				if one.phase == Shells.Phase.CHASE or one.phase == Shells.Phase.HANG:
 					extra += " %s=(%.0f, %.0f)" % [sh.name, one.pos.x, one.pos.y]
-		if OS.get_cmdline_user_args().has("--sand=1"):      # Batch 17 (Level 046): every bed of sand: surface, is he in it, how deep, is its floor on
-			for sb in s.find_children("*", "SandBed", true, false):
-				var b := sb as SandBed
-				extra += " %s=(lv %.0f%s d%.1f%s)" % [b.name, b.level, " IN" if b.inside else "", b.depth, "" if b.support.collision_layer != 0 else " off"]
 		if OS.get_cmdline_user_args().has("--dead=1"):      # Batch 20 (Level 049): the ghosts and the stone Nibs
 			for t in s.traps():
 				if t is Ghost and (t as Ghost).art.visible:

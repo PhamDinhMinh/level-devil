@@ -404,16 +404,6 @@ Tests: `tests/suites/test_57_batch16_s1.gd` … `_s5.gd`. Full parameter lists: 
 | `side_spring` | `traps/side_spring.gd` | a `launch_pad` kept in a tower that comes out for `stay` s when he bounces on `waits_for` | no |
 | `shy_slab` | `traps/shy_slab.gd` | a slab with the door on it: away from him when he comes over the rim, to the other end whenever he jumps | no |
 
-### Batch 17, Level 046 "Sinking Feeling" (our own design, no reference: quicksand, the first level after the reference game ended)
-
-Tests: `tests/suites/test_58_batch17_sand.gd` (the rules on fixtures), `tests/suites/test_58_batch17_stages.gd` (the five stages). Design: `docs/research/batch17_l046_design.md`. Full parameter lists: the headers of the scripts. Player hooks: `Player.set_sand(depth, run_k, can_jump)`, `sand_depth`, `sand_run`, `sand_jump`, `sand_falls`. Bot words: `sunk N`, `level NAME Y`, `through`.
-
-| id | Script | What it does | Kills |
-|---|---|---|---|
-| `sand_bed` | `traps/sand_bed.gd` | a rect of sand, its top the surface, one honest look (ochre, sparse grains, flush with the stone). Whoever stands in it sinks 36 pt/s, walking 12, a landing starts 6 in; speed × (1 − depth / 48); the jump is dead from a depth of 24; buried at 36. `cap`: a stone bottom (stuck at the chin, alive); `teeth_at`: a row of teeth in the sand (his feet there = death; bare once the surface is below them); `through`: a shelf that lets him out underneath; `holes`: stretches without a bottom. `flow` carries his feet (grains drift with it; `flow_center` toward or away from an x), `flow_on_enter` / `fire_with` + `flow_turn_on_fire` turn it to `flow_to` after `flow_delay` with a `flow_ramp`. `level_rate` drains or fills the surface from control (or from `level_with`) to `level_end`; a Nib in it keeps his depth; stone the sand has risen over carries him at its own height and he is buried there at 36. `stream`: an x range (set by a Spout) where he sinks `stream_sink` faster. Pushing against a face whose top is at the surface lifts him out (`climb_speed`); a taller face holds him. Fires on his first step into it | yes (buried, teeth, a rise into a ceiling) |
-| `spout` | `traps/spout.gd` | a stone pipe mouth (`mouth`; `show_mouth` false = a stream out of a hole) with a column of falling sand down to its bed's surface, from `start_delay` s after control (or when its chain fires it) for `stop_delay` s (0 = the life); sets the bed's `stream`. The column does not hurt by itself | with the bed: a stander in the stream is buried in a third of a second |
-| `sand_door` | `traps/sand_door.gd` | the stage's `door` (an ExitDoor with `enter_airborne`) standing in a `bed`: on a `post` (stone under the sand) until the trap fires, then the post drops `post_drop` in `post_time` and the door sinks `door_sink` pt/s and rides the flow; entered while ≥ `out_min` of it is out, not drawn under the surface; `fixed`: the door stands on terrain and only its `out` counts | no |
-
 ### Batch 20, Level 049 "Déjà Vu" (our own design, no reference: the room remembers his last life; docs/research/batch17_l049_design.md)
 
 Tests: `tests/suites/test_61_batch20_s1.gd` … `_s5.gd`. Full parameter lists: the headers of the scripts. The core piece `core/stage/life_recorder.gd`
@@ -438,29 +428,9 @@ Added for the rework of 049 (2026-12-25), all off by default:
 - A TriggerZone with a direction asks a pressing ghost which way it goes, like Nib. The LifeRecorder keeps 8 lives when a ghost of the stage has `pick`, else as before.
 - Spec key `lives`: a list of routes, each but the last ends in a death; joined by the bot line `life` into `solution`. `SolutionBot.spent` counts these deaths, `deaths` only the others.
 
-Door: `ExitDoor.shut_while` (NodePaths of ghosts) + `open_delay`: the door takes nobody and is drawn dark while any named ghost is in the room or still
-to come this life, and opens `open_delay` s after the last one has faded. Bot: `ghost_gone` waits until no ghost of the stage is pending; `fired NAME[,NAME]`
+Bot: `fired NAME[,NAME]`
 waits until one of the named traps triggers from now on. Spec: a wrong route may end in `"after"`: it is played in the life after a naive death, without
 a Restart (the ghost of that death is in the room), and must die (suite 19).
-
-### Batch 18, Level 047 "Dust Devil" (our own design, no reference; docs/research/batch17_l047_design.md): air that moves, and a wall of dust
-
-Tests: `tests/suites/test_59_batch18_s1.gd` … `_s5.gd`. Full parameter lists: the headers of the scripts. Player hooks: `Player.set_wind`, `set_wind_band`, `move_axis`.
-
-| id | Script | What it does | Kills |
-|---|---|---|---|
-| `wind` | `traps/wind.gd` | a rectangle of moving air: `drift` pt/s added to Nib (whole in the air, `ground_share` 0.4 on the ground: a Nib who holds nothing slides), ramped at `ramp` 1200 pt/s²; `lift` > 0 an updraft (gravity replaced, towards `rise_max` 300), < 0 a downdraft (more gravity, `fall_max`); `start` ON / ZONE / FIRED, `duration`, `turn_with`, `turn_on_still` (the drift turns whenever his hands leave Left and Right for that long), `cycle_up` / `cycle_down` (a column that breathes), `shadows` (walls that cast a lee of `shadow_factor` × their height downwind). Grains drawn only while it blows, from a fixed seed; none in a lee. Takes hold of Nib with his first press of a life | no, it carries him into what does |
-| `sand_front` | `traps/sand_front.gd` | a band of dust `width` wide that crosses the room at `speed` from `enter_x` once Nib passes `trigger_rect`; inside it `drift` stands in place of the room's wind and the picture is hidden (only Nib is drawn); the lees of `lee_from` hold against it; a death inside shows the room; AFTER once past `exit_x` | no, it pushes him into what does |
-| `bouncing_ball` + `shown_at_start`, `wind_push` | `traps/bouncing_ball.gd` | the lethal cog in the room from frame 0, resting; it rolls toward the drift of the wind it stands in at `wind_accel`, rolls out at `roll_friction` in still air or a lee, and stops against a wall of its surface | yes |
-
-Bot: `still N` = no Left, no Right for N frames (a wind that turns on his standing).
-
-### Batch 19, Level 048 "Seeing Things" (our own design, no reference: what is there depends on how far away he is; the water of the oasis shows the truth)
-
-| Trap | Script | What it does | Kills |
-|---|---|---|---|
-| `mirage` | `traps/mirage.gd` | pieces of one kind, their state a pure function of Nib's middle, worked out every frame before he moves and at the spawn on every reset. `kind` FAR: there (drawn, solid, teeth lethal) while he is more than `radius` (48) away, gone in one frame within it, back past `radius` + `hysteresis` (12); NEAR: there only within `radius` (96), gone past 108; SLIDE: solid at its true place, drawn `offset` away while he is `far` (288) or more from it, true from `near` (96) on. `look` TERRAIN / SLAB (a BlockVisual, joined to the terrain at rest) or TEETH (a 15 pt row with a hazard, never solid); `door`: an ExitDoor that is the piece (`ExitDoor.set_mirage_hidden`). Fires at the first change of a life. Bot: `shown NAME`, `gone NAME` | TEETH yes; a FAR floor drops him |
-| `mirage_pool` | `traps/mirage_pool.gd` | the water: `rect`, surface at its top (or `surface_y`); kills whoever is `kill_depth` (24) under; draws, mirrored about the surface at `alpha` 0.5 in `tint`, every solid as he will find it there: terrain, NEAR and SLIDE pieces at their true places (no FAR piece), an unseen `hidden_platform` (reveal NEVER), no painted one (`fake`), the teeth of `hidden_spikes` that are up from the start and of mirage TEETH. Drawn once per life | yes (the water) |
 
 ## Rework of 046–049 (approved by hand play 2026-12-25; [proposal](BATCH_17_20_REWORK_PROPOSAL.md))
 
@@ -482,3 +452,5 @@ Bot: `still N` = no Left, no Right for N frames (a wind that turns on his standi
 | `still_waters` | `traps/still_waters.gd` | 048·3: `stones` over the `pool`, some `unseen`, some `lies`; the pool shows those that hold; one he has left holds nothing any more. Past `door_x` the door leaps to `sinks_to` in the pool, and there is no water where it stands | yes (`fall`) |
 | `five_doors` | `traps/five_doors.gd` | 048·4: teeth, a door that falls over (and jumps when he jumps), a shot, one that runs off with the floor `pit`, one that hunts him and falls into it; then the real one, only behind his back | yes (teeth, `crush`, `bullet`) |
 | `the_end` | `traps/the_end.gd` | 048·5: the first door shows THE END; its letters come down one by one (E a step, T a stamp, D a roller, N three stabs, H with the door under its bar), then THE END? and the question mark. What he has seen is kept over deaths until Restart | yes (`crush`) |
+
+Taken out on 2026-12-25 together with the first versions of 046–048, which the owner did not accept: `sand_bed`, `spout`, `sand_door`, `wind`, `sand_front`, `mirage`, `mirage_pool` and their bot commands (last seen in f0e0021).

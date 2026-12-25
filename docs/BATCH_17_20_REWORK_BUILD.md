@@ -18,7 +18,7 @@ Approved by the owner on 2026-12-25 after playing the four trial stages on the O
 4. At least two ways at the important place. No softlock: a life that cannot be won ends by itself or can be ended by walking into a danger.
 5. A pit, a shaft or a trap piece that can be seen through or under a falling tile is a giveaway (found in the trial of 048·1). Look at rest pictures.
 6. Existing engine and look: P-S2 physics, 48 pt module, `SunsetMint`, official Nib sprite, switches 24 × 12, new art only in the palette used by the trial traps.
-7. Each stage is tested by a **driver** (a player who watches and answers, `tests/suites/test_62_prototype.gd`) and by a fixed `solution` route; plus tests for its
+7. Each stage is tested by a **driver** (a player who watches and answers, suites 58 to 61) and by a fixed `solution` route; plus tests for its
    surprises, its second way, its reset after a death and its Restart.
 
 ## 3. The twenty stages

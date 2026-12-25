@@ -10,10 +10,6 @@ extends TrapBase
 ## Balls pass through each other. It stays until it leaves the picture for good (gone_rect). The motion is worked out in steps of 1/240 s
 ## and depends on nothing but these numbers: the same way in every life. After a death it goes on until the stage is reset (reference).
 ## The look is the cog in the terrain colour that every lethal ball has (SawDisc, as in L020 and L031), and the disc is what kills.
-## Batch 18 (Level 047, our own design: a ball the wind rolls), off by default:
-##   shown_at_start  it is in the room from frame 0, at `start` with `velocity`, live; no trigger (it rests when bounce is 0 and the surface holds it)
-##   wind_push       its vx goes toward the drift of the Wind (traps/wind.gd) it stands in, at wind_accel pt/s²; in still air or a lee it rolls out at
-##                   roll_friction pt/s² (0 = it rolls on). It stops against a wall of its surface, as every surface stops it
 
 const STEP := 1.0 / 240.0
 
@@ -27,18 +23,12 @@ const STEP := 1.0 / 240.0
 @export var surface: Array[Vector2] = []
 @export var trigger_rect := Rect2()
 @export var gone_rect := Rect2(-240, -480, 1776, 1320)
-@export var shown_at_start := false
-@export var wind_push := false
-@export var wind_accel := 600.0
-@export var roll_friction := 300.0
 
 var disc: SawDisc
 var pos := Vector2.ZERO
 var vel := Vector2.ZERO
 var hits := 0            ## Touches of the surface this life.
 var clock := 0.0         ## Seconds since it set off.
-var _winds: Array[Wind] = []
-var rolled := 0.0        ## pt it has rolled with the wind this life (tests).
 
 
 func _build() -> void:
@@ -53,17 +43,6 @@ func _build() -> void:
 	add_child(disc)
 	if trigger_rect.size != Vector2.ZERO:
 		_add_zone(trigger_rect)
-	if wind_push:
-		_link_winds.call_deferred()
-
-
-func _link_winds() -> void:
-	_winds.clear()
-	var st := stage_node()
-	if st:
-		for t in st.traps():
-			if t is Wind:
-				_winds.append(t as Wind)
 
 
 func _restore() -> void:
@@ -71,9 +50,8 @@ func _restore() -> void:
 	vel = velocity
 	hits = 0
 	clock = 0.0
-	rolled = 0.0
 	disc.art.rotation = 0.0
-	_show(shown_at_start)
+	_show(false)
 
 
 func _show(on: bool) -> void:
@@ -101,12 +79,6 @@ func _physics_process(delta: float) -> void:
 
 
 func _step() -> void:
-	if wind_push:
-		var w := 0.0
-		for wd in _winds:
-			w += wd.drift_at(pos)
-		vel.x = move_toward(vel.x, w, (wind_accel if w != 0.0 else roll_friction) * STEP)
-		rolled += absf(vel.x) * STEP
 	pos += vel * STEP + Vector2(0, 0.5 * gravity * STEP * STEP)
 	vel.y += gravity * STEP
 	_limit()

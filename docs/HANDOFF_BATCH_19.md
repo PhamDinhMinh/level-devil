@@ -24,7 +24,7 @@ Checked: suites 18, 19 and 27 for Level 048 and suite 60 (s1 to s5), 0 fail; all
 3. Pictures: single moments of ·2 to ·5 were painted without a renderer and looked right (no hills, no dark screen, no HUD in them). Still to be seen on the phone: the water half and the mirrored Nib of ·2, the picture in the water of ·3, the doors
    of ·4, the size of the letters and the white THE END on the dark screen of ·5 (is it over the HUD?).
 4. `docs/BATCH_19.md` still has the generated sections of the old version: `python3 tools/levels/batch_report.py 48 --doc docs/BATCH_19.md`.
-5. Traps `mirage`, `mirage_pool` are used by no level any more; their entries in the trap list and suite 27 go with them (the coordinator).
+5. The old traps (`mirage`, `mirage_pool`) are out since the merge.
 6. A new trap was not needed in the bot or the validator: nothing shared changed besides four entries in `core/traps/trap_catalog.gd`.
 7. The owner's hand play, the OPPO bot run, the Pencil cards, the full regression after the merge.
 
