@@ -8,9 +8,9 @@
 # is gone. One look for every sand piece.
 
 LEVEL = {
-    "name": "Sinking Feeling",
+    "name": "Something Down There",
     "reference": "none (our own design, Batch 17)",
-    "goal": "Whatever stands still here goes under. Doors included.",
+    "goal": "It hears you land.",
     "tags": ["keep_moving", "reading", "timing"],
     "world": 3,
     "own_design": True,
@@ -62,161 +62,63 @@ def hops(n, k=3):
     return "|".join(["hop %d" % k] * n)
 
 
-# ---- 046·1 Don't Just Stand There (introduce, D6) -----------------------------------------------------------------------------------------
-# Three beds of one look: one with a bottom, one without, one with teeth; a sand shelf over the long one that lets a stander through; a tooth
-# ceiling over the last one. Room 1440 wide, the camera follows. Floor at 480.
-S1_F = 480.0
-S1_A = f("dir r|to 585|dir r|" + hops(6) + "|dir 0|grounded|dir r|to 1340|clear 200")                                      # under the shelf: bump hops
-S1_B = f("dir r|to 445|dir r|jump 8|grounded|to 530|dir r|jump 8|grounded|to 700|dir 0|through|dir r|grounded|" + hops(3)
-         + "|dir 0|grounded|dir r|to 1340|clear 200")                                                                       # over the shelf, down where it drops him
+# ==== THE REWORK (docs/BATCH_17_20_REWORK_BUILD.md §3, approved 2026-12-25): "Something Down There". A worm lives in the ground; it is deaf to footsteps and hears
+# every landing. Stages 1 and up are replaced one after the other; a stage under the old headline "046.k" further down is still the old quicksand one.
+F = 528.0
+SHELL = [r(0, 0, 1296, 48), r(0, 48, 48, 672), r(1248, 48, 48, 672)]
 
+
+def w(**kw):
+    return dict({"difficulty": 4, "naive_dies": True, "mechanic": "sand_worm", "tags": ["reading", "bait"]}, **kw)
+
+
+# ---- 046·1 Bait (the trial stage the owner approved, unchanged) ---------------------------------------------------------------------------
 STAGE1 = {
-    "spawn": v(120, S1_F), "kill_y": KILL_Y, "props": props(S1_F, room_width=1440.0),
-    "solids": [r(0, 0, 1440, 48), r(0, 48, 48, 672), r(1392, 48, 48, 672),
-               r(48, S1_F, 192, 240), r(240, 510, 192, 210), r(432, S1_F, 144, 240), r(1104, S1_F, 48, 240), r(1152, 525, 144, 195), r(1296, S1_F, 96, 240),
-               r(1152, 48, 48, 372), r(1200, 48, 48, 324), r(1248, 48, 48, 372)],
+    "spawn": v(96, F), "kill_y": KILL_Y, "props": props(F),
+    "solids": SHELL + [r(48, F, 96, 192)],
     "nodes": [
-        ("oneway", "Rung", {"rect": r(480, 432, 96, 12)}),
-        ("exit", "Exit", {"position": v(1344, S1_F)}),
-        spikes_down("CeilingTeethL", 1152, 420, 2),
-        spikes_down("CeilingTeethR", 1248, 420, 2),
-        sand("BedA", r(240, S1_F, 192, 30), cap=30.0, look_to=720.0),
-        sand("Shelf", r(576, 384, 528, 24), through=True, grain_seed=3),
-        sand("BedB", r(576, S1_F, 528, 240), grain_seed=5),
-        sand("BedC", r(1152, S1_F, 144, 45), teeth_at=30.0, look_to=720.0, grain_seed=7),
+        ("exit", "Exit", {"position": v(1152, F)}),
+        trap("Worm", "sand_worm", {"sand": r(144, F, 1104, 192), "stone": r(912, F - 48, 96, 48), "bait_x": 720.0, "door": Path("../Exit"), "door_to": 1152.0, "door_back": 240.0, "carry_speed": 400.0}),
     ],
-    "def": d(solution=S1_A, par=14.0, deaths=(8, 15), goal="Keep walking. Jump when the walking stops working.",
-             tags=["keep_moving", "reading", "first_contact", "hidden", "low_ceiling"]),
-    "name": "Don't Just Stand There",
-    "map": [
-        ("O1", "R46-1-1: a bed of sand: he sinks, walking slows it, a jump gets him out; this one has a stone bottom at the chin, so nothing here kills", ["BedA"], "OWN"),
-        ("O2", "R46-1-2: the same look, no bottom: too long to walk through, it buries the walker about 65 pt short of its end", ["BedB"], "OWN"),
-        ("O3", "R46-1-3: the shelf over it is sand too, 24 thick: it lets a stander through onto the bed below, alive; under it only bump hops", ["Shelf", "Rung"], "OWN"),
-        ("O4", "R46-1-4: a bed with teeth at the depth of a stand, under a tooth ceiling with a notch: the stander and the hopper die, the walker lives", ["BedC", "CeilingTeethL", "CeilingTeethR"], "OWN"),
-    ],
-    "wrong": [
-        ("hold right", f("dir r|wait 600"), ["BedB"]),
-        ("stand in the first bed to look", f("dir r|to 330|dir 0|wait 90|dir r|wait 400"), ["BedA", "BedB"]),
-        ("stand on the shelf, then stand where it drops him", f("dir r|to 445|dir r|jump 8|grounded|to 530|dir r|jump 8|grounded|to 700|dir 0|wait 300"), ["Shelf", "BedB"]),
-        ("hop through the last bed", S1_A[:10] + f("dir r|to 1170|hop 3|wait 60"), ["BedC"]),
-        ("stop in the last bed to look at the door", S1_A[:10] + f("dir r|to 1230|dir 0|wait 90"), ["BedC"]),
-        ("a late hop under the shelf", f("dir r|to 585|dir r|hop 3|hop 3|dir 0|wait 40|hop 3|wait 200"), ["BedB"]),
-    ],
-    "why": "Nothing is hidden by a trick: every bed is sand and looks like sand. What he cannot see is how deep it is, and each bed answers the lesson of the one before "
-           "with its opposite: the first forgives a stand, the second is too long to walk, the third kills the hop that saved him.",
-    "decisions": [
-        "One honest sand look for every piece (R46-0-1): a flat ochre fill with sparse grains, flush with the stone, no edge line; the depth, the bottom and the teeth are under it. The three beds are painted down to the edge of the room, whatever holds them up",
-        "Standing still 1.0 s buries him (36 pt/s), as proposed; the jump dies at a depth of 24, the first bed's bottom at 30 keeps him alive and stuck",
-        "Wading out: pushing against a face that ends at the surface lifts him out (the sand is flush with the stone); a face that stands higher holds him",
-        "The two steps up to the shelf are a dashed rung and the shelf's own edge (a solid step would have stopped the naive runner in front of it)",
-        "Bed B is 528 wide: a walker from its start is buried at x 1039, 65 pt short of the stone; one bump hop and a walk end at 997, two at 1065, three reach the stone (R46-1-2; traced with the bot)",
-        "The notch in the tooth ceiling (1200–1248) is bait: a hop that stays under it is too short to leave the bed, and any hop that travels puts his head under the teeth; walking through is the way (d ≈ 8 at the end)",
-        "Two ways at Bed B, both tested: under the shelf (the solution takes six bump hops, each within 0.5 s of the landing) or over it (walk it and let it drop him near its end, then two hops)",
-    ],
+    "def": w(solution=f("dir r|to 300|jump 22|grounded|dir l|to 200|dir 0|wait 60|dir r|to 868|jump 22|dir r|to 950|dir 0|grounded|wait 6|grounded|wait 40|dir r|grounded|to 1060|dir 0|wait 40|dir l|wait 45|grounded|jump 22|dir l|to 670|dir 0|wait 50|dir l|wait 46|dir 0|wait 48|dir l|clear 500"), par=20.0, deaths=(6, 12), goal="The door is right there."),
+    "name": "Bait",
+    "map": [("O1", "the door stands on the tongue of something in the sand; it hears landings; the boulder makes it spit the real door out", ["Worm", "@exit"], "OWN")],
+    "wrong": [("hold right", f("dir r|clear 300"), ["Worm"])],
 }
 
 
-# ---- 046·2 Go With the Flow (repeat, D6) ---------------------------------------------------------------------------------------------------
-# Rivers: one that carries him toward the door and turns against him 0.25 s after his first landing; a shelf over it with a tooth ceiling; a
-# river against him under a ceiling; the door stands on sand (on a post the sand hides) and goes once he walks out from under the ceiling.
-S2_F = 528.0
-S2_RIDE = f("dir r|to 330|dir 0|wait 20|dir r|" + hops(7) + "|dir 0|grounded|dir r|to 760")
-S2_R2 = f("to 830|dir r|" + hops(3) + "|dir 0|grounded")
-S2_A = S2_RIDE + S2_R2 + f("dir r|to 1036|dir r|jump 8|grounded|dir 0|clear 200")                                           # walk out and jump at once
-S2_B = f("dir r|to 270|dir r|jump 8|grounded|dir r|through|dir r|to 760|to 830|dir r|" + hops(4) + "|dir 0|grounded|dir r|to 1152|dir 0|clear 200")
-
+# ---- 046·2 Free Ride ------------------------------------------------------------------------------------------------------------------------
 STAGE2 = {
-    "spawn": v(100, 480), "kill_y": KILL_Y, "props": props(S2_F),
-    "solids": [r(0, 0, 1296, 48), r(0, 48, 48, 672), r(1248, 48, 48, 672),
-               r(48, 480, 240, 240), r(720, S2_F, 96, 192),             # the start floor, 48 above the river; the stone between the rivers
-               r(384, 48, 288, 324), r(864, 48, 168, 408)],
+    "spawn": v(96, F), "kill_y": KILL_Y, "props": props(F),
+    "solids": SHELL + [r(48, F, 288, 192), r(1104, F, 144, 192)],
     "nodes": [
-        ("exit", "Exit", {"position": v(1140, S2_F), "enter_airborne": True}),
-        spikes_down("ShelfTeeth", 384, 372, 12),
-        line("Line", 1032, 1, band=(529, 560)),
-        sand_door("Post", "R3", post=r(1128, S2_F, 24, 48), post_drop=12.0, post_time=0.15, door_sink=10.0, fire_with=Path("../Line")),
-        sand("R1", r(288, S2_F, 432, 192), flow=120.0, flow_on_enter=True, flow_to=-180.0, flow_delay=0.25, grain_seed=11),
-        sand("Shelf", r(336, 432, 384, 24), through=True, grain_seed=13),
-        sand("R2", r(816, S2_F, 288, 192), flow=-150.0, grain_seed=17),
-        sand("R3", r(1104, S2_F, 144, 192), grain_seed=19),
+        ("exit", "Exit", {"position": v(1200, F)}),
+        spikes_up("PitTeeth", 336, 624, 32),
+        trap("Ferry", "worm_ferry", {"bed": r(336, 624, 768, 96), "top_y": F, "tail": r(960, F, 144, 192)}),
     ],
-    "def": d(solution=S2_A, par=12.0, deaths=(10, 20), goal="The river knows which way you want to go.",
-             tags=["keep_moving", "reading", "repeat", "reactive", "exit"]),
-    "name": "Go With the Flow",
-    "map": [
-        ("O1", "R46-2-1: a river that carries him toward the door, and turns against him 0.25 s after his first landing on it (a 0.2 s ramp, the grain turns with it)", ["R1"], "OWN"),
-        ("O2", "R46-2-2: the shelf over it, with a tooth ceiling: a walker is let down at its end onto the untouched river, which carries him out", ["Shelf", "ShelfTeeth"], "OWN"),
-        ("O3", "R46-2-3: a river against him (150 pt/s) under a ceiling: bump hops only, no rest", ["R2"], "OWN"),
-        ("O4", "R46-2-4, -5: the door stands on sand; it sinks once he has walked out from under the ceiling (24 out for 1.35 s); whoever leaves the ceiling in the air never wakes it", ["Line", "Post", "R3", "@exit"], "OWN"),
-    ],
-    "wrong": [
-        ("hold right", f("dir r|wait 600"), ["R1"]),
-        ("ride the river and stand to see it turn", f("dir r|to 330|dir 0|wait 300"), ["R1"]),
-        ("walk the river after the turn", f("dir r|to 330|dir 0|wait 30|dir r|wait 300"), ["R1"]),
-        ("stop under the second ceiling", S2_RIDE + f("to 830|dir r|hop 3|hop 3|dir 0|wait 300"), ["R2"]),
-        ("walk out and run to the door", S2_RIDE + S2_R2 + f("dir r|wait 400"), ["Line", "Post"]),
-    ],
-    "why": "Every flow is honest and can be read from its grain. What cannot be read is that the friendly one answers him, and that the door is standing on the same stuff.",
-    "decisions": [
-        "The start floor is 48 above the river and the shelf begins 48 beyond its edge: the naive runner runs off it into the river and is carried to the turn (a step or a shelf at head height would have stopped him)",
-        "The post drops 12 (not 36) and the door (at 1140, 108 past the line) sinks 10 pt/s on a still last river; the second river runs at 150 (not 180): the door can be entered until 1.35 s after the line, a hop from the first 30 pt past the line comes down on it, a window of 9 frames (the proposal's 36 / 24 / 60 and 180 left no door to land on, and a drifting door made the landing a 4-frame window)",
-        "The turned river stays turned for the life (proposal)",
-        "Two ways at the river (ride it and fight the turn with bump hops / the shelf) and two at the door (walk out of the ceiling and jump at once / hop on through its end without a stop and come back along the last river), all four played by the bot",
-    ],
+    "def": w(solution=f("dir r|to 300|jump 23|wait 16|dir l|wait 18|dir r|wait 18|dir l|wait 18|dir r|wait 13|dir 0|wait 3|dir l|wait 2|dir r|wait 19|jump 23|clear 300"), mechanic="worm_ferry", tags=["keep_moving", "reactive"], par=16.0, deaths=(6, 12), goal="Somebody will catch you."),
+    "name": "Free Ride",
+    "map": [("O1", "the pit is far too wide; whoever leaps is caught by the back of the worm: a ferry that dives when he stands still, runs when he walks to its head, bucks when he lands on it and turns "
+                   "round before the bank", ["Ferry"], "OWN"),
+            ("O2", "the far bank is its other end and swims back over the pit with him", ["Ferry", "@exit"], "OWN")],
+    "wrong": [("hold right", f("dir r|clear 300"), [])],
 }
 
 
-# ---- 046·3 Hourglass (disguise, D7) --------------------------------------------------------------------------------------------------------
-# The basin drains on its clock (24 pt/s): the door comes up out of the sand on a post at 3 s, the teeth at the bottom at 5.4 s; a spout at
-# 2.5 s on the sand before the post; the right rim is a lie by a second. The second way: a staircase of sand-topped blocks and a sand ledge over
-# the basin, from the left rim.
-S3_F = 480.0
-S3_BASIN = f("dir r|to 370|dir r|" + hops(5, 20) + "|dir 0|grounded|dir r|to 936|clear 300")                                   # under the first block, five hops, onto the sunk post
-S3_HIGH = f("dir r|to 100|dir r|jump 8|grounded|to 215|dir r|jump 8|grounded|to 335|dir r|jump 8|grounded|to 455|dir r|jump 8|grounded|"
-            + "to 560|dir r|" + hops(3, 20) + "|dir 0|grounded|dir r|to 975|dir 0|grounded|dir l|to 936|clear 300")
-
+# ---- 046·3 Two Mouths -----------------------------------------------------------------------------------------------------------------------
 STAGE3 = {
-    "spawn": v(96, S3_F), "kill_y": KILL_Y, "props": props(S3_F),
-    "solids": [r(0, 0, 1296, 48), r(0, 48, 48, 672), r(1248, 48, 48, 672),
-               r(48, S3_F, 192, 240), r(1056, S3_F, 192, 240), r(240, 624, 816, 96)],
+    "spawn": v(84, 480), "kill_y": KILL_Y, "props": props(F),
+    "solids": SHELL + [r(48, 480, 96, 240), r(960, 432, 144, 48)],
     "nodes": [
-        ("oneway", "Rung", {"rect": r(144, 432, 96, 12)}),
-        ("exit", "Exit", {"position": v(936, 576), "enter_airborne": True}),
-        sand_door("Post", "Basin", post=r(912, 576, 72, 48)),
-        spout("Spout", r(858, 48, 36, 18), "Basin", start_delay=2.5),
-        sand("Basin", r(240, S3_F, 816, 144), teeth_at=129.0, look_to=636.0, flow=60.0, flow_center=648.0, level_rate=24.0, level_end=624.0, grain_seed=23),
-        sand("B1", r(264, 384, 96, 30), cap=30.0, grain_seed=29),
-        sand("B2", r(384, 336, 96, 30), cap=30.0, grain_seed=31),
-        sand("Ledge", r(504, 288, 456, 30), cap=30.0, grain_seed=37),
+        ("exit", "Exit", {"position": v(1200, 432)}),
+        trap("Pair", "worm_pair", {"sand": r(144, F, 960, 192), "perch": r(1104, 432, 144, 288), "ledge": r(960, 432, 144, 48), "door": Path("../Exit")}),
     ],
-    "def": d(difficulty=7, solution=S3_BASIN, par=10.0, deaths=(10, 20), goal="The sand is leaving. Leave with it.",
-             tags=["reading", "timing", "disguise", "timed", "exit"]),
-    "name": "Hourglass",
-    "map": [
-        ("O1", "R46-3-1: the basin drains on its clock from the moment he has control; the grain runs to the middle, where the hole is", ["Basin"], "OWN"),
-        ("O2", "R46-3-2: the door comes up out of the sand on a post: it opens at 3 s, the teeth at the bottom bite from 5.4 s", ["Post", "@exit", "Basin"], "OWN"),
-        ("O3", "R46-3-3: a spout from 2.5 s on the sand before the post: whoever stands in its stream sinks twice as fast", ["Spout"], "OWN"),
-        ("O4", "R46-3-4: the right rim is a lie by a second: a jump from the surface reaches a rim only in the first 2.25 s (calculated), crossing the basin takes longer", ["@terrain"], "OWN"),
-        ("O5", "R46-3-5: the second way: a rung over the rim's end, two sand-topped blocks and a sand ledge over the basin: 0.5 s per landing, stuck at the chin for whoever stands; the ledge ends over the sand beside the post", ["Rung", "B1", "B2", "Ledge"], "OWN"),
-    ],
-    "wrong": [
-        ("hold right", f("dir r|wait 600"), ["Basin"]),
-        ("stand in the basin", f("dir r|to 370|dir r|hop 20|hop 20|dir 0|wait 200"), ["Basin"]),
-        ("look first, hop late", f("dir r|to 370|dir 0|wait 150|dir r|" + hops(5, 20) + "|dir 0|grounded|dir r|to 936|wait 300"), ["Basin"]),
-        ("stand in the stream", f("dir r|to 370|dir r|" + hops(4, 20) + "|dir 0|grounded|dir r|to 870|dir 0|wait 200"), ["Basin", "Spout"]),
-        ("stand on a block", f("dir r|to 100|dir r|jump 8|grounded|to 215|dir r|jump 8|grounded|dir 0|wait 120|dir r|wait 400"), ["B1", "Basin"]),
-        ("wait on the left rim for a door", f("dir r|to 100|dir 0|wait 420|dir r|wait 300"), ["Basin"]),
-    ],
-    "why": "It reads as 'get out before the sand is gone' and both rims are a lie, one unreachable and one empty: the way is down with the sand, and then the sand on the "
-           "door's side is where the spout hits.",
-    "decisions": [
-        "The right rim stays impossible (proposal): by calculation a rim is reachable from the surface for 2.25 s and 816 pt of hops take longer than 3 s; suite 58 hops for it from four starts and never stands on it",
-        "The second way is a staircase from the left rim (a rung, two blocks, 24 pt gaps) and a ledge over the basin instead of blocks hanging over it: hanging blocks 48 above the rim would have stood in the way of every hop in the basin (the hopper's head rises 60); the ledge at 288 is clear of every hop, only the first block bumps a hop taken under it",
-        "The door is entered from the post, never from the sand beside it (its picture is 30 wide; the post is 72 wide, 912–984, so that a drop from the ledge's end lands on it): until 4.0 s the post is under the surface and he wades onto it, after that he jumps onto it (until the teeth at 5.4 s)",
-        "A block and the ledge are sand 30 thick with their bottom at 30: whoever stands is stuck at the chin and wades off the end into the basin (alive) or off the ledge's end onto the post; a thicker block would have stood in the way of a stuck Nib's head at the next block",
-        "The teeth tips stand at a depth of 129 (15 above the bottom at 144): the surface passes them at 5.4 s and the basin is bare at 6.0 s",
-        "The drain's clock starts when he has control, so every life has the same timeline",
-    ],
+    "def": w(solution=f("dir r|wait 90|dir l|wait 50|dir 0|wait 200|dir r|to 850|dir 0|jump 23|wait 4|dir l|wait 28|dir 0|wait 35|dir r|wait 2|jump 23|wait 20|jump 23|clear 300"), mechanic="worm_pair", tags=["reading", "timing"], par=20.0, deaths=(6, 12), goal="Let them meet."),
+    "name": "Two Mouths",
+    "map": [("O1", "two worms hear every landing: the second one goes where he runs to; called half-way between them they ram each other and their heads are the step to the ledge, until one is trodden "
+                   "on; every third time one hangs back", ["Pair"], "OWN"),
+            ("O2", "the door stands on the lair of the second one: bait while it is at home, a door while it is away or knocked out under the stone", ["Pair", "@exit"], "OWN")],
+    "wrong": [("hold right", f("dir r|clear 300"), ["Pair"])],
 }
 
 

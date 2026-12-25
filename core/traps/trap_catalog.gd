@@ -195,6 +195,10 @@ const TRAPS := {
 	# Batch 17 (Level 046 "Sinking Feeling", our own design): quicksand, a stream of sand, a door that stands on sand.
 	&"sand_worm": {"script": "res://traps/sand_worm.gd", "library": 0, "min_tier": 3,
 		"tags": ["fake", "exit", "chase", "reactive"]},
+	&"worm_ferry": {"script": "res://traps/worm_ferry.gd", "library": 0, "min_tier": 3,
+		"tags": ["pit", "relocate", "reactive"]},
+	&"worm_pair": {"script": "res://traps/worm_pair.gd", "library": 0, "min_tier": 3,
+		"tags": ["chase", "exit", "fake", "reactive"]},
 	&"falling_sun": {"script": "res://traps/falling_sun.gd", "library": 0, "min_tier": 3,
 		"tags": ["falling", "chase", "reactive"]},
 	&"false_clear": {"script": "res://traps/false_clear.gd", "library": 0, "min_tier": 3,

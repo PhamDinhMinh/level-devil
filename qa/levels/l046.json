@@ -6,19 +6,42 @@
    "id": "l046_s01",
    "solution": [
     "dir r",
-    "to 585",
+    "to 300",
+    "jump 22",
+    "grounded",
+    "dir l",
+    "to 200",
+    "dir 0",
+    "wait 60",
     "dir r",
-    "hop 3",
-    "hop 3",
-    "hop 3",
-    "hop 3",
-    "hop 3",
-    "hop 3",
+    "to 868",
+    "jump 22",
+    "dir r",
+    "to 950",
     "dir 0",
     "grounded",
+    "wait 6",
+    "grounded",
+    "wait 40",
     "dir r",
-    "to 1340",
-    "clear 200"
+    "grounded",
+    "to 1060",
+    "dir 0",
+    "wait 40",
+    "dir l",
+    "wait 45",
+    "grounded",
+    "jump 22",
+    "dir l",
+    "to 670",
+    "dir 0",
+    "wait 50",
+    "dir l",
+    "wait 46",
+    "dir 0",
+    "wait 48",
+    "dir l",
+    "clear 500"
    ],
    "naive_dies": true,
    "wrong": [
@@ -26,143 +49,20 @@
      "label": "hold right",
      "route": [
       "dir r",
-      "wait 600"
+      "clear 300"
      ],
      "fires": [
-      "BedB"
-     ]
-    },
-    {
-     "label": "stand in the first bed to look",
-     "route": [
-      "dir r",
-      "to 330",
-      "dir 0",
-      "wait 90",
-      "dir r",
-      "wait 400"
-     ],
-     "fires": [
-      "BedA",
-      "BedB"
-     ]
-    },
-    {
-     "label": "stand on the shelf, then stand where it drops him",
-     "route": [
-      "dir r",
-      "to 445",
-      "dir r",
-      "jump 8",
-      "grounded",
-      "to 530",
-      "dir r",
-      "jump 8",
-      "grounded",
-      "to 700",
-      "dir 0",
-      "wait 300"
-     ],
-     "fires": [
-      "Shelf",
-      "BedB"
-     ]
-    },
-    {
-     "label": "hop through the last bed",
-     "route": [
-      "dir r",
-      "to 585",
-      "dir r",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "dir 0",
-      "dir r",
-      "to 1170",
-      "hop 3",
-      "wait 60"
-     ],
-     "fires": [
-      "BedC"
-     ]
-    },
-    {
-     "label": "stop in the last bed to look at the door",
-     "route": [
-      "dir r",
-      "to 585",
-      "dir r",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "dir 0",
-      "dir r",
-      "to 1230",
-      "dir 0",
-      "wait 90"
-     ],
-     "fires": [
-      "BedC"
-     ]
-    },
-    {
-     "label": "a late hop under the shelf",
-     "route": [
-      "dir r",
-      "to 585",
-      "dir r",
-      "hop 3",
-      "hop 3",
-      "dir 0",
-      "wait 40",
-      "hop 3",
-      "wait 200"
-     ],
-     "fires": [
-      "BedB"
+      "Worm"
      ]
     }
    ],
    "map": [
     {
      "id": "O1",
-     "reference": "R46-1-1: a bed of sand: he sinks, walking slows it, a jump gets him out; this one has a stone bottom at the chin, so nothing here kills",
+     "reference": "the door stands on the tongue of something in the sand; it hears landings; the boulder makes it spit the real door out",
      "nodes": [
-      "BedA"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O2",
-     "reference": "R46-1-2: the same look, no bottom: too long to walk through, it buries the walker about 65 pt short of its end",
-     "nodes": [
-      "BedB"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O3",
-     "reference": "R46-1-3: the shelf over it is sand too, 24 thick: it lets a stander through onto the bed below, alive; under it only bump hops",
-     "nodes": [
-      "Shelf",
-      "Rung"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O4",
-     "reference": "R46-1-4: a bed with teeth at the depth of a stand, under a tooth ceiling with a notch: the stander and the hopper die, the walker lives",
-     "nodes": [
-      "BedC",
-      "CeilingTeethL",
-      "CeilingTeethR"
+      "Worm",
+      "@exit"
      ],
      "status": "OWN"
     }
@@ -172,35 +72,25 @@
    "id": "l046_s02",
    "solution": [
     "dir r",
-    "to 330",
+    "to 300",
+    "jump 23",
+    "wait 16",
+    "dir l",
+    "wait 18",
+    "dir r",
+    "wait 18",
+    "dir l",
+    "wait 18",
+    "dir r",
+    "wait 13",
     "dir 0",
-    "wait 20",
+    "wait 3",
+    "dir l",
+    "wait 2",
     "dir r",
-    "hop 3",
-    "hop 3",
-    "hop 3",
-    "hop 3",
-    "hop 3",
-    "hop 3",
-    "hop 3",
-    "dir 0",
-    "grounded",
-    "dir r",
-    "to 760",
-    "to 830",
-    "dir r",
-    "hop 3",
-    "hop 3",
-    "hop 3",
-    "dir 0",
-    "grounded",
-    "dir r",
-    "to 1036",
-    "dir r",
-    "jump 8",
-    "grounded",
-    "dir 0",
-    "clear 200"
+    "wait 19",
+    "jump 23",
+    "clear 300"
    ],
    "naive_dies": true,
    "wrong": [
@@ -208,136 +98,25 @@
      "label": "hold right",
      "route": [
       "dir r",
-      "wait 600"
+      "clear 300"
      ],
-     "fires": [
-      "R1"
-     ]
-    },
-    {
-     "label": "ride the river and stand to see it turn",
-     "route": [
-      "dir r",
-      "to 330",
-      "dir 0",
-      "wait 300"
-     ],
-     "fires": [
-      "R1"
-     ]
-    },
-    {
-     "label": "walk the river after the turn",
-     "route": [
-      "dir r",
-      "to 330",
-      "dir 0",
-      "wait 30",
-      "dir r",
-      "wait 300"
-     ],
-     "fires": [
-      "R1"
-     ]
-    },
-    {
-     "label": "stop under the second ceiling",
-     "route": [
-      "dir r",
-      "to 330",
-      "dir 0",
-      "wait 20",
-      "dir r",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "dir 0",
-      "grounded",
-      "dir r",
-      "to 760",
-      "to 830",
-      "dir r",
-      "hop 3",
-      "hop 3",
-      "dir 0",
-      "wait 300"
-     ],
-     "fires": [
-      "R2"
-     ]
-    },
-    {
-     "label": "walk out and run to the door",
-     "route": [
-      "dir r",
-      "to 330",
-      "dir 0",
-      "wait 20",
-      "dir r",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "dir 0",
-      "grounded",
-      "dir r",
-      "to 760",
-      "to 830",
-      "dir r",
-      "hop 3",
-      "hop 3",
-      "hop 3",
-      "dir 0",
-      "grounded",
-      "dir r",
-      "wait 400"
-     ],
-     "fires": [
-      "Line",
-      "Post"
-     ]
+     "fires": []
     }
    ],
    "map": [
     {
      "id": "O1",
-     "reference": "R46-2-1: a river that carries him toward the door, and turns against him 0.25 s after his first landing on it (a 0.2 s ramp, the grain turns with it)",
+     "reference": "the pit is far too wide; whoever leaps is caught by the back of the worm: a ferry that dives when he stands still, runs when he walks to its head, bucks when he lands on it and turns round before the bank",
      "nodes": [
-      "R1"
+      "Ferry"
      ],
      "status": "OWN"
     },
     {
      "id": "O2",
-     "reference": "R46-2-2: the shelf over it, with a tooth ceiling: a walker is let down at its end onto the untouched river, which carries him out",
+     "reference": "the far bank is its other end and swims back over the pit with him",
      "nodes": [
-      "Shelf",
-      "ShelfTeeth"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O3",
-     "reference": "R46-2-3: a river against him (150 pt/s) under a ceiling: bump hops only, no rest",
-     "nodes": [
-      "R2"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O4",
-     "reference": "R46-2-4, -5: the door stands on sand; it sinks once he has walked out from under the ceiling (24 out for 1.35 s); whoever leaves the ceiling in the air never wakes it",
-     "nodes": [
-      "Line",
-      "Post",
-      "R3",
+      "Ferry",
       "@exit"
      ],
      "status": "OWN"
@@ -348,17 +127,25 @@
    "id": "l046_s03",
    "solution": [
     "dir r",
-    "to 370",
-    "dir r",
-    "hop 20",
-    "hop 20",
-    "hop 20",
-    "hop 20",
-    "hop 20",
+    "wait 90",
+    "dir l",
+    "wait 50",
     "dir 0",
-    "grounded",
+    "wait 200",
     "dir r",
-    "to 936",
+    "to 850",
+    "dir 0",
+    "jump 23",
+    "wait 4",
+    "dir l",
+    "wait 28",
+    "dir 0",
+    "wait 35",
+    "dir r",
+    "wait 2",
+    "jump 23",
+    "wait 20",
+    "jump 23",
     "clear 300"
    ],
    "naive_dies": true,
@@ -367,152 +154,28 @@
      "label": "hold right",
      "route": [
       "dir r",
-      "wait 600"
+      "clear 300"
      ],
      "fires": [
-      "Basin"
-     ]
-    },
-    {
-     "label": "stand in the basin",
-     "route": [
-      "dir r",
-      "to 370",
-      "dir r",
-      "hop 20",
-      "hop 20",
-      "dir 0",
-      "wait 200"
-     ],
-     "fires": [
-      "Basin"
-     ]
-    },
-    {
-     "label": "look first, hop late",
-     "route": [
-      "dir r",
-      "to 370",
-      "dir 0",
-      "wait 150",
-      "dir r",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "dir 0",
-      "grounded",
-      "dir r",
-      "to 936",
-      "wait 300"
-     ],
-     "fires": [
-      "Basin"
-     ]
-    },
-    {
-     "label": "stand in the stream",
-     "route": [
-      "dir r",
-      "to 370",
-      "dir r",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "dir 0",
-      "grounded",
-      "dir r",
-      "to 870",
-      "dir 0",
-      "wait 200"
-     ],
-     "fires": [
-      "Basin",
-      "Spout"
-     ]
-    },
-    {
-     "label": "stand on a block",
-     "route": [
-      "dir r",
-      "to 100",
-      "dir r",
-      "jump 8",
-      "grounded",
-      "to 215",
-      "dir r",
-      "jump 8",
-      "grounded",
-      "dir 0",
-      "wait 120",
-      "dir r",
-      "wait 400"
-     ],
-     "fires": [
-      "B1",
-      "Basin"
-     ]
-    },
-    {
-     "label": "wait on the left rim for a door",
-     "route": [
-      "dir r",
-      "to 100",
-      "dir 0",
-      "wait 420",
-      "dir r",
-      "wait 300"
-     ],
-     "fires": [
-      "Basin"
+      "Pair"
      ]
     }
    ],
    "map": [
     {
      "id": "O1",
-     "reference": "R46-3-1: the basin drains on its clock from the moment he has control; the grain runs to the middle, where the hole is",
+     "reference": "two worms hear every landing: the second one goes where he runs to; called half-way between them they ram each other and their heads are the step to the ledge, until one is trodden on; every third time one hangs back",
      "nodes": [
-      "Basin"
+      "Pair"
      ],
      "status": "OWN"
     },
     {
      "id": "O2",
-     "reference": "R46-3-2: the door comes up out of the sand on a post: it opens at 3 s, the teeth at the bottom bite from 5.4 s",
+     "reference": "the door stands on the lair of the second one: bait while it is at home, a door while it is away or knocked out under the stone",
      "nodes": [
-      "Post",
-      "@exit",
-      "Basin"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O3",
-     "reference": "R46-3-3: a spout from 2.5 s on the sand before the post: whoever stands in its stream sinks twice as fast",
-     "nodes": [
-      "Spout"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O4",
-     "reference": "R46-3-4: the right rim is a lie by a second: a jump from the surface reaches a rim only in the first 2.25 s (calculated), crossing the basin takes longer",
-     "nodes": [
-      "@terrain"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O5",
-     "reference": "R46-3-5: the second way: a rung over the rim's end, two sand-topped blocks and a sand ledge over the basin: 0.5 s per landing, stuck at the chin for whoever stands; the ledge ends over the sand beside the post",
-     "nodes": [
-      "Rung",
-      "B1",
-      "B2",
-      "Ledge"
+      "Pair",
+      "@exit"
      ],
      "status": "OWN"
     }
