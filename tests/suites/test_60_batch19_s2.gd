@@ -1,8 +1,10 @@
 extends TestSuite
-## Level 048·2 "Look Closer" (docs/research/batch17_l048_design.md): NEAR pieces on the real stage. What shows itself, when, and how far ahead;
-## the slab over the gap as the second way; from every floor the door is reached.
+## Level 048·2 "The One Below": the one in the water is real; the gap in both halves changes the two over; before the door they change over by themselves.
 
-const Mir := preload("res://traps/mirage.gd")
+const SCENE := "res://scenes/stages/l048/s02.tscn"
+
+var cleared := false
+var causes: Array[StringName] = []
 
 
 func after_each() -> void:
@@ -10,91 +12,82 @@ func after_each() -> void:
 	await super()
 
 
-func _stage() -> Array:
-	var s: Stage = await add_stage(WorldRegistry.level_def(48).stages[1].scene)
+func _open() -> Stage:
+	cleared = false
+	causes.clear()
+	var s: Stage = await add_stage(SCENE)
+	s.cleared.connect(func(_s: Stage) -> void: cleared = true)
+	s.player_died.connect(func(_s: Stage, c: StringName) -> void: causes.append(c))
 	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 120)
-	return [s, SolutionBot.new(get_tree(), s)]
+	return s
 
 
-func _sol() -> PackedStringArray:
-	return QaSpec.solution(WorldRegistry.level_def(48).stages[1])
-
-
-func _lines(txt: String) -> PackedStringArray:
-	return PackedStringArray(txt.split("|"))
-
-
-func test_048_2_the_first_teeth_show_two_steps_from_the_spawn_96_ahead() -> void:
-	var pair := await _stage()
-	var s: Stage = pair[0]
-	var t1 := s.get_node("T1") as Mir
-	check(not t1.present[0], "at the spawn the teeth are not there")
+## Reads the half of the real one: hops its teeth and its holes. `walk_in` = the gaps he goes into on foot.
+func _drive(s: Stage, walk_in: Array, most := 1200) -> void:
+	var t := s.get_node("Halves") as TwoHalves
+	var held := 0
 	hold_dir(1)
-	var frames_seen := await until(func() -> bool: return t1.present[0], 120)
-	var at := s.player.global_position.x
+	for i in most:
+		if cleared or not causes.is_empty():
+			break
+		var p := s.player
+		var x := p.global_position.x
+		if p.is_on_floor():
+			var ground := t.lower if t.below else t.upper
+			var go := false
+			for q: Rect2 in (t.lower_teeth if t.below else t.upper_teeth):
+				go = go or (q.position.x - x > 8.0 and q.position.x - x < 22.0)
+			if not TwoHalves.has_ground(ground, x + 12.0) and TwoHalves.has_ground(ground, x - 2.0):
+				var gap := 0 if x < 400.0 else (1 if x < 600.0 else 2)
+				go = go or not walk_in.has(gap)
+			if go:
+				press("jump")
+				held = 0
+		held += 1
+		if held > 4:
+			release("jump")
+		await frames(1)
 	release_all()
-	check(frames_seen >= 0 and at < 150.0 and at > 130.0, "they show when his middle is 96 pt from them (at x ≈ 144)", at)
-	metric("048_2_t1_shows_at_x", snappedf(at, 0.1))
-	metric("048_2_t1_frames_to_react", int((240.0 - 9.0 - at) / 244.0 * 60.0))
-	check((240.0 - 9.0 - at) / 244.0 * 60.0 >= 20.0, "a runner has at least 20 frames to hop them")
 
 
-func test_048_2_the_stone_over_the_gap_shows_before_the_edge() -> void:
-	var pair := await _stage()
-	var s: Stage = pair[0]
-	var bot: SolutionBot = pair[1]
-	var n1 := s.get_node("N1") as Mir
-	await bot.run(_lines("dir r|to 200|jump 2|grounded|to 340|dir 0|wait 4"))
-	check(not n1.present[0], "20 pt before the point it is still not there (the gap looks 192)")
-	await bot.run(_lines("to 366|dir 0|wait 2"))
-	check(n1.present[0] and s.player.is_on_floor() and s.player.global_position.x < 384.0, "it shows while he still stands on the floor, 18 pt before the edge")
+func test_holding_right_dies_on_teeth_that_are_only_in_the_water() -> void:
+	var s := await _open()
+	hold_dir(1)
+	var n := await until(func() -> bool: return not causes.is_empty(), 180)
+	check(n >= 0 and s.player.global_position.x < 260.0, "dead after %d f at %.0f" % [n, s.player.global_position.x])
 
 
-func test_048_2_the_far_landing_goes_at_take_off_and_the_slab_is_the_second_way() -> void:
-	var pair := await _stage()
-	var s: Stage = pair[0]
-	var bot: SolutionBot = pair[1]
-	var f2 := s.get_node("F2") as Mir
-	var u := s.get_node("U") as Mir
-	var sol := _sol()
-	# the slab: up the rungs at the floor's start, along the slab, hop its 48 hole (the FAR part goes 48 before his feet), drop onto the far floor
-	var r := await bot.run(sol.slice(0, sol.find("to 710")) + _lines("to 580|dir 0|wait 3|jump 2|wait 20|grounded|jump 2|dir r|wait 12|dir 0|grounded|to 652|jump 2|grounded|to 900|jump 2|grounded|dir r|wait 25|dir 0|grounded|wait 4"))
-	check(r.failed_at < 0 and bot.deaths == 0, "over the slab, over its hole, off its end onto the far floor", r)
-	check(u.trigger_count > 0, "the slab's FAR part went as he came (and is back now that he is 60 away again)")
-	check(s.player.global_position.x > 1080.0 and s.player.global_position.y > 570.0, "he stands on the far floor", s.player.global_position)
-	check(f2.trigger_count > 0, "the far landing lie went as he came down beside it")
-	var again := SolutionBot.new(get_tree(), s)
-	r = await again.run(_lines("to 1110|dir r|wait 1|jump 2|grounded|to 1222|dir 0|clear"))
-	check(r.ok, "and the door is reached", r)
-
-
-func test_048_2_from_every_floor_the_door_is_reached() -> void:
-	var sol := _sol()
-	for start: Array in [["the first floor", "to 356"], ["the middle floor", "to 710"], ["the far floor", "to 1112"]]:
-		var pair := await _stage()
-		var s: Stage = pair[0]
-		var bot: SolutionBot = pair[1]
-		var head := sol.slice(0, sol.find(start[1]))
-		if not head.is_empty():
-			await bot.run(head + PackedStringArray(["dir 0", "wait 10"]))
-		check(bot.deaths == 0, "%s: reached alive" % start[0])
-		var r := await SolutionBot.new(get_tree(), s).run(sol.slice(sol.find(start[1])))
-		check(r.ok, "%s: from here the door is reached" % start[0], r)
+func test_two_ways_to_be_the_wrong_one_before_the_door() -> void:
+	for walk_in in [[], [1, 2]]:           # jump into the wide gap (once through) and over the second; or on foot into both
+		var s := await _open()
+		var t := s.get_node("Halves") as TwoHalves
+		await _drive(s, walk_in)
+		check(cleared, "%s: cleared (died of %s at %s, %d changes)" % [walk_in, causes, s.player.global_position, t.changes])
+		metric("l048_s2_changes_%d" % walk_in.size(), t.changes)
 		s.queue_free()
 		await frames(2)
 
 
-func test_048_2_the_landing_teeth_show_as_he_lands_with_time_to_hop() -> void:
-	var pair := await _stage()
-	var s: Stage = pair[0]
-	var bot: SolutionBot = pair[1]
-	var t2 := s.get_node("T2") as Mir
-	var sol := _sol()
-	var shown_at := [INF]
-	t2.shown.connect(func(_i: int) -> void: shown_at[0] = s.player.global_position.x)
-	await bot.run(sol.slice(0, sol.find("to 1112")) + PackedStringArray(["dir 0", "wait 2"]))
-	check(t2.present[0], "the teeth on the far floor are there once he has landed")
-	var frames_left: float = (1152.0 - 9.0 - float(shown_at[0])) / 244.0 * 60.0
-	metric("048_2_t2_shows_at_x", snappedf(float(shown_at[0]), 0.1))
-	metric("048_2_t2_frames_to_hop", int(frames_left))
-	check(frames_left >= 12.0, "a runner who lands has at least 12 frames before the teeth", frames_left)
+func test_coming_as_the_real_one_finds_no_door() -> void:
+	var s := await _open()
+	var t := s.get_node("Halves") as TwoHalves
+	await _drive(s, [1])
+	check(not cleared and t.changes == 3 and not t.below, "he is the upper one now and there is no door for him (%s, %d changes, at %s)" % [causes, t.changes, s.player.global_position])
+
+
+func test_the_picture_carries_and_kills_nobody_and_a_reset_puts_all_back() -> void:
+	var s := await _open()
+	var t := s.get_node("Halves") as TwoHalves
+	s.player.reset_to(Vector2(262, 312))
+	hold_dir(1)
+	await until(func() -> bool: return s.player.global_position.x > 340.0, 60)
+	check(causes.is_empty(), "through the teeth of the bank")
+	await until(func() -> bool: return not causes.is_empty(), 60)
+	eq(causes, [&"fall"] as Array[StringName], "and through the bank itself, where the water has a hole")
+	hold_dir(0)
+	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 200)
+	t.change(s.player)
+	check(not t.below and not (s.get_node("Exit") as ExitDoor).enabled, "changed over: no door")
+	s.restart()
+	await frames(2)
+	check(t.below and t.changes == 0 and (s.get_node("Exit") as ExitDoor).enabled, "Restart: the lower one again")

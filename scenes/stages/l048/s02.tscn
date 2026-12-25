@@ -1,82 +1,35 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
-[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="3"]
-[ext_resource type="Script" path="res://traps/mirage.gd" id="4"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="3"]
+[ext_resource type="Script" path="res://traps/two_halves.gd" id="4"]
 
 [node name="Stage02" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l048_s02"
-spawn_point = Vector2(96, 576)
+spawn_point = Vector2(96, 312)
 kill_y = 760
 view_rect = Rect2(8, 0, 1280, 720)
 baseline_physics = true
 art_style = &"sunset_mint"
-main_floor_y = 576
+main_floor_y = 312
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 48, 720), Rect2(1248, 0, 48, 720), Rect2(48, 576, 336, 144), Rect2(576, 576, 192, 144), Rect2(732, 432, 228, 12), Rect2(1008, 432, 96, 12), Rect2(1080, 576, 168, 144)])
-
-[node name="Rung1" type="StaticBody2D" parent="."]
-script = ExtResource("3")
-rect = Rect2(576, 528, 48, 12)
-
-[node name="Rung2" type="StaticBody2D" parent="."]
-script = ExtResource("3")
-rect = Rect2(636, 480, 48, 12)
-
-[node name="T1" type="Node2D" parent="."]
-script = ExtResource("4")
-kind = 1
-pieces = Array[Rect2]([Rect2(240, 561, 48, 15)])
-look = 2
-trap_id = &"l048_s02_t1"
-
-[node name="N1" type="Node2D" parent="."]
-script = ExtResource("4")
-kind = 1
-pieces = Array[Rect2]([Rect2(456, 576, 48, 144)])
-look = 0
-trap_id = &"l048_s02_n1"
-
-[node name="N2" type="Node2D" parent="."]
-script = ExtResource("4")
-kind = 1
-pieces = Array[Rect2]([Rect2(816, 576, 48, 144)])
-look = 0
-trap_id = &"l048_s02_n2"
-
-[node name="N3" type="Node2D" parent="."]
-script = ExtResource("4")
-kind = 1
-pieces = Array[Rect2]([Rect2(936, 576, 48, 144)])
-look = 0
-trap_id = &"l048_s02_n3"
-
-[node name="U" type="Node2D" parent="."]
-script = ExtResource("4")
-kind = 0
-pieces = Array[Rect2]([Rect2(960, 432, 48, 12)])
-look = 1
-trap_id = &"l048_s02_u"
-
-[node name="F2" type="Node2D" parent="."]
-script = ExtResource("4")
-kind = 0
-pieces = Array[Rect2]([Rect2(1032, 576, 48, 144)])
-look = 0
-trap_id = &"l048_s02_f2"
-
-[node name="T2" type="Node2D" parent="."]
-script = ExtResource("4")
-kind = 1
-pieces = Array[Rect2]([Rect2(1152, 561, 48, 15)])
-look = 2
-trap_id = &"l048_s02_t2"
+solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 672), Rect2(1248, 48, 48, 672), Rect2(48, 672, 1200, 48)])
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(1224, 576)
-script = ExtResource("5")
+position = Vector2(1200, 312)
+script = ExtResource("3")
+
+[node name="Halves" type="Node2D" parent="."]
+script = ExtResource("4")
+surface = 360
+upper = Array[Rect2]([Rect2(48, 312, 348, 48), Rect2(444, 312, 36, 48), Rect2(648, 312, 240, 48), Rect2(972, 312, 276, 48)])
+lower = Array[Rect2]([Rect2(48, 312, 300, 48), Rect2(396, 312, 84, 48), Rect2(648, 312, 240, 48), Rect2(972, 312, 276, 48)])
+upper_teeth = Array[Rect2]([Rect2(276, 312, 72, 15), Rect2(756, 312, 48, 15), Rect2(1116, 312, 48, 15)])
+lower_teeth = Array[Rect2]([Rect2(192, 312, 48, 15), Rect2(780, 312, 48, 15)])
+line_x = 1056
+door = NodePath("../Exit")
+trap_id = &"l048_s02_halves"

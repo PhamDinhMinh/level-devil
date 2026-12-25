@@ -6,158 +6,60 @@
    "id": "l048_s01",
    "solution": [
     "dir r",
-    "to 290",
-    "jump 2",
+    "to 324",
+    "jump 22",
     "grounded",
-    "to 658",
-    "jump 2",
+    "to 584",
+    "jump 22",
     "grounded",
-    "to 1018",
-    "jump 2",
+    "to 1130",
+    "wait 70",
+    "to 1500",
+    "wait 60",
     "grounded",
-    "to 1196",
+    "dir r",
+    "to 935",
     "dir 0",
-    "clear"
+    "wait 40",
+    "dir r",
+    "to 1014",
+    "jump 22",
+    "clear 400"
    ],
-   "naive_dies": false,
+   "naive_dies": true,
    "wrong": [
     {
-     "label": "run and hop the 48 of pit 1 where it is drawn",
+     "label": "hold right",
      "route": [
       "dir r",
-      "to 290",
-      "jump 2",
-      "grounded",
-      "to 700",
-      "jump 2",
-      "grounded",
-      "wait 60"
+      "clear 300"
      ],
-     "fires": [
-      "F1"
-     ]
-    },
-    {
-     "label": "stop in fright when F1 goes and jump from a stand",
-     "route": [
-      "dir r",
-      "to 290",
-      "jump 2",
-      "grounded",
-      "to 644",
-      "dir 0",
-      "wait 8",
-      "jump 2",
-      "dir r",
-      "wait 60"
-     ],
-     "fires": [
-      "F1"
-     ]
-    },
-    {
-     "label": "hop the 48 of pit 2 from where it is drawn",
-     "route": [
-      "dir r",
-      "to 290",
-      "jump 2",
-      "grounded",
-      "to 658",
-      "jump 2",
-      "grounded",
-      "to 1060",
-      "jump 2",
-      "grounded",
-      "wait 60"
-     ],
-     "fires": [
-      "F2"
-     ]
-    },
-    {
-     "label": "run along the second slab without looking",
-     "route": [
-      "dir r",
-      "to 290",
-      "jump 2",
-      "grounded",
-      "to 658",
-      "jump 2",
-      "grounded",
-      "to 772",
-      "dir 0",
-      "wait 3",
-      "jump 2",
-      "wait 20",
-      "grounded",
-      "jump 2",
-      "dir r",
-      "wait 12",
-      "dir 0",
-      "grounded",
-      "to 844",
-      "jump 2",
-      "grounded",
-      "dir r",
-      "wait 90"
-     ],
-     "fires": [
-      "U2"
-     ]
-    },
-    {
-     "label": "jump from the step on top of the wall",
-     "route": [
-      "dir r",
-      "to 320",
-      "jump 2",
-      "grounded",
-      "dir 0",
-      "wait 6",
-      "jump 2",
-      "dir r",
-      "grounded",
-      "wait 16",
-      "dir 0",
-      "wait 30"
-     ],
-     "fires": [
-      "W1"
-     ],
-     "ends": "falls"
+     "fires": []
     }
    ],
    "map": [
     {
      "id": "O1",
-     "reference": "R48-1-1, -2: a FAR piece is there while his middle is more than 48 pt away and gone, in one frame, within it; the wall W1 goes as he walks at it",
+     "reference": "the first clear is a lie: the next stage falls apart under him and he comes out of the ceiling of this one",
      "nodes": [
-      "W1"
+      "Clear",
+      "@exit"
      ],
      "status": "OWN"
     },
     {
      "id": "O2",
-     "reference": "R48-1-3: a floor lie on his side of the first pit: it goes 48 before the real edge, harmless, and the pit is 96 where it looked 48",
+     "reference": "a tile of the floor goes in front of him",
      "nodes": [
-      "F1"
+      "Tile"
      ],
      "status": "OWN"
     },
     {
      "id": "O3",
-     "reference": "R48-1-4: the same lie across the second pit: it goes the moment he leaves the edge, under his hop",
+     "reference": "before the real door the screen goes dark by itself, and teeth come up in the dark",
      "nodes": [
-      "F2"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O4",
-     "reference": "R48-1-5: the second way over each pit is a slab, two rungs up; the second slab's far half is a FAR piece: it goes 48 before his feet, over the pit; whoever runs on drops into the pit, whoever jumps from its edge comes down on the far floor",
-     "nodes": [
-      "U2",
-      "@terrain"
+      "DarkTeeth"
      ],
      "status": "OWN"
     }
@@ -167,190 +69,72 @@
    "id": "l048_s02",
    "solution": [
     "dir r",
-    "to 200",
+    "to 176",
     "jump 2",
     "grounded",
-    "to 356",
+    "to 338",
     "jump 2",
     "grounded",
-    "to 490",
+    "to 470",
     "jump 2",
     "grounded",
-    "to 710",
+    "to 738",
     "jump 2",
     "grounded",
-    "to 840",
+    "to 872",
     "jump 2",
     "grounded",
-    "to 972",
-    "jump 2",
-    "grounded",
-    "to 1112",
-    "jump 2",
-    "grounded",
-    "to 1222",
-    "dir 0",
+    "to 1190",
     "clear"
    ],
    "naive_dies": true,
    "wrong": [
     {
-     "label": "hold Right",
+     "label": "hold right: teeth that stand only in the water",
      "route": [
       "dir r",
-      "wait 150"
-     ],
-     "fires": [
-      "T1"
-     ]
-    },
-    {
-     "label": "run at the gap and jump before the stone has shown",
-     "route": [
-      "dir r",
-      "to 200",
-      "jump 2",
-      "grounded",
-      "to 320",
-      "jump 2",
-      "grounded",
-      "wait 60"
+      "clear 300"
      ],
      "fires": []
     },
     {
-     "label": "from the last stone a hop onto the landing",
+     "label": "hop the teeth of the bank: into the hole of the water",
      "route": [
       "dir r",
-      "to 200",
+      "to 176",
       "jump 2",
       "grounded",
-      "to 356",
+      "to 262",
       "jump 2",
-      "grounded",
-      "to 490",
-      "jump 2",
-      "grounded",
-      "to 710",
-      "jump 2",
-      "grounded",
-      "to 832",
-      "jump 2",
-      "grounded",
-      "to 950",
-      "jump 2",
-      "grounded",
-      "wait 60"
+      "clear 120"
      ],
-     "fires": [
-      "F2"
-     ]
+     "fires": []
     },
     {
-     "label": "the long jump, and keep holding Right",
+     "label": "come to the line as the real one",
      "route": [
       "dir r",
-      "to 200",
+      "to 176",
       "jump 2",
       "grounded",
-      "to 356",
-      "jump 2",
-      "grounded",
-      "to 490",
-      "jump 2",
-      "grounded",
-      "to 710",
-      "jump 2",
-      "grounded",
-      "to 840",
-      "jump 2",
-      "grounded",
-      "to 972",
+      "to 338",
       "jump 2",
       "grounded",
       "dir r",
-      "wait 60"
+      "clear 400"
      ],
      "fires": [
-      "T2"
-     ]
-    },
-    {
-     "label": "run along the slab",
-     "route": [
-      "dir r",
-      "to 200",
-      "jump 2",
-      "grounded",
-      "to 356",
-      "jump 2",
-      "grounded",
-      "to 490",
-      "jump 2",
-      "grounded",
-      "to 580",
-      "dir 0",
-      "wait 3",
-      "jump 2",
-      "wait 20",
-      "grounded",
-      "jump 2",
-      "dir r",
-      "wait 12",
-      "dir 0",
-      "grounded",
-      "to 652",
-      "jump 2",
-      "grounded",
-      "dir r",
-      "wait 120"
-     ],
-     "fires": [
-      "U"
+      "Halves"
      ]
     }
    ],
    "map": [
     {
      "id": "O1",
-     "reference": "R48-2-1, -2: a NEAR piece is there only while his middle is within 96 pt; the first teeth show themselves two steps from the spawn, 96 ahead",
+     "reference": "the one in the water is real, the one on the bank is his picture; a gap in both halves changes the two over instead of killing; before the door they change over by themselves, so he has to come there as the wrong one",
      "nodes": [
-      "T1"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O2",
-     "reference": "R48-2-3: the stone over the impossible gap shows itself 24 pt before the edge; the gaps are 72 and 72",
-     "nodes": [
-      "N1"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O3",
-     "reference": "R48-2-4: two more stones, each seen from the one before; the natural landing after the last is a FAR piece that goes at take-off",
-     "nodes": [
-      "N2",
-      "N3",
-      "F2"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O4",
-     "reference": "R48-2-5: teeth at his landing on the far floor, seen as he lands",
-     "nodes": [
-      "T2"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O5",
-     "reference": "R48-2-6: the slab, two rungs up, is the second way; its FAR part leaves a 48 hole over the gap",
-     "nodes": [
-      "U",
-      "@terrain"
+      "Halves",
+      "@exit"
      ],
      "status": "OWN"
     }

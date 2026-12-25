@@ -74,116 +74,57 @@ def f(*lines):
     return [x for s in lines for x in s.split("|") if x]
 
 
-# ---- 048·1 Keep Your Distance (introduce, D5) -----------------------------------------------------------------------------------------------------
-# FAR pieces: a wall he walks into (it goes), a floor lie on his own side of a pit (it goes 48 before the edge, harmless), the same lie across the next
-# pit (it goes when he has left the floor). Over each pit a slab, reached by two one-way rungs: the second way; the second slab has a FAR part of its own.
-S1_START = f("dir r|to 290|jump 2|grounded")                         # onto the step S1; the wall W1 goes as he walks off it
-S1_PIT1 = f("to 658|jump 2|grounded")                                 # the long jump from the real edge (F1 is gone since x 624)
-S1_PIT2 = f("to 1018|jump 2|grounded")                                # the long jump from the edge (F2 goes as he takes off)
-S1_DOOR = f("to 1196|dir 0|clear")
-S1_SOLUTION = S1_START + S1_PIT1 + S1_PIT2 + S1_DOOR
-S1_ON_S1 = f("dir r|to 320|jump 2|grounded|dir 0|wait 6")             # up onto the step S1 (bump and hop), and stand
-S1_RUNGS1 = f("to 484|dir 0|wait 3|jump 2|wait 20|grounded|jump 2|dir r|wait 12|dir 0|grounded|to 556|jump 2|grounded")   # straight up onto rung 1, up and over onto rung 2, onto the slab U1
-S1_RUNGS2 = f("to 772|dir 0|wait 3|jump 2|wait 20|grounded|jump 2|dir r|wait 12|dir 0|grounded|to 844|jump 2|grounded")   # the same onto the slab U2
+# ---- 048·1 Stage Clear! (the lie is about the game itself; the trial stage the owner approved on 2026-12-25) ---------------------------------------
+SHELL = [r(0, 0, 1296, 48), r(0, 48, 48, 672), r(1248, 48, 48, 672)]
+
+
+def stones_room(dx=0.0):
+    """The room of the stage that is not there."""
+    return [r(dx, 0, 1296, 48), r(dx, 48, 48, 672), r(dx + 1248, 48, 48, 672), r(dx + 48, 528, 552, 192), r(dx + 432, 432, 48, 96),
+            r(dx + 600, 576.0, 192, 144), r(dx + 792, 528, 456, 192), r(dx + 1056, 432, 192, 96)]
+
 
 STAGE1 = {
-    "spawn": v(96, 576), "kill_y": KILL_Y, "props": props(576),
-    "solids": WALLS + [r(48, 576, 624, 144), r(336, 528, 48, 48), r(636, 432, 132, 12), r(768, 576, 264, 144), r(924, 432, 84, 12), r(1128, 576, 120, 144)],
+    "spawn": v(120, 528), "kill_y": KILL_Y, "props": props(528, room_width=2592.0),
+    "solids": SHELL + [r(48, 528, 288, 192), r(336, 624, 96, 96), r(432, 528, 168, 192), r(696, 528, 552, 192)],
     "nodes": [
-        ("oneway", "Rung1", {"rect": r(480, 528, 48, 12)}),
-        ("oneway", "Rung2", {"rect": r(540, 480, 48, 12)}),
-        ("oneway", "Rung3", {"rect": r(768, 528, 48, 12)}),
-        ("oneway", "Rung4", {"rect": r(828, 480, 48, 12)}),
-        mirage("W1", FAR, [r(432, 480, 48, 96)]),
-        mirage("F1", FAR, [r(672, 576, 48, 144)]),
-        mirage("U2", FAR, [r(1008, 432, 120, 12)], look=SLAB),
-        mirage("F2", FAR, [r(1080, 576, 48, 144)]),
-        ("exit", "Exit", {"position": v(1200, 576)}),
+        ("exit", "Exit", {"position": v(1176, 528)}),
+        spikes_up("PitTeeth", 336, 624, 4),
+        trap("Tile", "collapsing_floor", {"segment_rect": r(600, 528, 96, 192), "trigger_rect": r(570, 432, 24, 96), "shake_time": 0.0}),
+        trap("Clear", "false_clear", {"door": Path("../Exit"), "next_solids": stones_room(1296.0), "next_spawn": v(1416, 528), "next_door": v(2484, 432), "next_teeth": r(1896, 576.0, 192, 15),
+                                      "breaks_at": 1590.0, "lands_at": v(800, 100), "dark_x": 930.0}),
+        trap("DarkTeeth", "hidden_spikes", {"spikes_pos": v(1056, 516.0), "count": 2, "up_time": -1.0, "visual_hazard": True, "fire_with": Path("../Clear"),
+                                            "fire_signal": Sn("went_dark"), "chain_delay": 0.3}),
     ],
-    "def": d(difficulty=5, solution=S1_SOLUTION, naive_dies=False, par=10.0, deaths=(8, 15), goal="What goes when you come near was never a floor.",
-             tags=["reading", "first_contact", "precision_jump", "bait"]),
-    "name": "Keep Your Distance",
-    "map": [
-        ("O1", "R48-1-1, -2: a FAR piece is there while his middle is more than 48 pt away and gone, in one frame, within it; the wall W1 goes as he walks at it", ["W1"], "OWN"),
-        ("O2", "R48-1-3: a floor lie on his side of the first pit: it goes 48 before the real edge, harmless, and the pit is 96 where it looked 48", ["F1"], "OWN"),
-        ("O3", "R48-1-4: the same lie across the second pit: it goes the moment he leaves the edge, under his hop", ["F2"], "OWN"),
-        ("O4", "R48-1-5: the second way over each pit is a slab, two rungs up; the second slab's far half is a FAR piece: it goes 48 before his feet, over the pit; "
-               "whoever runs on drops into the pit, whoever jumps from its edge comes down on the far floor", ["U2", "@terrain"], "OWN"),
-    ],
-    "wrong": [
-        ("run and hop the 48 of pit 1 where it is drawn", S1_START + f("to 700|jump 2|grounded|wait 60"), ["F1"]),
-        ("stop in fright when F1 goes and jump from a stand", S1_START + f("to 644|dir 0|wait 8|jump 2|dir r|wait 60"), ["F1"]),
-        ("hop the 48 of pit 2 from where it is drawn", S1_START + S1_PIT1 + f("to 1060|jump 2|grounded|wait 60"), ["F2"]),
-        ("run along the second slab without looking", S1_START + S1_PIT1 + S1_RUNGS2 + f("dir r|wait 90"), ["U2"]),
-        ("jump from the step on top of the wall", S1_ON_S1 + f("jump 2|dir r|grounded|wait 16|dir 0|wait 30"), ["W1"], "falls"),
-    ],
-    "views": {"frames": [130, 230]},
-    "why": "Three pictures of the same kind, two of them harmless or on his own side, so he learns 'I will see it go in time'; the third goes exactly when he has "
-           "left the floor. The honest answer, always the long jump, looks like over-caution.",
-    "decisions": [
-        "FAR radius 48 and hysteresis 12 for every FAR piece of the level; vanish and return in one frame (owner question 2: no fade)",
-        "D5, not D6: the estimator sees one trap kind and three jumps; the design called it the gentlest stage of the level, and D5's 6-frame floor holds",
-        "The slabs hang at y 432 and are reached by two one-way rungs (design: solid steps and slabs at 480): a solid step blocks the floor and a slab at 480 is exactly "
-        "where a jumping Nib's head goes; rungs block nothing and the pit jumps pass under the slabs",
-        "The second slab's FAR part covers 24 pt of the floor's end and the whole pit (120 pt): a walker who falls through from 432 drifts 81 pt and still comes down in the "
-        "pit; the way on from the slab is a jump down from its real edge onto the far floor (a 12-frame band), not a hop over the hole",
-        "Pit 1 lies at 672–768 and pit 2 at 1032–1128 (design: 624–720 and 960–1056): room for the rungs beside each pit",
-        "The room keeps the wall columns 0–48 and 1248–1296 of every World 03 room; the design's x 0 floor starts at 48",
-        "naive_dies false: whoever holds Right stops against the first step, nothing kills him there (the wrong routes above are the lessons)",
-    ],
+    "def": d(tags=["reading", "fake_exit"], mechanic="false_clear", par=20.0, deaths=(6, 12), solution=f("dir r|to 324|jump 22|grounded|to 584|jump 22|grounded|to 1130|wait 70|to 1500|wait 60|grounded|dir r|to 935|dir 0|wait 40|dir r|to 1014|jump 22|clear 400"), goal="Well done."),
+    "name": "Stage Clear!",
+    "map": [("O1", "the first clear is a lie: the next stage falls apart under him and he comes out of the ceiling of this one", ["Clear", "@exit"], "OWN"),
+            ("O2", "a tile of the floor goes in front of him", ["Tile"], "OWN"),
+            ("O3", "before the real door the screen goes dark by itself, and teeth come up in the dark", ["DarkTeeth"], "OWN")],
+    "wrong": [("hold right", f("dir r|clear 300"), [])],
 }
 
 
-# ---- 048·2 Look Closer (repeat, D6) ---------------------------------------------------------------------------------------------------------------
-# NEAR pieces: teeth that show themselves 96 ahead, stones over an impossible-looking gap that are seen from the edge; one FAR piece at the natural
-# landing spot after three NEAR stones, and NEAR teeth at the landing on the far floor.
-S2_T1 = f("dir r|to 200|jump 2|grounded")                             # over T1 (it shows 96 ahead)
-S2_GAP1 = f("to 356|jump 2|grounded|to 490|jump 2|grounded")           # N1 shows 24 before the edge; two jumps of 72
-S2_GAP2 = f("to 710|jump 2|grounded|to 840|jump 2|grounded|to 972|jump 2|grounded")    # N2, N3, then the long jump over F2's lie
-S2_END = f("to 1112|jump 2|grounded|to 1222|dir 0|clear")             # T2 shows at the landing: hop it
-S2_SOLUTION = S2_T1 + S2_GAP1 + S2_GAP2 + S2_END
-S2_SLAB = f("to 580|dir 0|wait 3|jump 2|wait 20|grounded|jump 2|dir r|wait 12|dir 0|grounded|to 652|jump 2|grounded")   # straight up onto rung 1, up and over onto rung 2, onto the slab U
+# ---- 048·2 The One Below (he is the one in the water) ---------------------------------------------------------------------------------------------
+HALVES_UP = [r(48, 312, 348, 48), r(444, 312, 36, 48), r(648, 312, 240, 48), r(972, 312, 276, 48)]
+HALVES_DOWN = [r(48, 312, 300, 48), r(396, 312, 84, 48), r(648, 312, 240, 48), r(972, 312, 276, 48)]
 
 STAGE2 = {
-    "spawn": v(96, 576), "kill_y": KILL_Y, "props": props(576),
-    "solids": WALLS + [r(48, 576, 336, 144), r(576, 576, 192, 144), r(732, 432, 228, 12), r(1008, 432, 96, 12), r(1080, 576, 168, 144)],
+    "spawn": v(96, 312), "kill_y": KILL_Y, "props": props(312),
+    "solids": SHELL + [r(48, 672, 1200, 48)],
     "nodes": [
-        ("oneway", "Rung1", {"rect": r(576, 528, 48, 12)}),
-        ("oneway", "Rung2", {"rect": r(636, 480, 48, 12)}),
-        mirage("T1", NEAR, [teeth_rect(240, 576, 2)], look=TEETH),
-        mirage("N1", NEAR, [r(456, 576, 48, 144)]),
-        mirage("N2", NEAR, [r(816, 576, 48, 144)]),
-        mirage("N3", NEAR, [r(936, 576, 48, 144)]),
-        mirage("U", FAR, [r(960, 432, 48, 12)], look=SLAB),
-        mirage("F2", FAR, [r(1032, 576, 48, 144)]),
-        mirage("T2", NEAR, [teeth_rect(1152, 576, 2)], look=TEETH),
-        ("exit", "Exit", {"position": v(1224, 576)}),
+        ("exit", "Exit", {"position": v(1200, 312)}),
+        trap("Halves", "two_halves", {"surface": 360.0, "upper": HALVES_UP, "lower": HALVES_DOWN, "upper_teeth": [r(276, 312, 72, 15), r(756, 312, 48, 15), r(1116, 312, 48, 15)],
+                                      "lower_teeth": [r(192, 312, 48, 15), r(780, 312, 48, 15)], "line_x": 1056.0, "door": Path("../Exit")}),
     ],
-    "def": d(solution=S2_SOLUTION, par=14.0, deaths=(8, 18), goal="What is there only when you are close is honest to a walker.",
-             tags=["reading", "repeat", "stop_and_look", "bait"]),
-    "name": "Look Closer",
-    "map": [
-        ("O1", "R48-2-1, -2: a NEAR piece is there only while his middle is within 96 pt; the first teeth show themselves two steps from the spawn, 96 ahead", ["T1"], "OWN"),
-        ("O2", "R48-2-3: the stone over the impossible gap shows itself 24 pt before the edge; the gaps are 72 and 72", ["N1"], "OWN"),
-        ("O3", "R48-2-4: two more stones, each seen from the one before; the natural landing after the last is a FAR piece that goes at take-off", ["N2", "N3", "F2"], "OWN"),
-        ("O4", "R48-2-5: teeth at his landing on the far floor, seen as he lands", ["T2"], "OWN"),
-        ("O5", "R48-2-6: the slab, two rungs up, is the second way; its FAR part leaves a 48 hole over the gap", ["U", "@terrain"], "OWN"),
-    ],
-    "wrong": [
-        ("hold Right", f("dir r|wait 150"), ["T1"]),
-        ("run at the gap and jump before the stone has shown", S2_T1 + f("to 320|jump 2|grounded|wait 60"), []),
-        ("from the last stone a hop onto the landing", S2_T1 + S2_GAP1 + f("to 710|jump 2|grounded|to 832|jump 2|grounded|to 950|jump 2|grounded|wait 60"), ["F2"]),
-        ("the long jump, and keep holding Right", S2_T1 + S2_GAP1 + S2_GAP2 + f("dir r|wait 60"), ["T2"]),
-        ("run along the slab", S2_T1 + S2_GAP1 + S2_SLAB + f("dir r|wait 120"), ["U"]),
-    ],
-    "views": {"frames": [130, 230]},
-    "why": "Everything NEAR is honest to a walker and lethal to a runner; the one FAR piece sits at the landing spot that three NEAR stones have taught him to trust, "
-           "and the stage repeats 'jump long' at the one place where the stones made him hop short three times in a row.",
-    "decisions": [
-        "NEAR radius 96 and hysteresis 12 for every NEAR piece of the level",
-        "With the right wall at 1248 the landing teeth stand at 1152–1200 and the door at 1224 (the design: 1176 and 1260, in a room without walls): about 65 pt from the landing, 16 frames",
-        "The slab hangs at y 432 and is reached by two one-way rungs at the floor's start (design: at 480 from a solid step at the floor's end, which blocked the floor and the jumps): its FAR part is over 960–1008, so a walker who falls through comes down in the gap, not on the last stone",
-    ],
+    "def": d(tags=["reading", "inversion"], mechanic="two_halves", par=15.0, deaths=(6, 12), goal="The door is down there. So are you.",
+             solution=f("dir r|to 176|jump 2|grounded|to 338|jump 2|grounded|to 470|jump 2|grounded|to 738|jump 2|grounded|to 872|jump 2|grounded|to 1190|clear")),
+    "name": "The One Below",
+    "map": [("O1", "the one in the water is real, the one on the bank is his picture; a gap in both halves changes the two over instead of killing; before the door they change over by "
+                   "themselves, so he has to come there as the wrong one", ["Halves", "@exit"], "OWN")],
+    "wrong": [("hold right: teeth that stand only in the water", f("dir r|clear 300"), []),
+              ("hop the teeth of the bank: into the hole of the water", f("dir r|to 176|jump 2|grounded|to 262|jump 2|clear 120"), []),
+              ("come to the line as the real one", f("dir r|to 176|jump 2|grounded|to 338|jump 2|grounded|dir r|clear 400"), ["Halves"])],
 }
 
 
