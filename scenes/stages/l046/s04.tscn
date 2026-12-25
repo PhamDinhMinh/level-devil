@@ -1,94 +1,35 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
 [ext_resource type="Script" path="res://interactables/exit_door.gd" id="3"]
-[ext_resource type="Script" path="res://interactables/spikes.gd" id="4"]
-[ext_resource type="Script" path="res://traps/saw_blade.gd" id="5"]
-[ext_resource type="Script" path="res://traps/sand_bed.gd" id="6"]
+[ext_resource type="Script" path="res://traps/worm_swallow.gd" id="4"]
 
 [node name="Stage04" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l046_s04"
-spawn_point = Vector2(120, 432)
+spawn_point = Vector2(96, 528)
 kill_y = 760
 view_rect = Rect2(8, 0, 1280, 720)
 baseline_physics = true
 art_style = &"sunset_mint"
-main_floor_y = 672
+main_floor_y = 528
+room_width = 2592
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 672), Rect2(1248, 48, 48, 672), Rect2(48, 48, 144, 252), Rect2(48, 432, 144, 288), Rect2(192, 48, 912, 324), Rect2(1104, 432, 144, 24), Rect2(384, 432, 48, 24), Rect2(720, 432, 48, 24), Rect2(192, 672, 384, 48), Rect2(816, 672, 432, 48)])
+solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 672), Rect2(1248, 48, 48, 672), Rect2(48, 528, 144, 192)])
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(1200, 672)
+position = Vector2(1416, 576)
 script = ExtResource("3")
 
-[node name="CeilingTeeth" type="Node2D" parent="."]
-position = Vector2(192, 372)
+[node name="Worm" type="Node2D" parent="."]
 script = ExtResource("4")
-count = 38
-direction = 1
-visual_hazard = true
-
-[node name="TeethL" type="Node2D" parent="."]
-position = Vector2(192, 657)
-script = ExtResource("4")
-count = 12
-tall = true
-visual_hazard = true
-
-[node name="TeethR" type="Node2D" parent="."]
-position = Vector2(912, 657)
-script = ExtResource("4")
-count = 2
-tall = true
-visual_hazard = true
-
-[node name="Broom1" type="Node2D" parent="."]
-script = ExtResource("5")
-center = Vector2(1056, 408)
-radius = 12
-patrol_a = Vector2(264, 408)
-patrol_b = Vector2(1056, 408)
-patrol_dir = -1
-patrol_speed = 200
-start_on_control = true
-trap_id = &"l046_s04_broom1"
-
-[node name="Broom2" type="Node2D" parent="."]
-script = ExtResource("5")
-center = Vector2(1080, 408)
-radius = 12
-patrol_a = Vector2(288, 408)
-patrol_b = Vector2(1080, 408)
-patrol_dir = -1
-patrol_speed = 200
-start_on_control = true
-trap_id = &"l046_s04_broom2"
-
-[node name="Broom3" type="Node2D" parent="."]
-script = ExtResource("5")
-center = Vector2(1104, 408)
-radius = 12
-patrol_a = Vector2(312, 408)
-patrol_b = Vector2(1104, 408)
-patrol_dir = -1
-patrol_speed = 200
-start_on_control = true
-trap_id = &"l046_s04_broom3"
-
-[node name="Layer" type="Node2D" parent="."]
-script = ExtResource("6")
-rect = Rect2(192, 432, 912, 24)
-through = true
-grain_seed = 41
-trap_id = &"l046_s04_layer"
-
-[node name="LowerR" type="Node2D" parent="."]
-script = ExtResource("6")
-rect = Rect2(576, 672, 240, 48)
-flow = 120
-grain_seed = 43
-trap_id = &"l046_s04_lowerr"
+sand = Rect2(192, 528, 1056, 192)
+perches = Array[Rect2]([Rect2(624, 480, 96, 48), Rect2(720, 432, 96, 96)])
+gapes = [570, 870]
+bait_x = 480
+door = NodePath("../Exit")
+meals = Array[Rect2]([Rect2(1680, 240, 48, 48), Rect2(1968, 240, 48, 48), Rect2(2016, 528, 48, 48), Rect2(1728, 528, 48, 48)])
+trap_id = &"l046_s04_worm"

@@ -1,6 +1,6 @@
 class_name SandWorm
 extends TrapBase
-## Prototype (docs/BATCH_17_20_REWORK_PROPOSAL.md §3, 046·1 "Bait"): something lives in the sand. The door he sees stands on its tongue. It is deaf to
+## Level 046·1 "Bait" (docs/BATCH_17_20_REWORK_PROPOSAL.md §3; approved by hand play 2026-12-25): something lives in the sand. The door he sees stands on its tongue. It is deaf to
 ## footsteps and hears every landing: it turns, swims there (the sand humps up over it) and bites. A landing on the boulder makes it bite the boulder: the
 ## real door flies out of its mouth. When he comes to that door the worm carries it off, back past him, and from then on it goes for the place he is going to be.
 ##   sand       the bed, solid to walk on; the worm lives in it and never leaves it
@@ -10,11 +10,6 @@ extends TrapBase
 
 enum Phase { BAIT, SWALLOW, TURN, SWIM, BITE, WAIT, HOME, BANG, STUN, CARRY, AIM, REST }
 
-const SAND := Color("#D9A441")
-const SAND_DARK := Color("#B98530")
-const FLESH := Color("#C2506E")
-const FLESH_DARK := Color("#8E3350")
-const TOOTH := Color("#FFF1C4")
 const HALF := 46.0            ## half width of the open mouth (what bites)
 const TALL := 96.0
 
@@ -55,21 +50,8 @@ func _build() -> void:
 	process_physics_priority = 60
 	z_index = 1
 	for r: Rect2 in [sand, stone]:
-		var b := StaticBody2D.new()
-		b.collision_layer = 1 << 0
-		b.collision_mask = 0
-		var cs := CollisionShape2D.new()
-		var s := RectangleShape2D.new()
-		s.size = r.size
-		cs.shape = s
-		cs.position = r.get_center()
-		b.add_child(cs)
-		add_child(b)
-	_bait = Sprite2D.new()
-	_bait.texture = ExitDoor.TEX
-	_bait.centered = false
-	_bait.scale = Vector2(3, 3)
-	add_child(_bait)
+		WormArt.solid(self, r)
+	_bait = WormArt.door_sprite(self)
 	_front = Node2D.new()          # jaws in front of Nib and of the door
 	_front.z_index = 3
 	_front.draw.connect(_draw_front)
@@ -330,56 +312,21 @@ func _draw() -> void:
 	paint(self)
 
 
-func paint(ci: CanvasItem) -> void:
-	var r := sand
-	r.size.y += 60.0
-	ci.draw_rect(r, SAND)
-	var n := int(r.size.x / 48.0)
-	for cy in 4:
-		for cx in n:
-			var h := SunsetMint.hash2(cx * 7 + 3, cy * 13 + 5)
-			ci.draw_rect(Rect2(r.position.x + cx * 48.0 + 4.0 + h % 40, r.position.y + cy * 48.0 + 6.0 + (h / 40) % 38, 3, 3), SAND_DARK)
-	var s := Rect2(stone.position - Vector2(0, jolt), stone.size + Vector2(0, jolt))
-	SunsetMint.draw_block(ci, s)
+func paint(ci) -> void:
+	WormArt.sand(ci, sand)
+	SunsetMint.draw_block(ci, Rect2(stone.position - Vector2(0, jolt), stone.size + Vector2(0, jolt)))
 
 
 func _draw_front() -> void:
-	var g := _front
-	var y0 := sand.position.y
+	paint_front(_front)
+
+
+func paint_front(ci) -> void:
 	if hump > 0.02 and up <= 0.0:
-		var ry := y0
-		if phase == Phase.CARRY:
-			var d := _door()
-			ry = d.position.y + 14.0 * hump if d else y0
-		for s: Array in [[90.0, 4.0], [66.0, 9.0], [42.0, 13.0], [18.0, 16.0]]:
-			var h := roundf(float(s[1]) * hump)
-			g.draw_rect(Rect2(wx - float(s[0]) / 2.0, ry - h, s[0], h), SAND)
-			g.draw_rect(Rect2(wx - float(s[0]) / 2.0, ry - h, s[0], 3.0), SAND_DARK)
-	if up <= 0.0:
-		return
-	var tall := TALL * up
-	var rows := int(ceil(tall / 12.0))
-	for i in rows:                       # from the sand up; each jaw a leaning horn of 12 pt rows
-		var y := y0 - (i + 1) * 12.0
-		var h := 12.0
-		var k := (i + (8 - rows)) / 8.0        # 0 at its root, 1 at the tip when it is all out
-		var inner := roundf((8.0 + 34.0 * sin(minf(k * 1.5, 1.0) * PI * 0.5)) * gap / 3.0) * 3.0
-		var thick := roundf(lerpf(36.0, 12.0, k) / 3.0) * 3.0
-		for side: float in [-1.0, 1.0]:
-			var x := wx + side * inner if side > 0.0 else wx - inner - thick
-			g.draw_rect(Rect2(x, y, thick, h), FLESH)
-			var outer := x + thick - 6.0 if side > 0.0 else x
-			g.draw_rect(Rect2(outer, y, 6.0, h), FLESH_DARK)
-			if i % 2 == 0 and not (phase == Phase.STUN and i % 4 == 0):
-				var tx := x - 9.0 if side > 0.0 else x + thick
-				g.draw_rect(Rect2(tx + (3.0 if side > 0.0 else 0.0), y, 6.0, 9.0), TOOTH)
-				g.draw_rect(Rect2(tx + (0.0 if side > 0.0 else 6.0), y + 3.0, 3.0, 3.0), TOOTH)
-			if i == rows - 3 and rows >= 5:            # an eye on each jaw
-				g.draw_rect(Rect2(x + thick / 2.0 - 6.0, y, 12.0, 12.0), TOOTH)
-				if phase == Phase.STUN:
-					g.draw_rect(Rect2(x + thick / 2.0 - 6.0, y + 6.0, 12.0, 3.0), SunsetMint.INK)
-				else:
-					g.draw_rect(Rect2(x + thick / 2.0 - 3.0, y + 3.0, 6.0, 6.0), SunsetMint.INK)
+		var d := _door()
+		WormArt.hump(ci, wx, d.position.y + 14.0 * hump if d and phase == Phase.CARRY else sand.position.y, hump)
+	if up > 0.0:
+		WormArt.mouth(ci, wx, sand.position.y, up, gap, phase == Phase.STUN)
 
 
 func solid_rects() -> Array[Rect2]:
