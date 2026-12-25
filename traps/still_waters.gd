@@ -42,7 +42,7 @@ func _build() -> void:
 	process_physics_priority = 60
 	_water = Node2D.new()
 	_water.z_index = -1
-	_water.draw.connect(_paint)
+	_water.draw.connect(func() -> void: paint_card(_water))
 	add_child(_water)
 	var seen := RectTerrain.new()
 	for i in stones.size():
@@ -137,14 +137,14 @@ func _leap() -> void:
 		_cue("land")
 
 
-func _paint() -> void:
-	_water.draw_rect(pool, WATER)
+func paint_card(ci: Object) -> void:
+	ci.draw_rect(pool, WATER)
 	for i in stones.size():
 		if holds[i]:
 			var r := stones[i]
 			var m := Rect2(r.position.x, 2.0 * pool.position.y - r.end.y, r.size.x, r.size.y).intersection(pool)
 			if m.has_area():
-				_water.draw_rect(m, PICTURE)
+				ci.draw_rect(m, WATER.lerp(Color(PICTURE, 1.0), PICTURE.a))
 
 
 func solid_rects() -> Array[Rect2]:

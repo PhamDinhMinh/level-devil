@@ -161,22 +161,28 @@ func cells(i: int) -> Array[Rect2]:
 	return out
 
 
-func _paint(ci: Node2D, body: Color, line: Color) -> void:
+func paint_card(ci: Object) -> void:
+	if _world.visible:
+		_paint(ci, SunsetMint.BODY, SunsetMint.EDGE)
+
+
+func _paint(ci: Object, body: Color, line: Color) -> void:
 	for i in PLACES.size():
 		if not there[i]:
 			continue
 		var mid := at[i] + Vector2(_wide(i), TALL) / 2.0
-		ci.draw_set_transform(mid, turn if i == D else 0.0)
 		for r in cells(i):
-			if r.position.y < FLOOR:
-				ci.draw_rect(Rect2(r.position - mid, Vector2(CELL, minf(CELL, FLOOR - r.position.y) if i != D else CELL)), body)
-		ci.draw_set_transform(Vector2.ZERO, 0.0)
-		if i == H and act <= Act.H:
-			ci.draw_texture_rect(ExitDoor.TEX, Rect2(at[i] + Vector2(45, 72), Vector2(30, 48)), false)
-		if line.a > 0.0 and i != D:
-			for r in cells(i):
-				if r.position.y < FLOOR - 3.0:
+			if i == D and turn != 0.0:
+				var q := PackedVector2Array()
+				for c: Vector2 in [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]:
+					q.append(mid + (c - mid).rotated(turn))
+				ci.draw_colored_polygon(q, body)
+			elif r.position.y < FLOOR:
+				ci.draw_rect(Rect2(r.position, Vector2(CELL, minf(CELL, FLOOR - r.position.y))), body)
+				if line.a > 0.0 and r.position.y < FLOOR - 3.0 and not cells(i).has(Rect2(r.position - Vector2(0, CELL), r.size)):
 					ci.draw_rect(Rect2(r.position, Vector2(CELL, 3)), line)
+		if i == H and act <= Act.H and ci is CanvasItem:
+			ci.draw_texture_rect(ExitDoor.TEX, Rect2(at[i] + Vector2(45, 72), Vector2(30, 48)), false)
 
 
 func _physics_process(delta: float) -> void:

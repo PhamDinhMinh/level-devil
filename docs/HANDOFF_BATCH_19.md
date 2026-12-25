@@ -5,7 +5,7 @@
 - The first version (pieces that are there or not by distance) was not accepted: "no surprise at all, too easy". This is the rework after
   [BATCH_17_20_REWORK_BUILD.md](BATCH_17_20_REWORK_BUILD.md) §2 and §3. Spec `tools/levels/batch19/l048.py`, suites `test_60_batch19_s1` to `s5`.
 - **All five stages stand in the game** and can be cleared by a driver that watches. 048·1 is the trial stage the owner approved; 048·2 to 048·5 are new, **nobody has played them by
-  hand and nobody has looked at them on a screen yet** (no Mac window, no phone). The number of deaths in the spec is an aim, not a measurement.
+  hand and they have not been on the phone**. The number of deaths in the spec is an aim, not a measurement.
 
 | Stage | Trap | What happens | State |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Checked: suites 18, 19 and 27 for Level 048 and suite 60 (s1 to s5), 0 fail; spe
 1. Difficulty: 048·5 is declared D5 (the estimate reads D3 from one trap and no jump), the others D6. The owner's hand decides.
 2. The false next stage of 048·1 still shows the room of 049·2 (`stones_room`). The brief wants a copy of the start of 048·2: `FalseClear` needs the two halves drawn there
    (strips from 312 to 360 and mirrored, water below 360), `breaks_at` about 1554. Its play stays as it is.
-3. Pictures: nothing has been looked at. First on the phone or with `tools/levels/render_cards.py`: the water half and the mirrored Nib of ·2, the picture in the water of ·3, the doors
+3. Pictures: single moments of ·2 to ·5 were painted without a renderer and looked right (no hills, no dark screen, no HUD in them). Still to be seen on the phone: the water half and the mirrored Nib of ·2, the picture in the water of ·3, the doors
    of ·4, the size of the letters and the white THE END on the dark screen of ·5 (is it over the HUD?).
 4. `docs/BATCH_19.md` still has the generated sections of the old version: `python3 tools/levels/batch_report.py 48 --doc docs/BATCH_19.md`.
 5. Traps `mirage`, `mirage_pool` are used by no level any more; their entries in the trap list and suite 27 go with them (the coordinator).

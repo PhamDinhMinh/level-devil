@@ -38,7 +38,7 @@ func _build() -> void:
 	process_physics_priority = 60
 	_water = Node2D.new()
 	_water.z_index = -2
-	_water.draw.connect(_paint_water)
+	_water.draw.connect(func() -> void: paint_card(_water))
 	add_child(_water)
 	for half in 2:
 		var root := Node2D.new()
@@ -204,12 +204,12 @@ func _burst() -> void:
 	_bursts.add_child(b)
 
 
-func _paint_water() -> void:
+func paint_card(ci: Object) -> void:
 	var dir := 1.0 if below else -1.0
-	_water.draw_rect(Rect2(-1200, surface if below else surface - 1200.0, 3696, 1200), WATER)
+	ci.draw_rect(Rect2(-1200, surface if below else surface - 1200.0, 3696, 1200), WATER)
 	for i in 14:                # light on the water
 		var h := SunsetMint.hash2(i, 48)
-		_water.draw_rect(Rect2(60.0 + i * 88.0 + h % 40, surface + dir * (72.0 + (h / 7) % 200), 24 + h % 30, 3), LIGHT)
+		ci.draw_rect(Rect2(60.0 + i * 88.0 + h % 40, surface + dir * (72.0 + (h / 7) % 200), 24 + h % 30, 3), LIGHT)
 
 
 func solid_rects() -> Array[Rect2]:
