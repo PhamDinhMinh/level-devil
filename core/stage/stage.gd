@@ -108,6 +108,7 @@ var respawn_times_ms: Array[float] = []   ## Wall-clock, hit → control returne
 var respawn_frames: Array[int] = []        ## Same span in physics frames (game time = frames / 60).
 var waiting_for_retry := false
 var view_mask: ViewMask
+var view_lock := Rect2()             ## Prototype 048·1 (FalseClear): a long room shows only this part of it, wherever he is. Empty = off.
 var _hills: BackgroundHills
 var deaths := 0      ## Deaths in this stage visit (a Restart does not clear it; rule cues read it).
 var _seq := 0
@@ -202,6 +203,8 @@ func scrolls() -> bool:
 func view_at(y: float, x := 0.0) -> Rect2:
 	if not scrolls():
 		return view_rect
+	if view_lock.has_area():
+		return view_lock
 	var half := view_rect.size.y / 2.0
 	var left := clampf(x - view_rect.size.x / 2.0, view_rect.position.x, view_rect.position.x + width() - ROOM.x)
 	left = maxf(left, _part_x)
@@ -633,6 +636,8 @@ func _follow() -> void:
 		if _hills:
 			var wide := width() - ROOM.x
 			_hills.position = Vector2(d.x * maxf(HILLS_FOLLOW, 1.0 - HILLS_DRIFT / wide if wide > 0.0 else 0.0), d.y * HILLS_FOLLOW)
+			if view_lock.has_area():
+				_hills.position = d
 
 
 func _physics_process(delta: float) -> void:

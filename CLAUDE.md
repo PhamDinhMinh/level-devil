@@ -68,8 +68,9 @@ A report is a `.md` file written directly in the local repository, never an Arti
 - **The reference ends with its own Level 46** ("To Be Continued…"): there is nothing more to record. Owner's rule from Level 44 (2026-12-24): no stage that is only learnt by heart; leave at least two ways.
 - **Closeout** of Batch 04, 05, 06: [BATCH_04_06_CLOSEOUT_REPORT.md](docs/BATCH_04_06_CLOSEOUT_REPORT.md). 04 and 05 can be closed; 06 waits for 030.
 - **Pencil is up to date (2026-12-24):** 030–045 and 050 on boards 74 to 84 of `design/level-devil-030-060.pen` (board 84 still says 046); 046–049 not drawn yet; the 25 cards with the new switch look redrawn in `design/level-devil.pen`.
-- **Owner's hand play of 046–049 (2026-12-25, OPPO): not accepted.** "No surprise at all, too easy, 46 and 47 the most boring" (deaths 4 / 14 / 20 / 20). Rework proposal, waits for the owner's
-  word, nothing built: [BATCH_17_20_REWORK_PROPOSAL.md](docs/BATCH_17_20_REWORK_PROPOSAL.md). From now on one stage per level goes to the owner's hand before the other four are built.
+- **Owner's hand play of 046–049 (2026-12-25, OPPO): not accepted.** "No surprise at all, too easy, 46 and 47 the most boring" (deaths 4 / 14 / 20 / 20). Rework proposal:
+  [BATCH_17_20_REWORK_PROPOSAL.md](docs/BATCH_17_20_REWORK_PROPOSAL.md). One trial stage per level was built, played (32 deaths, 245 s) and **approved by the owner on 2026-12-25**; the rework to five stages each
+  follows [BATCH_17_20_REWORK_BUILD.md](docs/BATCH_17_20_REWORK_BUILD.md) on branch `proto/surprise-046-049` (trial scenes `scenes/stages/l051`, not in the level data; the game still ends at 050).
 - **Hand play of 2026-12-24** went from 033 to 037 and stopped at 038; changed on the owner's word: 035·3, 036·3, 043·1. 035·3 and 036·3 are not on the phone yet: end of [HANDOFF_BATCH_08.md](docs/HANDOFF_BATCH_08.md).
 - **Owed:** the owner's hand play of 031·3–5, 032 and 038–050;
   the owner's decision on 031·5 (upper balls under the pause and restart buttons).

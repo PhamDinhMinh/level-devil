@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/collapsing_floor.gd" id="5"]
+[ext_resource type="Script" path="res://traps/false_clear.gd" id="6"]
+[ext_resource type="Script" path="res://traps/hidden_spikes.gd" id="7"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l051_s03"
+spawn_point = Vector2(120, 528)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 528
+room_width = 2592
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 672), Rect2(1248, 48, 48, 672), Rect2(48, 528, 288, 192), Rect2(336, 624, 96, 96), Rect2(432, 528, 168, 192), Rect2(696, 528, 552, 192)])
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1176, 528)
+script = ExtResource("3")
+
+[node name="PitTeeth" type="Node2D" parent="."]
+position = Vector2(336, 609)
+script = ExtResource("4")
+count = 4
+tall = true
+visual_hazard = true
+
+[node name="Tile" type="Node2D" parent="."]
+script = ExtResource("5")
+segment_rect = Rect2(600, 528, 96, 192)
+trigger_rect = Rect2(570, 432, 24, 96)
+shake_time = 0
+trap_id = &"l051_s03_tile"
+
+[node name="Clear" type="Node2D" parent="."]
+script = ExtResource("6")
+door = NodePath("../Exit")
+next_solids = Array[Rect2]([Rect2(1296, 0, 1296, 48), Rect2(1296, 48, 48, 672), Rect2(2544, 48, 48, 672), Rect2(1344, 528, 552, 192), Rect2(1728, 432, 48, 96), Rect2(1896, 576, 192, 144), Rect2(2088, 528, 456, 192), Rect2(2352, 432, 192, 96)])
+next_spawn = Vector2(1416, 528)
+next_door = Vector2(2484, 432)
+next_teeth = Rect2(1896, 576, 192, 15)
+breaks_at = 1590
+lands_at = Vector2(800, 100)
+dark_x = 930
+trap_id = &"l051_s03_clear"
+
+[node name="DarkTeeth" type="Node2D" parent="."]
+script = ExtResource("7")
+spikes_pos = Vector2(1056, 516)
+count = 2
+up_time = -1
+visual_hazard = true
+fire_with = NodePath("../Clear")
+fire_signal = &"went_dark"
+chain_delay = 0.3
+trap_id = &"l051_s03_darkteeth"

@@ -1,7 +1,7 @@
-# Màn 046–049: đề xuất làm lại (chờ chủ dự án duyệt)
+# Màn 046–049: đề xuất làm lại (chủ dự án đã duyệt bốn stage thử ngày 2026-12-25)
 
 Ngày 2026-12-25. Lý do: chủ dự án đã chơi tay cả bốn màn trên OPPO và nhận xét: "Chả có yếu tố bất ngờ gì cả, quá dễ, nhất là 46, 47 quá nhàm chán."
-Chưa có gì trong bản này được làm. Thiết kế cũ nằm ở [BATCH_17_DESIGN_GATE_REPORT.md](BATCH_17_DESIGN_GATE_REPORT.md).
+Bốn stage thử (046·1, 047·1, 048·1, 049·2) đã làm, chủ dự án đã chơi tay hết (32 lần chết, 245 giây) và duyệt: "à vậy oke tôi duyệt 4 màn này". Các stage còn lại làm theo [BATCH_17_20_REWORK_BUILD.md](BATCH_17_20_REWORK_BUILD.md). Thiết kế cũ nằm ở [BATCH_17_DESIGN_GATE_REPORT.md](BATCH_17_DESIGN_GATE_REPORT.md).
 
 ## 1. Vì sao bốn màn này nhạt
 
