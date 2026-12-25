@@ -2,65 +2,41 @@
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
-[ext_resource type="Script" path="res://traps/wind.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="3"]
 [ext_resource type="Script" path="res://interactables/spikes.gd" id="4"]
-[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+[ext_resource type="Script" path="res://traps/day_clock.gd" id="5"]
 
 [node name="Stage03" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l047_s03"
-spawn_point = Vector2(120, 576)
+spawn_point = Vector2(120, 528)
 kill_y = 760
 view_rect = Rect2(8, 0, 1280, 720)
 baseline_physics = true
 art_style = &"sunset_mint"
-main_floor_y = 576
-room_top = -480
+main_floor_y = 528
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, -480, 48, 1200), Rect2(1248, -480, 48, 1200), Rect2(48, -480, 1200, 48), Rect2(48, 576, 1200, 144), Rect2(336, 336, 192, 24), Rect2(384, 144, 144, 24), Rect2(624, 336, 240, 24), Rect2(960, 0, 48, 24), Rect2(1056, 48, 192, 24)])
-
-[node name="ColA" type="Node2D" parent="."]
-script = ExtResource("3")
-rect = Rect2(240, -192, 96, 768)
-drift = 0
-lift = 1800
-trap_id = &"l047_s03_cola"
-
-[node name="ColD" type="Node2D" parent="."]
-script = ExtResource("3")
-rect = Rect2(528, 144, 96, 288)
-drift = 0
-lift = -2600
-fall_max = 2000
-trap_id = &"l047_s03_cold"
-
-[node name="ColB" type="Node2D" parent="."]
-script = ExtResource("3")
-rect = Rect2(840, -192, 120, 768)
-drift = 0
-lift = 1800
-start = 1
-trigger_rect = Rect2(816, -192, 144, 768)
-cycle_up = 1.5
-cycle_down = 1
-trap_id = &"l047_s03_colb"
-
-[node name="TeethD" type="Node2D" parent="."]
-position = Vector2(648, 561)
-script = ExtResource("4")
-count = 2
-tall = true
-visual_hazard = true
-
-[node name="TeethB" type="Node2D" parent="."]
-position = Vector2(840, 561)
-script = ExtResource("4")
-count = 5
-tall = true
-visual_hazard = true
+solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 672), Rect2(1248, 48, 48, 672), Rect2(48, 528, 528, 192), Rect2(576, 684, 264, 36), Rect2(840, 528, 408, 192), Rect2(432, 480, 48, 48), Rect2(1056, 480, 48, 48)])
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(1200, 48)
+position = Vector2(1176, 528)
+script = ExtResource("3")
+
+[node name="PitTeeth" type="Node2D" parent="."]
+position = Vector2(576, 669)
+script = ExtResource("4")
+count = 11
+tall = true
+visual_hazard = true
+
+[node name="Day" type="Node2D" parent="."]
 script = ExtResource("5")
+bridge = Rect2(576, 528, 264, 12)
+stars = Array[Rect2]([Rect2(648, 486, 48, 8), Rect2(744, 504, 48, 8)])
+night_len = 800
+teeth = Array[Rect2]([Rect2(408, 528, 24, 15), Rect2(960, 528, 48, 15)])
+late_teeth = Array[Rect2]([Rect2(1104, 528, 24, 15)])
+door = NodePath("../Exit")
+trap_id = &"l047_s03_day"

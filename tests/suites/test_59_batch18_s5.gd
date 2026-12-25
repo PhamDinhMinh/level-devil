@@ -1,101 +1,103 @@
-extends TestSuite
-## Level 047·5 "Dust to Dust": the sand fronts (traps/sand_front.gd), the lee against them, the column to the door, the expert's way.
-
-func after_each() -> void:
-	release_all()
-	await super()
+extends WeatherSuite
+## 047·5 "Catch the Sun": the door is in the sun. It follows, falls, sticks, sets, rises; then it is caught in the pit or reached over the clouds.
 
 
-func _stage() -> Stage:
-	var s: Stage = await add_stage(WorldRegistry.level_def(47).stages[4].scene)
-	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 120)
-	return s
+func _driver(u: SunDoor, k: CloudRide, by_clouds: bool) -> Callable:
+	var mem := {"next": 0}
+	return func(p: Player) -> void:
+		var x := p.global_position.x
+		var y := p.global_position.y
+		var d := u.c.x - x
+		match u.phase:
+			SunDoor.Phase.SKY, SunDoor.Phase.FOLLOW:        # over the bridge, then stop
+				hold_dir(1 if x < 900.0 else 0)
+				if p.is_on_floor() and x > 578.0 and x < 600.0:
+					press("jump")
+			SunDoor.Phase.DROP:
+				hold_dir(1 if u.c.x + u.v.x * 0.2 < x else -1)
+				if x > 1190.0:
+					hold_dir(-1)
+				if y < 500.0:
+					hold_dir(0)
+			SunDoor.Phase.HOP, SunDoor.Phase.ROLL:          # keep the pit between it and him
+				var side := 1 if u.c.x < 648.0 else -1
+				var home := 800.0 if side > 0 else 500.0
+				if u.c.y < 440.0 and absf(d) < 150.0 and u.phase == SunDoor.Phase.HOP:
+					hold_dir(int(-signf(u.v.x)))
+				elif (x - 648.0) * side < 0.0:
+					var toward := side
+					hold_dir(toward)
+					if p.is_on_floor() and ((side > 0 and x > 576.0 and x < 606.0) or (side < 0 and x < 720.0 and x > 690.0)):
+						press("jump")
+					elif signf(d) == toward and absf(d) < 120.0:
+						hold_dir(-toward)
+				else:
+					hold_dir(int(signf(home - x)) if absf(home - x) > 8.0 else 0)
+			SunDoor.Phase.STUCK:
+				hold_dir(int(signf(d)) if absf(d) > 6.0 else 0)
+				if not u.fooled and absf(d) < 120.0:
+					hold_dir(0)
+			SunDoor.Phase.SINK:
+				hold_dir(int(-signf(d)) if absf(d) < 130.0 else 0)
+			SunDoor.Phase.NIGHT:
+				if u.f < 45:
+					hold_dir(0)
+				else:
+					hold_dir(1 if x < 648.0 else -1)
+					if x > 520.0 and x < 780.0:
+						hold_dir(0)
+			SunDoor.Phase.RISE:
+				hold_dir(int(-signf(d)) if absf(d) < 90.0 and u.c.y > 380.0 else 0)
+			SunDoor.Phase.HANG:
+				if not by_clouds:
+					if x > 696.0 or x < 600.0:
+						hold_dir(int(signf(d)) if absf(d) > 20.0 else 0)
+					if p.is_on_floor() and x < 722.0 and x > 690.0:
+						press("jump")
+					return
+				if k.here < 1.0:
+					hold_dir(int(signf(90.0 - x)) if absf(90.0 - x) > 6.0 else 0)
+					if p.is_on_floor() and x < 722.0 and x > 690.0:
+						press("jump")
+					return
+				var on := k.under(p)
+				if p.is_on_floor():
+					mem.next = on + 1
+				var next: int = mem.next
+				var to := u.c.x if next >= 5 else k.x[next] + k.clouds[next].size.x / 2.0
+				hold_dir(int(signf(to - x)) if absf(to - x) > 6.0 else 0)
+				if p.is_on_floor() and absf(to - x) < (90.0 if on >= 0 else 60.0):
+					press("jump")
 
 
-func test_a_front_is_released_by_his_place_crosses_at_its_speed_and_hides_the_picture() -> void:
-	var s := await _stage()
-	var f1 := s.get_node("Front1") as SandFront
-	var p := s.player
-	eq(f1.state, TrapBase.State.BEFORE, "not released")
-	check(is_nan(f1.front), "no band yet")
-	hold_dir(1)
-	await until(func() -> bool: return f1.trigger_count > 0, 240)
-	hold_dir(-1)                     # back from the edge: the slide would take him into the dip
-	check(f1.moving, "passing x 480 releases it")
-	near(f1.front, 1944.0, 2.0, "it comes in at the far wall, outside the view")
-	var x0 := f1.front
-	await frames(60)
-	hold_dir(0)
-	near(x0 - f1.front, 150.0, 1.0, "150 pt/s to the left")
-	eq(f1.band().size.x, 180.0, "180 wide")
-	var dust := f1.get_node("Dust") as Node2D
-	check(dust.visible and dust.z_index == 2, "the dust is drawn over the room and under Nib")
-	# wait for it at the pit's near edge: it pushes a standing Nib left (the ground share) and covers him
-	var bot := SolutionBot.new(get_tree(), s)
-	await bot.run(PackedStringArray("dir r|to 492|grounded|dir 0|wait 2|jump 8|dir r|grounded|to 850|dir r|wait 1|jump 8|grounded|dir 0|wait 2|jump 8|dir r|grounded|to 1100|dir 0".split("|")))
-	await until(func() -> bool: return f1.covered > 0, 600)
-	check(f1.covered > 0, "the band reaches him")
-	var xa := p.global_position.x
-	await frames(30)
-	check(p.global_position.x < xa - 20.0, "inside it a Nib who holds nothing is pushed left (0.4 × 150)", xa - p.global_position.x)
-	await until(func() -> bool: return not f1.band().has_point(Wind.middle(p)), 240)
-	check(f1.covered > 60 and f1.covered < 140, "he was in the dust 1.2 s, and longer for being pushed along with it", f1.covered)
-	await until(func() -> bool: return f1.state == TrapBase.State.AFTER, 900)
-	eq(f1.state, TrapBase.State.AFTER, "gone once it has left the room")
-	s.reset_stage()
-	await frames(2)
-	check(f1.state == TrapBase.State.BEFORE and is_nan(f1.front), "reset: no band")
-
-
-func test_the_lee_of_the_wall_holds_against_the_front() -> void:
-	var s := await _stage()
-	var f1 := s.get_node("Front1") as SandFront
-	var p := s.player
-	var bot := SolutionBot.new(get_tree(), s)
-	await bot.run(PackedStringArray("dir r|to 492|grounded|dir 0|wait 2|jump 8|dir r|grounded|to 850|dir 0".split("|")))
-	await until(func() -> bool: return f1.covered > 0, 900)
-	var x0 := p.global_position.x
-	await frames(60)
-	near(p.global_position.x, x0, 0.5, "in the lee the band pushes nobody")
-	check(f1.lees().size() == 1 and f1.lees()[0].has_point(Vector2(852, 558)), "the lee for the front is left of the wall")
-
-
-func test_the_room_is_shown_again_when_he_dies_in_the_dust() -> void:
-	var s := await _stage()
-	var f1 := s.get_node("Front1") as SandFront
-	var bot := SolutionBot.new(get_tree(), s)
-	var sd := WorldRegistry.level_def(47).stages[4]
-	# the wrong route that dies in the pit inside the dust
-	var w: Dictionary = QaSpec.wrong_routes("l047_s05")[2]
-	await bot.run(PackedStringArray(w.route))
-	check(bot.deaths >= 1, "the route dies in the dust", w.label)
-	check(not f1._shown, "the room was shown at the death")
-	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 300)
-	check(f1._shown and is_nan(f1.front), "a new life: the dust is away, the room plain")
-	check(sd.naive_dies == false, "the naive run is stuck in the dip and alive: declared so")
-
-
-func test_the_experts_way_the_144_with_the_wind_and_the_column_before_the_second_front() -> void:
-	var s := await _stage()
-	var f2 := s.get_node("Front2") as SandFront
-	var bot := SolutionBot.new(get_tree(), s)
-	var r := await bot.run(PackedStringArray("dir r|to 464|jump 8|grounded|to 850|dir r|wait 1|jump 8|grounded|dir 0|wait 2|jump 8|dir r|grounded|to 1270|jump 8|grounded|to 1656|stay 1656 46|dir r|to 1720|grounded|to 1840|clear".split("|")))
-	check(r.ok and bot.deaths == 0, "over the dip with the wind, the pit before the first front, up the column before the second: the door", r)
-	check(f2.trigger_count > 0, "the second front was released on the way")
-	metric("s5_expert_clear_s", snappedf(r.frames / 60.0, 0.01))
-
-
-func test_the_window_of_the_144_jump_meets_the_tier_floor() -> void:
-	runner.timeout_frames = 60 * 60 * 10
-	var good := 0
-	for dx in range(-36, 37, 3):
-		var s := await _stage()
-		var bot := SolutionBot.new(get_tree(), s)
-		await bot.run(PackedStringArray(("dir r|to %d|jump 8|grounded|wait 5" % (464 + dx)).split("|")))
-		if bot.deaths == 0 and s.player.global_position.x > 614.0 and s.player.global_position.y < 580.0:
-			good += 1
+func test_clears_in_the_pit_and_over_the_clouds() -> void:
+	for sky in [false, true]:
+		var s := await open_stage(5)
+		var u := s.get_node("Sun") as SunDoor
+		var k := s.get_node("Clouds") as CloudRide
+		var seen := []
+		var see := func() -> void:
+			if seen.is_empty() or seen[-1] != SunDoor.Phase.keys()[u.phase]:
+				seen.append(SunDoor.Phase.keys()[u.phase])
+		get_tree().physics_frame.connect(see)
+		var n := await drive(s, _driver(u, k, sky), 60 * 60)
+		get_tree().physics_frame.disconnect(see)
+		check(cleared, "clouds %s: cleared (died of %s after %d f at %s, sun %s, %s)" % [sky, causes, n, s.player.global_position, u.c, seen])
+		metric("l047_s5_%s_s" % ("clouds" if sky else "pit"), snappedf(n / 60.0, 0.01))
+		metric("l047_s5_%s_tape" % ("clouds" if sky else "pit"), tape())
 		s.queue_free()
 		await frames(2)
-	var window_f := int(floor(good * 3.0 / 292.0 * 60.0))      # he runs at 244 + 48 on the ground
-	metric("s5_dip_jump_window_f", window_f)
-	check(window_f >= 5, "the 144 with the tailwind is the stage's one precise action: at least 5 frames (D7 floor)", window_f)
+
+
+func test_no_door_at_rest_and_all_back_after_a_death() -> void:
+	var s := await open_stage(5)
+	var u := s.get_node("Sun") as SunDoor
+	check(not s.get_node("Exit").visible and not u._sun.visible, "no door, and the sun is the one of the backdrop")
+	s.queue_free()
+	await frames(2)
+	s = await naive(5)
+	u = s.get_node("Sun") as SunDoor
+	await alive(s)
+	eq(u.phase, SunDoor.Phase.SKY, "the sun is in the sky again")
+	check(u._bodies.all(func(b: StaticBody2D) -> bool: return b.collision_layer == 1), "the bridge is whole")
+	eq((s.get_node("Clouds") as CloudRide).here, 0.0, "no clouds yet")

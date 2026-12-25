@@ -1,126 +1,104 @@
-extends TestSuite
-## Level 047·4 "Don't Stop": the wind turns round whenever his hands leave Left and Right for 0.3 s (Wind.turn_on_still).
-
-func after_each() -> void:
-	release_all()
-	await super()
+extends WeatherSuite
+## 047·4 "Change of Scenery": floor and painted hills change places, then with every jump; the door rides away on the hills.
 
 
-func _stage() -> Stage:
-	var s: Stage = await add_stage(WorldRegistry.level_def(47).stages[3].scene)
-	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 120)
-	return s
+## y of the hills at x when `f` more frames have gone.
+func _later(c: SceneChange, x: float, f: int) -> float:
+	return c.MID - c.AMP * cos(TAU * (x - c.crest + c.SPEED * f / 60.0) / c.WAVE)
 
 
-func test_a_change_of_direction_never_turns_the_wind_a_stand_of_18_frames_does() -> void:
-	var s := await _stage()
-	var w := s.get_node("Wind") as Wind
+## Would a jump now, holding `dir`, come down on ground that holds him?
+func _lands(c: SceneChange, x: float, y: float, dir: int, to_hills: bool) -> bool:
+	var vy := -558.1
+	for k in range(1, 50):
+		vy += 2596.0 / 60.0
+		y += vy / 60.0
+		x = clampf(x + dir * 244.0 / 60.0, 60.0, 1236.0)
+		if vy <= 0.0:
+			continue
+		if x < c.ground.x or x > c.ground.y:
+			if y >= 528.0:
+				return true
+			continue
+		if to_hills:
+			if y >= _later(c, x, k):
+				return _later(c, x, k) < 552.0
+		elif y >= 528.0:
+			return x < c.gap.x or x > c.gap.y
+	return false
+
+
+func _driver(c: SceneChange, early: bool) -> Callable:
+	return func(p: Player) -> void:
+		var x := p.global_position.x
+		var y := p.global_position.y
+		if not p.has_footing():
+			return                                     # he keeps the way he jumped
+		var goal := 1
+		if c.act == SceneChange.Act.RIDE:
+			goal = int(signf(c.door_at() - x))
+		if c.act == SceneChange.Act.REST or c.act == SceneChange.Act.FLOOR and x < (520.0 if early else 690.0):
+			hold_dir(1)
+			return
+		if x > c.ground.y and goal > 0:
+			hold_dir(1)
+			return
+		var next := c.act == SceneChange.Act.FLOOR or c.act == SceneChange.Act.RIDE
+		if c.act == SceneChange.Act.FLOOR and x > c.gap.y:
+			hold_dir(1)
+			return
+		if c.hills() and x > c.ground.x and x < c.ground.y:
+			var deep := maxf(maxf(_later(c, x + goal * 28.0, 7), _later(c, x + goal * 56.0, 14)), _later(c, x, 10))
+			if deep > 572.0:
+				for dir: int in [goal, 0, -goal]:
+					if _lands(c, x, y, dir, next):
+						hold_dir(dir)
+						press("jump")
+						return
+				if _later(c, x + goal * 12.0, 3) > 578.0:
+					hold_dir(-goal)
+					return
+			hold_dir(goal)
+			return
+		# the floor before its hole, or the bank: wait for a crest
+		if _lands(c, x, y, goal, next):
+			hold_dir(goal)
+			press("jump")
+		else:
+			hold_dir(goal if (goal > 0 and x < 715.0) or (goal < 0 and x > 1000.0) else 0)
+
+
+func test_clears_over_the_hole_and_by_changing_before_it() -> void:
+	for early in [false, true]:
+		var s := await open_stage(4)
+		var c := s.get_node("Scene") as SceneChange
+		var trail := []
+		var see := func() -> void:
+			if trail.is_empty() or trail[-1][0] != c.changes:
+				trail.append([c.changes, SceneChange.Act.keys()[c.act], roundf(s.player.global_position.x), roundf(s.player.global_position.y)])
+		get_tree().physics_frame.connect(see)
+		var n := await drive(s, _driver(c, early), 60 * 40)
+		get_tree().physics_frame.disconnect(see)
+		check(cleared, "early %s: cleared (died of %s after %d f at %s, %s, door %.0f, %s)" % [early, causes, n, s.player.global_position, SceneChange.Act.keys()[c.act], c.door_at(), trail])
+		metric("l047_s4_%s_s" % ("early" if early else "hole"), snappedf(n / 60.0, 0.01))
+		metric("l047_s4_%s_tape" % ("early" if early else "hole"), tape())
+		s.queue_free()
+		await frames(2)
+
+
+func test_holding_right_dies_and_the_floor_is_floor_again() -> void:
+	var s := await naive(4)
+	var c := s.get_node("Scene") as SceneChange
+	await alive(s)
+	eq(c.act, SceneChange.Act.REST, "the floor is floor")
+	check(c._blocks.all(func(b: Node2D) -> bool: return b.visible), "and looks like it")
+	near((s.get_node("Exit") as Node2D).position.x, 1176.0, 0.1, "the door is back")
+
+
+func test_standing_still_on_the_hills_is_no_rest() -> void:
+	var s := await open_stage(4)
 	hold_dir(1)
-	await frames(20)
-	for gap in [1, 2, 3]:
-		hold_dir(0)
-		await frames(gap)
-		hold_dir(-1)
-		await frames(6)
-		hold_dir(0)
-		await frames(gap)
-		hold_dir(1)
-		await frames(6)
-	eq(w.turns, 0, "releases of one to three frames between presses never turn it")
+	await until(func() -> bool: return (s.get_node("Scene") as SceneChange).act == SceneChange.Act.HILLS)
 	hold_dir(0)
-	await frames(17)
-	eq(w.turns, 0, "17 frames of nothing: not yet")
-	await frames(2)
-	eq(w.turns, 1, "18 frames (0.3 s): it turns")
-	near(w.want, -150.0, 0.1, "round to −150")
-	await frames(18)
-	eq(w.turns, 2, "and again, every 0.3 s he goes on standing")
-	hold_dir(1)
-	await frames(3)
-	hold_dir(0)
-	press("jump")
-	await frames(3)
-	release("jump")
-	await frames(16)
-	eq(w.turns, 3, "a jump on the spot is standing too: his hands, not his feet")
-
-
-func test_the_lee_and_the_ball_change_sides_with_the_turn() -> void:
-	var s := await _stage()
-	var w := s.get_node("Wind") as Wind
-	var ball := s.get_node("Ball") as BouncingBall
-	eq(w.lees(), [Rect2(672, 504, 144, 72)] as Array[Rect2], "with the wind to the right the lee is right of the wall")
-	eq(w.drift_at(ball.pos), 0.0, "the ball rests in it")
-	await frames(60)
-	near(ball.pos.x, 696.0, 0.1, "and does not move")
-	w.turn()
-	await frames(20)
-	eq(w.lees(), [Rect2(480, 504, 144, 72)] as Array[Rect2], "turned: the lee is left of the wall, over the step")
-	near(w.drift_at(ball.pos), -150.0, 0.1, "the wind is on the ball now")
-	await frames(30)
-	near(ball.pos.x, 696.0, 0.5, "it is against the wall already: it stays")
-
-
-## The words of SolutionBot without its wait for the door at the end (a standing Nib turns the wind every 0.3 s).
-func _do(s: Stage, line: String) -> void:
-	var p := s.player
-	for c in SolutionBot.parse(PackedStringArray(line.split("|"))):
-		var n := float(c.args[0]) if c.args.size() > 0 and String(c.args[0]).is_valid_float() else 0.0
-		match c.op:
-			"dir":
-				hold_dir({"r": 1, "l": -1, "0": 0}[c.args[0]])
-			"to":
-				var dir := 1 if n > p.global_position.x else -1
-				hold_dir(dir)
-				await until(func() -> bool: return not p.is_active() or (p.global_position.x - n) * dir >= 0.0, 300)
-			"wait", "still":
-				if c.op == "still":
-					hold_dir(0)
-				await frames(int(n))
-			"jump":
-				press("jump")
-				await frames(int(n))
-				release("jump")
-			"grounded":
-				await frames(1)
-				await until(func() -> bool: return not p.is_active() or p.is_on_floor(), 240)
-
-
-func test_the_second_way_two_stops_on_the_step() -> void:
-	var s := await _stage()
-	var w := s.get_node("Wind") as Wind
-	await _do(s, "dir r|to 270|jump 8|grounded|to 500|jump 8|grounded|dir 0|wait 33")
-	eq(w.turns, 1, "a stop on the step turns the wind (at 18 frames)")
-	near(w.now, -150.0, 10.0, "it blows to the left now (ramped round in the 15 frames after the turn)")
-	await _do(s, "still 4")
-	eq(w.turns, 2, "a second stop turns it back (36 frames of standing)")
-	await _do(s, "dir r|wait 16")
-	near(w.now, 150.0, 0.1, "to the right again")
-	var bot := SolutionBot.new(get_tree(), s)
-	var sd := WorldRegistry.level_def(47).stages[3]
-	var sol := sd.solution
-	var r := await bot.run(sol.slice(sol.find("dir 0", 6)))
-	check(r.ok and bot.deaths == 0, "then the same way: up the wall's face, past the ball, pit 2 with the tailwind, door", r)
-	eq(w.turns, 2, "no third turn on the way")
-
-
-func test_the_solution_never_stops_and_the_wind_never_turns() -> void:
-	var s := await _stage()
-	var w := s.get_node("Wind") as Wind
-	var sd := WorldRegistry.level_def(47).stages[3]
-	var bot := SolutionBot.new(get_tree(), s)
-	var r := await bot.run(sd.solution)
-	check(r.ok, "the solution clears", r)
-	eq(w.turns, 0, "not one frame of standing on the way: the wind never turned")
-
-
-func test_against_the_turned_wind_the_wall_is_passed_but_the_last_pit_is_not() -> void:
-	var s := await _stage()
-	var w := s.get_node("Wind") as Wind
-	var p := s.player
-	await _do(s, "dir r|to 270|jump 8|grounded|to 500|jump 8|grounded|dir 0|wait 26|jump 8|dir r|grounded|wait 20")
-	eq(w.turns, 1, "one stop")
-	check(p.is_active() and p.global_position.x > 624.0, "holding Right he still gets over the wall against the wind (244 − 150 in the air)", p.global_position)
-	var deaths := s.deaths
-	await _do(s, "to 900|jump 8|grounded|wait 30")
-	eq(s.deaths, deaths + 1, "the last pit against the wind: 64 pt of jump, the pit")
+	var n := await until(func() -> bool: return causes.size() > 0, 60 * 5)
+	check(n > 30, "the next trough comes to him", n)

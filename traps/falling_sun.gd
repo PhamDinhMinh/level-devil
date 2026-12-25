@@ -223,12 +223,17 @@ func _draw_back() -> void:
 		_back.draw_rect(Rect2(-640, -640, 2600, 2100), col)
 
 
-func _draw_sun() -> void:
+## The sun as the backdrop paints it (SunsetMint.draw_background), its middle at `at`.
+static func paint_disc(ci: Object, at: Vector2, col := SunsetMint.SUN) -> void:
 	for row in range(-6, 6):
 		var yc := row * 8.0 + 4.0
 		var w := roundf(sqrt(maxf(0.0, R * R - yc * yc)) / 8.0) * 8.0
 		if w > 0.0:
-			_sun.draw_rect(Rect2(c.x - w, c.y + row * 8.0, w * 2.0, 8.0), SunsetMint.SUN)
+			ci.draw_rect(Rect2(at.x - w, at.y + row * 8.0, w * 2.0, 8.0), col)
+
+
+func _draw_sun() -> void:
+	paint_disc(_sun, c)
 	if phase in [Phase.SKY, Phase.DAY]:
 		return
 	for i in 3:                                 # awake: three flecks that turn with it, and two eyes
@@ -249,6 +254,11 @@ func _draw() -> void:
 			draw_rect(r, HOT if lit else WOOD)
 			draw_rect(Rect2(r.position + Vector2(0, r.size.y - 3.0), Vector2(r.size.x, 3.0)), WOOD_DARK)
 			draw_rect(Rect2(r.position + Vector2(r.size.x - 3.0, 0), Vector2(3.0, r.size.y)), WOOD_DARK)
+
+
+## It drops, hops and turns by where he stands (difficulty estimate).
+func reads_him() -> bool:
+	return true
 
 
 func solid_rects() -> Array[Rect2]:
