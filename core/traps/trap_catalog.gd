@@ -199,6 +199,11 @@ const TRAPS := {
 		"tags": ["timed", "pressure"]},
 	&"sand_door": {"script": "res://traps/sand_door.gd", "library": 0, "min_tier": 3,
 		"tags": ["exit", "relocate", "hidden", "harmless"]},
+	# Batch 20 (Level 049 "Déjà Vu", our own design): the ghost of his last life, and the slab that hunts it.
+	&"ghost": {"script": "res://traps/ghost.gd", "library": 0, "min_tier": 4,
+		"tags": ["copies", "chase", "reactive", "memory", "timing"]},
+	&"hunting_slab": {"script": "res://traps/hunting_slab.gd", "library": 0, "min_tier": 4,
+		"tags": ["ceiling", "drop", "crush", "chase", "reactive", "stop_and_look"]},
 }
 
 ## Engine features that implement library entries without their own script.

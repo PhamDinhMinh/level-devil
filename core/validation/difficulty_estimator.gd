@@ -134,6 +134,8 @@ static func reads_player(traps: Array) -> int:
 			reads = true
 		if tb.has_method(&"reads_presses"):      # Batch 15: a SkipPiece answers every press of a button
 			reads = true
+		if tb.has_method(&"reads_a_stop") and tb.call("reads_a_stop"):      # Batch 20 (Level 049): a slab that falls on whoever stands still
+			reads = true
 		if reads or TrapCatalog.id_of(tb) == &"trading_places":      # Batch 15: his jump press, and the way he looks
 			n += 1
 	return n
@@ -147,6 +149,8 @@ static func pursuers(traps: Array) -> int:
 	for t in traps:
 		var tb := t as TrapBase
 		if tb is CollapseWave or (tb is SlidingHazard and (tb as SlidingHazard).linear) or TrapCatalog.id_of(tb) == &"placed_danger":
+			n += 1
+		if tb.has_method(&"pursues") and tb.call("pursues"):      # Batch 20 (Level 049): a slab that follows him under the ceiling
 			n += 1
 		if tb is HiddenSpikes and not tb.fire_with.is_empty():
 			chain[tb.fire_with] = int(chain.get(tb.fire_with, 0)) + 1

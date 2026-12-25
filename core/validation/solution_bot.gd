@@ -131,6 +131,9 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 			"flag", "from", "who":
 				if c.args.size() != 1:
 					errors.append("'%s' needs the name of a flag" % c.op)
+			"fired":                      # Batch 20 (Level 049): fired NAME[,NAME…]: wait until one of these traps has triggered
+				if c.args.size() != 1:
+					errors.append("'fired' needs the name of a trap (or several, with commas)")
 			"launched", "traded":
 				pass
 			# Batch 17 (Level 046, quicksand): sunk N (his depth in the sand reaches N pt), level NAME Y (bed NAME's surface passes y),
@@ -144,6 +147,9 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 			"through":
 				if c.args.size() > 0:
 					errors.append("'through' takes nothing")
+			"ghost_gone":                 # Batch 20 (Level 049): wait until no ghost is left in the room
+				if c.args.size() > 0:
+					errors.append("'ghost_gone' takes no argument")
 			_:
 				errors.append("unknown command '%s'" % c.op)
 	return errors
@@ -468,6 +474,23 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 			"through":
 				var falls: int = p.sand_falls
 				ok = await _wait_until(func() -> bool: return p.sand_falls > falls, MAX_TO_FRAMES)
+			"fired":                      # Batch 20 (Level 049): one of the named traps triggers from now on (a slab that starts to fall over him)
+				var names := String(c.args[0]).split(",")
+				var watched: Array = []
+				var counts: Array = []
+				for nm in names:
+					var t := stage.get_node_or_null(NodePath(nm)) as TrapBase
+					if t:
+						watched.append(t)
+						counts.append(t.trigger_count)
+				ok = not watched.is_empty() and await _wait_until(func() -> bool:
+					for k in watched.size():
+						if (watched[k] as TrapBase).trigger_count > int(counts[k]):
+							return true
+					return false, MAX_TO_FRAMES)
+			"ghost_gone":                 # Batch 20 (Level 049): every Ghost of the stage has faded (or none was due this life)
+				var ghosts := stage.traps().filter(func(t: TrapBase) -> bool: return t is Ghost)
+				ok = await _wait_until(func() -> bool: return not ghosts.any(func(g: Ghost) -> bool: return g.pending()), 60 * 31)
 		if cleared:
 			break
 		if not ok:

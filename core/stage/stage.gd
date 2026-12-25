@@ -102,6 +102,7 @@ const REF_VIEW := Rect2(8, 0, 1280, 720)
 
 var player: Player
 var echoes: Array[EchoNib] = []      ## Batch 10: further Nibs on the same buttons (reference L40); none in every other stage.
+var recorder: LifeRecorder           ## Batch 20 (Level 049): his last lives, for the ghosts; made only when a Ghost trap is in the stage.
 var camera: Camera2D
 var respawn_times_ms: Array[float] = []   ## Wall-clock, hit → control returned.
 var respawn_frames: Array[int] = []        ## Same span in physics frames (game time = frames / 60).
@@ -284,6 +285,15 @@ func _ready() -> void:
 			e.follow()
 	if scrolls():
 		_follow()
+	# Batch 20 (Level 049): a stage with a ghost records his lives; `keep` = the oldest life any ghost asks for.
+	for t in traps():
+		if t is Ghost and t.enabled:
+			if recorder == null:
+				recorder = LifeRecorder.new()
+				recorder.name = "LifeRecorder"
+				recorder.stage = self
+				add_child(recorder)
+			recorder.keep = maxi(recorder.keep, (t as Ghost).life)
 	for d in exits():
 		d.reached.connect(_on_exit_reached)
 	Game.debug_overlay_changed.connect(func(_on: bool) -> void: queue_redraw())
@@ -438,6 +448,8 @@ func _sync_moved_bodies(n: Node) -> void:
 func restart() -> void:
 	for t in traps():
 		t.forget_memory()
+	if recorder:
+		recorder.forget()       # Batch 20: Restart forgets the ghosts, a death does not
 	reset_stage()
 	player.reset_to(spawn_point)
 	for e in echoes:

@@ -375,6 +375,7 @@ Tests: `tests/suites/test_54_batch13_s2.gd`. Full parameter lists: the headers o
 | `saw_row` | `traps/saw_row.gd` | a row of ordinary saws that slides sideways as one piece, out behind one wall and in behind the other; `changes` (each started by a trap of `change_with`, as often as that fires) turn it, stop it, set its speed, size and height, fill a gap, show it; `carries` + `door_at`: a MovingExit's door stands in the row in place of one saw | yes |
 | `fall_line` | `traps/fall_line.gd` | fires when Nib's feet sink past a height, on given laps of a `room_loop` only if wanted (`from_lap`, `to_lap`) | no |
 | `room_loop` | `traps/room_loop.gd` | past `bottom` he comes in again at `top`, same place sideways, same speed; counts his laps, fires every time | no |
+
 ### Batch 15, Level 045 stage 5 (reference L45 S5: things stand somewhere else all of a sudden)
 
 Tests: `tests/suites/test_56_batch15_s5.gd`. Full parameter list: the header of the script.
@@ -412,3 +413,20 @@ Tests: `tests/suites/test_58_batch17_sand.gd` (the rules on fixtures), `tests/su
 | `sand_bed` | `traps/sand_bed.gd` | a rect of sand, its top the surface, one honest look (ochre, sparse grains, flush with the stone). Whoever stands in it sinks 36 pt/s, walking 12, a landing starts 6 in; speed × (1 − depth / 48); the jump is dead from a depth of 24; buried at 36. `cap`: a stone bottom (stuck at the chin, alive); `teeth_at`: a row of teeth in the sand (his feet there = death; bare once the surface is below them); `through`: a shelf that lets him out underneath; `holes`: stretches without a bottom. `flow` carries his feet (grains drift with it; `flow_center` toward or away from an x), `flow_on_enter` / `fire_with` + `flow_turn_on_fire` turn it to `flow_to` after `flow_delay` with a `flow_ramp`. `level_rate` drains or fills the surface from control (or from `level_with`) to `level_end`; a Nib in it keeps his depth; stone the sand has risen over carries him at its own height and he is buried there at 36. `stream`: an x range (set by a Spout) where he sinks `stream_sink` faster. Pushing against a face whose top is at the surface lifts him out (`climb_speed`); a taller face holds him. Fires on his first step into it | yes (buried, teeth, a rise into a ceiling) |
 | `spout` | `traps/spout.gd` | a stone pipe mouth (`mouth`; `show_mouth` false = a stream out of a hole) with a column of falling sand down to its bed's surface, from `start_delay` s after control (or when its chain fires it) for `stop_delay` s (0 = the life); sets the bed's `stream`. The column does not hurt by itself | with the bed: a stander in the stream is buried in a third of a second |
 | `sand_door` | `traps/sand_door.gd` | the stage's `door` (an ExitDoor with `enter_airborne`) standing in a `bed`: on a `post` (stone under the sand) until the trap fires, then the post drops `post_drop` in `post_time` and the door sinks `door_sink` pt/s and rides the flow; entered while ≥ `out_min` of it is out, not drawn under the surface; `fixed`: the door stands on terrain and only its `out` counts | no |
+
+### Batch 20, Level 049 "Déjà Vu" (our own design, no reference: the room remembers his last life; docs/research/batch17_l049_design.md)
+
+Tests: `tests/suites/test_61_batch20_s1.gd` … `_s5.gd`. Full parameter lists: the headers of the scripts. The core piece `core/stage/life_recorder.gd`
+(LifeRecorder) is made by the Stage only when a `ghost` is in it: it records Nib's feet, facing, sprite frame and footing every physics frame from the
+moment control comes back to his death (at most 60 s; a life that ends in the door is dropped; the pause menu's Restart forgets every life, a death does
+not; nothing is ever saved).
+
+| id | Script | What it does | Kills |
+|---|---|---|---|
+| `ghost` | `traps/ghost.gd` | a transparent Nib (the official sprite, alpha 0.45) that appears at the spawn `lag` s after control returns and replays one of his last lives frame by frame (`life` 1 = the last, 2 = the one before; `reverse`: from the death back to the spawn; `speed`; `max_time`). `touch` NONE / KILLS (a 20 × 32 hurt box) / SOLID; `presses`: every TriggerZone takes it for a Nib; `hunted`: a `hunting_slab` goes for it; `end` VANISH / STAY; `fade` 0.2 s. Its trap state stays BEFORE | with `touch` KILLS |
+| `hunting_slab` | `traps/hunting_slab.gd` | a stone slab under the ceiling that follows its target's x at `follow_speed` within `range_x` and falls (`fall_gravity`) once the target has stood still `still_time` with the slab over it; whoever is under it is crushed; landed it lies as a step for the life. Target: the ghost named in `hunts` while that one is in the room, else the first Nib. `shatters_on_ghost`: a slab that lands on the ghost is gone; `waits_for_lying`: it waits while another slab lies or falls over the spot | yes, crush |
+
+Door: `ExitDoor.shut_while` (NodePaths of ghosts) + `open_delay`: the door takes nobody and is drawn dark while any named ghost is in the room or still
+to come this life, and opens `open_delay` s after the last one has faded. Bot: `ghost_gone` waits until no ghost of the stage is pending; `fired NAME[,NAME]`
+waits until one of the named traps triggers from now on. Spec: a wrong route may end in `"after"`: it is played in the life after a naive death, without
+a Restart (the ghost of that death is in the room), and must die (suite 19).

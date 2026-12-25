@@ -1,0 +1,2289 @@
+{
+ "level": 49,
+ "generated_by": "tools/levels/pencil_export.py",
+ "cards": [
+  {
+   "id": "049·1",
+   "title": "Right Behind You",
+   "tier": "D6",
+   "line": "O1 r49-0: after his first death a transparent Nib runs his last life again, from the spawn, 0.5 s after control returns; Restart forgets it, a death does not · O2 this ghost kills on touch: whoever waits where he waited, or is slower than he was on the old path, meets it · O3 teeth on the floor by the level's clock, up 0.6 s, down 0.6 s: the place everybody waits · O4 a strip of the floor before the door opens 0.2 s after a look-ahead zone or a step: a runner finds it gone and jumps the 96 from before it · O5 the ledge is the second way; two pieces of it go 0.3 s after his feet touch them: over the teeth, and at its end over the strip",
+   "stage": 1,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1296.0,
+      "h": 96.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te7e3258",
+      "ts": [],
+      "bs": [
+       [
+        48.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 0.0,
+      "y": 96.0,
+      "w": 48.0,
+      "h": 624.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te14a647",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 96.0,
+      "w": 48.0,
+      "h": 624.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te00e314",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 240.0,
+      "y": 528.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te638e75",
+      "ts": [
+       [
+        240.0,
+        336.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 144.0,
+      "y": 480.0,
+      "w": 96.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tefe383d",
+      "ts": [
+       [
+        144.0,
+        240.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 432.0,
+      "w": 96.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te81bd6a",
+      "ts": [
+       [
+        48.0,
+        144.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 576.0,
+      "w": 624.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tecd6896",
+      "ts": [
+       [
+        336.0,
+        672.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 768.0,
+      "y": 576.0,
+      "w": 336.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te8c12f6",
+      "ts": [
+       [
+        768.0,
+        1104.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1200.0,
+      "y": 576.0,
+      "w": 48.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tea16071",
+      "ts": [
+       [
+        1200.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 336.0,
+      "y": 384.0,
+      "w": 480.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tebae2ff",
+      "ts": [
+       [
+        336.0,
+        816.0
+       ]
+      ],
+      "bs": [
+       [
+        336.0,
+        816.0
+       ]
+      ]
+     },
+     {
+      "x": 912.0,
+      "y": 384.0,
+      "w": 192.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tea76ac3",
+      "ts": [
+       [
+        912.0,
+        1104.0
+       ]
+      ],
+      "bs": [
+       [
+        912.0,
+        1104.0
+       ]
+      ]
+     },
+     {
+      "x": 1104.0,
+      "y": 576.0,
+      "w": 96.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Strip",
+      "k": "te9677c7",
+      "ts": [
+       [
+        1104.0,
+        1200.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 816.0,
+      "y": 384.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "LedgeGap",
+      "k": "te108823",
+      "ts": [
+       [
+        816.0,
+        912.0
+       ]
+      ],
+      "bs": [
+       [
+        816.0,
+        912.0
+       ]
+      ]
+     },
+     {
+      "x": 1104.0,
+      "y": 384.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "LedgeEnd",
+      "k": "te7ffd1c",
+      "ts": [
+       [
+        1104.0,
+        1200.0
+       ]
+      ],
+      "bs": [
+       [
+        1104.0,
+        1200.0
+       ]
+      ]
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do68dbed",
+      "open": false,
+      "x": 1224.0,
+      "y": 576.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": [
+     {
+      "h": 12.0,
+      "k": "on082fab",
+      "w": 240.0,
+      "x": 96.0,
+      "y": 384.0,
+      "n": "Bridge"
+     }
+    ]
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 380.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 1.65 s (frame 99): fired O3 Beat, O3 Teeth",
+     "rm": [],
+     "add": {
+      "spikes": [
+       {
+        "d": "u",
+        "k": "sp58bfb4",
+        "n": 2,
+        "x": 864.0,
+        "y": 564.0,
+        "nm": "Teeth"
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 782.5,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 4.33 s (frame 260): fired O4 Strip",
+     "rm": [
+      "te9677c7"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 1104.0,
+        "y": 596.7,
+        "w": 96.0,
+        "h": 144.0,
+        "top": true,
+        "bot": false,
+        "n": "Strip",
+        "k": "teca49f6",
+        "ts": [
+         [
+          1104.0,
+          1200.0
+         ]
+        ],
+        "bs": [
+         [
+          1104.0,
+          1200.0
+         ]
+        ]
+       }
+      ]
+     },
+     "nib": {
+      "p": "jump",
+      "x": 1121.0,
+      "y": 544.5
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 1030.0,
+      "y": 432.0,
+      "w": 170.0,
+      "h": 144.0,
+      "t": "O4 Strip"
+     },
+     {
+      "x": 816.0,
+      "y": 382.0,
+      "w": 96.0,
+      "h": 14.0,
+      "t": "O5 LedgeGap"
+     },
+     {
+      "x": 1104.0,
+      "y": 382.0,
+      "w": 96.0,
+      "h": 14.0,
+      "t": "O5 LedgeEnd"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M396.5 556 L412.5 556 L429 556 L445 556 L461.5 556 L477.5 556 L494 556 L510 556 L526.5 556 L542.5 556 L559 556 L575 556 L591.5 556 L607.5 556 L624 556 L640.5 556 L656.5 556 L673 556 L689 524.5 L705.5 504.5 L721.5 496 L738 499.5 L754 514 L770.5 540.5 L786.5 556 L803 556 L828 556 L844.5 556 L861 556 L877 556 L893.5 556 L909.5 556 L926 556 L942 556 L958.5 556 L974.5 556 L991 556 L1007 556 L1023.5 556 L1039.5 556 L1056 556 L1072 556 L1088.5 556 L1105 556 L1121 524.5 L1137.5 504.5 L1153.5 496 L1170 499.5 L1186 514 L1202.5 540.5",
+      "t": "solution (bot, 5.02 s)",
+      "lx": 360.0,
+      "ly": 466.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: The ghost does not block and looks like decoration for one life; it kills whoever becomes careful after a death, which is everybody. The two timed pieces stand on the floor where the ghost also runs.",
+    "O1 OWN · R49-0: after his first death a transparent Nib runs his last life again, from the spawn, 0.5 s after control returns; Restart forgets it, a death does not → Ghost",
+    "O2 OWN · R49-1-1: this ghost kills on touch: whoever waits where he waited, or is slower than he was on the old path, meets it → Ghost",
+    "O3 OWN · R49-1-2: teeth on the floor by the level's clock, up 0.6 s, down 0.6 s: the place everybody waits → Beat, Teeth",
+    "O4 OWN · R49-1-3: a strip of the floor before the door opens 0.2 s after a look-ahead zone or a step: a runner finds it gone and jumps the 96 from before it → Strip",
+    "O5 OWN · R49-1-4, -5: the ledge is the second way; two pieces of it go 0.3 s after his feet touch them: over the teeth, and at its end over the strip → LedgeGap, LedgeEnd",
+    "Fires on the solution run: O3 Beat 1.25 s → O3 Teeth 1.25 s → O4 Strip 3.93 s",
+    "Par 9 s · bot clear 5.02 s · deaths expected 8–15 · tier D6",
+    "Wrong (must die, suite 19): hold right",
+    "Wrong (must die, suite 19): walk onto the strip",
+    "Wrong (must die, suite 19): stand on the ledge's end",
+    "Wrong (must die in the life after a death, suite 19): wait at the spawn after a death",
+    "Wrong (must die in the life after a death, suite 19): the same way as last life, with a look round",
+    "Decision: Declared D6 (the proposal said D5): the estimator sees a reactive copy and timed teeth; the window floor of D6 (5 f) holds",
+    "Decision: Proposal kept: one look for every ghost (alpha 0.45, no tint); standing at the spawn 0.5 s meets it and dies; Restart forgets the ghosts, a death does not; nothing is saved",
+    "Decision: Suite 19 plays every solution twice: in life 1 (no ghost) and in the life after the naive death (the naive ghost in the room); both clear",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l049.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "049·2",
+   "title": "Rewind",
+   "tier": "D6",
+   "line": "O1 the ghost kills on touch and replays backwards: it appears where he died and runs his life back to the spawn, where it fades; a fall is a rise · O2 beat teeth on the floor lane · O3 a piece of the ledge goes 0.3 s after his feet touch it; under it the plain floor (a fall, then the lower lane) · O4 teeth under the ledge's end that pop under whoever lands: a drop off the end dies, a running jump lands past them at the door; a runner on the floor never lands and is safe · O5 the hole in the ledge lets him change lane once on the way down; nobody comes up there",
+   "stage": 2,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1296.0,
+      "h": 96.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te7e3258",
+      "ts": [],
+      "bs": [
+       [
+        48.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 0.0,
+      "y": 96.0,
+      "w": 48.0,
+      "h": 624.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te14a647",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 96.0,
+      "w": 48.0,
+      "h": 624.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te00e314",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 240.0,
+      "y": 528.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te638e75",
+      "ts": [
+       [
+        240.0,
+        336.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 144.0,
+      "y": 480.0,
+      "w": 96.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tefe383d",
+      "ts": [
+       [
+        144.0,
+        240.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 432.0,
+      "w": 96.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te81bd6a",
+      "ts": [
+       [
+        48.0,
+        144.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 576.0,
+      "w": 480.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te630644",
+      "ts": [
+       [
+        336.0,
+        528.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 624.0,
+      "y": 576.0,
+      "w": 624.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te52e9ce",
+      "ts": [
+       [
+        624.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 336.0,
+      "y": 384.0,
+      "w": 336.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te2f1bed",
+      "ts": [
+       [
+        336.0,
+        672.0
+       ]
+      ],
+      "bs": [
+       [
+        336.0,
+        672.0
+       ]
+      ]
+     },
+     {
+      "x": 720.0,
+      "y": 384.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teda911c",
+      "ts": [
+       [
+        720.0,
+        768.0
+       ]
+      ],
+      "bs": [
+       [
+        720.0,
+        768.0
+       ]
+      ]
+     },
+     {
+      "x": 864.0,
+      "y": 384.0,
+      "w": 192.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teb687ab",
+      "ts": [
+       [
+        864.0,
+        1056.0
+       ]
+      ],
+      "bs": [
+       [
+        864.0,
+        1056.0
+       ]
+      ]
+     },
+     {
+      "x": 768.0,
+      "y": 384.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "LedgeGap",
+      "k": "teae1a6b",
+      "ts": [
+       [
+        768.0,
+        864.0
+       ]
+      ],
+      "bs": [
+       [
+        768.0,
+        864.0
+       ]
+      ]
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "dof44842",
+      "open": false,
+      "x": 1212.0,
+      "y": 576.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": [
+     {
+      "h": 12.0,
+      "k": "on082fab",
+      "w": 240.0,
+      "x": 96.0,
+      "y": 384.0,
+      "n": "Bridge"
+     }
+    ]
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 380.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 1.65 s (frame 99): fired O2 Beat, O2 Teeth",
+     "rm": [],
+     "add": {
+      "spikes": [
+       {
+        "d": "u",
+        "k": "sp714e53",
+        "n": 2,
+        "x": 912.0,
+        "y": 564.0,
+        "nm": "Teeth"
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 193.5,
+      "y": 384.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 4.40 s (frame 264): fired O3 LedgeGap",
+     "rm": [
+      "teae1a6b"
+     ],
+     "add": {},
+     "nib": {
+      "p": "fall",
+      "x": 864.5,
+      "y": 342.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 768.0,
+      "y": 382.0,
+      "w": 96.0,
+      "h": 14.0,
+      "t": "O3 LedgeGap"
+     },
+     {
+      "x": 1032.0,
+      "y": 384.0,
+      "w": 144.0,
+      "h": 192.0,
+      "t": "O4 Landing"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M363.5 556 L348 556 L348 531.5 L348 508.5 L336 497.5 L319.5 497.5 L303.5 508 L287 508 L271 476.5 L254.5 456.5 L238.5 448 L222 451.5 L205.5 460 L189.5 451 L173 422.5 L157 405.5 L140.5 400 L124.5 406 L108 412 L116.5 395 L132.5 369 L149 354.5 L165 352 L181.5 361 L197.5 364 L214 364 L230 364 L246.5 364 L262.5 364 L279 364 L295 364 L311.5 364 L327.5 364 L344 364 L360.5 364 L376.5 364 L393 364 L409 364 L425.5 364 L441.5 364 L458 364 L474 364 L490.5 364 L506.5 364 L523 364 L539 364 L555.5 364 L571.5 364 L588 364 L604.5 364 L620.5 364 L637 364 L653 364 L669.5 339.5 L685.5 316.5 L702 305 L718 305.5 L734.5 317.5 L750.5 340.5 L767 364 L783 364 L799.5 332.5 L815.5 312.5 L832 304 L848.5 307.5 L864.5 322 L881 348.5 L897 364 L913.5 364 L929.5 364 L946 364 L962 364 L978.5 364 L994.5 364 L1011 364 L1027 364 L1043.5 364 L1059.5 339.5 L1076 316.5 L1092.5 305 L1108.5 305.5 L1125 317.5 L1141 340.5 L1157.5 375.5 L1173.5 415.5 L1190 455.5 L1206 495.5 L1222.5 535.5 L1230.5 556",
+      "t": "solution (bot, 6.27 s)",
+      "lx": 360.0,
+      "ly": 466.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: The ghost is the mirror image in time of his best attempt: the farther he got, the longer and the more exact the thing that comes back at him. He must alternate the lanes and keep the times in his head.",
+    "O1 OWN · R49-2-1: the ghost kills on touch and replays backwards: it appears where he died and runs his life back to the spawn, where it fades; a fall is a rise → Ghost",
+    "O2 OWN · R49-2-2: beat teeth on the floor lane → Beat, Teeth",
+    "O3 OWN · R49-2-3: a piece of the ledge goes 0.3 s after his feet touch it; under it the plain floor (a fall, then the lower lane) → LedgeGap",
+    "O4 OWN · R49-2-4, -5: teeth under the ledge's end that pop under whoever lands: a drop off the end dies, a running jump lands past them at the door; a runner on the floor never lands and is safe → Landing",
+    "O5 OWN · the hole in the ledge lets him change lane once on the way down; nobody comes up there → @terrain",
+    "Fires on the solution run: O2 Beat 1.25 s → O2 Teeth 1.25 s → O3 LedgeGap 4.00 s",
+    "Par 10 s · bot clear 6.27 s · deaths expected 10–20 · tier D6",
+    "Wrong (must die, suite 19): hold right",
+    "Wrong (must die, suite 19): drop off the ledge's end",
+    "Wrong (must die, suite 19): a hop on the floor before the door",
+    "Wrong (must die in the life after a death, suite 19): wait at the spawn after a death",
+    "Wrong (must die in the life after a death, suite 19): the floor again after the death on the floor",
+    "Decision: Landing teeth 1056–1152 (four teeth; the proposal said five) that bite 24 pt further at both ends: a run off the end comes down about 106 pt out, on their last tooth; the running jump (a 192 pt drop, about 170 pt out) clears them from a 40 pt band",
+    "Decision: The reversed ghost starts with the death's last frames played backwards (the fall is a rise out of the pit): no tell, it has already appeared",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l049.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "049·3",
+   "title": "Burnt Bridges",
+   "tier": "D6",
+   "line": "O1 the ghost passes through him and presses every switch he pressed last life, at double speed: behind him for the first second, ahead of him from then on · O2 four gates, two on each lane, each opened for 2 s by the switch 120 pt before it, once per life; a gate the ghost opened 2 s before he arrives is shut for the rest of the life · O3 teeth on the door platform that pop when he reaches the top step, up 0.5 s, then armed again: a stop or a hop · O4 the hole in the ledge between the second upper switch and its gate lets him change lane: down onto the lower lane, or up a ladder of three one-way rungs out of a spent lower lane (then back to the second upper switch); the left stairs are the other way up",
+   "stage": 3,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1296.0,
+      "h": 96.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te8908cc",
+      "ts": [],
+      "bs": [
+       [
+        48.0,
+        96.0
+       ],
+       [
+        1008.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 0.0,
+      "y": 96.0,
+      "w": 48.0,
+      "h": 624.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te14a647",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 96.0,
+      "w": 48.0,
+      "h": 624.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te00e314",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 240.0,
+      "y": 528.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te638e75",
+      "ts": [
+       [
+        240.0,
+        336.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 144.0,
+      "y": 480.0,
+      "w": 96.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tefe383d",
+      "ts": [
+       [
+        144.0,
+        240.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 432.0,
+      "w": 96.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te81bd6a",
+      "ts": [
+       [
+        48.0,
+        144.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 96.0,
+      "y": 96.0,
+      "w": 912.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tea307db",
+      "ts": [],
+      "bs": [
+       [
+        96.0,
+        1008.0
+       ]
+      ]
+     },
+     {
+      "x": 48.0,
+      "y": 576.0,
+      "w": 912.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te98c1dc",
+      "ts": [
+       [
+        336.0,
+        600.0
+       ],
+       [
+        648.0,
+        840.0
+       ],
+       [
+        888.0,
+        960.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1008.0,
+      "y": 576.0,
+      "w": 240.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te662fb0",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 336.0,
+      "y": 384.0,
+      "w": 360.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tec401e0",
+      "ts": [
+       [
+        336.0,
+        552.0
+       ],
+       [
+        600.0,
+        696.0
+       ]
+      ],
+      "bs": [
+       [
+        336.0,
+        600.0
+       ],
+       [
+        648.0,
+        696.0
+       ]
+      ]
+     },
+     {
+      "x": 744.0,
+      "y": 384.0,
+      "w": 264.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teac1955",
+      "ts": [
+       [
+        744.0,
+        792.0
+       ],
+       [
+        840.0,
+        1008.0
+       ]
+      ],
+      "bs": [
+       [
+        744.0,
+        840.0
+       ],
+       [
+        888.0,
+        1008.0
+       ]
+      ]
+     },
+     {
+      "x": 1008.0,
+      "y": 528.0,
+      "w": 48.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te8d7592",
+      "ts": [
+       [
+        1008.0,
+        1056.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1056.0,
+      "y": 480.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "ted23adb",
+      "ts": [
+       [
+        1056.0,
+        1104.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1104.0,
+      "y": 432.0,
+      "w": 48.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "teb509b2",
+      "ts": [
+       [
+        1104.0,
+        1152.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1152.0,
+      "y": 384.0,
+      "w": 96.0,
+      "h": 192.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te38065a",
+      "ts": [
+       [
+        1152.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 600.0,
+      "y": 432.0,
+      "w": 48.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "L1",
+      "k": "te223379",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 840.0,
+      "y": 432.0,
+      "w": 48.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "L2",
+      "k": "te2b8a50",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 552.0,
+      "y": 288.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "U1",
+      "k": "tea67c8f",
+      "ts": [
+       [
+        552.0,
+        600.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 792.0,
+      "y": 288.0,
+      "w": 48.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "U2",
+      "k": "te7dd99f",
+      "ts": [
+       [
+        792.0,
+        840.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do81f2be",
+      "open": false,
+      "x": 1200.0,
+      "y": 384.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [
+     {
+      "art": [
+       [
+        -12.0,
+        -3.0,
+        24.0,
+        9.0,
+        "body"
+       ],
+       [
+        -9.0,
+        -6.0,
+        18.0,
+        3.0,
+        "edge"
+       ]
+      ],
+      "b": true,
+      "cog": false,
+      "k": "sa836745",
+      "r": 12.0,
+      "x": 480.0,
+      "y": 570.0,
+      "n": "SwL1"
+     },
+     {
+      "art": [
+       [
+        -12.0,
+        -3.0,
+        24.0,
+        9.0,
+        "body"
+       ],
+       [
+        -9.0,
+        -6.0,
+        18.0,
+        3.0,
+        "edge"
+       ]
+      ],
+      "b": true,
+      "cog": false,
+      "k": "saa8eb6a",
+      "r": 12.0,
+      "x": 720.0,
+      "y": 570.0,
+      "n": "SwL2"
+     },
+     {
+      "art": [
+       [
+        -12.0,
+        -3.0,
+        24.0,
+        9.0,
+        "body"
+       ],
+       [
+        -9.0,
+        -6.0,
+        18.0,
+        3.0,
+        "edge"
+       ]
+      ],
+      "b": true,
+      "cog": false,
+      "k": "sa8ae83d",
+      "r": 12.0,
+      "x": 432.0,
+      "y": 378.0,
+      "n": "SwU1"
+     },
+     {
+      "art": [
+       [
+        -12.0,
+        -3.0,
+        24.0,
+        9.0,
+        "body"
+       ],
+       [
+        -9.0,
+        -6.0,
+        18.0,
+        3.0,
+        "edge"
+       ]
+      ],
+      "b": true,
+      "cog": false,
+      "k": "sa30cfa1",
+      "r": 12.0,
+      "x": 672.0,
+      "y": 378.0,
+      "n": "SwU2"
+     }
+    ],
+    "oneways": [
+     {
+      "h": 12.0,
+      "k": "on082fab",
+      "w": 240.0,
+      "x": 96.0,
+      "y": 384.0,
+      "n": "Bridge"
+     },
+     {
+      "h": 12.0,
+      "k": "on5ac8a9",
+      "w": 48.0,
+      "x": 696.0,
+      "y": 528.0,
+      "n": "Ladder1"
+     },
+     {
+      "h": 12.0,
+      "k": "onc93eec",
+      "w": 48.0,
+      "x": 696.0,
+      "y": 480.0,
+      "n": "Ladder2"
+     },
+     {
+      "h": 12.0,
+      "k": "on6ebc36",
+      "w": 48.0,
+      "x": 696.0,
+      "y": 432.0,
+      "n": "Ladder3"
+     }
+    ]
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 380.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 1.72 s (frame 103): fired O2 L1, O2 SwL1, O2 L2, O2 SwL2",
+     "rm": [
+      "sa836745",
+      "saa8eb6a",
+      "te223379",
+      "te2b8a50",
+      "te98c1dc",
+      "teac1955",
+      "tec401e0"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 600.0,
+        "y": 576.0,
+        "w": 48.0,
+        "h": 144.0,
+        "top": true,
+        "bot": false,
+        "n": "L1",
+        "k": "te14d7bd",
+        "ts": [
+         [
+          600.0,
+          648.0
+         ]
+        ],
+        "bs": [
+         [
+          600.0,
+          648.0
+         ]
+        ]
+       },
+       {
+        "x": 840.0,
+        "y": 576.0,
+        "w": 48.0,
+        "h": 144.0,
+        "top": true,
+        "bot": false,
+        "n": "L2",
+        "k": "tef5cfaa",
+        "ts": [
+         [
+          840.0,
+          888.0
+         ]
+        ],
+        "bs": [
+         [
+          840.0,
+          888.0
+         ]
+        ]
+       },
+       {
+        "x": 48.0,
+        "y": 576.0,
+        "w": 912.0,
+        "h": 144.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "tec84c70",
+        "ts": [
+         [
+          336.0,
+          960.0
+         ]
+        ],
+        "bs": []
+       },
+       {
+        "x": 336.0,
+        "y": 384.0,
+        "w": 360.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "ted20471",
+        "ts": [
+         [
+          336.0,
+          552.0
+         ],
+         [
+          600.0,
+          696.0
+         ]
+        ],
+        "bs": [
+         [
+          336.0,
+          696.0
+         ]
+        ]
+       },
+       {
+        "x": 744.0,
+        "y": 384.0,
+        "w": 264.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te5cb468",
+        "ts": [
+         [
+          744.0,
+          792.0
+         ],
+         [
+          840.0,
+          1008.0
+         ]
+        ],
+        "bs": [
+         [
+          744.0,
+          1008.0
+         ]
+        ]
+       }
+      ],
+      "saws": [
+       {
+        "art": [
+         [
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          -6.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa1f117f",
+        "r": 12.0,
+        "x": 480.0,
+        "y": 576.0,
+        "n": "SwL1"
+       },
+       {
+        "art": [
+         [
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          -6.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa6288b2",
+        "r": 12.0,
+        "x": 720.0,
+        "y": 576.0,
+        "n": "SwL2"
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 799.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 3.58 s (frame 215): fired O3 PlatformTeeth",
+     "rm": [
+      "sa836745",
+      "saa8eb6a",
+      "te2b8a50",
+      "te98c1dc",
+      "teac1955"
+     ],
+     "add": {
+      "terrain": [
+       {
+        "x": 840.0,
+        "y": 540.0,
+        "w": 48.0,
+        "h": 144.0,
+        "top": true,
+        "bot": false,
+        "n": "L2",
+        "k": "tee9a16a",
+        "ts": [
+         [
+          840.0,
+          888.0
+         ]
+        ],
+        "bs": [
+         [
+          840.0,
+          888.0
+         ]
+        ]
+       },
+       {
+        "x": 48.0,
+        "y": 576.0,
+        "w": 912.0,
+        "h": 144.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "teeb6e49",
+        "ts": [
+         [
+          336.0,
+          600.0
+         ],
+         [
+          648.0,
+          960.0
+         ]
+        ],
+        "bs": []
+       },
+       {
+        "x": 744.0,
+        "y": 384.0,
+        "w": 264.0,
+        "h": 48.0,
+        "top": true,
+        "bot": false,
+        "n": "Terrain",
+        "k": "te5cb468",
+        "ts": [
+         [
+          744.0,
+          792.0
+         ],
+         [
+          840.0,
+          1008.0
+         ]
+        ],
+        "bs": [
+         [
+          744.0,
+          1008.0
+         ]
+        ]
+       }
+      ],
+      "spikes": [
+       {
+        "d": "u",
+        "k": "sp1b6c5a",
+        "n": 2,
+        "x": 1152.0,
+        "y": 372.0,
+        "nm": "PlatformTeeth"
+       }
+      ],
+      "saws": [
+       {
+        "art": [
+         [
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          -6.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa1f117f",
+        "r": 12.0,
+        "x": 480.0,
+        "y": 576.0,
+        "n": "SwL1"
+       },
+       {
+        "art": [
+         [
+          -12.0,
+          -3.0,
+          24.0,
+          9.0,
+          "body"
+         ],
+         [
+          -9.0,
+          -6.0,
+          18.0,
+          3.0,
+          "edge"
+         ]
+        ],
+        "b": true,
+        "cog": false,
+        "k": "sa6288b2",
+        "r": 12.0,
+        "x": 720.0,
+        "y": 576.0,
+        "n": "SwL2"
+       }
+      ]
+     },
+     "nib": {
+      "p": "idle",
+      "x": 1140.0,
+      "y": 432.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 468.0,
+      "y": 540.0,
+      "w": 24.0,
+      "h": 36.0,
+      "t": "O2 SwL1"
+     },
+     {
+      "x": 708.0,
+      "y": 540.0,
+      "w": 24.0,
+      "h": 36.0,
+      "t": "O2 SwL2"
+     },
+     {
+      "x": 420.0,
+      "y": 348.0,
+      "w": 24.0,
+      "h": 36.0,
+      "t": "O2 SwU1"
+     },
+     {
+      "x": 660.0,
+      "y": 348.0,
+      "w": 24.0,
+      "h": 36.0,
+      "t": "O2 SwU2"
+     },
+     {
+      "x": 1100.0,
+      "y": 384.0,
+      "w": 12.0,
+      "h": 48.0,
+      "t": "O3 PlatformTeeth"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M396.5 556 L412.5 556 L429 556 L445 556 L461.5 556 L477.5 556 L494 556 L510 556 L526.5 556 L542.5 556 L559 556 L575 556 L591.5 556 L607.5 556 L624 556 L640.5 556 L656.5 556 L673 556 L689 556 L705.5 556 L721.5 556 L738 556 L754 556 L770.5 556 L786.5 556 L803 556 L819 556 L835.5 556 L851.5 556 L868 556 L884.5 556 L900.5 556 L917 556 L933 556 L949.5 531.5 L965.5 508.5 L982 497 L998 497.5 L1014.5 508 L1030.5 508 L1044 508 L1044 476.5 L1044 456.5 L1060 448.5 L1076.5 451.5 L1092 460 L1092 428.5 L1092 408.5 L1108 400 L1124.5 403.5 L1140 412 L1140 380.5 L1140 360.5 L1156 352.5 L1172.5 355.5 L1188.5 364",
+      "t": "solution (bot, 4.92 s)",
+      "lx": 360.0,
+      "ly": 466.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: He expects the ghost to kill and runs from a thing that cannot hurt him; what it does he sees only at a shut gate, 2 s too late. The gates that bite are exactly the ones nearest his last death, so the farther he got, the more of his way is taken from him.",
+    "O1 OWN · R49-3-1: the ghost passes through him and presses every switch he pressed last life, at double speed: behind him for the first second, ahead of him from then on → Ghost",
+    "O2 OWN · R49-3-2, -3: four gates, two on each lane, each opened for 2 s by the switch 120 pt before it, once per life; a gate the ghost opened 2 s before he arrives is shut for the rest of the life → SwL1, L1, SwL2, L2, SwU1, U1, SwU2, U2",
+    "O3 OWN · R49-3-4: teeth on the door platform that pop when he reaches the top step, up 0.5 s, then armed again: a stop or a hop → PlatformTeeth",
+    "O4 OWN · R49-3-5: the hole in the ledge between the second upper switch and its gate lets him change lane: down onto the lower lane, or up a ladder of three one-way rungs out of a spent lower lane (then back to the second upper switch); the left stairs are the other way up → @terrain",
+    "Fires on the solution run: O2 L1 0.33 s → O2 SwL1 0.33 s → O2 L2 1.32 s → O2 SwL2 1.32 s → O3 PlatformTeeth 3.18 s",
+    "Par 9 s · bot clear 4.92 s · deaths expected 10–20 · tier D6",
+    "Wrong (must die, suite 19): hold right",
+    "Wrong (must die, suite 19): run onto the door platform",
+    "Wrong (must fall back, suite 19): a jump from the ledge's end to the door platform: 144 pt, he comes down on the stairs",
+    "Decision: The upper gates rise into a roof over the ledge (the ledge is 48 thick with the lower lane under it: nothing can sink into it); the lower gates sink into the floor. Both are walls of the terrain look",
+    "Decision: A gate that comes back while he stands in its line crushes him (the proposal said push; there is no room to push him to). In play the gate is open 2 s and 0.5 s from its switch",
+    "Decision: The naive run presses L1 at ≈ 1.35 s and L2 at ≈ 2.3 s and dies in the pit; its ghost at double speed presses them at ≈ 1.2 and ≈ 1.65 s: both gates are still open when the lower solution arrives (suite 61 measures it)",
+    "Decision: A spent lower lane is a box between two shut gates: the ladder under the hole is its way out (the proposal left the life to the pit or Restart; between L1 and L2 neither could be reached). A spent upper lane drops through the hole onto the lower one. Only the lower lane past L2 with a spent upper lane is given up (Restart)",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l049.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "049·4",
+   "title": "Not You",
+   "tier": "D6",
+   "line": "O1 the ghost passes through him; while it is in the room the slabs go for it, not for him; from the moment it is gone (and in life 1) they go for him · O2 three stone slabs under the ceiling follow their target's x at 220 pt/s within their range and fall (288 pt in 0.6 s) once it has stood still 0.25 s under them; a slab lies as a step, never rises again, shatters when it lands on the ghost, and waits while another lies under the spot · O3 the wall before the door is 72 high: a lying slab beside it is the step he needs",
+   "stage": 4,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1296.0,
+      "h": 240.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te98333b",
+      "ts": [],
+      "bs": [
+       [
+        48.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 0.0,
+      "y": 240.0,
+      "w": 48.0,
+      "h": 480.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tee15fdf",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 240.0,
+      "w": 48.0,
+      "h": 480.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te9b1a30",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 576.0,
+      "w": 624.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te026635",
+      "ts": [
+       [
+        48.0,
+        672.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 768.0,
+      "y": 576.0,
+      "w": 480.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te291b0f",
+      "ts": [
+       [
+        768.0,
+        1056.0
+       ],
+       [
+        1104.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 1056.0,
+      "y": 504.0,
+      "w": 48.0,
+      "h": 72.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te3423a0",
+      "ts": [
+       [
+        1056.0,
+        1104.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [],
+    "blocks": [
+     {
+      "h": 48.0,
+      "k": "blf5d427",
+      "n": "SlabA",
+      "w": 72.0,
+      "x": 63.7,
+      "y": 240.0
+     },
+     {
+      "h": 48.0,
+      "k": "bl9d5dc6",
+      "n": "SlabB",
+      "w": 72.0,
+      "x": 492.0,
+      "y": 240.0
+     },
+     {
+      "h": 48.0,
+      "k": "bl62ec73",
+      "n": "SlabC",
+      "w": 72.0,
+      "x": 780.0,
+      "y": 240.0
+     }
+    ],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "do3a0404",
+      "open": false,
+      "x": 1180.0,
+      "y": 576.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": []
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 380.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 3.33 s (frame 200): fired O2 SlabB",
+     "rm": [
+      "bl62ec73",
+      "bl9d5dc6",
+      "blf5d427"
+     ],
+     "add": {
+      "blocks": [
+       {
+        "h": 48.0,
+        "k": "ble9f61a",
+        "n": "SlabA",
+        "w": 72.0,
+        "x": 492.0,
+        "y": 240.0
+       },
+       {
+        "h": 48.0,
+        "k": "bl2eaa4c",
+        "n": "SlabB",
+        "w": 72.0,
+        "x": 995.6,
+        "y": 362.7
+       },
+       {
+        "h": 48.0,
+        "k": "blc3c5e8",
+        "n": "SlabC",
+        "w": 72.0,
+        "x": 925.9,
+        "y": 240.0
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "run",
+      "x": 954.5,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 3.33 s (frame 200): no new trap",
+     "rm": [
+      "bl62ec73",
+      "bl9d5dc6",
+      "blf5d427"
+     ],
+     "add": {
+      "blocks": [
+       {
+        "h": 48.0,
+        "k": "ble9f61a",
+        "n": "SlabA",
+        "w": 72.0,
+        "x": 492.0,
+        "y": 240.0
+       },
+       {
+        "h": 48.0,
+        "k": "bl2eaa4c",
+        "n": "SlabB",
+        "w": 72.0,
+        "x": 995.6,
+        "y": 362.7
+       },
+       {
+        "h": 48.0,
+        "k": "blc3c5e8",
+        "n": "SlabC",
+        "w": 72.0,
+        "x": 925.9,
+        "y": 240.0
+       }
+      ]
+     },
+     "nib": {
+      "fl": true,
+      "p": "run",
+      "x": 954.5,
+      "y": 576.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [],
+    "sol": [
+     {
+      "g": "M396.5 556 L412.5 556 L429 556 L445 556 L461.5 556 L477.5 556 L494 556 L510 556 L526.5 556 L542.5 556 L559 556 L575 556 L591.5 556 L607.5 556 L624 556 L640.5 556 L656.5 556 L673 556 L689 524.5 L705.5 504.5 L721.5 496 L738 499.5 L754 514 L770.5 540.5 L786.5 556 L803 556 L819 556 L835.5 556 L851.5 556 L868 556 L884.5 556 L900.5 556 L917 556 L933 556 L949.5 556 L965.5 556 L982 556 L998 556 L1014.5 556 L1028.5 556 L1003 556 L987 556 L970.5 556 L954.5 556 L938 556 L922 556 L905.5 556 L922 556 L938 556 L954.5 556 L970.5 524.5 L987 504.5 L1003 496 L1019.5 499.5 L1035.5 508 L1044 499 L1052 470.5 L1068.5 453.5 L1084.5 448 L1101 454 L1117 471.5 L1133.5 501 L1149.5 539.5 L1166 556",
+      "t": "solution (bot, 5.18 s)",
+      "lx": 360.0,
+      "ly": 466.0
+     }
+    ],
+    "labels": [
+     {
+      "x": 63.6666679382324,
+      "y": 206.0,
+      "t": "O2 SlabA"
+     }
+    ]
+   },
+   "notes": [
+    "Why harder: He is safe while the ghost lives and unsafe the moment it dies, and he knows that moment only roughly. The better his last life, the more slabs it wastes now. 'Do not stand still' and 'stand still to get a step' are both true, at different times.",
+    "O1 OWN · R49-4-1, -4: the ghost passes through him; while it is in the room the slabs go for it, not for him; from the moment it is gone (and in life 1) they go for him → Ghost",
+    "O2 OWN · R49-4-2, -3: three stone slabs under the ceiling follow their target's x at 220 pt/s within their range and fall (288 pt in 0.6 s) once it has stood still 0.25 s under them; a slab lies as a step, never rises again, shatters when it lands on the ghost, and waits while another lies under the spot → SlabA, SlabB, SlabC",
+    "O3 OWN · R49-4-5: the wall before the door is 72 high: a lying slab beside it is the step he needs → @terrain",
+    "Fires on the solution run: O2 SlabB 2.93 s",
+    "Par 9 s · bot clear 5.18 s · deaths expected 12–25 · tier D6",
+    "Wrong (must die, suite 19): hold right",
+    "Wrong (must die, suite 19): a look at the pit",
+    "Wrong (must die, suite 19): stand at the wall and stay",
+    "Wrong (must die in the life after a death, suite 19): stand still while the ghost lives, and go on standing when it is gone",
+    "Decision: Proposal kept: a slab that lands on the ghost shatters; a life whose ghost wasted B and C has no step and is given up (the pit, or Restart)",
+    "Decision: A slab also waits while another one is still falling over the spot, so two slabs never land on one place",
+    "Decision: In the life after a death he waits by the wall until the ghost is gone before he stands still to call a slab (the bot: `ghost_gone`): while the ghost lives a stop calls nothing, and the first slab the ghost calls is the one it wastes",
+    "Decision: The slabs are honest stone movers (BlockVisual.stone): no disguise, so no VTC painter; they move only to follow, a visible motion",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l049.py: edit the spec (or its \"views\"), never this card."
+   ]
+  },
+  {
+   "id": "049·5",
+   "title": "Family Reunion",
+   "tier": "D7",
+   "line": "O1 the ghost of the last life, forwards, kills on touch, 0.5 s behind him (the rule of 049·1) · O2 the ghost of the life before last, backwards, kills on touch (the rule of 049·2); life 2 has only the first, life 3 on has both · O3 the door is shut while a ghost is in the room or still to come, and opens 0.3 s after the last one has faded; life 1 open from the start · O4 three lanes 144 apart: the floor with the pit and the beat teeth; the middle lane with a piece that goes 0.3 s after his feet, ending over the beat teeth; the top lane, reached over two one-way rungs, with a strip that opens 0.2 s after its zone, ending over the plain floor by the door",
+   "stage": 5,
+   "base": {
+    "terrain": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1296.0,
+      "h": 96.0,
+      "top": false,
+      "bot": true,
+      "n": "Terrain",
+      "k": "te7e3258",
+      "ts": [],
+      "bs": [
+       [
+        48.0,
+        1248.0
+       ]
+      ]
+     },
+     {
+      "x": 0.0,
+      "y": 96.0,
+      "w": 48.0,
+      "h": 624.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te14a647",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 1248.0,
+      "y": 96.0,
+      "w": 48.0,
+      "h": 624.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te00e314",
+      "ts": [],
+      "bs": []
+     },
+     {
+      "x": 240.0,
+      "y": 528.0,
+      "w": 96.0,
+      "h": 48.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te638e75",
+      "ts": [
+       [
+        240.0,
+        336.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 144.0,
+      "y": 480.0,
+      "w": 96.0,
+      "h": 96.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tefe383d",
+      "ts": [
+       [
+        144.0,
+        240.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 432.0,
+      "w": 96.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te81bd6a",
+      "ts": [
+       [
+        48.0,
+        144.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 48.0,
+      "y": 576.0,
+      "w": 576.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "tec0fc0a",
+      "ts": [
+       [
+        336.0,
+        624.0
+       ]
+      ],
+      "bs": []
+     },
+     {
+      "x": 720.0,
+      "y": 576.0,
+      "w": 528.0,
+      "h": 144.0,
+      "top": true,
+      "bot": false,
+      "n": "Terrain",
+      "k": "te7529f7",
+      "ts": [
+       [
+        720.0,
+        1248.0
+       ]
+      ],
+      "bs": []
+     }
+    ],
+    "spikes": [],
+    "blocks": [],
+    "embers": [],
+    "doors": [
+     {
+      "fake": false,
+      "k": "dof44842",
+      "open": false,
+      "x": 1212.0,
+      "y": 576.0,
+      "n": "Exit"
+     }
+    ],
+    "springs": [],
+    "tiles": [],
+    "domes": [],
+    "saws": [],
+    "oneways": [
+     {
+      "h": 12.0,
+      "k": "ond5cc97",
+      "w": 576.0,
+      "x": 144.0,
+      "y": 432.0,
+      "n": "Ledge1a"
+     },
+     {
+      "h": 12.0,
+      "k": "oneddacc",
+      "w": 96.0,
+      "x": 384.0,
+      "y": 384.0,
+      "n": "Rung1"
+     },
+     {
+      "h": 12.0,
+      "k": "on1d4e77",
+      "w": 96.0,
+      "x": 432.0,
+      "y": 336.0,
+      "n": "Rung2"
+     },
+     {
+      "h": 12.0,
+      "k": "on43b46a",
+      "w": 96.0,
+      "x": 816.0,
+      "y": 432.0,
+      "n": "Ledge1b"
+     },
+     {
+      "h": 12.0,
+      "k": "on62cf8c",
+      "w": 432.0,
+      "x": 480.0,
+      "y": 288.0,
+      "n": "Ledge2a"
+     },
+     {
+      "h": 12.0,
+      "k": "on4cf301",
+      "w": 48.0,
+      "x": 1008.0,
+      "y": 288.0,
+      "n": "Ledge2b"
+     },
+     {
+      "h": 12.0,
+      "k": "on48e6b7",
+      "w": 96.0,
+      "x": 720.0,
+      "y": 432.0,
+      "n": "Ledge1Gap"
+     },
+     {
+      "h": 12.0,
+      "k": "on6d7e66",
+      "w": 96.0,
+      "x": 912.0,
+      "y": 288.0,
+      "n": "Ledge2Strip"
+     }
+    ]
+   },
+   "states": [
+    {
+     "name": "Player view",
+     "cap": "1 · Player view at rest (frame 0): every hidden piece looks like terrain",
+     "rm": [],
+     "add": {},
+     "nib": {
+      "p": "idle",
+      "x": 380.0,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Triggered view",
+     "cap": "2 · 1.65 s (frame 99): fired O4 Beat, O4 Teeth",
+     "rm": [],
+     "add": {
+      "spikes": [
+       {
+        "d": "u",
+        "k": "spe951e9",
+        "n": 2,
+        "x": 960.0,
+        "y": 564.0,
+        "nm": "Teeth"
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 782.5,
+      "y": 576.0
+     }
+    },
+    {
+     "name": "Late view",
+     "cap": "3 · 1.65 s (frame 99): no new trap",
+     "rm": [],
+     "add": {
+      "spikes": [
+       {
+        "d": "u",
+        "k": "spe951e9",
+        "n": 2,
+        "x": 960.0,
+        "y": 564.0,
+        "nm": "Teeth"
+       }
+      ]
+     },
+     "nib": {
+      "p": "run",
+      "x": 782.5,
+      "y": 576.0
+     }
+    }
+   ],
+   "dev": {
+    "on": 1,
+    "zones": [
+     {
+      "x": 720.0,
+      "y": 430.0,
+      "w": 96.0,
+      "h": 14.0,
+      "t": "O4 Ledge1Gap"
+     },
+     {
+      "x": 840.0,
+      "y": 240.0,
+      "w": 168.0,
+      "h": 50.0,
+      "t": "O4 Ledge2Strip"
+     }
+    ],
+    "sol": [
+     {
+      "g": "M396.5 556 L412.5 556 L429 556 L445 556 L461.5 556 L477.5 556 L494 556 L510 556 L526.5 556 L542.5 556 L559 556 L575 556 L591.5 556 L607.5 556 L624 547 L640.5 518.5 L656.5 501.5 L673 496 L689 502 L705.5 519.5 L721.5 548.5 L738 556 L754 556 L770.5 556 L786.5 556 L803 556 L819 556 L835.5 556 L851.5 556 L868 556 L884.5 556 L900.5 556 L926 556 L942 556 L958.5 556 L974.5 556 L991 556 L1007 556 L1023.5 556 L1039.5 556 L1056 556 L1072 556 L1088.5 556 L1105 556 L1121 556 L1137.5 556 L1153.5 556 L1170 556 L1186 556",
+      "t": "solution (bot, 5.77 s)",
+      "lx": 360.0,
+      "ly": 466.0
+     }
+    ],
+    "labels": []
+   },
+   "notes": [
+    "Why harder: His two best attempts are in the room with him and the door waits for the longer of them: every good attempt makes the next one longer. In life 2 he reaches the door and it does not open.",
+    "O1 OWN · R49-5-1: the ghost of the last life, forwards, kills on touch, 0.5 s behind him (the rule of 049·1) → GhostA",
+    "O2 OWN · R49-5-2: the ghost of the life before last, backwards, kills on touch (the rule of 049·2); life 2 has only the first, life 3 on has both → GhostB",
+    "O3 OWN · R49-5-3: the door is shut while a ghost is in the room or still to come, and opens 0.3 s after the last one has faded; life 1 open from the start → @exit",
+    "O4 OWN · R49-5-5: three lanes 144 apart: the floor with the pit and the beat teeth; the middle lane with a piece that goes 0.3 s after his feet, ending over the beat teeth; the top lane, reached over two one-way rungs, with a strip that opens 0.2 s after its zone, ending over the plain floor by the door → Beat, Teeth, Ledge1Gap, Ledge2Strip",
+    "Fires on the solution run: O4 Beat 1.25 s → O4 Teeth 1.25 s",
+    "Par 12 s · bot clear 5.77 s · deaths expected 20–40 · tier D7",
+    "Wrong (must die, suite 19): hold right",
+    "Wrong (must fall back, suite 19): walk over the middle lane's piece",
+    "Wrong (must die in the life after a death, suite 19): wait at the spawn after a death",
+    "Wrong (must die in the life after a death, suite 19): the floor again, slower",
+    "Decision: The lanes are one-way lines 12 pt thick (not 48 pt slabs): with 48 pt ledges the lane under one would be 96 high and a jump there would bump; now every lane has 132 pt of head room",
+    "Decision: The proposal's landing teeth under the top lane's end were tried and dropped: a run off a 288 pt edge comes down about 145 pt out (the fall cap of 600 pt/s), where the door stands, and a jump even further; with the wall at 1248 nothing could tell a drop from a jump there. The top lane's hazard is its strip; its end is a drop onto the plain floor. The middle lane's end at 912 drops onto the beat teeth",
+    "Decision: Recordings are replayed for at most 30 s in this stage (proposal R49-5-4): a ghost of a longer life fades at 30 s wherever it is; the door waits that long at most",
+    "Decision: The top lane's strip is a hidden_platform with a look-ahead zone (the collapsing_floor piece is 48 thick and would not look like a line)",
+    "Generated by tools/levels/pencil_export.py from tools/levels/batch*/l049.py: edit the spec (or its \"views\"), never this card."
+   ]
+  }
+ ]
+}

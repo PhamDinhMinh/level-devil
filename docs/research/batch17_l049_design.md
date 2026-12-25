@@ -309,3 +309,33 @@ three landings (floor, Nib, ghost), and the death → solution check with a ghos
 3. **049·4:** a slab that falls on the ghost shatters (a life can run out of slabs and has to be given up), or lies as a step (easier; the ghost would then help, which the level's rule forbids)?
 4. **049·5:** the door waits for the longer ghost, at most 30 s. Is 30 s acceptable as the longest wait, or should it be 20 s?
 5. **Restart forgets the ghosts** (like memory marks), a death does not. Confirm; and confirm that nothing of the recording is ever saved or shown anywhere but in the room.
+
+## 6. Built (2026-12-25, Batch 20)
+
+Approved by the owner on 2026-12-25 and built the same day in one go (spec `tools/levels/batch20/l049.py`, suite 61, [HANDOFF_BATCH_20.md](../HANDOFF_BATCH_20.md),
+[BATCH_20.md](../BATCH_20.md)). Level name **Déjà Vu**; 049·2 is **Rewind** ("The Way Back" is Level 030). What differs from the proposal, and why:
+
+| Where | Proposal | Built | Why |
+|---|---|---|---|
+| every stage | 48-step stairs standing on the lane (x 192–384) | three solid steps in the left corner (96 wide, climbed leftwards), a one-way bridge onto the ledge, spawn x 380 | stairs on the lane are a wall across it: the floor lane could not be run |
+| 049·1 | ledge 384–1200 | ledge 336–816 and 912–1104 (the two vanishing pieces as before) | the corner stairs take the first 336 pt |
+| 049·2 | landing teeth 1056–1176 (five), pop 0.1 s | four teeth 1056–1152 that bite 24 pt further at both ends (overhang; the picture is unchanged) and are up the instant he lands (pop 0.02 s) | a run off the 192 pt edge comes down ≈ 106 pt out (the fall cap of 600 pt/s), on the last tooth, and had slid off a 0.1 s pop; the running jump (≈ 170 pt) clears them from a 40 pt band |
+| 049·3 | hole 648–696, upper switch at 672 | hole 696–744, switch at 672 (zone 660–684), a ladder of three one-way rungs under the hole | the switch stood inside the hole; a spent lower lane was a box between two shut gates with no death to end it: the ladder is its way out (up to the second upper switch) |
+| 049·3 | gates push, no crush | gates crush whoever stands in their line when they come back | a lower gate rising under the ledge has nowhere to push him; the upper gates rise into a roof over the ledge (nothing can sink into a 48 pt ledge with a lane under it) |
+| 049·4 | drop 288 pt in 0.4 s, linear | a fall under gravity 1600 pt/s²: 288 pt in 0.6 s, the head of a standing Nib after 0.56 s | 0.4 s is less than react 0.25 s + step 0.2 s: nobody could step out of it; 0.56 s can be done |
+| 049·4 | a slab waits while another lies under the spot | … or is still falling over it | two slabs that fire in the same frame would land on one spot |
+| 049·4 | the slabs hunt him from the moment the ghost is gone | also while the ghost is still to come (the 0.5 s lag) nobody is hunted | otherwise a stand at the spawn in life 2 calls a slab before the ghost has appeared |
+| 049·5 | ledges 48 pt thick, 144 apart; steps to ledge 2; collapsing strip | one-way lines 12 pt thick at 432 and 288; two one-way rungs (384, 336) up to ledge 2; the strip a `hidden_platform` with a look-ahead zone | 48 pt ledges leave 96 pt under them and a jump there bumps; a `collapsing_floor` piece does not look like a line |
+| 049·5 | landing teeth under the end of ledge 2 | **no landing teeth**; the top lane ends over the plain floor by the door, its hazard is its strip; the middle lane ends at 912 over the beat teeth | a run off a 288 pt edge comes down ≈ 145 pt out (the fall cap), where the door stands, and a jump at the wall: with the wall at 1248 nothing could tell a drop from a jump there (tried, measured, dropped) |
+| 049·1 tier | D5 | D6 | estimator D5, level curve D6; the window floor of D6 holds |
+
+Measured (bot, fixed 60 fps; the final numbers stand in [BATCH_20.md](../BATCH_20.md)): clears ≈ 5.0 / 6.3 / 4.9 / 5.2 / 5.8 s; narrowest take-off windows ≈ 11 / 8 / 13 / 11 / 11 f; estimator D5 / D7 / D5 / D5 / D7
+against declared D6 / D6 / D6 / D6 / D7 (suite 19 allows 2). Suite 19 plays every solution in life 1 and in the life after the naive death (the naive
+ghost in the room); the `"after"` wrong routes (wait at the spawn, the same way with a look round) die in that life. Suite 61 measures: the ghost
+appears 30 f after control and stands where the recording stands; the reversed ghost rises out of the pit; the pressing ghost fires the lower
+switches at 0.5 s + half his own time; a life that pressed late (≈ 3.8 s and ≈ 8.3 s) finds L2 shut at the same pace next life and climbs out by the
+ladder; a slab drops 15 f after the stop and crushes 34 f into its fall; it shatters on the ghost; two slabs never land on one spot; the door of
+·5 is shut from the first frame of life 2 and opens 18 f after the last ghost; 30 s cap; two lives of 60 s hold 65 KB (ceiling 72).
+
+Open for the owner (questions 2 and 3 of §5 remain his): the spawn stand of 0.5 s that dies in ·1, ·2, ·5 (built as proposed); shatter (built)
+against lie in ·4. Everything else was built as proposed.

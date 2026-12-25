@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://traps/ghost.gd" id="3"]
+[ext_resource type="Script" path="res://traps/hunting_slab.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="5"]
+
+[node name="Stage04" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l049_s04"
+spawn_point = Vector2(380, 576)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 576
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 1296, 240), Rect2(0, 240, 48, 480), Rect2(1248, 240, 48, 480), Rect2(48, 576, 624, 144), Rect2(768, 576, 480, 144), Rect2(1056, 504, 48, 72)])
+
+[node name="Ghost" type="Node2D" parent="."]
+script = ExtResource("3")
+lag = 0.5
+touch = 0
+hunted = true
+trap_id = &"l049_s04_ghost"
+
+[node name="SlabA" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(60, 240, 72, 48)
+range_x = Vector2(96, 528)
+hunts = NodePath("../Ghost")
+trap_id = &"l049_s04_slaba"
+
+[node name="SlabB" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(492, 240, 72, 48)
+range_x = Vector2(528, 1032)
+hunts = NodePath("../Ghost")
+trap_id = &"l049_s04_slabb"
+
+[node name="SlabC" type="Node2D" parent="."]
+script = ExtResource("4")
+rect = Rect2(780, 240, 72, 48)
+range_x = Vector2(816, 1056)
+hunts = NodePath("../Ghost")
+trap_id = &"l049_s04_slabc"
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1180, 576)
+script = ExtResource("5")
