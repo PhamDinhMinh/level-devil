@@ -1,5 +1,5 @@
 extends TrapBase
-## Batch 16, Level 046·1 (reference L46 S1, docs/research/batch16_l46_measured.md): a floor with one gap in it, and the gap moves. Nothing here kills:
+## Batch 16, Level 050·1 (built as 046) (reference L46 S1, docs/research/batch16_l46_measured.md): a floor with one gap in it, and the gap moves. Nothing here kills:
 ## he falls a storey or two. Floor, picture and gap are one thing in every frame. Two ways to use it, one per strip:
 ##   lands = true    the gap goes to where he is going to land. Each time Nib jumps (from this floor, or from up to `reach` above it) the place where
 ##                   he would come down if he kept his speed is worked out, and the gap slides there in `slide_time`; the old place is floor again.

@@ -1,9 +1,9 @@
 {
- "level": 46,
+ "level": 50,
  "generated_by": "tools/levels/build_batch01.py",
  "stages": [
   {
-   "id": "l046_s01",
+   "id": "l050_s01",
    "solution": [
     "dir r",
     "to 226",
@@ -547,7 +547,7 @@
    ]
   },
   {
-   "id": "l046_s02",
+   "id": "l050_s02",
    "solution": [
     "dir l",
     "to 104",
@@ -1063,7 +1063,7 @@
    ]
   },
   {
-   "id": "l046_s03",
+   "id": "l050_s03",
    "solution": [
     "to 490",
     "jump 10",
@@ -1484,7 +1484,7 @@
    ]
   },
   {
-   "id": "l046_s04",
+   "id": "l050_s04",
    "solution": [
     "wait 5",
     "to 392",
@@ -1924,7 +1924,7 @@
    ]
   },
   {
-   "id": "l046_s05",
+   "id": "l050_s05",
    "solution": [
     "dir l",
     "to 1090",

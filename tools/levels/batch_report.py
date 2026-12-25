@@ -119,7 +119,7 @@ def sec_overview(levels, specs, report):
     for n in levels:
         lv = specs[n].LEVEL
         L.append("| %03d | %s | %s | %s |" % (n, cell(lv.get("name", "")), cell(lv.get("reference", "")), cell(lv.get("goal", ""))))
-    L += ["", "| Stage | Name | Tier | Par (s) | Deaths exp. | Bot clear (s) | Narrowest window (f) | R | A | Wrong routes |",
+    L += ["", "| Stage | Name | Tier | Par (s) | Deaths exp. | Bot clear (s) | Narrowest window (f) | R | A / O | Wrong routes |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     for n in levels:
         for i, st in enumerate(specs[n].STAGES, 1):
@@ -127,7 +127,7 @@ def sec_overview(levels, specs, report):
             sid = "l%03d_s%02d" % (n, i)
             mp = st.get("map", [])
             nr = sum(1 for m in mp if m[0].startswith("R"))
-            na = sum(1 for m in mp if m[0].startswith("A"))
+            na = sum(1 for m in mp if m[0].startswith(("A", "O")))     # Batch 17: O rows = our own rules (no reference)
             clear = metric(report, "19_gameplay_bot.%s_clear_s" % sid)
             w = windows(report, sid)
             dr = d.get("deaths", ("", ""))

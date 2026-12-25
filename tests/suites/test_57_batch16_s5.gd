@@ -1,5 +1,5 @@
 extends TestSuite
-## Level 046·5 "Round Trip" (docs/research/batch16_l46_measured.md R46-5): one climb where every trick comes twice, two ways at the half, a door that falls
+## Level 050·5 "Round Trip" (docs/research/batch16_l46_measured.md R46-5): one climb where every trick comes twice, two ways at the half, a door that falls
 ## back to the start. Played on the real stage with real inputs. The climber below plays by the rules of the stage from wherever he stands: if he gets to
 ## the door from every place, a fall never needs a Restart and nobody is stuck anywhere.
 
@@ -13,7 +13,7 @@ func after_each() -> void:
 
 
 func _stage() -> Array:
-	var s: Stage = await add_stage(WorldRegistry.level_def(46).stages[4].scene)
+	var s: Stage = await add_stage(WorldRegistry.level_def(50).stages[4].scene)
 	await until(func() -> bool: return s.player.is_active() and s.player.input_enabled, 120)
 	return [s, SolutionBot.new(get_tree(), s)]
 

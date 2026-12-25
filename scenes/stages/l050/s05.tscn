@@ -9,7 +9,7 @@
 
 [node name="Stage05" type="Node2D"]
 script = ExtResource("1")
-stage_id = &"l046_s05"
+stage_id = &"l050_s05"
 spawn_point = Vector2(1224, 576)
 kill_y = 760
 view_rect = Rect2(8, 0, 1280, 720)
@@ -48,7 +48,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, -144),
 "time": 0.01
 }])
-trap_id = &"l046_s05_step"
+trap_id = &"l050_s05_step"
 
 [node name="Wall1" type="StaticBody2D" parent="."]
 script = ExtResource("4")
@@ -71,7 +71,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(120, 0),
 "speed": 320
 }])
-trap_id = &"l046_s05_shove"
+trap_id = &"l050_s05_shove"
 
 [node name="Rung1" type="StaticBody2D" parent="."]
 script = ExtResource("4")
@@ -98,7 +98,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(264, 0),
 "speed": 400
 }])
-trap_id = &"l046_s05_bridge"
+trap_id = &"l050_s05_bridge"
 
 [node name="Foot1" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -122,7 +122,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, 0),
 "speed": 300
 }])
-trap_id = &"l046_s05_foot1"
+trap_id = &"l050_s05_foot1"
 
 [node name="Foot2" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -150,7 +150,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, -144),
 "time": 0.01
 }])
-trap_id = &"l046_s05_foot2"
+trap_id = &"l050_s05_foot2"
 
 [node name="Foot3" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -179,7 +179,7 @@ steps = Array[Dictionary]([{
 "snap": true,
 "show": true
 }])
-trap_id = &"l046_s05_foot3"
+trap_id = &"l050_s05_foot3"
 
 [node name="Side1" type="StaticBody2D" parent="."]
 script = ExtResource("4")
@@ -192,7 +192,7 @@ rect = Rect2(444, -528, 48, 12)
 [node name="Spring1" type="Node2D" parent="."]
 script = ExtResource("5")
 pad_pos = Vector2(1164, -192)
-trap_id = &"l046_s05_spring1"
+trap_id = &"l050_s05_spring1"
 
 [node name="Runner" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -206,13 +206,13 @@ steps = Array[Dictionary]([{
 "to": Vector2(-72, 0),
 "time": 0.25
 }])
-trap_id = &"l046_s05_runner"
+trap_id = &"l050_s05_runner"
 
 [node name="Spring2" type="Node2D" parent="."]
 script = ExtResource("5")
 pad_pos = Vector2(1092, -342)
 ride = NodePath("../Runner")
-trap_id = &"l046_s05_spring2"
+trap_id = &"l050_s05_spring2"
 
 [node name="Comer" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -226,13 +226,13 @@ steps = Array[Dictionary]([{
 "to": Vector2(-60, 0),
 "time": 0.25
 }])
-trap_id = &"l046_s05_comer"
+trap_id = &"l050_s05_comer"
 
 [node name="Spring3" type="Node2D" parent="."]
 script = ExtResource("5")
 pad_pos = Vector2(1128, -462)
 ride = NodePath("../Comer")
-trap_id = &"l046_s05_spring3"
+trap_id = &"l050_s05_spring3"
 
 [node name="ChaserL" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -264,7 +264,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, 0),
 "snap": true
 }])
-trap_id = &"l046_s05_chaserl"
+trap_id = &"l050_s05_chaserl"
 
 [node name="ChaserR" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -296,7 +296,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, 0),
 "snap": true
 }])
-trap_id = &"l046_s05_chaserr"
+trap_id = &"l050_s05_chaserr"
 
 [node name="Tile" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -325,7 +325,7 @@ steps = Array[Dictionary]([{
 "snap": true,
 "show": true
 }])
-trap_id = &"l046_s05_tile"
+trap_id = &"l050_s05_tile"
 
 [node name="High1" type="StaticBody2D" parent="."]
 script = ExtResource("4")
@@ -361,7 +361,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, 0),
 "speed": 220
 }])
-trap_id = &"l046_s05_slide1"
+trap_id = &"l050_s05_slide1"
 
 [node name="Slide2" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -385,7 +385,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, 0),
 "speed": 220
 }])
-trap_id = &"l046_s05_slide2"
+trap_id = &"l050_s05_slide2"
 
 [node name="Exit" type="Node2D" parent="."]
 script = ExtResource("6")
@@ -393,7 +393,7 @@ anchors = Array[Vector2]([Vector2(1224, -852), Vector2(1224, 576)])
 triggers = Array[Rect2]([Rect2(1116, -912, 78, 56)])
 hop_linear = true
 hop_time = 2.4
-trap_id = &"l046_s05_exit"
+trap_id = &"l050_s05_exit"
 
 [node name="Trapdoor" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -408,7 +408,7 @@ steps = Array[Dictionary]([{
 }])
 fire_with = NodePath("../Exit")
 chain_delay = 0
-trap_id = &"l046_s05_trapdoor"
+trap_id = &"l050_s05_trapdoor"
 
 [node name="Hatch" type="Node2D" parent="."]
 script = ExtResource("3")
@@ -424,4 +424,4 @@ steps = Array[Dictionary]([{
 }])
 fire_with = NodePath("../Exit")
 chain_delay = 0
-trap_id = &"l046_s05_hatch"
+trap_id = &"l050_s05_hatch"

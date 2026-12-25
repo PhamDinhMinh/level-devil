@@ -1,5 +1,5 @@
 extends TrapBase
-## Batch 16 (Level 046 stage 4; reference L46 S4, docs/research/batch16_l46_measured.md R46-4-2…6): the teleport squares of the game (one look, Teleporter.block_look)
+## Batch 16 (Level 050 (built as 046) stage 4; reference L46 S4, docs/research/batch16_l46_measured.md R46-4-2…6): the teleport squares of the game (one look, Teleporter.block_look)
 ## that go round a tower: up along one side of it, behind it, down along the other side, and so on, all at one speed. Touching one dissolves Nib
 ## as every teleport square does; where he comes out depends on which way the square was going:
 ##   up_x, down_x     middle of the lane in which they rise, and of the one in which they sink (stage coords)

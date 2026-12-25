@@ -1,5 +1,5 @@
 extends TestSuite
-## Level 046·3 "Spring Cleaning" (docs/research/batch16_l46_measured.md R46-3): fly_spring and turning_niche on the real stage. Nothing kills here, so
+## Level 050·3 "Spring Cleaning" (docs/research/batch16_l46_measured.md R46-3): fly_spring and turning_niche on the real stage. Nothing kills here, so
 ## what is tested is that he always gets up again: a pilot that looks at the springs climbs from wherever a player has got himself to.
 
 const Fly := preload("res://traps/fly_spring.gd")
@@ -15,7 +15,7 @@ func _stage() -> Stage:
 	for c in world.get_children():
 		c.queue_free()
 	await frames(2)
-	return await add_stage(WorldRegistry.level_def(46).stages[2].scene)
+	return await add_stage(WorldRegistry.level_def(50).stages[2].scene)
 
 
 func _bot(s: Stage) -> SolutionBot:
@@ -28,7 +28,7 @@ func _play(s: Stage, lines: PackedStringArray) -> void:
 
 
 func _solution() -> PackedStringArray:
-	return QaSpec.solution(WorldRegistry.level_def(46).stages[2])
+	return QaSpec.solution(WorldRegistry.level_def(50).stages[2])
 
 
 func _spring(s: Stage, n: String) -> Fly:
@@ -300,13 +300,13 @@ func test_both_ways_lead_up_for_a_quick_and_a_slow_player() -> void:
 			var pilot := Pilot.new(self, s, lag)
 			var n := await pilot.run(60 * 90)
 			check(n >= 0 and s.deaths == 0, "from x %d, %d frames late: at the door" % [from, lag], n)
-			metric("046_s3_climb_%s_lag%d_s" % ["left" if from < 648.0 else "right", lag], n / 60.0)
+			metric("050_s3_climb_%s_lag%d_s" % ["left" if from < 648.0 else "right", lag], n / 60.0)
 	var s2 := await _stage()
 	await _play(s2, _solution().slice(0, _solution().find("up -275")))       # up to the row, and then he falls past everything
 	s2.player.global_position = Vector2(680.0, 300.0)
 	s2.player.velocity = Vector2.ZERO
 	var again := Pilot.new(self, s2)
-	metric("046_s3_second_climb_s", (await again.run(60 * 90)) / 60.0)
+	metric("050_s3_second_climb_s", (await again.run(60 * 90)) / 60.0)
 
 
 func test_he_gets_up_again_from_anywhere() -> void:
@@ -333,5 +333,5 @@ func test_he_gets_up_again_from_anywhere() -> void:
 		check(s.deaths == 0 and n >= 0, "try %d: up again without a Restart" % k, {"at": s.player.global_position, "last": pilot.last, "frames": n})
 		worst = maxi(worst, n)
 		falls += 1 if pilot.lowest > 570.0 else 0
-	metric("046_s3_worst_s", worst / 60.0)
-	metric("046_s3_from_the_floor", falls)
+	metric("050_s3_worst_s", worst / 60.0)
+	metric("050_s3_from_the_floor", falls)

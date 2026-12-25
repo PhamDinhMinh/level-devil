@@ -10,7 +10,7 @@
 
 [node name="Stage01" type="Node2D"]
 script = ExtResource("1")
-stage_id = &"l046_s01"
+stage_id = &"l050_s01"
 spawn_point = Vector2(190, 576)
 kill_y = 760
 view_rect = Rect2(8, 0, 1280, 720)
@@ -34,7 +34,7 @@ gap = Vector2(640, 736)
 lands = true
 gap_width = 96
 keeps = Array[Vector2]([Vector2(912, 960)])
-trap_id = &"l046_s01_ground"
+trap_id = &"l050_s01_ground"
 
 [node name="Middle" type="Node2D" parent="."]
 script = ExtResource("4")
@@ -43,7 +43,7 @@ support_only = true
 lands = true
 gap_width = 96
 keeps = Array[Vector2]([Vector2(552, 648)])
-trap_id = &"l046_s01_middle"
+trap_id = &"l050_s01_middle"
 
 [node name="Step" type="Node2D" parent="."]
 script = ExtResource("5")
@@ -72,7 +72,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, 0),
 "time": 0.01
 }])
-trap_id = &"l046_s01_step"
+trap_id = &"l050_s01_step"
 
 [node name="StepFloor" type="Node2D" parent="."]
 script = ExtResource("4")
@@ -88,7 +88,7 @@ steps = Array[Dictionary]([{
 "wait": 1.5,
 "time": 0.15
 }])
-trap_id = &"l046_s01_stepfloor"
+trap_id = &"l050_s01_stepfloor"
 
 [node name="Tip" type="Node2D" parent="."]
 script = ExtResource("4")
@@ -104,7 +104,7 @@ steps = Array[Dictionary]([{
 "wait": 2,
 "time": 0.2
 }])
-trap_id = &"l046_s01_tip"
+trap_id = &"l050_s01_tip"
 
 [node name="Pillar" type="Node2D" parent="."]
 script = ExtResource("5")
@@ -141,7 +141,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, 0),
 "time": 0.18
 }])
-trap_id = &"l046_s01_pillar"
+trap_id = &"l050_s01_pillar"
 
 [node name="Behind" type="Node2D" parent="."]
 script = ExtResource("4")
@@ -160,7 +160,7 @@ steps = Array[Dictionary]([{
 "wait": 0.9,
 "speed": 480
 }])
-trap_id = &"l046_s01_behind"
+trap_id = &"l050_s01_behind"
 
 [node name="Ahead" type="Node2D" parent="."]
 script = ExtResource("4")
@@ -187,7 +187,7 @@ steps = Array[Dictionary]([{
 "gap": Vector2(864, 864),
 "wait": 0.6
 }])
-trap_id = &"l046_s01_ahead"
+trap_id = &"l050_s01_ahead"
 
 [node name="Last" type="Node2D" parent="."]
 script = ExtResource("4")
@@ -196,13 +196,13 @@ support_only = true
 gap = Vector2(1104, 1200)
 lands = true
 gap_width = 96
-trap_id = &"l046_s01_last"
+trap_id = &"l050_s01_last"
 
 [node name="Fell" type="Node2D" parent="."]
 script = ExtResource("6")
 line = 505
 support_only = true
-trap_id = &"l046_s01_fell"
+trap_id = &"l050_s01_fell"
 
 [node name="Lift" type="Node2D" parent="."]
 script = ExtResource("5")
@@ -240,11 +240,11 @@ steps = Array[Dictionary]([{
 }])
 fire_with = NodePath("../Fell")
 chain_delay = 0.5
-trap_id = &"l046_s01_lift"
+trap_id = &"l050_s01_lift"
 
 [node name="Door" type="Node2D" parent="."]
 script = ExtResource("7")
 anchors = Array[Vector2]([Vector2(1222, 192), Vector2(1030, 192)])
 triggers = Array[Rect2]([Rect2(1150, 150, 98, 42)])
 hop_vanish = Array[Vector3]([Vector3(0.2, 0.2, 0.2)])
-trap_id = &"l046_s01_door"
+trap_id = &"l050_s01_door"

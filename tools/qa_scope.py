@@ -337,7 +337,7 @@ def main(argv):
         return 0
     if run_scope == "batch":
         chk = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools", "levels", "build_batch01.py"),
-                              "--check"] + ["%d-%d" % (min(all_levels()), max(all_levels()))], cwd=ROOT)
+                              "--check"] + [str(n) for n in all_levels()], cwd=ROOT)
         if chk.returncode != 0:
             print("scope: generated scenes differ from the specs (see above): fix before the regression")
             return 1

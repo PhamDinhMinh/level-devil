@@ -1,9 +1,9 @@
 extends TestSuite
-## Batch 16, Level 046·1: the floor whose gap goes to where he is going to land (traps/answering_floor.gd), and the stage itself: whatever has happened
+## Batch 16, Level 050·1: the floor whose gap goes to where he is going to land (traps/answering_floor.gd), and the stage itself: whatever has happened
 ## in a life, he can climb again without a Restart.
 
 const Floor := preload("res://traps/answering_floor.gd")
-const SCENE := "res://scenes/stages/l046/s01.tscn"
+const SCENE := "res://scenes/stages/l050/s01.tscn"
 
 const UP := "dir r|to 226|jump 2|grounded|jump 2|grounded|to 440|dir 0|wait 8|jump 2|dir r|to 888|dir 0|wait 8|jump 2|dir r|grounded|to 1126|jump 2|grounded|jump 2|grounded|dir l|to 1214|jump 2|grounded"
 const BY_PILLAR := "|to 716|jump 2|to 262|jump 2|grounded|to 178|dir 0"

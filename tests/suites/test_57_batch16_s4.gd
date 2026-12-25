@@ -1,5 +1,5 @@
 extends TestSuite
-## Level 046·4 "Round the Tower" (docs/research/batch16_l46_measured.md R46-4): squares that go round, a side that pushes, rungs on the other side, a door
+## Level 050·4 "Round the Tower" (docs/research/batch16_l46_measured.md R46-4): squares that go round, a side that pushes, rungs on the other side, a door
 ## that runs from a jump. Played on the real stage with real inputs. The climber below plays by the rules of the stage from wherever he stands: if he gets
 ## to the door from every place, nobody is stuck anywhere.
 
@@ -12,7 +12,7 @@ func after_each() -> void:
 
 
 func _stage() -> Array:
-	var s: Stage = await add_stage(WorldRegistry.level_def(46).stages[3].scene)
+	var s: Stage = await add_stage(WorldRegistry.level_def(50).stages[3].scene)
 	return [s, SolutionBot.new(get_tree(), s)]
 
 

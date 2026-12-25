@@ -1,4 +1,4 @@
-# Batch 16 · Level 046
+# Batch 16 · Level 050 "All the Way Up" (built as Level 046, renumbered 2026-12-25)
 
 One file per batch (Phase 4.2.1). Sections between `generated` markers are written by
 `python3 tools/levels/batch_report.py <A-B> --doc docs/BATCH_16.md`: never edit them by hand. Edit the
@@ -15,7 +15,7 @@ The reference was played by the **owner** on 2026-12-24 and recorded passively; 
 
 | Level | Measured notes | Spec | Tests |
 |---|---|---|---|
-| 046 | [batch16_l46_measured.md](research/batch16_l46_measured.md) | **5 / 5, draft** | suites 18, 19, 27, 35, 57 |
+| 050 (built as 046) | [batch16_l46_measured.md](research/batch16_l46_measured.md) | **5 / 5, draft** | suites 18, 19, 27, 35, 57 |
 
 Captures stay on the home Mac (`~/qaplay-runs/batch16/`), never in git or a cloud drive.
 
@@ -24,21 +24,21 @@ Captures stay on the home Mac (`~/qaplay-runs/batch16/`), never in git or a clou
 <!-- generated:begin overview -->
 | Level | Name | Reference | Goal |
 |---|---|---|---|
-| 046 | All the Way Up | reference L46 | Nothing up here will kill you. That would be quicker. |
+| 050 | All the Way Up | reference L46 | Nothing up here will kill you. That would be quicker. |
 
 | Stage | Name | Tier | Par (s) | Deaths exp. | Bot clear (s) | Narrowest window (f) | R | A | Wrong routes |
 |---|---|---|---|---|---|---|---|---|---|
-| 046·1 | The Long Way Round | D7 | 21.0 | 6–14 | 16.23 | 11 | 5 | 4 | 8 |
-| 046·2 | Do Not Stare | D7 | 31.0 | 8–20 | 23.15 | 7 | 4 | 7 | 7 |
-| 046·3 | Spring Cleaning | D7 | 12.0 | 5–15 | 8.92 | 17 | 4 | 6 | 6 |
-| 046·4 | Round the Tower | D7 | 29.0 | 8–20 | 22.32 | 15 | 7 | 6 | 7 |
-| 046·5 | Round Trip | D7 | 36.0 | 5–15 | 24.50 | 6 | 7 | 7 | 7 |
+| 050·1 | The Long Way Round | D7 | 21.0 | 6–14 | 16.23 | 11 | 5 | 4 | 8 |
+| 050·2 | Do Not Stare | D7 | 31.0 | 8–20 | 23.15 | 7 | 4 | 7 | 7 |
+| 050·3 | Spring Cleaning | D7 | 12.0 | 5–15 | 8.92 | 17 | 4 | 6 | 6 |
+| 050·4 | Round the Tower | D7 | 29.0 | 8–20 | 22.32 | 15 | 7 | 6 | 7 |
+| 050·5 | Round Trip | D7 | 36.0 | 5–15 | 24.50 | 6 | 7 | 7 | 7 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
 
 <!-- generated:begin mapping -->
-#### 046·1 · The Long Way Round
+#### 050·1 · The Long Way Round
 
 Why harder: In the reference every trap sits at its place and does the same each time: ten falls, then it is known by heart. Here the holes answer the jump he makes, so the place is never the point: he has to see where he will land.
 
@@ -54,7 +54,7 @@ Why harder: In the reference every trap sits at its place and does the same each
 | A3 | A46-1-3: after the first fall a lift from the bottom to the second floor; it does not wait up there, and lets him off on the wrong side of the pillar | Fell, Lift | ADDED |
 | A4 | A46-1-4: the door goes once more, over the gap that his last jump has called | Door, Last | ADDED |
 
-#### 046·2 · Do Not Stare
+#### 050·2 · Do Not Stare
 
 Why harder: In the reference the steps are invisible and learnt by falling, and the pillar can be jumped at one spot that nothing shows. Ours answers what he does: everything helps him as soon as he looks away, and the same pillar is what throws him out of one corridor and what lifts him out of the next.
 
@@ -72,7 +72,7 @@ Why harder: In the reference the steps are invisible and learnt by falling, and 
 | A6 | A46-2-6: a switch where the corridor begins: from then on the steps stay, whatever he looks at. The second climb is short | SwitchStay | ADDED |
 | A7 | A46-2-7: a line under the edge of the second corridor catches whoever drops straight off it: one corridor lost, not the whole climb | Landing | ADDED |
 
-#### 046·3 · Spring Cleaning
+#### 050·3 · Spring Cleaning
 
 Why harder: In the reference every spring waits for him and throws straight up; he bounces until things are in line, and the eight minutes are misses. Ours lets him down on the second bounce, throws where he looks, turns its block, and the door leaves him half the time. A fall costs seconds: ledges, the row and a spring in the floor bring him back.
 
@@ -89,7 +89,7 @@ Why harder: In the reference every spring waits for him and throws straight up; 
 | A5 | A46-3-5: the niche turns away on both sides, and gives him 3 s to come round (the reference: 6 s, and only on one side) | Niche | ADDED |
 | A6 | A46-3-6: once he has been on a ledge half way, a spring comes out of the floor that throws him straight back up to the ledges | Quick | ADDED |
 
-#### 046·4 · Round the Tower
+#### 050·4 · Round the Tower
 
 Why harder: In the reference the squares hang still and there is one way up, learned by falling off it. Ours says what it wants: squares that go up take him up, those that come down take him down, the last rungs are where he is not, and the door runs from a jump. A fall costs him the storey, not the tower.
 
@@ -109,7 +109,7 @@ Why harder: In the reference the squares hang still and there is one way up, lea
 | A5 | A46-4-5: the door changes ends whenever he jumps. The jump that clears the reference ends in the hole; a hop on the spot brings the door to him | Slab | ADDED |
 | A6 | A46-4-6: a passage that has opened stays open: whoever falls down the shaft with a hand on its wall falls no farther than that | Low1, Low2, High1, High2 | ADDED |
 
-#### 046·5 · Round Trip
+#### 050·5 · Round Trip
 
 Why harder: The reference took the owner 27 minutes, because the mistakes near the top send him all the way back. Ours is a third as high, and what threw him down once carries him up the next time. What is hard is that the mountain does everything twice, and the second time means something else.
 
@@ -134,7 +134,7 @@ Why harder: The reference took the owner 27 minutes, because the mistakes near t
 ## Solutions and wrong routes
 
 <!-- generated:begin routes -->
-#### 046·1 · The Long Way Round
+#### 050·1 · The Long Way Round
 
 Solution: `dir r · to 226 · jump 2 · grounded · jump 2 · grounded · to 440 · dir 0 · wait 8 · jump 2 · dir r · to 888 · dir 0 · wait 8 · jump 2 · dir r · grounded · to 1126 · jump 2 · grounded · jump 2 · grounded · dir l · to 1214 · jump 2 · grounded · to 716 · jump 2 · to 262 · jump 2 · grounded · to 178 · dir 0 · wait 14 · jump 2 · grounded · dir r · to 184 · jump 2 · grounded · to 614 · jump 2 · grounded · to 846 · jump 2 · grounded · to 1080 · dir 0 · wait 6 · jump 2 · dir r · grounded · dir 0 · wait 30 · dir l · wait 6 · dir 0 · wait 8 · jump 2 · dir l · clear`
 
@@ -149,7 +149,7 @@ Solution: `dir r · to 226 · jump 2 · grounded · jump 2 · grounded · to 440
 | run after the door and jump | Door, Last |
 | wait too long on the step | Step, StepFloor, Tip |
 
-#### 046·2 · Do Not Stare
+#### 050·2 · Do Not Stare
 
 Solution: `dir l · to 104 · dir 0 · wait 8 · jump 6 · grounded · jump 6 · grounded · jump 6 · grounded · wait 4 · dir r · jump 6 · grounded · to 222 · jump 6 · grounded · to 632 · jump 6 · grounded · to 732 · jump 6 · grounded · wait 1 · jump 6 · grounded · jump 6 · wait 8 · dir l · wait 1 · dir 0 · grounded · wait 6 · jump 6 · grounded · dir l · jump 6 · grounded · to 600 · dir r · wait 2 · dir 0 · wait 26 · jump 6 · grounded · dir l · to 172 · jump 6 · grounded · wait 4 · jump 6 · grounded · dir r · to 84 · jump 6 · grounded · to 800 · jump 6 · wait 14 · dir 0 · grounded · wait 100 · dir l · wait 6 · jump 6 · grounded · to 560 · dir r · wait 2 · dir 0 · wait 18 · jump 6 · grounded · wait 8 · jump 6 · grounded · dir l · clear 300`
 
@@ -163,7 +163,7 @@ Solution: `dir l · to 104 · dir 0 · wait 8 · jump 6 · grounded · jump 6 ·
 | run on in front of the lift | PusherB |
 | one jump at the door, then back | PusherC, PusherD |
 
-#### 046·3 · Spring Cleaning
+#### 050·3 · Spring Cleaning
 
 Solution: `to 490 · jump 10 · to 430 · dir r · wait 2 · dir 0 · launched · wait 8 · to 606 · dir l · wait 2 · dir 0 · launched · wait 6 · aim 446 · grounded · to 452 · dir 0 · wait 20 · jump 8 · aim 410 · launched · to 502 · aim 516 · launched · to 506 · dir 0 · up -275 · aim 458 · launched · to 500 · dir 0 · up -420 · down -230 · dir l · launched · dir r · to 800 · dir l · wait 2 · dir 0 · launched · wait 8 · aim 652 · launched · to 768 · wait 4 · dir 0 · up -850 · aim 660 · launched · to 530 · aim 514 · launched · dir 0 · wait 4 · dir r · clear 60`
 
@@ -176,7 +176,7 @@ Solution: `to 490 · jump 10 · to 430 · dir r · wait 2 · dir 0 · launched �
 | the last long spring, looking right | Long |
 | straight to the open side of the door | Niche |
 
-#### 046·4 · Round the Tower
+#### 050·4 · Round the Tower
 
 Solution: `wait 5 · to 392 · launched · dir r · to 452 · dir 0 · grounded · hop 3 · hop 3 · hop 3 · hop 3 · hop 3 · wait 58 · dir l · to 852 · dir 0 · grounded · dir l · to 690 · jump 3 · to 460 · dir 0 · grounded · hop 3 · hop 3 · hop 3 · hop 3 · wait 130 · hop 3 · hop 3 · hop 3 · hop 3 · wait 125 · hop 3 · hop 3 · wait 20 · dir r · to 616 · jump 3 · to 836 · dir 0 · grounded · hop 3 · hop 3 · hop 3 · hop 3 · hop 3 · dir l · jump 3 · to 800 · dir 0 · grounded · wait 20 · hop 3 · wait 15 · dir l · clear 100`
 
@@ -190,7 +190,7 @@ Solution: `wait 5 · to 392 · launched · dir r · to 452 · dir 0 · grounded 
 | the reference's way: bounce outside until it suits him | Outside, Over |
 | the reference's way: jump to the door | Slab |
 
-#### 046·5 · Round Trip
+#### 050·5 · Round Trip
 
 Solution: `dir l · to 1090 · jump 16 · to 995 · jump 16 · to 876 · jump 16 · to 756 · jump 16 · to 660 · dir r · to 696 · jump 16 · to 838 · jump 16 · to 1019 · jump 16 · to 1130 · grounded · jump 16 · to 1220 · dir 0 · grounded · jump 16 · grounded · dir l · to 1206 · jump 16 · to 1100 · jump 16 · to 991 · jump 16 · to 895 · jump 16 · to 796 · jump 16 · to 655 · dir 0 · grounded · jump 16 · grounded · jump 16 · grounded · jump 16 · grounded · wait 70 · dir r · to 905 · jump 16 · grounded · jump 16 · to 1010 · grounded · dir l · to 990 · jump 16 · to 866 · dir 0 · grounded · wait 45 · dir l · to 798 · jump 16 · to 680 · dir 0 · grounded · up -425 · wait 6 · dir l · to 598 · jump 16 · to 474 · dir 0 · grounded · jump 16 · grounded · jump 16 · grounded · dir r · jump 16 · to 560 · grounded · to 610 · dir 0 · wait 22 · jump 16 · grounded · wait 45 · jump 16 · dir 0 · grounded · jump 16 · grounded · jump 16 · grounded · dir r · to 780 · jump 16 · to 884 · grounded · jump 16 · to 1019 · jump 16 · to 1120 · grounded · to 1224 · grounded · dir l · to 1172 · dir 0 · grounded · dir r · clear 200`
 
@@ -210,16 +210,16 @@ Solution: `dir l · to 1090 · jump 16 · to 995 · jump 16 · to 876 · jump 16
 <!-- generated:begin evidence -->
 Test run: `tests/output/scope_batch.json` · 2026-12-24T20:44:28 · Godot 4.7.2-stable (official) · 952 tests · 34335 checks · 0 failed · 1 skipped · 270.3 s · scope batch
 
-Device replay (state-based, `qa_app.py play`): 5/5 stages cleared first try, 0 time stretch, avg FPS 58.7–59.7 (device_play_46.json)
+Device replay (state-based, `qa_app.py play`): 5/5 stages cleared first try, 0 time stretch, avg FPS 58.7–59.7 (device_play_46.json (the level was 046 then))
 
 Validator: 0 errors · 0 warnings · 4 info (report-only)
 
 | Stage | Code | Severity | Message |
 |---|---|---|---|
-| l046_s01 | EXIT_UNREACHABLE | info | no static jump path to exit (1030.0, 192.0); dynamic: bot-verified (Ground, Middle, StepFloor, Tip, Behind, Ahead, Last: suite 19 plays the solution) |
-| l046_s02 | EXIT_UNREACHABLE | info | no static jump path to exit (132.0, -240.0); dynamic: bot-verified (Ladder, Shy, Restless, PusherA, PusherB, PusherC, PusherD: suite 19 plays the solution) |
-| l046_s03 | EXIT_UNREACHABLE | info | no static jump path to exit (672.0, -870.0); dynamic: bot-verified (LongFloor, LongBlock, ShortFloor, Short1, Short2, Short3, LedgeL, LedgeR, Quick, Row1, Row2, Row3, Row4, Turner, Long, Middle, Right, Left, Niche: suite 19 plays the solution) |
-| l046_s05 | EXIT_TOO_CLOSE | info | exit within 2 tiles of spawn (a moving door ends there) |
+| l050_s01 | EXIT_UNREACHABLE | info | no static jump path to exit (1030.0, 192.0); dynamic: bot-verified (Ground, Middle, StepFloor, Tip, Behind, Ahead, Last: suite 19 plays the solution) |
+| l050_s02 | EXIT_UNREACHABLE | info | no static jump path to exit (132.0, -240.0); dynamic: bot-verified (Ladder, Shy, Restless, PusherA, PusherB, PusherC, PusherD: suite 19 plays the solution) |
+| l050_s03 | EXIT_UNREACHABLE | info | no static jump path to exit (672.0, -870.0); dynamic: bot-verified (LongFloor, LongBlock, ShortFloor, Short1, Short2, Short3, LedgeL, LedgeR, Quick, Row1, Row2, Row3, Row4, Turner, Long, Middle, Right, Left, Niche: suite 19 plays the solution) |
+| l050_s05 | EXIT_TOO_CLOSE | info | exit within 2 tiles of spawn (a moving door ends there) |
 <!-- generated:end evidence -->
 
 ## Feasibility probes (report only)
@@ -230,7 +230,7 @@ Report only (`tools/levels/feasibility_probe.gd`): after each step where Nib sta
 | Stage | Probes | Pause: cleared / died / stuck | Run: died / blocked / cleared | Findings |
 |---|---|---|---|---|
 
-Not probed yet: 046
+Not probed yet: 050
 <!-- generated:end feasibility -->
 
 ## Decisions (hand-written)

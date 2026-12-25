@@ -385,7 +385,7 @@ Tests: `tests/suites/test_56_batch15_s5.gd`. Full parameter list: the header of 
 
 Bot: `close NAME D` waits until that piece is D pt or less from Nib's middle, on its way to him.
 
-### Batch 16, Level 046 (reference L46: a climb in which mistakes cost height; 046·1 a floor whose gap answers him, 046·2 lines that answer the look and a pillar, 046·3 springs and a turning niche, 046·4 squares, sides and a door round a tower; nothing in it kills)
+### Batch 16, Level 050 "All the Way Up", built as Level 046 and renumbered 2026-12-25 (reference L46: a climb in which mistakes cost height; 050·1 a floor whose gap answers him, 050·2 lines that answer the look and a pillar, 050·3 springs and a turning niche, 050·4 squares, sides and a door round a tower; nothing in it kills)
 
 Tests: `tests/suites/test_57_batch16_s1.gd` … `_s5.gd`. Full parameter lists: the headers of the scripts.
 

@@ -1,5 +1,5 @@
 extends TrapBase
-## Batch 16 (Level 046 stage 3; reference L46 S3, docs/research/batch16_l46_measured.md R46-3-1…4): one spring of a tower of springs. It throws
+## Batch 16 (Level 050 (built as 046) stage 3; reference L46 S3, docs/research/batch16_l46_measured.md R46-3-1…4): one spring of a tower of springs. It throws
 ## like the Spring interactable (landing on it, not cut by letting go of Jump). A stage uses many of them; they know each other as siblings.
 ##   top          the middle of its upper edge (stage coords), where his feet land
 ##   seat         what it sits on: FLOOR nothing of its own; BLOCK a 48 × 48 piece of terrain; PLATE a thin plate in the air, open from below

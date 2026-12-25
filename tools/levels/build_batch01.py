@@ -377,7 +377,8 @@ def load_spec(level):
 #   "slopes": [ramp(x0, y0, x1, y1, bottom) or [(x, y), ...], ...]   Batch 09: convex ground with a sloping top, beside
 #            "solids" (this one is written into the scene: Terrain.slopes, only when the stage has it)
 #   "map":   [(id, reference text, [node names], status), ...]   R/A mapping (Reference-first, L006+)
-#            id R1.. (RETAINED, or "CHANGED (approved <date>)") / A1.. (ADDED); node names must exist in
+#            id R1.. (RETAINED, or "CHANGED (approved <date>)") / A1.. (ADDED) / O1.. (OWN: Batch 17, a level
+#            with no reference at all, LEVEL["own_design"] = True); node names must exist in
 #            the stage; "@terrain", "@exit" or "@stage.<prop>" name a non-node piece; every trap node of
 #            the stage must be listed by some row
 #   "wrong": [(label, [bot lines], [traps that must fire]), ...]  each route must die (suite 19); a 4th value "falls" (Batch 16): it does not die, it ends lower than it got, not cleared
@@ -446,7 +447,7 @@ def check_meta(level, spec):
             if level >= MAP_FROM:
                 errs.append("%s: no \"map\" (Reference-first R/A mapping is mandatory from Level %03d)" % (sid, MAP_FROM))
         else:
-            seen = {"R": [], "A": []}
+            seen = {"R": [], "A": [], "O": []}
             mapped = set()
             for row in rows:
                 if len(row) != 4:
@@ -462,6 +463,10 @@ def check_meta(level, spec):
                     errs.append("%s map %s: status %r (R rows are RETAINED or CHANGED (approved …))" % (sid, rid, status))
                 if k == "A" and status != "ADDED":
                     errs.append("%s map %s: status %r (A rows are ADDED)" % (sid, rid, status))
+                if k == "O" and (status != "OWN" or not spec.LEVEL.get("own_design")):
+                    errs.append("%s map %s: status %r (O rows are OWN, only in a level with LEVEL[\"own_design\"])" % (sid, rid, status))
+                if k == "O" and not ref.strip():
+                    errs.append("%s map %s: empty rule text" % (sid, rid))
                 if k == "R" and not ref.strip():
                     errs.append("%s map %s: empty reference text" % (sid, rid))
                 if not nodes:
@@ -472,7 +477,7 @@ def check_meta(level, spec):
                     if n not in names:
                         errs.append("%s map %s: node %r not in the stage" % (sid, rid, n))
                     mapped.add(n)
-            for k in ("R", "A"):
+            for k in ("R", "A", "O"):
                 if sorted(seen[k]) != list(range(1, len(seen[k]) + 1)):
                     errs.append("%s map: %s ids not 1..n without gaps or repeats: %s" % (sid, k, sorted(seen[k])))
             if not seen["R"] and not spec.LEVEL.get("own_design"):      # Level 030: our own design has no reference to keep

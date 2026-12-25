@@ -1,5 +1,7 @@
 # Reference L46: measured notes (Batch 16, owner's play, passive recording)
 
+> Built as our Level 046 "All the Way Up"; **renumbered Level 050 on 2026-12-25** (the last level of the game). The R46-n-k ids name this reference level and stay.
+
 Status: **5 / 5 stages measured** (one agent per stage). Recorded 2026-12-24, the owner played, Claude recorded passively; **all five stages cleared through the door, none with Skip.**
 Captures: `~/qaplay-runs/batch16/` (`b16_l46_c01` to `_c13`), on the home Mac only (`MacBook-Pro-cua-MAC-2`), not in git.
 Units: each stage names its own.

@@ -82,7 +82,7 @@ const TRAPS := {
 	# Batch 12 engine component (reference L42).
 	&"walker": {"script": "res://traps/walker.gd", "library": 0, "min_tier": 2,
 		"tags": ["block", "carry", "pushable", "chain", "harmless"]},
-	# Batch 16 engine components (Level 046 stage 3): springs that know each other, a door niche that turns away.
+	# Batch 16 engine components (Level 050 (built as 046) stage 3): springs that know each other, a door niche that turns away.
 	&"fly_spring": {"script": "res://traps/fly_spring.gd", "library": 0, "min_tier": 2,
 		"tags": ["spring", "launch", "vertical", "sequence", "harmless"]},
 	&"turning_niche": {"script": "res://traps/turning_niche.gd", "library": 0, "min_tier": 3,

@@ -10,7 +10,7 @@
 
 [node name="Stage02" type="Node2D"]
 script = ExtResource("1")
-stage_id = &"l046_s02"
+stage_id = &"l050_s02"
 spawn_point = Vector2(640, 576)
 kill_y = 760
 view_rect = Rect2(8, 0, 1280, 720)
@@ -29,20 +29,20 @@ mode = 2
 lines = Array[Rect2]([Rect2(60, 528, 72, 6), Rect2(60, 480, 72, 6), Rect2(60, 432, 72, 6)])
 shift = Vector2(96, 0)
 back = 1.2
-trap_id = &"l046_s02_ladder"
+trap_id = &"l050_s02_ladder"
 
 [node name="Shy" type="Node2D" parent="."]
 script = ExtResource("3")
 mode = 0
 lines = Array[Rect2]([Rect2(644, 336, 100, 6), Rect2(752, 288, 80, 6), Rect2(832, 240, 72, 6), Rect2(944, 192, 112, 6), Rect2(944, 144, 72, 6)])
 steady_with = NodePath("../SwitchStay")
-trap_id = &"l046_s02_shy"
+trap_id = &"l050_s02_shy"
 
 [node name="Restless" type="Node2D" parent="."]
 script = ExtResource("3")
 mode = 1
 lines = Array[Rect2]([Rect2(1104, 528, 48, 6), Rect2(1200, 480, 48, 6), Rect2(1104, 432, 48, 6), Rect2(1200, 384, 48, 6), Rect2(1104, 336, 48, 6), Rect2(1200, 288, 48, 6), Rect2(1104, 240, 48, 6)])
-trap_id = &"l046_s02_restless"
+trap_id = &"l050_s02_restless"
 
 [node name="Landing" type="StaticBody2D" parent="."]
 script = ExtResource("4")
@@ -62,7 +62,7 @@ steps = Array[Dictionary]([{
 "to": Vector2(0, 6),
 "time": 0.03
 }])
-trap_id = &"l046_s02_switchstay"
+trap_id = &"l050_s02_switchstay"
 
 [node name="PusherA" type="Node2D" parent="."]
 script = ExtResource("6")
@@ -72,7 +72,7 @@ x_to = 912
 line = 680
 line_dir = -1
 band = Vector2(30, 100)
-trap_id = &"l046_s02_pushera"
+trap_id = &"l050_s02_pushera"
 
 [node name="PusherB" type="Node2D" parent="."]
 script = ExtResource("6")
@@ -83,7 +83,7 @@ line = 440
 line_dir = 1
 band = Vector2(-120, -40)
 lift = 192
-trap_id = &"l046_s02_pusherb"
+trap_id = &"l050_s02_pusherb"
 
 [node name="PusherC" type="Node2D" parent="."]
 script = ExtResource("6")
@@ -93,7 +93,7 @@ x_to = 960
 line = 700
 line_dir = -1
 band = Vector2(-320, -236)
-trap_id = &"l046_s02_pusherc"
+trap_id = &"l050_s02_pusherc"
 
 [node name="PusherD" type="Node2D" parent="."]
 script = ExtResource("6")
@@ -102,7 +102,7 @@ x_from = 240
 x_to = 960
 fire_with = NodePath("../PusherC")
 chain_delay = 0.6
-trap_id = &"l046_s02_pusherd"
+trap_id = &"l050_s02_pusherd"
 
 [node name="Exit" type="Node2D" parent="."]
 position = Vector2(132, -240)

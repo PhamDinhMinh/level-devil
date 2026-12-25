@@ -1,4 +1,5 @@
-# Level 046 · All the Way Up (D7). Batch 16 — built without a stop at the design gate (owner, 2026-12-23; built 2026-12-24), not in production.
+# Level 050 · All the Way Up (D7). Batch 16 — built as Level 046 without a stop at the design gate (owner, 2026-12-23; built 2026-12-24); renumbered 050, the last
+# level of the game, on the owner's word of 2026-12-25 (Level 046–049 are our own designs, Batch 17). Not in production.
 # Research: docs/research/batch16_l46_measured.md (authoritative). The level's idea: hardly anything kills. He climbs, and what goes wrong costs him height, not a life.
 # Helpers injected by build_batch01.py: ground, walls, ref_props, spikes_up, spikes_down, v, r, Path, Sn, saw.
 

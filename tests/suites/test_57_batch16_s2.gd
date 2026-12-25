@@ -1,5 +1,5 @@
 extends TestSuite
-## Batch 16, Level 046 stage 2 (reference L46 S2 and our own additions): lines that answer what he does (Rungs), the pillar that ducks behind his
+## Batch 16, Level 050 (built as 046) stage 2 (reference L46 S2 and our own additions): lines that answer what he does (Rungs), the pillar that ducks behind his
 ## back, pushes and lifts (Pusher), the second way up, and the climb after a fall without a Restart.
 
 const Rungs := preload("res://traps/rungs.gd")
@@ -124,14 +124,14 @@ func test_the_pillar_carries_him_and_lifts_him() -> void:
 
 
 func _level() -> Stage:
-	var s: Stage = (load("res://scenes/stages/l046/s02.tscn") as PackedScene).instantiate()
+	var s: Stage = (load("res://scenes/stages/l050/s02.tscn") as PackedScene).instantiate()
 	world.add_child(s)
 	await frames(3)
 	return s
 
 
 func _solution() -> PackedStringArray:
-	return WorldRegistry.level_def(46).stages[1].solution
+	return WorldRegistry.level_def(50).stages[1].solution
 
 
 ## Where he goes when he is not on the usual way: the wall ladder instead of the steps.
@@ -148,8 +148,8 @@ func test_the_wall_ladder_is_a_second_way() -> void:
 
 func test_he_can_climb_again_after_every_fall() -> void:
 	var sol := _solution()
-	runner.timeout_frames = 60 * 70 * QaSpec.wrong_routes("l046_s02").size()
-	for w: Dictionary in QaSpec.wrong_routes("l046_s02"):
+	runner.timeout_frames = 60 * 70 * QaSpec.wrong_routes("l050_s02").size()
+	for w: Dictionary in QaSpec.wrong_routes("l050_s02"):
 		var s := await _level()
 		var bot := SolutionBot.new(get_tree(), s)
 		await bot.run(PackedStringArray(w.route))
