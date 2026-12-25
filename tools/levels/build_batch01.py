@@ -397,7 +397,8 @@ def _syntax(lines):
     """The SolutionBot grammar (core/validation/solution_bot.gd check_syntax)."""
     bad = []
     nargs = {"to": 1, "dir": 1, "press": 1, "wait": 1, "jump": 1, "aim": 1, "stay": 2, "alt": 1, "fly": 2, "hover": 3, "flag": 1, "from": 1, "who": 1, "see": 3, "close": 2, "down": 1, "up": 1,
-             "glide": 1, "rim": 1, "hang": 3, "turn": 1, "led": 1}
+             "glide": 1, "rim": 1, "hang": 3, "turn": 1, "led": 1,
+             "sunk": 1, "level": 2}          # Batch 17 (Level 046): sunk N, level NAME Y
     opt = {"hop", "grounded", "clear", "tick"}
     for raw in lines:
         line = raw.split("#")[0].strip()
@@ -413,6 +414,9 @@ def _syntax(lines):
             elif op == "close":          # Batch 15: close NAME D (a SkipPiece is that near)
                 if not a[1].replace(".", "", 1).lstrip("-").isdigit():
                     bad.append(raw)
+            elif op == "level":          # Batch 17 (Level 046): level NAME Y
+                if not a[1].replace(".", "", 1).lstrip("-").isdigit():
+                    bad.append(raw)
             elif op not in ("dir", "press", "flag", "from", "who"):
                 try:
                     [float(q) for q in a]
@@ -424,8 +428,8 @@ def _syntax(lines):
         elif op == "ship":                   # Batch 14: ship X Y [slop [speed]] (ShipRide)
             if not 2 <= len(a) <= 4 or not all(q.lstrip("-").replace(".", "", 1).isdigit() for q in a):
                 bad.append(raw)
-        elif op in opt or op in ("launched", "traded"):
-            if len(a) > (0 if op in ("launched", "traded") else 1):
+        elif op in opt or op in ("launched", "traded", "through"):      # Batch 17 (Level 046): through
+            if len(a) > (0 if op in ("launched", "traded", "through") else 1):
                 bad.append(raw)
         else:
             bad.append(raw)

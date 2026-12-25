@@ -442,6 +442,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		# Horizontal: accelerate toward target, decelerate faster (spec accel 0.06 s / decel 0.04 s).
 		var run := (rule_run_speed if rule_run_speed > 0.0 else tuning.run_speed) * form_run * rule_slow * (rule_bump_run if head_bumped else 1.0) * (pull_air if _pull_drift and not is_hanging() else 1.0)
+		run *= sand_run                 # Batch 17 (Level 046): wading in sand
 		var target := axis * run
 		if flight and flight_ground_start and flight_dir == 0:
 			if absf(axis) > 0.01 and is_on_floor():
@@ -491,6 +492,8 @@ func _physics_process(delta: float) -> void:
 		jump_remapped.emit()
 	var grounded_ok := _coyote > 0.0 if tuning.coyote_frames < 0 else _air_frames <= tuning.coyote_frames
 	var press_ok := _buffer > 0.0 if tuning.buffer_frames < 0 else _press_age <= tuning.buffer_frames
+	if not sand_jump:
+		press_ok = false                # Batch 17 (Level 046): chest-deep in sand the button does nothing
 	if rise_accel > 0.0 and pull_accel <= 0.0:
 		_rise_check(press_ok and grounded_ok)
 	if runner != &"" and press_ok and _runner_press(jump_pressed):
@@ -1485,6 +1488,20 @@ func play_surprise() -> void:
 		_anim_lock = "surprise"
 		_anim_lock_t = 0.4
 		sprite.play("surprise")
+
+
+## Batch 17 (Level 046 "Sinking Feeling"): quicksand (traps/sand_bed.gd). The bed he stands in sets these every frame and clears them when he
+## leaves; every other stage keeps the defaults (1.0 / true), so nothing changes there.
+var sand_depth := 0.0            ## pt of his feet under the sand's surface (0 = not in sand)
+var sand_run := 1.0              ## × run speed (R46-0-3: 1 − depth / 48)
+var sand_jump := true            ## false: chest-deep, the jump button does nothing (R46-0-4)
+var sand_falls := 0              ## times a sand shelf has let him through this life (tests, the bot's `through`)
+
+
+func set_sand(depth: float, run_k: float, can_jump: bool) -> void:
+	sand_depth = depth
+	sand_run = run_k
+	sand_jump = can_jump
 
 
 ## Single entry point for death. Re-entrant calls are ignored (no double counting).

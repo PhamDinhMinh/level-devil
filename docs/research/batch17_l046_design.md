@@ -271,3 +271,69 @@ The broom of 046·4 is three `saw_blade` with `patrol_a` / `patrol_b` / `patrol_
 3. 046·3: keep the right rim impossible, or make it a 1 s route for a perfect run (slower drain)?
 4. 046·5 as the spike (door gone at 5.6 s, life over at 6.6 s): dense enough, or add the turning switch on the right rim?
 5. Is the desert art (a sand fill in the terrain kit, a stone pipe mouth) part of this batch, or is sand drawn with the present kit's second colour until the World 03 art pass?
+
+## 6. Built (2026-12-25)
+
+Approved by the owner on 2026-12-25 (no question of §5 answered: the proposals above were taken) and built the same day as `tools/levels/batch17/l046.py`
+with `traps/sand_bed.gd`, `traps/spout.gd`, `traps/sand_door.gd`, suite 58 and [BATCH_17.md](../BATCH_17.md) / [HANDOFF_BATCH_17.md](../HANDOFF_BATCH_17.md).
+The numbers below come from bot play at fixed 60 fps unless they are marked as calculated; nobody has played by hand. What the build changed against §2–§3, and why:
+
+**The engine (R46-0).** As proposed, with three rules that the proposal did not have: (a) **the edge**: pushing against a face whose top is at the
+surface lifts him out (200 pt/s), a face standing higher than the surface holds him and he sinks (R46-0-6 made exact); (b) **a bed's stone bottom
+stays where it is** while the surface drains (a stander in a draining trough is stuck at its floor once the sand over it is under 36, and freed when
+it is empty); (c) **stone under the surface** (a ledge or a post the sand has risen over) carries him at its own height, and he is buried there once
+36 of sand stands over his feet (without it a Nib on the ledge of 046·5 was wedged under the roof, alive and stuck). A row of teeth in a bed is a real hazard too, so a Nib dropping onto the bare teeth of an empty basin dies. The door on sand is its own
+trap (`sand_door`, with the stage's ExitDoor as `door`), not an option of `moving_exit`. The spout fires when it pours (chains can follow it). Measured:
+standing 36 pt/s, walking 12, a landing 6, the jump dead from 24, buried at 36 (1.0 s), a stander in a stream of +60 buried in 0.31 s.
+
+**046·1.** The two steps up to the shelf are a dashed rung (480–576, 48 up) and the shelf's own edge: a solid step would have stopped the naive
+runner in front of it. The notch in the tooth ceiling (1200–1248) is bait, not a second way: a hop that stays under it cannot leave the bed, and any
+hop that travels puts his head under the teeth beside it. Bed B (528 wide) buries a walker from its start at x 1039, one bump hop and a walk at
+997, two at 1065; three bump hops and a walk reach the stone (that is the lesson). The shelf lets a stander through in 0.5–0.67 s.
+
+**046·2.** The start floor stands 48 above the river and the shelf begins 48 beyond its edge (336–720): the naive runner runs off into the river; a
+shelf at head height over the floor's edge would have stopped him. The second river runs at **150** (not 180). The post drops **12** (not 36) and the
+door stands at **1140** (108 past the line) and sinks **10 pt/s** on a still last river (R3 has no flow): it can be entered until **1.35 s** after the
+line, a hop from the first 30 pt past the line comes down on it (a 9-frame take-off window in suite 19). The proposal's 36 / 24 pt/s / flow 60 and
+180 left no door to land on, and a drifting door made the landing a 4-frame window against the D6 floor of 5.
+The turned river stays turned for the life. Four ways played: ride and fight the turn / the shelf; walk out of the ceiling and jump at once / hop on
+through its end without a stop and come back along the last river (the line never fires for that).
+
+**046·3.** The second way is **a rung over the rim's end (144–240), two sand-topped blocks (264–360 at 384, 384–480 at 336, 30 thick with their
+bottom at 30, gaps of 24) and a sand ledge at 288 (504–960)**, not blocks hanging 48 over the rim: those stood in the way of every hop in the basin
+(the hopper's head rises 60), and a block thicker than 30 stood in the way of a stuck Nib's head at the next block. The post is **72 wide (912–984)**
+so that a drop from the ledge's end lands on it; the door (30 wide) is entered from the post only: until 4.0 s the post is under the surface and he
+wades onto it, after that he jumps onto it. The teeth tips stand at a depth of 129 (15 above the bottom): the surface passes them at **5.4 s**; the
+door is 24 out at **3.0 s** (surface 552), the spout pours at 2.5 s, the rims are reachable from the surface for 2.25 s
+(calculated). Bot: the basin 3.7 s, the high road 4.9 s.
+
+**046·4.** The broom runs at **200 pt/s** from 1080 the moment he has control (the proposal's 300 with a 0.5 s head start left no time to sink over the
+first stone after the island reset his depth); the islands stand at **384–432 and 720–768** so that no stretch between resets is longer than the
+366 pt a walker holds before the layer lets him through; the tooth row before the door is **48 wide** (a 96 row cannot be jumped in this engine: the
+whole body must clear it, a running jump carries 105). The third safe landing (the stone by the door) is in the room, but the broom comes back from
+1080 before a walker behind it gets there: in practice it is for nobody. Two ways played: sink over the first stone before the broom (through at
+≈ 2.3 s, the broom there at ≈ 2.6 s), or wait on the start block until it has turned (4.3 s), walk behind it and sink over the river.
+
+**046·5.** The trough drains at **16 pt/s** (empty at 3.0 s; 24 pt/s emptied it at 2.0 s, before anyone could reach the neck from the rim with sand
+still in it); both holes are **96 wide** (Nib runs over 48): the neck 624–720 under the spout, the second hole 912–1008. The ledge stands at **480**
+in a niche under the upper floor (the proposal: 528, with the door drowning at 5.6 s): at 528 the sand reached its top at 4.8 s and whoever stood
+pressed against it, the naive runner included, waded onto it and into the door before it drowned. At 480 the ledge is a jump from the surface from
+about 4.6 s. The sand rises on to the roof (432, at 8.0 s) and **the door is shut at 7.0 s**, when less than 30 of it is out. A first build let the
+sand stop at 474: whoever waited on the rim for the empty trough, however long, ran over dry stone, mashed Jump at the ledge and cleared. Now leaving
+the rim at 2.75 s clears and waiting for the empty trough (3.0 s) does not, whatever he does at the ledge. The roof's teeth over the left half (48–624)
+and the middle (720–912) stand in the way of a late hop. Under the plain right part (1008–1248) there is a slow third way: four to six hops on the
+spot at x 1080, then run onto the ledge at about 6.5 s. The lower teeth bite until the sand stands 6 over their tips (a landing is safe from 0.8 s). Both ways wait under the far
+hole (912–1008, where nothing hangs from the roof) with two hops on the spot before the jump onto the ledge: the stream (through the neck at ≈ 2.3 s,
+land at d 6 in the stream, hop within 11 frames or walk out) or the far hole (six hops across the trough, drop where the sand has gone). Whoever waits
+on the rim until the trough is empty and then runs arrives when the door is shut: two wrong routes, with and without a jump at the ledge.
+
+Suite 58 also checks that the two ways of every stage differ in where they go (over or under the shelf, basin or high road, which landing, which hole).
+
+**The lies that depend on numbers, proved by suite 58:** Bed B buries the walkers tried (straight on, with a stop, after one hop, after two; x < 1095); the right rim of 046·3 is never
+reached by hops from four starts (the post and the door, or the teeth, come first); the door of 046·2 takes nobody 1.35 s after the line and never
+wakes for an airborne crossing; the broom catches a walker who never stops, and the walker behind it; a Nib stuck in a block of 046·3 wades off into
+the basin; 046·5 cannot be waited out (six ways of arriving late all die) and its full chamber
+leaves nobody alive and stuck (three routes); the solutions of 046·3 and 046·5 take the same frames in two runs (every clock runs from control).
+
+**Open for the owner (new):** the sand look on the phone (ochre `#D9A441`, grains `#B07D2A`); whether 046·5 leaves
+enough time (the door shuts at 7.0 s, the bot clears at about 6 s); whether the 1.35 s of the 046·2 door are too kind.

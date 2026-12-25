@@ -1,0 +1,84 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="4"]
+[ext_resource type="Script" path="res://traps/lap_line.gd" id="5"]
+[ext_resource type="Script" path="res://traps/sand_door.gd" id="6"]
+[ext_resource type="Script" path="res://traps/sand_bed.gd" id="7"]
+
+[node name="Stage02" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l046_s02"
+spawn_point = Vector2(100, 480)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 528
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 672), Rect2(1248, 48, 48, 672), Rect2(48, 480, 240, 240), Rect2(720, 528, 96, 192), Rect2(384, 48, 288, 324), Rect2(864, 48, 168, 408)])
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1140, 528)
+script = ExtResource("3")
+enter_airborne = true
+
+[node name="ShelfTeeth" type="Node2D" parent="."]
+position = Vector2(384, 372)
+script = ExtResource("4")
+count = 12
+direction = 1
+visual_hazard = true
+
+[node name="Line" type="Node2D" parent="."]
+script = ExtResource("5")
+line = 1032
+dir = 1
+support_only = true
+band = Vector2(529, 560)
+trap_id = &"l046_s02_line"
+
+[node name="Post" type="Node2D" parent="."]
+script = ExtResource("6")
+door = NodePath("../Exit")
+bed = NodePath("../R3")
+post = Rect2(1128, 528, 24, 48)
+post_drop = 12
+post_time = 0.15
+door_sink = 10
+fire_with = NodePath("../Line")
+trap_id = &"l046_s02_post"
+
+[node name="R1" type="Node2D" parent="."]
+script = ExtResource("7")
+rect = Rect2(288, 528, 432, 192)
+flow = 120
+flow_on_enter = true
+flow_to = -180
+flow_delay = 0.25
+grain_seed = 11
+trap_id = &"l046_s02_r1"
+
+[node name="Shelf" type="Node2D" parent="."]
+script = ExtResource("7")
+rect = Rect2(336, 432, 384, 24)
+through = true
+grain_seed = 13
+trap_id = &"l046_s02_shelf"
+
+[node name="R2" type="Node2D" parent="."]
+script = ExtResource("7")
+rect = Rect2(816, 528, 288, 192)
+flow = -150
+grain_seed = 17
+trap_id = &"l046_s02_r2"
+
+[node name="R3" type="Node2D" parent="."]
+script = ExtResource("7")
+rect = Rect2(1104, 528, 144, 192)
+grain_seed = 19
+trap_id = &"l046_s02_r3"

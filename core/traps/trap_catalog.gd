@@ -192,6 +192,13 @@ const TRAPS := {
 	# Batch 15, reference L45 S4: the way he goes is the shape he has.
 	&"size_rule": {"script": "res://traps/size_rule.gd", "library": 0, "min_tier": 4,
 		"tags": ["controls", "harmless", "reading"]},
+	# Batch 17 (Level 046 "Sinking Feeling", our own design): quicksand, a stream of sand, a door that stands on sand.
+	&"sand_bed": {"script": "res://traps/sand_bed.gd", "library": 0, "min_tier": 3,
+		"tags": ["floor", "pressure", "reactive", "keep_moving", "timed", "hidden"]},
+	&"spout": {"script": "res://traps/spout.gd", "library": 0, "min_tier": 2,
+		"tags": ["timed", "pressure"]},
+	&"sand_door": {"script": "res://traps/sand_door.gd", "library": 0, "min_tier": 3,
+		"tags": ["exit", "relocate", "hidden", "harmless"]},
 }
 
 ## Engine features that implement library entries without their own script.

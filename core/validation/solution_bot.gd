@@ -133,6 +133,17 @@ static func check_syntax(lines: PackedStringArray) -> PackedStringArray:
 					errors.append("'%s' needs the name of a flag" % c.op)
 			"launched", "traded":
 				pass
+			# Batch 17 (Level 046, quicksand): sunk N (his depth in the sand reaches N pt), level NAME Y (bed NAME's surface passes y),
+			# through (a sand shelf has let him fall out)
+			"sunk":
+				if c.args.size() != 1 or not String(c.args[0]).is_valid_float():
+					errors.append("'sunk' needs a depth")
+			"level":
+				if c.args.size() != 2 or not String(c.args[1]).is_valid_float():
+					errors.append("'level' needs the name of a sand bed and a height")
+			"through":
+				if c.args.size() > 0:
+					errors.append("'through' takes nothing")
 			_:
 				errors.append("unknown command '%s'" % c.op)
 	return errors
@@ -445,6 +456,18 @@ func run(lines: PackedStringArray, offsets: Dictionary = {}) -> Dictionary:
 					stage.start_from(home)
 			"clear":
 				ok = await _wait_until(func() -> bool: return cleared, int(c.args[0]) if c.args.size() > 0 else 300)
+			# Batch 17 (Level 046, quicksand)
+			"sunk":
+				var sd := float(c.args[0])
+				ok = await _wait_until(func() -> bool: return p.sand_depth >= sd, MAX_TO_FRAMES)
+			"level":
+				var bed := stage.get_node_or_null(String(c.args[0]))
+				var ly := float(c.args[1])
+				var from := signf(ly - float(bed.level)) if bed and "level" in bed else 0.0
+				ok = bed != null and "level" in bed and await _wait_until(func() -> bool: return (ly - float(bed.level)) * from <= 0.0, MAX_TO_FRAMES)
+			"through":
+				var falls: int = p.sand_falls
+				ok = await _wait_until(func() -> bool: return p.sand_falls > falls, MAX_TO_FRAMES)
 		if cleared:
 			break
 		if not ok:

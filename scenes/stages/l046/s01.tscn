@@ -1,0 +1,71 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="4"]
+[ext_resource type="Script" path="res://interactables/spikes.gd" id="5"]
+[ext_resource type="Script" path="res://traps/sand_bed.gd" id="6"]
+
+[node name="Stage01" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l046_s01"
+spawn_point = Vector2(120, 480)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+room_width = 1440
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 1440, 48), Rect2(0, 48, 48, 672), Rect2(1392, 48, 48, 672), Rect2(48, 480, 192, 240), Rect2(240, 510, 192, 210), Rect2(432, 480, 144, 240), Rect2(1104, 480, 48, 240), Rect2(1152, 525, 144, 195), Rect2(1296, 480, 96, 240), Rect2(1152, 48, 48, 372), Rect2(1200, 48, 48, 324), Rect2(1248, 48, 48, 372)])
+
+[node name="Rung" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(480, 432, 96, 12)
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(1344, 480)
+script = ExtResource("4")
+
+[node name="CeilingTeethL" type="Node2D" parent="."]
+position = Vector2(1152, 420)
+script = ExtResource("5")
+count = 2
+direction = 1
+visual_hazard = true
+
+[node name="CeilingTeethR" type="Node2D" parent="."]
+position = Vector2(1248, 420)
+script = ExtResource("5")
+count = 2
+direction = 1
+visual_hazard = true
+
+[node name="BedA" type="Node2D" parent="."]
+script = ExtResource("6")
+rect = Rect2(240, 480, 192, 30)
+cap = 30
+trap_id = &"l046_s01_beda"
+
+[node name="Shelf" type="Node2D" parent="."]
+script = ExtResource("6")
+rect = Rect2(576, 384, 528, 24)
+through = true
+grain_seed = 3
+trap_id = &"l046_s01_shelf"
+
+[node name="BedB" type="Node2D" parent="."]
+script = ExtResource("6")
+rect = Rect2(576, 480, 528, 240)
+grain_seed = 5
+trap_id = &"l046_s01_bedb"
+
+[node name="BedC" type="Node2D" parent="."]
+script = ExtResource("6")
+rect = Rect2(1152, 480, 144, 45)
+teeth_at = 30
+grain_seed = 7
+trap_id = &"l046_s01_bedc"

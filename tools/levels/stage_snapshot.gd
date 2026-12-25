@@ -296,6 +296,16 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			if sa.blast_rect.has_area():
 				e["bl"] = [so.x + sa.blast_rect.position.x, so.y + sa.blast_rect.position.y, sa.blast_rect.size.x, sa.blast_rect.size.y, sa.seed_i, snappedf(sa.blast_k, 0.01)]
 			saws.append(e)
+		elif n is SandBed:              # Batch 17: the sand as the game paints it now (its surface moves), flat polygons
+			var sb := DrawRecorder.new()
+			(n as SandBed).paint(sb)
+			if not sb.ops.is_empty():
+				saws.append(_polys(_local(n as Node2D), (n as SandBed).rect.size.x / 2.0, sb.ops, key, false))
+		elif n is Spout:                # Batch 17: the pipe mouth and its column of sand
+			var so := DrawRecorder.new()
+			(n as Spout).paint(so)
+			if not so.ops.is_empty():
+				saws.append(_polys(_local(n as Node2D), (n as Spout).mouth.size.x, so.ops, key, false))
 		elif n is Checkpoint:
 			var cp := n as Checkpoint
 			var fr := DrawRecorder.new()

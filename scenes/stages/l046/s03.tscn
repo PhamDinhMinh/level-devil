@@ -1,0 +1,78 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
+[ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
+[ext_resource type="Script" path="res://core/stage/one_way_platform.gd" id="3"]
+[ext_resource type="Script" path="res://interactables/exit_door.gd" id="4"]
+[ext_resource type="Script" path="res://traps/sand_door.gd" id="5"]
+[ext_resource type="Script" path="res://traps/spout.gd" id="6"]
+[ext_resource type="Script" path="res://traps/sand_bed.gd" id="7"]
+
+[node name="Stage03" type="Node2D"]
+script = ExtResource("1")
+stage_id = &"l046_s03"
+spawn_point = Vector2(96, 480)
+kill_y = 760
+view_rect = Rect2(8, 0, 1280, 720)
+baseline_physics = true
+art_style = &"sunset_mint"
+main_floor_y = 480
+
+[node name="Terrain" type="Node2D" parent="."]
+script = ExtResource("2")
+solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 672), Rect2(1248, 48, 48, 672), Rect2(48, 480, 192, 240), Rect2(1056, 480, 192, 240), Rect2(240, 624, 816, 96)])
+
+[node name="Rung" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+rect = Rect2(144, 432, 96, 12)
+
+[node name="Exit" type="Node2D" parent="."]
+position = Vector2(936, 576)
+script = ExtResource("4")
+enter_airborne = true
+
+[node name="Post" type="Node2D" parent="."]
+script = ExtResource("5")
+door = NodePath("../Exit")
+bed = NodePath("../Basin")
+post = Rect2(912, 576, 72, 48)
+trap_id = &"l046_s03_post"
+
+[node name="Spout" type="Node2D" parent="."]
+script = ExtResource("6")
+mouth = Rect2(858, 48, 36, 18)
+bed = NodePath("../Basin")
+start_delay = 2.5
+trap_id = &"l046_s03_spout"
+
+[node name="Basin" type="Node2D" parent="."]
+script = ExtResource("7")
+rect = Rect2(240, 480, 816, 144)
+teeth_at = 129
+flow = 60
+flow_center = 648
+level_rate = 24
+level_end = 624
+grain_seed = 23
+trap_id = &"l046_s03_basin"
+
+[node name="B1" type="Node2D" parent="."]
+script = ExtResource("7")
+rect = Rect2(264, 384, 96, 30)
+cap = 30
+grain_seed = 29
+trap_id = &"l046_s03_b1"
+
+[node name="B2" type="Node2D" parent="."]
+script = ExtResource("7")
+rect = Rect2(384, 336, 96, 30)
+cap = 30
+grain_seed = 31
+trap_id = &"l046_s03_b2"
+
+[node name="Ledge" type="Node2D" parent="."]
+script = ExtResource("7")
+rect = Rect2(504, 288, 456, 30)
+cap = 30
+grain_seed = 37
+trap_id = &"l046_s03_ledge"

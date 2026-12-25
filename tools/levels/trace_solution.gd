@@ -7,7 +7,8 @@ extends Node
 ## Prints the player's feet position every N frames (--every, default 10) and the result; "flipped" marks a
 ## reversed gravity (then the position is the top of the body); --dbg=1 adds the velocity and the floor normal;
 ## --events=1 prints every trap that fires and every shell that launches, lands or goes off, with its frame and place.
-## --walkers=1 adds every Walker's place (and size). --saws=1 adds each visible saw blade's centre and radius. Without --solution the StageDef's own solution is used.
+## --walkers=1 adds every Walker's place (and size). --saws=1 adds each visible saw blade's centre and radius. --sand=1 adds every bed of sand (Batch 17).
+## Without --solution the StageDef's own solution is used.
 
 var _embers := 0   ## Embers collected in the current life.
 
@@ -89,6 +90,10 @@ func _tick(s: Stage, every: int) -> void:
 			for one in (sh as Shells).shells:
 				if one.phase == Shells.Phase.CHASE or one.phase == Shells.Phase.HANG:
 					extra += " %s=(%.0f, %.0f)" % [sh.name, one.pos.x, one.pos.y]
+		if OS.get_cmdline_user_args().has("--sand=1"):      # Batch 17 (Level 046): every bed of sand: surface, is he in it, how deep, is its floor on
+			for sb in s.find_children("*", "SandBed", true, false):
+				var b := sb as SandBed
+				extra += " %s=(lv %.0f%s d%.1f%s)" % [b.name, b.level, " IN" if b.inside else "", b.depth, "" if b.support.collision_layer != 0 else " off"]
 		if OS.get_cmdline_user_args().has("--dbg=1"):
 			extra += " v=(%.0f, %.0f) up=(%.0f, %.0f) rot=%.2f" % [p.velocity.x, p.velocity.y, p.up_direction.x, p.up_direction.y, p.global_rotation]
 			if p.is_on_floor():
