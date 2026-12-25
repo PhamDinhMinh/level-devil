@@ -17,8 +17,10 @@ All five are drafts for the owner's hand (·1 is approved).
 
 ## Next
 
-1. Look at every stage on the screen (nobody has yet) and on the OPPO; the owner's hand play; tune.
-2. Out with `test_58_batch17_sand.gd`, rewrite [BATCH_17.md](BATCH_17.md) (it still describes the quicksand level; its generated parts come from `batch_report.py 46 --doc`), cards.
+1. On the OPPO: the bot run, then the owner's hand play. What to look at first: 046·2 (does the ride last long enough? the shortest bot run takes 3.9 s); 046·3 (is it found that the two can be made to
+   ram each other?); 046·4 (does he jump into the mouth by himself?); 046·5 (is standing still found as the way up?).
+2. The Pencil cards from `design/specs/l046.pencil.js` (review pictures: `design/review/batch10/l046/`).
+3. The old traps `sand_bed`, `sand_door`, `spout`, `Player.set_sand` and their bot commands have no level and no suite any more: the coordinator takes them out.
 
 ## Tools
 
@@ -30,4 +32,5 @@ All five are drafts for the owner's hand (·1 is approved).
 
 - Measured (bot, 60 fps, Mac): holding right dies after 2.6 / 1.3 / 2.3 / 1.4 / 1.9 s in ·1 to ·5; ·2 clears both thrown over its head and by a jump from its front, ·3 both by the race and by the knock
   under the stone, ·4 from both stones into the mouth. Whoever stands still in the belly is digested after 3 s.
-- Not measured: deaths of a human player, anything on the OPPO, the look on the screen of ·2 to ·5 (no picture has been looked at yet).
+- Looked at in pictures painted headless from the game's own drawing calls: rest and key moments of ·2 to ·5. No renderer, no HUD, no motion.
+- Not measured: deaths of a human player, anything on the OPPO (speed, look, touch).

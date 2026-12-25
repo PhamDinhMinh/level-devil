@@ -288,6 +288,12 @@ func paint_front(ci) -> void:
 			WormArt.hump(ci, w.x, sand.position.y, w.hump)
 
 
+## Everything it paints, in one go (the cards: tools/levels/stage_snapshot.gd).
+func card_paint(ci) -> void:
+	paint(ci)
+	paint_front(ci)
+
+
 func solid_rects() -> Array[Rect2]:
 	return [sand, perch]
 

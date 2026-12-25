@@ -261,6 +261,11 @@ func paint(ci) -> void:
 			WormArt.eye(ci, head.x + x, top - head.h + 66.0, -1 if act != Act.HOME else 1)
 
 
+## Everything it paints, in one go (the cards: tools/levels/stage_snapshot.gd).
+func card_paint(ci) -> void:
+	paint(ci)
+
+
 func solid_rects() -> Array[Rect2]:
 	return [Rect2(left, top, WIDE * count, 720.0 - top)]
 

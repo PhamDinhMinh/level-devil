@@ -299,6 +299,11 @@ func _snap(frame: int, why: String, fired: Array) -> Dictionary:
 			if sa.blast_rect.has_area():
 				e["bl"] = [so.x + sa.blast_rect.position.x, so.y + sa.blast_rect.position.y, sa.blast_rect.size.x, sa.blast_rect.size.y, sa.seed_i, snappedf(sa.blast_k, 0.01)]
 			saws.append(e)
+		elif n.has_method(&"card_paint"):      # Level 046, the rework: the worm, its sand and its belly as the game paints them now
+			var wb := DrawRecorder.new()
+			n.call(&"card_paint", wb)
+			if not wb.ops.is_empty():
+				saws.append(_polys(_local(n as Node2D), _stage.width(), wb.ops, key, false))
 		elif n is SandBed:              # Batch 17: the sand as the game paints it now (its surface moves), flat polygons
 			var sb := DrawRecorder.new()
 			(n as SandBed).paint(sb)

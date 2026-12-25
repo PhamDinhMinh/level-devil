@@ -101,6 +101,33 @@
       "clear 300"
      ],
      "fires": []
+    },
+    {
+     "label": "leap and stand still on its back",
+     "route": [
+      "dir r",
+      "to 300",
+      "jump 23",
+      "grounded",
+      "dir 0",
+      "clear 300"
+     ],
+     "fires": [
+      "Ferry"
+     ]
+    },
+    {
+     "label": "leap and run on over its head",
+     "route": [
+      "dir r",
+      "to 300",
+      "jump 23",
+      "grounded",
+      "clear 300"
+     ],
+     "fires": [
+      "Ferry"
+     ]
     }
    ],
    "map": [
@@ -155,6 +182,18 @@
      "route": [
       "dir r",
       "clear 300"
+     ],
+     "fires": [
+      "Pair"
+     ]
+    },
+    {
+     "label": "step down and stand still",
+     "route": [
+      "dir r",
+      "to 160",
+      "dir 0",
+      "clear 400"
      ],
      "fires": [
       "Pair"
@@ -232,6 +271,28 @@
      "fires": [
       "Worm"
      ]
+    },
+    {
+     "label": "back off, then run into the open mouth",
+     "route": [
+      "dir r",
+      "to 353",
+      "dir l",
+      "wait 3",
+      "dir 0",
+      "wait 56",
+      "dir r",
+      "to 590",
+      "jump 23",
+      "grounded",
+      "dir 0",
+      "wait 40",
+      "dir l",
+      "clear 300"
+     ],
+     "fires": [
+      "Worm"
+     ]
     }
    ],
    "map": [
@@ -292,6 +353,22 @@
      "route": [
       "dir r",
       "clear 300"
+     ],
+     "fires": [
+      "Floor"
+     ]
+    },
+    {
+     "label": "stand still before the mouth",
+     "route": [
+      "dir r",
+      "to 408",
+      "dir 0",
+      "wait 60",
+      "dir l",
+      "wait 20",
+      "dir 0",
+      "clear 400"
      ],
      "fires": [
       "Floor"

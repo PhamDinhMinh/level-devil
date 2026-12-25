@@ -1,4 +1,4 @@
-# Batch 17 · Level 046 "Sinking Feeling" (our own design)
+# Batch 17 · Level 046 "Something Down There" (our own design, rework)
 
 One file per batch (Phase 4.2.1). Sections between `generated` markers are written by
 `python3 tools/levels/batch_report.py 46 --doc docs/BATCH_17.md`: never edit them by hand. Edit the
@@ -11,172 +11,143 @@ Rules live in one place and are linked, not repeated: [CLAUDE.md](../CLAUDE.md) 
 
 ## Research notes (hand-written)
 
-There is no reference: the reference game ends with its Level 46 (our Level 050). Level 046 is the first of four levels of our own design
-(owner, 2026-12-25: "no original game for these: think of them yourself"), designed as a written proposal and approved by the owner the same day;
-built in one go, no stop at the design gate (owner's rule from Level 033). The `map` rows are **O1…On, status OWN** (`LEVEL["own_design"]`).
+There is no reference: the reference game ends with its Level 46 (our Level 050). The first version of Level 046 ("Sinking Feeling", quicksand,
+[batch17_l046_design.md](research/batch17_l046_design.md)) was played by the owner on 2026-12-25 and not accepted: no surprise, too easy. This is the rework after
+[BATCH_17_20_REWORK_PROPOSAL.md](BATCH_17_20_REWORK_PROPOSAL.md) §3 and [BATCH_17_20_REWORK_BUILD.md](BATCH_17_20_REWORK_BUILD.md): a worm in the ground that hears every
+landing. Stage 1 is the trial stage the owner played and approved the same day. The `map` rows are **O1…On, status OWN** (`LEVEL["own_design"]`).
 
 | Level | Design | Spec | Tests |
 |---|---|---|---|
-| 046 | [batch17_l046_design.md](research/batch17_l046_design.md) (§6: what the build changed) | **5 / 5, draft** | suites 18, 19, 22, 27, 58 |
+| 046 | [proposal](BATCH_17_20_REWORK_PROPOSAL.md) §3 | **5 / 5, draft** | suites 18, 19, 27, 58_worm_s1 to s5 |
 
-Design gate of the four levels: [BATCH_17_DESIGN_GATE_REPORT.md](BATCH_17_DESIGN_GATE_REPORT.md). Engine: [TRAP_CATALOG.md](TRAP_CATALOG.md) (Batch 17).
+Engine: [TRAP_CATALOG.md](TRAP_CATALOG.md) (rework of 046–049).
 
 ## Overview
 
 <!-- generated:begin overview -->
 | Level | Name | Reference | Goal |
 |---|---|---|---|
-| 046 | Sinking Feeling | none (our own design, Batch 17) | Whatever stands still here goes under. Doors included. |
+| 046 | Something Down There | none (our own design, Batch 17) | It hears you land. |
 
 | Stage | Name | Tier | Par (s) | Deaths exp. | Bot clear (s) | Narrowest window (f) | R | A / O | Wrong routes |
 |---|---|---|---|---|---|---|---|---|---|
-| 046·1 | Don't Just Stand There | D6 | 14.0 | 8–15 | 5.65 | 18 | 0 | 4 | 6 |
-| 046·2 | Go With the Flow | D6 | 12.0 | 10–20 | 5.97 | 9 | 0 | 4 | 5 |
-| 046·3 | Hourglass | D7 | 10.0 | 10–20 | 3.70 | 18 | 0 | 5 | 6 |
-| 046·4 | Lie Low | D7 | 12.0 | 12–25 | 5.88 | 9 | 0 | 5 | 6 |
-| 046·5 | Hourglass, Turned | D7 | 10.0 | 15–35 | 6.02 | 18 | 0 | 5 | 8 |
+| 046·1 | Bait | D4 | 20.0 | 6–12 | 14.27 | 14 | 0 | 1 | 1 |
+| 046·2 | Free Ride | D4 | 16.0 | 6–12 | 3.90 | 18 | 0 | 2 | 3 |
+| 046·3 | Two Mouths | D4 | 20.0 | 6–12 | 11.87 | 18 | 0 | 2 | 2 |
+| 046·4 | Swallowed | D4 | 24.0 | 6–12 | 13.58 | 11 | 0 | 2 | 2 |
+| 046·5 | The Floor Wakes | D4 | 30.0 | 12–20 | 13.45 | 13 | 0 | 2 | 2 |
 <!-- generated:end overview -->
 
 ## Reference → ours (R/A mapping)
 
 <!-- generated:begin mapping -->
-#### 046·1 · Don't Just Stand There
+#### 046·1 · Bait
 
-Why harder: Nothing is hidden by a trick: every bed is sand and looks like sand. What he cannot see is how deep it is, and each bed answers the lesson of the one before with its opposite: the first forgives a stand, the second is too long to walk, the third kills the hop that saved him.
-
-| ID | Reference logic / addition | Nodes | Status |
-|---|---|---|---|
-| O1 | R46-1-1: a bed of sand: he sinks, walking slows it, a jump gets him out; this one has a stone bottom at the chin, so nothing here kills | BedA | OWN |
-| O2 | R46-1-2: the same look, no bottom: too long to walk through, it buries the walker about 65 pt short of its end | BedB | OWN |
-| O3 | R46-1-3: the shelf over it is sand too, 24 thick: it lets a stander through onto the bed below, alive; under it only bump hops | Shelf, Rung | OWN |
-| O4 | R46-1-4: a bed with teeth at the depth of a stand, under a tooth ceiling with a notch: the stander and the hopper die, the walker lives | BedC, CeilingTeethL, CeilingTeethR | OWN |
-
-#### 046·2 · Go With the Flow
-
-Why harder: Every flow is honest and can be read from its grain. What cannot be read is that the friendly one answers him, and that the door is standing on the same stuff.
+Why harder: The door is the trap, the boulder is the key, and the real door is taken away from him when he reaches for it.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
-| O1 | R46-2-1: a river that carries him toward the door, and turns against him 0.25 s after his first landing on it (a 0.2 s ramp, the grain turns with it) | R1 | OWN |
-| O2 | R46-2-2: the shelf over it, with a tooth ceiling: a walker is let down at its end onto the untouched river, which carries him out | Shelf, ShelfTeeth | OWN |
-| O3 | R46-2-3: a river against him (150 pt/s) under a ceiling: bump hops only, no rest | R2 | OWN |
-| O4 | R46-2-4, -5: the door stands on sand; it sinks once he has walked out from under the ceiling (24 out for 1.35 s); whoever leaves the ceiling in the air never wakes it | Line, Post, R3, @exit | OWN |
+| O1 | the door stands on the tongue of something in the sand; it hears landings; the boulder makes it spit the real door out | Worm, @exit | OWN |
 
-#### 046·3 · Hourglass
+#### 046·2 · Free Ride
 
-Why harder: It reads as 'get out before the sand is gone' and both rims are a lie, one unreachable and one empty: the way is down with the sand, and then the sand on the door's side is where the spout hits.
+Why harder: What catches him is alive: no place on its back is good for long, and the bank he has reached is part of it.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
-| O1 | R46-3-1: the basin drains on its clock from the moment he has control; the grain runs to the middle, where the hole is | Basin | OWN |
-| O2 | R46-3-2: the door comes up out of the sand on a post: it opens at 3 s, the teeth at the bottom bite from 5.4 s | Post, @exit, Basin | OWN |
-| O3 | R46-3-3: a spout from 2.5 s on the sand before the post: whoever stands in its stream sinks twice as fast | Spout | OWN |
-| O4 | R46-3-4: the right rim is a lie by a second: a jump from the surface reaches a rim only in the first 2.25 s (calculated), crossing the basin takes longer | @terrain | OWN |
-| O5 | R46-3-5: the second way: a rung over the rim's end, two sand-topped blocks and a sand ledge over the basin: 0.5 s per landing, stuck at the chin for whoever stands; the ledge ends over the sand beside the post | Rung, B1, B2, Ledge | OWN |
+| O1 | the pit is far too wide; whoever leaps is caught by the back of the worm: a ferry that dives when he stands still, runs when he walks to its head, bucks when he lands on it and turns round before the bank | Ferry | OWN |
+| O2 | the far bank is its other end and swims back over the pit with him | Ferry, @exit | OWN |
 
-#### 046·4 · Lie Low
+#### 046·3 · Two Mouths
 
-Why harder: Three stages of 'never stand still', and now standing still is the move; and it must be done over one of three places while a clock runs that he can see but not stop.
+Why harder: The lesson of stage 1 (call it, then go round it) kills: the second one goes for the way round.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
-| O1 | R46-4-1: a sand layer as the floor of a low corridor, teeth above: no hop; walked, it holds; a stand lets him through in 0.67 s | Layer, CeilingTeeth | OWN |
-| O2 | R46-4-3: the broom, by the clock from control, 200 pt/s from the far end: it kills whoever is not through the floor; a walker in sand slows down and is caught | Broom1, Broom2, Broom3 | OWN |
-| O3 | R46-4-2: two stone islands in the layer reset his depth and give no cover | @terrain | OWN |
-| O4 | R46-4-4: the lower room is in plain sight: three places where falling is safe (a stone, a river that carries him on, the stone by the door), the rest teeth | @terrain | OWN |
-| O5 | R46-4-5: the lower way: two hops in the river with its flow, a stone, a running jump over 48 of teeth, the door | LowerR, @exit | OWN |
+| O1 | two worms hear every landing: the second one goes where he runs to; called half-way between them they ram each other and their heads are the step to the ledge, until one is trodden on; every third time one hangs back | Pair | OWN |
+| O2 | the door stands on the lair of the second one: bait while it is at home, a door while it is away or knocked out under the stone | Pair, @exit | OWN |
 
-#### 046·5 · Hourglass, Turned
+#### 046·4 · Swallowed
 
-Why harder: Everything from the level is on the clock at once: the trough sinks under him, the lower sand lifts him, the stream buries him, the flows pull, the roof's teeth come down to meet him, and all of it is honest and visible except the hole and the depth over the teeth.
+Why harder: Three stages long its mouth is death; now it is the only way on, from one side only.
 
 | ID | Reference logic / addition | Nodes | Status |
 |---|---|---|---|
-| O1 | R46-5-1: the trough drains under him while he stands on it (16 pt/s, empty at 3 s), through the neck under the spout; the stream goes down with it | Trough, Spout, Neck | OWN |
-| O2 | R46-5-3: the lower chamber fills at 30 pt/s and lifts him; its teeth are safe once the sand stands over them | Lower, UnderTeethL, UnderTeethM | OWN |
-| O3 | R46-5-4: the stream buries a stander in a third of a second; the flows carry him away from it | Neck, Lower | OWN |
-| O4 | R46-5-5: the ledge with the door in a niche under the floor, teeth under it: a jump from the surface reaches it from about 4.6 s, the sand shuts the door at 7.0 s and reaches the roof at 8.0 s; the roof over the left half and the middle carries teeth, the right part is plain | Ledge, LedgeTeeth, @exit | OWN |
-| O5 | R46-5-2: the second hole, under the sand until the trough is empty at 3.0 s: the dry way down, far from the stream, for whoever hops on across the trough | Trough, @terrain | OWN |
+| O1 | it eats the door; while he stands on a stone it waits beside him with its mouth open to the sky: from the side it kills, from above it is the way | Worm | OWN |
+| O2 | its belly: every landing makes it gulp and the wall behind him comes nearer; the door is swallowed deeper just before he has it | Worm, @exit | OWN |
+
+#### 046·5 · The Floor Wakes
+
+Why harder: There is no sand and no worm to be seen, and every rule of the four stages before is in the floor.
+
+| ID | Reference logic / addition | Nodes | Status |
+|---|---|---|---|
+| O1 | the whole floor is its back: a mouth opens before him, the block he stands on rises to the teeth, the one he lands on dives, it tilts to stairs | Floor | OWN |
+| O2 | at the door it throws him off and turns round: the door is at the other end, too high for a jump, and only standing still lifts him there | Floor, @exit | OWN |
 <!-- generated:end mapping -->
 
 ## Solutions and wrong routes
 
 <!-- generated:begin routes -->
-#### 046·1 · Don't Just Stand There
+#### 046·1 · Bait
 
-Solution: `dir r · to 585 · dir r · hop 3 · hop 3 · hop 3 · hop 3 · hop 3 · hop 3 · dir 0 · grounded · dir r · to 1340 · clear 200`
-
-| Wrong route (must die, suite 19) | Traps that must fire |
-|---|---|
-| hold right | BedB |
-| stand in the first bed to look | BedA, BedB |
-| stand on the shelf, then stand where it drops him | Shelf, BedB |
-| hop through the last bed | BedC |
-| stop in the last bed to look at the door | BedC |
-| a late hop under the shelf | BedB |
-
-#### 046·2 · Go With the Flow
-
-Solution: `dir r · to 330 · dir 0 · wait 20 · dir r · hop 3 · hop 3 · hop 3 · hop 3 · hop 3 · hop 3 · hop 3 · dir 0 · grounded · dir r · to 760 · to 830 · dir r · hop 3 · hop 3 · hop 3 · dir 0 · grounded · dir r · to 1036 · dir r · jump 8 · grounded · dir 0 · clear 200`
+Solution: `dir r · to 300 · jump 22 · grounded · dir l · to 200 · dir 0 · wait 60 · dir r · to 868 · jump 22 · dir r · to 950 · dir 0 · grounded · wait 6 · grounded · wait 40 · dir r · grounded · to 1060 · dir 0 · wait 40 · dir l · wait 45 · grounded · jump 22 · dir l · to 670 · dir 0 · wait 50 · dir l · wait 46 · dir 0 · wait 48 · dir l · clear 500`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
-| hold right | R1 |
-| ride the river and stand to see it turn | R1 |
-| walk the river after the turn | R1 |
-| stop under the second ceiling | R2 |
-| walk out and run to the door | Line, Post |
+| hold right | Worm |
 
-#### 046·3 · Hourglass
+#### 046·2 · Free Ride
 
-Solution: `dir r · to 370 · dir r · hop 20 · hop 20 · hop 20 · hop 20 · hop 20 · dir 0 · grounded · dir r · to 936 · clear 300`
+Solution: `dir r · to 300 · jump 23 · wait 16 · dir l · wait 18 · dir r · wait 18 · dir l · wait 18 · dir r · wait 13 · dir 0 · wait 3 · dir l · wait 2 · dir r · wait 19 · jump 23 · clear 300`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
-| hold right | Basin |
-| stand in the basin | Basin |
-| look first, hop late | Basin |
-| stand in the stream | Basin, Spout |
-| stand on a block | B1, Basin |
-| wait on the left rim for a door | Basin |
+| hold right | – |
+| leap and stand still on its back | Ferry |
+| leap and run on over its head | Ferry |
 
-#### 046·4 · Lie Low
+#### 046·3 · Two Mouths
 
-Solution: `dir r · to 500 · dir 0 · through · grounded · dir r · to 566 · dir r · hop 20 · hop 20 · dir 0 · grounded · dir r · to 880 · dir r · jump 8 · grounded · to 1180 · clear 200`
+Solution: `dir r · wait 90 · dir l · wait 50 · dir 0 · wait 200 · dir r · to 850 · dir 0 · jump 23 · wait 4 · dir l · wait 28 · dir 0 · wait 35 · dir r · wait 2 · jump 23 · wait 20 · jump 23 · clear 300`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
-| hold right | Layer |
-| hop in the corridor | Layer |
-| stop over the teeth to think | Layer |
-| stop on an island when the broom comes | Layer |
-| walk on with the broom behind | Layer |
-| jump short of the lower teeth | Layer, LowerR |
+| hold right | Pair |
+| step down and stand still | Pair |
 
-#### 046·5 · Hourglass, Turned
+#### 046·4 · Swallowed
 
-Solution: `dir r · to 250 · dir r · hop 20 · hop 20 · dir 0 · grounded · dir r · to 600 · dir r · through · dir r · to 650 · dir 0 · grounded · dir r · hop 20 · hop 20 · dir 0 · grounded · dir 0 · hop 20 · hop 20 · dir r · to 1080 · dir r · jump 8 · grounded · to 1198 · clear 300`
+Solution: `dir r · to 353 · dir l · wait 3 · dir 0 · wait 56 · dir r · to 590 · jump 23 · grounded · dir r · to 676 · dir 0 · wait 20 · dir l · to 658 · jump 23 · dir 0 · wait 45 · dir r · to 1650 · jump 23 · grounded · to 1935 · jump 23 · grounded · to 2350 · dir 0 · grounded · dir l · to 2090 · jump 23 · grounded · to 1800 · jump 23 · clear 400`
 
 | Wrong route (must die, suite 19) | Traps that must fire |
 |---|---|
-| hold right | Trough, Lower |
-| stand in the trough, then walk on | Trough, Lower |
-| through the neck at once | Trough, Lower |
-| stand in the stream below | Trough, Lower |
-| ride up under the ledge | Trough, Lower |
-| too slow: hop about under the roof | Trough, Lower |
-| wait until the trough is empty, then run | Lower |
-| wait until the trough is empty, run and jump at the ledge | Lower |
+| hold right | Worm |
+| back off, then run into the open mouth | Worm |
+
+#### 046·5 · The Floor Wakes
+
+Solution: `dir r · to 408 · dir 0 · wait 42 · dir r · to 735 · jump 23 · grounded · to 880 · jump 23 · grounded · to 1024 · jump 23 · dir l · wait 72 · dir 0 · wait 40 · dir l · to 238 · dir 0 · wait 100 · dir l · to 196 · jump 23 · to 125 · dir 0 · clear 300`
+
+| Wrong route (must die, suite 19) | Traps that must fire |
+|---|---|
+| hold right | Floor |
+| stand still before the mouth | Floor |
 <!-- generated:end routes -->
 
 ## Evidence (tests, device, validator)
 
 <!-- generated:begin evidence -->
-Test run: `tests/output/scope_batch.json` · 2026-12-25T15:18:45 · Godot 4.7.2-stable (official) · 1068 tests · 36250 checks · 0 failed · 1 skipped · 337.4 s · scope batch
+Test run: `tests/output/v46.json` · 2026-12-25T17:35:02 · Godot 4.7.2-stable (official) · 33 tests · 342 checks · 0 failed · 3 skipped · 81.9 s · scope filtered
 
 Device replay: none found (`python3 tools/android/qa_app.py play A-B`).
 
-Validator: 0 errors · 0 warnings · 0 info (report-only)
+Validator: 0 errors · 0 warnings · 2 info (report-only)
+
+| Stage | Code | Severity | Message |
+|---|---|---|---|
+| l046_s02 | EXIT_UNREACHABLE | info | no static jump path to exit (1200.0, 528.0); dynamic: bot-verified (Ferry: suite 19 plays the solution) |
+| l046_s03 | EXIT_UNREACHABLE | info | no static jump path to exit (1200.0, 432.0); dynamic: bot-verified (Pair: suite 19 plays the solution) |
 <!-- generated:end evidence -->
 
 ## Feasibility probes (report only)
@@ -192,9 +163,11 @@ Not probed yet: 046
 
 ## Decisions (hand-written)
 
-No design gate from Level 033 on (owner, 2026-12-23). The owner approved the proposal and answered no single question: the proposal's own answers
-were taken. What the build changed against the proposal, and why, is in [HANDOFF_BATCH_17.md](HANDOFF_BATCH_17.md) ("Choices made without asking"),
-in the "decisions" of each stage and in §6 of the design proposal.
+- Tier D4 for all five: what the estimator gives (one new trap a stage, few jumps). It does not know surprise; the deaths of a human player are not measured yet.
+- 046·1: trap and room as approved; only the bot's route is new (it calls the worm from far off, wider take-off windows).
+- 046·3: a hop on the ledge knocks the second worm out, but only a hop that began there; coming up from the heads does not, or the bait would never bite.
+- 046·4: his coming down the throat is no landing (the first gulp would have caught him at once). A place he cannot get back from (the sand behind the high stone) is no dead end: a landing calls the worm.
+- 046·5: standing still lifts, landing dives: so the last block has to be walked onto, not jumped onto.
 
 ## Handoff (hand-written)
 
