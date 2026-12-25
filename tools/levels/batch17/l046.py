@@ -140,66 +140,20 @@ STAGE4 = {
 }
 
 
-# ---- 046·5 Hourglass, Turned (combine, D7, the spike) --------------------------------------------------------------------------------------
-# Two chambers: the trough above drains through a neck (under a spout) into the chamber below, which fills and lifts him; the stream buries a
-# stander in a third of a second; the door on its ledge is shut by the sand at 7.0 s; a second hole, under the sand until the trough is empty, is the dry way.
-S5_UP = 336.0
-S5_FLOOR = 384.0
-S5_LOW = 672.0
-S5_UNDER_H = f("dir 0|grounded|dir 0|hop 20|hop 20|dir r|to 1080|dir r|jump 8|grounded|to 1198|clear 300")                 # hop on the spot under the far hole, run, jump onto the ledge
-S5_WET = f("dir r|to 250|dir r|hop 20|hop 20|dir 0|grounded|dir r|to 600|dir r|through|dir r|to 650|dir 0|grounded|dir r|" + hops(2, 20)) + S5_UNDER_H   # down through the neck into the stream, and out of it at once
-S5_DRY = f("dir r|to 300|dir r|" + hops(6, 20) + "|dir 0|grounded|dir r|grounded") + S5_UNDER_H                                   # over the neck to the far hole
-
+# ---- 046·5 The Floor Wakes ------------------------------------------------------------------------------------------------------------------
 STAGE5 = {
-    "spawn": v(120, S5_UP), "kill_y": KILL_Y, "props": props(S5_LOW),
-    "solids": [r(0, 0, 1296, 48), r(0, 48, 48, 672), r(1248, 48, 48, 672),
-               r(48, S5_UP, 192, 48), r(1056, S5_UP, 192, 48),
-               r(48, S5_FLOOR, 576, 48), r(720, S5_FLOOR, 192, 48), r(1008, S5_FLOOR, 240, 48),     # the trough's floor with the neck (624–720) and the second hole (912–1008)
-               r(1152, 480, 96, 48)],                                                               # the ledge with the door, a niche under the floor
+    "spawn": v(96, F), "kill_y": KILL_Y, "props": props(F),
+    "solids": [r(0, 0, 1296, 96), r(0, 96, 48, 624), r(1248, 96, 48, 624), r(1200, F, 48, 192)],
     "nodes": [
-        ("exit", "Exit", {"position": v(1200, 480), "enter_airborne": True}),
-        spikes_down("UnderTeethL", 48, 432, 24), spikes_down("UnderTeethM", 720, 432, 8),
-        spikes_down("LedgeTeeth", 1152, 528, 4),
-        sand_door("Ledge", "Lower", fixed=True, out_min=30.0),
-        spout("Spout", r(630, 48, 36, 18), "Trough"),
-        spout("Neck", r(630, S5_FLOOR, 36, 48), "Lower", show_mouth=False),
-        sand("Trough", r(240, S5_UP, 816, 48), cap=48.0, holes=[v(624, 720), v(912, 1008)], level_rate=16.0, level_end=S5_FLOOR, grain_seed=47),
-        sand("Lower", r(48, S5_LOW, 1200, 48), teeth_at=-15.0, flow=-60.0, flow_center=648.0, level_rate=-30.0, level_end=432.0, grain_seed=53),   # the roof's teeth are reached at 6.6 s, the door is shut at 7.0 s, the roof itself at 8.0 s
+        ("exit", "Exit", {"position": v(1128, F)}),
+        spikes_down("CeilingTeeth", 48, 96, 50),
+        trap("Floor", "worm_floor", {"left": 48.0, "tilt_x": 652.0, "top": F, "count": 8, "door": Path("../Exit")}),
     ],
-    "def": d(difficulty=7, solution=S5_WET, par=10.0, deaths=(15, 35), goal="Everything here is on the clock. So are you.",
-             tags=["reading", "timing", "combination", "timed", "exit", "pressure"]),
-    "name": "Hourglass, Turned",
-    "map": [
-        ("O1", "R46-5-1: the trough drains under him while he stands on it (16 pt/s, empty at 3 s), through the neck under the spout; the stream goes down with it", ["Trough", "Spout", "Neck"], "OWN"),
-        ("O2", "R46-5-3: the lower chamber fills at 30 pt/s and lifts him; its teeth are safe once the sand stands over them", ["Lower", "UnderTeethL", "UnderTeethM"], "OWN"),
-        ("O3", "R46-5-4: the stream buries a stander in a third of a second; the flows carry him away from it", ["Neck", "Lower"], "OWN"),
-        ("O4", "R46-5-5: the ledge with the door in a niche under the floor, teeth under it: a jump from the surface reaches it from about 4.6 s, the sand shuts the door at 7.0 s and reaches the roof at 8.0 s; the roof over the left half and the middle carries teeth, the right part is plain", ["Ledge", "LedgeTeeth", "@exit"], "OWN"),
-        ("O5", "R46-5-2: the second hole, under the sand until the trough is empty at 3.0 s: the dry way down, far from the stream, for whoever hops on across the trough", ["Trough", "@terrain"], "OWN"),
-    ],
-    "wrong": [
-        ("hold right", f("dir r|wait 600"), ["Trough", "Lower"]),
-        ("stand in the trough, then walk on", f("dir r|to 300|dir 0|wait 200|dir r|wait 600"), ["Trough", "Lower"]),
-        ("through the neck at once", f("dir r|to 250|dir r|hop 20|dir 0|grounded|dir r|to 646|dir 0|wait 300"), ["Trough", "Lower"]),
-        ("stand in the stream below", f("dir r|to 250|dir r|hop 20|hop 20|dir 0|grounded|dir r|to 600|dir r|through|dir r|wait 8|dir 0|wait 120"), ["Trough", "Lower"]),
-        ("ride up under the ledge", S5_DRY[:13] + f("dir r|to 1200|dir 0|wait 400"), ["Trough", "Lower"]),
-        ("too slow: hop about under the roof", S5_DRY[:13] + f("dir 0|grounded|dir l|to 1080|dir 0|" + hops(8, 20) + "|dir 0|wait 300"), ["Trough", "Lower"]),
-        ("wait until the trough is empty, then run", f("dir r|to 150|dir 0|level Trough 383|dir r|to 600|dir r|jump 8|grounded|to 950|dir 0|grounded|dir r|wait 600"), ["Lower"]),
-        ("wait until the trough is empty, run and jump at the ledge", f("dir r|to 150|dir 0|level Trough 383|dir r|to 600|dir r|jump 8|grounded|to 950|dir r|grounded|to 1120|dir r|jump 8|wait 300"), ["Lower"]),
-    ],
-    "why": "Everything from the level is on the clock at once: the trough sinks under him, the lower sand lifts him, the stream buries him, the flows pull, the roof's teeth come down to meet him, "
-           "and all of it is honest and visible except the hole and the depth over the teeth.",
-    "decisions": [
-        "The fill is 30 pt/s (proposal); the surface presses whoever stands into the teeth under the upper floor at 6.6 s; no turning switch on the right rim (proposal: keep it dense)",
-        "The ledge stands at 480, in a niche under the upper floor (the proposal: 528, with the door drowning at 5.6 s): at 528 the sand reached its top at 4.8 s and whoever stood pressed against it, the naive runner included, waded onto it and into the door before it drowned. At 480 the ledge is a jump from the surface from about 4.6 s",
-        "The sand rises on to the roof (432, at 8.0 s) and shuts the door when less than 30 of it is out (7.0 s): with the sand stopping at 474 whoever waited on the rim for the empty trough ran over dry stone, mashed Jump at the ledge and cleared, however long he had waited. Now leaving the rim at 2.75 s still clears and waiting for the empty trough (3.0 s) does not",
-        "A slow third way: under the plain right part of the roof a hopper rides the sand up and steps onto the ledge at about 6.5 s (four to six hops on the spot, then run; fewer or more are buried at the ledge unless he jumps there)",
-        "The trough drains at 16 pt/s (the proposal's 24 emptied it at 2.0 s, before anyone could reach the neck from the rim with sand still in it): empty at 3.0 s",
-        "Both holes are 96 wide (Nib runs over 48): the neck 624–720 under the spout, the second hole 912–1008",
-        "The lower teeth bite until the sand stands over their tips (his feet reach them at a depth of 6 while the surface is within 21 pt of them: a landing is safe from 0.8 s)",
-        "A bed's stone bottom (cap) stays where it is while the surface drains: in the trough a stander is stuck at the floor once the sand is under 36 deep (from 0.75 s), and freed when it is empty",
-        "The neck's stream is drawn from the hole in the floor down to the lower surface (a spout without a pipe); the spout above pours onto the trough",
-        "Both ways played by the bot: the stream (early, tight: a landing in the stream must be left within 11 frames or walked out of) and the second hole (hop on across the trough, drop where the sand has gone, no stream); whoever waits on the rim until the trough is empty and then runs arrives when the door is shut: two wrong routes, with and without a jump at the ledge",
-    ],
+    "def": w(solution=f("dir r|to 408|dir 0|wait 42|dir r|to 735|jump 23|grounded|to 880|jump 23|grounded|to 1024|jump 23|dir l|wait 72|dir 0|wait 40|dir l|to 238|dir 0|wait 100|dir l|to 196|jump 23|to 125|dir 0|clear 300"), mechanic="worm_floor", tags=["reading", "reactive", "combination"], par=30.0, deaths=(12, 20), goal="Solid ground at last."),
+    "name": "The Floor Wakes",
+    "map": [("O1", "the whole floor is its back: a mouth opens before him, the block he stands on rises to the teeth, the one he lands on dives, it tilts to stairs", ["Floor"], "OWN"),
+            ("O2", "at the door it throws him off and turns round: the door is at the other end, too high for a jump, and only standing still lifts him there", ["Floor", "@exit"], "OWN")],
+    "wrong": [("hold right", f("dir r|clear 300"), ["Floor"])],
 }
 
 

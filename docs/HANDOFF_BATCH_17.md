@@ -1,4 +1,4 @@
-# Batch 17 handoff: Level 046 "Something Down There" (rework, in progress)
+# Batch 17 handoff: Level 046 "Something Down There" (rework, 5 / 5 stages)
 
 The first Level 046 ("Sinking Feeling", quicksand) was played by the owner on 2026-12-25 and not accepted. This is the rework after
 [BATCH_17_20_REWORK_BUILD.md](BATCH_17_20_REWORK_BUILD.md) §3 and the [proposal](BATCH_17_20_REWORK_PROPOSAL.md). Spec: `tools/levels/batch17/l046.py`.
@@ -11,24 +11,23 @@ The first Level 046 ("Sinking Feeling", quicksand) was played by the owner on 20
 | 046·2 Free Ride | **done, not played by hand** | `worm_ferry` | the leap over the pit is caught by the worm's back; standing still: it dives; towards its head: faster; a landing: it bucks; it turns before the bank; the bank is its other end |
 | 046·3 Two Mouths | **done, not played by hand** | `worm_pair` | two worms: the second goes where he runs to; called half-way they ram each other and their heads are the step; a trodden head wakes; every third time one hangs back; the door is bait while the second is at home |
 | 046·4 Swallowed | **done, not played by hand** | `worm_swallow` | the worm eats the door; on a stone he is waited for by a mouth open to the sky: from the side it kills, from above it is the way in; in the belly every landing is a gulp and the wall comes nearer; the door falls through a ring into the lower chamber before he has it |
-| 046·5 | **still the old quicksand stage "Hourglass, Turned"** | | to be replaced by "The Floor Wakes" |
+| 046·5 The Floor Wakes | **done, not played by hand** | `worm_floor` | plain stone, no sand: one block opens as a mouth when he comes near; the one he stands on rises to the teeth; the one he lands on dives; it tilts to stairs; at the door it throws him off and turns round: the door is at the other end, too high, and only standing still lifts him there |
 
-All five stages can be played in the game at every commit; ·5 is only the old one until it is replaced.
+All five are drafts for the owner's hand (·1 is approved).
 
 ## Next
 
-1. 046·5 "The Floor Wakes" (`worm_floor`), eight blocks 144 wide drawn as plain ground (`BlockVisual`). One opens as a mouth when he comes near; the one he stands still on rises to the ceiling
-   teeth; the one he lands on dives a moment later; they tilt to stairs; at the door the worm turns round and the door is at the other end, too high: the way up is to stand still.
-2. Then: out with `test_58_batch17_sand.gd`, rewrite [BATCH_17.md](BATCH_17.md) (it still describes the quicksand level; its generated parts come from `batch_report.py 46 --doc`), cards.
+1. Look at every stage on the screen (nobody has yet) and on the OPPO; the owner's hand play; tune.
+2. Out with `test_58_batch17_sand.gd`, rewrite [BATCH_17.md](BATCH_17.md) (it still describes the quicksand level; its generated parts come from `batch_report.py 46 --doc`), cards.
 
 ## Tools
 
 - `core/traps/worm_art.gd`: the one look of the worm and the sand, rects only (also for a `DrawRecorder`).
-- `tests/worm_driver.gd`: base of the suites `58_worm_s1` to `s4`: a player who watches and answers; `hands()` writes his hands down as a bot route.
-- Run: `tools/run_tests.sh -- --suite=58_worm_s1,58_worm_s2,58_worm_s3,58_worm_s4` and `--suite=18_level_validation,19_gameplay_bot,27_trap_look --level=46`.
+- `tests/worm_driver.gd`: base of the suites `58_worm_s1` to `s5`: a player who watches and answers; `hands()` writes his hands down as a bot route.
+- Run: `tools/run_tests.sh -- --suite=58_worm_s1,58_worm_s2,58_worm_s3,58_worm_s4,58_worm_s5` and `--suite=18_level_validation,19_gameplay_bot,27_trap_look --level=46`.
 
 ## Measured, and not
 
-- Measured (bot, 60 fps, Mac): holding right dies after 2.6 / 1.3 / 2.3 / 1.4 s in ·1 to ·4; ·2 clears both thrown over its head and by a jump from its front, ·3 both by the race and by the knock
+- Measured (bot, 60 fps, Mac): holding right dies after 2.6 / 1.3 / 2.3 / 1.4 / 1.9 s in ·1 to ·5; ·2 clears both thrown over its head and by a jump from its front, ·3 both by the race and by the knock
   under the stone, ·4 from both stones into the mouth. Whoever stands still in the belly is digested after 3 s.
-- Not measured: deaths of a human player, anything on the OPPO, the look on the screen of ·2 to ·4 (no picture has been looked at yet).
+- Not measured: deaths of a human player, anything on the OPPO, the look on the screen of ·2 to ·5 (no picture has been looked at yet).

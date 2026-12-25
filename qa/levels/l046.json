@@ -258,34 +258,31 @@
    "id": "l046_s05",
    "solution": [
     "dir r",
-    "to 250",
-    "dir r",
-    "hop 20",
-    "hop 20",
+    "to 408",
     "dir 0",
+    "wait 42",
+    "dir r",
+    "to 735",
+    "jump 23",
     "grounded",
-    "dir r",
-    "to 600",
-    "dir r",
-    "through",
-    "dir r",
-    "to 650",
+    "to 880",
+    "jump 23",
+    "grounded",
+    "to 1024",
+    "jump 23",
+    "dir l",
+    "wait 72",
     "dir 0",
-    "grounded",
-    "dir r",
-    "hop 20",
-    "hop 20",
+    "wait 40",
+    "dir l",
+    "to 238",
     "dir 0",
-    "grounded",
+    "wait 100",
+    "dir l",
+    "to 196",
+    "jump 23",
+    "to 125",
     "dir 0",
-    "hop 20",
-    "hop 20",
-    "dir r",
-    "to 1080",
-    "dir r",
-    "jump 8",
-    "grounded",
-    "to 1198",
     "clear 300"
    ],
    "naive_dies": true,
@@ -294,227 +291,28 @@
      "label": "hold right",
      "route": [
       "dir r",
-      "wait 600"
+      "clear 300"
      ],
      "fires": [
-      "Trough",
-      "Lower"
-     ]
-    },
-    {
-     "label": "stand in the trough, then walk on",
-     "route": [
-      "dir r",
-      "to 300",
-      "dir 0",
-      "wait 200",
-      "dir r",
-      "wait 600"
-     ],
-     "fires": [
-      "Trough",
-      "Lower"
-     ]
-    },
-    {
-     "label": "through the neck at once",
-     "route": [
-      "dir r",
-      "to 250",
-      "dir r",
-      "hop 20",
-      "dir 0",
-      "grounded",
-      "dir r",
-      "to 646",
-      "dir 0",
-      "wait 300"
-     ],
-     "fires": [
-      "Trough",
-      "Lower"
-     ]
-    },
-    {
-     "label": "stand in the stream below",
-     "route": [
-      "dir r",
-      "to 250",
-      "dir r",
-      "hop 20",
-      "hop 20",
-      "dir 0",
-      "grounded",
-      "dir r",
-      "to 600",
-      "dir r",
-      "through",
-      "dir r",
-      "wait 8",
-      "dir 0",
-      "wait 120"
-     ],
-     "fires": [
-      "Trough",
-      "Lower"
-     ]
-    },
-    {
-     "label": "ride up under the ledge",
-     "route": [
-      "dir r",
-      "to 300",
-      "dir r",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "dir 0",
-      "grounded",
-      "dir r",
-      "grounded",
-      "dir r",
-      "to 1200",
-      "dir 0",
-      "wait 400"
-     ],
-     "fires": [
-      "Trough",
-      "Lower"
-     ]
-    },
-    {
-     "label": "too slow: hop about under the roof",
-     "route": [
-      "dir r",
-      "to 300",
-      "dir r",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "dir 0",
-      "grounded",
-      "dir r",
-      "grounded",
-      "dir 0",
-      "grounded",
-      "dir l",
-      "to 1080",
-      "dir 0",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "hop 20",
-      "dir 0",
-      "wait 300"
-     ],
-     "fires": [
-      "Trough",
-      "Lower"
-     ]
-    },
-    {
-     "label": "wait until the trough is empty, then run",
-     "route": [
-      "dir r",
-      "to 150",
-      "dir 0",
-      "level Trough 383",
-      "dir r",
-      "to 600",
-      "dir r",
-      "jump 8",
-      "grounded",
-      "to 950",
-      "dir 0",
-      "grounded",
-      "dir r",
-      "wait 600"
-     ],
-     "fires": [
-      "Lower"
-     ]
-    },
-    {
-     "label": "wait until the trough is empty, run and jump at the ledge",
-     "route": [
-      "dir r",
-      "to 150",
-      "dir 0",
-      "level Trough 383",
-      "dir r",
-      "to 600",
-      "dir r",
-      "jump 8",
-      "grounded",
-      "to 950",
-      "dir r",
-      "grounded",
-      "to 1120",
-      "dir r",
-      "jump 8",
-      "wait 300"
-     ],
-     "fires": [
-      "Lower"
+      "Floor"
      ]
     }
    ],
    "map": [
     {
      "id": "O1",
-     "reference": "R46-5-1: the trough drains under him while he stands on it (16 pt/s, empty at 3 s), through the neck under the spout; the stream goes down with it",
+     "reference": "the whole floor is its back: a mouth opens before him, the block he stands on rises to the teeth, the one he lands on dives, it tilts to stairs",
      "nodes": [
-      "Trough",
-      "Spout",
-      "Neck"
+      "Floor"
      ],
      "status": "OWN"
     },
     {
      "id": "O2",
-     "reference": "R46-5-3: the lower chamber fills at 30 pt/s and lifts him; its teeth are safe once the sand stands over them",
+     "reference": "at the door it throws him off and turns round: the door is at the other end, too high for a jump, and only standing still lifts him there",
      "nodes": [
-      "Lower",
-      "UnderTeethL",
-      "UnderTeethM"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O3",
-     "reference": "R46-5-4: the stream buries a stander in a third of a second; the flows carry him away from it",
-     "nodes": [
-      "Neck",
-      "Lower"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O4",
-     "reference": "R46-5-5: the ledge with the door in a niche under the floor, teeth under it: a jump from the surface reaches it from about 4.6 s, the sand shuts the door at 7.0 s and reaches the roof at 8.0 s; the roof over the left half and the middle carries teeth, the right part is plain",
-     "nodes": [
-      "Ledge",
-      "LedgeTeeth",
+      "Floor",
       "@exit"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O5",
-     "reference": "R46-5-2: the second hole, under the sand until the trough is empty at 3.0 s: the dry way down, far from the stream, for whoever hops on across the trough",
-     "nodes": [
-      "Trough",
-      "@terrain"
      ],
      "status": "OWN"
     }

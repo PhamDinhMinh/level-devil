@@ -73,14 +73,14 @@ id = &"l046_s05"
 index = 5
 name_key = "stage.l046.s05"
 scene = "res://scenes/stages/l046/s05.tscn"
-spawn = Vector2(120, 336)
-difficulty = 7
-teaching_goal = "Everything here is on the clock. So are you."
-mechanic = &"sand_bed"
-tags = PackedStringArray("reading", "timing", "combination", "timed", "exit", "pressure")
-par_time_s = 10
-expected_deaths = Vector2i(15, 35)
-solution = PackedStringArray("dir r", "to 250", "dir r", "hop 20", "hop 20", "dir 0", "grounded", "dir r", "to 600", "dir r", "through", "dir r", "to 650", "dir 0", "grounded", "dir r", "hop 20", "hop 20", "dir 0", "grounded", "dir 0", "hop 20", "hop 20", "dir r", "to 1080", "dir r", "jump 8", "grounded", "to 1198", "clear 300")
+spawn = Vector2(96, 528)
+difficulty = 4
+teaching_goal = "Solid ground at last."
+mechanic = &"worm_floor"
+tags = PackedStringArray("reading", "reactive", "combination")
+par_time_s = 30
+expected_deaths = Vector2i(12, 20)
+solution = PackedStringArray("dir r", "to 408", "dir 0", "wait 42", "dir r", "to 735", "jump 23", "grounded", "to 880", "jump 23", "grounded", "to 1024", "jump 23", "dir l", "wait 72", "dir 0", "wait 40", "dir l", "to 238", "dir 0", "wait 100", "dir l", "to 196", "jump 23", "to 125", "dir 0", "clear 300")
 naive_dies = true
 
 [resource]

@@ -1,91 +1,41 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://core/stage/stage.gd" id="1"]
 [ext_resource type="Script" path="res://core/stage/rect_terrain.gd" id="2"]
 [ext_resource type="Script" path="res://interactables/exit_door.gd" id="3"]
 [ext_resource type="Script" path="res://interactables/spikes.gd" id="4"]
-[ext_resource type="Script" path="res://traps/sand_door.gd" id="5"]
-[ext_resource type="Script" path="res://traps/spout.gd" id="6"]
-[ext_resource type="Script" path="res://traps/sand_bed.gd" id="7"]
+[ext_resource type="Script" path="res://traps/worm_floor.gd" id="5"]
 
 [node name="Stage05" type="Node2D"]
 script = ExtResource("1")
 stage_id = &"l046_s05"
-spawn_point = Vector2(120, 336)
+spawn_point = Vector2(96, 528)
 kill_y = 760
 view_rect = Rect2(8, 0, 1280, 720)
 baseline_physics = true
 art_style = &"sunset_mint"
-main_floor_y = 672
+main_floor_y = 528
 
 [node name="Terrain" type="Node2D" parent="."]
 script = ExtResource("2")
-solids = Array[Rect2]([Rect2(0, 0, 1296, 48), Rect2(0, 48, 48, 672), Rect2(1248, 48, 48, 672), Rect2(48, 336, 192, 48), Rect2(1056, 336, 192, 48), Rect2(48, 384, 576, 48), Rect2(720, 384, 192, 48), Rect2(1008, 384, 240, 48), Rect2(1152, 480, 96, 48)])
+solids = Array[Rect2]([Rect2(0, 0, 1296, 96), Rect2(0, 96, 48, 624), Rect2(1248, 96, 48, 624), Rect2(1200, 528, 48, 192)])
 
 [node name="Exit" type="Node2D" parent="."]
-position = Vector2(1200, 480)
+position = Vector2(1128, 528)
 script = ExtResource("3")
-enter_airborne = true
 
-[node name="UnderTeethL" type="Node2D" parent="."]
-position = Vector2(48, 432)
+[node name="CeilingTeeth" type="Node2D" parent="."]
+position = Vector2(48, 96)
 script = ExtResource("4")
-count = 24
+count = 50
 direction = 1
 visual_hazard = true
 
-[node name="UnderTeethM" type="Node2D" parent="."]
-position = Vector2(720, 432)
-script = ExtResource("4")
-count = 8
-direction = 1
-visual_hazard = true
-
-[node name="LedgeTeeth" type="Node2D" parent="."]
-position = Vector2(1152, 528)
-script = ExtResource("4")
-count = 4
-direction = 1
-visual_hazard = true
-
-[node name="Ledge" type="Node2D" parent="."]
+[node name="Floor" type="Node2D" parent="."]
 script = ExtResource("5")
+left = 48
+tilt_x = 652
+top = 528
+count = 8
 door = NodePath("../Exit")
-bed = NodePath("../Lower")
-fixed = true
-out_min = 30
-trap_id = &"l046_s05_ledge"
-
-[node name="Spout" type="Node2D" parent="."]
-script = ExtResource("6")
-mouth = Rect2(630, 48, 36, 18)
-bed = NodePath("../Trough")
-trap_id = &"l046_s05_spout"
-
-[node name="Neck" type="Node2D" parent="."]
-script = ExtResource("6")
-mouth = Rect2(630, 384, 36, 48)
-bed = NodePath("../Lower")
-show_mouth = false
-trap_id = &"l046_s05_neck"
-
-[node name="Trough" type="Node2D" parent="."]
-script = ExtResource("7")
-rect = Rect2(240, 336, 816, 48)
-cap = 48
-holes = Array[Vector2]([Vector2(624, 720), Vector2(912, 1008)])
-level_rate = 16
-level_end = 384
-grain_seed = 47
-trap_id = &"l046_s05_trough"
-
-[node name="Lower" type="Node2D" parent="."]
-script = ExtResource("7")
-rect = Rect2(48, 672, 1200, 48)
-teeth_at = -15
-flow = -60
-flow_center = 648
-level_rate = -30
-level_end = 432
-grain_seed = 53
-trap_id = &"l046_s05_lower"
+trap_id = &"l046_s05_floor"
