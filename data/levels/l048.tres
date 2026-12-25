@@ -32,7 +32,7 @@ mechanic = &"two_halves"
 tags = PackedStringArray("reading", "inversion")
 par_time_s = 15
 expected_deaths = Vector2i(6, 12)
-solution = PackedStringArray("dir r", "to 176", "jump 2", "grounded", "to 338", "jump 2", "grounded", "to 470", "jump 2", "grounded", "to 738", "jump 2", "grounded", "to 872", "jump 2", "grounded", "to 1190", "clear")
+solution = PackedStringArray("dir r", "to 176", "jump 2", "grounded", "to 326", "jump 2", "grounded", "to 470", "jump 2", "grounded", "to 738", "jump 2", "grounded", "to 872", "jump 2", "grounded", "to 1190", "clear")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_3"]

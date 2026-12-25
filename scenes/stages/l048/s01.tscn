@@ -55,8 +55,9 @@ trap_id = &"l048_s01_clear"
 
 [node name="DarkTeeth" type="Node2D" parent="."]
 script = ExtResource("7")
-spikes_pos = Vector2(1056, 516)
+spikes_pos = Vector2(1056, 513)
 count = 2
+tall = true
 up_time = -1
 visual_hazard = true
 fire_with = NodePath("../Clear")

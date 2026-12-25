@@ -93,7 +93,7 @@ STAGE1 = {
         trap("Tile", "collapsing_floor", {"segment_rect": r(600, 528, 96, 192), "trigger_rect": r(570, 432, 24, 96), "shake_time": 0.0}),
         trap("Clear", "false_clear", {"door": Path("../Exit"), "next_solids": stones_room(1296.0), "next_spawn": v(1416, 528), "next_door": v(2484, 432), "next_teeth": r(1896, 576.0, 192, 15),
                                       "breaks_at": 1590.0, "lands_at": v(800, 100), "dark_x": 930.0}),
-        trap("DarkTeeth", "hidden_spikes", {"spikes_pos": v(1056, 516.0), "count": 2, "up_time": -1.0, "visual_hazard": True, "fire_with": Path("../Clear"),
+        trap("DarkTeeth", "hidden_spikes", {"spikes_pos": v(1056, 513), "count": 2, "tall": True, "up_time": -1.0, "visual_hazard": True, "fire_with": Path("../Clear"),
                                             "fire_signal": Sn("went_dark"), "chain_delay": 0.3}),
     ],
     "def": d(tags=["reading", "fake_exit"], mechanic="false_clear", par=20.0, deaths=(6, 12), solution=f("dir r|to 324|jump 22|grounded|to 584|jump 22|grounded|to 1130|wait 70|to 1500|wait 60|grounded|dir r|to 935|dir 0|wait 40|dir r|to 1014|jump 22|clear 400"), goal="Well done."),
@@ -106,25 +106,25 @@ STAGE1 = {
 
 
 # ---- 048·2 The One Below (he is the one in the water) ---------------------------------------------------------------------------------------------
-HALVES_UP = [r(48, 312, 348, 48), r(444, 312, 36, 48), r(648, 312, 240, 48), r(972, 312, 276, 48)]
-HALVES_DOWN = [r(48, 312, 300, 48), r(396, 312, 84, 48), r(648, 312, 240, 48), r(972, 312, 276, 48)]
+HALVES_UP = [r(48, 312, 384, 48), r(648, 312, 240, 48), r(972, 312, 276, 48)]
+HALVES_DOWN = [r(48, 312, 288, 48), r(420, 312, 60, 48), r(648, 312, 240, 48), r(972, 312, 276, 48)]
 
 STAGE2 = {
     "spawn": v(96, 312), "kill_y": KILL_Y, "props": props(312),
     "solids": SHELL + [r(48, 672, 1200, 48)],
     "nodes": [
         ("exit", "Exit", {"position": v(1200, 312)}),
-        trap("Halves", "two_halves", {"surface": 360.0, "upper": HALVES_UP, "lower": HALVES_DOWN, "upper_teeth": [r(276, 312, 72, 15), r(756, 312, 48, 15), r(1116, 312, 48, 15)],
+        trap("Halves", "two_halves", {"surface": 360.0, "upper": HALVES_UP, "lower": HALVES_DOWN, "upper_teeth": [r(312, 312, 72, 15), r(756, 312, 48, 15), r(1116, 312, 48, 15)],
                                       "lower_teeth": [r(192, 312, 48, 15), r(780, 312, 48, 15)], "line_x": 1056.0, "door": Path("../Exit")}),
     ],
     "def": d(tags=["reading", "inversion"], mechanic="two_halves", par=15.0, deaths=(6, 12), goal="The door is down there. So are you.",
-             solution=f("dir r|to 176|jump 2|grounded|to 338|jump 2|grounded|to 470|jump 2|grounded|to 738|jump 2|grounded|to 872|jump 2|grounded|to 1190|clear")),
+             solution=f("dir r|to 176|jump 2|grounded|to 326|jump 2|grounded|to 470|jump 2|grounded|to 738|jump 2|grounded|to 872|jump 2|grounded|to 1190|clear")),
     "name": "The One Below",
     "map": [("O1", "the one in the water is real, the one on the bank is his picture; a gap in both halves changes the two over instead of killing; before the door they change over by "
                    "themselves, so he has to come there as the wrong one", ["Halves", "@exit"], "OWN")],
     "wrong": [("hold right: teeth that stand only in the water", f("dir r|clear 300"), []),
-              ("hop the teeth of the bank: into the hole of the water", f("dir r|to 176|jump 2|grounded|to 262|jump 2|clear 120"), []),
-              ("come to the line as the real one", f("dir r|to 176|jump 2|grounded|to 338|jump 2|grounded|dir r|clear 400"), ["Halves"])],
+              ("hop the teeth of the bank: into the hole of the water", f("dir r|to 176|jump 2|grounded|to 290|jump 2|clear 120"), []),
+              ("come to the line as the real one", f("dir r|to 176|jump 2|grounded|to 326|jump 2|grounded|dir r|clear 400"), ["Halves"])],
 }
 
 

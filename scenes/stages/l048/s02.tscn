@@ -26,9 +26,9 @@ script = ExtResource("3")
 [node name="Halves" type="Node2D" parent="."]
 script = ExtResource("4")
 surface = 360
-upper = Array[Rect2]([Rect2(48, 312, 348, 48), Rect2(444, 312, 36, 48), Rect2(648, 312, 240, 48), Rect2(972, 312, 276, 48)])
-lower = Array[Rect2]([Rect2(48, 312, 300, 48), Rect2(396, 312, 84, 48), Rect2(648, 312, 240, 48), Rect2(972, 312, 276, 48)])
-upper_teeth = Array[Rect2]([Rect2(276, 312, 72, 15), Rect2(756, 312, 48, 15), Rect2(1116, 312, 48, 15)])
+upper = Array[Rect2]([Rect2(48, 312, 384, 48), Rect2(648, 312, 240, 48), Rect2(972, 312, 276, 48)])
+lower = Array[Rect2]([Rect2(48, 312, 288, 48), Rect2(420, 312, 60, 48), Rect2(648, 312, 240, 48), Rect2(972, 312, 276, 48)])
+upper_teeth = Array[Rect2]([Rect2(312, 312, 72, 15), Rect2(756, 312, 48, 15), Rect2(1116, 312, 48, 15)])
 lower_teeth = Array[Rect2]([Rect2(192, 312, 48, 15), Rect2(780, 312, 48, 15)])
 line_x = 1056
 door = NodePath("../Exit")

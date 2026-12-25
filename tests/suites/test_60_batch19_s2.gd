@@ -78,9 +78,9 @@ func test_coming_as_the_real_one_finds_no_door() -> void:
 func test_the_picture_carries_and_kills_nobody_and_a_reset_puts_all_back() -> void:
 	var s := await _open()
 	var t := s.get_node("Halves") as TwoHalves
-	s.player.reset_to(Vector2(262, 312))
+	s.player.reset_to(Vector2(290, 312))
 	hold_dir(1)
-	await until(func() -> bool: return s.player.global_position.x > 340.0, 60)
+	await until(func() -> bool: return s.player.global_position.x > 330.0, 60)
 	check(causes.is_empty(), "through the teeth of the bank")
 	await until(func() -> bool: return not causes.is_empty(), 60)
 	eq(causes, [&"fall"] as Array[StringName], "and through the bank itself, where the water has a hole")
