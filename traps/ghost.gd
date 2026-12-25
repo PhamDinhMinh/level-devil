@@ -120,6 +120,11 @@ func is_showing() -> bool:
 	return phase == Phase.SHOW
 
 
+## What it is doing, for traces and tests.
+func moment() -> String:
+	return String(Phase.keys()[phase])
+
+
 func is_pressing() -> bool:
 	return presses and phase == Phase.SHOW
 

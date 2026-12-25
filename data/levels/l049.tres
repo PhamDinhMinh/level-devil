@@ -25,14 +25,14 @@ id = &"l049_s02"
 index = 2
 name_key = "stage.l049.s02"
 scene = "res://scenes/stages/l049/s02.tscn"
-spawn = Vector2(380, 576)
+spawn = Vector2(120, 528)
 difficulty = 6
-teaching_goal = "It comes back the way you went."
-mechanic = &"ghost"
-tags = PackedStringArray("memory", "timing", "repeat", "two_tier", "precision_jump")
-par_time_s = 10
-expected_deaths = Vector2i(10, 20)
-solution = PackedStringArray("dir l", "to 350", "jump 4", "grounded", "wait 3", "jump 4", "grounded", "wait 3", "jump 4", "grounded", "wait 3", "dir r", "jump 4", "grounded", "to 650", "hop", "hop", "to 1040", "hop", "to 1215", "clear")
+teaching_goal = "Nothing is wasted here."
+mechanic = &"stone_lives"
+tags = PackedStringArray("memory", "reading", "vertical")
+par_time_s = 30
+expected_deaths = Vector2i(5, 20)
+solution = PackedStringArray("dir r", "to 2000", "life", "dir r", "to 325", "jump 22", "grounded", "jump 22", "grounded", "to 586", "jump 22", "to 2000", "life", "dir r", "to 325", "jump 22", "grounded", "jump 22", "grounded", "to 586", "jump 22", "grounded", "jump 22", "grounded", "to 1030", "dir 0", "wait 36", "dir l", "to 975", "dir 0", "wait 18", "dir r", "jump 22", "grounded", "jump 22", "grounded", "to 1188", "clear")
 naive_dies = true
 
 [sub_resource type="Resource" id="Stage_3"]

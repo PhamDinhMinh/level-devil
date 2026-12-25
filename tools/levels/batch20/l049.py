@@ -161,47 +161,39 @@ STAGE1 = {
 }
 
 
-# ---- 049·2 Rewind (repeat) ----------------------------------------------------------------------------------------------------------------
-# The ghost runs his last life backwards, from where he died to the spawn. Repeating the last life meets it head-on at its middle; the other lane
-# (144 apart) is safe from it. Teeth that pop under whoever lands at the end of the ledge: a drop off the end dies, a running jump clears them.
-S2_UP = f(CLIMB, "to 650|hop|hop|to 1040|hop|to 1215|clear")
-S2_LOW = f("dir r|to 520|hop|to 860|dir 0|tick 4|dir r|clear")
+# ---- 049·2 Stepping Stones (approved trial stage) ------------------------------------------------------------------------------------------
+# Every death leaves a stone Nib, solid, 48 high: a step up the wall, a stone in the pit. Past the pit they wake.
+F = 528.0
+
+
+def stones_room(dx=0.0):
+    """The ground of the stage; 048·1 shows the same room shape as a stage that is not there."""
+    return [r(dx, 0, 1296, 48), r(dx, 48, 48, 672), r(dx + 1248, 48, 48, 672), r(dx + 48, F, 552, 192), r(dx + 432, 432, 48, 96),
+            r(dx + 600, F + 48, 192, 144), r(dx + 792, F, 456, 192), r(dx + 1056, 432, 192, 96)]
+
+
+S2_WAY = "dir r|to 325|jump 22|grounded|jump 22|grounded|to 586|jump 22"       # onto the stone at the wall, onto the wall, into the pit
+S2_LIVES = [f("dir r|to 2000"), f(S2_WAY, "to 2000"),
+            f(S2_WAY, "grounded|jump 22|grounded|to 1030|dir 0|wait 36|dir l|to 975|dir 0|wait 18|dir r|jump 22|grounded|jump 22|grounded|to 1188|clear")]
+
 
 STAGE2 = {
-    "spawn": SPAWN, "kill_y": KILL_Y, "props": props(FLOOR),
-    "solids": room() + CORNER + floor_with_pit(528, 624) + [r(336, 384, 336, 48), r(720, 384, 48, 48), r(864, 384, 192, 48)],
+    "spawn": v(120, F), "kill_y": KILL_Y, "props": props(F),
+    "solids": stones_room(),
     "nodes": [
-        BRIDGE,
-        beat(),
-        beat_teeth("Teeth", 912, FLOOR, 2),
-        vanish("LedgeGap", r(768, 384, 96, 48)),
-        landing_teeth("Landing", 1056, FLOOR, 4, 384),
-        ghost(touch=1, reverse=True),
-        ("exit", "Exit", {"position": v(1212, FLOOR)}),
+        ("exit", "Exit", {"position": v(1188, 432)}),
+        spikes_up("PitTeeth", 600, F + 48, 8),
+        trap("FootTeeth", "hidden_spikes", {"spikes_pos": v(384, F - 15), "count": 2, "tall": True, "trigger_rect": r(406, F - 30, 26, 30), "trigger_delay": 0.35, "up_time": -1.0, "visual_hazard": True}),
+        trap("Stones", "stone_lives", {"wake_x": 840.0, "ledges": [r(432, 340, 48, 93), r(1040, 340, 208, 93)]}),
     ],
-    "def": d(difficulty=6, solution=S2_UP, par=10.0, deaths=(10, 20), goal="It comes back the way you went.",
-             tags=["memory", "timing", "repeat", "two_tier", "precision_jump"]),
-    "name": "Rewind",
-    "map": [
-        ("O1", "R49-2-1: the ghost kills on touch and replays backwards: it appears where he died and runs his life back to the spawn, where it fades; a fall is a rise", ["Ghost"], "OWN"),
-        ("O2", "R49-2-2: beat teeth on the floor lane", ["Beat", "Teeth"], "OWN"),
-        ("O3", "R49-2-3: a piece of the ledge goes 0.3 s after his feet touch it; under it the plain floor (a fall, then the lower lane)", ["LedgeGap"], "OWN"),
-        ("O4", "R49-2-4, -5: teeth under the ledge's end that pop under whoever lands: a drop off the end dies, a running jump lands past them at the door; a runner on the floor never lands and is safe",
-         ["Landing"], "OWN"),
-        ("O5", "the hole in the ledge lets him change lane once on the way down; nobody comes up there", ["@terrain"], "OWN"),
-    ],
-    "wrong": [
-        ("hold right", f("dir r|wait 300")),
-        ("drop off the ledge's end", S2_UP[:-3] + f("to 1100|dir 0|wait 60"), ["Landing"]),
-        ("a hop on the floor before the door", f("dir r|to 520|hop|to 860|dir 0|tick 4|dir r|to 1000|hop|dir 0|wait 60"), ["Landing"]),
-        ("wait at the spawn after a death", f("wait 200"), [], "after"),
-        ("the floor again after the death on the floor", f("dir r|to 450|dir 0|wait 150"), [], "after"),
-    ],
-    "why": "The ghost is the mirror image in time of his best attempt: the farther he got, the longer and the more exact the thing that comes back at him. He must alternate the lanes and keep the times in his head.",
-    "decisions": [
-        "Landing teeth 1056–1152 (four teeth; the proposal said five) that bite 24 pt further at both ends: a run off the end comes down about 106 pt out, on their last tooth; the running jump (a 192 pt drop, about 170 pt out) clears them from a 40 pt band",
-        "The reversed ghost starts with the death's last frames played backwards (the fall is a rise out of the pit): no tell, it has already appeared",
-    ],
+    "def": d(difficulty=6, lives=S2_LIVES, par=30.0, deaths=(5, 20), goal="Nothing is wasted here.", mechanic="stone_lives", tags=["memory", "reading", "vertical"]),
+    "name": "Stepping Stones",
+    "map": [("O1", "every death leaves a stone Nib: a step up the wall, a stone in the pit; past the pit they wake and leap after him, and one of them is the step to the door", ["Stones"], "OWN"),
+            ("O2", "teeth at the foot of the wall for whoever stands there", ["FootTeeth"], "OWN")],
+    "wrong": [("hold right", f("dir r|clear 300"), ["FootTeeth"])],
+    "why": "The wall is too high and the pit too wide for anybody who will not die. When he has understood that, what he has built gets up and comes after him.",
+    "decisions": ["Played by the owner as a trial stage (Level 051·4) and approved on 2026-12-25; geometry, trap and numbers unchanged; only the two teeth at the foot are drawn 15 pt high like the ones in the pit (one tooth size in a stage)",
+                  "It cannot be cleared without dying: the spec key `lives`"],
 }
 
 

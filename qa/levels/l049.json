@@ -144,145 +144,73 @@
   {
    "id": "l049_s02",
    "solution": [
-    "dir l",
-    "to 350",
-    "jump 4",
-    "grounded",
-    "wait 3",
-    "jump 4",
-    "grounded",
-    "wait 3",
-    "jump 4",
-    "grounded",
-    "wait 3",
     "dir r",
-    "jump 4",
+    "to 2000",
+    "life",
+    "dir r",
+    "to 325",
+    "jump 22",
     "grounded",
-    "to 650",
-    "hop",
-    "hop",
-    "to 1040",
-    "hop",
-    "to 1215",
+    "jump 22",
+    "grounded",
+    "to 586",
+    "jump 22",
+    "to 2000",
+    "life",
+    "dir r",
+    "to 325",
+    "jump 22",
+    "grounded",
+    "jump 22",
+    "grounded",
+    "to 586",
+    "jump 22",
+    "grounded",
+    "jump 22",
+    "grounded",
+    "to 1030",
+    "dir 0",
+    "wait 36",
+    "dir l",
+    "to 975",
+    "dir 0",
+    "wait 18",
+    "dir r",
+    "jump 22",
+    "grounded",
+    "jump 22",
+    "grounded",
+    "to 1188",
     "clear"
    ],
    "naive_dies": true,
+   "lives": 3,
    "wrong": [
     {
      "label": "hold right",
      "route": [
       "dir r",
-      "wait 300"
-     ],
-     "fires": []
-    },
-    {
-     "label": "drop off the ledge's end",
-     "route": [
-      "dir l",
-      "to 350",
-      "jump 4",
-      "grounded",
-      "wait 3",
-      "jump 4",
-      "grounded",
-      "wait 3",
-      "jump 4",
-      "grounded",
-      "wait 3",
-      "dir r",
-      "jump 4",
-      "grounded",
-      "to 650",
-      "hop",
-      "hop",
-      "to 1040",
-      "to 1100",
-      "dir 0",
-      "wait 60"
+      "clear 300"
      ],
      "fires": [
-      "Landing"
+      "FootTeeth"
      ]
-    },
-    {
-     "label": "a hop on the floor before the door",
-     "route": [
-      "dir r",
-      "to 520",
-      "hop",
-      "to 860",
-      "dir 0",
-      "tick 4",
-      "dir r",
-      "to 1000",
-      "hop",
-      "dir 0",
-      "wait 60"
-     ],
-     "fires": [
-      "Landing"
-     ]
-    },
-    {
-     "label": "wait at the spawn after a death",
-     "route": [
-      "wait 200"
-     ],
-     "fires": [],
-     "ends": "after"
-    },
-    {
-     "label": "the floor again after the death on the floor",
-     "route": [
-      "dir r",
-      "to 450",
-      "dir 0",
-      "wait 150"
-     ],
-     "fires": [],
-     "ends": "after"
     }
    ],
    "map": [
     {
      "id": "O1",
-     "reference": "R49-2-1: the ghost kills on touch and replays backwards: it appears where he died and runs his life back to the spawn, where it fades; a fall is a rise",
+     "reference": "every death leaves a stone Nib: a step up the wall, a stone in the pit; past the pit they wake and leap after him, and one of them is the step to the door",
      "nodes": [
-      "Ghost"
+      "Stones"
      ],
      "status": "OWN"
     },
     {
      "id": "O2",
-     "reference": "R49-2-2: beat teeth on the floor lane",
+     "reference": "teeth at the foot of the wall for whoever stands there",
      "nodes": [
-      "Beat",
-      "Teeth"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O3",
-     "reference": "R49-2-3: a piece of the ledge goes 0.3 s after his feet touch it; under it the plain floor (a fall, then the lower lane)",
-     "nodes": [
-      "LedgeGap"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O4",
-     "reference": "R49-2-4, -5: teeth under the ledge's end that pop under whoever lands: a drop off the end dies, a running jump lands past them at the door; a runner on the floor never lands and is safe",
-     "nodes": [
-      "Landing"
-     ],
-     "status": "OWN"
-    },
-    {
-     "id": "O5",
-     "reference": "the hole in the ledge lets him change lane once on the way down; nobody comes up there",
-     "nodes": [
-      "@terrain"
+      "FootTeeth"
      ],
      "status": "OWN"
     }
